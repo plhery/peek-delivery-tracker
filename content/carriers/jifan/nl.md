@@ -3,7 +3,7 @@ title: Jifan volgen: JFGJ-nummers, scans en Pekingtijd
 description: Volg een Jifan-pakket (吉凡国际物流) uit China naar de VS: JFGJ…CN-formaat, statusbetekenissen, eindbezorging door UPS, Pekingtijd en hulp via de verkoper.
 slug: jifan-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, of 吉凡国际物流) — is een logistiek bedrijf uit Shenzhen, opgericht in 2017, dat pakketten vanuit China per lucht- en zeevracht naar de Verenigde Staten verzendt, waarbij UPS volgens het bedrijf de pakketten tot 68 kg in de VS bezorgt. De trackingnummers volgen het formaat `JFGJ` + negen cijfers + `CN`. Plak het jouwe in het vak hierboven of zoek het in hoofdletters op via [Jifans tracker](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ De pagina is alleen in het Chinees, zonder contactformulier, chat of hulp voor o
 
 Voor elk ander nummer dat de verkoper je gaf, plak je het net zo goed in: Peek volgt meer dan 5.500 vervoerders. Als de vorm van het nummer er geen aanwijst, vraagt Peek trackingdiensten terwijl je het toevoegt of meteen daarna. Noemen die geen vervoerder, tik dan op "Change" en kies de vervoerder die de verkoper noemt, of gebruik "Change carrier" op een pakket dat je al hebt toegevoegd. Peek leest Jifans tracker alleen voor JFGJ-nummers: kies je Jifan voor een ander nummer, dan zegt de vervoerdersregel dat Jifan "doesn’t issue numbers like this one".
 
-Peek leest het pakket uit Jifans tracker: de status, elke regel in het Engels van de tracker en het land van bestemming. Wanneer een regel in de VS begint met een plaats en staat, gebruikt Peek die als locatie van de scan en laat de ZIP-code weg. Elke tijd wordt gelezen als Pekingtijd en weergegeven in de tijdzone van je apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan.
+Peek leest het pakket uit Jifans tracker: de status, elke regel in het Engels van de tracker en het land van bestemming. Wanneer een regel in de VS begint met een plaats en staat, gebruikt Peek die als locatie van de scan. Elke tijd wordt gelezen als Pekingtijd en weergegeven in de tijdzone van je apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan.
 
 De status van Peek volgt de nieuwste regel die het begrijpt, en de overzichtsstatus (`运输途中`) alleen wanneer het er geen enkele begrijpt. Een regel die Peek niet kent, wordt gelezen aan de hand van de woorden erin.
 

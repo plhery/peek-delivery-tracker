@@ -3,7 +3,7 @@ title: Sledovanie Chunghwa Post (Taiwan Post): čísla a stavy
 description: Sledujte balík Chunghwa Post (Taiwan Post / 中華郵政): 13-znakové čísla TW, čínske stavy, odovzdanie poštám v Európe, clo a kontakt 0800-700-365.
 slug: chunghwa-post-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledujte balík Chunghwa Post (Taiwan Post / 中華郵政, národná pošta Taiwanu) vložením jeho 13-znakového medzinárodného čísla (dve písmená ako `EE`, `RR`, `LX` alebo `CP`, deväť číslic a `TW`) do poľa vyššie alebo v [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) Chunghwa Post. Len čo skeny ukážu `已出口－資料詳如右方` (vyvezené z Taiwanu), preberá doručenie národná pošta vašej cieľovej krajiny pod rovnakým číslom `TW` — Peek automaticky kontroluje Chunghwa Post aj vašu miestnu poštu.
@@ -41,7 +41,7 @@ Toto sú skeny, ktoré Peek pozná, v čínštine Chunghwa Post, približne v po
 | `到達寄達地投遞局` | Zásielka zo zahraničia dorazila na svoju doručovaciu poštu na Taiwane. |
 | `安排投遞中` | Na doručovacej pošte, čaká na výjazd na rozvoz. |
 | `郵件投遞中` | V rozvoze na doručenie. |
-| `投遞不成功` | Doručenie zlyhalo. Dôvod a prípadné vrátenie odosielateľovi sú v poznámke, ktorú Peek vynecháva: pozrite si sledovanie Chunghwa Post. |
+| `投遞不成功` | Doručenie zlyhalo. Dôvod a prípadné vrátenie odosielateľovi sú uvedené v zátvorke. |
 | `投遞成功` | Doručené. |
 | `出口國際郵件交寄註銷` | Vývoz bol zrušený a zásielka sa vracia odosielateľovi. Doručenie po ňom Peek zobrazí ako "Returned to sender". |
 
@@ -105,7 +105,7 @@ Zo zahraničia vytočte +886 a vynechajte prvú 0 z čísel (03) a (04), tak ako
 
 [Peek](/) okamžite rozpozná dve písmená, deväť číslic a `TW` ako Chunghwa Post, keď prvé písmeno je C, E, L alebo R (alebo písmená FT, FZ či UC) a kontrolná číslica, posledná z deviatich, sedí. Pri nesprávnej číslici ho Peek neberie za Chunghwa Post: skontrolujte číslo na podacom lístku. Fungujú aj odkazy na sledovanie Chunghwa Post v tvare `CSController?MAILNO=`. Peek neberie číslo UH podľa tvaru za Chunghwa Post a nečíta 14- ani 20-ciferné vnútroštátne čísla od Chunghwa Post: vložte ich aj tak, keďže Peek sleduje viac než 5 500 dopravcov.
 
-Peek číta medzinárodné sledovanie Chunghwa Post a zobrazuje každý sken s pobočkou, ktorá ho urobila (pobočka zapísaná čínsky je pomenovaná podľa svojho mesta, ak ho Peek vie určiť). Pozná štádiá riadkov v tabuľke vyššie. Vlastné skeny Chunghwa Post číta Peek v taiwanskom čase a skeny urobené v zahraničí v miestnom čase pošty, ktorá ich urobila. Chunghwa Post nedáva očakávaný dátum doručenia ani hmotnosť a Peek vynecháva poznámky pri každom skene.
+Peek číta medzinárodné sledovanie Chunghwa Post a zobrazuje každý sken s pobočkou, ktorá ho urobila (pobočka zapísaná čínsky je pomenovaná podľa svojho mesta, ak ho Peek vie určiť). Pozná štádiá riadkov v tabuľke vyššie. Vlastné skeny Chunghwa Post číta Peek v taiwanskom čase a skeny urobené v zahraničí v miestnom čase pošty, ktorá ich urobila. Chunghwa Post nedáva očakávaný dátum doručenia ani hmotnosť.
 
 Pri čísle končiacom na `TW` sa Peek s rovnakým číslom pýta aj národnej pošty krajiny, z ktorej ho sledujete: Poste Italiane z Talianska, DHL z Nemecka, Correos zo Španielska, Royal Mail zo Spojeného kráľovstva (Parcelforce pre EMS). Prepne na túto poštu, len čo ukáže čerstvé skeny, a zachová históriu Chunghwa Post. Naopak, keď sledovanie vašej pošty uvedie ako cieľ Taiwan, Peek sa spýta Chunghwa Post s číslom vašej pošty, ak sa nezačína na U.
 

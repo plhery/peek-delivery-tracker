@@ -3,7 +3,7 @@ title: UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point
 description: Jälgi UPS-i pakki: kuidas 1Z-jälgimisnumber välja näeb, mida Exception ja teised UPS-i staatused tähendavad, Access Pointid, tollimaksud ja kadunud pakk.
 slug: ups-paki-jalgimine
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 UPS-i (United Parcel Service) jälgimisnumbrid algavad tavaliselt tähtedega `1Z`. Paki jälgimiseks kleebi number või UPS-i jälgimislink ülalolevasse kasti; UPS-i enda jälgimisleht asub aadressil ups.com.
@@ -64,7 +64,7 @@ Kui elad Suurbritannias või Iirimaal ja ostsid kauba poest, vastutab paki sinun
 - **Inglismaa, Šotimaa ja Wales:** Citizens Advice märgib, et kulleriga peab suhtlema müüja, mitte sina. Kui kaup ei saabu 30 päeva jooksul pärast ostu, võid tellimuse tühistada ja raha tagasi küsida. Kui pakk jäeti kohta, millega sa ei nõustunud, ja see läks kaduma, peab olukorra lahendama müüja.
 - **Iirimaa:** CCPC selgitab, et kokkulepitud kuupäeva puudumisel peab tellimus jõudma 30 päeva jooksul ostust. Kui see ei saabu, lepi ettevõttega kokku uus tarnekuupäev; kui ka see möödub, on sul õigus täielikule tagasimaksele. Teel kahjustada saanud või kadunud pakk tuleb asendada ja kaupleja vastutab seni, kuni pakk on sinu või sinu määratud isiku käes, isegi kui kuller väidab, et see on kohal.
 
-Märgitud `DELIVERED`, aga pakki pole? UPS-i leht võib näidata, kuhu pakk jäeti (näiteks `Left at: Front Door`), ja kättetoimetamise tõendit, mida Peek ei talleta. Kontrolli ups.com lehte ja võta seejärel ühendust poega. Rohkem infot juhendites [märgitud kohaletoimetatuks, aga kätte saamata](guide:delivered-not-received) ja [kadunud pakid](guide:lost-parcel) (inglise keeles).
+Märgitud `DELIVERED`, aga pakki pole? UPS-i leht võib näidata, kuhu pakk jäeti (näiteks `Left at: Front Door`), ja kättetoimetamise tõendit. Kontrolli ups.com lehte ja võta seejärel ühendust poega. Rohkem infot juhendites [märgitud kohaletoimetatuks, aga kätte saamata](guide:delivered-not-received) ja [kadunud pakid](guide:lost-parcel) (inglise keeles).
 
 ## UPS-i pakkide jälgimine Peekis
 
@@ -72,7 +72,7 @@ Märgitud `DELIVERED`, aga pakki pole? UPS-i leht võib näidata, kuhu pakk jäe
 
 Peek avab ups.com jälgimislehe oma serveri brauseris ja loeb vastust: kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kuni iga 10 minuti järel ning alates kell 6.00 kohaliku aja järgi päeval, mil UPS skaneerib paki kullerile üleantuks, iga 5 minuti järel, kuni UPS-i enda jälgimine vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. Kui ajavahemikku pole antud, kontrollib Peek tarnepäeval pärast mõnda uudisteta tundi harvemini. Pärast kahte uudisteta päeva (või 12 tunni möödudes, kui pakil on endiselt staatus „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. Kui UPS keeldub vastamast või loetav on ainult staatus, täidavad ajaloo jälgimisteenused. Peek näitab staatust, iga skaneeringut kaardil täpse kellaajaga, planeeritud tarnepäeva (mitte kunagi ajavahemikku), kohaletoimetamise aega ning paki ootel olles Access Pointi nime ja aadressi. Teavitused saab seada iga skaneeringu, oluliste sammude või ainult tarnepäeva kohta.
 
-Peek jätab kõrvale kättetoimetamistõendi ja koha, kuhu pakk jäeti, ega näita tarnefotot ega kaalu. Kui UPS annab Ground Saveri paki üle [US Postal Service'ile](carrier:usps) ja lisab selle numbri, jälgib Peek pakki edasi seal, kui USPS-il tekivad uued kanded („Delivery with USPS“).
+Kui UPS annab Ground Saveri paki üle [US Postal Service'ile](carrier:usps) ja lisab selle numbri, jälgib Peek pakki edasi seal, kui USPS-il tekivad uued kanded („Delivery with USPS“).
 
 ## Küsimused UPS-i paki jälgimise kohta
 

@@ -3,7 +3,7 @@ title: Latvijas Pasts Sendungsverfolgung: Nummern und Status
 description: Pakete von Latvijas Pasts (Lettische Post) verfolgen: Nummernformat, Statusmeldungen, Paketstationen, verpasste Zustellungen und Kontakt.
 slug: latvijas-pasts-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Latvijas Pasts ist die staatliche Post Lettlands und betreibt das größte Netz an Paketstationen (Pakomāti) im Land. Sendungen verfolgst du auf [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) – die Seite öffnet auf Lettisch, lässt sich aber auf Deutsch oder Englisch umstellen – oder indem du die Nummer oben einfügst. Die Nummer steht in der Versandnachricht des Shops oder Absenders oder in der SMS des Kuriers vor der Zustellung.
@@ -99,7 +99,7 @@ Die auf pasts.lv genannten Kontaktwege:
 
 Eine Sendung aus dem Ausland verfolgt Peek zunächst bei der ausländischen Post. Meldet diese Lettland als Ziel (oder nennt kein Ziel und du bist in Lettland), fragt Peek dieselbe Nummer zusätzlich bei Latvijas Pasts ab und wechselt dorthin, sobald ein neuer Scan eintrifft; der bisherige Verlauf bleibt erhalten. Möchtest du sofort bei Latvijas Pasts starten, wähle beim Hinzufügen über „Ändern“ (oder später über „Paketdienst ändern“) direkt „Latvijas Pasts“.
 
-Die Zeitstempel von Latvijas Pasts enthalten keine Zeitzone: Peek liest sie in der Ortszeit des jeweiligen Scan-Orts (lettische Zeit für lettische Filialen). Peek kann die Abholfiliale anzeigen, liefert aber weder voraussichtlichen Liefertag noch Gewicht.
+Die Zeitstempel von Latvijas Pasts enthalten keine Zeitzone: Peek liest sie in der Ortszeit des jeweiligen Scan-Orts (lettische Zeit für lettische Filialen). Peek kann die Abholfiliale anzeigen.
 
 Peek prüft bis zu alle 10 Minuten, solange das Paket in Peek geöffnet ist oder am Zustelltag mit aktivierten Mitteilungen; an dem Tag, an dem Latvijas Pasts das Paket zur Zustellung übergibt, ab 6:00 Uhr Ortszeit (lettische Zeit für lettische Filialen), alle 2 Minuten, solange der eigene Tracker von Latvijas Pasts antwortet. Sonst prüft Peek stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach 12 Stunden im Status „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ sowie nach zwei Tagen ohne Neuigkeiten prüft Peek stündlich, auch wenn das Paket geöffnet ist, und nach sieben Tagen bei „Etikett erstellt“ alle 6 Stunden. Antwortet der Tracker von Latvijas Pasts nicht und Peek muss über Tracking-Dienste abfragen, prüft Peek stündlich, nach einem Tag ohne neuen Scan alle 3 Stunden und am Tag der Zustellung bis zu alle 15 Minuten, solange das Paket geöffnet ist oder Mitteilungen aktiv sind. Übernimmt ein anderer Paketdienst die Zustellung, folgt Peek dessen Takt. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

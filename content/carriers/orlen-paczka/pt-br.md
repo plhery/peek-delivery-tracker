@@ -3,7 +3,7 @@ title: Rastreamento ORLEN Paczka: código de 13 dígitos e retirada
 description: Rastreie encomendas da ORLEN Paczka na Polônia: código de 13 dígitos, status em polonês traduzidos, prazo nos lockers, Allegro, Vinted e reclamações.
 slug: rastreamento-orlen-paczka
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 A ORLEN Paczka é uma rede polonesa de encomendas (antes chamada Paczka w RUCHu) que entrega em lockers e pontos de retirada. Você pode rastrear um volume na página de rastreamento da ORLEN Paczka em orlenpaczka.pl ou colando o código na caixa acima. O número é o código de encomenda de 13 dígitos enviado pela loja ou vendedor.
@@ -79,7 +79,7 @@ A ORLEN Paczka não envia links por SMS nem cobra taxas extras por link: mensage
 
 O [Peek](/) reconhece códigos de 13 dígitos iniciados em `210` com dígito verificador válido. Como outras transportadoras compartilham esse formato, ele consulta ORLEN Paczka, Ukrposhta e [FAN Courier](carrier:fan-courier) ao mesmo tempo — e Delhivery, Econt e Paquetexpress, fora de seus países, apenas se nenhuma das três conhecer o código. Quando só a ORLEN Paczka conhece o código, mostra "ORLEN Paczka está com esta encomenda." Para outros códigos de 13 dígitos começando em 2 ou 3, selecione ORLEN Paczka em "Trocar" ("Trocar transportadora" num pacote já adicionado) ou cole o link de orlenpaczka.pl que contenha os 13 dígitos. Os códigos de postagem de 7 e 10 dígitos não são rastreáveis no Peek, e códigos `AD` não pertencem à ORLEN Paczka.
 
-O Peek exibe os textos originais em polonês, a cidade do centro de triagem no mapa quando citada e o horário da retirada, lendo os horários em Varsóvia e convertendo para o fuso do seu dispositivo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. Não há ponto de retirada, previsão de entrega, peso nem remetente, e o código do envio de devolução é descartado. Um pacote da Vinted entregue à transportadora de outro país não é seguido adiante e permanece em trânsito. Volumes já retirados saem do rastreamento da ORLEN Paczka após alguns meses.
+O Peek exibe os textos originais em polonês, a cidade do centro de triagem no mapa quando citada e o horário da retirada, lendo os horários em Varsóvia e convertendo para o fuso do seu dispositivo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. Um pacote da Vinted entregue à transportadora de outro país não é seguido adiante e permanece em trânsito. Volumes já retirados saem do rastreamento da ORLEN Paczka após alguns meses.
 
 Enquanto o pacote está aberto no Peek, a verificação acontece até a cada 10 minutos enquanto o próprio rastreador da ORLEN Paczka responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega). Como a ORLEN Paczka não fornece dia previsto nem registra saída para entrega, o Peek nunca ativa o ritmo de dia de entrega nem checagens a cada 2 minutos; fora isso, verifica de hora em hora. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

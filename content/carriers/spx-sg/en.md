@@ -3,7 +3,7 @@ title: SPX Express Singapore tracking: Shopee parcels and statuses
 description: Track an SPX Express (Shopee Xpress) parcel in Singapore: SPXSG vs SG numbers, status meanings, S$400 GST import rules and what to do when tracking stalls.
 slug: spx-express-singapore-tracking
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 SPX Express Singapore (also known as Shopee Xpress or Shopee Express) delivers domestic and overseas Shopee orders across Singapore, including parcels shipped from China through Shopee's Hong Kong sorting centre. Paste the tracking number from your Shopee order's shipping information in the box above, the `SPXSG` one if you have it, or look it up on spx.sg.
@@ -90,7 +90,7 @@ For a Shopee order, ask through Shopee. For an order from another shop, ask that
 
 Added without a carrier, a parcel shows "No tracking history yet" while Peek asks tracking services. If one names SPX Express Singapore alone, with dated steps, Peek files the parcel under SPX.
 
-**What Peek shows.** The status, each line in SPX's words, and the place for scans at warehouses, ports and sorting centres. SPX gives the exact moment of each scan, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the SPX Express Singapore website" link opens the number on spx.sg; while only a tracking service has answered, the link under the number opens that service's site instead. Peek also keeps a few steps SPX's own page hides, such as import clearance and a return on its way back. It leaves out the seller's location and office addresses. SPX gives no expected delivery date, weight or pickup point, so Peek shows none.
+**What Peek shows.** The status, each line in SPX's words, and the place for scans at warehouses, ports and sorting centres. SPX gives the exact moment of each scan, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the SPX Express Singapore website" link opens the number on spx.sg; while only a tracking service has answered, the link under the number opens that service's site instead. Peek also keeps a few steps SPX's own page hides, such as import clearance and a return on its way back. SPX gives no expected delivery date, weight or pickup point, so Peek shows none.
 
 **From Janio to SPX.** When a Janio parcel's tracking names SPX with an SPX Singapore number, the parcel card says "Delivery with SPX Express Singapore" and Peek asks SPX too. While SPX has only the announcement of the parcel, with no scan of its own, the card says "Announced to SPX Express Singapore, not received yet" instead. Once SPX has a scan as recent as Janio's latest, Peek follows the parcel there and keeps Janio's history.
 

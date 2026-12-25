@@ -3,7 +3,7 @@ title: DHL eCommerce tracking: GM numbers, statuses and contacts
 description: Track a DHL eCommerce parcel (formerly DHL Global Mail): the GM number, what each status means, who delivers it and who to ask when it stalls.
 slug: dhl-ecommerce-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce, formerly DHL Global Mail, is DHL's parcel division for online shops. It sorts your parcel at its own distribution centres, then hands it to a delivery company in your country: [USPS](carrier:usps) in the US, elsewhere the local post or another carrier. Track it with the number in the shop's shipping email on DHL eCommerce's Webtrack site, or paste it in the box above.
@@ -91,7 +91,7 @@ When only DHL eCommerce knows the number, Peek shows "DHL eCommerce has this par
 
 Filed under DHL eCommerce before its first scan, a parcel shows "Waiting for DHL eCommerce". If DHL eCommerce still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL eCommerce yet."
 
-Webtrack is asked first. When it doesn't list the parcel, Peek opens DHL's global tracking page on dhl.com, which takes longer and can fail when DHL blocks automated visits. You see the status, each scan with its town and country on a map, the expected delivery day when DHL gives one, the sender and the delivery time; from Webtrack, also the weight and the delivering carrier. While DHL eCommerce's own tracker answers, "Open the DHL eCommerce website" opens the parcel on dhl.com, or on the DHL eCommerce link you added it from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek leaves out the shop's reference.
+Webtrack is asked first. When it doesn't list the parcel, Peek opens DHL's global tracking page on dhl.com, which takes longer and can fail when DHL blocks automated visits. You see the status, each scan with its town and country on a map, the expected delivery day when DHL gives one, the sender and the delivery time; from Webtrack, also the weight and the delivering carrier. While DHL eCommerce's own tracker answers, "Open the DHL eCommerce website" opens the parcel on dhl.com, or on the DHL eCommerce link you added it from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 When Webtrack names USPS, the parcel moves to USPS with its number once USPS shows a scan no older than DHL eCommerce's newest, and its page says "Delivery with USPS". While USPS has only the announcement of the parcel, with no scan of its own, it says "Announced to USPS, not received yet" instead. Peek does the same with other final carriers Webtrack names, such as [La Poste](carrier:la-poste), [Austrian Post](carrier:austrian-post), [Poczta Polska](carrier:poczta-polska), [Correos](carrier:correos-spain) or [Poste Italiane](carrier:poste-italiane). Parcels answered by DHL's global page aren't followed to a local post.
 

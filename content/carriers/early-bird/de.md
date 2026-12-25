@@ -3,7 +3,7 @@ title: Early Bird Sendungsverfolgung: Status, Nacht & Locker
 description: Early-Bird-Paket in Schweden verfolgen: Nummernformat, Bedeutung der Status, Nacht- und Frühzustellung, iBoxen-Locker und Kontakt.
 slug: early-bird-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Early Bird ist ein schwedischer Paketdienst. Seine Zusteller bringen Online-Bestellungen zusammen mit der Morgenzeitung – dein Paket kommt also meist nachts oder frühmorgens an die Haustür oder in den Briefkasten. Verfolge es auf [Early Birds Seite „Track & help“](https://earlybird.se/en/track-and-help) (auf Schwedisch unter earlybird.se/spara-och-hjalp), über den Link in Early Birds SMS oder E-Mail oder oben im Feld. Die Nummer steht in der Nachricht von Early Bird oder in der Bestellbestätigung des Shops.
@@ -89,7 +89,7 @@ Auf der [Kontaktseite von Early Bird](https://earlybird.se/en/contact-us) stehen
 - **Eine andere Referenz.** Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Um sie bei Early Bird zu verfolgen, tippe auf „Ändern“ und suche nach Early Bird (oder später „Paketdienst ändern“). Für Early Bird akzeptiert Peek 8 bis 30 Buchstaben und Ziffern, und eine 20-stellige Nummer mit `00` braucht eine gültige Prüfziffer; sonst meldet Peek, Early Bird „vergibt keine Nummern wie diese“.
 - **Noch nicht gelistet.** Ein unter Early Bird gespeichertes Paket zeigt „Warten auf Early Bird“, bis es gelistet ist, während Peek weiter fragt. Meldet Early Bird eine falsche Nummer, zeigt Peek „Sendungsnummer prüfen“.
 
-**Was Peek zeigt.** Jeden Schritt mit Uhrzeit, dem Terminal-Ort und der Zustellzeit. Die Buchung erscheint als „Etikett erstellt“, die Übernahme als „Beim Paketdienst eingegangen“, Terminals und Weg zum Locker als „Unterwegs“, fehlgeschlagene Versuche als „Zustellversuch“, der Locker als „Abholbereit“ und Zustellung oder Abholung als „Zugestellt“. Ein neu geplanter Versuch behält die vorherige Stufe. Peek zeigt weder geplanten Liefertag noch den Locker-Namen: Der Liefertag steht im Link der SMS/E-Mail, der Locker in Nachricht und iBoxen-App.
+**Was Peek zeigt.** Jeden Schritt mit Uhrzeit, dem Terminal-Ort und der Zustellzeit. Die Buchung erscheint als „Etikett erstellt“, die Übernahme als „Beim Paketdienst eingegangen“, Terminals und Weg zum Locker als „Unterwegs“, fehlgeschlagene Versuche als „Zustellversuch“, der Locker als „Abholbereit“ und Zustellung oder Abholung als „Zugestellt“. Ein neu geplanter Versuch behält die vorherige Stufe. Der geplante Liefertag steht im Link der SMS/E-Mail, der Locker in Nachricht und iBoxen-App.
 
 **Wenn ein anderer Paketdienst übernimmt.** Early Birds Tracking verlinkt dann auf diesen Dienst. Peek erkennt drei davon: PostNord, DSV und DB Schenker (unter [DSV](carrier:dsv) geführt). Die Karte zeigt „Zustellung durch PostNord“ oder „Zustellung durch DSV“, und Peek folgt diesem Dienst unter derselben Nummer, sobald neue Scans erscheinen. Solange jener Dienst nur die Vorankündigung ohne eigenen Scan hat, steht dort „Bei PostNord angekündigt, noch nicht eingetroffen“ bzw. „Bei DSV angekündigt, noch nicht eingetroffen“.
 

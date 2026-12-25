@@ -3,7 +3,7 @@ title: PigeonShip Sendungsverfolgung: Nummern, Status & Hilfe
 description: Verfolge Same-Day- und Last-Mile-Lieferungen von PigeonShip in den USA und Kanada: 18-stellige Codes, Live-Status, Lieferzeiten und Support-Kontakte.
 slug: pigeonship-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip ist ein Zustelldienst für die letzte Meile in den USA und Kanada mit Büros in Provo (Utah) und Oakville (Ontario). Einzelhändler, E-Commerce-Versender und lokale Geschäfte nutzen PigeonShip für taggleiche, Next-Day- und regionale Lieferungen über Dienste wie **Pigeon Flex** (landesweite Zustellung in 2–5 Tagen), **Pigeon Express** (landesweite Zustellung in 2 Tagen), **Pigeon Connect** (Same-Day auf Abruf) und **Pigeon Flash** (geplante Same-Day-Lieferung).
@@ -70,7 +70,7 @@ Die Live-Empfängerseite von PigeonShip bietet nur eine Zusammenfassung: Sie zei
 
 ### Wo kann ich das Zustellfoto von PigeonShip sehen?
 
-Peek speichert oder zeigt keine Zustellfotos von PigeonShip. Sobald dein Paket als zugestellt markiert ist, öffne den ursprünglichen Link `admin.pigeonship.com/shipping/tracking/package/...` aus deiner E-Mail oder SMS, um die Abschlussseite und die Fotos von PigeonShip zu sehen.
+Sobald dein Paket als zugestellt markiert ist, öffne den ursprünglichen Link `admin.pigeonship.com/shipping/tracking/package/...` aus deiner E-Mail oder SMS, um die Abschlussseite und die Fotos von PigeonShip zu sehen.
 
 ### Was bedeutet der Status `Assigned` bei PigeonShip?
 

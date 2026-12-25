@@ -3,7 +3,7 @@ title: DHL Express tracking: waybill numbers and statuses
 description: Track a DHL Express parcel: where to find the 10-digit waybill number, what DHL Express scans mean, customs charges, missed deliveries and lost parcels.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Paste a DHL Express waybill number, or a MyDHL+ tracking link, in the box above to follow the parcel. DHL's own tracking is on its website (MyDHL+) and in the DHL Express mobile app.
@@ -67,7 +67,7 @@ If you live in Great Britain or Ireland and bought from a shop, the shop is resp
 - **England, Scotland and Wales**: Citizens Advice says the seller should chase the courier, not you. If the item hasn't arrived within 30 days of buying it, you can cancel and ask for your money back. If it was left somewhere you didn't agree to and went missing, the seller has to sort it out.
 - **Ireland**: the CCPC says that without an agreed date, the order must arrive within 30 days of purchase. If it doesn't, arrange a new delivery date with the business; if that passes too, you're entitled to a full refund. A parcel damaged or lost in transit should be replaced, and the business stays responsible until you, or someone you nominate, have the parcel in hand.
 
-Marked `Delivered` but not there? DHL's tracking page can show the signature, which Peek doesn't keep. Check the tracking on DHL's website, then contact the shop. More in [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
+Marked `Delivered` but not there? DHL's tracking page can show the signature. Check the tracking on DHL's website, then contact the shop. More in [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
 
 ## Tracking DHL Express parcels with Peek
 
@@ -75,7 +75,7 @@ Marked `Delivered` but not there? DHL's tracking page can show the signature, wh
 
 Peek reads DHL Express through the service behind its mobile app, or else opens dhl.com's tracking page in a browser on its server, which is slower and can be refused; then tracking services fill in. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 to 5 minutes (5 when it has to open dhl.com's tracking page in a browser) from 6 a.m. local time on the day DHL scans the parcel out for delivery, while DHL's own tracking answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you at every scan, at important steps or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-It shows the status, each scan with its facility on a map and the destination country. Scan times are read on the clock of the facility's town or, when that isn't enough, of the scans around it. Peek drops the signature, ignores old scans from a recycled waybill, and shows no weight or Service Point. It shows DHL's expected delivery day when it reads dhl.com's tracking page; the service behind DHL's app gives none. It can't pay duties or change a delivery.
+It shows the status, each scan with its facility on a map and the destination country. Scan times are read on the clock of the facility's town or, when that isn't enough, of the scans around it. Peek ignores old scans from a recycled waybill. It shows DHL's expected delivery day when it reads dhl.com's tracking page; the service behind DHL's app gives none. It can't pay duties or change a delivery.
 
 ## Questions about DHL Express tracking
 

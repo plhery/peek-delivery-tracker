@@ -3,7 +3,7 @@ title: Jifan jälgimine: JFGJ numbrid, skannid ja Pekingi aeg
 description: Jälgi Jifan (吉凡国际物流) pakki Hiinast USA-sse: JFGJ…CN vorming, olekute tähendused, UPS-i lõpptarne, Pekingi ajavöönd ja millal müüjalt küsida.
 slug: jifan-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, või 吉凡国际物流) — on 2017. aastal Shenzhenis asutatud logistikaettevõte, mis saadab pakke Hiinast Ameerika Ühendriikidesse õhu- ja meretranspordiga; ettevõtte sõnul toimetab selle kuni 68 kg kaaluvad pakid USA-s kohale UPS. Selle jälgimisnumbrid järgivad vormingut `JFGJ` + üheksa numbrit + `CN`. Kleebi enda oma ülalolevasse kasti või otsi seda suurtähtedega [Jifani jälgijast](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Leht on ainult hiina keeles, ilma kontaktivormi, vestluse või saajate toeta. Om
 
 Kleebi siiski ükskõik milline muu müüja antud number: Peek jälgib enam kui 5 500 vedajat. Kui numbri kuju ühtki ei nimeta, küsib Peek jälgimisteenustelt kohe lisamisel või vahetult pärast seda. Kui nemad vedajat ei nimeta, puuduta "Change" ja vali müüja nimetatud vedaja või kasuta juba lisatud pakil valikut "Change carrier". Peek loeb Jifani jälgijat ainult JFGJ-numbrite jaoks: kui valid Jifani teisele numbrile, ütleb vedajarida, et Jifan "doesn’t issue numbers like this one".
 
-Peek loeb paki Jifani jälgijast: selle oleku, iga rea jälgija inglise keeles ja sihtriigi. Kui rida USA-s algab linna ja osariigiga, teeb Peek neist skanni asukoha ja jätab ZIP-koodi välja. Iga aeg loetakse Pekingi ajana ja kuvatakse sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi rakendustes lõpeb ajalugu reaga "Times are in your time zone:" ja ajavööndi nimega.
+Peek loeb paki Jifani jälgijast: selle oleku, iga rea jälgija inglise keeles ja sihtriigi. Kui rida USA-s algab linna ja osariigiga, teeb Peek neist skanni asukoha. Iga aeg loetakse Pekingi ajana ja kuvatakse sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi rakendustes lõpeb ajalugu reaga "Times are in your time zone:" ja ajavööndi nimega.
 
 Peeki olek järgib uusimat rida, millest ta aru saab, ja kokkuvõteolekut (`运输途中`) ainult siis, kui ta ei mõista ühtki rida. Rida, mida Peek ei tunne, loetakse selle sõnade järgi.
 

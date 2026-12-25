@@ -3,7 +3,7 @@ title: CNE Express sekimas: 3A5V numeriai, būsenos ir kontaktai
 description: Sekite CNE Express (递一物流) siuntą iš Kinijos: 3A5V… formatas, Arrived at destination ir muitinės būsenos, vietiniai partneriai, terminai ir kontaktai.
 slug: cne-express-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sekite CNE Express (递一物流, CNE EXPRESS CO LTD, įkurta Šanchajuje 2003 m.) siuntą iš Kinijos įklijuodami jos `3A5V` + 9 skaitmenų numerį į laukelį viršuje arba [CNE sekimo puslapyje anglų kalba](https://www.cne.com/en/track). CNE gabena tarptautinius užsakymus eBay, Walmart, TikTok, Temu ir SHEIN pardavėjų užsakymu, o galutinį pristatymą perduoda vietiniams partneriams, tokiems kaip USPS, Royal Mail, DHL, La Poste, Evri, GLS ar DPD — patikrinkite `Last mile number` skiltyje `Shipment Information` CNE sekimo puslapyje arba leiskite Peek automatiškai sekti atpažintus perdavimus.
@@ -103,7 +103,7 @@ CNE nenurodo klientų aptarnavimo el. pašto; kiti jos biurai visoje Kinijoje ap
 
 [Peek](/) iškart atpažįsta CNE Express pagal 3A5V numerį ("Detected carrier"). cne.com sekimo nuoroda su `?no=` priskiria siuntą CNE Express nepriklausomai nuo numerio formos; jei nuorodoje yra keli numeriai, Peek paima pirmąjį. Įklijuokite ir bet kurį kitą CNE numerį: Peek seka daugiau nei 5 500 vežėjų. Kai numerio forma tinka keliems vežėjams, Peek rodo "Checking tracking services…", kol pasitikrina; kai netinka nė vienam, ieško numerio pridėjus siuntą. Jei Peek nenurodo CNE, bakstelėkite "Change" ir pasirinkite CNE Express skiltyje "All carriers" (paieška CNE arba 递一物流 taip pat ją suras) arba naudokite "Change carrier" jau pridėtai siuntai.
 
-Peek skaito pačios CNE sekimą: būseną, kiekvieną eilutę su jos vieta, paskirties šalį ir pristatantį vežėją, kai CNE nurodo vieną iš trijų aukščiau paminėtų kartu su jo numeriu. `Arrived at destination` ir CNE eilutę apie perdavimą vietiniam vežėjui Peek skaito Pekino laiku, kitų eilučių laikrodį nustato pagal vietą ar gabenimo etapą ir visus laikus rodo jūsų įrenginio laiko juosta. Ji praleidžia pardavėjo užsakymo numerį, pristatančio vežėjo svetainę bei telefoną ir CNE pristatymo įrodymą. CNE nepateikia numatomos pristatymo datos ar svorio.
+Peek skaito pačios CNE sekimą: būseną, kiekvieną eilutę su jos vieta, paskirties šalį ir pristatantį vežėją, kai CNE nurodo vieną iš trijų aukščiau paminėtų kartu su jo numeriu. `Arrived at destination` ir CNE eilutę apie perdavimą vietiniam vežėjui Peek skaito Pekino laiku, kitų eilučių laikrodį nustato pagal vietą ar gabenimo etapą ir visus laikus rodo jūsų įrenginio laiko juosta. CNE nepateikia numatomos pristatymo datos ar svorio.
 
 Kai CNE įvardija pristatantį vežėją ir pateikia jo numerį, Peek pasiklausia ir to vežėjo: vieno iš trijų aukščiau, jūsų šalies pašto turint pašto siuntos numerį (dvi raidės, devyni skaitmenys, dvi raidės) arba to vienintelio vežėjo, kurį rodo to numerio forma. Kai tas vežėjas parodo bent tiek pat naują nuskaitymą kaip naujausias CNE, Peek seka siuntą ten ir išsaugo CNE istoriją.
 

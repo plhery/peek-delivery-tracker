@@ -3,7 +3,7 @@ title: ePost Global sledování zásilky: čísla EPG a kdo doručuje
 description: Sledujte balík ePost Global (PPX Track / RRD): formát EPG 10–15 číslic, "Data Received" a předání partnerům "In transit to", clo v EU a kdo doručuje.
 slug: epost-global-sledovani-zasilky
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledujte balík od ePost Global (známého také jako PPX Track, RR Donnelley nebo RRD International Logistics) vložením jeho čísla `EPG` (`EPG` následované 10 až 15 číslicemi) do pole výše nebo na epgtrack.com. V historiích, které obsahuje kód Peeku, balík naskenuje jedno z amerických zpracovatelských center a poté ho ePost Global předá místnímu poštovnímu nebo kurýrnímu partnerovi uvedenému na řádku `In transit to … tracking #: …` — pokud Peek tohoto partnera zná, sleduje předání automaticky.
@@ -91,7 +91,7 @@ U objednávky z obchodu se nejprve obraťte na obchod: doručení objednal on. J
 
 [Peek](/) okamžitě určí ePost Global podle EPG a 10 až 15 číslic ("Detected carrier") a ptá se sledování ePost Global jen podle tohoto čísla: není potřeba PSČ ani účet. Funguje i sledovací odkaz ze sledování ePost Global nebo z PPX Track: Peek si z něj číslo vezme, první v případě, že odkaz obsahuje více čísel. Pokud máte jen číslo partnera, přesto ho vložte: Peek sleduje více než 5 500 dopravců.
 
-Peek zobrazuje stav, každý řádek s místem, cílovou zemi a partnera s jeho číslem, pokud je ePost Global poskytne. Vynechává ukazatel průběhu sledování, PSČ a čísla leteckých nákladních listů. Sledování ePost Global neuvádí předpokládané datum doručení, hmotnost ani potvrzení o doručení, takže je Peek také nezobrazuje. Odkaz na stránce balíku "Open the ePost Global website" otevře číslo ve sledování ePost Global.
+Peek zobrazuje stav, každý řádek s místem, cílovou zemi a partnera s jeho číslem, pokud je ePost Global poskytne. Sledování ePost Global neuvádí předpokládané datum doručení, hmotnost ani potvrzení o doručení, takže je Peek také nezobrazuje. Odkaz na stránce balíku "Open the ePost Global website" otevře číslo ve sledování ePost Global.
 
 Sledování vypisuje časy bez časového pásma. Peek čte `Parcel Received and Processing` a `Parcel Shipped` v čase státu zpracovatelského centra, pokud má celý stát jeden čas, řádky GLS ve středoevropském čase a řádky Royal Mail v britském čase, a ostatní řádky v čase jejich místa nebo úseku cesty, na kterém balík byl. Každý čas se zobrazuje v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie řádkem "Times are in your time zone:" a jeho názvem.
 

@@ -3,7 +3,7 @@ title: Seguimiento Aramex Australia: números, estados y contacto
 description: Sigue un paquete de Aramex Australia (antes Fastway): dónde está el número de etiqueta, qué significan los estados, ausencias, retrasos y depósitos.
 slug: seguimiento-aramex-australia
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Aramex Australia, antes Fastway Couriers, es una red de mensajería en franquicia que entrega paquetes para tiendas australianas. Sigue un paquete con su número de etiqueta en [aramex.com.au](https://www.aramex.com.au/tools/track/) o pegándolo en la casilla de arriba. El número lo envía la tienda que despachó el pedido: búscalo en su correo de envío o en la página del pedido.
@@ -88,7 +88,7 @@ La página de Contacto de Aramex no muestra teléfono nacional ni correo electr�
 
 [Peek](/) consulta directamente el seguimiento de Aramex Australia. Como el formato de 12 caracteres coincide con Aramex Nueva Zelanda y Colis Privé, Peek pregunta a todos a la vez —Aramex Australia primero si consultas desde Australia— y muestra el que tiene el paquete; si ambas redes de Aramex lo conocen, eliges con «Cambiar». Una etiqueta que empieza por letra y dígito (como `A94829103756`) no se ofrece automáticamente como Aramex: pega su enlace de seguimiento `aramex.com.au` o elige «Aramex Australia» con «Cambiar». Los antiguos enlaces `fastway.com.au` también sirven. Peek no propone Aramex para el código SSCC largo del remitente. Si tiene 20 dígitos y empieza por `00`, puedes elegir «Aramex Australia» con «Cambiar»: Peek sigue entonces el paquete y muestra «Aramex Australia lo sigue con el número» con la etiqueta de Aramex.
 
-Peek puede mostrar el estado y el día estimado; el servicio (`Priority Delivery` o `Economy Delivery`) no lo muestra ninguna app. Peek descarta horarios, código de recogida, foto o firma de entrega, instrucciones y referencias.
+Peek puede mostrar el estado y el día estimado.
 
 Las horas de Aramex no llevan zona horaria: Peek interpreta cada una en la hora del lugar del escaneo (un escaneo sin lugar toma la de un escaneo vecino, o la hora de Sídney) y muestra el historial de Aramex sobre un mapa. También puede avisarte cuando cambie el estado.
 

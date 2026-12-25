@@ -3,7 +3,7 @@ title: Rastreamento DayOne: códigos DOT, status e quem entrega
 description: Rastreie encomendas DayOne da China: formato de códigos DOT0/DOT1, status no DayOneTrack explicados, quem faz a entrega local e como resolver atrasos.
 slug: dayone-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DayOne é o armazém que despacha pedidos online de lojas a partir da China. Ela não é uma transportadora: seu site afirma ser "o armazém de atendimento de pedidos, não uma prestadora de serviço de entrega". Outras empresas transportam o pacote, e o rastreador da DayOne, [DayOneTrack](https://www.dayonetrack.com/), em inglês e chinês, reúne as leituras delas. Consulte seu número `DOT` lá ou cole na caixa acima. A loja fornece esse número nos dados de envio do pedido.
@@ -100,7 +100,7 @@ O [Peek](/) identifica DayOne imediatamente a partir de um código `DOT` com 16 
 
 O Peek lê diretamente o rastreador da DayOne tanto para códigos `DOT0` quanto para códigos `DOT1`: status, cada leitura com local, país de destino e horário de entrega.
 
-Quando a DayOne fornece o fuso horário da leitura, o Peek usa esse fuso; sem ele, calcula a partir do local ou das leituras vizinhas (no fuso do seu país assim que constar chegada) e mostra tudo no relógio do seu dispositivo. O Peek omite códigos postais e `Reference Number` da loja. A DayOne não informa data prevista de entrega nem peso.
+Quando a DayOne fornece o fuso horário da leitura, o Peek usa esse fuso; sem ele, calcula a partir do local ou das leituras vizinhas (no fuso do seu país assim que constar chegada) e mostra tudo no relógio do seu dispositivo. A DayOne não informa data prevista de entrega nem peso.
 
 O site da DayOne não mostra o código da empresa local, mas sua consulta às vezes o retorna. O Peek então consulta também essa empresa — o correio do seu país em códigos postais de 13 caracteres (como Royal Mail, USPS, Canada Post, An Post ou Australia Post) ou a transportadora correspondente ao formato (como YunExpress para códigos `YT`). Assim que ela tiver leitura ao menos tão recente quanto a da DayOne, o Peek passa a acompanhá-la, lista o código dela ao lado do `DOT` e preserva o histórico da DayOne.
 

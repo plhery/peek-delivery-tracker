@@ -3,7 +3,7 @@ title: DSV tracking: shipment numbers, statuses and DB Schenker
 description: Track a DSV road, air or sea shipment, or a former DB Schenker one: which number to use, what each status means, delivery, claims and who to contact.
 slug: dsv-tracking
 published: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DSV is a Danish transport and logistics group that moves freight by road, air and sea, and in 2025 it bought Schenker (DB Schenker) from Deutsche Bahn. On dsv.com, the "Track your shipment" box has two fields: "Track DSV shipment" opens DSV's tracker, myDSV, and "Track Schenker shipment" the former DB Schenker one. You need no account. The number comes from whoever booked the transport, usually the sender or the shop; paste it in the box above.
@@ -99,7 +99,7 @@ Peek also asks DSV about myDSV numbers made of `DSV` and seven digits, like `DSV
 
 Peek asks myDSV first. A former DB Schenker road number or package barcode that myDSV doesn't know goes to the Schenker tracker, which Peek reads for road shipments only: for an air or sea shipment found only there, use "Track Schenker shipment" on dsv.com.
 
-Peek shows the status, each step in DSV's wording with its town and country, and the expected delivery day. DSV gives each scan's local time without a time zone; Peek works out the zone from the scan's place (a town, a port, an airport code) or the scans around it, else Copenhagen time, so now and then it can be wrong. The recipient's name, when DSV gives it, shows under "Recipient" only when signed in to a Peek account (never without an account or on shared links), and the delivery address's town can end your own map's route while the shipment is on its way (hidden on shared links). Peek leaves out the service name, the sender's town and DSV's progress bar, and from the Schenker tracker the sender, references and goods.
+Peek shows the status, each step in DSV's wording with its town and country, and the expected delivery day. DSV gives each scan's local time without a time zone; Peek works out the zone from the scan's place (a town, a port, an airport code) or the scans around it, else Copenhagen time, so now and then it can be wrong. The recipient's name, when DSV gives it, shows under "Recipient" only when signed in to a Peek account (never without an account or on shared links), and the delivery address's town can end your own map's route while the shipment is on its way (hidden on shared links).
 
 If Early Bird, a Swedish delivery company, hands your parcel over to DSV or DB Schenker, Peek names DSV as the carrier delivering it and follows DSV once DSV shows fresh scans.
 

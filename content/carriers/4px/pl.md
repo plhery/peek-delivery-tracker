@@ -3,7 +3,7 @@ title: 4PX śledzenie przesyłki: numery, statusy i kontakt
 description: Paczka z Chin wysłana przez 4PX Express: jak wygląda numer 4PX, co znaczą angielskie statusy, kto doręcza ją w Polsce i gdzie pytać, gdy śledzenie stoi.
 slug: 4px-sledzenie-przesylki
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 4PX Express (递四方速递, 4PX Express Co., Ltd.) to chińska firma logistyczna z Shenzhen: wysyła za granicę paczki sprzedawców internetowych i w kraju odbiorcy przekazuje je lokalnemu przewoźnikowi. Paczkę śledzisz na stronie 4PX, [track.4px.com](https://track.4px.com/), albo w polu nad tym tekstem. Numer dostajesz od sklepu lub platformy, w której kupujesz, w szczegółach wysyłki zamówienia.
@@ -74,7 +74,7 @@ Polskiego numeru, adresu ani biura dla odbiorców 4PX nie podaje. W sprawie zam�
 
 [Peek](/) rozpoznaje numer `4PX…CN` od razu. Przy numerze z LP, 13 cyframi i CN pokazuje „Sprawdzanie usług śledzenia…”, a potem „4PX ma tę przesyłkę.”, gdy 4PX zna numer; jeśli nie, wybierz przewoźnika przyciskiem „Zmień”. Link z track.4px.com z `#/result/0/` i numerem jest czytany jako 4PX bez względu na numer w środku, więc działa też z numerem „Tracking No.”. Zamówienia z kilkoma paczkami sprawdza w uniwersalnych serwisach śledzenia.
 
-Peek czyta 4PX po angielsku i pokazuje status, historię z miejscem każdego skanu na mapie, godzinę doręczenia, kraj docelowy oraz lokalnego przewoźnika z jego numerem, jeśli ten przewoźnik jest na liście Peek (na przykład USPS). Śledzenie przechodzi wtedy do niego, gdy tam pojawią się nowsze skany. Przewidywanej daty dostawy ani wagi przy 4PX tu nie zobaczysz.
+Peek czyta 4PX po angielsku i pokazuje status, historię z miejscem każdego skanu na mapie, godzinę doręczenia, kraj docelowy oraz lokalnego przewoźnika z jego numerem, jeśli ten przewoźnik jest na liście Peek (na przykład USPS). Śledzenie przechodzi wtedy do niego, gdy tam pojawią się nowsze skany. 4PX nie podaje przewidywanej daty dostawy ani wagi.
 
 Godziny skanów Peek odczytuje w strefach czasowych 4PX (skan bez strefy czasowej według czasu miejsca skanu) i pokazuje w strefie czasowej twojego urządzenia. Gdy masz przesyłkę otwartą w Peek albo w dniu dostawy przy włączonych powiadomieniach, Peek sprawdza paczkę nawet co 10 minut, a gdy paczka jest w doręczeniu, nawet co 2 minuty (w dniu wydania do doręczenia, od 6:00 czasu lokalnego i dopóki odpowiada własne śledzenie 4PX); w przeciwnym razie co godzinę. Przez serwisy śledzenia przesyłek sprawdza co godzinę, co 3 godziny po dniu bez zmian i nawet co 15 minut w dniu doręczenia, przy tym samym warunku. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Powiadomi cię o każdym skanie, tylko o ważnych etapach albo tylko o doręczeniu („Tylko doręczenie”). Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowych wieści na etapie „Zarejestrowana” – co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Nie skontaktuje się za ciebie z 4PX ani ze sklepem.
 

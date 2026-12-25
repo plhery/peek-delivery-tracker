@@ -3,7 +3,7 @@ title: GLS Italy tracking: pacco, stati, giacenza e contatti
 description: Tracking GLS Italy: codice spedizione nazionale o 11 cifre, stati e giacenza (10 giorni lavorativi), GLS Point, consegna 24/48 h e numero verde 800 184726.
 slug: gls-italy-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Per tracciare un pacco **GLS Italy**, incolla nel riquadro qui sopra il numero di spedizione nazionale (due lettere — o una lettera e una cifra — seguite da fino a 9 cifre) o internazionale a 11 cifre ricevuto dal mittente, oppure cercalo nella [Ricerca Spedizione](https://gls-group.com/IT/it/servizi-online/ricerca-spedizioni/) o sull'app gratuita GLS. GLS consegna indicativamente dal lunedì al venerdì dalle 8.30 alle 18.30 (24 h sul continente, 48 h in Sicilia, Calabria e Sardegna) e conta oltre 10.000 GLS Shop in Italia, oltre ai locker.
@@ -84,7 +84,7 @@ Chat o WhatsApp: GLS Italy non ne indica.
 
 Gli orari di GLS Italy non hanno fuso orario: Peek li legge nell'ora italiana e mostra la cronologia di GLS Italy. Quando l'ultima scansione ha la data ma non l'ora, Peek prende le date dai servizi di tracciamento universali che conoscono il pacco. Si vedono anche la città di ogni scansione e il peso, e puoi ricevere notifiche quando lo stato cambia.
 
-Come giorno di consegna previsto Peek mostra quello annunciato da una scansione della sede (il giorno lavorativo successivo o entro i prossimi giorni lavorativi) o quello per cui prenoti la riconsegna dopo un tentativo non riuscito: GLS lo scrive `Consegna prenotata il` con la data, in italiano anche tra gli stati in inglese. Quando GLS lascia il pacco in un GLS Point, Peek mostra il nome e l'indirizzo del punto. Non mostra il mittente e lascia fuori il tuo nome; la tua città, che GLS indica con l'indirizzo di consegna, segna la fine del percorso sulla tua mappa, e i link condivisi non la mostrano mai. Non segue una spedizione inoltrata o resa con un nuovo numero, e le spedizioni vecchie risultano non trovate.
+Come giorno di consegna previsto Peek mostra quello annunciato da una scansione della sede (il giorno lavorativo successivo o entro i prossimi giorni lavorativi) o quello per cui prenoti la riconsegna dopo un tentativo non riuscito: GLS lo scrive `Consegna prenotata il` con la data, in italiano anche tra gli stati in inglese. Quando GLS lascia il pacco in un GLS Point, Peek mostra il nome e l'indirizzo del punto. La tua città, che GLS indica con l'indirizzo di consegna, segna la fine del percorso sulla tua mappa, e i link condivisi non la mostrano mai. Peek non segue una spedizione inoltrata o resa con un nuovo numero, e le spedizioni vecchie risultano non trovate.
 
 ## Domande sul tracking GLS
 

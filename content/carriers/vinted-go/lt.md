@@ -3,7 +3,7 @@ title: Vinted Go sekimas: būsenos, paštomatai ir pagalba
 description: Sekite Vinted Go siuntą (VGS arba 16 skaitmenų): atsiėmimas paštomate ir siuntų punkte (7 kalendorinės dienos), angliškos būsenos, 25 dienų taisyklė.
 slug: vinted-go-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Sekite Vinted Go siuntą paliesdami sekimo mygtuką savo Vinted užsakymo pokalbyje arba įklijuodami savo `VGS` ar 16 skaitmenų sekimo numerį svetainėje [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) arba aukščiau esančiame laukelyje. Vinted Go (nuosavas Vinted siuntų tinklas Prancūzijoje, Belgijoje, Nyderlanduose, Ispanijoje, Portugalijoje ir Suomijoje) pristato į paštomatus, siuntų punktus ir kaimynystės vietas — paruoštas siuntas laikydamas 7 kalendorines dienas — o visas pretenzijas dėl dingusių siuntų (po 25 darbo dienų) ir pinigų grąžinimus tvarko Vinted pagalba.
@@ -88,7 +88,7 @@ Vinted įspėja, kad sukčiavimas (phishing) ateina ir SMS žinutėmis; prancūz
 
 ## Vinted Go siuntos sekimas su Peek
 
-[Peek](/) skaito paties Vinted Go sekimą be paskyros ar pašto kodo: kiekvieną skenavimą su jo laiku, kiekvieno rūšiavimo centro miestą ir savo antraštę („Ready for pickup“, „Delivered“). Jis nurodo paštomatą arba siuntų punktą, kuriame siunta laukia, tada kada ir kur ją atsiėmėte, bet ne kaimynystės taškus. Adresas, darbo laikas ir atsiėmimo terminas lieka Vinted Go puslapyje, o numatomos pristatymo dienos nėra. Jei siunta grįžta pardavėjui, tai irgi matyti iš skenavimų.
+[Peek](/) skaito paties Vinted Go sekimą be paskyros ar pašto kodo: kiekvieną skenavimą su jo laiku, kiekvieno rūšiavimo centro miestą ir savo antraštę („Ready for pickup“, „Delivered“). Jis nurodo paštomatą arba siuntų punktą, kuriame siunta laukia, tada kada ir kur ją atsiėmėte. Adresas, darbo laikas ir atsiėmimo terminas yra Vinted Go puslapyje. Jei siunta grįžta pardavėjui, tai irgi matyti iš skenavimų.
 
 Peek iškart įvardija Vinted Go numeriui, prasidedančiam `VGS`. Įveskite tik 16 skaitmenų numerį ir Peek paklausia Vinted Go bei DHL eCommerce (kai kuriems numeriams ir kitų vežėjų), ar jie jį žino, įvardija Vinted Go, kai šis jį žino, ir paklausia TNT tik tada, kai nė vienas jų jo nežino; dėl `UW` kodo paklausia Vinted Go. Kitu atveju paspauskite „Change“ ir pasirinkite „Vinted Go“, arba įklijuokite sekimo nuorodą iš vintedgo.com, kuri iškart nurodo Vinted Go.
 

@@ -3,7 +3,7 @@ title: Sledovanie DPD UK: stavy, odberné miesta Pickup a kontakt
 description: Sledujte zásielku DPD UK podľa čísla balíka alebo lístka o nedoručení: význam stavov, 1-hodinové okná Predict, vyše 6 000 Pickup miest a 0121 275 0500.
 slug: dpd-uk-tracking
 published: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (súčasť skupiny Geopost a La Poste) doručuje balíky po celom Spojenom kráľovstve pre internetové obchody. Zásielku môžete sledovať na [sledovacej stránke DPD](https://track.dpd.co.uk/) zadaním čísla balíka (pozorované majú 14 číslic, mnohé sa začínajú na `1550` alebo `1597`) alebo čísla z lístka „sorry we missed you“ spolu s PSČ, prípadne vložte číslo balíka do poľa vyššie. V deň doručenia posiela služba DPD Predict jednohodinové časové okno doručenia cez SMS a e-mail a umožňuje presmerovať zásielku k susedovi, na bezpečné miesto alebo do jedného z viac ako 6 000 odberných miest DPD Pickup.
@@ -38,7 +38,7 @@ Sledovanie DPD UK je iba v angličtine. Toto sú riadky, ktoré zobrazuje väč�
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Zvolili ste iný deň doručenia, niekedy aj s hodinou. Deň a hodina sa líšia. | Predchádzajúci stav zostáva |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Dnes na doručení, s hodinou, kedy DPD očakáva príchod, ak ju uvedie. Časy sa líšia. | „Out for delivery“ |
 | `As requested, your parcel will now be left in your selected safe place` | Zvolili ste (alebo máte nastavené v aplikácii DPD) bezpečné miesto a vodič tam balík nechá. | Predchádzajúci stav zostáva |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vodič nedokázal doručiť a vráti sa v deň, ktorý DPD uvádza; deň sa líši. Riadok DPD uvádza aj meno vodiča, ktoré Peek vynecháva. | „Delivery attempted“ |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vodič nedokázal doručiť a vráti sa v deň, ktorý DPD uvádza; deň sa líši. Riadok DPD uvádza aj meno vodiča. | „Delivery attempted“ |
 | `Your parcel has been delivered` | Doručené. Nadpis dopĺňa čas a deň. | „Delivered“ |
 | `Your parcel is waiting for you at home (left in safe place)` | Doručené a ponechané na vašom bezpečnom mieste. | „Delivered“ |
 | `Your delivery has been cancelled` | Odosielateľ doručenie zrušil. DPD vás žiada kontaktovať obchod, ktorý uvádza. | „Needs attention“ |
@@ -82,7 +82,7 @@ Stránka dpd.co.uk uvádzala 14. novembra 2026 tieto kontakty:
 
 Skenovania DPD UK neobsahujú časovú zónu: Peek ich číta podľa britského času, zobrazuje ich vo vašej časovej zóne a uvádza vlastnú históriu DPD. Na peektracker.com a v aplikáciách pre iPhone a Android história končí textom „Times are in your time zone:“ a jej názvom. Stavy si zachovávajú anglické znenie DPD a zrušené doručenie sa zobrazuje ako „Needs attention“. Peek vás môže upozorniť pri zmene stavu.
 
-DPD neuvádza miesto svojich skenovaní a Peek nečíta očakávaný deň ani okno Predict od DPD. Vynecháva vaše údaje, referencie a fotografie z doručenia. Peek zobrazuje obchod, ktorý objednal doručenie, ako „From …“, podľa názvu na stránke DPD, okrem balíka podaného odosielateľom v DPD Pickup Shop: účet, ktorý objednal tento štítok, balík neodoslal (pri vratnom štítku ide o obchod, kam sa balík vracia). DPD po niekoľkých mesiacoch čísla opätovne používa, takže staré číslo môže zobrazovať novšiu zásielku.
+DPD neuvádza miesto svojich skenovaní a Peek nečíta okno Predict od DPD. Peek zobrazuje obchod, ktorý objednal doručenie, ako „From …“, podľa názvu na stránke DPD, okrem balíka podaného odosielateľom v DPD Pickup Shop: účet, ktorý objednal tento štítok, balík neodoslal (pri vratnom štítku ide o obchod, kam sa balík vracia). DPD po niekoľkých mesiacoch čísla opätovne používa, takže staré číslo môže zobrazovať novšiu zásielku.
 
 Kým máte zásielku otvorenú, alebo v deň doručenia so zapnutými upozorneniami, Peek kontroluje najviac každých 10 minút, alebo od 6:00 britského času v deň, keď DPD uvedie zásielku na doručení, najviac každé 2 minúty (každých 5, keď kontrola otvorí sledovanie DPD UK v prehliadači), kým odpovedá vlastné sledovanie DPD UK; inak každú hodinu. Cez sledovacie služby je to každú hodinu, po dni ticha každé 3 hodiny a v deň, keď je zásielka na doručení, najviac každých 15 minút za rovnakej podmienky. V deň doručenia Peek po niekoľkých hodinách bez správ kontroluje menej často. Po dvoch dňoch bez noviniek (po 12 hodinách, kým zásielka stále zobrazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze. Jeho upozornenia môžu pokrývať každé skenovanie, len dôležité kroky (doručenie, vyzdvihnutie, colnica, neúspešné pokusy a vratky) alebo len deň doručenia. Nemôže za vás zmeniť doručenie: použite sledovaciu stránku alebo aplikáciu DPD.
 

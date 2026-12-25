@@ -3,7 +3,7 @@ title: Rastreamento Helthjem: status, pontos de retirada e contato
 description: Rastreie uma encomenda Helthjem na Noruega: onde achar o código, significado dos status em norueguês, entregas noturnas, pontos de retirada e contato.
 slug: rastreamento-helthjem
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Helthjem é um serviço norueguês de entregas para lojas virtuais: ela deixa encomendas no seu capacho ou na caixa de correio — inclusive em rotas noturnas — ou as envia a um ponto de retirada. Cole o código no campo acima para acompanhar a sua; o site da Helthjem, helthjem.no, também tem página de rastreamento. A Helthjem escreve os status em norueguês, traduzidos abaixo.
@@ -53,7 +53,7 @@ A página de rastreamento da Helthjem mostra o status da encomenda e as moviment
 
 **Rotas noturnas.** Na véspera de uma entrega domiciliar, a Helthjem agenda o pacote em uma rota noturna e avisa: `Planlagt levering natt til 8. oktober!` significa que sairá na noite que entra em 8 de outubro. Nesse momento ainda não há entregador com o pacote.
 
-**Onde é deixada.** No capacho (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). Em geral, o entregador tira uma foto de onde deixou: ela aparece na página de rastreamento da Helthjem quando você entra com o Vipps. O Peek não exibe fotos.
+**Onde é deixada.** No capacho (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). Em geral, o entregador tira uma foto de onde deixou: ela aparece na página de rastreamento da Helthjem quando você entra com o Vipps.
 
 **Pontos de retirada (hentested).** Em 2023, a Helthjem entregava pacotes em lojas para volumes grandes, para quem preferia retirar e onde suas distribuidoras não entregavam. Uma encomenda enviada para lá em vez de sua casa exibe `På vei til hentested`, e a Helthjem cola uma nova etiqueta com novo número; o código original continua funcionando. Quando fica disponível, o status muda para `Klar til henting` e a página da Helthjem informa o ponto e o endereço. Se ninguém retirar no prazo, surge `Pakke ikke hentet` e ela retorna à loja.
 
@@ -81,7 +81,7 @@ Você pode falar com a Helthjem, em norueguês, pelo telefone 400 64 009 (de seg
 
 O [Peek](/) identifica a Helthjem imediatamente em códigos de 18 dígitos iniciados por `37072476`, ou com `00` na frente, quando o dígito verificador fecha. Outros códigos de 18 dígitos iniciados por `370` ou `373` podem ser da Bring: quando o dígito verificador GS1 é válido, o Peek consulta a Bring (e a Matkahuolto para `373`); se várias transportadoras reconhecerem, você escolhe. Os números de 17 dígitos e outros códigos de barras de 20 dígitos da Helthjem precisam de "Trocar" ou de um link direto da página de rastreamento da Helthjem.
 
-O Peek exibe o status, o local de cada leitura (inclusive leituras de triagem que a página da Helthjem oculta), o horário da entrega, a loja remetente e o nome do ponto de retirada enquanto aguarda ou depois de retirada. Quando a Helthjem reetiqueta um pacote para ponto de retirada, o Peek também mostra o novo número. Os textos permanecem no norueguês da Helthjem e os horários acompanham os dela. Quando a Helthjem agenda a rota noturna, o Peek mostra a data em `Planlagt levering natt til …` como dia previsto. Ficam de fora a previsão geral exibida no site da Helthjem, o endereço do ponto, a foto e códigos postais.
+O Peek exibe o status, o local de cada leitura (inclusive leituras de triagem que a página da Helthjem oculta), o horário da entrega, a loja remetente e o nome do ponto de retirada enquanto aguarda ou depois de retirada. Quando a Helthjem reetiqueta um pacote para ponto de retirada, o Peek também mostra o novo número. Os textos permanecem no norueguês da Helthjem e os horários acompanham os dela. Quando a Helthjem agenda a rota noturna, o Peek mostra a data em `Planlagt levering natt til …` como dia previsto.
 
 Quando a Helthjem indica entrega pela PostNord, o cartão mostra "Entrega por PostNord" e o Peek pode acompanhá-la na PostNord pelo número da remessa. Enquanto a PostNord tiver apenas o aviso, sem leitura própria, aparece "Anunciada a PostNord, ainda não recebida". Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário de Oslo no dia em que a Helthjem (ou a PostNord após a transferência) registra saída para entrega, enquanto o próprio rastreador dessa transportadora responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Fora isso, e após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada" sem novidades. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek pode avisar você quando o status muda, mas não pode contatar a Helthjem por você.
 

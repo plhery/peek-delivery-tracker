@@ -3,7 +3,7 @@ title: Jifan Sendungsverfolgung: JFGJ-Nummern & Pekinger Zeit
 description: Verfolge ein Jifan-Paket (吉凡国际物流) aus Festlandchina in die USA: Aufbau von JFGJ…CN-Nummern, Bedeutung der Statuszeilen und warum alle Zeiten UTC+8 sind.
 slug: jifan-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 Jifan ist Shenzhen Jifan International Logistics (`深圳市吉凡国际物流有限公司`, kurz `吉凡国际物流`), ein 2017 gegründetes Logistikunternehmen mit Sitz in Shenzhen (Festlandchina) und NVOCC-Mitglied. Es befördert Pakete für Online-Händler aus Festlandchina an Käufer in den Vereinigten Staaten – per Luft- und Seefracht. Seine Sendungsnummern bestehen aus `JFGJ`, neun Ziffern und `CN`. Gib deine Nummer im [Tracker von Jifan](https://www.szjf56.cn/index/tracknumber/track) ein oder füge sie oben ins Feld ein; in Peeks Katalog findest du den Dienst auch über `Jifan International Logistics`, `吉凡国际物流` oder `深圳市吉凡国际物流有限公司`.
@@ -93,7 +93,7 @@ Die Website ist rein chinesisch und bietet weder Kontaktformular noch Live-Chat 
 
 Hat dir der Händler eine andere Nummer geschickt, füge sie trotzdem ein: Peek verfolgt über 5.500 Paketdienste, prüft bei mehrdeutigen oder unbekannten Mustern Tracking-Dienste und lässt dich über „Ändern“ oder „Paketdienst ändern“ den passenden Anbieter wählen. Jifans eigenen Tracker fragt Peek nur für `JFGJ…CN`-Nummern ab – wählst du Jifan für ein anderes Format, zeigt Peek an, dass Jifan „vergibt keine Nummern wie diese“.
 
-Peek liest Status, alle englischen Verlaufszeilen und das Zielland direkt aus Jifans Tracker. Beginnt eine Zeile in den USA mit Stadt, Bundesstaat und ZIP-Code, übernimmt Peek Stadt und Bundesstaat als Scan-Ort und verwirft den ZIP-Code. Jede Zeitangabe wird als Pekinger Zeit (`UTC+8`) gelesen und in die Zeitzone deines Geräts umgerechnet; auf `peektracker.com` sowie in der iPhone- und Android-App schließt der Verlauf mit „Uhrzeiten in deiner Zeitzone: …“. Über „Website von Jifan öffnen“ rufst du deine Nummer direkt auf `szjf56.cn` auf.
+Peek liest Status, alle englischen Verlaufszeilen und das Zielland direkt aus Jifans Tracker. Beginnt eine Zeile in den USA mit Stadt, Bundesstaat und ZIP-Code, übernimmt Peek Stadt und Bundesstaat als Scan-Ort. Jede Zeitangabe wird als Pekinger Zeit (`UTC+8`) gelesen und in die Zeitzone deines Geräts umgerechnet; auf `peektracker.com` sowie in der iPhone- und Android-App schließt der Verlauf mit „Uhrzeiten in deiner Zeitzone: …“. Über „Website von Jifan öffnen“ rufst du deine Nummer direkt auf `szjf56.cn` auf.
 
 Peeks Status richtet sich nach dem neuesten zugeordneten Scan und greift nur dann auf den Zusammenfassungsstatus (`运输途中`) zurück, wenn keine Zeile eine Stufe ergibt. Da Jifans Tracker weder Lieferdatum noch Gewicht, Tarifnamen, Zustellpartner oder Zweitnummer liefert, begleitet Peek die `JFGJ…CN`-Nummer bis zum Schluss direkt bei Jifan.
 

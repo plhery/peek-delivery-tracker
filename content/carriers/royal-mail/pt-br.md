@@ -3,7 +3,7 @@ title: Rastreamento Royal Mail: códigos, status e nova entrega
 description: Rastreie encomendas do Royal Mail: formatos de código, significado dos status, entregas não realizadas e cartão vermelho, alfândega, indenizações e contato.
 slug: rastreamento-royal-mail
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 O Royal Mail é o serviço postal nacional do Reino Unido, e sua página "Track your item" também rastreia encomendas da Parcelforce. Digite o número lá ou cole-o na caixa acima. O código vem do remetente: procure no e-mail de confirmação do pedido, no aviso de envio ou na nota fiscal da loja.
@@ -92,7 +92,7 @@ O [Peek](/) identifica o Royal Mail de imediato em códigos válidos no padrão 
 
 O Peek acessa o site do Royal Mail por meio de um navegador em seu próprio servidor. Como o Royal Mail frequentemente bloqueia acessos automatizados, o Peek verifica automaticamente uma encomenda do Royal Mail cerca de uma vez por hora, tanto em dias comuns quanto no dia da entrega, mesmo quando o Royal Mail informa uma janela de horário; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Serviços de rastreamento retêm pouco histórico do Royal Mail, então o status pode ficar horas sem mudar.
 
-Você vê o status, cada leitura no mapa com o local, a data prevista de entrega (com a janela de horário do Royal Mail quando fornecida), o horário da entrega e o país de destino. Leituras no Reino Unido têm horário exato. Linhas de entrega aparecem como "Entregue", e dados de destinatário, endereço e foto são descartados. O Peek pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega".
+Você vê o status, cada leitura no mapa com o local, a data prevista de entrega (com a janela de horário do Royal Mail quando fornecida), o horário da entrega e o país de destino. Leituras no Reino Unido têm horário exato. Linhas de entrega aparecem como "Entregue". O Peek pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 Uma encomenda vinda do exterior com código de rastreamento postal internacional passa a ser acompanhada no Royal Mail assim que ele registra progresso; já um envio EMS, cujo número começa por `E`, é entregue pela Parcelforce, e o Peek o acompanha lá. Um item enviado para o exterior mantém seu número `GB` até a porta: assim que o Royal Mail informa o país de destino, o Peek também consulta os correios desse país em mais de 60 países e migra para ele quando há leituras mais novas. Quando outra transportadora assume a entrega, o Peek acompanha o ritmo dela. Agendamento de nova entrega, indenizações e pagamento de taxas alfandegárias continuam sendo feitos no site do Royal Mail.
 

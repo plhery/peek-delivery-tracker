@@ -3,7 +3,7 @@ title: Venipak Sendungsverfolgung: Status, Automaten und Kontakt
 description: Verfolge ein Venipak-Paket in Litauen, Lettland oder Estland: Sendungsnummer, Status, Paketautomaten, Abholstellen, verpasste Zustellung und Kontakt.
 slug: venipak-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Venipak ist ein Kurierdienst, der Pakete für Online-Shops in Litauen, Lettland und Estland an deine Haustür, an einen seiner Paketautomaten oder an eine Abholstelle liefert. Gib die Sendungsnummer auf der Venipak-Trackingseite deines Landes ein oder füge sie oben in das Feld ein. Die Nummer bekommst du vom Shop oder in Litauen per SMS von Venipak.
@@ -89,7 +89,7 @@ Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, �
 
 Peek kann den Paketautomaten oder die Abholstelle samt Stadt anzeigen, wo das Paket wartet. Für Benachrichtigungen stehen „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ zur Wahl.
 
-Venipak liefert weder ein voraussichtliches Lieferdatum noch ein Gewicht. Peek blendet Kartenkoordinaten, Paketanzahl und Empfängerprüfung aus, zeigt keinen PIN- oder QR-Code für den Automaten (den sendet Venipak per SMS oder E-Mail) und kann Venipak nicht in deinem Namen kontaktieren.
+Venipak liefert weder ein voraussichtliches Lieferdatum noch ein Gewicht. Peek kann Venipak nicht in deinem Namen kontaktieren.
 
 ## Fragen zur Venipak-Sendungsverfolgung
 

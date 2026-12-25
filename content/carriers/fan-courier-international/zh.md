@@ -3,7 +3,7 @@ title: FAN Courier International 追踪：AWB 单号、状态与欧洲派送
 description: 追踪 FAN Courier International 跨境包裹：AWB 单号的样子、fancourier.eu 各状态的含义、自提柜、派送未成功、投诉以及联系方式。
 slug: fan-courier-international-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International 是罗马尼亚快递公司 FAN Courier 推出的跨境业务，专为面向欧洲各地销售的网店打造。该服务通过自有合作网络开展陆路跨境派送，并拥有独立的追踪网站：在 [fancourier.eu 追踪页面](https://fancourier.eu/track-order)输入 AWB 单号即可查询，或直接粘贴到上方输入框中。AWB 单号由发货商家提供，通常位于发货邮件里。
@@ -92,7 +92,7 @@ Peek 会展示每条扫描的 FAN 英文原文、所标枢纽名称及时间（�
 
 Peek 可以按“每次扫描”、“重要环节”或“仅派送当天”向你发送通知。
 
-Peek 不展示预计送达日与自提柜名称，也不显示寄件人/收件人姓名及包裹重量。它不会读取 FAN 追踪器上的退件新单号：若包裹换号退回，请将新单号添加到 Peek 继续追踪。Peek 无法代你联系 FAN 或商家。
+Peek 不会读取 FAN 追踪器上的退件新单号：若包裹换号退回，请将新单号添加到 Peek 继续追踪。Peek 无法代你联系 FAN 或商家。
 
 ## 关于 FAN Courier International 物流查询的问题
 

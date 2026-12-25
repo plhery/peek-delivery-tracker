@@ -3,7 +3,7 @@ title: Rastreamento Matkahuolto: status, pontos de coleta e ajuda
 description: Rastreie encomendas da Matkahuolto na Finlândia: onde achar o código, significado dos status em inglês, código de retirada, prazos de guarda, lockers e contato.
 slug: matkahuolto-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Matkahuolto é uma transportadora finlandesa de encomendas com pontos de retirada e armários (lockers) espalhados por toda a Finlândia, incluindo unidades em mercados K-market e quiosques R-kioski. Rastreie uma encomenda em matkahuolto.fi/tracking, em inglês, ou no aplicativo Paketit usando o ID do envio presente no e-mail da loja ou no SMS da Matkahuolto, ou cole o código na caixa acima.
@@ -87,7 +87,7 @@ O [Peek](/) consulta Matkahuolto e Posti para códigos `MH…FI` e exibe "Matkah
 
 As leituras da Matkahuolto não trazem fuso horário: o Peek interpreta cada uma no horário da sua cidade (horário da Finlândia dentro da Finlândia; linhas sem local usam o fuso da linha vizinha ou horário finlandês) e lista o histórico próprio da Matkahuolto. Os status mantêm o texto em inglês da Matkahuolto. O Peek exibe o ponto de retirada ou locker com cidade e rua e permite escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
-O Peek não recebe da Matkahuolto dia previsto de chegada nem peso, omite serviços adicionais e códigos postais e não separa o último dia de retirada (que consta na linha de status e no aviso de chegada). Em códigos `MH…FI` rastreados fora da Finlândia, o Peek também consulta o correio daquele país quando suportado (exceto Åland; PostNL só com o seu código postal) e passa a acompanhá-lo lá assim que houver uma leitura datada não anterior à mais recente da Matkahuolto, preservando o histórico anterior; para códigos `MA` e códigos de barras, o Peek não transfere para outra transportadora.
+O Peek não recebe da Matkahuolto dia previsto de chegada nem peso. O último dia de retirada consta na linha de status e no aviso de chegada. Em códigos `MH…FI` rastreados fora da Finlândia, o Peek também consulta o correio daquele país quando suportado (exceto Åland; PostNL só com o seu código postal) e passa a acompanhá-lo lá assim que houver uma leitura datada não anterior à mais recente da Matkahuolto, preservando o histórico anterior; para códigos `MA` e códigos de barras, o Peek não transfere para outra transportadora.
 
 Enquanto a encomenda está aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta até a cada 10 minutos, e a cada 2 minutos a partir das 6h no relógio da última leitura (horário da Finlândia na Finlândia) no dia em que sai para entrega, enquanto o rastreador da Matkahuolto responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Após quatro dias sem movimentação em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde …" e, depois de "Etiqueta criada", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a Matkahuolto".
 

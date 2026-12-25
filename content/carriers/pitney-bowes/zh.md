@@ -3,7 +3,7 @@ title: Pitney Bowes 物流查询：UPAA、UPBE 与 PBX 单号详解
 description: 查询 Pitney Bowes 跨境及 eBay 国际包裹：UPAA/UPBE/PBX 单号格式、各阶段状态与 Interpost 清关含义、末端派送及常见问题。
 slug: pitney-bowes-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Pitney Bowes 从事国际跨境包裹转运：在 Peek 的代码中，其单号对应从美国和英国发往海外的 eBay 订单，以及其他跨境发运包裹。根据 Peek 代码中的轨迹记录，包裹先经过 Pitney Bowes 转运中心处理，再发往买家所在国并交由当地合作伙伴（例如目的国邮政）派送。单号以 `UPAA`、`UPBE` 或 `PBX` 开头，由卖家或交易平台提供：你可以直接粘贴到上方输入框查询，Pitney Bowes 自己的查询页位于 trackpb.shipment.co。
@@ -102,7 +102,7 @@ Pitney Bowes 受卖家或交易平台委托承运，因此请先联系卖家或�
 
 粘贴 `UPAA`、`UPBE` 或 `PBX` 单号后，[Peek](/) 会直接识别为 Pitney Bowes（“识别出的快递公司”），仅凭单号即可查询，无需邮编或账号。来自 trackpb.shipment.co 或 parceltracking.pb.com 的查询链接也可直接使用。如果你只有卖家的头程快递单号或目的国邮政单号，也请直接粘贴：Peek 跟踪 5,500 多家快递公司。对其他格式的单号用“更换”选定 Pitney Bowes 也没有用：Peek 会提示它“不使用这种格式的单号”。
 
-Peek 展示当前阶段、带地点的每条轨迹以及换算为你常用单位的重量（原查询页按磅和盎司计），但略去下一家快递公司的链接和单号。Pitney Bowes 不提供预计送达日期或签收证明，Peek 也不显示这两项。详情页中的“打开 Pitney Bowes 官网”会在 Pitney Bowes 的查询页打开该单号。
+Peek 展示当前阶段、带地点的每条轨迹以及换算为你常用单位的重量（原查询页按磅和盎司计）。下一家快递公司的链接和单号在 Pitney Bowes 的查询页上。Pitney Bowes 不提供预计送达日期或签收证明，Peek 也不显示这两项。详情页中的“打开 Pitney Bowes 官网”会在 Pitney Bowes 的查询页打开该单号。
 
 Peek 不会把包裹转交给目的国邮政：邮政扫描通过 Pitney Bowes 查询页同步过来。当 Pitney Bowes 查询页无法访问或无法解析时，Peek 会转而向追踪服务查询并按对方原文展示。
 

@@ -3,7 +3,7 @@ title: Seguimiento Helthjem: estados, recogida y contacto
 description: Sigue un paquete Helthjem en Noruega: dónde hallar el número, estados noruegos traducidos, repartos nocturnos, puntos de recogida y contacto.
 slug: seguimiento-helthjem
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem es un servicio noruego de paquetería para tiendas online: deja paquetes en el felpudo o en el buzón, incluso en rutas nocturnas, o los lleva a un punto de recogida. Pega el número en el cuadro de arriba para seguir el tuyo; el propio sitio de Helthjem, `helthjem.no`, también tiene página de seguimiento. Como Helthjem redacta sus estados en noruego, aquí tienes su traducción.
@@ -81,7 +81,7 @@ Puedes llamar a Helthjem, en noruego, al 400 64 009 (de lunes a viernes de 8:00 
 
 [Peek](/) sigue a más de 5500 transportistas e identifica al instante Helthjem con 18 cifras empezadas en `37072476` o el mismo número precedido de `00` si el dígito de control cuadra («Transportista detectado»). Otros números de 18 cifras que empiezan por `370` o `373` pueden ser de Bring: si su dígito de control GS1 es válido, Peek pregunta a Bring, y también a Matkahuolto para `373`; si varios transportistas conocen el paquete, eliges tú. Los números de envío Helthjem de 17 cifras y otros códigos de 20 cifras requieren «Cambiar» o un enlace en `helthjem.no/sporing/`.
 
-Peek muestra el estado, el lugar de cada escaneo (incluidos escaneos de clasificación que la página de Helthjem oculta), la hora de entrega, la tienda remitente y el nombre del punto de recogida mientras espera o tras recogerlo. Si Helthjem reetiqueta un paquete para punto de recogida, Peek muestra también el nuevo número en «Helthjem lo sigue con el número». Los estados conservan el noruego de Helthjem y las horas aparecen en tu zona horaria («Horas en tu zona horaria:» seguido de su nombre). Cuando Helthjem programa la ruta nocturna, Peek muestra la fecha de `Planlagt levering natt til …` como día previsto. Omite la fecha prevista general de la página de Helthjem, la dirección del punto de recogida, la foto y los códigos postales.
+Peek muestra el estado, el lugar de cada escaneo (incluidos escaneos de clasificación que la página de Helthjem oculta), la hora de entrega, la tienda remitente y el nombre del punto de recogida mientras espera o tras recogerlo. Si Helthjem reetiqueta un paquete para punto de recogida, Peek muestra también el nuevo número en «Helthjem lo sigue con el número». Los estados conservan el noruego de Helthjem y las horas aparecen en tu zona horaria («Horas en tu zona horaria:» seguido de su nombre). Cuando Helthjem programa la ruta nocturna, Peek muestra la fecha de `Planlagt levering natt til …` como día previsto.
 
 Cuando Helthjem indica un envío entregado por PostNord, la ficha muestra «Entrega con PostNord» y Peek puede seguirlo en PostNord con su número de envío. Mientras PostNord solo tiene el anuncio sin escaneo propio, indica «Anunciado a PostNord, aún no recibido».
 

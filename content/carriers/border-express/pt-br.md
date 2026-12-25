@@ -3,7 +3,7 @@ title: Rastreio Border Express: códigos, status e entregas
 description: Rastreie sua encomenda Border Express (BEX) na Austrália: formatos de código e etiqueta, significado de cada status em inglês e como acompanhar no Peek.
 slug: border-express-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Border Express, ou BEX, é uma transportadora listada no catálogo do Peek exclusivamente na Austrália. Se uma loja virtual enviou seu pedido pela Border Express, o código para rastreamento é o número de remessa (*consignment number*): cole-o na caixa acima. A loja envia esse código no e-mail de confirmação de envio ou na página do seu pedido. O rastreador próprio da Border Express é o Quick Track no BEX Online, em bexonline.borderexpress.com.au. O Peek não conseguiu consultar o site da Border Express para montar esta página, então as informações abaixo refletem o que o código do Peek sabe sobre esse rastreador.
@@ -52,7 +52,7 @@ Esta página não traz regras sobre tentativas de entrega, avisos deixados na po
 
 **Sem atualização há dias.** Quando uma encomenda em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito" fica quatro dias sem nova etapa, o Peek exibe um aviso com o dia da última movimentação: "Sem atualizações desde seg 12 out". Ele continua consultando a Border Express e mostra a próxima etapa assim que ela surgir. Veja [por que o rastreio para de atualizar](guide:tracking-not-updating).
 
-**Entrega parcial (`Partially Delivered`).** Confira o que chegou em relação ao seu pedido. O restante da remessa ainda está a caminho, e o rastreador da Border Express mostra os registros de cada volume separadamente, detalhe que o Peek não exibe.
+**Entrega parcial (`Partially Delivered`).** Confira o que chegou em relação ao seu pedido. O restante da remessa ainda está a caminho, e o rastreador da Border Express mostra os registros de cada volume separadamente.
 
 **Entregue, mas nada chegou.** Procure nos arredores do endereço e pergunte aos vizinhos. O rastreador da Border Express mostra o nome de quem assinou o recebimento. Depois, fale com a loja. Saiba mais em [entregue mas não recebida](guide:delivered-not-received).
 
@@ -74,7 +74,7 @@ Um link de rastreio da Border Express também funciona e identifica Border Expre
 
 **Códigos de barras de etiqueta.** O rastreador da Border Express não aceita esses códigos, então o Peek calcula o número de remessa a partir da etiqueta: as quatro letras seguidas dos 11 dígitos após BX sem os zeros à esquerda, mantendo pelo menos seis dígitos. Os últimos 3 dígitos (número do volume) são descartados. A página da encomenda mostra esse número em "Border Express rastreia com o código", e o link "Abrir o site de Border Express" também abre o rastreador com esse número de remessa. Se a Border Express não localizar o pacote por ele, use o número de remessa do e-mail da loja.
 
-**O que você vê.** O Peek mostra o status, cada etapa com subúrbio e estado, a data prevista de entrega até a conclusão e o horário de entrega. Ele omite a barra de progresso, a data de despacho, a quantidade de volumes e os registros individuais de cada volume e a cidade e o código postal do remetente; enquanto o pacote viaja, o mapa exibe a cidade de destino. O Peek não mostra peso nem comprovante de entrega da Border Express. Cada etapa usa o fuso horário do respectivo estado, mantendo as etapas de estados em fusos diferentes na ordem correta.
+**O que você vê.** O Peek mostra o status, cada etapa com subúrbio e estado, a data prevista de entrega até a conclusão e o horário de entrega. Enquanto o pacote viaja, o mapa exibe a cidade de destino. Cada etapa usa o fuso horário do respectivo estado, mantendo as etapas de estados em fusos diferentes na ordem correta.
 
 **Frequência de verificação.** Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek consulta até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário do estado da última etapa no dia em que a Border Express registrar a saída para entrega, enquanto o rastreador da Border Express responder; nos demais casos, e após dois dias sem novidades (12 horas enquanto a encomenda ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada" sem novidades. Se o rastreador da Border Express ficar fora do ar, o Peek consulta serviços de rastreamento (de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia) e exibe o que eles retornarem, nos termos deles. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode receber alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode entrar em contato com a Border Express nem com a loja em seu nome.
 

@@ -3,7 +3,7 @@ title: Yusuda Sendungsverfolgung: SYD…YQ-Nummern & Zustellung
 description: Yusuda-Paket aus China nach Deutschland, Österreich und in die Schweiz verfolgen: SYD…YQ- und XM-Nummern, Laufzeiten, Zoll, geplante Schritte und Kontakt.
 slug: yusuda-sendungsverfolgung
 published: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Yusuda — offiziell Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, auch YUSUDA Global Logistics und `裕速达`) — ist ein chinesischer Spediteur mit Sitz in Guangzhou. Das Unternehmen verschickt E-Commerce-Pakete aus Südchina nach Europa (unter anderem nach Deutschland, Frankreich, Italien, Spanien, in die Niederlande und nach Großbritannien), in die USA und nach Kanada und übergibt sie nach der Einfuhrverzollung an einen lokalen Zusteller. Füge deine `SYD…YQ`-Nummer oder `XM`-Referenz oben in das Feld ein oder gib sie im Tracking-Feld auf der Startseite von Yusuda (`www.ysdhy.cn`) ein. Noch keine Nummer zur Hand? Sieh in [Sendungsnummer finden](guide:find-tracking-number) nach.
@@ -83,7 +83,7 @@ Das Kontaktformular auf der Kontaktseite solltest du auslassen: Die Seite weist 
 
 Füge deine `SYD…YQ`-Nummer oder `XM`-Referenz in [Peek](/) ein. Erscheint Yusuda nicht sofort, tippe beim Hinzufügen auf „Ändern“ (oder später auf „Paketdienst ändern“) und wähle Yusuda aus (auch über die Suche nach `YUSUDA` oder `裕速达`).
 
-Peek zeigt den aktuellen Status, die einzelnen Scans samt Orten, das Zielland und — sobald Yusuda ihn meldet — den lokalen Zusteller mit seiner eigenen Sendungsnummer. Zeitstempel liest Peek in Pekinger Zeit und rechnet sie in deine Zeitzone um; vorab geschriebene Schritte werden von echten Scans getrennt angezeigt. Peek zeigt kein voraussichtliches Lieferdatum, kein Gewicht und keine Unterschriften oder Abliefernachweise und kann weder Yusuda noch den Shop für dich kontaktieren. Über „Website von Yusuda öffnen“ rufst du die Sendung direkt im Tracking von Yusuda auf.
+Peek zeigt den aktuellen Status, die einzelnen Scans samt Orten, das Zielland und — sobald Yusuda ihn meldet — den lokalen Zusteller mit seiner eigenen Sendungsnummer. Zeitstempel liest Peek in Pekinger Zeit und rechnet sie in deine Zeitzone um; vorab geschriebene Schritte werden von echten Scans getrennt angezeigt. Peek kann weder Yusuda noch den Shop für dich kontaktieren. Über „Website von Yusuda öffnen“ rufst du die Sendung direkt im Tracking von Yusuda auf.
 
 ## Häufige Fragen zu Yusuda
 

@@ -3,7 +3,7 @@ title: FedEx Poland tracking: 13-digit numbers and statuses
 description: Track a FedEx Poland domestic parcel: 13-digit numbers starting with 6, Polish scans like Przesyłka awizowana, 7-day damage rules and UKE 12-month complaints.
 slug: fedex-poland-tracking
 published: 2026-10-22
-updated: 2026-12-17
+updated: 2026-12-26
 ---
 
 To track a **FedEx Poland** domestic parcel, paste your 13-digit number starting with `6` (or a FedEx Poland domestic tracking link) into the box above, or use FedEx's Polish domestic tracking page on `fedex.com`. FedEx's worldwide tracker does not accept 13-digit FedEx Poland numbers, and Peek reads FedEx's Polish branch scans and delivery-day time windows directly.
@@ -60,7 +60,7 @@ On delivery day, FedEx may add a planned slot under the out-for-delivery scan: `
 
 If the check digit fails, Peek does not ask FedEx Poland on a bare number unless a tracking service names it or you type it in the box on this page. You can also choose FedEx Poland with "Change" or "Change carrier" (typing "Opek" or "FedEx Polska" finds it too); Peek can track only 13-digit numbers at FedEx Poland, and for any other number it says "FedEx Poland doesn’t issue numbers like this one". Tracking links carrying the 13-digit number open as FedEx Poland straight away: links to FedEx's Polish domestic tracking page (on fds2tracking.emea.fedex.com or fedex.com) or to FedEx's worldwide tracker on fedex.com, and poland.fedex.com tracking links.
 
-Peek reads FedEx's domestic tracking service directly. It shows the status, each scan in FedEx's Polish words with its branch and exact time, the courier's time slot on delivery day, the delivered time and the weight. It drops the number of pieces, the sending and delivering branches, the dispatch date, the return number and the proof of delivery; Peek shows no sender, recipient name or address.
+Peek reads FedEx's domestic tracking service directly. It shows the status, each scan in FedEx's Polish words with its branch and exact time, the courier's time slot on delivery day, the delivered time and the weight.
 
 While FedEx Poland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day FedEx scans the parcel out for delivery, from 6 a.m. Polish time (or, when FedEx gives a delivery slot, from half an hour before it opens), those 10-minute checks step up to every 2 minutes; where no slot is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

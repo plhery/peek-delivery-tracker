@@ -3,7 +3,7 @@ title: Tracciamento SPX Express Singapore: Shopee e stati
 description: Traccia un pacco SPX Express (Shopee Xpress) a Singapore: codici SPXSG e SG, significato degli stati, GST all'importazione e assistenza.
 slug: tracciamento-spx-express-singapore
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SPX Express Singapore, chiamata anche Shopee Xpress o Shopee Express, consegna pacchi a Singapore. Trasporta ordini Shopee, compresi pacchi spediti da venditori in Cina che transitano dal centro di smistamento Shopee di Hong Kong. Il tracker di SPX si trova su spx.sg. Per seguire un pacco qui, incolla il codice nel campo qui sopra. Per un ordine Shopee, apri l'ordine in Shopee e copia il numero di tracciamento dalle informazioni di spedizione.
@@ -90,7 +90,7 @@ Per un ordine Shopee, contatta l'assistenza Shopee. Per un altro negozio, rivolg
 
 Aggiunto senza corriere, il pacco mostra «Nessuna cronologia di tracciamento per ora» mentre Peek interroga i servizi di tracciamento. Se uno indica solo SPX Express Singapore con passaggi datati, Peek assegna il pacco a SPX.
 
-**Cosa mostra Peek.** Stato, ogni riga nelle parole di SPX e il luogo delle scansioni in magazzini, porti e centri di smistamento. SPX fornisce il momento esatto di ogni scansione, che Peek mostra nel tuo fuso orario («Orari nel tuo fuso orario:»). Peek conserva anche alcuni passaggi nascosti sulla pagina SPX, come lo sdoganamento all'importazione e un reso in corso. Omette posizione del venditore e indirizzi degli uffici. SPX non comunica data prevista, peso o punto di ritiro, quindi Peek non ne mostra.
+**Cosa mostra Peek.** Stato, ogni riga nelle parole di SPX e il luogo delle scansioni in magazzini, porti e centri di smistamento. SPX fornisce il momento esatto di ogni scansione, che Peek mostra nel tuo fuso orario («Orari nel tuo fuso orario:»). Peek conserva anche alcuni passaggi nascosti sulla pagina SPX, come lo sdoganamento all'importazione e un reso in corso. SPX non comunica data prevista, peso o punto di ritiro, quindi Peek non ne mostra.
 
 **Da Janio a SPX.** Quando il tracciamento di un pacco Janio indica SPX con un numero SPX Singapore, la scheda mostra «Consegna con SPX Express Singapore» e Peek interroga anche SPX. Finché SPX ha solo l'annuncio senza una propria scansione, mostra «Annunciato a SPX Express Singapore, non ancora ricevuto». Appena SPX registra una scansione recente almeno quanto l'ultima di Janio, Peek segue il pacco su SPX conservando la cronologia Janio.
 

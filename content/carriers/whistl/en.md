@@ -3,7 +3,7 @@ title: Whistl tracking: who delivers your parcel and what to do
 description: Track a Whistl parcel: where the reference comes from, what each status means, which carrier delivers it after Whistl and who to ask when it goes wrong.
 slug: whistl-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Whistl, formerly TNT Post UK, is a UK delivery company that ships parcels for shops and hands them to carriers such as [Royal Mail](carrier:royal-mail), Evri or DPD for the last mile. Track it on Whistl's Parcelhub tracker with the reference from the shop's dispatch email or tracking link, or paste its tracking link in the box above. Once the parcel is handed over, the delivering carrier's own number and tracking usually tell you more.
@@ -88,7 +88,7 @@ Ask the shop, and once the parcel is handed over, the carrier or local post name
 
 For a reference made of `L` and 17 digits, such as `L48291736482917364` (invented), the shape only suggests Whistl: Peek asks Whistl directly ("Checking tracking services…") and shows "Whistl has this parcel." once Whistl knows it. Other Whistl references have no shape of their own, so paste a Whistl link instead (web.parcelhub.net or despatch.whistl.co.uk `/Tracking/reference/…`, or trackmyitem.whistl.co.uk `/tracking/…`), or add the reference and pick "Whistl" with "Change" (or "Change carrier" later). No postcode is needed. A reference shaped like another carrier's number, such as the delivering carrier's own (a Royal Mail `…GB` number, say), tracks that carrier, not Whistl.
 
-[Peek](/) reads Whistl's Parcelhub tracker. Its times carry no time zone: Peek reads them on the clock of the scan's place when Whistl names one, otherwise on UK time, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek lists Whistl's own history and can show the carrier that delivers the parcel with that carrier's number. There's no expected delivery day, weight or pickup point. When the result comes from Whistl's own tracker, "Open the Whistl website" opens the parcel on web.parcelhub.net (or on the Whistl or Parcelhub link you added it from); while only a tracking service has answered, the link opens that service's site instead.
+[Peek](/) reads Whistl's Parcelhub tracker. Its times carry no time zone: Peek reads them on the clock of the scan's place when Whistl names one, otherwise on UK time, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek lists Whistl's own history and can show the carrier that delivers the parcel with that carrier's number. When the result comes from Whistl's own tracker, "Open the Whistl website" opens the parcel on web.parcelhub.net (or on the Whistl or Parcelhub link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
 When Whistl names Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK, Amazon Shipping, [InPost](carrier:inpost) (Yodel included, which Peek tracks as InPost), [UPS](carrier:ups), [FedEx](carrier:fedex) or Evri, Peek can follow the parcel there. A parcel named only as DPD isn't followed: add the carrier's own number. A reference covering several parcels isn't tracked: add each parcel number.
 

@@ -3,7 +3,7 @@ title: GOFO Netherlands tracking: GFNL numbers, statuses and help
 description: Track a GOFO Netherlands (CIRRO Parcel NL) parcel: GFNL and CINL codes, Dutch scan meanings, 3 delivery attempts, 14-day warehouse hold and customer support.
 slug: gofo-netherlands-tracking
 published: 2026-12-08
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GOFO Netherlands (`GOFO Netherlands B.V.`, also listed in Peek as **GOFO NL** and **CIRRO Parcel Netherlands**) is the Dutch delivery network of GOFO, a U.S.-founded last-mile carrier launched in August 2023 that partners with local Delivery Service Providers across the Netherlands. Its tracking numbers begin with `GFNL` or `CINL`: track one on [GOFO Netherlands' tracking page](https://www.gofo.com/nl/tracking-results/) or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -60,7 +60,7 @@ GOFO's [English Customer Support FAQ](https://www.gofo.com/nl/en/contact-us/) an
 
 - **Customs and quiet tracking:** Non-EU parcels may pause after arrival until customs clearance finishes and GOFO scans them into a warehouse. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per item since 1 July 2026, and the EU's €2 handling fee is due since 1 November 2026. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 - **Quiet over 5 working days:** Contact GOFO if nothing updates for **more than 5 working days** once in the Netherlands or the EU. See [why tracking stops updating](guide:tracking-not-updating).
-- **Marked `Bezorgd` but missing:** Check your **Proof of Delivery (POD)** photo and drop-off notes on [gofo.com/nl/en/tracking-results/](https://www.gofo.com/nl/en/tracking-results/) or [gofo.com/nl/](https://www.gofo.com/nl/) (Peek omits delivery photos). Check your letterbox, front door, shared areas and neighbours, then report it promptly to `cs@nl.gofo.com` or `+31 30 249 2200` (a photo of your entrance speeds up investigation, though not required). Under EU rules, the **shop** must prove delivery. See [delivered but not received](guide:delivered-not-received).
+- **Marked `Bezorgd` but missing:** Check your **Proof of Delivery (POD)** photo and drop-off notes on [gofo.com/nl/en/tracking-results/](https://www.gofo.com/nl/en/tracking-results/) or [gofo.com/nl/](https://www.gofo.com/nl/). Check your letterbox, front door, shared areas and neighbours, then report it promptly to `cs@nl.gofo.com` or `+31 30 249 2200` (a photo of your entrance speeds up investigation, though not required). Under EU rules, the **shop** must prove delivery. See [delivered but not received](guide:delivered-not-received).
 - **Lost parcel, missing items or internal damage:** GOFO's FAQ instructs recipients to **contact the sender directly** for lost claims, missing items or damaged contents inside intact boxes. Under EU rules, the shop must deliver within 30 days (unless agreed otherwise) and answers for transit damage until receipt. If the order isn't there in time, ask the shop to deliver within a reasonable extra period; if it still doesn't come, you can cancel and get your money back. You don't have to give extra time if the shop refuses to deliver, or if you said before buying that the date was essential. In the Netherlands you are also entitled to a sound product, with no fixed guarantee period: if something goes wrong within 12 months of purchase, it is up to the seller to prove that it was your fault. See [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel), [missed deliveries](guide:missed-delivery) and [returned to sender](guide:returned-to-sender).
 
 ## GOFO Netherlands customer service
@@ -76,7 +76,7 @@ Keep your `GFNL` or `CINL` tracking number and order number ready.
 
 [Peek](/) recognises `GFNL` + 14 digits (`GFNL48291736058418`, invented — valid check digit), `GFNL` + 13 digits (`GFNL4829173605841`), `CINL` + 13 or 14 digits (`CINL4829173605841` / `CINL48291736058412`) and tracking links from gofo.com's Netherlands pages that carry the number straight away ("Detected carrier"). You can also pick GOFO Netherlands via "Change" (or "Change carrier" once added), searching `GOFO NL` or `CIRRO Parcel Netherlands`.
 
-Peek reads GOFO Netherlands directly and shows the status, the Dutch scan history, the delivery time and the expected delivery date (until out for delivery, delivered, returned or at a pickup point). While GOFO Netherlands' own tracker answers, "Open the GOFO Netherlands website" opens the parcel on gofo.com. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek leaves out delivery photos (open [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) for those), weight and portal notices.
+Peek reads GOFO Netherlands directly and shows the status, the Dutch scan history, the delivery time and the expected delivery date (until out for delivery, delivered, returned or at a pickup point). While GOFO Netherlands' own tracker answers, "Open the GOFO Netherlands website" opens the parcel on gofo.com. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. For delivery photos, open [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/).
 
 Until a first scan appears, Peek shows "Waiting for GOFO Netherlands". If GOFO still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it (`Zending nog niet ontvangen of verwerkt` alone), Peek says "The sender hasn’t handed it to GOFO Netherlands yet."
 
@@ -106,7 +106,7 @@ The seller announced the parcel electronically, but GOFO Netherlands has not phy
 
 ### Where can I see my GOFO Netherlands proof-of-delivery photo?
 
-Enter your `GFNL` or `CINL` number on [gofo.com/nl/en/tracking-results/](https://www.gofo.com/nl/en/tracking-results/) or [gofo.com/nl/](https://www.gofo.com/nl/) to see the POD photo and location notes (Peek leaves out photos).
+Enter your `GFNL` or `CINL` number on [gofo.com/nl/en/tracking-results/](https://www.gofo.com/nl/en/tracking-results/) or [gofo.com/nl/](https://www.gofo.com/nl/) to see the POD photo and location notes.
 
 :::sources
 - [GOFO Netherlands: English Home](https://www.gofo.com/nl/en/) – last-mile delivery via DSPs, three attempts and two-week storage

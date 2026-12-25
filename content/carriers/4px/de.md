@@ -3,7 +3,7 @@ title: 4PX Sendungsverfolgung: Nummer, Status und Kontakt
 description: 4PX-Paket aus China verfolgen: wie die Sendungsnummer aussieht, was die Status bedeuten, welcher Paketdienst zustellt und wen du fragst, wenn nichts passiert.
 slug: 4px-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) ist ein Logistikunternehmen aus Shenzhen in China, das Pakete von Onlinehändlern ins Ausland bringt und sie dort einem Paketdienst für die letzte Strecke übergibt. Verfolgen kannst du die Nummer auf 4PX' eigener Seite [track.4px.com](https://track.4px.com/), die es auch auf Deutsch gibt, oder oben im Feld. Die Nummer bekommst du vom Shop oder Marktplatz, bei dem du bestellt hast, in den Versanddetails deiner Bestellung.
@@ -74,7 +74,7 @@ Einen Kontakt für Empfänger in Deutschland, Österreich oder der Schweiz verö
 
 [Peek](/) erkennt eine Nummer der Form `4PX…CN` sofort. Bei einer LP-Nummer mit CN am Ende zeigt die App „Tracking-Dienste werden geprüft…“ und dann „4PX hat dieses Paket.“, wenn 4PX sie kennt; sonst wählst du den Paketdienst mit „Ändern“. Einen Link von track.4px.com mit `#/result/0/` und der Nummer liest Peek immer als 4PX, egal welche Nummer drinsteht, auch die Sendungsverfolgungsnummer vor Ort. Bestellungen aus mehreren Paketen laufen über universelle Tracking-Dienste.
 
-Peek liest 4PX auf Englisch und zeigt den Status, den Verlauf mit dem Ort jedes Scans auf einer Karte, die Zustellzeit, das Zielland und den Paketdienst vor Ort mit seiner Nummer, wenn dieser in Peeks Liste steht, etwa USPS. Dann fragt Peek auch ihn und wechselt zu ihm, sobald er neuere Schritte zeigt. Ein voraussichtliches Lieferdatum oder ein Gewicht zeigt Peek bei 4PX nicht.
+Peek liest 4PX auf Englisch und zeigt den Status, den Verlauf mit dem Ort jedes Scans auf einer Karte, die Zustellzeit, das Zielland und den Paketdienst vor Ort mit seiner Nummer, wenn dieser in Peeks Liste steht, etwa USPS. Dann fragt Peek auch ihn und wechselt zu ihm, sobald er neuere Schritte zeigt. 4PX nennt weder ein voraussichtliches Lieferdatum noch ein Gewicht.
 
 Scanzeiten liest Peek in den Zeitzonen von 4PX, Scans ohne Zeitzone in der Ortszeit des Scanorts, und zeigt sie in der Zeitzone deines Geräts. Solange du das Paket geöffnet hast oder am Liefertag Mitteilungen aktiv sind, schaut Peek bis zu alle 10 Minuten nach und bis zu alle 2 Minuten, sobald das Paket in Zustellung ist (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange 4PX selbst antwortet); sonst stündlich. Über Tracking-Dienste allein schaut Peek stündlich nach, nach einem ruhigen Tag alle 3 Stunden und am Liefertag unter derselben Bedingung bis zu alle 15 Minuten. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen schickt es dir für jeden Scan, nur für wichtige Schritte oder nur am Liefertag. 4PX oder den Shop kontaktieren kann es nicht für dich.
 

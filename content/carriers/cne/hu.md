@@ -3,7 +3,7 @@ title: CNE Express csomagkövetés: 3A5V számok, státuszok, kontakt
 description: Kövesd a Kínából érkező CNE Express (递一物流) csomagot: 3A5V… formátum, Arrived at destination és vám státuszok, helyi partnerek, szállítási idő és kapcsolat.
 slug: cne-express-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Kövesd nyomon a Kínából érkező CNE Express (递一物流, CNE EXPRESS CO LTD, alapítva Sanghajban 2003-ban) csomagodat a `3A5V` + 9 számjegyű kód fenti mezőbe illesztésével vagy a [CNE angol nyelvű követőjén](https://www.cne.com/en/track). A CNE határokon átnyúló rendeléseket szállít az eBay, a Walmart, a TikTok, a Temu és a SHEIN eladói megbízásából, a végső kézbesítést pedig helyi partnereknek adja át, mint a USPS, a Royal Mail, a DHL, a La Poste, az Evri, a GLS vagy a DPD — ellenőrizd a `Last mile number` mezőt a `Shipment Information` alatt a CNE oldalán, vagy bízd a Peekre a felismert átadások automatikus követését.
@@ -103,7 +103,7 @@ A CNE nem ad meg ügyfélszolgálati e-mail-címet; többi kínai irodája az el
 
 A [Peek](/) azonnal felismeri a CNE Express-t a 3A5V-s számról ("Detected carrier"). Egy `?no=` paraméterű cne.com nyomkövetési link a szám formátumától függetlenül a CNE Express alá sorolja a csomagot; ha a link több számot tartalmaz, a Peek az elsőt veszi át. Bármilyen más CNE-számot is bátran illessz be: a Peek több mint 5 500 futárszolgálatot követ. Ha a szám formája több szolgáltatóhoz is illik, a Peek a "Checking tracking services…" feliratot mutatja, miközben körbekérdez; ha egyikhez sem illik, hozzáadás után keresi meg a számot. Ha a Peek nem nevezi meg a CNE-t, koppints a "Change" lehetőségre, és válaszd a CNE Express-t az "All carriers" alatt (a CNE vagy 递一物流 keresés is megtalálja), vagy használd a "Change carrier" opciót egy már hozzáadott csomagnál.
 
-A Peek a CNE saját követését olvassa: a státuszt, minden sort a helyszínnel együtt, a célországot és a kézbesítő szolgáltatót, amikor a CNE a fenti három egyikét annak számával megnevezi. Az `Arrived at destination` eseményt és a helyi futárszolgálatnak történő átadást jelző CNE-sort pekingi idő szerint olvassa, a többi sor óráját a helyszín vagy az útszakasz alapján állapítja meg, és minden időpontot a készüléked időzónájában jelenít meg. Az eladó rendelésszámát, a kézbesítő futárszolgálat weboldalát és telefonszámát, valamint a CNE kézbesítési igazolását nem veszi át. A CNE nem ad meg várható kézbesítési dátumot vagy súlyt.
+A Peek a CNE saját követését olvassa: a státuszt, minden sort a helyszínnel együtt, a célországot és a kézbesítő szolgáltatót, amikor a CNE a fenti három egyikét annak számával megnevezi. Az `Arrived at destination` eseményt és a helyi futárszolgálatnak történő átadást jelző CNE-sort pekingi idő szerint olvassa, a többi sor óráját a helyszín vagy az útszakasz alapján állapítja meg, és minden időpontot a készüléked időzónájában jelenít meg. A CNE nem ad meg várható kézbesítési dátumot vagy súlyt.
 
 Ha a CNE megnevezi a kézbesítő futárszolgálatot és megadja a számát, a Peek azt a szolgáltatót is lekérdezi: a fenti három egyikét, az országod postáját egy postai küldeményszám (két betű, kilenc számjegy, két betű) esetén, vagy azt az egyetlen futárszolgálatot, amelyre a szám formátuma mutat. Amint az a szolgáltató legalább olyan friss szkennelést mutat, mint a CNE legújabbja, a Peek ott követi tovább a csomagot, és megőrzi a CNE előzményeit.
 

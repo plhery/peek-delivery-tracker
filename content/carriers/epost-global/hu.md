@@ -3,7 +3,7 @@ title: ePost Global csomagkövetés: EPG számok és ki kézbesít
 description: Kövesd ePost Global (PPX Track / RRD) csomagodat: 10–15 jegyű EPG formátum, "Data Received" és "In transit to" átadások, EU-vám és helyi kézbesítők.
 slug: epost-global-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Kövesd nyomon az ePost Global (más néven PPX Track, RR Donnelley vagy RRD International Logistics) csomagodat az `EPG` szám (`EPG` és 10–15 számjegy) beillesztésével a fenti mezőbe vagy az epgtrack.com oldalon. A Peek kódjában szereplő előzményekben az egyik amerikai feldolgozóközpontja beolvassa a csomagot, majd az ePost Global átadja egy helyi posta- vagy futárpartnernek, amely az `In transit to … tracking #: …` sorban szerepel — ha a Peek ismeri ezt a partnert, automatikusan tovább követi az átadást.
@@ -91,7 +91,7 @@ Webáruházas rendelésnél először a webáruházat kérdezd: ő rendelte meg 
 
 A [Peek](/) az EPG és 10–15 számjegy alapján azonnal azonosítja az ePost Globalt ("Detected carrier"), és kizárólag e szám alapján kérdezi le az ePost Global követőjét: nincs szükség irányítószámra vagy fiókra. Az ePost Global követőjéből vagy a PPX Trackről származó követési link is működik: a Peek kiemeli belőle a számot, több szám esetén az elsőt. Ha csak a partner száma van meg, illeszd be akkor is: a Peek több mint 5500 futárszolgálatot követ.
 
-A Peek megjeleníti a státuszt, minden sort a helyszínnel együtt, a célországot, valamint a partnert és annak számát, ha az ePost Global megadja őket. Kihagyja a követő folyamatjelző sávját, az irányítószámokat és a légi fuvarlevélszámokat. Az ePost Global követője nem ad meg várható kézbesítési dátumot, súlyt vagy kézbesítési igazolást, ezért a Peek sem mutat ilyeneket. A csomag oldalán lévő "Open the ePost Global website" link megnyitja a számot az ePost Global követőjében.
+A Peek megjeleníti a státuszt, minden sort a helyszínnel együtt, a célországot, valamint a partnert és annak számát, ha az ePost Global megadja őket. Az ePost Global követője nem ad meg várható kézbesítési dátumot, súlyt vagy kézbesítési igazolást, ezért a Peek sem mutat ilyeneket. A csomag oldalán lévő "Open the ePost Global website" link megnyitja a számot az ePost Global követőjében.
 
 A követő időzóna nélkül írja ki az időpontokat. A Peek a `Parcel Received and Processing` és a `Parcel Shipped` sorokat a központ államának órája szerint olvassa, amikor az egész állam egy időzónában van, a GLS sorait közép-európai idő, a Royal Mail sorait brit idő, a többi sort pedig a helyük vagy az adott útszakasz órája szerint. Minden időpont a saját eszközöd időzónájában jelenik meg; a peektracker.com oldalon és az iPhone- és Android-alkalmazásokban az előzmények végén a "Times are in your time zone:" felirat és a zóna neve látható.
 

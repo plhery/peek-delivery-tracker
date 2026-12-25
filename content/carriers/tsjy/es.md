@@ -3,7 +3,7 @@ title: Seguimiento TSJY (通世集运): números de pedido y estados
 description: Sigue un paquete consolidado de TSJY (通世集运) desde China: formato de un número TSJY…CN, qué significa cada estado en chino y cuándo pasa a 17FEIA.
 slug: seguimiento-tsjy
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TSJY (通世集运) es un servicio de consolidación de paquetes en China operado por 苏州通世供应链有限公司, una empresa logística de Suzhou. Compras en webs chinas como Taobao, Tmall, Pinduoduo, JD o Douyin y las tiendas envían tus productos al almacén de TSJY en Suzhou. TSJY los guarda, los agrupa en un solo paquete y los envía al extranjero. Sigue tu número TSJY en la [web de TSJY](https://www.tsjy56.com/), en 订单查询 (búsqueda de pedidos), o pégalo en el cuadro de arriba.
@@ -112,7 +112,7 @@ El sitio está solo en chino y no menciona atención en inglés.
 
 Para cualquier otro número, pégalo igualmente: Peek sigue a más de 5.500 transportistas. Cuando el formato encaja con varios, Peek muestra «Comprobando servicios de seguimiento…» mientras pregunta; si no encaja con ninguno, lo busca en cuanto lo añades. Si Peek no identifica al transportista, pulsa «Cambiar» y elígelo en «Todos los transportistas», o usa «Cambiar transportista» más adelante. Si eliges TSJY para otro número, Peek avisa de que TSJY «no emite números como este».
 
-Peek lee el rastreador de TSJY: cada línea con lugar y hora. Omite el origen, el país de destino y el nombre de la línea. TSJY no ofrece fecha de entrega, peso, código de recogida ni firmante. El estado de Peek sigue la línea más reciente que comprende.
+Peek lee el rastreador de TSJY: cada línea con lugar y hora. TSJY no ofrece fecha de entrega, peso, código de recogida ni firmante. El estado de Peek sigue la línea más reciente que comprende.
 
 Cuando TSJY facilita un número de 17FEIA o un número de línea cuyo formato apunta a un transportista que Peek conoce, Peek consulta a ese transportista. Hasta que ese transportista registre un escaneo al menos tan reciente como el último de TSJY, Peek sigue en TSJY mostrando ya quién entrega («Entrega con 17FEIA», o «Anunciado a 17FEIA, aún no recibido» mientras 17FEIA solo tiene el aviso sin escaneo propio) junto con ese número. Después Peek pasa a seguir el paquete allí y conserva el historial de TSJY.
 

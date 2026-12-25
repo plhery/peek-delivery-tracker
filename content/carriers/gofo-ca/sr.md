@@ -3,7 +3,7 @@ title: GOFO Canada praćenje: GFCA brojevi, statusi i kašnjenja
 description: Pratite GOFO paket u Kanadi: kako izgleda GFCA broj, šta znače GOFO skeniranja u Peeku i šta raditi ako paket kasni, nije uručen ili nestane.
 slug: gofo-canada-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GOFO Canada je kanadska mreža kompanije GOFO, prevoznika paketa sa mrežama u više zemalja, i koristi isti sistem praćenja kao GOFO u Sjedinjenim Američkim Državama. GOFO navodi da je njegova kanadska mreža aktivna u Torontu i Vankuveru, dok je šira pokrivenost u pripremi. Njegovi brojevi počinju sa `GFCA`: pratite jedan na kanadskoj stranici za praćenje GOFO na gofo.com ili ga nalepite u polje iznad. Još nemate broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
@@ -64,7 +64,7 @@ Za problem sa dostavom ili pitanje o praćenju GOFO navodi ove kanale na svojoj 
 
 [Peek](/) prepoznaje broj GOFO Canada po njegovom obliku: `GFCA` i 14 cifara, velikim ili malim slovima, sa razmacima ili bez njih. Radi i link za praćenje GOFO Canada sa gofo.com koji sadrži `searchID=` i broj. Peek prati samo tovarni list `GFCA`, ne i referencu prodavnice.
 
-Peek čita sopstveno praćenje GOFO Canada: status, svako skeniranje sa vremenom i gradom i provincijom koje GOFO daje za njega, ta mesta na mapi, vreme dostave i zemlju odredišta. Skeniranja se prikazuju onako kako ih GOFO piše, bez reda podrške. Peek prikazuje očekivani datum dostave GOFO dok paket ne krene na dostavu, ne bude dostavljen, vraćen ili na mestu za preuzimanje, i izostavlja fotografije dostave, koordinate i težinu.
+Peek čita sopstveno praćenje GOFO Canada: status, svako skeniranje sa vremenom i gradom i provincijom koje GOFO daje za njega, ta mesta na mapi, vreme dostave i zemlju odredišta. Skeniranja se prikazuju onako kako ih GOFO piše, bez reda podrške. Peek prikazuje očekivani datum dostave GOFO dok paket ne krene na dostavu, ne bude dostavljen, vraćen ili na mestu za preuzimanje.
 
 Dok vam je paket otvoren u Peeku ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 30 minuta, i kad je paket na dostavi (samo preko servisa za praćenje svakog sata i na svaka 3 sata posle mirnog dana, dok paket ne krene na dostavu). Inače proverava svakog sata. Posle neuspele provere čeka sat vremena. Posle 12 sati sa samo „Label created” ili „Received by carrier”, ili dva dana bez novosti, proverava svakog sata, a na svakih 6 sati posle sedam dana na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi.
 

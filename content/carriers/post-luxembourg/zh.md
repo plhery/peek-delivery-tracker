@@ -3,7 +3,7 @@ title: 卢森堡邮政（POST Luxembourg）查询：LU 单号与状态
 description: 查询卢森堡邮政 POST Luxembourg 包裹与挂号信：13 位 LU 单号格式、万国邮联状态含义、PackUp 自提、海关税费及客服电话。
 slug: post-luxembourg-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 POST Luxembourg 是卢森堡国家邮政机构，同时运营电信网络和银行业务。你可以在其 [Track and Trace 查询页面](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace)（trackandtrace.lu 也会跳转至该页）、POST Parcel & Mail 手机应用，或将单号粘贴到上方输入框中追踪包裹或挂号邮件。单号由寄件人提供，印在寄件凭单（dispatch slip）上。
@@ -92,7 +92,7 @@ PackUp 是 POST 在卢森堡提供的免费收件服务，可在 MyPost（mypost
 
 来自海外的包裹默认归属发件国邮政，但 POST 系统也可查到：点“更换”选择“POST Luxembourg”或直接粘贴 post.lu 链接即可。此外，若发件国邮政点名转交 POST，或者对于校验位有效的国际邮政单号报告目的地为卢森堡（或未报告目的地/无响应而 Peek 判定你身处卢森堡），Peek 也会自行向 POST 查询；一旦 POST 出现带日期且不早于发件国最新扫描的记录，Peek 即切换至 POST 并保留原有海外轨迹。
 
-由于 POST 扫描只有日期没有具体时间，Peek 按日期分组并依 POST 顺序展示轨迹。不显示预计送达日期、自提点或重量。
+由于 POST 扫描只有日期没有具体时间，Peek 按日期分组并依 POST 顺序展示轨迹。
 
 当你打开包裹页面或在派送日开启通知时，只要 POST 自己的查询页正常响应，Peek 最高每 10 分钟检查一次，在 POST 显示 `Item out for delivery` 当天自卢森堡时间早上 6 点起最高每 2 分钟检查一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及若连续两天无新动态（处于“已生成面单”或“已揽收”状态时为 12 小时），改为每小时一次；在“已生成面单”满七天无更新后，改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

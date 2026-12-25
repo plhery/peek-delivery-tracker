@@ -3,7 +3,7 @@ title: MRW tracking: number, statuses in English and contact
 description: Track an MRW parcel in Spain or Portugal: 12-digit shipment number, Spanish status translations, MRW Point pickup, 7-day hidden-damage claims and customer service.
 slug: mrw-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 MRW is a Spanish courier network with more than 550 franchise offices across Spain, Portugal, Andorra and Gibraltar. Track your parcel by entering its 12-digit shipment number (without the slash) into the "No abonados" field on [MRW's tracking page](https://www.mrw.es/seguimiento/) or [mrw.pt](https://www.mrw.pt/seguimiento/), or paste it in the box above. The number comes from the shop's dispatch email, MRW's SMS (`MRW-es`) or your MRW office receipt.
@@ -86,7 +86,7 @@ A 12-digit number (`482910573649`, invented) fits many carriers, and Peek doesn'
 
 Until MRW lists a first scan on a parcel filed under MRW, Peek shows "Waiting for MRW" while it keeps checking. If MRW still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. While MRW's own tracker answers, "Open the MRW website" opens your parcel on MRW's site.
 
-Peek shows the status, the history and each office (postcode and town, "(Plataforma)" for a hub) on a map. Peek shows no expected delivery date or pickup point address. MRW's times carry no time zone: Peek dates each scan on its office's time zone, shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. If MRW gives only a summary, the history comes from tracking services; if none has it, you see only MRW's current status. MRW's Spanish tracking also answers for MRW Portugal parcels.
+Peek shows the status, the history and each office (postcode and town, "(Plataforma)" for a hub) on a map. MRW's times carry no time zone: Peek dates each scan on its office's time zone, shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. If MRW gives only a summary, the history comes from tracking services; if none has it, you see only MRW's current status. MRW's Spanish tracking also answers for MRW Portugal parcels.
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to MRW yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from MRW" link to MRW's contact page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

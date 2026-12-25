@@ -3,7 +3,7 @@ title: CouriersPlease Sendungsverfolgung: Nummern & Hilfe
 description: CouriersPlease-Paket in Australien verfolgen: Sendungsnummer, Statusmeldungen, HUBBED-Abholstellen, Neuzustellung, Delivery Choices und Reklamationen.
 slug: couriersplease-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CouriersPlease (Couriers Please Pty Limited, Teil der FMH Group) ist ein australischer Paketdienst, der über lokale Franchise-Partner in australischen Großstädten und Regionalzentren zustellt. Um ein Paket zu verfolgen, gib die Sendungsnummer auf der [CouriersPlease-Trackingseite](https://www.couriersplease.com.au/tools-track) ein — dort lassen sich bis zu 10 Nummern durch Kommas getrennt abfragen — oder füge sie oben in das Suchfeld ein. Die Nummer bekommst du vom Online-Shop oder Absender, der CouriersPlease beauftragt hat.
@@ -91,7 +91,7 @@ Hinweise wie `Delivery rescheduled` oder Einträge mit `Delivery instructions �
 
 [Peek](/) erkennt CouriersPlease sofort bei Nummern nach dem `CP`-Muster (wie `CPABC4829173640` oder `CPA48291736405`) sowie bei Tracking-Links von couriersplease.com.au/tools-track mit `no=` oder `trackingCode=`. Konto, Postleitzahl oder Telefonnummer sind nicht nötig. Beginnt deine CouriersPlease-Nummer nicht mit `CP`, füge den Tracking-Link ein oder wähle CouriersPlease beim Hinzufügen über „Ändern“ oder später über „Paketdienst ändern“.
 
-Peek ruft den offiziellen CouriersPlease-Tracker ab und zeigt jeden Scan im englischen Wortlaut des Paketdienstes, mit seiner Uhrzeit, dem australischen Bundesstaat und der voraussichtlichen Lieferung (*Delivery ETA*), sobald mehr als nur die elektronische Ankündigung vorliegt (und bis zur Zustellung oder Rücksendung). HTML-Tags und angehängte Support-Links blendet Peek aus; Abholstellen-Adressen, HUBBED-PINs oder Ablagefotos werden nicht angezeigt.
+Peek ruft den offiziellen CouriersPlease-Tracker ab und zeigt jeden Scan im englischen Wortlaut des Paketdienstes, mit seiner Uhrzeit, dem australischen Bundesstaat und der voraussichtlichen Lieferung (*Delivery ETA*), sobald mehr als nur die elektronische Ankündigung vorliegt (und bis zur Zustellung oder Rücksendung).
 
 Peek fragt direkt bei CouriersPlease bis zu alle 10 Minuten nach, solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen, und alle 2 Minuten ab 6 Uhr Ortszeit im Bundesstaat des letzten Scans an dem Tag, an dem CouriersPlease die Sendung als in Zustellung scannt (`Onboard for delivery`), solange der CouriersPlease-Tracker antwortet; sonst stündlich. Nach 12 Stunden im Status „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder nach zwei Tagen ohne neuen Scan wechselt Peek auch bei geöffneter Ansicht auf stündliche Abfragen, und nach sieben Tagen weiterhin bei „Etikett erstellt“ auf alle 6 Stunden. Über zwischengeschaltete Tracking-Dienste prüft Peek stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und am Zustelltag bis zu alle 15 Minuten. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

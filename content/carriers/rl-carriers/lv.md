@@ -3,7 +3,7 @@ title: R+L Carriers sekošana: PRO numuri, statusi un prasības
 description: Sekojiet R+L Carriers kravas sūtījumam pēc PRO numura: formāts un kontrolcipars, Shipment Delayed un Not Found, 800-543-5589 un prasības.
 slug: rl-carriers-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Sekojiet R+L Carriers (R&L Carriers) ASV kravas sūtījumam ar tā PRO numuru: deviņi cipari vai divi burti un septiņi cipari, kas beidzas ar kontrolciparu (dažkārt rakstīts ar domuzīmi vai sākuma `I`). Ielīmējiet PRO lodziņā augstāk vai ievadiet līdz 25 PRO numuriem vai paņemšanas pieprasījumu ID sūtījumu izsekošanas lapā vietnē rlcarriers.com. Ja krava kavējas, ir pazudusi vai bojāta, sāciet ar veikalu vai nosūtītāju, kas to pieteica, vai zvaniet R+L Carriers uz 800-543-5589.
@@ -83,7 +83,7 @@ Deviņciparu PRO forma nepasaka Peek, ka tas pieder R+L: deviņi cipari der arī
 
 Ar `I` priekšā numurs atbilst R+L Carriers un Australia Post: Peek vaicā R+L, nevis Australia Post, un pieskaita sūtījumu R+L, kad R+L pazīst PRO. Darbojas arī saite uz R+L sūtījumu izsekošanas lapu ar PRO tajā (`pro=`): Peek uzreiz nosauc R+L („Detected carrier“).
 
-Peek vaicā R+L izsekošanai tikai pēc PRO: bez konta vai pasta indeksa. Tas rāda statusu, katru rindu (ar termināļa pilsētu un štatu, kad rinda tos nosauc), paredzamo piegādes dienu un svaru jūsu mērvienībās (R+L norāda mārciņas). Tas rāda jums saņēmēja vārdu un, kamēr sūtījums ir ceļā, saņēmēja pilsētu kartē (kopīgota saite izlaiž abus). Tas izlaiž vienību skaitu, atsauces, nosūtītāju, konosamenta numuru un dokumentus. R+L izsekošana nedod Peek piegādes apstiprinājumu. „Open the R+L Carriers website“, sūtījuma lapā, atver PRO R+L izsekošanā.
+Peek vaicā R+L izsekošanai tikai pēc PRO: bez konta vai pasta indeksa. Tas rāda statusu, katru rindu (ar termināļa pilsētu un štatu, kad rinda tos nosauc), paredzamo piegādes dienu un svaru jūsu mērvienībās (R+L norāda mārciņas). Tas rāda jums saņēmēja vārdu un, kamēr sūtījums ir ceļā, saņēmēja pilsētu kartē (kopīgota saite izlaiž abus). R+L izsekošana nedod Peek piegādes apstiprinājumu. „Open the R+L Carriers website“, sūtījuma lapā, atver PRO R+L izsekošanā.
 
 Kad R+L izsekošana nav sasniedzama vai nevar nolasīt sūtījumu, Peek vaicā [izsekošanas servisiem](guide:universal-tracker) un rāda to vēsturi viņu pašu vārdiem.
 

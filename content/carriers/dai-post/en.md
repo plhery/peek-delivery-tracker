@@ -3,7 +3,7 @@ title: DAI Post tracking: numbers, statuses and delivery help
 description: Track a DAI Post (Parcel Right) parcel in Australia, New Zealand or Singapore: its numbers, what each status means, authority to leave, pickup and contacts.
 slug: dai-post-tracking
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DAI Post is an Australian delivery company for online shops, started in Melbourne in 2000. It brings parcels from the US, the UK, Europe and Asia to buyers in Australia, New Zealand and Singapore. Its own final-mile delivery is called Parcel Right. Track a parcel on DAI Post's [tracking page](https://daipost.com/track), or paste the number in the box above. The number is in the shop's order confirmation. Can't find it? Ask the shop.
@@ -56,7 +56,7 @@ For a number it doesn't know, DAI Post's tracker says `Sorry, we couldn't find y
 DAI Post says its network delivers to 100% of the Australian population. The time of day depends on the driver's route, which changes with the day's parcels and the traffic.
 
 - **Authority to leave.** No signature is needed. If nobody answers and the driver thinks the place is safe, the driver leaves the parcel.
-- **Not safe to leave.** If the parcel would be too exposed, it goes to the nearest pick up location in your area, and DAI Post sends you pick up instructions. On DAI Post's tracker, the `Parcel available for collection` line links to a map of the place; Peek shows the town only.
+- **Not safe to leave.** If the parcel would be too exposed, it goes to the nearest pick up location in your area, and DAI Post sends you pick up instructions. On DAI Post's tracker, the `Parcel available for collection` line links to a map of the place.
 - **7 days to collect.** A parcel not collected within 7 days goes back to DAI Post's depot, then to the shop. So does one with incomplete delivery details.
 - **Messages.** You get notifications for key steps only if the shop gave DAI Post your email address and mobile number.
 
@@ -98,7 +98,7 @@ Neither page lists a phone number or opening hours: a notice on both asks you to
 
 Peek can track only 8- to 40-character numbers of letters and digits (with at least one digit) at DAI Post; for any other number it says "DAI Post doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-Peek shows the status, each line in DAI Post's words, the town and country of each scan, the expected delivery date when DAI Post gives one, and the delivery time. Peek shows no pickup point, service name, weight or proof of delivery. While DAI Post's tracker answers, "Open the DAI Post website" opens the number on `daipost.com`, or the DAI Post link you added it from. In Peek's code, some [Asendia](carrier:asendia) parcels, and some [ePost Global](carrier:epost-global) parcels to New Zealand, reach DAI Post: their tracking shows its scans.
+Peek shows the status, each line in DAI Post's words, the town and country of each scan, the expected delivery date when DAI Post gives one, and the delivery time. While DAI Post's tracker answers, "Open the DAI Post website" opens the number on `daipost.com`, or the DAI Post link you added it from. In Peek's code, some [Asendia](carrier:asendia) parcels, and some [ePost Global](carrier:epost-global) parcels to New Zealand, reach DAI Post: their tracking shows its scans.
 
 While DAI Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DAI Post shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

@@ -3,7 +3,7 @@ title: ECMS Express sledování: čísla, skeny a kdo doručuje
 description: Sledujte zásilku ECMS Express (易客满): jak vypadají 16znaková čísla, co znamenají skeny, kdo balík doručuje a jak se obrátit na ECMS.
 slug: ecms-express-sledovani-zasilek
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, také ECMS Global) je mezinárodní expresní společnost, která přepravuje zásilky pro internetové obchody. Pokud obchod odeslal vaši objednávku přes ECMS, má číslo 16 znaků a začíná písmeny EC, ES, AP nebo AX: vložte ho do pole výše. ECMS přepraví balík přes hranice a celnicí, poté ho doručí místní dopravce.
@@ -96,7 +96,7 @@ Stránka Contact Us společnosti ECMS uvádí tato čísla pro anglicky mluvíc�
 
 Obrázkové ověření ECMS je příklad na sčítání nebo odčítání jednociferných čísel. Peek ho přečte sám a při nezdaru to zkusí ještě jednou s novým obrázkem. Když ECMS přesto neodpoví, Peek se mezitím ptá sledovacích služeb a zobrazí historii, kterou mají, v jejich vlastním znění.
 
-Peek ukazuje stav, každý sken s městem, regionem a zemí i cílovou zemi, nejnovější nahoře, se všemi časy v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android historie končí řádkem „Times are in your time zone:“ a jeho názvem. Vynechává referenční číslo obchodu i případné platební odkazy ze záznamu ECMS a nezobrazuje hmotnost ani očekávané datum doručení.
+Peek ukazuje stav, každý sken s městem, regionem a zemí i cílovou zemi, nejnovější nahoře, se všemi časy v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android historie končí řádkem „Times are in your time zone:“ a jeho názvem.
 
 Když záznam ECMS uvádí místního dopravce, kterého Peek zná, zobrazí Peek „Delivery with“ a tohoto dopravce, včetně jeho čísla, pokud ho skeny ECMS obsahují. Dokud má tento dopravce jen avízo o zásilce bez vlastního skenu, ukazuje místo toho „Announced to …, not received yet“. Pokud Peek čte vlastní sledování tohoto dopravce, ptá se i jeho, a jakmile ten ukáže sken alespoň tak čerstvý jako poslední sken ECMS, Peek zásilku sleduje tam a skeny ECMS si ponechá. Jinak přidejte „LM Tracking No.“ jako samostatnou zásilku: Peek sleduje více než 5 500 dopravců.
 

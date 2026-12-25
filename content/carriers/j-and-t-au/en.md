@@ -3,7 +3,7 @@ title: J&T Express Australia tracking: JTAU numbers and statuses
 description: Track a J&T Express Australia parcel: what a JTAU number looks like, what each tracking line means, and what to do when your parcel is late, lost or not delivered.
 slug: jt-express-australia-tracking
 published: 2026-10-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) is the Australian arm of J&T Express, the parcel group behind J&T in South-East Asia and China. It delivers parcels in Australia for e-commerce platforms, brands and retailers, including orders from overseas once they've cleared customs. If a shop sent your order with J&T, the tracking number starts with `JTAU`: paste it in the box above, or look it up on [J&T's own tracker](https://www.jtexpress.au/tracking). The shop that sent your order has the number, in its shipping email or on your order page.
@@ -46,13 +46,13 @@ J&T's tracker gives each scan as a time and one sentence, with no depot or town.
 
 A sentence not in this table goes by the rules Peek uses for every carrier; one Peek doesn't recognise shows as J&T wrote it and counts as "In transit", unless the parcel is already out for delivery or past that point: then the status stays as it was.
 
-On J&T's tracker, some sentences end with J&T's customer service number or an invitation to call it. Peek leaves that out. It also drops anything in square brackets, phone numbers, and the names of couriers, drivers and senders. Whoever added the parcel sees who signed for, received or collected it; a shared link shows the delivery as "Delivered", without the name. Because the scans name no place, neither J&T's tracker nor Peek can tell you which state or depot the parcel is in.
+On J&T's tracker, some sentences end with J&T's customer service number or an invitation to call it. Peek leaves that out. Whoever added the parcel sees who signed for, received or collected it; a shared link shows the delivery as "Delivered", without the name. Because the scans name no place, neither J&T's tracker nor Peek can tell you which state or depot the parcel is in.
 
 ## J&T Express Australia delivery and proof of delivery
 
 J&T recruits delivery partners across Australia for last-mile delivery and collection. On the live parcels behind Peek's code, J&T's tracker follows the parcel to delivery or a failed attempt, with no hand-over to another carrier.
 
-**Parcels from overseas lines.** [Yanwen](carrier:yanwen) hands parcels over to J&T in batches at the Australian port of arrival, and Yanwen's tracking then relays J&T's lines (sometimes with J&T's phone number). If your order came with a Yanwen number, keep following it: Peek shows J&T's scans without the phone number and marks J&T's pickup as "In transit".
+**Parcels from overseas lines.** [Yanwen](carrier:yanwen) hands parcels over to J&T in batches at the Australian port of arrival, and Yanwen's tracking then relays J&T's lines (sometimes with J&T's phone number). If your order came with a Yanwen number, keep following it: Peek shows J&T's scans and marks J&T's pickup as "In transit".
 
 **Out for delivery.** `Your parcel is out for delivery.` means it's on a delivery round. J&T's tracker gives no delivery window or expected day, so Peek shows none.
 
@@ -98,7 +98,7 @@ J&T can text you a proof-of-delivery link after a delivery, so a text about a J&
 
 [Peek](/) names J&T Express Australia at once from a `JTAU` number ("Detected carrier"), typed with or without spaces, in capitals or not, and asks J&T's own tracker with the number alone: no postcode or account. A www.jtexpress.au/tracking link with `?q=` and the number works too; with another kind of number in it, Peek reads that number as if you had pasted it alone. If what you have isn't a `JTAU` number, paste it all the same: Peek follows more than 5,500 carriers. A `JT` number with 13 digits fits J&T's networks in South-East Asia and in China: Peek asks J&T Express China and tracking services ("Checking tracking services…"). Picking J&T Express Australia with "Change" for another shape doesn't help: Peek says it "doesn’t issue numbers like this one".
 
-Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans come in J&T's English. J&T gives no place, expected delivery day or weight, so Peek shows no map. Peek doesn't show J&T's proof of delivery either: open the link in J&T's text for the photo. J&T's tracker can also show office contact details; Peek leaves them out. On a very long history it keeps the newest 100 scans. "Open the J&T Express Australia website", on the parcel's page, opens your number on J&T's tracker.
+Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans come in J&T's English. J&T gives no place, expected delivery day or weight, so Peek shows no map. For the delivery photo, open the link in J&T's text. On a very long history it keeps the newest 100 scans. "Open the J&T Express Australia website", on the parcel's page, opens your number on J&T's tracker.
 
 When J&T's tracker can't be reached or has no record yet, Peek asks tracking services and shows their history in their own words.
 

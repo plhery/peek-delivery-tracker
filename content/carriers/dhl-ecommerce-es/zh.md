@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia 物流查询：西班牙与葡萄牙状态和自提�
 description: 查询西班牙与葡萄牙 DHL eCommerce 包裹：单号格式、状态含义、ServicePoint 自提点、CTT Express 及售后。
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce Iberia（原名 DHL Parcel Iberia，旧名称仍偶有出现）是 DHL 在西班牙和葡萄牙的包裹配送网络。直接将运单号粘贴到上方输入框即可跟踪；在包裹页面点击“打开 DHL eCommerce Iberia 官网”可直达 DHL 网站同一单号的查询页。运单号由发货网店提供。
@@ -73,7 +73,7 @@ Peek 会向 DHL 请求英文状态文案，不过少数扫描仍以西班牙语�
 
 你也可以直接粘贴西班牙语、葡萄牙语或英语的 DHL eCommerce Iberia 追踪链接（含 `/LiveTracking/ModificarEnvio/`、`ModificarMeuEnvio` 或 `ModifyMyShipment`），无论单号形态如何均直接归属 DHL eCommerce Iberia（链接末尾的邮编会被忽略，因为查询无需邮编）。
 
-DHL 扫描时间不含时区：Peek 按扫描地时钟解析并展示 DHL 自身轨迹。当 DHL 返回的结果中带有 CTT Express 单号时，Peek 也会询问 [CTT Express](carrier:ctt-express)，并在 CTT Express 出现不早于 DHL 最新扫描的记录后转由对方继续跟进。Peek 可以在状态变化时通知你，但不显示 DHL eCommerce Iberia 的预计送达日或送达时刻。
+DHL 扫描时间不含时区：Peek 按扫描地时钟解析并展示 DHL 自身轨迹。当 DHL 返回的结果中带有 CTT Express 单号时，Peek 也会询问 [CTT Express](carrier:ctt-express)，并在 CTT Express 出现不早于 DHL 最新扫描的记录后转由对方继续跟进。Peek 可以在状态变化时通知你。
 
 ## 关于 DHL eCommerce 物流查询的问题
 

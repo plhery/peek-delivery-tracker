@@ -3,7 +3,7 @@ title: USPS Sendungsverfolgung: Nummer, Status, Paket aus den USA
 description: USPS-Paket aus den USA verfolgen: wo die Trackingnummer steht, was die Status bedeuten, Zoll, verlorene Pakete und wie du USPS erreichst.
 slug: usps-sendungsverfolgung
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 USPS, der United States Postal Service, ist die Post der USA. Bei vielen Sendungen ist die Sendungsverfolgung (USPS Tracking) ohne Aufpreis dabei, auch bei vielen, aber nicht allen internationalen Produkten. Gib die Trackingnummer in USPS Tracking auf usps.com ein oder füg sie oben ins Feld ein; in den USA kannst du sie auch per SMS an 28777 schicken. Die Nummer bekommst du vom Absender, meist in der Versandmail des Shops.
@@ -86,7 +86,7 @@ Die Seiten von USPS, die hier zitiert sind, gelesen am 2. November 2026: auf faq
 
 [Peek](/) erkennt USPS sofort an den meisten 22-stelligen Etikettnummern, deren Prüfziffer stimmt, an den meisten 26-stelligen Nummern mit `92` und an gescannten `420`-Strichcodes, deren Postleitzahl Peek entfernt. Internationale Nummern auf `US` erkennt Peek sofort, wenn sie mit `C` (außer `CE` und `CV`), `E`, `L` oder `R` beginnen und die Prüfziffer stimmt. Nummern mit `9261` oder `9361`, in den USA auch 20-stellige, passen zu mehreren Paketdiensten: Dann zeigt Peek „Tracking-Dienste werden geprüft…“, fragt zuerst die anderen infrage kommenden Paketdienste und öffnet die Seite von USPS zuletzt, das kann einen Moment dauern. Erscheint USPS nicht, tipp auf „Ändern“ und wähl es unter „Passt zu dieser Nummer“, oder nutz später „Paketdienst ändern“ beim Paket. Einen Tracking-Link von usps.com mit der Nummer kannst du auch einfügen.
 
-Peek öffnet die Tracking-Seite von USPS in einem Browser auf seinem Server. Das dauert etwas länger. Schickt USPS die Abfragen auf seine Störungsseite, fragt Peek Tracking-Dienste, die nicht immer den ganzen Verlauf haben. Peek zeigt den Status, den Verlauf mit dem Ort jedes Scans und den voraussichtlichen Liefertag. Die Uhrzeit eines Scans liest Peek in der Zeitzone des Bundesstaats, in dem er passiert ist, und zeigt sie in der Zeitzone deines Geräts. Zustellanweisungen lässt Peek weg.
+Peek öffnet die Tracking-Seite von USPS in einem Browser auf seinem Server. Das dauert etwas länger. Schickt USPS die Abfragen auf seine Störungsseite, fragt Peek Tracking-Dienste, die nicht immer den ganzen Verlauf haben. Peek zeigt den Status, den Verlauf mit dem Ort jedes Scans und den voraussichtlichen Liefertag. Die Uhrzeit eines Scans liest Peek in der Zeitzone des Bundesstaats, in dem er passiert ist, und zeigt sie in der Zeitzone deines Geräts.
 
 Peek schaut bis zu alle 30 Minuten nach, solange du das Paket geöffnet hast oder am Zustelltag Benachrichtigungen eingeschaltet sind, sonst stündlich. Das gilt auch, wenn das Paket in Zustellung ist, und nach einer gescheiterten Abfrage erst nach einer Stunde wieder. Nach zwei Tagen ohne neuen Scan (nach 12 Stunden, solange es „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) schaut Peek nur noch stündlich nach. Für Mitteilungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 

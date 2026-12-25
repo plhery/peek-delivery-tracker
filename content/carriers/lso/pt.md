@@ -3,7 +3,7 @@ title: Seguimento LSO: números airbill, estados e entregas
 description: Acompanha uma encomenda LSO (Lone Star Overnight): formato do número airbill, significado dos estados, prazos de entrega, reclamações e contacto.
 slug: seguimento-lso
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A LSO, abreviatura de Lone Star Overnight, é uma transportadora regional sediada no Texas que faz entregas em todo o Texas e Oklahoma e nas principais áreas metropolitanas de Luisiana, Arkansas, Kansas e Missouri. Para acompanhar uma encomenda, introduz o número na [página de seguimento da LSO](https://www.lso.com/tracking) ou cola-o na caixa acima. A LSO chama a esse código «airbill number», e é a loja ou o remetente que contratou o envio quem o tem.
@@ -72,7 +72,7 @@ Tem o número airbill à mão. A página de feriados da LSO mostra outro número
 
 O [Peek](/) reconhece de imediato a LSO quando o número tem o formato `ZY0`. Também funcionam ligações de seguimento de `lso.com/tracking` (com `airbillnos=`) ou `app.lso.com/tracking` (com `barcodes=`). Não precisa de conta, código postal nem telefone.
 
-O Peek não consegue ler diretamente o seguimento próprio da LSO. Acompanha encomendas da LSO através de serviços de seguimento e mostra o estado e o histórico que esses serviços têm, nas palavras deles. Esse histórico costuma estar horas atrás da página da LSO e, para algumas encomendas, ainda não há nada. O Peek não mostra prova de entrega nem ponto de levantamento para a LSO, e só mostra uma data prevista quando o 17TRACK, um desses serviços, transmite a estimativa da LSO.
+O Peek não consegue ler diretamente o seguimento próprio da LSO. Acompanha encomendas da LSO através de serviços de seguimento e mostra o estado e o histórico que esses serviços têm, nas palavras deles. Esse histórico costuma estar horas atrás da página da LSO e, para algumas encomendas, ainda não há nada. O Peek só mostra uma data prevista quando o 17TRACK, um desses serviços, transmite a estimativa da LSO.
 
 O Peek verifica de hora em hora, de 3 em 3 horas depois de passar um dia sem novo registo, de 6 em 6 horas se a encomenda permanecer em «Etiqueta criada» durante sete dias, e até de 15 em 15 minutos no dia em que sai para distribuição, enquanto manténs a encomenda aberta no Peek ou com as notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

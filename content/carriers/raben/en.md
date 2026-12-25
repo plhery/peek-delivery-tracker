@@ -3,7 +3,7 @@ title: Raben tracking: shipment number, statuses and delivery
 description: Track a Raben pallet or groupage shipment: where to find the number, myRaben status meanings, unloading rules (HUN/UNLO), 7-day damage claims and contacts.
 slug: raben-tracking
 published: 2026-11-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Raben Group is a family-owned European logistics carrier founded in 1931 in the Netherlands and headquartered near Poznań, Poland, moving pallets and groupage (part loads) across 17 European countries — including bulky online shop orders. Paste your shipment number or myRaben link into the box above, or enter it in the "Shipment tracking" box on raben-group.com, to follow each step and the planned delivery day; the sections below explain unloading and what to do about damage.
@@ -76,7 +76,7 @@ Raben Poland's pallet FAQ explains how a delivery works there. Extras are booked
 
 As read on 18 December 2026 on Raben's sites:
 
-- **Your shipment's contact.** Raben asks you to contact the dedicated person shown on the shipment's status page, which Peek doesn't show.
+- **Your shipment's contact.** Raben asks you to contact the dedicated person shown on the shipment's status page.
 - **Hours.** Raben Poland's customer service works Monday to Friday, 8:00 to 16:00 Polish time, aims to answer within 3 hours and serves customers in Polish as standard.
 - **Branches.** Raben's [contact page](https://www.raben-group.com/contact) finds a depot by postcode and lists branches by country; each country's site, such as polska.raben-group.com, has its own contacts.
 
@@ -88,7 +88,7 @@ Typing another 4- to 40-character number with at least one digit in the box on t
 
 Tracking links from myraben.com or oftc.myraben.com that carry the shipment number file the parcel under Raben straight away ("Detected carrier"). Peek can track 4 to 40 letters and digits containing at least one digit at Raben; for any other number it says "Raben doesn’t issue numbers like this one". Filed under Raben before its first scan, a shipment shows "Waiting for Raben"; if Raben still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Raben yet."
 
-Peek reads Raben's tracker in English: the status, each step in Raben's wording with its town and country, the planned delivery day (a date, without a time) or, once the driver's place on the round sets one, the delivery slot with its times, the weight and the delivery time. While Raben's own tracker answers, "Open the Raben website" opens the shipment on myRaben. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Steps that only change a date or data leave the status as it was. Peek leaves out the item count, volume, progress bar, remarks and the office's contact, and shows no sender or recipient name, address, pickup point, dimensions or proof of delivery.
+Peek reads Raben's tracker in English: the status, each step in Raben's wording with its town and country, the planned delivery day (a date, without a time) or, once the driver's place on the round sets one, the delivery slot with its times, the weight and the delivery time. While Raben's own tracker answers, "Open the Raben website" opens the shipment on myRaben. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Steps that only change a date or data leave the status as it was.
 
 While Raben's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Raben scans the shipment out for delivery, from 6 a.m. on the clock of the country of its latest scan (with a delivery window, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

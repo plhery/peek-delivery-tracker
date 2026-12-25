@@ -3,7 +3,7 @@ title: GOFO Spain tracking: GFES and CIES codes, 3 attempts, help
 description: Track a GOFO Spain (GOFO Express) parcel: GFES and CIES codes, Spanish scan statuses, 3 delivery attempts, 2-week depot storage, POD photos and support.
 slug: gofo-spain-tracking
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 GOFO Spain is the Spanish arm of GOFO, a U.S.-founded last-mile logistics provider founded in August 2023 that works with delivery providers in the United States, Canada, France, the Netherlands, Italy and Spain. In Spain, GOFO delivers for e-commerce brands, retailers and logistics providers; after three failed delivery attempts, a parcel goes back to its distribution centre and is kept there for two weeks. You can check a shipment on [GOFO Spain's tracking page](https://www.gofo.com/es/tracking-results/), or paste your tracking number into the box above.
@@ -64,7 +64,7 @@ Official contacts published on [GOFO Spain Customer Support](https://www.gofo.co
 
 [Peek](/) automatically recognises `GFES` + 13 or 14 digits (`GFES26482917364052`, digits invented — passing the GOFO Europe check digit) and `CIES` + 13 or 14 digits (`CIES4829173640582`) as GOFO Spain with high confidence, and also recognises pasted `gofo.com/es/...?id=` tracking links. If you ever need to choose GOFO Spain manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "GOFO ES" finds it too).
 
-Peek reads GOFO Spain's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), the Spanish scan wording with its place, the delivery time and the estimated delivery day when GOFO gives one. The operation codes set the stage; Peek doesn't show them, nor the service name. Scans are dated on their place's time zone in Spain and shown on your device's clock. Peek leaves out the delivery details, proof-of-delivery photos (open [gofo.com/es/](https://www.gofo.com/es/) for those), personal references, recipient checks, unlabelled weights and portal notices.
+Peek reads GOFO Spain's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), the Spanish scan wording with its place, the delivery time and the estimated delivery day when GOFO gives one. The operation codes set the stage; Peek doesn't show them. Scans are dated on their place's time zone in Spain and shown on your device's clock. For delivery photos, open [gofo.com/es/](https://www.gofo.com/es/).
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day GOFO Spain shows `El paquete está en reparto`, every 2 minutes from 6 a.m. on the clock of GOFO Spain's newest scan, while GOFO Spain's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When GOFO Spain's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

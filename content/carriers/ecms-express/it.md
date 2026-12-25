@@ -3,7 +3,7 @@ title: Tracciamento ECMS Express: codici da 16 caratteri e dogana
 description: Traccia un pacco ECMS Express (易客满): come sono fatti i codici da 16 caratteri, cosa significa ogni scansione, dogana in Italia e Svizzera e uso di Peek.
 slug: tracciamento-ecms-express
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (`易客满`, noto anche come `ECMS Global` o `ECMSGlobal`, ragione sociale cinese `天津易客满国际物流有限公司`) è un corriere espresso internazionale fondato nel 2013 che spedisce ordini e-commerce in oltre 200 Paesi e regioni. Se un negozio online ha affidato il tuo ordine a ECMS, il codice ha 16 caratteri e inizia con `EC`, `ES`, `AP` o `AX`: incollalo nel riquadro qui sopra. ECMS cura il trasporto aereo internazionale e lo sdoganamento, poi passa il pacco a un corriere locale per il recapito finale. Nel catalogo di Peek lo trovi anche cercando `ECMS`, `ECMS Global`, `ECMSGlobal`, `ECMS International Logistics Co.`, `易客满`, `易客满国际物流有限公司` o `易客满国际快递`.
@@ -82,7 +82,7 @@ Secondo la pagina *Contact Us* di `www.ecmsglobal.com` (senza fuso orario indica
 - **Cina continentale**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, dal lunedì al venerdì `08:30`–`17:30`.
 - **Stati Uniti**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, dal lunedì al venerdì `09:00`–`18:00`.
 
-**Attenzione agli SMS truffa.** I domini ufficiali di ECMS per il tracciamento sono `www.ecmsglobal.com` (`ecmsglobal.com`) e il vecchio portale `consignee.ecmsglobal.com`. Peek scarta eventuali link di pagamento presenti nella scheda; se ricevi un SMS che chiede oneri doganali o di riconsegna, consulta [SMS truffa sulle consegne](guide:delivery-scam-texts).
+**Attenzione agli SMS truffa.** I domini ufficiali di ECMS per il tracciamento sono `www.ecmsglobal.com` (`ecmsglobal.com`) e il vecchio portale `consignee.ecmsglobal.com`. Se ricevi un SMS che chiede oneri doganali o di riconsegna, consulta [SMS truffa sulle consegne](guide:delivery-scam-texts).
 
 ## Tracciare un pacco ECMS Express con Peek
 
@@ -90,7 +90,7 @@ Secondo la pagina *Contact Us* di `www.ecmsglobal.com` (senza fuso orario indica
 
 La verifica con immagine di ECMS è un'addizione o una sottrazione a una cifra: Peek la legge da sé e, se fallisce, riprova una volta con una nuova immagine. Se ECMS continua a non rispondere, Peek interroga i servizi di tracciamento e mostra la cronologia che possiedono, con le loro diciture.
 
-Peek mostra lo stato, ogni scansione con città, regione e Paese e il Paese di destinazione, dalla più recente alla più vecchia, nel fuso orario del tuo dispositivo; su `peektracker.com` e nelle app iPhone e Android, la cronologia termina con «Orari nel tuo fuso orario: …». Esclude il riferimento del venditore, la località sulle righe di manifesto elettronico ed eventuali link di pagamento, e non mostra peso né data di consegna prevista. Il pulsante «Apri il sito ECMS Express» apre il tuo numero su `www.ecmsglobal.com`.
+Peek mostra lo stato, ogni scansione con città, regione e Paese e il Paese di destinazione, dalla più recente alla più vecchia, nel fuso orario del tuo dispositivo; su `peektracker.com` e nelle app iPhone e Android, la cronologia termina con «Orari nel tuo fuso orario: …». Il pulsante «Apri il sito ECMS Express» apre il tuo numero su `www.ecmsglobal.com`.
 
 Quando la scheda ECMS nomina un corriere locale noto a Peek, compare «Consegna con …» (con il relativo numero quando le righe del partner ne riportano uno univoco), oppure «Annunciato a …, non ancora ricevuto» finché quel vettore elenca il pacco senza scansioni proprie. Se Peek legge direttamente il tracker di quel corriere senza dati aggiuntivi, lo interroga a sua volta e passa a seguirlo non appena mostra una scansione almeno recente quanto l'ultima di ECMS, mantenendo le scansioni di ECMS; altrimenti aggiungi il `LM Tracking No.` come spedizione a sé: Peek segue oltre 5.500 corrieri.
 

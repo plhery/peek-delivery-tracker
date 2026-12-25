@@ -3,7 +3,7 @@ title: Sledovanie ORLEN Paczka: čísla, stavy a vyzdvihnutie
 description: Sledujte ORLEN Paczka v Poľsku po slovensky: 13-ciferné čísla 210, preklady poľských stavov, 3 pracovné dni v boxe, Allegro/Vinted a 22 33 33 999.
 slug: orlen-paczka-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 ORLEN Paczka (predtým Paczka w RUCHu) je poľská sieť balíkových boxov a výdajných miest využívaná poľskými e-shopmi, Allegrom a Vinted. Vložte svoje 13-ciferné číslo balíka začínajúce na `210` do poľa vyššie (alebo ho sledujte na orlenpaczka.pl) — nižšie nájdete slovenské preklady poľských sledovacích stavov ORLEN Paczka, 3 pracovné dni na vyzdvihnutie, nedeľný prístup k boxom a údaje linky pomoci.
@@ -79,7 +79,7 @@ ORLEN Paczka neposiela odkazy v SMS a nežiada doplatok za balík cez odkaz: tak
 
 [Peek](/) rozpozná 13-ciferné čísla začínajúce na 210 s platnou kontrolnou číslicou. Tento tvar zdieľajú aj iní dopravcovia, takže sa súčasne pýta ORLEN Paczka, Ukrposhty a [FAN Courier](carrier:fan-courier), a dopravcov Delhivery, Econt a Paquetexpress mimo ich vlastných krajín iba vtedy, ak žiadny z týchto troch číslo nepozná. Zobrazí "ORLEN Paczka has this parcel.", keď ho pozná len ORLEN Paczka. Pri iných 13-ciferných číslach začínajúcich na 2 alebo 3 vyberte ORLEN Paczka cez "Change" ("Change carrier" na balíku, ktorý ste už pridali) alebo vložte sledovací odkaz orlenpaczka.pl nesúci 13-ciferné číslo. 7- a 10-ciferné podacie kódy nemožno v Peeku sledovať a čísla `AD` nepatria ORLEN Paczka.
 
-Zobrazuje poľské znenia tak, ako sú napísané, mesto triediaceho centra na mape, kde je uvedené, a čas doručenia, pričom časy číta vo varšavskom čase a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android sa história končí textom "Times are in your time zone:" a jeho názvom. Nie je uvedené výdajné miesto, očakávané doručenie, hmotnosť ani odosielateľ a číslo spätného balíka sa vynecháva. Balík Vinted odovzdaný dopravcovi v inej krajine sa ďalej nesleduje a zostáva na ceste. Už vyzdvihnuté balíky zmiznú zo sledovania ORLEN Paczka po niekoľkých mesiacoch.
+Zobrazuje poľské znenia tak, ako sú napísané, mesto triediaceho centra na mape, kde je uvedené, a čas doručenia, pričom časy číta vo varšavskom čase a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android sa história končí textom "Times are in your time zone:" a jeho názvom. Balík Vinted odovzdaný dopravcovi v inej krajine sa ďalej nesleduje a zostáva na ceste. Už vyzdvihnuté balíky zmiznú zo sledovania ORLEN Paczka po niekoľkých mesiacoch.
 
 Kým máte balík otvorený v Peeku, Peek kontroluje až každých 10 minút, kým odpovedá vlastné sledovanie ORLEN Paczka (len cez sledovacie služby každú hodinu, každé 3 hodiny po pokojnom dni a až každých 15 minút v deň doručenia). ORLEN Paczka neuvádza deň doručenia a neskenuje balíky ako v rozvoze, takže Peek nikdy neprepne na tempo dňa doručenia ani na 2-minútové kontroly. Inak kontroluje každú hodinu. Po 12 hodinách iba s "Label created" alebo "Received by carrier", alebo po dvoch dňoch bez noviniek, kontroluje každú hodinu, a každých 6 hodín po siedmich dňoch pri "Label created". Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze.
 

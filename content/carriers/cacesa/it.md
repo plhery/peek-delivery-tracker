@@ -3,7 +3,7 @@ title: Tracciamento CACESA: dogana, stati e chi consegna
 description: Segui un pacco CACESA verso Spagna o Portogallo: quale numero usare, cosa significano gli stati, pagamenti doganali, chi consegna e contatti CACESA.
 slug: tracciamento-cacesa
 published: 2026-11-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) è un agente doganale con sede a Madrid che gestisce gli acquisti online spediti dalla Cina verso la Spagna e il Portogallo: riceve i pacchi in diversi aeroporti, svolge le pratiche doganali e li affida al corriere incaricato della consegna finale. Non consegna nulla in proprio. Puoi seguire una spedizione sulla [pagina di tracciamento di CACESA](https://www.cacesa.com/en/tracking) con il numero fornito dal negozio, oppure incollando il codice nel riquadro qui sopra.
@@ -89,7 +89,7 @@ CACESA non ha un sito in portoghese né una sede in Portogallo; valgono gli stes
 
 [Peek](/) traccia oltre 5.500 corrieri, ma nessun formato di codice identifica CACESA da solo, quindi Peek non la seleziona mai in automatico dal numero. Aggiungi il codice e scegli CACESA con «Cambia», oppure incolla un link di tracciamento cacesa.com (`/en/tracking` o `/es/seguimiento` con `busqueda=`), che imposta subito CACESA per qualunque numero. I codici `CNESP` e `CNPRT` riconoscono invece subito [Ecoscooting](carrier:ecoscooting).
 
-Peek mostra le diciture inglesi di CACESA così come sono, interpretando gli orari sull’ora di Madrid e mostrandoli nel tuo fuso orario (in fondo alla cronologia compare «Orari nel tuo fuso orario:» con il suo nome). Una riga di consegna risulta come consegnato, `Start Custom clearance Process` come passaggio doganale e lo svincolo su canale verde come proseguimento, ma Peek non mostra importi doganali né consente di pagarli. Poiché CACESA non fornisce località, non ci sono punti sulla mappa, né data prevista di consegna, peso, mittente o destinatario.
+Peek mostra le diciture inglesi di CACESA così come sono, interpretando gli orari sull’ora di Madrid e mostrandoli nel tuo fuso orario (in fondo alla cronologia compare «Orari nel tuo fuso orario:» con il suo nome). Una riga di consegna risulta come consegnato, `Start Custom clearance Process` come passaggio doganale e lo svincolo su canale verde come proseguimento, ma in Peek non puoi pagare i dazi. Poiché CACESA non fornisce località, non ci sono punti sulla mappa, né data prevista di consegna, peso, mittente o destinatario.
 
 CACESA non indica il corriere finale e il pacco prosegue con lo stesso numero. Peek può continuare a seguirlo solo se quel numero appartiene chiaramente a un altro corriere: [Ecoscooting](carrier:ecoscooting) per `CNESP` e `CNPRT`, per un codice postale, la posta del paese in cui Peek ti colloca (regione del telefono o paese da cui ti connetti su peektracker.com), come [Correos](carrier:correos-spain) in Spagna o [CTT](carrier:ctt) in Portogallo, oppure [CTT Express](carrier:ctt-express) per i propri codici. I numeri `CNES` e `LP` non vengono passati ad altri corrieri.
 

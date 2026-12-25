@@ -3,7 +3,7 @@ title: J&T Express Australia jälgimine: JTAU-numbrid ja staatused
 description: Jälgi J&T Express Australia pakki: milline on JTAU-number, mida iga staatus tähendab ja mida teha, kui pakk hilineb, kaob või jääb saamata.
 slug: jt-express-australia-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) on Kagu-Aasias ja Hiinas tegutseva J&T Expressi pakikontserni Austraalia haru. See tarnib Austraalias pakke e-kaubanduse platvormidele, brändidele ja jaemüüjatele, sealhulgas välismaalt saabuvatele tellimustele pärast tollivormistust. Kui pood saatis sinu tellimuse J&T-ga, algab jälgimisnumber tähtedega `JTAU`: kleebi see ülalolevasse kasti või otsi seda [J&T enda jälgimislehelt](https://www.jtexpress.au/tracking). Number on tellimuse saatnud poel – selle saatmismeilis või sinu tellimuse lehel.
@@ -46,13 +46,13 @@ J&T jälgimisleht annab iga skannimise kohta kellaaja ja ühe lause ilma depoo v
 
 Lause, mida selles tabelis pole, järgib reegleid, mida Peek kasutab iga vedaja puhul; tundmatu lause kuvatakse nii, nagu J&T selle kirjutas, ja loetakse olekuks "In transit", kui pakk ei ole juba kulleri käes või sellest etapist edasi – siis jääb senine staatus kehtima.
 
-J&T jälgimislehel lõppevad mõned laused J&T klienditeeninduse telefoninumbri või helistamiskutsega. Peek jätab selle välja. Samuti eemaldab see kõik nurksulgudes oleva, telefoninumbrid ning kullerite, autojuhtide ja saatjate nimed. Paki lisanud inimene näeb, kes alla kirjutas, paki vastu võttis või järele tuli; jagatud link näitab tarnet olekuna "Delivered" ilma nimeta. Kuna skannimised ei nimeta kohta, ei oska ei J&T jälgimisleht ega Peek öelda, millises osariigis või depoos pakk asub.
+J&T jälgimislehel lõppevad mõned laused J&T klienditeeninduse telefoninumbri või helistamiskutsega. Peek jätab selle välja. Paki lisanud inimene näeb, kes alla kirjutas, paki vastu võttis või järele tuli; jagatud link näitab tarnet olekuna "Delivered" ilma nimeta. Kuna skannimised ei nimeta kohta, ei oska ei J&T jälgimisleht ega Peek öelda, millises osariigis või depoos pakk asub.
 
 ## J&T Express Australia tarne ja tarnekinnitus
 
 J&T värbab üle Austraalia tarnepartnereid – ettevõtteid, kes teevad viimase miili kohaletoimetamist ja kogumist. Peeki koodi aluseks olevatel päris pakkidel viib J&T kuller paki kohaletoimetamisele ning seejärel kas toimetab selle kohale või teatab ebaõnnestumise põhjuse. Peeki kood ei näita üleandmist teisele vedajale: J&T jälgimisleht jälgib pakki sinu ukseni.
 
-**Välisliinidelt tulevad pakid.** Välismaalt pakke vedavad liinid võivad need Austraalias J&T-le üle anda. Hiina logistikafirma [Yanwen](carrier:yanwen) annab pakid üle partiidena saabumissadamas ja Yanweni enda jälgimine kannab siis edasi J&T lauseid, mõnel neist lõpus J&T klienditeeninduse number. Kui tellimus tuli Yanweni numbriga, jälgi seda numbrit edasi: Peek näitab selle ajaloos J&T skannimisi ilma selle telefoninumbrita ja märgib J&T pealekorje olekuks "In transit", sest Yanwenil oli pakk juba ammu varem.
+**Välisliinidelt tulevad pakid.** Välismaalt pakke vedavad liinid võivad need Austraalias J&T-le üle anda. Hiina logistikafirma [Yanwen](carrier:yanwen) annab pakid üle partiidena saabumissadamas ja Yanweni enda jälgimine kannab siis edasi J&T lauseid, mõnel neist lõpus J&T klienditeeninduse number. Kui tellimus tuli Yanweni numbriga, jälgi seda numbrit edasi: Peek näitab selle ajaloos J&T skannimisi ja märgib J&T pealekorje olekuks "In transit", sest Yanwenil oli pakk juba ammu varem.
 
 **Kulleri käes.** `Your parcel is out for delivery.` tähendab, et pakk on tarneringil. J&T jälgimisleht ei anna ajavahemikku ega eeldatavat päeva, nii et ka Peek ei saa neid kuvada.
 
@@ -98,7 +98,7 @@ J&T võib saata sulle pärast tarnet SMS-iga tarnekinnituse lingi, nii et J&T pa
 
 [Peek](/) tunneb J&T Express Australia kohe ära `JTAU`-numbri järgi ("Detected carrier"), sisestatuna tühikutega või ilma, suurte või väikeste tähtedega, ning pärib J&T enda jälgimislehelt ainult numbriga: ilma postiindeksi ja kontota. Töötab ka www.jtexpress.au/tracking link koos `?q=` ja numbriga; kui selles on teist tüüpi number, loeb Peek seda numbrit nii, nagu oleksid selle üksi kleepinud. Kui sinu number ei ole `JTAU`, kleebi see ikkagi: Peek jälgib üle 5 500 vedaja. 13 numbriga `JT`-number sobib J&T võrgustikele Kagu-Aasias ja Hiinas: Peek küsib J&T Express Chinalt ja jälgimisteenustelt ("Checking tracking services…"). J&T Express Australia valimine "Change" kaudu muu kuju puhul ei aita: Peek ütleb, et see "doesn’t issue numbers like this one".
 
-Peek näitab staatust, iga skannimist täpse kellaajaga ja tarneaega. J&T annab iga skannimise täpse hetkena, nii et Peek kuvab selle sinu seadme ajavööndis; peektracker.com lehel ning iPhone'i ja Androidi äppides lõpeb ajalugu tekstiga "Times are in your time zone:" ja ajavööndi nimega. Skannimised tulevad J&T inglise keeles. J&T ei anna asukohta, eeldatavat tarnepäeva ega kaalu, seega Peek kaarti ei näita. Peek ei näita ka J&T tarnekinnitust: foto nägemiseks ava link J&T SMS-is. J&T jälgimisleht võib näidata ka kontori kontaktandmeid; Peek jätab need välja. Väga pika ajaloo korral säilitab see 100 uusimat skannimist. Paki lehel olev "Open the J&T Express Australia website" avab sinu numbri J&T jälgimislehel.
+Peek näitab staatust, iga skannimist täpse kellaajaga ja tarneaega. J&T annab iga skannimise täpse hetkena, nii et Peek kuvab selle sinu seadme ajavööndis; peektracker.com lehel ning iPhone'i ja Androidi äppides lõpeb ajalugu tekstiga "Times are in your time zone:" ja ajavööndi nimega. Skannimised tulevad J&T inglise keeles. J&T ei anna asukohta, eeldatavat tarnepäeva ega kaalu, seega Peek kaarti ei näita. Tarnefoto nägemiseks ava link J&T SMS-is. Väga pika ajaloo korral säilitab Peek 100 uusimat skannimist. Paki lehel olev "Open the J&T Express Australia website" avab sinu numbri J&T jälgimislehel.
 
 Kuni J&T pakki ei skanni, jätkab Peek küsimist ja näitab "Waiting for J&T Express Australia" (või kahe päeva pärast palvet see üle kontrollida, kui J&T numbrit endiselt ei tunne). Kui J&T jälgimisleht pole kättesaadav või ei tunne numbrit, küsib Peek jälgimisteenustelt ja näitab nende ajalugu nende enda sõnadega.
 

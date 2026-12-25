@@ -3,7 +3,7 @@ title: Seguimiento 360Lion: códigos WSH y AR, estados y ayuda
 description: Seguimiento 360Lion Express (纬狮物流) desde China a Latinoamérica y EE. UU.: códigos WSH…YQ y AR, escaneos WSO/WSD, entrega local y correo info@360lion.com.
 slug: seguimiento-360lion
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Para rastrear un paquete de 360Lion (*360Lion Express*, *纬狮物流*, fundado en Shenzhen en 2015), pega tu código `WSH…YQ` (por ejemplo `WSH` + país de 2 letras + 10 dígitos + `YQ`) o `AR` + 10 dígitos (Argentina) en el cuadro superior o en [360lion.com/en/](https://www.360lion.com/en/) (hasta 50 guías a la vez). 360Lion opera líneas dedicadas de paquetería pequeña desde China a 15 países de Latinoamérica y a EE. UU. para vendedores en Mercado Libre, Amazon, AliExpress, Shopee, SHEIN y Temu, y traspasa la entrega final a un socio local (`handover to lastmile`); su correo de consultas de paquetes es `customerservice@360lion.com`.
@@ -50,7 +50,7 @@ Como 360Lion contrata con la tienda online o marketplace y no con el comprador, 
 
 **Sin cambios entre China y el destino.** Los vuelos de larga distancia de China a Latinoamérica y las colas aduaneras suelen dejar huecos de varios días entre `departed from airport` (`WSO04`) y `arrived at airport` (`WSD00`). Consulta [por qué deja de actualizarse el seguimiento](guide:tracking-not-updating).
 
-**Entrega local sin segundo código.** Peek sigue los avisos del transportista local mediante el rastreador de 360Lion bajo tu código `WSH` o `AR` y no muestra un segundo número local. Si falla el reparto y necesitas el contacto o la referencia del socio local, pregúntaselo al vendedor o escribe al área de consultas de paquetes de 360Lion.
+**Entrega local.** Peek sigue los avisos del transportista local mediante el rastreador de 360Lion bajo tu código `WSH` o `AR`, y muestra el número propio de ese transportista cuando 360Lion lo da, como en México, Brasil y Chile. Si falla el reparto y necesitas el contacto o la referencia del socio local, pregúntaselo al vendedor o escribe al área de consultas de paquetes de 360Lion.
 
 **Entregado, dañado o perdido.** Consulta primero con tu familia, vecinos y conserjería si el paquete marca `Delivered`; si falta o llega dañado, documenta todo y abre una disputa con el vendedor o marketplace antes de que venza la protección al comprador. Consulta [entregado pero no recibido](guide:delivered-not-received), [paquete dañado](guide:damaged-parcel), [paquete perdido](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
 
@@ -68,7 +68,7 @@ Contactos publicados en la [página de contacto de 360Lion](https://www.360lion.
 
 [Peek](/) consulta automáticamente a 360Lion al introducir un código `WSH...YQ` (como `WSHMX4829173640YQ`, dígitos inventados) — donde 360Lion es el único candidato — o un código `AR` + 10 dígitos (como `AR4829173640`), en el que Peek consulta a 360Lion junto con [Colis Privé](carrier:colis-prive) o [Aramex Australia](carrier:aramex-au), según tu país, y muestra «360Lion tiene este paquete.» cuando 360Lion responde. Los códigos `JTC` los asigna a J&T Express Colombia. Pegar un enlace `toms.360lion.com/track?trackNumber=` selecciona 360Lion directamente; si no, pulsa «Cambiar» al añadirlo o «Cambiar transportista» en la ficha del paquete y elige 360Lion (buscar «360Lion Express», «WSH» o «纬狮物流» también lo encuentra).
 
-Peek lee directamente el seguimiento de 360Lion y muestra la fase («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas», «Enviado de vuelta» o «Entregado»), el texto de cada escaneo (el del transportista de última milla cuando 360Lion lo transmite, o el inglés de 360Lion), el lugar como nombre de país o código de aeropuerto de tres letras, el país de destino y la hora de entrega. Cada escaneo incluye el huso horario de su ubicación, como `+8` en China y `-3` en Argentina, y se muestra en la hora de tu dispositivo. Peek descarta la barra de progreso de la web, el país de origen, el contador de días en tránsito y el comprobante de entrega; el rastreador de 360Lion no da fecha prevista, nombre de servicio ni peso.
+Peek lee directamente el seguimiento de 360Lion y muestra la fase («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas», «Enviado de vuelta» o «Entregado»), el texto de cada escaneo (el del transportista de última milla cuando 360Lion lo transmite, o el inglés de 360Lion), el lugar como nombre de país o código de aeropuerto de tres letras, el país de destino y la hora de entrega. Cada escaneo incluye el huso horario de su ubicación, como `+8` en China y `-3` en Argentina, y se muestra en la hora de tu dispositivo. El rastreador de 360Lion no da fecha prevista, nombre de servicio ni peso.
 
 Mientras tienes el paquete abierto en Peek, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos; el día en que 360Lion muestra `out for delivery`, cada 2 minutos desde las 6:00 hora local del lugar del último escaneo mientras el seguimiento de 360Lion responda. En el resto de casos comprueba cada hora. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras 12 horas solo en «Etiqueta creada» o «Admitido por el transportista», o tras dos días sin novedades, comprueba cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando el seguimiento de 360Lion no responde y Peek sigue el paquete únicamente mediante servicios de seguimiento, comprueba cada hora, cada 3 horas tras un día sin cambios y hasta cada 15 minutos el día de reparto mientras lo tengas abierto o tengas las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 
@@ -92,7 +92,7 @@ Puedes elegir los avisos «Cada escaneo», «Pasos importantes» o «Solo la ent
 
 ### ¿Quién reparte localmente los paquetes de 360Lion?
 
-Un servicio postal o mensajería local del país de destino, cuyos eventos suelen aparecer dentro del mismo código en 360Lion; Peek no muestra un segundo número local. Si necesitas el dato del repartidor local tras un intento fallido, pídeselo al vendedor o a `info@360lion.com`.
+Un servicio postal o mensajería local del país de destino, cuyos eventos suelen aparecer dentro del mismo código en 360Lion. Si necesitas el dato del repartidor local tras un intento fallido, pídeselo al vendedor o a `info@360lion.com`.
 
 ### ¿Cómo contactar con 360Lion por un paquete atrasado o perdido?
 

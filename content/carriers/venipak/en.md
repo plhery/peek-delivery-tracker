@@ -3,7 +3,7 @@ title: Venipak tracking: statuses, lockers and missed deliveries
 description: Track a Venipak parcel in Lithuania, Latvia or Estonia: where the number is, what each status means, lockers, pickup points and how to reach Venipak.
 slug: venipak-tracking
 published: 2026-10-13
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Venipak is a courier that delivers parcels for shops in Lithuania, Latvia and Estonia, to your door, to one of its parcel lockers or to a pickup point. Enter the number on Venipak's tracking page for your country, or paste it in the box above. It comes from the shop, or, in Lithuania, from Venipak by SMS.
@@ -87,7 +87,7 @@ Venipak's scans carry no time zone: Peek reads them on the clock of the scan's p
 
 If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …"), and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Venipak" link. After three weeks that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Venipak gives no expected arrival day and no weight. Peek leaves out map coordinates, the parcel count and the recipient check, and can't contact Venipak for you.
+Venipak gives no expected arrival day and no weight. Peek can't contact Venipak for you.
 
 ## Questions about Venipak tracking
 

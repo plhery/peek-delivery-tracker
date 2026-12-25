@@ -3,7 +3,7 @@ title: Seguimento Latvijas Pasts: números, estados e cacifos
 description: Acompanha uma encomenda Latvijas Pasts (correios da Letónia): formato do código, significado dos estados, cacifos, entregas falhadas e contactos.
 slug: seguimento-latvijas-pasts
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Latvijas Pasts é o operador postal estatal da Letónia e dispõe da maior rede de cacifos de encomendas do país. Podes acompanhar um envio em [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) — que abre em letão e tem seletor de idioma (incluindo inglês) — ou colar o número na caixa acima. O código vem na mensagem de envio da loja ou do remetente, ou no SMS do estafeta antes da entrega.
@@ -99,7 +99,7 @@ O [Peek](/) associa imediatamente à Latvijas Pasts qualquer número postal que 
 
 Uma encomenda vinda do estrangeiro é seguida primeiro no correio de origem. Quando esse correio indica a Letónia como destino (ou não indica destino e estás na Letónia), o Peek consulta também a Latvijas Pasts com o mesmo número e muda para ela assim que houver um registo recente, mantendo o histórico anterior. Para a acompanhar logo na Latvijas Pasts, escolhe «Latvijas Pasts» em «Alterar» ao adicionar ou «Alterar transportadora» numa encomenda já guardada.
 
-As horas da Latvijas Pasts não trazem fuso horário: o Peek lê-as na hora local do local do registo (hora da Letónia para postos letões). Pode mostrar o posto onde o volume aguarda levantamento, mas não traz data estimada de chegada nem peso.
+As horas da Latvijas Pasts não trazem fuso horário: o Peek lê-as na hora local do local do registo (hora da Letónia para postos letões). Pode mostrar o posto onde o volume aguarda levantamento.
 
 O Peek verifica até de 10 em 10 minutos enquanto a encomenda está aberta na app ou no dia da entrega com notificações ativas; no dia em que a Latvijas Pasts coloca o volume em distribuição, a partir das 6:00 hora local (hora letã para postos letões), verifica de 2 em 2 minutos enquanto o rastreador próprio da Latvijas Pasts responder. Caso contrário, verifica de hora a hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Depois de 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», ou dois dias sem novidades, verifica de hora a hora mesmo com a encomenda aberta, e de 6 em 6 horas após sete dias em «Etiqueta criada». Se o rastreador da Latvijas Pasts não responder e o Peek tiver de recorrer a serviços de seguimento, verifica de hora a hora, de 3 em 3 horas após um dia sem novo registo e, no dia da distribuição, até de 15 em 15 minutos enquanto a encomenda estiver aberta ou com notificações ativas. Quando outra transportadora assume a entrega, o Peek segue o ritmo dela. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

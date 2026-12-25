@@ -3,7 +3,7 @@ title: Suivi Pitney Bowes : numéros UPAA, UPBE et PBX expliqués
 description: Suis un colis Pitney Bowes (comme une commande eBay internationale) : formats UPAA, UPBE et PBX, sens des statuts et qui assure la livraison.
 slug: suivi-pitney-bowes
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Pitney Bowes expédie des colis à l'international : dans le code de Peek, ses numéros correspondent à des commandes eBay expédiées depuis les États-Unis et le Royaume-Uni, ainsi qu'à ses autres envois vers l'étranger. Dans les historiques présents dans le code de Peek, le colis passe par un centre d'expédition Pitney Bowes puis part vers le pays de l'acheteur, où un partenaire — comme la poste nationale — assure la livraison. Le numéro commence par UPAA, UPBE ou PBX et vient du vendeur ou de la place de marché : colle-le dans le champ ci-dessus. Le suivi propre à Pitney Bowes se trouve sur trackpb.shipment.co.
@@ -102,7 +102,7 @@ Pitney Bowes achemine le colis pour le vendeur ou la place de marché ; adresse-
 
 [Peek](/) reconnaît immédiatement Pitney Bowes à partir d'un numéro UPAA, UPBE ou PBX (« Transporteur détecté ») et interroge son suivi avec ce seul numéro : ni code postal ni compte. Un lien de suivi provenant de trackpb.shipment.co ou parceltracking.pb.com fonctionne aussi. Si tu ne disposes que du numéro du premier transporteur ou de celui de la poste, colle-le tout de même : Peek suit plus de 5 500 transporteurs. Choisir Pitney Bowes avec « Changer » pour un autre format ne sert pas : Peek indique qu'il « n’émet pas de numéros comme celui-ci ».
 
-Peek affiche le statut, chaque ligne avec son lieu et le poids dans tes unités (le suivi les fournit en livres et en onces). Il écarte le lien et le numéro du transporteur suivant. Le suivi ne fournissant ni date prévue de livraison ni preuve de livraison, Peek n'affiche ni l'une ni l'autre. « Ouvrir le site Pitney Bowes » sur la page du colis ouvre le numéro sur le suivi de Pitney Bowes.
+Peek affiche le statut, chaque ligne avec son lieu et le poids dans tes unités (le suivi les fournit en livres et en onces). Le suivi ne fournissant ni date prévue de livraison ni preuve de livraison, Peek n'affiche ni l'une ni l'autre. « Ouvrir le site Pitney Bowes » sur la page du colis ouvre le numéro sur le suivi de Pitney Bowes.
 
 Peek ne transfère pas le colis à la poste : les scans de la poste arrivent via le suivi de Pitney Bowes. Lorsque celui-ci est injoignable ou ne peut lire le colis, Peek interroge des services de suivi et affiche leur historique dans leurs propres termes.
 

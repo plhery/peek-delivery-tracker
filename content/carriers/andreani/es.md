@@ -3,7 +3,7 @@ title: Seguimiento Andreani: números y estados en Argentina
 description: Sigue un envío de Andreani en Argentina: cómo son sus números de 15 dígitos, qué significa cada estado del seguimiento y qué hacer si se detiene.
 slug: seguimiento-andreani
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Andreani es una empresa de envíos de paquetes en Argentina. El catálogo de Peek la incluye en Argentina y Brasil, también como Correo Andreani y Grupo Logístico Andreani. Si compraste por internet, la tienda puede enviarlo con Andreani: el número de seguimiento aparece en el correo de envío de la tienda o en la página de tu pedido. Pega el número, o un enlace de seguimiento de andreani.com, en la casilla de arriba. El rastreador propio de Andreani está en andreani.com; Peek consulta ese seguimiento y esta página explica cada paso.
@@ -43,7 +43,7 @@ El seguimiento de Andreani agrupa sus avisos bajo encabezados en español. Los c
 
 Las sucursales y localidades de esta tabla son solo ejemplos: en tu envío verás las de tu recorrido. `C.a.b.a.` corresponde a la Ciudad Autónoma de Buenos Aires.
 
-Peek muestra cada línea con el texto original de Andreani, bajo una etapa propia. Si aparece una línea que Peek todavía no conoce, toma la etapa de su encabezado: cualquier línea bajo `En camino` aparece como «En tránsito». Peek elimina los números de documento de identidad de las líneas. Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
+Peek muestra cada línea con el texto original de Andreani, bajo una etapa propia. Si aparece una línea que Peek todavía no conoce, toma la etapa de su encabezado: cualquier línea bajo `En camino` aparece como «En tránsito». Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
 ## Cómo entrega Andreani en Argentina
 
@@ -89,7 +89,7 @@ Un número de 15 dígitos no basta para que [Peek](/) sepa solo por su forma que
 
 **Cualquier otro número.** Elige Andreani tú mismo: pulsa «Cambiar» y busca Andreani en «Todos los transportistas» o mediante el buscador. Para números que empiezan por `36000`, `31000` o `30000`, también sale bajo «Encaja con este número». En un paquete ya añadido, usa «Cambiar transportista». Para Andreani, Peek admite de 6 a 30 letras y dígitos, con al menos un dígito; en cualquier otro caso, indica que Andreani «no emite números como este».
 
-**Qué muestra Peek.** Peek consulta directamente el rastreador de Andreani, la misma consulta que hace su página web. Para cada movimiento muestra la frase de Andreani, su etapa (tabla de arriba), la sucursal y la hora. Las horas de Andreani usan el horario de Argentina, que tiene una sola zona horaria y sin cambio de hora; Peek las convierte a la zona horaria de tu dispositivo. El rastreador de Andreani también muestra el nombre del remitente, el nombre del conductor, observaciones, ubicación en mapa y barra de progreso; Peek omite todo eso. Muestra la fecha límite de entrega que promete Andreani, cuando la da, y, si el paquete espera en una sucursal, la sucursal y el último día para retirarlo.
+**Qué muestra Peek.** Peek consulta directamente el rastreador de Andreani, la misma consulta que hace su página web. Para cada movimiento muestra la frase de Andreani, su etapa (tabla de arriba), la sucursal y la hora. Las horas de Andreani usan el horario de Argentina, que tiene una sola zona horaria y sin cambio de hora; Peek las convierte a la zona horaria de tu dispositivo. El rastreador de Andreani también muestra el nombre del remitente, el nombre del conductor, observaciones, ubicación en mapa y barra de progreso. Peek muestra la fecha límite de entrega que promete Andreani, cuando la da, y, si el paquete espera en una sucursal, la sucursal y el último día para retirarlo.
 
 **Cuando Andreani no responde.** Peek consulta en su lugar servicios de seguimiento y muestra sus avisos con sus propias palabras. Peek no conoce traspasos de Andreani a otro transportista, así que sigue el envío con Andreani hasta el final.
 

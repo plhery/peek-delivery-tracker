@@ -3,7 +3,7 @@ title: Śledzenie Chunghwa Post: numer TW, statusy i odprawa celna
 description: Jak śledzić paczkę Chunghwa Post z Tajwanu lub na Tajwan: format numeru z końcówką TW, chińskie statusy, doręczenie przez Pocztę Polską i cło.
 slug: chunghwa-post-tracking
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chunghwa Post (中華郵政, Chunghwa Post Co., Ltd.) to narodowy operator pocztowy Tajwanu – państwowa spółka należąca w całości do Ministerstwa Transportu i Komunikacji, prowadząca oprócz usług pocztowych także rachunki oszczędnościowe oraz ubezpieczenia na życie. Przesyłkę sprawdzisz w oficjalnym serwisie [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) (po angielsku lub chińsku) albo wkleisz jej numer w pole powyżej. Numer nadania znajduje się na dowodzie nadania otrzymanym w placówce – przy zakupach z Tajwanu poproś o niego sprzedawcę lub sklep. Wyszukiwarka Chunghwa Post wymaga przepisania kodu z obrazka (Captcha) i obejmuje wyłącznie przesyłki nadane w ciągu ostatnich sześciu miesięcy.
@@ -41,7 +41,7 @@ Peek rozpoznaje poniższe zdarzenia w tradycyjnym języku chińskim Chunghwa Pos
 | `到達寄達地投遞局` | Przesyłka z zagranicy dotarła do swojego urzędu doręczeń na Tajwanie. |
 | `安排投遞中` | W urzędzie doręczeń, przygotowywana do wydania listonoszowi lub kurierowi. |
 | `郵件投遞中` | Wydana do doręczenia („W doręczeniu”). |
-| `投遞不成功` | Nieudana próba doręczenia („Próba doręczenia”). Powód oraz ewentualny zwrot do nadawcy znajdują się w kolumnie uwag, której Peek nie pobiera – sprawdź ją w serwisie Chunghwa Post. |
+| `投遞不成功` | Nieudana próba doręczenia („Próba doręczenia”). Powód oraz ewentualny zwrot do nadawcy są podane w nawiasie. |
 | `投遞成功` | Doręczona („Dostarczona”). |
 | `出口國際郵件交寄註銷` | Eksport anulowano, a przesyłka wraca do nadawcy. Doręczenie po tym zdarzeniu Peek pokazuje jako „Zwrócona nadawcy”. |
 
@@ -88,7 +88,7 @@ Godziny pracy podane są według czasu tajwańskiego (`UTC+8`, bez zmiany na cza
 
 [Peek](/) od razu rozpoznaje jako Chunghwa Post 13-znakowy numer złożony z dwóch liter, dziewięciu cyfr i `TW`, gdy pierwszą literą jest `C`, `E`, `L` lub `R` (albo prefiksem `FT`, `FZ` bądź `UC`) i zgadza się cyfra kontrolna; przy błędnej cyfrze sprawdź pokwitowanie. Działają też linki `CSController?MAILNO=`. Numer `UH…TW` jest po samym kształcie przypisywany do poczty międzynarodowej (Chunghwa Post możesz wskazać ręcznie przyciskiem „Zmień” lub „Zmień przewoźnika”), natomiast pozostałe kody `U…TW` oraz 14- i 20-cyfrowe numery krajowe są odrzucane przez adapter Chunghwa Post („nie wydaje takich numerów”).
 
-Peek odczytuje międzynarodową wyszukiwarkę Chunghwa Post i pokazuje każdy skan wraz z urzędem (gdy to możliwe, chińska nazwa urzędu zostaje przypisana do miasta). Zdarzenia z tajwańskich jednostek są odczytywane w strefie `Asia/Taipei` i przeliczane na Twój czas lokalny („Godziny w twojej strefie czasowej: …”), a skany z zagranicy są odczytywane w czasie lokalnym wskazanego kraju i również przeliczane. Chunghwa Post nie podaje przewidywanej daty doręczenia ani wagi, a Peek pomija boczną kolumnę uwag.
+Peek odczytuje międzynarodową wyszukiwarkę Chunghwa Post i pokazuje każdy skan wraz z urzędem (gdy to możliwe, chińska nazwa urzędu zostaje przypisana do miasta). Zdarzenia z tajwańskich jednostek są odczytywane w strefie `Asia/Taipei` i przeliczane na Twój czas lokalny („Godziny w twojej strefie czasowej: …”), a skany z zagranicy są odczytywane w czasie lokalnym wskazanego kraju i również przeliczane. Chunghwa Post nie podaje przewidywanej daty doręczenia ani wagi.
 
 Dla numeru zakończonego na `TW` Peek odpytuje również operatora pocztowego kraju, z którego sprawdzasz przesyłkę – z Polski [Pocztę Polską](carrier:poczta-polska) – i przełącza na niego śledzenie po pojawieniu się aktualnych skanów, zachowując wcześniejszą historię z Tajwanu. W drugą stronę, gdy poczta nadania wskazuje Tajwan jako kraj docelowy, Peek pyta Chunghwa Post o ten sam numer pocztowy, o ile nie zaczyna się on na literę `U`.
 

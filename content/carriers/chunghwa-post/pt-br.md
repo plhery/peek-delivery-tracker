@@ -3,7 +3,7 @@ title: Rastreamento Chunghwa Post (Taiwan): códigos e status
 description: Rastreie uma encomenda Chunghwa Post de Taiwan à Europa: formato do código TW, significado dos status em chinês, onde acompanhar e quem procurar.
 slug: rastreamento-chunghwa-post
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Chunghwa Post (中華郵政) é o correio nacional de Taiwan, uma empresa estatal que também opera contas de poupança e seguros de vida. Rastreie um objeto no [serviço Track & Trace](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201), em inglês ou chinês, ou cole o código no campo acima. O número consta no recibo de postagem do remetente; portanto, para uma encomenda vinda de Taiwan, peça-o ao remetente ou à loja. O rastreador exige um código em imagem (Captcha) e cobre apenas objetos postados nos últimos seis meses.
@@ -41,7 +41,7 @@ Estas são as movimentações que o Peek reconhece, no chinês da Chunghwa Post,
 | `到達寄達地投遞局` | Um objeto vindo do exterior chegou à sua unidade de distribuição em Taiwan. |
 | `安排投遞中` | Na unidade de entrega, aguardando sair em rota. |
 | `郵件投遞中` | Saiu para entrega. |
-| `投遞不成功` | A entrega não foi realizada. O motivo, e uma eventual devolução ao remetente, constam numa observação que o Peek omite: consulte o rastreador da Chunghwa Post. |
+| `投遞不成功` | A entrega não foi realizada. O motivo, e uma eventual devolução ao remetente, vêm em seguida, entre parênteses. |
 | `投遞成功` | Entregue. |
 | `出口國際郵件交寄註銷` | A exportação foi cancelada e o objeto volta ao remetente. Uma entrega depois disso aparece no Peek como "Devolvida ao remetente". |
 
@@ -105,7 +105,7 @@ Ligando do exterior, disque +886 e tire o primeiro 0 dos números (03) e (04), c
 
 O [Peek](/) reconhece de imediato duas letras, nove dígitos e `TW` como Chunghwa Post quando a primeira letra é C, E, L ou R (ou as letras são FT, FZ ou UC) e o dígito verificador, o último dos nove, está correto. Com um dígito incorreto, o Peek não identifica como Chunghwa Post: confira o código no recibo. Links do rastreador da Chunghwa Post no formato `CSController?MAILNO=` também funcionam. O Peek não identifica códigos UH como Chunghwa Post apenas pelo formato e não lê números domésticos de 14 ou 20 dígitos da Chunghwa Post: cole-os mesmo assim, pois o Peek acompanha mais de 5.500 transportadoras.
 
-O Peek consulta o rastreador internacional da Chunghwa Post e exibe cada movimentação junto da unidade que a registrou (uma unidade escrita em chinês aparece pelo nome da cidade quando o Peek consegue localizá-la). Ele reconhece as etapas das linhas listadas na tabela acima. O Peek lê as movimentações da própria Chunghwa Post no horário de Taiwan, e as feitas no exterior no horário local do correio que as registrou. A Chunghwa Post não informa previsão de entrega nem peso, e o Peek omite as observações ao lado de cada movimentação.
+O Peek consulta o rastreador internacional da Chunghwa Post e exibe cada movimentação junto da unidade que a registrou (uma unidade escrita em chinês aparece pelo nome da cidade quando o Peek consegue localizá-la). Ele reconhece as etapas das linhas listadas na tabela acima. O Peek lê as movimentações da própria Chunghwa Post no horário de Taiwan, e as feitas no exterior no horário local do correio que as registrou. A Chunghwa Post não informa previsão de entrega nem peso.
 
 Para um código terminado em `TW`, o Peek também consulta o correio nacional do país de onde você rastreia, usando o mesmo código: Poste Italiane na Itália, DHL na Alemanha, Correos na Espanha, Royal Mail no Reino Unido (Parcelforce para EMS). Ele passa a acompanhar esse correio assim que ele mostrar movimentações novas, mantendo o histórico da Chunghwa Post. No sentido inverso, quando o rastreamento do seu correio indica Taiwan como destino, o Peek consulta a Chunghwa Post com o número do seu correio, exceto se começar por U.
 

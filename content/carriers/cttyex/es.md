@@ -3,7 +3,7 @@ title: Seguimiento CTTYEX: códigos CTTY…CN, estados y hora Pekín
 description: Rastrea un paquete de CTTYEX (诚泰通运) desde Shenzhen: formato CTTY…CN, escaneos en inglés en su web china, hora de Pekín y seguimiento con Peek.
 slug: seguimiento-cttyex
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 CTTYEX es *Shenzhen Chengtai Tongyun International Logistics* (`深圳诚泰通运国际物流`, abreviado `诚泰通运`), un transitario de comercio electrónico transfronterizo con sede en Shenzhen (China continental) que envía paquetes al extranjero para vendedores online. Su web indica que nació en 2011, cubre más de 200 países y regiones, cuenta con más de seis sucursales en China continental y trabaja para vendedores de Amazon, Wish, Tophatter, VOVA y Shopify con vuelos chárter a Estados Unidos, Reino Unido, Canadá, Alemania y Australia. Sus códigos siguen el patrón `CTTY`, diez dígitos y `CN` (`CTTY` por *Chengtai Tongyun*): búscalo en [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) o pégalo en el cuadro superior.
@@ -88,7 +88,7 @@ La [página 联系我们 (contacto) de CTTYEX](https://www.cttyvip888.com/assets
 
 [Peek](/) identifica a CTTYEX al instante por el formato `CTTY…CN` («Transportista detectado»), exclusivo de CTTYEX en su catálogo, o al pegar un enlace de `cttyvip888.com` con el número tras `nos=` (si eliges CTTYEX a mano para algo fuera de 8 a 40 letras y dígitos con al menos un dígito, indica que «no emite números como este»).
 
-Peek lee estado, escaneos y país de destino desde el rastreador de CTTYEX: cuando una fila en el extranjero empieza por ciudad (o ciudad y estado), la convierte en localidad del paso eliminando el código postal, omite duplicados y teléfonos, y convierte cada hora desde la hora de Pekín (`UTC+8`) a la zona de tu dispositivo («Horas en tu zona horaria: …») para cuadrar las fechas con tu día. El estado obedece al escaneo reconocido más reciente (y al resumen solo si ninguno tiene etapa); al no existir fecha estimada, peso ni segundo operador, Peek mantiene el seguimiento en CTTYEX hasta el final.
+Peek lee estado, escaneos y país de destino desde el rastreador de CTTYEX: cuando una fila en el extranjero empieza por ciudad (o ciudad y estado), la convierte en localidad del paso, omite duplicados y convierte cada hora desde la hora de Pekín (`UTC+8`) a la zona de tu dispositivo («Horas en tu zona horaria: …») para cuadrar las fechas con tu día. El estado obedece al escaneo reconocido más reciente (y al resumen solo si ninguno tiene etapa); al no existir fecha estimada, peso ni segundo operador, Peek mantiene el seguimiento en CTTYEX hasta el final.
 
 Peek comprueba hasta cada 10 minutos con el paquete abierto o el día de entrega con notificaciones activas; el resto del tiempo, y tras 12 h en «Etiqueta creada» / «Admitido por el transportista» o dos días sin cambios, cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Para las notificaciones, eliges «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar con CTTYEX ni con el vendedor por ti.
 

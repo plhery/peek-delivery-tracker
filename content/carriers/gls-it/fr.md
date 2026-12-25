@@ -3,7 +3,7 @@ title: Suivi GLS Italy : numéros, statuts et livraisons manquées
 description: Suivre un colis GLS en Italie : numéro d'expédition, statuts anglais GLS Italy, livraisons manquées, GLS Points, giacenza et contacts.
 slug: suivi-gls-italy
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GLS Italy est la branche italienne du groupe GLS, un réseau de dépôts locaux (chacun appelé *Sede*) gérés en franchise sous GLS Italy S.p.A. Suis un colis sur [la page Track & Trace de GLS](https://gls-group.com/IT/en/online-services/track-trace/), dans l'application gratuite GLS ou en collant le numéro dans le champ ci-dessus. Le numéro est fourni par l'expéditeur, en général le magasin, au départ du colis.
@@ -83,7 +83,7 @@ Canaux de GLS Italy :
 
 Les heures de scan de GLS Italy n'incluent pas de fuseau horaire : Peek les lit à l'heure italienne et affiche l'historique propre à GLS Italy. Lorsque le dernier scan porte un jour sans heure, Peek complète les dates via les services de suivi universels qui connaissent le colis. Le poids s'affiche aussi.
 
-Le jour de livraison prévu affiché est celui qu'annonce un scan du dépôt (le prochain jour ouvré ou dans les prochains jours ouvrés) ou celui que tu réserves après une livraison manquée : GLS l'écrit `Consegna prenotata il` suivi de la date, en italien même au milieu de ses statuts anglais. Quand GLS dépose le colis dans un GLS Point, Peek affiche le nom et l'adresse du point. Il n'affiche pas l'expéditeur et laisse de côté ton nom ; ta ville, que GLS donne avec l'adresse de livraison, marque la fin du trajet sur ta propre carte, et les liens partagés ne la montrent jamais. Un colis réacheminé ou retourné sous un nouveau numéro n'est pas suivi, et les anciens envois ressortent comme introuvables.
+Le jour de livraison prévu affiché est celui qu'annonce un scan du dépôt (le prochain jour ouvré ou dans les prochains jours ouvrés) ou celui que tu réserves après une livraison manquée : GLS l'écrit `Consegna prenotata il` suivi de la date, en italien même au milieu de ses statuts anglais. Quand GLS dépose le colis dans un GLS Point, Peek affiche le nom et l'adresse du point. Ta ville, que GLS donne avec l'adresse de livraison, marque la fin du trajet sur ta propre carte, et les liens partagés ne la montrent jamais. Un colis réacheminé ou retourné sous un nouveau numéro n'est pas suivi, et les anciens envois ressortent comme introuvables.
 
 ## Questions sur le suivi GLS en Italie
 

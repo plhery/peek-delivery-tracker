@@ -3,7 +3,7 @@ title: Urmărire CNE Express: cod 3A5V, statusuri și contact
 description: Urmărește un colet CNE Express (递一物流) din China: formatul 3A5V, statusuri Arrived at destination și vamă, parteneri locali, timp de tranzit și contact.
 slug: cne-express-urmarire-colet
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Urmărește un colet CNE Express (递一物流, CNE EXPRESS CO LTD, fondată în Shanghai în 2003) din China lipind numărul `3A5V` urmat de 9 cifre în caseta de mai sus sau pe [pagina de urmărire în engleză CNE](https://www.cne.com/en/track). CNE expediază comenzi transfrontaliere pentru vânzători de pe eBay, Walmart, TikTok, Temu și SHEIN și predă livrarea finală unor parteneri locali precum USPS, Royal Mail, DHL, La Poste, Evri, GLS sau DPD — verifică `Last mile number` sub `Shipment Information` la CNE sau lasă Peek să preia automat predările recunoscute.
@@ -103,7 +103,7 @@ CNE nu afișează un e-mail de suport clienți; celelalte birouri din China dese
 
 [Peek](/) recunoaște imediat CNE Express după un cod `3A5V` („Detected carrier”). Un link de urmărire cne.com cu `?no=` încadrează coletul la CNE Express indiferent de format; dacă linkul are mai multe numere, Peek îl preia pe primul. Pentru orice alt cod CNE, lipește-l oricum (Peek urmărește peste 5.500 de curieri). Când forma se potrivește mai multor curieri, Peek afișează „Checking tracking services…” în timp ce verifică; dacă nu se potrivește niciunuia, îl caută după adăugare. Dacă Peek nu selectează CNE, apasă „Change” și alege CNE Express sub „All carriers” (funcționează și căutarea `CNE` sau `递一物流`), ori folosește „Change carrier” pe un colet deja adăugat.
 
-Peek citește direct sistemul CNE: statusul, fiecare linie cu locul ei, țara de destinație și curierul local când CNE numește unul dintre cei trei de mai sus cu codul său. Citește `Arrived at destination` și predarea către curierul local pe ora Beijingului, deduce fusul celorlalte linii după loc sau etapă și afișează fiecare oră în fusul dispozitivului tău. Omite numărul de comandă al vânzătorului, site-ul și telefonul curierului local, precum și dovada livrării CNE. CNE nu oferă dată estimată de livrare sau greutate.
+Peek citește direct sistemul CNE: statusul, fiecare linie cu locul ei, țara de destinație și curierul local când CNE numește unul dintre cei trei de mai sus cu codul său. Citește `Arrived at destination` și predarea către curierul local pe ora Beijingului, deduce fusul celorlalte linii după loc sau etapă și afișează fiecare oră în fusul dispozitivului tău. CNE nu oferă dată estimată de livrare sau greutate.
 
 Când CNE indică curierul local și codul acestuia, Peek întreabă și acel curier: unul dintre cei trei de mai sus, poșta țării tale pentru un număr poștal internațional (două litere, nouă cifre, două litere) sau curierul unic indicat de formatul codului. Odată ce acel curier afișează o scanare cel puțin la fel de recentă ca ultima de la CNE, Peek continuă urmărirea acolo păstrând istoricul CNE.
 

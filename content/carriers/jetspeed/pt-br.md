@@ -3,7 +3,7 @@ title: Rastreamento JETSPEED no Brasil: código JSD e alfândega
 description: Rastreie encomenda JETSPEED (JSD) da China para o Brasil: formato do código, status em inglês, etapas pré-escritas, impostos da Receita e contato.
 slug: rastreamento-jetspeed
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 A JETSPEED (`捷速达国际快运有限公司`, Jetspeed Express, fundada em 2012) é uma operadora chinesa de logística internacional com polos em Shenzhen, Hong Kong e Xangai que atua em expresso internacional, frete aéreo e marítimo, rotas entre o Delta do Rio das Pérolas e Hong Kong e logística de e-commerce. Para acompanhar uma encomenda vinda da China para o Brasil, cole o código `JSD` de 15 caracteres (ou o link de `jetspeed-express.com`) no campo acima ou consulte na [página de rastreamento da JETSPEED](https://www.jetspeed-express.com/cms/c/orders). Ainda sem código? Veja [como encontrar o número de rastreio](guide:find-tracking-number).
@@ -87,7 +87,7 @@ Para compras online, fale primeiro com o vendedor. Lido em 22 de dezembro de 202
 
 Cole seu código `JSD` (`JSD482917360514`, inventado) ou link de `jetspeed-express.com` no [Peek](/). Para outra referência (6–40 letras e dígitos), toque em "Trocar" ao adicionar (ou "Trocar transportadora" depois) e escolha JETSPEED (a busca por `Jetspeed Express` ou `捷速达` também funciona).
 
-O Peek lê o rastreador da JETSPEED diretamente, mostra o estágio, os locais, o país de destino e os horários no seu fuso, e separa as etapas pré-escritas das leituras reais. "Abrir o site de JETSPEED" abre o pacote no rastreador da JETSPEED. O Peek não exibe previsão de entrega, não recebe código local da JETSPEED (adicione o código nacional da loja como outra encomenda) e não contata a JETSPEED nem a loja por você.
+O Peek lê o rastreador da JETSPEED diretamente, mostra o estágio, os locais, o país de destino e os horários no seu fuso, e separa as etapas pré-escritas das leituras reais. "Abrir o site de JETSPEED" abre o pacote no rastreador da JETSPEED. O Peek não recebe código local da JETSPEED (adicione o código nacional da loja como outra encomenda) e não contata a JETSPEED nem a loja por você.
 
 ## Perguntas sobre o rastreamento JETSPEED
 

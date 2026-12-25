@@ -3,7 +3,7 @@ title: Tracciamento Jadlog: 14 cifre, Pickup, Predict e stati
 description: Traccia un pacco Jadlog in Brasile: codici a 14 cifre, stati in portoghese e Geopost, punti Jadlog Pickup, SMS Predict da 1 ora e assistenza.
 slug: tracciamento-jadlog
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Jadlog è uno dei maggiori operatori brasiliani di spedizioni espresse e logistica e-commerce ed è la controllata brasiliana del gruppo europeo Geopost (insieme a DPD, Chronopost, SEUR, BRT e Speedy). In Brasile opera con oltre 500 franchising che coprono circa 5.000 comuni, più di 7.000 veicoli e oltre 4.000 negozi partner Jadlog Pickup. Puoi controllare una spedizione nel riquadro `RASTREIE SUA ENCOMENDA` sulla [home page di Jadlog](https://www.jadlog.com.br/jadlog/home), oppure incollare il codice a 14 cifre nel campo qui sopra.
@@ -71,7 +71,7 @@ La pagina [Atendimento di Jadlog](https://www.jadlog.com.br/jadlog/atendimento) 
 
 Poiché i numeri a 14 cifre sono condivisi tra i corrieri Geopost/DPD nel mondo, [Peek](/) usa la tua posizione per decidere chi interrogare per primo. In Brasile Peek interroga prima Jadlog tra i candidati a 14 cifre (prima delle filiali europee DPD, Chronopost, SEUR e BRT) e mostra «Jadlog ha questo pacco.» non appena Jadlog lo conferma. Fuori dal Brasile Peek usa Jadlog come alternativa: controlla prima i corrieri europei Geopost e poi Jadlog se nessuno trova il numero. Incollare un link `jadlog.com.br/jadlog/captcha?cte=` identifica direttamente Jadlog ovunque; altrimenti tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda del pacco e seleziona Jadlog (anche cercando «DPD Brazil»).
 
-Peek interroga direttamente l’API pubblica di Geopost per Jadlog senza richiedere codice postale né CPF. Mostra la fase corrente («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Consegnato»), la cronologia sintetica delle scansioni (in inglese dall’API Geopost o in portoghese quando arriva dal tracker locale Jadlog) e l’orario di consegna. Data prevista di consegna, peso, indirizzi dei punti Jadlog Pickup e nomi o firme del destinatario non compaiono in Peek.
+Peek interroga direttamente l’API pubblica di Geopost per Jadlog senza richiedere codice postale né CPF. Mostra la fase corrente («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Consegnato»), la cronologia sintetica delle scansioni (in inglese dall’API Geopost o in portoghese quando arriva dal tracker locale Jadlog) e l’orario di consegna.
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti; nel giorno in cui il pacco va in consegna, ogni 2 minuti dalle 6:00 ora locale, finché il tracciamento di Jadlog risponde. Altrimenti Peek controlla ogni ora. Dopo 12 ore con solo «Etichetta creata» o «Preso in carico», o dopo due giorni senza novità, controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando il tracciamento di Jadlog non risponde e Peek segue il pacco solo tramite servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo una giornata senza movimenti e fino a ogni 15 minuti nel giorno in cui il pacco è in consegna, mentre lo tieni aperto o hai le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

@@ -3,7 +3,7 @@ title: J&T Express Australia -seuranta: JTAU-numerot ja tilat
 description: Seuraa J&T Express Australia -pakettia: miltä JTAU-numero näyttää, mitä seurantatilat tarkoittavat ja mitä tehdä, jos paketti myöhästyy tai katoaa.
 slug: jt-express-australia-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) on Kaakkois-Aasiassa ja Kiinassa toimivan J&T Express -pakettikonsernin australialainen tytäryhtiö. Se toimittaa paketteja Australiassa verkkokauppa-alustoille, brändeille ja jälleenmyyjille, mukaan lukien ulkomailta tulevat tilaukset niiden läpäistyä tullin. Jos kauppa lähetti tilauksesi J&T:llä, seurantanumero alkaa kirjaimilla `JTAU`: liitä se yllä olevaan kenttään tai tarkista se [J&T:n omassa seurannassa](https://www.jtexpress.au/tracking). Numero on tilauksen lähettäneellä kaupalla, sen toimitusvahvistussähköpostissa tai tilaussivullasi.
@@ -46,13 +46,13 @@ J&T:n seuranta ilmoittaa jokaisesta skannauksesta ajan ja yhden lauseen ilman te
 
 Taulukon ulkopuolinen lause käsitellään kaikkia kuljetusyhtiöitä koskevilla Peekin säännöillä; jos Peek ei tunnista lausetta, se näytetään J&T:n kirjoittamassa muodossa tilalla "In transit", ellei paketti ole jo jakelussa tai sitä pidemmällä, jolloin aiempi tila säilyy.
 
-J&T:n seurannassa osa lauseista päättyy J&T:n asiakaspalvelunumeroon tai kehotukseen soittaa sinne. Peek jättää tämän pois. Se poistaa myös hakasuluissa olevat tekstit, puhelinnumerot sekä kuriirien, kuljettajien ja lähettäjien nimet. Paketin lisännyt käyttäjä näkee, kuka sen kuittasi, vastaanotti tai nouti; jaettu linkki näyttää toimituksen tilana "Delivered" ilman nimeä. Koska skannaukset eivät kerro paikkaa, J&T:n seuranta ja Peek eivät pysty kertomaan, missä osavaltiossa tai terminaalissa paketti on.
+J&T:n seurannassa osa lauseista päättyy J&T:n asiakaspalvelunumeroon tai kehotukseen soittaa sinne. Peek jättää tämän pois. Paketin lisännyt käyttäjä näkee, kuka sen kuittasi, vastaanotti tai nouti; jaettu linkki näyttää toimituksen tilana "Delivered" ilman nimeä. Koska skannaukset eivät kerro paikkaa, J&T:n seuranta ja Peek eivät pysty kertomaan, missä osavaltiossa tai terminaalissa paketti on.
 
 ## J&T Express Australian toimitus ja toimitustodiste
 
 J&T rekrytoi toimituskumppaneita eri puolilta Australiaa, eli yrityksiä, jotka hoitavat viimeisen kilometrin jakelun ja noudot. Peekin koodin taustalla olevissa oikeissa paketeissa J&T:n kuriiri ottaa paketin jakeluun ja joko toimittaa sen tai ilmoittaa syyn toimituksen epäonnistumiseen. Peekin koodi ei näytä luovutusta toiselle kuljetusyhtiölle: J&T:n seuranta seuraa pakettia kotiovellesi asti.
 
-**Ulkomaisilta linjoilta tulevat paketit.** Kansainväliset kuljetuslinjat voivat luovuttaa paketteja J&T:lle Australiassa. Kiinalainen logistiikkayhtiö [Yanwen](carrier:yanwen) luovuttaa pakettinsa erissä saapumissatamassa, minkä jälkeen Yanwenin oma seuranta sisältää J&T:n lauseet, joista osan perässä on J&T:n asiakaspalvelunumero. Jos tilauksesi tuli Yanwen-numerolla, jatka sen seuraamista: Peek näyttää J&T:n skannaukset sen historiassa ilman kyseistä numeroa ja merkitsee J&T:n noudon tilaksi "In transit", koska paketti on ollut Yanwenilla jo pitkään.
+**Ulkomaisilta linjoilta tulevat paketit.** Kansainväliset kuljetuslinjat voivat luovuttaa paketteja J&T:lle Australiassa. Kiinalainen logistiikkayhtiö [Yanwen](carrier:yanwen) luovuttaa pakettinsa erissä saapumissatamassa, minkä jälkeen Yanwenin oma seuranta sisältää J&T:n lauseet, joista osan perässä on J&T:n asiakaspalvelunumero. Jos tilauksesi tuli Yanwen-numerolla, jatka sen seuraamista: Peek näyttää J&T:n skannaukset sen historiassa ja merkitsee J&T:n noudon tilaksi "In transit", koska paketti on ollut Yanwenilla jo pitkään.
 
 **Jakelussa.** `Your parcel is out for delivery.` tarkoittaa, että paketti on jakelukierroksella. J&T:n seuranta ei anna toimitusikkunaa tai arvioitua toimituspäivää, joten Peek ei voi näyttää niitä.
 
@@ -98,7 +98,7 @@ J&T voi lähettää sinulle toimitustodistelinkin tekstiviestillä toimituksen j
 
 [Peek](/) tunnistaa J&T Express Australian heti `JTAU`-numerosta ("Detected carrier"), olipa se kirjoitettu välilyönneillä tai ilman, isoilla tai pienillä kirjaimilla, ja hakee tiedot J&T:n omasta seurannasta pelkällä numerolla ilman postinumeroa tai tiliä. Myös www.jtexpress.au/tracking-linkki, jossa on `?q=` ja numero, toimii; jos linkissä on toisenlainen numero, Peek lukee sen ikään kuin olisit liittänyt numeron sellaisenaan. Jos numerosi ei ole `JTAU`-muotoinen, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. 13-numeroinen `JT`-numero sopii J&T:n verkostoihin Kaakkois-Aasiassa ja Kiinassa: Peek kysyy J&T Express Chinalta ja seurantapalveluilta ("Checking tracking services…"). J&T Express Australian valitseminen "Change"-toiminnolla toisenmuotoiselle numerolle ei auta: Peek ilmoittaa, että se "doesn’t issue numbers like this one".
 
-Peek näyttää tilan, jokaisen skannauksen tarkan ajan sekä toimitusajan. J&T antaa jokaiselle skannaukselle tarkan ajankohdan, joten Peek näyttää sen laitteesi aikavyöhykkeessä; peektracker.com-sivustolla sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen. Skannaukset tulevat J&T:n englanninkielisinä. J&T ei ilmoita paikkaa, arvioitua toimituspäivää tai painoa, joten Peek ei näytä karttaa. Peek ei myöskään näytä J&T:n toimitustodistetta: avaa kuva J&T:n tekstiviestin linkistä. J&T:n seuranta voi näyttää myös toimiston yhteystietoja; Peek jättää ne pois. Hyvin pitkässä historiassa se säilyttää 100 uusinta skannausta. Pakettisivun "Open the J&T Express Australia website" avaa numerosi J&T:n seurannassa.
+Peek näyttää tilan, jokaisen skannauksen tarkan ajan sekä toimitusajan. J&T antaa jokaiselle skannaukselle tarkan ajankohdan, joten Peek näyttää sen laitteesi aikavyöhykkeessä; peektracker.com-sivustolla sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen. Skannaukset tulevat J&T:n englanninkielisinä. J&T ei ilmoita paikkaa, arvioitua toimituspäivää tai painoa, joten Peek ei näytä karttaa. Toimituskuvan saat auki J&T:n tekstiviestin linkistä. Hyvin pitkässä historiassa Peek säilyttää 100 uusinta skannausta. Pakettisivun "Open the J&T Express Australia website" avaa numerosi J&T:n seurannassa.
 
 Kunnes J&T skannaa paketin, Peek jatkaa kyselyä ja näyttää "Waiting for J&T Express Australia" (tai kahden päivän jälkeen pyynnön tarkistaa numero, jos J&T ei edelleenkään tunne sitä). Kun J&T:n seuranta ei ole tavoitettavissa tai ei tunne numeroa, Peek kysyy seurantapalveluilta ja näyttää niiden historian niiden omilla sanoilla.
 

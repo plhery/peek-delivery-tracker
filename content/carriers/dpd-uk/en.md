@@ -3,7 +3,7 @@ title: DPD UK tracking: statuses, Pickup shops and contact
 description: Track a DPD UK parcel with your parcel number or calling card: what each status means, 1-hour Predict slots, 6,000+ Pickup shops and 0121 275 0500.
 slug: dpd-uk-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 DPD UK (part of Geopost and the La Poste group) delivers parcels across the UK for online shops. Track your parcel on [DPD's tracking page](https://track.dpd.co.uk/) with its parcel number (those seen have 14 digits, many starting `1550` or `1597`) or the "sorry we missed you" calling card number and postcode, or paste the parcel number in the box above. On delivery day, DPD Predict sends a one-hour delivery window by SMS and email, and lets you redirect to a neighbour, a safe place or one of more than 6,000 DPD Pickup shops.
@@ -39,7 +39,7 @@ DPD UK's tracking is in English only. These are the lines most parcels show, in 
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | You chose another delivery day, sometimes with an hour. The day and hour vary. | The status before it stays |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Out for delivery today, with the hour DPD expects to come when it gives one. The hours vary. | "Out for delivery" |
 | `As requested, your parcel will now be left in your selected safe place` | You (or your DPD app settings) chose a safe place, and the driver will leave it there. | The status before it stays |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | The driver couldn't deliver and comes back on the day DPD names; the day varies. DPD's line also gives the driver's name, which Peek leaves out. | "Delivery attempted" |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | The driver couldn't deliver and comes back on the day DPD names; the day varies. DPD's line also gives the driver's name. | "Delivery attempted" |
 | `Your parcel has been delivered` | Delivered. The headline adds the time and the day. | "Delivered" |
 | `Your parcel is waiting for you at home (left in safe place)` | Delivered and left in your safe place. | "Delivered" |
 | `Your delivery has been cancelled` | The sender cancelled the delivery. DPD asks you to contact the shop it names. | "Needs attention" |
@@ -83,7 +83,7 @@ As read on dpd.co.uk on 14 December 2026:
 
 DPD UK's own scans carry no time zone: Peek reads them on UK time (and scans from a DPD network abroad on that country's clock), shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. A cancelled delivery shows as "Needs attention". The "Open the DPD UK website" link opens the parcel on DPD's tracking page, or on the DPD or DPD Local link you added it from.
 
-DPD gives no place for its scans. Peek doesn't read DPD's Predict one-hour window, though it picks up a new delivery day you requested (`As requested, your parcel will now be delivered on …`). It drops your details, references and delivery photos. Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
+DPD gives no place for its scans. Peek picks up a new delivery day you requested (`As requested, your parcel will now be delivered on …`). Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
 
 While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time (UK time for DPD UK's own scans) on the day DPD says the parcel is out for delivery while DPD UK's own tracker answers, or every 5 minutes after a check that had to open DPD UK's tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. At other times, it checks hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't change the delivery for you: use DPD's tracking page or app.
 

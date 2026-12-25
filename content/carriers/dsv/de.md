@@ -3,7 +3,7 @@ title: DSV Sendungsverfolgung: Nummern, Status & DB Schenker
 description: DSV- oder ehemalige DB-Schenker-Sendung verfolgen (Straße, Luft, See): Nummernformate, Statusbedeutung, Zustellung, Reklamation und Kontakt.
 slug: dsv-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DSV ist ein dänischer Transport- und Logistikkonzern für Straßen-, Luft- und Seefracht, der 2025 Schenker (DB Schenker) von der Deutschen Bahn übernommen hat. Auf dsv.com hat das Feld „Track your shipment“ zwei Eingaben: „Track DSV shipment“ öffnet DSVs Tracker myDSV, „Track Schenker shipment“ den früheren DB-Schenker-Tracker. Ein Konto ist nicht nötig. Die Nummer erhältst du vom Auftraggeber des Transports, meist vom Absender oder Shop – füge sie oben ein.
@@ -98,7 +98,7 @@ Bei den meisten anderen Formaten fragt Peek DSV nicht von sich aus. Füge sie tr
 
 Peek fragt zuerst myDSV ab. Kennt myDSV eine frühere DB-Schenker-Landverkehrsnummer oder einen Packstück-Barcode nicht, wechselt Peek zum Schenker-Tracker – dort aber nur für Straßenfracht. Luft- oder Seefracht, die nur dort steht, prüfst du direkt unter „Track Schenker shipment“ auf dsv.com.
 
-Peek zeigt Status, jeden Schritt im DSV-Wortlaut samt Ort und Land sowie den erwarteten Liefertag. DSV liefert Ortszeiten ohne Zeitzone: Peek leitet die Zone aus Ort, Hafen oder Flughafencode oder benachbarten Scans ab, sonst gilt Kopenhagener Zeit, was vereinzelt abweichen kann. Den Namen des Empfängers, wenn DSV ihn nennt, zeigt Peek nur dir unter „Empfänger“, und den Ort der Lieferadresse kann deine eigene Karte als Ziel der Route zeigen, solange die Sendung unterwegs ist; geteilte Links zeigen beides nicht. Peek lässt Servicename, Absenderort und DSVs Fortschrittsbalken sowie beim Schenker-Tracker Absender, Referenzen und Güter weg.
+Peek zeigt Status, jeden Schritt im DSV-Wortlaut samt Ort und Land sowie den erwarteten Liefertag. DSV liefert Ortszeiten ohne Zeitzone: Peek leitet die Zone aus Ort, Hafen oder Flughafencode oder benachbarten Scans ab, sonst gilt Kopenhagener Zeit, was vereinzelt abweichen kann. Den Namen des Empfängers, wenn DSV ihn nennt, zeigt Peek nur dir unter „Empfänger“, und den Ort der Lieferadresse kann deine eigene Karte als Ziel der Route zeigen, solange die Sendung unterwegs ist; geteilte Links zeigen beides nicht.
 
 Übergibt das schwedische Unternehmen Early Bird dein Paket an DSV oder DB Schenker, nennt Peek DSV als zustellenden Paketdienst und folgt DSV, sobald neuere Scans vorliegen.
 

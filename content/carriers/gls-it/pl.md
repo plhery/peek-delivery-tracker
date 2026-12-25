@@ -3,7 +3,7 @@ title: Śledzenie GLS Italy: numery, statusy i nieudane dostawy
 description: Śledź paczkę GLS we Włoszech: numer przesyłki, znaczenie angielskich statusów GLS Italy, punkty GLS Point, giacenza i kontakt.
 slug: sledzenie-gls-italy
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GLS Italy to włoski oddział grupy GLS – sieć lokalnych filii (każda nazywa się *Sede*) działających we franczyzie pod GLS Italy S.p.A. Paczkę sprawdzisz na [stronie Track & Trace GLS](https://gls-group.com/IT/en/online-services/track-trace/), w darmowej aplikacji GLS lub wklejając numer powyżej. Numer przekazuje nadawca (zazwyczaj sklep) w momencie wysyłki.
@@ -83,7 +83,7 @@ Kanały GLS Italy:
 
 Godziny skanów GLS Italy nie zawierają strefy czasowej: Peek odczytuje je w czasie włoskim i pokazuje historię GLS Italy. Gdy najnowszy skan ma datę bez godziny, Peek uzupełnia godziny z uniwersalnych usług śledzenia znających paczkę. Wyświetlana jest też waga.
 
-Jako przewidywany dzień doręczenia Peek pokazuje dzień zapowiedziany w skanie oddziału (następny dzień roboczy lub w ciągu najbliższych dni roboczych) albo termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Gdy GLS zostawi paczkę w GLS Point, Peek pokazuje nazwę i adres punktu. Nie wyświetla nadawcy i pomija twoje imię; twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
+Jako przewidywany dzień doręczenia Peek pokazuje dzień zapowiedziany w skanie oddziału (następny dzień roboczy lub w ciągu najbliższych dni roboczych) albo termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Gdy GLS zostawi paczkę w GLS Point, Peek pokazuje nazwę i adres punktu. Twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
 
 ## Pytania o śledzenie GLS we Włoszech
 

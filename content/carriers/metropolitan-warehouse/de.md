@@ -3,7 +3,7 @@ title: Metropolitan Warehouse (MWD) Sendungsverfolgung
 description: Metropolitan Warehouse & Delivery (MWD) Möbellieferung verfolgen: 12-stellige Nummer, Statusmeldungen, Liefertermin, 30-Tage-Schadensfrist und Kontakt.
 slug: metropolitan-warehouse-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Metropolitan Warehouse & Delivery (MWD) ist ein 1989 in Perth Amboy, New Jersey, gegründeter Familienbetrieb für Möbellieferungen und 3PL-Logistik. Über 47 Hubs und Cross-Docking-Standorte liefert MWD für Online-Shops, Möbelhändler und Interior-Designer in die 48 zusammenhängenden US-Bundesstaaten. Gib die 12-stellige Sendungsnummer auf der [MWD-Trackingseite](https://www.gomwd.com/track-a-shipment) ein oder füge sie oben in das Feld ein.
@@ -81,7 +81,7 @@ Die Option „Info About My Order“ auf der Kontaktseite richtet sich an besteh
 
 [Peek](/) erkennt MWD nicht allein am Format, da zwölf Ziffern zu vielen Paketdiensten passen ([warum Nummernformate sich überschneiden](guide:tracking-number-formats)). Füge die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. **In den USA** fragt Peek bei zwölf Ziffern mit `00` am Anfang auch MWD und zeigt „Metropolitan Warehouse & Delivery hat dieses Paket.“, sobald MWD den Auftrag kennt. **Außerhalb der USA** behandelt Peek MWD als letzte Option: Es fragt zuerst die anderen infrage kommenden Paketdienste und wendet sich erst an MWD, wenn keiner die Nummer kennt. Gibst du die Nummer im Feld auf dieser Seite ein, fragt Peek zuerst MWD, egal wo du bist. Oder wähle Metropolitan Warehouse & Delivery beim Hinzufügen über „Ändern“ oder später über „Paketdienst ändern“ (die Suche nach „MWD“ findet ihn ebenfalls). Leerzeichen stören nicht; füge die Ziffern direkt ein, da Peek keine Link-Regel für MWD hat.
 
-Peek liest den MWD-Tracker direkt aus: Status, Verlauf in MWD-Worten, Ort und Bundesstaat auf der Karte sowie das Gewicht, je nach Einstellung in Kilogramm oder Pfund. Jede Uhrzeit zeigt Peek in der Zeitzone deines Geräts und nennt diese unter dem Verlauf. Nicht übernommen werden Bestell- und Kundenreferenzen, die PRO-Nummer eines Partnerdienstes, Stückzahl, Volumen sowie die Fortschrittsleiste. Voraussichtliches Lieferdatum, Zustellnachweis und Live-Standort des Teams zeigt Peek nicht, und Partner-Spediteure werden nicht weiterverfolgt.
+Peek liest den MWD-Tracker direkt aus: Status, Verlauf in MWD-Worten, Ort und Bundesstaat auf der Karte sowie das Gewicht, je nach Einstellung in Kilogramm oder Pfund. Jede Uhrzeit zeigt Peek in der Zeitzone deines Geräts und nennt diese unter dem Verlauf. Partner-Spediteure verfolgt Peek nicht weiter.
 
 Peek prüft direkt bei MWD bis zu alle 10 Minuten, solange du die Sendung geöffnet hast oder am Liefertag mit aktivierten Benachrichtigungen, und alle 2 Minuten ab 6 Uhr Ortszeit an dem Tag, an dem `Arrived at Delivery Location` erscheint; sonst stündlich. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach 12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder nach zwei Tagen ohne neuen Scan fragt Peek auch bei geöffneter Ansicht stündlich ab, und nach sieben Tagen weiterhin bei „Etikett erstellt“ alle 6 Stunden. Über Tracking-Dienste prüft Peek stündlich, nach einem Tag ohne Updates alle 3 Stunden und am Liefertag bis zu alle 15 Minuten. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

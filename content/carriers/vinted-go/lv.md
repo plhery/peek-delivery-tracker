@@ -3,7 +3,7 @@ title: Vinted Go izsekošana: statusi, pakomāti un palīdzība
 description: Izsekojiet Vinted Go sūtījumu (VGS vai 16 cipari): izņemšana pakomātā un punktā (7 kalendārās dienas), angļu statusi, 25 dienu noteikums un atbalsts.
 slug: vinted-go-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Izsekojiet Vinted Go sūtījumu, pieskaroties izsekošanas pogai savā Vinted pasūtījuma sarunā vai ielīmējot savu `VGS` vai 16 ciparu izsekošanas numuru vietnē [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) vai augšējā lodziņā. Vinted Go (pašas Vinted paku tīkls Francijā, Beļģijā, Nīderlandē, Spānijā, Portugālē un Somijā) piegādā uz pakomātiem, paku punktiem un apkaimes vietām — glabājot sūtījumus 7 kalendārās dienas, kad tie ir gatavi —, savukārt visas prasības par pazudušiem sūtījumiem (pēc 25 darba dienām) un atmaksas kārto Vinted atbalsts.
@@ -88,7 +88,7 @@ Vinted brīdina, ka pikšķerēšana pienāk arī SMS veidā; tā palīdzība fr
 
 ## Vinted Go sūtījuma izsekošana ar Peek
 
-[Peek](/) lasa paša Vinted Go izsekošanu bez konta vai pasta indeksa: katru skenējumu ar tā laiku, katra šķirošanas centra pilsētu un savu virsrakstu („Ready for pickup“, „Delivered“). Tas nosauc pakomātu vai paku punktu, kurā sūtījums gaida, un pēc tam kad un kur to izņēmāt, bet ne apkaimes punktus. Adrese, darba laiks un saņemšanas termiņš paliek Vinted Go lapā, un paredzamās piegādes dienas nav. Ja sūtījums dodas atpakaļ pie pārdevēja, arī tas ir redzams skenējumos.
+[Peek](/) lasa paša Vinted Go izsekošanu bez konta vai pasta indeksa: katru skenējumu ar tā laiku, katra šķirošanas centra pilsētu un savu virsrakstu („Ready for pickup“, „Delivered“). Tas nosauc pakomātu vai paku punktu, kurā sūtījums gaida, un pēc tam kad un kur to izņēmāt. Adrese, darba laiks un saņemšanas termiņš ir Vinted Go lapā. Ja sūtījums dodas atpakaļ pie pārdevēja, arī tas ir redzams skenējumos.
 
 Peek uzreiz nosauc Vinted Go numuram, kas sākas ar `VGS`. Ievadiet tikai 16 ciparu numuru, un Peek pajautā Vinted Go un DHL eCommerce (dažiem numuriem arī citiem pārvadātājiem), vai tie to pazīst, nosaucot Vinted Go, kad tas to pazīst, un jautā TNT tikai tad, ja neviens no tiem to nepazīst; par `UW` kodu tas jautā Vinted Go. Citādi nospiediet „Change“ un izvēlieties „Vinted Go“, vai ielīmējiet izsekošanas saiti no vintedgo.com, kas uzreiz nosauc Vinted Go.
 

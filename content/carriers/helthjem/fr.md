@@ -3,7 +3,7 @@ title: Suivi Helthjem : statuts, points de retrait et contact
 description: Suivre un colis Helthjem en Norvège : où trouver le numéro, sens des statuts norvégiens, livraisons de nuit, points de retrait et contacts.
 slug: suivi-helthjem
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem est un service norvégien de livraison de colis pour les boutiques en ligne : il dépose les colis sur ton paillasson ou dans ta boîte aux lettres, y compris lors de tournées nocturnes, ou les achemine vers un point de retrait. Colle le numéro dans la case ci-dessus pour suivre le tien ; le propre site de Helthjem, `helthjem.no`, propose aussi une page de suivi. Comme Helthjem rédige son suivi en norvégien, les statuts sont traduits ci-dessous.
@@ -81,7 +81,7 @@ Tu peux joindre Helthjem, en norvégien, au 400 64 009 (du lundi au vendredi de 
 
 [Peek](/) suit plus de 5 500 transporteurs et identifie aussitôt Helthjem à partir de 18 chiffres commençant par `37072476`, ou du même numéro précédé de `00`, lorsque le chiffre de contrôle est valide (« Transporteur détecté »). D’autres numéros de 18 chiffres commençant par `370` ou `373` peuvent appartenir à Bring : lorsque leur chiffre de contrôle GS1 est valide, Peek interroge Bring, avec Matkahuolto pour `373` ; si plusieurs transporteurs connaissent le colis, tu choisis. Les numéros d’envoi Helthjem à 17 chiffres et ses autres codes-barres à 20 chiffres nécessitent « Changer », ou un lien vers le colis sur `helthjem.no/sporing/`.
 
-Peek affiche le statut, le lieu de chaque scan (y compris des scans de tri masqués sur la page Helthjem), l’heure de livraison, la boutique expéditrice et le nom du point de retrait pendant l’attente ou une fois retiré. Si Helthjem réétiquette un colis pour un point de retrait, Peek affiche aussi le nouveau numéro sous « Helthjem le suit sous le numéro ». Les statuts gardent le norvégien de Helthjem et les horaires s’affichent dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Lorsque Helthjem programme la tournée de nuit, Peek affiche la date indiquée dans `Planlagt levering natt til …` comme jour prévu. Il laisse de côté la date estimée générale de la page Helthjem, l’adresse du point de retrait, la photo et les codes postaux.
+Peek affiche le statut, le lieu de chaque scan (y compris des scans de tri masqués sur la page Helthjem), l’heure de livraison, la boutique expéditrice et le nom du point de retrait pendant l’attente ou une fois retiré. Si Helthjem réétiquette un colis pour un point de retrait, Peek affiche aussi le nouveau numéro sous « Helthjem le suit sous le numéro ». Les statuts gardent le norvégien de Helthjem et les horaires s’affichent dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Lorsque Helthjem programme la tournée de nuit, Peek affiche la date indiquée dans `Planlagt levering natt til …` comme jour prévu.
 
 Lorsque Helthjem signale un colis livré par PostNord, la fiche indique « Livraison par PostNord » et Peek peut le suivre chez PostNord sous son numéro d’envoi. Tant que PostNord n’a que l’annonce du colis sans scan propre, la fiche indique « Annoncé à PostNord, pas encore reçu ».
 

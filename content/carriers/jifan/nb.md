@@ -3,7 +3,7 @@ title: Jifan-sporing: JFGJ-numre, skanninger og Beijing-tid
 description: Spor en Jifan-pakke (吉凡国际物流) fra Kina til USA: JFGJ…CN-format, statuser, sluttlevering med UPS, Beijing-tid og når du spør selgeren.
 slug: jifan-sporing
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, eller 吉凡国际物流) — er et logistikkselskap i Shenzhen grunnlagt i 2017 som sender pakker fra Kina til USA med fly og sjøfrakt, der UPS ifølge selskapet leverer pakker opptil 68 kg i USA. Sporingsnumrene følger formatet `JFGJ` + ni sifre + `CN`. Lim inn ditt i feltet over eller slå det opp med store bokstaver på [Jifans sporing](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Siden er bare på kinesisk, uten kontaktskjema, chat eller hjelp for mottakere. 
 
 For ethvert annet nummer selgeren ga deg, limer du det inn uansett: Peek følger mer enn 5 500 transportører. Hvis nummerets form ikke peker ut en bestemt, spør Peek sporingstjenester mens du legger det til eller rett etterpå. Hvis de ikke finner transportøren, trykker du på "Change" og velger den selgeren nevner, eller bruker "Change carrier" på en pakke du allerede har lagt til. Peek leser Jifans sporing bare for JFGJ-numre: velger du Jifan for et annet nummer, sier transportørlinjen at Jifan "doesn’t issue numbers like this one".
 
-Peek leser pakken fra Jifans sporing: statusen, hver linje på sporingens engelsk og landet den skal til. Når en linje i USA begynner med by og delstat, gjør Peek dem til skanningens sted og utelater ZIP-koden. Hvert tidspunkt leses som Beijing-tid og vises i tidssonen på enheten din; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den.
+Peek leser pakken fra Jifans sporing: statusen, hver linje på sporingens engelsk og landet den skal til. Når en linje i USA begynner med by og delstat, gjør Peek dem til skanningens sted. Hvert tidspunkt leses som Beijing-tid og vises i tidssonen på enheten din; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den.
 
 Peeks status følger den nyeste linjen det forstår, og oppsummeringsstatusen (`运输途中`) bare når det ikke forstår noen av dem. En linje Peek ikke kjenner, leses ut fra ordene i den.
 

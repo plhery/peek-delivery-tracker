@@ -3,7 +3,7 @@ title: Urmărire R+L Carriers: numere PRO, statusuri și reclamații
 description: Urmărește o expediere de marfă R+L Carriers după numărul PRO: format și cifră de control, Shipment Delayed, 800-543-5589 și reclamații SUA.
 slug: rl-carriers-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Urmărește o expediere de marfă din SUA a R+L Carriers (R&L Carriers) cu numărul său PRO: nouă cifre, sau două litere și șapte cifre, care se termină cu o cifră de control (uneori scris cu o cratimă sau cu un `I` la început). Lipește PRO în caseta de mai sus, sau introdu până la 25 de numere PRO ori ID-uri de cereri de ridicare pe pagina de shipment tracing de pe rlcarriers.com. Dacă marfa ta întârzie, lipsește sau este deteriorată, începe cu magazinul sau expeditorul care a rezervat transportul, sau sună R+L Carriers la 800-543-5589.
@@ -83,7 +83,7 @@ Forma unui PRO de nouă cifre nu îi spune lui Peek că este al R+L: nouă cifre
 
 Cu `I` în față, numărul se potrivește cu R+L Carriers și Australia Post: Peek întreabă R+L, nu Australia Post, și încadrează expedierea la R+L când R+L cunoaște PRO-ul. Funcționează și un link către pagina de shipment tracing a R+L care conține PRO (`pro=`): Peek numește R+L pe loc („Detected carrier”).
 
-Peek întreabă sistemul R+L doar după PRO: fără cont sau cod poștal. Afișează statusul, fiecare linie (cu orașul și statul terminalului când linia le menționează), ziua estimată de livrare și greutatea în unitățile tale (R+L oferă livre). Îți arată numele destinatarului și, cât timp expedierea este pe drum, orașul destinatarului pe hartă (un link distribuit le omite pe amândouă). Omite numărul de piese, referințele, expeditorul, numărul conosamentului și documentele. Sistemul R+L nu oferă lui Peek dovada livrării. „Open the R+L Carriers website”, pe pagina expedierii, deschide PRO-ul în sistemul R+L.
+Peek întreabă sistemul R+L doar după PRO: fără cont sau cod poștal. Afișează statusul, fiecare linie (cu orașul și statul terminalului când linia le menționează), ziua estimată de livrare și greutatea în unitățile tale (R+L oferă livre). Îți arată numele destinatarului și, cât timp expedierea este pe drum, orașul destinatarului pe hartă (un link distribuit le omite pe amândouă). Sistemul R+L nu oferă lui Peek dovada livrării. „Open the R+L Carriers website”, pe pagina expedierii, deschide PRO-ul în sistemul R+L.
 
 Când sistemul R+L nu poate fi contactat sau nu poate citi expedierea, Peek întreabă [servicii de urmărire](guide:universal-tracker) și afișează istoricul lor, în cuvintele lor.
 

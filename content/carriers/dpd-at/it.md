@@ -3,7 +3,7 @@ title: Tracking DPD Austria: stati, punti Pickup e contatti
 description: Traccia un pacco DPD in Austria: numero a 14 cifre e PIN, stati myDPD, giacenza nei punti Pickup, dogana e assistenza DPD Austria.
 slug: tracking-dpd-austria
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Austria è un corriere privato con sede a Leopoldsdorf. All'interno dell'Austria consegna di norma entro un giorno lavorativo dal momento in cui riceve il pacco dal negozio. Traccia una spedizione su [myDPD](https://www.mydpd.at/), il sito e l'app di DPD Austria, con il numero pacco a 14 cifre ricevuto nell'e-mail del negozio, oppure incollalo nel box qui sopra.
@@ -88,7 +88,7 @@ Altri numeri a 14 cifre non indirizzano subito a DPD Austria perché appartengon
 
 **Da un'altra filiale DPD.** Per un pacco da [DPD Netherlands](carrier:dpd-nl), DPD Belgium o DPD Hungary, una volta che DPD lo registra in un deposito di consegna in Austria o oltre, Peek interroga DPD Austria con lo stesso numero e lo segue lì appena myDPD mostra una scansione altrettanto recente. Fino ad allora la scheda indica già DPD Austria come corriere incaricato della consegna. Un pacco di [DPD Germany](carrier:dpd-de) resta sotto DPD Germany: quando arriva in Austria, Peek legge anche myDPD e ne mostra le scansioni se sono più dettagliate.
 
-**Cosa vedi.** Lo stato, la cronologia nei testi di myDPD con città e Paese di ogni deposito e l'ora di consegna in ora austriaca (le scansioni in altri fusi mantengono la propria ora locale). Un pacco al punto Pickup appare come «Pronto per il ritiro». Peek omette nomi, indirizzi, fascia oraria, punto Pickup, firmatario e opzioni di consegna e non mostra una data prevista; myDPD non fornisce il peso. Per il punto Pickup controlla myDPD o l'avviso, per il codice l'e-mail o l'SMS di DPD.
+**Cosa vedi.** Lo stato, la cronologia nei testi di myDPD con città e Paese di ogni deposito e l'ora di consegna in ora austriaca (le scansioni in altri fusi mantengono la propria ora locale). Un pacco al punto Pickup appare come «Pronto per il ritiro». myDPD non fornisce il peso. Per il punto Pickup controlla myDPD o l'avviso, per il codice l'e-mail o l'SMS di DPD.
 
 Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek lo controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6:00, ora austriaca, il giorno in cui DPD lo scansiona in consegna, finché risponde il tracker di DPD Austria (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Puoi scegliere le notifiche tra «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo due giorni senza novità (12 ore se resta su «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se il pacco resta quattro giorni senza una nuova riga su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da …» con il giorno di quella riga e un link «Chiedi aiuto a DPD Austria». Per modificare la consegna usa myDPD.
 

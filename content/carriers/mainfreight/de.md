@@ -3,7 +3,7 @@ title: Mainfreight Sendungsverfolgung: Nummern und Status
 description: Mainfreight Fracht in Neuseeland, Australien, den USA oder Europa verfolgen: Nummernformate, Status auf Deutsch, Zoll, Reklamation und Peek.
 slug: mainfreight-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Mainfreight befördert Fracht per Lkw, Luft- und Seefracht. Peeks Katalog führt den Dienst für Neuseeland (seinen Heimatmarkt), Australien und die Vereinigten Staaten; sein Tracking deckt außerdem europäischen Straßengüterverkehr und Containerbewegungen ab. Um eine Fracht- oder Großsendung über Mainfreight zu verfolgen, füge die Sendungsnummer des Auftraggebers oben ein. Das eigene Tracking von Mainfreight liegt unter www.mainfreight.com.
@@ -112,7 +112,7 @@ Andere Nummern verraten Peek nicht automatisch, dass sie zu Mainfreight gehören
 
 Peek braucht weder Konto noch Postleitzahl. Findet Mainfreights Suche 11 Ziffern nicht, probiert Peek gleichzeitig die Dienste für Neuseeland, Australien und die USA; melden mehrere einen Treffer, kann Peek nicht entscheiden, welcher deiner ist. Bei einem House Bill, Master Bill oder einer Absenderreferenz zeigt Peek die Hauptnummer von Mainfreight mit „Mainfreight führt die Sendung unter“.
 
-Peek zeigt Status, jeden Schritt in Mainfreights Wortlaut mit Ort sowie das Gewicht in deinen Einheiten, falls gemeldet. Niederlassungskontakte, Postleitzahlen, Absenderreferenz und Dokumente lässt es weg. „Website von Mainfreight öffnen“ öffnet die Nummer im Mainfreight-Tracking. Ist der Tracker nicht erreichbar oder nicht lesbar, fragt Peek [Tracking-Dienste](guide:universal-tracker) und zeigt deren Verlauf in deren Wortlaut.
+Peek zeigt Status, jeden Schritt in Mainfreights Wortlaut mit Ort sowie das Gewicht in deinen Einheiten, falls gemeldet. „Website von Mainfreight öffnen“ öffnet die Nummer im Mainfreight-Tracking. Ist der Tracker nicht erreichbar oder nicht lesbar, fragt Peek [Tracking-Dienste](guide:universal-tracker) und zeigt deren Verlauf in deren Wortlaut.
 
 Straßenschritte mit neuseeländischer, australischer oder US-Zeitzonenangabe (`NZDT`, `AEST`, `PST` usw.) liefern die genaue Uhrzeit. Andere Schritte tragen keine Zeitzone: Peek liest sie auf der Uhrzeit ihres Orts oder benachbarter Schritte, wenn es sie kennt, sonst auf neuseeländischer Zeit (so bei europäischer Straßenfracht und Luft-/Seefracht, deren Uhrzeit dann um mehrere Stunden abweichen kann), und zeigt sie in deiner Zeitzone (der Verlauf endet mit „Uhrzeiten in deiner Zeitzone:“ samt ihrem Namen).
 

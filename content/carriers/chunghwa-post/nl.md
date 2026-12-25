@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) volgen: nummers en statussen
 description: Volg een Chunghwa Post-pakket (Taiwan Post / 中華郵政): 13-tekens TW-nummers, Chinese statussen, Europese postoverdracht, douane en contact 0800-700-365.
 slug: chunghwa-post-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Volg een pakket van Chunghwa Post (Taiwan Post / 中華郵政, de nationale postdienst van Taiwan) door het 13 tekens lange internationale nummer (twee letters zoals `EE`, `RR`, `LX` of `CP`, negen cijfers en `TW`) in het vak hierboven of in Chunghwa Posts [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) te plakken. Zodra de scans `已出口－資料詳如右方` (geëxporteerd uit Taiwan) tonen, neemt de nationale postdienst van je land van bestemming het met hetzelfde `TW`-nummer over — Peek controleert automatisch zowel Chunghwa Post als je lokale postdienst.
@@ -105,7 +105,7 @@ Vanuit het buitenland kies je +886 en laat je de eerste 0 van de nummers met (03
 
 [Peek](/) herkent twee letters, negen cijfers en `TW` direct als Chunghwa Post wanneer de eerste letter C, E, L of R is (of de letters FT, FZ of UC zijn) en het controlecijfer, het laatste van de negen, klopt. Bij een fout cijfer ziet Peek het niet als Chunghwa Post: controleer het nummer op de bon. Links naar de tracker van Chunghwa Post in de vorm `CSController?MAILNO=` werken ook. Peek herkent een UH-nummer niet op basis van zijn vorm als Chunghwa Post en leest geen 14- of 20-cijferige binnenlandse nummers van Chunghwa Post: plak ze toch in, want Peek volgt meer dan 5.500 vervoerders.
 
-Peek leest de internationale tracker van Chunghwa Post en toont elke scan met het kantoor dat hem uitvoerde (een in het Chinees geschreven kantoor wordt aangeduid met zijn plaatsnaam waar Peek die kan plaatsen). Het kent de fasen van de regels in de tabel hierboven. Peek leest de eigen scans van Chunghwa Post in Taiwanese tijd, en scans in het buitenland in de lokale tijd van de postdienst die ze maakte. Chunghwa Post geeft geen verwachte bezorgdatum of gewicht, en Peek laat de opmerkingen naast elke scan weg.
+Peek leest de internationale tracker van Chunghwa Post en toont elke scan met het kantoor dat hem uitvoerde (een in het Chinees geschreven kantoor wordt aangeduid met zijn plaatsnaam waar Peek die kan plaatsen). Het kent de fasen van de regels in de tabel hierboven. Peek leest de eigen scans van Chunghwa Post in Taiwanese tijd, en scans in het buitenland in de lokale tijd van de postdienst die ze maakte. Chunghwa Post geeft geen verwachte bezorgdatum of gewicht.
 
 Voor een nummer dat eindigt op `TW` vraagt Peek met hetzelfde nummer ook de nationale postdienst van het land van waaruit je het volgt: Poste Italiane vanuit Italië, DHL vanuit Duitsland, Correos vanuit Spanje, Royal Mail vanuit het VK (Parcelforce voor EMS). Het schakelt over naar die postdienst zodra die nieuwe scans toont, en bewaart de geschiedenis van Chunghwa Post. Andersom geldt dat wanneer de tracking van je eigen postdienst Taiwan als bestemming noemt, Peek Chunghwa Post vraagt met het nummer van je postdienst, tenzij dat met U begint.
 

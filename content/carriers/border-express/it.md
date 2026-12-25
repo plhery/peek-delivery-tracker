@@ -3,7 +3,7 @@ title: Tracciamento Border Express (BEX): codici e stati
 description: Traccia un pacco Border Express (BEX) in Australia: numeri di spedizione e codici a barre dell’etichetta, significato degli stati e uso con Peek.
 slug: tracciamento-border-express
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Border Express, o BEX, è un corriere che il catalogo Peek elenca solo in Australia. Se un negozio online ha spedito il tuo ordine con Border Express, il numero da tracciare è il numero di spedizione (*consignment number*): incollalo nella casella qui sopra. Il negozio lo fornisce nell’e-mail di spedizione o nella pagina dell’ordine. Il tracker ufficiale di Border Express è Quick Track su BEX Online (`bexonline.borderexpress.com.au`). Poiché Peek non ha potuto verificare il sito web di Border Express per questa pagina, quanto segue si basa su ciò che il codice di Peek conosce di quel tracker.
@@ -52,7 +52,7 @@ Questa pagina non indica regole su tentativi di consegna, avvisi, consegna senza
 
 **Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuovi passaggi, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Border Express» alla pagina di assistenza clienti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
 
-**Consegnato parzialmente.** Controlla quanto ricevuto rispetto all’ordine. Il resto della spedizione è ancora in viaggio e il tracker Border Express mostra le scansioni di ogni collo, che Peek omette.
+**Consegnato parzialmente.** Controlla quanto ricevuto rispetto all’ordine. Il resto della spedizione è ancora in viaggio e il tracker Border Express mostra le scansioni di ogni collo.
 
 **Consegnato, ma non è arrivato nulla.** Controlla intorno al tuo indirizzo e chiedi ai vicini. Il tracker Border Express indica il nome di chi ha firmato. Poi contatta il negozio. Altro in [consegnato ma non ricevuto](guide:delivered-not-received).
 
@@ -74,7 +74,7 @@ Anche un link Border Express funziona e identifica subito Border Express («Corr
 
 **Codici a barre d’etichetta.** Il tracker Border Express non li accetta, quindi Peek ricava il numero di spedizione dal codice a barre: le quattro lettere, poi le 11 cifre dopo `BX` senza gli zeri iniziali (mantenendo almeno sei cifre) e scartando le ultime 3 cifre del collo. La scheda mostra quel numero sotto «Border Express lo traccia con il numero» e «Apri il sito Border Express» apre Quick Track con quel numero di spedizione. Se Border Express non lo trova così, usa il numero di spedizione presente nell’e-mail del negozio.
 
-**Cosa vedi.** Peek mostra lo stato, ogni passaggio datato con località e stato federato, il giorno previsto di consegna fino alla consegna e l’ora di consegna. Tralascia barra di avanzamento, data di spedizione, numero di colli con le loro singole scansioni e località del mittente; non mostra peso né prova di consegna. Ogni passaggio conserva l’orario ufficiale del proprio stato federato, così i passaggi su fusi orari diversi restano nell’ordine corretto e compaiono nel tuo fuso («Orari nel tuo fuso orario:»).
+**Cosa vedi.** Peek mostra lo stato, ogni passaggio datato con località e stato federato, il giorno previsto di consegna fino alla consegna e l’ora di consegna. Ogni passaggio conserva l’orario ufficiale del proprio stato federato, così i passaggi su fusi orari diversi restano nell’ordine corretto e compaiono nel tuo fuso («Orari nel tuo fuso orario:»).
 
 **Frequenza.** Mentre tieni il pacco aperto in Peek — oppure il giorno della consegna con le notifiche attive — Peek interroga direttamente Border Express fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00, ora dello stato federato del suo ultimo passaggio, nel giorno in cui Border Express lo scansiona in consegna, finché il suo tracker risponde; altrimenti, e dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico»), ogni ora; dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Se il tracker Border Express non è raggiungibile, Peek interroga i servizi di tracciamento (ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno) e mostra quanto riportano, nelle loro parole. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare Border Express né il negozio per te.
 

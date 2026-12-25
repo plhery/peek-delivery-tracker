@@ -3,7 +3,7 @@ title: Sledenje pošiljke BOX NOW: paketomat, PIN-koda in statusi
 description: Sledite pošiljki BOX NOW v Sloveniji: 10-mestna številka, pomen statusov, PIN-koda, rok 48 ur, plačilo ob prevzemu, pritožbe, carina in kontakt.
 slug: box-now-sledenje-posiljke
 published: 2026-10-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 BOX NOW pakete iz spletnih trgovin dostavlja v svoje paketomate, ki so dostopni 24 ur na dan, vse dni v tednu. Pošiljki sledite s številko za sledenje na strani [Sledite svoji pošiljki](https://boxnow.si/track), v aplikaciji BOX NOW ali v polju zgoraj. Številko najdete v e-pošti in v sporočilu, ki ste ga ob začetku postopka prejeli po SMS-u ali Vibru.
@@ -89,7 +89,7 @@ Kot je navajala stran boxnow.si 27. oktobra 2026:
 
 Iz desetih števk ni razvidno, da je številka od BOX NOW. Zato [Peek](/) vpraša prevoznike, katerim številka ustreza, ali jo poznajo, največ pet hkrati. Vedno je med njimi BOX NOW, glede na števke in zapis pa še Packeta in DHL Express. Če številko pozna samo BOX NOW, jo Peek pripiše BOX NOW in izpiše »BOX NOW has this parcel.« Če jo pozna še kdo, izberete sami (»… know this number. Choose one…«). Izjema je DHL Express: če številko pozna on, Peek izbere DHL Express. V tem primeru ali če številke še nihče ne najde (»Not found at … yet«), pod »Change« izberite »BOX NOW«, pri že dodani pošiljki pa pod »Change carrier«. Iz povezave za sledenje Peek takoj prepozna BOX NOW. Če vpišete šest števk, Peek nikogar ne vpraša, ampak opozori »That looks like a pickup code«.
 
-Peek statuse izpiše v angleščini, kot v tabeli, z lokacijo vsakega koraka. Dokler je paket na poti, vidite pričakovani dan dostave (»Expected: …«). Ko vas paket čaka ali ste ga že prevzeli, vidite ime in naslov paketomata kot »Pickup point«, dokler čaka, pa tudi zadnji dan prevzema. Prikaže tudi namembno državo in čas prevzema. Ne prikaže pa lokacije paketomata na zemljevidu, velikosti omarice, podatkov o plačilu in pošiljatelja. `Expired`, `Delivery has expired`, `Lost`, iskanje paketa in preklic se prikažejo kot »Needs attention«.
+Peek statuse izpiše v angleščini, kot v tabeli, z lokacijo vsakega koraka. Dokler je paket na poti, vidite pričakovani dan dostave (»Expected: …«). Ko vas paket čaka ali ste ga že prevzeli, vidite ime in naslov paketomata kot »Pickup point«, dokler čaka, pa tudi zadnji dan prevzema. Prikaže tudi namembno državo in čas prevzema. `Expired`, `Delivery has expired`, `Lost`, iskanje paketa in preklic se prikažejo kot »Needs attention«.
 
 Dokler je pošiljka odprta v Peeku ali na dan dostave z vklopljenimi obvestili, jo Peek preverja do vsakih 10 minut, dokler lastno sledenje BOX NOW odgovarja (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in na dan dostave do vsakih 15 minut). Sicer jo preverja vsako uro, prav tako, ko se dlje časa nič ne zgodi: po 12 urah pri »Label created« ali »Received by carrier«, po 48 urah pri drugih, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvestila lahko prejemate za vsak korak (»Every scan«), samo za pomembne (»Important steps«) ali samo na dan dostave (»Delivery only«). Peek ne more podaljšati roka, znova poslati PIN-kode, zamenjati paketomata ali se namesto vas obrniti na BOX NOW ali trgovino. Ne veste, kdo je prevoznik? Številko vseeno prilepite: Peek spremlja več kot 5.500 prevoznikov.
 

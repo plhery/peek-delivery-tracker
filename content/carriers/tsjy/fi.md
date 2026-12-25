@@ -3,7 +3,7 @@ title: TSJY-paketin seuranta (通世集运): numerot ja tilat
 description: Seuraa TSJY:n (通世集运) yhdisteltyä pakettia Kiinasta: TSJY…CN- ja CFJY…CN-numerot, varastotilat, 17FEIA-luovutus, 180 päivän säilytys ja tuki.
 slug: tsjy-paketin-seuranta
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Seuraa TSJY:n (通世集运, 苏州通世供应链有限公司, Suzhou) yhdisteltyä pakettia Kiinasta liittämällä `TSJY`- tai `CFJY`-alkuinen tilausnumerosi (alkukirjaimet + yhdeksän numeroa + `CN`) yllä olevaan kenttään tai kohtaan 订单查询 osoitteessa [tsjy56.com](https://www.tsjy56.com/). TSJY yhdistelee Taobao-, Tmall-, Pinduoduo-, JD- ja Douyin-tilauksia; sen verkkosivuston mukaan yritys on perustettu vuonna 2005, säilyttää paketteja maksutta 180 päivää ja toimittaa yli 220 maahan lento- tai merirahtina. Kun tilaus luovutetaan kuljetusyhtiölle [17FEIA](carrier:17feia) (`FEI…YQ`) tai toiselle tunnetulle kuljetuslinjalle, Peek jatkaa luovutuksen seurantaa automaattisesti.
@@ -112,7 +112,7 @@ Sivusto on vain kiinaksi eikä mainitse englanninkielistä palvelua.
 
 Liitä mikä tahansa muu numero joka tapauksessa: Peek seuraa yli 5 500 kuljetusyhtiötä. Kun muoto sopii useammalle kuljetusyhtiölle, Peek näyttää "Checking tracking services…" kysellessään eri palveluilta; kun se ei sovi millekään, Peek tarkistaa numeron sen jälkeen, kun olet lisännyt sen. Jos Peek ei nimeä kuljetusyhtiötä, napauta "Change" ja valitse se kohdasta "All carriers" tai käytä myöhemmin "Change carrier". Jos valitset TSJY:n toisenmuotoiselle numerolle, Peek ilmoittaa, että TSJY "doesn’t issue numbers like this one".
 
-Peek lukee TSJY:n seurantapalvelua: jokaisen rivin paikkakuntineen ja aikoineen. Se jättää pois lähtömaan, kohdemaan ja kuljetuslinjan nimen. TSJY ei ilmoita toimituspäivää tai painoa. Peekin tila määräytyy uusimman sen ymmärtämän rivin mukaan.
+Peek lukee TSJY:n seurantapalvelua: jokaisen rivin paikkakuntineen ja aikoineen. TSJY ei ilmoita toimituspäivää tai painoa. Peekin tila määräytyy uusimman sen ymmärtämän rivin mukaan.
 
 Kun TSJY antaa 17FEIA-numeron tai kuljetuslinjan numeron, jonka muoto viittaa yhteen Peekin tuntemaan kuljetusyhtiöön, Peek kysyy kyseiseltä yhtiöltä. Kunnes kyseinen yhtiö näyttää vähintään yhtä uuden skannauksen kuin TSJY:n uusin merkintä, Peek pysyy TSJY:n seurannassa, mutta paketissa näkyy jo jakelija ("Delivery with 17FEIA" tai "Announced to 17FEIA, not received yet", kun 17FEIA:lla on vasta ennakkoilmoitus ilman omaa skannausta) ja sen numero. Sen jälkeen Peek seuraa pakettia siellä ja säilyttää TSJY:n historian.
 

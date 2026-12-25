@@ -3,7 +3,7 @@ title: Seguimento DAO: estados, daoSHOP e entregas falhadas
 description: Acompanhe uma encomenda DAO na Dinamarca: número de 20 dígitos, significado dos estados, entregas noturnas, recolha em daoSHOP e contactos da DAO.
 slug: seguimento-dao
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DAO (Dansk Avis Omdeling) é uma transportadora dinamarquesa que entrega jornais desde 1921 e leva encomendas de lojas online até à sua porta durante a noite ou até um ponto de recolha daoSHOP. Introduza o número da encomenda na página «Track your parcel» da DAO, na app dao ou cole-o na caixa acima. O número vem no e-mail de envio da loja ou no SMS e e-mail da própria DAO.
@@ -88,7 +88,7 @@ Os registos da DAO não trazem fuso horário: o Peek lê-os pela hora local do l
 
 Se passarem quatro dias sem novas atualizações enquanto a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), acompanhado pela nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e pela ligação «Pede ajuda a DAO».
 
-Pode receber notificações para «Todos os registos», «Passos importantes» ou «Só a entrega». Numa encomenda enviada para o estrangeiro aparece o número do parceiro e, se a ligação da DAO indicar uma transportadora da lista do Peek, a encomenda pode ser seguida aí. A DAO não dá data prevista de chegada nem peso. O Peek não mostra o código de levantamento de 5 dígitos (enviado pela DAO por SMS/e-mail ou mostrado na app dao). O Peek não pode contactar a DAO por si.
+Pode receber notificações para «Todos os registos», «Passos importantes» ou «Só a entrega». Numa encomenda enviada para o estrangeiro aparece o número do parceiro e, se a ligação da DAO indicar uma transportadora da lista do Peek, a encomenda pode ser seguida aí. A DAO não dá data prevista de chegada nem peso. O Peek não pode contactar a DAO por si.
 
 ## Perguntas sobre o seguimento DAO
 

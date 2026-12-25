@@ -3,7 +3,7 @@ title: Tracciamento GLS France: stati, Relais GLS e contatti
 description: Traccia un pacco GLS France: quale codice usare, significato degli stati, consegne mancate, Relais GLS, armadietti e contatti.
 slug: tracciamento-gls-france
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS France, parte del gruppo GLS, lavora solo con aziende, quindi il tuo pacco proviene da un negozio o da un'impresa. Puoi tracciarlo sulla [pagina di tracciamento di GLS France](https://gls-group.com/FR/en/parcel-tracking/) con il solo numero del pacco, senza CAP, oppure incollando il codice nel campo qui sopra. Il codice si trova nell'e-mail di conferma del venditore o nell'e-mail o SMS con cui GLS annuncia la consegna.
@@ -78,7 +78,7 @@ Sulle pagine ufficiali di GLS France risultano questi contatti:
 
 Incolla il numero in [Peek](/): Peek segue oltre 5.500 corrieri. Poiché sia i codici a 8 caratteri con almeno una lettera (compresi quelli che iniziano per `00`) sia quelli da 11 e 12 cifre combaciano con più corrieri, quando aggiungi il codice Peek interroga i corrieri probabili («Verifica dei servizi di tracciamento…»), chiedendo per primo a GLS France per i codici che iniziano per `00` e, se sei in Francia, anche per gli altri formati. Se GLS France riconosce il pacco, vedi «GLS France ha questo pacco.». Per GLS France non serve alcun CAP (a differenza di GLS Germany o GLS Svizzera). Funzionano anche i link di moncolis.gls-france.com, gls-france.com e delle pagine gls-group con `/FR/`; il riferimento dell'avviso di passaggio non funziona.
 
-Peek mostra lo stato, la cronologia, il giorno di consegna previsto (finché il pacco non è in consegna, in attesa in un punto di ritiro o bloccato da un problema), il nome del mittente, l'orario di consegna e, durante la giacenza, il nome e l'indirizzo del Relais GLS, dell'armadietto o del deposito. Le scansioni di GLS riportano codici sede come `FR0012` e non città, quindi sulla mappa non compare nulla. Poiché GLS France invia solo codici di stato, i testi dei passaggi sono quelli di Peek. I tuoi recapiti e le istruzioni di consegna vengono scartati e non c'è il peso.
+Peek mostra lo stato, la cronologia, il giorno di consegna previsto (finché il pacco non è in consegna, in attesa in un punto di ritiro o bloccato da un problema), il nome del mittente, l'orario di consegna e, durante la giacenza, il nome e l'indirizzo del Relais GLS, dell'armadietto o del deposito. Le scansioni di GLS riportano codici sede come `FR0012` e non città, quindi sulla mappa non compare nulla. Poiché GLS France invia solo codici di stato, i testi dei passaggi sono quelli di Peek.
 
 Peek controlla GLS France circa una volta all'ora, giorno di consegna incluso (dopo 4 ore in caso di errore); dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Se un pacco si ferma, Peek mostra il link alla pagina di aiuto come «Chiedi aiuto a GLS France». I pacchi vecchi spariscono dal tracciamento di GLS e Peek non segue il pacco presso un altro corriere.
 

@@ -3,7 +3,7 @@ title: Correos Express sporing: statuser, utlevering og kontakt
 description: Spor en Correos Express-pakke i Spania, Portugal eller Europa: 16- eller 23-sifrede numre mot Correos, spanske statuser forklart, Punto Correos og telefon.
 slug: correos-express-sporing
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Spor en Correos Express-pakke i Spania, Portugal og Europa ved å lime inn ditt 16- eller 23-sifrede rene tallnummer i søkefeltet over eller på [s.correosexpress.com](https://s.correosexpress.com/). Correos Express er ekspresspakkeselskapet i den spanske Correos-gruppen og bruker andre numre og egen sporing enn det nasjonale postvesenet [Correos](carrier:correos-spain) (hvis koder inneholder bokstaver); for telefonhjelp i Spania ring 900 122 333 (eller 913 277 020), og i Portugal 229 762 810.
@@ -85,7 +85,7 @@ Kontaktkanalene slik Correos Express' nettsider oppga dem 9. oktober 2026 (ingen
 
 Et 16-sifret nummer deles av flere aktører, så [Peek](/) spør de mest sannsynlige transportørene; et 23-sifret nummer peker mot Correos Express, bortsett fra Australia Post-unntaket over. Hvis Peek ikke foreslår Correos Express, kontroller sifrene. Lim inn selve nummeret, ikke en lenke.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06:00 lokal tid den dagen Correos Express skanner pakken ute til levering, så lenge deres egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Etter to dager uten nyheter (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Du kan få varsler ved hver skanning, viktige steg eller bare på leveringsdagen. Peek viser status, estimert levering (kun mens pakken er underveis) og historikken med stedet for hver skanning på et kart. Det utelater leveringsbevis, kontaktopplysninger og leveringskommentarer, og kan ikke kontakte Correos Express på dine vegne.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt fra kl. 06:00 lokal tid den dagen Correos Express skanner pakken ute til levering, så lenge deres egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. På leveringsdagen sjekker Peek sjeldnere etter noen timer uten nytt. Etter to dager uten nyheter (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Du kan få varsler ved hver skanning, viktige steg eller bare på leveringsdagen. Peek viser status, estimert levering (kun mens pakken er underveis) og historikken med stedet for hver skanning på et kart. Peek kan ikke kontakte Correos Express på dine vegne.
 
 ## Spørsmål om Correos Express sporing
 

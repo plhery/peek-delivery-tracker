@@ -3,7 +3,7 @@ title: Śledzenie Japan Post: numery EMS i znaczenie statusów
 description: Śledzenie paczki lub EMS Japan Post z Japonii: format numeru JP, znaczenie statusów, kto doręcza w twoim kraju, cło i kontakt.
 slug: sledzenie-japan-post
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Japan Post (日本郵便, *Japan Post Co., Ltd.*) to japoński operator pocztowy należący do Japan Post Holdings, posiadający 24 115 urzędów pocztowych według stanu na 31 marca 2026 r. Wysyła za granicę EMS, *International Air Packets* i paczki międzynarodowe, a w Japonii paczki Yu-Pack. Śledź przesyłkę w serwisie [Track & Trace Service](https://trackings.post.japanpost.jp/services/srv/search/input?locale=en) Japan Post (do dziesięciu numerów naraz) lub wklej numer powyżej. Kupiłeś w japońskim sklepie? Zapytaj sprzedawcę o numer.
@@ -88,7 +88,7 @@ Spoza Japonii skontaktuj się z nadawcą lub sklepem, który może złożyć wni
 
 12-cyfrowy numer krajowy nie należy wyłącznie do Japan Post. Wklej go mimo to: Peek pyta pasujących przewoźników (Yamato i Japan Post w pierwszej kolejności przy wyszukiwaniu z Japonii) i wyświetla „Japan Post ma tę przesyłkę.”, gdy Japan Post go zna. Przy 11 cyfrach Peek nie pyta Japan Post — wybierz go przez „Zmień”. Przypisana do Japan Post przesyłka pokazuje „Oczekiwanie na przewoźnika Japan Post” do pierwszego skanu (lub „Sprawdź numer śledzenia”, jeśli po dwóch dniach Japan Post nadal nie zna numeru).
 
-Peek pokazuje każdy skan z urzędem i miejscem, przypisując zdarzenia do swoich etapów („W transporcie”, „W urzędzie celnym” itd.). Pomija kolumnę Details Japan Post, w której czasem figuruje powód taki jak nieznany adres. Czasy skanów odczytywane są według zegara wskazanego miejsca (lub sąsiednich skanów) i wyświetlane w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa). Dla krajowej przesyłki z dniem dostawy wybranym przez nadawcę Peek pokazuje ten dzień i okno godzinowe jako przewidywaną dostawę do czasu doręczenia lub upływu dnia.
+Peek pokazuje każdy skan z urzędem i miejscem, przypisując zdarzenia do swoich etapów („W transporcie”, „W urzędzie celnym” itd.). Czasy skanów odczytywane są według zegara wskazanego miejsca (lub sąsiednich skanów) i wyświetlane w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa). Dla krajowej przesyłki z dniem dostawy wybranym przez nadawcę Peek pokazuje ten dzień i okno godzinowe jako przewidywaną dostawę do czasu doręczenia lub upływu dnia.
 
 Z wielu krajów Peek pyta tym samym numerem `JP` także twoją pocztę krajową: USPS w USA, [Royal Mail](carrier:royal-mail) w Wielkiej Brytanii (Parcelforce dla numerów od `E`, jak podaje Japan Post dla EMS), An Post w Irlandii, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) w Niemczech, [La Poste](carrier:la-poste) we Francji oraz pocztę każdego innego kraju UE poza Holandią. Przełącza się na tę pocztę po pojawieniu się świeżych skanów, zachowując historię Japan Post. Z Korei, Chin, Hongkongu i Singapuru nie pyta innej poczty. W drugą stronę, gdy inna poczta wskaże Japonię jako cel (lub żaden, gdy śledzisz z Japonii), Peek pyta Japan Post tym numerem, chyba że zaczyna się od `U`.
 

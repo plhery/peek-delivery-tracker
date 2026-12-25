@@ -3,7 +3,7 @@ title: ePost Global sekimas: EPG numeriai ir kas pristato
 description: Sekite ePost Global (PPX Track / RRD) siuntą: 10–15 skaitmenų EPG formatas, "Data Received" ir "In transit to" perdavimai, ES muitinė ir pristatymas.
 slug: epost-global-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sekite ePost Global (taip pat žinomo kaip PPX Track, RR Donnelley ar RRD International Logistics) siuntą įklijuodami jos `EPG` numerį (`EPG` ir 10–15 skaitmenų) aukščiau esančiame laukelyje arba svetainėje epgtrack.com. Istorijose, kurias turi Peek kodas, vienas jos JAV apdorojimo centrų nuskaito siuntą, o tada ePost Global perduoda ją vietiniam pašto ar kurjerių partneriui, nurodytam eilutėje `In transit to … tracking #: …` — kai Peek žino tą partnerį, perdavimą seka automatiškai.
@@ -91,7 +91,7 @@ Dėl užsakymo iš parduotuvės pirmiausia klauskite parduotuvės: pristatymą u
 
 [Peek](/) iš karto atpažįsta ePost Global iš EPG ir 10–15 skaitmenų ("Detected carrier") ir užklausia ePost Global sekiklį vien pagal tą numerį: pašto kodo ar paskyros nereikia. Veikia ir sekimo nuoroda iš ePost Global sekiklio ar PPX Track: Peek paima iš jos numerį — pirmąjį, jei nuorodoje jų keli. Jei turite tik partnerio numerį, vis tiek įklijuokite jį: Peek seka daugiau nei 5500 vežėjų.
 
-Peek rodo būseną, kiekvieną eilutę su jos vieta, paskirties šalį bei partnerį su jo numeriu, kai ePost Global juos pateikia. Jis praleidžia sekiklio eigos juostą, pašto kodus ir oro važtaraščių numerius. ePost Global sekiklis nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų taip pat nerodo. Nuoroda siuntos puslapyje, "Open the ePost Global website", atidaro numerį ePost Global sekiklyje.
+Peek rodo būseną, kiekvieną eilutę su jos vieta, paskirties šalį bei partnerį su jo numeriu, kai ePost Global juos pateikia. ePost Global sekiklis nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų taip pat nerodo. Nuoroda siuntos puslapyje, "Open the ePost Global website", atidaro numerį ePost Global sekiklyje.
 
 Sekiklis laikus pateikia be laiko juostos. Peek skaito `Parcel Received and Processing` ir `Parcel Shipped` centro valstijos laiku, kai visa valstija laikosi vieno laiko, GLS eilutes — Vidurio Europos laiku, Royal Mail — JK laiku, o kitas eilutes — jų vietos arba atkarpos, kurioje siunta buvo, laiku. Kiekvienas laikas rodomas jūsų įrenginio laiko juostoje; svetainėje peektracker.com ir iPhone bei Android programėlėse istorija baigiasi "Times are in your time zone:" ir jos pavadinimu.
 

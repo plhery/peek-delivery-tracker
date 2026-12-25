@@ -3,7 +3,7 @@ title: Sledovanie J&T Express Australia: čísla JTAU a stavy
 description: Sledujte balík J&T Express Australia: ako vyzerá číslo JTAU, čo znamenajú jednotlivé stavy a čo robiť pri meškaní, strate či nedoručení.
 slug: jt-express-australia-sledovanie-zasielky
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) je austrálska vetva skupiny J&T Express, balíkového dopravcu známeho v juhovýchodnej Ázii a Číne. V Austrálii doručuje balíky pre e-commerce platformy, značky a obchodníkov vrátane objednávok zo zahraničia po preclení. Ak obchod poslal vašu objednávku cez J&T, sledovacie číslo sa začína znakmi `JTAU`: vložte ho do poľa vyššie alebo si ho overte vo [vlastnom sledovaní J&T](https://www.jtexpress.au/tracking). Číslo má obchod, ktorý objednávku odoslal, v e-maile o odoslaní alebo na stránke objednávky.
@@ -46,7 +46,7 @@ Sledovanie J&T pri každom skene udáva čas a jednu vetu bez depa či mesta. Pe
 
 Veta mimo tejto tabuľky sa riadi pravidlami Peeku platnými pre každého dopravcu; ak ju Peek nerozpozná, zobrazí ju tak, ako ju napísalo J&T, a zaradí ju ako "In transit", pokiaľ už balík nie je v rozvoze alebo ďalej – vtedy zostane pôvodný stav.
 
-V sledovaní J&T sa niektoré vety končia číslom zákazníckej podpory J&T alebo výzvou na zavolanie. Peek túto časť vynecháva. Odstraňuje aj text v hranatých zátvorkách, telefónne čísla a mená kuriérov, vodičov a odosielateľov. Ten, kto balík pridal, vidí, kto ho podpísal, prevzal alebo vyzdvihol; zdieľaný odkaz ukazuje doručenie ako "Delivered" bez mena. Keďže skeny neuvádzajú miesto, sledovanie J&T ani Peek vám nevedia povedať, v ktorom štáte ani depe sa balík nachádza.
+V sledovaní J&T sa niektoré vety končia číslom zákazníckej podpory J&T alebo výzvou na zavolanie. Ten, kto balík pridal, vidí, kto ho podpísal, prevzal alebo vyzdvihol; zdieľaný odkaz ukazuje doručenie ako "Delivered" bez mena. Keďže skeny neuvádzajú miesto, sledovanie J&T ani Peek vám nevedia povedať, v ktorom štáte ani depe sa balík nachádza.
 
 ## Doručenie a potvrdenie o doručení u J&T Express Australia
 
@@ -98,7 +98,7 @@ J&T vám môže po doručení poslať SMS s odkazom na potvrdenie o doručení, 
 
 [Peek](/) hneď určí J&T Express Australia z čísla `JTAU` ("Detected carrier"), či ho zadáte s medzerami alebo bez nich, veľkými alebo malými písmenami, a opýta sa vlastného sledovania J&T iba s číslom: bez PSČ a bez účtu. Funguje aj odkaz www.jtexpress.au/tracking s `?q=` a číslom; pri inom type čísla v ňom Peek prečíta toto číslo tak, akoby ste ho vložili samostatne. Ak to, čo máte, nie je číslo `JTAU`, vložte ho aj tak: Peek sleduje viac ako 5 500 dopravcov. Číslo `JT` s 13 číslicami patrí sieťam J&T v juhovýchodnej Ázii a Číne: Peek sa opýta J&T Express China a sledovacích služieb ("Checking tracking services…"). Výber J&T Express Australia cez "Change" pri inom tvare nepomôže: Peek oznámi, že "doesn’t issue numbers like this one".
 
-Peek zobrazuje stav, každý sken s presným časom a čas doručenia. J&T dáva každému skenu presný okamih, takže ho Peek zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android sa história končí textom "Times are in your time zone:" a jeho názvom. Skeny chodia v angličtine J&T. J&T neposkytuje miesto, očakávaný deň doručenia ani hmotnosť, takže Peek nezobrazuje mapu. Peek nezobrazuje ani potvrdenie o doručení od J&T: fotografiu nájdete cez odkaz v SMS od J&T. Sledovanie J&T môže zobrazovať aj kontakty pobočky; Peek ich vynecháva. Pri veľmi dlhej histórii uchováva najnovších 100 skenov. Odkaz "Open the J&T Express Australia website" na stránke balíka otvorí vaše číslo v sledovaní J&T.
+Peek zobrazuje stav, každý sken s presným časom a čas doručenia. J&T dáva každému skenu presný okamih, takže ho Peek zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android sa história končí textom "Times are in your time zone:" a jeho názvom. Skeny chodia v angličtine J&T. J&T neposkytuje miesto, očakávaný deň doručenia ani hmotnosť, takže Peek nezobrazuje mapu. Fotografiu z doručenia nájdete cez odkaz v SMS od J&T. Pri veľmi dlhej histórii uchováva Peek najnovších 100 skenov. Odkaz "Open the J&T Express Australia website" na stránke balíka otvorí vaše číslo v sledovaní J&T.
 
 Kým J&T balík nenaskenuje, Peek sa naďalej pýta a zobrazuje "Waiting for J&T Express Australia" (alebo o dva dni výzvu na kontrolu, ak J&T číslo stále nepozná). Keď je sledovanie J&T nedostupné alebo číslo nepozná, Peek sa opýta sledovacích služieb a ukáže ich históriu ich vlastnými slovami.
 

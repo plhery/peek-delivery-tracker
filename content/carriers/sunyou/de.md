@@ -3,7 +3,7 @@ title: SunYou Tracking: Sendungsverfolgung, Status und Kontakt
 description: SunYou-Paket (SYPost) aus China verfolgen: wie die SY-Nummer aussieht, was die Status bedeuten, wer in Deutschland zustellt und wen du fragst, wenn nichts kommt.
 slug: sunyou-sendungsverfolgung
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SunYou, auch SYPost geschrieben, ist ein Logistikunternehmen aus Shenzhen, das kleine Pakete für Onlinehändler in China ins Ausland bringt und sie im Zielland einem Paketdienst vor Ort übergibt. Seine Nummern beginnen mit SY: Gib deine auf SunYous Tracking-Seite [sypost.net](https://www.sypost.net) ein oder oben ins Feld. Die Nummer bekommst du vom Shop, mit den Versanddaten deiner Bestellung.
@@ -84,7 +84,7 @@ Für alles, was jemand tun muss, sind der Händler und der Paketdienst vor Ort d
 
 [Peek](/) erkennt SunYou sofort an beiden SY-Formen, die kein anderer Paketdienst in seinem Katalog teilt. Einen sypost.net-Link mit der Nummer darin, wie ihn „Copy Link“ auf der Tracking-Seite kopiert, kannst du ebenfalls einfügen.
 
-Du siehst den Status, den Verlauf (bis zu 20 Scans, mit Ort nur bei denen des Paketdiensts vor Ort), das Zielland, die Zustellzeit und den Paketdienst vor Ort mit seiner Nummer. Ein voraussichtliches Lieferdatum und eine Abholstelle zeigt es für SunYou-Pakete nicht. Die Uhrzeiten liest Peek in der Zeitzone, die SunYou ihnen gibt, erst der chinesischen, dann der des Ziellands, und zeigt sie in der Zeitzone deines Geräts.
+Du siehst den Status, den Verlauf (bis zu 20 Scans, mit Ort nur bei denen des Paketdiensts vor Ort), das Zielland, die Zustellzeit und den Paketdienst vor Ort mit seiner Nummer. Die Uhrzeiten liest Peek in der Zeitzone, die SunYou ihnen gibt, erst der chinesischen, dann der des Ziellands, und zeigt sie in der Zeitzone deines Geräts.
 
 Nennt SunYou die Nummer des Paketdiensts vor Ort, kann Peek diesen Dienst abfragen, etwa DHL in Deutschland oder bei einer Postnummer die Post des Ziellands, und wechselt zu ihm, sobald er neuere Schritte zeigt. Das Paket behält seine SunYou-Nummer, seine Seite zeigt „Zustellung durch“ und den Dienst, mit dessen eigener Nummer und einem Link. Solange Peek das Paket bei diesem Dienst nur angekündigt findet, noch ohne eigenen Scan, zeigt die Seite stattdessen „Bei … angekündigt, noch nicht eingetroffen“. Das klappt nicht bei jedem Paket.
 

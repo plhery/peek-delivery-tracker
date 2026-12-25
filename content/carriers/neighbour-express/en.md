@@ -3,7 +3,7 @@ title: Neighbour Express tracking: Canada delivery, returns & help
 description: Track a Neighbour Express parcel or NR return in Canada: N...D and NR references, status meanings, 48h delivery, 1-3 week refunds and 1-800-683-5708.
 slug: neighbour-express-tracking
 published: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track a **Neighbour Express** last-mile delivery or e-commerce return in Canada by pasting your `neighbourexpress.com` tracking link — or your shipment or `NR` return reference — into the box above. Founded in 2021 and based in Richmond, British Columbia, Neighbour Express operates more than 100 Neighbour Express Point community pickup and drop-off stations across Canada (expanding to 15 major cities including Montreal, Calgary, Edmonton, Ottawa, Winnipeg and Victoria), handling e-commerce last-mile delivery and integrated parcel returns. You can check a shipment at [neighbourexpress.com/track](https://neighbourexpress.com/track) or follow it in Peek with automatic updates.
@@ -34,7 +34,7 @@ Neighbour Express returns English status milestones with numeric status codes (`
 | `the shipment is out for delivery` (`520`) | With the courier for delivery today. | "Out for delivery" |
 | `Delivered` (`10`, `203` or `900`), `the shipment was delivered to the recipient` | Delivered to the recipient address or completed at the return warehouse. | "Delivered" |
 
-**Times and omitted details.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`; when a first notice has none, Peek reads it on its city's clock or, without a city, on Toronto's), so Peek shows each scan's time in your device's time zone, beside its Canadian city and province; the history ends with "Times are in your time zone: …". Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
+**Times.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`; when a first notice has none, Peek reads it on its city's clock or, without a city, on Toronto's), so Peek shows each scan's time in your device's time zone, beside its Canadian city and province; the history ends with "Times are in your time zone: …".
 
 ## Delivery services, PUDO stations and return refund timelines
 
@@ -70,7 +70,7 @@ Neighbour Express's support FAQ mentions email support and live chat on its webs
 
 Peek can track only 6- to 40-character numbers of letters and digits at Neighbour Express (not six-character codes starting with `N` and ending with `R`); for any other number it says "Neighbour Express doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek reads Neighbour Express directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the scan history with times converted to your device's time zone and Canadian cities/provinces, and the delivery time once delivered — omitting recipient names, street addresses, notes, delivery photos and signatures. Peek shows no expected delivery date or weight. Tap "Open the Neighbour Express website" to open your shipment on `neighbourexpress.com`.
+**What Peek shows.** Peek reads Neighbour Express directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the scan history with times converted to your device's time zone and Canadian cities/provinces, and the delivery time once delivered. Tap "Open the Neighbour Express website" to open your shipment on `neighbourexpress.com`.
 
 **How often Peek checks.** While Neighbour Express's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Neighbour Express shows the parcel out for delivery, from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes on outbound shipments (slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours), or every 5 minutes on return labels (and to the regular pace once Peek has stored no new scan for 8 hours).
 

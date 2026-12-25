@@ -3,7 +3,7 @@ title: Poczta Polska tracking: numbers, statuses and pickups
 description: Track Poczta Polska (Poland Post) and Pocztex parcels in English on eMonitoring: PX and PL numbers, statuses, 7- or 14-day pickups, lockers, customs and phone.
 slug: poczta-polska-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poczta Polska (Poland Post) is Poland's state-owned postal operator, and Pocztex is its courier service. Track a parcel, Pocztex shipment or registered letter in English on Poczta Polska's eMonitoring page ([emonitoring.poczta-polska.pl/?lang=en](https://emonitoring.poczta-polska.pl/?lang=en)), or paste your `PX`, 18- to 20-digit or `PL` number in the box above. The tracking number appears on the sender's posting confirmation, the shop's dispatch email and Poczta Polska's SMS or notice messages.
@@ -100,7 +100,7 @@ For a 19-digit number starting `00` (`0015900773482917360`), Peek asks Poczta Po
 
 Pasting an eMonitoring link that carries the number works too; no postcode is needed. Peek can track 18 to 20 digits, `PX` and 10 digits, or any valid 13-character postal number at Poczta Polska; for any other number it says "Poczta Polska doesn’t issue numbers like this one".
 
-Peek shows the English wordings as written (Poczta Polska's Polish ones if you use Peek in Polish), each post office on a map, the weight, the destination country and the office holding a parcel for pickup. Peek shows no service name, expected delivery date, office addresses, opening hours, payment documents or extra services. Scans relayed from abroad carry no time zone: Peek dates them on the clock of the country they come from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Pallets, grouped consignments and unregistered mail can't be tracked. While Poczta Polska's own tracker answers, "Open the Poczta Polska website" opens the item on eMonitoring.
+Peek shows the English wordings as written (Poczta Polska's Polish ones if you use Peek in Polish), each post office on a map, the weight, the destination country and the office holding a parcel for pickup. Scans relayed from abroad carry no time zone: Peek dates them on the clock of the country they come from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Pallets, grouped consignments and unregistered mail can't be tracked. While Poczta Polska's own tracker answers, "Open the Poczta Polska website" opens the item on eMonitoring.
 
 Filed under Poczta Polska, a parcel not yet listed shows "Waiting for Poczta Polska" while Peek keeps checking; if Poczta Polska still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Poczta Polska yet."
 

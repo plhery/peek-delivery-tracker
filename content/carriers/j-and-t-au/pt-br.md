@@ -3,7 +3,7 @@ title: Rastreamento J&T Express Austrália: códigos JTAU e status
 description: Rastreie encomendas J&T Express na Austrália: formato JTAU de 16 caracteres, significado dos status, fotos de comprovação e telefone 13 18 18.
 slug: rastreamento-jt-express-australia
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A J&T Express Australia (*J&T Express Australia Pty Ltd*, Villawood NSW) é o braço australiano da J&T Express, o grupo de entregas responsável pela J&T no Sudeste Asiático e na China. Ela entrega encomendas na Austrália para marketplaces, marcas e varejistas — incluindo pedidos internacionais vindos do exterior após o desembaraço aduaneiro. Se uma loja despachou seu pedido pela J&T na Austrália, o código de rastreamento começa com `JTAU`: cole-o na caixa acima ou consulte diretamente no [rastreador oficial da J&T Austrália](https://www.jtexpress.au/tracking). A loja que enviou o pedido informa esse número no e-mail de confirmação de envio ou na página do seu pedido.
@@ -46,7 +46,7 @@ Atenção: `The parcel has been picked up from customs clearance.` parece uma re
 
 Qualquer frase fora dessa tabela segue as regras gerais do Peek para todas as transportadoras; uma frase não reconhecida aparece como a J&T escreveu e conta como "Em trânsito", a menos que a encomenda já esteja em rota de entrega ou em etapa posterior, caso em que a etapa permanece inalterada.
 
-No rastreador da J&T, algumas frases terminam com o número do atendimento ao cliente ou um convite para ligar. O Peek remove esses trechos, além de descartar textos entre colchetes, telefones e nomes de entregadores, motoristas e remetentes. Quem adicionou o pacote no Peek vê quem assinou ou recebeu a encomenda; já em links compartilhados aparece apenas "Entregue", sem divulgar nomes. Como as leituras não mencionam locais, nem o site da J&T nem o Peek conseguem indicar em qual estado ou depósito o pacote está.
+No rastreador da J&T, algumas frases terminam com o número do atendimento ao cliente ou um convite para ligar. O Peek remove esses trechos. Quem adicionou o pacote no Peek vê quem assinou ou recebeu a encomenda; já em links compartilhados aparece apenas "Entregue", sem divulgar nomes. Como as leituras não mencionam locais, nem o site da J&T nem o Peek conseguem indicar em qual estado ou depósito o pacote está.
 
 ## Entrega e comprovante fotográfico da J&T na Austrália
 
@@ -98,7 +98,7 @@ Como a J&T envia SMS legítimos com o link do comprovante de entrega após entre
 
 O [Peek](/) identifica a J&T Express Australia imediatamente a partir de um código `JTAU` ("Transportadora detectada"), com ou sem espaços e em maiúsculas ou minúsculas, consultando diretamente o rastreador da J&T apenas pelo código, sem exigir código postal nem conta. Links `www.jtexpress.au/tracking?q=` contendo o código também funcionam (se tiverem outro tipo de número, o Peek lê o código como se tivesse sido colado isoladamente). Para códigos que não comecem com `JTAU`, cole normalmente: o Peek acompanha mais de 5.500 transportadoras. Códigos `JT` com 13 dígitos correspondem às redes da J&T no Sudeste Asiático e na China: o Peek consulta a J&T Express China e serviços de rastreamento ("Consultando serviços de rastreamento…"). Escolher J&T Express Australia em "Trocar" para outro formato não funciona, pois o Peek avisa que ela "não emite códigos como este".
 
-O Peek exibe a etapa, cada leitura no seu momento exato, mostrado no horário do seu aparelho (encerrando o histórico em `peektracker.com` e nos apps iPhone e Android com "Horários no seu fuso horário:" e o nome do fuso) e a hora da entrega. As leituras aparecem no inglês da J&T. Como a J&T não fornece local, data prevista nem peso, o Peek não exibe mapa nem a foto do comprovante (abra o link do SMS da J&T para ver a foto), e remove contatos de escritório, guardando até as 100 leituras mais recentes em históricos muito longos. A página do pacote também inclui um link direto para abrir seu código no site oficial da J&T Express Australia.
+O Peek exibe a etapa, cada leitura no seu momento exato, mostrado no horário do seu aparelho (encerrando o histórico em `peektracker.com` e nos apps iPhone e Android com "Horários no seu fuso horário:" e o nome do fuso) e a hora da entrega. As leituras aparecem no inglês da J&T. Como a J&T não fornece local, data prevista nem peso, o Peek não exibe mapa. Para ver a foto da entrega, abra o link do SMS da J&T. O Peek guarda até as 100 leituras mais recentes em históricos muito longos. A página do pacote também inclui um link direto para abrir seu código no site oficial da J&T Express Australia.
 
 Enquanto a J&T não registra movimentações, o Peek continua consultando e exibe "Aguardando J&T Express Australia" (ou pede conferência após dois dias sem resposta). Se o rastreador da J&T estiver fora do ar ou não localizar o número, o Peek consulta serviços de rastreamento e mostra o histórico informado por eles.
 

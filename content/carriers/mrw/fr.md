@@ -3,7 +3,7 @@ title: Suivi MRW : numéro à 12 chiffres, statuts et contacts
 description: Suivre un colis MRW (Espagne et Portugal) : où trouver le numéro à 12 chiffres, traduction des statuts espagnols, retrait MRW Point, réclamations et Peek.
 slug: mrw-suivi
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 MRW est un réseau espagnol de transport urgent en franchise comptant plus de 550 agences en Espagne, au Portugal, en Andorre et à Gibraltar. Saisis ton numéro d’envoi dans l’encadré « No abonados » sur la [page de suivi MRW](https://www.mrw.es/seguimiento/) (ou « Não assinante » sur [mrw.pt](https://www.mrw.pt/seguimiento/)), ou colle-le ci-dessus. Tu le trouves dans le mail d’expédition du vendeur, dans le SMS MRW ou sur le reçu d’agence.
@@ -73,7 +73,7 @@ D’après les sites officiels de MRW :
 
 [Peek](/) reconnaît aussitôt la forme `48291A573649`. Un numéro de 12 chiffres (`482910573649`, ou `48291/0573649` sans la barre) convenant à plusieurs transporteurs sans vérification automatique possible chez MRW, choisis MRW via « Changer de transporteur ». Un lien `mrw.es` ne marche qu’avec la forme à lettre (pas les liens SMS).
 
-Peek interroge `mrw.es` (valable aussi pour MRW Portugal) et place chaque agence sur la carte (sans l’adresse exacte d’un `PointCorner` ni date estimée). Si `mrw.es` ne donne qu’un résumé, l’historique vient de services de suivi universels si disponible.
+Peek interroge `mrw.es` (valable aussi pour MRW Portugal) et place chaque agence sur la carte. Si `mrw.es` ne donne qu’un résumé, l’historique vient de services de suivi universels si disponible.
 
 Les heures de MRW n’ont pas de fuseau : Peek les lit à l’heure du lieu de chaque agence (« Heures dans ton fuseau horaire : … »). Tant que tu as le colis ouvert à l’écran, ou le jour de la livraison avec les notifications activées, Peek vérifie jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes une fois en cours de livraison dès 6 h locales ce jour-là tant que MRW répond (via les services de suivi : jusqu’à toutes les 15 minutes ce jour-là, sinon toutes les heures ou toutes les 3 h après un jour sans nouvelle) ; le reste du temps, ainsi qu’après deux jours sans nouvelle (12 h sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures, avec alertes « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent.
 

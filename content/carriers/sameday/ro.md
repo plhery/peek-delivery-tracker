@@ -3,7 +3,7 @@ title: Urmărire colet Sameday — AWB, easybox, statusuri și contact
 description: Urmărește colete Sameday în România și Bulgaria: format AWB, statusuri, termen păstrare easybox 36–72 ore, SAMEDAY point, reclamații ANCOM și 021 637 06 60.
 slug: urmarire-colet-sameday
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 **Sameday** este o companie de curierat din România, activă și în Bulgaria, cu propria rețea de peste 4.700 de lockere **easybox** în România și puncte partenere **SAMEDAY point** ([sameday.ro](https://sameday.ro/)). Poți urmări un colet folosind numărul **AWB** din SMS, e-mail sau aplicația SAMEDAY App — pe pagina de urmărire de pe `sameday.ro`, la „Check AWB” pe `sameday.bg` sau lipind codul direct în câmpul de mai sus.
@@ -60,7 +60,7 @@ Pentru anulare sau retur, ia legătura direct cu magazinul. Pentru întârziere,
 
 [Peek](/) recunoaște forma AWB-ului Sameday și întreabă rețeaua Sameday din România, apoi pe cea din Bulgaria, dacă îl cunosc: vei vedea „Sameday has this parcel.” sau „not found yet · Peek keeps checking”. Unele AWB-uri de 17 caractere sunt întrebate și la [Colis Privé](carrier:colis-prive); unele de 16 caractere sunt încercate la [Royal Mail](carrier:royal-mail) doar dacă Sameday nu le confirmă. Un număr de colet e propus pentru Sameday când AWB-ul lui are 9 cifre; altfel alege „Sameday” cu „Change” (sau „Change carrier” din pagina coletului). Oricum, Sameday răspunde cu AWB-ul, afișat ca „Sameday tracks this as”. Merge și un link de urmărire de pe sameday.ro sau sameday.bg cu AWB-ul în el. Interfața Peek este în engleză.
 
-Peek citește Sameday prin [adaptorul Sameday din universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/sameday) și arată statusul, istoricul cu județul și țara fiecărei scanări pe hartă și ora livrării, în formulările în engleză ale Sameday. Nu arată o zi estimată de livrare și nici numele easybox-ului sau al punctului.
+Peek citește Sameday prin [adaptorul Sameday din universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/sameday) și arată statusul, istoricul cu județul și țara fiecărei scanări pe hartă și ora livrării, în formulările în engleză ale Sameday.
 
 Cât timp coletul e deschis în Peek, sau în ziua livrării cu notificările pornite, Peek îl verifică cel mult o dată la 10 minute, iar în ziua în care Sameday îl scanează `The courier will deliver the parcel soon…`, de la ora 6:00, ora României sau a Bulgariei, cel mult o dată la 2 minute, cât timp răspunde urmărirea Sameday. Altfel îl verifică o dată pe oră. După 12 ore doar la „Label created” sau „Received by carrier”, ori după două zile fără noutăți, îl verifică o dată pe oră, iar după șapte zile la „Label created”, o dată la 6 ore. Dacă urmărirea Sameday nu răspunde și Peek trece prin servicii de urmărire, verifică o dată pe oră, o dată la 3 ore după o zi fără scanare nouă și, în ziua în care coletul iese la livrare, cel mult o dată la 15 minute cât timp coletul e deschis în Peek sau are notificările pornite. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare.
 

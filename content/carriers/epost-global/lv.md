@@ -3,7 +3,7 @@ title: ePost Global izsekošana: EPG numuri un kas piegādā
 description: Izsekojiet ePost Global (PPX Track / RRD) paku: 10–15 ciparu EPG formāts, "Data Received" un "In transit to" nodošanas partneriem, ES muita un piegādātāji.
 slug: epost-global-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Izsekojiet ePost Global (pazīstama arī kā PPX Track, RR Donnelley vai RRD International Logistics) paku, ielīmējot tās `EPG` numuru (`EPG`, kam seko 10 līdz 15 cipari) lodziņā augstāk vai vietnē epgtrack.com. Vēsturēs, kuras satur Peek kods, kāds no tā ASV apstrādes centriem noskenē paku, pēc tam ePost Global nodod to vietējam pasta vai kurjera partnerim, kas nosaukts rindā `In transit to … tracking #: …` — kad Peek pazīst šo partneri, tas automātiski seko nodošanai.
@@ -91,7 +91,7 @@ Par pasūtījumu no veikala vispirms jautājiet veikalam: piegādi pasūtīja ta
 
 [Peek](/) uzreiz nosauc ePost Global no EPG un 10 līdz 15 cipariem ("Detected carrier") un vaicā ePost Global izsekotājam tikai pēc šī numura: pasta indekss vai konts nav vajadzīgs. Darbojas arī izsekošanas saite no ePost Global izsekotāja vai PPX Track: Peek paņem numuru no tās — pirmo, ja saitē ir vairāki. Ja jums ir tikai partnera numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 5500 pārvadātājiem.
 
-Peek rāda statusu, katru rindu ar tās vietu, galamērķa valsti un partneri ar tā numuru, kad ePost Global tos sniedz. Tas izlaiž izsekotāja progresa joslu, pasta indeksus un gaisa pavadzīmju numurus. ePost Global izsekotājs nesniedz paredzamo piegādes datumu, svaru vai piegādes pierādījumu, tāpēc arī Peek tos nerāda. Saite pakas lapā, "Open the ePost Global website", atver numuru ePost Global izsekotājā.
+Peek rāda statusu, katru rindu ar tās vietu, galamērķa valsti un partneri ar tā numuru, kad ePost Global tos sniedz. ePost Global izsekotājs nesniedz paredzamo piegādes datumu, svaru vai piegādes pierādījumu, tāpēc arī Peek tos nerāda. Saite pakas lapā, "Open the ePost Global website", atver numuru ePost Global izsekotājā.
 
 Izsekotājs rāda laikus bez laika joslas. Peek lasa `Parcel Received and Processing` un `Parcel Shipped` pēc apstrādes centra štata pulksteņa, kad viss štats ievēro vienu laiku, GLS rindas pēc Centrāleiropas laika un Royal Mail pēc AK laika, bet citas rindas pēc to vietas vai posma pulksteņa, kurā paka atradās. Katrs laiks tiek rādīts jūsu ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu.
 

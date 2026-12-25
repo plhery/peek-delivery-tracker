@@ -3,7 +3,7 @@ title: UPS 国际快递单号查询：1Z 运单、Exception 状态与清关
 description: 查询 UPS 国际快递包裹：1Z 18 位运单号规则、Exception 等英文扫描状态含义、Access Point 自提点、海关税费及丢件处理指南。
 slug: ups-guoji-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 UPS（United Parcel Service，联合包裹）运单号通常以 `1Z` 开头。你可以把运单号或 UPS 追踪链接粘贴到上方查询框中跟踪包裹，也可以在 `ups.com` 的官方追踪页面查询。
@@ -64,7 +64,7 @@ UPS 也可将包裹转交至 UPS Access Point 自提点。送达后会出现 `De
 - **英格兰、苏格兰与威尔士：** 根据 Citizens Advice 指引，应由卖家而非买家联系快递催办；若下单后 30 天内未收到，你有权取消订单并要求退款；若包裹被放在未经你同意的位置后丢失，也应由卖家负责解决。
 - **爱尔兰：** 根据 CCPC 说明，未另行约定交货期时商品须在下单后 30 天内送达，逾期可重新约定交货期，仍未送达即有权全额退款；在途丢失或破损须由商家补发，且即便快递声称已妥投，在交到你或你指定代收人手中之前商家仍负全责。
 
-显示 `DELIVERED` 却找不到包裹？UPS 网站有时会标明放置位置（如 `Left at: Front Door`）及签收证明（Peek 不会保存这些隐私信息）。请先查看 `ups.com`，再联系发货商家。详见[显示已签收但未收到](guide:delivered-not-received)（英文）与[包裹丢失](guide:lost-parcel)（英文）。
+显示 `DELIVERED` 却找不到包裹？UPS 网站有时会标明放置位置（如 `Left at: Front Door`）及签收证明。请先查看 `ups.com`，再联系发货商家。详见[显示已签收但未收到](guide:delivered-not-received)（英文）与[包裹丢失](guide:lost-parcel)（英文）。
 
 ## 使用 Peek 追踪 UPS 包裹
 
@@ -72,7 +72,7 @@ UPS 也可将包裹转交至 UPS Access Point 自提点。送达后会出现 `De
 
 Peek 通过服务器端浏览器读取 `ups.com` 追踪页结果：在你打开包裹页面或在派送当天开启提醒时，只要 UPS 网站正常响应，最高每 10 分钟检查一次，在 UPS 扫出派送中当天自当地时间早上 6 点起最高每 5 分钟检查一次（若通过聚合追踪服务跟进，则每小时检查一次、静默满一天后改为每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟一次）；其余时间每小时检查一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率；已给出派送时段的包裹除外。连续两天无新动态（或停留在“已生成面单”、“已揽收”满 12 小时）后转为每小时检查一次，停在“已生成面单”七天无新动态后每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若 UPS 网站拒绝请求或仅返回总状态，聚合追踪服务会自动补全历史轨迹。
 
-Peek 会展示标准阶段、带精确时间与地图标注的每条扫描、预计送达日（不含具体时段）、签收时间，以及包裹待取期间的 Access Point 名称与地址，并支持“每次扫描”、“重要环节”或“仅派送当天”通知预设。Peek 会过滤签收证明与放置位置说明，不显示照片或重量。多数扫描保持 UPS 英文原文，常见几条则显示为中文：`Shipper created a label, UPS has not received the package yet.` 显示为“已生成面单”，`Arrived at Facility` 显示为“已到达快递处理中心”（措辞相同的 UPS 始发扫描显示为“快递公司已收件”），`Processing at UPS Facility` 显示为“快递处理中心正在处理”，`DELIVERED` 显示为“已签收”。当 UPS 将 Ground Saver 包裹移交给美国邮政（USPS）并给出对应单号时，只要 USPS 出现更新，Peek 就会切过去跟进（显示“由 USPS 派送”）。
+Peek 会展示标准阶段、带精确时间与地图标注的每条扫描、预计送达日、签收时间，以及包裹待取期间的 Access Point 名称与地址，并支持“每次扫描”、“重要环节”或“仅派送当天”通知预设。多数扫描保持 UPS 英文原文，常见几条则显示为中文：`Shipper created a label, UPS has not received the package yet.` 显示为“已生成面单”，`Arrived at Facility` 显示为“已到达快递处理中心”（措辞相同的 UPS 始发扫描显示为“快递公司已收件”），`Processing at UPS Facility` 显示为“快递处理中心正在处理”，`DELIVERED` 显示为“已签收”。当 UPS 将 Ground Saver 包裹移交给美国邮政（USPS）并给出对应单号时，只要 USPS 出现更新，Peek 就会切过去跟进（显示“由 USPS 派送”）。
 
 ## 关于 UPS 快递追踪的常见问题
 

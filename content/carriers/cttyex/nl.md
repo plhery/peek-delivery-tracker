@@ -3,7 +3,7 @@ title: CTTYEX-tracking: CTTY-nummers, scans en Pekingtijd
 description: Volg een CTTYEX-pakket (诚泰通运) uit China: CTTY…CN-formaat van 16 tekens, Pekingtijd, melding "查询不到", lokale overdracht en contact.
 slug: cttyex-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Volg een pakket uit China van CTTYEX (Shenzhen Chengtai Tongyun International Logistics / 深圳诚泰通运国际物流, dat zegt in 2011 te zijn opgericht) door het 16-tekens lange nummer van `CTTY` + tien cijfers + `CN` in het vak hierboven te plakken of op [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) (alleen hoofdletters, pakketten van de laatste twee maanden). CTTYEX vliegt pakketten voor verkopers op platforms zoals Amazon, Wish, Tophatter, VOVA en Shopify en noteert elke scan — ook lokale scans in jouw land — in Pekingtijd (`UTC+8`), die Peek omzet naar de tijdzone van je apparaat.
@@ -90,7 +90,7 @@ De pagina [联系我们 (contact) van CTTYEX](https://www.cttyvip888.com/assets/
 
 [Peek](/) herkent CTTYEX alleen al aan het nummer: CTTY, tien cijfers en CN is een vorm die geen enkele andere vervoerder gebruikt die Peek volgt. Je kunt ook een cttyvip888.com-trackerlink plakken met het nummer achter `nos=`.
 
-Peek leest het pakket uit de tracker van CTTYEX: de status, de scans en het land van bestemming. Waar een regel opent met een plaatsnaam, of een plaats en staat, maakt Peek daar de plaats van de scan van en laat het de ZIP-code weg; de plaatsnaam van een verwerkingscentrum blijft in de tekst staan. Peek laat ook telefoonnummers weg. Dubbele regels worden één keer getoond en elke scan blijft in het Engels van CTTYEX. Elke tijd wordt gelezen als Pekingtijd en getoond in de tijdzone van je apparaat, zodat de datums kloppen met jouw dag; op peektracker.com en in de iPhone- en Android-app eindigt de geschiedenis met "Times are in your time zone:" en de naam van die tijdzone.
+Peek leest het pakket uit de tracker van CTTYEX: de status, de scans en het land van bestemming. Waar een regel opent met een plaatsnaam, of een plaats en staat, maakt Peek daar de plaats van de scan van; de plaatsnaam van een verwerkingscentrum blijft in de tekst staan. Dubbele regels worden één keer getoond en elke scan blijft in het Engels van CTTYEX. Elke tijd wordt gelezen als Pekingtijd en getoond in de tijdzone van je apparaat, zodat de datums kloppen met jouw dag; op peektracker.com en in de iPhone- en Android-app eindigt de geschiedenis met "Times are in your time zone:" en de naam van die tijdzone.
 
 De status van Peek volgt de nieuwste scan die het begrijpt, en de samenvatting alleen als het er geen enkele begrijpt. `Order information received` telt als "Label created", de twee regels van het innamepunt als "Received by carrier", `Import customs clearance` als "At customs", `Accepted at logistics carrier Regional Destination Facility` en `Internationaliy Package received at processing center` als "In transit" en `Delivered` als "Delivered". Een regel die Peek niet kent wordt op woorden gelezen, dus een regel die zegt dat het pakket is bezorgd telt als bezorgd.
 

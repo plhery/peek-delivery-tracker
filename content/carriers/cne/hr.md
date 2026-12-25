@@ -3,7 +3,7 @@ title: CNE Express praćenje pošiljke: 3A5V broj, statusi i pomoć
 description: Pratite CNE Express (递一物流) paket iz Kine: 3A5V format broja, značenje statusa Arrived at destination i carine, lokalni dostavljači, rokovi i kontakt.
 slug: cne-express-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Pratite paket CNE Expressa (递一物流, CNE EXPRESS CO LTD, osnovan 2003. u Šangaju) iz Kine tako da zalijepite broj formata `3A5V` + 9 znamenki u polje iznad ili na [englesku stranicu za praćenje CNE-a](https://www.cne.com/en/track). CNE prevozi međunarodne narudžbe za prodavače na eBayu, Walmartu, TikToku, Temuu i SHEIN-u te završnu dostavu predaje lokalnim partnerima poput USPS-a, Royal Maila, DHL-a, La Postea, Evrija, GLS-a ili DPD-a — provjerite `Last mile number` pod `Shipment Information` na CNE-ovoj stranici ili prepustite Peeku da automatski nastavi praćenje prepoznatih predaja.
@@ -103,7 +103,7 @@ CNE ne navodi adresu e-pošte za podršku; ostali uredi diljem Kine služe proda
 
 [Peek](/) odmah prepoznaje CNE Express iz broja `3A5V` („Detected carrier“). Poveznica za praćenje na cne.com s `?no=` svrstava paket pod CNE Express bez obzira na oblik broja; ako poveznica sadrži više brojeva, Peek uzima prvi. Za bilo koji drugi CNE broj zalijepite ga svejedno (Peek prati više od 5 500 prijevoznika). Kad oblik odgovara nekolicini prijevoznika, Peek prikazuje „Checking tracking services…“ dok provjerava; kad ne odgovara nijednom, traži ga nakon dodavanja. Ako Peek ne odabere CNE, dodirnite „Change“ i odaberite CNE Express pod „All carriers“ (pretraga `CNE` ili `递一物流` također ga pronalazi) ili upotrijebite „Change carrier“ na već dodanom paketu.
 
-Peek čita vlastito praćenje CNE-a: status, svaki redak s mjestom, zemlju odredišta te lokalnog dostavljača kad CNE navede jednoga od triju gore navedenih s brojem. Redak `Arrived at destination` i CNE-ov redak predaje lokalnom prijevozniku čita po pekinškom vremenu, za ostale redke određuje sat prema mjestu ili dionici, i sva vremena prikazuje u vremenskoj zoni vašeg uređaja. Izostavlja prodavačev broj narudžbe, web i telefon lokalnog dostavljača te CNE-ov dokaz dostave. CNE ne daje očekivani datum dostave ni težinu.
+Peek čita vlastito praćenje CNE-a: status, svaki redak s mjestom, zemlju odredišta te lokalnog dostavljača kad CNE navede jednoga od triju gore navedenih s brojem. Redak `Arrived at destination` i CNE-ov redak predaje lokalnom prijevozniku čita po pekinškom vremenu, za ostale redke određuje sat prema mjestu ili dionici, i sva vremena prikazuje u vremenskoj zoni vašeg uređaja. CNE ne daje očekivani datum dostave ni težinu.
 
 Kad CNE navede lokalnog dostavljača i njegov broj, Peek pita i tog dostavljača: jednoga od triju gore navedenih, poštu vaše zemlje za međunarodni poštanski broj (dva slova, devet znamenki, dva slova), ili jedinog prijevoznika na kojeg taj oblik upućuje. Čim taj prijevoznik prikaže skeniranje barem jednako novo kao zadnje kod CNE-a, Peek nastavlja pratiti paket ondje uz zadržavanje CNE-ove povijesti.
 

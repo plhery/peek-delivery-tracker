@@ -3,7 +3,7 @@ title: Jadlog tracking: 14-digit codes, Pickup, Predict and status
 description: Track a Jadlog parcel in Brazil: 14-digit tracking numbers, Portuguese and Geopost statuses, Jadlog Pickup points, Predict 1-hour SMS windows and support.
 slug: jadlog-tracking
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Jadlog is one of Brazil's largest express parcel and e-commerce logistics operators and the Brazilian subsidiary of Europe's Geopost group (alongside DPD, Chronopost, SEUR, BRT and Speedy). Across Brazil it runs more than 500 franchises covering roughly 5,000 municipalities, over 7,000 vehicles and more than 4,000 Jadlog Pickup partner shops. You can track a shipment in the `RASTREIE SUA ENCOMENDA` box on [Jadlog's homepage](https://www.jadlog.com.br/jadlog/home), or paste the 14-digit code into the box above.
@@ -71,7 +71,7 @@ Jadlog's [Atendimento page](https://www.jadlog.com.br/jadlog/atendimento) gives 
 
 Because 14-digit numbers are shared across Geopost/DPD carriers worldwide, [Peek](/) uses your location to choose who to ask first. In Brazil, Peek queries Jadlog first among 14-digit candidates (ahead of European DPD units, Chronopost, SEUR and BRT) and shows "Jadlog has this parcel." once Jadlog confirms it. Outside Brazil, Peek treats Jadlog as a fallback — asking the European Geopost carriers first and checking Jadlog if none holds the number. Pasting a `jadlog.com.br/jadlog/captcha?cte=` link names Jadlog directly anywhere; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select Jadlog (searching "DPD Brazil" also finds it).
 
-Peek queries Geopost's guest tracking API directly for Jadlog without needing your postcode or CPF. It shows the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), summary scan history (in English from Geopost's API or Portuguese when relayed from Jadlog's local tracker) and the delivery timestamp. Estimated delivery dates, parcel weight, Jadlog Pickup shop addresses and recipient names or signatures are not exposed in Peek.
+Peek queries Geopost's guest tracking API directly for Jadlog without needing your postcode or CPF. It shows the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), summary scan history (in English from Geopost's API or Portuguese when relayed from Jadlog's local tracker) and the delivery timestamp.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day the parcel goes out for delivery, every 2 minutes from 6 a.m. local time, while Jadlog's tracking answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Jadlog's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

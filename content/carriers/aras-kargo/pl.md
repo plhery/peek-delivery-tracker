@@ -3,7 +3,7 @@ title: Śledzenie Aras Kargo: numery i statusy po polsku
 description: Śledź paczkę Aras Kargo: jak wygląda 13-cyfrowy numer, co znaczą tureckie statusy jak TESLİMAT ŞUBESİNDE po polsku i jak śledzi ją Peek.
 slug: sledzenie-aras-kargo
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Aras Kargo (zapisywane też jako Aras Cargo) to firma kurierska w Turcji. Jej system śledzenia, w postaci odczytywanej przez Peek, zapisuje każdy etap po turecku. Numer przesyłki otrzymujesz od sklepu lub nadawcy — wklej go w pole powyżej. Własna wyszukiwarka Aras Kargo działa pod adresem kargotakip.araskargo.com.tr. Tabele poniżej tłumaczą tureckie statusy na język polski.
@@ -101,7 +101,7 @@ Przy zamówieniu ze sklepu zapytaj najpierw sklep, który zamówił przewóz. W 
 
 Paczka dodana bez przewoźnika pokazuje „Brak historii śledzenia”, podczas gdy Peek dalej odpytuje przewoźników i usługi śledzenia. Jeśli usługa śledzenia wskaże Aras Kargo jako jedynego przewoźnika z datowanymi etapami, Peek przypisze paczkę do Aras.
 
-**Co pokazuje Peek.** Bieżący status, każdy ruch z godziną i miejscem (oddział lub centrum przeładunkowe z prowincją), dni bez doręczenia, przekierowania, planowany dzień doręczenia, czas i oddział doręczenia oraz zamaskowane dane odbiorcy wyświetlane w podsumowaniu. Pomija niezasłonięte dane ukryte w stronie, nazwę nadawcy, kod odbioru, weryfikację tożsamości, dane płatności i faktury, objętość i liczbę paczek, pasek postępu i zakładkę SMS. Peek odczytuje godziny Aras w czasie tureckim i przelicza na Twoją strefę czasową (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą). Link „Otwórz stronę przewoźnika Aras Kargo” otwiera przesyłkę bezpośrednio w systemie Aras.
+**Co pokazuje Peek.** Bieżący status, każdy ruch z godziną i miejscem (oddział lub centrum przeładunkowe z prowincją), dni bez doręczenia, przekierowania, planowany dzień doręczenia, czas i oddział doręczenia oraz zamaskowane dane odbiorcy wyświetlane w podsumowaniu. Peek odczytuje godziny Aras w czasie tureckim i przelicza na Twoją strefę czasową (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą). Link „Otwórz stronę przewoźnika Aras Kargo” otwiera przesyłkę bezpośrednio w systemie Aras.
 
 Gdy system Aras jest niedostępny, Peek korzysta z usług śledzenia i pokazuje otrzymaną od nich historię w ich brzmieniu.
 

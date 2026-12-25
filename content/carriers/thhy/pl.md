@@ -3,7 +3,7 @@ title: Śledzenie Tianhui Hengyuan (THHY): numery AT i skany
 description: Śledź przesyłkę Tianhui Hengyuan (天汇恒源, THHY) z Chin: jak wygląda numer AT…TH, które wpisy są prawdziwymi skanami, a które generowane z góry.
 slug: sledzenie-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Tianhui Hengyuan (天汇恒源, zapisywane też jako THHY lub TH) to chiński spedytor. Jeśli sklep w Chinach nadał przez niego twoje zamówienie, numer ma postać `AT`, dziesięć cyfr i `TH` albo `TH`, jedenaście cyfr i `CN` — wklej go w polu powyżej. Peek nie zna żadnej strony internetowej tej firmy, a jej śledzenie działa pod gołym adresem serwera. Czytaj te zapisy ostrożnie: po pierwszych własnych wpisach Tianhui Hengyuan kolejne są generowane według skryptu i nie pokazują, gdzie faktycznie znajduje się paczka.
@@ -80,7 +80,7 @@ Peek nie znalazł żadnych danych kontaktowych Tianhui Hengyuan: nie zna strony 
 
 [Peek](/) od razu rozpoznaje Tianhui Hengyuan po obu układach („Wykryty przewoźnik”). Przy referencji sprzedawcy stuknij „Zmień” i wybierz Tianhui Hengyuan (wpisanie `天汇恒源` lub `THHY` również go znajdzie) albo użyj „Zmień przewoźnika” w już dodanej przesyłce: Peek wyświetli wtedy własny numer zamówienia pod etykietą „Tianhui Hengyuan śledzi przesyłkę pod numerem”. Peek usuwa jednak myślniki, więc referencji z myślnikami nie znajdzie — poproś sprzedawcę o numer listu przewozowego.
 
-Peek czyta bezpośrednio tracker Tianhui Hengyuan i pokazuje status, każdą linię z miejscem oraz kraj docelowy, jeśli widnieje w zapisie. Godziny są odczytywane w czasie pekińskim i wyświetlane w strefie czasowej twojego urządzenia („Godziny w twojej strefie czasowej:”). Peek pomija wagę, opłaty, podpis i potwierdzenie odbioru, jakie zapis może zawierać, i nie wyświetla przewidywanej daty dostawy, ponieważ Tianhui Hengyuan żadnej nie podaje.
+Peek czyta bezpośrednio tracker Tianhui Hengyuan i pokazuje status, każdą linię z miejscem oraz kraj docelowy, jeśli widnieje w zapisie. Godziny są odczytywane w czasie pekińskim i wyświetlane w strefie czasowej twojego urządzenia („Godziny w twojej strefie czasowej:”). Tianhui Hengyuan nie podaje przewidywanej daty dostawy.
 
 Z odpowiedzi Tianhui Hengyuan Peek odrzuca linie ze skryptu, każdą linię zapisaną ponad dwanaście godzin przed własną datą (albo w tej samej sekundzie co taka linia — ponad sześć godzin przed własną) oraz każdą linię z datą w przyszłości w czasie pekińskim. Opiera się na zachowanych wierszach, nie na ogólnym statusie rekordu. Zamówienie, którego wszystkie linie wstrzymano, nie ma jeszcze historii w Peek i pokazuje „Oczekiwanie na przewoźnika Tianhui Hengyuan”, bez prośby o sprawdzenie numeru: Peek traktuje wpisy z wyprzedzeniem jak przesyłkę zgłoszoną bez skanu i dalej pyta tracker tak jak w przypadku przesyłki z samą zarejestrowaną etykietą. Gdy wstrzymuje etapy wpisane z góry, Peek ostrzega: „Strona przewoźnika Tianhui Hengyuan pokazuje z góry całą trasę, łącznie z doręczeniem. Te etapy to nie prawdziwe skany.” — a przy doręczeniu wpisanym z góry: „Tianhui Hengyuan pokazuje szacunki zamiast prawdziwych skanów. W razie pytań skontaktuj się ze sprzedawcą.”. Taki wpis nie zmienia statusu ani nie wysyła alertu. Peek odkłada też na bok kopie tych linii z usług śledzenia; jeśli jednak tracker jest nieosiągalny, Peek sięga po usługi śledzenia, których kopie mogą zawierać linie ze skryptu.
 

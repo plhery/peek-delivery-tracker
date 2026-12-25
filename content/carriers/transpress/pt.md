@@ -3,7 +3,7 @@ title: Seguimento Transpress (Транспрес): encomendas na Bulgária
 description: Acompanhe uma encomenda Transpress (Транспрес) na Bulgária: adicionar o número no Peek, estados, tentativas de entrega, devoluções, reclamações e contactos.
 slug: seguimento-transpress
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 A Transpress (Транспрес) é uma empresa búlgara de entregas rápidas e logística com sede no parque industrial Sofia-Bozhurishte. Os seus serviços de estafeta funcionam através de dois operadores postais registados com as mesmas condições gerais: Транспрес ООД e Транспрес Деливъри ЕООД. Para seguir uma encomenda, cole uma ligação para o sistema de seguimento da Transpress na caixa acima, ou cole o número e selecione Transpress como transportadora: o Peek não consegue identificar um número Transpress apenas pelo formato.
@@ -103,7 +103,7 @@ Se deixar a escolha para o Peek, ele consulta os serviços de seguimento e atrib
 
 **Com que frequência verifica.** O Peek verifica a encomenda de hora a hora, de 3 em 3 horas assim que passe um dia sem novidades, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. No dia em que sai para distribuição, o Peek verifica até de 15 em 15 minutos enquanto a mantiver aberta ou tiver as notificações ligadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. As notificações podem cobrir «Todos os registos», «Passos importantes» ou «Só a entrega».
 
-O Peek não mostra códigos de levantamento nem quem assinou, e não pode contactar a Transpress, a loja ou o remetente por si, alterar a entrega ou apresentar reclamações.
+O Peek não pode contactar a Transpress, a loja ou o remetente por si, alterar a entrega ou apresentar reclamações.
 
 ## Perguntas sobre o seguimento Transpress
 

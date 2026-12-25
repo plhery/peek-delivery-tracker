@@ -3,7 +3,7 @@ title: Landmark Global tracking: statuses, partners and contacts
 description: Track a Landmark Global (LTN) parcel: LTN tracking number formats, English statuses, local delivery partners (Evri, bpost, UPS, Apple Express) and support.
 slug: landmark-global-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Track a Landmark Global parcel using your **LTN** (Landmark Tracking Number — `LTN` plus 8 or 9 digits, sometimes ending `N1`) from the shop's shipping email on [track.landmarkglobal.com](https://track.landmarkglobal.com/) or in the box above. Part of Bnode (bpost's Brussels group), Landmark Global carries online orders across borders to over 220 destinations and in most countries hands the last leg to a local delivery partner such as bpost, Apple Express, UPS, DHL eCommerce or Evri.
@@ -82,7 +82,7 @@ Landmark's general contact page is for business enquiries: tracking questions se
 
 [Peek](/) names Landmark Global at once for an LTN (`LTN` plus 8 or 9 digits, with or without `N1`). A code starting `U` plus a second letter, 9 digits and `BE` with a valid check digit only suggests Landmark Global: Peek asks Landmark Global first, and [Chronopost](carrier:chronopost) only if Landmark Global doesn't know it (in France, both at once), and files the parcel with the one that does. A link from track.landmarkglobal.com or landmarkglobal.com (with `search=` or `trck=`) names Landmark Global too, even with a shop reference inside. For a shop's order or package reference typed alone, choose Landmark Global with "Change" (searching aliases such as "IMX France", "IMX Postal" or "FDM" finds it too).
 
-It reads Landmark's English page; partners' scans keep their own words. It shows the status, the place of each step, the destination country and the delivery partner with its number (and, for a parcel added with `N1`, a shop reference or a partner number, the LTN Landmark tracks it by, without `N1`, listed last as "Landmark Global tracks this as"), but no expected delivery date, and it leaves out order and package references and payment prompts. When the result comes from Landmark Global's own tracker, "Open the Landmark Global website" opens the parcel on track.landmarkglobal.com (or on the Landmark Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
+It reads Landmark's English page; partners' scans keep their own words. It shows the status, the place of each step, the destination country and the delivery partner with its number (and, for a parcel added with `N1`, a shop reference or a partner number, the LTN Landmark tracks it by, without `N1`, listed last as "Landmark Global tracks this as"), but no expected delivery date. When the result comes from Landmark Global's own tracker, "Open the Landmark Global website" opens the parcel on track.landmarkglobal.com (or on the Landmark Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
 Landmark's tracking page writes scan times in US Central time with their offset, except for `Departure from office of exchange`, whose Central-time label doesn't match its clock, so Peek reads it on the clock of the place it names (or of the scans around it). Peek lists Landmark's own history and shows each timed scan in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name.
 

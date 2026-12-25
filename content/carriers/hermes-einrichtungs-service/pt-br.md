@@ -3,7 +3,7 @@ title: Rastreamento Hermes Einrichtungs-Service: entrega de móveis
 description: Rastreie entregas Hermes Einrichtungs-Service na Alemanha: onde achar o número, status em alemão explicados, reagendamento e contato do depósito.
 slug: hermes-einrichtungs-service-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Hermes Einrichtungs-Service (HES) é a empresa do Grupo Otto que entrega móveis, grandes eletrodomésticos e outros volumes pesados na Alemanha, com uma equipe de duas pessoas que carrega os itens para dentro da sua casa em um dia combinado. Você acompanha a entrega em myhes.de usando o número enviado por e-mail ou SMS pela HES, ou informado no e-mail de envio da loja. Também pode colar o código na caixa acima.
@@ -82,7 +82,7 @@ A Hermes Germany não envia SMS, mas a HES envia, portanto uma mensagem de texto
 
 Para um número de guia de 19 dígitos com um dia do ano (001 a 366) nas posições 2 a 4 e `0000` nas posições 11 a 14, o [Peek](/) consulta apenas a HES. Um número de 17 dígitos nesse padrão também pode ser da DHL eCommerce, e um de 21 dígitos da SEUR, portanto o Peek consulta ambas. Ele não consulta a HES para um *Kollinummer* de 20 dígitos. Se o Peek mostrar outra transportadora ou nenhuma, toque em "Trocar" ("Trocar transportadora" em uma encomenda já adicionada) e selecione Hermes Einrichtungs-Service para consultar myhes.de sem precisar de código postal. Cole o número, não um link de myhes.de.
 
-O Peek exibe o status e o histórico no texto original em alemão da HES, o dia planejado de entrega com a janela de horário quando myhes.de a informa, a loja ou revendedor e o horário de entrega. Como a HES não informa localidades, nada aparece no mapa e o rastreamento ao vivo do caminhão não é exibido. Um pedido cancelado ou devolvido aparece como problema. Seu nome, endereço e instruções de entrega ficam de fora, e os horários são lidos no fuso da Alemanha.
+O Peek exibe o status e o histórico no texto original em alemão da HES, o dia planejado de entrega com a janela de horário quando myhes.de a informa, a loja ou revendedor e o horário de entrega. Como a HES não informa localidades, nada aparece no mapa e o rastreamento ao vivo do caminhão não é exibido. Um pedido cancelado ou devolvido aparece como problema. Os horários são lidos no fuso da Alemanha.
 
 Enquanto você mantém a encomenda aberta no Peek, ou no dia da entrega com notificações ativadas, o Peek verifica até a cada 10 minutos; no dia da rota, a cada 2 minutos enquanto o rastreamento próprio da HES responder, a partir das 6h no horário alemão ou, quando a HES informa uma janela que começa após as 6h30, a partir de meia hora antes da abertura (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, verifica de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela de entrega. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, passa a verificar de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

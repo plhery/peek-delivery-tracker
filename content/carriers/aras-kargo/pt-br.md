@@ -3,7 +3,7 @@ title: Rastreamento Aras Kargo: códigos e status em turco
 description: Rastreie encomendas Aras Kargo na Turquia: formato dos códigos de 13 dígitos, significado de status em turco como TESLİMAT ŞUBESİNDE e uso no Peek.
 slug: aras-kargo-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Aras Kargo (também grafada Aras Cargo) é uma transportadora da Turquia. O rastreador da Aras, conforme lido pelo Peek, registra todas as etapas em turco. A loja ou o remetente informa o código de rastreamento: cole-o na caixa acima. O rastreador próprio da Aras Kargo fica em kargotakip.araskargo.com.tr. As tabelas abaixo explicam seus status em turco.
@@ -101,7 +101,7 @@ O [Peek](/) não pode ter certeza de que um código é da Aras Kargo apenas pelo
 
 Adicionado sem transportadora, o pacote exibe "Ainda sem histórico de rastreamento" enquanto o Peek consulta transportadoras e serviços de rastreamento. Se um serviço indicar apenas a Aras Kargo, com etapas datadas, o Peek vincula o envio à Aras.
 
-**O que o Peek mostra.** O status atual, cada movimentação com hora e local (agência ou centro de transferência e província), os dias em que não houve entrega, redirecionamentos, o dia previsto de entrega e o horário da entrega com a agência. Mostra o nome do destinatário mascarado exatamente como a Aras envia, e omite nome do remetente, código de entrega, dados de pagamento e nota fiscal, volume e quantidade, barra de progresso e mensagens. O Peek interpreta os horários da Aras no fuso da Turquia. O link "Abrir o site de Aras Kargo" na página do pacote abre o código diretamente no rastreador da Aras.
+**O que o Peek mostra.** O status atual, cada movimentação com hora e local (agência ou centro de transferência e província), os dias em que não houve entrega, redirecionamentos, o dia previsto de entrega e o horário da entrega com a agência. Mostra o nome do destinatário mascarado exatamente como a Aras envia. O Peek interpreta os horários da Aras no fuso da Turquia. O link "Abrir o site de Aras Kargo" na página do pacote abre o código diretamente no rastreador da Aras.
 
 Quando o rastreador da Aras fica indisponível, o Peek consulta serviços de rastreamento e exibe o histórico deles nas palavras deles.
 

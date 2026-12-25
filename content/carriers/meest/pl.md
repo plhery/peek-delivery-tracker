@@ -3,7 +3,7 @@ title: Meest tracking: śledzenie przesyłki, statusy i kontakt
 description: Śledzenie przesyłki Meest i Meest Post (Polska–Ukraina i z Chin): numery CV…G i ANS…UA, angielskie i polskie statusy, czas dostawy oraz infolinia 22 113 40 54.
 slug: meest-sledzenie-przesylki
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Meest to grupa kurierska z ukraińskimi korzeniami — w Polsce działają Meest Post z Dębicy (paczki między Polską, Ukrainą i ponad 30 krajami na meestpost.com i pl.meest.com) oraz Meest International z Warszawy (przesyłki ze sklepów zagranicznych). Paczkę wyśledzisz na t.meest-group.com (również 17-znakowe numery zbiorcze kończące się na `G`), w polskim trackerze Meest albo w polu powyżej. Poniżej wyjaśniamy mylące statusy, czasy dostawy z Ukrainy, kontakt i reklamacje.
@@ -77,7 +77,7 @@ Strona meest.pl nie należy do przewoźnika: to inna firma.
 
 Meest nie podaje strefy czasowej przy skanach, więc Peek odczytuje je według czasu miejsca skanu i pokazuje własną historię Meest. Peek zachowuje status, kraj docelowy, a gdy doręcza partner za granicą, także tego przewoźnika i jego numer: strona paczki pokazuje wtedy na przykład „Doręcza: BOX NOW” (albo „Zgłoszona przewoźnikowi BOX NOW, jeszcze nieprzyjęta”, dopóki paczka jest u niego tylko zgłoszona, bez jego własnego skanu), a paczka jest śledzona dalej u niego, jeśli da się go sprawdzić bezpośrednio.
 
-Nie ma planowanej dostawy, wagi ani punktu odbioru, a oddział, jego godziny i termin odbioru są pominięte: to sprawdzisz u Meest. Numer, który Meest zna tylko jako numer partnera, nie jest śledzony, a stare historie znikają i wyglądają jak nieznaleziona przesyłka.
+Numer, który Meest zna tylko jako numer partnera, nie jest śledzony, a stare historie znikają i wyglądają jak nieznaleziona przesyłka.
 
 Gdy masz paczkę otwartą w Peek albo w dniu doręczenia z włączonymi powiadomieniami, Peek sprawdza ją nawet co 10 minut; w dniu, w którym jest w doręczeniu, od 6:00 czasu miejsca ostatniego skanu co 2 minuty, dopóki odpowiada tracker Meest (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym sprawdza co godzinę. Po 12 godzinach na etapie „Zarejestrowana” albo „Przyjęta przez przewoźnika” albo po dwóch dniach bez nowości sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

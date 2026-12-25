@@ -3,7 +3,7 @@ title: Śledzenie ECMS Express: 16-znakowe numery, cło i statusy
 description: Śledź paczkę ECMS Express (易客满): jak wyglądają 16-znakowe numery, co oznacza każdy skan po angielsku i chińsku, kto doręcza w Polsce i jak działa Peek.
 slug: sledzenie-ecms-express
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (`易客满`, także `ECMS Global` lub `ECMSGlobal`, chińska nazwa spółki `天津易客满国际物流有限公司`) to założona w 2013 roku międzynarodowa firma kurierska i logistyczna obsługująca sklepy internetowe w ponad 200 krajach i regionach. Jeśli sprzedawca nadał twoje zamówienie przez ECMS, numer śledzenia ma 16 znaków i zaczyna się od `EC`, `ES`, `AP` lub `AX` — wklej go w polu powyżej. ECMS odpowiada za przelot międzynarodowy i odprawę celną, natomiast doręczenie na ostatniej mili realizuje lokalny przewoźnik. W katalogu Peek znajdziesz tę firmę również pod hasłami `ECMS`, `ECMS Global`, `ECMSGlobal`, `ECMS International Logistics Co.`, `易客满`, `易客满国际物流有限公司` oraz `易客满国际快递`.
@@ -82,7 +82,7 @@ Według strony *Contact Us* w serwisie `www.ecmsglobal.com` (bez podanej strefy 
 - **Chiny kontynentalne**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, od poniedziałku do piątku `08:30`–`17:30`.
 - **Stany Zjednoczone**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, od poniedziałku do piątku `09:00`–`18:00`.
 
-**Uwaga na fałszywe SMS-y.** Oficjalne domeny śledzenia ECMS to `www.ecmsglobal.com` (`ecmsglobal.com`) oraz starszy portal `consignee.ecmsglobal.com`. Peek odrzuca wszelkie linki płatnicze z rekordu; jeśli dostaniesz SMS z żądaniem dopłaty do cła lub doręczenia, przeczytaj [fałszywe SMS-y o paczkach](guide:delivery-scam-texts).
+**Uwaga na fałszywe SMS-y.** Oficjalne domeny śledzenia ECMS to `www.ecmsglobal.com` (`ecmsglobal.com`) oraz starszy portal `consignee.ecmsglobal.com`. Jeśli dostaniesz SMS z żądaniem dopłaty do cła lub doręczenia, przeczytaj [fałszywe SMS-y o paczkach](guide:delivery-scam-texts).
 
 ## Śledzenie przesyłki ECMS Express w Peek
 
@@ -90,7 +90,7 @@ Według strony *Contact Us* w serwisie `www.ecmsglobal.com` (bez podanej strefy 
 
 Zabezpieczenie obrazkowe ECMS to jednocyfrowe dodawanie lub odejmowanie: Peek odczytuje je automatycznie, a w razie niepowodzenia ponawia próbę z nowym obrazkiem. Gdy tracker ECMS nadal nie odpowiada, Peek odpytuje usługi śledzenia i pokazuje zapisaną u nich historię w ich własnym brzmieniu.
 
-Peek wyświetla status, każdy skan z miastem, regionem i krajem oraz kraj przeznaczenia — od najnowszego do najstarszego — w strefie czasowej twojego urządzenia; na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej: …”. Pomija referencję sklepu, lokalizację przy wpisach elektronicznego manifestu oraz linki płatnicze, a także nie pokazuje wagi ani przewidywanej daty doręczenia. Przycisk „Otwórz stronę przewoźnika ECMS Express” otwiera twój numer na `www.ecmsglobal.com`.
+Peek wyświetla status, każdy skan z miastem, regionem i krajem oraz kraj przeznaczenia — od najnowszego do najstarszego — w strefie czasowej twojego urządzenia; na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej: …”. Przycisk „Otwórz stronę przewoźnika ECMS Express” otwiera twój numer na `www.ecmsglobal.com`.
 
 Gdy rekord ECMS wymienia lokalnego przewoźnika znanego w Peek, na karcie widać „Doręcza: …” (wraz z jego numerem, jeśli w przekazywanych skanach partnera widnieje pojedyncza referencja) albo „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”, dopóki ten przewoźnik ma tylko zapowiedź paczki bez własnego skanu. Jeżeli Peek obsługuje bezpośredni tracker tego przewoźnika bez dodatkowych danych, odpytuje również jego i przełącza tam śledzenie, gdy tylko pojawi się skan co najmniej tak świeży jak ostatni wpis ECMS, zachowując wcześniejsze skany ECMS; w przeciwnym razie dodaj `LM Tracking No.` jako osobną paczkę — Peek śledzi ponad 5 500 przewoźników.
 

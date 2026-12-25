@@ -3,7 +3,7 @@ title: Suivi PigeonShip : numéros 18 caractères, statuts et aide
 description: Suis tes livraisons PigeonShip le jour même et dernier kilomètre aux États-Unis et au Canada : codes à 18 caractères, statuts en direct et contacts.
 slug: suivi-pigeonship
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip est un transporteur de livraison du dernier kilomètre actif aux États-Unis et au Canada, avec des bureaux à Provo (Utah) et à Oakville (Ontario). Les détaillants, boutiques e-commerce et commerces locaux font appel à PigeonShip pour des livraisons le jour même, le lendemain et régionales via des offres telles que **Pigeon Flex** (livraison nationale en 2 à 5 jours), **Pigeon Express** (livraison nationale en 2 jours), **Pigeon Connect** (livraison le jour même à la demande) et **Pigeon Flash** (livraison le jour même planifiée).
@@ -70,7 +70,7 @@ La page destinataire en direct de PigeonShip n’affiche qu’un résumé : l’
 
 ### Où puis-je voir la photo de livraison PigeonShip ?
 
-Peek ne stocke ni n’affiche les photos de livraison de PigeonShip. Une fois le colis marqué livré, ouvre le lien d’origine `admin.pigeonship.com/shipping/tracking/package/...` reçu par e-mail ou SMS pour voir la page de fin de livraison et les photos.
+Une fois le colis marqué livré, ouvre le lien d’origine `admin.pigeonship.com/shipping/tracking/package/...` reçu par e-mail ou SMS pour voir la page de fin de livraison et les photos.
 
 ### Que signifie le statut `Assigned` sur PigeonShip ?
 

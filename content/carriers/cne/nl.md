@@ -3,7 +3,7 @@ title: CNE Express pakket volgen: 3A5V-nummers, statussen, hulp
 description: Volg een CNE Express-pakket (递一物流) uit China: 3A5V…-formaat, statussen Arrived at destination en douane, lokale partners, levertijd en contact.
 slug: cne-express-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Volg een CNE Express-pakket (递一物流, CNE EXPRESS CO LTD, opgericht in Shanghai in 2003) uit China door het nummer van `3A5V` + 9 cijfers in het vak hierboven te plakken of op de [Engelstalige tracker van CNE](https://www.cne.com/en/track). CNE verzendt grensoverschrijdende bestellingen voor verkopers op eBay, Walmart, TikTok, Temu en SHEIN en draagt de eindbezorging over aan lokale partners zoals USPS, Royal Mail, DHL, La Poste, Evri, GLS of DPD — kijk op de tracker van CNE bij `Last mile number` onder `Shipment Information`, of laat Peek herkende overdrachten automatisch volgen.
@@ -103,7 +103,7 @@ CNE vermeldt geen e-mailadres voor klantenservice; de andere vestigingen in Chin
 
 [Peek](/) herkent CNE Express direct aan een 3A5V-nummer ("Detected carrier"). Een cne.com-trackinglink met `?no=` plaatst het pakket onder CNE Express ongeacht het nummerformaat; bevat de link meerdere nummers, dan neemt Peek het eerste. Plak ook elk ander CNE-nummer gerust: Peek volgt meer dan 5.500 vervoerders. Past de vorm bij meerdere vervoerders, dan toont Peek "Checking tracking services…" terwijl het rondvraagt; past het bij geen enkele, dan zoekt Peek het nummer op zodra je het toevoegt. Noemt Peek CNE niet, tik dan op "Change" en kies CNE Express onder "All carriers" (zoeken op CNE of 递一物流 vindt het ook), of gebruik "Change carrier" bij een al toegevoegd pakket.
 
-Peek leest de eigen tracking van CNE: de status, elke regel met plaats, het land van bestemming en de bezorgende vervoerder wanneer CNE een van de drie hierboven met diens nummer noemt. Het leest `Arrived at destination` en de CNE-regel voor overdracht aan de lokale vervoerder in Peking-tijd, bepaalt de klok van de overige regels aan de hand van de plaats of het traject en toont elk tijdstip in de tijdzone van jouw apparaat. Het bestelnummer van de verkoper, de website en het telefoonnummer van de bezorgende vervoerder en het afleverbewijs van CNE blijven buiten beeld. CNE geeft geen verwachte bezorgdatum of gewicht.
+Peek leest de eigen tracking van CNE: de status, elke regel met plaats, het land van bestemming en de bezorgende vervoerder wanneer CNE een van de drie hierboven met diens nummer noemt. Het leest `Arrived at destination` en de CNE-regel voor overdracht aan de lokale vervoerder in Peking-tijd, bepaalt de klok van de overige regels aan de hand van de plaats of het traject en toont elk tijdstip in de tijdzone van jouw apparaat. CNE geeft geen verwachte bezorgdatum of gewicht.
 
 Wanneer CNE de bezorgende vervoerder noemt en het nummer geeft, vraagt Peek ook die vervoerder op: een van de drie hierboven, het postbedrijf van jouw land bij een postaal verzendnummer (twee letters, negen cijfers, twee letters), of de enige vervoerder waar dat nummerformaat naar wijst. Zodra die vervoerder een scan toont die minstens zo recent is als de nieuwste van CNE, volgt Peek het pakket daar en bewaart het de geschiedenis van CNE.
 

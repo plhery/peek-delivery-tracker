@@ -3,7 +3,7 @@ title: GLS US Sendungsverfolgung (GSO): Nummern, Status & Kontakt
 description: GLS-US-Paket (auch GSO) verfolgen: SH-Nummer, Bedeutung der Scans, Liefertage, Unterschriften, verpasste Zustellung und Kontakt.
 slug: gls-us-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS US (General Logistics Systems US, Inc.) ist die US-Gesellschaft der GLS Group und liefert im Westen der USA. Peeks Katalog kennt sie auch als GLS USA, GLS United States, General Logistics Systems US, GSO und Golden State Overnight – das Unternehmen, das GLS 2016 übernommen hat. Um ein GLS-US-Paket zu verfolgen, füge die Nummer oben ein oder gib sie auf [der US-Tracking-Seite von GLS](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) ein.
@@ -88,7 +88,7 @@ Auf der [Kundenservice-Seite von GLS US](https://gls-group.com/US/en/support/cus
 
 Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Peek fragt GLS US nur für Nummern aus 5 bis 20 Buchstaben und Ziffern ab.
 
-**Was du siehst.** Peek fragt den GLS-US-Tracker allein mit der Nummer ab – ohne Konto und ohne ZIP-Code. Es zeigt Status, jeden Scan mit Stadt und Bundesstaat auf einer Karte sowie, sofern angegeben, den erwarteten Liefertag bis zur Zustellung oder Rücksendung. Auf deiner eigenen Paketseite zeigt es den Empfängernamen, den GLS US angibt (unter „Empfänger“), und lässt die Route deiner Karte in der Lieferstadt enden; geteilte Links zeigen beides nicht. Unterschrift, Abliefernachweis und Absenderreferenz zeigt Peek nicht. Peeks Code übergibt GLS-US-Pakete an keinen anderen Dienst. Führt GLS US mehrere Sendungen unter einer Nummer, folgt Peek der mit dem jüngsten Scan. „Website von GLS US öffnen“ auf der Paketseite öffnet die Nummer direkt im US-Tracker von GLS.
+**Was du siehst.** Peek fragt den GLS-US-Tracker allein mit der Nummer ab – ohne Konto und ohne ZIP-Code. Es zeigt Status, jeden Scan mit Stadt und Bundesstaat auf einer Karte sowie, sofern angegeben, den erwarteten Liefertag bis zur Zustellung oder Rücksendung. Auf deiner eigenen Paketseite zeigt es den Empfängernamen, den GLS US angibt (unter „Empfänger“), und lässt die Route deiner Karte in der Lieferstadt enden; geteilte Links zeigen beides nicht. Peeks Code übergibt GLS-US-Pakete an keinen anderen Dienst. Führt GLS US mehrere Sendungen unter einer Nummer, folgt Peek der mit dem jüngsten Scan. „Website von GLS US öffnen“ auf der Paketseite öffnet die Nummer direkt im US-Tracker von GLS.
 
 **Uhrzeiten.** GLS US liefert Zeiten ohne Zeitzone. Peek liest sie in der Ortszeit der genannten Stadt oder sonst des Bundesstaats (Hauptzeitzone bei mehrzonigen Staaten). Fehlt beides, gilt die Zone des nächstgelegenen früheren, sonst späteren Scans, und mangels beider Pacific Time. Peek zeigt alle Zeiten in deiner Gerätezeitzone an.
 

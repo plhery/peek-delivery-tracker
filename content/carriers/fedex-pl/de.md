@@ -3,7 +3,7 @@ title: FedEx Polen Sendungsverfolgung: 13-stellige Nummern & Status
 description: Inländisches FedEx-Polen-Paket verfolgen: 13-stellige Nummer, Bedeutung polnischer Status wie Przesyłka awizowana sowie Rechte bei Verlust oder Schaden.
 slug: fedex-polen-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FedEx Polen (*FedEx Poland*) ist das polnische Inlands-Kuriernetz von FedEx. Seine Pakete tragen 13-stellige Nummern und haben eine eigene Sendungsverfolgung: Verfolge die Nummer auf der polnischen Inlandsseite von FedEx (auf `fedex.com`) oder oben im Eingabefeld.
@@ -60,7 +60,7 @@ Am Zustelltag ergänzt FedEx unter dem Auslieferungs-Scan eventuell ein geplante
 
 Ein Link von FedEx’ Inlands-Trackingseite (`fds2tracking.emea.fedex.com` oder `fedex.com`) oder ein `poland.fedex.com`-Link mit `packageId=` öffnet sofort FedEx Polen („Erkannter Paketdienst“).
 
-Peek liest das polnische Inlands-Tracking von FedEx direkt aus. Es zeigt den Status, jeden Scan im polnischen Wortlaut mit Niederlassung und genauer Uhrzeit (umgerechnet in deine Zeitzone, mit „Uhrzeiten in deiner Zeitzone:“ und ihrem Namen), das Zustellzeitfenster am Liefertag, die Zustellzeit und das Gewicht. Weggelassen werden Stückzahl, Abgangs- und Zielniederlassung, Versanddatum, Rücksendenummer und Zustellnachweis; Absender, Namen oder Adressen zeigt FedEx dort ohnehin nicht.
+Peek liest das polnische Inlands-Tracking von FedEx direkt aus. Es zeigt den Status, jeden Scan im polnischen Wortlaut mit Niederlassung und genauer Uhrzeit (umgerechnet in deine Zeitzone, mit „Uhrzeiten in deiner Zeitzone:“ und ihrem Namen), das Zustellzeitfenster am Liefertag, die Zustellzeit und das Gewicht. Absender, Namen oder Adressen zeigt FedEx dort nicht.
 
 Solange das Paket in Peek geöffnet ist — oder am Liefertag bei aktiven Benachrichtigungen — prüft Peek direkt bei FedEx Polen bis zu alle 10 Minuten, und ab 6:00 Uhr polnischer Zeit am Tag, an dem FedEx „In Zustellung“ meldet (bei genanntem Zeitfenster ab 30 Minuten vor dessen Beginn), bis zu alle 2 Minuten, solange FedEx’ Tracking antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst sowie nach zwei ruhigen Tagen (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener, außer es ist ein Zeitfenster angekündigt. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan bei einem Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei FedEx Poland“ zum Kundenservice. Peek kann Zustellungen nicht ändern und nicht für dich reklamieren — das läuft über FedEx oder den Absender.
 

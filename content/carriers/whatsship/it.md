@@ -3,7 +3,7 @@ title: Tracking WhatsShip: codici WS…DL, stati e assistenza
 description: Traccia un pacco WhatsShip verso l'Italia: formato WS…DL di 21 caratteri, significato degli stati, dogana UE, correzione indirizzo e contatti.
 slug: tracking-whatsship
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 WhatsShip (*WhatsShip Logistics Inc.*) è una piattaforma di logistica transfrontaliera, trasporto aereo e magazzinaggio che collega negozi online e centri di distribuzione a vettori partner in oltre 200 paesi, pubblicando il tracciamento su [whatsship.com](https://www.whatsship.com/) tramite 57track.com. Incolla il tuo codice `WS…DL` di 21 caratteri qui sopra per seguire il pacco con [Peek](/). Non hai ancora il numero? Vedi [come trovare il numero di tracciamento](guide:find-tracking-number).
@@ -64,7 +64,7 @@ Dati letti su [www.whatsship.com](https://www.whatsship.com/) il 22 dicembre 202
 
 Incolla il codice `WS…DL` in [Peek](/). Se WhatsShip non appare da solo, sceglilo da «Cambia» durante l'aggiunta (o «Cambia corriere» su un pacco già aggiunto).
 
-Peek mostra la fase, le scansioni dalla più recente con città e paese quando WhatsShip li indica, il paese di destinazione e l'orario di consegna; non mostra il numero del corriere locale né la foto di consegna. Tocca «Apri il sito WhatsShip» per aprire `whatsship.com/#tracking` (incolla lì il codice). Puoi scegliere notifiche per ogni scansione, passaggi importanti o sola consegna. Peek monitora solo il tracciamento e non può modificare l'indirizzo né contattare il venditore al posto tuo.
+Peek mostra la fase, le scansioni dalla più recente con città e paese quando WhatsShip li indica, il paese di destinazione e l'orario di consegna. Tocca «Apri il sito WhatsShip» per aprire `whatsship.com/#tracking` (incolla lì il codice). Puoi scegliere notifiche per ogni scansione, passaggi importanti o sola consegna. Peek monitora solo il tracciamento e non può modificare l'indirizzo né contattare il venditore al posto tuo.
 
 ## Domande frequenti su WhatsShip
 

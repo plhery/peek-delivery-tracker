@@ -3,7 +3,7 @@ title: Correos Express tracking: statuses in English and contact
 description: Track a Correos Express parcel in Spain, Portugal or Europe: 16- or 23-digit numbers vs Correos, Spanish statuses in English, Punto Correos pickup and phones.
 slug: correos-express-tracking
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Track a Correos Express parcel across Spain, Portugal and Europe by pasting your 16- or 23-digit all-numeric shipment number in the box above or on [s.correosexpress.com](https://s.correosexpress.com/). Correos Express is the urgent-parcel carrier of Spain's Correos group and uses different numbers and tracking from [Correos](carrier:correos-spain), the national post office (whose codes include letters); for phone help in Spain call 900 122 333 (or 913 277 020), and in Portugal 229 762 810.
@@ -90,7 +90,7 @@ Filed under Correos Express, a parcel not yet listed shows "Waiting for Correos 
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Correos Express yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Correos Express" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Peek reads Correos Express's own tracker (and falls back to Correos's *localizador* when Correos Express's form no longer holds the shipment) and shows the status, the estimated delivery day while the parcel is still on its way, and the history with each scan's place on a map. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. When Correos Express returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. Peek shows no pickup PIN, proof-of-delivery image or contact details, and can't contact Correos Express for you.
+Peek reads Correos Express's own tracker (and falls back to Correos's *localizador* when Correos Express's form no longer holds the shipment) and shows the status, the estimated delivery day while the parcel is still on its way, and the history with each scan's place on a map. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. When Correos Express returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. Peek can't contact Correos Express for you.
 
 While Correos Express's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day Correos Express scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
 

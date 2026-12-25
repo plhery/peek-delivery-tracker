@@ -3,7 +3,7 @@ title: iMile sporing: numre, statusser og hvem der leverer
 description: Spor en iMile-pakke: hvordan iMile-numre ser ud, hvad de engelske scanninger betyder, hvem der leverer i dit land, og hvordan du når iMile ved stop.
 slug: imile-spor-pakke
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 iMile er et leveringsselskab for e-handel grundlagt i Dubai i 2017. Det fragter pakker på tværs af grænser, herunder fra Kina, fortolder dem og leverer den sidste strækning med egne kurerer i nogle lande. Spor nummeret på iMiles egen side, [imile.com/track](https://www.imile.com/en/track), eller i feltet ovenfor. Nummeret kommer fra butikken, i forsendelsesoplysningerne til din ordre.
@@ -102,7 +102,7 @@ For selve ordren er butikken hurtigere. Den bookede iMile og kan oprette en sag 
 
 Peek læser iMiles sporing på engelsk. Det viser status, historikken med centeret eller byen for hver scanning på et kort og modtagerlandet, hvor scanningstiderne læses efter det lands ur og vises i din enheds tidszone. For en pakke, som Cainiao fragter ud af Kina for iMile, tilføjer Peek Cainiaos tidligere scanninger (afhentning, sortering, eksport, flyvning, import) foran iMiles historik.
 
-Peek viser den dag, der er booket i den nyeste `Shipment is scheduled to`-linje, som forventet leveringsdag indtil et mislykket forsøg, et problem, ankomst til et afhentningssted, leveringen, en returnering eller en scanning dateret efter den dag. Det udelader iMiles planlagte flyvning, leveringsbevis, kontakter og betalingsoplysninger. Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 6 lokal tid den dag, iMile scanner pakken ude til levering, mens iMiles egen sporing svarer (kun gennem sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Efter to dage uden nyheder (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Det kan give dig besked om "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte iMile eller butikken for dig.
+Peek viser den dag, der er booket i den nyeste `Shipment is scheduled to`-linje, som forventet leveringsdag indtil et mislykket forsøg, et problem, ankomst til et afhentningssted, leveringen, en returnering eller en scanning dateret efter den dag. Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 6 lokal tid den dag, iMile scanner pakken ude til levering, mens iMiles egen sporing svarer (kun gennem sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Efter to dage uden nyheder (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Det kan give dig besked om "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte iMile eller butikken for dig.
 
 ## Spørgsmål om sporing hos iMile
 

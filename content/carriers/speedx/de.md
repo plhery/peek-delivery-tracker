@@ -3,7 +3,7 @@ title: SpeedX Sendungsverfolgung: SPX-Nummer, Status & Kontakt
 description: SpeedX Paket in den USA verfolgen: Aufbau der SPX-Sendungsnummer, Bedeutung der englischen Statusmeldungen, Zustellfoto per ZIP-Code, Fehlversuche und Support.
 slug: speedx-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedX (Speed Xpress Inc. mit Sitz in New Hyde Park, Bundesstaat New York) ist ein Letzte-Meile-Zustelldienst, der Onlinebestellungen in den **Vereinigten Staaten** an die Haustür liefert. Du kannst eine Sendung auf [tracking.speedx.io](https://tracking.speedx.io/) verfolgen oder ihre Nummer oben ins Suchfeld einfügen. Den Code erhältst du vom Onlineshop: SpeedX erzeugt das Versandetikett für den Händler, sodass dieser die Nummer bereits kennt, bevor SpeedX das Paket physisch übernimmt.
@@ -93,7 +93,7 @@ Auf der [Supportseite von SpeedX](https://speedx.io/customer-service-and-support
 
 [Peek](/) erkennt SpeedX sofort anhand eines `SPX`-Codes beider Längen (`SPX` + 3 Buchstaben + 12 oder 18 Ziffern) oder anhand eines Links von `tracking.speedx.io` mit der Nummer und zeigt „Erkannter Paketdienst“ samt „Ändern“.
 
-Peek liest direkt die Trackingseite von SpeedX und zeigt den aktuellen Status, jeden Scan mit Ort auf der Karte zum von SpeedX erfassten Zeitpunkt (umgerechnet in die Zeitzone deines Geräts, mit „Uhrzeiten in deiner Zeitzone: …“ unter dem Verlauf auf `peektracker.com` sowie in der iPhone- und Android-App) sowie die genaue Lieferzeit und, falls die Seite von SpeedX einen nennt, den voraussichtlichen Zustelltag. Straßenadresse und Zustellfoto übernimmt Peek nicht – das Foto rufst du mit deinem US-ZIP-Code direkt auf `speedx.io` ab. Solange das Paket unterwegs ist, kann die Route auf deiner eigenen Karte in deiner Stadt enden; geteilte Links zeigen sie nicht. Fügt SpeedX einen Hinweis zum Ablageort hinzu, übernimmt die Zustellzeile ihn unverändert auf Englisch; über einen geteilten Link zeigt sie nur „Zugestellt“, ohne diesen Hinweis. Eine Übergabe an einen anderen Paketdienst findet nicht statt.
+Peek liest direkt die Trackingseite von SpeedX und zeigt den aktuellen Status, jeden Scan mit Ort auf der Karte zum von SpeedX erfassten Zeitpunkt (umgerechnet in die Zeitzone deines Geräts, mit „Uhrzeiten in deiner Zeitzone: …“ unter dem Verlauf auf `peektracker.com` sowie in der iPhone- und Android-App) sowie die genaue Lieferzeit und, falls die Seite von SpeedX einen nennt, den voraussichtlichen Zustelltag. Das Zustellfoto rufst du mit deinem US-ZIP-Code direkt auf `speedx.io` ab. Solange das Paket unterwegs ist, kann die Route auf deiner eigenen Karte in deiner Stadt enden; geteilte Links zeigen sie nicht. Fügt SpeedX einen Hinweis zum Ablageort hinzu, übernimmt die Zustellzeile ihn unverändert auf Englisch; über einen geteilten Link zeigt sie nur „Zugestellt“, ohne diesen Hinweis. Eine Übergabe an einen anderen Paketdienst findet nicht statt.
 
 Kennt SpeedX die Nummer noch nicht, zeigt Peek „Warten auf SpeedX“; bleibt sie zwei Tage lang sowohl bei SpeedX als auch anderswo unbekannt, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergehen auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, blendet Peek „Hol dir Hilfe bei SpeedX“ mit Link zur Supportseite ein. Ein Paket, das noch auf „Etikett erstellt“ steht, bekommt diesen Hinweis nicht: Peek schreibt „Der Absender hat es noch nicht an SpeedX übergeben.“
 

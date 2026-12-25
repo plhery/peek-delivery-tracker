@@ -3,7 +3,7 @@ title: Urmărire colet FAN Courier: AWB, statusuri și FANbox
 description: Urmărește un colet FAN Courier: unde găsești AWB-ul, ce înseamnă statusurile, cât stă coletul în FANbox, ce faci dacă nu ești acasă și cum contactezi FAN.
 slug: fan-courier-urmarire-awb
 published: 2026-10-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier se prezintă drept liderul curieratului din România încă din 2006 și a anunțat în iunie 2026 că a ajuns la 3.000 de lockere FANbox în toată țara. Coletul îl urmărești cu numărul AWB pe [pagina de tracking a FAN](https://www.fancourier.ro/awb-tracking/), din linkul primit prin SMS de la FAN sau în aplicația FAN Courier. AWB-ul ți-l dă cine a trimis coletul, de obicei magazinul online. Îl poți lipi și în căsuța de mai sus.
@@ -91,7 +91,7 @@ Pe site-ul FAN, la 23 octombrie 2026:
 
 Pagina FAN arată doar statusul și cele patru etape, pe când Peek arată fiecare scanare, cu localitatea și ora. FAN nu indică fusul orar al scanărilor, așa că Peek le citește orele după localitatea indicată (ora României pentru o localitate din România) și ți le arată în fusul orar al dispozitivului; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu un rând în engleză care îl numește („Times are in your time zone: …”). Cât ai coletul deschis sau, în ziua livrării, cu notificările pornite, Peek îl verifică cel mult o dată la 10 minute, cel mult o dată la 2 minute cât e în livrare (doar în ziua aceea, de la ora 6:00, ora României, și cât timp răspunde trackingul FAN însuși; doar prin servicii de urmărire, o dată pe oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel, o dată pe oră. În ziua livrării, după câteva ore fără noutăți, Peek verifică mai rar. Te poate anunța când se schimbă statusul. Dacă trec două zile fără noutăți (sau 12 ore, cât timp coletul e doar înregistrat ori preluat de curier), Peek îl verifică o dată pe oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare.
 
-Peek nu arată o zi estimată de livrare și nici numele FANbox-ului, și lasă deoparte numele destinatarului, conținutul, greutatea și plata. Returul și redirecționarea merg cu alt AWB, pe care Peek nu-l urmează singur: AWB-ul inițial nu apare niciodată ca returnat. Ca să urmărești coletul mai departe, adaugă în Peek și AWB-ul nou („Număr AWB return” sau „Număr AWB redirecționare” pe pagina FAN). Peek nu poate contacta FAN sau magazinul în locul tău.
+Returul și redirecționarea merg cu alt AWB, pe care Peek nu-l urmează singur: AWB-ul inițial nu apare niciodată ca returnat. Ca să urmărești coletul mai departe, adaugă în Peek și AWB-ul nou („Număr AWB return” sau „Număr AWB redirecționare” pe pagina FAN). Peek nu poate contacta FAN sau magazinul în locul tău.
 
 ## Întrebări despre urmărirea FAN Courier
 

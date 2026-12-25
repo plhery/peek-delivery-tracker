@@ -3,7 +3,7 @@ title: Tracciamento CityMail: numeri, stati e consegne Svezia
 description: Traccia un pacco CityMail in Svezia: come è fatto il numero BCM, significato degli stati in svedese, tempi di consegna, punti ritiro e contatti.
 slug: tracciamento-citymail
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 CityMail è un’azienda svedese che consegna pacchi e lettere. Fondata nel 1991, conta 1.200 dipendenti, 104 sedi locali e quattro terminal. I negozi online spediscono pacchi tramite CityMail, e le aziende inviano lettere, materiale pubblicitario e riviste. Traccia un pacco sulla [pagina di tracciamento di CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), tramite il link nell’SMS di CityMail o incollando il numero nella casella qui sopra. Il numero si trova nell’SMS o nell’e-mail inviati da CityMail per la spedizione.
@@ -81,7 +81,7 @@ Peek non può contattare CityMail né il negozio al posto tuo. Su citymail.se:
 
 **Cosa mostra Peek.** Lo stato e ogni scansione con data, ora e luogo nelle parole svedesi di CityMail. Poiché CityMail non specifica il fuso orario, Peek interpreta gli orari come ora svedese. Prenotazione e preavviso compaiono come «Etichetta creata». Terminal e tragitto verso il punto ritiro appaiono come «In transito»: nessuna dicitura CityMail in Peek corrisponde a «In consegna». `Paketet har levererats till ombud` appare come «Pronto per il ritiro» con il nome del punto ritiro, le consegne come «Consegnato», il mancato recapito come «Tentativo di consegna» con il testo originale sotto «Cosa dice CityMail», e il reso come «Rispedito al mittente».
 
-Peek mostra anche il nome del mittente e, durante il viaggio, il giorno di consegna previsto da CityMail. Esclude il CAP e la prova di consegna: per vederli usa «Apri il sito CityMail», che apre il tuo numero sul tracciamento ufficiale.
+Peek mostra anche il nome del mittente e, durante il viaggio, il giorno di consegna previsto da CityMail. Per la prova di consegna di CityMail usa «Apri il sito CityMail», che apre il tuo numero sul tracciamento ufficiale.
 
 Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek lo controlla fino a ogni 10 minuti finché risponde il tracker di CityMail (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti nel giorno della consegna). Altrimenti, e dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se il pacco resta quattro giorni senza una nuova riga su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da …» con il giorno di quella riga e un link «Chiedi aiuto a CityMail». Le notifiche possono seguire «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 

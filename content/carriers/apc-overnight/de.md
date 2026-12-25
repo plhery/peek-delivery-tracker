@@ -3,7 +3,7 @@ title: APC Overnight Sendungsverfolgung: Nummern und Status
 description: APC-Paket verfolgen: 7- und 22-stellige Sendungsnummer, was Carded bedeutet, verpasste Zustellung umbuchen und das zuständige Depot erreichen.
 slug: apc-overnight-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 APC Overnight, heute meist unter dem Namen The APC, ist das größte unabhängige Paketnetzwerk Großbritanniens: mehr als 90 lokal geführte Depots, die überwiegend am nächsten Werktag zustellen. Verfolge ein Paket über APC Choice mit der Sendungsnummer und deiner Postleitzahl oder füge die lange Nummer beziehungsweise den Tracking-Link oben in das Feld ein. Die Nummer steht in der Versandbestätigung des Absenders, in einer E-Mail oder SMS von APC oder dem Shop oder auf der APC-Benachrichtigungskarte „Sorry we missed you“.
@@ -84,7 +84,7 @@ APC bietet für Empfänger keine landesweite Hotline, keinen Chat und keine allg
 
 Füge die 22-stellige Nummer oder einen `apcchoice.apc-overnight.com`-Link mit `id=` in [Peek](/) ein – eine Postleitzahl ist nicht nötig. Weil mehrere Paketdienste dieses Format nutzen, fragt Peek gleichzeitig bei APC Overnight und der Österreichischen Post nach und zeigt „APC Overnight hat dieses Paket.“, sobald APC die Sendung kennt. Eine 22-stellige Nummer ohne gültiges Datum wird APC gar nicht erst angeboten und stammt nicht von APC: Prüfe sie beim Shop. Die 7-stellige Sendungsnummer allein lässt sich hier nicht verfolgen, und Links zu `apc.co.uk` werden nicht ausgewertet.
 
-Zeitangaben von APC enthalten keine Zeitzone: Peek liest sie in britischer Zeit und übernimmt den Verlauf von APC. Auch das Gewicht kann angezeigt werden. Ein voraussichtlicher Liefertag, das 2-Stunden-Zeitfenster, ein Abholpunkt, oder ein Zustellnachweis werden nicht angezeigt, und Änderungen an der Zustellung bleiben in APC Choice.
+Zeitangaben von APC enthalten keine Zeitzone: Peek liest sie in britischer Zeit und übernimmt den Verlauf von APC. Auch das Gewicht kann angezeigt werden. Änderungen an der Zustellung laufen über APC Choice.
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr britischer Zeit am Tag, an dem das Paket in Zustellung geht, bis zu alle 2 Minuten bei direkter Antwort von APC Choice (alle 5 Minuten nach einer Browser-Prüfung; allein über Tracking-Dienste stündlich, alle 3 Stunden nach einem ruhigen Tag und bis zu alle 15 Minuten an diesem Tag); sonst stündlich. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange der Status bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich; bleibt der Status sieben Tage lang bei „Etikett erstellt“, alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

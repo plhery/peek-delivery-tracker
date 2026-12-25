@@ -3,7 +3,7 @@ title: Jet Express tracking: order number, delivery and contact
 description: Track a Jet Express (kuller.ee) shipment: which order number to use, who runs portal.kuller.ee, delivery times in Estonia and abroad, claims and contact.
 slug: jet-express-tracking
 published: 2026-11-14
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 Jet Express (Jet Express OÜ) is a courier company in Tallinn with its website at kuller.ee. It delivers across Estonia every day, runs same-day couriers in Tallinn and sends parcels and freight abroad by road and air. It is also the official representative of Jetpak in Estonia. Track a shipment with its order number on Jet Express's tracking page at portal.kuller.ee, or paste the number in the box above.
@@ -83,7 +83,7 @@ A tracking link is quicker: paste a Track & Trace link from portal.kuller.ee tha
 
 Filed under Jet Express before its first scan, a shipment shows "Waiting for Jet Express". If Jet Express still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Jet Express yet." If you leave the carrier open, Peek checks tracking services after you add the parcel and files it under Jet Express if a service confirms it.
 
-Peek reads Jet Express's own Track & Trace on portal.kuller.ee and shows the status and the tracking log in Jet Express's wording. While Jet Express's own tracker answers, "Open the Jet Express website" opens the shipment on portal.kuller.ee. Times are dated on Estonian time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek leaves out the expected delivery date, signature image, delivery photo, sender and recipient names and addresses, weight, volume, parcel count, driver's name, remarks, coordinates and delivery options, and shows no scan places. When Jet Express's tracker doesn't answer, Peek falls back to tracking services, whose history can lag behind Jet Express's own. Peek doesn't pass your IP address or country on to those services.
+Peek reads Jet Express's own Track & Trace on portal.kuller.ee and shows the status and the tracking log in Jet Express's wording. While Jet Express's own tracker answers, "Open the Jet Express website" opens the shipment on portal.kuller.ee. Times are dated on Estonian time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. When Jet Express's tracker doesn't answer, Peek falls back to tracking services, whose history can lag behind Jet Express's own. Peek doesn't pass your IP address or country on to those services.
 
 While Jet Express's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Jet Express shows the shipment out for delivery, from 6 a.m. Estonian time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

@@ -3,7 +3,7 @@ title: Correos de México 墨西哥邮政追踪：MX 单号、理赔与客服
 description: 追踪墨西哥邮政（Correos de México / SEPOMEX）包裹：MX 结尾 S10 单号、按年份查询、西语状态、窗口自提与 30 天理赔。
 slug: correos-de-mexico-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 墨西哥邮政（Correos de México，又称 *Servicio Postal Mexicano* / *SEPOMEX*）是墨西哥国家邮政服务机构，承运国内挂号邮件（*Registrados*）、*Mexpost* 特快包裹以及出境和来自全球邮政网络的 UPU 国际邮件。你可以在 [Correos de México 追踪页面](https://www.correosdemexico.gob.mx/SSLServicios/SeguimientoEnvio/Seguimiento.aspx)查询货件（需同时输入追踪单号及交寄年份 *Ejercicio*），或直接将单号粘贴到上方输入框中。
@@ -63,7 +63,7 @@ Correos de México 以西班牙语展示扫描事件，并附带墨西哥邮局�
 
 [Peek](/) 会直接将粘贴的 `correosdemexico.gob.mx/SSLServicios/SeguimientoEnvio/Seguimiento.aspx?guia=` 链接识别为 Correos de México。输入以 `MX` 结尾的 13 位 UPU S10 单号（`RR482917367MX`、`MP482917367MX` 或 `EE482917367MX`，均为虚构）时，Peek 会优先询问 Correos de México，确认后显示“Correos de México 有这个包裹的记录。”从海外寄往墨西哥的邮件沿用发件国邮政单号（如 `US`、`CN` 结尾），Peek 会询问发件国邮政；如需改在 Correos de México 追踪，可在添加时点击“更换”或在包裹页面点击“更换快递公司”并选择 Correos de México（搜索“SEPOMEX”、“Mexpost”或“Mexico Post”均可找到）。
 
-Peek 直接读取 Correos de México 的追踪系统，并会回溯表单提供的往年记录，让跨年包裹的轨迹保持完整。页面展示阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“已退回寄件人”、“已签收”）、西班牙语扫描文案、邮局或互换局名称、出现 `Puesta en ventanilla` 时的自提邮局以及签收时间（如有）。在 `Pieza devuelta` 之后，后续的窗口与投递扫描针对的是发件人，而非派送给你：此时的投递 Peek 会显示为“已退回寄件人”。由于 Correos de México 的扫描时间不附带时区，Peek 按各扫描邮局所在时区解析（如蒂华纳用蒂华纳时间、墨西哥城用墨西哥城时间）并转换为你设备的本地时钟。Peek 会省略查询时间及页面公告；其追踪系统不提供预计送达日期、重量、服务名称或签收照片。
+Peek 直接读取 Correos de México 的追踪系统，并会回溯表单提供的往年记录，让跨年包裹的轨迹保持完整。页面展示阶段（“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“已退回寄件人”、“已签收”）、西班牙语扫描文案、邮局或互换局名称、出现 `Puesta en ventanilla` 时的自提邮局以及签收时间（如有）。在 `Pieza devuelta` 之后，后续的窗口与投递扫描针对的是发件人，而非派送给你：此时的投递 Peek 会显示为“已退回寄件人”。由于 Correos de México 的扫描时间不附带时区，Peek 按各扫描邮局所在时区解析（如蒂华纳用蒂华纳时间、墨西哥城用墨西哥城时间）并转换为你设备的本地时钟。Correos de México 的追踪系统不提供预计送达日期、重量、服务名称或签收照片。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 Correos de México 显示 `Con mensajero para entrega` 当天，只要 Correos de México 自己的追踪系统有响应，会从最新扫描所在邮局的当地时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当Correos de México 追踪系统无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

@@ -3,7 +3,7 @@ title: Seguimento Tianhui Hengyuan (THHY): números AT e registos
 description: Acompanha uma encomenda Tianhui Hengyuan (天汇恒源, THHY) da China: formato AT…TH, que linhas são registos reais ou automáticos e a quem pedir ajuda.
 slug: seguimento-tianhui-hengyuan
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Tianhui Hengyuan (天汇恒源, também escrita THHY ou TH) é um transitário chinês. Se uma loja na China enviou a tua encomenda através dele, o número é `AT`, dez dígitos e `TH`, ou `TH`, onze dígitos e `CN`: cola-o na caixa acima. O Peek não conhece nenhum site oficial da empresa, e o rastreador funciona num endereço de servidor numérico. Lê esse seguimento com cautela: após as primeiras linhas próprias da Tianhui Hengyuan, as seguintes são escritas segundo um guião e não mostram onde a encomenda realmente está.
@@ -80,7 +80,7 @@ O Peek não encontrou contactos da Tianhui Hengyuan: não conhece nenhum site da
 
 O [Peek](/) reconhece logo a Tianhui Hengyuan por qualquer um dos dois formatos («Transportadora detetada»). Para uma referência do vendedor, toca em «Alterar» e escolhe Tianhui Hengyuan (pesquisar `天汇恒源` ou `THHY` também a encontra), ou usa «Alterar transportadora» numa encomenda já adicionada: o Peek mostra depois o número próprio do pedido em «Tianhui Hengyuan segue a encomenda com o número». Porém, o Peek remove hífenes, pelo que uma referência com hífenes não é encontrada pelo Peek: pede ao vendedor o número da guia.
 
-O Peek lê diretamente o rastreador da Tianhui Hengyuan e mostra o estado, cada linha com o respetivo local e o país de destino quando consta no registo. As horas são lidas na hora de Pequim e apresentadas no teu fuso horário («Horas no teu fuso horário:»). O Peek omite peso, taxas, assinatura e comprovativo de entrega que possam constar do registo, e não apresenta data prevista de entrega porque a Tianhui Hengyuan não fornece nenhuma.
+O Peek lê diretamente o rastreador da Tianhui Hengyuan e mostra o estado, cada linha com o respetivo local e o país de destino quando consta no registo. As horas são lidas na hora de Pequim e apresentadas no teu fuso horário («Horas no teu fuso horário:»). A Tianhui Hengyuan não fornece data prevista de entrega.
 
 Do rastreador da Tianhui Hengyuan, o Peek exclui as linhas geradas por guião, qualquer linha escrita mais de doze horas antes da hora que indica (ou, no mesmo segundo de uma linha assim, mais de seis horas antes da sua) e qualquer linha datada no futuro segundo a hora de Pequim. Baseia-se nas linhas que mantém, não no estado resumido do registo. Um pedido cujas linhas sejam todas retidas ainda não tem histórico no Peek e mostra «À espera de Tianhui Hengyuan», sem pedir para confirmar o número: trata as linhas antecipadas como um pedido listado sem registo e continua a consultar como faria para uma encomenda só com a etiqueta criada. Quando retém passos escritos antecipadamente, o Peek avisa «O site de Tianhui Hengyuan mostra todo o percurso antecipadamente, entrega incluída. Esses passos não são registos reais.» — e, se houver uma entrega escrita antecipadamente, «Tianhui Hengyuan mostra estimativas em vez de registos reais. Se tiveres alguma dúvida, contacta o vendedor.». Nenhuma linha dessas muda o estado nem envia alertas. O Peek também põe de parte cópias dessas linhas vindas de serviços de seguimento; ainda assim, se o rastreador não responder, o Peek recorre aos serviços de seguimento, cujas cópias podem incluir as linhas de guião.
 

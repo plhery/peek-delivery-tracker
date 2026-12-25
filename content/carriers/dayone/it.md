@@ -3,7 +3,7 @@ title: Tracciamento DayOne: numeri DOT, stati e chi consegna
 description: Traccia un pacco DayOne dalla Cina: com’è fatto un numero DOT, significato degli stati su DayOneTrack, chi consegna e chi contattare in caso di ritardo.
 slug: tracciamento-dayone
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DayOne è il magazzino che spedisce dalla Cina gli ordini online di un negozio. Non è un corriere: si definisce «the order fulfillment warehouse, not a courier delivery service provider». Altre aziende trasportano il pacco, e il tracker di DayOne, [DayOneTrack](https://www.dayonetrack.com/), in inglese e cinese, ne mostra le scansioni. Cerca lì il tuo numero DOT oppure incollalo nella casella qui sopra. Il codice te lo fornisce il negozio nei dettagli di spedizione dell’ordine.
@@ -100,7 +100,7 @@ Il tracker di DayOne non fornisce telefono, chat, modulo di contatto né indiriz
 
 Peek legge direttamente il tracker di DayOne sia per i codici `DOT0` sia per i codici `DOT1`: stato, ogni scansione con il luogo, paese di destinazione e ora di consegna.
 
-Quando DayOne indica il fuso orario di una scansione, Peek lo usa. Se manca, ricava l’orologio dal luogo o dalle scansioni vicine (quello del tuo paese appena compare una scansione di arrivo). Mostra ogni orario nel fuso del tuo dispositivo. Omette CAP e `Reference Number` del negozio. DayOne non fornisce data prevista di consegna né peso.
+Quando DayOne indica il fuso orario di una scansione, Peek lo usa. Se manca, ricava l’orologio dal luogo o dalle scansioni vicine (quello del tuo paese appena compare una scansione di arrivo). Mostra ogni orario nel fuso del tuo dispositivo. DayOne non fornisce data prevista di consegna né peso.
 
 Il tracker di DayOne non mostra il codice del corriere finale, ma la sua risposta a volte lo contiene. In tal caso Peek interroga anche quell’azienda: la posta del tuo paese per un codice postale (due lettere, nove cifre, due lettere) come Royal Mail, USPS, Canada Post, An Post o Australia Post, oppure l’unico corriere legato al formato, come YunExpress per un codice `YT`. Appena quel corriere registra una scansione almeno recente quanto l’ultima di DayOne, Peek passa a seguirlo lì, mostra quel codice accanto al DOT e conserva la cronologia di DayOne.
 

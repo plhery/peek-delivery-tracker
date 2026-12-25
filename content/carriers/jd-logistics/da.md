@@ -3,7 +3,7 @@ title: JD Logistics sporing: JD-numre, statusser og kontakt
 description: Spor en JD Logistics-pakke (京东物流): hvordan JD- og VG-numre ser ud, hvad JD's sporingstrin betyder, hvem der leverer i USA og kontakt til JD.
 slug: jd-logistics-spor-pakke
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) er JD.com's logistikforretning, som selv er børsnoteret i Hongkong. I udlandet arbejder virksomheden under navnene JoyLogistics og JoyExpress: den afsender sælgeres varer fra sine lagre i USA, Storbritannien, Australien og andre lande og transporterer pakker fra Kina for netbutikker. Spor en pakke på [JD's internationale sporingsside](https://www.jingdonglogistics.com/Tracking) på engelsk, eller indsæt nummeret i feltet ovenfor. Nummeret kommer fra den butik, der har afsendt din ordre.
@@ -83,7 +83,7 @@ JD nævner ingen tidszone for disse tider, har lukket på helligdage og anfører
 
 [Peek](/) genkender JD Logistics med det samme fra JD…-formerne i tabellen ovenfor. Et VG-nummer passer også til La Postes form: Peek tjekker det hos La Poste og andre sporingstjenester, og hvis de ikke finder det, tryk på "Change" og vælg JD Logistics. Et sporingslink på jingdonglogistics.com med `waybillCodes=` registrerer pakken under JD Logistics uanset hvilket nummer det indeholder; fra et jdl.com-link tager Peek kun nummeret, når det har en af JD…-formerne. Hvis dit JD-nummer ser anderledes ud, indsæt det alligevel: Peek følger over 5.500 transportører. Tryk derefter på "Change" og vælg JD Logistics under "All carriers" (søgning på Jingdong eller 京东物流 finder den også), eller brug "Change carrier" på en pakke, du allerede har tilføjet.
 
-Peek læser JD's internationale sporing: status, hvert trin med by og land (på engelsk, selv når JD skriver landet på kinesisk) og leveringstiden. Tiderne læses efter uret på det sted, der foretog scanningen, og vises i din enheds tidszone; på peektracker.com og i iPhone- og Android-appene angiver en linje under historikken denne tidszone. Peek viser kun en forventet leveringsdato for JD-pakker, når JD har aftalt en ny dag med modtageren. Den udelader de leveringsfotos, JD's sporing kan indeholde, samt den lokale transportørs nummer sidst på en afgangslinje.
+Peek læser JD's internationale sporing: status, hvert trin med by og land (på engelsk, selv når JD skriver landet på kinesisk) og leveringstiden. Tiderne læses efter uret på det sted, der foretog scanningen, og vises i din enheds tidszone; på peektracker.com og i iPhone- og Android-appene angiver en linje under historikken denne tidszone. Peek viser kun en forventet leveringsdato for JD-pakker, når JD har aftalt en ny dag med modtageren.
 
 For JD-numre på pakker i Kina (JD og 13 cifre, der begynder med 0; JDJ, JDK, JDV eller JDX og 12 cifre; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP eller JDAZ og 11) åbner Peek JD's kinesiske sporing på jdl.com i stedet for den internationale. For JDW og 12 cifre læser den kun den internationale sporing; for andre JD-numre først den internationale og derefter den kinesiske, når den første intet har. JD's kinesiske sporing beder som regel om de sidste 4 cifre i modtagerens eller afsenderens telefonnummer: indtast dem under "Last 4 digits of the phone number", når du tilføjer pakken eller skifter transportør. Uden dem viser en pakke inden for Kina ofte ikke noget i Peek, og jdl.com beder også om dem. Et tomt svar fra JD beviser ikke, at nummeret er forkert: Peek bliver ved med at tjekke.
 

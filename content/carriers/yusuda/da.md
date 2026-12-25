@@ -3,7 +3,7 @@ title: Yusuda pakkesporing: SYD…YQ-numre, told og levering
 description: Spor en Yusuda-pakke fra Kina til Danmark: SYD…YQ- og XM-numre, leveringstid, dansk moms og EU-told, forudskrevne trin, købeloven og kontakt.
 slug: yusuda-pakkesporing
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Yusuda — officielt Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, også kendt som YUSUDA Global Logistics og `裕速达`) — er en kinesisk speditør i Guangzhou, grundlagt i 2016. Virksomheden sender e-handelspakker fra Sydkina til Europa, USA og Canada og overdrager dem til en lokal transportør efter indfortoldning. Indsæt dit `SYD…YQ`-nummer eller din `XM`-reference ovenfor på [Peek](/), eller slå koden op på `www.ysdhy.cn`. Mangler du et nummer? Se [how to find a tracking number](guide:find-tracking-number) (på engelsk).
@@ -98,7 +98,7 @@ Spring kontaktformularen over: siden markerer den som demoformular (`当前为�
 
 Indsæt `SYD4829173605YQ` eller `XM4A9K2738194` (opdigtede) i [Peek](/). Foreslås Yusuda ikke, vælg "Change" (eller "Change carrier" bagefter) og søg `Yusuda`, `YUSUDA Global Logistics` eller `裕速达`.
 
-Peek viser den engelske fase, skanninger med steder omregnet fra Pekingtid til din tidszone, modtagerland samt lokal transportør og lokalt nummer, når Yusuda oplyser dem. "Open the Yusuda website" åbner Yusudas egen side. Peek viser ikke forventet leveringsdato, vægt, underskrift eller leveringsbevis og kan ikke kontakte Yusuda eller sælgeren. Notifikationer: "Every scan", "Important steps" eller "Delivery only".
+Peek viser den engelske fase, skanninger med steder omregnet fra Pekingtid til din tidszone, modtagerland samt lokal transportør og lokalt nummer, når Yusuda oplyser dem. "Open the Yusuda website" åbner Yusudas egen side. Peek kan ikke kontakte Yusuda eller sælgeren. Notifikationer: "Every scan", "Important steps" eller "Delivery only".
 
 ## Ofte stillede spørgsmål om Yusuda
 

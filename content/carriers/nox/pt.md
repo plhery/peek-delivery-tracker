@@ -3,7 +3,7 @@ title: Seguimento nox NachtExpress: estados, depósito e contacto
 description: Acompanha um envio nox NachtExpress: formato do código de barras, significado dos estados em alemão, entrega noturna em local acordado e contactos.
 slug: seguimento-nox
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 A nox (nox NachtExpress) é uma empresa alemã de expresso noturno, nox Germany GmbH, sediada em Langenfeld. Transporta peças sobressalentes e outras mercadorias urgentes para empresas. Faz a recolha à tarde e entrega durante a noite, por regra antes das 8:00 (hora alemã), num local acordado com o destinatário: um cofre, uma garagem, uma oficina ou a bagageira de uma carrinha de assistência. Acompanha um envio pelo código de barras no [seguimento da nox](https://trackandtrace.app.nox.express/scannungen) ou cola o número na caixa acima. O site está em alemão: as tabelas abaixo explicam-no.
@@ -88,7 +88,7 @@ O Peek não consegue identificar a nox apenas pelo número: os códigos de barra
 
 Se nenhuma responder ainda, aparece «Ainda sem histórico de seguimento» enquanto o Peek continua a verificar, ou «À espera de nox» depois de escolheres nox. Para escolher manualmente, carrega em «Alterar» e seleciona nox: aparece em «Corresponde a este número» para códigos `22000`; para códigos SWR, RA ou C, pesquisa por ela (NOX Nachtexpress, Innight Express e TNT Innight também a encontram). Num envio já adicionado usa «Alterar transportadora». Se escolheres nox para um número de outro formato, o Peek indica que «não emite números como este» e não consulta a nox: depois de adicionado, salvo se um serviço de seguimento tiver o envio, mostra «Verifica o número de seguimento». Uma ligação do seguimento da nox, em `trackandtrace.app.nox.express` ou `tcs.app.nox.express`, associa de imediato o envio à nox.
 
-O Peek lê o estado, o texto alemão e a hora de cada registo (em hora alemã) e a hora de entrega. Omite o local e a observação do registo e não pede código postal, pelo que não mostra o que o site revela após validar o código postal. O Peek não mostra data prevista de entrega, peso, local de depósito, foto de entrega nem quem assinou.
+O Peek lê o estado, o texto alemão e a hora de cada registo (em hora alemã) e a hora de entrega. Não pede código postal, pelo que não mostra o que o site revela após validar o código postal.
 
 De dia e de noite, enquanto manténs o envio aberto no Peek ou no dia da entrega com as notificações ativadas, o Peek verifica até de 10 em 10 minutos, e a partir das 6:00 (hora alemã) do dia em que a nox regista o envio em distribuição até de 2 em 2 minutos enquanto o site próprio da nox responder (apenas por serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Após dois dias sem novidades (12 horas enquanto o envio continuar em «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora em hora; e se ficar em «Etiqueta criada» durante sete dias, de 6 em 6 horas. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição.
 

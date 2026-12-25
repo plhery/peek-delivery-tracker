@@ -3,7 +3,7 @@ title: DPD Austria Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Paket in Österreich verfolgen: 14-stellige Paketnummer und PIN, myDPD-Status, Pickup-Fristen, Zoll und Kontakt zu DPD Austria.
 slug: dpd-austria-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Austria ist ein privater Paketdienst mit Sitz in Leopoldsdorf. Innerhalb Österreichs liefert DPD in der Regel innerhalb eines Werktags, nachdem der Shop das Paket übergeben hat. Verfolge deine Sendung auf [myDPD](https://www.mydpd.at/), der Website und App von DPD Austria, mit der 14-stelligen Paketnummer aus der Versandmail des Shops, oder füge die Nummer oben ein.
@@ -88,7 +88,7 @@ Andere 14-stellige Nummern zeigen nicht direkt auf DPD Austria: Sie passen zu me
 
 **Von einer anderen DPD-Gesellschaft.** Bei einem Paket von [DPD Netherlands](carrier:dpd-nl), DPD Belgium oder DPD Hungary fragt Peek nach dem Eintreffen in einem österreichischen Zustelldepot mit derselben Nummer bei DPD Austria nach und wechselt dorthin, sobald myDPD einen mindestens ebenso aktuellen Scan zeigt. Bis dahin nennt die Karte bereits DPD Austria als zustellenden Dienst. Ein Paket von [DPD Germany](carrier:dpd-de) bleibt unter DPD Germany: Sobald es in Österreich ist, liest Peek myDPD mit und zeigt dessen Scans, wenn sie ausführlicher sind.
 
-**Was du siehst.** Den Status, den Verlauf im Wortlaut von myDPD mit Ort und Land jedes Depots sowie die Zustellzeit in österreichischer Zeit (Scans in Ländern mit anderer Zeitzone behalten ihre Ortszeit). Ein Paket im Pickup-Shop erscheint als „Abholbereit“. Peek lässt Namen, Adressen, Zeitfenster, Pickup-Standort, Empfängerunterschrift und Zustelloptionen weg und zeigt kein voraussichtliches Datum; myDPD liefert kein Gewicht. Den Pickup-Standort findest du in myDPD oder auf der Karte, den Code in DPDs E-Mail oder SMS.
+**Was du siehst.** Den Status, den Verlauf im Wortlaut von myDPD mit Ort und Land jedes Depots sowie die Zustellzeit in österreichischer Zeit (Scans in Ländern mit anderer Zeitzone behalten ihre Ortszeit). Ein Paket im Pickup-Shop erscheint als „Abholbereit“. myDPD liefert kein Gewicht. Den Pickup-Standort findest du in myDPD oder auf der Karte, den Code in DPDs E-Mail oder SMS.
 
 Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktiven Benachrichtigungen, prüft Peek es bis zu alle 10 Minuten, und alle 2 Minuten ab 6:00 Uhr österreichischer Zeit an dem Tag, an dem DPD es in die Zustellung scannt, solange der eigene Tracker von DPD Austria antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Benachrichtigungen wählst du nach Bedarf: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt das Paket vier Tage ohne neuen Eintrag bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Keine Aktualisierung seit …“ mit dem Tag dieses Eintrags und einen Link „Hol dir Hilfe bei DPD Austria“. Zum Ändern der Zustellung nutze myDPD.
 

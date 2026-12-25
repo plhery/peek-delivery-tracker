@@ -3,7 +3,7 @@ title: POST Luxembourg : suivi de colis, PackUp et douane
 description: Suivre un colis POST Luxembourg : le numéro, les étapes du Track and Trace, l'avis de passage, PackUp, les frais de douane hors UE et qui contacter.
 slug: post-luxembourg-suivi-colis
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 POST Luxembourg est la poste nationale du Grand-Duché. Pour suivre un colis ou un recommandé, saisis son numéro dans le [Track and Trace de POST](https://www.post.lu/fr/particuliers/colis-courrier/track-and-trace) (ou sur www.trackandtrace.lu), dans l'application POST Colis & Courrier ou dans le champ ci-dessus. C'est l'expéditeur qui te donne le numéro : il figure sur le bordereau d'expédition.
@@ -104,7 +104,7 @@ Pour un numéro en `LU` dont la clé de contrôle est valide, [Peek](/) interrog
 
 Un envoi venu de l'étranger est d'abord suivi chez la poste d'origine. Peek interroge POST quand celle-ci indique le Luxembourg comme destination, ou n'en indique aucune (voire ne répond pas) et que Peek te situe au Luxembourg, puis passe à POST dès que POST montre une étape au moins aussi récente. Tu peux aussi choisir « POST Luxembourg » avec « Changer ».
 
-Les étapes s'affichent dans l'ordre de POST ; `Item out for delivery` fait passer le colis à « En livraison », `Final delivery` à « Livré ». Peek n'affiche ni date de livraison prévue, ni poids, ni point de retrait.
+Les étapes s'affichent dans l'ordre de POST ; `Item out for delivery` fait passer le colis à « En livraison », `Final delivery` à « Livré ».
 
 Tant que tu gardes le colis ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes à partir de 6 h, heure du Luxembourg, le jour où POST affiche `Item out for delivery`, tant que le suivi de POST répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là). Sinon, et après deux jours sans nouvelles (12 heures tant que le colis en est à « Étiquette créée » ou à « Pris en charge »), Peek vérifie toutes les heures, puis toutes les 6 heures une fois le colis à « Étiquette créée » depuis sept jours. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

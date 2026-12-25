@@ -3,7 +3,7 @@ title: ECMS Express jälgimine: numbrid, skaneeringud ja tarne
 description: Jälgi ECMS Expressi (易客满) pakki: millised näevad välja 16-märgilised numbrid, mida skaneeringud tähendavad, kes tarnib ja kuidas ECMS-iga ühendust võtta.
 slug: ecms-express-paki-jalgimine
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, ka ECMS Global) on rahvusvaheline ekspressfirma, mis saadab pakke veebipoodide nimel. Kui pood saatis sinu tellimuse ECMS-iga, on sinu numbril 16 märki ja see algab tähtedega EC, ES, AP või AX: kleebi see ülaltoodud kasti. ECMS toimetab paki välismaale ja läbi tolli, seejärel toob kohalik vedaja selle kohale.
@@ -96,7 +96,7 @@ ECMS-i leht Contact Us loetleb need numbrid ingliskeelsetele riikidele ilma kell
 
 ECMS-i pildikontroll on ühekohaliste arvude liitmis- või lahutamistehe. Peek loeb selle ise välja ja kui see ebaõnnestub, proovib veel korra uue pildiga. Kui ECMS ikka ei vasta, küsib Peek vahepeal jälgimisteenustelt ja näitab nende käes olevat ajalugu nende endi sõnadega.
 
-Peek näitab staatust, iga skaneeringut linna, piirkonna ja riigiga ning sihtriiki, uuemad ees, kõigi aegadega sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi äppides lõpeb ajalugu reaga „Times are in your time zone:“ ja selle nimega. Ta jätab välja poe viitenumbri ja kõik makselingid ECMS-i kirjest ega näita kaalu ega eeldatavat tarnekuupäeva.
+Peek näitab staatust, iga skaneeringut linna, piirkonna ja riigiga ning sihtriiki, uuemad ees, kõigi aegadega sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi äppides lõpeb ajalugu reaga „Times are in your time zone:“ ja selle nimega.
 
 Kui ECMS-i kirje nimetab kohalikku vedajat, keda Peek tunneb, näitab Peek „Delivery with“ seda vedajat koos tema numbriga, kui ECMS-i skaneeringud selle annavad. Kuni sel vedajal on ainult eelteade pakist ilma oma skaneeringuta, näitab ta selle asemel „Announced to …, not received yet“. Kui Peek loeb selle vedaja enda jälgijat, küsib ta ka temalt, ja niipea kui see vedaja näitab skaneeringut, mis on vähemalt sama värske kui ECMS-i viimane, jälgib Peek pakki seal ja hoiab ECMS-i skaneeringud alles. Muul juhul lisa „LM Tracking No.“ eraldi pakina: Peek jälgib üle 5500 vedaja.
 

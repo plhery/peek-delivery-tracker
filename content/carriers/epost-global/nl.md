@@ -3,7 +3,7 @@ title: ePost Global pakket volgen: EPG-nummers en wie bezorgt
 description: Volg een ePost Global-pakket (PPX Track / RRD): EPG-formaat met 10–15 cijfers, "Data Received" en overdrachten "In transit to", EU-douane en bezorgpartners.
 slug: epost-global-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Volg een pakket van ePost Global (ook bekend als PPX Track, RR Donnelley of RRD International Logistics) door het `EPG`-nummer (`EPG` gevolgd door 10 tot 15 cijfers) in het vak hierboven of op epgtrack.com te plakken. In de geschiedenissen die de code van Peek bevat, scant een van de Amerikaanse verwerkingscentra het pakket in, waarna ePost Global het overdraagt aan een lokale post- of koerierspartner die wordt genoemd op de regel `In transit to … tracking #: …` — wanneer Peek die partner kent, volgt het de overdracht automatisch.
@@ -91,7 +91,7 @@ Voor een bestelling bij een winkel vraag je eerst de winkel: die heeft de bezorg
 
 [Peek](/) herkent ePost Global meteen aan EPG en 10 tot 15 cijfers ("Detected carrier") en raadpleegt de tracker van ePost Global op basis van dat nummer alleen: postcode of account zijn niet nodig. Een trackinglink van de tracker van ePost Global of van PPX Track werkt ook: Peek haalt het nummer eruit, het eerste als de link er meerdere bevat. Heb je alleen het nummer van de partner, plak het dan toch: Peek volgt meer dan 5.500 vervoerders.
 
-Peek toont de status, elke regel met bijbehorende plaats, het land van bestemming en de partner met zijn nummer wanneer ePost Global die geeft. De voortgangsbalk van de tracker, postcodes en luchtvrachtbriefnummers laat het weg. De tracker van ePost Global geeft geen verwachte bezorgdatum, gewicht of afleverbewijs, dus toont Peek die ook niet. De link op de pakketpagina, "Open the ePost Global website", opent het nummer in de tracker van ePost Global.
+Peek toont de status, elke regel met bijbehorende plaats, het land van bestemming en de partner met zijn nummer wanneer ePost Global die geeft. De tracker van ePost Global geeft geen verwachte bezorgdatum, gewicht of afleverbewijs, dus toont Peek die ook niet. De link op de pakketpagina, "Open the ePost Global website", opent het nummer in de tracker van ePost Global.
 
 De tracker toont tijden zonder tijdzone. Peek leest `Parcel Received and Processing` en `Parcel Shipped` op de klok van de staat van het verwerkingscentrum wanneer de hele staat één tijd aanhoudt, de regels van GLS in Midden-Europese tijd en die van Royal Mail in Britse tijd, en andere regels op de klok van hun plaats of van het traject waarop het pakket zich bevond. Elke tijd wordt getoond in de tijdzone van jouw apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan.
 

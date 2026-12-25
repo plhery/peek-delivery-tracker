@@ -3,7 +3,7 @@ title: J&T Express Australia volgen: JTAU-nummers en statussen
 description: Volg een J&T Express Australia-pakket: hoe een JTAU-nummer eruitziet, wat elke regel betekent en wat je doet bij vertraging of verlies.
 slug: jt-express-australia-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) is de Australische tak van J&T Express, de pakketgroep achter J&T in Zuidoost-Azië en China. Het bezorgt pakketten in Australië voor e-commerceplatforms, merken en winkeliers, inclusief bestellingen uit het buitenland zodra die door de douane zijn. Als een winkel je bestelling met J&T heeft verzonden, begint het trackingnummer met `JTAU`: plak het in het vak hierboven of zoek het op in [de eigen tracker van J&T](https://www.jtexpress.au/tracking). De winkel die je bestelling verstuurde heeft het nummer, in de verzendmail of op je bestelpagina.
@@ -46,7 +46,7 @@ De tracker van J&T geeft elke scan als een tijdstip en één zin, zonder depot o
 
 Een zin die niet in deze tabel staat volgt de regels die Peek voor elke vervoerder gebruikt; een zin die Peek niet herkent verschijnt zoals J&T hem schreef en telt als "In transit", tenzij het pakket al uit voor bezorging of verder is: dan blijft de status zoals die was.
 
-In de tracker van J&T eindigen sommige zinnen met het klantenservicenummer van J&T of een uitnodiging om te bellen. Peek laat dat weg. Het laat ook alles tussen vierkante haken, telefoonnummers en namen van koeriers, chauffeurs en afzenders weg. Wie het pakket heeft toegevoegd ziet wie ervoor tekende, het aannam of afhaalde; een gedeelde link toont de bezorging als "Delivered", zonder de naam. Omdat de scans geen plaats noemen, kunnen noch de tracker van J&T noch Peek je vertellen in welke staat of welk depot het pakket is.
+In de tracker van J&T eindigen sommige zinnen met het klantenservicenummer van J&T of een uitnodiging om te bellen. Peek laat dat weg. Wie het pakket heeft toegevoegd ziet wie ervoor tekende, het aannam of afhaalde; een gedeelde link toont de bezorging als "Delivered", zonder de naam. Omdat de scans geen plaats noemen, kunnen noch de tracker van J&T noch Peek je vertellen in welke staat of welk depot het pakket is.
 
 ## Bezorging en afleverbewijs van J&T Express Australia
 
@@ -98,7 +98,7 @@ J&T kan je na een bezorging een sms met een afleverbewijslink sturen, dus een sm
 
 [Peek](/) noemt J&T Express Australia meteen bij een `JTAU`-nummer ("Detected carrier"), met of zonder spaties, in hoofdletters of niet, en vraagt de eigen tracker van J&T alleen met het nummer: geen postcode of account. Een www.jtexpress.au/tracking-link met `?q=` en het nummer werkt ook; zit er een ander soort nummer in, dan leest Peek dat nummer alsof je het los had geplakt. Als wat je hebt geen `JTAU`-nummer is, plak het dan toch: Peek volgt meer dan 5.500 vervoerders. Een `JT`-nummer met 13 cijfers past bij de netwerken van J&T in Zuidoost-Azië en China: Peek vraagt J&T Express China en trackingdiensten ("Checking tracking services…"). J&T Express Australia kiezen met "Change" voor een andere vorm helpt niet: Peek zegt dat het "doesn’t issue numbers like this one".
 
-Peek toont de status, elke scan op zijn exacte tijdstip en de bezorgtijd. J&T geeft elke scan als een exact moment, dus Peek toont het in de tijdzone van jouw apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan. Scans komen in het Engels van J&T. J&T geeft geen plaats, verwachte bezorgdag of gewicht, dus Peek toont geen kaart. Peek toont het afleverbewijs van J&T ook niet: open de link in de sms van J&T voor de foto. De tracker van J&T kan ook contactgegevens van kantoren tonen; Peek laat die weg. Bij een erg lange geschiedenis bewaart het de 100 nieuwste scans. "Open the J&T Express Australia website", op de pakketpagina, opent je nummer in de tracker van J&T.
+Peek toont de status, elke scan op zijn exacte tijdstip en de bezorgtijd. J&T geeft elke scan als een exact moment, dus Peek toont het in de tijdzone van jouw apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan. Scans komen in het Engels van J&T. J&T geeft geen plaats, verwachte bezorgdag of gewicht, dus Peek toont geen kaart. Voor de bezorgfoto open je de link in de sms van J&T. Bij een erg lange geschiedenis bewaart Peek de 100 nieuwste scans. "Open the J&T Express Australia website", op de pakketpagina, opent je nummer in de tracker van J&T.
 
 Totdat J&T het pakket scant blijft Peek vragen en toont "Waiting for J&T Express Australia" (of, als J&T het nummer twee dagen later nog niet kent, de melding dat het nog onbekend is). Wanneer de tracker van J&T niet bereikbaar is of het nummer niet kent, vraagt Peek trackingdiensten en toont hun geschiedenis, in hun eigen woorden.
 

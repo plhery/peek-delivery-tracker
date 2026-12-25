@@ -3,7 +3,7 @@ title: Tracciamento J&T Express Australia: codici JTAU e stati
 description: Traccia un pacco J&T Express Australia: formato JTAU a 12 cifre, stati in inglese, foto di consegna, assistenza 13 18 18 e tracciamento Peek.
 slug: tracciamento-jt-express-australia
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd*, con sede legale a Villawood nel Nuovo Galles del Sud) è il ramo australiano del gruppo J&T Express, attivo nel Sud-Est asiatico e nella Cina continentale. Consegna pacchi in Australia per piattaforme e-commerce, marchi e negozi, compresi gli ordini dall'estero dopo lo sdoganamento. I suoi codici iniziano per `JTAU`: incolla il tuo qui sopra oppure cercalo sul [tracker ufficiale di J&T Australia](https://www.jtexpress.au/tracking). Il codice ti viene inviato dal negozio nell'email di spedizione o nella pagina dell'ordine.
@@ -41,7 +41,7 @@ Il tracker di J&T mostra per ogni scansione un orario e una frase senza città n
 
 Per le spedizioni dall'estero vedi anche [pacchi fermi in dogana](guide:customs). Eventuali altre frasi vengono classificate in base alle parole (come «In transito», a meno che il pacco non sia già in consegna o oltre).
 
-Sul tracker di J&T alcune frasi terminano con il numero dell'assistenza clienti: Peek rimuove tale coda, il testo tra parentesi quadre (`[…]`, `【…】`), i numeri di telefono e i nomi di autista o mittente. Quando la scansione di consegna riporta chi ha firmato o ritirato il collo, Peek mantiene quel nome per chi ha aggiunto il pacco e lo nasconde sui link condivisi. Non essendoci località nelle scansioni, né J&T né Peek possono dirti in quale Stato o filiale si trovi il pacco.
+Sul tracker di J&T alcune frasi terminano con il numero dell'assistenza clienti: Peek rimuove tale coda. Quando la scansione di consegna riporta chi ha firmato o ritirato il collo, Peek mantiene quel nome per chi ha aggiunto il pacco e lo nasconde sui link condivisi. Non essendoci località nelle scansioni, né J&T né Peek possono dirti in quale Stato o filiale si trovi il pacco.
 
 ## Consegna J&T Express Australia e prova di consegna
 
@@ -82,7 +82,7 @@ Un SMS di J&T con il link alla foto di consegna può essere autentico; se però 
 
 [Peek](/) individua subito J&T Express Australia da un codice `JTAU` («Corriere rilevato») o da un link `www.jtexpress.au/tracking` con `?q=` e un codice `JTAU` (con un altro numero dentro `?q=`, Peek lo legge come se fosse incollato da solo; scegliendo manualmente J&T Australia per un altro formato, avvisa che «non emette numeri come questo»). Per un codice `JT` a 13 cifre Peek interroga J&T Express Cina e i servizi di tracciamento.
 
-Peek interroga il tracker ufficiale in `UTC` (`GMT+0000`) e mostra l'istante esatto di ogni scansione nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), fino alle 100 scansioni più recenti, senza mappa, data stimata, peso, recapiti d'ufficio né foto di consegna (visibile dal link nell'SMS). Se il tracker J&T non è raggiungibile o non conosce ancora il numero, Peek interroga servizi di tracciamento di supporto.
+Peek interroga il tracker ufficiale in `UTC` (`GMT+0000`) e mostra l'istante esatto di ogni scansione nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), fino alle 100 scansioni più recenti. Per la foto di consegna, apri il link nell'SMS di J&T. Se il tracker J&T non è raggiungibile o non conosce ancora il numero, Peek interroga servizi di tracciamento di supporto.
 
 Peek controlla fino a ogni 10 minuti a pacco aperto o nel giorno di consegna con notifiche attive, e fino a ogni 2 minuti dalle `06:00` ora locale nel giorno in cui J&T scansiona il pacco «In consegna» finché il tracker J&T risponde (tramite servizi di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti nel giorno di consegna a pacco aperto o con avvisi attivi); altrimenti, e dopo 12 ore su «Preso in carico» o due giorni senza scansioni, ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Notifiche a scelta: «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare J&T o il negozio né modificare l'indirizzo.
 

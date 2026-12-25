@@ -3,7 +3,7 @@ title: Helthjem tracking: statuses, pickup points and contact
 description: Track a Helthjem parcel in Norway: 37072476 numbers vs Bring, Norwegian tracking statuses in English, night doormat deliveries, pickup points and support.
 slug: helthjem-tracking
 published: 2026-10-13
-updated: 2026-12-15
+updated: 2026-12-26
 ---
 
 Helthjem is a Norwegian parcel courier for online shops that delivers parcels to your doormat or mailbox, including on night rounds, or to a pickup point (*hentested*). Paste your Helthjem number in the box above (Peek recognises 18-digit numbers starting `37072476`, and the same with `00` in front) or look it up on `helthjem.no`. Since Helthjem writes its tracking in Norwegian Bokmål, every status is translated into English below.
@@ -53,7 +53,7 @@ Helthjem's tracking page shows the parcel's status and its scans with their plac
 
 **Night rounds.** The day before a home delivery, Helthjem books the parcel on a night round and says so: `Planlagt levering natt til 8. oktober!` means it goes out on the night leading into 8 October. No courier has it at that point.
 
-**Where it's left.** On your doormat (`Pakken er levert på dørmatten din!`) or in your mailbox (`Pakken er levert i postkassen din!`). For most home deliveries, the courier takes a photo showing where the parcel was left, viewable on Helthjem's tracking page when signed in with Vipps; Peek doesn't show photos, so look there.
+**Where it's left.** On your doormat (`Pakken er levert på dørmatten din!`) or in your mailbox (`Pakken er levert i postkassen din!`). For most home deliveries, the courier takes a photo showing where the parcel was left, viewable on Helthjem's tracking page when signed in with Vipps.
 
 **Pickup points (hentested).** In 2023 Helthjem handed out parcels at shops: for big parcels, for people who'd rather collect them, and where its distributors didn't deliver. A parcel sent there instead of your home shows `På vei til hentested`, and Helthjem puts a new label with a new number on it; your number still finds it. When it's ready, the status turns to `Klar til henting` and Helthjem's page names the point and its address. If nobody collects it in time, `Pakke ikke hentet` follows and it goes back to the shop.
 
@@ -88,7 +88,7 @@ For the order itself, a refund or a claim, contact the shop: it booked Helthjem.
 
 Typed in the box on this page, a 17-digit shipment number (with or without `401` in front) or an 18-digit number (with or without `00` in front) with a valid GS1 check digit is asked of Helthjem straight away, together with any other carriers whose numbers look alike, unless the number's shape alone names another carrier (as it does for some of [Colis Privé](carrier:colis-prive)'s 17-digit numbers starting `51` or `52`, and some 18- or 20-digit numbers of [Swiss Post](carrier:swiss-post), [DHL](carrier:dhl), [Poczta Polska](carrier:poczta-polska), [Planzer](carrier:planzer) or [FedEx](carrier:fedex)). When none knows it, Peek shows "not found yet · Peek keeps checking", and you can still pick Helthjem with "Change". Picked by hand, Peek accepts only an 18-digit barcode number (with or without `00` in front) or a 17-digit shipment number (with or without `401` in front) with a valid GS1 check digit. Pasting a tracking link from [helthjem.no/sporing](https://helthjem.no/sporing) that carries the number names Helthjem at once. "Open the Helthjem website" opens the parcel's page on helthjem.no/sporing (in Norwegian), or the Helthjem link you added it from (the tracking service's site while only a tracking service has answered).
 
-Peek shows the status, each scan's place (including sorter scans Helthjem's page hides), the time it was delivered, the shop that sent it and the pickup point's name while it waits or once collected. When Helthjem relabels a parcel for a pickup point, Peek also shows the new label's number. Statuses stay in Helthjem's Norwegian, and scan times carry Helthjem's offset and show in your device's time zone. When Helthjem books the night round, Peek shows the date in `Planlagt levering natt til …` as the expected day. It leaves out any separate expected day Helthjem's page shows, the point's address, the photo and postcodes.
+Peek shows the status, each scan's place (including sorter scans Helthjem's page hides), the time it was delivered, the shop that sent it and the pickup point's name while it waits or once collected. When Helthjem relabels a parcel for a pickup point, Peek also shows the new label's number. Statuses stay in Helthjem's Norwegian, and scan times carry Helthjem's offset and show in your device's time zone. When Helthjem books the night round, Peek shows the date in `Planlagt levering natt til …` as the expected day.
 
 When Helthjem marks a parcel as one [PostNord](carrier:postnord) delivers, the card says "Delivery with PostNord" and Peek can follow it to PostNord under its shipment number. While PostNord has only the announcement of the parcel, with no scan of its own, the card says "Announced to PostNord, not received yet" instead.
 

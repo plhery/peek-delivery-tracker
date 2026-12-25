@@ -3,7 +3,7 @@ title: Śledzenie SpeedX: numery SPX, statusy i obsługa klienta
 description: Śledź paczkę SpeedX w USA: jak wygląda numer SPX, co oznaczają angielskie statusy, zdjęcie doręczenia po kodzie ZIP, nieudane próby dostawy i kontakt.
 slug: sledzenie-speedx
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedX (Speed Xpress Inc. z siedzibą w New Hyde Park w stanie Nowy Jork) to firma kurierska ostatniej mili doręczająca zamówienia internetowe pod drzwi w **Stanach Zjednoczonych**. Przesyłkę sprawdzisz na stronie [tracking.speedx.io](https://tracking.speedx.io/) albo wklejając jej numer w pole powyżej. Kod pochodzi ze sklepu, w którym kupiłeś towar: SpeedX generuje etykietę dla sprzedawcy, dzięki czemu sklep zna numer jeszcze zanim paczka fizycznie trafi do SpeedX.
@@ -93,7 +93,7 @@ Kanały kontaktu dla odbiorców w **USA** wymienione na [stronie wsparcia SpeedX
 
 [Peek](/) od razu rozpoznaje SpeedX po kodzie `SPX` w obu wariantach (`SPX` + 3 litery + 12 lub 18 cyfr) albo po linku z `tracking.speedx.io` zawierającym numer, wyświetlając „Wykryty przewoźnik” oraz przycisk „Zmień”.
 
-Peek odczytuje bezpośrednio stronę śledzenia SpeedX i pokazuje aktualny status, każdy skan z miejscowością na mapie o godzinie zapisanej przez SpeedX (przeliczonej na strefę Twojego urządzenia, z dopiskiem „Godziny w twojej strefie czasowej: …” pod historią na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida), a także dokładną godzinę dostarczenia i, jeśli strona SpeedX go podaje, przewidywany dzień doręczenia. Peek pomija zdjęcie z doręczenia — aby je obejrzeć, wejdź na `speedx.io` i podaj swój amerykański kod ZIP. Gdy przesyłka jest w drodze, trasa na Twojej mapie może kończyć się w Twojej miejscowości; udostępnione linki jej nie pokazują. Jeśli SpeedX doda notatkę o miejscu pozostawienia paczki, skan doręczenia zachowuje ją bez zmian, po angielsku; pod udostępnionym linkiem wyświetla wyłącznie „Dostarczona”, bez tej notatki. Przekazanie przesyłki kolejnemu przewoźnikowi nie występuje.
+Peek odczytuje bezpośrednio stronę śledzenia SpeedX i pokazuje aktualny status, każdy skan z miejscowością na mapie o godzinie zapisanej przez SpeedX (przeliczonej na strefę Twojego urządzenia, z dopiskiem „Godziny w twojej strefie czasowej: …” pod historią na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida), a także dokładną godzinę dostarczenia i, jeśli strona SpeedX go podaje, przewidywany dzień doręczenia. Aby obejrzeć zdjęcie z doręczenia, wejdź na `speedx.io` i podaj swój amerykański kod ZIP. Gdy przesyłka jest w drodze, trasa na Twojej mapie może kończyć się w Twojej miejscowości; udostępnione linki jej nie pokazują. Jeśli SpeedX doda notatkę o miejscu pozostawienia paczki, skan doręczenia zachowuje ją bez zmian, po angielsku; pod udostępnionym linkiem wyświetla wyłącznie „Dostarczona”, bez tej notatki. Przekazanie przesyłki kolejnemu przewoźnikowi nie występuje.
 
 Dopóki SpeedX nie zna jeszcze numeru, Peek wyświetla „Oczekiwanie na przewoźnika SpeedX”; jeśli po dwóch dniach nie rozpozna go ani SpeedX, ani żadne inne źródło, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Gdy przez cztery dni nie pojawi się nowy skan na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek udostępnia link „Poproś przewoźnika SpeedX o pomoc” do strony wsparcia przewoźnika. Przesyłka, która nadal widnieje jako „Zarejestrowana”, nie dostaje tego linku: Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi SpeedX.”
 

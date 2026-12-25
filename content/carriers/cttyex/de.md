@@ -3,7 +3,7 @@ title: CTTYEX Sendungsverfolgung: CTTY…CN-Nummern & Pekinger Zeit
 description: Verfolge ein CTTYEX-Paket (诚泰通运) aus Shenzhen: CTTY…CN-Format, englische Scans im chinesischen Tracker, Pekinger Uhrzeit und Peek.
 slug: cttyex-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 CTTYEX steht für *Shenzhen Chengtai Tongyun International Logistics* (`深圳诚泰通运国际物流`, kurz `诚泰通运`), einen grenzüberschreitenden E-Commerce-Weiterleiter in Shenzhen in Festlandchina, der Auslandspakete für Online-Händler versendet. Laut eigener Website besteht das Unternehmen seit 2011, deckt über 200 Länder und Regionen ab, unterhält mehr als sechs Niederlassungen in Festlandchina und arbeitet für Händler auf Amazon, Wish, Tophatter, VOVA und Shopify mit Charterflügen in die USA, nach Großbritannien, Kanada, Deutschland und Australien. Seine Sendungsnummern bestehen aus `CTTY`, zehn Ziffern und `CN` (`CTTY` für *Chengtai Tongyun*): Prüfe deine Nummer auf [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) oder oben im Suchfeld.
@@ -88,7 +88,7 @@ CTTYEXs chinesischsprachige [Kontaktseite 联系我们](https://www.cttyvip888.c
 
 [Peek](/) erkennt CTTYEX sofort anhand einer `CTTY…CN`-Nummer („Erkannter Paketdienst“), die kein anderer Dienst im Katalog nutzt, oder über einen `cttyvip888.com`-Link mit `nos=` (bei manueller Wahl außerhalb von 8 bis 40 Buchstaben und Ziffern mit mindestens einer Ziffer meldet Peek, dass CTTYEX „vergibt keine Nummern wie diese“).
 
-Peek liest Status, Scans und Zielland aus CTTYEXs Tracker: Steht am Zeilenanfang im Ausland ein Ort (oder Ort und Bundesstaat), übernimmt Peek ihn als Scan-Ort ohne Postleitzahl, blendet Dubletten und Telefonnummern aus und rechnet jede Uhrzeit von Pekinger Zeit (`UTC+8`) in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“), sodass das Datum zu deinem Tag passt. Maßgeblich für den Status ist der neueste erkannte Scan (die Kopfzeile nur, falls kein Scan erkannt wird); mangels Lieferprognose, Gewicht oder Zweitnummer verfolgt Peek das Paket durchgehend unter der CTTY-Nummer weiter.
+Peek liest Status, Scans und Zielland aus CTTYEXs Tracker: Steht am Zeilenanfang im Ausland ein Ort (oder Ort und Bundesstaat), übernimmt Peek ihn als Scan-Ort, blendet Dubletten aus und rechnet jede Uhrzeit von Pekinger Zeit (`UTC+8`) in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“), sodass das Datum zu deinem Tag passt. Maßgeblich für den Status ist der neueste erkannte Scan (die Kopfzeile nur, falls kein Scan erkannt wird); mangels Lieferprognose, Gewicht oder Zweitnummer verfolgt Peek das Paket durchgehend unter der CTTY-Nummer weiter.
 
 Peek prüft bis zu alle 10 Minuten bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen; sonst sowie nach 12 Stunden auf „Etikett erstellt“ / „Beim Paketdienst eingegangen“ oder zwei ruhigen Tagen stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Für Mitteilungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. CTTYEX oder den Verkäufer kontaktieren kann Peek nicht.
 

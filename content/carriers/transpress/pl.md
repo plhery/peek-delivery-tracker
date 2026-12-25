@@ -3,7 +3,7 @@ title: Śledzenie Transpress (Транспрес): paczki w Bułgarii
 description: Śledź paczkę Transpress (Транспрес) w Bułgarii: jak dodać numer w Peek, statusy, próby doręczenia, zwroty, reklamacje i kontakt z Transpress.
 slug: sledzenie-transpress
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Transpress (Транспрес) to bułgarska firma kurierska i logistyczna z centralą w parku przemysłowym Sofia-Bozhurishte. Jej usługi kurierskie działają przez dwóch zarejestrowanych operatorów pocztowych z identycznym regulaminem: Транспрес ООД oraz Транспрес Деливъри ЕООД. Aby śledzić przesyłkę, wklej link do wyszukiwarki Transpress w pole powyżej albo wklej sam numer i wybierz Transpress jako przewoźnika — Peek nie rozpoznaje numeru Transpress po jego kształcie.
@@ -103,7 +103,7 @@ Jeśli zostawisz wybór przewoźnika aplikacji Peek, zapyta ona usługi śledzen
 
 **Jak często sprawdza.** Peek sprawdza paczkę co godzinę, co 3 godziny gdy minie dzień bez nowości, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. W dniu doręczenia Peek sprawdza nawet co 15 minut, gdy masz paczkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą dotyczyć opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
-Peek nie wyświetla kodów odbioru ani danych osoby podpisującej, i nie może skontaktować się w Twoim imieniu z Transpress, sklepem lub nadawcą, zmienić dostawy ani złożyć reklamacji.
+Peek nie może skontaktować się w Twoim imieniu z Transpress, sklepem lub nadawcą, zmienić dostawy ani złożyć reklamacji.
 
 ## Pytania o śledzenie Transpress
 

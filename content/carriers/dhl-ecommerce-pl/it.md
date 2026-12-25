@@ -3,7 +3,7 @@ title: Tracciamento DHL eCommerce Polonia: stati, ritiro e aiuto
 description: Traccia un pacco DHL in Polonia: numero di lettera di vettura a 11 cifre, significato degli stati DHL eCommerce, punti DHL POP, locker DHL BOX e reclami.
 slug: tracciamento-dhl-ecommerce-polonia
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce Poland (già DHL Parcel Polska) è la rete nazionale pacchi di DHL in Polonia che consegna gli ordini dei negozi online. Traccia un pacco sul sito Mój DHL o nell’app Mój DHL con il numero di lettera di vettura a 11 cifre, oppure incollalo nella casella qui sopra. DHL ti avvisa via e-mail o SMS non appena il pacco viene affidato, indicando il giorno di consegna, il luogo e la fascia oraria prevista.
@@ -71,7 +71,7 @@ Un pacco ritirato dal mittente, smaltito o smarrito non è più in attesa di con
 
 Per 11 cifre [Peek](/) interroga insieme i corrieri probabili (GLS Francia, GLS Germania, GLS Svizzera, PostLogistics di Posta Svizzera e DHL eCommerce Poland; per chi si trova in Polonia, anche GLS Polonia) e mostra «DHL eCommerce Poland ha questo pacco.» quando solo DHL riconosce il numero. Se anche una rete GLS lo riconosce, seleziona DHL eCommerce Poland con «Cambia»; scelto così, funzionano anche altri codici da 11 a 34 lettere e cifre. I codici `AD` di Allegro Delivery vengono rifiutati perché li traccia Allegro, e i codici `JJD` vanno a DHL Germania (`JJD000090` con 14–16 cifre a DHL eCommerce Paesi Bassi) a meno che tu non scelga DHL eCommerce Poland. Funzionano i link di mojdhl.pl (`paczki=`) e sprawdz.dhl.com.pl (`sn=`); un link dhl.com con `tracking-id=` viene letto come DHL Germania, quindi inserisci direttamente il numero.
 
-Peek legge lo stato attuale da Mój DHL e la cronologia da sprawdz.dhl.com.pl. Ogni scansione mostra il luogo indicato da DHL e l’ora locale sul posto. Quando la cronologia non è leggibile, Peek mostra solo lo stato attuale, datato al momento della lettura, tranne consegnato e restituito che mantengono l’orario di DHL. In entrambi i casi aggiunge il giorno previsto di consegna (con le ore pianificate se DHL le indica), il mittente (di solito il negozio) e l’ora di consegna. Un numero che copre più pacchi non può essere seguito in questo modo. Peek non mostra il PIN di ritiro (recuperabile in Mój DHL).
+Peek legge lo stato attuale da Mój DHL e la cronologia da sprawdz.dhl.com.pl. Ogni scansione mostra il luogo indicato da DHL e l’ora locale sul posto. Quando la cronologia non è leggibile, Peek mostra solo lo stato attuale, datato al momento della lettura, tranne consegnato e restituito che mantengono l’orario di DHL. In entrambi i casi aggiunge il giorno previsto di consegna (con le ore pianificate se DHL le indica), il mittente (di solito il negozio) e l’ora di consegna. Un numero che copre più pacchi non può essere seguito in questo modo.
 
 Peek controlla al massimo una volta all’ora, anche il giorno della consegna, attende 2 ore dopo un controllo fallito (tramite i soli servizi di tracciamento, ogni ora e ogni 3 ore dopo un giorno senza novità) e controlla ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

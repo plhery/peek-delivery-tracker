@@ -3,7 +3,7 @@ title: Suivi TSJY (通世集运) : numéros de commande et statuts
 description: Suivre un colis groupé TSJY (通世集运) depuis la Chine : format d’un numéro TSJY…CN, signification des statuts en chinois et passage à 17FEIA.
 slug: suivi-tsjy
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TSJY (通世集运) est un service de groupage en Chine exploité par 苏州通世供应链有限公司, une entreprise logistique basée à Suzhou. Tu achètes sur des sites chinois comme Taobao, Tmall, Pinduoduo, JD ou Douyin, et les boutiques expédient tes articles vers l’entrepôt de TSJY à Suzhou. TSJY les stocke, les regroupe dans un même colis et les expédie à l’étranger. Suis ton numéro TSJY sur le [site de TSJY](https://www.tsjy56.com/), dans la rubrique 订单查询 (recherche de commande), ou colle-le dans le champ ci-dessus.
@@ -112,7 +112,7 @@ Le site est uniquement en chinois et n’indique pas de service en anglais.
 
 Pour tout autre numéro, colle-le quand même : Peek suit plus de 5 500 transporteurs. Quand le format correspond à plusieurs transporteurs, Peek affiche « Vérification des services de suivi… » pendant la recherche ; quand il ne correspond à aucun, Peek le recherche une fois ajouté. Si Peek ne nomme pas le transporteur, appuie sur « Changer » et choisis-le sous « Tous les transporteurs », ou utilise « Changer de transporteur » plus tard. Si tu choisis TSJY pour un autre numéro, Peek indique que TSJY « n’émet pas de numéros comme celui-ci ».
 
-Peek lit le suivi de TSJY : chaque ligne avec son lieu et son heure. Il omet l’origine, le pays de destination et le nom de la ligne. TSJY ne donne ni date de livraison prévue, ni poids, ni code de retrait, ni signataire. Le statut dans Peek suit la ligne la plus récente qu’il comprend.
+Peek lit le suivi de TSJY : chaque ligne avec son lieu et son heure. TSJY ne donne ni date de livraison prévue, ni poids, ni code de retrait, ni signataire. Le statut dans Peek suit la ligne la plus récente qu’il comprend.
 
 Quand TSJY fournit un numéro 17FEIA, ou un numéro de ligne dont la forme désigne un seul transporteur connu de Peek, Peek interroge ce transporteur. Tant que celui-ci n’affiche pas un scan au moins aussi récent que le dernier de TSJY, Peek reste sur le suivi de TSJY, tout en affichant déjà qui prend le relais (« Livraison par 17FEIA », ou « Annoncé à 17FEIA, pas encore reçu » tant que 17FEIA n’a que l’annonce du colis, sans scan propre) et son numéro. Ensuite Peek suit le colis là-bas et conserve l’historique de TSJY.
 

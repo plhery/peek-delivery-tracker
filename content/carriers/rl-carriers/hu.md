@@ -3,7 +3,7 @@ title: R+L Carriers csomagkövetés: PRO-számok, státuszok, igények
 description: Kövesd az R+L Carriers teherfuvarját PRO-számmal: formátum és ellenőrző számjegy, Shipment Delayed és Not Found, 800-543-5589 és kárigények.
 slug: rl-carriers-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Kövesd az R+L Carriers (R&L Carriers) amerikai teherszállítmányát a PRO-számával: kilenc számjegy, vagy két betű és hét számjegy, ellenőrző számjeggyel a végén (néha kötőjellel vagy kezdő `I` betűvel írva). Illeszd be a PRO-t a fenti mezőbe, vagy adj meg akár 25 PRO-számot vagy felvételi azonosítót a szállítmánykövető oldalon az rlcarriers.com-on. Ha a rakományod késik, eltűnt vagy megsérült, kezdd a szállítást megrendelő boltnál vagy feladónál, vagy hívd az R+L Carriers számát: 800-543-5589.
@@ -83,7 +83,7 @@ Egy kilencjegyű PRO alakja nem árulja el a Peeknek, hogy az R+L-é: kilenc sz�
 
 Az elöl álló `I` betűvel a szám az R+L Carriershez és az Australia Posthoz illik: a Peek az R+L-t kérdezi meg, az Australia Postot nem, és az R+L alá sorolja a szállítmányt, ha az R+L ismeri a PRO-t. Az R+L szállítmánykövető oldalára mutató, a PRO-t tartalmazó link (`pro=`) is működik: a Peek azonnal megnevezi az R+L-t („Detected carrier”).
 
-A Peek kizárólag a PRO alapján kérdezi az R+L követőjét: nincs szükség fiókra vagy irányítószámra. Megmutatja a státuszt, minden sort (a terminál városával és államával, amikor a sor megnevezi őket), a várható kézbesítési napot és a súlyt a saját mértékegységedben (az R+L fontban adja meg). Megmutatja neked a címzett nevét és, amíg a szállítmány úton van, a címzett városát a térképen (a megosztott link mindkettőt kihagyja). Kihagyja a darabszámot, a hivatkozásokat, a feladót, a fuvarlevélszámot és a dokumentumokat. Az R+L követője nem ad kézbesítési igazolást a Peeknek. Az „Open the R+L Carriers website” a szállítmány oldalán megnyitja a PRO-t az R+L követőjében.
+A Peek kizárólag a PRO alapján kérdezi az R+L követőjét: nincs szükség fiókra vagy irányítószámra. Megmutatja a státuszt, minden sort (a terminál városával és államával, amikor a sor megnevezi őket), a várható kézbesítési napot és a súlyt a saját mértékegységedben (az R+L fontban adja meg). Megmutatja neked a címzett nevét és, amíg a szállítmány úton van, a címzett városát a térképen (a megosztott link mindkettőt kihagyja). Az R+L követője nem ad kézbesítési igazolást a Peeknek. Az „Open the R+L Carriers website” a szállítmány oldalán megnyitja a PRO-t az R+L követőjében.
 
 Ha az R+L követője nem érhető el vagy nem tudja kiolvasni a szállítmányt, a Peek [követőszolgáltatásokat](guide:universal-tracker) kérdez, és azok előzményeit jeleníti meg a saját szavaikkal.
 

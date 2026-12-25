@@ -3,7 +3,7 @@ title: Śledzenie Česká pošta (Poczta Czeska) i Balíkovna
 description: Śledź przesyłkę Česká pošta lub Balíkovna: format numeru, statusy po polsku, awizo, terminy odbioru w punktach i automatach, cło oraz kontakt.
 slug: sledzenie-ceska-posta
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Česká pošta (Poczta Czeska) to narodowy operator pocztowy Czech, a Balíkovna to jej marka paczkowa. Przesyłkę możesz śledzić na angielskiej stronie [Track & Trace](https://www.postaonline.cz/en/trackandtrace) Česká pošta, w aplikacji Pošta Online lub wklejając numer w pole powyżej. Numer znajdziesz na etykiecie, w SMS-ie albo e-mailu od Česká pošta lub na awizie w skrzynce.
@@ -74,7 +74,7 @@ Oficjalne kanały podane na stronach Česká pošta i Balíkovna:
 
 [Peek](/) od razu rozpoznaje krajowe numery Česká pošta zaczynające się od `B` lub `D` oraz `NB`, `NP` i `NR` z 10 cyframi i literą. Inne pary liter w tym schemacie nie przypisują przewoźnika automatycznie — wybierz „Česká pošta” ręcznie. Międzynarodowe kody kończące się na `CZ` z poprawną cyfrą kontrolną Peek od razu przypisuje do Česká pošta, gdy zaczynają się od C, E, L lub R; o większość pozostałych pyta Česká pošta i pokazuje „Česká pošta ma tę przesyłkę.”, gdy ją potwierdzi. Numer z zagranicznej poczty zostaje przy niej i przechodzi do Česká pošta, gdy zagraniczna poczta wskaże Czechy jako cel, a Česká pošta pokaże datowany skan nie starszy niż najnowszy skan tamtej poczty, gdy wskaże ją serwis śledzący lub gdy wybierzesz ją samodzielnie. Działają też linki z postaonline.cz zawierające `/trackandtrace/-/zasilka/` lub `parcelNumbers=` (z `/en` lub bez).
 
-Česká pošta podaje wyłącznie datę, bez godziny, i tak samo pokazuje jej wpisy Peek. [Uniwersalne serwisy śledzące](guide:universal-tracker) odpytuje tylko wtedy, gdy Česká pošta nie odpowiada albo po dwóch dniach nadal ma same dane od nadawcy. Peek pokazuje nazwę placówki lub punktu Balíkovna (bez adresu), ostatni dzień odbioru oraz wagę, bez przewidywanej daty dostawy. Pomija współrzędne kuriera, telefon kontaktowy, pobranie, liczbę paczek i nazwę usługi.
+Česká pošta podaje wyłącznie datę, bez godziny, i tak samo pokazuje jej wpisy Peek. [Uniwersalne serwisy śledzące](guide:universal-tracker) odpytuje tylko wtedy, gdy Česká pošta nie odpowiada albo po dwóch dniach nadal ma same dane od nadawcy. Peek pokazuje nazwę placówki lub punktu Balíkovna, ostatni dzień odbioru oraz wagę. Česká pošta nie podaje przewidywanej daty dostawy.
 
 Gdy masz paczkę otwartą na ekranie — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje Česká pošta nawet co 10 minut, a gdy jest w doręczeniu, od 6:00 czasu praskiego nawet co 2 minuty. W pozostałym czasie sprawdza co godzinę, a tylko co 6 godzin, gdy od siedmiu dni ma status „Zarejestrowana” albo gdy jej powiadomienia są wyłączone i nikt od godziny nie otworzył Peek ani jej linku. W powiadomieniach wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przesyłki w drodze Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Česká pošta o pomoc” do strony kontaktu wyłącznie w tej informacji.
 

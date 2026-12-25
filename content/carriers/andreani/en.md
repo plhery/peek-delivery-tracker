@@ -3,7 +3,7 @@ title: Andreani tracking: Argentina parcel numbers and statuses
 description: Track an Andreani parcel in Argentina: what its 15-digit numbers look like, what its Spanish tracking lines mean in English, and what to do when it stops moving.
 slug: andreani-tracking
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Andreani is a parcel carrier in Argentina. Peek's catalog lists it in Argentina and Brazil, also as Correo Andreani and Grupo Logístico Andreani. If you bought something online, the shop may send it with Andreani: the tracking number is in the shop's shipping email or on your order page. Paste the number, or an andreani.com tracking link, in the box above. Andreani's own tracker is on andreani.com. Peek reads that tracker, and this page explains each step in English.
@@ -43,7 +43,7 @@ Andreani's tracker groups its lines under headings, in Spanish. The four Peek kn
 
 The branches and towns in this table are only examples: your lines name the branches on your parcel's route. `C.a.b.a.` is the City of Buenos Aires (Ciudad Autónoma de Buenos Aires).
 
-Peek shows each line in Andreani's Spanish words, under one of its own English stages. A line Peek doesn't know yet takes the stage of the heading it sits under: any line under `En camino` shows as "In transit". Peek removes phone and identity-card numbers from a line. More in [what tracking statuses mean](guide:tracking-statuses).
+Peek shows each line in Andreani's Spanish words, under one of its own English stages. A line Peek doesn't know yet takes the stage of the heading it sits under: any line under `En camino` shows as "In transit". More in [what tracking statuses mean](guide:tracking-statuses).
 
 ## How Andreani delivers in Argentina
 

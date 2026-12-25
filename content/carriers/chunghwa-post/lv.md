@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) izsekošana: numuri un statusi
 description: Sekojiet Chunghwa Post (Taiwan Post / 中華郵政) pakai: 13 rakstzīmju TW numuri, ķīniešu statusi, Eiropas pasta pārņemšana, muita un 0800-700-365.
 slug: chunghwa-post-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sekojiet Chunghwa Post (Taiwan Post / 中華郵政, Taivānas nacionālais pasts) pakai, ielīmējot tās 13 rakstzīmju starptautisko numuru (divi burti, piemēram, `EE`, `RR`, `LX` vai `CP`, deviņi cipari un `TW`) augstāk esošajā lodziņā vai Chunghwa Post pakalpojumā [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201). Tiklīdz skenējumi parāda `已出口－資料詳如右方` (eksportēts no Taivānas), piegādi ar to pašu `TW` numuru pārņem jūsu galamērķa valsts nacionālais pasts — Peek automātiski pārbauda gan Chunghwa Post, gan jūsu vietējo pastu.
@@ -41,7 +41,7 @@ Chunghwa Post norāda, ka parastās sīkpakas ar numuru, kas sākas ar U, nevar 
 | `到達寄達地投遞局` | Sūtījums no ārzemēm sasniedzis savu piegādes nodaļu Taivānā. |
 | `安排投遞中` | Piegādes nodaļā, gaida nodošanu piegādes maršrutam. |
 | `郵件投遞中` | Nodots piegādei. |
-| `投遞不成功` | Piegāde neizdevās. Iemesls un iespējamā atgriešana sūtītājam ir piezīmē, ko Peek izlaiž: skatiet Chunghwa Post izsekotāju. |
+| `投遞不成功` | Piegāde neizdevās. Iemesls un iespējamā atgriešana sūtītājam seko iekavās. |
 | `投遞成功` | Piegādāts. |
 | `出口國際郵件交寄註銷` | Eksports atcelts, un sūtījums atgriežas pie sūtītāja. Piegādi pēc tam Peek rāda kā "Returned to sender". |
 
@@ -105,7 +105,7 @@ No ārzemēm zvaniet +886 un izlaidiet pirmo 0 numuros (03) un (04), kā Chunghw
 
 [Peek](/) uzreiz atpazīst divus burtus, deviņus ciparus un `TW` kā Chunghwa Post, ja pirmais burts ir C, E, L vai R (vai burti ir FT, FZ vai UC) un kontrolcipars, pēdējais no deviņiem, ir pareizs. Ar nepareizu ciparu Peek to neuzskata par Chunghwa Post: pārbaudiet numuru kvītī. Darbojas arī saites uz Chunghwa Post izsekotāju formā `CSController?MAILNO=`. Peek pēc formas neuzskata UH numuru par Chunghwa Post un nelasa 14 vai 20 ciparu iekšzemes numurus no Chunghwa Post: vienalga ielīmējiet tos, jo Peek seko vairāk nekā 5 500 pārvadātājiem.
 
-Peek lasa Chunghwa Post starptautisko izsekotāju un rāda katru skenējumu kopā ar nodaļu, kas to veica (ķīniešu valodā rakstīta nodaļa tiek nosaukta pēc tās pilsētas, ja Peek to spēj noteikt). Tas pazīst augstāk esošās tabulas rindu posmus. Paša Chunghwa Post skenējumus Peek lasa pēc Taivānas laika, bet ārzemēs veiktos — pēc tā pasta vietējā laika, kas tos veica. Chunghwa Post nesniedz paredzamo piegādes datumu vai svaru, un Peek izlaiž piezīmes pie katra skenējuma.
+Peek lasa Chunghwa Post starptautisko izsekotāju un rāda katru skenējumu kopā ar nodaļu, kas to veica (ķīniešu valodā rakstīta nodaļa tiek nosaukta pēc tās pilsētas, ja Peek to spēj noteikt). Tas pazīst augstāk esošās tabulas rindu posmus. Paša Chunghwa Post skenējumus Peek lasa pēc Taivānas laika, bet ārzemēs veiktos — pēc tā pasta vietējā laika, kas tos veica. Chunghwa Post nesniedz paredzamo piegādes datumu vai svaru.
 
 Numuram, kas beidzas ar `TW`, Peek ar to pašu numuru jautā arī tās valsts nacionālajam pastam, no kuras to izsekojat: Poste Italiane no Itālijas, DHL no Vācijas, Correos no Spānijas, Royal Mail no Apvienotās Karalistes (Parcelforce EMS gadījumā). Tas pārslēdzas uz to pastu, tiklīdz tas rāda svaigus skenējumus, un saglabā Chunghwa Post vēsturi. Un otrādi — kad jūsu pasta izsekošanā par galamērķi norādīta Taivāna, Peek jautā Chunghwa Post ar jūsu pasta numuru, ja vien tas nesākas ar U.
 

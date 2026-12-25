@@ -3,7 +3,7 @@ title: Seguimento Yusuda: códigos SYD…YQ, prazos e entrega
 description: Segue uma encomenda Yusuda da China para Portugal: códigos SYD…YQ e XM, prazos indicativos, alfândega UE, etapas pré-escritas e contactos.
 slug: seguimento-yusuda
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 A Yusuda — oficialmente Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, também designada YUSUDA Global Logistics e `裕速达`) — é uma transitária de Guangzhou (China). Envia encomendas de comércio eletrónico para a Europa (incluindo Alemanha, França, Itália, Espanha, Países Baixos e Reino Unido), Estados Unidos e Canadá, entregando-as a uma rede local após o desalfandegamento. Cola o teu código `SYD…YQ` ou referência `XM` acima, ou pesquisa-o na página inicial da Yusuda (`www.ysdhy.cn`). Ainda sem código? Consulta [como encontrar o número de seguimento](guide:find-tracking-number).
@@ -83,7 +83,7 @@ Ignora o formulário dessa página: o site indica expressamente tratar-se de um 
 
 Cola o teu código `SYD…YQ` ou referência `XM` no [Peek](/). Se a Yusuda não surgir sozinha, toca em «Alterar» ao adicionar (ou «Alterar transportadora» depois) e seleciona Yusuda (a pesquisa por `YUSUDA` ou `裕速达` também funciona).
 
-O Peek mostra a etapa, as leituras com os locais e a hora no teu fuso horário (convertida da hora de Pequim), o país de destino e — assim que a Yusuda o indicar — a transportadora local com o seu número, mantendo as etapas escritas antecipadamente separadas das leituras reais. O botão «Abrir o site de Yusuda» abre a encomenda no rastreio da Yusuda. O Peek não mostra data prevista de entrega, peso, assinatura ou prova de entrega e não pode contactar a Yusuda ou a loja por ti.
+O Peek mostra a etapa, as leituras com os locais e a hora no teu fuso horário (convertida da hora de Pequim), o país de destino e — assim que a Yusuda o indicar — a transportadora local com o seu número, mantendo as etapas escritas antecipadamente separadas das leituras reais. O botão «Abrir o site de Yusuda» abre a encomenda no rastreio da Yusuda. O Peek não pode contactar a Yusuda ou a loja por ti.
 
 ## Perguntas frequentes sobre a Yusuda
 

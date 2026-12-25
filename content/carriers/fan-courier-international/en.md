@@ -3,7 +3,7 @@ title: FAN Courier International tracking: AWB and statuses
 description: Track a FAN Courier International parcel: what its AWB looks like, what the fancourier.eu statuses mean, lockers, missed deliveries, complaints and contacts.
 slug: fan-courier-international-tracking
 published: 2026-11-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International is the cross-border service of the Romanian courier FAN Courier, built for online shops that sell across Europe. It carries parcels by road through its own partner network, and has its own tracker: enter the AWB number on [fancourier.eu's Track Delivery page](https://fancourier.eu/track-order). The AWB comes from the shop that sent the parcel, usually in its shipping email.
@@ -92,7 +92,7 @@ When the newest scan is four days old and the parcel is still at "Label created"
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
-Peek shows no expected delivery day and no locker name, and leaves out the sender's and recipient's names and the parcel's weight. It doesn't pick up a return number from FAN's tracker: if the parcel goes back under a new number, add that number to follow it. Peek can't contact FAN or the shop for you.
+Peek doesn't pick up a return number from FAN's tracker: if the parcel goes back under a new number, add that number to follow it. Peek can't contact FAN or the shop for you.
 
 ## Questions about FAN Courier International tracking
 

@@ -3,7 +3,7 @@ title: GLS France śledzenie: statusy, Relais GLS i kontakt
 description: Śledź paczkę GLS France: jaki numer wpisać, co oznaczają statusy, nieudane doręczenia, Relais GLS, automaty i jak się skontaktować.
 slug: sledzenie-gls-france
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS France, część grupy GLS, obsługuje wyłącznie firmy, więc twoja przesyłka pochodzi ze sklepu lub przedsiębiorstwa. Możesz ją sprawdzić na [stronie śledzenia GLS France](https://gls-group.com/FR/en/parcel-tracking/) samym numerem paczki, bez kodu pocztowego, albo wklejając numer w pole powyżej. Numer znajdziesz w mailu z potwierdzeniem od sprzedawcy albo w e-mailu lub SMS-ie od GLS zapowiadającym doręczenie.
@@ -78,7 +78,7 @@ Oficjalne strony GLS France podają następujące kanały kontaktu:
 
 Wklej numer do [Peek](/): Peek śledzi ponad 5500 przewoźników. Ponieważ zarówno 8-znakowe kody z co najmniej jedną literą (w tym zaczynające się od `00`), jak i 11- oraz 12-cyfrowe numery pasują do wielu przewoźników, podczas dodawania Peek sprawdza pasujących przewoźników („Sprawdzanie usług śledzenia…”), pytając najpierw GLS France o kody zaczynające się od `00`, a jeśli jesteś we Francji, także o pozostałe formaty. Gdy GLS France zna przesyłkę, zobaczysz „GLS France ma tę przesyłkę.”. GLS France nie wymaga kodu pocztowego (w przeciwieństwie do GLS Germany czy GLS Switzerland). Działają też linki z moncolis.gls-france.com, gls-france.com oraz stron gls-group zawierających `/FR/`; numer z awiza nie działa.
 
-Peek pokazuje status, historię, przewidywany dzień doręczenia (do momentu wyjścia do doręczenia, oczekiwania w punkcie odbioru lub wystąpienia problemu), nazwę nadawcy, godzinę doręczenia oraz — gdy paczka czeka — nazwę i adres punktu Relais GLS, automatu albo oddziału. Skany GLS zawierają kody obiektów takie jak `FR0012` zamiast miast, więc na mapie nic się nie wyświetla. Ponieważ GLS France wysyła wyłącznie kody statusów, opisy kroków pochodzą z samego Peek. Twoje dane kontaktowe i instrukcje doręczenia są pomijane, a waga nie jest podawana.
+Peek pokazuje status, historię, przewidywany dzień doręczenia (do momentu wyjścia do doręczenia, oczekiwania w punkcie odbioru lub wystąpienia problemu), nazwę nadawcy, godzinę doręczenia oraz — gdy paczka czeka — nazwę i adres punktu Relais GLS, automatu albo oddziału. Skany GLS zawierają kody obiektów takie jak `FR0012` zamiast miast, więc na mapie nic się nie wyświetla. Ponieważ GLS France wysyła wyłącznie kody statusów, opisy kroków pochodzą z samego Peek.
 
 Peek sprawdza GLS France mniej więcej raz na godzinę, również w dniu doręczenia (po 4 godzinach po nieudanym sprawdzeniu); po siedmiu dniach bez nowości na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Możesz ustawić powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Gdy przesyłka stoi, Peek podaje link do pomocy jako „Poproś przewoźnika GLS France o pomoc”. Starsze paczki znikają ze śledzenia GLS, a Peek nie przenosi paczki do innego przewoźnika.
 

@@ -3,7 +3,7 @@ title: ORLEN Paczka sledenje: številke, statusi in prevzem
 description: Sledite ORLEN Paczka na Poljskem v slovenščini: 13-mestne številke 210, prevodi poljskih statusov, 3 delovni dnevi v paketomatu, Allegro/Vinted in 22 33 33 999.
 slug: orlen-paczka-sledenje-posiljki
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 ORLEN Paczka (prej Paczka w RUCHu) je poljska mreža paketomatov in prevzemnih mest, ki jo uporabljajo poljske spletne trgovine, Allegro in Vinted. Prilepite svojo 13-mestno številko paketa, ki se začne z `210`, v zgornje polje (ali ji sledite na orlenpaczka.pl) — spodaj najdete slovenske prevode poljskih statusov sledenja ORLEN Paczka, 3 delovne dni za prevzem, nedeljski dostop do paketomatov in podatke telefonske pomoči.
@@ -79,7 +79,7 @@ ORLEN Paczka ne pošilja povezav po SMS-u in prek povezave ne zahteva doplačila
 
 [Peek](/) prepozna 13-mestne številke, ki se začnejo z 210 in imajo veljavno kontrolno števko. To obliko si delijo tudi drugi prevozniki, zato Peek hkrati vpraša ORLEN Paczka, Ukrposhto in [FAN Courier](carrier:fan-courier), ter Delhivery, Econt in Paquetexpress zunaj njihovih lastnih držav samo, če nobeden od prvih treh številke ne pozna. Izpiše "ORLEN Paczka has this parcel.", kadar jo pozna samo ORLEN Paczka. Za druge 13-mestne številke, ki se začnejo z 2 ali 3, izberite ORLEN Paczka s "Change" ("Change carrier" pri paketu, ki ste ga že dodali) ali prilepite sledilno povezavo orlenpaczka.pl, ki vsebuje 13-mestno številko. 7- in 10-mestnih kod za oddajo v Peeku ni mogoče slediti, številke `AD` pa ne pripadajo ORLEN Paczka.
 
-Prikaže poljska besedila, kot so zapisana, kraj sortirnega centra na zemljevidu, kjer je naveden, in čas dostave, pri čemer čase bere po varšavskem času in jih prikazuje v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in njegovim imenom. Prevzemnega mesta, predvidene dostave, teže ali pošiljatelja ni, številka povratnega paketa pa se izpusti. Paket Vinted, predan prevozniku druge države, se ne spremlja naprej in ostane v tranzitu. Že prevzeti paketi po nekaj mesecih izginejo iz sledenja ORLEN Paczka.
+Prikaže poljska besedila, kot so zapisana, kraj sortirnega centra na zemljevidu, kjer je naveden, in čas dostave, pri čemer čase bere po varšavskem času in jih prikazuje v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in njegovim imenom. Paket Vinted, predan prevozniku druge države, se ne spremlja naprej in ostane v tranzitu. Že prevzeti paketi po nekaj mesecih izginejo iz sledenja ORLEN Paczka.
 
 Dokler imate paket odprt v Peeku, Peek preverja do vsakih 10 minut, dokler odgovarja lastni sledilnik ORLEN Paczka (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut na dan dostave). ORLEN Paczka ne poda dneva dostave in paketov ne skenira kot na dostavi, zato Peek nikoli ne preklopi na tempo dneva dostave ali na preverjanja na 2 minuti. Sicer preverja vsako uro. Po 12 urah samo z "Label created" ali "Received by carrier", ali po dveh dneh brez novic, preverja vsako uro, in vsakih 6 ur po sedmih dneh na "Label created". Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 

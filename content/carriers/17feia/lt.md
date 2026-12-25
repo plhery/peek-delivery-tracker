@@ -3,7 +3,7 @@ title: 17FEIA sekimas: FEI…YQ numeriai, būsenos ir pristatymas
 description: Sekite 17FEIA (一起飞) siuntą iš Kinijos: 17 simbolių FEI…YQ formatas, "Awaiting carrie scan" ir muitinės būsenos, perdavimas DPD/DHL/FedEx ir pagalba.
 slug: 17feia-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sekite 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) siuntą iš Kinijos įklijuodami jos 17 simbolių numerį `FEI…YQ` (`FEI`, dvi raidės, pavyzdžiui `SZ`, dešimt skaitmenų ir `YQ`) į laukelį viršuje arba svetainėje www.17feia.com. 17FEIA išsiunčia siuntas iš savo sandėlių Šendžene arba Šanchajuje, atlieka importo muitinės procedūras ir perduoda pristatymą vietiniam partneriui — kai jos įraše nurodomas DPD Germany, DHL arba FedEx su partnerio numeriu, Peek perdavimą seka automatiškai.
@@ -87,7 +87,7 @@ Svetainėje [17feia.com](https://www.17feia.com/) 17FEIA nurodo (2026 m. gruodž
 
 Bet kurį kitą numerį, pavyzdžiui, pristatančio vežėjo, vis tiek įklijuokite: Peek seka daugiau nei 5 500 vežėjų. Kai forma tinka keliems vežėjams, bet nė vienam užtikrintai, Peek rodo "Checking tracking services…", kol pasiteirauja aplink; kai netinka nė vienam, Peek jo ieško, kai pridedate siuntą. Norėdami patys pasirinkti vežėją, palieskite "Change" ir ieškokite 17FEIA, Feia arba 一起飞, arba naudokite "Change carrier" jau pridėtai siuntai. Peek klausia 17FEIA tik apie numerius, sudarytus iš FEI, dviejų raidžių, dešimties skaitmenų ir dviejų raidžių: kitam numeriui eilutė nurodo, kad 17FEIA "doesn’t issue numbers like this one".
 
-Peek rodo būseną, kiekvieną eilutę 17FEIA anglų kalba su jos vieta, kai ji nurodyta, ir paskirties šalį. Sandėlio etapus jis skaito Pekino laiku, o pristatančio vežėjo nuskaitymus — jų vietos laiku, ir rodo laikus jūsų įrenginio laiko juostoje. Skrydžio ir muitinės eilutės vietos nenurodo, todėl Peek ima aplinkinių eilučių laikrodį: Pekino laiką tol, kol eilutė pasako, kad skrydis atvyko, tada pristatančio vežėjo laikrodį, jei 17FEIA persiunčia jo nuskaitymus, kitu atveju jūsų šalies. Šie laikai gali skirtis keliomis valandomis. Peek praleidžia eigos juostą, kilmės šalį, pašto kodus ir svorį. 17FEIA nepateikia numatomos pristatymo datos, paslaugos pavadinimo, siuntėjo ar gavėjo duomenų nei pristatymo įrodymo.
+Peek rodo būseną, kiekvieną eilutę 17FEIA anglų kalba su jos vieta, kai ji nurodyta, ir paskirties šalį. Sandėlio etapus jis skaito Pekino laiku, o pristatančio vežėjo nuskaitymus — jų vietos laiku, ir rodo laikus jūsų įrenginio laiko juostoje. Skrydžio ir muitinės eilutės vietos nenurodo, todėl Peek ima aplinkinių eilučių laikrodį: Pekino laiką tol, kol eilutė pasako, kad skrydis atvyko, tada pristatančio vežėjo laikrodį, jei 17FEIA persiunčia jo nuskaitymus, kitu atveju jūsų šalies. Šie laikai gali skirtis keliomis valandomis. 17FEIA nepateikia numatomos pristatymo datos, paslaugos pavadinimo, siuntėjo ar gavėjo duomenų nei pristatymo įrodymo.
 
 Kai 17FEIA nurodo DPD Germany, DHL arba FedEx su to vežėjo formos numeriu, siuntos kortelė tai parodo (pavyzdžiui, "Delivery with DPD Germany") ir po 17FEIA numerio pateikia tą numerį. Kol tas vežėjas turi tik išankstinį pranešimą apie siuntą be savo nuskaitymo, kortelėje vietoj to rodoma "Announced to …, not received yet". Kai tik tas vežėjas parodo nuskaitymą, ne senesnį nei naujausias 17FEIA, Peek seka siuntą ten ir išsaugo 17FEIA istoriją. Kai 17FEIA sekimo sistema nepasiekiama, Peek vietoj jos klausia sekimo paslaugų ir rodo jų istoriją jų žodžiais.
 

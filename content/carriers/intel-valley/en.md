@@ -3,7 +3,7 @@ title: Intel-Valley tracking: IV numbers, statuses & contact
 description: Track an Intel-Valley Supply Chain (智谷供应链) IV parcel from China to Europe or the UK: 14-character format, scan meanings, offices and support guide.
 slug: intel-valley-tracking
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Track an **Intel-Valley** (Intel-Valley Supply Chain Shenzhen Co., Ltd. / 智谷供应链（深圳）有限公司) cross-border parcel by pasting its 14-character `IV` tracking number in the box above. Headquartered in Shenzhen with branches in Guangzhou, Xiamen, Yiwu and Birmingham in the United Kingdom, Intel-Valley specialises in China-to-Europe cross-border e-commerce supply chains across road trucking, ocean FCL (DDU/DDP), express freight rail and air freight/FBA courier delivery. You can also check a parcel on Intel-Valley's tracking page at `http://www.qhzhigu.com/track.html`, or paste the number into Peek to read live scan updates and follow the carrying partner's tracking number when Intel-Valley gives one Peek recognises.
@@ -67,7 +67,7 @@ Intel-Valley's website (`qhzhigu.com`) lists these offices:
 
 ## Tracking Intel-Valley with Peek
 
-Peek queries Intel-Valley's tracking service directly (`oms.qhzhigu.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country and — when Intel-Valley provides one Peek recognises — the onward partner tracking number. Peek filters out future booked-flight notices, discards the merchant's order reference and proof-of-delivery links, and shows no expected delivery date, weight or service tier because Intel-Valley's tracker provides none.
+Peek queries Intel-Valley's tracking service directly (`oms.qhzhigu.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country and — when Intel-Valley provides one Peek recognises — the onward partner tracking number. Peek filters out future booked-flight notices. Intel-Valley's tracker gives no expected delivery date, weight or service tier.
 
 While Intel-Valley doesn't list scans for your number yet, Peek shows "Waiting for Intel-Valley" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Intel-Valley yet."
 

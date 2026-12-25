@@ -3,7 +3,7 @@ title: Suivi TForce Freight : numéros PRO, statuts et litiges
 description: Suis un envoi de fret TForce Freight aux États-Unis ou au Canada : numéro PRO, signification des statuts, livraisons à domicile et réclamations.
 slug: suivi-tforce-freight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TForce Freight est un transporteur de fret en lots partiels (LTL) : il achemine palettes et marchandises lourdes entre ses centres de service aux États-Unis et dans tout le Canada, ainsi que vers plus de 600 points au Mexique. Si une commande volumineuse ou une expédition de fret t'est adressée via TForce, suis-la grâce à son numéro PRO, communiqué par la boutique ou l'entreprise qui a réservé le transport, en le collant dans le champ ci-dessus. Le suivi officiel de TForce correspond à la page Tracking de www.tforcefreight.com.
@@ -97,7 +97,7 @@ La boutique ou l'expéditeur est souvent plus rapide, car il détient le contrat
 
 Le format d'un PRO ne suffit pas à désigner TForce : neuf chiffres conviennent aussi à [TNT](carrier:tnt), XPO et d'autres transporteurs. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant que « Vérification des services de suivi… » s'affiche, Peek interroge les transporteurs compatibles ; si seul TForce reconnaît l'envoi, son nom apparaît avec « a ce colis ». Pour un numéro PARS (`2205` suivi du PRO), Peek interroge TForce ; pour un PRO à huit chiffres sans le zéro initial, choisis TForce Freight sous « Correspond à ce numéro » après avoir appuyé sur « Changer », ou utilise « Changer de transporteur » plus tard. Un lien vers le suivi TForce (`proNumbers=`) ou l'ancien suivi UPS Freight (`TrackProNumber=`) identifie TForce immédiatement (« Transporteur détecté »).
 
-Peek interroge le suivi TForce à partir du seul PRO. Il affiche le statut, chaque étape avec sa ville et son État, le jour de livraison estimé, le pays de destination sur la carte, le poids dans tes unités et, pour toi seul, la ville du destinataire sur la carte et son nom sous « Destinataire » ; il laisse de côté l'expéditeur, le rendez-vous, les numéros BOL et PO, le nombre de pièces, les remorques, les codes d'agence et le document de preuve de livraison. « Ouvrir le site TForce Freight » ouvre ton numéro (ou le PRO extrait d'un PARS) sur le suivi TForce. Si le suivi TForce est injoignable ou affiche un CAPTCHA, Peek peut se rabattre sur des [services de suivi](guide:universal-tracker).
+Peek interroge le suivi TForce à partir du seul PRO. Il affiche le statut, chaque étape avec sa ville et son État, le jour de livraison estimé, le pays de destination sur la carte, le poids dans tes unités et, pour toi seul, la ville du destinataire sur la carte et son nom sous « Destinataire ». « Ouvrir le site TForce Freight » ouvre ton numéro (ou le PRO extrait d'un PARS) sur le suivi TForce. Si le suivi TForce est injoignable ou affiche un CAPTCHA, Peek peut se rabattre sur des [services de suivi](guide:universal-tracker).
 
 TForce publie chaque étape à l'heure locale de son centre de service, sans fuseau horaire. Peek la lit sur l'horloge de la ville indiquée — sinon de son État ou province, d'une étape voisine ou de la destination, et à défaut sur l'heure de l'Est — puis l'affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »).
 

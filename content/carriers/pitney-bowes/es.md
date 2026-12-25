@@ -3,7 +3,7 @@ title: Seguimiento Pitney Bowes: números UPAA, UPBE y PBX
 description: Sigue un paquete de Pitney Bowes (como un pedido internacional de eBay): formatos UPAA, UPBE y PBX, significado de cada estado y quién entrega.
 slug: seguimiento-pitney-bowes
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Pitney Bowes envía paquetes a otros países: en el código de Peek, sus números pertenecen a paquetes de eBay desde Estados Unidos y Reino Unido y a otros envíos internacionales de Pitney Bowes. En los historiales recogidos en el código de Peek, el paquete pasa por un centro de envío de Pitney Bowes y viaja después al país del comprador, donde un socio —como el correo nacional— realiza la entrega. El número empieza por UPAA, UPBE o PBX y procede del vendedor o del marketplace: pégalo en el recuadro de arriba. El rastreador propio de Pitney Bowes está en trackpb.shipment.co.
@@ -102,7 +102,7 @@ Pitney Bowes transporta el paquete para el vendedor o el marketplace, así que a
 
 [Peek](/) identifica a Pitney Bowes al instante por un número UPAA, UPBE o PBX («Transportista detectado») y consulta su rastreador solo con ese número: sin código postal ni cuenta. Un enlace de seguimiento de trackpb.shipment.co o parceltracking.pb.com también sirve. Si solo tienes el número del primer tramo o el del correo local, pégalo igualmente: Peek sigue a más de 5.500 transportistas. Elegir Pitney Bowes con «Cambiar» para otro formato no sirve: Peek indica «no emite números como este».
 
-Peek muestra el estado, cada línea con su localidad y el peso en tus unidades (el rastreador da libras y onzas). Omite el enlace y el número del siguiente transportista. Como el rastreador no ofrece fecha estimada ni justificante de entrega, Peek no muestra ninguno. «Abrir la web de Pitney Bowes» en la ficha del paquete abre el número en su rastreador.
+Peek muestra el estado, cada línea con su localidad y el peso en tus unidades (el rastreador da libras y onzas). Como el rastreador no ofrece fecha estimada ni justificante de entrega, Peek no muestra ninguno. «Abrir la web de Pitney Bowes» en la ficha del paquete abre el número en su rastreador.
 
 Peek no transfiere el paquete al correo local: los escaneos del correo te llegan a través del rastreador de Pitney Bowes. Cuando ese rastreador no responde o no puede leer el paquete, Peek consulta servicios de seguimiento y muestra su historial en sus propias palabras.
 

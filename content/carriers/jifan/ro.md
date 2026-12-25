@@ -3,7 +3,7 @@ title: Urmărire Jifan: numere JFGJ, scanări și ora Beijingului
 description: Urmărește un colet Jifan (吉凡国际物流) din China în SUA: format JFGJ…CN, semnificația statusurilor, livrare finală UPS, ora Beijingului și contact vânzător.
 slug: jifan-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, sau 吉凡国际物流) — este o companie de logistică din Shenzhen fondată în 2017 care expediază colete din China către Statele Unite pe cale aeriană și maritimă, iar UPS livrează în SUA coletele sale de până la 68 kg, spune compania. Numerele sale de urmărire urmează formatul `JFGJ` + nouă cifre + `CN`. Lipește numărul tău în caseta de mai sus sau caută-l cu majuscule pe [sistemul de urmărire Jifan](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Pagina este doar în chineză, fără formular de contact, chat sau ajutor pentr
 
 Pentru orice alt număr pe care ți l-a dat vânzătorul, lipește-l oricum: Peek urmărește peste 5.500 de curieri. Dacă forma numărului nu indică unul, Peek întreabă serviciile de urmărire pe măsură ce îl adaugi sau imediat după. Dacă nici acestea nu numesc curierul, atinge "Change" și alege-l pe cel numit de vânzător, sau folosește "Change carrier" pe un colet deja adăugat. Peek citește sistemul de urmărire Jifan doar pentru numere JFGJ: dacă alegi Jifan pentru un alt număr, linia curierului spune că Jifan "doesn’t issue numbers like this one".
 
-Peek citește coletul din sistemul de urmărire Jifan: statusul său, fiecare linie în engleza sistemului și țara către care se îndreaptă. Când o linie din SUA începe cu un oraș și un stat, Peek le stabilește drept locul scanării și elimină codul ZIP. Fiecare oră este citită ca ora Beijingului și afișată în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile iPhone și Android, istoricul se încheie cu "Times are in your time zone:" și numele acestuia.
+Peek citește coletul din sistemul de urmărire Jifan: statusul său, fiecare linie în engleza sistemului și țara către care se îndreaptă. Când o linie din SUA începe cu un oraș și un stat, Peek le stabilește drept locul scanării. Fiecare oră este citită ca ora Beijingului și afișată în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile iPhone și Android, istoricul se încheie cu "Times are in your time zone:" și numele acestuia.
 
 Statusul din Peek urmează cea mai nouă linie pe care o înțelege și statusul rezumat (`运输途中`) doar atunci când nu înțelege niciuna. O linie pe care Peek nu o cunoaște este citită după cuvintele ei.
 

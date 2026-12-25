@@ -3,7 +3,7 @@ title: Rastreamento DHL Paket: códigos, status e Packstation
 description: Rastreie encomendas DHL Paket na Alemanha: formatos de código, significado dos status, Packstation, entrega não realizada, taxas e contato.
 slug: rastreamento-dhl-paket
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DHL Paket é o serviço alemão de encomendas do Grupo DHL, comercializado sob as marcas Deutsche Post e DHL. Você pode rastrear um pacote em `dhl.de` (em inglês ou alemão), no aplicativo Post & DHL ou colando o código na caixa acima. O número vem do remetente — geralmente no e-mail de confirmação de envio da loja.
@@ -82,7 +82,7 @@ O Peek lê o rastreamento de `dhl.de` em inglês (ou em alemão se o Peek estive
 
 Enquanto você mantém o pacote aberto ou no dia da entrega com alertas ativados, o Peek verifica atualizações até a cada 10 minutos — e até a cada 2 minutos no dia em que a DHL registra saída para entrega a partir das 6h locais (ou meia hora antes da janela informada pela DHL; a cada 5 minutos quando abre `dhl.de` via navegador), enquanto o rastreador próprio da DHL responde; pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados. Fora disso, e após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela de entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
-O Peek exibe a etapa, cada leitura com local e horário exato no mapa, data prevista (com faixa horária quando fornecida) e país de destino, mantendo o nome da agência ou Packstation e omitindo seu endereço e assinatura. Quando uma remessa internacional vincula o correio local de destino (como o Swiss Post), o Peek consegue segui-la lá. O Peek não pode redirecionar pacotes nem agendar *Liefertag*.
+O Peek exibe a etapa, cada leitura com local e horário exato no mapa, data prevista (com faixa horária quando fornecida) e país de destino, mantendo o nome da agência ou Packstation. Quando uma remessa internacional vincula o correio local de destino (como o Swiss Post), o Peek consegue segui-la lá. O Peek não pode redirecionar pacotes nem agendar *Liefertag*.
 
 ## Perguntas frequentes sobre o rastreamento DHL Paket
 

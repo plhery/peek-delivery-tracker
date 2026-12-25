@@ -3,7 +3,7 @@ title: Suivi Take Send : numéros TS, statuts et livraison
 description: Suivre un colis Take Send (泰嘉物流) de Chine vers la France : numéros TS de 15 caractères, statuts, livraison par DPD ou la poste, douane UE et contact.
 slug: suivi-take-send
 published: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Take Send (`泰嘉物流`, `深圳市泰嘉物流有限公司`, Takesend Logistics, fondée en 2009 à Shenzhen) est un transitaire chinois implanté à Shenzhen, Guangzhou, Yiwu et Hong Kong pour les lignes dédiées, la poste et l'express international. Colle ton numéro `TS` de 15 caractères (ou un lien `k5.takesend.com`) dans la case ci-dessus. Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
@@ -75,7 +75,7 @@ Contacte d'abord le vendeur. Tels que lus le 22 décembre 2026 sur l'accueil, [�
 
 Colle ton numéro `TS` (`TS2610154829173`, inventé) ou un lien `k5.takesend.com` dans [Peek](/). Si Take Send n'est pas choisi d'emblée — ou pour tout autre `TS` + 13 chiffres — appuie sur « Changer » à l'ajout (ou « Changer de transporteur » ensuite) et sélectionne Take Send (`Takesend Logistics` ou `泰嘉物流`). Si tu as un numéro DPD, DHL, UPS, FedEx ou postal, colle-le directement.
 
-Peek lit le suivi de Take Send et affiche l'étape, les lieux, le pays de destination et l'éventuel partenaire avec son numéro ; les lignes datées dans le futur restent à part. Il n'affiche ni date prévue, ni poids, ni nom de service, et ne peut contacter ni Take Send ni le vendeur.
+Peek lit le suivi de Take Send et affiche l'étape, les lieux, le pays de destination et l'éventuel partenaire avec son numéro ; les lignes datées dans le futur restent à part. Peek ne peut contacter ni Take Send ni le vendeur.
 
 ## Questions fréquentes sur Take Send
 

@@ -3,7 +3,7 @@ title: SunYou seguimiento: número SY, estados y quién entrega
 description: Seguimiento SunYou (SYPost) desde China: formato del número SY, traducción de estados, cómo ver el transportista local en España y contacto si no actualiza.
 slug: sunyou-seguimiento
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SunYou (también llamada SYPost) es una empresa logística de Shenzhen que envía paquetes pequeños de tiendas chinas al extranjero y los entrega a un transportista local para el reparto final. Introduce tu número `SY` en [sypost.net](https://www.sypost.net) (disponible en español) o pégalo en la casilla de arriba. Abajo encontrarás el significado de cada estado de SunYou, cómo localizar el número del transportista local en España y a quién reclamar si el envío se detiene.
@@ -83,7 +83,7 @@ Para cualquier gestión, quienes pueden actuar son la tienda y el transportista 
 
 [Peek](/) reconoce SunYou al momento con las dos formas SY, que no comparte ningún otro transportista de su catálogo. También puedes pegar un enlace de sypost.net con el número, como el que copia el botón «Copy Link».
 
-Peek muestra el estado, el historial (hasta 20 escaneos, con lugar solo en los del transportista local), el país de destino, la hora de entrega y el transportista local con su número. Para SunYou no hay fecha prevista de entrega ni punto de recogida. Las horas se leen en la zona horaria que les da SunYou, primero la de China y luego la de tu país, y se muestran en la de tu dispositivo.
+Peek muestra el estado, el historial (hasta 20 escaneos, con lugar solo en los del transportista local), el país de destino, la hora de entrega y el transportista local con su número. Las horas se leen en la zona horaria que les da SunYou, primero la de China y luego la de tu país, y se muestran en la de tu dispositivo.
 
 Cuando SunYou da el número del transportista local, Peek puede preguntar a esa empresa y cambiar a sus datos cuando muestran un avance más reciente. Con un número postal que va a España, esa empresa es Correos. El paquete conserva su número de SunYou; su página dice «Entrega con» esa empresa y muestra su número con un enlace a su seguimiento. Mientras Peek encuentre el paquete solo anunciado a esa empresa, sin ningún escaneo suyo, la página dice en su lugar «Anunciado a …, aún no recibido». No pasa con todos los paquetes.
 

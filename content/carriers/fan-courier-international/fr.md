@@ -3,7 +3,7 @@ title: Suivi FAN Courier International : AWB et statuts
 description: Suis un colis FAN Courier International : format de l’AWB, statuts sur fancourier.eu, consignes, absences, réclamations et contacts.
 slug: suivi-fan-courier-international
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International est le service transfrontalier du transporteur roumain FAN Courier, conçu pour les boutiques en ligne qui vendent à travers l’Europe. Il transporte les colis par route via son propre réseau de partenaires et dispose de son propre outil de suivi : saisis le numéro AWB sur [la page Track Delivery de fancourier.eu](https://fancourier.eu/track-order). L’AWB est fourni par la boutique qui a expédié le colis, généralement dans son e-mail d’expédition.
@@ -88,7 +88,7 @@ Un AWB à 13 chiffres appartient à FAN Courier : Peek interroge [FAN Courier](c
 
 Peek affiche chaque étape dans les mots anglais de FAN, avec le hub indiqué et l’heure dans le fuseau de ton appareil ; sur peektracker.com et dans les applications iPhone et Android, l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom. Tant que tu gardes le colis ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek vérifie jusqu’à toutes les 10 minutes tant que le suivi propre de FAN répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes le jour de la livraison) ; sinon toutes les heures. Le suivi de FAN Courier International n’affiche pas d’étape de mise en livraison, si bien que Peek ne passe jamais à ses vérifications toutes les 2 minutes le jour de la livraison. Après deux jours sans nouveauté (12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, puis toutes les 6 heures après sept jours au statut « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si un colis aux étapes « Étiquette créée », « Pris en charge » ou « En transit » reste quatre jours sans nouveau scan, Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis… » avec la date) et, une fois passé « Étiquette créée », aussi « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et le lien « Demande de l’aide à FAN Courier International ». Il peut t’alerter avec « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
-Peek n’affiche ni date prévue de livraison ni nom de consigne, et retire les noms de l’expéditeur et du destinataire ainsi que le poids. Il ne récupère pas un numéro de retour depuis le suivi FAN : si le colis repart sous un nouveau numéro, ajoute ce numéro pour le suivre. Peek ne peut contacter ni FAN ni la boutique à ta place.
+Peek ne récupère pas un numéro de retour depuis le suivi FAN : si le colis repart sous un nouveau numéro, ajoute ce numéro pour le suivre. Peek ne peut contacter ni FAN ni la boutique à ta place.
 
 ## Questions sur le suivi FAN Courier International
 

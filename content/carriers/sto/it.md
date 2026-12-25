@@ -3,7 +3,7 @@ title: Tracciamento STO Express: numeri 申通快递, stati e contatti
 description: Traccia un pacco STO Express (申通快递) in Cina: formati dei codici, cosa significano 签收 e le altre scansioni STO, stazioni, locker e assistenza.
 slug: tracciamento-sto-express
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) è un corriere espresso cinese fondato nel 1993 che si definisce la prima azienda privata di spedizioni espresse della Cina. Un codice STO appartiene di solito a un pacco che viaggia in Cina, spesso un ordine online diretto a te, a un conoscente o al magazzino di uno spedizioniere. Puoi tracciarlo sul [sito di STO](https://www.sto.cn/pc), nel campo `查快递` (solo in cinese), oppure nella casella qui sopra.
@@ -52,7 +52,7 @@ STO dichiara che la propria rete copre il 99,7 % dei distretti cinesi. Il contra
 - presso un punto di raccolta (`代收点`) o un locker (`自提柜`) nella zona dell’indirizzo;
 - in un altro modo richiesto da te o dal mittente.
 
-Consegnato il pacco in uno di questi modi con l’imballaggio esterno integro, il contratto considera concluso il servizio di STO. Perciò «Pronto per il ritiro» in Peek è normale: il pacco attende in una stazione o un locker vicino. Il codice di ritiro (`取件码`) è nel tracciamento ufficiale STO, non in Peek.
+Consegnato il pacco in uno di questi modi con l’imballaggio esterno integro, il contratto considera concluso il servizio di STO. Perciò «Pronto per il ritiro» in Peek è normale: il pacco attende in una stazione o un locker vicino. Il codice di ritiro (`取件码`) è nel tracciamento ufficiale STO.
 
 Per modificare i dati del destinatario, l’assistenza online STO offre una voce apposita (`修改收件人信息`): chiedi lì (contatti sotto) o al venditore.
 
@@ -107,7 +107,7 @@ STO non ha ancora scansionato il pacco, il numero è sbagliato oppure è stato s
 
 ### Dov’è il codice di ritiro del mio pacco STO?
 
-Nel tracciamento STO su `sto.cn`, con la stazione o il locker che custodisce il pacco. Peek non mostra il codice di ritiro (`取件码`); mostra `At a parcel station for collection` o `In a parcel locker for collection` quando il pacco ti aspetta.
+Nel tracciamento STO su `sto.cn`, con la stazione o il locker che custodisce il pacco. Il codice di ritiro (`取件码`) è nel tracciamento di STO; Peek mostra `At a parcel station for collection` o `In a parcel locker for collection` quando il pacco ti aspetta.
 
 ### Come contatto STO Express?
 

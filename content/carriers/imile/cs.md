@@ -3,7 +3,7 @@ title: iMile sledování: čísla, stavy a kdo doručuje
 description: Sledujte balík iMile: jak vypadají čísla iMile, co znamenají anglické skeny, kdo doručuje ve vaší zemi a jak kontaktovat iMile při zdržení.
 slug: imile-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 iMile je doručovací společnost pro e-commerce založená v Dubaji v roce 2017. Přepravuje balíky přes hranice, mimo jiné z Číny, odbavuje je na celnici a v některých zemích doručuje poslední míli vlastními kurýry. Sledujte číslo na vlastní stránce iMile, [imile.com/track](https://www.imile.com/en/track), nebo v poli výše. Číslo pochází z obchodu, z údajů o odeslání vaší objednávky.
@@ -102,7 +102,7 @@ Pro samotnou objednávku je rychlejší obchod. Objednal iMile a může u něj o
 
 Peek čte sledování iMile v angličtině. Zobrazuje stav, historii s centrem nebo městem každého skenu na mapě a cílovou zemi, přičemž časy skenů se čtou podle času té země a zobrazují v časovém pásmu vašeho zařízení. U balíku, který pro iMile přepravuje z Číny Cainiao, Peek přidá dřívější skeny Cainiao (vyzvednutí, třídění, vývoz, let, dovoz) před historii iMile.
 
-Peek zobrazuje den rezervovaný nejnovějším řádkem `Shipment is scheduled to` jako očekávané doručení až do neúspěšného pokusu, problému, příchodu na výdejní místo, doručení, vrácení nebo skenu s datem po tomto dni. Vynechává plánovaný let iMile, doklad o doručení, kontakty a platební údaje. Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a od 6:00 místního času v den, kdy iMile naskenuje balík na rozvoz, až každé 2 minuty, dokud odpovídá vlastní sledování iMile (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Po dvou dnech bez novinek (12 hodin, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) Peek kontroluje každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat v režimu „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat iMile ani obchod.
+Peek zobrazuje den rezervovaný nejnovějším řádkem `Shipment is scheduled to` jako očekávané doručení až do neúspěšného pokusu, problému, příchodu na výdejní místo, doručení, vrácení nebo skenu s datem po tomto dni. Dokud máte balík otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a od 6:00 místního času v den, kdy iMile naskenuje balík na rozvoz, až každé 2 minuty, dokud odpovídá vlastní sledování iMile (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Po dvou dnech bez novinek (12 hodin, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) Peek kontroluje každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat v režimu „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat iMile ani obchod.
 
 ## Otázky ke sledování iMile
 

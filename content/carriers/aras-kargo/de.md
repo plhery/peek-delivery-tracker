@@ -3,7 +3,7 @@ title: Aras Kargo Sendungsverfolgung: Nummern und Status
 description: Aras Kargo Paket verfolgen: Aufbau der 13-stelligen Nummer, türkische Status wie TESLİMAT ŞUBESİNDE auf Deutsch erklärt und Tracking in Peek.
 slug: aras-kargo-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Aras Kargo (auch Aras Cargo geschrieben) ist ein Paketdienst in der Türkei. Das Tracking von Aras, wie Peek es ausliest, schreibt jeden Schritt auf Türkisch. Den Sendungscode bekommst du vom Shop oder Absender: Füge ihn oben ein. Die eigene Sendungsverfolgung von Aras Kargo liegt unter kargotakip.araskargo.com.tr. Die Tabellen unten erklären die türkischen Statusmeldungen auf Deutsch.
@@ -101,7 +101,7 @@ Bei Onlinebestellungen frage zuerst den Shop als Auftraggeber. In Peek nennt der
 
 Ohne Paketdienst hinzugefügt, zeigt eine Sendung „Noch kein Sendungsverlauf“, während Peek weiter Paketdienste und Tracking-Dienste prüft. Nennt ein Tracking-Dienst Aras Kargo als einzigen Paketdienst mit datierten Schritten, ordnet Peek sie Aras zu.
 
-**Was Peek anzeigt.** Den aktuellen Status, jede Bewegung mit Zeit und Ort (Filiale oder Umschlagzentrum samt Provinz), Tage ohne Zustellung, Weiterleitungen, den geplanten Zustelltag, Zustellzeit und Zustellfiliale sowie den maskierten Namen des Empfängers aus der Übersicht. Weggelassen werden die verborgene ungekürzte Schreibweise, der Absendername, der Zustellcode, die Ausweisprüfung, Zahlungs- und Rechnungsdaten, Volumen und Paketanzahl, die Fortschrittsleiste und der SMS-Reiter. Peek liest Aras-Zeiten als türkische Zeit und rechnet sie in deine Zeitzone um (der Verlauf endet mit „Uhrzeiten in deiner Zeitzone:“ samt ihrem Namen). Über „Website von Aras Kargo öffnen“ öffnest du die Sendung direkt im Aras-Tracking.
+**Was Peek anzeigt.** Den aktuellen Status, jede Bewegung mit Zeit und Ort (Filiale oder Umschlagzentrum samt Provinz), Tage ohne Zustellung, Weiterleitungen, den geplanten Zustelltag, Zustellzeit und Zustellfiliale sowie den maskierten Namen des Empfängers aus der Übersicht. Peek liest Aras-Zeiten als türkische Zeit und rechnet sie in deine Zeitzone um (der Verlauf endet mit „Uhrzeiten in deiner Zeitzone:“ samt ihrem Namen). Über „Website von Aras Kargo öffnen“ öffnest du die Sendung direkt im Aras-Tracking.
 
 Ist das Tracking von Aras nicht erreichbar, fragt Peek stattdessen Tracking-Dienste ab und zeigt deren Verlauf in deren Wortlaut.
 

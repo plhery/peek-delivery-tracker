@@ -3,7 +3,7 @@ title: nox NachtExpress tracking: statuses, drop-off and contact
 description: Track a nox NachtExpress shipment: what its barcode looks like, what nox's German scans mean, night delivery to your drop-off place, deadlines and contact.
 slug: nox-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-26
 ---
 
 nox (nox NachtExpress) is a German night express company, nox Germany GmbH, based in Langenfeld. It carries spare parts and other urgent goods for businesses. It collects them in the afternoon and delivers them during the night, usually before 8:00 German time, to a place agreed with the recipient: a safe, a garage, a workshop or the boot of a service van. Track a shipment with its barcode on [nox's tracker](https://trackandtrace.app.nox.express/scannungen), or paste the number in the box above. The tracker is in German: the tables below explain it.
@@ -88,7 +88,7 @@ Peek can't tell nox by the number alone: its 22000 barcodes share their length w
 
 If none does yet, the parcel reads "No tracking history yet" while Peek keeps checking, or "Waiting for nox" once you've picked nox. To pick it yourself, press "Change" and choose nox: it is under "Fits this number" for a 22000 barcode; for an SWR, RA or C barcode, search for it (NOX Nachtexpress, Innight Express and TNT Innight find it too). On a parcel you've already added, use "Change carrier". If you pick nox for a number of another shape, Peek says it "doesn’t issue numbers like this one" and doesn't ask nox: once added, unless a tracking service has the parcel, it shows "Check the tracking number". A link from nox's tracker, at trackandtrace.app.nox.express or tcs.app.nox.express, files the shipment under nox straight away.
 
-Peek reads the status, each scan's German wording and time (as German time) and the delivery time. It leaves out the scan place and the remark, and it asks for no postcode, so it doesn't show what the tracker shows after the postcode check. Peek shows no expected delivery day, weight, drop-off place, delivery photo or signer's name.
+Peek reads the status, each scan's German wording and time (as German time) and the delivery time. It asks for no postcode, so it doesn't show what the tracker shows after the postcode check.
 
 Day and night, while you have the shipment open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6:00 German time on the day nox scans a shipment out for delivery, while nox's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the shipment has shown "Label created" for seven days. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

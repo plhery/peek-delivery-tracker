@@ -4,7 +4,7 @@ description: DHL Packstation, Amazon Locker, DPD-Paketstation, Hermes Box, Posts
 slug: paketautomat-abholcode
 picture: Eine Wand voller Paketfächer mit einer offenen Tür, ein Handy mit einem Code und Pip, der herausspringt.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 An einem Paketautomaten holst du Pakete ohne Schalter ab: Die Sendungsverfolgung zeigt, sobald dein Paket im Fach liegt, und der Paketdienst schickt dir den Abholcode per App, E-Mail, SMS oder Benachrichtigungskarte. Die Lagerfrist ist kurz — bei Amazon Locker, DPD Paketstation und Hermes Box nur 3 Tage, bei der DHL Packstation 7 Kalendertage (nach verpasster Zustellung 9), bei My Post 24 in der Schweiz 10 Tage und bei der Poststation in Österreich meist mindestens 14 Kalendertage. Holst du es nicht rechtzeitig ab, geht es meist an den Absender zurück.
@@ -127,7 +127,7 @@ Nennt der Paketdienst die Abholstelle, zeigt Peek sie beim Paket unter „Abhols
 
 Peek benachrichtigt dich, sobald ein Paket abholbereit ist, und erinnert dich am Tag vor dem letzten Abholtag, wenn der Paketdienst ihn nennt. Das geht auch per E-Mail, ebenso die Nachricht, dass ein Paket zugestellt ist. Die E-Mails bleiben aus, bis du sie einschaltest.
 
-Peek zeigt und speichert den Code nicht, der das Fach öffnet. Den gibt es nur per SMS, E-Mail oder App des Paketdiensts. Fügst du in Peek einen 6-stelligen Code ein, ohne einen Paketdienst zu wählen, meldet Peek „Das sieht nach einem Abholcode aus“ und bittet dich stattdessen um die Sendungsnummer aus der Versandmail.
+Den Code, der das Fach öffnet, bekommst du per SMS, E-Mail oder App des Paketdiensts. Fügst du in Peek einen 6-stelligen Code ein, ohne einen Paketdienst zu wählen, meldet Peek „Das sieht nach einem Abholcode aus“ und bittet dich stattdessen um die Sendungsnummer aus der Versandmail.
 
 Eine Amazon-Bestellung, die Amazon selbst liefert, siehst du nur in deinem Amazon-Konto: siehe [Amazon-Sendungsverfolgung](guide:amazon-orders). Eine DHL-Nummer kann zum Beispiel mit `JJD` beginnen; die übrigen Formen stehen unter [Sendungsnummer erkennen](guide:tracking-number-formats).
 

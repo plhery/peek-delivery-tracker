@@ -3,7 +3,7 @@ title: Sledenje Vinted Go: statusi, paketomati in podpora
 description: Sledite pošiljki Vinted Go (VGS ali 16 števk): prevzem v paketomatu in prevzemni točki (7 koledarskih dni), angleški statusi, pravilo 25 dni in podpora.
 slug: vinted-go-sledenje-posiljke
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Pošiljki Vinted Go sledite tako, da tapnete gumb za sledenje v pogovoru svojega naročila na Vinted ali pa svojo številko `VGS` oziroma 16-mestno številko za sledenje prilepite na [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) ali v zgornje polje. Vinted Go (lastna paketna mreža Vinted v Franciji, Belgiji, na Nizozemskem, v Španiji, na Portugalskem in na Finskem) dostavlja v paketomate, paketne trgovine in sosedske točke — kjer pošiljke po pripravi čakajo 7 koledarskih dni — medtem ko vse zahtevke za pogrešane pošiljke (po 25 delovnih dneh) in vračila denarja ureja podpora Vinted.
@@ -88,7 +88,7 @@ Vinted opozarja, da lažno predstavljanje (phishing) prihaja tudi po SMS-u; njeg
 
 ## Sledenje pošiljki Vinted Go s Peekom
 
-[Peek](/) bere lastno sledenje Vinted Go brez računa ali poštne številke: vsako skeniranje z uro, kraj vsakega sortirnega centra in lasten naslov (»Ready for pickup«, »Delivered«). Navede paketomat ali paketno trgovino, kjer pošiljka čaka, nato kdaj in kje ste jo prevzeli, ne pa sosedskih točk. Naslov, delovni čas in rok za prevzem ostanejo na strani Vinted Go, pričakovanega dneva dostave pa ni. Skeniranja pokažejo tudi, kdaj se pošiljka vrača k prodajalcu.
+[Peek](/) bere lastno sledenje Vinted Go brez računa ali poštne številke: vsako skeniranje z uro, kraj vsakega sortirnega centra in lasten naslov (»Ready for pickup«, »Delivered«). Navede paketomat ali paketno trgovino, kjer pošiljka čaka, nato kdaj in kje ste jo prevzeli. Naslov, delovni čas in rok za prevzem so na strani Vinted Go. Skeniranja pokažejo tudi, kdaj se pošiljka vrača k prodajalcu.
 
 Peek takoj prepozna Vinted Go za številko, ki se začne z `VGS`. Če vnesete samo 16-mestno številko, Peek vpraša Vinted Go in DHL eCommerce (za nekatere številke tudi druge prevoznike), ali jo poznajo, navede Vinted Go, ko jo ta pozna, in vpraša TNT šele, ko je ne pozna nobeden od njih; za kodo `UW` vpraša Vinted Go. Sicer pritisnite »Change« in izberite »Vinted Go«, ali prilepite povezavo za sledenje z vintedgo.com, ki takoj navede Vinted Go.
 

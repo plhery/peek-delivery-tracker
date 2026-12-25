@@ -3,7 +3,7 @@ title: iMile praćenje: brojevi, statusi i ko dostavlja
 description: Pratite iMile paket: kako izgledaju iMile brojevi, šta znače engleski skenovi, ko dostavlja u vašoj zemlji i kako da kontaktirate iMile.
 slug: imile-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 iMile je kompanija za dostavu iz internet trgovine osnovana u Dubaiju 2017. godine. Prevozi pakete preko granica, uključujući iz Kine, obavlja carinjenje i u pojedinim zemljama poslednju milju dostavlja sopstvenim kuririma. Pratite broj na stranici iMilea, [imile.com/track](https://www.imile.com/en/track), ili u polju iznad. Broj dobijate od prodavnice u podacima o slanju vaše porudžbine.
@@ -102,7 +102,7 @@ Za samu porudžbinu prodavnica je brža. Ona je angažovala iMile i može otvori
 
 Peek čita iMileov sistem praćenja na engleskom jeziku. Prikazuje status, istoriju sa centrom ili gradom svakog skena na mapi i odredišnu zemlju, pri čemu se vremena skenova čitaju po satu te zemlje i prikazuju u vremenskoj zoni vašeg uređaja. Za paket koji Cainiao iznosi iz Kine za iMile, Peek dodaje ranije skenove Cainiaoa (preuzimanje, sortiranje, izvoz, let, uvoz) ispred iMileove istorije.
 
-Peek prikazuje dan zakazan najnovijim redom `Shipment is scheduled to` kao očekivanu dostavu, do neuspelog pokušaja, problema, dolaska na mesto preuzimanja, dostave, vraćanja ili skena sa datumom posle tog dana. Izostavlja iMileov zakazani let, dokaz o dostavi, kontakte i podatke o plaćanju. Dok imate paket otvoren ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a od 6.00 po lokalnom vremenu na dan kada iMile skenira paket kao na dostavi, do svaka 2 minuta, dok odgovara sam iMileov sistem praćenja (samo preko servisa za praćenje svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan); inače svakog sata. Posle dva dana bez novosti (12 sati dok paket još pokazuje „Label created” ili „Received by carrier”) Peek proverava svakog sata, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Može da vas obaveštava o „Every scan”, „Important steps” ili „Delivery only”. Ne može da kontaktira iMile niti prodavnicu umesto vas.
+Peek prikazuje dan zakazan najnovijim redom `Shipment is scheduled to` kao očekivanu dostavu, do neuspelog pokušaja, problema, dolaska na mesto preuzimanja, dostave, vraćanja ili skena sa datumom posle tog dana. Dok imate paket otvoren ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, a od 6.00 po lokalnom vremenu na dan kada iMile skenira paket kao na dostavi, do svaka 2 minuta, dok odgovara sam iMileov sistem praćenja (samo preko servisa za praćenje svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan); inače svakog sata. Posle dva dana bez novosti (12 sati dok paket još pokazuje „Label created” ili „Received by carrier”) Peek proverava svakog sata, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Može da vas obaveštava o „Every scan”, „Important steps” ili „Delivery only”. Ne može da kontaktira iMile niti prodavnicu umesto vas.
 
 ## Pitanja o iMile praćenju
 

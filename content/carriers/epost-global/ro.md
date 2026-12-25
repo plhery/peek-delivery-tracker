@@ -3,7 +3,7 @@ title: Urmărire colet ePost Global: numere EPG și cine livrează
 description: Urmărește un colet ePost Global (PPX Track / RRD): format EPG cu 10–15 cifre, predări "Data Received" și "In transit to", vamă UE și parteneri de livrare.
 slug: epost-global-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Urmărește un colet ePost Global (cunoscut și ca PPX Track, RR Donnelley sau RRD International Logistics) lipind numărul său `EPG` (`EPG` urmat de 10 până la 15 cifre) în caseta de mai sus sau pe epgtrack.com. În istoricele pe care le deține codul Peek, unul dintre centrele sale de procesare din SUA scanează coletul la intrare, apoi ePost Global îl predă unui partener poștal sau de curierat local menționat pe linia `In transit to … tracking #: …` — când Peek cunoaște acel partener, urmărește predarea automat.
@@ -91,7 +91,7 @@ Pentru o comandă dintr-un magazin, întreabă mai întâi magazinul: el a coman
 
 [Peek](/) recunoaște ePost Global pe loc după EPG și 10 până la 15 cifre ("Detected carrier") și interoghează trackerul ePost Global doar cu acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link de urmărire din trackerul ePost Global sau din PPX Track: Peek preia numărul din el, pe primul dacă linkul conține mai multe. Dacă ai doar numărul partenerului, lipește-l oricum: Peek urmărește peste 5.500 de curieri.
 
-Peek afișează statusul, fiecare linie cu locul ei, țara de destinație și partenerul cu numărul lui când ePost Global le oferă. Lasă deoparte bara de progres a trackerului, codurile poștale și numerele de scrisori de transport aerian. Trackerul ePost Global nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că nici Peek nu afișează așa ceva. Linkul de pe pagina coletului, "Open the ePost Global website", deschide numărul în trackerul ePost Global.
+Peek afișează statusul, fiecare linie cu locul ei, țara de destinație și partenerul cu numărul lui când ePost Global le oferă. Trackerul ePost Global nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că nici Peek nu afișează așa ceva. Linkul de pe pagina coletului, "Open the ePost Global website", deschide numărul în trackerul ePost Global.
 
 Trackerul afișează ore fără fus orar. Peek citește `Parcel Received and Processing` și `Parcel Shipped` după ora statului centrului de procesare, când întregul stat are aceeași oră, liniile GLS după ora Europei Centrale și pe cele ale Royal Mail după ora Regatului Unit, iar celelalte linii după ora locului lor sau a segmentului pe care se afla coletul. Fiecare oră este afișată în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile de iPhone și Android, istoricul se încheie cu "Times are in your time zone:" și numele lui.
 

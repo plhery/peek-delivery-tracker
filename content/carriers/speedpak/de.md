@@ -3,7 +3,7 @@ title: SpeedPAK Sendungsverfolgung: eBay-Pakete, Status, Kontakt
 description: eBay-Paket mit SpeedPAK verfolgen: wie die 28-stellige Nummer aussieht, was die englischen Status bedeuten, wer zustellt und wen du fragst, wenn nichts passiert.
 slug: speedpak-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedPAK ist der Versandservice von eBay für grenzüberschreitende Bestellungen, betrieben mit dem Logistiker Orange Connex und gedacht für Pakete aus China. Die Nummer hat 28 Zeichen und beginnt mit ES, EE oder EX: Gib sie auf der Tracking-Seite von Orange Connex ein, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), oder füg sie oben ins Feld ein. Bei eBay findest du sie unter „Mein eBay“ und „Käufe“, als Link neben dem Artikel.
@@ -85,7 +85,7 @@ Steht der Paketdienst vor Ort fest, ist sein Kundenservice derjenige, der bei ei
 
 ## SpeedPAK mit Peek verfolgen
 
-[Peek](/) erkennt eine 28-stellige Nummer mit ES, EE oder EX sofort, weil kein anderer Paketdienst in seiner Liste diese Form nutzt. Du kannst auch einen Link von orangeconnex.com oder orangeconnex.cn mit der Nummer darin einfügen. Angezeigt werden der Status, der Verlauf mit Ort und Land jedes Scans, das Zielland, die Zustellzeit und der Paketdienst vor Ort mit seiner Nummer. Ein voraussichtliches Lieferdatum und eine Abholstelle gibt SpeedPAK nicht an, also fehlen sie auch hier.
+[Peek](/) erkennt eine 28-stellige Nummer mit ES, EE oder EX sofort, weil kein anderer Paketdienst in seiner Liste diese Form nutzt. Du kannst auch einen Link von orangeconnex.com oder orangeconnex.cn mit der Nummer darin einfügen. Angezeigt werden der Status, der Verlauf mit Ort und Land jedes Scans, das Zielland, die Zustellzeit und der Paketdienst vor Ort mit seiner Nummer. Ein voraussichtliches Lieferdatum und eine Abholstelle gibt SpeedPAK nicht an.
 
 Nennt SpeedPAK den Paketdienst vor Ort, kann Peek auch diesen fragen und zu ihm wechseln, sobald er neuere Schritte zeigt. Das Paket behält die Nummer, die du eingegeben hast, seine Seite zeigt „Zustellung durch“ diesen Paketdienst und listet dessen Nummer mit einem Link zu seinem Tracking. Solange Peek das Paket bei diesem Paketdienst nur angekündigt findet, noch ohne eigenen Scan, zeigt die Seite stattdessen „Bei … angekündigt, noch nicht eingetroffen“. Das hängt davon ab, was SpeedPAK veröffentlicht, und klappt nicht bei jedem Paket.
 

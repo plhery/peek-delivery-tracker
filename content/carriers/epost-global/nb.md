@@ -3,7 +3,7 @@ title: ePost Global sporing: EPG-numre og hvem som leverer
 description: Spor en ePost Global-pakke (PPX Track / RRD): EPG-format på 10–15 sifre, «Data Received», «In transit to»-overleveringer, EU-toll og hvem som leverer.
 slug: epost-global-sporing
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Spor en ePost Global-pakke (også kjent som PPX Track, RR Donnelley eller RRD International Logistics) ved å lime inn `EPG`-nummeret (`EPG` etterfulgt av 10 til 15 sifre) i feltet over eller på epgtrack.com. I historikkene som Peeks kode inneholder, skanner et av selskapets amerikanske behandlingssentre pakken inn, og deretter overleverer ePost Global den til en lokal post- eller budpartner som navngis på linjen `In transit to … tracking #: …` – når Peek kjenner denne partneren, følger den overleveringen automatisk.
@@ -91,7 +91,7 @@ For en bestilling fra en butikk bør du spørre butikken først: det er den som 
 
 [Peek](/) navngir ePost Global med én gang fra EPG og 10 til 15 sifre («Detected carrier»), og spør ePost Globals sporing med dette nummeret alene: verken postnummer eller konto trengs. En sporingslenke fra ePost Globals sporing eller fra PPX Track fungerer også: Peek henter nummeret fra den, det første dersom lenken inneholder flere. Hvis alt du har er partnerens nummer, lim det inn likevel: Peek følger mer enn 5 500 transportører.
 
-Peek viser statusen, hver linje med stedet sitt, mottakerlandet og partneren med nummeret sitt når ePost Global oppgir dem. Den utelater sporingens fremdriftslinje, postnumre og luftfraktbrevnumre. ePost Globals sporing oppgir ingen forventet leveringsdato, vekt eller leveringsbevis, så Peek viser ingen av delene. Lenken på pakkesiden, «Open the ePost Global website», åpner nummeret på ePost Globals sporing.
+Peek viser statusen, hver linje med stedet sitt, mottakerlandet og partneren med nummeret sitt når ePost Global oppgir dem. ePost Globals sporing oppgir ingen forventet leveringsdato, vekt eller leveringsbevis, så Peek viser ingen av delene. Lenken på pakkesiden, «Open the ePost Global website», åpner nummeret på ePost Globals sporing.
 
 Sporingen skriver ut klokkeslett uten tidssone. Peek leser `Parcel Received and Processing` og `Parcel Shipped` etter klokken i senterets delstat, når hele delstaten har én tidssone, GLS' linjer etter sentraleuropeisk tid og Royal Mails etter britisk tid, og øvrige linjer etter klokken på stedet deres eller etappen pakken var på. Alle klokkeslett vises i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med «Times are in your time zone:» og navnet på den.
 

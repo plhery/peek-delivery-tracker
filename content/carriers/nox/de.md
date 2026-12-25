@@ -3,7 +3,7 @@ title: nox NachtExpress Sendungsverfolgung: Status & Abstellplatz
 description: nox-NachtExpress-Sendung verfolgen: wie der Barcode aussieht, was die Status bedeuten, Nachtzustellung zum Abstellplatz, Fristen und Kontakt.
 slug: nox-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 nox (nox NachtExpress) ist ein deutscher Nachtexpressdienst, die nox Germany GmbH mit Sitz in Langenfeld. Das Unternehmen befördert Ersatzteile und andere eilige Güter für Geschäftskunden. Es holt sie nachmittags ab und stellt sie über Nacht zu – in der Regel vor 8:00 Uhr (deutscher Zeit) an einem mit dem Empfänger vereinbarten Abstellplatz: ein Depotkasten, eine Garage, eine Werkstatt oder der Kofferraum eines Servicefahrzeugs. Verfolge eine Sendung mit dem Barcode über die [nox-Sendungsverfolgung](https://trackandtrace.app.nox.express/scannungen) oder füge die Nummer oben in das Feld ein.
@@ -88,7 +88,7 @@ Allein an der Nummer erkennt Peek nox nicht sicher: Die `22000`-Barcodes teilen 
 
 Kennt noch kein Dienst sie, steht „Noch kein Sendungsverlauf“, während Peek weiter prüft, oder „Warten auf nox“, sobald du nox gewählt hast. Zum eigenen Auswählen tippe auf „Ändern“ und wähle nox: Bei einem `22000`-Barcode steht es unter „Passt zu dieser Nummer“; bei einem SWR-, RA- oder C-Barcode suche danach (auch NOX Nachtexpress, Innight Express und TNT Innight finden es). Bei einer bereits hinzugefügten Sendung nutze „Paketdienst ändern“. Wählst du nox für eine Nummer mit anderem Format, meldet Peek, dass nox „vergibt keine Nummern wie diese“, und fragt nox nicht ab: Nach dem Hinzufügen erscheint – sofern kein Tracking-Dienst die Sendung kennt – „Sendungsnummer prüfen“. Ein Link aus dem nox-Tracker unter `trackandtrace.app.nox.express` oder `tcs.app.nox.express` ordnet die Sendung sofort nox zu.
 
-Peek liest den Status, den deutschen Text jedes Scans samt Uhrzeit (in deutscher Zeit) und die Zustellzeit aus. Scanort und Bemerkung bleiben weg, und Peek fragt keine Postleitzahl ab, zeigt also nichts an, was erst nach der PLZ-Prüfung erscheint. Peek zeigt kein voraussichtliches Lieferdatum, kein Gewicht, keinen Abstellplatz, kein Zustellfoto und keinen Namen eines Unterzeichners.
+Peek liest den Status, den deutschen Text jedes Scans samt Uhrzeit (in deutscher Zeit) und die Zustellzeit aus. Peek fragt keine Postleitzahl ab, zeigt also nichts an, was erst nach der PLZ-Prüfung erscheint.
 
 Tag und Nacht prüft Peek, solange du die Sendung in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, bis zu alle 10 Minuten, und ab 6:00 Uhr deutscher Zeit am Tag, an dem nox eine Sendung in Zustellung scannt, bis zu alle 2 Minuten, solange der eigene nox-Tracker antwortet (allein über Tracking-Dienste stündlich, alle 3 Stunden nach einem ruhigen Tag und bis zu alle 15 Minuten an diesem Tag). Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange die Sendung noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich; bleibt sie sieben Tage lang bei „Etikett erstellt“, alle 6 Stunden. Sind die Benachrichtigungen für die Sendung aus und hat seit einer Stunde niemand Peek oder den Link zur Sendung geöffnet, prüft Peek sie alle 6 Stunden, auch wenn sie in Zustellung ist.
 

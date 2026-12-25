@@ -3,7 +3,7 @@ title: Rastreamento Singapore Post (SingPost): códigos e status
 description: Rastreie uma encomenda da Singapore Post (SingPost): formato do código SG, significado de cada status, entrega na Europa, alfândega e contatos.
 slug: rastreamento-singapore-post
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Singapore Post (SingPost) surgiu do serviço postal nacional de Singapura, cuja história remonta a 1858, e hoje transporta cartas e encomendas de e-commerce para mais de 220 destinos. Rastreie um objeto na página [Track Your Item](https://www.singpost.com/track-items) da SingPost, no aplicativo SingPost Mobile ou colando o código no campo acima. O número consta no recibo ou conhecimento entregue ao remetente na postagem; em compras online, peça-o à loja.
@@ -91,7 +91,7 @@ O [Peek](/) reconhece imediatamente duas letras, nove dígitos e `SG` como Singa
 
 Um código `CNSGS` não confirma a Singapore Post só pelo formato, então o Peek consulta primeiro ("Consultando serviços de rastreamento…") e exibe "Singapore Post está com esta encomenda." quando um serviço de rastreamento o encontra na Singapore Post. Se ainda não aparecer, o Peek continua verificando após adicionar, e a página da encomenda pergunta "Você sabe quem entrega?".
 
-O Peek mostra cada leitura no texto em inglês da SingPost com o local e classifica os textos da tabela acima em suas próprias etapas, como "Em trânsito" ou "Na alfândega". Omite o motivo que a SingPost pode acrescentar abaixo de uma leitura, e não há data prevista de entrega, peso, código de retirada do POPStation nem nome do assinante. As leituras do Speedpost vêm sem fuso horário, então o Peek lê cada uma no fuso do local citado ou das leituras vizinhas (o do destino quando uma leitura indica chegada) e, na falta dele, no horário de Singapura.
+O Peek mostra cada leitura no texto em inglês da SingPost com o local e classifica os textos da tabela acima em suas próprias etapas, como "Em trânsito" ou "Na alfândega". As leituras do Speedpost vêm sem fuso horário, então o Peek lê cada uma no fuso do local citado ou das leituras vizinhas (o do destino quando uma leitura indica chegada) e, na falta dele, no horário de Singapura.
 
 Quando a SingPost informa o país de destino, ou não informa nenhum e você rastreia de fora de Singapura, o Peek também consulta o correio daquele país com o mesmo código `SG`: [DHL](carrier:dhl) na Alemanha, [La Poste](carrier:la-poste) na França, [Poste Italiane](carrier:poste-italiane) na Itália, [Correos](carrier:correos-spain) na Espanha, [PostNL](carrier:postnl) (só com o seu código postal), [bpost](carrier:bpost), [Austrian Post](carrier:austrian-post), [Swiss Post](carrier:swiss-post), [Poczta Polska](carrier:poczta-polska), [CTT](carrier:ctt) em Portugal, [PostNord](carrier:postnord) na Suécia e Dinamarca, [Royal Mail](carrier:royal-mail), An Post, [USPS](carrier:usps), [Canada Post](carrier:canada-post) e [Australia Post](carrier:australia-post). Ele passa a acompanhar esse correio assim que surgem novas leituras, mantendo o histórico da SingPost. No sentido inverso, ter Singapura como destino não basta para o Peek consultar a Singapore Post: ele faz isso quando a transportadora inicial indica a SingPost como entregadora, como pode ocorrer com a Janio.
 

@@ -3,7 +3,7 @@ title: Śledzenie M-ONE (Milšped ONE): statusy, dostawa i pomoc
 description: Śledź przesyłkę M-ONE (Milšped ONE) w Serbii: numer śledzenia, znaczenie serbskich statusów, nieudane doręczenia, automaty paczkowe i kontakt.
 slug: sledzenie-m-one
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 M-ONE, zapisywana również jako Milšped ONE, to serbska firma kurierska założona w 2020 roku i należąca do Milšped Group. Doręcza paczki firm i sklepów internetowych pod każdy adres w Serbii poprzez własną ogólnokrajową sieć dystrybucji, automaty paczkowe i punkty odbioru. Przesyłkę sprawdzisz w sekcji „TRACK” na [m-one.rs](https://m-one.rs/en) albo po wklejeniu numeru w pole powyżej. Numer przekazuje sklep lub nadawca.
@@ -87,7 +87,7 @@ Dokumenty w stopce m-one.rs obejmują ogólne warunki M-ONE oraz formularz wnios
 
 Numer zaczynający się od `C`, `E`, `L` lub `R`, zakończony na `RS` z poprawną cyfrą kontrolną jest przypisywany po kształcie do [Pošta Srbije](carrier:posta-srbije). Jeśli twoja paczka jedzie z M-ONE, wybierz „M-ONE” przyciskiem „Zmień”. Dla `RS` i 13 cyfr Peek od razu rozpoznaje M-ONE jako „Wykryty przewoźnik”. Dla `RS` i 12 cyfr Peek nie przypisuje żadnego przewoźnika, więc tam wybierz „M-ONE” przez „Zmień”. Można też wkleić link do systemu M-ONE z numerem dowolnego z tych formatów po `?` (`m-one.rs/en?…`), który od razu wskazuje M-ONE.
 
-Peek odczytuje własny system M-ONE. Dostajesz status i historię w serbskim brzmieniu M-ONE, oddział, jeśli skan go podaje, oraz wagę paczki. Ponieważ M-ONE podaje godziny bez strefy czasowej, Peek odczytuje je w czasie serbskim i wyświetla w strefie twojego urządzenia. System M-ONE nie podaje przewidywanej daty dostawy, punktu odbioru, kodu do automatu z Vibera/SMS-a ani podpisu odbiorcy, więc Peek nie pokazuje żadnej z tych informacji i pomija imię i nazwisko nadawcy. Imię i nazwisko odbiorcy, gdy M-ONE je podaje, widzisz tylko ty, pod „Odbiorca”, nigdy w udostępnionym linku. Paczka przypisana do M-ONE pokazuje „Oczekiwanie na przewoźnika M-ONE”, dopóki M-ONE nie zna numeru, a Peek sprawdza dalej.
+Peek odczytuje własny system M-ONE. Dostajesz status i historię w serbskim brzmieniu M-ONE, oddział, jeśli skan go podaje, oraz wagę paczki. Ponieważ M-ONE podaje godziny bez strefy czasowej, Peek odczytuje je w czasie serbskim i wyświetla w strefie twojego urządzenia. System M-ONE nie podaje przewidywanej daty dostawy, punktu odbioru, kodu do automatu z Vibera/SMS-a ani podpisu odbiorcy. Imię i nazwisko odbiorcy, gdy M-ONE je podaje, widzisz tylko ty, pod „Odbiorca”, nigdy w udostępnionym linku. Paczka przypisana do M-ONE pokazuje „Oczekiwanie na przewoźnika M-ONE”, dopóki M-ONE nie zna numeru, a Peek sprawdza dalej.
 
 Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a od 6:00 czasu serbskiego w dniu wyjścia paczki do doręczenia nawet co 2 minuty, dopóki własny system M-ONE odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

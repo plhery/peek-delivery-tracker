@@ -3,7 +3,7 @@ title: YDH tracking: YDH...YQ and AZ codes, handoffs and contacts
 description: Track a YDH Express cross-border parcel from China: YDH...YQ and YDH...AZ codes, scan codes like DSD and CARR, local partner handoffs, customs and support.
 slug: ydh-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 YDH (*YDH Express* / *YDH Cross Border*, Chinese *义达跨境*) is a Chinese cross-border e-commerce logistics provider founded in 2005 and headquartered in Shanghai. Serving more than 20 Chinese cross-border e-commerce hubs, Shenzhen, Guangzhou, Hangzhou, Ningbo and Hong Kong among them, with offices in Japan, the United States, the United Kingdom and Belgium, YDH moves small parcels and commercial freight to more than 200 countries and regions before handing them off to local delivery partners. You can look up a shipment on [YDH's tracking portal](https://track.ydhex.com/track_query.aspx), or paste your tracking number into the box above.
@@ -69,7 +69,7 @@ As read on ydhex.com on 17 December 2026, official office details published on [
 
 Peek reads YDH's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), the scan wording, YDH's or the local carrier's, with its place, and the destination country. YDH's codes such as `CARR` and `DSD` set the stage; Peek doesn't show them. YDH dates its scans in China on Shanghai time and the local carrier's on their place's time zone; Peek shows them on your device's clock.
 
-When YDH gives the local carrier's own number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out YDH's customer reference and partner label. Peek gets no estimated delivery date, weight, service name, pickup point or proof-of-delivery photo from YDH's tracker.
+When YDH gives the local carrier's own number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek gets no estimated delivery date, weight, service name, pickup point or proof-of-delivery photo from YDH's tracker.
 
 While YDH's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day YDH shows the parcel out for delivery (`OD`), from 6 a.m. on the clock of YDH's newest scan, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
 

@@ -3,7 +3,7 @@ title: Rastreamento ECMS Express: códigos, status e quem entrega
 description: Rastreie um pacote da ECMS Express (易客满): formato dos códigos de 16 caracteres, significado dos status, quem entrega e contatos.
 slug: rastreamento-ecms-express
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A ECMS Express (易客满, também ECMS Global) é uma empresa internacional de entregas expressas que despacha encomendas para lojas online. Se uma loja enviou seu pedido pela ECMS, o código tem 16 caracteres e começa com `EC`, `ES`, `AP` ou `AX`: cole-o na caixa acima. A ECMS transporta o pacote até o país de destino e cuida do desembaraço aduaneiro, entregando-o depois a uma transportadora local para a etapa final.
@@ -96,7 +96,7 @@ O [Peek](/) identifica códigos da ECMS pelo formato e consulta diretamente o ra
 
 A verificação por imagem da ECMS é uma soma ou subtração de um dígito: o próprio Peek a lê e, se falhar, tenta mais uma vez com nova imagem. Se a ECMS ainda assim não responder, o Peek recorre a serviços de rastreamento nesse meio tempo e mostra o histórico deles, nas palavras deles.
 
-O Peek exibe o status, cada movimentação com cidade, região e país e o país de destino, do mais recente ao mais antigo, com horários no fuso do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Ele omite referências da loja e links de pagamento presentes no registro da ECMS, e não exibe peso nem data prevista de entrega.
+O Peek exibe o status, cada movimentação com cidade, região e país e o país de destino, do mais recente ao mais antigo, com horários no fuso do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele.
 
 Quando o registro da ECMS informa uma transportadora local conhecida pelo Peek, ele mostra "Entrega por" seguido dela (e do número dela quando aparece nas leituras). Enquanto a entregadora só tiver a pré-notificação, sem leitura própria, aparece "Anunciada a …, ainda não recebida". Se o Peek lê o rastreador direto dela, consulta-o também e migra para ele assim que ela mostrar uma leitura pelo menos tão recente quanto a última da ECMS, mantendo as leituras da ECMS. Caso contrário, adicione o "LM Tracking No." como outro pacote: o Peek acompanha mais de 5.500 transportadoras.
 

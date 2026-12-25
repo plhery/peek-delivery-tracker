@@ -3,7 +3,7 @@ title: Śledzenie TSJY (通世集运): numery zamówień i statusy
 description: Śledź skonsolidowaną paczkę TSJY (通世集运) z Chin: jak wygląda numer TSJY…CN, co oznaczają chińskie statusy i kiedy przesyłkę przejmuje 17FEIA.
 slug: sledzenie-tsjy
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TSJY (通世集运) to usługa konsolidacji przesyłek w Chinach prowadzona przez 苏州通世供应链有限公司, firmę logistyczną z Suzhou. Kupujesz na chińskich platformach takich jak Taobao, Tmall, Pinduoduo, JD lub Douyin, a sklepy wysyłają towary do magazynu TSJY w Suzhou. TSJY przechowuje je, pakuje razem i wysyła za granicę. Swój numer TSJY sprawdzisz na [stronie TSJY](https://www.tsjy56.com/) w zakładce 订单查询 (wyszukiwanie zamówienia) lub po wklejeniu go w pole powyżej.
@@ -112,7 +112,7 @@ Strona jest wyłącznie po chińsku i nie wspomina o obsłudze po angielsku.
 
 Każdy inny numer również wklej śmiało: Peek obsługuje ponad 5500 przewoźników. Gdy kształt pasuje do kilku firm, podczas sprawdzania widać „Sprawdzanie usług śledzenia…”; gdy nie pasuje do żadnej, Peek sprawdza numer po dodaniu. Jeśli Peek nie wskaże przewoźnika, kliknij „Zmień” i wybierz go w sekcji „Wszyscy przewoźnicy”, albo użyj później „Zmień przewoźnika”. Gdy wybierzesz TSJY dla innego numeru, Peek informuje, że TSJY „nie wydaje takich numerów”.
 
-Peek odczytuje system TSJY: każdy wpis z miejscem i godziną. Pomija nadanie, kraj docelowy i nazwę linii. TSJY nie podaje daty dostawy, wagi, kodu odbioru ani podpisu odbiorcy. Status w Peek odpowiada najnowszemu wpisowi, który rozumie.
+Peek odczytuje system TSJY: każdy wpis z miejscem i godziną. TSJY nie podaje daty dostawy, wagi, kodu odbioru ani podpisu odbiorcy. Status w Peek odpowiada najnowszemu wpisowi, który rozumie.
 
 Gdy TSJY podaje numer 17FEIA albo numer linii wskazujący na przewoźnika znanego Peek, Peek pyta tego przewoźnika. Dopóki ten nie pokaże skanu co najmniej tak świeżego jak najnowszy w TSJY, Peek zostaje na śledzeniu TSJY, pokazując już, kto doręcza („Doręcza: 17FEIA”, lub „Zgłoszona przewoźnikowi 17FEIA, jeszcze nieprzyjęta”, gdy 17FEIA ma tylko zgłoszenie bez własnego skanu) wraz z jego numerem. Potem Peek śledzi przesyłkę u niego i zachowuje historię TSJY.
 

@@ -3,7 +3,7 @@ title: Omniva tracking: codes, statuses and parcel machines
 description: Track an Omniva (Estonian Post) parcel across Estonia, Latvia and Lithuania: JJEE and EE codes, statuses, 4-day parcel machines, extensions and phone numbers.
 slug: omniva-tracking
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Omniva (Estonian Post / Eesti Post) runs postal delivery and parcel machines across Estonia, Latvia and Lithuania. Track an Omniva shipment on minu.omniva.ee or in the Omniva app using its `JJEE` or `EE` shipment tracking code, or paste the code in the box above. You'll find the code in the shop's dispatch email or Omniva's SMS or email notice.
@@ -92,7 +92,7 @@ A code Peek names as Omniva's that Omniva doesn't list yet shows "Waiting for Om
 
 Picked by hand with "Change", Peek also accepts `ZA` followed by 8 digits and foreign 13-character postal codes. When the sending post says a foreign parcel is going to Estonia, or names no country and you look it up from Estonia, Peek also asks Omniva and follows the parcel there once Omniva shows a scan no older than the sending post's newest; for Latvia or Lithuania it asks [Latvijas Pasts](carrier:latvijas-pasts) or [Lietuvos paštas](carrier:lietuvos-pastas) instead. An `EE` postal number Omniva sends abroad can be followed to the destination's post the same way.
 
-Peek shows Omniva's English statuses, the Omniva site of each scan on a map, the destination country, the delivery time, and the parcel machine or post office while the parcel waits there and as "Picked up at" once collected. It drops postcodes and extra event details, and shows no expected delivery day or weight. Old parcels may keep only the delivery.
+Peek shows Omniva's English statuses, the Omniva site of each scan on a map, the destination country, the delivery time, and the parcel machine or post office while the parcel waits there and as "Picked up at" once collected. Old parcels may keep only the delivery.
 
 While Omniva's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Omniva scans the parcel out for delivery, from 6 a.m. Estonian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

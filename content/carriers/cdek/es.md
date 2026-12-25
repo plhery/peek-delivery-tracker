@@ -3,7 +3,7 @@ title: Seguimiento CDEK (СДЭК): números y estados en español
 description: Sigue un paquete de CDEK (СДЭК): cómo es su número de pedido, significado en español de sus estados en ruso, entrega por mensajero o punto de recogida.
 slug: seguimiento-cdek
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 CDEK (СДЭК, escrito a veces SDEK) es una empresa de mensajería incluida en el catálogo de Peek para Rusia, Kazajistán, Bielorrusia y Serbia. Entrega paquetes a domicilio mediante mensajero, o en puntos de recogida y taquillas. El vendedor o remitente te facilita el número: pégalo en el recuadro de arriba. El rastreador propio de CDEK está en my.cdek.ru. CDEK escribe sus pasos en ruso y la tabla siguiente los traduce al español.
@@ -89,7 +89,7 @@ En una compra online, contacta primero con la tienda.
 
 En un paquete ya guardado usa «Cambiar transportista». Sin transportista asignado muestra «Todavía no hay historial de seguimiento»; bajo CDEK muestra «Esperando a CDEK» hasta que CDEK conozca el número y, si CDEK sigue sin conocerlo dos días después, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer.
 
-**Qué muestra Peek.** Peek lee el seguimiento público de CDEK solo con el número, sin cuenta ni confirmación telefónica: verás el estado, cada paso, la ciudad y las horas exactas (en UTC convertidas a tu zona horaria, con «Horas en tu zona horaria:» al final del historial). Las respuestas anónimas ocultan el código de recogida reservado a cuentas iniciadas. Peek muestra la dirección del punto de recogida y el último día de almacenamiento mientras el paquete espera allí, y el día de entrega que prevé CDEK mientras está en camino; omite la dirección del remitente, el teléfono y los horarios del punto, los pagos, el peso y las dimensiones. El enlace «Abrir la web de CDEK» abre el pedido en my.cdek.ru.
+**Qué muestra Peek.** Peek lee el seguimiento público de CDEK solo con el número, sin cuenta ni confirmación telefónica: verás el estado, cada paso, la ciudad y las horas exactas (en UTC convertidas a tu zona horaria, con «Horas en tu zona horaria:» al final del historial). Las respuestas anónimas ocultan el código de recogida reservado a cuentas iniciadas. Peek muestra la dirección del punto de recogida y el último día de almacenamiento mientras el paquete espera allí, y el día de entrega que prevé CDEK mientras está en camino. El enlace «Abrir la web de CDEK» abre el pedido en my.cdek.ru.
 
 **Otro número del mismo pedido.** Si sigues un código vinculado por CDEK (como un código postal extranjero), CDEK devuelve su propio número de pedido, mostrado como «CDEK lo sigue con el número».
 

@@ -3,7 +3,7 @@ title: ePost Global 快递查询：EPG 单号、物流状态与末端派送
 description: 查询 ePost Global 包裹：EPG 运单号格式、其查询页各条记录的含义、欧盟关税规则、客服联系方式以及 Peek 如何跟踪负责派送的合作方。
 slug: epost-global-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ePost Global 是一家美国物流公司，其运单号以 `EPG` 开头。从 Peek 掌握的历史轨迹来看，包裹先在美国境内的一处 ePost Global 处理中心扫描入库，随后交由各国邮政或快递合作伙伴继续运输和派送。运单号由商家或寄件人提供，直接粘贴到上方输入框即可查询；ePost Global 自家网站查件入口在 epgtrack.com。Peek 快递目录同时将 ePost Global 关联至 PPX Track，以及 RR Donnelley、RRD Donnelley 和 RRD International Logistics 等别称，在 Peek 里选择快递公司时搜索任意一个名称都能找到 ePost Global。
@@ -91,7 +91,7 @@ ePost Global 网站 epostglobalshipping.com 列有免费电话 +1 866-784-8444 �
 
 只要输入 `EPG` 加 10 至 15 位数字，[Peek](/) 会立即识别出 ePost Global（显示“识别出的快递公司”），并仅凭单号向其官方查件系统拉取数据，无需邮编或账号。也可以直接粘贴 ePost Global 或 PPX Track 的查件链接，Peek 会从中提取单号（若含多个单号则取第一个）。如果手头只有末端合作方的单号，也照样可以粘贴：Peek 跟踪 5,500 多家快递公司。
 
-Peek 会展示物流状态、每条扫描记录及其地点、目的国家，以及 ePost Global 给出的合作承运商名称与转单号，略去其网站进度条、邮编和航空总运单号。由于 ePost Global 网站本身不提供预计送达日期、重量和签收凭证，Peek 也不显示这些字段。包裹页面里的“打开 ePost Global 官网”链接可直接带着你的单号跳转官方查件页。
+Peek 会展示物流状态、每条扫描记录及其地点、目的国家，以及 ePost Global 给出的合作承运商名称与转单号。由于 ePost Global 网站本身不提供预计送达日期、重量和签收凭证，Peek 也不显示这些字段。包裹页面里的“打开 ePost Global 官网”链接可直接带着你的单号跳转官方查件页。
 
 ePost Global 网站显示的时间不含时区信息。Peek 会按处理中心所在州的时钟解析 `Parcel Received and Processing` 与 `Parcel Shipped`（前提是该州使用单一时区），GLS 轨迹按中欧时间、英国皇家邮政按英国时间，其余记录按发生地或所属航段时钟换算，并全部转换到你设备的本地时区；在 peektracker.com 及 iPhone、Android 应用中，物流历史下方会标明“时间按你所在的时区显示：”及其时区名称。
 

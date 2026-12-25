@@ -3,7 +3,7 @@ title: DSV 物流查询：运单号、状态与 DB Schenker
 description: 查询 DSV 陆运、空运、海运及原 DB Schenker 货运：如何选单号、myDSV 与 Schenker 状态含义、派送、清关、理赔与联系方式。
 slug: dsv-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DSV 是一家丹麦运输与物流集团，提供陆运、空运和海运服务，并于 2025 年从德国铁路（Deutsche Bahn）收购了 Schenker（DB Schenker）。在 dsv.com 的“Track your shipment”查询框里有两个入口：“Track DSV shipment”会打开 DSV 自己的查询系统 myDSV，“Track Schenker shipment”则打开原 DB Schenker 的查询系统，均无需账号。单号由订舱或下单运输的一方提供，通常是寄件人或商家；把它粘贴到上方输入框即可查询。
@@ -98,7 +98,7 @@ DSV 的帮助页面未提供用于查件的客服电话。
 
 Peek 会先查询 myDSV。如果 myDSV 里查不到某个原 DB Schenker 陆运单号或包装条码，Peek 再转查 Schenker 查询系统；该入口在 Peek 中仅读取陆运货物——只出现在那里的空运或海运货物，请直接在 dsv.com 上使用“Track Schenker shipment”。
 
-Peek 会显示当前状态、DSV 原文的每个环节及其城市和国家，以及预计送达日期。DSV 提供的每个扫描时间都是当地时间且不带时区；Peek 会根据扫描地点（城市、港口、机场代码）或前后扫描推断时区，推断不出时默认按哥本哈根时间读取，偶尔可能存在误差。DSV 返回收件人姓名时，仅在你自己的包裹页“收件人”一栏显示，收件城市也会在运输途中作为你个人地图路线的终点；分享链接里两者都不会出现。Peek 不会显示服务名称、寄件城市和 DSV 进度条，来自 Schenker 查询系统的寄件人、参考号和货品信息也会略去。
+Peek 会显示当前状态、DSV 原文的每个环节及其城市和国家，以及预计送达日期。DSV 提供的每个扫描时间都是当地时间且不带时区；Peek 会根据扫描地点（城市、港口、机场代码）或前后扫描推断时区，推断不出时默认按哥本哈根时间读取，偶尔可能存在误差。DSV 返回收件人姓名时，仅在你自己的包裹页“收件人”一栏显示，收件城市也会在运输途中作为你个人地图路线的终点；分享链接里两者都不会出现。
 
 如果瑞典配送公司 Early Bird 把你的包裹转交给 DSV 或 DB Schenker，Peek 会把 DSV 标为派送承运商，并在 DSV 出现新扫描后转为跟进 DSV。
 

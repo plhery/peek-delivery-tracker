@@ -3,7 +3,7 @@ title: CTT Express tracking: statuses in English and contact
 description: Track a CTT Express parcel in Spain or Portugal: 22- and 25-digit numbers vs CTT Portugal, Spanish statuses in English, Collectt points, PIN pickup and phones.
 slug: ctt-express-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Track a CTT Express parcel in Spain or Portugal by entering your 22- or 25-digit shipment code on [cttexpress.com/localizador-de-envios](https://www.cttexpress.com/localizador-de-envios/) or in the box above. CTT Express (formerly Tourline Express) is the Spanish express parcel subsidiary of Portugal's CTT group — separate from [CTT Portugal](carrier:ctt), Portugal's national post, which uses letter codes ending in `PT`; CTT Express sends your code by SMS or email.
@@ -98,7 +98,7 @@ After two days without news (12 hours while the parcel still shows "Label create
 
 Peek shows the status, the history, the expected delivery day while the parcel is moving, the weight and the delivery time. When CTT Express lists a CTT code ending in `PT` for the parcel, CTT delivers the parcel in Portugal: the card says "Delivery with CTT Portugal" and shows the code ("Announced to CTT Portugal, not received yet" while CTT lists the parcel without a scan of its own). Once CTT's tracker shows a scan at least as recent as CTT Express's newest, Peek follows the parcel there and keeps CTT Express's history.
 
-Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Some scans stay in Spanish, in CTT Express's own words. CTT Express's scans carry no places, and Peek shows no Collectt point name or address. Multi-parcel shipments are tracked through tracking services.
+Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Some scans stay in Spanish, in CTT Express's own words. CTT Express's scans carry no places. Multi-parcel shipments are tracked through tracking services.
 
 ## Questions about CTT Express tracking
 

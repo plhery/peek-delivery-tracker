@@ -3,7 +3,7 @@ title: euShipments 快递查询：物流状态与当地派送快递公司
 description: 查询 euShipments 订单：单号来源与格式、New/Loaded hub/On delivery 等状态含义、各国末端派送快递公司及客服方式。
 slug: eushipments-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 euShipments 是一家总部位于保加利亚鲁塞（Ruse）的电商物流公司，为网店提供仓储、打包和发货服务，配送范围涵盖其“We deliver to”名单中的欧盟 27 国和英国，并将每个包裹交由当地快递公司完成末端派送。你可以在其“Track my order”页面 [eushipments.com/tracking](https://eushipments.com/tracking) 或上方输入框中查询商家发给你的单号。
@@ -80,7 +80,7 @@ euShipments 列出的联系方式如下：
 
 [Peek](/) 无法仅凭格式识别 euShipments 单号：Peek 没有为 euShipments 设置单号规则，且 8 位数字与其他多家快递存在弱匹配。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。粘贴后请点“更换”并选择“euShipments”，或对已添加的包裹使用“更换快递公司”。
 
-Peek 会直接读取 euShipments 查询页，展示当前阶段、轨迹历史以及仓库和枢纽记录的地点（枢纽附带国家代码）。Peek 保留 euShipments 的英文状态，不展示“Tracking Information”中当地快递的原文。如果“Tracking Link:”指向 Peek 能跟进的快递公司（例如 [Econt](carrier:econt)、Sameday、FAN Courier、[Packeta](carrier:packeta)、Slovenská pošta 或 Geniki Taxydromiki）且链接中带有对方单号，Peek 会显示“由……派送”，并在单号不同时列出对方单号。当该当地快递仅收到预报而尚无自身扫描时，则显示“…… 已收到预报，尚未收到包裹”。Peek 会向该快递查询，一旦对方轨迹中出现带日期且不早于 euShipments 最新记录的进展，便切换为跟进该快递并保留 euShipments 之前的记录；否则继续展示 euShipments 轨迹。
+Peek 会直接读取 euShipments 查询页，展示当前阶段、轨迹历史以及仓库和枢纽记录的地点（枢纽附带国家代码）。Peek 保留 euShipments 的英文状态。如果“Tracking Link:”指向 Peek 能跟进的快递公司（例如 [Econt](carrier:econt)、Sameday、FAN Courier、[Packeta](carrier:packeta)、Slovenská pošta 或 Geniki Taxydromiki）且链接中带有对方单号，Peek 会显示“由……派送”，并在单号不同时列出对方单号。当该当地快递仅收到预报而尚无自身扫描时，则显示“…… 已收到预报，尚未收到包裹”。Peek 会向该快递查询，一旦对方轨迹中出现带日期且不早于 euShipments 最新记录的进展，便切换为跟进该快递并保留 euShipments 之前的记录；否则继续展示 euShipments 轨迹。
 
 由于 euShipments 查询结果既不提供预计送达日期也不提供签收证明，Peek 也不会显示这两项。当你打开包裹页面或在派送日开启通知时，只要 euShipments 自己的查询页正常响应，Peek 最高每 10 分钟直接查询一次，出库派送当天则自最新扫描所在时钟早上 6 点起每 2 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及若连续两天无新动态（处于“已生成面单”或“已揽收”时为 12 小时），改为每小时查询一次；在“已生成面单”满七天无新动态后，改为每 6 小时查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若包裹停在“已生成面单”、“已揽收”或“运输中”连续四天无新扫描，Peek 会显示“自……起没有物流更新”；离开“已生成面单”阶段后，还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并提供“向 euShipments 寻求帮助”链接。通知可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法代你联系 euShipments、商家或当地快递。
 

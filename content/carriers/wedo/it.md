@@ -3,7 +3,7 @@ title: Tracciamento One by Allegro CZ (WE|DO): codici e ritiro
 description: Traccia pacchi One by Allegro CZ (WE|DO, IN TIME, Uloženka) in Cechia: codici da 11 caratteri, One Box 48 ore, One Point 5 giorni e assistenza.
 slug: tracciamento-one-by-allegro-cz
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 One by Allegro CZ è la società di consegne ceca del gruppo Allegro (il sito [onedelivery.cz](https://onedelivery.cz/) appartiene ad Allegro Retail a.s.). Consegna ordini di allegro.cz e di altri negozi online attraverso tre servizi: **One Box** (oltre 5.244 locker self-service inclusi i partner AlzaBox e OX Box), **One Point** (1.960 negozi convenzionati per il ritiro) e **One Courier** (consegna a domicilio in tutta la Repubblica Ceca con oltre 350 furgoni e corrieri). La ricerca di Peek lo trova anche come WE|DO, IN TIME o Uloženka.
@@ -52,7 +52,7 @@ Se perdi la finestra di ritiro o cerchi un pacco, consulta le guide su [locker p
 
 Incolla il codice da 11 caratteri One by Allegro CZ, oppure un link `onedelivery.cz` o `trace.wedo.cz`, in Peek e Peek riconosce subito **One by Allegro CZ**. Se mai dovessi cambiare corriere, usa «Cambia» mentre aggiungi il pacco o «Cambia corriere» nella schermata di tracciamento.
 
-Peek interroga direttamente l’endpoint pubblico di One by Allegro CZ (`edge.onedelivery.cz`) tramite l’[adattatore open source One by Allegro CZ di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), con nuovo tentativo automatico in caso di timeout di rete. Registra orari esatti con lo scarto da UTC e l’istante di consegna (`delivered_at`), scartando messaggi liberi che potrebbero contenere dati personali. L’API pubblica non include data stimata di consegna, città del deposito né peso.
+Peek interroga direttamente l’endpoint pubblico di One by Allegro CZ (`edge.onedelivery.cz`) tramite l’[adattatore open source One by Allegro CZ di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), con nuovo tentativo automatico in caso di timeout di rete. Registra orari esatti con lo scarto da UTC e l’istante di consegna (`delivered_at`). L’API pubblica non include data stimata di consegna, città del deposito né peso.
 
 Peek assegna queste diciture alle fasi: «Etichetta creata» (`Parcel has been prepared by the sender`), «Preso in carico» (`Parcel has been picked up by the courier`), «In transito» (spedizione, centro smistamento e filiale), «In consegna» (`Parcel has been released for delivery`), «Pronto per il ritiro» (`Parcel is awaiting pick-up`) e «Consegnato» (`Parcel has been delivered`). Legge anche le altre diciture Allegro One, come `Parcel has been returned to the sender`.
 

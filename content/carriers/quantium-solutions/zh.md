@@ -3,7 +3,7 @@ title: Quantium Solutions 快递查询：单号、状态与客服
 description: 查询亚太电商物流 Quantium Solutions 包裹：10 位与邮政单号格式、中转清关状态含义、各国末端派送、关税规则与联系方式。
 slug: quantium-solutions-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Quantium Solutions 是一家业务覆盖亚太区 10 个国家/地区的电商物流公司，承运进出亚太及区域内的网购包裹。你可以在 Quantium 的 [Track Your Shipments](https://track.quantiumworldwide.com/) 页面查询，或将单号粘贴到上方输入框。单号由商家在发货邮件或订单页面提供。
@@ -57,7 +57,7 @@ Quantium 向商家提供四种跨境产品：
 | Q-Speed | 可追踪、优先 | 邮政渠道 | 3 至 7 天 | 收件人（DDU） |
 | Q-Sure | 可追踪 | 商业快递 | 2 至 5 天 | 寄件人或收件人（DDP 或 DDU） |
 
-Peek 不会显示包裹选用的是哪种服务，请向商家确认。
+包裹选用的是哪种服务，请向商家确认。
 
 **亚洲地区。** Quantium 自有末端派送提供送货上门、邮局自提、包裹柜及亚洲 3,000 多个自提点，可货到付现或电子支付；其 Regular 常规派送时效为 2 至 4 天。
 
@@ -100,7 +100,7 @@ Quantium 的联系渠道如下：
 
 带有 `trackno=` 的 Quantium 查询页链接也可直接粘贴，Peek 会提取单号并立即识别为 Quantium Solutions。
 
-Peek 展示 Quantium 当前阶段、上表所示原话轨迹和目的国，略去客户参考号、合作方单号和查询页显示的始发地。由于 Quantium 不提供单条扫描地点、预计送达日期、重量或签收证明，Peek 均不显示。“打开 Quantium Solutions 官网”会在 Quantium 的查询页打开该单号。
+Peek 展示 Quantium 当前阶段、上表所示原话轨迹和目的国。由于 Quantium 不提供单条扫描地点、预计送达日期、重量或签收证明，Peek 均不显示。“打开 Quantium Solutions 官网”会在 Quantium 的查询页打开该单号。
 
 因 Quantium 时间不含时区，发往新加坡、马来西亚、泰国或澳大利亚（澳大利亚按悉尼时间）的包裹，Peek 按目的国时钟解读全部时间；发往其他国家时，在抵达目的国口岸（`Shipment arrived at destination port: Arrive Destination`）之前按新加坡时间解读，之后按目的国时间（每国单一时区，美国按纽约时间）解读，并全部换算为你设备本地时区，因此跨国扫描可能存在数小时误差。
 

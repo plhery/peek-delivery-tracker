@@ -3,7 +3,7 @@ title: Tracciamento Quantium Solutions: codici, stati e supporto
 description: Traccia un pacco Quantium Solutions: formati di codice supportati, significato di ogni stato, servizi di consegna, dogana e contatti dell’assistenza.
 slug: tracciamento-quantium-solutions
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-26
 ---
 
 Quantium Solutions è una società di logistica e-commerce presente in 10 paesi dell’area Asia-Pacifico. Trasporta ordini online verso la regione, al suo interno e in uscita verso il resto del mondo. Puoi tracciare un pacco sulla pagina [Track Your Shipments](https://track.quantiumworldwide.com/) di Quantium oppure incollando il codice nella casella qui sopra. Il codice viene fornito dal negozio nell’e-mail di spedizione o nella pagina dell’ordine.
@@ -57,7 +57,7 @@ Quantium propone ai negozi quattro servizi transfrontalieri:
 | Q-Speed | tracciato, prioritario | postale | 3–7 giorni | a carico del destinatario (DDU) |
 | Q-Sure | tracciato | commerciale | 2–5 giorni | a carico del mittente o del destinatario (DDP o DDU) |
 
-Peek non mostra quale servizio usi il tuo pacco: chiedi al negozio.
+Per sapere quale servizio usa il tuo pacco, chiedi al negozio.
 
 **In Asia.** I servizi last-mile di Quantium offrono consegna a domicilio, ritiro presso uffici postali, locker e oltre 3.000 punti di ritiro in Asia, con pagamento alla consegna in contanti o elettronico. La consegna Regular richiede 2–4 giorni.
 
@@ -100,7 +100,7 @@ Per un ordine online rivolgiti prima al negozio: ha prenotato la spedizione ed �
 
 Anche un link al tracker Quantium con `trackno=` funziona: Peek legge il codice e identifica subito Quantium Solutions.
 
-Peek mostra lo stato Quantium, ogni riga nelle parole di Quantium (tabella sopra), il paese di destinazione, oltre al nome del destinatario (sotto «Destinatario»). Tralascia riferimento cliente, codice del partner, dati del mittente e origine. Quantium non fornisce luoghi per riga, data prevista di consegna, peso né prova di consegna, quindi Peek non li mostra. «Apri il sito Quantium Solutions» apre il codice sul tracker Quantium.
+Peek mostra lo stato Quantium, ogni riga nelle parole di Quantium (tabella sopra), il paese di destinazione, oltre al nome del destinatario (sotto «Destinatario»). Quantium non fornisce luoghi per riga, data prevista di consegna, peso né prova di consegna, quindi Peek non li mostra. «Apri il sito Quantium Solutions» apre il codice sul tracker Quantium.
 
 Poiché gli orari di Quantium non hanno fuso orario, Peek li legge sull’orologio della destinazione per pacchi verso Singapore, Malesia, Thailandia o Australia (ora di Sydney per l’Australia); verso altri paesi, in ora di Singapore fino alla riga d’arrivo (`Shipment arrived at destination port: Arrive Destination`), poi nell’ora del paese di destinazione (un solo fuso per paese, quello di New York per gli Stati Uniti). Li converte poi nel fuso del tuo dispositivo («Orari nel tuo fuso orario:»), per cui una riga scansionata in un altro paese può risultare spostata di qualche ora.
 

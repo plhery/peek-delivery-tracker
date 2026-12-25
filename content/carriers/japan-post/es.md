@@ -3,7 +3,7 @@ title: Seguimiento Japan Post: números EMS y estados explicados
 description: Sigue un paquete o EMS de Japan Post desde Japón: formato del código JP, significado de estados, quién entrega en tu país, aduanas y contacto.
 slug: seguimiento-japan-post
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Japan Post (日本郵便, *Japan Post Co., Ltd.*) es el operador postal de Japón, propiedad de Japan Post Holdings, con 24 115 oficinas postales a 31 de marzo de 2026. Envía EMS, *International Air Packets* y paquetes al extranjero, así como paquetes Yu-Pack dentro de Japón. Haz el seguimiento en el [Track & Trace Service](https://trackings.post.japanpost.jp/services/srv/search/input?locale=en) de Japan Post (hasta diez números a la vez) o pega el número en el cuadro de arriba. ¿Compraste en una tienda japonesa? Pide el número al vendedor.
@@ -88,7 +88,7 @@ Desde fuera de Japón, contacta con el remitente o la tienda para que solicite b
 
 Un número nacional de 12 cifras no es exclusivo de Japan Post. Pégalo igualmente: Peek consulta los transportistas compatibles (Yamato y Japan Post primero si buscas desde Japón) y muestra «Japan Post tiene este paquete.» cuando Japan Post lo reconoce. Con 11 cifras, Peek no pregunta a Japan Post: selecciónalo con «Cambiar». Asignado a Japan Post, muestra «Esperando a Japan Post» hasta el primer escaneo, o «Revisa el número de seguimiento» si tras dos días Japan Post sigue sin conocer el número.
 
-Peek muestra cada escaneo con oficina y lugar, y agrupa los pasos bajo sus fases («En tránsito», «En aduanas», etc.). Omite la columna Details de Japan Post, que a veces indica motivos como dirección desconocida. Las horas se leen según la hora local del lugar indicado (o de los escaneos cercanos) y se muestran en tu zona horaria («Horas en tu zona horaria:» seguido de su nombre). En envíos nacionales con día elegido por el remitente, Peek muestra ese día y su franja como entrega prevista hasta entregarse o vencer la fecha.
+Peek muestra cada escaneo con oficina y lugar, y agrupa los pasos bajo sus fases («En tránsito», «En aduanas», etc.). La columna Details de Japan Post a veces indica motivos como dirección desconocida. Las horas se leen según la hora local del lugar indicado (o de los escaneos cercanos) y se muestran en tu zona horaria («Horas en tu zona horaria:» seguido de su nombre). En envíos nacionales con día elegido por el remitente, Peek muestra ese día y su franja como entrega prevista hasta entregarse o vencer la fecha.
 
 Desde muchos países Peek consulta también a tu correo nacional con el mismo número `JP`: USPS en EE. UU., [Royal Mail](carrier:royal-mail) en Reino Unido (Parcelforce para números con `E`, como indica Japan Post para EMS), An Post en Irlanda, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) en Alemania, [La Poste](carrier:la-poste) en Francia y el correo de cada país de la UE salvo los Países Bajos. Pasa a ese correo en cuanto aporta escaneos más recientes, conservando el historial de Japan Post. Desde Corea, China, Hong Kong o Singapur no pregunta a otro correo. A la inversa, si otro correo señala Japón como destino (o ninguno cuando consultas desde Japón), Peek pregunta a Japan Post con ese código, salvo que empiece por `U`.
 

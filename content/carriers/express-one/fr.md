@@ -3,7 +3,7 @@ title: Suivi Express One : statuts, points relais et contacts
 description: Suis un colis Express One en Hongrie : d'où vient le numéro, signification des statuts, points relais, consignes, livraison manquée et contacts.
 slug: suivi-express-one
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Express One Hungary est un transporteur hongrois détenu par [Austrian Post](carrier:austrian-post), qui livre pour les boutiques en ligne avec environ 700 livreurs et plus de 2 300 points relais et consignes. Suis un colis grâce à son identifiant de colis sur [tracking.expressone.hu](https://tracking.expressone.hu/) ou colle-le dans le champ ci-dessus. Le numéro figure dans l'e-mail qu'Express One envoie une fois le colis enregistré et parvenu dans son réseau.
@@ -82,7 +82,7 @@ La page Parcel Tracking d'Express One mentionne également le +36 1 8 777 444 et
 
 Un numéro à 13 chiffres n'est pas interrogé automatiquement chez Express One : [Peek](/) le soumet à d'autres transporteurs. Si aucun ne le connaît, Peek affiche « pas encore trouvé · Peek continue de vérifier » : appuie sur « Changer » et choisis « Express One ». Pour un numéro à 24 chiffres, Peek interroge Express One avec d'autres, comme [Austrian Post](carrier:austrian-post) ou [InPost](carrier:inpost), lorsque tu cherches depuis la Hongrie ; depuis un autre pays, seulement en dernier recours. Tu peux aussi coller un lien tracking.expressone.hu contenant `?plc_number=`, qui désigne directement Express One quel que soit le format.
 
-Les scans d'Express One indiquent une heure sans fuseau horaire : Peek les lit sur l'horloge du lieu du scan (heure de Hongrie pour les scans en Hongrie) et les affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »). Peek récupère le statut ainsi que, pour les scans de hub, la ville et le pays. `Successful delivery` correspond à livré et un trajet retour à retourné. Un scan inconnu garde le libellé d'Express One sans étape. Il n'y a ni date de livraison prévue, ni poids, ni point relais, et la barre de progression comme la signature ne sont pas reprises.
+Les scans d'Express One indiquent une heure sans fuseau horaire : Peek les lit sur l'horloge du lieu du scan (heure de Hongrie pour les scans en Hongrie) et les affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »). Peek récupère le statut ainsi que, pour les scans de hub, la ville et le pays. `Successful delivery` correspond à livré et un trajet retour à retourné. Un scan inconnu garde le libellé d'Express One sans étape.
 
 Peek interroge directement Express One jusqu'à toutes les 10 minutes, ou toutes les 2 minutes à partir de 6 h sur l'horloge du dernier scan (heure de Hongrie en Hongrie) le jour où Express One scanne le colis en livraison, tant que le colis est ouvert dans Peek ou le jour de la livraison avec les notifications activées ; sinon toutes les heures. Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Après deux jours sans nouvelle (12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), Peek passe à une vérification par heure. Pour les notifications, choisis « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après quatre jours sans scan en transit, hors douane ou incident signalé, Peek affiche « Aucune mise à jour depuis… », rappelle qu'« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et propose « Demande de l’aide à Express One ».
 

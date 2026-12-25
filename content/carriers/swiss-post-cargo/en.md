@@ -3,7 +3,7 @@ title: Swiss Post Cargo tracking: statuses, delivery and contact
 description: Track a Swiss Post Cargo freight shipment (formerly PostLogistics): barcode or reference lookup, status meanings, delivery to the kerb or ramp and contacts.
 slug: swiss-post-cargo-tracking
 published: 2026-10-12
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Swiss Post Cargo (formerly PostLogistics, trading under this brand since 1 March 2025) is Swiss Post's freight network for pallets and heavy goods carried by truck across Switzerland, Liechtenstein and abroad. Track the barcode or the reference the sender gave you on `tt.swisspost-cargo.com` or paste it in the box above (ordinary Swiss Post parcels belong on [Swiss Post's page](carrier:swiss-post)). Below: what `Data entry POST` and `Loaded for Delivery` mean, kerbside delivery rules and who to contact.
@@ -69,7 +69,7 @@ For Swiss Post letters and parcels (not Cargo), Swiss Post's line is +41 848 888
 
 A 20-digit barcode starting `00` belongs to whoever shipped it, not to one carrier, so [Peek](/) shows "Checking tracking services…" and names Swiss Post Cargo only if Swiss Post Cargo knows the number. A `PL-48291736` reference is asked of Swiss Post Cargo and TNT Italy, whose numbers can take the same shape. For any other reference of 6 to 40 letters and digits, pick Swiss Post Cargo with "Change", or paste a tt.swisspost-cargo.com or apv.swisspost-cargo.com Track & Trace link (`/public/trackandtrace/` followed by the number). A Swiss Post parcel number in such a link is tracked as Swiss Post.
 
-Peek shows the status and the history with the town of each scan on a map, with the delivery time. Times are read on Zurich time and shown in your device's time zone. `Loaded for Delivery` counts as out for delivery. The signature and photo rows fold into the delivery scan, without the picture. Peek has no expected delivery, weight or pickup point.
+Peek shows the status and the history with the town of each scan on a map, with the delivery time. Times are read on Zurich time and shown in your device's time zone. `Loaded for Delivery` counts as out for delivery. The signature and photo rows fold into the delivery scan.
 
 A reference shared by several shipments is read only while just one of them has scans from the last 60 days; otherwise Swiss Post Cargo doesn't find it (Peek shows "Waiting for Swiss Post Cargo" and, after two days, asks you to check the number), so use the barcode. While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6 a.m. Swiss time on the day Swiss Post Cargo scans the shipment out for delivery, while Swiss Post Cargo's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day), and can notify you of every scan, important steps or delivery day only. Otherwise, and after two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

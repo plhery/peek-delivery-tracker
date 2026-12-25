@@ -3,7 +3,7 @@ title: Seguimiento Quickpac: número de 18 dígitos y contacto
 description: Sigue un paquete Quickpac en Suiza con su código de 18 dígitos: en el rastreador inglés de Planzer, Shipped significa entregado. Contactos y recogidas.
 slug: seguimiento-quickpac
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Quickpac es un servicio suizo de paquetería integrado en Planzer Paket (Planzer Parcel en inglés) desde 2024 que entrega compras de tiendas a domicilio en códigos postales seleccionados de Suiza. Tu número de seguimiento de 18 dígitos te lo envía el remitente —normalmente en el correo de envío— y aparece bajo el código de barras del paquete. Introdúcelo en la [página de seguimiento de Quickpac](https://quickpac.ch/en/tracking) o pégalo en el recuadro superior.
@@ -87,7 +87,7 @@ No se puede llamar directamente al repartidor, y ninguna página confirma si el 
 
 ## Seguir un paquete Quickpac con Peek
 
-[Peek](/) reconoce al instante un código de 18 dígitos que empieza por `44` como Quickpac y lo consulta en el portal de Planzer; también funciona un enlace de quickpac.ch o tracking.app.planzer.ch. Muestra el estado, el historial, la entrega estimada, el peso, las dimensiones, la hora de entrega y el país de destino, y omite la dirección del destinatario. `Shipped` se traduce correctamente como entregado.
+[Peek](/) reconoce al instante un código de 18 dígitos que empieza por `44` como Quickpac y lo consulta en el portal de Planzer; también funciona un enlace de quickpac.ch o tracking.app.planzer.ch. Muestra el estado, el historial, la entrega estimada, el peso, las dimensiones, la hora de entrega y el país de destino. `Shipped` se traduce correctamente como entregado.
 
 Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos — y cada 2 minutos a partir de las 6:00 (hora suiza) el día en que sale a reparto, mientras responda el seguimiento de Planzer (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Si no, consulta cada hora. Tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), consulta cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin nuevos escaneos, Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el…» con la fecha) y, una vez superada «Etiqueta creada», también «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a Quickpac». Peek puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega». No puede contactar con Quickpac por ti.
 

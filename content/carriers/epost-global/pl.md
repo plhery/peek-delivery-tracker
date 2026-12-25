@@ -3,7 +3,7 @@ title: Śledzenie ePost Global: numery EPG, statusy i doręczenie
 description: Śledź paczkę ePost Global: jak wygląda numer EPG, co oznaczają angielskie statusy, kto doręcza przesyłki w Polsce i jak sprawdzać je w Peek.
 slug: sledzenie-epost-global
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ePost Global (`epostglobalshipping.com`) to amerykański konsolidator paczek międzynarodowych i przesyłek pocztowych z siedzibą w Kalifornii (`11137 Warland Drive, Cypress, CA 90630, USA`). Firma wywodzi się z działu *Express Postal Options (XPO)* koncernu R.R. Donnelley i od ponad 25 lat obsługuje logistykę transgraniczną: przyjmuje zamówienia ze sklepów internetowych w swoich centrach operacyjnych w USA, organizuje fracht lotniczy oraz odprawę celną, a ostatnią milę przekazuje ponad 100 operatorom pocztowym i kurierskim w przeszło 200 krajach i terytoriach (prowadzi też krajową sieć `eDGE` w USA i Kanadzie). Jej numery zaczynają się od `EPG` — wklej swój kod w polu powyżej. Własne wyszukiwarki przewoźnika działają pod adresami `epgtrack.com` (*EPG Track*) oraz `ppxtrack.com` (*PPX Track*); katalog Peek rozpoznaje ePost Global także pod nazwami `ePostGlobal`, `EPG`, `PPX Track`, `PPXTrack`, `RR Donnelley`, `RRD Donnelley` i `RRD International Logistics`.
@@ -99,7 +99,7 @@ Według `epostglobalshipping.com`:
 
 [Peek](/) natychmiast rozpoznaje numer złożony z `EPG` i 10–15 cyfr („Wykryty przewoźnik”) i odpytuje `epgtrack.com` bez zakładania konta ani podawania kodu pocztowego. Działa również wklejenie linku z `epgtrack.com` lub `ppxtrack.com`: Peek wyciąga z niego numer (pierwszy z listy, jeśli parametr `?id=` zawiera ich kilka). Gdy masz wyłącznie numer lokalnego partnera, wklej go tak samo — Peek obsługuje ponad 5 500 przewoźników.
 
-Peek pokazuje aktualny status, każdy skan z jego miejscem, kraj przeznaczenia oraz nazwę i numer partnera, gdy podaje je ePost Global. Pomija pasek postępu, kody pocztowe, numery magazynów lub ulic, referencję klienta oraz lotnicze listy przewozowe (`MAWB`); ponieważ `epgtrack.com` nie udostępnia przewidywanej daty dostawy, wagi ani potwierdzenia doręczenia, Peek ich nie wyświetla. Przycisk „Otwórz stronę przewoźnika ePost Global” otwiera twoją paczkę bezpośrednio na `epgtrack.com`.
+Peek pokazuje aktualny status, każdy skan z jego miejscem, kraj przeznaczenia oraz nazwę i numer partnera, gdy podaje je ePost Global. Ponieważ `epgtrack.com` nie udostępnia przewidywanej daty dostawy, wagi ani potwierdzenia doręczenia, Peek ich nie wyświetla. Przycisk „Otwórz stronę przewoźnika ePost Global” otwiera twoją paczkę bezpośrednio na `epgtrack.com`.
 
 Tracker publikuje godziny bez strefy czasowej. Peek odczytuje `Parcel Received and Processing` oraz `Parcel Shipped` według czasu stanu USA danego centrum (o ile cały stan leży w jednej strefie), wpisy PostNL bez kraju według zegara PostNL, wpisy europejskiej sieci GLS w czasie środkowoeuropejskim, a wpisy brytyjskiego partnera Royal Mail w czasie brytyjskim; pozostałe zdarzenia datuje na podstawie miejsca lub odcinka trasy. Wszystkie godziny widzisz w strefie swojego urządzenia, a na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida oś czasu kończy się informacją „Godziny w twojej strefie czasowej: …”.
 

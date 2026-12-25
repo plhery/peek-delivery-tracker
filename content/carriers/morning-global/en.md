@@ -3,7 +3,7 @@ title: Morning Global tracking: BR…MG numbers, statuses, contact
 description: Track a Morning Global (MG) parcel: BR…MG numbers, status meanings like Handed Over for Delivery, local delivery partners and customer service contact.
 slug: morning-global-tracking
 published: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Morning Global (MG), founded in 1987, is the international division of Morning Express Group, a Hong Kong courier group shipping parcels for online shops and marketplaces across more than 220 destinations. It usually hands your parcel to a local partner in your country for final delivery. Paste the tracking number the shop gave you (such as a `BR…MG` number) in the box above, or enter it on Morning Global's [Trace & Track page](https://www.morninglobal.com/trace-track/).
@@ -46,7 +46,7 @@ Morning Global's tracker lists the parcel's lines under `Shipment Journey`, each
 | `Out for Delivery` | On the delivery run. | "Out for delivery" |
 | `Delivered` | Delivered. | "Delivered" |
 
-When a line's description says more than its status, Peek shows the status, a colon, then the description, without phone numbers. Wording that isn't on this list is read by Peek's general rules, or shown with no step of its own.
+When a line's description says more than its status, Peek shows the status, a colon, then the description. Wording that isn't on this list is read by Peek's general rules, or shown with no step of its own.
 
 **Not found.** For a number it doesn't know, Morning Global's tracker answers `No shipment record was found for this tracking number.`
 
@@ -99,7 +99,7 @@ Morning Global gives no opening hours. Its tracker asks you to give your trackin
 
 [Peek](/) doesn't name Morning Global from a BR…MG or BS…MG number alone. Paste it all the same: Peek follows more than 5,500 carriers. It checks the number ("Checking tracking services…") and says "Morning Global has this parcel." when Morning Global's tracker knows it. A www.morninglobal.com tracking link with `tracking_number=` or `ydh=` files the parcel under Morning Global at once ("Detected carrier"). If Peek doesn't find it, tap "Change" and pick Morning Global under "Fits this number" or "All carriers", or use "Change carrier" on a parcel you've already added.
 
-Peek reads Morning Global's own tracker by the number alone, with no postcode. It shows the status, each line with its place, the destination country and the delivery time. It reads a line's time on the UTC offset given beside the country, a line without one on the clock of its place, a neighbouring line's or Hong Kong's, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. It leaves out the origin, the `Estimated Delivery`, the weight, the pieces and the `Reference`, so it shows no expected delivery date. When the result comes from Morning Global's own site, "Open the Morning Global website" opens the parcel on morninglobal.com (or on the Morning Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
+Peek reads Morning Global's own tracker by the number alone, with no postcode. It shows the status, each line with its place, the destination country and the delivery time. It reads a line's time on the UTC offset given beside the country, a line without one on the clock of its place, a neighbouring line's or Hong Kong's, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. When the result comes from Morning Global's own site, "Open the Morning Global website" opens the parcel on morninglobal.com (or on the Morning Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
 As Morning Global names no delivering partner, Peek follows the parcel on Morning Global's tracker to the end, even when a `BR…MG` number also passes the check digit postal numbers carry: it doesn't ask your country's post about it.
 

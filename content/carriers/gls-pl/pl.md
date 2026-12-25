@@ -3,7 +3,7 @@ title: Śledzenie GLS Polska: statusy, punkty GLS, automaty i pomoc
 description: Śledź paczkę GLS Polska: numer paczki lub Track-ID, kod pocztowy, statusy, punkty GLS i automaty ORLEN Paczka, FlexDeliveryService, reklamacje i kontakt.
 slug: sledzenie-gls-polska
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS Polska (*General Logistics Systems Poland Sp. z o.o.* z siedzibą w Głuchowie koło Poznania i centralną sortownią w Strykowie pod Łodzią) prowadzi około 50 filii oraz ponad 26 000 punktów odbioru i nadania w całym kraju — w tym ponad 18 000 punktów GLS (wśród nich wszystkie 11 000 sklepów Żabka) oraz około 8 000 współdzielonych całodobowych automatów paczkowych [ORLEN Paczka](carrier:orlen-paczka). Paczkę sprawdzisz na [polskiej stronie śledzenia paczek GLS](https://gls-group.com/PL/pl/sledzenie-paczek/) po numerze paczki albo kodzie Track-ID, lub wklejając numer w polu powyżej.
@@ -78,7 +78,7 @@ Wklej numer w [Peek](/). Numery 11- i 12-cyfrowe stosuje kilku przewoźników, w
 
 Pole „Kod pocztowy odbiorcy” ma etykietę „Opcjonalnie”, ale GLS pokazuje skany wyłącznie z nim, o czym informuje podpis: „GLS Poland pokazuje skany tylko po podaniu kodu pocztowego odbiorcy.” Bez niego Peek dostaje od GLS tylko status, bez skanów: w międzyczasie pyta o nie inne usługi śledzenia, a na stronie paczki oferuje „Dodaj kod pocztowy”. Na koncie Peek raz próbuje ostatnio wpisanego kodu dla paczki GLS Poland albo kodu z ostatniej przesyłki. Jeśli GLS nie odnajdzie paczki z tym kodem, Peek o tym informuje i proponuje „Zmień kod pocztowy”. Dopóki GLS czeka na kod lub nie znajduje z nim paczki, a nic innego nie odpowiada przez dobę, Peek sprawdza raz dziennie; dodanie lub zmiana kodu uruchamia kontrolę od razu. Kod pocztowy trafia do GLS i w razie potrzeby do usług śledzenia i nigdy nie pojawia się w udostępnianych linkach.
 
-Z kodem pocztowym widzisz status, lokalizację każdego skanu na mapie, przewidywany dzień, wagę, godzinę doręczenia, a w punkcie GLS jego nazwę i adres. Imię, adres, dane kontaktowe, podpis i numer referencyjny nadawcy są pomijane. Peek odczytuje angielski serwis GLS zamiast strony polskiej: `W doręczeniu` widnieje tam jako `In delivery`, a `Paczka została doręczona` jako `The parcel has been delivered.`. Dotarcie do punktu GLS lub automatu pokazuje status „Do odbioru”. Godziny odczytywane są w czasie polskim.
+Z kodem pocztowym widzisz status, lokalizację każdego skanu na mapie, przewidywany dzień, wagę, godzinę doręczenia, a w punkcie GLS jego nazwę i adres. Peek odczytuje angielski serwis GLS zamiast strony polskiej: `W doręczeniu` widnieje tam jako `In delivery`, a `Paczka została doręczona` jako `The parcel has been delivered.`. Dotarcie do punktu GLS lub automatu pokazuje status „Do odbioru”. Godziny odczytywane są w czasie polskim.
 
 Peek sprawdza GLS mniej więcej raz na godzinę, także w dniu doręczenia (po nieudanej próbie co 4 godziny); po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy śledzi paczkę tylko przez usługi śledzenia, sprawdza co godzinę, a po dniu bez zmian co 3 godziny. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

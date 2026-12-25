@@ -3,7 +3,7 @@ title: 17FEIA Sendungsverfolgung: FEI…YQ-Nummern und Status
 description: 17FEIA-Paket (一起飞) aus China verfolgen: Aufbau der FEI…YQ-Nummer, Bedeutung der Statuszeilen, Zusteller vor Ort, Zoll und Anzeige in Peek.
 slug: 17feia-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 17FEIA (一起飞, auch Shanghai Hongshan International Logistics, 上海宏杉国际物流) ist ein chinesisches Logistikunternehmen. Es nimmt Pakete in seinem Lager in Shenzhen oder Shanghai entgegen, befördert sie aus China heraus und übergibt sie nach dem Einfuhrzoll an einen Paketdienst für die Zustellung. Die Sendungsnummern beginnen mit `FEI` und enden auf `YQ`. Füge deine Nummer oben ein oder nutze den eigenen Tracker von 17FEIA unter www.17feia.com. Die Nummer kommt von demjenigen, der die Sendung verschickt hat: dem Verkäufer oder dem Weiterleitungsdienst aus China.
@@ -48,7 +48,7 @@ Der Datensatz von 17FEIA versieht die meisten Einträge mit einem kurzen chinesi
 
 **Zwei Zeilen ohne Statuswechsel.** `Estimated departure date:` mit einem Datum (`预计起飞日期`) ist eine Planung vor dem Flug, kein Scan: Peek lässt sie weg. `Flight delayed.` (`航班延误`) meldet eine Flugverspätung: Peek behält den Status der vorherigen Zeile bei.
 
-**Der Fortschrittsbalken.** Die Tracking-Seite von 17FEIA zeigt außerdem einen Balken von `仓库收货` (Lagereingang) über `飞机起飞` (Abflug) und `飞机落地` (Landung) bis `成功签收` (unterschrieben/zugestellt). Peek übernimmt den Balken nicht, führt eine Zeile mit `成功签收` aber als „Zugestellt“.
+**Der Fortschrittsbalken.** Die Tracking-Seite von 17FEIA zeigt außerdem einen Balken von `仓库收货` (Lagereingang) über `飞机起飞` (Abflug) und `飞机落地` (Landung) bis `成功签收` (unterschrieben/zugestellt). Eine Zeile mit `成功签收` führt Peek als „Zugestellt“.
 
 **Zeilen des ausliefernden Paketdienstes.** Nach der Übergabe kann der 17FEIA-Tracker die Scans des Zustellers unter dem Etikett `运输途中` (unterwegs) in dessen Worten und mit dessen Ort weitergeben – etwa DHL (`The international shipment has been processed in the export parcel center`), UPS in den USA (`Arrived at Facility`, `Departed from Facility`, `On the Way, Delivery will be delayed by one business day.`) oder einen britischen Partner (`Shipment received in depot`). Peek wertet sie anhand ihres Wortlauts aus: Ein Depot-Eingang bleibt „Unterwegs“, während Zustellung oder Auslieferung den Status weitersetzen.
 
@@ -88,7 +88,7 @@ Auf [17feia.com](https://www.17feia.com/) stehen (Stand: 23. Dezember 2026) die 
 
 Jede andere Nummer, etwa die des lokalen Zustellers, kannst du ebenso einfügen: Peek verfolgt über 5500 Paketdienste. Passt das Format zu mehreren Diensten ohne Eindeutigkeit, zeigt Peek „Tracking-Dienste werden geprüft…“, während es nachfragt; passt es zu keinem, prüft Peek die Nummer nach dem Hinzufügen. Um den Dienst selbst zu wählen, tippe auf „Ändern“ und suche nach `17FEIA`, `Feia` oder `一起飞`, oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket. Peek fragt 17FEIA nur nach Nummern aus `FEI`, zwei Buchstaben, zehn Ziffern und zwei Buchstaben: Bei jedem anderen Format meldet die Zeile, 17FEIA „vergibt keine Nummern wie diese“.
 
-Peek zeigt den Status, die Zeilen im Englisch von 17FEIA samt Ort (wo angegeben) und das Zielland. Lagerschritte liest es nach Pekinger Zeit und weitergeleitete Scans aus Ländern mit einer Zeitzone (oder einzelnen US-Bundesstaaten mit einer Zeitzone) nach deren Ortszeit, umgerechnet in die Zeitzone deines Geräts. Flug- und Zollzeilen nennen keinen Ort: Peek liest sie auf der Uhr der Zeilen daneben, nach Pekinger Zeit, bis eine Zeile die Ankunft des Flugs meldet, danach nach der Uhr des ausliefernden Paketdienstes, wenn 17FEIA dessen Scans weitergibt, sonst nach der deines Landes. Diese Zeiten können ein paar Stunden abweichen. Fortschrittsbalken, Herkunft, Postleitzahlen und Gewicht lässt Peek weg. 17FEIA liefert weder Liefertermin noch Servicenamen, Absender- oder Empfängerdaten oder Zustellnachweis.
+Peek zeigt den Status, die Zeilen im Englisch von 17FEIA samt Ort (wo angegeben) und das Zielland. Lagerschritte liest es nach Pekinger Zeit und weitergeleitete Scans aus Ländern mit einer Zeitzone (oder einzelnen US-Bundesstaaten mit einer Zeitzone) nach deren Ortszeit, umgerechnet in die Zeitzone deines Geräts. Flug- und Zollzeilen nennen keinen Ort: Peek liest sie auf der Uhr der Zeilen daneben, nach Pekinger Zeit, bis eine Zeile die Ankunft des Flugs meldet, danach nach der Uhr des ausliefernden Paketdienstes, wenn 17FEIA dessen Scans weitergibt, sonst nach der deines Landes. Diese Zeiten können ein paar Stunden abweichen. 17FEIA liefert weder Liefertermin noch Servicenamen, Absender- oder Empfängerdaten oder Zustellnachweis.
 
 Nennt 17FEIA DPD Germany, DHL oder FedEx mit einer Nummer im Format dieses Paketdienstes, zeigt die Paketkarte das an (etwa „Zustellung durch DPD Germany“) und führt diese Nummer hinter der von 17FEIA auf. Solange dieser Paketdienst nur die Ankündigung ohne eigenen Scan hat, steht dort „Bei … angekündigt, noch nicht eingetroffen“. Sobald er einen Scan zeigt, der mindestens so aktuell ist wie der letzte von 17FEIA, verfolgt Peek das Paket dort weiter und behält den 17FEIA-Verlauf. Ist der 17FEIA-Tracker nicht erreichbar, fragt Peek stattdessen Tracking-Dienste ab und zeigt deren Verlauf in deren Worten.
 

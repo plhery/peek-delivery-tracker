@@ -3,7 +3,7 @@ title: Rastreamento GLS Itália: códigos, status e pontos GLS
 description: Rastreie encomendas da GLS na Itália: formatos de código, status em inglês explicados, entregas não realizadas, GLS Points, giacenza, reclamações e contatos.
 slug: rastreamento-gls-italia
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A GLS Itália é o braço italiano do grupo GLS, uma rede de depósitos locais (cada unidade chamada *Sede*) operados em franquia sob a GLS Italy S.p.A. Você pode rastrear um pacote na [página Track & Trace da GLS](https://gls-group.com/IT/en/online-services/track-trace/), no app gratuito da GLS ou colando o código na caixa acima. O código vem do remetente (geralmente a loja) quando o pacote sai.
@@ -83,7 +83,7 @@ O [Peek](/) consulta a GLS Itália para códigos de duas letras e nove dígitos,
 
 Os horários da GLS Itália não trazem fuso: o Peek lê no horário italiano e mostra o histórico oficial. Quando a leitura mais recente tem data sem hora, o Peek complementa as datas pelos serviços universais de rastreamento. O peso também aparece.
 
-Como previsão de entrega, o Peek exibe o dia anunciado por uma leitura do depósito (o próximo dia útil ou nos próximos dias úteis) ou a data que você agenda para reentrega após uma entrega não realizada — registrada pela GLS como `Consegna prenotata il` seguida da data, em italiano mesmo entre textos em inglês. Quando a GLS deixa o pacote em um GLS Point, aparecem o nome e o endereço do ponto. Não aparecem o remetente nem seu nome; a cidade informada pela GLS marca o fim da rota apenas no seu mapa, nunca em links compartilhados. Pacotes reencaminhados ou devolvidos sob novo código não são seguidos adiante, e envios antigos retornam como não encontrados.
+Como previsão de entrega, o Peek exibe o dia anunciado por uma leitura do depósito (o próximo dia útil ou nos próximos dias úteis) ou a data que você agenda para reentrega após uma entrega não realizada — registrada pela GLS como `Consegna prenotata il` seguida da data, em italiano mesmo entre textos em inglês. Quando a GLS deixa o pacote em um GLS Point, aparecem o nome e o endereço do ponto. A cidade informada pela GLS marca o fim da rota apenas no seu mapa, nunca em links compartilhados. Pacotes reencaminhados ou devolvidos sob novo código não são seguidos adiante, e envios antigos retornam como não encontrados.
 
 ## Perguntas frequentes sobre rastreamento GLS na Itália
 

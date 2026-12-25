@@ -3,7 +3,7 @@ title: Rastreio Jadlog: códigos de 14 dígitos, Pickup e Predict
 description: Segue uma encomenda Jadlog no Brasil: números de 14 dígitos, estados em português e Geopost, pontos Pickup, SMS Predict de 1 hora e contactos.
 slug: rastreio-jadlog
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Jadlog é um dos maiores operadores brasileiros de encomendas expresso e logística para comércio eletrónico e a filial brasileira do grupo europeu Geopost (juntamente com DPD, Chronopost, SEUR, BRT e Speedy). No Brasil conta com mais de 500 franquias que cobrem cerca de 5 000 municípios, mais de 7 000 veículos e mais de 4 000 lojas parceiras Jadlog Pickup. Podes acompanhar um envio no campo `RASTREIE SUA ENCOMENDA` na [página inicial da Jadlog](https://www.jadlog.com.br/jadlog/home), ou colar o código de 14 dígitos na caixa acima.
@@ -71,7 +71,7 @@ A página [Atendimento da Jadlog](https://www.jadlog.com.br/jadlog/atendimento) 
 
 Como várias transportadoras Geopost/DPD partilham números de 14 dígitos em todo o mundo, o [Peek](/) usa a tua localização para decidir a quem perguntar primeiro. No Brasil, o Peek pergunta primeiro à Jadlog entre os candidatos de 14 dígitos (antes das unidades europeias DPD, Chronopost, SEUR e BRT) e mostra «Jadlog tem esta encomenda.» assim que a Jadlog a confirma. Fora do Brasil, o Peek usa a Jadlog como último recurso — pergunta primeiro às transportadoras europeias Geopost e consulta a Jadlog se nenhuma tiver o número. Colar um link `jadlog.com.br/jadlog/captcha?cte=` identifica diretamente a Jadlog em qualquer lugar; caso contrário toca em «Alterar» ao adicionar ou em «Alterar transportadora» na página da encomenda e seleciona Jadlog (pesquisar «DPD Brazil» também a encontra).
 
-O Peek consulta diretamente a API pública de rastreio da Geopost para a Jadlog sem pedir código postal nem CPF. Mostra a etapa atual («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Em distribuição», «Entregue»), o histórico resumido de registos (em inglês da API Geopost ou em português quando vindo do rastreio local da Jadlog) e a hora de entrega. Datas estimadas, peso, moradas de pontos Jadlog Pickup e nomes ou assinaturas do destinatário não aparecem no Peek.
+O Peek consulta diretamente a API pública de rastreio da Geopost para a Jadlog sem pedir código postal nem CPF. Mostra a etapa atual («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Em distribuição», «Entregue»), o histórico resumido de registos (em inglês da API Geopost ou em português quando vindo do rastreio local da Jadlog) e a hora de entrega.
 
 Enquanto manténs a encomenda aberta no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica até de 10 em 10 minutos; no dia em que sai para distribuição, de 2 em 2 minutos a partir das 6 h locais, enquanto o rastreio da Jadlog responder. Nos restantes casos verifica de hora em hora. Após 12 horas só em «Etiqueta criada» ou «Aceite pela transportadora», ou dois dias sem novidades, verifica de hora em hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». Quando o rastreio da Jadlog não responde e o Peek acompanha a encomenda apenas por serviços de rastreio, verifica de hora em hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia de distribuição enquanto a mantiveres aberta ou com notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

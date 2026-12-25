@@ -3,7 +3,7 @@ title: Suivi LSO : numéros d’envoi, statuts et livraisons
 description: Suivre un colis LSO (Lone Star Overnight) : format du numéro d’envoi, signification des statuts, délais de livraison, réclamations et contact LSO.
 slug: suivi-lso
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 LSO, abréviation de Lone Star Overnight, est un transporteur régional basé au Texas qui livre dans tout le Texas et l’Oklahoma ainsi que dans les grandes zones métropolitaines de Louisiane, d’Arkansas, du Kansas et du Missouri. Pour suivre un colis, saisis son numéro sur la [page de suivi de LSO](https://www.lso.com/tracking) ou colle-le dans le champ ci-dessus. LSO appelle ce code « airbill number », et c’est la boutique ou l’expéditeur ayant réservé l’envoi qui le détient.
@@ -72,7 +72,7 @@ Garde le numéro d’envoi sous la main. La page des jours fériés de LSO indiq
 
 [Peek](/) reconnaît immédiatement LSO pour un numéro au format `ZY0`. Un lien de suivi venant de `lso.com/tracking` (avec `airbillnos=`) ou de `app.lso.com/tracking` (avec `barcodes=`) fonctionne aussi. Aucun compte, code postal ni numéro de téléphone n’est requis.
 
-Peek ne peut pas lire directement le suivi propre de LSO. Il suit donc les colis LSO via des services de suivi et affiche le statut et l’historique que ces services détiennent, dans leur propre formulation. Cet historique a souvent plusieurs heures de retard sur la page de LSO, et pour certains colis rien n’apparaît encore. Peek n’affiche ni preuve de livraison ni point de retrait pour LSO, et n’indique une date de livraison prévue que lorsque 17TRACK, l’un de ces services, relaie l’estimation de LSO.
+Peek ne peut pas lire directement le suivi propre de LSO. Il suit donc les colis LSO via des services de suivi et affiche le statut et l’historique que ces services détiennent, dans leur propre formulation. Cet historique a souvent plusieurs heures de retard sur la page de LSO, et pour certains colis rien n’apparaît encore. Peek n’indique une date de livraison prévue que lorsque 17TRACK, l’un de ces services, relaie l’estimation de LSO.
 
 Peek vérifie toutes les heures, toutes les 3 heures dès qu’une journée passe sans nouveau scan, toutes les 6 heures si le colis reste à « Étiquette créée » pendant sept jours, et jusqu’à toutes les 15 minutes le jour où le colis passe en livraison, tant que tu gardes le colis ouvert dans Peek ou si les notifications sont activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

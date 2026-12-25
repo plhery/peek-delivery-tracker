@@ -4,7 +4,7 @@ description: How to get parcels delivered to a locker and open one: Amazon, InPo
 slug: parcel-locker-collection-code
 picture: A bank of parcel lockers with one door open, a phone showing a code, and Pip stepping out.
 published: 2026-10-17
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 To get a parcel delivered to a collection locker, choose a locker at checkout (such as an Amazon Locker, an InPost or Evri locker, or your free Australia Post Parcel Locker address from MyPost), or move a parcel there later: Evri lets some parcels be diverted to a locker while they're out for delivery, and USPS offers a Smart Locker when you book a redelivery. Once tracking shows the parcel is inside, the carrier sends a one-time PIN, QR code or barcode to scan or enter at the locker screen (Canada Post puts a key in your mailbox instead). Most lockers hold parcels for 2 to 5 days — 3 days at Amazon, InPost UK and Evri. After that, a post office counter takes over at USPS, Canada Post and Australia Post, while Amazon and InPost send the parcel back.
@@ -136,7 +136,7 @@ When the carrier names the pickup point, the parcel's page shows it under "Picku
 
 Notifications tell you when a parcel is ready for pickup and, if the carrier says how long it's kept, remind you the day before the last day. There's also an optional email, off until you switch it on, that can do the same and tells you when a parcel is delivered.
 
-Peek doesn't show or store the code that opens the locker. It comes only from the carrier's text, email or app. Paste a 6-digit code into Peek without choosing a carrier and Peek says "That looks like a pickup code" and asks for the tracking number instead, which is in the shipping email.
+The code that opens the locker comes in the carrier's text, email or app. Paste a 6-digit code into Peek without choosing a carrier and Peek says "That looks like a pickup code" and asks for the tracking number instead, which is in the shipping email.
 
 An Amazon order delivered by Amazon itself shows its tracking only in your Amazon account: see [Amazon orders](guide:amazon-orders). An InPost number, for one, can be 24 digits; other shapes are in [tracking number formats](guide:tracking-number-formats).
 

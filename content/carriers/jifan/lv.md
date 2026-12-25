@@ -3,7 +3,7 @@ title: Jifan izsekošana: JFGJ numuri, atzīmes un Pekinas laiks
 description: Sekojiet Jifan (吉凡国际物流) pakai no Ķīnas uz ASV: JFGJ…CN formāts, statusu nozīmes, UPS piegāde, Pekinas laika zīmogi un kad jautāt pārdevējam.
 slug: jifan-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, jeb 吉凡国际物流) — ir Šeņdžeņā 2017. gadā dibināts loģistikas uzņēmums, kas sūta pakas no Ķīnas uz Amerikas Savienotajām Valstīm pa gaisu un pa jūru; kā tas norāda, tā pakas līdz 68 kg ASV piegādā UPS. Tā izsekošanas numuri atbilst formātam `JFGJ` + deviņi cipari + `CN`. Ielīmējiet savējo augstāk esošajā lodziņā vai pārbaudiet to ar lielajiem burtiem [Jifan izsekotājā](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Lapa ir tikai ķīniešu valodā, bez kontaktformas, tērzēšanas vai palīdzī
 
 Jebkuru citu pārdevēja doto numuru vienalga ielīmējiet: Peek seko vairāk nekā 5 500 pārvadātājiem. Ja numura forma nenorāda uz vienu, Peek jautā izsekošanas servisiem, kamēr to pievienojat vai uzreiz pēc tam. Ja tie nenosauc pārvadātāju, pieskarieties "Change" un izvēlieties pārdevēja nosaukto, vai izmantojiet "Change carrier" jau pievienotai pakai. Peek lasa Jifan izsekotāju tikai JFGJ numuriem: ja citam numuram izvēlaties Jifan, pārvadātāja rinda paziņo, ka Jifan "doesn’t issue numbers like this one".
 
-Peek nolasa paku no Jifan izsekotāja: tās statusu, katru rindu izsekotāja angļu valodā un valsti, uz kuru tā dodas. Kad rinda ASV sākas ar pilsētu un štatu, Peek padara tos par skenējuma vietu un izlaiž ZIP kodu. Katrs laiks tiek lasīts kā Pekinas laiks un rādīts jūsu ierīces laika joslā; vietnē peektracker.com, kā arī iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu.
+Peek nolasa paku no Jifan izsekotāja: tās statusu, katru rindu izsekotāja angļu valodā un valsti, uz kuru tā dodas. Kad rinda ASV sākas ar pilsētu un štatu, Peek padara tos par skenējuma vietu. Katrs laiks tiek lasīts kā Pekinas laiks un rādīts jūsu ierīces laika joslā; vietnē peektracker.com, kā arī iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu.
 
 Peek statuss seko jaunākajai rindai, ko tas saprot, un kopsavilkuma statusam (`运输途中`) tikai tad, kad tas nesaprot nevienu. Rinda, ko Peek nepazīst, tiek lasīta pēc tās vārdiem.
 

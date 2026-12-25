@@ -3,7 +3,7 @@ title: Śledzenie DAO: statusy, daoSHOP i nieudane doręczenia
 description: Śledź paczkę DAO w Danii: gdzie znaleźć 20-cyfrowy numer, co oznaczają statusy, doręczenia nocne, odbiór w daoSHOP, reklamacje i kontakt z DAO.
 slug: sledzenie-dao
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DAO (Dansk Avis Omdeling) to duński przewoźnik roznoszący gazety od 1921 roku, który dostarcza paczki ze sklepów internetowych nocą pod drzwi albo do punktu odbioru daoSHOP. Wpisz numer przesyłki na stronie DAO „Track your parcel”, w aplikacji dao albo wklej go w pole powyżej. Numer pochodzi z maila wysyłkowego sklepu albo z SMS-a i e-maila od DAO.
@@ -88,7 +88,7 @@ Skany DAO nie mają strefy czasowej: Peek odczytuje je według zegara miejsca sk
 
 Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika DAO o pomoc”.
 
-Możesz włączyć powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Dla przesyłki wysłanej za granicę widoczny jest numer partnera, a gdy link DAO wskazuje przewoźnika z listy Peek, przesyłkę można śledzić tam. DAO nie podaje przewidywanej daty doręczenia ani wagi. Peek nie pokazuje 5-cyfrowego kodu odbioru (wysyłanego przez DAO SMS-em/e-mailem lub widocznego w aplikacji dao). Peek nie może skontaktować się z DAO w Twoim imieniu.
+Możesz włączyć powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Dla przesyłki wysłanej za granicę widoczny jest numer partnera, a gdy link DAO wskazuje przewoźnika z listy Peek, przesyłkę można śledzić tam. DAO nie podaje przewidywanej daty doręczenia ani wagi. Peek nie może skontaktować się z DAO w Twoim imieniu.
 
 ## Pytania o śledzenie DAO
 

@@ -3,7 +3,7 @@ title: Śledzenie Metropolitan Warehouse (MWD): dostawy mebli
 description: Śledź zamówienie Metropolitan Warehouse & Delivery (MWD): 12-cyfrowy numer, statusy, umawianie dostawy, 30 dni na zgłoszenie szkody i kontakt.
 slug: sledzenie-metropolitan-warehouse
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Metropolitan Warehouse & Delivery (MWD) to rodzinna amerykańska firma specjalizująca się w dostawach mebli i logistyce 3PL, założona w 1989 roku w Perth Amboy w stanie New Jersey. Poprzez 47 hubów i terminali przeładunkowych doręcza meble do domów dla sklepów internetowych, marek meblarskich i projektantów w 48 przyległych stanach USA. Wpisz 12-cyfrowy numer na [stronie śledzenia MWD](https://www.gomwd.com/track-a-shipment) albo wklej go w pole powyżej.
@@ -81,7 +81,7 @@ Według [strony kontaktowej MWD](https://www.gomwd.com/contact-us):
 
 [Peek](/) nie rozpozna MWD po samym układzie cyfr, bo dwanaście cyfr pasuje do wielu przewoźników ([dlaczego formaty się nakładają](guide:tracking-number-formats)). Mimo to wklej numer: Peek śledzi ponad 5500 przewoźników. **W Stanach Zjednoczonych** przy numerze zaczynającym się od `00` pyta też MWD i wyświetla „Metropolitan Warehouse & Delivery ma tę przesyłkę.”, gdy MWD prowadzi zamówienie. **Poza USA** Peek traktuje MWD jako ostateczność: najpierw pyta innych możliwych przewoźników, a do MWD sięga dopiero wtedy, gdy żaden z nich numeru nie zna. Numer wpisany w pole na tej stronie trafia najpierw do MWD, gdziekolwiek jesteś. Możesz też wskazać Metropolitan Warehouse & Delivery przez „Zmień” przy dodawaniu lub „Zmień przewoźnika” na już dodanej przesyłce (wyszukanie „MWD” także go znajdzie). Spacje są akceptowane; wklej same cyfry, bo Peek nie ma reguły dla linków MWD.
 
-Peek odczytuje bezpośrednio tracker MWD: status, historię w angielskim brzmieniu MWD, miasto i stan każdego wpisu na mapie oraz wagę, w kilogramach lub funtach zależnie od ustawień. Każdą godzinę pokazuje w strefie czasowej Twojego urządzenia i podaje tę strefę pod historią. Pomija numery referencyjne zamówienia i klienta, numer PRO partnera, liczbę sztuk, objętość i pasek postępu. Nie pokazuje przewidywanej daty dostawy, potwierdzenia doręczenia ani mapy na żywo z ekipą i nie śledzi przewoźników partnerskich.
+Peek odczytuje bezpośrednio tracker MWD: status, historię w angielskim brzmieniu MWD, miasto i stan każdego wpisu na mapie oraz wagę, w kilogramach lub funtach zależnie od ustawień. Każdą godzinę pokazuje w strefie czasowej Twojego urządzenia i podaje tę strefę pod historią. Peek nie śledzi przewoźników partnerskich.
 
 Peek sprawdza bezpośrednio w MWD nawet co 10 minut, gdy masz otwarte zamówienie lub w dniu dostawy z włączonymi powiadomieniami, oraz co 2 minuty od 6:00 czasu lokalnego w dniu pojawienia się statusu `Arrived at Delivery Location`; w przeciwnym razie co godzinę. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Po 12 godzinach w stanie „Zarejestrowana” lub „Przyjęta przez przewoźnika”, albo po dwóch dniach bez nowych wpisów, sprawdza co godzinę nawet przy otwartym ekranie, a po siedmiu dniach nadal w stanie „Zarejestrowana” — co 6 godzin. Przez zewnętrzne usługi śledzenia odpytuje co godzinę, co 3 godziny po dniu ciszy i do co 15 minut w dniu dostawy. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

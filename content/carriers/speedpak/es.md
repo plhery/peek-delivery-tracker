@@ -3,7 +3,7 @@ title: SpeedPAK seguimiento: paquetes de eBay, estados y contacto
 description: Sigue tu paquete SpeedPAK de eBay: cómo es el número de 28 caracteres, qué significa cada estado en inglés, quién lo entrega y a quién preguntar si se para.
 slug: speedpak-seguimiento
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedPAK es el servicio de envíos internacionales de eBay, gestionado con la empresa logística Orange Connex y pensado para paquetes que salen de China. Su número tiene 28 caracteres y empieza por ES, EE o EX: escríbelo en la web de seguimiento de Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), o pégalo en la casilla de arriba. En eBay, el número aparece como un vínculo junto al artículo, en tu «Historial de compras».
@@ -83,7 +83,7 @@ eBay publica el mismo correo, con el horario en hora de China, en una página pa
 
 ## Rastrear un paquete SpeedPAK con Peek
 
-[Peek](/) reconoce al momento un número de 28 caracteres que empieza por ES, EE o EX, porque ningún otro transportista usa esa forma. También puedes pegar un enlace de orangeconnex.com u orangeconnex.cn que lleve el número dentro. Muestra el estado, el historial con la ciudad y el país de cada escaneo, el país de destino, la hora de entrega y la empresa que reparte, con su número. No muestra fecha de entrega prevista ni punto de recogida.
+[Peek](/) reconoce al momento un número de 28 caracteres que empieza por ES, EE o EX, porque ningún otro transportista usa esa forma. También puedes pegar un enlace de orangeconnex.com u orangeconnex.cn que lleve el número dentro. Muestra el estado, el historial con la ciudad y el país de cada escaneo, el país de destino, la hora de entrega y la empresa que reparte, con su número.
 
 Cuando SpeedPAK nombra a la empresa de reparto, Peek puede consultarla y pasar a ella en cuanto muestre avances más recientes. El paquete conserva el número que añadiste, su página dice «Entrega con» y el nombre de esa empresa, y muestra el número propio de esta con un enlace a su seguimiento. Mientras Peek encuentre el paquete solo anunciado a esa empresa, sin ningún escaneo suyo, la página dice en su lugar «Anunciado a …, aún no recibido». Depende de lo que publique SpeedPAK, así que no ocurre con todos los paquetes.
 

@@ -3,7 +3,7 @@ title: Seguimiento Yusuda: números SYD…YQ, plazos y entrega
 description: Sigue un paquete Yusuda desde China a España: formato SYD…YQ y XM, plazos orientativos, aduanas UE, pasos programados y contacto del transportista.
 slug: seguimiento-yusuda
 published: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Yusuda — oficialmente Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, también llamada YUSUDA Global Logistics y `裕速达`) — es un transitario de Cantón (Guangzhou, China). Envía paquetes de comercio electrónico hacia Europa (incluidas España, Francia, Alemania, Italia, Países Bajos y Reino Unido), Estados Unidos y Canadá, y los traspasa a una red local tras la aduana. Pega tu número `SYD…YQ` o tu referencia `XM` arriba, o introdúcelo en el buscador de `www.ysdhy.cn`. ¿Aún sin código? Mira [cómo encontrar tu número de seguimiento](guide:find-tracking-number).
@@ -83,7 +83,7 @@ Omite el formulario de esa página: el propio sitio aclara que es un formulario 
 
 Pega tu número `SYD…YQ` o tu referencia `XM` en [Peek](/). Si Yusuda no sale solo, pulsa «Cambiar» al añadirlo (o «Cambiar transportista» después) y elige Yusuda (también aparece buscando `YUSUDA` o `裕速达`).
 
-Peek muestra la etapa, los escaneos con su lugar en tu zona horaria (convertidos desde la hora de Pekín), el país de destino y el repartidor local cuando Yusuda facilita su número, manteniendo separados de los escaneos reales los pasos escritos de antemano. El botón «Abrir la web de Yusuda» abre tu envío en el rastreador de Yusuda. Peek no muestra fecha estimada de entrega, peso, firma ni justificante de entrega, y no puede contactar con Yusuda ni con la tienda por ti.
+Peek muestra la etapa, los escaneos con su lugar en tu zona horaria (convertidos desde la hora de Pekín), el país de destino y el repartidor local cuando Yusuda facilita su número, manteniendo separados de los escaneos reales los pasos escritos de antemano. El botón «Abrir la web de Yusuda» abre tu envío en el rastreador de Yusuda. Peek no puede contactar con Yusuda ni con la tienda por ti.
 
 ## Preguntas frecuentes sobre Yusuda
 

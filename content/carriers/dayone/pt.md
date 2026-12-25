@@ -3,7 +3,7 @@ title: Seguimento DayOne: números DOT, estados e quem entrega
 description: Acompanha uma encomenda DayOne da China: formato de um número DOT, significado dos estados no DayOneTrack, quem entrega e a quem perguntar em atrasos.
 slug: seguimento-dayone
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DayOne é o armazém que expede da China as encomendas online de uma loja. Não é uma transportadora: descreve-se como «the order fulfillment warehouse, not a courier delivery service provider». Outras empresas transportam a encomenda e o seguimento da DayOne, [DayOneTrack](https://www.dayonetrack.com/), em inglês e chinês, mostra os respetivos registos. Pesquisa aí o teu número DOT ou cola-o na caixa acima. A loja fornece-te esse número junto com os dados de envio do pedido.
@@ -100,7 +100,7 @@ O [Peek](/) identifica logo a DayOne num número DOT com 16 dígitos («Transpor
 
 O Peek lê diretamente o site da DayOne tanto para números `DOT0` como para números `DOT1`: estado, cada registo com o local, país de destino e hora de entrega.
 
-Quando a DayOne fornece o fuso horário de um registo, o Peek utiliza-o. Sem fuso, calcula a hora a partir do local ou dos registos vizinhos (a do teu país assim que surge um registo de chegada). Mostra cada hora no fuso do teu dispositivo. Omite códigos postais e o `Reference Number` da loja. A DayOne não dá data prevista de entrega nem peso.
+Quando a DayOne fornece o fuso horário de um registo, o Peek utiliza-o. Sem fuso, calcula a hora a partir do local ou dos registos vizinhos (a do teu país assim que surge um registo de chegada). Mostra cada hora no fuso do teu dispositivo. A DayOne não dá data prevista de entrega nem peso.
 
 O site da DayOne não mostra o número da empresa que entrega, mas a resposta técnica inclui-o por vezes. O Peek consulta então também essa empresa: o correio do teu país para um número postal (duas letras, nove dígitos, duas letras) como Royal Mail, USPS, Canada Post, An Post ou Australia Post, ou a única transportadora indicada pelo formato, como a YunExpress para números `YT`. Assim que essa transportadora mostrar um registo pelo menos tão recente como o último da DayOne, o Peek acompanha a encomenda lá, mostra esse número junto ao DOT e preserva o histórico da DayOne.
 

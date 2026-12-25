@@ -3,7 +3,7 @@ title: Roadie 物流查询：1R 单号格式、状态与送达照片
 description: 查询美国 Roadie（UPS 旗下）当日达与次日达配送：了解 1R 单号格式、追踪状态含义、邮编解锁送达照片以及客服联系方式。
 slug: roadie-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 Roadie 是 UPS 旗下的物流公司，依托独立司机网络在全美提供当日达及同城配送服务。订单预订后 Roadie 会向你发送邮件；一旦司机揽收包裹，Roadie 会通过邮件、短信或两者同时发送追踪链接。你可以将单号或该链接粘贴到上方输入框，或在 Roadie 的追踪页 track.roadie.com 上查看。
@@ -87,9 +87,9 @@ Roadie 追踪页按最新时间倒序排列各步骤，每步附带时间，配�
 
 在 [Peek](/) 中粘贴上述任一格式的 `1R` 单号（`1R` 加 14 位数字/字母 a–f，或 `1R` 加 26 位字母/数字），Peek 会立即识别为 Roadie。来自 track.roadie.com 的链接（`/id/…`、`/track/…`、`/track?tracking_number=…`，含前置合作商名称的链接）同样直接识别。
 
-Peek 读取 Roadie 自己的追踪页并按上表原文展示步骤，同时可显示司机进度（例如 `Driver at pickup` 或 `Driver approaching delivery`）；一旦司机接近或到达你的地址，状态会切换为“派送中”。由于 Roadie 节点不提供地点，地图不会标注位置，Peek 也不显示预计送达时间。在 Roadie 收录单号前，Peek 会显示“等待 Roadie 更新”；在 Roadie 回复查无此单满两天后，Peek 会提示你核对单号。若 Roadie 的追踪页没有响应，Peek 会改向综合追踪服务查询并按首个查到结果的服务原文展示。
+Peek 读取 Roadie 自己的追踪页并按上表原文展示步骤，同时可显示司机进度（例如 `Driver at pickup` 或 `Driver approaching delivery`）；一旦司机接近或到达你的地址，状态会切换为“派送中”。由于 Roadie 节点不提供地点，地图不会标注位置。在 Roadie 收录单号前，Peek 会显示“等待 Roadie 更新”；在 Roadie 回复查无此单满两天后，Peek 会提示你核对单号。若 Roadie 的追踪页没有响应，Peek 会改向综合追踪服务查询并按首个查到结果的服务原文展示。
 
-Peek 不会展示送达照片、司机信息或邮编锁后的其他内容：点击包裹页上的“打开 Roadie 官网”即可直接进入 Roadie 的追踪页解锁查看。若当前轨迹来自综合追踪服务，该链接会指向对应服务页面（如“打开 Ship24 官网”），查看送达照片请自行打开 track.roadie.com。
+要查看送达照片及邮编锁后的其他内容，点击包裹页上的“打开 Roadie 官网”即可直接进入 Roadie 的追踪页解锁查看。若当前轨迹来自综合追踪服务，该链接会指向对应服务页面（如“打开 Ship24 官网”），查看送达照片请自行打开 track.roadie.com。
 
 当出现 `Transferred to Carrier` 时，Peek 无法从 Roadie 页面直接获取下游承运商单号。请在 Roadie 的追踪页输入邮编解锁新单号后再添加到 Peek：若是校验位有效的 `1Z` 单号，Peek 会立刻识别为 UPS。
 

@@ -3,7 +3,7 @@ title: Rastreio One by Allegro CZ (WE|DO): códigos e entregas
 description: Rastreie encomendas One by Allegro CZ (WE|DO, IN TIME, Uloženka) na Tchéquia: códigos de 11 caracteres, retirada One Box 48h, One Point e suporte.
 slug: one-by-allegro-cz-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 A One by Allegro CZ é a transportadora tcheca do grupo Allegro (seu site, [onedelivery.cz](https://onedelivery.cz/), pertence à Allegro Retail a.s.). Ela entrega pedidos de allegro.cz e de outras lojas virtuais em três modalidades: **One Box** (mais de 5.244 armários automáticos, incluindo parceiros AlzaBox e OX Box), **One Point** (1.960 lojas parceiras de retirada) e **One Courier** (entrega residencial em toda a Tchéquia com mais de 350 vans e entregadores). A busca do Peek também a encontra como WE|DO, IN TIME ou Uloženka.
@@ -52,7 +52,7 @@ Se perder o prazo ou precisar de ajuda para localizar o pacote, consulte os guia
 
 Cole seu código de 11 caracteres ou um link de `onedelivery.cz` ou `trace.wedo.cz` no Peek para reconhecer **One by Allegro CZ** na hora. Se precisar trocar a transportadora, use **Trocar** ao adicionar ou **Trocar transportadora** na tela do pacote.
 
-O Peek consulta diretamente o endpoint público da One by Allegro CZ (`edge.onedelivery.cz`) pelo [adaptador One by Allegro CZ de código aberto do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), com nova tentativa automática em caso de tempo esgotado. Ele registra carimbos exatos com fuso horário e o instante da entrega (`delivered_at`), descartando textos livres que possam vazar dados pessoais. A API pública não traz previsão de entrega, cidade do depósito nem peso.
+O Peek consulta diretamente o endpoint público da One by Allegro CZ (`edge.onedelivery.cz`) pelo [adaptador One by Allegro CZ de código aberto do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), com nova tentativa automática em caso de tempo esgotado. Ele registra carimbos exatos com fuso horário e o instante da entrega (`delivered_at`). A API pública não traz previsão de entrega, cidade do depósito nem peso.
 
 O Peek organiza os eventos em etapas: **Etiqueta criada** (`Parcel has been prepared by the sender`), **Recebida pela transportadora** (`Parcel has been picked up by the courier`), **Em trânsito** (expedição, centro de triagem e unidade local), **Saiu para entrega** (`Parcel has been released for delivery`), **Pronta para retirada** (`Parcel is awaiting pick-up`) e **Entregue** (`Parcel has been delivered`), lendo também outros textos como `Parcel has been returned to the sender`.
 

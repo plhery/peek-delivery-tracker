@@ -3,7 +3,7 @@ title: Quick Rabbit 物流查询：PKG 单号、状态与 Citibox
 description: 查询西班牙 Quick Rabbit 包裹：PKG 单号格式、西班牙语物流状态中文解释、Citibox 快递柜、修改派送信息与理赔。
 slug: quick-rabbit-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Quick Rabbit 是一家总部位于马德里、面向网店与零售商的西班牙配送公司，在西班牙各地提供送货上门、自提点和 Citibox 快递柜服务。你可以在 [Quick Rabbit 查件页](https://web.quickrabbit.es/es/tracking) 输入 `PKG` 编码查件，或直接粘贴到上方输入框。Quick Rabbit 说明该编码位于你的确认邮件或发货回执中。
@@ -80,7 +80,7 @@ Quick Rabbit 表示其服务覆盖西班牙全部 50 个省，其网站服务页
 
 [Peek](/) 会按形态直接识别 Quick Rabbit 单号：`PKG` 加三位数字、八位日期和九位数字，或更长的 `PKG…ES…` 编码（不区分大小写，允许空格）。16 位 `WT` 参考号仅凭形态无法唯一确定：Peek 会询问 Quick Rabbit，查到时显示“Quick Rabbit 有这个包裹的记录。”查不到时还会询问物流查询服务，并在你添加后继续查询。其他格式的参考号也照样可以粘贴（Peek 跟踪 5,500 多家快递公司），点“更换”选择 Quick Rabbit 即可。对于参考号，Peek 会在“Quick Rabbit 记录的单号为”下显示对应的 `PKG` 编码。带 `ref=` 的 Quick Rabbit 查询链接同样可用。
 
-Peek 读取 Quick Rabbit 自己的查件系统：展示状态、上表英文历史记录及签收时间（按马德里时间读取，换算为你设备的时区）。Quick Rabbit 不提供地点名称，因此不显示地图。Peek 会略去预计送达日、目的城市、寄件人参考号以及快递员坐标（可能指向你的住址门牌）。不含签收凭证或快递柜取件码，Peek 也不会将包裹转交 Citibox：快递柜步骤来自 Quick Rabbit 自身记录。
+Peek 读取 Quick Rabbit 自己的查件系统：展示状态、上表英文历史记录及签收时间（按马德里时间读取，换算为你设备的时区）。Quick Rabbit 不提供地点名称，因此不显示地图。Peek 不会将包裹转交 Citibox：快递柜步骤来自 Quick Rabbit 自身记录。
 
 当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在 Quick Rabbit 扫描包裹进入派送的当天，只要 Quick Rabbit 自己的查件系统正常响应，自马德里时间早上 6 点起最多每 2 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时间每小时一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时一次，在“已生成面单”下连续七天无新动态后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

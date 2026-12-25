@@ -3,7 +3,7 @@ title: UniUni Sendungsverfolgung: Status, Zustellung und Kontakt
 description: UniUni-Paket in Kanada oder den USA verfolgen: Formate der Sendungsnummer, englische Statusmeldungen, Fotos, Zustellversuche und Support.
 slug: uniuni-tracking
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 UniUni (Uni Express Inc. mit Sitz in Richmond, British Columbia) ist ein nordamerikanischer Zustelldienst für die letzte Meile, der Online-Bestellungen – häufig von Marktplätzen wie Shein, Temu oder TikTok – in Kanada und den USA bis an die Haustür bringt. Eine Sendung verfolgst du auf [uniuni.com/tracking](https://www.uniuni.com/tracking/) oder direkt oben im Eingabefeld. Die Sendungsnummer erhältst du vom Händler oder Marktplatz, der das fertig etikettierte Paket für die Endzustellung an UniUni übergibt.
@@ -75,7 +75,7 @@ UniUni nennt Händlern Laufzeiten vom nächsten Tag bis zu 7 Tagen und erreicht 
 
 [Peek](/) erkennt Nummern mit `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` sowie `…CAA0U…` sofort als UniUni. Bei anderen `U`-Nummern mit 15 Ziffern, weiteren `CAA0`-/ `USA0`-Codes und dem `JY`-Muster fragt Peek bei UniUni nach und zeigt „UniUni hat dieses Paket.“, sobald der Tracker antwortet. Links von `uniuni.com` mit `no=` funktionieren ebenfalls; bei Mehrpaketsendungen muss jedes Einzelpaket separat hinzugefügt werden.
 
-Peek zeigt Status, Verlauf mit Ort und Provinz bzw. US-Bundesstaat, voraussichtliches Lieferdatum oder Zeitfenster sowie die Zustellzeit in deiner Zeitzone („Uhrzeiten in deiner Zeitzone: …“). Fahrernamen, Klammerzusätze und Zustellfotos lässt Peek weg – Fotos siehst du auf `uniuni.com`. Sendungen von [SpeedPAK](carrier:speedpak) oder [DHL eCommerce](carrier:dhl-ecommerce), die UniUni für die letzte Meile benennen, verfolgt Peek automatisch bei UniUni weiter; übergibt UniUni selbst an einen Drittkurier, erscheinen dessen Scans innerhalb der UniUni-Historie.
+Peek zeigt Status, Verlauf mit Ort und Provinz bzw. US-Bundesstaat, voraussichtliches Lieferdatum oder Zeitfenster sowie die Zustellzeit in deiner Zeitzone („Uhrzeiten in deiner Zeitzone: …“). Zustellfotos siehst du auf `uniuni.com`. Sendungen von [SpeedPAK](carrier:speedpak) oder [DHL eCommerce](carrier:dhl-ecommerce), die UniUni für die letzte Meile benennen, verfolgt Peek automatisch bei UniUni weiter; übergibt UniUni selbst an einen Drittkurier, erscheinen dessen Scans innerhalb der UniUni-Historie.
 
 Solange du das Paket geöffnet hast oder am Liefertag mit eingeschalteten Mitteilungen, prüft Peek den direkten Tracker bis zu alle 10 Minuten und bis zu alle 2 Minuten, sobald UniUni das Paket an diesem Tag „In Zustellung“ meldet (ab 6 Uhr Ortszeit oder ab 30 Minuten vor Beginn eines angekündigten Zeitfensters); sonst sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) stündlich, und bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Über Tracking-Dienste prüft Peek an diesem Zustelltag unter denselben Bedingungen bis zu alle 15 Minuten, sonst stündlich bzw. alle 3 Stunden nach einem Tag ohne Update. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen lassen sich auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ stellen.
 

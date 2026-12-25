@@ -3,7 +3,7 @@ title: Rastreamento FAN Courier International: AWB e status
 description: Rastreie encomendas da FAN Courier International na Europa: formato do código AWB, status em fancourier.eu, armários, entregas não realizadas, reclamações e contato.
 slug: fan-courier-international-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAN Courier International é o serviço transfronteiriço da transportadora romena FAN Courier, voltado para lojas virtuais que vendem em toda a Europa. Ela transporta encomendas por via rodoviária por meio de sua rede própria de parceiros e conta com rastreador independente: informe o número AWB na [página Track Delivery de fancourier.eu](https://fancourier.eu/track-order) ou cole-o na caixa acima. O AWB é fornecido pela loja que enviou o pedido, normalmente no e-mail de expedição.
@@ -92,7 +92,7 @@ Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta cria
 
 O Peek pode notificar sobre "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
-O Peek não exibe dia estimado de entrega nem nome do armário, e omite nomes de remetente e destinatário e o peso do pacote. Ele também não captura um novo código de devolução no rastreador da FAN: se a encomenda retornar sob outro número, adicione esse novo código para acompanhá-la. O Peek não pode contatar a FAN nem a loja por você.
+O Peek não captura um novo código de devolução no rastreador da FAN: se a encomenda retornar sob outro número, adicione esse novo código para acompanhá-la. O Peek não pode contatar a FAN nem a loja por você.
 
 ## Perguntas sobre o rastreamento da FAN Courier International
 

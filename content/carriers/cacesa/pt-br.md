@@ -3,7 +3,7 @@ title: Rastreio CACESA: alfândega, status e quem entrega
 description: Rastreie encomendas via CACESA para Espanha ou Portugal: qual código usar, o que significam os status, pagamento de impostos, entrega final e contato.
 slug: cacesa-tracking
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A CACESA (Compañía Auxiliar al Cargo Express) é uma despachante aduaneira em Madri para encomendas de compras on-line enviadas da China para a Espanha e Portugal: ela recebe os pacotes em vários aeroportos, faz o desembaraço alfandegário e os repassa à empresa que faz a entrega final. A CACESA não realiza entregas. Rastreie sua encomenda na página de rastreamento da CACESA usando o número de remessa (*shipment number*) fornecido pela loja, ou cole esse código na caixa acima.
@@ -87,7 +87,7 @@ Conforme listado em cacesa.com. A CACESA não tem site em português nem escrit�
 
 Como nenhum formato de código é exclusivo da CACESA, o [Peek](/) nunca identifica a CACESA pelo número. Adicione o código e selecione CACESA em "Trocar", ou cole um link de rastreio de cacesa.com (`/en/tracking` ou `/es/seguimiento` com `busqueda=`), que identifica a CACESA para qualquer código. Já códigos `CNESP` ou `CNPRT` identificam a Ecoscooting na hora.
 
-O Peek exibe os textos originais em inglês da CACESA, lendo os horários no fuso de Madri e convertendo para o fuso do seu aparelho. Uma linha de entrega aparece como "Entregue". `Start Custom clearance Process` aparece como "Na alfândega" e a liberação pelo canal verde volta a avançar, mas o Peek não exibe o valor dos impostos nem faz pagamentos. Como a CACESA não informa locais, nada é marcado no mapa, e não há previsão de entrega, peso, remetente ou destinatário.
+O Peek exibe os textos originais em inglês da CACESA, lendo os horários no fuso de Madri e convertendo para o fuso do seu aparelho. Uma linha de entrega aparece como "Entregue". `Start Custom clearance Process` aparece como "Na alfândega" e a liberação pelo canal verde volta a avançar, mas o Peek não faz pagamentos. Como a CACESA não informa locais, nada é marcado no mapa, e não há previsão de entrega, peso, remetente ou destinatário.
 
 A CACESA não informa o nome da transportadora final, e o pacote segue com o mesmo código. O Peek só consegue continuar o rastreamento quando esse código pertence claramente a outra transportadora: Ecoscooting para `CNESP` e `CNPRT`; para códigos postais internacionais, os correios do país onde o Peek situa você (pela região do celular ou, na web, pela origem da conexão), como [Correos](carrier:correos-spain) na Espanha ou [CTT](carrier:ctt) em Portugal; ou [CTT Express](carrier:ctt-express) para os códigos dela. Códigos `CNES` e `LP` não são seguidos depois. Enquanto o pacote estiver aberto no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta até a cada 10 minutos (caso contrário, de hora em hora) e pode avisar quando o status mudar. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), passa a verificar de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

@@ -3,7 +3,7 @@ title: GOFO Canada tracking: GFCA numbers, statuses and delays
 description: Track a GOFO Canada parcel: GFCA tracking numbers, scan meanings, 1–2 day station delivery, proof of delivery photos, and GOFO's support contacts.
 slug: gofo-canada-tracking
 published: 2026-10-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GOFO Canada is the Canadian network of GOFO, a U.S.-founded parcel carrier with networks in several countries, and it runs the same tracking system as GOFO in the United States. GOFO says its Canadian network is operating in Toronto and Vancouver, with more coverage on the way. Its numbers begin with `GFCA`: track one on [GOFO's Canadian tracking page](https://www.gofo.com/ca/track) or paste it in the box above. No number yet? GOFO suggests looking in the shop's order confirmation email, the orders or purchase history in your account with the shop, or the shipping email sent after dispatch, and otherwise asking the sender. See [how to find a tracking number](guide:find-tracking-number).
@@ -43,7 +43,7 @@ GOFO adds its support phone and email to some scan lines; Peek drops that line, 
 
 **Missed delivery.** A failed attempt shows as "Delivery attempted", with GOFO's reason in the scan line. GOFO says a parcel that was out for delivery typically gets a new attempt within 24 hours; with an address problem, such as a missing apartment number, it may go back to the local warehouse while the address is checked. What happens next is up to GOFO and the shop: see [missed deliveries](guide:missed-delivery) for what to check. If a text asks you to pay to get a GOFO parcel redelivered, read [delivery scam texts](guide:delivery-scam-texts) before you click anything.
 
-**Delivered but not received.** Peek shows when GOFO scanned the parcel as delivered, with the details GOFO adds to its delivered line, but not GOFO's delivery photo. GOFO's own tracking page at [gofo.com/ca/track](https://www.gofo.com/ca/track) shows the proof of delivery, in most cases a photo of where the parcel was left; it asks for the recipient name used for the order. Look around your home first: around your mailbox, a shared mailbox area or another designated delivery spot, and check with a neighbour, someone you live with, or your building's concierge or security staff. If it's still missing, report it to GOFO (see the contacts below), with an exterior photo of your home or building if you can (GOFO says you can still report it without one), and contact the shop with your order number and the `GFCA` number. See [delivered but not received](guide:delivered-not-received).
+**Delivered but not received.** Peek shows when GOFO scanned the parcel as delivered, with the details GOFO adds to its delivered line. GOFO's own tracking page at [gofo.com/ca/track](https://www.gofo.com/ca/track) shows the proof of delivery, in most cases a photo of where the parcel was left; it asks for the recipient name used for the order. Look around your home first: around your mailbox, a shared mailbox area or another designated delivery spot, and check with a neighbour, someone you live with, or your building's concierge or security staff. If it's still missing, report it to GOFO (see the contacts below), with an exterior photo of your home or building if you can (GOFO says you can still report it without one), and contact the shop with your order number and the `GFCA` number. See [delivered but not received](guide:delivered-not-received).
 
 **Delayed or lost.** Ask the shop that shipped it: it holds your order and its shipping details, and GOFO says the sender can submit an inquiry to GOFO for you. See [lost parcels](guide:lost-parcel) for what to ask. If the parcel is going back to the shop, see [returned to sender](guide:returned-to-sender): GOFO says a parcel can go back for damage in transit, an incorrect or incomplete address (it tries to reach the recipient when it has valid contact details) or an address it can't serve, such as certain postal facilities or military addresses. A returned parcel can't be intercepted, so ask the shop for a replacement or reshipment.
 
@@ -65,7 +65,7 @@ As read on 13 December 2026, GOFO lists these contacts on its [Canadian customer
 
 [Peek](/) recognises a GOFO Canada number by its shape: `GFCA` and 14 digits, in capitals or not, with or without spaces. A GOFO Canada tracking link from gofo.com with `searchID=` and the number in it works too. Peek follows only the `GFCA` waybill, not the shop's reference.
 
-Peek reads GOFO Canada's own tracking: the status, each scan with its time and the town and province GOFO gives for it, those places on a map, the delivery time and the destination country. Scans appear as GOFO writes them, without the support line. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point, and leaves out the delivery photos, coordinates and weight.
+Peek reads GOFO Canada's own tracking: the status, each scan with its time and the town and province GOFO gives for it, those places on a map, the delivery time and the destination country. Scans appear as GOFO writes them, without the support line. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 30 minutes, out for delivery too (through tracking services alone, hourly, and every 3 hours after a quiet day, until the parcel is out for delivery). Otherwise it checks hourly. It waits an hour after a failed check. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
@@ -89,7 +89,7 @@ GOFO has loaded the parcel for the trip between two of its facilities, before it
 
 ### How do I see my GOFO Canada proof-of-delivery photo?
 
-Open [gofo.com/ca/track](https://www.gofo.com/ca/track) and enter your `GFCA` number. For a delivered parcel, GOFO asks for the recipient name used on the order before it shows the proof of delivery (POD). GOFO says the POD usually includes a photo showing where the parcel was left. Peek shows the delivered scan time and wording, not the photo.
+Open [gofo.com/ca/track](https://www.gofo.com/ca/track) and enter your `GFCA` number. For a delivered parcel, GOFO asks for the recipient name used on the order before it shows the proof of delivery (POD). GOFO says the POD usually includes a photo showing where the parcel was left.
 
 ### Why is my GOFO tracking number not working?
 

@@ -3,7 +3,7 @@ title: Landmark Global seguimiento: estados, entrega y contacto
 description: Seguimiento de Landmark Global en España: código LTN, estados en inglés traducidos, qué empresa reparte, aduanas (IVA, 3 € y 2 €) y correo de atención.
 slug: landmark-global-seguimiento
 published: 2026-10-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Landmark Global —filial internacional del grupo belga Bnode (matriz de bpost)— transporta pedidos online entre países y para el último tramo suele confiar el paquete a un socio local. Para seguir tu envío, pega el código `LTN` (8 o 9 cifras) en la casilla de arriba o en [la web de seguimiento de Landmark](https://track.landmarkglobal.com/?lang=es), donde también aparece el transportista local y su código.
@@ -94,7 +94,7 @@ La página de [contacto](https://landmarkglobal.com/eu/es/contact/) es para cons
 
 [Peek](/) reconoce al momento un LTN como de Landmark Global. También sirve un enlace de track.landmarkglobal.com o de landmarkglobal.com con `search=` o `trck=`, aunque lleve dentro una referencia de la tienda. Una referencia de pedido o de paquete escrita sola no basta para que Peek sepa que es de Landmark: pégala igualmente, porque Peek sigue más de 5500 transportistas, y elige Landmark Global con «Cambiar».
 
-Peek muestra el estado, el lugar de cada paso en un mapa, el país de destino y la empresa que reparte con su número. No da fecha de entrega prevista y deja fuera las referencias de pedido y de paquete y los avisos de pago. Landmark da la hora de cada escaneo en la hora central de Estados Unidos; Peek te la muestra en tu zona horaria. Si el paquete vuelve a la tienda, lo verás como «Devuelto al remitente».
+Peek muestra el estado, el lugar de cada paso en un mapa, el país de destino y la empresa que reparte con su número. No da fecha de entrega prevista. Landmark da la hora de cada escaneo en la hora central de Estados Unidos; Peek te la muestra en tu zona horaria. Si el paquete vuelve a la tienda, lo verás como «Devuelto al remitente».
 
 Cuando Landmark nombra una empresa de reparto que Peek conoce, la ficha del paquete dice «Entrega con» esa empresa y muestra su número. Mientras Peek encuentre el paquete solo anunciado a esa empresa, sin ningún escaneo suyo, la ficha dice en su lugar «Anunciado a …, aún no recibido». Si es una que Peek sigue directamente, como [Correos](carrier:correos-spain) o [SEUR](carrier:seur), pasa a seguir el paquete con ella en cuanto esa empresa tenga escaneos recientes, sin perder el historial de Landmark. No ocurre con todos los paquetes.
 

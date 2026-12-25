@@ -3,7 +3,7 @@ title: Spee-Dee Delivery tracking — SP numbers, states & help
 description: Track Spee-Dee Delivery Service packages across the US Midwest. Check 18- and 20-char SP barcodes, reused barcode handling, service area, and 800-862-5578.
 slug: spee-dee-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Spee-Dee Delivery (*Spee-Dee Delivery Service, Inc.*) is a second-generation family-owned delivery company that Don Weeres founded in 1978 as an on-call delivery service. It calls itself the undisputed leader in final mile delivery across the Midwest, with a next-day network, and also offers LTL freight, warehousing, walk-in shipping locations and EZR Returns ([speedeedelivery.com](https://speedeedelivery.com/)).
@@ -57,7 +57,7 @@ A few points help when the tracking looks wrong:
 
 Paste any 18-character (`SP` + 16 digits) or 20-character (`SP` + 18 digits) Spee-Dee barcode, or a `speedeedelivery.com` link, into Peek, and Peek recognizes Spee-Dee at once. If you ever need to change the carrier, use **Change** while adding the parcel or **Change carrier** on the tracking screen.
 
-Peek reads Spee-Dee's package progress page directly through the open-source [universal-parcel-scraper Spee-Dee adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), and through a remote network when Spee-Dee's host refuses a direct connection. For a **reused barcode**, it keeps only the rows since the previous delivery a day or more before. It drops the page's HTML debug comments and the route number after `OUT FOR DELIVERY`, and records each scan's city or terminal and time. Spee-Dee gives local times without an offset: Peek dates each on its place's zone (Chicago time for St. Cloud, Fargo, Milwaukee or Sioux Falls, Detroit time for Detroit), a scan without a place on its neighbour's, else on New York time, and shows every scan on your device's clock. Spee-Dee's tracker does not provide an estimated delivery date or parcel weight.
+Peek reads Spee-Dee's package progress page directly through the open-source [universal-parcel-scraper Spee-Dee adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), and through a remote network when Spee-Dee's host refuses a direct connection. For a **reused barcode**, it keeps only the rows since the previous delivery a day or more before. It records each scan's city or terminal and time. Spee-Dee gives local times without an offset: Peek dates each on its place's zone (Chicago time for St. Cloud, Fargo, Milwaukee or Sioux Falls, Detroit time for Detroit), a scan without a place on its neighbour's, else on New York time, and shows every scan on your device's clock. Spee-Dee's tracker does not provide an estimated delivery date or parcel weight.
 
 Peek maps `ARRIVAL SCAN` to **In transit**, `OUT FOR DELIVERY` to **Out for delivery** and `Delivered` to **Delivered**, and reads any other activity through its shared status rules.
 

@@ -3,7 +3,7 @@ title: Posta Shqiptare 阿尔巴尼亚邮政追踪：AL 单号、状态与清关
 description: 追踪阿尔巴尼亚邮政（Posta Shqiptare）包裹与 EMS：AL 结尾单号格式、阿尔巴尼亚语状态对照、本国及欧盟清关规则、查询投诉与客服电话。
 slug: posta-shqiptare-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Posta Shqiptare（阿尔巴尼亚邮政）是阿尔巴尼亚国家邮政，在全境拥有 533 家邮局，承接阿尔巴尼亚国内、进境及出境邮件与包裹（含 EMS）。你可以在 [postashqiptare.al](https://www.postashqiptare.al/) 的“Gjurmo objektin”（追踪邮件）输入框或其 e-Posta 应用中查询物流，也可以将单号直接粘贴到上方输入框。网购订单请向卖家索取运单号。
@@ -95,7 +95,7 @@ Posta Shqiptare 提醒警惕以其服务为名、但并非来自它的信息：�
 
 从海外寄往阿尔巴尼亚并带有原寄国邮政单号的包裹会默认归入原寄国邮政，Peek 不会自动向 Posta Shqiptare 查询。如需转到 Posta Shqiptare 追踪，打开包裹后点击“更换快递公司”并选择 Posta Shqiptare，Peek 会在查询期间保留原有轨迹。
 
-Peek 保留 Posta Shqiptare 每条记录的原文，并将境外扫描的国家名以英文标出，同时会移除包含邮编的邮局名称。由于 Posta Shqiptare 不提供预计送达日期，Peek 也不显示该项。Peek 按阿尔巴尼亚时间解析本国扫描，境外扫描则依据地点或相邻扫描推算时区。
+Peek 保留 Posta Shqiptare 每条记录的原文，并将境外扫描的国家名以英文标出。由于 Posta Shqiptare 不提供预计送达日期，Peek 也不显示该项。Peek 按阿尔巴尼亚时间解析本国扫描，境外扫描则依据地点或相邻扫描推算时区。
 
 如果你在阿尔巴尼亚境外追踪，Peek 还会用同一 `AL` 单号向你所在国家的邮政查询：USPS、Royal Mail（`E` 开头单号则询问 [Parcelforce](carrier:parcelforce)）、An Post、Canada Post、Australia Post、NZ Post、德国 [DHL](carrier:dhl)、[Poste Italiane](carrier:poste-italiane)、希腊 ELTA 等。一旦当地邮政出现不早于 Posta Shqiptare 最新记录的扫描，Peek 就会切换至当地邮政并保留 Posta Shqiptare 的轨迹。在科索沃、黑山或土耳其查询时则不会额外询问其他邮政。
 

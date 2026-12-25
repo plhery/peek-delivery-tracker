@@ -3,7 +3,7 @@ title: LSO tracking: airbill numbers, statuses and delivery help
 description: Track an LSO (Lone Star Overnight) parcel: ZY0 airbill numbers, 1–3 day Ground and overnight times, 15/30-day claims and recipient contact.
 slug: lso-tracking
 published: 2026-10-15
-updated: 2026-12-17
+updated: 2026-12-26
 ---
 
 LSO (Lone Star Overnight) is a regional parcel carrier based in Texas, delivering across Texas and Oklahoma plus major metropolitan areas of Louisiana, Arkansas, Kansas and Missouri. Track a shipment by entering its airbill number (those seen so far are 8 characters starting `ZY0`) on [LSO's tracking page](https://www.lso.com/tracking) or pasting it in the box above. The airbill number comes from the shop or sender that booked LSO.
@@ -72,7 +72,7 @@ Have the airbill number ready. LSO's holidays page lists 866.215.8009 for accoun
 
 [Peek](/) names LSO straight away for a number of the `ZY0` shape. A tracking link from lso.com/tracking or app.lso.com/tracking works too. No account, postcode or phone number needed.
 
-Peek can't read LSO's own tracking. It follows LSO parcels through tracking services instead and shows the status and history those services hold, in their wording. That history is often hours behind LSO's page, and for some parcels there's nothing yet. Peek shows no proof of delivery or pickup point for LSO, and LSO's own expected delivery day only when a tracking service passes it on.
+Peek can't read LSO's own tracking. It follows LSO parcels through tracking services instead and shows the status and history those services hold, in their wording. That history is often hours behind LSO's page, and for some parcels there's nothing yet. Peek shows LSO's own expected delivery day only when a tracking service passes it on.
 
 Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open or with notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

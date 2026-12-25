@@ -3,7 +3,7 @@ title: Urmărire J&T Express Australia: numere JTAU și statusuri
 description: Urmărește un colet J&T Express Australia: cum arată un număr JTAU, ce înseamnă fiecare status și ce faci când coletul întârzie sau se pierde.
 slug: jt-express-australia-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) este filiala australiană a J&T Express, grupul de coletărie din spatele J&T din Asia de Sud-Est și China. Livrează colete în Australia pentru platforme de comerț electronic, mărci și comercianți, inclusiv comenzi din străinătate după ce au trecut de vamă. Dacă magazinul ți-a trimis comanda prin J&T, numărul de urmărire începe cu `JTAU`: lipește-l în câmpul de mai sus sau caută-l în [trackerul propriu J&T](https://www.jtexpress.au/tracking). Magazinul care a expediat comanda are numărul în e-mailul de expediere sau pe pagina comenzii tale.
@@ -46,7 +46,7 @@ Trackerul J&T oferă pentru fiecare scanare o oră și o propoziție, fără dep
 
 O propoziție care nu apare în acest tabel urmează regulile folosite de Peek pentru orice curier; una pe care Peek nu o recunoaște apare așa cum a scris-o J&T și contează ca "In transit", cu excepția cazului în care coletul este deja ieșit la livrare sau a trecut de acel punct: atunci statusul rămâne cel dinainte.
 
-Pe trackerul J&T, unele propoziții se termină cu numărul de telefon al serviciului clienți J&T sau cu o invitație de a suna. Peek omite asta. Elimină de asemenea orice text între paranteze pătrate, numere de telefon și numele curierilor, șoferilor și expeditorilor. Cine a adăugat coletul vede cine a semnat pentru el, l-a primit sau l-a ridicat; un link distribuit arată livrarea ca "Delivered", fără nume. Deoarece scanările nu menționează locul, nici trackerul J&T, nici Peek nu îți pot spune în ce stat sau depozit se află coletul.
+Pe trackerul J&T, unele propoziții se termină cu numărul de telefon al serviciului clienți J&T sau cu o invitație de a suna. Peek omite asta. Cine a adăugat coletul vede cine a semnat pentru el, l-a primit sau l-a ridicat; un link distribuit arată livrarea ca "Delivered", fără nume. Deoarece scanările nu menționează locul, nici trackerul J&T, nici Peek nu îți pot spune în ce stat sau depozit se află coletul.
 
 ## Livrare și dovada livrării J&T Express Australia
 
@@ -98,7 +98,7 @@ J&T îți poate trimite prin SMS un link de dovadă a livrării după livrare, d
 
 [Peek](/) identifică imediat J&T Express Australia după un număr `JTAU` ("Detected carrier"), scris cu sau fără spații, cu majuscule sau nu, și întreabă trackerul propriu J&T doar cu numărul: fără cod poștal și fără cont. Funcționează și un link www.jtexpress.au/tracking cu `?q=` și numărul; cu alt tip de număr în el, Peek citește acel număr ca și cum l-ai fi lipit singur. Dacă ce ai nu este un număr `JTAU`, lipește-l oricum: Peek urmărește peste 5 500 de curieri. Un număr `JT` cu 13 cifre corespunde rețelelor J&T din Asia de Sud-Est și China: Peek întreabă J&T Express China și servicii de urmărire ("Checking tracking services…"). Alegerea J&T Express Australia prin "Change" pentru alt format nu ajută: Peek spune că "doesn’t issue numbers like this one".
 
-Peek arată statusul, fiecare scanare la ora ei exactă și ora livrării. J&T oferă fiecare scanare ca un moment exact, așa că Peek o afișează în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu "Times are in your time zone:" și numele acestuia. Scanările vin în engleza J&T. J&T nu oferă locul, ziua estimată de livrare sau greutatea, așa că Peek nu afișează hartă. Peek nu afișează nici dovada livrării J&T: deschide linkul din SMS-ul J&T pentru fotografie. Trackerul J&T poate arăta și datele de contact ale biroului; Peek le omite. La un istoric foarte lung păstrează cele mai noi 100 de scanări. "Open the J&T Express Australia website", pe pagina coletului, deschide numărul tău în trackerul J&T.
+Peek arată statusul, fiecare scanare la ora ei exactă și ora livrării. J&T oferă fiecare scanare ca un moment exact, așa că Peek o afișează în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu "Times are in your time zone:" și numele acestuia. Scanările vin în engleza J&T. J&T nu oferă locul, ziua estimată de livrare sau greutatea, așa că Peek nu afișează hartă. Pentru fotografia livrării, deschide linkul din SMS-ul J&T. La un istoric foarte lung, Peek păstrează cele mai noi 100 de scanări. "Open the J&T Express Australia website", pe pagina coletului, deschide numărul tău în trackerul J&T.
 
 Până când J&T scanează coletul, Peek continuă să întrebe și afișează "Waiting for J&T Express Australia" (sau, dacă J&T tot nu cunoaște numărul după două zile, o solicitare de a-l verifica). Când trackerul J&T nu poate fi accesat sau nu cunoaște numărul, Peek întreabă servicii de urmărire și afișează istoricul lor, cu propriile lor cuvinte.
 

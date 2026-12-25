@@ -3,7 +3,7 @@ title: Vinted Go praćenje pošiljke: statusi, paketomati i kontakt
 description: Pratite Vinted Go pošiljku (VGS ili 16-znamenkasti broj): paketomati i trgovine (7 kalendarskih dana), engleski statusi, rok od 25 dana i podrška.
 slug: vinted-go-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Pratite Vinted Go pošiljku dodirom na gumb za praćenje u razgovoru vaše Vinted narudžbe ili lijepljenjem svog `VGS` ili 16-znamenkastog broja na [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) ili u polje iznad. Vinted Go (vlastita dostavna mreža Vinteda u Francuskoj, Belgiji, Nizozemskoj, Španjolskoj, Portugalu i Finskoj) dostavlja u paketomate, partnerske trgovine i kvartovska mjesta — čuvajući pošiljke 7 kalendarskih dana od dolaska — dok sve prigovore za nestale pakete (nakon 25 radnih dana) i povrate novca rješava podrška Vinteda.
@@ -88,7 +88,7 @@ Vinted upozorava da se phishing pojavljuje i putem SMS-a; francuska stranica pom
 
 ## Praćenje Vinted Go pošiljke uz Peek
 
-[Peek](/) čita izravno praćenje Vinted Goa, bez računa ili poštanskog broja: svako skeniranje s vremenom, grad svakog sortirnog centra i vlastiti naslov („Ready for pickup“, „Delivered“). Prikazuje naziv paketomata ili partnerske trgovine gdje paket čeka te kada i gdje ste ga preuzeli, ali ne i kvartovska mjesta. Adresa, radno vrijeme i rok preuzimanja ostaju na stranici Vinted Goa, a predviđeni dan dostave nije naveden. Skeniranja pokazuju i kad se paket vraća prodavatelju.
+[Peek](/) čita izravno praćenje Vinted Goa, bez računa ili poštanskog broja: svako skeniranje s vremenom, grad svakog sortirnog centra i vlastiti naslov („Ready for pickup“, „Delivered“). Prikazuje naziv paketomata ili partnerske trgovine gdje paket čeka te kada i gdje ste ga preuzeli. Adresa, radno vrijeme i rok preuzimanja su na stranici Vinted Goa. Skeniranja pokazuju i kad se paket vraća prodavatelju.
 
 Peek odmah prepoznaje Vinted Go za brojeve koji počinju s `VGS`. Upišete li samo 16-znamenkasti broj, Peek pita Vinted Go i DHL eCommerce (za neke brojeve i druge prijevoznike) poznaju li ga, imenuje Vinted Go kad potvrdi, a TNT pita tek ako nitko od njih ne odgovori; za kod s `UW` pita Vinted Go. Inače pritisnite „Change“ i odaberite „Vinted Go“ ili zalijepite poveznicu vintedgo.com, koja odmah odabire Vinted Go.
 

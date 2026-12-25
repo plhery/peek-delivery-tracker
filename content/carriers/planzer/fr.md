@@ -3,7 +3,7 @@ title: Planzer suivi colis : statuts, livraison et contact
 description: Suivre un colis Planzer en Suisse romande : où trouver le numéro, pourquoi Shipped veut dire livré, l'avis de passage, les points colis et qui appeler.
 slug: planzer-suivi-colis
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Planzer Colis (Planzer Paket en allemand) est le service de colis du groupe suisse Planzer : il livre les colis de ses expéditeurs, jusqu'à 30 kg, en Suisse et au Liechtenstein. Ton numéro de suivi est dans l'e-mail ou le SMS « Un colis est en chemin pour vous », envoyé par l'expéditeur ou par Planzer Colis. Son lien ouvre le portail destinataire de Planzer ; tu peux aussi coller le numéro dans le champ ci-dessus.
@@ -89,7 +89,7 @@ Le +41 44 744 64 64 est la centrale du groupe à Dietikon, pas une ligne colis :
 
 [Peek](/) reconnaît un numéro de 20 chiffres commençant par 91346097, ou un lien de tracking.app.planzer.ch contenant `deliveryNumber=`. Il affiche le statut, l'historique, la livraison prévue, le poids total (si chaque colis en indique un), les dimensions (si l'envoi ne compte qu'un seul colis), l'heure de livraison et le pays de destination. Lorsque Planzer nomme le destinataire, Peek te montre aussi son nom, sous « Destinataire », et, tant que le colis est en route, la ville de destination sur la carte ; une personne avec qui tu partages le colis ne voit ni l’un ni l’autre. `Shipped` y apparaît comme livré.
 
-Pour un numéro de 13 chiffres commençant par 99990, il te demande le lien partagé complet (trackandtrace.planzergroup.com/shared/…, avec son accessKey), puis n'en lit que les étapes franchies, avec leur heure, et une date de livraison prévue : ni poids, ni dimensions, ni pays.
+Pour un numéro de 13 chiffres commençant par 99990, il te demande le lien partagé complet (trackandtrace.planzergroup.com/shared/…, avec son accessKey), puis n'en lit que les étapes franchies, avec leur heure, et une date de livraison prévue.
 
 Tant que tu gardes le colis ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, et toutes les 2 minutes à partir de 6 h, heure suisse, le jour où Planzer scanne le colis en livraison, tant que le suivi de Planzer répond. Sinon, il vérifie toutes les heures. Après deux jours sans nouvelles (12 heures tant que le colis en est à « Étiquette créée » ou à « Pris en charge »), Peek vérifie toutes les heures, puis toutes les 6 heures une fois le colis à « Étiquette créée » depuis sept jours. Quand seuls des services de suivi répondent, Peek vérifie toutes les heures, toutes les 3 heures après une journée sans nouveau scan et, le jour où le colis est en livraison, jusqu'à toutes les 15 minutes tant que tu le gardes ouvert ou que les notifications sont activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

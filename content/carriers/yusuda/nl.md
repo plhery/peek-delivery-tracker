@@ -3,7 +3,7 @@ title: Yusuda pakket volgen: SYD…YQ-codes, looptijd en bezorging
 description: Volg een Yusuda-pakket uit China naar Nederland: SYD…YQ- en XM-nummers, richttijden, EU-douane, vooraf geschreven stappen en contactgegevens.
 slug: yusuda-pakket-volgen
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Yusuda — officieel Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, ook bekend als YUSUDA Global Logistics en `裕速达`) — is een expediteur in Guangzhou (China). Het bedrijf vervoert e-commercepakketten vanuit Zuid-China naar Europa (waaronder Nederland, Duitsland, Frankrijk, Italië, Spanje en het Verenigd Koninkrijk), de Verenigde Staten en Canada, en draagt ze na invoerinklaring over aan een lokale bezorger. Plak je `SYD…YQ`-nummer of `XM`-referentie hierboven, of vul de code in op de startpagina van Yusuda (`www.ysdhy.cn`). Nog geen code? Zie [how to find a tracking number](guide:find-tracking-number) (in het Engels).
@@ -83,7 +83,7 @@ Sla het formulier op de contactpagina over: de site vermeldt uitdrukkelijk dat h
 
 Plak je `SYD…YQ`-nummer (`SYD4829173605YQ`, verzonnen) of `XM`-referentie (`XM4A9K2738194`, verzonnen) in [Peek](/). Kies Yusuda eventueel handmatig via "Change" (of "Change carrier" achteraf), ook vindbaar als `YUSUDA`, `YUSUDA Global Logistics` of `裕速达`.
 
-Peek toont de Engelse fase, de scans met plaatsen omgerekend van Pekingtijd naar jouw tijdzone, het land van bestemming en — zodra Yusuda dit meldt — de lokale bezorger met lokaal nummer. Via "Open the Yusuda website" open je de zending op Yusuda's tracker. Peek toont geen verwachte bezorgdatum, gewicht, handtekening of bezorgbewijs en kan geen contact opnemen met Yusuda of de verkoper. Je kunt meldingen instellen op "Every scan", "Important steps" of "Delivery only".
+Peek toont de Engelse fase, de scans met plaatsen omgerekend van Pekingtijd naar jouw tijdzone, het land van bestemming en — zodra Yusuda dit meldt — de lokale bezorger met lokaal nummer. Via "Open the Yusuda website" open je de zending op Yusuda's tracker. Peek kan geen contact opnemen met Yusuda of de verkoper. Je kunt meldingen instellen op "Every scan", "Important steps" of "Delivery only".
 
 ## Veelgestelde vragen over Yusuda
 

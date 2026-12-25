@@ -3,7 +3,7 @@ title: Suivi Spee-Dee Delivery : numéros SP, États et aide
 description: Suis un colis Spee-Dee Delivery Service dans le Midwest américain : codes-barres SP de 18 et 20 caractères, réutilisation, zone desservie et 800-862-5578.
 slug: suivi-spee-dee
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 Spee-Dee Delivery (*Spee-Dee Delivery Service, Inc.*) est une entreprise familiale de livraison de deuxième génération fondée en 1978 par Don Weeres comme service de livraison à la demande. Elle se présente comme le leader incontesté de la livraison du dernier kilomètre dans le Midwest américain avec un réseau du lendemain, et propose également du fret LTL, de l’entreposage, des points de dépôt sans rendez-vous et EZR Returns ([speedeedelivery.com](https://speedeedelivery.com/)).
@@ -57,7 +57,7 @@ Quelques repères aident lorsque le suivi semble étrange :
 
 Colle n’importe quel code-barres Spee-Dee de 18 caractères (`SP` + 16 chiffres) ou 20 caractères (`SP` + 18 chiffres), ou un lien `speedeedelivery.com`, dans Peek : Peek reconnaît aussitôt Spee-Dee. Si tu dois changer de transporteur, utilise « Changer » lors de l’ajout ou « Changer de transporteur » sur la fiche du colis.
 
-Peek lit directement la page d’avancement de Spee-Dee via l’[adaptateur Spee-Dee open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), et via un réseau distant si l’hôte de Spee-Dee refuse une connexion directe. Pour un **code-barres réutilisé**, il ne conserve que les lignes postérieures à la livraison précédente datant d’au moins un jour. Il supprime les commentaires HTML de débogage et le numéro de tournée après `OUT FOR DELIVERY`, et relève la ville ou le terminal ainsi que l’heure de chaque scan. Spee-Dee indique des heures locales sans décalage par rapport à UTC : Peek date chaque scan sur le fuseau de son lieu (heure de Chicago pour St. Cloud, Fargo, Milwaukee ou Sioux Falls ; heure de Détroit pour Détroit), un scan sans lieu sur le fuseau du scan voisin, sinon à l’heure de New York, puis affiche chaque horaire à l’heure de ton appareil. Le suivi Spee-Dee ne donne ni date de livraison estimée ni poids du colis.
+Peek lit directement la page d’avancement de Spee-Dee via l’[adaptateur Spee-Dee open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), et via un réseau distant si l’hôte de Spee-Dee refuse une connexion directe. Pour un **code-barres réutilisé**, il ne conserve que les lignes postérieures à la livraison précédente datant d’au moins un jour. Il relève la ville ou le terminal ainsi que l’heure de chaque scan. Spee-Dee indique des heures locales sans décalage par rapport à UTC : Peek date chaque scan sur le fuseau de son lieu (heure de Chicago pour St. Cloud, Fargo, Milwaukee ou Sioux Falls ; heure de Détroit pour Détroit), un scan sans lieu sur le fuseau du scan voisin, sinon à l’heure de New York, puis affiche chaque horaire à l’heure de ton appareil. Le suivi Spee-Dee ne donne ni date de livraison estimée ni poids du colis.
 
 Peek classe `ARRIVAL SCAN` en « En transit », `OUT FOR DELIVERY` en « En livraison » et `Delivered` en « Livré », et interprète toute autre activité selon ses règles de statut partagées.
 

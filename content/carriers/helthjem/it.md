@@ -3,7 +3,7 @@ title: Tracciamento Helthjem: stati, ritiro e contatti
 description: Traccia un pacco Helthjem in Norvegia: dove trovare il codice, stati norvegesi tradotti, consegne notturne, punti di ritiro e contatti.
 slug: tracciamento-helthjem
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem è un servizio norvegese di consegna pacchi per negozi online: lascia i pacchi sullo zerbino o nella cassetta postale, anche nei giri notturni, oppure li invia a un punto di ritiro. Incolla il numero nel campo sopra per tracciare il tuo; anche il sito `helthjem.no` dispone di una pagina di tracciamento. Poiché Helthjem usa il norvegese, gli stati sono tradotti qui sotto.
@@ -53,7 +53,7 @@ La pagina Helthjem mostra stato, scansioni con località, giorno previsto, negoz
 
 **Giri notturni.** Il giorno prima della consegna a domicilio, Helthjem inserisce il pacco in un giro notturno segnalando `Planlagt levering natt til 8. oktober!`: uscirà la notte che porta all’8 ottobre. In quel momento non è ancora con un fattorino.
 
-**Dove viene lasciato.** Sullo zerbino (`Pakken er levert på dørmatten din!`) o nella cassetta postale (`Pakken er levert i postkassen din!`). Di solito il corriere fotografa il punto in cui lo lascia: la foto si vede sulla pagina di tracciamento Helthjem se accedi con Vipps. Peek non la mostra.
+**Dove viene lasciato.** Sullo zerbino (`Pakken er levert på dørmatten din!`) o nella cassetta postale (`Pakken er levert i postkassen din!`). Di solito il corriere fotografa il punto in cui lo lascia: la foto si vede sulla pagina di tracciamento Helthjem se accedi con Vipps.
 
 **Punti di ritiro (*hentested*).** Nel 2023 Helthjem consegnava presso negozi per colli grandi, per chi preferiva il ritiro e nelle aree non servite dai distributori. Un pacco deviato lì mostra `På vei til hentested` e riceve una nuova etichetta con un nuovo numero; il tuo numero originario continua a trovarlo. Quando è pronto passa a `Klar til henting` con nome e indirizzo sulla pagina Helthjem. Se non viene ritirato in tempo segue `Pakke ikke hentet` e rientra al negozio.
 
@@ -81,7 +81,7 @@ Puoi chiamare Helthjem, in norvegese, al 400 64 009 (dal lunedì al venerdì dal
 
 [Peek](/) segue oltre 5.500 corrieri e riconosce subito Helthjem da 18 cifre che iniziano con `37072476`, o le stesse precedute da `00`, se la cifra di controllo torna («Corriere rilevato»). Altri numeri da 18 cifre con `370` o `373` possono essere di Bring: se la cifra di controllo GS1 torna, Peek interroga Bring, e per `373` anche Matkahuolto; se più corrieri conoscono il pacco, scegli tu. I codici di spedizione Helthjem da 17 cifre e altri codici a barre da 20 cifre richiedono «Cambia» o un link su `helthjem.no/sporing/`.
 
-Peek mostra stato, luogo di ogni scansione (comprese scansioni di smistamento che la pagina Helthjem nasconde), ora di consegna, negozio mittente e nome del punto di ritiro mentre attende o una volta ritirato. Se Helthjem rietichetta il pacco per un punto di ritiro, Peek mostra anche il nuovo numero sotto «Helthjem lo traccia con il numero». Gli stati restano nel norvegese di Helthjem e gli orari sono convertiti nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome). Quando Helthjem programma il giro notturno, Peek mostra la data in `Planlagt levering natt til …` come giorno previsto. Omette invece la data generica della pagina Helthjem, l’indirizzo del punto di ritiro, la foto e i codici postali.
+Peek mostra stato, luogo di ogni scansione (comprese scansioni di smistamento che la pagina Helthjem nasconde), ora di consegna, negozio mittente e nome del punto di ritiro mentre attende o una volta ritirato. Se Helthjem rietichetta il pacco per un punto di ritiro, Peek mostra anche il nuovo numero sotto «Helthjem lo traccia con il numero». Gli stati restano nel norvegese di Helthjem e gli orari sono convertiti nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome). Quando Helthjem programma il giro notturno, Peek mostra la data in `Planlagt levering natt til …` come giorno previsto.
 
 Quando Helthjem segnala un pacco affidato a PostNord, la scheda mostra «Consegna con PostNord» e Peek può seguirlo su PostNord col relativo codice. Finché PostNord ha solo l’annuncio senza scansioni proprie, appare «Annunciato a PostNord, non ancora ricevuto».
 

@@ -3,7 +3,7 @@ title: Suivi CouriersPlease : numéros, statuts et aide
 description: Suivez un colis CouriersPlease en Australie : format du numéro d’envoi, statuts de suivi, points relais HUBBED, relivraison, Delivery Choices et réclamations.
 slug: suivi-couriersplease
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CouriersPlease (Couriers Please Pty Limited, filiale du groupe FMH) est un transporteur australien qui assure la livraison de colis dans les grandes villes et les zones régionales d’Australie par l’intermédiaire de franchisés locaux (Franchise Partners). Pour suivre un colis, saisissez son numéro d’envoi sur la [page de suivi CouriersPlease](https://www.couriersplease.com.au/tools-track) — qui accepte jusqu’à 10 numéros séparés par des virgules — ou collez-le dans le champ ci-dessus. Le numéro vous est communiqué par la boutique ou l’expéditeur qui a réservé le transport.
@@ -91,7 +91,7 @@ Certaines lignes — comme `Delivery rescheduled` ou celles qui commencent par `
 
 [Peek](/) reconnaît immédiatement CouriersPlease pour les numéros au format `CP` suivi d’une lettre, de cinq à dix caractères alphanumériques et de six chiffres (comme `CPABC4829173640` ou `CPA48291736405`), ainsi que pour les liens de suivi couriersplease.com.au/tools-track contenant `no=` ou `trackingCode=`. Aucun compte, code postal ni numéro de téléphone n’est nécessaire. Si votre numéro CouriersPlease ne commence pas par `CP`, collez le lien de suivi ou choisissez CouriersPlease avec « Changer » en l’ajoutant, ou « Changer de transporteur » sur un colis déjà ajouté.
 
-Peek lit directement le suivi officiel de CouriersPlease et affiche chaque scan dans le libellé anglais du transporteur, avec son heure, l’État australien lorsqu’il est indiqué et la date de livraison estimée (*Delivery ETA*) dès que le colis a dépassé le stade d’annonce initiale (et jusqu’à la livraison ou au retour). Peek retire le code HTML et les liens de support ajoutés dans certains messages, et n’affiche ni l’adresse du point relais, ni le code PIN HUBBED, ni la photo de preuve de livraison.
+Peek lit directement le suivi officiel de CouriersPlease et affiche chaque scan dans le libellé anglais du transporteur, avec son heure, l’État australien lorsqu’il est indiqué et la date de livraison estimée (*Delivery ETA*) dès que le colis a dépassé le stade d’annonce initiale (et jusqu’à la livraison ou au retour).
 
 Peek interroge directement le suivi de CouriersPlease jusqu’à toutes les 10 minutes quand vous gardez le colis ouvert ou le jour de la livraison avec alertes activées, et toutes les 2 minutes à partir de 6 h, heure locale de l’État du dernier scan, le jour où CouriersPlease scanne le colis comme sorti en livraison (`Onboard for delivery`), tant que son suivi répond ; sinon toutes les heures. Après 12 heures au stade « Étiquette créée » ou « Pris en charge », ou après deux jours sans nouveau scan, Peek repasse à une vérification par heure même si l’écran reste ouvert, puis toutes les 6 heures après sept jours encore au stade « Étiquette créée ». Si Peek passe par des services de suivi en relais, il vérifie toutes les heures, toutes les 3 heures après un jour sans mise à jour, et jusqu’à toutes les 15 minutes le jour de la livraison. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

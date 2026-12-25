@@ -3,7 +3,7 @@ title: DPD UK jälgimine: staatused, Pickup-punktid ja kontakt
 description: Jälgi DPD UK pakki pakinumbri või teatise abil: staatuste tähendus, 1-tunnised Predict-ajavahemikud, 6 000+ Pickup-punkti ja 0121 275 0500.
 slug: dpd-uk-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (osa Geopostist ja La Poste kontsernist) toimetab veebipoodide pakke kohale kogu Ühendkuningriigis. Jälgi oma pakki [DPD jälgimislehel](https://track.dpd.co.uk/) pakinumbri (nähtud numbritel on 14 numbrit, paljud algavad numbritega `1550` või `1597`) või „sorry we missed you“ teatise numbri ja postiindeksiga, või kleebi pakinumber ülalolevasse kasti. Tarnepäeval saadab DPD Predict SMS-i ja e-kirjaga ühetunnise tarneakna ning lubab sul suunata paki naabrile, turvalisse kohta või ühte enam kui 6 000 DPD Pickup-punktist.
@@ -38,7 +38,7 @@ DPD UK jälgimine on ainult inglise keeles. Need on read, mida enamik pakke jär
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Valisid teise tarnepäeva, vahel koos kellaajaga. Päev ja kellaaeg varieeruvad. | Eelmine staatus jääb alles |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Täna kohaletoimetamisel koos kellaajaga, mil DPD ootab saabumist, kui see on antud. Kellaajad varieeruvad. | „Out for delivery“ |
 | `As requested, your parcel will now be left in your selected safe place` | Sina (või su DPD äpi seaded) valisid turvalise koha ja juht jätab paki sinna. | Eelmine staatus jääb alles |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Juht ei saanud pakki üle anda ja tuleb tagasi DPD nimetatud päeval; päev varieerub. DPD rida annab ka juhi nime, mille Peek välja jätab. | „Delivery attempted“ |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Juht ei saanud pakki üle anda ja tuleb tagasi DPD nimetatud päeval; päev varieerub. DPD rida annab ka juhi nime. | „Delivery attempted“ |
 | `Your parcel has been delivered` | Kohale toimetatud. Pealkiri lisab kellaaja ja päeva. | „Delivered“ |
 | `Your parcel is waiting for you at home (left in safe place)` | Kohale toimetatud ja jäetud sinu turvalisse kohta. | „Delivered“ |
 | `Your delivery has been cancelled` | Saatja tühistas tarne. DPD palub sul võtta ühendust nimetatud poega. | „Needs attention“ |
@@ -82,7 +82,7 @@ Seisuga 14. november 2026 on lehel dpd.co.uk kirjas:
 
 DPD UK skaneeringutel puudub ajavöönd: Peek loeb neid Ühendkuningriigi aja järgi, kuvab neid sinu ajavööndis ja näitab DPD enda ajalugu. Lehel peektracker.com ning iPhone'i ja Androidi rakendustes lõpeb ajalugu reaga „Times are in your time zone:“ ja ajavööndi nimega. Staatused säilitavad DPD ingliskeelse sõnastuse ja tühistatud tarne kuvatakse olekuna „Needs attention“. Peek võib sulle staatuse muutumisest teada anda.
 
-DPD ei anna oma skaneeringutele asukohta ning Peek ei loe DPD eeldatavat päeva ega Predicti akent. See jätab välja sinu andmed, viited ja tarnefotod. Peek näitab tarne tellinud poodi kujul „From …“, nii nagu DPD leht seda nimetab, välja arvatud paki puhul, mille saatja andis üle Pickup Shopis: selle sildi tellinud konto ei saatnud pakki (tagastussildil on see pood, kuhu pakk tagasi läheb). DPD võtab numbrid mõne kuu pärast uuesti kasutusse, nii et vana number võib näidata uuemat pakki.
+DPD ei anna oma skaneeringutele asukohta. Peek näitab tarne tellinud poodi kujul „From …“, nii nagu DPD leht seda nimetab, välja arvatud paki puhul, mille saatja andis üle Pickup Shopis: selle sildi tellinud konto ei saatnud pakki (tagastussildil on see pood, kuhu pakk tagasi läheb). DPD võtab numbrid mõne kuu pärast uuesti kasutusse, nii et vana number võib näidata uuemat pakki.
 
 Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või kuni iga 2 minuti järel (iga 5 minuti järel, kui kontroll avab DPD UK jälgimislehe brauseris) alates kella 6:00 Ühendkuningriigi aja järgi päeval, mil DPD ütleb, et pakk on kohaletoimetamisel, kuni vastab DPD UK enda jälgimisleht; muul ajal kord tunnis. Jälgimisteenuste kaudu kontrollib Peek kord tunnis, pärast vaikset päeva iga 3 tunni järel ja päeval, mil pakk on kohaletoimetamisel, kuni iga 15 minuti järel, samal tingimusel. Tarnepäeval kontrollib Peek pärast mõnda uudisteta tundi harvemini. Pärast kaht uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. Selle teavitused võivad katta iga skaneeringu, ainult olulised sammud (tarne, järeletulemine, toll, ebaõnnestunud katsed ja tagastused) või ainult tarnepäeva. See ei saa sinu eest tarnet muuta: kasuta DPD jälgimislehte või äppi.
 

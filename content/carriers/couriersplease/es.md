@@ -3,7 +3,7 @@ title: Seguimiento CouriersPlease: números, estados y ayuda
 description: Rastrea un paquete de CouriersPlease en Australia: formato del número de envío, estados, puntos HUBBED, nueva entrega, Delivery Choices y reclamaciones.
 slug: seguimiento-couriersplease
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CouriersPlease (Couriers Please Pty Limited, parte de FMH Group) es una empresa australiana de paquetería que reparte en las principales capitales y zonas regionales de Australia a través de socios franquiciados locales (*Franchise Partners*). Para rastrear un paquete, introduce el número de envío en la [página de seguimiento de CouriersPlease](https://www.couriersplease.com.au/tools-track) —que admite hasta 10 números separados por comas— o pégalo en el cuadro de arriba. Ese código te lo facilita la tienda o el remitente que contrató el envío.
@@ -91,7 +91,7 @@ Avisos como `Delivery rescheduled` o las líneas `Delivery instructions –` (nu
 
 [Peek](/) identifica CouriersPlease al instante con números que siguen el patrón `CP` (como `CPABC4829173640` o `CPA48291736405`) y también con enlaces de couriersplease.com.au/tools-track que lleven `no=` o `trackingCode=`. No pide cuenta, código postal ni teléfono. Si tu número de CouriersPlease no empieza por `CP`, pega el enlace de seguimiento o selecciona CouriersPlease con «Cambiar» al añadirlo o «Cambiar transportista» en un paquete ya añadido.
 
-Peek consulta el rastreador oficial de CouriersPlease y muestra cada lectura con la redacción inglesa del transportista, su hora, el estado australiano cuando figura y la fecha estimada de entrega (*Delivery ETA*) una vez que el paquete supera el registro inicial (y hasta la entrega o devolución). Elimina el marcado HTML y los enlaces de soporte incrustados, y no muestra dirección del punto de recogida, PIN de HUBBED ni foto de prueba de entrega.
+Peek consulta el rastreador oficial de CouriersPlease y muestra cada lectura con la redacción inglesa del transportista, su hora, el estado australiano cuando figura y la fecha estimada de entrega (*Delivery ETA*) una vez que el paquete supera el registro inicial (y hasta la entrega o devolución).
 
 Peek consulta directamente a CouriersPlease hasta cada 10 minutos mientras tienes el paquete abierto o el día de reparto con alertas activas, y cada 2 minutos a partir de las 6:00 hora local del estado del último escaneo el día en que CouriersPlease registra la salida a reparto (`Onboard for delivery`), mientras su rastreador responde; si no, cada hora. Tras 12 horas en «Etiqueta creada» o «Admitido por el transportista», o tras dos días sin novedades, pasa a revisar cada hora incluso con la pantalla abierta, y cada 6 horas tras siete días todavía en «Etiqueta creada». Cuando recurre a servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin cambios y hasta cada 15 minutos el día de entrega. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 

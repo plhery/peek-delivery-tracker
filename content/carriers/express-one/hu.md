@@ -3,7 +3,7 @@ title: Express One csomagkövetés: státuszok, Exopoint, elérhetőség
 description: Így követheti az Express One-csomagot: mit jelentenek a státuszok, hogyan irányíthatja Exopointba, hogyan fizeti ki az utánvétet, és hol reklamálhat.
 slug: express-one-csomagkovetes
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Az Express One Hungary Kft. az [Osztrák Posta](carrier:austrian-post) tulajdonában álló magyar futárszolgálat. Házhoz szállít, és Exopoint néven több mint 2300 csomagpontra és csomagautomatába is kézbesít. A csomagot a [tracking.expressone.hu](https://tracking.expressone.hu/) oldalon követheti, vagy beírhatja a számát a fenti mezőbe.
@@ -84,7 +84,7 @@ A Csomagkövetés oldal a +36 1 8 777 444-es számot és egy Messenger-chatbotot
 
 A [Peek](/) felülete angol nyelvű. A 13 jegyű számot a Peek magától nem az Express One-nál nézi meg, hanem más szállítóknál; a 24 jegyűt magyarországi keresésnél az Express One-nál is, más szállítókkal (például Osztrák Posta, InPost) együtt, máshonnan csak végső esetben. Illessze be így is: a Peek több mint 5500 szállítót követ. Ha egyik sem ismeri, ezt látja: „not found yet · Peek keeps checking”; ilyenkor a „Change” gombbal válassza ki az Express One-t. Ha a tracking.expressone.hu `plc_number=` részt tartalmazó linkjét illeszti be, a Peek abból tudja, hogy Express One-csomagról van szó.
 
-A lépéseket angolul mutatja, a depós beolvasásoknál a településsel együtt; az időpontokat a beolvasás helyének ideje szerint (Magyarországon magyar idő szerint) értelmezi, és az eszköze időzónájában jeleníti meg. Az ismeretlen kódú lépéseket állapot nélkül jeleníti meg. Várható kézbesítési időt (az Express One időablakát), súlyt, feladót és aláírást nem mutat.
+A lépéseket angolul mutatja, a depós beolvasásoknál a településsel együtt; az időpontokat a beolvasás helyének ideje szerint (Magyarországon magyar idő szerint) értelmezi, és az eszköze időzónájában jeleníti meg. Az ismeretlen kódú lépéseket állapot nélkül jeleníti meg.
 
 Amíg a csomag nyitva van, vagy a kézbesítés napján be vannak kapcsolva az értesítések, a Peek akár 10 percenként ellenőrzi, `Out for delivery` állapotban akár 2 percenként (aznap, reggel 6-tól magyar idő szerint, amíg az Express One saját nyomkövetése válaszol); egyébként óránként. Ha a kézbesítés napján néhány óráig nincs új hír, a Peek ritkábban ellenőriz. Nyomkövető szolgáltatásokon keresztül óránként ellenőriz, egy nap csend után 3 óránként, a kiszállítás napján pedig akár 15 percenként, amíg a csomag nyitva van vagy be vannak kapcsolva az értesítések. Változáskor értesítést küldhet. Az Express One-nal vagy a webáruházzal Ön helyett nem veszi fel a kapcsolatot.
 

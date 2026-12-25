@@ -3,7 +3,7 @@ title: Rastreamento FAN Courier: códigos AWB, status e FANbox
 description: Rastreie um pacote da FAN Courier na Romênia: onde achar o código AWB, significado dos status, armários FANbox, entregas não realizadas e contato.
 slug: rastreamento-fan-courier
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAN Courier (razão social FAN Courier Express S.R.L.) é uma transportadora romena fundada em 1998, com mais de 3.000 armários FANbox pelo país; ela se apresenta como líder de entregas na Romênia desde 2006. Rastreie um pacote com seu número AWB na [página AWB Tracking de fancourier.ro](https://www.fancourier.ro/en/awb-track/), pelo link do SMS da FAN ou no aplicativo FAN Courier. O AWB vem da loja ou da pessoa que enviou a encomenda.
@@ -85,7 +85,7 @@ O [Peek](/) consulta a própria FAN Courier para números de 13 dígitos começa
 
 O Peek mostra cada movimentação da FAN com cidade e horário. Os horários da FAN não trazem fuso horário, então o Peek os lê no relógio da cidade informada pela FAN (horário da Romênia para cidades romenas) e os exibe no fuso horário do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Enquanto o pacote estiver aberto, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário da Romênia no dia em que a FAN registra saída para entrega, enquanto o rastreador da FAN responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); nos demais casos, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Ele pode avisar sempre que o status mudar. Após dois dias sem novidade (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
-Ele não mostra data prevista de entrega nem nome do FANbox, e omite nome do destinatário, conteúdo, peso e dados de pagamento. Como a devolução viaja com um AWB próprio, o código original nunca aparece como devolvido.
+Como a devolução viaja com um AWB próprio, o código original nunca aparece como devolvido.
 
 ## Perguntas sobre o rastreamento FAN Courier
 

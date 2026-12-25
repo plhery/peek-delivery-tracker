@@ -3,7 +3,7 @@ title: CNE Express seuranta: 3A5V-numerot, tilat ja yhteystiedot
 description: Seuraa CNE Express -pakettia (递一物流) Kiinasta: 3A5V…-tunnus, Arrived at destination ja tulli, paikalliset jakelijat, toimitusajat ja yhteystiedot.
 slug: cne-express-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Seuraa Kiinasta tulevaa CNE Express -pakettia (递一物流, CNE EXPRESS CO LTD, perustettu Shanghaissa 2003) liittämällä sen `3A5V` + 9 numeron tunnus yllä olevaan kenttään tai [CNE:n englanninkieliseen seurantaan](https://www.cne.com/en/track). CNE lähettää rajat ylittäviä tilauksia eBayn, Walmartin, TikTokin, Temun ja SHEINin myyjien puolesta ja luovuttaa loppujakelun paikallisille kumppaneille, kuten USPS:lle, Royal Mailille, DHL:lle, La Postelle, Evrille, GLS:lle tai DPD:lle — tarkista `Last mile number` CNE:n seurannan kohdasta `Shipment Information` tai anna Peekin seurata tunnistettuja luovutuksia automaattisesti.
@@ -103,7 +103,7 @@ CNE ei ilmoita asiakaspalvelun sähköpostiosoitetta; sen muut toimipisteet eri 
 
 [Peek](/) tunnistaa CNE Expressin heti 3A5V-numerosta ("Detected carrier"). cne.com-seurantalinkki, jossa on `?no=`, liittää paketin CNE Expressille numeromuodosta riippumatta; jos linkissä on useita numeroita, Peek ottaa ensimmäisen. Liitä silti mikä tahansa muukin CNE-numero: Peek seuraa yli 5 500 kuljetusyhtiötä. Kun numeron muoto sopii useaan yhtiöön, Peek näyttää "Checking tracking services…" kysellessään niiltä; kun se ei sovi yhteenkään, Peek etsii numeron lisättyäsi sen. Jos Peek ei nimeä CNE:tä, napauta "Change" ja valitse CNE Express kohdasta "All carriers" (myös haku CNE tai 递一物流 löytää sen) tai käytä "Change carrier" -toimintoa jo lisätyssä paketissa.
 
-Peek lukee CNE:n oman seurannan: tilan, jokaisen rivin paikkakuntineen, kohdemaan sekä jakelevan kuljetusyhtiön silloin, kun CNE ilmoittaa yhden edellä mainituista kolmesta numeroineen. Se lukee tapahtuman `Arrived at destination` sekä CNE:n rivin luovutuksesta paikalliselle kuljetusyhtiölle Pekingin ajassa, päättelee muiden rivien kellonajan sijainnin tai kuljetusosuuden perusteella ja näyttää kaikki ajat laitteesi aikavyöhykkeessä. Myyjän tilausnumero, jakelevan yhtiön verkkosivu ja puhelinnumero sekä CNE:n toimitustodistus jätetään pois. CNE ei ilmoita arvioitua toimituspäivää eikä painoa.
+Peek lukee CNE:n oman seurannan: tilan, jokaisen rivin paikkakuntineen, kohdemaan sekä jakelevan kuljetusyhtiön silloin, kun CNE ilmoittaa yhden edellä mainituista kolmesta numeroineen. Se lukee tapahtuman `Arrived at destination` sekä CNE:n rivin luovutuksesta paikalliselle kuljetusyhtiölle Pekingin ajassa, päättelee muiden rivien kellonajan sijainnin tai kuljetusosuuden perusteella ja näyttää kaikki ajat laitteesi aikavyöhykkeessä. CNE ei ilmoita arvioitua toimituspäivää eikä painoa.
 
 Kun CNE nimeää jakelevan kuljetusyhtiön ja antaa sen numeron, Peek kysyy tiedot myös siltä: yhdeltä edellä mainituista kolmesta, maasi postilta postilähetysnumeron (kaksi kirjainta, yhdeksän numeroa, kaksi kirjainta) tapauksessa tai siltä yhdeltä yhtiöltä, johon numeron muoto viittaa. Kun kyseinen yhtiö näyttää vähintään yhtä tuoreen skannauksen kuin CNE:n uusin, Peek seuraa pakettia siellä ja säilyttää CNE:n historian.
 

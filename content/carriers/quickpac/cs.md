@@ -3,7 +3,7 @@ title: Sledování Quickpac: 18místné číslo, stavy a kontakt
 description: Sledujte zásilku Quickpac pomocí 18místného čísla. V anglickém sledování Planzer znamená Shipped doručeno. Pro pomoc volejte Planzer Paket nebo pište.
 slug: quickpac-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Quickpac je švýcarská balíková služba, od roku 2024 součást společnosti Planzer Paket (anglicky Planzer Parcel), která doručuje zásilky z obchodů domů ve vybraných oblastech PSČ ve Švýcarsku. Vaše 18místné sledovací číslo pochází od odesílatele, obvykle z jeho e-mailu o odeslání, a je vytištěno pod čárovým kódem na balíku. Zadejte ho na [sledovací stránce Quickpac](https://quickpac.ch/en/tracking) nebo ho vložte do pole výše.
@@ -89,7 +89,7 @@ Quickpac všechny dotazy k balíkům směruje na Planzer Paket:
 
 [Peek](/) rozpozná 18místné číslo začínající na 44 jako Quickpac a čte ho ze sledovacího webu Planzeru; funguje i sledovací odkaz z quickpac.ch nebo tracking.app.planzer.ch.
 
-Zobrazuje stav, historii, očekávané doručení, hmotnost, rozměry, čas doručení a cílovou zemi. Vynechává adresu příjemce. `Shipped` se zobrazí jako doručeno.
+Zobrazuje stav, historii, očekávané doručení, hmotnost, rozměry, čas doručení a cílovou zemi. `Shipped` se zobrazí jako doručeno.
 
 Dokud máte zásilku v Peeku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut; v den, kdy je zásilka na doručení (`In delivery`), každé 2 minuty od 6:00 švýcarského času, dokud sledovací web Planzeru odpovídá (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut). Jinak kontroluje každou hodinu. Po 12 hodinách pouze se stavem „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez novinek, kontroluje každou hodinu, a každých 6 hodin po sedmi dnech ve stavu „Label created“. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 

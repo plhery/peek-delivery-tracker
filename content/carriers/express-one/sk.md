@@ -3,7 +3,7 @@ title: Sledovanie Express One: stavy, výdajné miesta a kontakty
 description: Sledujte zásielku Express One Maďarsko: ID balíka, významy stavov EXOHU, 2-hodinové okná, výdajné miesta Exopoint, zmeškané doručenia a +36 1 8 777 400.
 slug: express-one-sledovanie-zasielky
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Express One Hungary (dcérska spoločnosť [Austrian Post](carrier:austrian-post)) doručuje internetové objednávky po celom Maďarsku prostredníctvom približne 700 kuriérov a viac ako 2 300 výdajných miest a boxov Exopoint. Sledujte svoju zásielku podľa ID balíka na stránke [tracking.expressone.hu](https://tracking.expressone.hu/) alebo ho vložte do poľa vyššie. Express One vám pošle ID balíka e-mailom, len čo odosielateľ zásielku zaregistruje a odovzdá.
@@ -82,7 +82,7 @@ Stránka Parcel Tracking spoločnosti Express One uvádza aj číslo +36 1 8 777
 
 [Peek](/) sa sám od seba nepýta Express One na 13-ciferné číslo: ponúkne ho iným dopravcom. Pri 24-cifernom čísle sa Peek pýta Express One spolu s inými, napríklad Austrian Post či InPost, keď vyhľadávate z Maďarska; z iných krajín až ako poslednú možnosť. Keď ho nepozná žiadny z nich, uvidíte „not found yet · Peek keeps checking“: vyberte „Express One“ tlačidlom „Change“. Alebo vložte odkaz z tracking.expressone.hu s `?plc_number=`, ktorý určí Express One bez ohľadu na číslo.
 
-Skeny Express One nesú čas bez časového pásma: Peek ich číta podľa hodín miesta skenu, maďarského času pri skenoch v Maďarsku, a zobrazuje vlastnú históriu Express One. Od Express One číta stav a pri skenoch v uzloch mesto a krajinu. `Successful delivery` sa počíta ako doručené a spiatočná cesta ako vrátené. Sken, ktorý Peek nepozná, zobrazí znenie Express One bez fázy. Môžete dostávať upozornenia pri zmene stavu. Nie je k dispozícii predpokladané doručenie, hmotnosť ani výdajné miesto, a lišta priebehu aj podpis sú vynechané.
+Skeny Express One nesú čas bez časového pásma: Peek ich číta podľa hodín miesta skenu, maďarského času pri skenoch v Maďarsku, a zobrazuje vlastnú históriu Express One. Od Express One číta stav a pri skenoch v uzloch mesto a krajinu. `Successful delivery` sa počíta ako doručené a spiatočná cesta ako vrátené. Sken, ktorý Peek nepozná, zobrazí znenie Express One bez fázy. Môžete dostávať upozornenia pri zmene stavu.
 
 ## Otázky o sledovaní Express One
 

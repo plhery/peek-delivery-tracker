@@ -3,7 +3,7 @@ title: Suivi Mainfreight : numéros de fret et statuts
 description: Suis un envoi Mainfreight en Nouvelle-Zélande, en Australie, aux États-Unis ou en Europe : numéros, statuts en français, douane et suivi dans Peek.
 slug: suivi-mainfreight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Mainfreight achemine du fret par route, air et mer. Le catalogue de Peek le répertorie pour la Nouvelle-Zélande (son pays d’origine), l’Australie et les États-Unis ; son outil de suivi couvre aussi le fret routier en Europe et les mouvements de conteneurs. Pour suivre un envoi ou un colis volumineux expédié par Mainfreight, colle le numéro d’expédition fourni par l’expéditeur dans le champ ci-dessus. Le suivi officiel de Mainfreight se trouve sur www.mainfreight.com.
@@ -112,7 +112,7 @@ Aucun autre format n’indique automatiquement Mainfreight à Peek. Colle tout d
 
 Peek n’exige ni compte ni code postal. Si la recherche Mainfreight ne trouve pas un numéro à 11 chiffres, Peek essaie simultanément ses services néo-zélandais, australien et américain ; si plusieurs le connaissent, Peek ne peut pas trancher. Pour un connaissement maison, un connaissement principal ou une référence expéditeur, Peek affiche le numéro sous lequel Mainfreight répond avec la mention « Mainfreight le suit sous le numéro ».
 
-Peek affiche le statut, chaque étape dans le texte de Mainfreight avec son lieu et le poids dans tes unités lorsqu’il est fourni. Il écarte les coordonnées d’agence, les codes postaux, la référence expéditeur et les documents. Le bouton « Ouvrir le site Mainfreight » ouvre le numéro sur le suivi Mainfreight. Lorsque ce suivi est injoignable ou ne peut lire l’envoi, Peek interroge des [services de suivi](guide:universal-tracker) et affiche leur historique dans leurs propres termes.
+Peek affiche le statut, chaque étape dans le texte de Mainfreight avec son lieu et le poids dans tes unités lorsqu’il est fourni. Le bouton « Ouvrir le site Mainfreight » ouvre le numéro sur le suivi Mainfreight. Lorsque ce suivi est injoignable ou ne peut lire l’envoi, Peek interroge des [services de suivi](guide:universal-tracker) et affiche leur historique dans leurs propres termes.
 
 Les étapes routières mentionnant un fuseau néo-zélandais, australien ou américain (`NZDT`, `AEST`, `PST`, etc.) donnent leur heure exacte. Les autres n’ont pas de fuseau : Peek les lit sur l’heure du lieu de l’étape ou des étapes voisines quand il la connaît, sinon sur l’heure de Nouvelle-Zélande (c’est le cas des étapes routières européennes et des étapes aériennes ou maritimes, dont l’heure peut alors être décalée de plusieurs heures), et les convertit dans ton fuseau horaire (l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom).
 

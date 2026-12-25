@@ -3,7 +3,7 @@ title: ECMS Express csomagkövetés: számok, státuszok és kézbesítés
 description: ECMS Express (易客满) csomag követése: a 16 karakteres számok formátuma, mit jelentenek a beolvasások, ki kézbesít és elérhetőségek.
 slug: ecms-express-csomagkovetes
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Az ECMS Express (易客满, más néven ECMS Global) nemzetközi expressz fuvarozó, amely webáruházak számára szállít csomagokat. Ha egy webshop az ECMS-sel küldte el a rendelésed, a számod 16 karakterből áll és EC, ES, AP vagy AX betűkkel kezdődik: illeszd be a fenti mezőbe. Az ECMS elszállítja a csomagot külföldre és átviszi a vámon, majd egy helyi futárszolgálat kézbesíti.
@@ -96,7 +96,7 @@ A [Peek](/) a formátuma alapján felismeri az ECMS-számot, és lekérdezi vele
 
 Az ECMS képes ellenőrzése egyjegyű számok összeadása vagy kivonása. A Peek maga olvassa le, és ha ez nem sikerül, egy új képpel még egyszer megpróbálja. Ha az ECMS továbbra sem válaszol, a Peek közben követőszolgáltatásokat kérdez le, és az ő általuk tárolt történetet mutatja a saját szavaikkal.
 
-A Peek megjeleníti a státuszt, minden beolvasást város, régió és ország megadásával, valamint a célországot, a legfrissebbel elöl, minden időpontot a készüléked időzónájában; a peektracker.com oldalon, illetve az iPhone- és Android-alkalmazásokban a történet a „Times are in your time zone:” sorral és az időzóna nevével zárul. Kihagyja az ECMS-bejegyzésből a webshop hivatkozási számát és az esetleges fizetési linkeket, és nem mutat súlyt vagy várható kézbesítési dátumot.
+A Peek megjeleníti a státuszt, minden beolvasást város, régió és ország megadásával, valamint a célországot, a legfrissebbel elöl, minden időpontot a készüléked időzónájában; a peektracker.com oldalon, illetve az iPhone- és Android-alkalmazásokban a történet a „Times are in your time zone:” sorral és az időzóna nevével zárul.
 
 Ha az ECMS bejegyzése egy Peek által ismert helyi futárszolgálatot nevez meg, a Peek a „Delivery with” szöveggel jelzi ezt a fuvarozót, a számával együtt, amikor az ECMS beolvasásai megadnak egyet. Amíg annál a fuvarozónál csak a csomag előzetes bejelentése látszik saját beolvasás nélkül, ehelyett az „Announced to …, not received yet” jelenik meg. Ha a Peek olvassa annak a fuvarozónak a saját követőjét, azt is lekérdezi, és amint ott az ECMS legutóbbijánál legalább olyan friss beolvasás jelenik meg, a Peek ott követi tovább a csomagot, megőrizve az ECMS beolvasásait. Egyébként add hozzá az „LM Tracking No.” számot külön csomagként: a Peek több mint 5500 fuvarozót követ.
 

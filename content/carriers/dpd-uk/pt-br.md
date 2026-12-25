@@ -3,7 +3,7 @@ title: Rastreamento DPD UK: status, lojas Pickup e contato
 description: Rastreie um pacote da DPD UK no Reino Unido: código de 14 dígitos, significado dos status, opções Predict, lojas Pickup e atendimento.
 slug: rastreamento-dpd-uk
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A DPD UK é uma transportadora britânica que entrega para muitas lojas online. Rastreie uma encomenda na [página de rastreamento da DPD](https://track.dpd.co.uk/) com o número do pacote e seu código postal, ou cole o número na caixa acima. O código vem da loja, do SMS ou e-mail da DPD ou do cartão "sorry we missed you".
@@ -38,7 +38,7 @@ O rastreamento da DPD UK está disponível apenas em inglês. Estas são as linh
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Você escolheu outro dia de entrega, às vezes com horário. Dia e hora variam. | Mantém o status anterior |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Saiu para entrega hoje, com a faixa de horário prevista quando informada. Os horários variam. | "Saiu para entrega" |
 | `As requested, your parcel will now be left in your selected safe place` | Você (ou as configurações do aplicativo DPD) definiu um local seguro, e o motorista deixará o pacote lá. | Mantém o status anterior |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | O motorista não conseguiu entregar e volta no dia indicado (o dia varia). A linha da DPD também informa o nome do motorista, que o Peek omite. | "Tentativa de entrega" |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | O motorista não conseguiu entregar e volta no dia indicado (o dia varia). A linha da DPD também informa o nome do motorista. | "Tentativa de entrega" |
 | `Your parcel has been delivered` | Entregue. O destaque acrescenta hora e dia. | "Entregue" |
 | `Your parcel is waiting for you at home (left in safe place)` | Entregue e deixado no seu local seguro. | "Entregue" |
 | `Your delivery has been cancelled` | O remetente cancelou a entrega. A DPD orienta falar com a loja indicada. | "Precisa de atenção" |
@@ -82,7 +82,7 @@ O [Peek](/) reconhece códigos DPD de 14 dígitos, mas como o formato é compart
 
 As leituras da DPD UK não trazem fuso horário: o Peek as lê no horário do Reino Unido, converte para o seu fuso e exibe o histórico da própria DPD. Em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Entregas canceladas aparecem como "Precisa de atenção" e você pode ativar notificações de mudança de status.
 
-A DPD não informa localidade nos eventos, e o Peek não lê o dia previsto nem a janela Predict da DPD. Ele omite seus dados, referências e fotos da entrega. O Peek mostra a loja que contratou o envio como "De …", conforme o nome na página da DPD, exceto em pacotes deixados pelo remetente em uma Pickup Shop (pois a conta que gerou a etiqueta não é quem enviou; em uma etiqueta de devolução, essa conta é a loja para onde o pacote volta). A DPD reutiliza códigos após alguns meses, então um número antigo pode exibir um pacote mais novo.
+A DPD não informa localidade nos eventos, e o Peek não lê a janela Predict da DPD. O Peek mostra a loja que contratou o envio como "De …", conforme o nome na página da DPD, exceto em pacotes deixados pelo remetente em uma Pickup Shop (pois a conta que gerou a etiqueta não é quem enviou; em uma etiqueta de devolução, essa conta é a loja para onde o pacote volta). A DPD reutiliza códigos após alguns meses, então um número antigo pode exibir um pacote mais novo.
 
 Enquanto o pacote estiver aberto, ou no dia da entrega com alertas ligados, o Peek verifica até a cada 10 minutos, ou até a cada 2 minutos (a cada 5 quando uma consulta abre o rastreador da DPD UK em um navegador) a partir das 6h no horário britânico no dia em que a DPD indica saída para entrega, enquanto o rastreador da DPD UK responder; fora disso, de hora em hora. Por serviços de rastreamento, é de hora em hora, a cada 3 horas após um dia sem movimentação e até a cada 15 minutos no dia da saída para entrega, na mesma condição. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidade (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidade em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Os alertas podem cobrir cada movimentação, só as etapas importantes (entrega, retirada, alfândega, tentativas sem sucesso e devoluções) ou só o dia da entrega. Ele não pode alterar a entrega por você: use a página ou o aplicativo da DPD.
 

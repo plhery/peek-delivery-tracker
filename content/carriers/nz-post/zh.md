@@ -3,7 +3,7 @@ title: 新西兰邮政（NZ Post）快递查询：单号、状态与未送达处
 description: 查询新西兰邮政 NZ Post 及 CourierPost 包裹：13/20/24 位单号格式、物流状态含义、未送达通知卡、自提与改派及客服电话。
 slug: nz-post-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 NZ Post（新西兰邮政）是新西兰国有邮政企业，其旗下的 CourierPost 快递服务也采用同一套追踪方式。你可以通过 nzpost.co.nz 上的 [Track a parcel](https://www.nzpost.co.nz/tools/tracking) 工具、[NZ Post 应用](https://www.nzpost.co.nz/personal/app)或将单号粘贴到上方输入框中追踪包裹。
@@ -93,7 +93,7 @@ NZ Post 网站及追踪页面仅提供英文版。绝大多数包裹按顺序显
 
 遇到以 `NZ` 结尾的 13 位邮政单号或 24 位快递面单号时，[Peek](/) 会直接识别为 NZ Post。20 位纯数字单号，从新西兰查询或在本页输入时，Peek 会询问 NZ Post；其他情况请点“更换”选择 NZ Post。带有 `trackid=` 的 nzpost.co.nz 链接也可直接粘贴。
 
-Peek 读取 NZ Post 自己的追踪，展示当前阶段、带中转站点地图定位的逐条扫描以及送达时间。Peek 不显示送达照片、预计送达日期和自提点地址，也无法办理改派或 Leave my parcel。
+Peek 读取 NZ Post 自己的追踪，展示当前阶段、带中转站点地图定位的逐条扫描以及送达时间。Peek 无法办理改派或 Leave my parcel。
 
 当你打开包裹页面或在派送日开启通知时，只要 NZ Post 自己的查询页正常响应，Peek 最高每 10 分钟检查一次，在 NZ Post 显示 `With courier for delivery` 当天自新西兰时间早上 6 点起最高每 2 分钟检查一次（仅通过追踪服务跟进时每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。若连续两天无新动态（处于“已生成面单”或“已揽收”状态时为 12 小时），改为每小时一次；在“已生成面单”满七天无更新后，改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

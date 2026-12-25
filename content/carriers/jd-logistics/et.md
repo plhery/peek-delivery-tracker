@@ -3,7 +3,7 @@ title: JD Logistics jälgimine: JD-numbrid, olekud ja kontakt
 description: Jälgi JD Logisticsi (京东物流) pakki: JD- ja VG-numbrite kujud, mida JD sammud tähendavad, kes tarnib USA-s ja kuidas JD-ga ühendust võtta.
 slug: jd-logistics-paki-jalgimine
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) on JD.com-i logistikaäri, mis on ka ise Hongkongi börsil noteeritud. Välismaal tegutseb see kaubamärkide JoyLogistics ja JoyExpress all: see saadab müüjate laokaupa oma ladudest USA-s, Ühendkuningriigis, Austraalias ja teistes riikides ning veab veebimüüjate pakke Hiinast. Jälgi pakki [JD rahvusvahelises jälgijas](https://www.jingdonglogistics.com/Tracking) inglise keeles või kleebi number ülalolevasse kasti. Number tuleb poest, mis sinu tellimuse välja saatis.
@@ -83,7 +83,7 @@ JD ei nimeta nende tundide ajavööndit, on riigipühadel suletud ega loetle kon
 
 [Peek](/) tunneb JD Logisticsi kohe ära ülaloleva tabeli JD… kujudest. VG-number sobib ka La Poste'i kujuga: Peek kontrollib seda La Poste'i ja teiste jälgimisteenuste juures ning kui nad seda ei leia, puuduta „Change“ ja vali JD Logistics. `waybillCodes=` parameetriga jingdonglogistics.com jälgimislink paigutab paki JD Logisticsi alla olenemata numbrist; jdl.com lingist võtab Peek numbri ainult siis, kui sellel on üks JD… kujudest. Kui sinu JD-number näeb teistsugune välja, kleebi see ikkagi: Peek jälgib üle 5500 vedaja. Seejärel puuduta „Change“ ja vali JD Logistics jaotisest „All carriers“ (selle leiab ka otsides Jingdong või 京东物流) või kasuta juba lisatud pakil valikut „Change carrier“.
 
-Peek loeb JD rahvusvahelist jälgimist: olekut, iga sammu koos linna ja riigiga (inglise keeles, isegi kui JD kirjutab riigi hiina keeles) ning kättetoimetamise aega. Kellaajad loetakse skaneeringu teinud koha kella järgi ja kuvatakse sinu seadme ajavööndis; saidil peektracker.com ning iPhone'i ja Androidi rakendustes nimetab selle ajavööndi ajaloo all olev rida. Peek näitab JD pakkidele eeldatavat kättetoimetamise kuupäeva ainult siis, kui JD on saajaga uue päeva kokku leppinud. See jätab välja kättetoimetamise fotod, mida JD jälgimine võib sisaldada, ning kohaliku vedaja numbri väljumisrea lõpust.
+Peek loeb JD rahvusvahelist jälgimist: olekut, iga sammu koos linna ja riigiga (inglise keeles, isegi kui JD kirjutab riigi hiina keeles) ning kättetoimetamise aega. Kellaajad loetakse skaneeringu teinud koha kella järgi ja kuvatakse sinu seadme ajavööndis; saidil peektracker.com ning iPhone'i ja Androidi rakendustes nimetab selle ajavööndi ajaloo all olev rida. Peek näitab JD pakkidele eeldatavat kättetoimetamise kuupäeva ainult siis, kui JD on saajaga uue päeva kokku leppinud.
 
 Hiina sees olevate pakkide JD-numbrite puhul (JD ja 13 numbrit, mis algavad 0-ga; JDJ, JDK, JDV või JDX ja 12 numbrit; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP või JDAZ ja 11) avab Peek rahvusvahelise asemel JD hiinakeelse jälgija aadressil jdl.com. JDW ja 12 numbri puhul loeb see ainult rahvusvahelist jälgijat; muude JD-numbrite puhul esmalt rahvusvahelist, seejärel hiinakeelset, kui esimeses midagi pole. JD hiinakeelne jälgija küsib tavaliselt saaja või saatja telefoninumbri 4 viimast numbrit: sisesta need väljale „Last 4 digits of the phone number“ paki lisamisel või vedaja muutmisel. Ilma nendeta ei näita Hiina-sisene pakk Peekis sageli midagi ja neid küsib ka jdl.com. Tühi vastus JD-lt ei tõenda, et number on vale: Peek jätkab kontrollimist.
 

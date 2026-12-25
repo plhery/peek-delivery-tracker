@@ -3,7 +3,7 @@ title: Rastreamento STO Express (申通快递): códigos e status
 description: Rastreie uma encomenda STO Express (申通快递) na China: formato dos códigos, significado de 签收 e outros status, onde fica guardada e como falar com a STO.
 slug: rastreamento-sto-express
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A STO Express (申通快递, Shentong) é uma transportadora expressa chinesa fundada em 1993 que se define como a primeira empresa privada de entregas expressas da China. Um código da STO normalmente pertence a uma encomenda dentro da China, muitas vezes um pedido online a caminho de você, de um conhecido ou do armazém de um agente de cargas. Rastreie no [site da STO](https://www.sto.cn/pc), na caixa `查快递` (rastrear encomenda), que está em chinês, ou no campo acima.
@@ -107,7 +107,7 @@ A STO ainda não registrou o pacote, o código está incorreto ou a encomenda fo
 
 ### Onde fica o código de retirada da minha encomenda STO?
 
-No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek omite o código de retirada e mostra "At a parcel station for collection" ou "In a parcel locker for collection" quando a encomenda fica pronta para retirada.
+No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek mostra "At a parcel station for collection" ou "In a parcel locker for collection" quando a encomenda fica pronta para retirada.
 
 ### Como entrar em contato com a STO Express?
 

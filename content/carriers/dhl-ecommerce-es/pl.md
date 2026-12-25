@@ -3,7 +3,7 @@ title: Śledzenie DHL eCommerce Iberia: statusy i ServicePoint
 description: Śledzenie paczki DHL eCommerce w Hiszpanii lub Portugalii: znaczenie statusów, nieudane doręczenia, ServicePoint, CTT Express i pomoc.
 slug: sledzenie-dhl-ecommerce-iberia
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce Iberia to sieć paczkowa DHL w Hiszpanii i Portugalii, dawniej DHL Parcel Iberia — nazwa DHL Parcel wciąż pojawia się w niektórych miejscach. Wklej numer w polu powyżej, aby śledzić przesyłkę; na jej karcie przycisk „Otwórz stronę przewoźnika DHL eCommerce Iberia” prowadzi do tej samej paczki na stronie DHL. Numer otrzymasz ze sklepu, który nadał zamówienie.
@@ -49,7 +49,7 @@ Kilka komunikatów wymaga wyjaśnienia:
 
 **Brak odbiorcy w domu.** Nieudana próba widnieje jako `The delivery could not be made due to consignee absent` lub `Receiver closed: delivery not possible`, gdy lokal był zamknięty. Późniejsze wpisy jak `New delivery date requested` albo `Delivery agreed with recipient` oznaczają prośbę lub ustalenie nowej daty dostawy. Jeśli widzisz `Incorrect address details: delivery not possible`, dane adresowe uniemożliwiły doręczenie: Peek pokazuje „Wymaga uwagi”, a ty lub nadawca musicie poprawić adres, by paczka ruszyła dalej.
 
-**ServicePoint.** `Parcel will be delivered to a DHL ServicePoint` i `Parcel is on it's way to our DHL ServicePoint` oznaczają kierowanie paczki do punktu DHL ServicePoint. Gdy będzie gotowa do odbioru, Peek wyświetli kartę „Punkt odbioru” z nazwą i adresem punktu, wskazówkami dojazdu i przyciskiem kopiowania adresu. Peek nie pobiera godzin otwarcia — sprawdź je wraz z czasem przechowywania w DHL.
+**ServicePoint.** `Parcel will be delivered to a DHL ServicePoint` i `Parcel is on it's way to our DHL ServicePoint` oznaczają kierowanie paczki do punktu DHL ServicePoint. Gdy będzie gotowa do odbioru, Peek wyświetli kartę „Punkt odbioru” z nazwą i adresem punktu, wskazówkami dojazdu i przyciskiem kopiowania adresu. Godziny otwarcia i czas przechowywania sprawdź w DHL.
 
 ## Paczka opóźniona, zaginiona lub uszkodzona
 
@@ -73,7 +73,7 @@ Danych kontaktowych DHL eCommerce szukaj na stronie DHL właściwej dla kraju do
 
 Działają też linki ze strony śledzenia DHL eCommerce Iberia po hiszpańsku, portugalsku lub angielsku (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` lub `ModifyMyShipment`) — od razu wskazują DHL eCommerce Iberia niezależnie od formatu numeru, a kod pocztowy na końcu linku jest pomijany.
 
-Skany DHL nie podają strefy czasowej: Peek odczytuje je w czasie lokalnym miejsca skanu (czasie Madrytu w Hiszpanii, ale na Wyspach Kanaryjskich czasie kanaryjskim; czasie Lizbony w Portugalii) i wyświetla w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa). Pokazuje status, wagę, punkt odbioru ServicePoint podczas oczekiwania i po odbiorze oraz, gdy odpowiedź DHL zawiera numer CTT Express, pyta też [CTT Express](carrier:ctt-express) i przechodzi do jego śledzenia, gdy pokaże skan nie starszy niż ostatni skan DHL. Przewidywany dzień dostawy ani osobna godzina doręczenia nie są wyświetlane.
+Skany DHL nie podają strefy czasowej: Peek odczytuje je w czasie lokalnym miejsca skanu (czasie Madrytu w Hiszpanii, ale na Wyspach Kanaryjskich czasie kanaryjskim; czasie Lizbony w Portugalii) i wyświetla w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa). Pokazuje status, wagę, punkt odbioru ServicePoint podczas oczekiwania i po odbiorze oraz, gdy odpowiedź DHL zawiera numer CTT Express, pyta też [CTT Express](carrier:ctt-express) i przechodzi do jego śledzenia, gdy pokaże skan nie starszy niż ostatni skan DHL.
 
 Gdy masz przesyłkę otwartą w Peek — albo w dniu dostawy przy włączonych powiadomieniach — Peek pyta bezpośrednio DHL eCommerce Iberia nawet co 10 minut, a w dniu, gdy DHL nada status „W doręczeniu”, nawet co 2 minuty od 6:00 czasu ostatniego skanu, dopóki śledzenie DHL odpowiada; w pozostałym czasie oraz po dwóch dniach bez zmian (12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Dla powiadomień wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po czterech dniach bez nowego skanu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika DHL eCommerce Iberia o pomoc” do strony kontaktowej. Peek nie może kontaktować się z DHL ani ze sklepem w twoim imieniu.
 

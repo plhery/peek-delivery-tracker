@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) tracking: numbers and statuses
 description: Track a Chunghwa Post (Taiwan Post / 中華郵政) parcel: 13-character TW numbers, Chinese statuses, Europe post handovers, Taiwan/EU customs and 0800-700-365 contact.
 slug: chunghwa-post-tracking
 published: 2026-11-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track a Chunghwa Post (Taiwan Post / 中華郵政, Taiwan's national post) parcel by pasting its 13-character international number (two letters such as `EE`, `RR`, `LX` or `CP`, nine digits and `TW`) in the box above or on Chunghwa Post's [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201). Once scans show `已出口－資料詳如右方` (exported from Taiwan), your destination country's national post takes over using the same `TW` number — Peek checks both Chunghwa Post and your local post automatically.
@@ -41,7 +41,7 @@ These are the scans Peek knows, in Chunghwa Post's Chinese, roughly in the order
 | `到達寄達地投遞局` | An item from abroad reached its delivery office in Taiwan. |
 | `安排投遞中` | At the delivery office, waiting to go out on a round. |
 | `郵件投遞中` | Out for delivery. |
-| `投遞不成功` | The delivery failed. The reason, and a return to the sender if there is one, are in a remark Peek leaves out: see Chunghwa Post's tracker. |
+| `投遞不成功` | The delivery failed. The reason, and a return to the sender if there is one, follow in brackets. |
 | `投遞成功` | Delivered. |
 | `出口國際郵件交寄註銷` | The export was cancelled, and the item goes back to its sender. Peek shows a delivery after it as "Returned to sender". |
 
@@ -105,7 +105,7 @@ From abroad, dial +886 and drop the first 0 of the (03) and (04) numbers, as Chu
 
 [Peek](/) names Chunghwa Post straight away for two letters, nine digits and `TW` when the first letter is C, E, L or R (or the letters are FT, FZ or UC) and the check digit, the last of the nine, is right. With a wrong one, Peek doesn't take it for Chunghwa Post: check the number on the receipt. Tracking links to Chunghwa Post's tracker carrying the number work too. Peek doesn't name Chunghwa Post straight away for a `UH` number, and doesn't read 14- or 20-digit domestic numbers from Chunghwa Post: paste them all the same, as Peek follows more than 5,500 carriers.
 
-Peek reads Chunghwa Post's international tracker and shows each scan with the office that made it (an office written in Chinese is named by its town where Peek can place it). It knows the stages of the lines in the table above. Peek reads Chunghwa Post's own scans on Taiwan time, and scans made abroad on the local time of the post that made them. Chunghwa Post gives no expected delivery date or weight, and Peek leaves out the remarks beside each scan.
+Peek reads Chunghwa Post's international tracker and shows each scan with the office that made it (an office written in Chinese is named by its town where Peek can place it). It knows the stages of the lines in the table above. Peek reads Chunghwa Post's own scans on Taiwan time, and scans made abroad on the local time of the post that made them. Chunghwa Post gives no expected delivery date or weight.
 
 For a number ending in `TW`, Peek also asks the national post of the country you track it from, with the same number: Poste Italiane from Italy, DHL from Germany, Correos from Spain, Royal Mail from the UK (Parcelforce for EMS). It switches to that post once it shows fresh scans, and keeps Chunghwa Post's history. The other way round, when your post's tracking names Taiwan as the destination, Peek asks Chunghwa Post with your post's number, unless it starts with U.
 

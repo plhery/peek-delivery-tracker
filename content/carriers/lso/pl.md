@@ -3,7 +3,7 @@ title: Śledzenie LSO: numery airbill, statusy i doręczenia
 description: Śledź przesyłkę LSO (Lone Star Overnight): jak wygląda numer airbill, co oznaczają statusy, czasy doręczeń, reklamacje i kontakt z LSO.
 slug: sledzenie-lso
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 LSO, skrót od Lone Star Overnight, to regionalny przewoźnik paczkowy z siedzibą w Teksasie, obsługujący cały Teksas i Oklahomę oraz główne obszary metropolitalne Luizjany, Arkansas, Kansas i Missouri. Aby sprawdzić paczkę, wpisz numer na [stronie śledzenia LSO](https://www.lso.com/tracking) albo wklej go w pole powyżej. LSO nazywa ten kod „airbill number”, a posiada go sklep lub nadawca, który zamówił przesyłkę.
@@ -72,7 +72,7 @@ Przygotuj numer airbill. Strona ze świętami LSO podaje jeszcze numer 866.215.8
 
 [Peek](/) od razu rozpoznaje LSO dla numerów w formacie `ZY0`. Działają też linki z `lso.com/tracking` (z `airbillnos=`) lub `app.lso.com/tracking` (z `barcodes=`). Nie potrzeba konta, kodu pocztowego ani numeru telefonu.
 
-Peek nie potrafi odczytać bezpośrednio własnego śledzenia LSO. Zamiast tego śledzi przesyłki LSO przez usługi śledzenia i wyświetla status oraz historię dostępne w tych usługach, w ich brzmieniu. Taka historia często jest opóźniona o kilka godzin względem strony LSO, a dla części paczek nie ma jeszcze danych. Peek nie pokazuje potwierdzenia doręczenia ani punktu odbioru dla LSO, a przewidywaną datę doręczenia podaje tylko wtedy, gdy 17TRACK — jedna z tych usług — przekaże szacunek LSO.
+Peek nie potrafi odczytać bezpośrednio własnego śledzenia LSO. Zamiast tego śledzi przesyłki LSO przez usługi śledzenia i wyświetla status oraz historię dostępne w tych usługach, w ich brzmieniu. Taka historia często jest opóźniona o kilka godzin względem strony LSO, a dla części paczek nie ma jeszcze danych. Peek podaje przewidywaną datę doręczenia tylko wtedy, gdy 17TRACK — jedna z tych usług — przekaże szacunek LSO.
 
 Peek sprawdza co godzinę, co 3 godziny po upływie doby bez nowego skanu, co 6 godzin, jeśli przesyłka pozostaje na etapie „Zarejestrowana” przez siedem dni, oraz nawet co 15 minut w dniu wyjścia paczki do doręczenia, dopóki masz paczkę otwartą w Peek lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

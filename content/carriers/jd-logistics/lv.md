@@ -3,7 +3,7 @@ title: JD Logistics izsekošana: JD numuri, statusi un kontakti
 description: Izsekojiet JD Logistics (京东物流) paku: JD un VG numuru formas, JD soļu nozīme, kurš piegādā ASV un kā sazināties ar JD.
 slug: jd-logistics-sutijuma-izsekosana
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) ir JD.com loģistikas uzņēmums, kas pats kotējas Honkongas biržā. Ārvalstīs tas strādā ar zīmoliem JoyLogistics un JoyExpress: nosūta pārdevēju preces no savām noliktavām ASV, Apvienotajā Karalistē, Austrālijā un citās valstīs, kā arī pārvadā interneta pārdevēju pakas no Ķīnas. Izsekojiet paku [JD starptautiskajā izsekotājā](https://www.jingdonglogistics.com/Tracking) angļu valodā vai ielīmējiet numuru augšējā lodziņā. Numuru sniedz veikals, kas nosūtīja jūsu pasūtījumu.
@@ -83,7 +83,7 @@ JD nenorāda laika joslu šīm stundām, svētku dienās ir slēgts un nenorāda
 
 [Peek](/) uzreiz atpazīst JD Logistics pēc JD… formām augšējā tabulā. VG numurs atbilst arī La Poste formai: Peek pārbauda to pie La Poste un citos izsekošanas pakalpojumos, un, ja tie to neatrod, pieskarieties „Change“ un izvēlieties JD Logistics. jingdonglogistics.com izsekošanas saite ar `waybillCodes=` reģistrē paku zem JD Logistics neatkarīgi no tajā esošā numura; no jdl.com saites Peek paņem numuru tikai tad, ja tam ir viena no JD… formām. Ja jūsu JD numurs izskatās citādi, tik un tā ielīmējiet to: Peek izseko vairāk nekā 5500 pārvadātāju. Pēc tam pieskarieties „Change“ un izvēlieties JD Logistics zem „All carriers“ (meklēšana pēc Jingdong vai 京东物流 to arī atrod), vai izmantojiet „Change carrier“ jau pievienotai pakai.
 
-Peek nolasa JD starptautisko izsekošanu: statusu, katru soli ar tā pilsētu un valsti (angļu valodā, pat ja JD raksta valsti ķīniski) un piegādes laiku. Laiki tiek nolasīti pēc skenējumu veikušās vietas pulksteņa un rādīti jūsu ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs rinda zem vēstures nosauc šo joslu. Peek rāda paredzamo piegādes datumu JD pakām tikai tad, kad JD ar saņēmēju vienojies par jaunu dienu. Tas izlaiž piegādes fotoattēlus, ko var saturēt JD izsekošana, kā arī vietējā pārvadātāja numuru izbraukšanas rindas beigās.
+Peek nolasa JD starptautisko izsekošanu: statusu, katru soli ar tā pilsētu un valsti (angļu valodā, pat ja JD raksta valsti ķīniski) un piegādes laiku. Laiki tiek nolasīti pēc skenējumu veikušās vietas pulksteņa un rādīti jūsu ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs rinda zem vēstures nosauc šo joslu. Peek rāda paredzamo piegādes datumu JD pakām tikai tad, kad JD ar saņēmēju vienojies par jaunu dienu.
 
 JD numuriem pakām Ķīnas iekšienē (JD un 13 cipari, kas sākas ar 0; JDJ, JDK, JDV vai JDX un 12 cipari; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP vai JDAZ un 11) Peek atver JD ķīniešu izsekotāju vietnē jdl.com starptautiskā vietā. JDW un 12 cipariem tas nolasa tikai starptautisko izsekotāju; pārējiem JD numuriem vispirms starptautisko, pēc tam ķīniešu, kad pirmajā nekā nav. JD ķīniešu izsekotājs parasti prasa saņēmēja vai nosūtītāja tālruņa pēdējos 4 ciparus: ierakstiet tos zem „Last 4 digits of the phone number“, pievienojot paku vai mainot pārvadātāju. Bez tiem paka Ķīnas iekšienē lietotnē Peek bieži neko nerāda, un tos prasa arī jdl.com. Tukša atbilde no JD nepierāda, ka numurs ir nepareizs: Peek turpina pārbaudīt.
 

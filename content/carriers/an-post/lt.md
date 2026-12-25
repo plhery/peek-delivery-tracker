@@ -3,7 +3,7 @@ title: An Post sekimas: būsenos, muitinė ir kontaktai
 description: Sek An Post (Airijos pašto) siuntą: IE sekimo numerio formatas, būsenų reikšmės, muitinės mokesčių mokėjimas ir kaip pateikti skundą An Post.
 slug: an-post-tracking
 published: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 An Post yra Airijos nacionalinis paštas: pašto reguliuotojas ComReg nurodo, kad jis paskirtas Airijos universaliųjų pašto paslaugų teikėju iki 2029 m. rugpjūčio 1 d. Įklijuok sekimo numerį laukelyje aukščiau arba patikrink jį An Post sekimo puslapyje anpost.com. Numerį suteikia siuntėjas, dažniausiai parduotuvės išsiuntimo el. laiške.
@@ -76,7 +76,7 @@ Vis dar nepatenkintas galutiniu atsakymu? Per 30 kalendorinių dienų paprašyk 
 
 An Post skenavimai neturi laiko juostos. Peek skaito juos Airijos laiku; skenavimas, kurį An Post perduoda iš užsienio pristatymo partnerio ir kuriame nurodyta vietovė, skaitomas pagal tos vietovės laiką, kaip ir po jo einantys skenavimai be vietovės. Peek kiekvieną skenavimą rodo tavo įrenginio laiko juostoje ir pateikia pačios An Post istoriją.
 
-Kai An Post nurodo gavėją, tą vardą matai skiltyje „Recipient“; žmogus, su kuriuo pasidaliji siunta, jo nemato. Peek praleidžia siuntėjo nuorodas ir pristatymo įrodymą, o An Post nepateikia numatomos pristatymo dienos. Kitos šalies raidėmis besibaigiantis numeris pirmiausia sekamas tos šalies pašte. Peek taip pat klausia An Post, kai tas paštas nurodo Airiją kaip paskirties šalį arba nenurodo jokios šalies, kol esi Airijoje, ir persijungia į An Post, kai ji parodo naujus skenavimus, išsaugodamas ankstesnę istoriją. Iš Airijos išvykstančiai siuntai An Post perduodami vietinio pristatymo teikėjo skenavimai lieka istorijoje, o jei esi už Airijos ribų, Peek siuntai išvykus taip pat gali klausti tavo šalies pašto ir lygiai taip pat persijungti į jį.
+Kai An Post nurodo gavėją, tą vardą matai skiltyje „Recipient“; žmogus, su kuriuo pasidaliji siunta, jo nemato. An Post nepateikia numatomos pristatymo dienos. Kitos šalies raidėmis besibaigiantis numeris pirmiausia sekamas tos šalies pašte. Peek taip pat klausia An Post, kai tas paštas nurodo Airiją kaip paskirties šalį arba nenurodo jokios šalies, kol esi Airijoje, ir persijungia į An Post, kai ji parodo naujus skenavimus, išsaugodamas ankstesnę istoriją. Iš Airijos išvykstančiai siuntai An Post perduodami vietinio pristatymo teikėjo skenavimai lieka istorijoje, o jei esi už Airijos ribų, Peek siuntai išvykus taip pat gali klausti tavo šalies pašto ir lygiai taip pat persijungti į jį.
 
 Kol laikai siuntą atidarytą Peek arba jos pristatymo dieną įjungęs pranešimus, Peek tikrina iki kas 10 minučių; dieną, kai An Post nuskenuoja ją kaip išvežtą pristatyti, nuo 6:00 Airijos laiku — kas 2 minutes, kol atsako pati An Post sekimo sistema. Kitu metu tikrina kas valandą. Po 12 valandų rodant tik „Label created“ arba „Received by carrier“, arba po dviejų dienų be naujienų, tikrina kas valandą nepriklausomai nuo to, kaip ją seki, o po septynių dienų ties „Label created“ — kas 6 valandas. Kai atsako tik sekimo tarnybos, Peek tikrina kas valandą, po paros be naujo skenavimo — kas 3 valandas, o dieną, kai siunta vežama pristatyti, iki kas 15 minučių, kol siunta atidaryta Peek arba turi įjungtus pranešimus. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 

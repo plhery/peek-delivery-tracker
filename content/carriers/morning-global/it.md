@@ -3,7 +3,7 @@ title: Tracciamento Morning Global: codici BR…MG, stati e contatti
 description: Traccia un pacco Morning Global da Hong Kong o dalla Cina continentale: formato BR…MG, stati in inglese, consegna locale, dogana UE e contatti.
 slug: tracciamento-morning-global
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Morning Global (MG), fondata nel 1987, è la divisione internazionale di Morning Express Group, un gruppo di corrieri di Hong Kong. Spedisce pacchi all'estero per negozi online e marketplace, ha uffici a Hong Kong e in tutta la Cina continentale e di norma affida il recapito finale a un partner nel tuo Paese. Controlla il codice fornito dal negozio sulla [pagina Trace & Track di Morning Global](https://www.morninglobal.com/trace-track/), in inglese, oppure incollalo nel riquadro qui sopra.
@@ -45,7 +45,7 @@ Il tracker di Morning Global elenca i passaggi sotto `Shipment Journey`, ciascun
 | `Out for Delivery` | In consegna oggi. | «In consegna» |
 | `Delivered` | Consegnato. | «Consegnato» |
 
-Quando la descrizione aggiunge dettagli allo stato, Peek mostra `stato: descrizione`, omettendo i numeri di telefono. Le diciture non presenti in elenco vengono lette dalle regole generali di Peek o mostrate senza cambio di fase.
+Quando la descrizione aggiunge dettagli allo stato, Peek mostra `stato: descrizione`. Le diciture non presenti in elenco vengono lette dalle regole generali di Peek o mostrate senza cambio di fase.
 
 **Non trovato.** Per un numero sconosciuto, il tracker di Morning Global risponde `No shipment record was found for this tracking number.`
 
@@ -86,7 +86,7 @@ Per informazioni sulle spedizioni nella [pagina Contact di Morning Global](https
 
 [Peek](/) non assegna Morning Global dalla sola forma di un codice `BR…MG` o `BS…MG`, ma segue oltre 5.500 corrieri: incolla il numero, vedrai «Verifica dei servizi di tracciamento…» e «Morning Global ha questo pacco.» appena il tracker di Morning Global lo riconosce. Un link `www.morninglobal.com` con `tracking_number=` o `ydh=` registra subito la spedizione sotto Morning Global («Corriere rilevato»). Altrimenti tocca «Cambia» e scegli Morning Global sotto «Compatibili con questo numero» o «Tutti i corrieri» (oppure «Cambia corriere» su un pacco già salvato).
 
-Peek legge il tracker di Morning Global senza CAP: mostra lo stato, ogni tappa col suo luogo, il Paese di destinazione e l'ora di consegna, legge l'orario in base al fuso UTC accanto al Paese (e senza fuso, sull'orologio del luogo, di una riga vicina o di Hong Kong) e converte tutto nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»). Esclude origine, `Estimated Delivery`, peso, colli e `Reference` (nessuna data di consegna prevista) e segue il pacco su Morning Global fino alla fine senza interrogare le poste del tuo Paese.
+Peek legge il tracker di Morning Global senza CAP: mostra lo stato, ogni tappa col suo luogo, il Paese di destinazione e l'ora di consegna, legge l'orario in base al fuso UTC accanto al Paese (e senza fuso, sull'orologio del luogo, di una riga vicina o di Hong Kong) e converte tutto nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»). Peek segue il pacco su Morning Global fino alla fine senza interrogare le poste del tuo Paese.
 
 Peek controlla al massimo una volta all'ora (anche in «In consegna») e attende 2 ore dopo un controllo non riuscito. Dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi attivare «Ogni scansione», «Passaggi importanti» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) o «Solo la consegna». Peek non può contattare Morning Global o il negozio per te.
 

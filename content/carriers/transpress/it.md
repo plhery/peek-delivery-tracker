@@ -3,7 +3,7 @@ title: Tracciamento Transpress (Транспрес): pacchi in Bulgaria
 description: Traccia un pacco Transpress (Транспрес) in Bulgaria: aggiungere il numero su Peek, stati, tentativi di consegna, resi, reclami e contatti.
 slug: tracciamento-transpress
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Transpress (Транспрес) è una società bulgara di corriere espresso e logistica con sede centrale nel parco industriale Sofia-Bozhurishte. I suoi servizi di corriere operano attraverso due operatori postali registrati con le medesime condizioni generali: Транспрес ООД e Транспрес Деливъри ЕООД. Per tracciarne uno, incolla un link al tracker di Transpress nella casella qui sopra, oppure incolla il numero e scegli Transpress come corriere: Peek non riesce a riconoscere un numero Transpress dalla sua forma.
@@ -103,7 +103,7 @@ Se lasci a Peek la scelta del corriere, interroga i servizi di tracciamento e as
 
 **Frequenza di controllo.** Peek controlla il pacco ogni ora, ogni 3 ore una volta trascorso un giorno senza novità, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Nel giorno in cui è in consegna, Peek controlla fino a ogni 15 minuti mentre lo tieni aperto o con le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Le notifiche coprono a scelta «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
-Peek non mostra codici di ritiro né chi ha firmato, e non può contattare Transpress, il negozio o il mittente per te, né modificare la consegna o presentare un reclamo.
+Peek non può contattare Transpress, il negozio o il mittente per te, né modificare la consegna o presentare un reclamo.
 
 ## Domande sul tracciamento Transpress
 

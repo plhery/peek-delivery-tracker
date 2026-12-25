@@ -3,7 +3,7 @@ title: Seguimiento FAN Courier: números AWB, estados y FANbox
 description: Sigue un paquete de FAN Courier en Rumanía: dónde encontrar el número AWB, significado de los estados, taquillas FANbox, entregas fallidas y contacto.
 slug: seguimiento-fan-courier
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier (legalmente FAN Courier Express S.R.L.) es una empresa rumana de mensajería fundada en 1998 con más de 3000 taquillas FANbox en el país; se presenta como líder de la mensajería en Rumanía desde 2006. Sigue un paquete con su número AWB en la [página AWB Tracking de fancourier.ro](https://www.fancourier.ro/en/awb-track/), con el enlace del SMS de FAN o en la app FAN Courier. El AWB procede de la tienda o del remitente.
@@ -87,7 +87,7 @@ Peek muestra cada escaneo de FAN con localidad y hora. Como los horarios de FAN 
 
 Mientras tienes el paquete abierto en pantalla, o el día de la entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, o cada 2 minutos desde las 6:00 hora rumana el día en que FAN lo escanea en reparto mientras responda el rastreador de FAN (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Fuera de esos casos, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puedes configurar avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
-No muestra fecha estimada de entrega ni el nombre del FANbox, y omite nombre del destinatario, contenido, peso y datos de pago. Como las devoluciones viajan con un AWB distinto, el envío original nunca figura como devuelto.
+Como las devoluciones viajan con un AWB distinto, el envío original nunca figura como devuelto.
 
 ## Preguntas sobre el seguimiento de FAN Courier
 

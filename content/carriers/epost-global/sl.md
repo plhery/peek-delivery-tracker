@@ -3,7 +3,7 @@ title: ePost Global sledenje: številke EPG in kdo dostavlja
 description: Sledite paketu ePost Global (PPX Track / RRD): oblika EPG z 10–15 števkami, predaje "Data Received" in "In transit to", carina EU in kdo dostavlja.
 slug: epost-global-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledite paketu ePost Global (znanega tudi kot PPX Track, RR Donnelley ali RRD International Logistics) tako, da prilepite njegovo številko `EPG` (`EPG` in 10 do 15 števk) v zgornje polje ali na epgtrack.com. V zgodovinah, ki jih vsebuje Peekova koda, paket poskenira eden njegovih ameriških obdelovalnih centrov, nato pa ga ePost Global preda lokalnemu poštnemu ali kurirskemu partnerju, navedenemu v vrstici `In transit to … tracking #: …` — kadar Peek pozna tega partnerja, predaji sledi samodejno.
@@ -91,7 +91,7 @@ Za naročilo iz trgovine najprej vprašajte trgovino: ona je naročila dostavo. 
 
 [Peek](/) takoj prepozna ePost Global iz EPG in 10 do 15 števk ("Detected carrier") in vpraša sledilnik ePost Global samo s to številko: poštna številka ali račun nista potrebna. Deluje tudi sledilna povezava iz sledilnika ePost Global ali iz PPX Track: Peek iz nje vzame številko, prvo, če jih povezava vsebuje več. Če imate samo številko partnerja, jo vseeno prilepite: Peek spremlja več kot 5500 prevoznikov.
 
-Peek prikaže status, vsako vrstico z njenim krajem, ciljno državo ter partnerja z njegovo številko, kadar ju ePost Global poda. Izpusti vrstico napredka sledilnika, poštne številke in številke letalskih tovornih listov. Sledilnik ePost Global ne poda predvidenega datuma dostave, teže ali dokazila o dostavi, zato jih ne prikaže niti Peek. Povezava na strani paketa, "Open the ePost Global website", odpre številko v sledilniku ePost Global.
+Peek prikaže status, vsako vrstico z njenim krajem, ciljno državo ter partnerja z njegovo številko, kadar ju ePost Global poda. Sledilnik ePost Global ne poda predvidenega datuma dostave, teže ali dokazila o dostavi, zato jih ne prikaže niti Peek. Povezava na strani paketa, "Open the ePost Global website", odpre številko v sledilniku ePost Global.
 
 Sledilnik izpisuje čase brez časovnega pasu. Peek bere `Parcel Received and Processing` in `Parcel Shipped` po uri zvezne države obdelovalnega centra, kadar celotna zvezna država uporablja en čas, vrstice GLS po srednjeevropskem času in Royal Mail po britanskem času, druge vrstice pa po uri njihovega kraja ali odseka, na katerem je bil paket. Vsak čas je prikazan v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in njegovim imenom.
 

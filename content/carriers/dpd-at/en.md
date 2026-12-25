@@ -3,7 +3,7 @@ title: DPD Austria tracking: statuses, Pickup shops and contact
 description: Track a DPD parcel in Austria: the 14-digit parcel number and PIN, what myDPD's German and English statuses mean, Pickup deadlines and how to reach DPD.
 slug: dpd-austria-tracking
 published: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Austria is a private parcel company based in Leopoldsdorf. Within Austria, it usually delivers within one working day of getting the parcel from the shop. Track a parcel on [myDPD](https://www.mydpd.at/), DPD Austria's tracking site and app, with the 14-digit parcel number from the shop's shipping email, or paste the number in the box above.
@@ -90,7 +90,7 @@ Filed under DPD Austria before its first scan, a parcel shows "Waiting for DPD A
 
 **From another DPD company.** For a parcel from [DPD Netherlands](carrier:dpd-nl), [DPD Belgium](carrier:dpd-be) or DPD Hungary, once DPD places it at a delivery depot in Austria or later, Peek asks DPD Austria with the same number, and follows it once myDPD has a scan as recent as the other company's latest. Until then, the card already names DPD Austria as who delivers. A parcel from [DPD Germany](carrier:dpd-de) stays under DPD Germany: once DPD places it in Austria, Peek reads myDPD too and shows its scans when they're fuller.
 
-**What you see.** The status, the history in myDPD's words with each depot's town and country, and the delivery time. While DPD Austria's own tracker answers, "Open the DPD Austria website" opens the parcel on myDPD. Scan times are dated on each scan's local clock (or Austrian time) and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. A parcel at a Pickup point shows as "Ready for pickup". Peek leaves out names, addresses, the time window, the Pickup point, who signed and the delivery options, and shows no expected delivery date or weight. For the Pickup point, check myDPD or DPD's card; for the code, DPD's email or SMS.
+**What you see.** The status, the history in myDPD's words with each depot's town and country, and the delivery time. While DPD Austria's own tracker answers, "Open the DPD Austria website" opens the parcel on myDPD. Scan times are dated on each scan's local clock (or Austrian time) and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. A parcel at a Pickup point shows as "Ready for pickup". For the Pickup point, check myDPD or DPD's card; for the code, DPD's email or SMS.
 
 While DPD Austria's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. Austrian time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

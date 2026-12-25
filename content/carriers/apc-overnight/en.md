@@ -3,7 +3,7 @@ title: APC Overnight tracking: numbers, statuses, missed deliveries
 description: Track an APC Overnight (The APC) parcel in the UK: 7- and 22-digit numbers, Carded status, 2-hour delivery slots, 3-day hold, Parcelly pickup and depot contact.
 slug: apc-overnight-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 APC Overnight (now branded The APC) is the UK's largest independent parcel delivery network, running over 90 local member depots and a National Sortation Centre in Cannock for mostly next-working-day delivery. Track your parcel on APC Choice with your 7-digit consignment number and postcode, or paste the 22-digit booking number or APC Choice link in the box above. You'll find the number in the dispatch confirmation, APC's email or text, or on a "Sorry we missed you" card.
@@ -84,7 +84,7 @@ As read on 13 December 2026, APC has no national phone line, chat or general ema
 
 Paste the 22-digit number or an apcchoice.apc-overnight.com link with `id=` into [Peek](/); no postcode needed. Since the number's shape is shared, Peek asks APC Overnight and Austrian Post at once and shows "APC Overnight has this parcel." when APC knows it. A 22-digit number without a real date isn't offered to APC and isn't APC's: check it with the shop. The 7-digit consignment number on its own can't be tracked here, and apc.co.uk links aren't read.
 
-APC's times carry no time zone: Peek reads them on UK time and lists APC's own history. It can also show the weight. There's no expected delivery day, no 2-hour slot, no pickup point and no proof of delivery, and rearranging a delivery stays in APC Choice. "Open the APC Overnight website" opens the parcel on APC Choice.
+APC's times carry no time zone: Peek reads them on UK time and lists APC's own history. It can also show the weight. Rearranging a delivery stays in APC Choice. "Open the APC Overnight website" opens the parcel on APC Choice.
 
 While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UK time on the day it shows "Out for delivery", while APC Choice answers (every 5 minutes while lookups open a browser, or once the newest scan Peek stored is 4 hours old, and back to the regular pace once it is 8 hours old; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

@@ -3,7 +3,7 @@ title: Śledzenie Pitney Bowes: numery UPAA, UPBE i PBX
 description: Śledź paczkę Pitney Bowes (np. międzynarodowe zamówienie z eBay): formaty UPAA, UPBE i PBX, znaczenie statusów i kto doręcza przesyłkę.
 slug: sledzenie-pitney-bowes
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Pitney Bowes wysyła paczki za granicę: w kodzie Peek jej numery należą do przesyłek eBay ze Stanów Zjednoczonych i Wielkiej Brytanii oraz do pozostałych przesyłek zagranicznych Pitney Bowes. W historiach zapisanych w kodzie Peek paczka przechodzi przez centrum wysyłkowe Pitney Bowes, a potem trafia do kraju kupującego, gdzie doręcza ją partner, na przykład lokalna poczta. Numer zaczyna się od UPAA, UPBE lub PBX i pochodzi od sprzedawcy albo platformy sprzedażowej: wklej go w polu powyżej. Własna wyszukiwarka Pitney Bowes działa pod adresem trackpb.shipment.co.
@@ -102,7 +102,7 @@ Pitney Bowes wysyła paczkę dla sprzedawcy lub platformy, więc zwróć się na
 
 [Peek](/) od razu rozpoznaje Pitney Bowes po numerze UPAA, UPBE lub PBX („Wykryty przewoźnik”) i sprawdza jej wyszukiwarkę po samym numerze: bez kodu pocztowego i bez konta. Działa też link śledzenia z trackpb.shipment.co lub parceltracking.pb.com. Jeśli masz tylko numer pierwszego odcinka albo numer poczty, wklej go mimo to: Peek śledzi ponad 5 500 przewoźników. Wybranie Pitney Bowes przez „Zmień” dla innego formatu nie pomoże: Peek pokaże „nie wydaje takich numerów”.
 
-Peek wyświetla status, każdy wiersz z miejscem oraz wagę w twoich jednostkach (wyszukiwarka podaje funty i uncje). Pomija link i numer kolejnego przewoźnika. Ponieważ wyszukiwarka nie daje przewidywanego terminu doręczenia ani potwierdzenia doręczenia, Peek nie pokazuje żadnego z nich. Przycisk „Otwórz stronę przewoźnika Pitney Bowes” na stronie paczki otwiera numer w jej wyszukiwarce.
+Peek wyświetla status, każdy wiersz z miejscem oraz wagę w twoich jednostkach (wyszukiwarka podaje funty i uncje). Ponieważ wyszukiwarka nie daje przewidywanego terminu doręczenia ani potwierdzenia doręczenia, Peek nie pokazuje żadnego z nich. Przycisk „Otwórz stronę przewoźnika Pitney Bowes” na stronie paczki otwiera numer w jej wyszukiwarce.
 
 Peek nie przekazuje paczki do poczty: skany pocztowe docierają przez wyszukiwarkę Pitney Bowes. Gdy ta nie odpowiada lub nie może odczytać paczki, Peek pyta usługi śledzenia i pokazuje ich historię w ich brzmieniu.
 

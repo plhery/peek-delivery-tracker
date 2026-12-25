@@ -3,7 +3,7 @@ title: Tracciamento SpeedX: numeri SPX, stati e assistenza
 description: Traccia un pacco SpeedX negli Stati Uniti: formato del codice SPX, significato degli stati in inglese, foto di consegna con ZIP code, tentativi e contatti.
 slug: tracciamento-speedx
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedX (Speed Xpress Inc., con sede a New Hyde Park nello Stato di New York) è un corriere dell'ultimo miglio che consegna a domicilio gli ordini online negli **Stati Uniti**. Puoi seguire un pacco su [tracking.speedx.io](https://tracking.speedx.io/) o incollare il codice nel riquadro qui sopra. Il numero arriva dal negozio da cui hai acquistato: SpeedX genera l'etichetta per il venditore, che quindi possiede il codice già prima che SpeedX riceva fisicamente il pacco.
@@ -93,7 +93,7 @@ Recapiti per i destinatari negli **Stati Uniti** indicati nella [pagina di suppo
 
 [Peek](/) riconosce subito SpeedX da un codice `SPX` di entrambi i formati (`SPX` + 3 lettere + 12 o 18 cifre) o da un link `tracking.speedx.io` che contiene il numero, mostrando «Corriere rilevato» con «Cambia».
 
-Peek legge direttamente la pagina di tracciamento di SpeedX e mostra lo stato attuale, ogni scansione con la relativa località sulla mappa all'orario registrato da SpeedX (convertito nel fuso del tuo dispositivo, con «Orari nel tuo fuso orario: …» in fondo alla cronologia su `peektracker.com` e nelle app per iPhone e Android), oltre all'ora esatta della consegna e, se la pagina di SpeedX ne indica uno, al giorno stimato di consegna. Peek scarta la foto di consegna: per vederla entra su `speedx.io` inserendo il tuo codice ZIP statunitense. Finché il pacco è in viaggio, il percorso sulla tua mappa può terminare nella tua città; i link condivisi non lo mostrano. Se SpeedX aggiunge una nota su dove è stato lasciato il pacco, la scansione di consegna la riporta così com'è, in inglese; su un link condiviso mostra soltanto «Consegnato», senza la nota. Non è previsto passaggio di consegna a un altro corriere.
+Peek legge direttamente la pagina di tracciamento di SpeedX e mostra lo stato attuale, ogni scansione con la relativa località sulla mappa all'orario registrato da SpeedX (convertito nel fuso del tuo dispositivo, con «Orari nel tuo fuso orario: …» in fondo alla cronologia su `peektracker.com` e nelle app per iPhone e Android), oltre all'ora esatta della consegna e, se la pagina di SpeedX ne indica uno, al giorno stimato di consegna. Per vedere la foto di consegna entra su `speedx.io` inserendo il tuo codice ZIP statunitense. Finché il pacco è in viaggio, il percorso sulla tua mappa può terminare nella tua città; i link condivisi non lo mostrano. Se SpeedX aggiunge una nota su dove è stato lasciato il pacco, la scansione di consegna la riporta così com'è, in inglese; su un link condiviso mostra soltanto «Consegnato», senza la nota. Non è previsto passaggio di consegna a un altro corriere.
 
 Finché SpeedX non conosce ancora il codice, Peek mostra «In attesa di SpeedX»; se dopo due giorni né SpeedX né altre fonti rispondono, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. Se passano quattro giorni senza nuove scansioni mentre il pacco è su «Etichetta creata», «Preso in carico» o «In transito», Peek propone «Chiedi aiuto a SpeedX» con link alla pagina di supporto. Un pacco ancora su «Etichetta creata» non riceve questo link: Peek scrive «Il mittente non l’ha ancora affidato a SpeedX.»
 

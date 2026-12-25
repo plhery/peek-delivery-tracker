@@ -3,7 +3,7 @@ title: Śledzenie Aramex Australia: numery, statusy i kontakt
 description: Śledź paczkę Aramex Australia (dawniej Fastway): gdzie znaleźć numer etykiety, znaczenie statusów, nieudane doręczenia, opóźnienia i kontakt z oddziałem.
 slug: sledzenie-aramex-australia
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Aramex Australia (dawniej Fastway Couriers) to franczyzowa sieć kurierska doręczająca paczki z australijskich sklepów. Przesyłkę sprawdzisz po numerze etykiety na [aramex.com.au](https://www.aramex.com.au/tools/track/) lub wklejając go w pole powyżej. Numer pochodzi ze sklepu, który nadał paczkę: szukaj go w e-mailu wysyłkowym lub na stronie zamówienia.
@@ -88,7 +88,7 @@ Strona kontaktowa Aramex nie podaje ogólnokrajowej infolinii ani e-maila dla od
 
 [Peek](/) pobiera dane bezpośrednio ze śledzenia Aramex Australia. Ponieważ 12-znakowy układ jest wspólny z Aramex Nowa Zelandia i Colis Privé, Peek pyta je jednocześnie – przy wyszukiwaniu z Australii najpierw Aramex Australia – i wskazuje firmę, która ma paczkę; gdy numer znają obie sieci Aramex, wybierasz przez „Zmień”. Etykieta zaczynająca się od litery i cyfry (jak `A94829103756`) nie jest podpowiadana automatycznie jako Aramex: wklej link śledzenia z `aramex.com.au` lub wybierz „Aramex Australia” przez „Zmień”. Działają też dawne linki `fastway.com.au`. Peek nie podpowiada Aramex dla długiego kodu SSCC od nadawcy. Gdy ma 20 cyfr i zaczyna się od `00`, możesz wybrać „Aramex Australia” przez „Zmień”: Peek śledzi wtedy paczkę i pokazuje „Aramex Australia śledzi przesyłkę pod numerem” z numerem etykiety Aramex.
 
-Peek może pokazać status i przewidywany dzień dostawy; typu usługi (`Priority Delivery` lub `Economy Delivery`) nie pokazuje żadna aplikacja. Peek pomija godziny otwarcia, kod odbioru, dowód ze zdjęciem lub podpisem, instrukcje dostawy oraz referencje klienta.
+Peek może pokazać status i przewidywany dzień dostawy.
 
 Czasy skanów Aramex nie mają strefy czasowej: Peek odczytuje każdy według czasu miejscowości skanu (skan bez miejscowości bierze czas sąsiedniego skanu albo czas Sydney) i pokazuje historię Aramex na mapie. Może też wysyłać powiadomienia o zmianach statusu.
 

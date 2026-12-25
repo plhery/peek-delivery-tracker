@@ -3,7 +3,7 @@ title: Sledenje Chunghwa Post (Taiwan Post): številke in statusi
 description: Sledite paketu Chunghwa Post (Taiwan Post / 中華郵政): 13-mestne TW številke, kitajski statusi, predaja evropskim poštam, carina in 0800-700-365.
 slug: chunghwa-post-sledenje-posiljki
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledite paketu Chunghwa Post (Taiwan Post / 中華郵政, nacionalna pošta Tajvana) tako, da prilepite njegovo 13-mestno mednarodno številko (dve črki, kot sta `EE`, `RR`, `LX` ali `CP`, devet števk in `TW`) v zgornje polje ali v [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) Chunghwa Post. Ko skeniranja prikažejo `已出口－資料詳如右方` (izvoženo iz Tajvana), z isto številko `TW` prevzame nacionalna pošta vaše ciljne države — Peek samodejno preverja tako Chunghwa Post kot vašo lokalno pošto.
@@ -41,7 +41,7 @@ To so skeniranja, ki jih Peek pozna, v kitajščini Chunghwa Post, približno v 
 | `到達寄達地投遞局` | Pošiljka iz tujine je prispela na svojo dostavno pošto na Tajvanu. |
 | `安排投遞中` | Na dostavni pošti, čaka na izhod na dostavno pot. |
 | `郵件投遞中` | Na dostavi. |
-| `投遞不成功` | Dostava ni uspela. Razlog in morebitno vračilo pošiljatelju sta v opombi, ki jo Peek izpusti: glejte sledilnik Chunghwa Post. |
+| `投遞不成功` | Dostava ni uspela. Razlog in morebitno vračilo pošiljatelju sledita v oklepaju. |
 | `投遞成功` | Dostavljeno. |
 | `出口國際郵件交寄註銷` | Izvoz je bil preklican in pošiljka se vrača pošiljatelju. Dostavo po tem Peek prikaže kot "Returned to sender". |
 
@@ -105,7 +105,7 @@ Iz tujine pokličite +886 in izpustite prvo 0 pri številkah (03) in (04), kot a
 
 [Peek](/) takoj prepozna dve črki, devet števk in `TW` kot Chunghwa Post, kadar je prva črka C, E, L ali R (ali so črke FT, FZ ali UC) in kontrolna števka, zadnja od devetih, ustreza. Ob napačni števki je Peek ne vzame za Chunghwa Post: preverite številko na potrdilu. Delujejo tudi povezave do sledilnika Chunghwa Post v obliki `CSController?MAILNO=`. Peek številke UH po obliki ne šteje za Chunghwa Post in ne bere 14- ali 20-mestnih domačih številk Chunghwa Post: vseeno jih prilepite, saj Peek spremlja več kot 5.500 prevoznikov.
 
-Peek bere mednarodni sledilnik Chunghwa Post in prikaže vsako skeniranje s pošto, ki ga je opravila (pošta, zapisana kitajsko, je poimenovana po svojem mestu, kadar ga Peek lahko umesti). Pozna faze vrstic v zgornji tabeli. Lastna skeniranja Chunghwa Post bere Peek po tajvanskem času, skeniranja v tujini pa po lokalnem času pošte, ki jih je opravila. Chunghwa Post ne poda predvidenega datuma dostave ali teže, Peek pa izpusti opombe poleg vsakega skeniranja.
+Peek bere mednarodni sledilnik Chunghwa Post in prikaže vsako skeniranje s pošto, ki ga je opravila (pošta, zapisana kitajsko, je poimenovana po svojem mestu, kadar ga Peek lahko umesti). Pozna faze vrstic v zgornji tabeli. Lastna skeniranja Chunghwa Post bere Peek po tajvanskem času, skeniranja v tujini pa po lokalnem času pošte, ki jih je opravila. Chunghwa Post ne poda predvidenega datuma dostave ali teže.
 
 Pri številki, ki se konča s `TW`, Peek z isto številko vpraša tudi nacionalno pošto države, iz katere ji sledite: Poste Italiane iz Italije, DHL iz Nemčije, Correos iz Španije, Royal Mail iz Združenega kraljestva (Parcelforce za EMS). Na to pošto preklopi, ko ta prikaže sveža skeniranja, in ohrani zgodovino Chunghwa Post. Obratno, ko sledenje vaše pošte navede Tajvan kot cilj, Peek vpraša Chunghwa Post s številko vaše pošte, razen če se začne z U.
 

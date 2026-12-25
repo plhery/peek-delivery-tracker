@@ -3,7 +3,7 @@ title: Quantium Solutions Sendungsverfolgung: Nummern & Hilfe
 description: Quantium Solutions Paket verfolgen: welche Nummern der Tracker annimmt, was jeder Status bedeutet, wer zustellt, Zollregeln und Kontakt zum Support.
 slug: quantium-solutions-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-26
 ---
 
 Quantium Solutions ist ein E-Commerce-Logistikunternehmen mit Standorten in 10 Ländern im Raum Asien-Pazifik. Es transportiert Online-Bestellungen in die Region, innerhalb der Region und aus ihr hinaus in alle Welt. Du verfolgst ein Paket über die Seite [Track Your Shipments](https://track.quantiumworldwide.com/) von Quantium oder fügst die Nummer oben ins Feld ein. Die Nummer teilt dir der Shop in der Versandmail oder auf deiner Bestellseite mit.
@@ -100,7 +100,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat die Lieferung 
 
 Ein Link zum Quantium-Tracker mit `trackno=` funktioniert ebenfalls: Peek übernimmt die Nummer und nennt Quantium Solutions sofort.
 
-Peek zeigt Quantiums Status, jede Zeile im Wortlaut von Quantium (Tabelle oben), das Zielland sowie Empfängername (unter „Empfänger“). Kundenreferenz, Partner-Sendungsnummer, Absenderangaben und Abgangsort bleiben außen vor. Da Quantium keine Orte pro Scan, keinen voraussichtlichen Liefertermin, kein Gewicht und keinen Zustellnachweis liefert, zeigt Peek davon nichts an. „Website von Quantium Solutions öffnen“ öffnet deine Nummer im Quantium-Tracker.
+Peek zeigt Quantiums Status, jede Zeile im Wortlaut von Quantium (Tabelle oben), das Zielland sowie Empfängername (unter „Empfänger“). Da Quantium keine Orte pro Scan, keinen voraussichtlichen Liefertermin, kein Gewicht und keinen Zustellnachweis liefert, zeigt Peek davon nichts an. „Website von Quantium Solutions öffnen“ öffnet deine Nummer im Quantium-Tracker.
 
 Weil Quantiums Zeiten keine Zeitzone tragen, liest Peek sie bei Sendungen nach Singapur, Malaysia, Thailand oder Australien auf der Uhr des Ziellands (für Australien Sydney-Zeit); bei anderen Zielländern in Singapur-Zeit bis zur Ankunftszeile (`Shipment arrived at destination port: Arrive Destination`), danach in der Zeit des Ziellands (eine Zeitzone pro Land, für die USA New Yorker Zeit). Peek zeigt jede Uhrzeit in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“), sodass ein Scan aus einem anderen Land einige Stunden abweichen kann.
 

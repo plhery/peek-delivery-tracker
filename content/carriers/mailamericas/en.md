@@ -3,7 +3,7 @@ title: MailAmericas tracking: ML/MMXQP numbers, customs & help
 description: Track a MailAmericas cross-border parcel to Latin America, Africa or the Middle East: ML, MMXQP, DOMC and MH formats, status codes, customs taxes and support.
 slug: mailamericas-tracking
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track a **MailAmericas** cross-border parcel by pasting its tracking number or a MailAmericas tracking link in the box above. MailAmericas ships international e-commerce orders from origins in China, India, Europe and the United States to more than 80 countries across Latin America, Africa and the Middle East, combining origin consolidation, air transport, integrated customs clearance and local last-mile delivery. You can look up a parcel via [MailAmericas's Help Center](https://mailamericas.com/en/help-center) or tracking page, or track it in Peek to keep every scan, customs update and delivery estimate on one card.
@@ -34,7 +34,7 @@ Spaces, hyphens and lowercase letters don't matter when you paste into Peek. Dro
 
 ## What MailAmericas tracking statuses mean
 
-MailAmericas tags each scan with a leg-and-number code (such as `WH-1`, `AD-2` or `LM-2`), a stage heading and a description line. Peek maps those codes to its standard stages and keeps MailAmericas's English wording (stripping any embedded phone numbers):
+MailAmericas tags each scan with a leg-and-number code (such as `WH-1`, `AD-2` or `LM-2`), a stage heading and a description line. Peek maps those codes to its standard stages and keeps MailAmericas's English wording:
 
 | MailAmericas code | What happens to your parcel | Peek shows |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ For refunds, replacements, order cancellations or missing-item claims, contact t
 
 ## Tracking MailAmericas with Peek
 
-Peek reads MailAmericas's tracking feed directly (falling back to opening MailAmericas's website in a browser when MailAmericas's firewall holds plain requests) and shows the current stage, full scan history with locations, destination country, estimated delivery date when MailAmericas supplies one (ignoring placeholder dates before 2000) and delivery timestamp. MailAmericas's tracking reply gives no separate last-mile tracking number, so Peek stays on the MailAmericas feed throughout the journey. When MailAmericas returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when MailAmericas gives a delivery town alongside a destination country or a placed scan, your own map can end at that town (hidden on shared links). Peek shows no service name, weight, origin country, sender name, recipient ID, delivery partner label, proof-of-delivery photos or payment details, and strips phone numbers from scan text. While MailAmericas's own tracker answers, "Open the MailAmericas website" opens the parcel on `mailamericas.com`.
+Peek reads MailAmericas's tracking feed directly (falling back to opening MailAmericas's website in a browser when MailAmericas's firewall holds plain requests) and shows the current stage, full scan history with locations, destination country, estimated delivery date when MailAmericas supplies one (ignoring placeholder dates before 2000) and delivery timestamp. MailAmericas's tracking reply gives no separate last-mile tracking number, so Peek stays on the MailAmericas feed throughout the journey. When MailAmericas returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when MailAmericas gives a delivery town alongside a destination country or a placed scan, your own map can end at that town (hidden on shared links). While MailAmericas's own tracker answers, "Open the MailAmericas website" opens the parcel on `mailamericas.com`.
 
 For a 13-character postal number ending `MH` that doesn't start `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` (Peek names Chronopost for those), Peek asks MailAmericas (together with [Chronopost](carrier:chronopost) when you look it up from France; outside France, Chronopost is asked only as a last resort; DHL eCommerce too for a `GM` number, Flash Express for a `TH` one); if none knows it yet, the parcel's page asks "Do you know who delivers it?", with MailAmericas first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
 

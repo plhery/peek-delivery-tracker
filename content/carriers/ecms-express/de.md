@@ -3,7 +3,7 @@ title: ECMS Express Sendungsverfolgung: 16-stellige Nummern & Zoll
 description: Verfolge dein ECMS-Express-Paket (易客满): Aufbau der 16-stelligen Nummer, Bedeutung englischer und chinesischer Scans, Zoll und Zustellung mit Peek.
 slug: ecms-express-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (`易客满`, auch `ECMS Global` oder `ECMSGlobal`, chinesischer Firmenname `天津易客满国际物流有限公司`) ist ein 2013 gegründeter internationaler Express- und E-Commerce-Logistiker für Sendungen in über 200 Länder und Regionen. Hat ein Online-Shop deine Bestellung mit ECMS verschickt, besteht deine Sendungsnummer aus 16 Zeichen und beginnt mit `EC`, `ES`, `AP` oder `AX`: Füge sie oben ins Suchfeld ein. ECMS befördert das Paket per Luftfracht ins Zielland und durch den Zoll; die Auslieferung an der Haustür übernimmt ein lokaler Paketdienst. In Peeks Katalog findest du den Anbieter auch unter `ECMS`, `ECMS Global`, `ECMSGlobal`, `ECMS International Logistics Co.`, `易客满`, `易客满国际物流有限公司` und `易客满国际快递`.
@@ -82,7 +82,7 @@ Laut *Contact Us* auf `www.ecmsglobal.com` (ohne Zeitzonenangabe für die Sprech
 - **Festlandchina**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, Montag bis Freitag `08:30` bis `17:30`.
 - **Vereinigte Staaten**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, Montag bis Freitag `09:00` bis `18:00`.
 
-**Vorsicht vor Phishing-Nachrichten.** Offizielle Tracking-Domains von ECMS sind `www.ecmsglobal.com` (`ecmsglobal.com`) und das ältere Portal `consignee.ecmsglobal.com`. Peek verwirft etwaige Zahlungslinks aus ECMS-Datensätzen; verlangt eine SMS Zoll- oder Zustellgebühren, lies [Gefälschte Paket-SMS erkennen](guide:delivery-scam-texts).
+**Vorsicht vor Phishing-Nachrichten.** Offizielle Tracking-Domains von ECMS sind `www.ecmsglobal.com` (`ecmsglobal.com`) und das ältere Portal `consignee.ecmsglobal.com`. Verlangt eine SMS Zoll- oder Zustellgebühren, lies [Gefälschte Paket-SMS erkennen](guide:delivery-scam-texts).
 
 ## ECMS-Express-Pakete mit Peek verfolgen
 
@@ -90,7 +90,7 @@ Laut *Contact Us* auf `www.ecmsglobal.com` (ohne Zeitzonenangabe für die Sprech
 
 Die Bildprüfung von ECMS ist eine einstellige Addition oder Subtraktion: Peek liest sie selbst aus und versucht es bei einer Ablehnung einmal mit einem neuen Bild. Antwortet ECMS dennoch nicht, weicht Peek auf Tracking-Dienste aus und zeigt deren Verlauf in deren Wortlaut.
 
-Peek zeigt den Status, jeden Scan mit Stadt, Region und Land sowie das Zielland – neuester Eintrag zuerst – in der Zeitzone deines Geräts; auf `peektracker.com` sowie in der iPhone- und Android-App endet der Verlauf mit „Uhrzeiten in deiner Zeitzone: …“. Händlerreferenz, Ortsangaben auf reinen Manifestzeilen und Zahlungslinks lässt Peek weg; Gewicht oder voraussichtliches Lieferdatum zeigt es nicht. Über „Website von ECMS Express öffnen“ öffnest du deine Sendung auf `www.ecmsglobal.com`.
+Peek zeigt den Status, jeden Scan mit Stadt, Region und Land sowie das Zielland – neuester Eintrag zuerst – in der Zeitzone deines Geräts; auf `peektracker.com` sowie in der iPhone- und Android-App endet der Verlauf mit „Uhrzeiten in deiner Zeitzone: …“. Über „Website von ECMS Express öffnen“ öffnest du deine Sendung auf `www.ecmsglobal.com`.
 
 Nennt ECMS einen lokalen Zusteller, den Peek kennt, steht auf der Paketkarte „Zustellung durch …“ (samt dessen Nummer, sofern die weitergeleiteten Partnerzeilen genau eine enthalten) oder „Bei … angekündigt, noch nicht eingetroffen“, solange dieser Zusteller die Sendung noch ohne eigenen Scan führt. Liest Peek dessen direkten Tracker ohne Zusatzangaben, fragt es auch dort nach und wechselt, sobald ein mindestens ebenso aktueller Scan wie der letzte von ECMS vorliegt, wobei die ECMS-Historie erhalten bleibt; andernfalls füge die `LM Tracking No.` als eigenes Paket hinzu – Peek verfolgt mehr als 5.500 Paketdienste.
 

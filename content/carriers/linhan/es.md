@@ -3,7 +3,7 @@ title: Seguimiento LinHan International: números LHGJ y estados
 description: Sigue un paquete de LinHan International desde Shenzhen: formato LHGJ, significado de cada escaneo y por qué usa hora de Pekín.
 slug: seguimiento-linhan
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, Shenzhen LinHan International Logistics Co., Ltd.) es un transitario con sede en Shenzhen, China, que envía por aire paquetes de tiendas online fuera de China y los entrega a un agente en el país del comprador para aduanas y reparto. Sus números empiezan por `LHGJ`: introduce el tuyo en el rastreador de LinHan, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), o en el recuadro superior.
@@ -93,7 +93,7 @@ La web de LinHan, solo en chino, termina con un bloque 联系我们 (Contacto) q
 
 [Peek](/) reconoce un código de LinHan por su forma (`LHGJ`, ocho dígitos y `CD`), que ningún otro transportista de su catálogo usa, y muestra al instante «Transportista detectado». También puedes pegar un enlace al rastreador de LinHan con `nos=` y el número.
 
-Peek lee el rastreador de LinHan y muestra el estado, cada escaneo con su localidad cuando figura y el país de destino. Separa la ciudad del texto hacia la ubicación y elimina códigos postales. Las filas duplicadas aparecen una sola vez. La línea de entrega de LinHan puede nombrar a quien firmó (`Delivered, signed by …`); un enlace compartido muestra la línea sin el nombre. Peek interpreta cada hora en horario de Pekín (UTC+8), como la escribe el rastreador, y la muestra en tu zona horaria («Horas en tu zona horaria:»).
+Peek lee el rastreador de LinHan y muestra el estado, cada escaneo con su localidad cuando figura y el país de destino. Separa la ciudad del texto hacia la ubicación. Las filas duplicadas aparecen una sola vez. La línea de entrega de LinHan puede nombrar a quien firmó (`Delivered, signed by …`); un enlace compartido muestra la línea sin el nombre. Peek interpreta cada hora en horario de Pekín (UTC+8), como la escribe el rastreador, y la muestra en tu zona horaria («Horas en tu zona horaria:»).
 
 Algunas líneas clasifican distinto de lo que parecen: `Order information received` pasa a «Etiqueta creada»; `Internationaliy Package received at processing center` y `Accepted at logistics carrier Regional Destination Facility` siguen en «En tránsito», no como nueva admisión; las dos líneas aduaneras pasan a «En aduanas»; `package is on the way` sigue en «En tránsito» porque no indica reparto hoy.
 

@@ -3,7 +3,7 @@ title: 新加坡邮政（Singapore Post / SingPost）物流查询
 description: 查询新加坡邮政（SingPost）国际与本地包裹：SG 与 CNSGS 单号格式、各状态含义、欧盟与新加坡清关规则、取件与客服电话。
 slug: singapore-post-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 新加坡邮政（Singapore Post，简称 SingPost）脱胎于新加坡国家邮政服务，历史可追溯至 1858 年，如今将信件和电商包裹运往超过 220 个目的地。你可以在 SingPost 的 [Track Your Item](https://www.singpost.com/track-items) 页面、SingPost Mobile 应用或上方输入框中查询邮件。单号印在寄件人交寄时取得的收据或托运单上，网购订单请向商家索取。
@@ -91,7 +91,7 @@ SingPost 官方渠道：
 
 `CNSGS` 单号仅凭形态不足以确定属于新加坡邮政，因此 Peek 会先查询：“正在查询物流服务…”，追踪服务在新加坡邮政查到时显示“Singapore Post 有这个包裹的记录。”尚未查到时，添加后仍会继续查询，包裹页会询问“你知道是哪家快递公司在运送吗？”，Singapore Post 排在第一位。
 
-Peek 会按 SingPost 英文原文显示每条扫描及地点，并将上表文案归入对应阶段（如“运输中”或“清关中”）。SingPost 附在扫描下方的原因说明会被略去，且不展示预计送达日、重量、POPStation 取件码或签收人姓名。Speedpost 扫描不带时区，Peek 按地点或前后扫描的时区读取（到达目的国后按目的国时区），无法判定时按新加坡时间读取。
+Peek 会按 SingPost 英文原文显示每条扫描及地点，并将上表文案归入对应阶段（如“运输中”或“清关中”）。Speedpost 扫描不带时区，Peek 按地点或前后扫描的时区读取（到达目的国后按目的国时区），无法判定时按新加坡时间读取。
 
 当 SingPost 标明目的国，或未标明目的国而你在新加坡境外查询时，Peek 也会用同一 `SG` 单号询问目的国邮政：德国 [DHL](carrier:dhl)、法国 [La Poste](carrier:la-poste)、意大利 [Poste Italiane](carrier:poste-italiane)、西班牙 [Correos](carrier:correos-spain)、[PostNL](carrier:postnl)（需要收件邮编）、[bpost](carrier:bpost)、[Austrian Post](carrier:austrian-post)、[Swiss Post](carrier:swiss-post)、[Poczta Polska](carrier:poczta-polska)、葡萄牙 [CTT](carrier:ctt)、瑞典和丹麦 [PostNord](carrier:postnord)、[Royal Mail](carrier:royal-mail)、An Post、[USPS](carrier:usps)、[Canada Post](carrier:canada-post) 及 [Australia Post](carrier:australia-post)。对方出现新扫描后 Peek 就切换跟进，并保留 SingPost 的历史记录。反过来，仅凭目的地为新加坡，Peek 不会询问新加坡邮政：只有当运送包裹的承运商（如 Janio）指名由 SingPost 派送时才会询问。
 

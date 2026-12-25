@@ -3,7 +3,7 @@ title: DHL Express tracking: lettera di vettura, stati e dogana
 description: Tracking DHL Express: dove trovi la lettera di vettura di 10 cifre, cosa vogliono dire gli stati, dazi, consegna mancata e cosa fare se il pacco si perde.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Incolla una lettera di vettura DHL Express, o un link di tracking di MyDHL+, nel box qui sopra per seguire il pacco. Il tracking ufficiale di DHL è sul suo sito (MyDHL+) e nell'app di DHL Express.
@@ -64,7 +64,7 @@ Se il tracking è fermo, o mostra `Shipment is on hold`, leggi [perché il track
 
 Se hai comprato da un negozio, il tuo interlocutore è lui, anche se il pacco lo porta DHL Express. Secondo Your Europe, nell'UE il commerciante deve consegnare entro 30 giorni, salvo una data diversa concordata, ed è responsabile dei danni alla merce dalla spedizione alla consegna. Se il pacco non arriva, sollecita il venditore e concedigli un'ulteriore proroga ragionevole; se non consegna nemmeno entro quella, puoi recedere dal contratto ed essere rimborsato il prima possibile.
 
-**Risulta consegnato ma il pacco non c'è?** La pagina di tracking di DHL può mostrare la firma, che Peek non conserva. Controlla sul sito di DHL, poi contatta il venditore. Altri passi in [pacco consegnato ma non ricevuto](guide:delivered-not-received) e [pacco smarrito](guide:lost-parcel).
+**Risulta consegnato ma il pacco non c'è?** La pagina di tracking di DHL può mostrare la firma. Controlla sul sito di DHL, poi contatta il venditore. Altri passi in [pacco consegnato ma non ricevuto](guide:delivered-not-received) e [pacco smarrito](guide:lost-parcel).
 
 ## Seguire un pacco DHL Express con Peek
 
@@ -72,7 +72,7 @@ Se hai comprato da un negozio, il tuo interlocutore è lui, anche se il pacco lo
 
 Peek legge DHL Express tramite il servizio dell'app mobile di DHL Express, altrimenti apre la pagina di tracking di dhl.com in un browser sul proprio server: è più lento e DHL può rifiutarlo, e allora rispondono i servizi di tracciamento. A pacco aperto o nel giorno di consegna con notifiche attive, controlla fino a ogni 10 minuti, o fino a ogni 2 minuti quando il pacco è in consegna (5 se deve aprire dhl.com in un browser) dalle 6.00 ora locale nel giorno in cui DHL Express mette il pacco in consegna, finché risponde il tracking di DHL Express (quando rispondono solo i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Le notifiche arrivano per «Ogni scansione», solo per i «Passaggi importanti» o «Solo la consegna». Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
-Mostra lo stato, ogni scansione con il suo centro DHL su una mappa e il Paese di destinazione. L'ora di ogni scansione viene collocata in base alla città del centro o, se non basta, in base alle scansioni vicine. Peek non mostra la firma, ignora le vecchie scansioni di una lettera di vettura riciclata e non indica il peso né il Service Point. La data di consegna prevista da DHL compare quando Peek legge la pagina di tracking di dhl.com; il servizio dell'app di DHL non la dà. Non può pagare i dazi né cambiare la consegna.
+Mostra lo stato, ogni scansione con il suo centro DHL su una mappa e il Paese di destinazione. L'ora di ogni scansione viene collocata in base alla città del centro o, se non basta, in base alle scansioni vicine. Peek ignora le vecchie scansioni di una lettera di vettura riciclata. La data di consegna prevista da DHL compare quando Peek legge la pagina di tracking di dhl.com; il servizio dell'app di DHL non la dà. Non può pagare i dazi né cambiare la consegna.
 
 ## Domande sul tracking DHL Express
 

@@ -3,7 +3,7 @@ title: Rastreamento Forza Delivery: número de guía e status
 description: Rastreie uma encomenda Forza Delivery Express na Guatemala, El Salvador ou Honduras: formato da guía FD, significado dos status em espanhol e telefones.
 slug: rastreamento-forza-delivery
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Forza Delivery Express é uma transportadora de encomendas que atua na Guatemala, em El Salvador e em Honduras. Fundada na Guatemala em 2020, faz parte do Grupo Forza Logistics. Ela faz envios para lojas online e vendedores, entrega na sua porta ou em uma agência Express Center e pode cobrar o valor do pedido na entrega. Rastreie sua encomenda no [rastreador da Forza](https://rastreo.forzadelivery.com/) com o número de guía informado pela loja, ou cole o código no campo acima.
@@ -86,7 +86,7 @@ O [Peek](/) não consegue identificar a Forza só pela guía FD. Cole-a mesmo as
 
 Se o Peek não encontrar, toque em "Trocar" e escolha Forza Delivery Express em "Compatível com este código", ou em "Todas as transportadoras" para uma guía de nove dígitos (digitar "Forza" também encontra). Em uma encomenda já adicionada, use "Trocar transportadora". Se você escolher Forza para um código que não seja FD seguido de seis a nove dígitos, o Peek avisa que a Forza "não emite códigos como este": confira o código.
 
-O Peek consulta o rastreador da Forza apenas com a guía: sem telefone nem código postal. Ele exibe o status e cada linha com o texto em espanhol e o horário da Forza. As linhas da Forza não informam localização. O rastreador dela pode mostrar mais dados, como data prevista, destino, pontos no mapa e informações de pagamento. O Peek omite esses campos, portanto não exibe data prevista de entrega nem mapa.
+O Peek consulta o rastreador da Forza apenas com a guía: sem telefone nem código postal. Ele exibe o status e cada linha com o texto em espanhol e o horário da Forza. As linhas da Forza não informam localização.
 
 Os horários da Forza não trazem fuso horário: o Peek os lê no horário da Guatemala e exibe no fuso do seu aparelho. Guatemala, El Salvador e Honduras compartilham esse horário (UTC−6, sem horário de verão), então leituras em qualquer um dos três países aparecem na hora certa.
 

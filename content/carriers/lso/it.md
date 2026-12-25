@@ -3,7 +3,7 @@ title: Tracciamento LSO: numeri airbill, stati e consegne
 description: Traccia un pacco LSO (Lone Star Overnight): com’è fatto il numero airbill, cosa significa ogni stato, tempi di consegna, reclami e contatti LSO.
 slug: tracciamento-lso
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 LSO, abbreviazione di Lone Star Overnight, è un corriere regionale con sede in Texas che consegna in tutto il Texas e l’Oklahoma e nelle principali aree metropolitane di Louisiana, Arkansas, Kansas e Missouri. Per tracciare un pacco inserisci il numero sulla [pagina di tracciamento LSO](https://www.lso.com/tracking) oppure incollalo nella casella qui sopra. LSO chiama questo codice «airbill number» e lo fornisce il negozio o il mittente che ha prenotato la spedizione.
@@ -72,7 +72,7 @@ Tieni a portata di mano il numero airbill. La pagina festività di LSO riporta u
 
 [Peek](/) riconosce subito LSO per un numero con formato `ZY0`. Funzionano anche i link di tracciamento di `lso.com/tracking` (con `airbillnos=`) o `app.lso.com/tracking` (con `barcodes=`). Non servono account, codice postale né numero di telefono.
 
-Peek non può leggere direttamente il tracciamento di LSO. Segue invece i pacchi LSO tramite servizi di tracciamento e mostra lo stato e la cronologia disponibili presso quei servizi, con le loro diciture. Quella cronologia è spesso indietro di ore rispetto alla pagina di LSO e per alcuni pacchi non compare ancora nulla. Peek non mostra prova di consegna né punti di ritiro per LSO, e riporta una data stimata solo quando 17TRACK, uno di questi servizi, trasmette la stima di LSO.
+Peek non può leggere direttamente il tracciamento di LSO. Segue invece i pacchi LSO tramite servizi di tracciamento e mostra lo stato e la cronologia disponibili presso quei servizi, con le loro diciture. Quella cronologia è spesso indietro di ore rispetto alla pagina di LSO e per alcuni pacchi non compare ancora nulla. Peek riporta una data stimata solo quando 17TRACK, uno di questi servizi, trasmette la stima di LSO.
 
 Peek controlla ogni ora, ogni 3 ore quando passa un giorno senza una nuova scansione, ogni 6 ore se il pacco resta fermo su «Etichetta creata» per sette giorni, e fino a ogni 15 minuti il giorno in cui il pacco è in consegna, mentre tieni il pacco aperto in Peek o con le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

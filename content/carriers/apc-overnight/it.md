@@ -3,7 +3,7 @@ title: Tracciamento APC Overnight: numeri, stati e consegne
 description: Traccia un pacco APC: numero di spedizione a 7 e 22 cifre, significato di Carded, riprogrammare una consegna mancata e contattare il deposito locale.
 slug: tracciamento-apc-overnight
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 APC Overnight, che oggi si presenta come The APC, è la più grande rete indipendente di consegna pacchi del Regno Unito: oltre 90 depositi a gestione locale che consegnano per lo più il giorno lavorativo successivo. Traccia un pacco su APC Choice con il numero di spedizione e il codice postale, oppure incolla il numero lungo o il link di tracciamento nella casella qui sopra. Trovi il numero nella conferma di spedizione del mittente, in un’e-mail o un SMS di APC o del negozio, oppure sull’avviso «Sorry we missed you» di APC.
@@ -84,7 +84,7 @@ APC non ha un numero nazionale, una chat né un’e-mail generica per i destinat
 
 Incolla il numero a 22 cifre o un link `apcchoice.apc-overnight.com` con `id=` in [Peek](/), senza codice postale. Poiché questo formato è condiviso, Peek interroga insieme APC Overnight e Poste austriache e mostra «APC Overnight ha questo pacco.» appena APC lo riconosce. Un numero a 22 cifre senza una data reale non viene inviato ad APC e non è di APC: verificalo con il negozio. Il numero di spedizione a 7 cifre da solo non può essere tracciato qui e i link `apc.co.uk` non vengono letti.
 
-Gli orari di APC non hanno fuso orario: Peek li legge sull’ora britannica e mostra la cronologia originale di APC. Può mostrare anche il peso. Non ci sono giorno di consegna stimato, fascia di 2 ore, punto di ritiro o prova di consegna, e ogni modifica della consegna resta su APC Choice.
+Gli orari di APC non hanno fuso orario: Peek li legge sull’ora britannica e mostra la cronologia originale di APC. Può mostrare anche il peso. Ogni modifica della consegna resta su APC Choice.
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e dalle 6:00 (ora britannica) del giorno in cui il pacco va in consegna fino a ogni 2 minuti quando APC Choice risponde direttamente (ogni 5 minuti dopo un controllo via browser; tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), Peek passa a controlli ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

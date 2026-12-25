@@ -3,7 +3,7 @@ title: GLS Poland Sendungsverfolgung: Status, Points & Locker
 description: GLS-Poland-Paket verfolgen: 11-/12-stellige Nummern & Track-ID, optionale PLZ, Status, GLS Points & ORLEN-Automaten, FlexDeliveryService & Hilfe.
 slug: gls-poland-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, mit Sitz in Głuchowo bei Posen und zentralem Sortierhub in Stryków bei Łódź) betreibt rund 50 Niederlassungen und über 26.000 Abholstandorte in ganz Polen – darunter mehr als 18.000 GLS Points (einschließlich aller 11.000 Żabka-Filialen) sowie etwa 8.000 gemeinsam genutzte [ORLEN-Paczka](carrier:orlen-paczka)-Paketautomaten rund um die Uhr. Verfolge deine Sendung auf der [Tracking-Seite von GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) mit Paketnummer oder Track-ID oder füge die Nummer oben ein.
@@ -78,7 +78,7 @@ Füge die Nummer in [Peek](/) ein. Da 11- und 12-stellige Nummern von mehreren P
 
 Das Feld „Postleitzahl der Lieferadresse“ ist als „Optional“ gekennzeichnet, doch GLS zeigt seine Scans nur damit, wie der Hinweis darunter sagt: „GLS Poland zeigt die Scans nur mit der Postleitzahl der Lieferadresse an.“. Ohne sie erhält Peek den GLS-Status ohne Scans: Es fragt derweil andere Tracking-Dienste ab, und die Paketseite bietet „Postleitzahl eingeben“. Mit Konto probiert Peek einmal die Postleitzahl, die du zuletzt für ein GLS-Poland-Paket angegeben hast, oder hilfsweise die deines letzten Pakets. Findet GLS das Paket mit dieser Postleitzahl nicht, meldet Peek das und bietet „Postleitzahl ändern“. Solange GLS auf die Postleitzahl wartet oder das Paket mit deiner nicht findet und einen Tag lang nichts antwortet, prüft Peek einmal täglich; das Hinzufügen oder Ändern der Postleitzahl prüft das Paket sofort. Die Postleitzahl geht an GLS und bei Bedarf an Tracking-Dienste und erscheint nie auf geteilten Links.
 
-Mit Postleitzahl siehst du Status, den Ort jedes Scans auf einer Karte, den voraussichtlichen Zustelltag, Gewicht, Zustellzeit sowie bei einem GLS Point dessen Namen und Adresse. Dein Name, deine Adresse, Kontaktdaten, die Unterschrift und die Absenderreferenz werden verworfen. Peek liest den englischen Dienst von GLS statt der polnischen Seite: Dort steht `In delivery` statt `W doręczeniu` und `The parcel has been delivered.` statt `Paczka została doręczona`. Eine Ankunft im GLS Point oder Automaten erscheint als „Abholbereit“. Zeiten werden als polnische Zeit gelesen.
+Mit Postleitzahl siehst du Status, den Ort jedes Scans auf einer Karte, den voraussichtlichen Zustelltag, Gewicht, Zustellzeit sowie bei einem GLS Point dessen Namen und Adresse. Peek liest den englischen Dienst von GLS statt der polnischen Seite: Dort steht `In delivery` statt `W doręczeniu` und `The parcel has been delivered.` statt `Paczka została doręczona`. Eine Ankunft im GLS Point oder Automaten erscheint als „Abholbereit“. Zeiten werden als polnische Zeit gelesen.
 
 Peek fragt GLS etwa einmal pro Stunde ab, Zustelltag eingeschlossen (4 Stunden nach einer fehlgeschlagenen Abfrage); nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Über Tracking-Dienste allein prüft es stündlich und nach einem stillen Tag alle 3 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

@@ -3,7 +3,7 @@ title: Seguimento Aramex Austrália: números, estados e contactos
 description: Acompanha uma encomenda Aramex Austrália (antiga Fastway): onde está o número da etiqueta, estados, entregas falhadas, atrasos e contactos do depósito.
 slug: seguimento-aramex-australia
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A Aramex Austrália (Aramex Australia, anteriormente Fastway Couriers) é uma rede de estafetas em franchising que entrega encomendas de lojas australianas. Segue uma encomenda com o número da etiqueta em [aramex.com.au](https://www.aramex.com.au/tools/track/) ou colando-o na caixa acima. O número vem da loja que enviou o pedido: procura-o no e-mail de envio ou na página da encomenda.
@@ -88,7 +88,7 @@ A página Contact da Aramex não lista telefone nacional nem e-mail para destina
 
 O [Peek](/) lê diretamente o seguimento da Aramex Austrália. O formato de 12 caracteres é partilhado com a Aramex Nova Zelândia e a Colis Privé, pelo que o Peek consulta todas em simultâneo — Aramex Austrália primeiro para quem acede da Austrália — e indica a que tem a encomenda; se ambas as redes Aramex a conhecerem, escolhes com «Alterar». Uma etiqueta que começa por letra e dígito (como `A94829103756`) não é sugerida automaticamente como Aramex: cola a ligação de seguimento `aramex.com.au` ou escolhe «Aramex Australia» em «Alterar». Ligações antigas `fastway.com.au` também funcionam. O Peek não sugere a Aramex para o código SSCC longo do remetente. Se tiver 20 dígitos e começar por `00`, podes escolher «Aramex Australia» em «Alterar»: o Peek segue então a encomenda e mostra «Aramex Australia segue a encomenda com o número» com a etiqueta da Aramex.
 
-O Peek pode mostrar o estado e o dia previsto; o tipo de serviço (`Priority Delivery` ou `Economy Delivery`) nenhuma app o mostra. Ficam de fora horários, código de levantamento, prova fotográfica ou assinatura, instruções de entrega e referências.
+O Peek pode mostrar o estado e o dia previsto.
 
 Como os registos da Aramex não trazem fuso horário, o Peek lê cada hora no relógio do local do registo (um registo sem local usa o de um registo vizinho, ou a hora de Sydney) e apresenta o histórico no mapa. Pode também notificar-te quando o estado muda.
 

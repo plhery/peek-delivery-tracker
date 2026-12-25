@@ -3,7 +3,7 @@ title: Sledenje Speedaf Express: številke, statusi in kontakti
 description: Sledi paketu Speedaf Express (速达非) iz Kitajske v Nigerijo, Kenijo, Gano, Pakistan ali ZAE: številke NG/KE/PK, pending Tax, 3 poskusi in podpora.
 slug: speedaf-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Speedaf Express (速达非, ustanovljen leta 2019 z ZTO med prvotnimi delničarji) po zraku prevaža pakete spletne trgovine iz Kitajske v Afriko, na Bližnji vzhod, v Pakistan in dele Evrope ter jih dostavlja z lastnimi kurirji (5–10 delovnih dni okvirni čas pri eParcel). Sledi svojemu tovornemu listu s kodo države (`NG…`, `KE…`, `PK…`, `AE…`) z velikimi črkami na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaciji Speedaf ali v zgornjem polju.
@@ -109,7 +109,7 @@ Center za pomoč Speedaf dodaja telefonsko linijo za preostale države s seznama
 
 Peek bere lastno sledenje Speedaf: status, zgodovino, ciljno državo in čas dostave. Vsak sken nosi uro svoje enote, kitajsko v skladiščih, nato tvoje države, in Peek ga prikaže v časovnem pasu tvoje naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in imenom pasu. Speedaf navaja enote le znotraj vrstic, zato ni zemljevida; pričakovanega dne dostave Peek običajno ne prikaže: ko Speedaf dostavo prestavi na drug dan, je novi dan v vrstici tega skeniranja. Če Speedaf pozna številko, a ne prikazuje skenov, kot pri nekaterih starejših paketih, Peek prikaže "Waiting for Speedaf" in preverja naprej; za 12-mestno številko, ki ni zavedena pod Speedaf, stran paketa sprašuje "Do you know who delivers it?", dokler je ne prepozna kateri od prevoznikov. Če Speedaf niti čez dva dni ne pozna številke paketa pod Speedaf in zanj ni odgovorilo nič drugega, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni. V računu Peek se številka nato znova preveri le 3 in 7 dni po dodajanju, po 14 dneh pa ne več, razen če se paket osveži ali se odpre njegova povezava.
 
-Ime tistega, ki je podpisal za paket, ostane zate v skenu dostave; deljena povezava ga skrije in ta sken prikaže kot `Delivered`. Peek izpusti tudi dokazilo o dostavi, povezavo za plačilo carine in število škatel ter spremlja samo dodano številko, ne drugih škatel tovornega lista. Speedaf dostavlja sam, zato drugega prevoznika ni.
+Ime tistega, ki je podpisal za paket, ostane zate v skenu dostave; deljena povezava ga skrije in ta sken prikaže kot `Delivered`. Peek spremlja samo dodano številko, ne drugih škatel tovornega lista. Speedaf dostavlja sam, zato drugega prevoznika ni.
 
 Dokler imaš paket odprt ali na dan dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti od 6:00 po lokalnem času na dan, ko Speedaf skenira paket v dostavo, dokler odgovarja lastni sledilnik Speedaf (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Na dan dostave Peek po nekaj urah brez novosti preverja redkeje. Po dveh dneh brez novic (12 ur, dokler paket še kaže "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic pri "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča te lahko ob vsakem skenu, samo pri pomembnih korakih ali "Delivery only". Ne more plačati carine, prestaviti dostave ali namesto tebe stopiti v stik s Speedafom ali trgovino.
 

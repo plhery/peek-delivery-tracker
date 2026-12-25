@@ -3,7 +3,7 @@ title: STO Express tracking: 申通快递 numbers, statuses, contact
 description: Track an STO Express (申通快递) parcel in China: what its numbers look like, what 签收 and STO's other scans mean, where parcels wait and how to reach STO.
 slug: sto-express-tracking
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) is a Chinese express company that started in 1993 and calls itself China's first private express company. An STO number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [STO's site](https://www.sto.cn/pc), in the `查快递` (track a parcel) box, which is in Chinese, or in the box above.
@@ -52,7 +52,7 @@ STO says its network reaches 99.7% of China's townships. Its service agreement l
 - to a collection point (`代收点`) or a pickup locker (`自提柜`) in the area of the address;
 - in another way you or the sender asked for.
 
-Once the parcel is left one of these ways with its outer packaging intact, the agreement counts STO's service as done. So "Ready for pickup" in Peek is normal: the parcel waits at a station or in a locker near the address. The pickup code is in STO's own tracking, not in Peek.
+Once the parcel is left one of these ways with its outer packaging intact, the agreement counts STO's service as done. So "Ready for pickup" in Peek is normal: the parcel waits at a station or in a locker near the address. The pickup code is in STO's own tracking.
 
 To change the recipient's details, STO's online customer service has a topic for it (`修改收件人信息`): ask there (contact below), or ask the seller.
 
@@ -109,7 +109,7 @@ STO hasn't scanned the parcel yet, the number is wrong, or the parcel was sent m
 
 ### Where is the pickup code for my STO parcel?
 
-In STO's own tracking on sto.cn, with the station or locker that holds the parcel. Peek leaves pickup codes out. It shows "At a parcel station for collection" or "In a parcel locker for collection" once the parcel is waiting for you.
+In STO's own tracking on sto.cn, with the station or locker that holds the parcel. Peek shows "At a parcel station for collection" or "In a parcel locker for collection" once the parcel is waiting for you.
 
 ### How do I contact STO Express?
 

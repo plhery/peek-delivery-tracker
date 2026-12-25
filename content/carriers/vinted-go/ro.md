@@ -3,7 +3,7 @@ title: Urmărire Vinted Go: statusuri, lockere și contact
 description: Urmărește un colet Vinted Go (VGS sau 16 cifre): ridicare din locker și parcel shop (7 zile calendaristice), statusuri în engleză, regula de 25 zile și suport.
 slug: vinted-go-urmarire-colet
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Urmărește un colet Vinted Go apăsând butonul de urmărire din conversația comenzii tale Vinted sau lipind numărul de urmărire `VGS` ori de 16 cifre pe [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) sau în caseta de mai sus. Vinted Go (propria rețea de colete a Vinted din Franța, Belgia, Țările de Jos, Spania, Portugalia și Finlanda) livrează în lockere, parcel shopuri și puncte de cartier — păstrând coletele 7 zile calendaristice odată ce sunt gata — în timp ce toate reclamațiile pentru colete dispărute (după 25 de zile lucrătoare) și rambursările sunt gestionate prin suportul Vinted.
@@ -88,7 +88,7 @@ Vinted avertizează că phishingul sosește și prin SMS; ajutorul său în fran
 
 ## Urmărește un colet Vinted Go cu Peek
 
-[Peek](/) citește urmărirea proprie Vinted Go, fără cont sau cod poștal: fiecare scanare cu ora ei, orașul fiecărui centru de sortare și un titlu propriu („Ready for pickup”, „Delivered”). Indică numele lockerului sau parcel shopului unde așteaptă coletul, apoi când și de unde l-ai ridicat, dar nu și punctele de cartier. Adresa, programul și termenul-limită de ridicare rămân pe pagina Vinted Go și nu există o zi estimată de livrare. Scanările arată și când un colet se întoarce la vânzător.
+[Peek](/) citește urmărirea proprie Vinted Go, fără cont sau cod poștal: fiecare scanare cu ora ei, orașul fiecărui centru de sortare și un titlu propriu („Ready for pickup”, „Delivered”). Indică numele lockerului sau parcel shopului unde așteaptă coletul, apoi când și de unde l-ai ridicat. Scanările arată și când un colet se întoarce la vânzător.
 
 Peek recunoaște imediat Vinted Go pentru un număr care începe cu `VGS`. Tastează doar numărul de 16 cifre și Peek întreabă Vinted Go și DHL eCommerce (pentru unele numere și alți curieri) dacă îl cunosc, indicând Vinted Go când acesta îl cunoaște, și întreabă TNT abia când niciunul dintre ei nu îl cunoaște; despre un cod `UW` întreabă Vinted Go. Altfel apasă „Change” și alege „Vinted Go”, sau lipește linkul de urmărire de pe vintedgo.com, care indică Vinted Go imediat.
 

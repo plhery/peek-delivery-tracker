@@ -3,7 +3,7 @@ title: POST Luxembourg Sendungsverfolgung: PackUp, Abholung, Zoll
 description: Paket von POST Luxembourg verfolgen: wie die Nummer aussieht, was die Status heißen, PackUp, Abholung, Zoll für Nicht-EU-Pakete und wie du POST erreichst.
 slug: post-luxembourg-sendungsverfolgung
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 POST Luxembourg ist die nationale Post Luxemburgs. Ein Paket oder Einschreiben verfolgst du mit der Sendungsnummer auf der [Track-and-Trace-Seite von POST](https://www.post.lu/de/particuliers/colis-courrier/track-and-trace) oder unter www.trackandtrace.lu, in der App POST Pakete & Briefe oder oben im Feld. Die Nummer steht auf dem Versandbeleg. Als Empfänger bekommst du sie vom Absender.
@@ -111,7 +111,7 @@ Bei einer Nummer auf `LU` mit gültiger Prüfziffer fragt [Peek](/) bei POST Lux
 
 Ein Paket aus dem Ausland verfolgt Peek zuerst bei der Post des Absenderlands. Mit „Ändern“ wählst du POST Luxembourg, oder du fügst einen Link von post.lu ein. Von selbst fragt Peek bei POST nach, wenn die ausländische Postnummer eine gültige Prüfziffer hat und die Post im Ausland POST nennt oder Luxemburg als Ziel meldet. Meldet sie kein Ziel oder antwortet sie nicht, fragt Peek POST, wenn es dich in Luxemburg verortet. Zeigt POST einen datierten Schritt, der mindestens so neu ist wie der letzte aus dem Ausland, wechselt Peek zu POST. Der Verlauf aus dem Ausland bleibt erhalten.
 
-Peek zeigt die Schritte von POST jeweils unter ihrem Tag, in der Reihenfolge von POST. `Item out for delivery` setzt das Paket auf „In Zustellung“, `Final delivery` auf „Zugestellt“. Ein voraussichtliches Lieferdatum, das Gewicht oder die Abholstelle zeigt Peek nicht.
+Peek zeigt die Schritte von POST jeweils unter ihrem Tag, in der Reihenfolge von POST. `Item out for delivery` setzt das Paket auf „In Zustellung“, `Final delivery` auf „Zugestellt“.
 
 Solange du das Paket in Peek geöffnet hast, oder am Liefertag mit aktivierten Mitteilungen, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr Luxemburger Zeit an dem Tag, an dem POST `Item out for delivery` zeigt, bis zu alle 2 Minuten, solange POST selbst antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst, und kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), prüft Peek stündlich, und alle 6 Stunden, wenn das Paket seit sieben Tagen „Etikett erstellt“ zeigt. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

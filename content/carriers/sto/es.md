@@ -3,7 +3,7 @@ title: Seguimiento STO Express: números 申通快递, estados y contacto
 description: Rastrea un paquete de STO Express (申通快递) en China: formato de sus números, qué significan 签收 y los demás escaneos, puntos de recogida y soporte.
 slug: seguimiento-sto-express
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) es una empresa china de paquetería urgente fundada en 1993 que se define como la primera compañía privada de mensajería urgente de China. Un número STO suele corresponder a un paquete dentro de China, a menudo un pedido online enviado a ti, a un conocido o al almacén de un transitario. Puedes rastrearlo en [la web de STO](https://www.sto.cn/pc), en la casilla `查快递` (solo en chino), o en la casilla de arriba.
@@ -52,7 +52,7 @@ STO indica que su red alcanza el 99,7 % de los municipios chinos. Su contrato de
 - en un punto de recogida (`代收点`) o taquilla (`自提柜`) en la zona de la dirección;
 - de otro modo solicitado por ti o por el remitente.
 
-Una vez entregado el paquete de alguna de estas formas con el embalaje exterior intacto, el contrato da por cumplido el servicio de STO. Por eso «Listo para recoger» en Peek es normal: el paquete espera en una estación o taquilla cercana. El código de recogida (`取件码`) aparece en el seguimiento propio de STO, no en Peek.
+Una vez entregado el paquete de alguna de estas formas con el embalaje exterior intacto, el contrato da por cumplido el servicio de STO. Por eso «Listo para recoger» en Peek es normal: el paquete espera en una estación o taquilla cercana. El código de recogida (`取件码`) aparece en el seguimiento propio de STO.
 
 Para modificar los datos del destinatario, la atención online de STO tiene una opción específica (`修改收件人信息`): solicítalo ahí (contacto abajo) o pídeselo al vendedor.
 
@@ -107,7 +107,7 @@ STO aún no ha escaneado el paquete, el número es erróneo o el envío tiene m�
 
 ### ¿Dónde está el código de recogida de mi paquete STO?
 
-En el seguimiento propio de STO en `sto.cn`, con la estación o taquilla que guarda el paquete. Peek no muestra el código de recogida (`取件码`); muestra `At a parcel station for collection` o `In a parcel locker for collection` cuando el paquete te espera.
+En el seguimiento propio de STO en `sto.cn`, con la estación o taquilla que guarda el paquete. Peek muestra `At a parcel station for collection` o `In a parcel locker for collection` cuando el paquete te espera.
 
 ### ¿Cómo contacto con STO Express?
 

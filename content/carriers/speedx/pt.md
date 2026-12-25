@@ -3,7 +3,7 @@ title: Seguimento SpeedX: números SPX, estados e contactos
 description: Segue uma encomenda da SpeedX nos EUA: formato do código SPX, significado dos estados em inglês, fotografia com código ZIP, tentativas de entrega e apoio.
 slug: seguimento-speedx
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A SpeedX (Speed Xpress Inc., sediada em New Hyde Park, no estado de Nova Iorque) é uma transportadora de última milha que entrega compras online ao domicílio nos **Estados Unidos**. Podes acompanhar uma encomenda em [tracking.speedx.io](https://tracking.speedx.io/) ou colar o código na caixa acima. O número vem da loja onde compraste: a SpeedX gera a etiqueta para o comerciante, pelo que este já dispõe do código antes de a SpeedX receber fisicamente o volume.
@@ -93,7 +93,7 @@ Canais para destinatários nos **Estados Unidos** indicados na [página de supor
 
 O [Peek](/) identifica de imediato a SpeedX a partir de um código `SPX` de qualquer dos dois formatos (`SPX` + 3 letras + 12 ou 18 algarismos) ou de uma ligação de `tracking.speedx.io` com o número, apresentando «Transportadora detetada» com «Alterar».
 
-O Peek lê diretamente a página de seguimento da SpeedX e apresenta o estado atual, cada leitura com a respetiva localidade no mapa na hora registada pela SpeedX (convertida para o fuso do teu dispositivo, com «Horas no teu fuso horário: …» no final do histórico em `peektracker.com` e nas aplicações para iPhone e Android), bem como a hora exata da entrega e, se a página da SpeedX indicar um, o dia estimado de entrega. O Peek descarta a fotografia de entrega: para a veres acede a `speedx.io` com o teu código ZIP norte-americano. Enquanto a encomenda está a caminho, o percurso no teu próprio mapa pode terminar na tua localidade; as ligações partilhadas não o mostram. Se a SpeedX acrescentar uma nota sobre onde o volume foi deixado, a leitura de entrega mantém-na tal como está, em inglês; numa ligação partilhada mostra apenas «Entregue», sem essa nota. Não há transição posterior para outra transportadora.
+O Peek lê diretamente a página de seguimento da SpeedX e apresenta o estado atual, cada leitura com a respetiva localidade no mapa na hora registada pela SpeedX (convertida para o fuso do teu dispositivo, com «Horas no teu fuso horário: …» no final do histórico em `peektracker.com` e nas aplicações para iPhone e Android), bem como a hora exata da entrega e, se a página da SpeedX indicar um, o dia estimado de entrega. Para veres a fotografia de entrega, acede a `speedx.io` com o teu código ZIP norte-americano. Enquanto a encomenda está a caminho, o percurso no teu próprio mapa pode terminar na tua localidade; as ligações partilhadas não o mostram. Se a SpeedX acrescentar uma nota sobre onde o volume foi deixado, a leitura de entrega mantém-na tal como está, em inglês; numa ligação partilhada mostra apenas «Entregue», sem essa nota. Não há transição posterior para outra transportadora.
 
 Enquanto a SpeedX ainda não reconhecer o código, o Peek mostra «À espera de SpeedX»; se ao fim de dois dias nem a SpeedX nem outra fonte responderem, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Se passarem quatro dias sem qualquer nova leitura enquanto a encomenda permanece em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek disponibiliza «Pede ajuda a SpeedX» com ligação para a página de apoio. Uma encomenda que continua em «Etiqueta criada» não recebe essa ligação: o Peek mostra «O remetente ainda não a entregou a SpeedX.»
 

@@ -3,7 +3,7 @@ title: Rastreamento CTTYEX: códigos CTTY, eventos e horário
 description: Rastreamento CTTYEX de Shenzhen: formato CTTY…CN, tradução dos status em inglês no rastreador chinês e por que cada horário usa o fuso de Pequim.
 slug: rastreamento-cttyex
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-26
 ---
 
 A CTTYEX é a Shenzhen Chengtai Tongyun International Logistics (深圳诚泰通运国际物流, abreviada como 诚泰通运), uma agente de cargas de comércio eletrônico transfronteiriço na China que envia encomendas ao exterior para lojas online. Seu site informa fundação em 2011 e atuação para vendedores em plataformas como Amazon, Wish, Tophatter, VOVA e Shopify, com voos fretados para EUA, Reino Unido, Canadá, Alemanha e Austrália. Seus códigos de rastreamento consistem em CTTY, dez dígitos e CN, sendo CTTY a sigla de Chengtai Tongyun. Consulte o seu no rastreador da CTTYEX em [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) ou cole-o na caixa acima.
@@ -90,7 +90,7 @@ A página [联系我们 (fale conosco)](https://www.cttyvip888.com/assets/html/c
 
 O [Peek](/) reconhece a CTTYEX apenas pelo formato do código: CTTY, dez dígitos e CN não é usado por nenhuma outra transportadora acompanhada pelo Peek. Você também pode colar um link do rastreador cttyvip888.com que contenha o código após `nos=`.
 
-O Peek lê a encomenda no rastreador da CTTYEX: o status, as movimentações e o país de destino. Quando uma linha começa com cidade, ou cidade e estado, o Peek coloca isso como local da movimentação e remove o CEP; a cidade de um centro de processamento permanece no texto. O Peek também omite números de telefone. Linhas duplicadas aparecem uma única vez, e cada movimentação mantém o inglês original da CTTYEX. Cada horário é interpretado no horário de Pequim e mostrado no fuso horário do seu aparelho, para que as datas batam com o seu dia; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
+O Peek lê a encomenda no rastreador da CTTYEX: o status, as movimentações e o país de destino. Quando uma linha começa com cidade, ou cidade e estado, o Peek coloca isso como local da movimentação; a cidade de um centro de processamento permanece no texto. Linhas duplicadas aparecem uma única vez, e cada movimentação mantém o inglês original da CTTYEX. Cada horário é interpretado no horário de Pequim e mostrado no fuso horário do seu aparelho, para que as datas batam com o seu dia; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 
 O status do Peek acompanha a movimentação mais recente que ele compreende, usando o resumo apenas quando não reconhece nenhuma. `Order information received` conta como "Etiqueta criada", as duas linhas do ponto de recebimento como "Recebida pela transportadora", `Import customs clearance` como "Na alfândega", `Accepted at logistics carrier Regional Destination Facility` e `Internationaliy Package received at processing center` como "Em trânsito", e `Delivered` como "Entregue". Uma linha desconhecida é interpretada pelas palavras, portanto uma linha informando que o pacote foi entregue aparece como entregue.
 

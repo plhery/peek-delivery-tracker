@@ -3,7 +3,7 @@ title: Poste Italiane sekimas: numeriai, būsenos ir atsiėmimas
 description: Sekite Poste Italiane siuntą: sekimo kodų formatai, itališkų būsenų vertimai, nepavykęs pristatymas ir Punto Poste, muitinės mokesčiai ir telefonas.
 slug: poste-italiane-siuntos-sekimas
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane yra Italijos nacionalinis paštas, įsikūręs Romoje, pristatantis vietines siuntas iš Italijos parduotuvių bei į Italiją atvykstančias tarptautines siuntas. Įklijuokite savo sekimo kodą („codice spedizione“) į aukščiau esantį laukelį, įveskite jį skiltyje „Cerca Spedizioni“ svetainėje poste.it arba patikrinkite Poste Italiane programėlėje — kodas pateikiamas siuntėjo kvite arba parduotuvės išsiuntimo el. laiške.
@@ -88,7 +88,7 @@ Dvylikos skaitmenų kodai, atitinkantys Poste Italiane kontrolinį skaitmenį, t
 
 Peek skaito Poste Italiane tiesiogiai (o prireikus pereina prie naršyklės), rodydama būseną, 20 naujausių skenavimų su pašto skyriumi ar miestu žemėlapyje, numatomą pristatymo dieną, kai Poste ją nurodo, ir importo mokesčius, kai Poste juos pateikia. Tikslus laikas rodomas tavo laiko juostoje; istorija baigiasi eilute „Times are in your time zone: …“.
 
-Kai Poste pateikia gavėjo adresą, jo miestas užbaigia maršrutą žemėlapyje siuntos savininkui (bendrinamose nuorodose paslėpta); „Recipient“ rodomas tik prisijungus prie Peek paskyros, niekada bendrinamose nuorodose ar be paskyros. Peek praleidžia siuntėją ir svorį. Nežinomas kodas ir sekimui per senas kodas abu rodomi kaip nerasti. Kai Poste skenavimai rodo galiojantį 13 ženklų `IT` besibaigiantį pašto numerį (pvz., `RR…IT`, `CW…IT` ar `ZC…IT`) vykstantį į užsienį, Peek jį tikrina ir ten pristatančiame vežėjuje, pvz., Royal Mail, USPS ar DHL, ir persijungia prie jo, kai tik jis turi naujesnių skenavimų.
+Kai Poste pateikia gavėjo adresą, jo miestas užbaigia maršrutą žemėlapyje siuntos savininkui (bendrinamose nuorodose paslėpta); „Recipient“ rodomas tik prisijungus prie Peek paskyros, niekada bendrinamose nuorodose ar be paskyros. Nežinomas kodas ir sekimui per senas kodas abu rodomi kaip nerasti. Kai Poste skenavimai rodo galiojantį 13 ženklų `IT` besibaigiantį pašto numerį (pvz., `RR…IT`, `CW…IT` ar `ZC…IT`) vykstantį į užsienį, Peek jį tikrina ir ten pristatančiame vežėjuje, pvz., Royal Mail, USPS ar DHL, ir persijungia prie jo, kai tik jis turi naujesnių skenavimų.
 
 Kol atsako pati Poste Italiane sekimo sistema, Peek tikrina kas valandą, o kai siunta atidaryta Peek arba pristatymo dieną su įjungtais pranešimais — iki kas 30 minučių; pristatymo dieną nuo 6 val. Italijos laiku šie patikrinimai padažnėja iki kas 10 minučių. Po nepavykusio patikrinimo laukiama valandą. Tik per sekimo tarnybas Peek tikrina kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną iki kas 15 minučių, kai siunta atidaryta arba įjungti pranešimai. Kai perima vežėjas užsienyje, taikomas jo tempas.
 

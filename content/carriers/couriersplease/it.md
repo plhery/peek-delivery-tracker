@@ -3,7 +3,7 @@ title: Tracciamento CouriersPlease: numeri, stati e aiuto
 description: Traccia un pacco CouriersPlease in Australia: formato del numero di spedizione, stati, punti HUBBED, riconsegna, Delivery Choices e reclami.
 slug: tracciamento-couriersplease
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CouriersPlease (Couriers Please Pty Limited, parte di FMH Group) è un corriere australiano che consegna pacchi nelle grandi città e nei centri regionali dell’Australia tramite affiliati locali (*Franchise Partners*). Per seguire una spedizione, inserisci il numero sulla [pagina di tracciamento CouriersPlease](https://www.couriersplease.com.au/tools-track) — che accetta fino a 10 codici separati da virgole — oppure incollalo nel riquadro qui sopra. Il codice arriva dal negozio o dal mittente che ha prenotato la spedizione.
@@ -91,7 +91,7 @@ Avvisi come `Delivery rescheduled` o le righe `Delivery instructions –` (nuova
 
 [Peek](/) riconosce subito CouriersPlease per i numeri con formato `CP` (come `CPABC4829173640` o `CPA48291736405`) e per i link di couriersplease.com.au/tools-track contenenti `no=` o `trackingCode=`. Non servono account, CAP né numero di telefono. Se il codice CouriersPlease non inizia per `CP`, incolla il link di tracciamento oppure scegli CouriersPlease con «Cambia» quando lo aggiungi, o con «Cambia corriere» su un pacco già salvato.
 
-Peek legge direttamente il tracker ufficiale di CouriersPlease e mostra ogni scansione nel testo inglese del corriere, con il suo orario, lo Stato australiano quando presente e la data stimata (*Delivery ETA*) non appena il pacco supera la sola registrazione iniziale (fino a consegna o reso). Rimuove il codice HTML e i link di supporto accodati ai messaggi e non mostra indirizzo del punto di ritiro, codice PIN HUBBED o foto di consegna.
+Peek legge direttamente il tracker ufficiale di CouriersPlease e mostra ogni scansione nel testo inglese del corriere, con il suo orario, lo Stato australiano quando presente e la data stimata (*Delivery ETA*) non appena il pacco supera la sola registrazione iniziale (fino a consegna o reso). Rimuove il codice HTML e i link di supporto accodati ai messaggi.
 
 Peek interroga direttamente CouriersPlease fino a ogni 10 minuti mentre tieni aperto il pacco o nel giorno di consegna con avvisi attivi, e ogni 2 minuti dalle 6 ora locale dello Stato dell’ultima scansione nel giorno in cui CouriersPlease registra l’uscita in consegna (`Onboard for delivery`), finché il suo tracker risponde; altrimenti ogni ora. Dopo 12 ore in «Etichetta creata» o «Preso in carico», o dopo due giorni senza nuovi eventi, torna a controllare ogni ora anche a schermata aperta, e ogni 6 ore dopo sette giorni ancora in «Etichetta creata». Quando usa servizi di tracciamento di supporto, controlla ogni ora, ogni 3 ore dopo un giorno senza aggiornamenti e fino a ogni 15 minuti il giorno della consegna. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

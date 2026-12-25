@@ -3,7 +3,7 @@ title: Suivi DSV : numéros, statuts et DB Schenker
 description: Suivre un envoi DSV ou ex-DB Schenker (route, air, mer) : quel numéro utiliser, signification des statuts, livraison, réclamations et contact.
 slug: suivi-dsv
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DSV est un groupe danois de transport et de logistique qui achemine du fret par route, air et mer, et qui a racheté Schenker (DB Schenker) à la Deutsche Bahn en 2025. Sur dsv.com, le bloc « Track your shipment » comporte deux champs : « Track DSV shipment » ouvre le suivi de DSV, myDSV, et « Track Schenker shipment » celui de l'ancien DB Schenker. Aucun compte n'est nécessaire. Le numéro vient de celui qui a réservé le transport, en général l'expéditeur ou le magasin : colle-le dans le champ ci-dessus.
@@ -98,7 +98,7 @@ Pour la plupart des autres formats, Peek n'interroge pas DSV de lui-même. Colle
 
 Peek interroge d'abord myDSV. Un ancien numéro routier ou code-barres de colis DB Schenker inconnu de myDSV est transmis au suivi Schenker, que Peek lit uniquement pour les envois routiers : pour un envoi aérien ou maritime présent uniquement dans ce dernier, utilise « Track Schenker shipment » sur dsv.com.
 
-Peek affiche le statut, chaque étape dans la formulation de DSV avec sa ville et son pays, ainsi que le jour de livraison prévu. DSV donne l'heure locale de chaque scan sans fuseau horaire : Peek déduit le fuseau à partir du lieu (ville, port, code aéroport) ou des scans voisins, sinon à l'heure de Copenhague, ce qui peut parfois être inexact. Le nom du destinataire, quand DSV le donne, n'apparaît que pour toi, sous « Destinataire », et la ville de l'adresse de livraison peut terminer le trajet de ta propre carte pendant que l'envoi est en route ; les liens partagés n'affichent ni l'un ni l'autre. Peek omet le nom du service, la ville de l'expéditeur et la barre de progression DSV, ainsi que (depuis le suivi Schenker) l'expéditeur, les références et les marchandises.
+Peek affiche le statut, chaque étape dans la formulation de DSV avec sa ville et son pays, ainsi que le jour de livraison prévu. DSV donne l'heure locale de chaque scan sans fuseau horaire : Peek déduit le fuseau à partir du lieu (ville, port, code aéroport) ou des scans voisins, sinon à l'heure de Copenhague, ce qui peut parfois être inexact. Le nom du destinataire, quand DSV le donne, n'apparaît que pour toi, sous « Destinataire », et la ville de l'adresse de livraison peut terminer le trajet de ta propre carte pendant que l'envoi est en route ; les liens partagés n'affichent ni l'un ni l'autre.
 
 Si Early Bird, un transporteur suédois, confie ton colis à DSV ou DB Schenker, Peek indique DSV comme transporteur livreur et le suit dès que DSV publie des scans plus récents.
 

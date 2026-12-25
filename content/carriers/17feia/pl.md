@@ -3,7 +3,7 @@ title: Śledzenie 17FEIA: numery FEI…YQ, statusy i doręczenie
 description: Śledź przesyłkę 17FEIA (一起飞) z Chin: jak wygląda numer FEI…YQ, co oznaczają kolejne wpisy, kto ją doręcza, cło i co pokazuje Peek.
 slug: sledzenie-17feia
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 17FEIA (一起飞, znana także jako Shanghai Hongshan International Logistics, 上海宏杉国际物流) to chińska firma logistyczna. Przyjmuje przesyłki w swoim magazynie w Shenzhen lub Szanghaju, wysyła je z Chin, a po odprawie celnej w kraju docelowym przekazuje przewoźnikowi doręczającemu. Jej numery zaczynają się od `FEI` i kończą na `YQ`. Wklej swój numer w pole powyżej albo sprawdź go w śledzeniu 17FEIA na www.17feia.com. Numer podaje nadawca przesyłki: sprzedawca lub agent wysyłkowy z Chin.
@@ -88,7 +88,7 @@ Na [17feia.com](https://www.17feia.com/) 17FEIA podaje (stan na 23 grudnia 2026 
 
 Każdy inny numer, np. przewoźnika doręczającego, wklej tak samo: Peek śledzi ponad 5500 przewoźników. Gdy kształt pasuje do kilku firm bez pewności, Peek wyświetla „Sprawdzanie usług śledzenia…” podczas zapytań; gdy nie pasuje do żadnej, sprawdza go po dodaniu. Aby wybrać przewoźnika ręcznie, stuknij „Zmień” i wpisz `17FEIA`, `Feia` lub `一起飞`, albo użyj opcji „Zmień przewoźnika” na już dodanej przesyłce. Peek pyta 17FEIA tylko o numery złożone z `FEI`, dwóch liter, dziesięciu cyfr i dwóch liter: dla innego formatu komunikat podaje, że 17FEIA „nie wydaje takich numerów”.
 
-Peek pokazuje status, wpisy w angielskim brzmieniu 17FEIA wraz z miejscem (gdy jest podane) oraz kraj docelowy. Etapy magazynowe odczytuje w czasie pekińskim, a przekazane skany z krajów jednostrefowych (lub jednostrefowych stanów USA) w ich czasie lokalnym i przelicza na strefę twojego urządzenia. Wpisy o lotach i odprawie celnej nie podają miejsca: Peek przyjmuje dla nich zegar sąsiednich wpisów, czas pekiński do wpisu o przylocie, a potem czas przewoźnika doręczającego, jeśli 17FEIA przekazuje jego skany, a w przeciwnym razie czas twojego kraju. Te godziny mogą odbiegać o kilka godzin. Peek pomija pasek postępu, kraj nadania, kody pocztowe i wagę. 17FEIA nie podaje przewidywanej daty doręczenia, nazwy usługi, danych nadawcy lub odbiorcy ani potwierdzenia odbioru.
+Peek pokazuje status, wpisy w angielskim brzmieniu 17FEIA wraz z miejscem (gdy jest podane) oraz kraj docelowy. Etapy magazynowe odczytuje w czasie pekińskim, a przekazane skany z krajów jednostrefowych (lub jednostrefowych stanów USA) w ich czasie lokalnym i przelicza na strefę twojego urządzenia. Wpisy o lotach i odprawie celnej nie podają miejsca: Peek przyjmuje dla nich zegar sąsiednich wpisów, czas pekiński do wpisu o przylocie, a potem czas przewoźnika doręczającego, jeśli 17FEIA przekazuje jego skany, a w przeciwnym razie czas twojego kraju. Te godziny mogą odbiegać o kilka godzin. 17FEIA nie podaje przewidywanej daty doręczenia, nazwy usługi, danych nadawcy lub odbiorcy ani potwierdzenia odbioru.
 
 Gdy 17FEIA wskazuje DPD Germany, DHL lub FedEx z numerem pasującym do formatu tego przewoźnika, karta przesyłki to pokazuje (np. „Doręcza: DPD Germany”) i wyświetla ten numer po numerze 17FEIA. Dopóki ten przewoźnik ma tylko zapowiedź bez własnego skanu, karta pokazuje „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”. Gdy tylko pojawi się jego skan co najmniej tak świeży jak ostatni w 17FEIA, Peek śledzi paczkę tam, zachowując historię z 17FEIA. Jeśli śledzenie 17FEIA nie odpowiada, Peek pyta usługi śledzenia i pokazuje ich historię w ich brzmieniu.
 

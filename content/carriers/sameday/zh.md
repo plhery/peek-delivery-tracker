@@ -3,7 +3,7 @@ title: Sameday 快递查询：AWB 单号、easybox 自提柜与状态
 description: 使用 AWB 单号查询罗马尼亚和保加利亚 Sameday 包裹：英文状态含义、easybox 自提期限与 PIN 规则、未妥投改期及客服电话。
 slug: sameday-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 Sameday 是一家罗马尼亚快递公司，同时在保加利亚运营，拥有自有 easybox 自提柜和 SAMEDAY points 自提点。你可以凭 AWB 单号（来自 Sameday 的短信、邮件或 SAMEDAY App）在 sameday.ro、在 sameday.bg 的“Check AWB”栏或上方输入框中查询包裹。下文介绍 Sameday 英文物流状态含义、easybox 存放期限与 PIN 规则、未妥投改期及客服电话。
@@ -71,7 +71,7 @@ Sameday 客服渠道：
 
 [Peek](/) 会识别 Sameday 的 AWB 格式，先询问 Sameday 罗马尼亚网络再询问保加利亚网络：你会看到“Sameday 有这个包裹的记录。”或“暂未找到 · Peek 会继续查询”。部分 17 位 AWB 也会询问 Colis Privé；部分 16 位单号仅在 Sameday 未确认时才尝试询问 Royal Mail。当子件号对应的 AWB 为 9 位数字时会自动交给 Sameday 查询；否则请点击“更换”选择“Sameday”。无论哪种情况，Sameday 都会返回其 AWB，并在 Peek 中显示为“Sameday 记录的单号为”。包含 AWB 的 sameday.ro 或 sameday.bg 查询链接同样适用。
 
-Peek 会显示包裹状态、每条扫描的县区与国家并标在地图上，以及送达时间，均保留 Sameday 英文原文。不显示预计送达日期，也不显示 easybox 或自提点名称。
+Peek 会显示包裹状态、每条扫描的县区与国家并标在地图上，以及送达时间，均保留 Sameday 英文原文。Sameday 不提供预计送达日期，也不提供 easybox 或自提点名称。
 
 当你打开 Peek 中的包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟查询一次；在 Sameday 扫描包裹进入派送当天，自罗马尼亚和保加利亚时间早上 6 点起，只要 Sameday 官方查询页正常响应，Peek 每 2 分钟查询一次。其他时间每小时查询一次。停留在“已生成面单”或“已揽收”满 12 小时，或两天没有任何新动态后，改为每小时查询一次；停留在“已生成面单”满七天后改为每 6 小时查询一次。如果 Sameday 查询页无响应而 Peek 需改由第三方物流查询服务查询，则每小时查询一次，满一天无新扫描后每 3 小时一次，派送当天在打开 Peek 或开启通知时最高每 15 分钟查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

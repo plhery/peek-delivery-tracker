@@ -3,7 +3,7 @@ title: R+L Carriers Sendungsverfolgung: PRO-Nummer und Status
 description: Verfolge eine Frachtsendung von R+L Carriers in den USA: Aufbau der PRO-Nummer, Bedeutung jeder Statuszeile und Fristen bei Verspätung, Schaden oder Verlust.
 slug: rl-carriers-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 R+L Carriers ist eine Frachtspedition in den **Vereinigten Staaten**. Im Code von Peek holt R+L die Fracht beim Versender ab, befördert sie von Terminal zu Terminal und stellt sie vom Zielterminal in den USA aus zu. Wenn eine größere Bestellung oder sonstige Fracht in den USA mit R+L zu dir unterwegs ist, verfolgst du sie über ihre PRO-Nummer, die dir der Onlineshop oder das beauftragende Unternehmen mitteilt: Füge sie oben in das Eingabefeld ein. Die eigene Sendungsverfolgung von R+L ist die Seite *Shipment Tracing* auf rlcarriers.com: Sie nimmt eine PRO-Nummer oder eine Abholauftragsnummer (*Pickup Request ID*) entgegen — bis zu 25 Nummern gleichzeitig — und mit einem MyRLC-Konto auch weitere Referenznummern.
@@ -83,7 +83,7 @@ Einer neunstelligen PRO-Nummer sieht Peek nicht von selbst an, dass sie zu R+L g
 
 Mit vorangestelltem `I` vor neun Ziffern passt die Nummer zu R+L Carriers und Australia Post: Peek fragt R+L ab, nicht Australia Post, und speichert die Sendung unter R+L, wenn R+L die PRO kennt. Auch ein Link zur *Shipment Tracing*-Seite von R+L mit `pro=` funktioniert — Peek erkennt R+L daraus sofort („Erkannter Paketdienst“).
 
-Peek fragt den Tracer von R+L allein über die PRO-Nummer ab, ohne Kundenkonto oder Postleitzahl. Angezeigt werden der Status, jede Verlaufszeile (mit Ort und US-Bundesstaat des Terminals, sofern die Zeile sie nennt), der voraussichtliche Zustelltag, der Empfängername in deiner eigenen Sendungsansicht („Empfänger“) und, solange die Sendung unterwegs ist, der Empfängerort auf der Karte (beides auf geteilten Links ausgeblendet) sowie das Gewicht in der Einheit deines Geräts (in Pfund auf Geräten mit US-Maßsystem, sonst in Kilogramm; R+L liefert Pfund). Weggelassen werden Absender und Rechnungsempfänger, Packstückzahl, Referenzen, Serviceart, Frachtbriefnummer und Dokumente. Einen Zustellnachweis liefert der R+L-Tracer an Peek nicht. Über „Website von R+L Carriers öffnen“ auf der Sendungsseite öffnest du die PRO direkt bei R+L.
+Peek fragt den Tracer von R+L allein über die PRO-Nummer ab, ohne Kundenkonto oder Postleitzahl. Angezeigt werden der Status, jede Verlaufszeile (mit Ort und US-Bundesstaat des Terminals, sofern die Zeile sie nennt), der voraussichtliche Zustelltag, der Empfängername in deiner eigenen Sendungsansicht („Empfänger“) und, solange die Sendung unterwegs ist, der Empfängerort auf der Karte (beides auf geteilten Links ausgeblendet) sowie das Gewicht in der Einheit deines Geräts (in Pfund auf Geräten mit US-Maßsystem, sonst in Kilogramm; R+L liefert Pfund). Einen Zustellnachweis liefert der R+L-Tracer an Peek nicht. Über „Website von R+L Carriers öffnen“ auf der Sendungsseite öffnest du die PRO direkt bei R+L.
 
 Ist der Tracer von R+L nicht erreichbar oder lässt sich die Antwort nicht auslesen, greift Peek auf [Tracking-Dienste](guide:universal-tracker) zurück und zeigt deren Verlauf im jeweiligen Wortlaut.
 

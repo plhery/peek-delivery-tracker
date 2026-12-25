@@ -3,7 +3,7 @@ title: Meest tracking: numbers, statuses and contacts
 description: Track a Meest parcel from the US, Canada, UK, Poland or China to Ukraine and Europe: number formats, statuses, local partners, branch hold and phone numbers.
 slug: meest-tracking
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Meest is an international parcel group with Ukrainian roots, operating Meest America (US), Meest Corporation (Canada), Meest UK, Meest Post (Poland) and Meest International for cross-border online orders. Track your parcel on t.meest-group.com, on your country's meest.com tracking page, or by pasting the tracking number in the box above. You'll find the number in your shipment confirmation email, on the shipping label or in the shop's dispatch notice.
@@ -77,7 +77,7 @@ The tracking box words some steps differently from this table: where one says `S
 
 Meest gives no time zone on its scans: Peek reads them on the clock of the scan's place and lists Meest's own history. Peek keeps the status, the destination country and, when a partner abroad delivers, that carrier and its number: the parcel's page says "Delivery with BOX NOW", for example (or "Announced to BOX NOW, not received yet" while that carrier has only the announcement of the parcel, with no scan of its own), and Peek follows that carrier when it can track it directly.
 
-There is no expected delivery, weight or pickup point, and the branch, its hours and the pickup deadline are left out: check those with Meest. A number Meest knows only as a partner's reference isn't tracked, and old histories drop out and read as not found.
+A number Meest knows only as a partner's reference isn't tracked, and old histories drop out and read as not found.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day it is out for delivery, from 6:00 local time at the newest scan's place, every 2 minutes while Meest's tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

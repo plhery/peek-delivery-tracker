@@ -3,7 +3,7 @@ title: Rastreamento CNE Express: códigos 3A5V, status e contato
 description: Rastreie encomendas da CNE Express (递一物流) da China: formato 3A5V, status explicados, quem entrega no destino, alfândega na UE e contato.
 slug: rastreamento-cne-express
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A CNE Express (递一物流, CNE EXPRESS CO LTD) é uma empresa de logística internacional sediada em Xangai, China, fundada em 2003. Ela envia encomendas ao exterior para vendedores online — incluindo lojas no eBay, Walmart, TikTok, Temu e SHEIN —, despacha em voos saindo da China e entrega a um parceiro local no país de destino para o trecho final. Consulte o código no [rastreador da CNE](https://www.cne.com/en/track), em inglês, ou cole-o na caixa acima. Quem contrata a CNE é o vendedor, que fornece o código nos detalhes de envio do pedido.
@@ -103,7 +103,7 @@ A CNE não divulga e-mail de suporte; as demais filiais na China atendem vendedo
 
 O [Peek](/) identifica a CNE Express na hora por um código `3A5V` ("Transportadora detectada"). Links de cne.com com `?no=` associam o pacote à CNE Express qualquer que seja o formato do número (se houver vários, o Peek pega o primeiro). Para qualquer outro código CNE, cole-o assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Quando o padrão serve para várias empresas, exibe "Consultando serviços de rastreamento…"; se não casar com nenhuma, pesquisa assim que você adiciona. Se a CNE não surgir, toque em "Trocar" e escolha CNE Express em "Todas as transportadoras" (buscar por CNE ou 递一物流 também encontra), ou use "Trocar transportadora" num pacote já adicionado.
 
-O Peek lê o rastreamento da própria CNE: status, cada linha com local, país de destino e entregador final quando a CNE indica um dos três acima com código. Ele lê `Arrived at destination` e a linha de transferência ao entregador local no horário de Pequim, calcula o fuso das demais linhas pelo local ou trecho percorrido e exibe tudo no fuso do seu dispositivo. Ele omite número do pedido do vendedor, site/telefone do entregador e comprovante de entrega; a CNE não informa previsão de entrega nem peso.
+O Peek lê o rastreamento da própria CNE: status, cada linha com local, país de destino e entregador final quando a CNE indica um dos três acima com código. Ele lê `Arrived at destination` e a linha de transferência ao entregador local no horário de Pequim, calcula o fuso das demais linhas pelo local ou trecho percorrido e exibe tudo no fuso do seu dispositivo. A CNE não informa previsão de entrega nem peso.
 
 Quando a CNE informa o entregador local com o código dele, o Peek consulta também esse parceiro (um dos três acima, o correio do seu país em códigos postais de duas letras, nove dígitos e duas letras, ou a única transportadora daquele formato). Assim que ele registra leitura tão recente quanto a última da CNE, o Peek passa a segui-lo preservando o histórico da CNE.
 

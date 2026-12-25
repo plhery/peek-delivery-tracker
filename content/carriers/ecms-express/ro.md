@@ -3,7 +3,7 @@ title: Urmărire ECMS Express: numere, scanări și cine livrează
 description: Urmărește un colet ECMS Express (易客满): cum arată numerele de 16 caractere, ce înseamnă scanările, cine livrează și contactul ECMS.
 slug: ecms-express-urmarire-colet
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, cunoscut și ca ECMS Global) este o companie internațională de curierat expres care transportă colete pentru magazine online. Dacă un magazin ți-a trimis comanda prin ECMS, numărul are 16 caractere și începe cu EC, ES, AP sau AX: lipește-l în caseta de mai sus. ECMS transportă coletul peste graniță și prin vamă, apoi un curier local îl livrează.
@@ -96,7 +96,7 @@ Pagina Contact Us a ECMS enumeră aceste numere pentru țări vorbitoare de engl
 
 Verificarea prin imagine a ECMS este o adunare sau o scădere cu numere de o cifră. Peek o citește singur și, dacă eșuează, mai încearcă o dată cu o imagine nouă. Când ECMS tot nu răspunde, Peek întreabă între timp serviciile de urmărire și afișează istoricul pe care îl dețin acestea, cu propriile lor formulări.
 
-Peek afișează statusul, fiecare scanare cu oraș, regiune și țară, precum și țara de destinație, de la cea mai nouă, cu toate orele în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu „Times are in your time zone:” și numele acestuia. Omite referința magazinului și orice linkuri de plată din înregistrarea ECMS și nu afișează greutatea sau data estimată de livrare.
+Peek afișează statusul, fiecare scanare cu oraș, regiune și țară, precum și țara de destinație, de la cea mai nouă, cu toate orele în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu „Times are in your time zone:” și numele acestuia.
 
 Când înregistrarea ECMS numește un curier local pe care Peek îl cunoaște, Peek afișează „Delivery with” acel curier, cu numărul lui atunci când scanările ECMS oferă unul. Cât timp acel curier are doar anunțul coletului, fără nicio scanare proprie, afișează în schimb „Announced to …, not received yet”. Dacă Peek citește propriul sistem de urmărire al acelui curier, îl interoghează și pe el, iar odată ce acesta afișează o scanare cel puțin la fel de recentă ca ultima de la ECMS, Peek urmărește coletul acolo și păstrează scanările ECMS. Altfel, adaugă „LM Tracking No.” ca un colet separat: Peek urmărește peste 5.500 de curieri.
 

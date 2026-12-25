@@ -3,7 +3,7 @@ title: TSJY tracking (通世集运): order numbers and statuses
 description: Track a TSJY (通世集运) consolidated parcel from China: TSJY…CN and CFJY…CN formats, Chinese warehouse scans, 17FEIA handover, 180-day storage and support.
 slug: tsjy-tracking
 published: 2026-11-03
-updated: 2026-12-14
+updated: 2026-12-26
 ---
 
 Track a TSJY (通世集运, 苏州通世供应链有限公司, Suzhou) consolidated parcel from China by pasting your `TSJY` or `CFJY` + nine digits + `CN` order number in the box above or under 订单查询 on [tsjy56.com](https://www.tsjy56.com/). TSJY consolidates Taobao, Tmall, Pinduoduo, JD and Douyin orders; its site says it was founded in 2005, stores parcels free for 180 days and ships to more than 220 countries by air or sea. When an order hands over to [17FEIA](carrier:17feia) (`FEI…YQ`) or another known line, Peek follows the handover automatically.
@@ -112,7 +112,7 @@ The site is in Chinese only and says nothing about service in English.
 
 For any other number, paste it all the same: Peek follows more than 5,500 carriers. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name the carrier, tap "Change" and pick it under "All carriers", or use "Change carrier" later. If you pick TSJY for another number, Peek says TSJY "doesn’t issue numbers like this one".
 
-Peek reads TSJY's tracker: every line with its place and time, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Under TSJY's number, "Open the TSJY website" opens it on tsjy56.com; while only a tracking service has answered, the link opens that service's site instead. Peek leaves out the origin, the destination country and the line's name. TSJY gives no delivery date or weight. Peek's status follows the newest line it understands.
+Peek reads TSJY's tracker: every line with its place and time, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Under TSJY's number, "Open the TSJY website" opens it on tsjy56.com; while only a tracking service has answered, the link opens that service's site instead. TSJY gives no delivery date or weight. Peek's status follows the newest line it understands.
 
 When TSJY gives a 17FEIA number, or a line's number whose shape points to one carrier Peek knows, Peek asks that carrier. Until that carrier shows a scan at least as recent as TSJY's newest, Peek stays on TSJY's tracking, and the parcel already shows who delivers it ("Delivery with 17FEIA", or "Announced to 17FEIA, not received yet" while 17FEIA has only the announcement of the parcel, with no scan of its own) and that number. Then Peek follows the parcel there and keeps TSJY's history.
 

@@ -3,7 +3,7 @@ title: Poste Italiane tracking: numbers, statuses and pickup
 description: Track a Poste Italiane parcel in English: tracking code formats, Italian status translations, missed delivery and Punto Poste pickup, customs fees and phone.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane is Italy's national post, headquartered in Rome, delivering domestic parcels from Italian shops as well as international shipments arriving in Italy. Paste your tracking code ("codice spedizione") in the box above, enter it in "Cerca Spedizioni" on poste.it or check it in the Poste Italiane app — the code appears on the sender's receipt or in the shop's shipping email.
@@ -88,7 +88,7 @@ Twelve-digit codes passing Poste Italiane's check digit are asked of Poste Itali
 
 Peek reads Poste Italiane directly (and falls back to a browser when needed), showing the status, the newest 20 scans with their post office or town on a map, the expected delivery day when Poste gives one, and import charges when Poste lists them. Exact times are shown in your own time zone; the history ends with "Times are in your time zone: …".
 
-When Poste gives a recipient address, its town ends the route on the map for the parcel's owner (hidden on shared links); "Recipient" shows only when signed in to a Peek account, never on shared links or without an account. Peek leaves out the sender and the weight. An unknown code and one too old to track both show as not found. When Poste's scans show a valid 13-character postal number ending in `IT` (such as `RR…IT`, `CW…IT` or `ZC…IT`) going abroad, Peek also checks it with the carrier delivering it there, such as Royal Mail, USPS or DHL, and switches to that carrier when it has newer scans.
+When Poste gives a recipient address, its town ends the route on the map for the parcel's owner (hidden on shared links); "Recipient" shows only when signed in to a Peek account, never on shared links or without an account. An unknown code and one too old to track both show as not found. When Poste's scans show a valid 13-character postal number ending in `IT` (such as `RR…IT`, `CW…IT` or `ZC…IT`) going abroad, Peek also checks it with the carrier delivering it there, such as Royal Mail, USPS or DHL, and switches to that carrier when it has newer scans.
 
 While Poste Italiane's own tracker answers, Peek checks hourly, and up to every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on; those checks step up to every 10 minutes from 6 a.m. Italian time on the day it is out for delivery. After a failed check it waits an hour. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a carrier abroad takes over, its pace applies.
 

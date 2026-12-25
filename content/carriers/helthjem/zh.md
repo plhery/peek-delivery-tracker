@@ -3,7 +3,7 @@ title: Helthjem 物流查询：挪威夜间派送、状态与取件点
 description: 查询挪威 Helthjem 包裹：18 位单号查找方法、挪威语物流状态中文含义、夜间上门投递、取件点与 PostNord 交接及客服联系方式。
 slug: helthjem-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem 是一家面向网店的挪威包裹配送服务商：它把包裹放在你的门垫上或投进信箱（包括夜间班次），或送至取件点。把单号粘贴到上方输入框即可查询；Helthjem 网站 helthjem.no 也提供查询页面。Helthjem 的物流文案为挪威语，下文为你逐条翻译说明。
@@ -53,7 +53,7 @@ Helthjem 查询页会显示包裹状态、带地点的扫描记录、预计送�
 
 **夜间班次。** 上门派送前一天，Helthjem 会把包裹排入夜间班次并提示：`Planlagt levering natt til 8. oktober!` 表示在进入 10 月 8 日的那个夜间送出，此时尚未交给派送员。
 
-**放置位置。** 放在门垫上（`Pakken er levert på dørmatten din!`）或信箱里（`Pakken er levert i postkassen din!`）。派送员通常会拍照记录放置位置，用 Vipps 登录 Helthjem 查询页即可查看；Peek 不展示照片。
+**放置位置。** 放在门垫上（`Pakken er levert på dørmatten din!`）或信箱里（`Pakken er levert i postkassen din!`）。派送员通常会拍照记录放置位置，用 Vipps 登录 Helthjem 查询页即可查看。
 
 **取件点（hentested）。** 2023 年 Helthjem 通过门店发放包裹，适用于大件、选择自提的收件人以及发行商不覆盖的区域。改送取件点的包裹会显示 `På vei til hentested`，Helthjem 会贴上带新单号的新面单，但用原单号仍能查到。到店可取时状态变为 `Klar til henting`，Helthjem 网站会写明取件点及地址。逾期未取则出现 `Pakke ikke hentet` 并退回网店。
 
@@ -81,7 +81,7 @@ Helthjem 查询页会显示包裹状态、带地点的扫描记录、预计送�
 
 对于以 `37072476` 开头的 18 位数字（或前面加 `00` 的 20 位数字），只要校验位正确，[Peek](/) 会立刻识别为 Helthjem。其他以 `370` 或 `373` 开头的 18 位数字可能是 Bring 的：GS1 校验位有效时 Peek 会询问 Bring（`373` 同时问 Matkahuolto），多家查到时由你选择。Helthjem 的 17 位货件号及其他 20 位条码需要点“更换”选择，或直接粘贴 Helthjem 查询页链接。
 
-Peek 会显示当前状态、每次扫描的地点（包括 Helthjem 网站隐藏的分拣机扫描）、签收时间、寄件网店，以及待取或已取时的取件点名称。当 Helthjem 为取件点重新贴标时，Peek 也会显示新面单号。状态保留 Helthjem 的挪威语原文，扫描时间与 Helthjem 一致。当 Helthjem 排入夜间班次时，Peek 会把 `Planlagt levering natt til …` 中的日期显示为预计送达日。Helthjem 网站上的其他预计日期、取件点地址、照片和邮编会被略去。
+Peek 会显示当前状态、每次扫描的地点（包括 Helthjem 网站隐藏的分拣机扫描）、签收时间、寄件网店，以及待取或已取时的取件点名称。当 Helthjem 为取件点重新贴标时，Peek 也会显示新面单号。状态保留 Helthjem 的挪威语原文，扫描时间与 Helthjem 一致。当 Helthjem 排入夜间班次时，Peek 会把 `Planlagt levering natt til …` 中的日期显示为预计送达日。
 
 当 Helthjem 将包裹标为由 PostNord 派送时，卡片会显示“由 PostNord 派送”，Peek 也会凭货件号继续在 PostNord 跟进；在 PostNord 仅收到预报、尚无自身扫描期间，卡片显示“PostNord 已收到预报，尚未收到包裹”。当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在 Helthjem（或交接后的 PostNord）扫描包裹进入派送的当天，只要该承运商自己的查件系统正常响应，自奥斯陆时间早上 6 点起每 2 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下连续七天无新动态后改为每 6 小时一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。Peek 可以在状态变化时通知你，但无法替你联系 Helthjem。
 

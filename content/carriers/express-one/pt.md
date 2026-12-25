@@ -3,7 +3,7 @@ title: Seguimento Express One: estados, pontos e contactos
 description: Segue uma encomenda Express One na Hungria: de onde vem o número, estados, pontos de recolha, cacifos, entregas falhadas e contactos.
 slug: seguimento-express-one
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Express One Hungary é uma transportadora húngara detida pelos [Austrian Post](carrier:austrian-post), que entrega para lojas online com cerca de 700 estafetas e mais de 2300 pontos de recolha e cacifos. Segue uma encomenda pelo seu ID de volume em [tracking.expressone.hu](https://tracking.expressone.hu/) ou cola-o na caixa acima. O número vem no e-mail que a Express One envia assim que a encomenda é registada e chega à sua rede.
@@ -82,7 +82,7 @@ A página Parcel Tracking da Express One indica também o +36 1 8 777 444 e um c
 
 Um número de 13 dígitos não é consultado automaticamente na Express One: o [Peek](/) testa-o noutras transportadoras. Quando nenhuma o conhece, surge «ainda não encontrada · o Peek continua a verificar»: carrega em «Alterar» e escolhe «Express One». Já para um número de 24 dígitos, o Peek consulta a Express One em conjunto com outras, como a [Austrian Post](carrier:austrian-post) ou a [InPost](carrier:inpost), quando pesquisas a partir da Hungria; a partir de outros países, só em último recurso. Ou cola um link tracking.expressone.hu com `?plc_number=`, que identifica diretamente a Express One em qualquer formato.
 
-Os registos da Express One trazem hora sem fuso horário: o Peek lê-os no relógio do local do registo (hora da Hungria nos registos na Hungria) e apresenta-os no teu fuso horário («Horas no teu fuso horário:»). Lê o estado e, nos registos de hub, a cidade e o país. `Successful delivery` conta como entregue e um trajeto de regresso como devolvida. Um registo desconhecido mostra o texto sem etapa. Não há previsão de entrega, peso, ponto de levantamento, barra de progresso nem assinatura.
+Os registos da Express One trazem hora sem fuso horário: o Peek lê-os no relógio do local do registo (hora da Hungria nos registos na Hungria) e apresenta-os no teu fuso horário («Horas no teu fuso horário:»). Lê o estado e, nos registos de hub, a cidade e o país. `Successful delivery` conta como entregue e um trajeto de regresso como devolvida. Um registo desconhecido mostra o texto sem etapa.
 
 O Peek consulta diretamente a Express One até de 10 em 10 minutos, ou de 2 em 2 minutos a partir das 6:00 no relógio do último registo (hora da Hungria na Hungria) no dia em que a Express One regista a encomenda em distribuição, enquanto estiver aberta no Peek ou no dia da entrega com as notificações ligadas; caso contrário, de hora a hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto mostrar «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora a hora. Para as notificações, podes escolher «Todos os registos», «Passos importantes» ou «Só a entrega». Após quatro dias sem registos em trânsito, fora de alfândega ou problema assinalado, o Peek mostra «Sem atualizações desde…», explica que «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e disponibiliza «Pede ajuda a Express One».
 

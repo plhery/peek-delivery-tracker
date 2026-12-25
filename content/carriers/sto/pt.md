@@ -3,7 +3,7 @@ title: Seguimento STO Express: números 申通快递, estados e contacto
 description: Acompanha uma encomenda STO Express (申通快递) na China: formato dos números, significado de 签收 e dos registos STO, estações, cacifos e contacto.
 slug: seguimento-sto-express
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A STO Express (申通快递, Shentong) é uma transportadora expresso chinesa fundada em 1993 que se apresenta como a primeira empresa privada de entregas expresso da China. Um número STO pertence normalmente a uma encomenda dentro da China, muitas vezes uma compra online dirigida a ti, a um conhecido ou ao armazém de um transitário. Acompanha-a no [site da STO](https://www.sto.cn/pc), na caixa `查快递` (apenas em chinês), ou na caixa acima.
@@ -107,7 +107,7 @@ A STO ainda não leu a encomenda, o número está errado ou o envio tem mais de 
 
 ### Onde está o código de levantamento da minha encomenda STO?
 
-No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek não mostra o código de levantamento (`取件码`); mostra `At a parcel station for collection` ou `In a parcel locker for collection` quando a encomenda está à tua espera.
+No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek mostra `At a parcel station for collection` ou `In a parcel locker for collection` quando a encomenda está à tua espera.
 
 ### Como contactar a STO Express?
 

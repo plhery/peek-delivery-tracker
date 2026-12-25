@@ -3,7 +3,7 @@ title: Rastreio Roadie: códigos 1R, status e foto de entrega
 description: Rastreie entregas Roadie no mesmo dia ou dia seguinte nos EUA: formato do código 1R, significado dos status, foto da entrega e canais de contato.
 slug: roadie-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 A Roadie, empresa do grupo UPS, realiza entregas no mesmo dia e entregas locais pelos Estados Unidos usando uma rede de motoristas independentes. A Roadie envia um e-mail quando a entrega é agendada e depois envia um e-mail, um SMS ou ambos com o link de rastreio assim que um motorista coleta o pedido. Cole o código ou o link na caixa acima, ou abra direto no rastreador da Roadie em track.roadie.com.
@@ -87,9 +87,9 @@ Tenha o código de rastreio em mãos. Para reembolso, substituição ou nova dat
 
 O [Peek](/) identifica a Roadie imediatamente a partir de qualquer um dos dois formatos: `1R` seguido de 14 dígitos ou letras de a a f, ou `1R` seguido de 26 letras ou dígitos. Links de track.roadie.com também funcionam: `/id/…`, `/track/…` e `/track?tracking_number=…`, inclusive com o nome de um parceiro antes.
 
-O Peek lê o rastreador da própria Roadie e mostra as etapas nos termos da própria Roadie, como na tabela acima. Também pode exibir o avanço do motorista, como `Driver at pickup` ou `Driver approaching delivery`; quando o motorista está se aproximando ou chega ao endereço, o status passa a "Saiu para entrega". A Roadie não informa locais por etapa, então não há mapa, e o Peek não mostra o horário previsto de entrega. Enquanto a Roadie não conhecer o código, o Peek exibe "Aguardando Roadie"; dois dias após a Roadie informar que não encontrou, pede para conferir o código. Se o rastreador da Roadie não responder, o Peek consulta serviços de rastreamento e mostra o histórico do primeiro que encontrar a entrega, nas palavras desse serviço.
+O Peek lê o rastreador da própria Roadie e mostra as etapas nos termos da própria Roadie, como na tabela acima. Também pode exibir o avanço do motorista, como `Driver at pickup` ou `Driver approaching delivery`; quando o motorista está se aproximando ou chega ao endereço, o status passa a "Saiu para entrega". A Roadie não informa locais por etapa, então não há mapa. Enquanto a Roadie não conhecer o código, o Peek exibe "Aguardando Roadie"; dois dias após a Roadie informar que não encontrou, pede para conferir o código. Se o rastreador da Roadie não responder, o Peek consulta serviços de rastreamento e mostra o histórico do primeiro que encontrar a entrega, nas palavras desse serviço.
 
-O Peek não exibe a foto da entrega, o motorista nem outros dados protegidos pelo bloqueio de código postal: use "Abrir o site de Roadie" na página da encomenda para abrir o rastreador da Roadie com o seu código. Se um serviço de rastreamento tiver preenchido o histórico, o link abre a página desse serviço, como "Abrir o site de Ship24"; nesse caso, acesse track.roadie.com diretamente para ver a foto.
+Para a foto da entrega e os outros dados protegidos pelo bloqueio de código postal, use "Abrir o site de Roadie" na página da encomenda para abrir o rastreador da Roadie com o seu código. Se um serviço de rastreamento tiver preenchido o histórico, o link abre a página desse serviço, como "Abrir o site de Ship24"; nesse caso, acesse track.roadie.com diretamente para ver a foto.
 
 O Peek não extrai do rastreador da Roadie o código da transportadora para a qual a entrega foi transferida. Após `Transferred to Carrier`, desbloqueie o novo código em track.roadie.com com seu código postal e adicione-o ao Peek — se for um código `1Z` com dígito verificador correto, o Peek identifica a UPS na hora.
 

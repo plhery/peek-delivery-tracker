@@ -3,7 +3,7 @@ title: Rastreamento Quick Rabbit: códigos PKG, status e Citibox
 description: Rastreie uma encomenda Quick Rabbit na Espanha: formato do código PKG, significado dos status em espanhol, armários Citibox, alterações e reclamações.
 slug: rastreamento-quick-rabbit
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Quick Rabbit é uma transportadora espanhola para lojas virtuais e varejistas, sediada em Madri. Ela entrega por toda a Espanha na sua porta, em pontos de retirada e em armários Citibox. Rastreie uma encomenda pelo código `PKG` na [página de rastreamento da Quick Rabbit](https://web.quickrabbit.es/es/tracking) ou cole-o no campo acima. A Quick Rabbit informa que o código está no e-mail de confirmação ou no recibo de envio.
@@ -80,7 +80,7 @@ O formulário da página de contato é destinado a empresas solicitando orçamen
 
 O [Peek](/) reconhece códigos da Quick Rabbit pelo formato: `PKG`, três dígitos, data de oito dígitos e nove dígitos, ou o código longo `PKG…ES…`, em maiúsculas ou minúsculas e com ou sem espaços. Uma referência `WT` de 16 dígitos não basta sozinha: o Peek consulta a Quick Rabbit e mostra "Quick Rabbit está com esta encomenda." quando ela a reconhece; se não, consulta também serviços de rastreamento e continua verificando depois que você adicionar. Para referências em outro formato, cole mesmo assim (o Peek acompanha mais de 5.500 transportadoras), toque em "Trocar" e selecione Quick Rabbit. Para uma referência, o Peek mostra o código `PKG` em "Quick Rabbit rastreia com o código". Links de rastreamento da Quick Rabbit com `ref=` também funcionam.
 
-O Peek lê o próprio rastreador da Quick Rabbit: mostra o status, o histórico nas linhas em inglês acima e o horário da entrega, lido no horário de Madri e convertido para o fuso do seu dispositivo. A Quick Rabbit não informa nomes de locais, então não há mapa. O Peek omite a data estimada de entrega, a cidade de destino, a referência do remetente e as coordenadas do entregador (que podem apontar para sua porta). Não há comprovante de entrega nem código do armário, e o Peek não transfere a encomenda para a Citibox: as etapas do armário são linhas da própria Quick Rabbit.
+O Peek lê o próprio rastreador da Quick Rabbit: mostra o status, o histórico nas linhas em inglês acima e o horário da entrega, lido no horário de Madri e convertido para o fuso do seu dispositivo. A Quick Rabbit não informa nomes de locais, então não há mapa. O Peek não transfere a encomenda para a Citibox: as etapas do armário são linhas da própria Quick Rabbit.
 
 Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário de Madri no dia em que a Quick Rabbit registra saída para entrega, enquanto o próprio rastreador da Quick Rabbit responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora isso, a cada hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada" sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

@@ -3,7 +3,7 @@ title: Quickpac Tracking: Paket verfolgen und Status verstehen
 description: Quickpac-Paket verfolgen: wo die 18-stellige Sendungsnummer steht, warum „Shipped“ zugestellt bedeutet und wen du bei verpassten oder verlorenen Paketen fragst.
 slug: quickpac-tracking
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-26
 ---
 
 Quickpac ist ein Schweizer Paketdienst, seit 2024 Teil von Planzer Paket, und bringt Pakete von Shops und Firmen zu Privatpersonen in ausgewählten Postleitzahlgebieten der Schweiz. Die 18-stellige Sendungsnummer bekommst du vom Absender, meist in der Versandmail, und sie steht unter dem Barcode auf dem Paket. Gib sie auf [Quickpacs Tracking-Seite](https://quickpac.ch/de/tracking) ein oder füg sie oben ins Feld ein.
@@ -102,7 +102,7 @@ Zusteller kannst du nicht direkt anrufen.
 
 [Peek](/) erkennt eine 18-stellige Nummer, die mit 44 beginnt, als Quickpac und liest sie auf Planzers Tracking-Seite ab, wo Quickpac-Pakete verfolgt werden. Ein Tracking-Link von quickpac.ch oder tracking.app.planzer.ch geht auch.
 
-Du siehst Status, Verlauf, voraussichtliche Zustellung, Gewicht, Abmessungen, Zustellzeit und Zielland. Die Empfängeradresse, die Planzers Seite zeigt, lässt Peek weg, und `Shipped` erscheint als zugestellt.
+Du siehst Status, Verlauf, voraussichtliche Zustellung, Gewicht, Abmessungen, Zustellzeit und Zielland. `Shipped` erscheint als zugestellt.
 
 Solange du das Paket in Peek geöffnet hast, oder am Liefertag mit eingeschalteten Mitteilungen, prüft Peek bis zu alle 10 Minuten; an dem Tag, an dem das Paket in Zustellung ist (`In delivery`), ab 6 Uhr Schweizer Zeit alle 2 Minuten, solange Planzers Tracking-Seite antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst prüft Peek stündlich. Nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ angezeigt wird) fragt Peek stündlich nach, und nach sieben Tagen im Status „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

@@ -3,7 +3,7 @@ title: Poste Italiane sledenje: številke, statusi in prevzem
 description: Sledite paketu Poste Italiane: oblike sledilnih kod, prevod italijanskih statusov, neuspela dostava in Punto Poste, carinske pristojbine ter telefon.
 slug: poste-italiane-sledenje-posiljki
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane je italijanska nacionalna pošta s sedežem v Rimu, ki dostavlja domače pakete iz italijanskih trgovin ter mednarodne pošiljke, ki prispejo v Italijo. Prilepite svojo sledilno kodo (»codice spedizione«) v polje zgoraj, vnesite jo v »Cerca Spedizioni« na poste.it ali jo preverite v aplikaciji Poste Italiane — koda je na potrdilu pošiljatelja ali v e-sporočilu o odpremi iz trgovine.
@@ -88,7 +88,7 @@ Dvanajstmestne kode, ki prestanejo kontrolno števko Poste Italiane, se preverij
 
 Peek bere Poste Italiane neposredno (in po potrebi uporabi brskalnik) ter prikazuje status, 20 najnovejših skenov s pošto ali krajem na zemljevidu, pričakovani dan dostave, ko ga Poste navede, in uvozne dajatve, ko jih Poste izpiše. Točni časi so prikazani v vašem časovnem pasu; zgodovina se konča z »Times are in your time zone: …«.
 
-Ko Poste navede naslov prejemnika, njegov kraj zaključi pot na zemljevidu za lastnika paketa (skrito na deljenih povezavah); »Recipient« se prikaže samo ob prijavi v račun Peek, nikoli na deljenih povezavah ali brez računa. Peek izpusti pošiljatelja in težo. Neznana koda in koda, ki je prestara za sledenje, se obe prikažeta kot nenajdeni. Kadar skeni Poste pokažejo veljavno 13-mestno poštno številko, ki se konča z `IT` (na primer `RR…IT`, `CW…IT` ali `ZC…IT`) na poti v tujino, jo Peek preveri tudi pri prevozniku, ki jo tam dostavlja, kot so Royal Mail, USPS ali DHL, in preklopi na tega prevoznika, ko ima novejše skene.
+Ko Poste navede naslov prejemnika, njegov kraj zaključi pot na zemljevidu za lastnika paketa (skrito na deljenih povezavah); »Recipient« se prikaže samo ob prijavi v račun Peek, nikoli na deljenih povezavah ali brez računa. Neznana koda in koda, ki je prestara za sledenje, se obe prikažeta kot nenajdeni. Kadar skeni Poste pokažejo veljavno 13-mestno poštno številko, ki se konča z `IT` (na primer `RR…IT`, `CW…IT` ali `ZC…IT`) na poti v tujino, jo Peek preveri tudi pri prevozniku, ki jo tam dostavlja, kot so Royal Mail, USPS ali DHL, in preklopi na tega prevoznika, ko ima novejše skene.
 
 Dokler se lastni sledilnik Poste Italiane odziva, Peek preverja vsako uro, in do vsakih 30 minut, dokler imate pošiljko odprto v Peeku ali na dan dostave z vklopljenimi obvestili; ta preverjanja se na dan dostave od 6. ure po italijanskem času pospešijo na vsakih 10 minut. Po neuspelem preverjanju počaka eno uro. Samo prek sledilnih storitev Peek preverja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut na dan dostave, dokler jo imate odprto ali z vklopljenimi obvestili. Ko pošiljko prevzame prevoznik v tujini, velja njegov ritem.
 

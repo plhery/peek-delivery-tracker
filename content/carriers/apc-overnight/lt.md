@@ -3,7 +3,7 @@ title: APC Overnight sekimas: numeriai, būsenos ir pristatymas
 description: Sek APC Overnight (The APC) siuntą JK: 7 ir 22 skaitmenų numeriai, būsena Carded, 2 val. pristatymo langai, 3 d. saugojimas, Parcelly ir depo kontaktai.
 slug: apc-overnight-siuntos-sekimas
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 APC Overnight (dabar veikianti prekės ženklu The APC) yra didžiausias nepriklausomas siuntų pristatymo tinklas Jungtinėje Karalystėje, jungiantis daugiau nei 90 vietinių depų ir Nacionalinį skirstymo centrą Kanoke (Cannock), daugiausia vykdantis pristatymą kitą darbo dieną. Sek savo siuntą sistemoje APC Choice su 7 skaitmenų siuntos numeriu (consignment number) ir pašto kodu, arba įklijuok 22 skaitmenų užsakymo numerį ar APC Choice nuorodą į laukelį aukščiau. Numerį rasi išsiuntimo patvirtinime, APC el. laiške ar SMS žinutėje arba ant palikto pranešimo „Sorry we missed you“.
@@ -84,7 +84,7 @@ APC neturi nacionalinės telefoninės linijos, gyvo pokalbio ar bendro el. pašt
 
 Įklijuok 22 skaitmenų numerį arba `apcchoice.apc-overnight.com` nuorodą su `id=` į [Peek](/); pašto kodas nereikalingas. Kadangi forma sutampa su kitais, Peek vienu metu klausia APC Overnight ir Austrian Post ir parodo „APC Overnight has this parcel.“, kai APC ją atpažįsta. 22 skaitmenų numeris be realios datos APC nesiūlomas ir nepriklauso: patikslink jį parduotuvėje. Vien 7 skaitmenų siuntos numerio čia sekti negalima, o `apc.co.uk` nuorodos neskaitomos.
 
-APC laikai neturi laiko juostos: Peek juos skaito JK laiku ir rodo pačios APC istoriją. Taip pat gali rodyti svorį. Numatoma pristatymo diena, 2 valandų langas, atsiėmimo punktas ir pristatymo įrodymas nerodomi, o pristatymo pakeitimai atliekami per APC Choice.
+APC laikai neturi laiko juostos: Peek juos skaito JK laiku ir rodo pačios APC istoriją. Taip pat gali rodyti svorį. Pristatymo pakeitimai atliekami per APC Choice.
 
 Kol siunta atidaryta arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 JK laiku dieną, kai rodoma `Out for delivery`, kol atsako APC Choice (kas 5 minutes, kai prireikia naršyklės; tik per sekimo servisus – kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu kas valandą. Kas valandą tikrinama ir po dviejų dienų be naujienų (12 valandų esant „Label created“ ar „Received by carrier“), o po septynių dienų be naujienų esant „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 

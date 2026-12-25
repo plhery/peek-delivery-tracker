@@ -3,7 +3,7 @@ title: ORLEN Paczka spårning: 210-nummer, statusar och ombud
 description: Spåra ett ORLEN Paczka-paket från Polen på svenska: 13-siffriga 210-nummer, översatta polska statusar, 3 arbetsdagars hämtfrist, Vinted, Allegro och kontakt.
 slug: orlen-paczka-spara-paket
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 ORLEN Paczka (tidigare Paczka w RUCHu) är ett polskt nätverk av paketskåp och paketombud som används av polska webbutiker, Allegro och Vinted. Klistra in ditt 13-siffriga paketnummer som börjar med `210` i fältet ovan (eller spåra paketet på orlenpaczka.pl) — nedan hittar du svenska översättningar av ORLEN Paczkas polska statusar, hämtningsfristen på 3 arbetsdagar, söndagsöppna skåp och kundtjänstnummer.
@@ -79,7 +79,7 @@ ORLEN Paczka skickar inga länkar via SMS och begär aldrig extra betalning för
 
 [Peek](/) känner igen 13-siffriga nummer som börjar med `210` och har giltig kontrollsiffra. Eftersom andra transportörer delar formen frågar Peek ORLEN Paczka, Ukrposhta och [FAN Courier](carrier:fan-courier) samtidigt — och Delhivery, Econt och Paquetexpress utanför sina hemländer bara om ingen av de tre första känner igen numret. Peek visar "ORLEN Paczka has this parcel." när bara ORLEN Paczka känner till det. För andra 13-siffriga nummer som börjar med 2 eller 3 väljer du ORLEN Paczka med "Change" ("Change carrier" på ett redan tillagt paket) eller klistrar in orlenpaczka.pl-länken med det 13-siffriga numret. De 7- och 10-siffriga inlämningskoderna kan inte spåras i Peek, och `AD`-nummer tillhör inte ORLEN Paczka.
 
-Peek visar de polska texterna ordagrant, sorteringsterminalens ort på kartan där den nämns samt utlämningstiden; tiderna läses i Warszawa-tid och visas i din enhets tidszon, där historiken på peektracker.com och i iPhone- och Android-apparna avslutas med "Times are in your time zone:" och zonens namn. Utlämningsställe, förväntad leverans, vikt och avsändare saknas, och returpaketets nummer utelämnas. Ett Vinted-paket som lämnats över till en transportör i ett annat land följs inte vidare utan stannar i transit. Paket som redan hämtats ut försvinner från ORLEN Paczkas spårning efter några månader.
+Peek visar de polska texterna ordagrant, sorteringsterminalens ort på kartan där den nämns samt utlämningstiden; tiderna läses i Warszawa-tid och visas i din enhets tidszon, där historiken på peektracker.com och i iPhone- och Android-apparna avslutas med "Times are in your time zone:" och zonens namn. ORLEN Paczkas spårning ger inget utlämningsställe, ingen förväntad leverans, vikt eller avsändare. Ett Vinted-paket som lämnats över till en transportör i ett annat land följs inte vidare utan stannar i transit. Paket som redan hämtats ut försvinner från ORLEN Paczkas spårning efter några månader.
 
 Medan du har paketet öppet i Peek kontrollerar Peek upp till var 10:e minut så länge ORLEN Paczkas egen spårning svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut på leveransdagen). ORLEN Paczka anger ingen leveransdag och skannar inte paket som ute för leverans, så Peek går aldrig över till leveransdagstempo eller 2-minuterskontroller. I övrigt kontrollerar den varje timme. Efter 12 timmar med enbart "Label created" eller "Received by carrier", eller två dagar utan nytt, kontrollerar den varje timme, och var 6:e timme efter sju dagar på "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans.
 

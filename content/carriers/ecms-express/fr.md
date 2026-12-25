@@ -3,7 +3,7 @@ title: Suivi ECMS Express : numéros à 16 caractères et statuts
 description: Suis un colis ECMS Express (易客满) : format des numéros à 16 caractères, sens des scans anglais et chinois, livraison finale, douane et suivi avec Peek.
 slug: suivi-ecms-express
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (`易客满`, aussi appelé `ECMS Global` ou `ECMSGlobal`, raison sociale chinoise `天津易客满国际物流有限公司`) est un transporteur express international fondé en 2013 qui achemine les commandes de boutiques en ligne vers plus de 200 pays et régions. Si un marchand a expédié ton achat avec ECMS, ton numéro compte 16 caractères et commence par `EC`, `ES`, `AP` ou `AX` : colle-le dans le champ ci-dessus. ECMS assure le transport aérien international et le dédouanement, puis confie le dernier kilomètre à un transporteur local. Dans le catalogue de Peek, chercher `ECMS`, `ECMS Global`, `ECMSGlobal`, `ECMS International Logistics Co.`, `易客满`, `易客满国际物流有限公司` ou `易客满国际快递` permet aussi de le trouver.
@@ -82,7 +82,7 @@ Selon la page *Contact Us* de `www.ecmsglobal.com` (sans fuseau horaire précis�
 - **Chine continentale** : `(+86) 400 086 1756`, `service@ecmsglobal.com`, du lundi au vendredi de `08:30` à `17:30`.
 - **États-Unis** : `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, du lundi au vendredi de `09:00` à `18:00`.
 
-**Attention aux SMS frauduleux.** Les domaines officiels d'ECMS utilisés pour le suivi sont `www.ecmsglobal.com` (`ecmsglobal.com`) et l'ancien portail `consignee.ecmsglobal.com`. Peek écarte tout lien de paiement figurant sur un dossier ; si tu reçois un message réclamant des frais de douane ou de livraison, consulte [reconnaître les SMS de livraison frauduleux](guide:delivery-scam-texts).
+**Attention aux SMS frauduleux.** Les domaines officiels d'ECMS utilisés pour le suivi sont `www.ecmsglobal.com` (`ecmsglobal.com`) et l'ancien portail `consignee.ecmsglobal.com`. Si tu reçois un message réclamant des frais de douane ou de livraison, consulte [reconnaître les SMS de livraison frauduleux](guide:delivery-scam-texts).
 
 ## Suivre un colis ECMS Express avec Peek
 
@@ -90,7 +90,7 @@ Selon la page *Contact Us* de `www.ecmsglobal.com` (sans fuseau horaire précis�
 
 Le contrôle visuel d'ECMS est une petite addition ou soustraction à un chiffre : Peek la résout lui-même et, en cas d'échec, réessaie une fois avec une nouvelle image. Si le traceur d'ECMS reste inaccessible, Peek interroge des services de suivi en relais et affiche l'historique qu'ils détiennent, dans leurs propres termes.
 
-Peek affiche le statut, chaque scan avec sa ville, sa région et son pays ainsi que le pays de destination, du plus récent au plus ancien, dans le fuseau horaire de ton appareil ; sur `peektracker.com` comme dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : … ». Peek écarte la référence du marchand, le lieu sur les lignes de manifeste électronique et tout lien de paiement, et n'affiche ni poids ni date de livraison estimée. Le bouton « Ouvrir le site ECMS Express » ouvre ton numéro sur `www.ecmsglobal.com`.
+Peek affiche le statut, chaque scan avec sa ville, sa région et son pays ainsi que le pays de destination, du plus récent au plus ancien, dans le fuseau horaire de ton appareil ; sur `peektracker.com` comme dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : … ». Le bouton « Ouvrir le site ECMS Express » ouvre ton numéro sur `www.ecmsglobal.com`.
 
 Lorsque le dossier ECMS nomme un transporteur local connu de Peek, la fiche indique « Livraison par … » (avec son numéro lorsqu'un numéro unique figure dans les scans partenaires relayés), ou « Annoncé à …, pas encore reçu » tant que ce transporteur répertorie le colis sans scan propre. Si Peek lit le traceur direct de ce transporteur sans donnée supplémentaire, il l'interroge aussi et bascule dessus dès qu'un scan au moins aussi récent que le dernier d'ECMS apparaît, tout en gardant l'historique d'ECMS ; sinon, ajoute le `LM Tracking No.` à part : Peek suit plus de 5 500 transporteurs.
 

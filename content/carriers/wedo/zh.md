@@ -3,7 +3,7 @@ title: One by Allegro CZ（WE|DO）捷克物流查询：单号与自提规则
 description: 查询捷克 One by Allegro CZ（WE|DO）包裹：了解 11 位单号、One Box 48 小时取件、One Point 5 天保管与客服联系。
 slug: one-by-allegro-cz-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 One by Allegro CZ 是 Allegro 集团旗下的捷克派送公司（其网站 [onedelivery.cz](https://onedelivery.cz/) 归属 Allegro Retail a.s.）。它为 allegro.cz 及其他网店提供三种派送方式：**One Box**（5,244 组以上自助快递柜，含合作的 AlzaBox 与 OX Box）、**One Point**（1,960 家合作自提点）以及 **One Courier**（350 辆以上配送车与快递员覆盖捷克全境的送货上门服务）。在 Peek 承运商搜索中输入 WE|DO、IN TIME 或 Uloženka 同样可以找到它。
@@ -52,7 +52,7 @@ One by Allegro CZ 在 [onedelivery.cz](https://onedelivery.cz/) 公布了清晰�
 
 将 11 位单号或 `onedelivery.cz` / `trace.wedo.cz` 链接粘贴到 Peek，即可立即识别为 **One by Allegro CZ**。如需更换快递公司，请在添加时点**更换**或在追踪页点**更换快递公司**。
 
-Peek 通过开源的 [universal-parcel-scraper One by Allegro CZ 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo) 直接查询公开追踪接口（`edge.onedelivery.cz`），网络超时自动重试，精确保留带时区偏移的时间戳与签收时间（`delivered_at`），并丢弃可能泄露个人隐私的自由文本备注。公开接口不返回预计送达日、网点城市或包裹重量。
+Peek 通过开源的 [universal-parcel-scraper One by Allegro CZ 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo) 直接查询公开追踪接口（`edge.onedelivery.cz`），网络超时自动重试，精确保留带时区偏移的时间戳与签收时间（`delivered_at`）。公开接口不返回预计送达日、网点城市或包裹重量。
 
 Peek 将状态映射为：**已生成面单**（`Parcel has been prepared by the sender`）、**已揽收**（`Parcel has been picked up by the courier`）、**运输中**（发出、分拣中心与网点扫描）、**派送中**（`Parcel has been released for delivery`）、**待取件**（`Parcel is awaiting pick-up`）和**已签收**（`Parcel has been delivered`），也能读取 `Parcel has been returned to the sender` 等其他 Allegro One 措辞。
 

@@ -3,7 +3,7 @@ title: Spee-Dee Delivery 物流查询：SP 单号、覆盖州与客服
 description: 查询美国中西部 Spee-Dee Delivery 包裹：了解 18 与 20 位 SP 条码、复用单号处理、服务州范围及免费客服热线。
 slug: spee-dee-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Spee-Dee Delivery（*Spee-Dee Delivery Service, Inc.*）是一家第二代家族经营的美国配送公司，由 Don Weeres 于 1978 年创立，最初提供按需急送服务。它自称美国中西部末端派送的领军者，拥有次日达网络，并提供零担货运（LTL）、仓储、门店自寄点以及 EZR Returns 退货服务（[speedeedelivery.com](https://speedeedelivery.com/)）。
@@ -57,7 +57,7 @@ Spee-Dee 会将旧的 16 位 `SP` 条码重新用于新包裹。在 Spee-Dee 原
 
 将任意 18 位（`SP` 加 16 位数字）或 20 位（`SP` 加 18 位数字）Spee-Dee 条码，或 `speedeedelivery.com` 链接粘贴到 Peek 中，Peek 会立即识别为 Spee-Dee。如需更换快递公司，请在添加时点**更换**或在追踪页点**更换快递公司**。
 
-Peek 通过开源的 [universal-parcel-scraper Spee-Dee 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee) 直接读取 Spee-Dee 进度页（若主机拒绝直连则经由远程网络读取）。遇到**复用条码**时，Peek 只保留上一次送达（一天或更早之前）以来的记录；同时剔除网页调试注释与 `OUT FOR DELIVERY` 后的路线号，并记录每次扫描的城市/场站与时间。Spee-Dee 给出无时区偏移的本地时间：Peek 按地点所在时区解析（St. Cloud、Fargo、Milwaukee、Sioux Falls 用芝加哥时间，Detroit 用底特律时间；无地点则沿用相邻扫描，否则按纽约时间），再换算为你设备的本地时钟。Spee-Dee 的追踪器不提供预计送达日或包裹重量。
+Peek 通过开源的 [universal-parcel-scraper Spee-Dee 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee) 直接读取 Spee-Dee 进度页（若主机拒绝直连则经由远程网络读取）。遇到**复用条码**时，Peek 只保留上一次送达（一天或更早之前）以来的记录，并记录每次扫描的城市/场站与时间。Spee-Dee 给出无时区偏移的本地时间：Peek 按地点所在时区解析（St. Cloud、Fargo、Milwaukee、Sioux Falls 用芝加哥时间，Detroit 用底特律时间；无地点则沿用相邻扫描，否则按纽约时间），再换算为你设备的本地时钟。Spee-Dee 的追踪器不提供预计送达日或包裹重量。
 
 Peek 将 `ARRIVAL SCAN` 归为**运输中**、`OUT FOR DELIVERY` 归为**派送中**、`Delivered` 归为**已签收**，其余活动则按通用状态规则归类。
 

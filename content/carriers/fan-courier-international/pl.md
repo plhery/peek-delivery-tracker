@@ -3,7 +3,7 @@ title: Śledzenie FAN Courier International: AWB i statusy
 description: Śledź paczkę FAN Courier International: format numeru AWB, statusy na fancourier.eu, automaty, nieudane doręczenia, reklamacje i kontakt.
 slug: sledzenie-fan-courier-international
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International to usługa transgraniczna rumuńskiego kuriera FAN Courier, stworzona dla sklepów internetowych sprzedających w całej Europie. Przewozi paczki transportem drogowym przez własną sieć partnerów i ma własne śledzenie: wpisz numer AWB na [stronie Track Delivery w fancourier.eu](https://fancourier.eu/track-order). AWB podaje sklep, który nadał paczkę — zazwyczaj w e-mailu wysyłkowym.
@@ -88,7 +88,7 @@ Wklej AWB w pole powyżej. Numer złożony z 16 cyfr, litery `F` i 4 cyfr pasuje
 
 Peek pokazuje każdy krok w angielskim brzmieniu FAN, nazwany hub oraz godzinę w strefie czasowej twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone’a i Androida historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą. Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, dopóki odpowiada własne śledzenie FAN (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia); w pozostałych chwilach co godzinę. Śledzenie FAN Courier International nie podaje etapu wydania do doręczenia, więc Peek nigdy nie przechodzi na sprawdzanie co 2 minuty w dniu doręczenia. Po dwóch dniach bez zmian (12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą), a po etapie „Zarejestrowana” także komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika FAN Courier International o pomoc”. Powiadomienia ustawisz jako „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
-Peek nie pokazuje przewidywanej daty doręczenia ani nazwy automatu oraz pomija imiona i nazwiska nadawcy i odbiorcy oraz wagę. Nie pobiera też nowego numeru zwrotnego ze śledzenia FAN — jeśli paczka wraca pod nowym numerem, dodaj go osobno. Peek nie skontaktuje się z FAN ani ze sklepem za ciebie.
+Peek nie pobiera nowego numeru zwrotnego ze śledzenia FAN — jeśli paczka wraca pod nowym numerem, dodaj go osobno. Peek nie skontaktuje się z FAN ani ze sklepem za ciebie.
 
 ## Pytania o śledzenie FAN Courier International
 

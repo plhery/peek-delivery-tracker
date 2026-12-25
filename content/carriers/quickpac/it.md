@@ -3,7 +3,7 @@ title: Quickpac tracking: segui il pacco e capisci gli stati
 description: Quickpac tracking in Svizzera: dove trovi il numero di 18 cifre, perché Shipped vuol dire consegnato, dove ritirare il pacco e chi chiamare in italiano.
 slug: quickpac-tracking
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-26
 ---
 
 Quickpac è un servizio pacchi svizzero, dal 2024 parte di [Planzer Paket](carrier:planzer) (Planzer Pacchi in italiano), che porta ai privati i pacchi di negozi e aziende in zone selezionate della Svizzera. Il numero di 18 cifre te lo dà il mittente, di solito nell'e-mail di spedizione, ed è stampato anche sotto il codice a barre del pacco. Inseriscilo nel [tracking di Quickpac](https://quickpac.ch/de/tracking), una pagina in tedesco con il riquadro di ricerca in italiano se il tuo browser è in italiano, o incollalo nel box qui sopra.
@@ -89,7 +89,7 @@ I fattorini non si possono chiamare direttamente. Il sito di Quickpac esiste sol
 
 [Peek](/) riconosce un numero di 18 cifre che inizia con 44 come Quickpac e lo legge dal sito di tracking di Planzer; puoi incollare anche un link di tracking di quickpac.ch o di tracking.app.planzer.ch.
 
-Mostra stato, cronologia, consegna prevista, peso, dimensioni, ora di consegna e paese di destinazione, e lascia fuori l'indirizzo del destinatario che il sito di Planzer mostra. `Shipped` compare come consegnato.
+Mostra stato, cronologia, consegna prevista, peso, dimensioni, ora di consegna e paese di destinazione. `Shipped` compare come consegnato.
 
 Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6.00, ora svizzera, nel giorno in cui il pacco è in consegna (`In delivery`), finché risponde il sito di tracking di Planzer (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti controlla ogni ora. Dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico») controlla ogni ora, e dopo sette giorni su «Etichetta creata» ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

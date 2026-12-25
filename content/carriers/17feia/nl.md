@@ -3,7 +3,7 @@ title: 17FEIA pakket volgen: FEI…YQ-nummers, statussen en bezorging
 description: Volg een 17FEIA-pakket (一起飞) uit China: 17-tekens FEI…YQ-nummer, "Awaiting carrie scan" en douanestatussen, overdracht aan DPD/DHL/FedEx en hulp.
 slug: 17feia-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Volg een pakket van 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) uit China door het 17-tekens `FEI…YQ`-nummer (`FEI`, twee letters zoals `SZ`, tien cijfers en `YQ`) in het vak hierboven of op www.17feia.com te plakken. 17FEIA verzendt pakketten vanuit zijn magazijnen in Shenzhen of Shanghai, klaart ze in bij de invoerdouane en draagt de bezorging over aan een lokale partner — wanneer de gegevens DPD Germany, DHL of FedEx met een partnernummer noemen, volgt Peek de overdracht automatisch.
@@ -47,7 +47,7 @@ Het overzicht van 17FEIA geeft bij de meeste regels een kort label in het Chinee
 
 **Twee regels die niets veranderen.** `Estimated departure date:` gevolgd door een datum is een planning van vóór de vlucht, geen scan: Peek laat die weg. `Flight delayed.` (`航班延误`) betekent dat de vlucht vertraging heeft: Peek behoudt de status van de regel ervoor.
 
-**De voortgangsbalk.** De trackingpagina van 17FEIA toont ook een balk van 仓库收货 (magazijnontvangst) via 飞机起飞 (vliegtuig opgestegen) en 飞机落地 (vliegtuig geland) naar 成功签收 (getekend voor ontvangst). Peek kopieert de balk niet, maar toont een regel met het label 成功签收 als "Delivered".
+**De voortgangsbalk.** De trackingpagina van 17FEIA toont ook een balk van 仓库收货 (magazijnontvangst) via 飞机起飞 (vliegtuig opgestegen) en 飞机落地 (vliegtuig geland) naar 成功签收 (getekend voor ontvangst). Peek toont een regel met het label 成功签收 als "Delivered".
 
 **De regels van de bezorgende vervoerder.** Na de overdracht kan de tracker van 17FEIA scans van de bezorgende vervoerder doorgeven, gelabeld 运输途中 (onderweg), in de eigen woorden van die vervoerder en met de plaats, zoals `The international shipment has been processed in the export parcel center` van DHL. Peek leest ze op basis van de tekst: een ontvangst blijft "In transit", terwijl uit voor bezorging of bezorgd de status verder zet.
 
@@ -87,7 +87,7 @@ Op [17feia.com](https://www.17feia.com/) staan (op 23 december 2026) telefoonnum
 
 Plak elk ander nummer, zoals dat van de bezorgende vervoerder, toch gewoon: Peek volgt meer dan 5.500 vervoerders. Wanneer de vorm bij meerdere vervoerders past maar bij geen enkele met zekerheid, toont Peek "Checking tracking services…" terwijl het rondvraagt; wanneer de vorm nergens bij past, zoekt Peek het op zodra je het toevoegt. Om de vervoerder zelf in te stellen, tik je op "Change" en zoek je op 17FEIA, Feia of 一起飞, of gebruik je "Change carrier" bij een pakket dat je al hebt toegevoegd. Peek vraagt 17FEIA alleen naar nummers bestaande uit FEI, twee letters, tien cijfers en twee letters: voor een ander nummer zegt de regel dat 17FEIA "doesn’t issue numbers like this one".
 
-Peek toont de status, elke regel in het Engels van 17FEIA met de plaats waar die wordt genoemd, en het land van bestemming. Het leest de magazijnstappen in Pekingtijd en de scans van de bezorgende vervoerder in de lokale tijd van hun plaats, en toont tijden in de tijdzone van je apparaat. De vlucht- en douaneregels noemen geen plaats, dus neemt Peek de klok van de regels eromheen: Pekingtijd tot een regel zegt dat de vlucht is aangekomen, daarna de klok van de bezorgende vervoerder als 17FEIA diens scans doorgeeft, anders die van jouw land. Die tijden kunnen een paar uur afwijken. Peek laat de voortgangsbalk, de herkomst, postcodes en het gewicht weg. 17FEIA geeft geen verwachte bezorgdatum, servicenaam, afzender- of ontvangergegevens en geen bezorgbewijs.
+Peek toont de status, elke regel in het Engels van 17FEIA met de plaats waar die wordt genoemd, en het land van bestemming. Het leest de magazijnstappen in Pekingtijd en de scans van de bezorgende vervoerder in de lokale tijd van hun plaats, en toont tijden in de tijdzone van je apparaat. De vlucht- en douaneregels noemen geen plaats, dus neemt Peek de klok van de regels eromheen: Pekingtijd tot een regel zegt dat de vlucht is aangekomen, daarna de klok van de bezorgende vervoerder als 17FEIA diens scans doorgeeft, anders die van jouw land. Die tijden kunnen een paar uur afwijken. 17FEIA geeft geen verwachte bezorgdatum, servicenaam, afzender- of ontvangergegevens en geen bezorgbewijs.
 
 Wanneer 17FEIA DPD Germany, DHL of FedEx noemt met een nummer in de vorm van die vervoerder, geeft de pakketkaart dat aan ("Delivery with DPD Germany", bijvoorbeeld) en vermeldt dat nummer na dat van 17FEIA. Zolang die vervoerder alleen de vooraanmelding van het pakket heeft, zonder eigen scan, toont de kaart in plaats daarvan "Announced to …, not received yet". Zodra die vervoerder een scan toont die minstens zo recent is als de nieuwste van 17FEIA, volgt Peek het pakket daar en bewaart de geschiedenis van 17FEIA. Wanneer de tracker van 17FEIA niet bereikbaar is, vraagt Peek in plaats daarvan trackingdiensten en toont hun geschiedenis, in hun woorden.
 

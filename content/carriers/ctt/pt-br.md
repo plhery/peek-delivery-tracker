@@ -3,7 +3,7 @@ title: Rastreamento CTT Portugal: códigos, status e alfândega
 description: Rastreie encomendas dos CTT de Portugal: formatos de código, status do Seguir objeto, prazos de retirada e Locky, taxas alfandegárias e atendimento.
 slug: rastreamento-ctt-portugal
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Os CTT (CTT – Correios de Portugal) são o serviço postal nacional de Portugal, com um braço expresso chamado CTT Expresso. Você pode rastrear um volume pelo "Seguir objeto" em [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (que tem versão em inglês), pelo app dos CTT ou colando o código na caixa acima. O número chega por SMS ou e-mail dos CTT, em aviso impresso ou enviado pelo remetente.
@@ -91,7 +91,7 @@ Canais oficiais dos CTT:
 
 O [Peek](/) reconhece de imediato os códigos de rastreamento postal dos CTT (duas letras, nove dígitos, `PT`, com dígito verificador válido) e lê diretamente o rastreador dos CTT; links de ctt.pt com `objects=` também funcionam. Se um dígito estiver errado, o verificador falha e o Peek não reconhece nenhuma transportadora — confira o código. Outros formatos dos CTT não são consultados diretamente nos CTT: o Peek recorre aos serviços universais de rastreamento.
 
-O Peek mostra o status e as 20 movimentações mais recentes com local aproximado (centro ou ponto) no mapa, além do código de status dos CTT. Ele omite o remetente (quando os CTT informam o destinatário, o nome aparece em "Destinatário" só para quem adicionou o pacote, nunca num link compartilhado), e os CTT não fornecem dia previsto de entrega. Os horários são lidos no fuso de Lisboa — ou dos Açores para as ilhas — e exibidos no fuso do seu dispositivo.
+O Peek mostra o status e as 20 movimentações mais recentes com local aproximado (centro ou ponto) no mapa, além do código de status dos CTT. Quando os CTT informam o destinatário, o nome aparece em "Destinatário" só para quem adicionou o pacote, nunca num link compartilhado. Os CTT não fornecem dia previsto de entrega. Os horários são lidos no fuso de Lisboa — ou dos Açores para as ilhas — e exibidos no fuso do seu dispositivo.
 
 Os códigos de 22 e 25 dígitos da CTT Express (`00`, quatro dígitos, `00`, 14 dígitos e `001` no de 25) vão para a entrada separada da CTT Express no Peek, que mostra histórico sem locais, previsão de entrega, peso e horário da entrega.
 

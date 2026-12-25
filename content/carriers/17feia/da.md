@@ -3,7 +3,7 @@ title: 17FEIA-sporing: FEI…YQ-numre, statusser og levering
 description: Spor en 17FEIA-pakke (一起飞) fra Kina: 17-tegns FEI…YQ-nummer, "Awaiting carrie scan" og toldstatusser, overdragelse til DPD/DHL/FedEx og support.
 slug: 17feia-sporing
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Spor en pakke fra 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) fra Kina ved at indsætte dens 17-tegns `FEI…YQ`-nummer (`FEI`, to bogstaver som `SZ`, ti cifre og `YQ`) i feltet ovenfor eller på www.17feia.com. 17FEIA afsender pakker fra sine lagre i Shenzhen eller Shanghai, fortolder dem ved import og overdrager leveringen til en lokal partner — når registreringen nævner DPD Germany, DHL eller FedEx med et partnernummer, følger Peek overdragelsen automatisk.
@@ -87,7 +87,7 @@ På [17feia.com](https://www.17feia.com/) oplyser 17FEIA (pr. 23. december 2026)
 
 For ethvert andet nummer, såsom det leverende fragtfirmas, indsæt det alligevel: Peek følger mere end 5.500 fragtfirmaer. Når formen passer til flere fragtfirmaer, men ingen med sikkerhed, viser Peek "Checking tracking services…", mens den spørger rundt; når den ikke passer til nogen, slår Peek det op, når du tilføjer pakken. For selv at vælge fragtfirma skal du trykke på "Change" og søge efter 17FEIA, Feia eller 一起飞, eller bruge "Change carrier" på en pakke, du allerede har tilføjet. Peek spørger kun 17FEIA om numre bestående af FEI, to bogstaver, ti cifre og to bogstaver: for et andet nummer siger linjen, at 17FEIA "doesn’t issue numbers like this one".
 
-Peek viser statussen, hver linje på 17FEIA's engelsk med dens sted, hvor det angives, samt modtagerlandet. Den læser lagertrinnene i Beijing-tid og det leverende fragtfirmas scanninger i lokal tid for deres sted, og viser tider i din enheds tidszone. Fly- og toldlinjerne nævner intet sted, så Peek bruger uret fra linjerne omkring dem: Beijing-tid indtil en linje siger, at flyet ankom, derefter det leverende fragtfirmas ur, hvis 17FEIA videregiver dets scanninger, ellers dit lands ur. Disse tider kan være et par timer skæve. Peek udelader statuslinjen, afsendelseslandet, postnumre og vægten. 17FEIA giver ingen forventet leveringsdato, tjenestenavn, afsender- eller modtageroplysninger eller leveringsbevis.
+Peek viser statussen, hver linje på 17FEIA's engelsk med dens sted, hvor det angives, samt modtagerlandet. Den læser lagertrinnene i Beijing-tid og det leverende fragtfirmas scanninger i lokal tid for deres sted, og viser tider i din enheds tidszone. Fly- og toldlinjerne nævner intet sted, så Peek bruger uret fra linjerne omkring dem: Beijing-tid indtil en linje siger, at flyet ankom, derefter det leverende fragtfirmas ur, hvis 17FEIA videregiver dets scanninger, ellers dit lands ur. Disse tider kan være et par timer skæve. 17FEIA giver ingen forventet leveringsdato, tjenestenavn, afsender- eller modtageroplysninger eller leveringsbevis.
 
 Når 17FEIA nævner DPD Germany, DHL eller FedEx med et nummer i det firmas form, angiver pakkekortet det ("Delivery with DPD Germany", for eksempel) og viser det nummer efter 17FEIA's. Mens det firma kun har forhåndsmeldingen om pakken uden egen scanning, siger kortet i stedet "Announced to …, not received yet". Så snart det firma viser en scanning, der er mindst lige så ny som 17FEIA's nyeste, følger Peek pakken der og bevarer 17FEIA's historik. Når 17FEIA's sporing ikke kan nås, spørger Peek sporingstjenester i stedet og viser deres historik med deres ord.
 

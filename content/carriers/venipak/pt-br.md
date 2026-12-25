@@ -3,7 +3,7 @@ title: Rastreamento Venipak: status, armários e entregas
 description: Rastreie uma encomenda Venipak na Lituânia, Letônia ou Estônia: formato V…E…, significado dos status, armários, pontos de retirada e contatos.
 slug: venipak-tracking
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Venipak é uma transportadora que entrega encomendas de lojas na Lituânia, Letônia e Estônia — na sua porta, em um de seus armários ou em um ponto de retirada. Digite o código na página de rastreamento da Venipak do seu país ou cole-o na caixa acima. Ele vem da loja ou, na Lituânia, por SMS da própria Venipak.
@@ -87,7 +87,7 @@ As leituras da Venipak não informam fuso horário; o Peek interpreta pelo horá
 
 Após quatro dias sem leitura em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da última atualização ("Sem atualizações desde …") e, depois de "Etiqueta criada", também exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a Venipak". Após três semanas, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
-A Venipak não informa data prevista nem peso; o Peek omite coordenadas do mapa, quantidade de volumes e conferência de destinatário, e não pode contatar a Venipak por você.
+A Venipak não informa data prevista nem peso. O Peek não pode contatar a Venipak por você.
 
 ## Perguntas frequentes sobre o rastreamento Venipak
 

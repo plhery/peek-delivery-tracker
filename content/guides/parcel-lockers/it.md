@@ -4,7 +4,7 @@ description: Codice di ritiro (PIN o QR), giorni di giacenza (3–8 giorni) e ri
 slug: pacco-locker-codice-ritiro
 picture: Una fila di locker con uno sportello aperto, un telefono che mostra un codice e Pip che esce da una cassetta.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Per ritirare un pacco in un locker ti serve il codice di ritiro (PIN o QR) che il corriere manda per SMS, e-mail o app solo quando il pacco è già nella cassetta, non il codice di tracciamento. I tempi di giacenza sono brevi: circa 3 giorni nei locker InPost, 3 giorni lavorativi nei Punto Poste Locker, 3 giorni negli Amazon Locker e 8 giorni nei Locker GLS; quasi tutti i locker si aprono anche senza app, ma scaduto il termine il pacco torna automaticamente al mittente.
@@ -126,7 +126,7 @@ Se il corriere indica il punto, la scheda del pacco lo mostra in Punto di ritiro
 
 Le notifiche ti avvisano quando il pacco è pronto per il ritiro e, se il corriere indica fino a quando lo tiene, te lo ricordano il giorno prima della scadenza. C'è anche un'e-mail facoltativa, spenta finché non la attivi, che può fare lo stesso e ti avvisa quando il pacco è consegnato.
 
-Peek non mostra e non conserva il codice per aprire il locker. Quel codice arriva solo dall'app, dall'SMS o dall'e-mail del corriere. Se incolli in Peek un codice di 6 cifre senza scegliere il corriere, Peek ti avvisa «Sembra un codice di ritiro» e ti chiede il codice di tracciamento, che trovi nell'e-mail di spedizione.
+Il codice per aprire il locker arriva dall'app, dall'SMS o dall'e-mail del corriere. Se incolli in Peek un codice di 6 cifre senza scegliere il corriere, Peek ti avvisa «Sembra un codice di ritiro» e ti chiede il codice di tracciamento, che trovi nell'e-mail di spedizione.
 
 Il codice di tracciamento InPost ha 24 cifre; le altre forme sono in [riconoscere il corriere dal codice](guide:tracking-number-formats).
 

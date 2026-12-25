@@ -3,7 +3,7 @@ title: Poste Italiane izsekošana: numuri, statusi un saņemšana
 description: Izsekojiet Poste Italiane sūtījumu: izsekošanas kodu formāti, itāļu statusu tulkojumi, neveiksmīga piegāde un Punto Poste, muitas maksas un tālrunis.
 slug: poste-italiane-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane ir Itālijas nacionālais pasts ar galveno biroju Romā, kas piegādā iekšzemes pakas no Itālijas veikaliem, kā arī starptautiskus sūtījumus, kas ierodas Itālijā. Ielīmējiet savu izsekošanas kodu („codice spedizione“) lodziņā augstāk, ievadiet to sadaļā „Cerca Spedizioni“ vietnē poste.it vai pārbaudiet lietotnē Poste Italiane — kods redzams uz nosūtītāja kvīts vai veikala nosūtīšanas e-pastā.
@@ -88,7 +88,7 @@ Divpadsmit ciparu kodi, kas iztur Poste Italiane kontrolciparu, tiek pārbaudīt
 
 Peek lasa Poste Italiane tieši (un vajadzības gadījumā izmanto pārlūku), rādot statusu, jaunākos 20 skenējumus ar pasta nodaļu vai pilsētu kartē, paredzamo piegādes dienu, kad Poste to norāda, un importa maksas, kad Poste tās uzrāda. Precīzi laiki tiek rādīti jūsu laika joslā; vēsture beidzas ar „Times are in your time zone: …“.
 
-Kad Poste norāda saņēmēja adresi, tās pilsēta noslēdz maršrutu kartē sūtījuma īpašniekam (kopīgotajās saitēs paslēpta); „Recipient“ tiek rādīts tikai tad, kad esat pierakstījies Peek kontā, nekad kopīgotajās saitēs vai bez konta. Peek izlaiž sūtītāju un svaru. Nezināms kods un izsekošanai pārāk vecs kods abi parādās kā neatrasti. Kad Poste skenējumi rāda derīgu 13 rakstzīmju pasta numuru ar `IT` beigās (piemēram, `RR…IT`, `CW…IT` vai `ZC…IT`) ceļā uz ārzemēm, Peek to pārbauda arī piegādājošajā pārvadātājā tur, piemēram, Royal Mail, USPS vai DHL, un pārslēdzas uz to, kad tam ir jaunāki skenējumi.
+Kad Poste norāda saņēmēja adresi, tās pilsēta noslēdz maršrutu kartē sūtījuma īpašniekam (kopīgotajās saitēs paslēpta); „Recipient“ tiek rādīts tikai tad, kad esat pierakstījies Peek kontā, nekad kopīgotajās saitēs vai bez konta. Nezināms kods un izsekošanai pārāk vecs kods abi parādās kā neatrasti. Kad Poste skenējumi rāda derīgu 13 rakstzīmju pasta numuru ar `IT` beigās (piemēram, `RR…IT`, `CW…IT` vai `ZC…IT`) ceļā uz ārzemēm, Peek to pārbauda arī piegādājošajā pārvadātājā tur, piemēram, Royal Mail, USPS vai DHL, un pārslēdzas uz to, kad tam ir jaunāki skenējumi.
 
 Kamēr atbild pašas Poste Italiane izsekošana, Peek pārbauda reizi stundā, bet līdz pat reizei 30 minūtēs, kamēr paka ir atvērta Peek vai piegādes dienā ar ieslēgtiem paziņojumiem; piegādes dienā no plkst. 6.00 pēc Itālijas laika šīs pārbaudes paātrinās līdz reizei 10 minūtēs. Pēc neveiksmīgas pārbaudes tā gaida stundu. Tikai caur izsekošanas servisiem Peek pārbauda reizi stundā, ik pēc 3 stundām pēc klusas dienas un piegādes dienā līdz reizei 15 minūtēs, kamēr paka ir atvērta vai paziņojumi ieslēgti. Tiklīdz paku pārņem ārvalstu pārvadātājs, darbojas tā temps.
 

@@ -3,7 +3,7 @@ title: Śledzenie Helthjem: statusy, punkty odbioru i kontakt
 description: Śledzenie paczki Helthjem w Norwegii: skąd wziąć numer, tłumaczenie norweskich statusów, dostawy nocne, punkty odbioru i kontakt.
 slug: sledzenie-helthjem
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem to norweska usługa kurierska dla sklepów internetowych: zostawia paczki na wycieraczce lub w skrzynce pocztowej — również podczas nocnych kursów — albo przekazuje je do punktu odbioru. Wklej numer w polu powyżej, aby śledzić przesyłkę; własna strona `helthjem.no` też ma śledzenie. Ponieważ Helthjem podaje komunikaty po norwesku, poniżej znajdziesz ich tłumaczenia.
@@ -81,7 +81,7 @@ Z Helthjem skontaktujesz się po norwesku pod numerem 400 64 009 (od poniedział
 
 [Peek](/) obsługuje ponad 5500 przewoźników i od razu rozpoznaje Helthjem po 18 cyfrach zaczynających się od `37072476` lub tym samym numerze z `00` na początku, gdy zgadza się cyfra kontrolna („Wykryty przewoźnik”). Inne 18-cyfrowe numery od `370` lub `373` mogą należeć do Bring — gdy zgadza się ich cyfra kontrolna GS1, Peek pyta Bring, a przy `373` także Matkahuolto; jeśli paczkę zna kilku przewoźników, wybór należy do ciebie. 17-cyfrowe numery przesyłek Helthjem i pozostałe 20-cyfrowe kody wymagają przycisku „Zmień” albo linku ze strony `helthjem.no/sporing/`.
 
-Peek pokazuje status, miejsce każdego skanu (w tym skany sortowni ukryte na stronie Helthjem), godzinę doręczenia, sklep nadający oraz nazwę punktu odbioru w trakcie oczekiwania i po odbiorze. Gdy Helthjem nadaje nową etykietę dla punktu odbioru, Peek wyświetla nowy numer pod „Helthjem śledzi przesyłkę pod numerem”. Statusy pozostają w norweskim brzmieniu Helthjem, a godziny przeliczane są na twoją strefę („Godziny w twojej strefie czasowej:” i jej nazwa). Po zaplanowaniu nocnego kursu Peek wyświetla datę z `Planlagt levering natt til …` jako przewidywany dzień. Pomija ogólny dzień przewidywany ze strony Helthjem, adres punktu odbioru, zdjęcie oraz kody pocztowe.
+Peek pokazuje status, miejsce każdego skanu (w tym skany sortowni ukryte na stronie Helthjem), godzinę doręczenia, sklep nadający oraz nazwę punktu odbioru w trakcie oczekiwania i po odbiorze. Gdy Helthjem nadaje nową etykietę dla punktu odbioru, Peek wyświetla nowy numer pod „Helthjem śledzi przesyłkę pod numerem”. Statusy pozostają w norweskim brzmieniu Helthjem, a godziny przeliczane są na twoją strefę („Godziny w twojej strefie czasowej:” i jej nazwa). Po zaplanowaniu nocnego kursu Peek wyświetla datę z `Planlagt levering natt til …` jako przewidywany dzień.
 
 Gdy Helthjem oznacza paczkę jako doręczaną przez PostNord, karta pokazuje „Doręcza: PostNord” i Peek może śledzić ją dalej w PostNord pod numerem przesyłki. Dopóki PostNord ma tylko zgłoszenie bez własnego skanu, wyświetla się „Zgłoszona przewoźnikowi PostNord, jeszcze nieprzyjęta”.
 

@@ -3,7 +3,7 @@ title: Tracciamento Mainfreight: codici merce e stati
 description: Traccia una spedizione Mainfreight in Nuova Zelanda, Australia, Stati Uniti o Europa: numeri, stati in italiano, dogana, reclami e Peek.
 slug: tracciamento-mainfreight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Mainfreight trasporta merci via strada, aria e mare. Il catalogo di Peek lo elenca per Nuova Zelanda (il suo paese d’origine), Australia e Stati Uniti; il suo tracker copre inoltre il trasporto stradale europeo e i movimenti container. Per tracciare merce o un collo voluminoso affidato a Mainfreight, incolla nel riquadro in alto il numero fornito da chi ha prenotato il trasporto. Il tracker ufficiale di Mainfreight è su www.mainfreight.com.
@@ -112,7 +112,7 @@ Nessun altro codice indica automaticamente Mainfreight a Peek. Incollalo comunqu
 
 Peek non richiede account né CAP. Se la ricerca di Mainfreight non trova 11 cifre, Peek prova in parallelo i servizi neozelandese, australiano e statunitense; se più di uno conosce il numero, Peek non può distinguere quale sia la tua spedizione. Per un house bill, un master bill o un riferimento del mittente, Peek indica il codice principale di Mainfreight come «Mainfreight lo traccia con il numero».
 
-Peek mostra lo stato, ogni passaggio nella dicitura di Mainfreight con il luogo e il peso nelle tue unità se disponibile. Esclude contatti di filiale, CAP, riferimento mittente e documenti. «Apri il sito Mainfreight» apre il numero sul tracker di Mainfreight. Se il tracker non è raggiungibile o non leggibile, Peek interroga [servizi di tracciamento](guide:universal-tracker) e mostra la loro cronologia con le loro parole.
+Peek mostra lo stato, ogni passaggio nella dicitura di Mainfreight con il luogo e il peso nelle tue unità se disponibile. «Apri il sito Mainfreight» apre il numero sul tracker di Mainfreight. Se il tracker non è raggiungibile o non leggibile, Peek interroga [servizi di tracciamento](guide:universal-tracker) e mostra la loro cronologia con le loro parole.
 
 I passaggi stradali con fuso orario neozelandese, australiano o statunitense (`NZDT`, `AEST`, `PST` ecc.) indicano l’orario esatto. Gli altri non hanno fuso: Peek li legge sull’ora del luogo o dei passaggi vicini quando la conosce, altrimenti sull’ora della Nuova Zelanda (così per il trasporto europeo e le tappe aeree e marittime, il cui orario può allora scostarsi di diverse ore), e li mostra nel tuo fuso orario (la cronologia termina con «Orari nel tuo fuso orario:» seguito dal nome).
 

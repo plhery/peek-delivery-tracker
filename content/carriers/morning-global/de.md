@@ -3,7 +3,7 @@ title: Morning Global Sendungsverfolgung: BR…MG-Nummern & Status
 description: Verfolge ein Paket von Morning Global aus Hongkong oder Festlandchina: BR…MG-Format, englische Status, Zustellung vor Ort, EU-Zoll und Kontakt.
 slug: morning-global-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Morning Global (MG), gegründet 1987, ist die internationale Sparte der Hongkonger Kuriergruppe Morning Express Group. Das Unternehmen verschickt Auslandspakete für Online-Shops und Marktplätze, unterhält Büros in Hongkong und in ganz Festlandchina und übergibt Sendungen für die letzte Meile meist an einen Partner in deinem Land. Verfolge die vom Shop mitgeteilte Nummer auf Morning Globals englischer [Trace-&-Track-Seite](https://www.morninglobal.com/trace-track/) oder füge sie oben in das Suchfeld ein.
@@ -45,7 +45,7 @@ Morning Globals Tracker listet den Verlauf unter `Shipment Journey` mit Status, 
 | `Out for Delivery` | Heute auf der Zustelltour. | „In Zustellung“ |
 | `Delivered` | Zugestellt. | „Zugestellt“ |
 
-Enthält die Beschreibung mehr als der reine Status, zeigt Peek `Status: Beschreibung` und entfernt dabei Telefonnummern. Andere Texte stuft Peek nach seinen allgemeinen Regeln ein oder zeigt sie ohne eigene Statusänderung.
+Enthält die Beschreibung mehr als der reine Status, zeigt Peek `Status: Beschreibung`. Andere Texte stuft Peek nach seinen allgemeinen Regeln ein oder zeigt sie ohne eigene Statusänderung.
 
 **Nicht gefunden.** Kennt Morning Globals Tracker eine Nummer nicht, lautet die Antwort `No shipment record was found for this tracking number.`
 
@@ -86,7 +86,7 @@ Für Sendungsanfragen auf Morning Globals [Kontaktseite](https://www.morningloba
 
 Allein aus einer `BR…MG`- oder `BS…MG`-Nummer schließt [Peek](/) noch nicht fest auf Morning Global, verfolgt aber über 5.500 Paketdienste: Beim Einfügen erscheint „Tracking-Dienste werden geprüft…“ und – sobald Morning Globals Tracker die Nummer kennt – „Morning Global hat dieses Paket.“. Ein `www.morninglobal.com`-Link mit `tracking_number=` oder `ydh=` legt das Paket sofort unter Morning Global an („Erkannter Paketdienst“). Andernfalls tippe auf „Ändern“ und wähle Morning Global unter „Passt zu dieser Nummer“ oder „Alle Paketdienste“ (bzw. „Paketdienst ändern“ bei gespeicherten Paketen).
 
-Peek fragt Morning Globals Tracker ohne Postleitzahl ab, zeigt Status, jeden Schritt mit Ort, Zielland und Zustellzeit, liest Zeiten anhand des angegebenen UTC-Offsets neben dem Land (ohne Offset über die Uhr des Orts, eines Nachbarschritts oder Hongkongs) und rechnet alles in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“). Herkunftsort, `Estimated Delivery`, Gewicht, Stückzahl und `Reference` lässt Peek weg (daher kein voraussichtliches Lieferdatum) und bleibt bis zum Schluss bei Morning Globals Tracker, ohne deine Landespost abzufragen.
+Peek fragt Morning Globals Tracker ohne Postleitzahl ab, zeigt Status, jeden Schritt mit Ort, Zielland und Zustellzeit, liest Zeiten anhand des angegebenen UTC-Offsets neben dem Land (ohne Offset über die Uhr des Orts, eines Nachbarschritts oder Hongkongs) und rechnet alles in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“). Peek bleibt bis zum Schluss bei Morning Globals Tracker, ohne deine Landespost abzufragen.
 
 Peek prüft höchstens einmal pro Stunde (auch bei „In Zustellung“) und wartet nach einer fehlgeschlagenen Abfrage 2 Stunden. Nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ prüft Peek alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ (`Customs Clearance Begins`, `Out for Delivery` und `Delivered`) oder „Nur die Zustellung“. Morning Global oder den Shop kontaktieren kann Peek nicht.
 

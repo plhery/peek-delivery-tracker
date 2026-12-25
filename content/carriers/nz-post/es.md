@@ -3,7 +3,7 @@ title: Seguimiento NZ Post: números, estados y entrega fallida
 description: Sigue un paquete de NZ Post o CourierPost: formato del número, estados en inglés, aviso de paso, Collect my parcel, retrasos y contacto.
 slug: seguimiento-nz-post
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 NZ Post es el servicio postal estatal de Nueva Zelanda, y sus envíos de mensajería CourierPost se siguen de la misma manera. Puedes seguir un paquete con la herramienta [Track a parcel](https://www.nzpost.co.nz/tools/tracking) en nzpost.co.nz, en la [app de NZ Post](https://www.nzpost.co.nz/personal/app) o pegando el número en el recuadro de arriba.
@@ -93,7 +93,7 @@ Según nzpost.co.nz, de lunes a viernes de 8:00 a 17:30 (hora de Nueva Zelanda),
 
 [Peek](/) nombra a NZ Post de inmediato para números postales terminados en `NZ` y para etiquetas Courier de 24 caracteres. Por un número de 20 cifras, Peek pregunta a NZ Post si buscas desde Nueva Zelanda o lo escribes en esta página; si no, elige NZ Post con «Cambiar». Los enlaces de nzpost.co.nz con `trackid=` también funcionan.
 
-Peek lee el seguimiento directo de NZ Post y muestra el estado, cada escaneo con su centro en un mapa y la hora de entrega. Omite la foto de entrega, no muestra fecha estimada ni lugar de recogida y no puede redirigir el paquete ni activar Leave my parcel.
+Peek lee el seguimiento directo de NZ Post y muestra el estado, cada escaneo con su centro en un mapa y la hora de entrega. Peek no puede redirigir el paquete ni activar Leave my parcel.
 
 Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos — y cada 2 minutos desde las 6:00 hora local el día en que sale en `With courier for delivery`, mientras responda el seguimiento propio de NZ Post (solo mediante servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin nuevos escaneos, Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el…» con la fecha), «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a NZ Post». Puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega». Cuando Aramex New Zealand pasa un paquete rural a NZ Post, Peek lo sigue allí («Entrega con NZ Post»). Un paquete enviado desde el extranjero con número postal (dos letras, nueve cifras, dos letras) también puede pasar automáticamente: cuando el correo de origen indica Nueva Zelanda como destino, o no indica país y haces el seguimiento desde Nueva Zelanda, Peek pregunta también a NZ Post con el mismo número. En cuanto NZ Post muestra un escaneo al menos tan reciente como el último del correo de origen, Peek sigue el paquete ahí y conserva el historial anterior.
 

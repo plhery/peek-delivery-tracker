@@ -3,7 +3,7 @@ title: Suivi J&T Express UK : numéros JTUK et statuts
 description: Suivre un colis J&T Express UK : format du numéro JTUK, signification des statuts de suivi, droits au Royaume-Uni et que faire en cas de retard ou de perte.
 slug: suivi-jt-express-uk
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express UK livre des colis au Royaume-Uni. Si une boutique a expédié ta commande avec J&T, le numéro de suivi commence par `JTUK` : colle-le dans le champ ci-dessus ou consulte-le sur le suivi de J&T à l'adresse www.jtexpress.uk/tracking. Le numéro figure dans l'e-mail d'expédition ou sur la page de commande de la boutique. En cas de problème avec une commande, commence par la boutique ; le service client de J&T Express UK répond au +44 (0)333 888 0016 ou à support@jtexpress.uk.
@@ -79,7 +79,7 @@ Contacte d'abord la boutique qui a réservé l'envoi, ou passe par l'aide sur la
 
 [Peek](/) reconnaît aussitôt J&T Express UK à partir d'un numéro `JTUK` (« Transporteur détecté ») et interroge le suivi de J&T avec ce seul numéro, sans code postal ni compte. Un lien www.jtexpress.uk/tracking contenant `?q=` suivi du numéro fonctionne aussi ; s'il contient un autre type de numéro, Peek lit ce numéro comme s'il avait été collé seul. Pour tout autre numéro, colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pour un numéro `JT` à 13 chiffres, Peek interroge [J&T Express China](carrier:j-and-t-cn) pour les utilisateurs en Chine ; ailleurs, il affiche « Vérification des services de suivi… » le temps de la recherche. Choisir J&T Express UK via « Changer » pour un autre format ne sert à rien : Peek indique qu'il « n’émet pas de numéros comme celui-ci ».
 
-Peek affiche le statut, chaque scan à son heure exacte et l'heure de livraison. Comme J&T fournit chaque scan comme un instant exact, Peek affiche toutes les heures dans le fuseau horaire de ton appareil, été comme hiver ; sur peektracker.com et dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : » et son nom. J&T ne fournissant ni lieu, ni date prévue, ni poids, Peek n'affiche pas de carte. J&T peut afficher une preuve de livraison que Peek laisse de côté. « Ouvrir le site J&T Express UK », sur la page du colis, ouvre ton numéro sur le suivi de J&T.
+Peek affiche le statut, chaque scan à son heure exacte et l'heure de livraison. Comme J&T fournit chaque scan comme un instant exact, Peek affiche toutes les heures dans le fuseau horaire de ton appareil, été comme hiver ; sur peektracker.com et dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : » et son nom. J&T ne fournissant ni lieu, ni date prévue, ni poids, Peek n'affiche pas de carte. J&T peut afficher une preuve de livraison. « Ouvrir le site J&T Express UK », sur la page du colis, ouvre ton numéro sur le suivi de J&T.
 
 Tant que J&T n'a pas scanné le colis, Peek continue de vérifier avec « En attente de J&T Express UK » (ou demande de vérifier le numéro après deux jours). Lorsque le suivi de J&T est injoignable ou ne connaît pas le numéro, Peek interroge des services de suivi et affiche leur historique dans leurs propres mots.
 

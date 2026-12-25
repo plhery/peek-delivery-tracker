@@ -3,7 +3,7 @@ title: Rastreamento JD Logistics: códigos JD, status e contato
 description: Rastreie um pacote da JD Logistics (京东物流): formatos JD e VG, significado dos status, quem entrega nos EUA e canais de contato.
 slug: rastreamento-jd-logistics
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A JD Logistics (京东物流, Jingdong Logistics) é a operação logística da JD.com, com ações listadas em Hong Kong. No exterior atua sob as marcas JoyLogistics e JoyExpress: despacha estoques de vendedores a partir de armazéns nos EUA, Reino Unido, Austrália e outros países, além de transportar, a partir da China, encomendas de vendedores online. Rastreie no [rastreador internacional da JD](https://www.jingdonglogistics.com/Tracking), em inglês, ou cole o código na caixa acima. O número vem da loja que enviou seu pedido.
@@ -83,7 +83,7 @@ A JD não especifica o fuso horário desses atendimentos, fecha em feriados púb
 
 O [Peek](/) identifica a JD Logistics de imediato nos formatos `JD…` da tabela acima. Códigos `VG` também coincidem com o padrão da La Poste: o Peek consulta a La Poste e serviços de rastreamento e, se não encontrarem, toque em "Trocar" e escolha JD Logistics. Um link de jingdonglogistics.com com `waybillCodes=` seleciona a JD Logistics qualquer que seja o formato; em links de jdl.com, o Peek só captura o código quando ele segue um dos formatos `JD…`. Se seu código JD tiver outra forma, cole mesmo assim (o Peek acompanha mais de 5.500 transportadoras), toque em "Trocar" e escolha JD Logistics em "Todas as transportadoras" (buscar por Jingdong ou 京东物流 também encontra), ou use "Trocar transportadora" em um pacote já adicionado.
 
-O Peek lê o rastreamento internacional da JD: status, cada etapa com cidade e país (o Peek mostra o país em português, mesmo quando a JD o escreve em chinês) e horário da entrega. Os horários são lidos no fuso local de cada leitura e exibidos no fuso horário do seu dispositivo; em peektracker.com e nos aplicativos para iPhone e Android, a linha final do histórico indica esse fuso. O Peek só exibe uma data prevista de entrega para a JD quando ela combina um novo dia com o destinatário, e omite fotos da entrega e o número da transportadora local no fim da linha de saída.
+O Peek lê o rastreamento internacional da JD: status, cada etapa com cidade e país (o Peek mostra o país em português, mesmo quando a JD o escreve em chinês) e horário da entrega. Os horários são lidos no fuso local de cada leitura e exibidos no fuso horário do seu dispositivo; em peektracker.com e nos aplicativos para iPhone e Android, a linha final do histórico indica esse fuso. O Peek só exibe uma data prevista de entrega para a JD quando ela combina um novo dia com o destinatário.
 
 Para códigos domésticos chineses (`JD` + 13 dígitos começando em `0`; `JDJ`, `JDK`, `JDV` ou `JDX` + 12 dígitos; `JDVA`, `JDVB`, `JDVC`, `JDVE`, `JDVF`, `JDAP` ou `JDAZ` + 11 dígitos), o Peek abre o rastreador chinês em jdl.com em vez do internacional. Para `JDW` + 12 dígitos, consulta só o internacional; nos demais códigos JD, tenta o internacional primeiro e recorre ao chinês se vier vazio. O rastreador chinês da JD costuma pedir os últimos 4 dígitos do telefone do destinatário ou do remetente: digite-os em "Últimos 4 dígitos do número de telefone" ao adicionar o pacote ou trocar a transportadora. Sem eles, o Peek muitas vezes não mostra nada de um pacote dentro da China, e o jdl.com também os pede. Resposta vazia da JD não significa código inválido; o Peek continua verificando.
 

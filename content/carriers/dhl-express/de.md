@@ -3,7 +3,7 @@ title: DHL Express Sendungsverfolgung: Nummer, Status, Kontakt
 description: DHL Express Sendung verfolgen: wo die 10-stellige Frachtbriefnummer steht, was die englischen Status heißen, Zoll, verpasste Zustellung und Kontakt.
 slug: dhl-express-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Füg eine Frachtbriefnummer von DHL Express oder einen MyDHL+-Link oben ins Feld ein, um das Paket zu verfolgen. DHLs eigene Sendungsverfolgung findest du in Deutschland auf dhl.de und in der App von DHL Express.
@@ -67,7 +67,7 @@ Steht die Sendungsverfolgung still oder zeigt sie `Shipment is on hold`, lies [S
 
 Hast du bei einem Händler bestellt, ist er dein Ansprechpartner, auch wenn DHL Express das Paket bringt. Laut „Ihr Europa“ haftet er für Schäden an der Ware vom Versand bis zur Übergabe an dich. Ist nichts anderes vereinbart, muss er innerhalb von 30 Tagen liefern. Kommt nichts, setz ihm eine angemessene Nachfrist; hält er auch die nicht ein, kannst du vom Vertrag zurücktreten und bekommst dein Geld zurück. Das gilt in der ganzen EU.
 
-**Zugestellt, aber nicht da?** DHLs Sendungsverfolgung kann die Unterschrift zeigen; Peek speichert sie nicht. Schau bei DHL nach und wende dich dann an den Händler. Mehr in [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received) und [Paket verloren](guide:lost-parcel).
+**Zugestellt, aber nicht da?** DHLs Sendungsverfolgung kann die Unterschrift zeigen. Schau bei DHL nach und wende dich dann an den Händler. Mehr in [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received) und [Paket verloren](guide:lost-parcel).
 
 ## DHL Express Kontakt und Telefonnummer
 
@@ -86,7 +86,7 @@ DHL Paket hat eine andere Nummer. In Österreich und der Schweiz findest du die 
 
 Peek liest DHL Express über den Dienst hinter dessen App oder öffnet sonst die Tracking-Seite von dhl.com in einem Browser auf Peeks Server. Das ist langsamer und kann abgelehnt werden: Dann helfen Tracking-Dienste aus. Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen fragt Peek bis zu alle 10 Minuten nach, oder am Tag der Zustelltour ab 6:00 Uhr Ortszeit bis zu alle 2 Minuten (alle 5, wenn Peek dhl.com in einem Browser öffnen muss), sobald das Paket in Zustellung ist und solange DHL Express selbst antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Auf Wunsch schickt dir Peek Mitteilungen bei jedem Scan, nur bei wichtigen Schritten oder nur am Liefertag. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 
-Du siehst den Status, jeden Scan mit Station auf einer Karte und das Zielland. Die Uhrzeiten werden nach dem Ort der Station eingeordnet oder, wenn der nicht reicht, nach den Scans davor und danach. Peek blendet die Unterschrift aus und ignoriert alte Scans einer neu vergebenen Frachtbriefnummer. Gewicht oder Service Point zeigt es nicht. DHLs voraussichtlichen Liefertag zeigt Peek, wenn es die Tracking-Seite von dhl.com liest; der Dienst hinter DHLs App nennt keinen. Zoll bezahlen oder die Zustellung ändern geht nur bei DHL.
+Du siehst den Status, jeden Scan mit Station auf einer Karte und das Zielland. Die Uhrzeiten werden nach dem Ort der Station eingeordnet oder, wenn der nicht reicht, nach den Scans davor und danach. Peek ignoriert alte Scans einer neu vergebenen Frachtbriefnummer. DHLs voraussichtlichen Liefertag zeigt Peek, wenn es die Tracking-Seite von dhl.com liest; der Dienst hinter DHLs App nennt keinen. Zoll bezahlen oder die Zustellung ändern geht nur bei DHL.
 
 ## Fragen zur DHL Express Sendungsverfolgung
 

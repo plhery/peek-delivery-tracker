@@ -3,7 +3,7 @@ title: Sameday tracking: AWB, easybox and statuses explained
 description: Track a Sameday parcel in Romania or Bulgaria with your AWB: English status meanings, easybox pickup times, missed delivery options and phone support.
 slug: sameday-tracking
 published: 2026-10-13
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 Sameday is a Romanian courier also operating in Bulgaria, with its own easybox parcel lockers and SAMEDAY points. Track a parcel with your AWB number (from Sameday's SMS, email or the SAMEDAY App) on sameday.ro, under "Check AWB" on sameday.bg, or in the box above. Below: what Sameday's English statuses mean, easybox pickup times and PIN rules, missed-delivery rescheduling, and customer service numbers.
@@ -71,7 +71,7 @@ Sameday's channels:
 
 [Peek](/) recognises Sameday's AWB shape and asks Sameday's Romanian network, then its Bulgarian one, whether they know it: you'll see "Sameday has this parcel." or "not found yet · Peek keeps checking". Some 17-character AWBs are also asked of Colis Privé; some 16-character ones are tried at Royal Mail only if Sameday doesn't confirm them. A parcel number is offered to Sameday when its AWB has 9 digits; otherwise pick "Sameday" with "Change". Either way Sameday answers with its AWB, shown as "Sameday tracks this as". A sameday.ro or sameday.bg tracking link with the AWB in it works too.
 
-Peek shows the status, the history with each scan's county and country on a map, and the delivery time, in Sameday's English wordings. There's no expected delivery day and no easybox or point name.
+Peek shows the status, the history with each scan's county and country on a map, and the delivery time, in Sameday's English wordings. Sameday gives no expected delivery day and no easybox or point name.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Sameday scans it out for delivery, from 6 a.m. Romanian and Bulgarian time, every 2 minutes while Sameday's own tracker answers. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". If Sameday's tracker doesn't answer and Peek has to go through tracking services, it checks hourly, every 3 hours once a day passes without a new scan, and, on the out-for-delivery day, up to every 15 minutes while the parcel is open in Peek or has notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

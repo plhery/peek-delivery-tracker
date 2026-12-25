@@ -4,7 +4,7 @@ description: Automaty paczkowe w Polsce (Paczkomat InPost, One Box, ORLEN Paczka
 slug: paczkomat-kod-odbioru-terminy
 picture: Rząd skrytek automatu paczkowego z jednymi otwartymi drzwiczkami, telefon z kodem i Pip wychodzący ze skrytki.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Automat paczkowy (Paczkomat InPost, One Box, ORLEN Paczka, DPD Pickup lub Pocztex AUTOMAT) pozwala odebrać paczkę bez okienka i bez pokazywania dokumentu: otwierasz skrytkę kodem odbioru albo w aplikacji przewoźnika. Kod dostajesz dopiero wtedy, gdy przesyłka trafi do skrytki, a czas na odbiór jest krótki — często 2 dni (One Box, DPD Pickup) lub 72 godziny (Pocztex AUTOMAT), po czym nieodebrana paczka wraca do nadawcy.
@@ -119,7 +119,7 @@ Jeśli przewoźnik podaje punkt, karta paczki pokazuje go jako Punkt odbioru, z 
 
 Powiadomienia informują cię, gdy paczka czeka na odbiór, a jeśli przewoźnik podaje, do kiedy ją przechowuje, przypominają ci o tym dzień przed ostatnim dniem. Jest też opcjonalny mail, wyłączony, dopóki go nie włączysz, który może robić to samo i informuje, gdy paczka zostanie doręczona.
 
-Peek nie pokazuje i nie przechowuje kodu do otwarcia skrytki. Ten kod przychodzi tylko w aplikacji, SMS-ie albo mailu od przewoźnika. Jeśli wkleisz do Peek 6-cyfrowy kod bez wybrania przewoźnika, Peek wyświetli „To wygląda na kod odbioru” i poprosi zamiast niego o numer przesyłki, który znajdziesz w mailu o wysyłce.
+Kod do otwarcia skrytki przychodzi w aplikacji, SMS-ie albo mailu od przewoźnika. Jeśli wkleisz do Peek 6-cyfrowy kod bez wybrania przewoźnika, Peek wyświetli „To wygląda na kod odbioru” i poprosi zamiast niego o numer przesyłki, który znajdziesz w mailu o wysyłce.
 
 Numer InPost ma zwykle 24 cyfry, a Allegro One zaczyna się od `A0` lub `AD`; pozostałe wzory: [jak rozpoznać przewoźnika po numerze](guide:tracking-number-formats).
 

@@ -3,7 +3,7 @@ title: DPD France tracking: numbers, statuses and Pickup relays
 description: Track a DPD France parcel: where the number is, what DPD's French statuses mean, Predict, Pickup relays, missed deliveries, claims and contacts.
 slug: dpd-france-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD France, called Exapaq until 2015, is the French parcel network of Geopost, part of the [La Poste](carrier:la-poste) group. Track a parcel on trace.dpd.fr, with the link in DPD's SMS or email, or by pasting the number in the box above. The number is in the shop's shipping confirmation or in DPD France's own email or SMS.
@@ -81,7 +81,7 @@ These cover parcels in DPD France's network; DPD France gives no separate number
 
 [Peek](/) recognises the 15-digit number starting 250 at once. Other shapes are shared with other carriers. For 14 digits starting 0 or 1, such as `14829173640582`, Peek asks DPD France whether it knows the number; from the box on this page, it asks DPD France first. For the 16-digit label form, Peek first asks the carriers it can check quickly that use the shape, then tracking services; if none of them finds the number, it opens DPD France's tracker in a browser to ask, which can take up to 20 seconds more, and picks DPD France when DPD shows recent dated scans. Outside Brazil, Jadlog, which uses the 14-digit shape there, comes last, only if DPD France doesn't know the number either. Peek can't ask DPD France about the 12-digit shape, so press "Change" and pick DPD France, or "Change carrier" on a parcel you've already added. trace.dpd.fr links work (`/fr/trace/` and `/trace-particuliers/`). Other links, such as `/en/trace/` or www.dpd.fr ones, work only when they hold the 15-digit `250` number, and dpd.com or dpdgroup.com links with `parcelNumber=` are read as DPD France when their path starts with `/fr/`, as [DPD Switzerland](carrier:dpd-ch) when it starts with `/ch/`.
 
-Peek shows the status, the history with each scan's depot, the expected day, the weight and the delivery time, and maps the delivering depot. Times are read on Paris time and shown in your device's time zone. It drops your name and address, the signature and the customer reference. If DPD shows an outbound and a return trip, Peek keeps the one for your number. It follows no other carrier.
+Peek shows the status, the history with each scan's depot, the expected day, the weight and the delivery time, and maps the delivering depot. Times are read on Paris time and shown in your device's time zone. If DPD shows an outbound and a return trip, Peek keeps the one for your number. It follows no other carrier.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day DPD France scans it out for delivery, from 6 a.m. French time, every 2 minutes while DPD's own tracker answers, or every 5 when Peek has to open that tracker in a browser. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When only tracking services answer, Peek checks hourly, every 3 hours once a day passes without a new scan, and, on the out-for-delivery day, up to every 15 minutes while the parcel is open in Peek or has notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

@@ -3,7 +3,7 @@ title: Express One Sendungsverfolgung: Status & Kontakt
 description: Express One Paket in Ungarn verfolgen: Herkunft der Nummer, Statusmeldungen, Paketpunkte, Automaten, verpasste Zustellungen und Kontakt.
 slug: express-one-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Express One Hungary ist ein ungarischer Paketdienst im Eigentum der [Österreichischen Post](carrier:austrian-post), der für Online-Shops mit rund 700 Zustellern und mehr als 2.300 Paketpunkten und Paketautomaten liefert. Verfolge ein Paket über seine Paket-ID auf [tracking.expressone.hu](https://tracking.expressone.hu/) oder füge sie oben ein. Die Nummer steht in der E-Mail, die Express One verschickt, sobald das Paket registriert und dort eingetroffen ist.
@@ -82,7 +82,7 @@ Die Parcel-Tracking-Seite von Express One nennt außerdem +36 1 8 777 444 und ei
 
 Eine 13-stellige Nummer fragt [Peek](/) nicht automatisch bei Express One ab, sondern bei anderen Paketdiensten. Kennt keiner sie, erscheint „noch nicht gefunden · Peek prüft weiter“: wähle „Express One“ über „Ändern“. Bei einer 24-stelligen Nummer fragt Peek Express One zusammen mit anderen wie der [Österreichischen Post](carrier:austrian-post) oder [InPost](carrier:inpost), wenn du aus Ungarn suchst, sonst nur als letzte Möglichkeit. Oder füge einen Link von tracking.expressone.hu mit `?plc_number=` ein, der Express One unabhängig vom Format direkt erkennt.
 
-Scans von Express One enthalten Uhrzeiten ohne Zeitzone: Peek liest sie nach der Ortszeit des Scan-Orts (ungarische Zeit bei Scans in Ungarn) und zeigt sie in deiner Zeitzone an („Uhrzeiten in deiner Zeitzone:“). Peek liest Status sowie bei Hub-Scans Ort und Land. `Successful delivery` zählt als zugestellt und eine Rücksendung als zurückgesendet. Ein unbekannter Scan behält den Text ohne Statusstufe. Lieferprognose, Gewicht, Abholpunkt, Fortschrittsbalken und Unterschrift werden nicht übernommen.
+Scans von Express One enthalten Uhrzeiten ohne Zeitzone: Peek liest sie nach der Ortszeit des Scan-Orts (ungarische Zeit bei Scans in Ungarn) und zeigt sie in deiner Zeitzone an („Uhrzeiten in deiner Zeitzone:“). Peek liest Status sowie bei Hub-Scans Ort und Land. `Successful delivery` zählt als zugestellt und eine Rücksendung als zurückgesendet. Ein unbekannter Scan behält den Text ohne Statusstufe.
 
 Peek fragt Express One direkt bis zu alle 10 Minuten ab – oder alle 2 Minuten ab 6:00 Uhr nach der Uhr des letzten Scans (ungarische Zeit in Ungarn) an dem Tag, an dem Express One das Paket in Zustellung scannt, solange das Paket in Peek geöffnet ist oder am Liefertag mit aktiven Mitteilungen; sonst stündlich. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange das Paket noch auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich. Für Mitteilungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan unterwegs, außerhalb von Zoll oder gemeldetem Problem, zeigt Peek „Keine Aktualisierung seit …“, erklärt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei Express One“.
 

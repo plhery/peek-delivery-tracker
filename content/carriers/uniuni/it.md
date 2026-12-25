@@ -3,7 +3,7 @@ title: Tracking UniUni: codici, stati, consegna, foto e contatti
 description: Segui un pacco UniUni in Canada o negli Stati Uniti: formati del codice, significato degli stati in inglese, foto di consegna e assistenza.
 slug: uniuni-tracking
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 UniUni (Uni Express Inc., con sede a Richmond nella Columbia Britannica) è un corriere nordamericano dell'ultimo miglio che consegna a domicilio in Canada e negli Stati Uniti gli ordini online di piattaforme come Shein, Temu o TikTok. Puoi seguire una spedizione su [uniuni.com/tracking](https://www.uniuni.com/tracking/) oppure incollare il numero nel riquadro qui sopra. Il codice viene fornito dal negozio o marketplace da cui hai acquistato, che affida a UniUni il pacco già etichettato per la consegna finale.
@@ -75,7 +75,7 @@ UniUni dichiara tempi di recapito dal giorno successivo fino a 7 giorni, coprend
 
 [Peek](/) riconosce all'istante come UniUni i codici che iniziano con `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` e la forma `…CAA0U…`. Per gli altri numeri `U` a 15 cifre, le altre varianti `CAA0` o `USA0` e il formato `JY`, interroga UniUni e mostra «UniUni ha questo pacco.» quando il portale lo conferma. Funzionano anche i link `uniuni.com` con `no=`; nelle spedizioni multicollo va aggiunto il codice di ciascun pacco.
 
-Peek mostra stato, cronologia con città e provincia o Stato USA, giorno previsto o fascia oraria e ora di consegna nel tuo fuso («Orari nel tuo fuso orario: …»), tralasciando nomi degli autisti, note tra parentesi e foto di consegna (consultabili su `uniuni.com`). Le spedizioni [SpeedPAK](carrier:speedpak) o DHL eCommerce affidate a UniUni per l'ultimo miglio vengono seguite automaticamente su UniUni; quando invece UniUni cede il pacco a un corriere terzo, le relative scansioni compaiono dentro la cronologia UniUni.
+Peek mostra stato, cronologia con città e provincia o Stato USA, giorno previsto o fascia oraria e ora di consegna nel tuo fuso («Orari nel tuo fuso orario: …»). Le foto di consegna sono sulla pagina di UniUni. Le spedizioni [SpeedPAK](carrier:speedpak) o DHL eCommerce affidate a UniUni per l'ultimo miglio vengono seguite automaticamente su UniUni; quando invece UniUni cede il pacco a un corriere terzo, le relative scansioni compaiono dentro la cronologia UniUni.
 
 Mentre hai il pacco aperto sullo schermo o nel giorno di consegna con notifiche attive, Peek controlla il tracking diretto fino a ogni 10 minuti, e fino a ogni 2 minuti quando UniUni registra il pacco «In consegna» in giornata (dalle 6:00 ora locale o da 30 minuti prima dell'apertura della fascia oraria comunicata); altrimenti, e dopo due giorni senza novità (12 ore su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Tramite i servizi di tracciamento controlla fino a ogni 15 minuti in quel giorno «In consegna» alle stesse condizioni, altrimenti ogni ora, o ogni 3 ore dopo un giorno senza aggiornamenti. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 

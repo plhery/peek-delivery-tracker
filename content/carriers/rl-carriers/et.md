@@ -3,7 +3,7 @@ title: R+L Carriers jälgimine: PRO numbrid, staatused ja nõuded
 description: Jälgi R+L Carriersi veosaadetist PRO numbri abil: vorming ja kontrollnumber, Shipment Delayed ja Not Found, 800-543-5589 ning kahjunõuded.
 slug: rl-carriers-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Jälgige R+L Carriersi (R&L Carriers) USA veosaadetist selle PRO numbriga: üheksa numbrit või kaks tähte ja seitse numbrit, mis lõpevad kontrollnumbriga (mõnikord kirjutatud sidekriipsu või algustähega `I`). Kleepige PRO ülalolevasse kasti või sisestage kuni 25 PRO numbrit või pealekorjetaotluse ID-d saadetiste jälgimislehel aadressil rlcarriers.com. Kui teie kaup hilineb, on kadunud või kahjustatud, alustage veo tellinud poest või saatjast või helistage R+L Carriersile numbril 800-543-5589.
@@ -83,7 +83,7 @@ R+L veab kaupa selle jaoks, kes veo tellis, seega küsige kõigepealt temalt: po
 
 Algustähega `I` sobib number R+L Carriersile ja Australia Postile: Peek küsib R+L-ilt, mitte Australia Postilt, ja liigitab saadetise R+L-i alla, kui R+L PRO-d tunneb. Töötab ka link R+L-i saadetiste jälgimislehele koos PRO-ga (`pro=`): Peek määrab kohe R+L-i („Detected carrier“).
 
-Peek küsib R+L-i jälgimissüsteemilt ainult PRO alusel: kontot ega postiindeksit pole vaja. See näitab staatust, iga rida (terminali linna ja osariigiga, kui rida neid nimetab), eeldatavat kohaletoimetamise päeva ja kaalu teie enda ühikutes (R+L annab naelad). See näitab teile saaja nime ja, kuni saadetis on teel, saaja linna kaardil (jagatud link jätab mõlemad välja). See jätab välja tükiarvu, viited, saatja, veokirja numbri ja dokumendid. R+L-i jälgimissüsteem ei anna Peekile kohaletoimetamise tõendit. „Open the R+L Carriers website“ saadetise lehel avab PRO R+L-i jälgimissüsteemis.
+Peek küsib R+L-i jälgimissüsteemilt ainult PRO alusel: kontot ega postiindeksit pole vaja. See näitab staatust, iga rida (terminali linna ja osariigiga, kui rida neid nimetab), eeldatavat kohaletoimetamise päeva ja kaalu teie enda ühikutes (R+L annab naelad). See näitab teile saaja nime ja, kuni saadetis on teel, saaja linna kaardil (jagatud link jätab mõlemad välja). R+L-i jälgimissüsteem ei anna Peekile kohaletoimetamise tõendit. „Open the R+L Carriers website“ saadetise lehel avab PRO R+L-i jälgimissüsteemis.
 
 Kui R+L-i jälgimissüsteem pole kättesaadav või ei suuda saadetist lugeda, küsib Peek [jälgimisteenustelt](guide:universal-tracker) ja näitab nende ajalugu nende endi sõnadega.
 

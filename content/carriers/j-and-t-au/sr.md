@@ -3,7 +3,7 @@ title: Praćenje J&T Express Australia: JTAU brojevi i statusi
 description: Prati paket J&T Express Australia: kako izgleda JTAU broj, šta znači svaki status i šta uraditi kad paket kasni, nestane ili nije dostavljen.
 slug: jt-express-australia-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) je australijski ogranak J&T Expressa, paketne grupe koja stoji iza J&T-a u jugoistočnoj Aziji i Kini. Dostavlja pakete u Australiji za platforme za e-trgovinu, brendove i trgovce, uključujući porudžbine iz inostranstva kada prođu carinu. Ako je prodavnica poslala tvoju porudžbinu preko J&T-a, broj za praćenje počinje sa `JTAU`: nalepi ga u polje iznad ili ga proveri na [J&T-ovom sopstvenom praćenju](https://www.jtexpress.au/tracking). Prodavnica koja je poslala porudžbinu ima broj u mejlu o slanju ili na stranici porudžbine.
@@ -46,13 +46,13 @@ Praćenje J&T-a za svako skeniranje daje vreme i jednu rečenicu, bez depoa ili 
 
 Rečenica koja nije u ovoj tabeli prati pravila koja Peek koristi za svakog prevoznika; onu koju Peek ne prepozna prikazuje kako ju je napisao J&T i računa kao "In transit", osim ako je paket već na dostavi ili dalje od toga – tada status ostaje kakav je bio.
 
-Na praćenju J&T-a neke rečenice završavaju se brojem korisničke službe J&T-a ili pozivom da pozoveš. Peek to izostavlja. Uklanja i sve u uglastim zagradama, telefonske brojeve, kao i imena kurira, vozača i pošiljalaca. Ko je dodao paket vidi ko je potpisao, primio ili preuzeo paket; podeljeni link prikazuje dostavu kao "Delivered", bez imena. Pošto skeniranja ne navode mesto, ni praćenje J&T-a ni Peek ne mogu da kažu u kojoj državi ili depou je paket.
+Na praćenju J&T-a neke rečenice završavaju se brojem korisničke službe J&T-a ili pozivom da pozoveš. Peek to izostavlja. Ko je dodao paket vidi ko je potpisao, primio ili preuzeo paket; podeljeni link prikazuje dostavu kao "Delivered", bez imena. Pošto skeniranja ne navode mesto, ni praćenje J&T-a ni Peek ne mogu da kažu u kojoj državi ili depou je paket.
 
 ## Dostava i potvrda dostave J&T Express Australia
 
 J&T angažuje partnere za dostavu širom Australije, firme koje obavljaju dostavu na poslednjoj milji i prikupljanje. Na stvarnim paketima iza koda Peeka kurir J&T-a nosi paket na dostavu i zatim ga ili dostavi ili prijavi zašto dostava nije uspela. Kod Peeka ne pokazuje predaju drugom prevozniku: praćenje J&T-a prati paket do tvojih vrata.
 
-**Paketi sa inostranih linija.** Linije koje prevoze pakete iz inostranstva mogu ih predati J&T-u u Australiji. [Yanwen](carrier:yanwen), kineska logistička kompanija, predaje pakete u serijama u luci dolaska, a Yanwenovo sopstveno praćenje zatim prenosi rečenice J&T-a, neke sa brojem korisničke službe J&T-a na kraju. Ako je tvoja porudžbina stigla sa Yanwen brojem, nastavi da pratiš taj broj: Peek prikazuje skeniranja J&T-a u njegovoj istoriji bez tog telefonskog broja i preuzimanje J&T-a prikazuje kao "In transit", pošto je Yanwen imao paket mnogo ranije.
+**Paketi sa inostranih linija.** Linije koje prevoze pakete iz inostranstva mogu ih predati J&T-u u Australiji. [Yanwen](carrier:yanwen), kineska logistička kompanija, predaje pakete u serijama u luci dolaska, a Yanwenovo sopstveno praćenje zatim prenosi rečenice J&T-a, neke sa brojem korisničke službe J&T-a na kraju. Ako je tvoja porudžbina stigla sa Yanwen brojem, nastavi da pratiš taj broj: Peek prikazuje skeniranja J&T-a u njegovoj istoriji i preuzimanje J&T-a prikazuje kao "In transit", pošto je Yanwen imao paket mnogo ranije.
 
 **Na dostavi.** `Your parcel is out for delivery.` znači da je paket na dostavnoj ruti. Praćenje J&T-a ne daje vremenski okvir ni očekivani dan dostave, pa ih ni Peek ne može prikazati.
 
@@ -98,7 +98,7 @@ J&T može da ti pošalje SMS sa linkom ka potvrdi dostave nakon dostave, pa poru
 
 [Peek](/) odmah prepoznaje J&T Express Australia po `JTAU` broju ("Detected carrier"), upisanom sa razmacima ili bez njih, velikim ili malim slovima, i pita sopstveno praćenje J&T-a samo sa brojem: bez poštanskog broja ili naloga. Link www.jtexpress.au/tracking sa `?q=` i brojem takođe radi; ako sadrži drugu vrstu broja, Peek čita taj broj kao da si ga nalepio samostalno. Ako ono što imaš nije `JTAU` broj, svejedno ga nalepi: Peek prati više od 5 500 prevoznika. Broj `JT` sa 13 cifara odgovara mrežama J&T-a u jugoistočnoj Aziji i Kini: Peek pita J&T Express China i servise za praćenje ("Checking tracking services…"). Izbor J&T Express Australia putem "Change" za drugi oblik ne pomaže: Peek javlja da "doesn’t issue numbers like this one".
 
-Peek prikazuje status, svako skeniranje u tačno vreme i vreme dostave. J&T daje svako skeniranje kao tačan trenutak, pa ga Peek prikazuje u vremenskoj zoni tvog uređaja; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava sa "Times are in your time zone:" i njenim nazivom. Skeniranja dolaze na engleskom jeziku J&T-a. J&T ne daje mesto, očekivani dan dostave ni težinu, pa Peek ne prikazuje mapu. Peek ne prikazuje ni potvrdu dostave J&T-a: otvori link u SMS-u J&T-a za fotografiju. Praćenje J&T-a može da prikaže i kontakt podatke kancelarije; Peek ih izostavlja. Kod veoma duge istorije zadržava najnovijih 100 skeniranja. "Open the J&T Express Australia website" na stranici paketa otvara tvoj broj u praćenju J&T-a.
+Peek prikazuje status, svako skeniranje u tačno vreme i vreme dostave. J&T daje svako skeniranje kao tačan trenutak, pa ga Peek prikazuje u vremenskoj zoni tvog uređaja; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava sa "Times are in your time zone:" i njenim nazivom. Skeniranja dolaze na engleskom jeziku J&T-a. J&T ne daje mesto, očekivani dan dostave ni težinu, pa Peek ne prikazuje mapu. Za fotografiju dostave otvori link u SMS-u J&T-a. Kod veoma duge istorije Peek zadržava najnovijih 100 skeniranja. "Open the J&T Express Australia website" na stranici paketa otvara tvoj broj u praćenju J&T-a.
 
 Dok J&T ne skenira paket, Peek nastavlja da pita i prikazuje "Waiting for J&T Express Australia" (ili, ako J&T ni dva dana kasnije ne poznaje broj, zahtev da ga proveriš). Kada je praćenje J&T-a nedostupno ili ne poznaje broj, Peek pita servise za praćenje i prikazuje njihovu istoriju njihovim rečima.
 

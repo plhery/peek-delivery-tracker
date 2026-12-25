@@ -3,7 +3,7 @@ title: Seguimento FAN Courier International: AWB e estados
 description: Segue uma encomenda FAN Courier International: formato AWB, estados em fancourier.eu, cacifos, entregas falhadas, reclamações e contactos.
 slug: seguimento-fan-courier-international
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAN Courier International é o serviço transfronteiriço da transportadora romena FAN Courier, criado para lojas online que vendem em toda a Europa. Transporta encomendas por estrada através da sua rede de parceiros e tem seguimento próprio: introduz o número AWB na [página Track Delivery de fancourier.eu](https://fancourier.eu/track-order). O AWB vem da loja que enviou a encomenda, geralmente no e-mail de envio.
@@ -88,7 +88,7 @@ Um AWB de 13 dígitos é da FAN Courier: o Peek consulta a [FAN Courier](carrier
 
 O Peek mostra cada etapa nas palavras inglesas da FAN, o hub indicado e a hora no teu fuso horário; em peektracker.com e nas apps iPhone e Android, o histórico termina com «Horas no teu fuso horário:» seguido do nome. Enquanto mantiveres a encomenda aberta no Peek, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos enquanto o seguimento próprio da FAN responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia da entrega); fora isso, de hora a hora. O seguimento da FAN Courier International não mostra etapa de saída para entrega, pelo que o Peek nunca passa às verificações de 2 em 2 minutos no dia da entrega. Após dois dias sem novidades (12 horas enquanto continuar em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e a cada 6 horas após sete dias em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Se uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novos registos, o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde…» com a data) e, depois de «Etiqueta criada», também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e a ligação «Pede ajuda a FAN Courier International». Pode avisar-te com «Todos os registos», «Passos importantes» ou «Só a entrega».
 
-O Peek não mostra data prevista de entrega nem nome do cacifo, e remove nomes de remetente e destinatário bem como o peso. Não recolhe um número de devolução do seguimento FAN: se voltar com número novo, adiciona esse número para a seguir. O Peek não pode contactar a FAN nem a loja por ti.
+O Peek não recolhe um número de devolução do seguimento FAN: se voltar com número novo, adiciona esse número para a seguir. O Peek não pode contactar a FAN nem a loja por ti.
 
 ## Perguntas sobre o seguimento FAN Courier International
 

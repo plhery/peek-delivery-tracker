@@ -3,7 +3,7 @@ title: Seguimento GLS France: estados, Relais GLS e contactos
 description: Segue uma encomenda da GLS France: que número usar, significado dos estados, entregas falhadas, Relais GLS, cacifos e contactos.
 slug: seguimento-gls-france
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A GLS France, parte do grupo GLS, trabalha apenas com empresas, pelo que a tua encomenda vem de uma loja ou sociedade. Podes segui-la na [página de seguimento da GLS France](https://gls-group.com/FR/en/parcel-tracking/) só com o número da encomenda, sem código postal, ou colando o número na caixa acima. O número está no e-mail de confirmação do vendedor ou no e-mail ou SMS em que a GLS anuncia a entrega.
@@ -78,7 +78,7 @@ As páginas oficiais da GLS France indicam estes contactos:
 
 Cola o número no [Peek](/): o Peek segue mais de 5500 transportadoras. Como tanto os códigos de 8 caracteres com pelo menos uma letra (incluindo os começados por `00`) como os de 11 e 12 algarismos encaixam em várias transportadoras, o Peek pergunta às prováveis ao adicionar («A verificar serviços de seguimento…»), consultando primeiro a GLS France para os códigos começados por `00` e, se estiveres em França, também para os outros formatos. Quando a GLS France reconhece o número, vês «GLS France tem esta encomenda.». Para a GLS France não é preciso código postal (ao contrário da GLS Germany ou da GLS Switzerland). Também funcionam ligações de moncolis.gls-france.com, gls-france.com e páginas gls-group com `/FR/`; a referência do aviso de passagem não funciona.
 
-O Peek mostra o estado, o histórico, o dia de entrega previsto (até sair para distribuição, ficar num ponto de levantamento ou surgir um problema), o nome do remetente, a hora da entrega e, enquanto espera, o nome e a morada do Relais GLS, cacifo ou depósito. Os registos da GLS trazem códigos de instalações como `FR0012` em vez de cidades, pelo que nada aparece no mapa. Como a GLS France só envia códigos de estado, os textos dos passos são os do próprio Peek. Os teus contactos e instruções de entrega são descartados e não existe peso.
+O Peek mostra o estado, o histórico, o dia de entrega previsto (até sair para distribuição, ficar num ponto de levantamento ou surgir um problema), o nome do remetente, a hora da entrega e, enquanto espera, o nome e a morada do Relais GLS, cacifo ou depósito. Os registos da GLS trazem códigos de instalações como `FR0012` em vez de cidades, pelo que nada aparece no mapa. Como a GLS France só envia códigos de estado, os textos dos passos são os do próprio Peek.
 
 O Peek consulta a GLS France cerca de uma vez por hora, dia de entrega incluído (ao fim de 4 horas após uma falha); após sete dias sem novidades em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Pode notificar-te de «Todos os registos», «Passos importantes» ou «Só a entrega». Numa encomenda parada, o Peek liga à ajuda da GLS France como «Pede ajuda a GLS France». As encomendas antigas desaparecem do seguimento da GLS e o Peek não segue a encomenda para outra transportadora.
 

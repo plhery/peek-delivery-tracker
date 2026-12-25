@@ -3,7 +3,7 @@ title: CouriersPlease tracking: numbers, statuses and help
 description: Track a CouriersPlease parcel in Australia: CP consignment numbers, 1–3 business day metro estimate, HUBBED collection points (7 days), redelivery and contact.
 slug: couriersplease-tracking
 published: 2026-10-15
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CouriersPlease (part of FMH Group) delivers parcels across metropolitan and regional Australia through local Franchise Partners. Track your parcel by entering its consignment number (usually starting `CP`) on [CouriersPlease's tracking page](https://www.couriersplease.com.au/tools-track) or pasting it in the box above. The consignment number appears in the shop's dispatch email or CouriersPlease's emails from noreply@couriersplease.com.au.
@@ -80,7 +80,7 @@ CouriersPlease's channels:
 
 [Peek](/) names CouriersPlease straight away for a number of the `CP` shape above. A link from couriersplease.com.au/tools-track (with `no=` or `trackingCode=`) works too. No account, postcode or phone number needed. A CouriersPlease number that doesn't start with `CP` isn't recognised as CouriersPlease: paste the tracking link, or pick CouriersPlease with "Change" as you add it, or "Change carrier" on a parcel already added. Peek then takes any 8 to 30 letters and digits with at least one digit, which covers item labels, prepaid coupons and the SSCCs some senders print.
 
-Peek reads CouriersPlease's own tracking and shows its scans in CouriersPlease's wording, each with its time and state, and the Delivery ETA once CouriersPlease has scanned the parcel, until it's delivered or returned. It shows no collection point, proof of delivery, recipient's name or driver's name for CouriersPlease.
+Peek reads CouriersPlease's own tracking and shows its scans in CouriersPlease's wording, each with its time and state, and the Delivery ETA once CouriersPlease has scanned the parcel, until it's delivered or returned.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day CouriersPlease scans the parcel `Onboard for delivery`, every 2 minutes from 6 a.m. local time, in the state of CouriersPlease's newest scan, while CouriersPlease's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When CouriersPlease's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

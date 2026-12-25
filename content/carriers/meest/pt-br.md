@@ -3,7 +3,7 @@ title: Rastreamento Meest: códigos, status e contatos
 description: Rastreie uma encomenda Meest para a Ucrânia, dos EUA ou Canadá, ou da China para a Europa: formato do código, significado dos status e contatos.
 slug: rastreamento-meest
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Meest é um grupo de transportadoras de encomendas com raízes ucranianas, com escritórios nos EUA, no Canadá, no Reino Unido e na Polônia, além da Meest International, que transporta pedidos de lojas virtuais entre países. Rastreie no rastreador do grupo, t.meest-group.com, na página de rastreamento do site meest.com do seu país ou no campo acima. O código está na confirmação do envio, na etiqueta ou no e-mail de envio da loja.
@@ -77,7 +77,7 @@ O [Peek](/) reconhece o código de consolidação da Meest (`CV4829173CA64058G`)
 
 A Meest não informa fuso horário nas leituras: o Peek as lê no fuso do local de cada leitura e mostra o histórico próprio da Meest. O Peek preserva o status, o país de destino e, quando um parceiro entrega no exterior, essa transportadora e o código dela: a página exibe "Entrega por BOX NOW", por exemplo (ou "Anunciada a BOX NOW, ainda não recebida" enquanto essa transportadora tiver apenas o aviso da encomenda, sem leitura própria), passando a acompanhar essa transportadora quando o Peek a rastreia diretamente.
 
-Não há previsão de entrega, peso nem ponto de retirada, e a agência, seus horários e o prazo-limite de retirada ficam de fora: confira isso com a Meest. Um código que a Meest conhece apenas como referência de parceiro não é rastreado, e históricos antigos saem do ar e aparecem como não encontrados.
+Um código que a Meest conhece apenas como referência de parceiro não é rastreado, e históricos antigos saem do ar e aparecem como não encontrados.
 
 Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos; no dia em que sai para entrega, a partir das 6h no horário local da leitura mais recente, a cada 2 minutos enquanto o rastreador da Meest responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Fora isso, verifica a cada hora. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, verifica a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

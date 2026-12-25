@@ -3,7 +3,7 @@ title: ECMS Express sporing: numre, scanninger og levering
 description: Spor en pakke med ECMS Express (易客满): hvordan 16-tegns numrene ser ud, hvad hver scanning betyder, hvem der leverer, og hvordan du kontakter ECMS.
 slug: ecms-express-sporing
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, også ECMS Global) er et internationalt ekspresfirma, der sender pakker for webshops. Hvis en butik har sendt din ordre med ECMS, har dit nummer 16 tegn og starter med EC, ES, AP eller AX: indsæt det i feltet ovenfor. ECMS transporterer pakken over grænsen og gennem tolden, hvorefter et lokalt fragtfirma leverer den.
@@ -96,7 +96,7 @@ ECMS' side Contact Us viser disse numre for engelsktalende lande uden tidszone f
 
 ECMS' billedkontrol er et plus- eller minusstykke med encifrede tal. Peek aflæser det selv og prøver, hvis det mislykkes, én gang til med et nyt billede. Svarer ECMS stadig ikke, spørger Peek i mellemtiden sporingstjenester og viser den historik, de har, med deres egne ord.
 
-Peek viser statussen, hver scanning med by, region og land samt destinationslandet, nyeste først, med alle tidspunkter i din enheds tidszone; på peektracker.com og i iPhone- og Android-appsene slutter historikken med "Times are in your time zone:" og navnet på den. Den udelader butikkens reference og eventuelle betalingslinks i ECMS' optegnelse og viser hverken vægt eller forventet leveringsdato.
+Peek viser statussen, hver scanning med by, region og land samt destinationslandet, nyeste først, med alle tidspunkter i din enheds tidszone; på peektracker.com og i iPhone- og Android-appsene slutter historikken med "Times are in your time zone:" og navnet på den.
 
 Når ECMS' optegnelse nævner et lokalt fragtfirma, Peek kender, viser Peek "Delivery with" det firma, med dets nummer når ECMS' scanninger giver et. Så længe det firma kun har forhåndsmeldingen om pakken uden egen scanning, vises i stedet "Announced to …, not received yet". Hvis Peek læser det pågældende firmas egen sporing, spørger den også der, og så snart firmaet viser en scanning, der er mindst lige så ny som ECMS' seneste, følger Peek pakken der og beholder ECMS' scanninger. Ellers kan du tilføje "LM Tracking No." som en selvstændig pakke: Peek følger mere end 5.500 transportører.
 

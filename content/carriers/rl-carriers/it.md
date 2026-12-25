@@ -3,7 +3,7 @@ title: Tracciamento R+L Carriers: numero PRO, stati e reclami
 description: Traccia una spedizione merci R+L Carriers negli USA: formato del numero PRO, significato di ogni stato e regole federali per ritardi, danni o smarrimento.
 slug: tracciamento-rl-carriers
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 R+L Carriers è uno spedizioniere merci su strada negli **Stati Uniti**. Nel codice di Peek ritira la merce presso il mittente, la trasferisce da un terminal all'altro e la consegna a partire dal terminal di destinazione negli USA. Se un ordine ingombrante o un'altra spedizione merci ti sta arrivando negli Stati Uniti con R+L, la segui tramite il numero PRO comunicato dal negozio o dall'azienda che ha prenotato il trasporto: incollalo nel riquadro in alto. Il sistema di ricerca diretto di R+L è la pagina *Shipment Tracing* su rlcarriers.com: accetta un numero PRO o un identificativo di ritiro (*Pickup Request ID*), fino a 25 numeri contemporaneamente, e con un account MyRLC anche altri codici di riferimento.
@@ -83,7 +83,7 @@ La forma di un PRO a nove cifre non basta da sola a indicare R+L, perché anche 
 
 Con la `I` davanti a nove cifre, il codice è compatibile sia con R+L Carriers sia con Australia Post: Peek interroga R+L, non Australia Post, e assegna la spedizione a R+L quando R+L riconosce il PRO. Funziona anche un link alla pagina *Shipment Tracing* di R+L contenente `pro=`: Peek rileva subito R+L («Corriere rilevato»).
 
-Peek interroga il portale di R+L con il solo numero PRO, senza account né CAP. Mostra lo stato, ogni riga di storico (con città e Stato del terminal quando la riga li nomina), il giorno di consegna previsto, il nome del destinatario nella tua scheda privata («Destinatario»), la città del destinatario sulla mappa finché la spedizione è in viaggio (entrambi nascosti nei link condivisi) e il peso nell'unità del tuo dispositivo (libbre sui dispositivi impostati sulle unità statunitensi, chilogrammi altrove; R+L fornisce libbre). Tralascia il mittente e il soggetto fatturato, il numero di colli, i riferimenti, il tipo di servizio, il numero di polizza di carico e i documenti. Il tracciamento di R+L non fornisce a Peek alcuna prova di consegna. «Apri il sito R+L Carriers», nella scheda della spedizione, apre il PRO direttamente sul portale di R+L.
+Peek interroga il portale di R+L con il solo numero PRO, senza account né CAP. Mostra lo stato, ogni riga di storico (con città e Stato del terminal quando la riga li nomina), il giorno di consegna previsto, il nome del destinatario nella tua scheda privata («Destinatario»), la città del destinatario sulla mappa finché la spedizione è in viaggio (entrambi nascosti nei link condivisi) e il peso nell'unità del tuo dispositivo (libbre sui dispositivi impostati sulle unità statunitensi, chilogrammi altrove; R+L fornisce libbre). Il tracciamento di R+L non fornisce a Peek alcuna prova di consegna. «Apri il sito R+L Carriers», nella scheda della spedizione, apre il PRO direttamente sul portale di R+L.
 
 Quando il portale di R+L non è raggiungibile o non permette di leggere la spedizione, Peek consulta i [servizi di tracciamento](guide:universal-tracker) e mostra la cronologia da loro raccolta con le loro parole.
 

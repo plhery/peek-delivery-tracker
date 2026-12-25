@@ -3,7 +3,7 @@ title: Rastreio J&T Express Brazil: estado, alfândega e contacto
 description: Acompanha uma encomenda J&T Express Brazil: números 8880 de 15 dígitos, estados em português, Pontos J&T, alfândega Remessa Conforme e apoio ao cliente.
 slug: rastreio-jt-express-brazil
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A J&T Express Brazil é a operação brasileira da J&T Express, uma rede de distribuição expresso fundada em 2015 que atua em vários países, 13 deles referidos na sua página de história. No Brasil, entrega encomendas de comércio eletrónico, envios pessoais e remessas transfronteiriças nos 5 571 municípios através de mais de 50 centros de transferência, mais de 1 600 rotas regionais e mais de 6 000 Pontos J&T, lojas parceiras onde os remetentes entregam encomendas. Podes consultar um envio na [página de rastreio da J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery), ou colar o número da carta de porte na caixa acima.
@@ -82,7 +82,7 @@ Contacta primeiro o vendedor para reembolsos ou alterações de morada. Para fal
 
 O [Peek](/) reconhece automaticamente um número de 15 dígitos iniciado por `8880`, `8881` ou `99988` como J&T Express Brazil («Transportadora detetada»), bem como ligações coladas de `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` com `waybillNo=`. O Peek só consegue consultar a J&T Express Brazil sobre um número de 15 dígitos iniciado por `888` ou `99988`. Se o Peek sugerir outra transportadora para um destes números, toca em «Alterar» ao adicionar ou em «Alterar transportadora» no ecrã da encomenda e escolhe J&T Express Brazil (pesquisar «J&T Express Brasil» ou «J&T Brazil» também a encontra; o Peek acompanha mais de 5 500 transportadoras). Para um código com outro formato, escolher a J&T Express Brazil não serve de nada.
 
-O Peek consulta diretamente o seguimento público da J&T Express Brazil e mostra a etapa atual («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Na alfândega», «Em distribuição», «Tentativa de entrega», «Entregue»), as descrições em português e os horários lidos na hora local brasileira (`America/Sao_Paulo`, apresentados no fuso horário do teu dispositivo). O Peek não mostra data prevista, ponto de levantamento nem fotografia de entrega. Quando um registo da J&T refere o estafeta, o Peek omite o nome e a nota de contacto que se lhe segue.
+O Peek consulta diretamente o seguimento público da J&T Express Brazil e mostra a etapa atual («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Na alfândega», «Em distribuição», «Tentativa de entrega», «Entregue»), as descrições em português e os horários lidos na hora local brasileira (`America/Sao_Paulo`, apresentados no fuso horário do teu dispositivo).
 
 O Peek consulta a J&T Express Brazil no máximo de 30 em 30 minutos, mesmo enquanto tens a encomenda aberta no Peek ou no dia de entrega com notificações ativas; após uma tentativa falhada aguarda uma hora. Nos restantes casos verifica de hora a hora. Após 12 horas apenas em «Etiqueta criada» ou «Aceite pela transportadora», ou dois dias sem novidades, verifica de hora a hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. O Peek não consulta serviços de seguimento externos para a J&T Express Brazil: todas as atualizações chegam diretamente do rastreio da J&T.
 

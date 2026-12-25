@@ -3,7 +3,7 @@ title: Rastreamento Ciblex: códigos, status em francês e contato
 description: Rastreie encomendas da Ciblex Express na França ou Bélgica: qual código usar, tradução dos status em francês, entregas, pontos C Dispo, prazos e contatos.
 slug: ciblex-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Ciblex (ou Ciblex Express) é uma transportadora expressa francesa fundada em 1977 que faz entregas entre empresas na França, na Bélgica e no exterior, muitas vezes logo cedo pela manhã. Rastreie gratuitamente com o código de barras da etiqueta na [página de rastreamento da Ciblex](https://ciblex.eu/en/fast-tracking-of-your-parcels/) ou cole o código na caixa acima. O código vem do remetente: se você não o tiver, peça à loja ou fornecedor que despachou o volume.
@@ -80,8 +80,6 @@ O formulário de contato em ciblex.eu destina-se a consultas comerciais de empre
 O [Peek](/) conhece os códigos de 14 e 24 dígitos da Ciblex, mas ambos são compartilhados com outras transportadoras, por isso consulta as mais prováveis em paralelo. Se você digitar o código no campo desta página, o Peek também consulta a Ciblex, onde quer que você esteja. Nos outros casos, só consulta a Ciblex se você estiver na França e as outras transportadoras possíveis, como Chronopost ou BRT, não reconhecerem o código; em outros países, escolha a Ciblex em "Trocar". Se duas transportadoras reconhecerem o código, você escolhe. Links de `secure.extranet.ciblex.fr` com `colis=` também funcionam; links de ciblex.eu não.
 
 Com a encomenda aberta, ou no dia da entrega com notificações ligadas, o Peek consulta a Ciblex até a cada 10 minutos — e até a cada 2 minutos a partir das 6h no horário de Paris no dia em que sair para entrega, enquanto o próprio rastreador da Ciblex responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); nos demais casos, de hora em hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Exibe o status, o histórico com a cidade do depósito de cada movimentação no mapa e o horário de entrega, lido no horário de Paris e exibido no fuso do seu aparelho. Algumas leituras ficam em francês. Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
-
-Não há data prevista de entrega, nome ou endereço do ponto de retirada nem peso.
 
 ## Perguntas sobre o rastreamento da Ciblex
 

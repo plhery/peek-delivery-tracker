@@ -3,7 +3,7 @@ title: GLS France Sendungsverfolgung: Status, Relais GLS, Kontakt
 description: Paket von GLS France verfolgen: Sendungsnummern, Statusmeldungen, verpasste Zustellung, Relais GLS und Paketstationen sowie Kontakt.
 slug: gls-france-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS France gehört zur GLS-Gruppe und arbeitet ausschließlich mit Geschäftskunden, sodass dein Paket von einem Shop oder einem Unternehmen stammt. Du kannst es auf der [Tracking-Seite von GLS France](https://gls-group.com/FR/en/parcel-tracking/) allein mit der Paketnummer (ohne Postleitzahl) verfolgen oder die Nummer oben ins Feld einfügen. Die Nummer steht in der Bestellbestätigung des Verkäufers oder in der E-Mail beziehungsweise SMS, mit der GLS die Lieferung ankündigt.
@@ -78,7 +78,7 @@ Auf den offiziellen Seiten von GLS France sind folgende Kontaktwege angegeben:
 
 Füge die Paketnummer in [Peek](/) ein: Peek verfolgt mehr als 5500 Paketdienste. Weil sowohl 8-stellige Codes mit mindestens einem Buchstaben (einschließlich solcher mit `00` am Anfang) als auch 11- und 12-stellige Nummern zu mehreren Paketdiensten passen, prüft Peek beim Hinzufügen die infrage kommenden Dienste („Tracking-Dienste werden geprüft…“) und fragt GLS France bei Codes mit `00` am Anfang immer zuerst, bei den anderen Formen zuerst, wenn du in Frankreich bist. Kennt GLS France die Nummer, erscheint „GLS France hat dieses Paket.“ Eine Postleitzahl ist für GLS France nicht nötig (anders als bei GLS Germany oder GLS Schweiz). Links von moncolis.gls-france.com, gls-france.com sowie gls-group-Seiten mit `/FR/` funktionieren ebenfalls; die Referenz von der Benachrichtigungskarte funktioniert nicht.
 
-Peek zeigt den Status, den Verlauf, den voraussichtlichen Liefertag (bis das Paket in Zustellung ist, in einem Abholpunkt wartet oder ein Problem auftritt), den Namen des Absenders, die Zustellzeit sowie – solange das Paket wartet – Namen und Adresse von Relais GLS, Schließfach oder Depot. Da GLS seine Standorte nur mit Kürzeln wie `FR0012` statt Ortsnamen angibt, erscheint nichts auf der Karte. Weil GLS France nur Statuscodes übermittelt, stammen die Schritttexte von Peek selbst. Kontaktdaten und Zustellanweisungen werden nicht übernommen, und ein Gewicht gibt es nicht.
+Peek zeigt den Status, den Verlauf, den voraussichtlichen Liefertag (bis das Paket in Zustellung ist, in einem Abholpunkt wartet oder ein Problem auftritt), den Namen des Absenders, die Zustellzeit sowie – solange das Paket wartet – Namen und Adresse von Relais GLS, Schließfach oder Depot. Da GLS seine Standorte nur mit Kürzeln wie `FR0012` statt Ortsnamen angibt, erscheint nichts auf der Karte. Weil GLS France nur Statuscodes übermittelt, stammen die Schritttexte von Peek selbst.
 
 Peek fragt GLS France etwa einmal pro Stunde ab, auch am Zustelltag (nach einer fehlgeschlagenen Abfrage erst nach 4 Stunden); nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ prüft es alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen lassen sich auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einstellen. Bleibt eine Sendung stehen, verlinkt Peek die Hilfeseite von GLS France unter „Hol dir Hilfe bei GLS France“. Ältere Pakete verschwinden aus dem GLS-Tracking, und Peek verfolgt ein Paket nicht weiter zu einem anderen Paketdienst.
 

@@ -4,7 +4,7 @@ description: Cacifos em Portugal (CTT Locky, InPost e DPD): onde receber o códi
 slug: cacifo-encomendas-codigo-levantamento
 picture: Uma fila de cacifos com uma porta aberta, um telemóvel que mostra um código e o Pip a sair de um compartimento.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Para levantar uma encomenda num cacifo em Portugal (CTT Locky, InPost Locker ou DPD Pickup Locker), usas o código PIN ou QR enviado pela transportadora por SMS, e-mail ou app só depois de a encomenda entrar no compartimento — nunca o número de rastreio. O prazo de levantamento é curto (5 dias nos CTT Locky, prolongáveis, conforme o envio, até 5 dias úteis, e 5 dias de calendário nos cacifos InPost), e não precisas de app para abrir o ecrã tátil; se passar a data-limite, a encomenda volta ao remetente.
@@ -112,7 +112,7 @@ Se a transportadora indicar o ponto, a ficha da encomenda mostra-o em Ponto de l
 
 As notificações avisam-te quando a encomenda está pronta para levantamento e, se a transportadora disser até quando a guarda, lembram-te na véspera do último dia. Há também um e-mail opcional, desligado até o ligares, que pode fazer o mesmo e te avisa quando a encomenda é entregue.
 
-O Peek não mostra nem guarda o código para abrir o cacifo. Esse código só chega pela app, pelo SMS ou pelo e-mail da transportadora. Se colares no Peek um código de 6 dígitos sem escolheres a transportadora, o Peek avisa «Parece um código de levantamento» e pede-te antes o número de rastreio, que está no e-mail de envio.
+O código para abrir o cacifo chega pela app, pelo SMS ou pelo e-mail da transportadora. Se colares no Peek um código de 6 dígitos sem escolheres a transportadora, o Peek avisa «Parece um código de levantamento» e pede-te antes o número de rastreio, que está no e-mail de envio.
 
 Um número dos CTT tem 2 letras, 9 algarismos e `PT`; os outros formatos estão em [saber a transportadora pelo número](guide:tracking-number-formats).
 

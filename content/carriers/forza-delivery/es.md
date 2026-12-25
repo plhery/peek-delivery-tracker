@@ -3,7 +3,7 @@ title: Forza Delivery rastreo: número de guía, estados y teléfono
 description: Rastreo Forza Delivery Express (Guatemala, El Salvador y Honduras): guía FD, significado de estados, agencias Express Center, contra entrega y teléfonos.
 slug: forza-delivery-rastreo
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Forza Delivery Express (parte de Grupo Forza Logistics, nacida en Guatemala en 2020) reparte paquetes en Guatemala, El Salvador y Honduras para tiendas en línea y emprendedores, con entrega a domicilio, retiro en agencias Express Center y pago contra entrega (COD). Para rastrear tu envío, pega la guía `FD` que te dio la tienda en la casilla de arriba o escríbela en la [página de rastreo de Forza](https://rastreo.forzadelivery.com/).
@@ -86,7 +86,7 @@ En el encabezado de varias de sus páginas aparece «Lunes a sábado de 7:00 a 1
 
 Si Peek no encuentra el paquete, toca «Cambiar» y elige Forza Delivery Express en «Encaja con este número», o en «Todos los transportistas» si tu guía tiene nueve dígitos (escribe Forza en el buscador para encontrarlo). En un paquete que ya agregaste, usa «Cambiar transportista». Si eliges Forza para un número que no es FD con seis a nueve dígitos, Peek te dice que Forza «no emite números como este»: revisa el número.
 
-Peek consulta el rastreo de Forza solo con la guía: sin número de teléfono ni código postal. Muestra el estado y cada línea con las palabras de Forza en español y su hora. Las líneas de Forza no indican ningún lugar. Su rastreo puede mostrar más, como una fecha estimada, el destino, puntos en un mapa y datos del pago. Peek los deja fuera, así que no muestra fecha estimada de entrega ni mapa.
+Peek consulta el rastreo de Forza solo con la guía: sin número de teléfono ni código postal. Muestra el estado y cada línea con las palabras de Forza en español y su hora. Las líneas de Forza no indican ningún lugar.
 
 Las horas de Forza no indican zona horaria: Peek las toma como hora de Guatemala y te las muestra en la zona horaria de tu dispositivo. Guatemala, El Salvador y Honduras tienen la misma hora (UTC−6, sin horario de verano), así que un escaneo en cualquiera de los tres países aparece con la hora correcta.
 

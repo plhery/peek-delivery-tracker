@@ -3,7 +3,7 @@ title: Seguimiento WhatsShip: números WS…DL, estados y contacto
 description: Sigue un paquete de WhatsShip con su referencia WS…DL de 21 caracteres: qué significan sus estados, quién reparte, aduana e IVA en España y contacto.
 slug: seguimiento-whatsship
 published: 2026-12-06
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 **WhatsShip** (WhatsShip Logistics Inc.) es una plataforma de logística para el comercio electrónico transfronterizo: envíos exprés internacionales, carga aérea prioritaria y almacenes en el extranjero, para tiendas online y los almacenes logísticos que preparan sus pedidos. Dice trabajar en más de 200 países y muestra el seguimiento en [whatsship.com](https://www.whatsship.com/), con el detalle completo en `57track.com`. Para seguir tu envío, pega su referencia `WS…DL` de 21 caracteres en el recuadro de arriba. Peek consulta directamente el seguimiento de WhatsShip y te avisa de las novedades.
@@ -91,7 +91,7 @@ WhatsShip trabaja con tiendas, no con destinatarios: con una compra online, habl
 - **Un número `WS…DL`:** pégalo (por ejemplo `WS48291736051428391DL`, inventado) en [Peek](/). Si no aparece WhatsShip, pulsa «Cambiar» al añadirlo (o «Cambiar transportista» en uno ya añadido) y elige WhatsShip.
 - **Otra referencia:** pégala igualmente, porque Peek sigue más de 5.500 transportistas, pero WhatsShip solo responde a referencias `WS…DL`.
 
-Peek lee directamente el seguimiento de WhatsShip y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas», «En reparto», «Intento de entrega» o «Entregado»), hasta 100 escaneos sin repeticiones, del más reciente al más antiguo, con ciudad, provincia y país cuando WhatsShip los da, y el país de destino. Quita de las líneas el texto de atención al cliente que añade GOFO. WhatsShip no da fecha prevista de entrega, así que Peek tampoco. «Abrir la web de WhatsShip» abre el seguimiento de whatsship.com.
+Peek lee directamente el seguimiento de WhatsShip y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas», «En reparto», «Intento de entrega» o «Entregado»), hasta 100 escaneos sin repeticiones, del más reciente al más antiguo, con ciudad, provincia y país cuando WhatsShip los da, y el país de destino. WhatsShip no da fecha prevista de entrega, así que Peek tampoco. «Abrir la web de WhatsShip» abre el seguimiento de whatsship.com.
 
 Si WhatsShip aún no conoce tu número `WS…DL`, Peek muestra «Esperando a WhatsShip» y sigue preguntando: las tiendas suelen crear el número días antes de entregar el paquete. Si tras dos días WhatsShip sigue sin reconocerlo, revisa los 21 caracteres con la tienda.
 

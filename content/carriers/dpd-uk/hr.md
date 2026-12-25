@@ -3,7 +3,7 @@ title: DPD UK praćenje: statusi, Pickup mjesta i kontakt
 description: Pratite DPD UK pošiljku s brojem paketa ili obavijesti: značenje statusa, 1-satni Predict termini, 6.000+ Pickup mjesta i 0121 275 0500.
 slug: dpd-uk-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (dio Geoposta i grupe La Poste) dostavlja pakete diljem Ujedinjenog Kraljevstva za internetske trgovine. Pratite svoj paket na [DPD-ovoj stranici za praćenje](https://track.dpd.co.uk/) pomoću broja paketa (oni koji su viđeni imaju 14 znamenki, mnogi počinju s `1550` ili `1597`) ili broja s kartice „sorry we missed you“ i poštanskog broja, ili zalijepite broj paketa u polje iznad. Na dan dostave DPD Predict šalje jednosatni termin dostave putem SMS-a i e-pošte te Vam omogućuje preusmjeravanje susjedu, na sigurno mjesto ili na jedno od više od 6.000 DPD Pickup mjesta.
@@ -38,7 +38,7 @@ Praćenje DPD UK-a dostupno je samo na engleskom. Ovo su reci koje pokazuje već
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Odabrali ste drugi dan dostave, ponekad sa satom. Dan i sat variraju. | Prethodni status ostaje |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Danas na dostavi, uz sat očekivanog dolaska kad ga DPD navede. Sati variraju. | „Out for delivery“ |
 | `As requested, your parcel will now be left in your selected safe place` | Vi (ili postavke Vaše DPD aplikacije) odabrali ste sigurno mjesto i vozač će paket ostaviti ondje. | Prethodni status ostaje |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vozač nije mogao dostaviti i vraća se na dan koji DPD navodi; dan varira. DPD-ov redak daje i ime vozača, koje Peek izostavlja. | „Delivery attempted“ |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vozač nije mogao dostaviti i vraća se na dan koji DPD navodi; dan varira. DPD-ov redak daje i ime vozača. | „Delivery attempted“ |
 | `Your parcel has been delivered` | Dostavljeno. Naslov dodaje vrijeme i dan. | „Delivered“ |
 | `Your parcel is waiting for you at home (left in safe place)` | Dostavljeno i ostavljeno na Vašem sigurnom mjestu. | „Delivered“ |
 | `Your delivery has been cancelled` | Pošiljatelj je otkazao dostavu. DPD traži da kontaktirate navedenu trgovinu. | „Needs attention“ |
@@ -82,7 +82,7 @@ Kako je navedeno na dpd.co.uk 14. studenoga 2026.:
 
 Skeniranja DPD UK-a nemaju vremensku zonu: Peek ih čita po britanskom vremenu, prikazuje ih u Vašoj vremenskoj zoni i donosi vlastitu povijest DPD-a. Na peektracker.com te u aplikacijama za iPhone i Android povijest završava natpisom „Times are in your time zone:“ i njezinim nazivom. Statusi zadržavaju engleski tekst DPD-a, a otkazana dostava prikazuje se kao „Needs attention“. Peek Vas može obavijestiti kada se status promijeni.
 
-DPD ne navodi mjesto za svoja skeniranja, a Peek ne čita očekivani dan ni Predict termin DPD-a. Izostavlja Vaše podatke, reference i fotografije dostave. Peek prikazuje trgovinu koja je naručila dostavu kao „From …“, kako je navodi stranica DPD-a, osim kod paketa koji je pošiljatelj predao u Pickup Shopu: račun koji je naručio tu naljepnicu nije ga poslao (na povratnoj naljepnici to je trgovina kojoj se paket vraća). DPD ponovno koristi brojeve nakon nekoliko mjeseci, pa stari broj može prikazati noviji paket.
+DPD ne navodi mjesto za svoja skeniranja, a Peek ne čita Predict termin DPD-a. Peek prikazuje trgovinu koja je naručila dostavu kao „From …“, kako je navodi stranica DPD-a, osim kod paketa koji je pošiljatelj predao u Pickup Shopu: račun koji je naručio tu naljepnicu nije ga poslao (na povratnoj naljepnici to je trgovina kojoj se paket vraća). DPD ponovno koristi brojeve nakon nekoliko mjeseci, pa stari broj može prikazati noviji paket.
 
 Dok imate paket otvoren, ili na dan njegove dostave uz uključene obavijesti, Peek provjerava do svakih 10 minuta, ili do svake 2 minute (svakih 5 kad provjera otvara sustav praćenja DPD UK-a u pregledniku) od 6:00 po britanskom vremenu na dan kada DPD navodi da je paket na dostavi, dok odgovara vlastiti sustav praćenja DPD UK-a; inače svakog sata. Putem servisa za praćenje provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na dan kada je paket na dostavi, pod istim uvjetom. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svakog sata, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Njegove obavijesti mogu pokrivati svako skeniranje, samo važne korake (dostava, preuzimanje, carina, neuspjeli pokušaji i povrati) ili samo dan dostave. Ne može promijeniti dostavu umjesto Vas: upotrijebite DPD-ovu stranicu za praćenje ili aplikaciju.
 

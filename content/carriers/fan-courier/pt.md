@@ -3,7 +3,7 @@ title: Rastreio FAN Courier: números AWB, estados e FANbox
 description: Segue uma encomenda FAN Courier na Roménia: onde encontrar o número AWB, o que significam os estados, cacifos FANbox, entregas falhadas e contactos.
 slug: rastreio-fan-courier
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAN Courier (legalmente FAN Courier Express S.R.L.) é uma transportadora romena fundada em 1998, com mais de 3000 cacifos FANbox no país; apresenta-se como líder de correio expresso na Roménia desde 2006. Segue uma encomenda com o número AWB na [página AWB Tracking em fancourier.ro](https://www.fancourier.ro/en/awb-track/), através do link no SMS da FAN ou na app FAN Courier. O AWB vem da loja ou do remetente.
@@ -87,7 +87,7 @@ O Peek mostra cada registo da FAN com localidade e hora. Como as horas da FAN n�
 
 Enquanto mantiveres a encomenda aberta no ecrã, ou no dia da entrega com as notificações ligadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h00 hora romena no dia em que a FAN regista a encomenda em distribuição enquanto o rastreio da FAN responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Fora desses casos, e após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Podes ativar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega».
 
-Não mostra dia previsto de entrega nem o nome do FANbox, e deixa de fora nome do destinatário, conteúdo, peso e dados de pagamento. Como uma devolução segue sob AWB próprio, o envio original nunca aparece como devolvido.
+Como uma devolução segue sob AWB próprio, o envio original nunca aparece como devolvido.
 
 ## Perguntas sobre o rastreio FAN Courier
 

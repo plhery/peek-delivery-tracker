@@ -3,7 +3,7 @@ title: ECMS Express tracking: nummers, scans en bezorging
 description: Volg een ECMS Express-pakket (易客满): hoe de 16-tekennummers eruitzien, wat elke scan betekent, wie bezorgt en hoe je ECMS bereikt.
 slug: ecms-express-pakket-volgen
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, ook ECMS Global) is een internationaal koeriersbedrijf dat pakketten verzendt voor webwinkels. Als een winkel je bestelling met ECMS heeft verstuurd, heeft je nummer 16 tekens en begint het met EC, ES, AP of AX: plak het in het vak hierboven. ECMS vervoert het pakket naar het buitenland en door de douane, waarna een lokale vervoerder het bezorgt.
@@ -96,7 +96,7 @@ Op de pagina Contact Us vermeldt ECMS deze nummers voor Engelstalige landen, zon
 
 De afbeeldingscontrole van ECMS is een optel- of aftreksom met getallen van één cijfer. Peek leest die zelf uit en probeert het bij een mislukking nog één keer met een nieuwe afbeelding. Antwoordt ECMS dan nog niet, dan vraagt Peek intussen trackingdiensten op en toont het de geschiedenis die zij hebben, in hun eigen woorden.
 
-Peek toont de status, elke scan met plaats, regio en land, en het land van bestemming, nieuwste bovenaan, met alle tijden in de tijdzone van je apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan. Het laat het referentienummer van de winkel en eventuele betaallinks uit het ECMS-overzicht weg en toont geen gewicht of verwachte bezorgdatum.
+Peek toont de status, elke scan met plaats, regio en land, en het land van bestemming, nieuwste bovenaan, met alle tijden in de tijdzone van je apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan.
 
 Wanneer het ECMS-overzicht een lokale vervoerder noemt die Peek kent, toont Peek "Delivery with" die vervoerder, met het nummer ervan wanneer de ECMS-scans dat geven. Zolang die vervoerder alleen de vooraanmelding heeft zonder eigen scan, staat er in plaats daarvan "Announced to …, not received yet". Leest Peek de eigen tracker van die vervoerder, dan vraagt het ook die op, en zodra die een scan toont die minstens zo recent is als de laatste van ECMS, volgt Peek het pakket daar en blijven de ECMS-scans behouden. Voeg anders de "LM Tracking No." als apart pakket toe: Peek volgt meer dan 5.500 vervoerders.
 

@@ -3,7 +3,7 @@ title: Sledování zásilky One by Allegro CZ (WE|DO) — stavy a boxy
 description: Sleduj zásilky One by Allegro CZ (WE|DO, IN TIME, Uloženka). 11místná čísla, úložní doba One Box 48 h a One Point 5 dní, dobírka a kontakt.
 slug: sledovani-zasilky-one-by-allegro-cz
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 One by Allegro CZ je česká dceřiná přepravní společnost skupiny Allegro (web [onedelivery.cz](https://onedelivery.cz/) patří společnosti Allegro Retail a.s.). Doručuje objednávky z allegro.cz i z jiných e-shopů. Příjemcům nabízí tři způsoby doručení: **One Box** (síť více než 5 244 výdejních boxů včetně partnerských AlzaBoxů a OX Boxů), **One Point** (1 960 výdejních míst v obchodech) a **One Courier** (kurýrní doručení na adresu flotilou přes 350 vozů). Vyhledávání dopravců v Peeku ji najde i jako WE|DO, IN TIME nebo Uloženka.
@@ -52,7 +52,7 @@ Při potížích s nevyzvednutou nebo stojící zásilkou pomohou i obecné náv
 
 Stačí vložit 11znakové číslo One by Allegro CZ nebo odkaz z `onedelivery.cz` či `trace.wedo.cz` a Peek dopravce **One by Allegro CZ** rozpozná okamžitě sám. Pokud někdy potřebuješ dopravce změnit, použij při přidávání tlačítko **Change** nebo na detailu zásilky **Change carrier** (rozhraní Peek je v angličtině).
 
-Peek stahuje stavy přímo z veřejného rozhraní `edge.onedelivery.cz` přes otevřený [adaptér One by Allegro CZ v universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), včetně automatického opakování při výpadku sítě. Ukládá přesné časy včetně časového pásma a čas doručení, zatímco doplňkové textové poznámky zahazuje kvůli soukromí. Veřejné API neposkytuje předpokládané datum doručení, město depa ani hmotnost balíku.
+Peek stahuje stavy přímo z veřejného rozhraní `edge.onedelivery.cz` přes otevřený [adaptér One by Allegro CZ v universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), včetně automatického opakování při výpadku sítě. Ukládá přesné časy včetně časového pásma a čas doručení. Veřejné API neposkytuje předpokládané datum doručení, město depa ani hmotnost balíku.
 
 Peek převádí stavy One by Allegro CZ do fází: **Label created** (připraveno odesílatelem), **Received by carrier** (vyzvednuto kurýrem), **In transit** (na cestě, na třídicím centru nebo na pobočce), **Out for delivery** (předáno k doručení), **Ready for pickup** (připraveno k vyzvednutí v boxu či na výdejním místě) a **Delivered** (doručeno). Čte i další stavy Allegro One, například `Parcel has been returned to the sender`.
 

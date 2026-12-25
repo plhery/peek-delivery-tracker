@@ -3,7 +3,7 @@ title: Early Bird spårning — nattleverans, paketskåp och hjälp
 description: Spåra Early Bird-paket i Sverige: 20-siffriga kollinummer, leverans 01:00–07:00, iBoxen-paketskåp i 5 dagar, överlämning till PostNord/DSV och kontakt.
 slug: early-bird-sparning
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Early Bird** är ett svenskt paketföretag som ägs av Sveriges ledande mediehus och levererar e-handelspaket med tidningsbuden — nattetid eller tidigt på morgonen direkt till din postlåda eller ytterdörr i nästan hela Sverige ([earlybird.se](https://earlybird.se/)). Du kan spåra paketet på [Early Bird Spåra och hjälp](https://earlybird.se/spara-och-hjalp), via länken i sms eller mejl från Early Bird, eller genom att klistra in kollinumret i fältet ovan.
@@ -69,7 +69,7 @@ Enligt [Early Birds vanliga frågor](https://earlybird.se/vanliga-fragor):
 
 Peeks gränssnitt är på engelska.
 
-Peek läser Early Birds spårning genom den öppna [universal-parcel-scraper Early Bird-adaptern](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/early-bird). Peek visar varje steg i Early Birds engelska formulering (äldre rader står kvar på svenska), med klockslag, platsen som varje terminalskanning anger och leveranstidpunkten. Peek visar ingen planerad leveransdag och namnger inte skåpet: den planerade dagen finns i länken i Early Birds sms eller mejl, skåpet i meddelandet och i iBoxens app.
+Peek läser Early Birds spårning genom den öppna [universal-parcel-scraper Early Bird-adaptern](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/early-bird). Peek visar varje steg i Early Birds engelska formulering (äldre rader står kvar på svenska), med klockslag, platsen som varje terminalskanning anger och leveranstidpunkten. Den planerade dagen finns i länken i Early Birds sms eller mejl, skåpet i meddelandet och i iBoxens app.
 
 När en annan transportör tar över länkar Early Birds spårning till den transportörens. Peeks kod känner till tre: [PostNord](carrier:postnord), DSV och DB Schenker, som Peek lägger under [DSV](carrier:dsv). Kortet säger då "Delivery with PostNord" eller "Delivery with DSV", och Peek följer den transportören under samma nummer när den visar nya skanningar. Så länge den transportören bara har aviseringen av paketet, utan egen skanning, säger kortet i stället "Announced to PostNord, not received yet" eller "Announced to DSV, not received yet".
 

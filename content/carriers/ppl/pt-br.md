@@ -3,7 +3,7 @@ title: Rastreamento PPL: código de 11 dígitos, status e Parcelshops
 description: Rastreie uma encomenda PPL na Tchéquia: código de 11 dígitos, significado dos status em inglês, Parcelshops, Parcelboxes, entregas não realizadas e contatos.
 slug: rastreamento-ppl
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A PPL (PPL CZ) é uma transportadora tcheca integrante do DHL Group que entrega em domicílios, Parcelshops e Parcelboxes em toda a Tchéquia. Rastreie uma encomenda pelo número de 11 dígitos na [página de rastreamento da PPL](https://www.ppl.cz/en), no aplicativo mojePPL ou no campo acima, escolhendo PPL. O número vem no e-mail de envio ou na página do pedido da loja, ou no e-mail e SMS da própria PPL.
@@ -78,7 +78,7 @@ A PPL não divulga linha telefônica para destinatários. A página About us tra
 
 O [Peek](/) não identifica um número PPL apenas pelos 11 dígitos; por isso, para códigos começando de 2 a 9, consulta as transportadoras com formato igual, como a [GLS Switzerland](carrier:gls-ch) e a PostLogistics, e também a PPL na Tchéquia ou nesta página, selecionando a que reconhecer o código. Você também pode escolher PPL em "Trocar" ("Trocar transportadora" em encomenda já adicionada) ou colar um link de rastreamento de ppl.cz com `shipmentId=`, que o Peek reconhece como PPL. Um link de dhl.com com código PPL não funciona.
 
-O Peek lê os status em inglês da PPL conforme escritos, com horários no fuso de Praga convertidos para o seu dispositivo. Exibe o dia previsto de entrega quando a PPL informa, o peso, o horário da entrega e o nome e o endereço do Parcelshop ou Parcelbox enquanto o pacote aguarda lá. A PPL não informa locais nas leituras. O Peek omite janela de entrega, remetente, referência do cliente, detalhes de pagamento na entrega e comprovante de entrega. Quando a resposta da PPL traz link do rastreador de um parceiro no exterior com o número dele, o Peek indica esse parceiro como entregador. Não aceita códigos SmartPIN.
+O Peek lê os status em inglês da PPL conforme escritos, com horários no fuso de Praga convertidos para o seu dispositivo. Exibe o dia previsto de entrega quando a PPL informa, o peso, o horário da entrega e o nome e o endereço do Parcelshop ou Parcelbox enquanto o pacote aguarda lá. A PPL não informa locais nas leituras. Quando a resposta da PPL traz link do rastreador de um parceiro no exterior com o número dele, o Peek indica esse parceiro como entregador. Não aceita códigos SmartPIN.
 
 Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos; no dia em que a PPL registra saída para entrega, a cada 2 minutos a partir das 6h no horário tcheco enquanto o próprio rastreamento da PPL responder. Fora isso, verifica a cada hora. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, verifica a cada hora, e a cada 6 horas após sete dias em "Etiqueta criada". Quando o rastreamento da PPL não responde e o Peek acompanha a encomenda apenas por serviços de rastreamento, verifica a cada hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da saída para entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

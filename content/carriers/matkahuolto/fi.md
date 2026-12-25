@@ -3,7 +3,7 @@ title: Matkahuollon seuranta: lähetystunnus, nouto ja tilat
 description: Seuraa Matkahuollon pakettia: mistä löydät lähetystunnuksen, mitä seurannan tilat tarkoittavat, kauanko paketti odottaa noutoa ja miten tavoitat Matkahuollon.
 slug: matkahuolto-seuranta
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Matkahuolto kuljettaa paketteja pakettipisteisiin, pakettiautomaatteihin ja kotiovelle eri puolilla Suomea. Pakettia seuraat [Matkahuollon seurannassa](https://www.matkahuolto.fi/seuranta) tai Matkahuolto Paketit -sovelluksessa lähetystunnuksella, tai voit liittää tunnuksen yllä olevaan kenttään.
@@ -94,7 +94,7 @@ Matkahuollon sivuilla:
 
 SSCC-viivakoodista Peek kysyy Matkahuollolta, jos ensimmäisen numeron jälkeen (20-numeroisessa koodissa `00`:n ja yhden numeron jälkeen) tulee Suomen `64` tai Ruotsin `73`, ja samalla muilta yhtiöiltä, joiden muotoon koodi sopii. Jos vain Matkahuolto tuntee koodin, Peek nimeää Matkahuollon. Jos myös [Posti](carrier:posti) tuntee `64`-koodin tai Bring `73`-koodin, Peek nimeää tämän yhtiön: valitse silloin Matkahuolto painikkeella "Change". Jos koodin tuntee Matkahuollon lisäksi jokin muu yhtiö, esimerkiksi [PostNord](carrier:postnord), valitset itse. Muista viivakoodeista Peek ei kysy Matkahuollolta. Liitä koodi silti, sillä Peek seuraa yli 5 500 kuljetusyhtiötä, ja valitse Matkahuolto painikkeella "Change". Matkahuollon seurannan linkki, jossa on `parcelNumber=`, vie Matkahuollolle minkä tahansa tunnuksen, mutta Matkahuollolta Peek osaa hakea vain sen omia `MH…FI`- ja `MA`-tunnuksia sekä postitunnuksia ja SSCC-koodeja, joiden tarkistusnumero on oikein. Muilla tunnuksilla haku ei onnistu.
 
-Peek näyttää paketin tilan ja tapahtumat sekä noutopisteen nimen ja katuosoitteen ja voi ilmoittaa muutoksista. Arviota saapumisesta tai painoa Peek ei saa Matkahuollolta, eikä se poimi viimeistä noutopäivää erikseen: katso se saapumisilmoituksesta. Peek ei seuraa pakettia toiselta yhtiöltä Matkahuollolle eikä voi ottaa yhteyttä Matkahuoltoon tai verkkokauppaan puolestasi.
+Peek näyttää paketin tilan ja tapahtumat sekä noutopisteen nimen ja katuosoitteen ja voi ilmoittaa muutoksista. Arviota saapumisesta tai painoa Peek ei saa Matkahuollolta. Viimeinen noutopäivä on tilarivillä ja saapumisilmoituksessa. Peek ei seuraa pakettia toiselta yhtiöltä Matkahuollolle eikä voi ottaa yhteyttä Matkahuoltoon tai verkkokauppaan puolestasi.
 
 Kun paketti on auki Peekissä tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein, ja 2 minuutin välein klo 6.00 alkaen viimeisimmän tapahtuman kellonajassa (Suomessa Suomen aikaa) sinä päivänä, jona paketti menee jakeluun, kun Matkahuollon oma seuranta vastaa (pelkkien seurantapalveluiden kautta tunnin välein, hiljaisen päivän jälkeen 3 tunnin välein ja sinä päivänä enintään 15 minuutin välein). Muutoin sekä kahden päivän jälkeen ilman uutisia (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja seitsemän uutisettoman päivän jälkeen tilassa "Label created" 6 tunnin välein. Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa.
 

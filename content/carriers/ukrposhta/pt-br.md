@@ -3,7 +3,7 @@ title: Rastreamento Ukrposhta: códigos e status na Ucrânia
 description: Rastreie encomendas da Ukrposhta (Correios da Ucrânia): códigos de 13 dígitos e UA, significado dos status, retirada na agência e extravios internacionais.
 slug: ukrposhta-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Ukrposhta (*Укрпошта*) é o operador postal nacional da Ucrânia. Rastreie sua encomenda no rastreador track.ukrposhta.ua, no aplicativo Ukrposhta ou colando o código na caixa acima. O código é fornecido pelo remetente: 13 dígitos dentro da Ucrânia, ou duas letras, nove dígitos e duas letras para envios de ou para o exterior.
@@ -67,7 +67,7 @@ Para códigos de 13 dígitos com o dígito verificador da Ukrposhta, o [Peek](/)
 
 Números postais de outros países não vão direto para a Ukrposhta. Quando o objeto se dirige à Ucrânia, o Peek pode acompanhar a transição para a Ukrposhta, ou você pode escolher "Ukrposhta" em "Trocar".
 
-O Peek lê o serviço usado pelo app da Ukrposhta; quando esse serviço falha ou não encontra um envio internacional, o Peek abre a página de rastreamento da Ukrposhta em navegador no servidor. Exibe cada etapa no mapa com local e país, movimentações aduaneiras e horário de entrega. A Ukrposhta envia horários sem fuso horário: o Peek interpreta etapas na Ucrânia no horário de Kyiv e estima o fuso de etapas no exterior pelo local ou pelas etapas vizinhas (e esse horário pode não ser exato), convertendo tudo para o fuso do seu aparelho. Não mostra data prevista de entrega e omite a data planejada; em `Arrived to the Branch`, mostra a cidade e o código postal da agência como ponto de retirada.
+O Peek lê o serviço usado pelo app da Ukrposhta; quando esse serviço falha ou não encontra um envio internacional, o Peek abre a página de rastreamento da Ukrposhta em navegador no servidor. Exibe cada etapa no mapa com local e país, movimentações aduaneiras e horário de entrega. A Ukrposhta envia horários sem fuso horário: o Peek interpreta etapas na Ucrânia no horário de Kyiv e estima o fuso de etapas no exterior pelo local ou pelas etapas vizinhas (e esse horário pode não ser exato), convertendo tudo para o fuso do seu aparelho. Em `Arrived to the Branch`, o Peek mostra a cidade e o código postal da agência como ponto de retirada.
 
 Com a encomenda aberta, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos. Quando sai para entrega, consulta até a cada 2 minutos — ou a cada 5 minutos se a última consulta usou o navegador no servidor — a partir das 6h no relógio da movimentação mais recente (horário de Kyiv na Ucrânia) enquanto o serviço ou site da Ukrposhta responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada", e envia notificações quando o status muda. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

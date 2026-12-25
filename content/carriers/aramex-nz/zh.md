@@ -3,7 +3,7 @@ title: Aramex 新西兰（Aramex NZ）物流查询：单号、状态与网点电
 description: 查询新西兰 Aramex（原 Fastway）包裹：12 位面单号查找与格式、英文状态含义、乡村转运、派送未成功处理、理赔时限及各地分拨站电话。
 slug: aramex-new-zealand-tracking-number
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Aramex 新西兰（Aramex New Zealand，前身为 Fastway Couriers）是一家加盟制快递网络，为网店将包裹送达新西兰从 Kaitaia 到 Bluff 的全国各地。你可以凭面单号在 [aramex.co.nz](https://www.aramex.co.nz/tools/track/) 查件，或直接将单号粘贴到上方输入框。面单由发货商家生成，因此单号位于发货邮件或订单页面中。
@@ -87,7 +87,7 @@ Aramex 新西兰联系页面未列出全国统一客服电话、0800 免费热�
 
 [Peek](/) 读取 Aramex 新西兰自己的查件系统。以 `MX` 开头的面单号会被立刻识别为 Aramex New Zealand；其余 12 位格式由于与 Aramex Australia 和 Colis Privé 重叠，Peek 会同时查询这几家并显示查有记录的一家——若两家 Aramex 网络均有记录，可通过“更换快递公司”手动切换。以“字母 + 数字”开头的面单号不会被列为 Aramex：请直接粘贴 aramex.co.nz 查询链接（含 `?l=` 加单号）或在“更换快递公司”中手动选择 Aramex New Zealand；旧版 fastway.co.nz 链接同样可用。寄件人的长 SSCC 条码（`00` 加 18 位数字）不能用于 Aramex New Zealand，请使用 12 位面单号。
 
-Peek 会展示物流状态、每次扫描的分拨站，并在 Aramex 掌握起止分拨站时显示预计送达日。`In transit with our freight partners` 显示为“派送中”。营业时间、取件码、照片或签名凭证、派送备注及参考号都会被过滤。
+Peek 会展示物流状态、每次扫描的分拨站，并在 Aramex 掌握起止分拨站时显示预计送达日。`In transit with our freight partners` 显示为“派送中”。
 
 对于转交 NZ Post 派送的乡村包裹，Peek 可接续跟踪 NZ Post 单号（显示“由 NZ Post 派送”）。新西兰境内扫描按奥克兰时间解析；国际段扫描不含时区，Peek 按扫描地点所在时区解析，并统一呈现 Aramex 自身轨迹。每次扫描都会标在地图上，Peek 也可以在状态变化时通知你。
 

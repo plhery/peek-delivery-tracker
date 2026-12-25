@@ -3,7 +3,7 @@ title: Tracking Posta Shqiptare: codici AL, stati e dogana
 description: Traccia un pacco o EMS Posta Shqiptare (poste albanesi): formato AL, stati in albanese spiegati, dogana in Albania, tempi e contatti.
 slug: tracking-posta-shqiptare
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Posta Shqiptare (Albanian Post) è il servizio postale nazionale dell'Albania, con 533 uffici postali nel paese. Gestisce corrispondenza e pacchi in Albania, dall'estero e verso altri paesi, EMS incluso. Traccia una spedizione nel riquadro «Gjurmo objektin» (traccia un oggetto) su [postashqiptare.al](https://www.postashqiptare.al/), nella sua app e-Posta oppure incollando il codice nel riquadro in alto. Per un acquisto online, chiedi il codice al venditore.
@@ -95,7 +95,7 @@ Un codice che termina in `AL` iniziando con un'altra lettera, come U o V, non vi
 
 Un pacco in arrivo in Albania con il codice di un altro servizio postale viene assegnato a quest'ultimo, e Peek non interroga Posta Shqiptare da solo. Per seguirlo sul tracker di Posta Shqiptare apri il pacco, scegli «Cambia corriere» e seleziona Posta Shqiptare: Peek mantiene la cronologia durante il controllo.
 
-Peek mostra ogni riga nel testo di Posta Shqiptare e le scansioni estere con il nome del paese in inglese. Omette eventuali nomi di ufficio contenenti un codice postale. Non mostra una data di consegna prevista, poiché Posta Shqiptare non ne fornisce. Legge le righe di Posta Shqiptare sull'ora albanese e ricava il fuso delle righe estere dal luogo indicato o dalle scansioni vicine.
+Peek mostra ogni riga nel testo di Posta Shqiptare e le scansioni estere con il nome del paese in inglese. Non mostra una data di consegna prevista, poiché Posta Shqiptare non ne fornisce. Legge le righe di Posta Shqiptare sull'ora albanese e ricava il fuso delle righe estere dal luogo indicato o dalle scansioni vicine.
 
 Quando tracci da un altro paese, Peek interroga con lo stesso codice `AL` anche le poste del tuo paese: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) se inizia con E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) in Germania, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) in Grecia e altri. Passa a quelle poste non appena mostrano una scansione almeno recente quanto l'ultima di Posta Shqiptare, conservando la cronologia di Posta Shqiptare. Da Kosovo, Montenegro o Turchia non interroga altre poste.
 

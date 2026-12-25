@@ -3,7 +3,7 @@ title: Seguimiento DAI Post: números, estados y ayuda de entrega
 description: Sigue un paquete de DAI Post (Parcel Right) en Australia, Nueva Zelanda o Singapur: sus números, estados, autorización para dejar sin firma y contactos.
 slug: seguimiento-dai-post
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DAI Post es una empresa australiana de reparto para tiendas online, fundada en Melbourne en 2000. Lleva paquetes desde Estados Unidos, Reino Unido, Europa y Asia hasta compradores de Australia, Nueva Zelanda y Singapur. Su propia entrega de última milla se llama Parcel Right. Sigue un paquete en la [página de seguimiento de DAI Post](https://daipost.com/track) o pega el número en la casilla de arriba. El número aparece en la confirmación del pedido de la tienda; si no lo encuentras, pregúntale a la tienda.
@@ -96,7 +96,7 @@ Ni la página de contacto ni la de ayuda dan un teléfono u horarios: un aviso p
 - **Cualquier otro número.** Pégalo igual, pulsa «Cambiar» y elige DAI Post (busca DAI Post o Parcel Right). En un paquete ya añadido, usa «Cambiar transportista».
 - **Un enlace.** Pega un enlace de seguimiento de daipost.com, parcelright.com.au o parcelrig.ht: Peek toma el número e identifica DAI Post enseguida.
 
-Peek muestra el estado, cada línea en las palabras de DAI Post, la ciudad y país de cada escaneo, la fecha prevista de entrega cuando DAI Post la proporciona y la hora de entrega. No muestra punto de recogida, nombre de servicio, peso ni prueba de entrega. «Abrir la web de DAI Post» abre el número en el rastreador oficial. En el código de Peek, algunos envíos de [Asendia](carrier:asendia), y algunos de [ePost Global](carrier:epost-global) hacia Nueva Zelanda, pasan a DAI Post: su seguimiento incluye sus escaneos.
+Peek muestra el estado, cada línea en las palabras de DAI Post, la ciudad y país de cada escaneo, la fecha prevista de entrega cuando DAI Post la proporciona y la hora de entrega. «Abrir la web de DAI Post» abre el número en el rastreador oficial. En el código de Peek, algunos envíos de [Asendia](carrier:asendia), y algunos de [ePost Global](carrier:epost-global) hacia Nueva Zelanda, pasan a DAI Post: su seguimiento incluye sus escaneos.
 
 Mientras el paquete está abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek lo comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00 hora local el día en que DAI Post escanea el paquete en reparto, mientras responda el propio seguimiento de DAI Post (solo mediante servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia. Tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Las notificaciones pueden seguir «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede contactar a DAI Post ni a la tienda por ti.
 

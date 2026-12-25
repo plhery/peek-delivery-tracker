@@ -3,7 +3,7 @@ title: Paquetexpress 墨西哥快递追踪：运单号、Ocurre 自提与理赔
 description: 追踪墨西哥 Paquetexpress 包裹：guía 与 11–13 位单号、西语状态、两次派送、5 天 Ocurre 自提与 15 天理赔。
 slug: paquetexpress-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Paquetexpress（法定名称 *Operadora de Servicios Paquetexpress, S.A.P.I. de C.V.*，总部位于锡那罗亚州洛斯莫奇斯）是墨西哥最大的国内包裹、快递与货运承运商之一，拥有 40 年运营历史、超过 12,200 名员工、覆盖墨西哥全国的网点以及通达 240 多个国家的国际寄递服务。你无需登录账号即可在 [Paquetexpress 追踪页面](https://www.paquetexpress.com.mx/rastreo)查询货件，或将追踪码或 *guía* 运单号粘贴到上方输入框中。
@@ -70,7 +70,7 @@ Paquetexpress 追踪记录使用西班牙语，并带有内部事件代码（`SW
 
 由于 11 至 13 位纯数字追踪码与许多国际快递重叠，[Peek](/) 会根据你的所在地区决定向 Paquetexpress 发起查询的顺位。在墨西哥地区，Peek 会针对匹配的 *guía* 运单号（如虚构单号 `MEX48WW2917364`）与 12 或 13 位追踪码（`482917364058`）在首轮直接询问 Paquetexpress，确认后显示“Paquetexpress 有这个包裹的记录。”在墨西哥以外地区，*guía* 运单号仍直接发往 Paquetexpress；11 至 13 位数字码请在上方输入框中查询，Peek 会先询问 Paquetexpress。无论身在何处，粘贴 `paquetexpress.com.mx/rastreo/...`（或 `/en/rastreo/...`）链接均可直接指定 Paquetexpress，也可以在添加时点击“更换”或在包裹页面点击“更换快递公司”（搜索“Paquete Express”同样能找到）。
 
-Peek 直接查询 Paquetexpress 历史接口（支持追踪码与 *guía* 运单号，不支持寄件人参考号），展示映射阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“待取件”、“已签收”）、西班牙语状态说明、网点/城市位置、有效的预计送达日期、签收时间以及墨西哥各网点当地时区偏移（兼容太平洋、山区、中部及金塔纳罗奥时区，并转换为你设备的本地时钟）。对于一票多件的 *guía*，只要其中任一包裹仍在运输中，即使另一件已送达，Peek 也会保持货件处于跟踪状态；对于 *Ocurre* 自提件（`ENT_OCU`），出现 `Recibida En Sucursal destino` 时会自动标为“待取件”。包裹在网点待取时，Peek 会显示该网点的名称和地址。Peek 会隐藏网站进度条、服务类型、始发/目的地抬头、客户参考号、寄件人姓名和签名/签收照片；重量与尺寸数据亦不对外展示。
+Peek 直接查询 Paquetexpress 历史接口（支持追踪码与 *guía* 运单号，不支持寄件人参考号），展示映射阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“待取件”、“已签收”）、西班牙语状态说明、网点/城市位置、有效的预计送达日期、签收时间以及墨西哥各网点当地时区偏移（兼容太平洋、山区、中部及金塔纳罗奥时区，并转换为你设备的本地时钟）。对于一票多件的 *guía*，只要其中任一包裹仍在运输中，即使另一件已送达，Peek 也会保持货件处于跟踪状态；对于 *Ocurre* 自提件（`ENT_OCU`），出现 `Recibida En Sucursal destino` 时会自动标为“待取件”。包裹在网点待取时，Peek 会显示该网点的名称和地址。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 Paquetexpress 显示 `En Ruta De Entrega A Domicilio` 当天，只要 Paquetexpress 自己的追踪系统有响应，Peek 会从 Paquetexpress 最新扫描所在地早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当Paquetexpress 自己的追踪系统无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

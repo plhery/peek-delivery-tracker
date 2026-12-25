@@ -3,7 +3,7 @@ title: Śledzenie DPD UK: 14-cyfrowy numer, statusy i kontakt
 description: Śledź paczkę DPD UK: jak wygląda 14-cyfrowy numer, co oznaczają angielskie statusy, opcje Predict i Pickup w Wielkiej Brytanii, odprawa celna i kontakt.
 slug: sledzenie-dpd-uk
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (`DPDgroup UK Ltd`) to brytyjska firma kurierska należąca do grupy Geopost, wchodzącej w skład francuskiej grupy [La Poste](carrier:la-poste) (*La Poste Groupe*). W **Wielkiej Brytanii** doręcza zamówienia z wielu sklepów internetowych, a także wysyła paczki do krajów Europy i na cały świat. Przesyłkę możesz sprawdzić na stronie [Follow My Parcel DPD UK](https://track.dpd.co.uk/), wpisując numer referencyjny i kod pocztowy dostawy, albo wkleić 14-cyfrowy numer paczki bezpośrednio w polu powyżej. Numer otrzymasz od sklepu, w SMS-ie lub e-mailu od DPD UK albo obok kodu kreskowego na awizie (*sorry we missed you*).
@@ -39,7 +39,7 @@ Czternastu cyfr używają także m.in. [DPD Polska](carrier:dpd-pl), [DPD Niemcy
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Zmieniłeś dzień doręczenia (czasem z godziną); data i godzina są zmienne. | Poprzedni etap pozostaje bez zmian |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Dziś w doręczeniu, z godzinnym przedziałem, gdy został już wyznaczony (godziny się różnią). | „W doręczeniu” |
 | `As requested, your parcel will now be left in your selected safe place` | Ty (lub twoje ustawienia w aplikacji DPD) wskazałeś bezpieczne miejsce pozostawienia paczki. | Poprzedni etap pozostaje bez zmian |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Nieudane doręczenie; ponowna próba we wskazanym dniu. Peek usuwa imię kierowcy podawane w zdaniu DPD UK. | „Próba doręczenia” |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Nieudane doręczenie; ponowna próba we wskazanym dniu. Zdanie DPD UK podaje też imię kierowcy. | „Próba doręczenia” |
 | `Your parcel has been delivered` | Doręczono (nagłówek na stronie DPD UK dodaje godzinę i datę). | „Dostarczona” |
 | `Your parcel is waiting for you at home (left in safe place)` | Doręczono i zostawiono w wybranym bezpiecznym miejscu. | „Dostarczona” |
 | `Your delivery has been cancelled` | Nadawca anulował przesyłkę; DPD UK prosi o kontakt ze wskazanym sklepem. | „Wymaga uwagi” |
@@ -88,7 +88,7 @@ Oficjalne kanały kontaktu DPD UK w **Wielkiej Brytanii**:
 
 Skany własnej sieci DPD UK nie zawierają strefy czasowej: Peek odczytuje je według czasu brytyjskiego (`Europe/London`) i przelicza na strefę czasową twojego urządzenia. Na peektracker.com oraz w aplikacjach na iPhone'a i Androida pod historią widnieje informacja „Godziny w twojej strefie czasowej: …”.
 
-Peek nie pokazuje w skanach DPD UK miejscowości ani oddziału i nie pobiera szacowanej daty ani godzinnego okna Predict; odrzuca wewnętrzne identyfikatory, referencje handlowe i zdjęcia z doręczenia. Sklep, który zamówił przesyłkę, wyświetla się jako „Nadawca: …”, **z wyjątkiem** sytuacji, gdy historia pokazuje nadanie paczki w punkcie DPD Pickup Shop: na takiej etykiecie (np. zwrotnej) właściciel konta nie jest nadawcą i Peek ukrywa to pole. W przesyłkach międzynarodowych Peek pozostaje przy historii DPD UK bez automatycznego przełączenia: jeśli sprzedawca poda ci osobny numer lokalny, dodaj go w Peek jako oddzielną paczkę.
+DPD UK nie podaje miejscowości skanów, a Peek nie pobiera godzinnego okna Predict. Sklep, który zamówił przesyłkę, wyświetla się jako „Nadawca: …”, **z wyjątkiem** sytuacji, gdy historia pokazuje nadanie paczki w punkcie DPD Pickup Shop: na takiej etykiecie (np. zwrotnej) właściciel konta nie jest nadawcą i Peek ukrywa to pole. W przesyłkach międzynarodowych Peek pozostaje przy historii DPD UK bez automatycznego przełączenia: jeśli sprzedawca poda ci osobny numer lokalny, dodaj go w Peek jako oddzielną paczkę.
 
 Dopóki masz otwartą kartę przesyłki lub w dniu doręczenia włączone powiadomienia, Peek sprawdza aktualizacje nawet co 10 minut — a od 6:00 czasu brytyjskiego w dniu, w którym DPD UK ustawi status „W doręczeniu”, nawet co 2 minuty (co 5, gdy sprawdzenie otwiera stronę śledzenia DPD UK w przeglądarce), dopóki odpowiada bezpośredni tracker DPD UK (przez same usługi śledzenia: co godzinę, co 3 godziny po dobie bez ruchu oraz do co 15 minut w dniu dostawy przy otwartej paczce lub włączonych powiadomieniach). W pozostałych sytuacjach, a także po dwóch dniach bez nowych wpisów (lub 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika”), Peek sprawdza status co godzinę, a po siedmiu dniach bez nowych wpisów na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Do wyboru masz alerty „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”. Zmianę opcji doręczenia w Wielkiej Brytanii wykonasz na stronie lub w aplikacji DPD UK — Peek nie zmienia instrukcji dostawy ani nie kontaktuje się z DPD UK w twoim imieniu.
 

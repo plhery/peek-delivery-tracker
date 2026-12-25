@@ -3,7 +3,7 @@ title: Sledování SPX Express Brazílie: objednávky Shopee a stavy
 description: Sledujte zásilku SPX Express (Shopee Xpress) v Brazílii: čísla BR, portugalské stavy, 3 pokusy o doručení, Agência Shopee a vrácení peněz.
 slug: spx-express-brazil-sledovani-zasilek
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SPX Express (Shopee Xpress) je vlastní logistická síť Shopee v Brazílii, která doručuje objednávky Entrega Padrão až ke dveřím (až 3 pokusy) nebo na výdejní místo Agência Shopee (uloženo 7 pracovních dnů). Sledujte své sledovací číslo `BR` v aplikaci Shopee („Eu“ > „Minhas Compras“ > „Status de Envio“), na webu spx.com.br nebo vložením do pole výše.
@@ -99,7 +99,7 @@ Shopee uvádí, že dopravce nemůžete kontaktovat přímo ohledně sledování
 
 [Peek](/) rozpozná SPX Express Brazil okamžitě podle čísla `BR` s 12 číslicemi a koncovou číslicí nebo písmenem. Sledovací odkaz ze spx.com.br (`/track?` nebo `/detail/` s číslem) určí SPX také, i když ho textová zpráva uvádí bez `https://`. Vyhledávání SPX v Peeku přijímá jen čísla `BR`, nikoli ID objednávek Shopee.
 
-Peek čte stejné sledování jako spx.com.br a zobrazuje stav, řádky SPX, místo udávané SPX pro skeny v jeho centrech, hubech a přístavech i čas doručení. Zobrazuje také některé řádky, které stránka SPX skrývá, například `Seu pedido chegou ao último centro logístico` (dorazila do posledního logistického centra) nebo neúspěšné vyzvednutí u prodejce („Label created“). Když neúspěšné vyzvednutí následuje po `Pedido postado …`, stalo se na podacím místě: zásilka tam zůstává a Peek zobrazuje „Received by carrier“, pokud SPX neuvádí, že prodejce objednávku nepřipravil („Label created“). Chybí odhadované datum doručení, hmotnost, výdejní místo i doručující partner. Na sdíleném odkazu zobrazuje řádek doručení jen „Delivered“ bez jména osoby, která zásilku převzala. Objednávka, její heslo, PIN pro Agência a vrácení peněz zůstávají v aplikaci Shopee.
+Peek čte stejné sledování jako spx.com.br a zobrazuje stav, řádky SPX, místo udávané SPX pro skeny v jeho centrech, hubech a přístavech i čas doručení. Zobrazuje také některé řádky, které stránka SPX skrývá, například `Seu pedido chegou ao último centro logístico` (dorazila do posledního logistického centra) nebo neúspěšné vyzvednutí u prodejce („Label created“). Když neúspěšné vyzvednutí následuje po `Pedido postado …`, stalo se na podacím místě: zásilka tam zůstává a Peek zobrazuje „Received by carrier“, pokud SPX neuvádí, že prodejce objednávku nepřipravil („Label created“). SPX neuvádí odhadované datum doručení, hmotnost, výdejní místo ani doručujícího partnera. Na sdíleném odkazu zobrazuje řádek doručení jen „Delivered“ bez jména osoby, která zásilku převzala. Objednávka, její heslo, PIN pro Agência a vrácení peněz zůstávají v aplikaci Shopee.
 
 Dokud SPX číslo ještě nezná, Peek zobrazuje „Waiting for SPX Express Brazil“ a dál kontroluje. Pokud ho SPX nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. V účtu Peek se pak číslo znovu ověří jen 3 a 7 dní po přidání a po 14 dnech už ne, pokud zásilku nikdo neobnoví ani neotevře její odkaz. Pokud je zásilka stále na cestě a 4 dny nepřibyde nový sken, Peek zobrazí „Get help from SPX Express Brazil“, což otevře stránku s provozní dobou zákaznického servisu Shopee.
 

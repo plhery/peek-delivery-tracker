@@ -3,7 +3,7 @@ title: Rastreio MailAmericas: códigos ML/MMXQP, alfândega e ajuda
 description: Rastreie sua encomenda internacional MailAmericas no Brasil e América Latina: códigos ML, MMXQP, DOMC e MH, status, impostos alfandegários e suporte.
 slug: mailamericas-rastreamento
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Faça o rastreio da sua encomenda internacional da **MailAmericas** colando o código de rastreamento ou um link de `mailamericas.com/tracking` no campo acima. A MailAmericas transporta compras internacionais de origens na China, Europa e Estados Unidos para mais de 80 destinos na América Latina, África e Oriente Médio, combinando transporte aéreo, desembaraço aduaneiro integrado e entrega local. Você pode consultar seu pedido em [mailamericas.com/en/tracking](https://mailamericas.com/en/tracking) ou acompanhar pelo Peek para reunir cada movimentação, aviso alfandegário e previsão de entrega em um único cartão.
@@ -34,7 +34,7 @@ Espaços, hífens e letras minúsculas não interferem ao colar no Peek. Se falt
 
 ## O que significam os status de rastreamento da MailAmericas
 
-A MailAmericas marca cada movimentação com um código de etapa e número (como `WH-1`, `AD-2` ou `LM-2`), um título de trecho e uma descrição. O Peek converte esses códigos para as suas etapas padrão e mantém a descrição original em inglês da MailAmericas (removendo números de telefone inseridos no texto):
+A MailAmericas marca cada movimentação com um código de etapa e número (como `WH-1`, `AD-2` ou `LM-2`), um título de trecho e uma descrição. O Peek converte esses códigos para as suas etapas padrão e mantém a descrição original em inglês da MailAmericas:
 
 | Código da MailAmericas | O que acontece com a encomenda | O Peek mostra |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ A MailAmericas oferece atendimento aos destinatários em português, espanhol e 
 
 ## Acompanhar a MailAmericas pelo Peek
 
-O Peek consulta o rastreamento da MailAmericas diretamente (recorrendo a uma verificação de navegador quando o firewall da MailAmericas retém consultas simples) e mostra a etapa atual, o histórico completo com os locais, o país de destino, a previsão de entrega quando a MailAmericas informa uma (descartando datas fictícias de 1970) e o horário de entrega. O Peek omite país de origem, nome do remetente, documento do destinatário, nome do parceiro local, fotos de comprovante e dados de pagamento, além de remover telefones do texto das movimentações. Toque em "Abrir o site de MailAmericas" para acessar links de pagamento ou abrir suporte em `mailamericas.com`.
+O Peek consulta o rastreamento da MailAmericas diretamente (recorrendo a uma verificação de navegador quando o firewall da MailAmericas retém consultas simples) e mostra a etapa atual, o histórico completo com os locais, o país de destino, a previsão de entrega quando a MailAmericas informa uma (descartando datas fictícias de 1970) e o horário de entrega. Toque em "Abrir o site de MailAmericas" para acessar links de pagamento ou abrir suporte em `mailamericas.com`.
 
 Enquanto a MailAmericas ainda não exibe registros para o código, o Peek mostra "Aguardando MailAmericas" e continua verificando; após dois dias sem resultado, exibe "Confira o código de rastreamento". O Peek verifica até a cada 10 minutos enquanto você mantém o pacote aberto ou no dia da entrega com notificações ligadas (a cada 2 minutos quando saiu para entrega hoje a partir das 6h no relógio da transportadora, ou a cada 5 minutos quando uma consulta abre um navegador, enquanto o próprio rastreador da MailAmericas responder), e de hora em hora nos demais momentos. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência. Após dois dias sem novidades (12 horas enquanto a encomenda ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Só por serviços de rastreamento, verifica de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Se uma encomenda em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito" ficar quatro dias sem nova leitura, o Peek destaca a data da última movimentação — como "Sem atualizações desde seg., 12 de out." — e mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após mais de três semanas sem atualização, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Uma remessa que ainda está em "Etiqueta criada" não recebe nenhuma das duas notas: o Peek diz "O remetente ainda não entregou a encomenda a MailAmericas."
 

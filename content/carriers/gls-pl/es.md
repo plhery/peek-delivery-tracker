@@ -3,7 +3,7 @@ title: Seguimiento GLS Poland: estados, GLS Points y taquillas
 description: Rastrea un paquete de GLS Poland: 11 o 12 dígitos y Track-ID, código postal opcional, estados, GLS Points, taquillas ORLEN y atención al cliente.
 slug: seguimiento-gls-poland
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, con sede en Głuchowo cerca de Poznań y centro de clasificación central en Stryków cerca de Łódź) gestiona unas 50 delegaciones y más de 26.000 puntos de recogida fuera de domicilio en toda Polonia, incluidos más de 18.000 GLS Points (entre ellos las 11.000 tiendas de conveniencia Żabka) y unas 8.000 taquillas compartidas 24/7 de [ORLEN Paczka](carrier:orlen-paczka). Sigue tu envío en la [página de seguimiento de GLS Poland](https://gls-group.com/PL/en/parcel-tracking/) con el número de paquete o Track-ID, o pega el número en el cuadro superior.
@@ -78,7 +78,7 @@ Pega el número en [Peek](/). Los números de 11 y 12 dígitos son compartidos p
 
 El campo «Código postal de entrega» figura como «Opcional», pero GLS solo muestra sus escaneos con él, tal como avisa la línea bajo el campo: «GLS Poland solo muestra los escaneos con el código postal de entrega.». Sin él, Peek obtiene el estado de GLS pero no los escaneos: consulta mientras tanto a otros servicios de seguimiento y la ficha del paquete ofrece «Añadir código postal». Con cuenta, Peek prueba una vez el último código postal que diste para un paquete de GLS Poland o, en su defecto, el de tu último paquete. Si GLS no encuentra el paquete con ese código postal, Peek te avisa y ofrece «Cambiar código postal». Mientras GLS espera el código postal o no encuentra el paquete con el tuyo y nada responde durante un día, Peek comprueba una vez al día; añadir o cambiar el código postal lo comprueba al instante. El código postal se envía a GLS y, si hace falta, a servicios de seguimiento, y nunca aparece en enlaces compartidos.
 
-Con el código postal ves el estado, el lugar de cada escaneo en el mapa, el día previsto, el peso, la hora de entrega y, en un GLS Point, su nombre y dirección. Se descartan tu nombre, dirección, datos de contacto, la firma y la referencia del remitente. Peek consulta el servicio en inglés de GLS en lugar de la web polaca: allí `W doręczeniu` aparece como `In delivery` y `Paczka została doręczona` como `The parcel has been delivered.`. La llegada a un GLS Point o taquilla aparece como «Listo para recoger». Las horas se leen en horario polaco.
+Con el código postal ves el estado, el lugar de cada escaneo en el mapa, el día previsto, el peso, la hora de entrega y, en un GLS Point, su nombre y dirección. Peek consulta el servicio en inglés de GLS en lugar de la web polaca: allí `W doręczeniu` aparece como `In delivery` y `Paczka została doręczona` como `The parcel has been delivered.`. La llegada a un GLS Point o taquilla aparece como «Listo para recoger». Las horas se leen en horario polaco.
 
 Peek consulta a GLS aproximadamente una vez por hora, día de reparto incluido (4 horas tras un fallo); cada 6 horas pasados siete días sin novedades en «Etiqueta creada». Mediante servicios de seguimiento únicamente, comprueba cada hora y cada 3 horas tras un día sin cambios. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 

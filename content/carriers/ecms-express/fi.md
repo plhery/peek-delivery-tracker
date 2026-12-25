@@ -3,7 +3,7 @@ title: ECMS Express seuranta: numerot, skannaukset ja jakelu
 description: Seuraa ECMS Express (易客满) -pakettia: miltä 16-merkkiset numerot näyttävät, mitä skannaukset tarkoittavat, kuka toimittaa ja kuinka tavoitat ECMS:n.
 slug: ecms-express-paketin-seuranta
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, myös ECMS Global) on kansainvälinen pikakuljetusyhtiö, joka kuljettaa paketteja verkkokauppojen puolesta. Jos kauppa lähetti tilauksesi ECMS:llä, seurantanumerossasi on 16 merkkiä ja se alkaa kirjaimilla EC, ES, AP tai AX: liitä se yllä olevaan kenttään. ECMS kuljettaa paketin ulkomaille ja tullin läpi, minkä jälkeen paikallinen kuljetusyhtiö toimittaa sen perille.
@@ -96,7 +96,7 @@ ECMS:n Contact Us -sivulla luetellaan nämä numerot englanninkielisille maille 
 
 ECMS:n kuvatarkistus on yksinumeroisten lukujen yhteen- tai vähennyslasku. Peek lukee sen itse ja yrittää epäonnistuessaan vielä kerran uudella kuvalla. Jos ECMS ei siltikään vastaa, Peek kysyy sillä välin seurantapalveluilta ja näyttää niiden hallussa olevan historian niiden omin sanoin.
 
-Peek näyttää tilan, jokaisen skannauksen kaupungin, alueen ja maan kanssa sekä kohdemaan, uusin ensin, ja kaikki ajat laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen. Se jättää pois kaupan viitenumeron ja mahdolliset maksulinkit ECMS:n kirjauksesta, eikä näytä painoa tai arvioitua toimituspäivää.
+Peek näyttää tilan, jokaisen skannauksen kaupungin, alueen ja maan kanssa sekä kohdemaan, uusin ensin, ja kaikki ajat laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen.
 
 Kun ECMS:n kirjaus nimeää Peekin tunteman paikallisen kuljetusyhtiön, Peek näyttää "Delivery with" kyseisen kuljetusyhtiön, numeroineen silloin kun ECMS:n skannaukset sellaisen antavat. Kun kyseisellä kuljetusyhtiöllä on vasta ennakkoilmoitus paketista ilman omaa skannausta, sen sijaan näkyy "Announced to …, not received yet". Jos Peek lukee tuon kuljetusyhtiön omaa seurantaa, se kysyy myös sieltä, ja heti kun kuljetusyhtiö näyttää vähintään yhtä tuoreen skannauksen kuin ECMS:n viimeisin, Peek seuraa pakettia siellä ja säilyttää ECMS:n skannaukset. Muussa tapauksessa lisää "LM Tracking No." omana pakettinaan: Peek seuraa yli 5 500 kuljetusyhtiötä.
 

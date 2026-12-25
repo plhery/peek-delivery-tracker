@@ -3,7 +3,7 @@ title: Suivi Whistl : qui livre ton colis et que faire
 description: Suivre un colis Whistl (Parcelhub) : où trouver la référence, sens des statuts, quel transporteur assure la livraison finale et qui contacter.
 slug: suivi-whistl
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Whistl, anciennement TNT Post UK, est une société britannique de livraison qui expédie des colis pour des boutiques et les confie à des transporteurs comme [Royal Mail](carrier:royal-mail), [Evri](carrier:evri) ou [DPD UK](carrier:dpd-uk) pour le dernier kilomètre. Suis ton colis sur le suivi Parcelhub de Whistl avec la référence figurant dans l’e-mail d’expédition ou le lien de suivi de la boutique, ou colle ce lien dans la case ci-dessus. Une fois le colis remis, le numéro et le suivi du transporteur final en disent généralement davantage.
@@ -96,7 +96,7 @@ Adresse-toi à la boutique puis, après remise, au transporteur ou à la poste l
 
 [Peek](/) suit plus de 5 500 transporteurs. Pour une référence à 18 caractères commençant par `L` suivie de 17 chiffres, Peek interroge directement Whistl et affiche « Whistl a ce colis. » dès que Whistl le connaît. Les autres références Whistl n’ont pas de format propre : colle plutôt un lien Whistl (`web.parcelhub.net` ou `despatch.whistl.co.uk` avec `/Tracking/reference/…`, ou `trackmyitem.whistl.co.uk` avec `/tracking/…`), qui identifie Whistl aussitôt (« Transporteur détecté »), ou ajoute la référence et choisis « Whistl » avec « Changer ». Aucun code postal n’est nécessaire. Une référence au format d’un autre transporteur (comme un numéro Royal Mail en `…GB`) suit ce transporteur, et non Whistl.
 
-Peek lit le suivi Parcelhub de Whistl. Ses horaires n’indiquent pas de fuseau : Peek les lit sur l’heure locale du lieu du scan quand Whistl en nomme un, sinon sur l’heure du Royaume-Uni, et les affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Peek affiche le statut, le numéro Whistl canonique s’il diffère de la référence, ainsi que le transporteur final et son numéro lorsqu’ils apparaissent. Il n’y a ni date de livraison prévue, ni poids, ni point de retrait.
+Peek lit le suivi Parcelhub de Whistl. Ses horaires n’indiquent pas de fuseau : Peek les lit sur l’heure locale du lieu du scan quand Whistl en nomme un, sinon sur l’heure du Royaume-Uni, et les affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Peek affiche le statut, le numéro Whistl canonique s’il diffère de la référence, ainsi que le transporteur final et son numéro lorsqu’ils apparaissent.
 
 Lorsque Whistl nomme Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK (DHL eCommerce UK), Amazon Shipping, [InPost](carrier:inpost) (Yodel compris, que Peek suit sous le nom InPost), [UPS](carrier:ups), [FedEx](carrier:fedex) ou Evri, Peek peut continuer à suivre le colis chez ce transporteur. Un colis indiqué uniquement comme DPD n’est pas relayé automatiquement : ajoute le numéro propre du transporteur. Une référence couvrant plusieurs colis n’est pas suivie : ajoute chaque numéro de colis individuel.
 

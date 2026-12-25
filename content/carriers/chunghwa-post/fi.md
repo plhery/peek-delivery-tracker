@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) seuranta: numerot ja tilat
 description: Seuraa Chunghwa Postin (Taiwan Post / 中華郵政) pakettia: 13-merkkiset TW-numerot, kiinankieliset tilat, Euroopan postiluovutus, tulli ja 0800-700-365.
 slug: chunghwa-post-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Seuraa Chunghwa Postin (Taiwan Post / 中華郵政, Taiwanin kansallinen posti) pakettia liittämällä sen 13-merkkinen kansainvälinen numero (kaksi kirjainta kuten `EE`, `RR`, `LX` tai `CP`, yhdeksän numeroa ja `TW`) yllä olevaan kenttään tai Chunghwa Postin [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) -palveluun. Heti kun merkinnät näyttävät `已出口－資料詳如右方` (viety Taiwanista), kohdemaasi kansallinen posti jatkaa samalla `TW`-numerolla — Peek tarkistaa sekä Chunghwa Postin että oman paikallisen postisi automaattisesti.
@@ -41,7 +41,7 @@ Nämä ovat skannaukset, jotka Peek tunnistaa Chunghwa Postin kiinaksi, suunnill
 | `到達寄達地投遞局` | Ulkomailta tullut lähetys saapui jakelutoimipaikkaansa Taiwanissa. |
 | `安排投遞中` | Jakelutoimipaikassa odottamassa jakelukierrokselle lähtöä. |
 | `郵件投遞中` | Jakelussa. |
-| `投遞不成功` | Toimitus epäonnistui. Syy ja mahdollinen palautus lähettäjälle näkyvät huomautuksessa, jonka Peek jättää pois: katso Chunghwa Postin seuranta. |
+| `投遞不成功` | Toimitus epäonnistui. Syy ja mahdollinen palautus lähettäjälle näkyvät perässä suluissa. |
 | `投遞成功` | Toimitettu. |
 | `出口國際郵件交寄註銷` | Vienti peruttiin, ja lähetys palaa lähettäjälle. Sen jälkeisen toimituksen Peek näyttää tilana "Returned to sender". |
 
@@ -105,7 +105,7 @@ Ulkomailta soittaessasi valitse +886 ja jätä numeroiden (03) ja (04) ensimmäi
 
 [Peek](/) tunnistaa kaksi kirjainta, yhdeksän numeroa ja `TW`:n heti Chunghwa Postiksi, kun ensimmäinen kirjain on C, E, L tai R (tai kirjaimet ovat FT, FZ tai UC) ja tarkistusnumero, yhdeksästä viimeinen, täsmää. Jos se on väärin, Peek ei pidä sitä Chunghwa Postina: tarkista numero kuitista. Myös muotoa `CSController?MAILNO=` olevat linkit Chunghwa Postin seurantaan toimivat. Peek ei pidä UH-numeroa muodon perusteella Chunghwa Postina eikä lue 14- tai 20-numeroisia kotimaan numeroita Chunghwa Postilta: liitä ne silti, sillä Peek seuraa yli 5 500 kuljetusyhtiötä.
 
-Peek lukee Chunghwa Postin kansainvälistä seurantaa ja näyttää jokaisen skannauksen sekä toimipaikan, joka sen teki (kiinaksi kirjoitettu toimipaikka nimetään paikkakuntansa mukaan, jos Peek pystyy sijoittamaan sen). Se tunnistaa yllä olevan taulukon rivien vaiheet. Peek lukee Chunghwa Postin omat skannaukset Taiwanin ajassa ja ulkomailla tehdyt skannaukset ne tehneen postin paikallisessa ajassa. Chunghwa Post ei anna arvioitua toimituspäivää tai painoa, ja Peek jättää kunkin skannauksen vieressä olevat huomautukset pois.
+Peek lukee Chunghwa Postin kansainvälistä seurantaa ja näyttää jokaisen skannauksen sekä toimipaikan, joka sen teki (kiinaksi kirjoitettu toimipaikka nimetään paikkakuntansa mukaan, jos Peek pystyy sijoittamaan sen). Se tunnistaa yllä olevan taulukon rivien vaiheet. Peek lukee Chunghwa Postin omat skannaukset Taiwanin ajassa ja ulkomailla tehdyt skannaukset ne tehneen postin paikallisessa ajassa. Chunghwa Post ei anna arvioitua toimituspäivää tai painoa.
 
 `TW`-päätteiselle numerolle Peek kysyy samalla numerolla myös sen maan kansalliselta postilta, josta seuraat sitä: Poste Italianelta Italiasta, DHL:ltä Saksasta, Correosilta Espanjasta, Royal Maililta Isosta-Britanniasta (Parcelforcelta EMS:lle). Se siirtyy kyseiseen postiin heti, kun sillä on tuoreita skannauksia, ja säilyttää Chunghwa Postin historian. Vastaavasti kun oman postisi seuranta nimeää määränpääksi Taiwanin, Peek kysyy Chunghwa Postilta postisi numerolla, ellei se ala kirjaimella U.
 

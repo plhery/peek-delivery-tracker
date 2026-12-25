@@ -3,7 +3,7 @@ title: Śledzenie R+L Carriers: numer PRO, statusy i reklamacje
 description: Śledź przesyłkę towarową R+L Carriers w USA: jak wygląda numer PRO, co oznacza każdy status śledzenia i jakie zasady obowiązują przy opóźnieniu lub szkodzie.
 slug: sledzenie-rl-carriers
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 R+L Carriers to drogowy przewoźnik ładunków towarowych w **Stanach Zjednoczonych**. W kodzie Peek odbiera towar od nadawcy, przewozi go między terminalami przeładunkowymi i doręcza z terminalu docelowego na terenie USA. Jeśli duże zamówienie albo inna przesyłka towarowa jedzie do ciebie w Stanach Zjednoczonych za pośrednictwem R+L, sprawdzasz ją po numerze PRO otrzymanym ze sklepu lub od firmy zlecającej fracht: wklej go w polu powyżej. Własna wyszukiwarka R+L to strona *Shipment Tracing* w serwisie rlcarriers.com: przyjmuje numer PRO albo identyfikator zlecenia odbioru (*Pickup Request ID*), do 25 numerów naraz, a po zalogowaniu na konto MyRLC również inne numery referencyjne.
@@ -83,7 +83,7 @@ Sam dziewięciocyfrowy kształt numeru PRO nie zdradza, że należy on do R+L, p
 
 Z literą `I` przed dziewięcioma cyframi numer pasuje do R+L Carriers oraz Australia Post: Peek odpytuje R+L, a nie Australia Post, i zapisuje przesyłkę pod R+L, gdy R+L rozpozna ten PRO. Działa również link do strony *Shipment Tracing* R+L zawierający parametr `pro=` — Peek od razu wskazuje wtedy R+L („Wykryty przewoźnik”).
 
-Peek odpytuje wyszukiwarkę R+L wyłącznie po numerze PRO, bez konta i kodu pocztowego. Pokazuje aktualny status, każdy wiersz historii (z miastem i stanem terminalu, gdy wiersz je wymienia), przewidywany dzień dostawy, nazwę odbiorcy na twojej własnej karcie przesyłki („Odbiorca”), miejscowość odbiorcy na mapie, dopóki przesyłka jest w drodze (obie ukryte na udostępnionych linkach), oraz wagę w jednostkach twojego urządzenia (w funtach na urządzeniach z amerykańskim systemem miar, w kilogramach w pozostałych krajach; R+L podaje wagę w funtach). Pomija dane nadawcy i płatnika, liczbę sztuk, referencje, rodzaj usługi, numer listu przewozowego oraz dokumenty. Wyszukiwarka R+L nie udostępnia w Peek potwierdzenia doręczenia. Przycisk „Otwórz stronę przewoźnika R+L Carriers” na karcie przesyłki otwiera dany PRO bezpośrednio w wyszukiwarce R+L.
+Peek odpytuje wyszukiwarkę R+L wyłącznie po numerze PRO, bez konta i kodu pocztowego. Pokazuje aktualny status, każdy wiersz historii (z miastem i stanem terminalu, gdy wiersz je wymienia), przewidywany dzień dostawy, nazwę odbiorcy na twojej własnej karcie przesyłki („Odbiorca”), miejscowość odbiorcy na mapie, dopóki przesyłka jest w drodze (obie ukryte na udostępnionych linkach), oraz wagę w jednostkach twojego urządzenia (w funtach na urządzeniach z amerykańskim systemem miar, w kilogramach w pozostałych krajach; R+L podaje wagę w funtach). Wyszukiwarka R+L nie udostępnia w Peek potwierdzenia doręczenia. Przycisk „Otwórz stronę przewoźnika R+L Carriers” na karcie przesyłki otwiera dany PRO bezpośrednio w wyszukiwarce R+L.
 
 Gdy wyszukiwarka R+L jest niedostępna lub nie udaje się odczytać odpowiedzi, Peek korzysta z [serwisów śledzenia](guide:universal-tracker) i prezentuje zebraną przez nie historię w ich własnym brzmieniu.
 

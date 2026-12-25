@@ -3,7 +3,7 @@ title: Tracciamento DAO: stati, daoSHOP e consegne mancate
 description: Traccia un pacco DAO in Danimarca: codice a 20 cifre, significato degli stati, consegne notturne, ritiro daoSHOP, reclami e contatti del servizio clienti.
 slug: tracciamento-dao
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DAO (Dansk Avis Omdeling) è un corriere danese che distribuisce giornali dal 1921 e consegna pacchi di negozi online davanti alla tua porta di notte oppure presso un punto di ritiro daoSHOP. Inserisci il codice del pacco nella pagina «Track your parcel» di DAO, nell’app dao oppure incollalo nella casella qui sopra. Il codice arriva nell’e-mail di spedizione del negozio o via SMS ed e-mail direttamente da DAO.
@@ -88,7 +88,7 @@ Le scansioni di DAO non hanno fuso orario: Peek le interpreta sull’orologio lo
 
 Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a DAO».
 
-Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Per un pacco inviato all’estero viene mostrato il numero del partner e, se il link DAO nomina un corriere nell’elenco di Peek, il pacco può essere seguito lì. DAO non fornisce data prevista di arrivo né peso. Peek non mostra il codice di ritiro a 5 cifre (che DAO invia via SMS/e-mail o mostra nell’app dao). Peek non può contattare DAO al posto tuo.
+Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Per un pacco inviato all’estero viene mostrato il numero del partner e, se il link DAO nomina un corriere nell’elenco di Peek, il pacco può essere seguito lì. DAO non fornisce data prevista di arrivo né peso. Peek non può contattare DAO al posto tuo.
 
 ## Domande sul tracciamento DAO
 

@@ -3,7 +3,7 @@ title: Quantium Solutions tracking: numbers, statuses and help
 description: Track a Quantium Solutions parcel: the numbers its tracker takes, what each status means, who delivers it, customs and how to reach Quantium's support.
 slug: quantium-solutions-tracking
 published: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 Quantium Solutions is an eCommerce logistics company with a presence in 10 countries in Asia Pacific. It carries online orders into, within and out of the region. Track a parcel on Quantium's [Track Your Shipments](https://track.quantiumworldwide.com/) page, or paste the number in the box above. The shop gives you the number, in its shipping email or on your order page.
@@ -57,7 +57,7 @@ Quantium sells shops four cross-border services:
 | Q-Speed | tracked, priority | postal | 3 to 7 days | the receiver's (DDU) |
 | Q-Sure | tracked | commercial | 2 to 5 days | the shipper's or the receiver's (DDP or DDU) |
 
-Peek doesn't show which service your parcel uses: ask the shop.
+Ask the shop which service your parcel uses.
 
 **In Asia.** Quantium's own last-mile services offer doorstep delivery, pickup at post offices, parcel lockers and more than 3,000 pickup points across Asia, and cash or electronic payment on delivery. Its Regular delivery takes 2 to 4 days.
 
@@ -100,7 +100,7 @@ For an online order, ask the shop first: it booked the delivery and is Quantium'
 
 A link to Quantium's tracker with `trackno=` works too: Peek takes the number from it and names Quantium Solutions straight away.
 
-Peek shows Quantium's status, each line in Quantium's words as in the table above, and the destination country. It leaves out the customer reference, the partner's tracking number and the origin the tracker prints. Quantium gives no place for each line, no expected delivery date, weight or proof of delivery, so Peek shows none. "Open the Quantium Solutions website" opens the number on Quantium's tracker.
+Peek shows Quantium's status, each line in Quantium's words as in the table above, and the destination country. Quantium gives no place for each line, no expected delivery date, weight or proof of delivery, so Peek shows none. "Open the Quantium Solutions website" opens the number on Quantium's tracker.
 
 Quantium's times carry no time zone, so Peek reads them on the destination's clock for a parcel to Singapore, Malaysia, Thailand or Australia (Sydney time for Australia); for another country, on Singapore time up to the arrival line (`Shipment arrived at destination port: Arrive Destination`), then on the destination country's time (one zone per country, New York's for the United States). It shows every time in your device's time zone, so a line scanned on another country's clock can be a few hours off.
 

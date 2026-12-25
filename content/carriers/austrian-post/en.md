@@ -3,7 +3,7 @@ title: Austrian Post tracking: numbers, statuses and pickup
 description: Track an Austrian Post parcel in English: 22-digit, 24-digit, JJATA and AT numbers, status meanings, yellow notices, Poststation pickup and hotline.
 slug: austrian-post-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Austrian Post (Österreichische Post AG, based in Vienna) is Austria's national postal operator. Paste your tracking number in the box above, enter it on `post.at` (which has an English switch) or open the Post App to follow your parcel. Look for the tracking number in the shop's shipping email, in Austrian Post's e-notification or on the yellow notice left after a missed delivery.
@@ -98,7 +98,7 @@ For 22 digits (other than shapes another carrier names straight away, such as [C
 
 If Peek names no carrier, pick Austrian Post with "Change" while adding or "Change carrier" on an added parcel. Peek can track only 14-, 22- or 24-digit numbers, `JJATA` and 16 digits, or valid 13-character postal numbers at Austrian Post; for any other number it says "Austrian Post doesn’t issue numbers like this one". A `post.at` tracking link names Austrian Post at once.
 
-**What Peek shows.** Peek shows the status, the history with each facility on a map, the weight, the dimensions, the delivery time and an expected delivery (a day or a span of days, or a time window) while the parcel is accepted or in distribution; once it's out for delivery, only a time window for that day. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows a parcel as "Ready for pickup", but shows no pickup location or sender. Tap "Open the Austrian Post website" to open `post.at`'s tracking page.
+**What Peek shows.** Peek shows the status, the history with each facility on a map, the weight, the dimensions, the delivery time and an expected delivery (a day or a span of days, or a time window) while the parcel is accepted or in distribution; once it's out for delivery, only a time window for that day. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Tap "Open the Austrian Post website" to open `post.at`'s tracking page.
 
 **How often Peek checks.** While Austrian Post's own tracker answers, Peek checks at most once an hour — even while you have the parcel open — and up to every 20 minutes on the day Austrian Post shows the parcel out for delivery while you have it open or notifications are on (otherwise hourly). After seven days without news at "Label created", or when the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery; after a failed check, Peek waits at least an hour. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 20 minutes on the day the parcel is out for delivery while you have it open or notifications are on.
 

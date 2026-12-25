@@ -3,7 +3,7 @@ title: Rastreio Mainfreight: números de carga e estados
 description: Rastreia um envio Mainfreight na Nova Zelândia, Austrália, Estados Unidos ou Europa: números, estados em português, alfândega e Peek.
 slug: rastreio-mainfreight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Mainfreight transporta carga por estrada, ar e mar. O catálogo do Peek lista-a para a Nova Zelândia (o seu país de origem), Austrália e Estados Unidos; o seu rastreio cobre ainda transporte rodoviário na Europa e movimentos de contentores. Para acompanhar carga ou um artigo volumoso enviado pela Mainfreight, cola na caixa acima o número fornecido por quem reservou o transporte. O rastreio oficial da Mainfreight fica em www.mainfreight.com.
@@ -112,7 +112,7 @@ Nenhum outro número indica Mainfreight automaticamente ao Peek. Cola-o na mesma
 
 O Peek não precisa de conta nem de código postal. Se a pesquisa da Mainfreight não encontrar 11 dígitos, o Peek testa em simultâneo os serviços da Nova Zelândia, Austrália e Estados Unidos; se mais de um conhecer o número, o Peek não consegue distinguir qual é o teu envio. Num house bill, master bill ou referência do remetente, o Peek apresenta o código principal sob «Mainfreight segue a encomenda com o número».
 
-O Peek mostra o estado, cada passo no texto da Mainfreight com local e o peso nas tuas unidades quando indicado. Ficam de fora contactos de delegação, códigos postais, referência do remetente e documentos. «Abrir o site de Mainfreight» abre o número no rastreio da Mainfreight. Quando esse rastreio não responde ou não é legível, o Peek consulta [serviços de seguimento](guide:universal-tracker) e mostra o histórico nas palavras deles.
+O Peek mostra o estado, cada passo no texto da Mainfreight com local e o peso nas tuas unidades quando indicado. «Abrir o site de Mainfreight» abre o número no rastreio da Mainfreight. Quando esse rastreio não responde ou não é legível, o Peek consulta [serviços de seguimento](guide:universal-tracker) e mostra o histórico nas palavras deles.
 
 Os passos rodoviários com indicação de fuso horário da Nova Zelândia, Austrália ou EUA (`NZDT`, `AEST`, `PST`, etc.) fornecem a hora exata. Os restantes não têm fuso: o Peek lê-os na hora do local ou dos passos vizinhos quando a conhece, ou então na hora da Nova Zelândia (é o caso do transporte europeu e dos marcos aéreos e marítimos, cuja hora pode então desviar-se várias horas), e converte-os para o teu fuso horário (o histórico termina com «Horas no teu fuso horário:» seguido do nome).
 

@@ -3,7 +3,7 @@ title: UPS seguimiento en España: número 1Z, estados y aduanas
 description: Seguimiento de UPS en España (ups.com): número 1Z, qué significa Exception y cada escaneo, UPS Access Point, aduanas (3 € + 2 €) y cómo reclamar.
 slug: ups-seguimiento
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Para el seguimiento de un paquete de UPS en España (United Parcel Service), pega su número (suele empezar por `1Z` y tener 18 caracteres) —o un enlace de seguimiento de ups.com— en la casilla de arriba, o consúltalo directamente en ups.com. El número te lo da la tienda en el correo de envío o en la página del pedido.
@@ -60,7 +60,7 @@ Si compraste en una tienda, es ella quien responde de que el paquete te llegue, 
 
 Según la guía de la CNMC sobre los derechos de los usuarios postales, el envío de paquetes es un servicio postal, también el urgente, y son usuarios tanto el remitente como el destinatario. La reclamación por pérdida, robo o daños se presenta ante el operador con el que se contrató el envío, en los seis meses siguientes a su admisión, y el operador tiene un mes para responder, o tres si el envío es internacional. Si no hay respuesta o no te convence, puedes acudir a una Oficina Municipal de Información al Consumidor, a la dirección de consumo de tu comunidad autónoma, a una asociación de consumidores o a una Junta Arbitral de Consumo.
 
-**¿Pone `DELIVERED` y no está?** La página de UPS puede mostrar dónde se dejó el paquete (`Left at: Front Door`, por ejemplo) y una prueba de entrega, que Peek no guarda. Míralo en ups.com y después habla con la tienda. Más en [paquete entregado pero no recibido](guide:delivered-not-received) y [paquete perdido](guide:lost-parcel).
+**¿Pone `DELIVERED` y no está?** La página de UPS puede mostrar dónde se dejó el paquete (`Left at: Front Door`, por ejemplo) y una prueba de entrega. Míralo en ups.com y después habla con la tienda. Más en [paquete entregado pero no recibido](guide:delivered-not-received) y [paquete perdido](guide:lost-parcel).
 
 ## Seguimiento de UPS con Peek
 
@@ -68,7 +68,7 @@ Según la guía de la CNMC sobre los derechos de los usuarios postales, el enví
 
 Para leer los datos, el servidor de Peek abre la página de seguimiento de ups.com en un navegador: con el paquete abierto o el día de entrega con notificaciones activas, hasta una vez cada 10 minutos, y cada 5 minutos desde las 6:00, hora local, el día en que UPS escanea el paquete en reparto, mientras responda el propio seguimiento de UPS (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); si no, cada hora. El día de entrega, tras unas horas sin novedades, Peek consulta con menos frecuencia, salvo que haya una franja horaria. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si UPS rechaza la consulta, o solo se puede leer el estado, los servicios de seguimiento completan el historial. Ves el estado, cada escaneo en un mapa con su lugar y su hora exacta, el día de entrega previsto (nunca una franja horaria), la hora de entrega, el país de destino y, mientras el paquete espera, el nombre y la dirección del Access Point. Las notificaciones las eliges tú: cada escaneo, los pasos importantes o solo el día de entrega.
 
-Peek no muestra la prueba de entrega, dónde se dejó el paquete ni la foto, y UPS no le da ni el peso ni el remitente. La mayoría de los escaneos salen en el inglés de UPS, pero los más habituales aparecen en español: `Shipper created a label, UPS has not received the package yet.` como «Etiqueta de envío creada», `Arrived at Facility` como «Llegada a una instalación del transportista» (el escaneo de origen de UPS, con el mismo texto, como «Admitido por el transportista»), `Processing at UPS Facility` como «En proceso en una instalación del transportista» y `DELIVERED` como «Entregado». Si en Estados Unidos UPS pasa un paquete Ground Saver al servicio postal estadounidense ([USPS](carrier:usps)) e indica su número, Peek lo sigue allí en cuanto este muestra movimiento («Entrega con USPS»).
+UPS no le da a Peek ni el peso ni el remitente. La mayoría de los escaneos salen en el inglés de UPS, pero los más habituales aparecen en español: `Shipper created a label, UPS has not received the package yet.` como «Etiqueta de envío creada», `Arrived at Facility` como «Llegada a una instalación del transportista» (el escaneo de origen de UPS, con el mismo texto, como «Admitido por el transportista»), `Processing at UPS Facility` como «En proceso en una instalación del transportista» y `DELIVERED` como «Entregado». Si en Estados Unidos UPS pasa un paquete Ground Saver al servicio postal estadounidense ([USPS](carrier:usps)) e indica su número, Peek lo sigue allí en cuanto este muestra movimiento («Entrega con USPS»).
 
 ## Preguntas sobre el seguimiento de UPS
 

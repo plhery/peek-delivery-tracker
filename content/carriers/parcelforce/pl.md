@@ -3,7 +3,7 @@ title: Śledzenie Parcelforce Worldwide: statusy, cło i kontakt
 description: Śledź przesyłkę Parcelforce Worldwide: gdzie znaleźć numer, co oznaczają statusy, opcje doręczenia, opłaty celne i kontakt z obsługą Royal Mail.
 slug: sledzenie-parcelforce-worldwide
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Parcelforce Worldwide należy do grupy [Royal Mail](carrier:royal-mail) Group, dlatego przesyłkę Parcelforce sprawdzisz na stronie Track your item w serwisie Royal Mail albo wklejając numer w polu powyżej. Numer pochodzi ze sklepu lub od nadawcy — najczęściej z e-maila potwierdzającego zamówienie.
@@ -72,7 +72,7 @@ Reklamację lub skargę złóż bezpośrednio przez stronę Parcelforce.
 
 Peek odczytuje Parcelforce ze strony Royal Mail, otwierając ją w prawdziwej przeglądarce na serwerze, więc sprawdzenie trwa dłużej i może się nie udać, gdy strona blokuje automatyczne wizyty. Peek próbuje wtedy uniwersalnych usług śledzenia, które jednak mają niewiele danych dla Parcelforce.
 
-Peek pokazuje status, każdy skan z lokalizacją (bez kodów pocztowych), przewidywany dzień doręczenia, godzinę doręczenia oraz kraj docelowy. Skan zagraniczny bez strefy czasowej nie otrzymuje daty; pozostałe przeliczane są na twoją strefę czasową („Godziny w twojej strefie czasowej:”). Przy eksporcie pod numerem typu `EA482917367GB` Peek może też zapytać pocztę narodową kraju docelowego podanego przez Parcelforce (a gdy go nie podaje, pocztę kraju, w którym cię umiejscawia, poza Wielką Brytanią) i przejść na jej śledzenie, gdy tylko pokaże skan nie starszy niż ostatni skan Parcelforce.
+Peek pokazuje status, każdy skan z lokalizacją, przewidywany dzień doręczenia, godzinę doręczenia oraz kraj docelowy. Skan zagraniczny bez strefy czasowej nie otrzymuje daty; pozostałe przeliczane są na twoją strefę czasową („Godziny w twojej strefie czasowej:”). Przy eksporcie pod numerem typu `EA482917367GB` Peek może też zapytać pocztę narodową kraju docelowego podanego przez Parcelforce (a gdy go nie podaje, pocztę kraju, w którym cię umiejscawia, poza Wielką Brytanią) i przejść na jej śledzenie, gdy tylko pokaże skan nie starszy niż ostatni skan Parcelforce.
 
 Dopóki masz przesyłkę otwartą w Peek — lub w dniu doręczenia z włączonymi powiadomieniami — Peek sprawdza nawet co 10 minut, a od 6:00 czasu brytyjskiego (lub na pół godziny przed otwarciem okna czasowego, gdy Parcelforce je podaje) w dniu skanu w doręczenie nawet co 5 minut, dopóki tracker Parcelforce odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym, oraz po dwóch dniach bez wiadomości (12 godzin przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”), co godzinę; po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Po czterech dniach bez nowego skanu dla przesyłki w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Parcelforce Worldwide o pomoc” do strony kontaktowej Parcelforce. Umieszcza skany na mapie i wysyła wybrane alerty („Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”).
 

@@ -3,7 +3,7 @@ title: Seguimento ePost Global: números EPG, estados e entrega
 description: Segue uma encomenda ePost Global: formato dos códigos EPG, significado dos estados em inglês, quem entrega em Portugal e como acompanhar no Peek.
 slug: seguimento-epost-global
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A ePost Global (`epostglobalshipping.com`) é um consolidador internacional de encomendas e correio sediado nos Estados Unidos (`11137 Warland Drive, Cypress, CA 90630, USA`). Criada a partir da divisão *Express Postal Options (XPO)* da R.R. Donnelley e com mais de 25 anos de operação transfronteiriça, recebe as encomendas nos seus centros de processamento norte-americanos, trata do transporte aéreo e do desalfandegamento e entrega a última milha através de mais de 100 operadores postais e transportadoras em mais de 200 países e territórios (além de envios domésticos nos EUA e no Canadá através da rede `eDGE`). Os seus números começam por `EPG`: cola o teu na caixa acima. Os portais próprios de seguimento são `epgtrack.com` (*EPG Track*) e `ppxtrack.com` (*PPX Track*); no catálogo do Peek também encontras a ePost Global pesquisando `ePostGlobal`, `EPG`, `PPX Track`, `PPXTrack`, `RR Donnelley`, `RRD Donnelley` ou `RRD International Logistics`.
@@ -99,7 +99,7 @@ Segundo `epostglobalshipping.com`:
 
 O [Peek](/) identifica de imediato um código composto por `EPG` e 10 a 15 algarismos («Transportadora detetada») e consulta `epgtrack.com` sem conta nem código postal. Também aceita ligações de `epgtrack.com` ou `ppxtrack.com`, extraindo o número (o primeiro se `?id=` tiver vários). Se só tiveres o número da transportadora parceira, cola-o na mesma: o Peek acompanha mais de 5 500 transportadoras.
 
-O Peek mostra o estado, cada leitura com o seu local, o país de destino e o parceiro com o respetivo número quando a ePost Global os indica. Deixa de fora a barra de progresso, códigos postais, números de armazém ou porta, a referência do cliente e cartas de porte aéreo (`MAWB`); como `epgtrack.com` não dá data prevista de entrega, peso nem comprovativo de entrega, o Peek não apresenta nenhum. O botão «Abrir o site de ePost Global» abre o teu código diretamente em `epgtrack.com`.
+O Peek mostra o estado, cada leitura com o seu local, o país de destino e o parceiro com o respetivo número quando a ePost Global os indica. Como `epgtrack.com` não dá data prevista de entrega, peso nem comprovativo de entrega, o Peek não apresenta nenhum. O botão «Abrir o site de ePost Global» abre o teu código diretamente em `epgtrack.com`.
 
 O localizador apresenta as horas sem fuso horário. O Peek lê `Parcel Received and Processing` e `Parcel Shipped` pelo relógio do estado norte-americano do centro quando todo o estado partilha o mesmo fuso, os registos sem país da PostNL pela hora da PostNL, as linhas da rede europeia da GLS pela hora da Europa Central e as do parceiro britânico da Royal Mail pela hora do Reino Unido; as restantes linhas são datadas pelo local ou pela etapa da viagem. Todas as horas aparecem no fuso horário do teu dispositivo e, em `peektracker.com` bem como nas aplicações iPhone e Android, o histórico termina com «Horas no teu fuso horário: …».
 

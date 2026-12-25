@@ -3,7 +3,7 @@ title: Tracciamento Memphis Courier: codici M-MIA, dogana e aiuto
 description: Traccia le importazioni Memphis Courier dagli USA al Brasile: codici M-MIA, stati aeroporto GRU e ANVISA, regole CPF e contatti ufficiali.
 slug: tracciamento-memphis-courier
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 Memphis Courier è una società logistica 100 % brasiliana con oltre 25 anni di esperienza nella gestione di spedizioni espresse e formali di import ed export. Dal proprio terminal corriere presso l’Aeroporto Internazionale di Guarulhos (GRU) e dalla sede di San Paolo offre trasporto aereo, sdoganamento presso la Receita Federal, sdoganamento sanitario presso ANVISA (incluse le importazioni di cannabis medica ai sensi delle norme RDC 660 e RDC 327 per medicinali prodotti negli Stati Uniti, in Europa, in Colombia e in Uruguay) e consegna in tutto il Brasile.
@@ -49,7 +49,7 @@ Una volta svincolato dalla dogana (`CLA`), la distribuzione nazionale copre tutt
 
 Incolla un codice `M...MIA` in Peek e Peek lo abbina automaticamente a Memphis Courier appena il vettore risponde. Se devi scegliere o cambiare corriere manualmente, usa **Cambia** quando aggiungi il pacco oppure **Cambia corriere** dalla schermata di tracciamento.
 
-Peek interroga direttamente il servizio pubblico di tracciamento Memphis Courier tramite l’[adattatore open source Memphis Courier di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/memphis-courier). Legge codice, dicitura portoghese, località e peso totale in chilogrammi quando disponibile. Memphis Courier fornisce ogni orario come ora locale e indica lo scarto da UTC solo quando l’orario termina con esso. Peek mantiene quello scarto; altrimenti data la scansione nel fuso del luogo (ora di New York per `Estados Unidos`, ora di San Paolo per `SP` o `Brasil`), una scansione senza luogo nel fuso della scansione vicina, altrimenti sull’ora di San Paolo, e mostra ogni scansione con l’ora del tuo dispositivo. I dati visibili sul portale clienti come note interne, numero di colli, CAP, destinazione e documenti doganali allegati restano sul sito di Memphis Courier.
+Peek interroga direttamente il servizio pubblico di tracciamento Memphis Courier tramite l’[adattatore open source Memphis Courier di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/memphis-courier). Legge codice, dicitura portoghese, località e peso totale in chilogrammi quando disponibile. Memphis Courier fornisce ogni orario come ora locale e indica lo scarto da UTC solo quando l’orario termina con esso. Peek mantiene quello scarto; altrimenti data la scansione nel fuso del luogo (ora di New York per `Estados Unidos`, ora di San Paolo per `SP` o `Brasil`), una scansione senza luogo nel fuso della scansione vicina, altrimenti sull’ora di San Paolo, e mostra ogni scansione con l’ora del tuo dispositivo.
 
 Peek raggruppa i 12 codici Memphis Courier in fasi chiare: **Etichetta creata** per `FLT`, **In transito** da `CHK` fino ad `AAZ` e nuovamente dopo lo svincolo doganale `CLA` (i codici di Memphis Courier passano direttamente dalla creazione ordine al transito nel centro di distribuzione senza un codice separato **Preso in carico**), **In dogana** per `BRP`, `HOC` e `ANV`, e **Consegnato** non appena appare `DLV`.
 

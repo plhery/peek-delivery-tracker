@@ -3,7 +3,7 @@ title: DPD UK 英国快递查询：14 位单号、状态与自提点
 description: 查询英国 DPD UK 包裹：14 位单号在哪里找、英语状态说明、Predict 派送选项、Pickup 门店自提以及客服联系方式。
 slug: dpd-uk-tracking
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK 是一家英国包裹快递公司，为众多网店提供派送服务。你可以在 [DPD 查询页面](https://track.dpd.co.uk/)输入包裹单号和邮编查询，或直接把单号粘贴到上方查询框。单号来自发货商家、DPD 发送的短信或邮件，以及“sorry we missed you”未妥投通知卡。
@@ -38,7 +38,7 @@ DPD UK 查询页仅提供英文版本。以下是大多数包裹依次会出现�
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | 你已改约其他派送日期（有时附带具体时间）；日期和时间因件而异。 | 保持之前的状态 |
 | `Your parcel will be with you today`、`Your parcel will be with you today between 14:18 and 15:18` | 今日派送中，若 DPD 给出预计送达时段会一并注明；时段因件而异。 | “派送中” |
 | `As requested, your parcel will now be left in your selected safe place` | 你（或你的 DPD App 偏好设置）指定了安全放置点，司机将把包裹放在那里。 | 保持之前的状态 |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | 司机未能送达，将于所示日期再次派送（日期因件而异）。DPD 原文还会列出司机姓名，Peek 会将其隐去。 | “派送未成功” |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | 司机未能送达，将于所示日期再次派送（日期因件而异）。DPD 原文还会列出司机姓名。 | “派送未成功” |
 | `Your parcel has been delivered` | 已送达；标题还会补充送达日期和时间。 | “已签收” |
 | `Your parcel is waiting for you at home (left in safe place)` | 已送达并放在你指定的安全放置点。 | “已签收” |
 | `Your delivery has been cancelled` | 寄件人已取消该次派送，DPD 会请你联系所示商家。 | “需要留意” |
@@ -82,7 +82,7 @@ dpd.co.uk 公布的联系方式如下：
 
 DPD UK 的扫描记录不带时区：Peek 按英国时间解析，换算为你设备的时区后按 DPD 原轨迹展示。在 peektracker.com 以及 iPhone 和 Android App 中，轨迹末尾会注明“时间按你所在的时区显示：”及对应时区名称。已取消的派送会显示为“需要留意”，支持开启状态变化通知。
 
-DPD 不提供扫描地点，Peek 也不读取 DPD 的预计派送日或 Predict 1 小时时段，并会隐去参考号和签收照片。Peek 会按 DPD 页面上的名称以“来自 …”显示下单商家，但由寄件人在 Pickup Shop 自投的包裹除外（预订该面单的账号并非实际发件方；在退货面单上，该账号就是包裹退回的商家）。DPD 会在数月后复用旧单号，因此旧单号可能会查到更新的包裹。
+DPD 不提供扫描地点。Peek 会按 DPD 页面上的名称以“来自 …”显示下单商家，但由寄件人在 Pickup Shop 自投的包裹除外（预订该面单的账号并非实际发件方；在退货面单上，该账号就是包裹退回的商家）。DPD 会在数月后复用旧单号，因此旧单号可能会查到更新的包裹。
 
 在你打开包裹页面时，或在派送当天开启了通知时，Peek 最高每 10 分钟检查一次；在 DPD 标注今日派送的当天，只要 DPD UK 自己的查询系统有响应，自英国时间早上 6 点起最高每 2 分钟检查一次（当查询需在浏览器中打开 DPD UK 追踪页时为每 5 分钟一次）；其余时候每小时检查一次。仅通过物流查询服务时，每小时检查一次，连续一天无新动态后每 3 小时一次，派送当天在同样条件下最高每 15 分钟一次。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），改为每小时检查一次；停在“已生成面单”七天无新动态后，改为每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。通知支持“每次扫描”、“重要环节”（派送、自提、清关、派送未成功与退件）或“仅派送当天”。Peek 无法代你更改派送，请在 DPD 网站或 App 中操作。
 

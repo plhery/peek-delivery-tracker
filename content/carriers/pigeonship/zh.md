@@ -3,7 +3,7 @@ title: PigeonShip 追踪：18 位单号、实时状态与美加末端派送
 description: 追踪美国与加拿大 PigeonShip 当日达及末端派送包裹：18 位字母数字单号、实时追踪页状态、截止送达时间、送达照片与客服联系方式。
 slug: pigeonship-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip 是一家业务覆盖美国与加拿大的末端派送承运商，在美国犹他州普罗沃（Provo）和加拿大安大略省奥克维尔（Oakville）设有办事处。零售商、电商卖家及本地商家通过 PigeonShip 开展当日达、次日达及区域电商派送，旗下服务包括 **Pigeon Flex**（2–5 天全国派送）、**Pigeon Express**（2 天全国派送）、**Pigeon Connect**（按需当日达）以及 **Pigeon Flash**（预约当日达）。
@@ -70,7 +70,7 @@ PigeonShip 的收件人实时追踪页仅提供状态摘要，显示当前订单
 
 ### 在哪里可以查看 PigeonShip 的送达照片？
 
-Peek 不存储也不显示 PigeonShip 的送达照片。包裹标记为已送达后，请打开邮件或短信中的原始 `admin.pigeonship.com/shipping/tracking/package/...` 链接，在完成页面查看照片。
+包裹标记为已送达后，请打开邮件或短信中的原始 `admin.pigeonship.com/shipping/tracking/package/...` 链接，在完成页面查看照片。
 
 ### PigeonShip 里的 `Assigned` 状态是什么意思？
 

@@ -3,7 +3,7 @@ title: ECMS Express praćenje: brojevi, skeniranja i ko dostavlja
 description: Pratite paket ECMS Express (易客满): kako izgledaju 16-znakovni brojevi, značenje skeniranja, ko dostavlja i kako kontaktirati ECMS.
 slug: ecms-express-pracenje-posiljke
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, takođe ECMS Global) međunarodna je ekspresna kompanija koja prevozi pakete za internet prodavnice. Ako je prodavnica poslala vašu porudžbinu preko ECMS-a, broj ima 16 znakova i počinje sa EC, ES, AP ili AX: nalepite ga u polje iznad. ECMS prevozi paket u inostranstvo i kroz carinu, a zatim ga isporučuje lokalni prevoznik.
@@ -96,7 +96,7 @@ Stranica Contact Us kompanije ECMS navodi ove brojeve za zemlje engleskog govorn
 
 Slikovna provera ECMS-a je zadatak sabiranja ili oduzimanja jednocifrenih brojeva. Peek ga sam čita i, ako to ne uspe, pokušava još jednom sa novom slikom. Kada ECMS i dalje ne odgovara, Peek u međuvremenu proverava servise za praćenje i prikazuje istoriju koju oni imaju, njihovim rečima.
 
-Peek prikazuje status, svako skeniranje sa gradom, regionom i državom, kao i zemlju odredišta, najnovija prva, sa svim vremenima u vremenskoj zoni vašeg uređaja; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava redom „Times are in your time zone:” i njenim nazivom. Izostavlja referencu prodavnice i sve linkove za plaćanje iz zapisa ECMS-a i ne prikazuje težinu niti očekivani datum dostave.
+Peek prikazuje status, svako skeniranje sa gradom, regionom i državom, kao i zemlju odredišta, najnovija prva, sa svim vremenima u vremenskoj zoni vašeg uređaja; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava redom „Times are in your time zone:” i njenim nazivom.
 
 Kada zapis ECMS-a imenuje lokalnog prevoznika kog Peek poznaje, Peek prikazuje „Delivery with” tog prevoznika, sa njegovim brojem kada ga skeniranja ECMS-a daju. Dok taj prevoznik ima samo najavu paketa bez sopstvenog skeniranja, umesto toga prikazuje „Announced to …, not received yet”. Ako Peek čita sopstveno praćenje tog prevoznika, pita i njega, a čim taj prevoznik prikaže skeniranje bar jednako sveže kao poslednje ECMS-ovo, Peek prati paket tamo i čuva ECMS-ova skeniranja. Inače dodajte „LM Tracking No.” kao zaseban paket: Peek prati više od 5.500 prevoznika.
 

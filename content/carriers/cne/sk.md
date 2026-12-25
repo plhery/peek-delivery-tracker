@@ -3,7 +3,7 @@ title: Sledovanie CNE Express: čísla 3A5V, stavy a kontakt
 description: Sledujte zásielku CNE Express (递一物流) z Číny: formát 3A5V…, stavy Arrived at destination a colnica, miestni partneri, dodacia lehota a kontakt.
 slug: cne-express-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledujte zásielku CNE Express (递一物流, CNE EXPRESS CO LTD, spoločnosť založená v Šanghaji v roku 2003) z Číny vložením jej čísla v tvare `3A5V` + 9 číslic do poľa vyššie alebo do [anglického sledovania CNE](https://www.cne.com/en/track). CNE posiela cezhraničné objednávky pre predajcov na eBay, Walmart, TikTok, Temu a SHEIN a záverečné doručenie odovzdáva miestnym partnerom, ako sú USPS, Royal Mail, DHL, La Poste, Evri, GLS alebo DPD — pozrite si `Last mile number` v časti `Shipment Information` na webe CNE alebo nechajte Peek rozpoznané odovzdania sledovať automaticky.
@@ -103,7 +103,7 @@ CNE neuvádza e-mail zákazníckej podpory; jej ďalšie pobočky po Číne slú
 
 [Peek](/) rozpozná CNE Express ihneď z čísla 3A5V ("Detected carrier"). Sledovací odkaz cne.com s `?no=` zaradí zásielku pod CNE Express bez ohľadu na tvar čísla; ak odkaz obsahuje viac čísel, Peek vezme prvé. Vložte aj akékoľvek iné číslo CNE: Peek sleduje viac ako 5 500 dopravcov. Keď tvar čísla sedí viacerým dopravcom, Peek zobrazí "Checking tracking services…", kým sa pýta; keď nesedí žiadnemu, vyhľadá ho po pridaní. Ak Peek CNE neuvedie, ťuknite na "Change" a vyberte CNE Express v časti "All carriers" (vyhľadávanie CNE alebo 递一物流 ju nájde tiež) alebo použite "Change carrier" pri už pridanej zásielke.
 
-Peek číta vlastné sledovanie CNE: stav, každý riadok s miestom, cieľovú krajinu a doručujúceho dopravcu, keď CNE uvedie jedného z troch vyššie s jeho číslom. Riadok `Arrived at destination` a riadok CNE o odovzdaní miestnemu dopravcovi číta v pekinskom čase, pri ostatných riadkoch určí čas podľa miesta alebo úseku prepravy a všetky časy zobrazuje v časovom pásme vášho zariadenia. Číslo objednávky predajcu, web a telefón doručujúceho dopravcu ani doklad o doručení od CNE nezahrnie. CNE neposkytuje predpokladaný dátum doručenia ani hmotnosť.
+Peek číta vlastné sledovanie CNE: stav, každý riadok s miestom, cieľovú krajinu a doručujúceho dopravcu, keď CNE uvedie jedného z troch vyššie s jeho číslom. Riadok `Arrived at destination` a riadok CNE o odovzdaní miestnemu dopravcovi číta v pekinskom čase, pri ostatných riadkoch určí čas podľa miesta alebo úseku prepravy a všetky časy zobrazuje v časovom pásme vášho zariadenia. CNE neposkytuje predpokladaný dátum doručenia ani hmotnosť.
 
 Keď CNE vymenuje doručujúceho dopravcu a poskytne jeho číslo, Peek sa opýta aj toho dopravcu: jedného z troch vyššie, pošty vašej krajiny pri poštovom čísle zásielky (dve písmená, deväť číslic, dve písmená), alebo jediného dopravcu, na ktorého tvar čísla ukazuje. Len čo tento dopravca zobrazí sken aspoň taký čerstvý ako najnovší od CNE, Peek sleduje zásielku tam a históriu CNE zachová.
 

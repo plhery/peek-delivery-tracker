@@ -3,7 +3,7 @@ title: CTTYEX praćenje: CTTY brojevi, skenovi i pekinško vreme
 description: Pratite CTTYEX (诚泰通运) pošiljku iz Kine: format CTTY…CN od 16 znakova, pekinško vreme, greška „查询不到“, predaja lokalnoj dostavi i podrška.
 slug: cttyex-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Pratite pošiljku iz Kine službe CTTYEX (Shenzhen Chengtai Tongyun International Logistics / 深圳诚泰通运国际物流, koja navodi da je osnovana 2011. godine) tako što ćete u polje iznad ili na stranici [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) uneti njen 16-znakovni broj `CTTY` + deset cifara + `CN` (samo velika slova, pošiljke iz poslednja dva meseca). CTTYEX prevozi pakete avionom za prodavce na platformama kao što su Amazon, Wish, Tophatter, VOVA i Shopify i beleži svaki sken — čak i lokalne skenove u vašoj zemlji — po pekinškom vremenu (`UTC+8`), koje Peek pretvara u vremensku zonu vašeg uređaja.
@@ -90,7 +90,7 @@ Stranica CTTYEX-a [联系我们 (kontaktirajte nas)](https://www.cttyvip888.com/
 
 [Peek](/) prepoznaje CTTYEX na osnovu samog broja: CTTY, deset cifara i CN oblik je koji ne koristi nijedan drugi prevoznik kog Peek prati. Možete da nalepite i link ka sistemu za praćenje na cttyvip888.com koji sadrži broj posle `nos=`.
 
-Peek čita pošiljku sa sistema za praćenje CTTYEX-a: njen status, skenove i zemlju u koju putuje. Kada red počinje gradom, ili gradom i saveznom državom, Peek to postavlja kao mesto skena i uklanja ZIP kod; grad centra za obradu ostaje u tekstu. Peek takođe uklanja brojeve telefona. Dupli redovi prikazuju se jednom, a svaki sken ostaje na engleskom jeziku CTTYEX-a. Svako vreme čita se kao pekinško i prikazuje u vremenskoj zoni vašeg uređaja, tako da se datumi poklapaju sa vašim danom; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava tekstom „Times are in your time zone:“ i nazivom vaše vremenske zone.
+Peek čita pošiljku sa sistema za praćenje CTTYEX-a: njen status, skenove i zemlju u koju putuje. Kada red počinje gradom, ili gradom i saveznom državom, Peek to postavlja kao mesto skena; grad centra za obradu ostaje u tekstu. Dupli redovi prikazuju se jednom, a svaki sken ostaje na engleskom jeziku CTTYEX-a. Svako vreme čita se kao pekinško i prikazuje u vremenskoj zoni vašeg uređaja, tako da se datumi poklapaju sa vašim danom; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava tekstom „Times are in your time zone:“ i nazivom vaše vremenske zone.
 
 Status u Peeku prati najnoviji sken koji razume, a zbirni status samo kada ne razume nijedan. `Order information received` računa se kao „Label created“, dva reda prijemne tačke kao „Received by carrier“, `Import customs clearance` kao „At customs“, `Accepted at logistics carrier Regional Destination Facility` i `Internationaliy Package received at processing center` kao „In transit“, a `Delivered` kao „Delivered“. Red koji Peek ne poznaje tumači se po rečima, pa se red koji navodi da je pošiljka dostavljena računa kao dostavljena.
 

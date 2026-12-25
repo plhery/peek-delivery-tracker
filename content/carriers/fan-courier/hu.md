@@ -3,7 +3,7 @@ title: FAN Courier csomagkövetés: AWB szám, státuszok és FANbox
 description: Kövesd FAN Courier csomagodat Romániában: hol találod a 13 jegyű AWB számot, státuszok jelentése, FANbox csomagautomaták (36 óra), sikertelen kézbesítés.
 slug: fan-courier-csomagkovetes
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A FAN Courier (hivatalosan FAN Courier Express S.R.L.) egy 1998-ban alapított romániai futárszolgálat, több mint 3 000 FANbox csomagautomatával országszerte; 2006 óta Románia piacvezető futárcégeként hivatkozik magára. Kövesd a csomagodat az AWB számmal a [fancourier.ro AWB Tracking oldalán](https://www.fancourier.ro/en/awb-track/), a FAN SMS-ében kapott linken, a FAN Courier alkalmazásban vagy a fenti mezőben. Az AWB számot a feladó webáruház vagy magánszemély adja meg.
@@ -85,7 +85,7 @@ A [Peek](/) közvetlenül megkérdezi a FAN Couriert minden 13 számjegyű, `2`,
 
 A Peek minden FAN beolvasást megmutat a várossal és az időponttal. A FAN időpontjai időzóna nélkül érkeznek, így a Peek a megnevezett város órája szerint (Romániában romániai idővel) olvassa és az eszközöd időzónájában jeleníti meg őket; a peektracker.com oldalon és az iPhone/Android alkalmazásokban a történet a „Times are in your time zone:” sorral és a zóna nevével zárul. Amíg a csomag nyitva van, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek legfeljebb 10 percenként, a kiszállításra való beolvasás napján reggel 6 órától (romániai idő) pedig 2 percenként ellenőriz, amíg a FAN saját rendszere válaszol (csak követési szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként); egyébként óránként. Ha a kézbesítés napján néhány óráig nincs új hír, a Peek ritkábban ellenőriz. Értesíthet a státuszváltozásokról. Két hír nélküli nap után (vagy 12 órával „Label created” / „Received by carrier” állapotban) óránként ellenőriz, hét napnyi újdonság nélküli „Label created” állapot után pedig 6 óránként. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van.
 
-Nem jelenít meg várható kézbesítési napot vagy FANbox nevet, és elhagyja a címzett nevét, a tartalmat, a súlyt és a fizetési adatokat. A visszaküldés saját AWB alatt utazik, ezért ez a szám sosem vált visszaküldöttre.
+A visszaküldés saját AWB alatt utazik, ezért ez a szám sosem vált visszaküldöttre.
 
 ## Kérdések a FAN Courier csomagkövetésről
 

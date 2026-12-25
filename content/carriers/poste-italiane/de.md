@@ -3,7 +3,7 @@ title: Poste Italiane Sendungsverfolgung: 1UW, 3UW, Status
 description: Poste Italiane Paket verfolgen: wie Sendungsnummern (auch 1UW, 3UW, 8UW und 5P) aussehen, was die italienischen Status bedeuten, Abholung und Kontakt.
 slug: poste-italiane-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane ist die staatliche Post Italiens und stellt über ihre Netze Crono und SDA auch Bestellungen aus italienischen Onlineshops, von Vinted oder eBay zu. Deine Sendung verfolgst du unter „Cerca Spedizioni“ auf poste.it (früher Dove Quando), in der App Poste Italiane oder direkt hier, indem du den Code oben einfügst. Bei Paketen aus Italien nach Deutschland, Österreich oder in die Schweiz zeigt poste.it den Weg bis zum internationalen Austauschzentrum; bei Postnummern auf `IT` übernimmt danach die Landespost.
@@ -88,7 +88,7 @@ Zwölfstellige Codes, die die Prüfziffer von Poste Italiane bestehen, fragt Pee
 
 Peek liest Poste Italiane direkt aus (und weicht bei Bedarf auf einen Browser aus) und zeigt den Status, die neuesten 20 Scans mit Postfiliale oder Ort auf einer Karte, den voraussichtlichen Liefertag, wenn Poste einen angibt, sowie Einfuhrabgaben, wenn Poste sie aufführt. Genaue Uhrzeiten erscheinen in deiner eigenen Zeitzone; der Verlauf endet mit „Uhrzeiten in deiner Zeitzone: …“.
 
-Nennt Poste eine Empfängeradresse, bildet deren Ort das Ende der Route auf der Karte für die Besitzerin oder den Besitzer des Pakets (auf geteilten Links ausgeblendet); „Empfänger“ erscheint nur bei Anmeldung in einem Peek-Konto, nie auf geteilten Links oder ohne Konto. Absender und Gewicht lässt Peek weg. Ein unbekannter und ein zu alter Code erscheinen beide als nicht gefunden. Zeigen Postes Scans eine gültige 13-stellige Postnummer auf `IT` (etwa `RR…IT`, `CW…IT` oder `ZC…IT`) auf dem Weg ins Ausland, prüft Peek sie zusätzlich beim dort zustellenden Paketdienst, etwa Royal Mail, USPS oder DHL, und wechselt zu diesem, sobald er neuere Scans hat.
+Nennt Poste eine Empfängeradresse, bildet deren Ort das Ende der Route auf der Karte für die Besitzerin oder den Besitzer des Pakets (auf geteilten Links ausgeblendet); „Empfänger“ erscheint nur bei Anmeldung in einem Peek-Konto, nie auf geteilten Links oder ohne Konto. Ein unbekannter und ein zu alter Code erscheinen beide als nicht gefunden. Zeigen Postes Scans eine gültige 13-stellige Postnummer auf `IT` (etwa `RR…IT`, `CW…IT` oder `ZC…IT`) auf dem Weg ins Ausland, prüft Peek sie zusätzlich beim dort zustellenden Paketdienst, etwa Royal Mail, USPS oder DHL, und wechselt zu diesem, sobald er neuere Scans hat.
 
 Solange der eigene Tracker von Poste Italiane antwortet, prüft Peek stündlich und bis zu alle 30 Minuten, während du das Paket in Peek geöffnet hast oder am Liefertag mit aktiven Benachrichtigungen; am Tag der Zustellung steigern sich diese Prüfungen ab 6 Uhr italienischer Zeit auf alle 10 Minuten. Nach einer fehlgeschlagenen Prüfung wartet Peek eine Stunde. Über Tracking-Dienste allein prüft Peek stündlich, nach einem ruhigen Tag alle 3 Stunden und am Tag der Zustellung bis zu alle 15 Minuten, während das Paket geöffnet ist oder Benachrichtigungen an sind. Sobald ein Paketdienst im Ausland übernimmt, gilt dessen Takt.
 

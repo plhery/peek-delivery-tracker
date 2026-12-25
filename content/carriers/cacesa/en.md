@@ -3,7 +3,7 @@ title: CACESA tracking: customs, statuses and who delivers
 description: Track a CACESA parcel clearing customs for Spain or Portugal: tracking statuses, green, orange and red channels, Tax payment, atc@cacesa.com and who delivers.
 slug: cacesa-tracking
 published: 2026-10-12
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Track a CACESA parcel on cacesa.com or in the box above using the shipment number from the shop or Chinese shipping company (such as a `CNES`, `CNESP` or `CNPRT` number). CACESA (Compañía Auxiliar al Cargo Express, based in Madrid and owned by Portugal's CTT since 2025) clears online orders from China through customs for Spain and Portugal and then hands them to the seller's transport company — it never delivers to your door itself. For held parcels or documents, contact atc@cacesa.com.
@@ -87,7 +87,7 @@ As listed on cacesa.com. CACESA has no Portuguese site or Portugal office; the s
 
 No number shape is CACESA's, so [Peek](/) never names CACESA from a number. Add the number and pick CACESA with "Change", or paste a cacesa.com tracking link (`/en/tracking` or `/es/seguimiento` with `busqueda=`), which names CACESA for any number. A `CNESP` or `CNPRT` number names Ecoscooting at once.
 
-Peek shows CACESA's English wordings as written, with the history's times read on Madrid time and shown in your device's time zone. A delivered line shows as delivered. `Start Custom clearance Process` shows as a customs step and the green-channel release as moving on, but Peek shows no duty amount and can't pay it. CACESA gives no places, so there's nothing to pin on the map, and no expected delivery, weight, sender or recipient.
+Peek shows CACESA's English wordings as written, with the history's times read on Madrid time and shown in your device's time zone. A delivered line shows as delivered. `Start Custom clearance Process` shows as a customs step and the green-channel release as moving on, but you can't pay the duty in Peek. CACESA gives no places, so there's nothing to pin on the map, and no expected delivery, weight, sender or recipient.
 
 CACESA doesn't name the delivery company, and the parcel goes on under the same number. Peek can follow it only when that number is clearly another carrier's: Ecoscooting for `CNESP` and `CNPRT`, for a postal number, the post of the country Peek places you in (your phone's region, or on the web where you connect from), such as [Correos](carrier:correos-spain) in Spain or [CTT](carrier:ctt) in Portugal, or [CTT Express](carrier:ctt-express) for its own numbers. `CNES` and `LP` numbers aren't followed. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes (otherwise hourly), and it can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

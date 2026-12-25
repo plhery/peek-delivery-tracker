@@ -3,7 +3,7 @@ title: Cargus Sendungsverfolgung: AWB-Nummer, Status & SHIP & GO
 description: Cargus-Paket in Rumänien verfolgen: woher die AWB-Nummer kommt, Status erklärt, SHIP & GO-Punkte, Paketstationen, Abwesenheit und Kontakte.
 slug: cargus-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Cargus ist ein rumänischer Kurierdienst, der seit über 30 Jahren Pakete zustellt und eigene SHIP & GO-Punkte sowie Paketstationen betreibt. Du verfolgst ein Paket mit seiner AWB-Nummer auf der Seite [Track your parcel auf cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), in der App Cargus Mobile oder im Feld oben. Die AWB erhältst du meist vom Shop per E-Mail oder SMS.
@@ -83,8 +83,6 @@ An Feiertagen können die Zeiten abweichen. Für Empfänger außerhalb Rumänien
 [Peek](/) erkennt eine Cargus-AWB nicht allein an den Ziffern. Wenn du eine Nummer aus Rumänien abfragst, fragt Peek bei 10 Ziffern ab `1` oder 9 Ziffern ab `85` oder `86` neben anderen passenden Diensten wie [Packeta](carrier:packeta) oder [TNT](carrier:tnt) auch bei Cargus nach. Aus einem anderen Land fragt Peek Cargus erst, wenn Tracking-Dienste die Nummer nicht kennen. Kennt nur Cargus die Nummer, siehst du „Cargus hat dieses Paket“; kennt sie auch ein anderer Dienst, wählst du. Bei anderem Muster wähle „Cargus“ über „Ändern“. Oder füge einen rumänischen oder englischen Tracking-Link von cargus.ro ein, der Cargus unabhängig von der Nummer erkennt.
 
 Peek liest den Dienst hinter der Cargus-App aus, der manche Pakete kennt, die die Website als nicht gefunden meldet, und listet jeden Scan mit Datum, Uhrzeit, Ort und, wenn er anders heißt, Kreis. Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktivierten Benachrichtigungen, prüft Peek es bis zu alle 10 Minuten, und alle 2 Minuten ab 6 Uhr rumänischer Zeit an dem Tag, an dem Cargus es mit `With courier` scannt, solange der eigene Tracker von Cargus antwortet (nur über Tracking-Dienste stündlich, alle 3 Stunden nach einem ruhigen Tag und an diesem Tag bis zu alle 15 Minuten). Am Zustelltag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt das Paket vier Tage ohne neue Zeile bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Keine Aktualisierung seit …“ mit dem Tag dieser Zeile und einen Link „Hol dir Hilfe bei Cargus“. Benachrichtigungen können „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ folgen. Da Cargus kein voraussichtliches Lieferdatum angibt, zeigt Peek keines an, und auch den genauen SHIP & GO-Punkt oder die Paketstation nennt die Benachrichtigung von Cargus.
-
-Peek zeigt kein Lieferdatum, keinen Abholpunkt und kein Gewicht und lässt Zustell-PIN, Absenderreferenz und Paketanzahl weg.
 
 ## Fragen zur Cargus Sendungsverfolgung
 

@@ -3,7 +3,7 @@ title: GOFO Canada sporing: GFCA-numre, statuser og forsinkelser
 description: Spor en GOFO-pakke i Canada: hvordan et GFCA-nummer ser ut, hva GOFOs skanninger betyr i Peek og hva du gjør ved forsinkelse, mislykket levering eller tap.
 slug: gofo-canada-sporing
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GOFO Canada er det canadiske nettverket til GOFO, en pakketransportør med nettverk i flere land, og det kjører det samme sporingssystemet som GOFO i USA. GOFO sier at det canadiske nettverket er aktivt i Toronto og Vancouver, med mer dekning på vei. Numrene begynner med `GFCA`: spor ett på GOFOs canadiske sporingsside, på gofo.com, eller lim det inn i feltet over. Ikke noe nummer ennå? Se [hvordan du finner et sporingsnummer](guide:find-tracking-number).
@@ -43,7 +43,7 @@ GOFO legger til sitt supporttelefonnummer og sin e-postadresse på enkelte skann
 
 **Mislykket levering.** Et mislykket forsøk vises som «Delivery attempted», med GOFOs årsak i skannelinjen. GOFO sier at en pakke som var ute til levering vanligvis får et nytt forsøk innen 24 timer; ved et adresseproblem, som et manglende leilighetsnummer, kan den gå tilbake til det lokale lageret mens adressen sjekkes. Hva som skjer videre, er opp til GOFO og butikken: se [mislykkede leveringer](guide:missed-delivery) for hva du bør sjekke. Hvis en SMS ber deg betale for å få en GOFO-pakke levert på nytt, les [svindel-SMS-er om levering](guide:delivery-scam-texts) før du klikker på noe.
 
-**Levert men ikke mottatt.** Peek viser når GOFO skannet pakken som levert, med detaljene GOFO legger til på leveringslinjen sin, men ikke GOFOs leveringsbilde. GOFOs egen sporingsside på gofo.com/ca/track viser leveringsbeviset, i de fleste tilfeller et bilde av hvor pakken ble lagt; den ber om mottakernavnet som ble brukt på bestillingen. Se rundt boligen din først: rundt postkassen eller et felles postkasseområde, og sjekk med en nabo, noen du bor med, eller byggets resepsjon eller sikkerhetspersonell. Hvis den fortsatt mangler, meld fra til GOFO (se kontaktene nedenfor), helst med et bilde av utsiden av hjemmet eller bygningen din, og kontakt butikken med ordrenummeret og `GFCA`-nummeret. Se [levert men ikke mottatt](guide:delivered-not-received).
+**Levert men ikke mottatt.** Peek viser når GOFO skannet pakken som levert, med detaljene GOFO legger til på leveringslinjen sin. GOFOs egen sporingsside på gofo.com/ca/track viser leveringsbeviset, i de fleste tilfeller et bilde av hvor pakken ble lagt; den ber om mottakernavnet som ble brukt på bestillingen. Se rundt boligen din først: rundt postkassen eller et felles postkasseområde, og sjekk med en nabo, noen du bor med, eller byggets resepsjon eller sikkerhetspersonell. Hvis den fortsatt mangler, meld fra til GOFO (se kontaktene nedenfor), helst med et bilde av utsiden av hjemmet eller bygningen din, og kontakt butikken med ordrenummeret og `GFCA`-nummeret. Se [levert men ikke mottatt](guide:delivered-not-received).
 
 **Forsinket eller tapt.** Spør butikken som sendte den: den har ordren din og fraktopplysningene, og GOFO sier at avsenderen kan sende inn en henvendelse til GOFO for deg. Se [tapte pakker](guide:lost-parcel) for hva du bør spørre om. Hvis pakken er på vei tilbake til butikken, se [returnert til avsender](guide:returned-to-sender): GOFO sier at en returnert pakke ikke kan stanses underveis, så be butikken om en erstatning eller ny forsendelse.
 
@@ -64,7 +64,7 @@ Ved et leveringsproblem eller sporingsspørsmål oppgir GOFO disse kanalene på 
 
 [Peek](/) gjenkjenner et GOFO Canada-nummer på formen: `GFCA` og 14 sifre, med store eller små bokstaver, med eller uten mellomrom. En GOFO Canada-sporingslenke fra gofo.com med `searchID=` og nummeret fungerer også. Peek følger bare `GFCA`-fraktbrevet, ikke butikkens referanse.
 
-Peek leser GOFO Canadas egen sporing: statusen, hver skanning med klokkeslett og byen og provinsen GOFO oppgir for den, disse stedene på et kart, leveringstidspunktet og destinasjonslandet. Skanninger vises slik GOFO skriver dem, uten supportlinjen. Peek viser GOFOs forventede leveringsdato frem til pakken er ute til levering, levert, returnert eller på et hentested, og utelater leveringsbilder, koordinater og vekt.
+Peek leser GOFO Canadas egen sporing: statusen, hver skanning med klokkeslett og byen og provinsen GOFO oppgir for den, disse stedene på et kart, leveringstidspunktet og destinasjonslandet. Skanninger vises slik GOFO skriver dem, uten supportlinjen. Peek viser GOFOs forventede leveringsdato frem til pakken er ute til levering, levert, returnert eller på et hentested.
 
 Mens du har pakken åpen i Peek, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 30. minutt, også når den er ute til levering (kun gjennom sporingstjenester hver time, og hver 3. time etter en stille dag, til den er ute til levering). Ellers sjekker det hver time. Det venter en time etter en mislykket sjekk. Etter 12 timer med bare «Label created» eller «Received by carrier», eller to dager uten nytt, sjekker det hver time, og hver 6. time etter sju dager på «Label created». Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering.
 

@@ -3,7 +3,7 @@ title: Seguimento Early Bird: estados, entregas e cacifos
 description: Segue uma encomenda da Early Bird na Suécia: onde está o número, significado dos estados, entrega noturna, cacifos iBoxen e contacto.
 slug: seguimento-early-bird
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Early Bird é uma transportadora sueca. Os seus estafetas entregam encomendas online com o jornal da manhã, pelo que a encomenda chega normalmente de noite ou bem cedo de manhã, à tua porta ou na caixa de correio. Acompanha-a na [página Track & help da Early Bird](https://earlybird.se/en/track-and-help) (em sueco em earlybird.se/spara-och-hjalp), através da ligação no SMS ou e-mail da Early Bird, ou colando o número na caixa acima. O número consta da mensagem da Early Bird ou dos dados da encomenda na loja.
@@ -89,7 +89,7 @@ A [página Contact us da Early Bird](https://earlybird.se/en/contact-us) não di
 - **Outra referência.** Cola-a na mesma: o Peek segue mais de 5500 transportadoras. Para segui-la na Early Bird, prime «Alterar» e procura Early Bird (ou usa «Alterar transportadora» depois). Para a Early Bird o Peek aceita 8 a 30 letras e dígitos, e um número de 20 dígitos iniciado por `00` exige dígito de controlo válido; caso contrário avisa que a Early Bird «não emite números como este».
 - **Ainda não listada.** Uma encomenda sob Early Bird mostra «À espera de Early Bird» até aparecer, enquanto o Peek continua a perguntar. Se a Early Bird indicar erro no número, o Peek mostra «Verifica o número de seguimento».
 
-**O que o Peek mostra.** Cada etapa com hora, local do terminal e hora de entrega. A reserva aparece como «Etiqueta criada», a receção como «Aceite pela transportadora», terminais e trajeto até cacifo como «Em trânsito», tentativas falhadas como «Tentativa de entrega», cacifo como «Pronta para levantamento» e entrega ou levantamento como «Entregue». Uma nova tentativa mantém o passo anterior. O Peek não mostra o dia previsto nem o nome do cacifo: o dia está na ligação do SMS/e-mail e o cacifo na mensagem e na app iBoxen.
+**O que o Peek mostra.** Cada etapa com hora, local do terminal e hora de entrega. A reserva aparece como «Etiqueta criada», a receção como «Aceite pela transportadora», terminais e trajeto até cacifo como «Em trânsito», tentativas falhadas como «Tentativa de entrega», cacifo como «Pronta para levantamento» e entrega ou levantamento como «Entregue». Uma nova tentativa mantém o passo anterior. O dia previsto está na ligação do SMS/e-mail e o cacifo na mensagem e na app iBoxen.
 
 **Quando outra transportadora assume.** O seguimento da Early Bird remete então para essa transportadora. O Peek conhece três: PostNord, DSV e DB Schenker (arquivada sob [DSV](carrier:dsv)). O cartão diz «Entrega: PostNord» ou «Entrega: DSV», e o Peek segue essa transportadora com o mesmo número assim que apresentar novos registos. Enquanto tiver apenas o anúncio sem registo próprio, surge «Anunciada a PostNord, ainda não recebida» ou «Anunciada a DSV, ainda não recebida».
 

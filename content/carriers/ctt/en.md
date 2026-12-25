@@ -3,7 +3,7 @@ title: CTT tracking: numbers, statuses and pickup in Portugal
 description: Track a CTT Portugal parcel (Seguir objeto): PT tracking numbers, status meanings, Locky & Loja CTT pickup deadlines, EU customs fees and CTT contact number.
 slug: ctt-tracking
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 CTT (CTT – Correios de Portugal) is Portugal's national postal service, alongside its express division CTT Expresso (separate from Spanish-run [CTT Express](carrier:ctt-express)). Track a postal or express parcel on [ctt.pt's Seguir objeto](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (available in English), in the CTT app, or by pasting the number in the box above. The tracking code arrives by CTT SMS or email, on a paper notice, or from the sender.
@@ -93,7 +93,7 @@ CTT's channels, as read on 18 December 2026:
 
 Filed under CTT Portugal before its first scan, a parcel shows "Waiting for CTT Portugal". If CTT still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to CTT Portugal yet."
 
-Peek shows the status and scan history with a rough place (depot or point) on a map. While CTT Portugal's own tracker answers, "Open the CTT Portugal website" opens the parcel on ctt.pt. It drops the sender (the recipient's name, when CTT gives it, shows under "Recipient" only in the Peek account that added the parcel, never on a shared link), and Peek shows no expected delivery date. Times are read on Lisbon time, or Azores time for the islands, and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
+Peek shows the status and scan history with a rough place (depot or point) on a map. While CTT Portugal's own tracker answers, "Open the CTT Portugal website" opens the parcel on ctt.pt. The recipient's name, when CTT gives it, shows under "Recipient" only in the Peek account that added the parcel, never on a shared link. Times are read on Lisbon time, or Azores time for the islands, and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 [CTT Express](carrier:ctt-express) is listed separately in Peek: 25-digit codes of `00`, four digits, `00`, 14 digits and `001` (`0048290048291736051428001`, invented) are named CTT Express straight away, while some 22-digit codes of the same shape without `001` are named CTT Express straight away and the others (`0048290048291736051428`, invented) are asked of [TIPSA](carrier:tipsa), [Austrian Post](carrier:austrian-post) and CTT Express together (when TIPSA is among several that know it, Peek names TIPSA). Under CTT Express, Peek shows history without places, the expected delivery day, weight and delivery time.
 

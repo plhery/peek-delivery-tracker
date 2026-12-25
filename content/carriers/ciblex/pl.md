@@ -3,7 +3,7 @@ title: Śledzenie Ciblex: numery, francuskie statusy i kontakt
 description: Śledź paczkę Ciblex Express we Francji lub Belgii: jaki kod kreskowy wpisać, znaczenie francuskich statusów, punkty C Dispo i kontakt.
 slug: sledzenie-ciblex
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ciblex (Ciblex Express) to francuski przewoźnik ekspresowy założony w 1977 roku, realizujący doręczenia B2B we Francji, Belgii i za granicą — często wcześnie rano. Paczkę sprawdzisz bezpłatnie po kodzie kreskowym z etykiety na [stronie śledzenia Ciblex](https://ciblex.eu/en/fast-tracking-of-your-parcels/) albo wklejając numer w pole powyżej. Numer pochodzi od nadawcy: jeśli go nie masz, zapytaj sklep lub dostawcę.
@@ -79,7 +79,7 @@ Formularz kontaktowy na ciblex.eu służy zapytaniom handlowym firm, nie śledze
 
 [Peek](/) zna 14- i 24-cyfrowe numery Ciblex, ale oba formaty dzielą inni przewoźnicy, więc Peek odpytuje prawdopodobnych naraz (Peek śledzi ponad 5500 przewoźników). Numer wpisany w pole na tej stronie Peek sprawdza też w Ciblex, gdziekolwiek jesteś. W pozostałych przypadkach pyta Ciblex tylko wtedy, gdy jesteś we Francji, a inni możliwi przewoźnicy, np. Chronopost lub BRT, nie znają numeru; w innych krajach wybierz Ciblex przyciskiem „Zmień”. Gdy numer znają dwaj przewoźnicy, Peek prosi o wybór. Linki z `secure.extranet.ciblex.fr` z parametrem `colis=` również działają; strony `ciblex.eu` nie.
 
-Peek wyświetla status, historię z miejscowością każdego magazynu na mapie oraz godzinę doręczenia, interpretując godziny według czasu paryskiego i pokazując je w strefie Twojego urządzenia (na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą). Niektóre skany pozostają po francusku. Brak przewidywanej daty, nazwy lub adresu punktu relais oraz wagi.
+Peek wyświetla status, historię z miejscowością każdego magazynu na mapie oraz godzinę doręczenia, interpretując godziny według czasu paryskiego i pokazując je w strefie Twojego urządzenia (na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą). Niektóre skany pozostają po francusku.
 
 Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a w dniu zeskanowania w doręczeniu od 6:00 czasu paryskiego do co 2 minuty, dopóki odpowiada własny system Ciblex (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym oraz po dwóch dniach bez nowych zdarzeń (po 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza raz na godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 

@@ -3,7 +3,7 @@ title: J&T Express tracking: Southeast Asia numbers, statuses, help
 description: Track a J&T Express parcel in Indonesia, the Philippines and Southeast Asia: JX/JY/JD numbers, status meanings, claim rules and 021-8066-1888 / (02) 8911-1888.
 slug: j-and-t-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Track a **J&T Express** parcel in Indonesia, the Philippines, Malaysia, Thailand or Vietnam by pasting its `JX`, `JY`, `JD`, `JO`, `JP`, `JT` or 12-digit waybill number (or `jtexpress.ph` tracking link) into the box above. Founded in Indonesia in 2015 as **PT. Global Jet Express** and expanded across Southeast Asia (including Malaysia and Vietnam in 2018 and the Philippines, Thailand, Singapore and Cambodia in 2019), J&T Express operates **365 days a year** including weekends and public holidays. You can look up a shipment on [jtexpress.ph/track-and-trace](https://www.jtexpress.ph/track-and-trace) or [jet.co.id/track](https://jet.co.id/track), or follow it in Peek with automatic updates. (For shipments handled by J&T's separate national networks, see [J&T Express China](carrier:j-and-t-cn), [J&T Express UK](carrier:j-and-t-uk), [J&T Express Germany](carrier:j-and-t-de), [J&T Express Australia](carrier:j-and-t-au), [J&T Express Brazil](carrier:j-and-t-br), [J&T Express Mexico](carrier:j-and-t-mx) and [J&T Express Middle East](carrier:j-and-t-middle-east).)
@@ -36,7 +36,7 @@ Peek queries J&T Express's tracking router directly (`customerapp.jntexpress.id`
 | `On Hold` (code `110`) | Delivery delayed or held (`Shipment process is being delayed for the reason: …`), such as recipient unreachable (`Telepon tidak diangkat atau non-aktif`), rescheduled delivery (`Reschedule waktu pengiriman`), mis-sort (`TLC Salah, sehingga paket salah sortir`), awaiting delivery confirmation (`Menunggu konfirmasi Untuk Delivery`) or prohibited contents (`Barang dilarang kirim`). | "Needs attention" |
 | `Delivered` (code `100`) | Delivered and signed for (`Package has been delivered to …`). | "Delivered" |
 
-**Times and privacy.** J&T Express returns local wall-clock timestamps without a UTC offset (Indonesia spans three time zones). Peek leaves out internal remarks, coordinates and proof-of-delivery images.
+**Times and privacy.** J&T Express returns local wall-clock timestamps without a UTC offset (Indonesia spans three time zones).
 
 ## Services, delivery times, liability and claim deadlines
 

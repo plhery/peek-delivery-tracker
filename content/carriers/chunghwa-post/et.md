@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) jälgimine: numbrid ja olekud
 description: Jälgi Chunghwa Posti (Taiwan Post / 中華郵政) pakki: 13-märgilised TW-numbrid, hiina olekud, Euroopa postile üleandmine, toll ja 0800-700-365.
 slug: chunghwa-post-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Jälgi Chunghwa Posti (Taiwan Post / 中華郵政, Taiwani riiklik post) pakki, kleepides selle 13-märgilise rahvusvahelise numbri (kaks tähte nagu `EE`, `RR`, `LX` või `CP`, üheksa numbrit ja `TW`) ülalolevasse kasti või Chunghwa Posti lehele [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201). Kui skannid näitavad `已出口－資料詳如右方` (Taiwanist eksporditud), võtab sama `TW`-numbriga üle sinu sihtriigi riiklik post — Peek kontrollib automaatselt nii Chunghwa Posti kui ka sinu kohalikku posti.
@@ -41,7 +41,7 @@ Need on skannid, mida Peek tunneb Chunghwa Posti hiina keeles, ligikaudu järjek
 | `到達寄達地投遞局` | Välismaalt saabunud saadetis jõudis oma kättetoimetamiskontorisse Taiwanis. |
 | `安排投遞中` | Kättetoimetamiskontoris, ootab tarneringile minekut. |
 | `郵件投遞中` | Kulleri käes kohaletoimetamisel. |
-| `投遞不成功` | Kohaletoimetamine ebaõnnestus. Põhjus ja võimalik saatjale tagastamine on märkuses, mille Peek välja jätab: vaata Chunghwa Posti jälgijat. |
+| `投遞不成功` | Kohaletoimetamine ebaõnnestus. Põhjus ja võimalik saatjale tagastamine on järel sulgudes. |
 | `投遞成功` | Kohale toimetatud. |
 | `出口國際郵件交寄註銷` | Eksport tühistati ja saadetis läheb saatjale tagasi. Sellele järgnevat kohaletoimetamist näitab Peek kui "Returned to sender". |
 
@@ -105,7 +105,7 @@ Välismaalt helistades vali +886 ja jäta numbritest (03) ja (04) esimene 0 ära
 
 [Peek](/) tunneb kaks tähte, üheksa numbrit ja `TW` kohe ära Chunghwa Postina, kui esimene täht on C, E, L või R (või tähed on FT, FZ või UC) ja kontrollnumber, viimane üheksast, on õige. Vale numbriga ei pea Peek seda Chunghwa Postiks: kontrolli numbrit kviitungil. Töötavad ka lingid Chunghwa Posti jälgijale kujul `CSController?MAILNO=`. Peek ei pea UH-numbrit kuju põhjal Chunghwa Postiks ega loe Chunghwa Posti 14- ega 20-kohalisi riigisiseseid numbreid: kleebi need siiski, sest Peek jälgib enam kui 5 500 vedajat.
 
-Peek loeb Chunghwa Posti rahvusvahelist jälgijat ja näitab iga skanni koos selle teinud kontoriga (hiina keeles kirjutatud kontorit nimetatakse selle linna järgi, kui Peek suudab selle paigutada). See tunneb ülaloleva tabeli ridade etappe. Chunghwa Posti enda skanne loeb Peek Taiwani aja järgi ja välismaal tehtud skanne need teinud posti kohaliku aja järgi. Chunghwa Post ei anna eeldatavat tarnekuupäeva ega kaalu ning Peek jätab iga skanni kõrval olevad märkused välja.
+Peek loeb Chunghwa Posti rahvusvahelist jälgijat ja näitab iga skanni koos selle teinud kontoriga (hiina keeles kirjutatud kontorit nimetatakse selle linna järgi, kui Peek suudab selle paigutada). See tunneb ülaloleva tabeli ridade etappe. Chunghwa Posti enda skanne loeb Peek Taiwani aja järgi ja välismaal tehtud skanne need teinud posti kohaliku aja järgi. Chunghwa Post ei anna eeldatavat tarnekuupäeva ega kaalu.
 
 `TW`-ga lõppeva numbri puhul küsib Peek sama numbriga ka selle riigi riiklikult postilt, kust sa seda jälgid: Itaaliast Poste Italianelt, Saksamaalt DHL-ilt, Hispaaniast Correoselt, Ühendkuningriigist Royal Maililt (EMS-i puhul Parcelforce’ilt). Ta lülitub sellele postile ümber niipea, kui see näitab värskeid skanne, ja säilitab Chunghwa Posti ajaloo. Vastupidi, kui sinu posti jälgimine nimetab sihtkohaks Taiwani, küsib Peek Chunghwa Postilt sinu posti numbriga, kui see ei alga tähega U.
 

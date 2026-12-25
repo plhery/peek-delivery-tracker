@@ -3,7 +3,7 @@ title: One by Allegro CZ (WE|DO) tracking — numbers & delivery
 description: Track One by Allegro CZ (WE|DO, IN TIME, Uloženka) parcels in Czechia. Check 11-char codes, One Box 48h pickup, One Point 5-day hold, and support.
 slug: one-by-allegro-cz-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 One by Allegro CZ is the Allegro group's Czech delivery company (its site, [onedelivery.cz](https://onedelivery.cz/), belongs to Allegro Retail a.s.). It delivers orders from allegro.cz and other online shops through three services: **One Box** (over 5,244 self-service lockers including partner AlzaBox and OX Box units), **One Point** (1,960 partner pickup shops), and **One Courier** (doorstep delivery across Czechia with over 350 vans and couriers). Peek's carrier search also finds it as WE|DO, IN TIME or Uloženka.
@@ -52,7 +52,7 @@ If you miss a pickup window or need help locating a parcel, see the [parcel lock
 
 Paste your 11-character One by Allegro CZ code, or an `onedelivery.cz` or `trace.wedo.cz` link, into Peek, and Peek recognizes **One by Allegro CZ** at once. If you ever need to change the carrier, use **Change** while adding the parcel or **Change carrier** on the tracking screen.
 
-Peek queries One by Allegro CZ's public tracking endpoint (`edge.onedelivery.cz`) directly through the open-source [universal-parcel-scraper One by Allegro CZ adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), with an automatic retry on network timeouts. It records exact timezone-offset timestamps and the delivery instant (`delivered_at`), while discarding free-form detail messages that could leak personal data. The public guest API does not include an estimated delivery date, depot city, or parcel weight.
+Peek queries One by Allegro CZ's public tracking endpoint (`edge.onedelivery.cz`) directly through the open-source [universal-parcel-scraper One by Allegro CZ adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), with an automatic retry on network timeouts. It records exact timezone-offset timestamps and the delivery instant (`delivered_at`). The public guest API does not include an estimated delivery date, depot city, or parcel weight.
 
 Peek maps these wordings into stages: **Label created** (`Parcel has been prepared by the sender`), **Received by carrier** (`Parcel has been picked up by the courier`), **In transit** (dispatched, sorting center, and branch scans), **Out for delivery** (`Parcel has been released for delivery`), **Ready for pickup** (`Parcel is awaiting pick-up`), and **Delivered** (`Parcel has been delivered`). It reads Allegro One's other wordings too, such as `Parcel has been returned to the sender`.
 

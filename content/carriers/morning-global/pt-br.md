@@ -3,7 +3,7 @@ title: Rastreamento Morning Global: código BR…MG, status e ajuda
 description: Rastreie encomendas Morning Global vindas de Hong Kong ou China: formato BR…MG, significado dos status, quem faz a entrega local e como contatar.
 slug: morning-global-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Morning Global (MG), fundada em 1987, é a divisão internacional do Morning Express Group, um grupo de entregas de Hong Kong. Ela envia encomendas internacionais para lojas virtuais e marketplaces, mantém escritórios em Hong Kong e em várias cidades da China continental e geralmente repassa o pacote a um parceiro no seu país para a entrega final. Acompanhe o código fornecido pela loja na [página Trace & Track da Morning Global](https://www.morninglobal.com/trace-track/), em inglês, ou cole-o na caixa acima.
@@ -45,7 +45,7 @@ O rastreador da Morning Global lista as movimentações em `Shipment Journey`, c
 | `Out for Delivery` | Em rota de entrega. | "Saiu para entrega" |
 | `Delivered` | Entregue. | "Entregue" |
 
-Quando a descrição de uma linha traz mais detalhes do que o status, o Peek exibe o status, dois-pontos e a descrição, removendo números de telefone. Textos fora desta lista seguem as regras gerais do Peek ou aparecem sem alterar a etapa.
+Quando a descrição de uma linha traz mais detalhes do que o status, o Peek exibe o status, dois-pontos e a descrição. Textos fora desta lista seguem as regras gerais do Peek ou aparecem sem alterar a etapa.
 
 **Não encontrado.** Para um código desconhecido, o rastreador da Morning Global responde `No shipment record was found for this tracking number.`
 
@@ -98,7 +98,7 @@ A Morning Global não informa horários de atendimento. O rastreador pede que vo
 
 O [Peek](/) não identifica Morning Global apenas pelo formato `BR…MG` ou `BS…MG`, mas basta colar o código assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Ele consulta o número ("Consultando serviços de rastreamento…") e exibe "Morning Global está com esta encomenda." quando o próprio rastreador da Morning Global reconhece o código. Links de rastreamento de `www.morninglobal.com` com `tracking_number=` ou `ydh=` já classificam o envio como Morning Global imediatamente ("Transportadora detectada"). Se o Peek não localizar, toque em "Trocar" e escolha Morning Global em "Compatível com este código" ou "Todas as transportadoras", ou use "Trocar transportadora" em uma encomenda já salva.
 
-O Peek lê o próprio rastreador da Morning Global somente com o código, sem precisar de código postal. Exibe o status, cada movimentação com o local, o país de destino e o horário de entrega. Interpreta cada horário pelo deslocamento UTC indicado ao lado do país (ou, quando ausente, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do seu aparelho; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. Ele omite origem, `Estimated Delivery`, peso, volumes e `Reference`, não exibindo data prevista de entrega.
+O Peek lê o próprio rastreador da Morning Global somente com o código, sem precisar de código postal. Exibe o status, cada movimentação com o local, o país de destino e o horário de entrega. Interpreta cada horário pelo deslocamento UTC indicado ao lado do país (ou, quando ausente, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do seu aparelho; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 
 Como a Morning Global não informa o nome do parceiro entregador, o Peek acompanha o envio pelo rastreador da Morning Global até o final, mesmo quando o código também passa no dígito verificador dos números postais — ele não transfere a consulta para os correios do seu país.
 

@@ -3,7 +3,7 @@ title: Landmark Global śledzenie przesyłek: LTN, statusy i cło
 description: Śledzenie Landmark Global w Polsce: numer LTN, tłumaczenie angielskich statusów, kto doręcza paczkę w Polsce, cło 3 EUR i opłata 2 EUR oraz kontakt.
 slug: landmark-global-sledzenie-przesylek
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Landmark Global — operator logistyczny należący od 2016 r. do belgijskiej grupy Bnode (właściciela [bpost](carrier:bpost)) — realizuje przesyłki międzynarodowe dla sklepów internetowych do ponad 220 krajów, a na ostatnim odcinku w Polsce przekazuje paczkę lokalnemu przewoźnikowi. Wklej numer `LTN` od sklepu w polu powyżej lub wpisz go na [polskiej stronie śledzenia Landmark Global](https://track.landmarkglobal.com/?lang=pl), aby sprawdzić status, doręczyciela w Polsce i ewentualne opłaty celne.
@@ -76,7 +76,7 @@ Ogólna strona kontaktowa Landmark (`landmarkglobal.com/eu/pl/contact/`) służy
 
 [Peek](/) natychmiast rozpoznaje numery `LTN` (z końcówką `N1` lub bez niej) oraz linki z `track.landmarkglobal.com` i `landmarkglobal.com` zawierające `search=` lub `trck=`. Jeśli wpisujesz sam numer zamówienia albo paczki ze sklepu, kliknij „Zmień” i wybierz Landmark Global.
 
-Peek pobiera dane z angielskiej strony Landmark: widzisz aktualny status, angielskie skany na mapie, kraj przeznaczenia oraz przewoźnika doręczającego wraz z jego numerem. Brak przewidywanej daty dostawy, a referencje zamówienia i paczki są pomijane.
+Peek pobiera dane z angielskiej strony Landmark: widzisz aktualny status, angielskie skany na mapie, kraj przeznaczenia oraz przewoźnika doręczającego wraz z jego numerem.
 
 Gdy partner końcowy jest bezpośrednio obsługiwany przez Peek (np. [Poczta Polska](carrier:poczta-polska), [InPost](carrier:inpost), [DPD Polska](carrier:dpd-pl), [bpost](carrier:bpost), [Evri](carrier:evri) lub [UPS](carrier:ups)), karta paczki może przełączyć się na „Doręcza: …” po pojawieniu się nowszych zdarzeń u tego przewoźnika (nie dzieje się tak dla każdej przesyłki). Peek odpytuje o zmiany **do co 10 minut** — a w dniu doręczenia od 6:00 **do co 2 minuty** (**do co 15 minut** przez serwisy uniwersalne) — z powiadomieniami „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach ciszy (lub 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika”) sprawdza status raz na godzinę. Peek nie kontaktuje się z Landmark ani ze sklepem w twoim imieniu.
 

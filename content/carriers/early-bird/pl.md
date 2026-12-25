@@ -3,7 +3,7 @@ title: Śledzenie Early Bird: statusy, poranne dostawy i automaty
 description: Śledź paczkę Early Bird w Szwecji: format numeru, znaczenie statusów, dostawa nocna i poranna, automaty iBoxen oraz kontakt.
 slug: sledzenie-early-bird
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Early Bird to szwedzka firma kurierska. Jej kurierzy dostarczają zamówienia internetowe razem z poranną gazetą, więc paczka trafia zazwyczaj w nocy lub wczesnym rankiem pod drzwi albo do skrzynki pocztowej. Śledzisz ją na [stronie Track & help Early Bird](https://earlybird.se/en/track-and-help) (po szwedzku na earlybird.se/spara-och-hjalp), przez link z SMS-a lub e-maila Early Bird albo wklejając numer w pole powyżej. Numer znajdziesz w wiadomości od Early Bird lub w szczegółach zamówienia ze sklepu.
@@ -89,7 +89,7 @@ Na [stronie Contact us Early Bird](https://earlybird.se/en/contact-us) nie podan
 - **Inny numer referencyjny.** Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Aby śledzić go w Early Bird, naciśnij „Zmień” i wyszukaj Early Bird (lub użyj potem „Zmień przewoźnika”). Dla Early Bird Peek przyjmuje 8–30 liter i cyfr, a 20-cyfrowy numer zaczynający się od `00` wymaga poprawnej cyfry kontrolnej; w przeciwnym razie zgłasza, że Early Bird „nie wydaje takich numerów”.
 - **Brak na liście.** Paczka przypisana do Early Bird pokazuje „Oczekiwanie na przewoźnika Early Bird”, dopóki się nie pojawi, a Peek pyta dalej. Jeśli Early Bird odrzuci numer jako błędny, Peek pokaże „Sprawdź numer śledzenia”.
 
-**Co pokazuje Peek.** Każdy etap wraz z godziną, miejscem skanu terminalowego i godziną doręczenia. Rezerwacja widnieje jako „Zarejestrowana”, przyjęcie jako „Przyjęta przez przewoźnika”, terminale i droga do automatu jako „W transporcie”, nieudane próby jako „Próba doręczenia”, automat jako „Do odbioru”, a doręczenie lub odbiór jako „Dostarczona”. Nowa próba zachowuje poprzedni etap. Peek nie pokazuje planowanego dnia doręczenia ani nazwy automatu – znajdziesz je w linku z SMS-a/e-maila i w aplikacji iBoxen.
+**Co pokazuje Peek.** Każdy etap wraz z godziną, miejscem skanu terminalowego i godziną doręczenia. Rezerwacja widnieje jako „Zarejestrowana”, przyjęcie jako „Przyjęta przez przewoźnika”, terminale i droga do automatu jako „W transporcie”, nieudane próby jako „Próba doręczenia”, automat jako „Do odbioru”, a doręczenie lub odbiór jako „Dostarczona”. Nowa próba zachowuje poprzedni etap. Planowany dzień doręczenia i nazwę automatu znajdziesz w linku z SMS-a/e-maila i w aplikacji iBoxen.
 
 **Gdy paczkę przejmuje inny przewoźnik.** Śledzenie Early Bird odsyła wtedy do tamtej firmy. Peek rozpoznaje trzy: PostNord, DSV oraz DB Schenker (zapisywany pod [DSV](carrier:dsv)). Karta wyświetla „Doręcza: PostNord” lub „Doręcza: DSV”, a Peek przełącza się na tego przewoźnika pod tym samym numerem, gdy pojawią się świeże skany. Dopóki ma on tylko zapowiedź bez własnego skanu, karta pokazuje „Zgłoszona przewoźnikowi PostNord, jeszcze nieprzyjęta” lub „Zgłoszona przewoźnikowi DSV, jeszcze nieprzyjęta”.
 

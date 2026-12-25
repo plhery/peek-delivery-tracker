@@ -3,7 +3,7 @@ title: Rastreamento DHL Express: número de conhecimento e status
 description: Rastreie encomendas DHL Express: onde achar o código de 10 dígitos, significado dos status, taxas alfandegárias, entregas não realizadas e extravios.
 slug: rastreamento-dhl-express
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Cole um número de conhecimento aéreo (waybill) da DHL Express, ou um link de rastreamento do MyDHL+, na caixa acima para acompanhar a encomenda. O rastreamento oficial da DHL fica no site MyDHL+ e no aplicativo móvel da DHL Express.
@@ -67,7 +67,7 @@ Se você mora na Grã-Bretanha ou na Irlanda e comprou de uma loja, a loja respo
 - **Inglaterra, Escócia e País de Gales:** segundo a Citizens Advice, cabe ao vendedor cobrar a transportadora, não a você. Se o item não chegar em até 30 dias após a compra, você pode cancelar e pedir reembolso. Se for deixado em local não autorizado por você e sumir, o vendedor deve resolver.
 - **Irlanda:** segundo a CCPC, sem data combinada, o pedido deve chegar em até 30 dias da compra. Caso contrário, combine uma nova data com a empresa; se ela também não cumprir, você tem direito a reembolso integral. Um pacote danificado ou extraviado em trânsito deve ser substituído, e a empresa continua responsável até você — ou alguém indicado por você — receber o pacote em mãos.
 
-Marcado como `Delivered`, mas não chegou? A página de rastreamento da DHL pode exibir a assinatura, que o Peek não armazena. Confira o rastreamento no site da DHL e depois fale com a loja. Veja mais em [marcado como entregue mas não recebido](guide:delivered-not-received) e [encomendas extraviadas](guide:lost-parcel).
+Marcado como `Delivered`, mas não chegou? A página de rastreamento da DHL pode exibir a assinatura. Confira o rastreamento no site da DHL e depois fale com a loja. Veja mais em [marcado como entregue mas não recebido](guide:delivered-not-received) e [encomendas extraviadas](guide:lost-parcel).
 
 ## Como rastrear encomendas da DHL Express com o Peek
 
@@ -75,7 +75,7 @@ O [Peek](/) identifica um waybill de 10 dígitos que passa no dígito verificado
 
 O Peek consulta a DHL Express pelo serviço usado pelo aplicativo móvel dela ou, como alternativa, abre a página de rastreamento do dhl.com em um navegador no servidor (mais lento e sujeito a bloqueio), com serviços de rastreamento preenchendo quando necessário. Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, ele verifica até a cada 10 minutos — ou a cada 2 a 5 minutos (5 minutos ao abrir o dhl.com no navegador) a partir das 6h (horário local) do dia em que a DHL registra a saída para entrega — enquanto o rastreamento próprio da DHL responde (só por meio de serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. Pode notificar em cada leitura, só em etapas importantes ou só no dia da entrega. Após dois dias sem novidades (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
-Ele exibe o status, cada leitura com a unidade no mapa e o país de destino. Os horários das leituras seguem o fuso da cidade da unidade ou, quando insuficiente, o das leituras vizinhas. O Peek omite a assinatura, descarta leituras antigas de waybills reciclados e não mostra peso nem Service Point. Ele exibe a data prevista da DHL quando lê a página do dhl.com; o serviço do app da DHL não informa previsão. O Peek não paga tributos nem altera entregas.
+Ele exibe o status, cada leitura com a unidade no mapa e o país de destino. Os horários das leituras seguem o fuso da cidade da unidade ou, quando insuficiente, o das leituras vizinhas. O Peek descarta leituras antigas de waybills reciclados. Ele exibe a data prevista da DHL quando lê a página do dhl.com; o serviço do app da DHL não informa previsão. O Peek não paga tributos nem altera entregas.
 
 ## Perguntas sobre o rastreamento da DHL Express
 

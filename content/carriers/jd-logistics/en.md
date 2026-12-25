@@ -3,7 +3,7 @@ title: JD Logistics tracking: JD numbers, statuses and contact
 description: Track a JD Logistics (京东物流) parcel: what JD and VG numbers look like, what JD's tracking steps mean, who delivers in the US and how to reach JD.
 slug: jd-logistics-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) is JD.com's logistics business, itself listed in Hong Kong. Abroad it works under the brands JoyLogistics and JoyExpress: it ships sellers' stock from its warehouses in the US, the UK, Australia and other countries, and carries parcels from China for online sellers. Track a parcel on [JD's international tracker](https://www.jingdonglogistics.com/Tracking), in English, or paste the number in the box above. The number comes from the shop that shipped your order.
@@ -83,7 +83,7 @@ JD names no time zone for these hours, is closed on public holidays and lists no
 
 [Peek](/) names JD Logistics at once from the JD… shapes in the table above. A VG number fits La Poste's shape too: Peek checks it with La Poste and other tracking services, and if they don't find it, tap "Change" and pick JD Logistics. A jingdonglogistics.com tracking link with `waybillCodes=` files the parcel under JD Logistics whatever number it holds; from a jdl.com link, Peek takes the number only when it has one of the JD… shapes. If your JD number looks different, paste it all the same: Peek follows more than 5,500 carriers. Then tap "Change" and pick JD Logistics under "All carriers" (searching Jingdong or 京东物流 finds it too), or use "Change carrier" on a parcel you've already added.
 
-Peek reads JD's international tracking: the status, each step with its town and country (in English, even when JD writes the country in Chinese) and the delivery time. Times are read on the clock of the place that made the scan and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, a line under the history names that zone. From JD, Peek gets an expected delivery date only when JD has agreed a new delivery day with the recipient. It leaves out the delivery photos JD's tracking can hold and the local carrier's number at the end of a departure line.
+Peek reads JD's international tracking: the status, each step with its town and country (in English, even when JD writes the country in Chinese) and the delivery time. Times are read on the clock of the place that made the scan and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, a line under the history names that zone. From JD, Peek gets an expected delivery date only when JD has agreed a new delivery day with the recipient.
 
 For the JD numbers of parcels inside China (JD and 13 digits starting with 0; JDJ, JDK, JDV or JDX and 12 digits; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP or JDAZ and 11), Peek opens JD's Chinese tracker on jdl.com instead of the international one. For JDW and 12 digits, it reads only the international tracker; for other JD numbers, the international one first, then the Chinese one when that has nothing. JD's Chinese tracker usually asks for the last 4 digits of the recipient's or sender's phone: type them under "Last 4 digits of the phone number" when you add the parcel or change its carrier. Without them, a parcel inside China often shows nothing in Peek, and jdl.com asks for them too. An empty answer from JD doesn't prove the number wrong: Peek keeps checking.
 

@@ -3,7 +3,7 @@ title: Jifan-seuranta: JFGJ-numerot, skannaukset ja Pekingin aika
 description: Seuraa Jifan-pakettia (吉凡国际物流) Kiinasta Yhdysvaltoihin: JFGJ…CN-muoto, tilaselitykset, UPS-toimitus, Pekingin aika ja yhteys myyjään.
 slug: jifan-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, tai 吉凡国际物流) — on vuonna 2017 perustettu shenzheniläinen logistiikkayhtiö, joka kuljettaa paketteja Kiinasta Yhdysvaltoihin lento- ja merirahtina; yhtiön mukaan UPS toimittaa sen enintään 68 kg painavat paketit Yhdysvalloissa. Sen seurantanumerot noudattavat muotoa `JFGJ` + yhdeksän numeroa + `CN`. Liitä omasi yllä olevaan kenttään tai hae sitä isoilla kirjaimilla [Jifanin seurannasta](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Sivu on vain kiinaksi, eikä siellä ole yhteydenottolomaketta, chattia tai tuke
 
 Jos myyjä antoi minkä tahansa muun numeron, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. Jos numeron muoto ei kerro yhtiötä, Peek kysyy seurantapalveluilta lisätessäsi sen tai heti sen jälkeen. Jos nekään eivät nimeä yhtiötä, napauta "Change" ja valitse myyjän mainitsema yhtiö, tai käytä "Change carrier" -valintaa jo lisätyssä paketissa. Peek lukee Jifanin seurantaa vain JFGJ-numeroille: jos valitset Jifanin muulle numerolle, kuljetusyhtiörivillä lukee, että Jifan "doesn’t issue numbers like this one".
 
-Peek lukee paketin tiedot Jifanin seurannasta: tilan, jokaisen rivin seurannan englanniksi ja kohdemaan. Kun rivi Yhdysvalloissa alkaa kaupungilla ja osavaltiolla, Peek merkitsee ne skannauksen paikaksi ja jättää ZIP-postinumeron pois. Jokainen kellonaika luetaan Pekingin aikana ja näytetään laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja sen nimeen.
+Peek lukee paketin tiedot Jifanin seurannasta: tilan, jokaisen rivin seurannan englanniksi ja kohdemaan. Kun rivi Yhdysvalloissa alkaa kaupungilla ja osavaltiolla, Peek merkitsee ne skannauksen paikaksi. Jokainen kellonaika luetaan Pekingin aikana ja näytetään laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja sen nimeen.
 
 Peekin tila seuraa uusinta riviä, jonka se ymmärtää, ja yhteenvetotilaa (`运输途中`) vain silloin, kun se ei ymmärrä yhtään riviä. Rivi, jota Peek ei tunne, luetaan sen sanojen perusteella.
 

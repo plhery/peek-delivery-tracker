@@ -3,7 +3,7 @@ title: JD Logistics sledovanie: čísla JD, stavy a kontakty
 description: Sledujte zásielku JD Logistics (京东物流): ako vyzerajú čísla JD a VG, čo znamenajú kroky JD, kto doručuje v USA a ako kontaktovať JD.
 slug: jd-logistics-sledovanie-zasielok
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) je logistická divízia JD.com, sama kótovaná na burze v Hongkongu. V zahraničí pôsobí pod značkami JoyLogistics a JoyExpress: odosiela zásoby predajcov zo svojich skladov v USA, Spojenom kráľovstve, Austrálii a ďalších krajinách a prepravuje balíky z Číny pre internetových predajcov. Zásielku môžete sledovať na [medzinárodnom sledovacom webe JD](https://www.jingdonglogistics.com/Tracking) v angličtine, alebo vložiť číslo do poľa vyššie. Číslo pochádza z obchodu, ktorý vašu objednávku odoslal.
@@ -83,7 +83,7 @@ JD pri týchto hodinách neuvádza časové pásmo, cez štátne sviatky má zat
 
 [Peek](/) rozpozná JD Logistics okamžite podľa tvarov JD… z tabuľky vyššie. Číslo VG sedí aj na tvar La Poste: Peek ho overí u La Poste a ďalších sledovacích služieb, a ak ho nenájdu, klepnite na „Change“ a vyberte JD Logistics. Sledovací odkaz na jingdonglogistics.com s `waybillCodes=` zaradí balík pod JD Logistics bez ohľadu na to, aké číslo obsahuje; z odkazu na jdl.com vezme Peek číslo len vtedy, ak má jeden z tvarov JD…. Ak vaše číslo JD vyzerá inak, napriek tomu ho vložte: Peek sleduje viac ako 5 500 dopravcov. Potom klepnite na „Change“ a vyberte JD Logistics pod „All carriers“ (vyhľadanie Jingdong alebo 京东物流 ho tiež nájde), alebo použite „Change carrier“ pri balíku, ktorý ste už pridali.
 
-Peek číta medzinárodné sledovanie JD: stav, každý krok s mestom a krajinou (v angličtine, aj keď JD zapíše krajinu po čínsky) a čas doručenia. Časy sa čítajú podľa hodín miesta, ktoré sken vykonalo, a zobrazujú sa v časovom pásme vášho zariadenia; na peektracker.com aj v aplikáciách pre iPhone a Android toto pásmo uvádza riadok pod históriou. Očakávaný dátum doručenia Peek pri balíkoch JD zobrazuje, len keď si JD s príjemcom dohodne nový deň. Vynecháva fotografie z doručenia, ktoré môže sledovanie JD obsahovať, aj číslo miestneho dopravcu na konci riadku o odchode.
+Peek číta medzinárodné sledovanie JD: stav, každý krok s mestom a krajinou (v angličtine, aj keď JD zapíše krajinu po čínsky) a čas doručenia. Časy sa čítajú podľa hodín miesta, ktoré sken vykonalo, a zobrazujú sa v časovom pásme vášho zariadenia; na peektracker.com aj v aplikáciách pre iPhone a Android toto pásmo uvádza riadok pod históriou. Očakávaný dátum doručenia Peek pri balíkoch JD zobrazuje, len keď si JD s príjemcom dohodne nový deň.
 
 Pri číslach JD pre balíky v rámci Číny (JD a 13 číslic začínajúcich 0; JDJ, JDK, JDV alebo JDX a 12 číslic; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP alebo JDAZ a 11) otvorí Peek čínske sledovanie JD na jdl.com namiesto medzinárodného. Pri JDW a 12 čísliciach číta iba medzinárodné sledovanie; pri ostatných číslach JD najprv medzinárodné a potom čínske, keď prvé nič nemá. Čínske sledovanie JD zvyčajne chce posledné 4 číslice telefónu príjemcu alebo odosielateľa: zadajte ich pod „Last 4 digits of the phone number“ pri pridávaní balíka či zmene dopravcu. Bez nich balík v rámci Číny v Peeku často nič neukazuje a pýta si ich aj jdl.com. Prázdna odpoveď od JD nedokazuje, že je číslo nesprávne: Peek kontroluje ďalej.
 

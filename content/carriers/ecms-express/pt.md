@@ -3,7 +3,7 @@ title: Seguimento ECMS Express: códigos de 16 caracteres e entrega
 description: Segue uma encomenda ECMS Express (易客满): como são os números de 16 caracteres, o que significa cada leitura, alfândega em Portugal e uso do Peek.
 slug: seguimento-ecms-express
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A ECMS Express (`易客满`, também `ECMS Global` ou `ECMSGlobal`, denominação social na China `天津易客满国际物流有限公司`) é uma transportadora internacional de expresso e logística fundada em 2013 que envia encomendas de lojas online para mais de 200 países e regiões. Se uma loja expediu a tua compra pela ECMS, o teu número tem 16 caracteres e começa por `EC`, `ES`, `AP` ou `AX`: cola-o na caixa acima. A ECMS assegura o transporte aéreo internacional e o desalfandegamento, entregando depois a última milha através de uma transportadora local. No catálogo do Peek também a encontras pesquisando `ECMS`, `ECMS Global`, `ECMSGlobal`, `ECMS International Logistics Co.`, `易客满`, `易客满国际物流有限公司` ou `易客满国际快递`.
@@ -82,7 +82,7 @@ Segundo a página *Contact Us* de `www.ecmsglobal.com` (sem fuso horário indica
 - **China continental**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, de segunda a sexta-feira das `08:30` às `17:30`.
 - **Estados Unidos**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, de segunda a sexta-feira das `09:00` às `18:00`.
 
-**Cuidado com SMS fraudulentos.** Os domínios oficiais da ECMS para seguimento são `www.ecmsglobal.com` (`ecmsglobal.com`) e o antigo portal `consignee.ecmsglobal.com`. O Peek descarta ligações de pagamento que venham no registo; se receberes uma mensagem a pedir taxas aduaneiras ou de entrega, consulta [mensagens falsas de entregas](guide:delivery-scam-texts).
+**Cuidado com SMS fraudulentos.** Os domínios oficiais da ECMS para seguimento são `www.ecmsglobal.com` (`ecmsglobal.com`) e o antigo portal `consignee.ecmsglobal.com`. Se receberes uma mensagem a pedir taxas aduaneiras ou de entrega, consulta [mensagens falsas de entregas](guide:delivery-scam-texts).
 
 ## Seguir uma encomenda da ECMS Express com o Peek
 
@@ -90,7 +90,7 @@ O [Peek](/) identifica de imediato um número ECMS de 16 caracteres («Transport
 
 A verificação por imagem da ECMS é uma pequena conta de somar ou subtrair de um algarismo: o Peek lê-a automaticamente e, se falhar, tenta mais uma vez com uma nova imagem. Quando a ECMS continua sem responder, o Peek recorre a serviços de seguimento e mostra o histórico que estes guardam, nas suas próprias palavras.
 
-O Peek apresenta o estado, cada leitura com cidade, região e país e o país de destino, da mais recente para a mais antiga, no fuso horário do teu dispositivo; em `peektracker.com` e nas aplicações iPhone e Android, o histórico termina com «Horas no teu fuso horário: …». Deixa de fora a referência da loja, a localização nas linhas de manifesto eletrónico e eventuais ligações de pagamento, e não apresenta peso nem data prevista de entrega. O botão «Abrir o site de ECMS Express» abre o teu código em `www.ecmsglobal.com`.
+O Peek apresenta o estado, cada leitura com cidade, região e país e o país de destino, da mais recente para a mais antiga, no fuso horário do teu dispositivo; em `peektracker.com` e nas aplicações iPhone e Android, o histórico termina com «Horas no teu fuso horário: …». O botão «Abrir o site de ECMS Express» abre o teu código em `www.ecmsglobal.com`.
 
 Quando o registo da ECMS identifica uma transportadora local conhecida pelo Peek, o cartão mostra «Entrega: …» (com o número dela quando as leituras retransmitidas trazem uma referência única), ou «Anunciada a …, ainda não recebida» enquanto essa transportadora listar a encomenda sem leituras próprias. Se o Peek ler diretamente o localizador dessa transportadora sem dados adicionais, consulta-a também e muda o seguimento para lá mal exista uma leitura pelo menos tão recente como a última da ECMS, mantendo o histórico da ECMS; caso contrário, adiciona o `LM Tracking No.` à parte: o Peek segue mais de 5 500 transportadoras.
 

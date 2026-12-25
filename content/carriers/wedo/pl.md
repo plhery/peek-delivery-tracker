@@ -3,7 +3,7 @@ title: Śledzenie One by Allegro CZ (WE|DO): kody i odbiór
 description: Śledź paczki One by Allegro CZ (WE|DO, IN TIME, Uloženka) w Czechach: 11-znakowe kody, One Box 48 godz., One Point 5 dni oraz kontakt.
 slug: sledzenie-one-by-allegro-cz
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 One by Allegro CZ to czeska firma doręczeniowa grupy Allegro (jej strona [onedelivery.cz](https://onedelivery.cz/) należy do Allegro Retail a.s.). Doręcza zamówienia z allegro.cz i innych sklepów internetowych w trzech usługach: **One Box** (ponad 5244 automatów paczkowych, w tym partnerskie AlzaBox i OX Box), **One Point** (1960 partnerskich punktów odbioru) oraz **One Courier** (doręczenie pod drzwi w całych Czechach za pośrednictwem ponad 350 aut i kurierów). Wyszukiwarka przewoźników w Peek znajduje ją też pod nazwami WE|DO, IN TIME lub Uloženka.
@@ -52,7 +52,7 @@ Jeśli przegapisz termin odbioru lub szukasz paczki, zobacz poradniki o [automat
 
 Wklej swój 11-znakowy kod One by Allegro CZ albo link `onedelivery.cz` lub `trace.wedo.cz` w Peek, a Peek rozpozna **One by Allegro CZ** natychmiast. Jeśli trzeba zmienić przewoźnika, użyj „Zmień” podczas dodawania paczki lub „Zmień przewoźnika” na ekranie śledzenia.
 
-Peek odpytuje bezpośrednio publiczny endpoint One by Allegro CZ (`edge.onedelivery.cz`) przez otwarty [adapter One by Allegro CZ w universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), z automatycznym ponowieniem, gdy sieć nie odpowie na czas. Zapisuje dokładne znaczniki czasu z przesunięciem względem UTC oraz moment doręczenia (`delivered_at`), odrzucając dowolne teksty mogące ujawniać dane osobowe. Publiczne API nie podaje szacowanej daty doręczenia, miasta oddziału ani wagi.
+Peek odpytuje bezpośrednio publiczny endpoint One by Allegro CZ (`edge.onedelivery.cz`) przez otwarty [adapter One by Allegro CZ w universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), z automatycznym ponowieniem, gdy sieć nie odpowie na czas. Zapisuje dokładne znaczniki czasu z przesunięciem względem UTC oraz moment doręczenia (`delivered_at`). Publiczne API nie podaje szacowanej daty doręczenia, miasta oddziału ani wagi.
 
 Peek przekłada komunikaty na etapy: „Zarejestrowana” (`Parcel has been prepared by the sender`), „Przyjęta przez przewoźnika” (`Parcel has been picked up by the courier`), „W transporcie” (nadanie w drogę, sortownia i oddział), „W doręczeniu” (`Parcel has been released for delivery`), „Do odbioru” (`Parcel is awaiting pick-up`) oraz „Dostarczona” (`Parcel has been delivered`). Odczytuje też inne komunikaty Allegro One, np. `Parcel has been returned to the sender`.
 

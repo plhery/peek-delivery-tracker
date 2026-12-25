@@ -3,7 +3,7 @@ title: Tianhui Hengyuan (THHY) tracking: AT numbers and scans
 description: Track a Tianhui Hengyuan (天汇恒源, THHY) AT…TH or TH…CN parcel from China: scripted Hualei tracks vs real scans, who delivers and seller help.
 slug: tianhui-hengyuan-tracking
 published: 2026-10-30
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Tianhui Hengyuan (天汇恒源, also written THHY or TH) is a Chinese cross-border forwarder whose waybills are `AT`, ten digits and `TH`, or `TH`, eleven digits and `CN`. Paste your number in the box above to check real scans: Peek knows of no website for the company, and after its own early scans its Hualei tracker appends scripted lines that don't show where your parcel really is.
@@ -80,7 +80,7 @@ Peek found no contact details for Tianhui Hengyuan: it knows of no website for t
 
 [Peek](/) names Tianhui Hengyuan at once from either layout ("Detected carrier"). For a seller's reference, press "Change" and pick Tianhui Hengyuan (typing 天汇恒源 or THHY finds it too), or use "Change carrier" on a parcel you already added: Peek then shows the order's own number, labelled "Tianhui Hengyuan tracks this as". Peek drops dashes, though, so a reference with dashes isn't found through Peek: ask the seller for the waybill number.
 
-Peek reads Tianhui Hengyuan's own tracker and shows the status, each line with its place, and the destination country when Tianhui Hengyuan's record gives it. Times are read on Beijing time and shown in your device's time zone. Peek leaves out the weight, fees, signature and proof of delivery Tianhui Hengyuan's record can hold, and shows no expected delivery date: Tianhui Hengyuan gives none.
+Peek reads Tianhui Hengyuan's own tracker and shows the status, each line with its place, and the destination country when Tianhui Hengyuan's record gives it. Times are read on Beijing time and shown in your device's time zone. Tianhui Hengyuan gives no expected delivery date.
 
 From Tianhui Hengyuan's tracker, Peek holds back the scripted lines, any line written more than twelve hours before the time it carries or, in the same second as such a line, more than six hours before its own, and any line dated after the moment it checks, on Beijing time. It goes by the lines it keeps, not by the record's summary status. An order whose lines are all held back has no tracking history in Peek yet. Peek then shows "Waiting for Tianhui Hengyuan", with no request to check the number: it counts lines written ahead as Tianhui Hengyuan having the order, as it does a shipment Tianhui Hengyuan lists without a scan yet, and keeps asking Tianhui Hengyuan's tracker as it does for a parcel that shows only its label. Until the parcel is delivered or returned, Peek opens its tracking history with "Tianhui Hengyuan’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists the scripted lines and those written ahead under "Show them", greyed, each with "Predicted for" or "Written in advance for" and its day. Such a line never counts as a scan: it changes no status and sends no alert. Whether Peek holds back some lines or all of them, it also sets aside tracking services' copies of those lines. When the tracker can't be reached, though, Peek turns to tracking services, and their copies can include the scripted lines.
 

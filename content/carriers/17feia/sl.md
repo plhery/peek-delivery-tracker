@@ -3,7 +3,7 @@ title: 17FEIA sledenje: številke FEI…YQ, statusi in dostava
 description: Sledite paketu 17FEIA (一起飞) iz Kitajske: 17-znakovna oblika FEI…YQ, "Awaiting carrie scan" in carinski statusi, predaja DPD/DHL/FedExu in podpora.
 slug: 17feia-sledenje-posiljki
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledite paketu 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) iz Kitajske tako, da prilepite njegovo 17-znakovno številko `FEI…YQ` (`FEI`, dve črki kot `SZ`, deset števk in `YQ`) v zgornje polje ali na www.17feia.com. 17FEIA odpremlja pakete iz svojih skladišč v Šenženu ali Šanghaju, opravi uvozno carinjenje in preda dostavo lokalnemu partnerju — kadar njegov zapis navede DPD Germany, DHL ali FedEx s številko partnerja, Peek predaji sledi samodejno.
@@ -87,7 +87,7 @@ Na [17feia.com](https://www.17feia.com/) 17FEIA navaja (na dan 23. decembra 2026
 
 Vsako drugo številko, na primer od dostavnega prevoznika, vseeno prilepite: Peek spremlja več kot 5500 prevoznikov. Kadar oblika ustreza več prevoznikom, nobenemu z gotovostjo, Peek prikaže "Checking tracking services…", medtem ko poizveduje okoli; kadar ne ustreza nobenemu, jo Peek poišče, takoj ko jo dodate. Če želite prevoznika izbrati sami, tapnite "Change" in poiščite 17FEIA, Feia ali 一起飞, ali uporabite "Change carrier" pri paketu, ki ste ga že dodali. Peek vpraša 17FEIA le o številkah, sestavljenih iz FEI, dveh črk, desetih števk in dveh črk: pri drugi številki vrstica pove, da 17FEIA "doesn’t issue numbers like this one".
 
-Peek prikaže status, vsako vrstico v angleščini 17FEIA z njenim krajem, kadar je naveden, in ciljno državo. Skladiščne korake bere po pekinškem času, skeniranja dostavnega prevoznika pa po lokalnem času njihovega kraja, čase pa prikaže v časovnem pasu vaše naprave. Vrstice leta in carine ne navajajo kraja, zato Peek vzame uro okoliških vrstic: pekinški čas, dokler vrstica ne pove, da je let prispel, nato uro dostavnega prevoznika, če 17FEIA posreduje njegova skeniranja, sicer uro vaše države. Ti časi lahko odstopajo za nekaj ur. Peek izpusti vrstico napredka, poreklo, poštne številke in težo. 17FEIA ne poda predvidenega datuma dostave, imena storitve, podatkov pošiljatelja ali prejemnika niti dokazila o dostavi.
+Peek prikaže status, vsako vrstico v angleščini 17FEIA z njenim krajem, kadar je naveden, in ciljno državo. Skladiščne korake bere po pekinškem času, skeniranja dostavnega prevoznika pa po lokalnem času njihovega kraja, čase pa prikaže v časovnem pasu vaše naprave. Vrstice leta in carine ne navajajo kraja, zato Peek vzame uro okoliških vrstic: pekinški čas, dokler vrstica ne pove, da je let prispel, nato uro dostavnega prevoznika, če 17FEIA posreduje njegova skeniranja, sicer uro vaše države. Ti časi lahko odstopajo za nekaj ur. 17FEIA ne poda predvidenega datuma dostave, imena storitve, podatkov pošiljatelja ali prejemnika niti dokazila o dostavi.
 
 Kadar 17FEIA navede DPD Germany, DHL ali FedEx s številko oblike tega prevoznika, kartica paketa to sporoči (na primer "Delivery with DPD Germany") in navede to številko za številko 17FEIA. Dokler ima ta prevoznik samo najavo paketa brez lastnega skeniranja, kartica namesto tega prikaže "Announced to …, not received yet". Ko ta prevoznik prikaže skeniranje vsaj tako sveže kot najnovejše od 17FEIA, Peek tam sledi paketu in ohrani zgodovino 17FEIA. Kadar sledilnik 17FEIA ni dosegljiv, Peek namesto tega vpraša sledilne storitve in prikaže njihovo zgodovino z njihovimi besedami.
 

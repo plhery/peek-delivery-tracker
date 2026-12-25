@@ -3,7 +3,7 @@ title: Urmărire colet Yusuda: coduri SYD…YQ, termene și predare
 description: Urmărește un colet Yusuda din China în România: formate SYD…YQ și XM, termene orientative, vamă UE, pași scriși dinainte și contactul curierului.
 slug: yusuda-urmarire-colet
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Yusuda — oficial Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, prezentată și ca YUSUDA Global Logistics sau `裕速达`) — este un expeditor din Guangzhou, China. Expediază colete e-commerce din sudul Chinei spre Europa (peste 20 de țări europene), Statele Unite și Canada, predându-le unui curier local după vămuirea de import. Lipește codul `SYD…YQ` sau referința `XM` în caseta de mai sus, ori verifică-l pe pagina principală Yusuda (`www.ysdhy.cn`). Nu ai încă numărul? Vezi [how to find a tracking number](guide:find-tracking-number) (în engleză).
@@ -83,7 +83,7 @@ Ignoră formularul de pe pagina de contact: site-ul îl marchează ca demonstrat
 
 Lipește codul `SYD…YQ` (`SYD4829173605YQ`, inventat) sau referința `XM` (`XM4A9K2738194`, inventat) în [Peek](/). Pentru selectare manuală, apasă „Change” la adăugare (sau „Change carrier” ulterior) și alege Yusuda (funcționează și căutarea după `YUSUDA`, `YUSUDA Global Logistics` sau `裕速达`).
 
-Peek arată etapa, scanările cu localități convertite din ora Beijingului în fusul tău orar, țara de destinație și — la predare — partenerul local cu numărul său. Butonul „Open the Yusuda website” deschide expedierea pe trackerul Yusuda. Peek omite data estimată de livrare, greutatea, semnătura și dovada de livrare și nu poate contacta Yusuda ori vânzătorul în locul tău. Poți alege alerte „Every scan”, „Important steps” sau „Delivery only”.
+Peek arată etapa, scanările cu localități convertite din ora Beijingului în fusul tău orar, țara de destinație și — la predare — partenerul local cu numărul său. Butonul „Open the Yusuda website” deschide expedierea pe trackerul Yusuda. Peek nu poate contacta Yusuda ori vânzătorul în locul tău. Poți alege alerte „Every scan”, „Important steps” sau „Delivery only”.
 
 ## Întrebări frecvente despre Yusuda
 

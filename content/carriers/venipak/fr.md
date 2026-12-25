@@ -3,7 +3,7 @@ title: Suivi Venipak : statuts, consignes et livraisons manquées
 description: Suivez un colis Venipak en Lituanie, Lettonie ou Estonie : numéro de suivi, statuts, consignes, points relais, livraison manquée et service client.
 slug: suivi-venipak
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Venipak est un transporteur qui livre des colis pour des boutiques en Lituanie, en Lettonie et en Estonie, à domicile, dans l’une de ses consignes automatiques ou dans un point de retrait. Saisissez le numéro sur la page de suivi Venipak de votre pays, ou collez-le dans le champ ci-dessus. Il est fourni par la boutique ou, en Lituanie, par Venipak par SMS.
@@ -89,7 +89,7 @@ Si quatre jours passent sans nouvelle mise à jour alors que le colis reste sur 
 
 Peek peut indiquer la consigne ou le point de retrait où le colis attend, avec sa ville. Vous pouvez choisir des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
-Venipak ne fournit ni date de livraison prévue ni poids. Peek omet les coordonnées cartographiques, le nombre de colis et la vérification du destinataire ; il n’affiche pas non plus le code PIN ou QR de la consigne (envoyé par Venipak par SMS ou e-mail) et ne peut pas contacter Venipak à votre place.
+Venipak ne fournit ni date de livraison prévue ni poids. Peek ne peut pas contacter Venipak à votre place.
 
 ## Questions sur le suivi Venipak
 

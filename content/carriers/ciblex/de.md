@@ -3,7 +3,7 @@ title: Ciblex Sendungsverfolgung: Nummern, Status & Kontakt
 description: Ciblex-Express-Paket in Frankreich oder Belgien verfolgen: Barcode-Formate, französische Status, C-Dispo-Relais, Fristen und Kontakt.
 slug: ciblex-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Ciblex (auch Ciblex Express) ist ein 1977 gegründeter französischer Expressdienst, der Geschäftssendungen in Frankreich, Belgien und ins Ausland liefert – oft am frühen Morgen. Verfolge dein Paket mit dem Barcode vom Etikett kostenlos auf [Ciblex' Tracking-Seite](https://ciblex.eu/en/fast-tracking-of-your-parcels/) oder füge die Nummer oben ins Feld ein. Die Nummer kommt vom Absender: Hast du sie nicht, frag beim Shop oder Lieferanten nach.
@@ -79,7 +79,7 @@ Das Kontaktformular auf ciblex.eu dient Vertriebsanfragen von Unternehmen, nicht
 
 [Peek](/) kennt Ciblex' 14- und 24-stellige Nummern, doch teilen andere Dienste beide Längen, sodass Peek passende Paketdienste parallel abfragt (Peek verfolgt über 5500 Paketdienste). Im Feld auf dieser Seite eingegeben, geht die Nummer aus jedem Land auch an Ciblex. Sonst fragt Peek Ciblex nur, wenn du in Frankreich bist und die anderen passenden Dienste wie Chronopost oder BRT die Nummer nicht kennen; in anderen Ländern wählst du Ciblex über „Ändern“ aus. Kennen zwei Dienste die Nummer, lässt Peek dich wählen. Links von `secure.extranet.ciblex.fr` mit `colis=` funktionieren ebenfalls; Seiten auf `ciblex.eu` nicht.
 
-Peek zeigt Status, Verlauf mit jedem Depot-Ort auf der Karte und die Zustellzeit; Zeiten wertet Peek als Pariser Zeit und zeigt sie in deiner Gerätezeitzone (auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen). Manche Scans bleiben auf Französisch. Erwartetes Lieferdatum, Relais-Name oder -Adresse und Gewicht fehlen.
+Peek zeigt Status, Verlauf mit jedem Depot-Ort auf der Karte und die Zustellzeit; Zeiten wertet Peek als Pariser Zeit und zeigt sie in deiner Gerätezeitzone (auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen). Manche Scans bleiben auf Französisch.
 
 Solange du das Paket auf dem Bildschirm geöffnet hast – oder am Liefertag mit aktiven Mitteilungen –, prüft Peek bis zu alle 10 Minuten, und am Tag, an dem Ciblex das Paket in Zustellung scannt, ab 6:00 Uhr Pariser Zeit bis zu alle 2 Minuten, solange Ciblex' eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst sowie nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen stellst du auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 

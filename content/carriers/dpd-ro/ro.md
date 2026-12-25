@@ -3,7 +3,7 @@ title: Urmărire colet DPD România: AWB, statusuri și Smart Control
 description: Urmărire colet DPD România (AWB): formatul de 11 cifre, explicația statusurilor, Smart Control, termene de ridicare la locker și oficiu, taxe și contact.
 slug: urmarire-colet-dpd-romania
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD România (*Dynamic Parcel Distribution S.A.*) este compania de curierat a grupului Geopost în România, activă local din 2008, cu sediul central în Mogoșoaia, județul Ilfov. Fiecare colet primește propriul număr de AWB (scrisoare de transport): îl poți verifica pe pagina de urmărire `tracking.dpd.ro`, prin linkul Smart Control primit în SMS-ul de livrare de la DPD sau lipind AWB-ul în caseta de mai sus.
@@ -80,7 +80,7 @@ Peek nu poate contacta DPD sau magazinul în numele tău. Conform [paginii de co
 
 Lipește AWB-ul de 11 cifre (`84829173605`, inventat) în [Peek](/). Și alți curieri folosesc numere de 11 cifre, așa că Peek îi întreabă pe cei mai probabili, după țara ta (regiunea telefonului sau, pe web, locul de unde te conectezi). Întreabă mai întâi ceilalți curieri și serviciile de urmărire, apoi DPD România, și afișează „DPD Romania has this parcel.” când DPD cunoaște AWB-ul. Dacă vezi „not found yet · Peek keeps checking”, apasă „Change” și alege DPD România sau folosește „Change carrier” pe un colet deja adăugat. Lipește-l oricum: Peek urmărește peste 5.500 de curieri. Funcționează și linkurile de pe `tracking.dpd.ro` sau `services.dpd.ro/tracking` cu `shipmentNumber=` și de pe `dpd.com/ro/` sau `dpdgroup.com/ro/` cu `parcelNumber=`.
 
-Peek interoghează trackerul DPD și afișează etapa („Label created”, „Received by carrier”, „In transit”, „Out for delivery”, „Delivery attempted”, „Delivered”, „Returned to sender”), istoricul scanărilor cu localitatea și țara, data estimată de livrare cât coletul este pe drum, cu intervalul orar când mesajul Predict al DPD îl indică, și ora livrării. Peek nu afișează semnătura și AWB-ul de retur; pentru acestea folosește „Open the DPD Romania website”.
+Peek interoghează trackerul DPD și afișează etapa („Label created”, „Received by carrier”, „In transit”, „Out for delivery”, „Delivery attempted”, „Delivered”, „Returned to sender”), istoricul scanărilor cu localitatea și țara, data estimată de livrare cât coletul este pe drum, cu intervalul orar când mesajul Predict al DPD îl indică, și ora livrării. Pentru semnătură și AWB-ul de retur folosește „Open the DPD Romania website”.
 
 Când DPD predă un colet către [ACS Courier](carrier:acs-courier) pentru ultima etapă (de exemplu spre Cipru) și indică un cod ACS de 10 cifre, Peek interoghează și ACS și preia urmărirea acolo imediat ce ACS are o scanare cel puțin la fel de recentă ca DPD.
 

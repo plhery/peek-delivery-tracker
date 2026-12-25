@@ -3,7 +3,7 @@ title: Rastreamento LSO: código airbill, status e atendimento
 description: Rastreie uma encomenda LSO (Lone Star Overnight): formato do código ZY0, significado de cada status, prazos de entrega, reclamações e contato da LSO.
 slug: lso-tracking
 published: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A LSO, sigla de Lone Star Overnight, é uma transportadora regional sediada no Texas que faz entregas em todo o Texas e Oklahoma e nas principais áreas metropolitanas de Louisiana, Arkansas, Kansas e Missouri. Para acompanhar um pacote, digite o código na [página de rastreamento da LSO](https://www.lso.com/tracking) ou cole-o na caixa acima. A LSO chama esse número de airbill number, e quem o possui é a loja ou o remetente que contratou o envio.
@@ -72,7 +72,7 @@ Tenha o número airbill em mãos. O outro número que aparece na página de feri
 
 O [Peek](/) identifica a LSO imediatamente em códigos no formato `ZY0`. Links de lso.com/tracking (com `airbillnos=`) ou app.lso.com/tracking (com `barcodes=`) também funcionam, sem precisar de conta, código postal ou telefone.
 
-O Peek não consegue ler diretamente o rastreador da LSO; em vez disso, acompanha encomendas da LSO por serviços de rastreamento e exibe o status e o histórico que eles mantêm, nos termos deles. Esse histórico costuma ficar horas atrás da página da LSO, e alguns envios podem ainda não aparecer. O Peek não exibe comprovante de entrega nem ponto de retirada para a LSO, e mostra previsão de entrega apenas quando o 17TRACK repassa a estimativa da própria LSO.
+O Peek não consegue ler diretamente o rastreador da LSO; em vez disso, acompanha encomendas da LSO por serviços de rastreamento e exibe o status e o histórico que eles mantêm, nos termos deles. Esse histórico costuma ficar horas atrás da página da LSO, e alguns envios podem ainda não aparecer. O Peek só mostra previsão de entrega quando o 17TRACK repassa a estimativa da própria LSO.
 
 O Peek consulta de hora em hora, a cada 3 horas depois de um dia sem nova leitura, e a cada 6 horas após sete dias em "Etiqueta criada". No dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto você estiver com a encomenda aberta ou com notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 

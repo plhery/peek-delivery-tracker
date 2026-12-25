@@ -3,7 +3,7 @@ title: Rastreio PDU: códigos Parcel Delivery Union e apoio
 description: Acompanha uma encomenda internacional PDU (Parcel Delivery Union / 友递联): formatos de guia, estados de trânsito e entrega, alfândega e contactos.
 slug: rastreio-pdu
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A **PDU** (*Parcel Delivery Union*, operada pela *Shanghai Youdilian Technology Co., Ltd.*, em chinês *友递联科技*) é um operador de logística inteligente transfronteiriça sediado em Xangai, fundado em 2022 ([pduni.com](https://www.pduni.com/)). Com delegações próprias e hubs operacionais locais em mais de 10 países na América do Norte, Europa, África e Ásia, a PDU fornece a comerciantes eletrónicos e fabricantes desalfandegamento ponta a ponta, recolha, entrega de última milha no estrangeiro e cobrança contra reembolso (COD). Podes verificar um envio no portal em inglês da PDU em [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) ou colar o teu número de rastreio na caixa acima.
@@ -68,7 +68,7 @@ Contactos oficiais publicados em [PDU Waybill Inquiry](https://www.pduni.com/MV/
 
 Quando introduzes um código `..PD` de 12 carateres (`MX48291736PD` ou `CO73918462PD`, inventados), o [Peek](/) pergunta à PDU e mostra «PDU tem esta encomenda.» assim que o rastreio da PDU a reconhece. Se o teu número PDU usar outro formato de 6 a 40 carateres, toca em «Alterar» ao adicionar ou «Alterar transportadora» no ecrã da encomenda e seleciona **PDU** (pesquisar «Parcel Delivery Union» ou «友递联» também a encontra).
 
-O Peek lê o rastreio da PDU e mostra a etapa («Etiqueta criada», «Em trânsito», «Em distribuição», «Precisa de atenção», «Devolvida ao remetente», «Entregue»), cada registo com o local e a hora de entrega. Os códigos de estado da PDU definem a etapa e não aparecem em nenhuma app Peek. A PDU indica cada hora de registo com o seu desfasamento em relação a UTC ou, na falta dele, na hora de Pequim, e o Peek mostra-os na hora do teu dispositivo. O rastreio da PDU não fornece data estimada de entrega.
+O Peek lê o rastreio da PDU e mostra a etapa («Etiqueta criada», «Em trânsito», «Em distribuição», «Precisa de atenção», «Devolvida ao remetente», «Entregue»), cada registo com o local e a hora de entrega. A PDU indica cada hora de registo com o seu desfasamento em relação a UTC ou, na falta dele, na hora de Pequim, e o Peek mostra-os na hora do teu dispositivo. O rastreio da PDU não fornece data estimada de entrega.
 
 Enquanto tens a encomenda aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek consulta até de 10 em 10 minutos; no dia em que a PDU mostra `Salida a Ruta`, de 2 em 2 minutos a partir das 6h00 no relógio do registo mais recente enquanto o rastreio da PDU responder. Caso contrário, o Peek verifica de hora a hora. Após 12 horas apenas em «Etiqueta criada» ou «Aceite pela transportadora», ou dois dias sem novidades, verifica de hora a hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». Quando o rastreio da PDU não responde e o Peek acompanha a encomenda apenas através de serviços de rastreio, verifica de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia em que a encomenda está em distribuição, enquanto tiveres a encomenda aberta ou as notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

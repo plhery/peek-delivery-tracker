@@ -3,7 +3,7 @@ title: Seguimento JETSPEED: códigos JSD, estados e alfândega
 description: Segue uma encomenda JETSPEED (捷速达) da China para Portugal: código JSD, linhas previstas, prazos, IVA, taxas da UE, garantia de 3 anos e contacto.
 slug: seguimento-jetspeed
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 A **JETSPEED** (`捷速达国际快运有限公司`, Jetspeed Express, fundada em 2012) é uma empresa de logística com polos em Shenzhen e Xangai. Envia encomendas de comércio eletrónico, expresso internacional, carga aérea e marítima e rotas China continental–Hong Kong, recorrendo a agentes parceiros para o desalfandegamento e a entrega final. Cola o teu código `JSD` de 15 caracteres acima no [Peek](/), ou consulta-o na [página de seguimento da JETSPEED](https://www.jetspeed-express.com/cms/c/orders). Sem código? Vê [como encontrar um número de seguimento](guide:find-tracking-number).
@@ -80,7 +80,7 @@ Passa primeiro pelo vendedor. Lido a 22 de dezembro de 2026 em [jetspeed-express
 
 Cola `JSD482917360514` (inventado) ou a ligação de `jetspeed-express.com` no [Peek](/). Se a JETSPEED não surgir (por exemplo, noutra referência), toca em «Alterar» (ou «Alterar transportadora») e procura `JETSPEED`, `Jetspeed Express` ou `捷速达`.
 
-O Peek mostra o estado, as leituras com local e país de destino (quando indicados) na tua hora, e mantém os passos previstos separados das leituras reais. Não mostra data prevista nem liga automaticamente à transportadora portuguesa — adiciona o código local à parte se o vendedor to der. «Abrir o site de JETSPEED» abre a página original; podes escolher alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não contacta a JETSPEED nem o vendedor por ti.
+O Peek mostra o estado, as leituras com local e país de destino (quando indicados) na tua hora, e mantém os passos previstos separados das leituras reais. O Peek não liga automaticamente à transportadora portuguesa — adiciona o código local à parte se o vendedor to der. «Abrir o site de JETSPEED» abre a página original; podes escolher alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não contacta a JETSPEED nem o vendedor por ti.
 
 ## Perguntas frequentes sobre a JETSPEED
 

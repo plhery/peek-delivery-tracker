@@ -3,7 +3,7 @@ title: Tracking Chunghwa Post (Taiwan): codice, stati e consegna
 description: Pacco da Taiwan con Chunghwa Post: com'è fatto un codice che finisce con TW, cosa vogliono dire gli stati in cinese e quando seguirlo su Poste Italiane.
 slug: chunghwa-post-tracking
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chunghwa Post (中華郵政) è la posta nazionale di Taiwan, una società di proprietà dello Stato che si occupa anche di risparmio e di assicurazioni sulla vita. Puoi seguire un invio sul suo [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201), in inglese o in cinese, oppure incollare il codice nel box qui sopra. Il codice è stampato sulla ricevuta che il mittente ha avuto allo sportello: per un pacco da Taiwan, chiedilo a lui o al negozio. Il tracker ti chiede di ricopiare un codice da un'immagine (Captcha) e mostra solo gli invii spediti negli ultimi sei mesi.
@@ -41,7 +41,7 @@ Queste sono le scansioni che Peek conosce, nel cinese di Chunghwa Post, più o m
 | `到達寄達地投遞局` | Un invio dall'estero è arrivato al suo ufficio di recapito a Taiwan. |
 | `安排投遞中` | È all'ufficio di recapito e aspetta di uscire per il giro di consegna. |
 | `郵件投遞中` | È in consegna: il portalettere è uscito con il pacco. |
-| `投遞不成功` | La consegna non è riuscita. Il motivo, ed eventualmente il ritorno al mittente, sono in una nota che Peek non mostra: guardala sul tracker di Chunghwa Post. |
+| `投遞不成功` | La consegna non è riuscita. Il motivo, ed eventualmente il ritorno al mittente, seguono tra parentesi. |
 | `投遞成功` | Consegnato. |
 | `出口國際郵件交寄註銷` | L'esportazione è stata annullata e l'invio torna al mittente. Peek mostra una consegna successiva come «Restituito al mittente». |
 
@@ -96,7 +96,7 @@ Dall'Italia componi +886 e togli lo 0 iniziale dei numeri (03) e (04), come fa i
 
 [Peek](/) riconosce subito come Chunghwa Post un codice di due lettere, nove cifre e `TW` quando la prima lettera è C, E, L o R (o le lettere sono FT, FZ o UC) e la cifra di controllo, l'ultima delle nove, è giusta. Con una cifra sbagliata non lo prende per Chunghwa Post: ricontrolla il codice sulla ricevuta. Funzionano anche i link al tracker di Chunghwa Post del tipo `CSController?MAILNO=`. Un codice UH…TW Peek non lo attribuisce a Chunghwa Post dalla forma, e i codici nazionali di 14 o 20 cifre non li legge da Chunghwa Post: incollali lo stesso, perché Peek segue più di 5.500 corrieri.
 
-Peek legge il tracker internazionale di Chunghwa Post e mostra ogni scansione con l'ufficio che l'ha fatta (un ufficio scritto in cinese compare con il nome della sua città, se Peek riesce a collocarlo). Conosce la fase di ogni riga della tabella qui sopra. Legge le scansioni di Chunghwa Post con l'ora di Taiwan, e quelle fatte all'estero con l'ora locale della posta che le ha fatte. Chunghwa Post non dà una data di consegna prevista né il peso, e Peek lascia fuori le note accanto alle scansioni.
+Peek legge il tracker internazionale di Chunghwa Post e mostra ogni scansione con l'ufficio che l'ha fatta (un ufficio scritto in cinese compare con il nome della sua città, se Peek riesce a collocarlo). Conosce la fase di ogni riga della tabella qui sopra. Legge le scansioni di Chunghwa Post con l'ora di Taiwan, e quelle fatte all'estero con l'ora locale della posta che le ha fatte. Chunghwa Post non dà una data di consegna prevista né il peso.
 
 Per un codice che finisce con `TW`, quando lo segui dall'Italia Peek chiede anche a Poste Italiane, con lo stesso codice. Appena Poste mostra una scansione non più vecchia dell'ultima di Chunghwa Post, Peek segue il pacco su Poste e tiene la cronologia di Chunghwa Post. Al contrario, un pacco che spedisci a Taiwan con Poste Italiane non passa da solo a Chunghwa Post, perché il tracking di Poste non indica la destinazione. Per seguirlo a Taiwan, cerca il codice di Poste sul tracker di Chunghwa Post, che segue la posta dall'estero con il codice della posta di partenza, per sei mesi.
 

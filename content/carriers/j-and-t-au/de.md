@@ -3,7 +3,7 @@ title: J&T Express Australia Tracking: JTAU-Nummern und Status
 description: Verfolge ein Paket von J&T Express Australia: JTAU-Format mit 12 Ziffern, englische Statusmeldungen, Zustellfoto, Hotline 13 18 18 und Peek.
 slug: jt-express-australia-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd* mit Sitz in Villawood, New South Wales) ist der australische Zweig der Paketgruppe J&T Express aus Südostasien und Festlandchina. Das Unternehmen stellt in ganz Australien Pakete für E-Commerce-Plattformen, Marken und Händler zu – auch Auslandsbestellungen nach der Einfuhrverzollung. Sendungsnummern beginnen mit `JTAU`: Füge deine Nummer oben ein oder prüfe sie im [offiziellen Tracker von J&T Australia](https://www.jtexpress.au/tracking). Du findest sie in der Versandmail oder Bestellübersicht des Shops.
@@ -41,7 +41,7 @@ J&Ts Tracker nennt zu jedem Scan eine Uhrzeit und einen Satz ohne Orts- oder Dep
 
 Mehr zu Einfuhrsendungen steht unter [Paket hängt beim Zoll](guide:customs). Andere Sätze stuft Peek nach ihrem Wortlaut ein (standardmäßig als „Unterwegs“, außer das Paket ist bereits in Zustellung oder weiter).
 
-Auf J&Ts Tracker enden manche Sätze mit der Servicenummer oder der Bitte anzurufen: Peek entfernt diesen Zusatz ebenso wie Angaben in Klammern (`[…]`, `【…】`), Telefonnummern sowie Fahrer- oder Absendernamen. Nennt der Zustellscan, wer unterschrieben oder das Paket entgegengenommen hat, behält Peek diesen Namen für die Person, die das Paket hinzugefügt hat, und blendet ihn auf geteilten Links aus. Mangels Ortsangaben zeigen weder J&T noch Peek den Bundesstaat oder das Depot.
+Auf J&Ts Tracker enden manche Sätze mit der Servicenummer oder der Bitte anzurufen: Peek entfernt diesen Zusatz. Nennt der Zustellscan, wer unterschrieben oder das Paket entgegengenommen hat, behält Peek diesen Namen für die Person, die das Paket hinzugefügt hat, und blendet ihn auf geteilten Links aus. Mangels Ortsangaben zeigen weder J&T noch Peek den Bundesstaat oder das Depot.
 
 ## Zustellung in Australien und Zustellnachweis
 
@@ -82,7 +82,7 @@ Eine SMS mit Zustellfoto-Link von J&T kann echt sein; fordert eine Nachricht jed
 
 [Peek](/) erkennt J&T Express Australia sofort anhand einer `JTAU`-Nummer („Erkannter Paketdienst“) oder eines Links `www.jtexpress.au/tracking` mit `?q=` und einer `JTAU`-Nummer (enthält `?q=` eine andere Nummer, prüft Peek diese wie direkt eingefügt; bei manueller Wahl für andere Muster meldet Peek, dass J&T „vergibt keine Nummern wie diese“). Bei 13-stelligen `JT`-Nummern fragt Peek J&T Express China und Ausweichdienste ab.
 
-Peek fragt J&Ts Tracker in `UTC` (`GMT+0000`) ab und stellt jeden Scanzeitpunkt in deiner Gerätezeitzone dar („Uhrzeiten in deiner Zeitzone: …“), begrenzt auf die neuesten 100 Scans, ohne Karte, Lieferprognose, Gewicht, Stationskontakte oder Zustellfoto (das über den SMS-Link abrufbar ist). Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer noch nicht, zieht Peek Tracking-Dienste heran.
+Peek fragt J&Ts Tracker in `UTC` (`GMT+0000`) ab und stellt jeden Scanzeitpunkt in deiner Gerätezeitzone dar („Uhrzeiten in deiner Zeitzone: …“), begrenzt auf die neuesten 100 Scans, ohne Karte. Das Zustellfoto ist über den SMS-Link abrufbar. Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer noch nicht, zieht Peek Tracking-Dienste heran.
 
 Peek prüft bis zu alle 10 Minuten bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen, und am „In Zustellung“-Tag ab `06:00` Uhr Ortszeit bis zu alle 2 Minuten, solange J&Ts Tracker antwortet (über Tracking-Dienste: stündlich, alle 3 Stunden nach einem ruhigen Tag und am Liefertag bis zu alle 15 Minuten bei geöffnetem Paket oder aktiven Mitteilungen); sonst sowie nach 12 Stunden auf „Beim Paketdienst eingegangen“ oder zwei ruhigen Tagen stündlich, und nach sieben Tagen auf „Etikett erstellt“ alle 6 Stunden. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Mitteilungen für das Paket aus und hat in der letzten Stunde niemand Peek oder den Link des Pakets geöffnet, prüft Peek es alle 6 Stunden, auch wenn es „In Zustellung“ ist. Mitteilungen wahlweise: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. J&T oder den Shop kontaktieren oder Adressen ändern kann Peek nicht.
 

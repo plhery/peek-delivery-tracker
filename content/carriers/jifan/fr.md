@@ -3,7 +3,7 @@ title: Suivi Jifan : numéros JFGJ, statuts et heure de Pékin
 description: Suis un colis Jifan (吉凡国际物流) de Chine continentale vers les États-Unis : format JFGJ…CN, sens des statuts en anglais et chinois et horaire de Pékin.
 slug: suivi-jifan
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 Jifan est Shenzhen Jifan International Logistics (`深圳市吉凡国际物流有限公司`, ou `吉凡国际物流`), un transitaire fondé en 2017 à Shenzhen, en Chine continentale, membre NVOCC. Il achemine des colis pour des vendeurs professionnels depuis la Chine continentale vers des acheteurs aux États-Unis, par avion et par bateau. Ses numéros de suivi se composent de `JFGJ`, neuf chiffres et `CN`. Consulte le tien sur [le traceur de Jifan](https://www.szjf56.cn/index/tracknumber/track) ou colle-le dans le champ ci-dessus ; dans le catalogue de Peek, chercher `Jifan International Logistics`, `吉凡国际物流` ou `深圳市吉凡国际物流有限公司` trouve aussi Jifan.
@@ -93,7 +93,7 @@ Le site est uniquement en chinois, sans formulaire ni chat pour les acheteurs : 
 
 Si le vendeur t'a donné un autre numéro, colle-le quand même : Peek suit plus de 5 500 transporteurs, interroge les services de suivi si le format ne suffit pas et te permet d'utiliser « Changer » ou « Changer de transporteur ». Peek n'interroge le traceur de Jifan que pour les numéros `JFGJ…CN` : si tu sélectionnes Jifan pour un autre format, la fiche signale qu'il « n’émet pas de numéros comme celui-ci ».
 
-Peek lit directement le traceur de Jifan : l'état, chaque ligne dans l'anglais du traceur et le pays de destination. Lorsqu'une ligne aux États-Unis débute par une ville, un État et un code ZIP, Peek place la ville et l'État dans le lieu du scan et retire le code ZIP. Chaque horaire est interprété comme heure de Pékin (`UTC+8`) puis affiché dans le fuseau de ton appareil ; sur `peektracker.com` et dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : … ». Le bouton « Ouvrir le site Jifan » ouvre ton numéro sur `szjf56.cn`.
+Peek lit directement le traceur de Jifan : l'état, chaque ligne dans l'anglais du traceur et le pays de destination. Lorsqu'une ligne aux États-Unis débute par une ville, un État et un code ZIP, Peek place la ville et l'État dans le lieu du scan. Chaque horaire est interprété comme heure de Pékin (`UTC+8`) puis affiché dans le fuseau de ton appareil ; sur `peektracker.com` et dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : … ». Le bouton « Ouvrir le site Jifan » ouvre ton numéro sur `szjf56.cn`.
 
 Le statut affiché par Peek suit la ligne la plus récente qu'il reconnaît, et ne reprend l'état récapitulatif (`运输途中`) que si aucune ligne n'établit d'étape. Le traceur de Jifan ne fournissant ni date de livraison prévue, ni poids, ni nom du service, ni transporteur final ou second numéro, Peek continue de suivre le numéro `JFGJ…CN` chez Jifan jusqu'au bout.
 

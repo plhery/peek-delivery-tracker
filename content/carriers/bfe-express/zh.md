@@ -3,7 +3,7 @@ title: BFE Express 国际快递查询：CK 与 WYB 单号、状态与客服
 description: 查询 BFE Express 跨境包裹（发往阿根廷、秘鲁、乌拉圭和美国）：CK 与 WYB 单号规则、清关与西语末端状态、派送延迟及各区域客服邮箱。
 slug: bfe-express-kuajing-chaxun
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 BFE Express（*BFEexpress*，由成立于 2005 年的 Hongkong Bfe Info Tech Co Limited 运营）是一家跨境电商物流与末端派送网络，连接国际卖家（包括 Temu 阿根廷卖家）与阿根廷、秘鲁、乌拉圭和美国的收件人。公司提供国际货运、清关、海外本地仓储及高密度最后一公里派送服务，并可通过 [bfeexpress.com/tracking](https://www.bfeexpress.com/tracking) 查询物流轨迹。
@@ -58,7 +58,7 @@ BFE Express 网站提供小包运输、国际货运、清关、本地仓储及�
 
 你可以将 `CK…` 或 `WYB…` 单号粘贴到 [Peek](/) 中，Peek 跟踪 5,500 多家快递公司。仅凭单号形态，Peek 无法确定它属于 BFE Express，因此添加时 Peek 会询问 BFE Express（“正在查询物流服务…”），BFE Express 查到这个单号时显示“BFE Express 有这个包裹的记录。”对于 16 位 `CK54` 单号，Peek 只询问 BFE Express。对于 17 位 `CK` 单号，Peek 还会询问 [Colis Privé](carrier:colis-prive)：在法国、比利时和卢森堡先问 Colis Privé，在其他地区要等 BFE Express 和物流查询服务都查不到这个单号后才问。对于 `WYB` 单号，Peek 会询问 BFE Express、[TNT Australia](carrier:tnt-au) 和 Purolator：在阿根廷、秘鲁、乌拉圭和美国先问 BFE Express，在加拿大先问 Purolator，其他地区先问 TNT Australia。若想从一开始就在 BFE Express 跟踪，添加时点击“更换”，在“符合这个单号”下选择 BFE Express，或在已添加的包裹页面点击“更换快递公司”。如果粘贴 `bfeexpress.com/track?track_number=…` 链接，Peek 会立即选定 BFE Express。
 
-Peek 通过开源的 [universal-parcel-scraper BFE Express 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express)直接请求 BFE Express 追踪接口，按时间顺序合并国际与末端两组记录，提取城市、网点或国家作为地点，并保留预计派送日与目的地国家。自带 GMT 偏移的时间按原始时刻保留；不带偏移的时间按扫描地点时区解析（埃塞萨按布宜诺斯艾利斯时间、利马按利马时间、蒙得维的亚按蒙得维的亚时间），无地点的扫描沿用相邻记录时区，其余默认布宜诺斯艾利斯时间，最后统一换算为你设备的本地时间。BFE 门户上显示的签收照片不会被 Peek 保留。
+Peek 通过开源的 [universal-parcel-scraper BFE Express 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express)直接请求 BFE Express 追踪接口，按时间顺序合并国际与末端两组记录，提取城市、网点或国家作为地点，并保留预计派送日与目的地国家。自带 GMT 偏移的时间按原始时刻保留；不带偏移的时间按扫描地点时区解析（埃塞萨按布宜诺斯艾利斯时间、利马按利马时间、蒙得维的亚按蒙得维的亚时间），无地点的扫描沿用相邻记录时区，其余默认布宜诺斯艾利斯时间，最后统一换算为你设备的本地时间。
 
 Peek 会把 BFE Express 的一般扫描显示为**运输中**，其中 `Reparto en curso` 与 `En reparto` 映射为**派送中**，`NO ENTREGADO`、`Local comercial cerrado` 与 `Fallo en la entrega` 映射为**派送未成功**，`Entregado` 映射为**已签收**；当 BFE 整体状态显示 `Delivered` 时也会标记为**已签收**。
 

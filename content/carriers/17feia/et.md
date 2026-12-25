@@ -3,7 +3,7 @@ title: 17FEIA paki jälgimine: FEI…YQ numbrid, staatused ja tarne
 description: Jälgi Hiinast tulevat 17FEIA (一起飞) pakki: 17-märgiline FEI…YQ kood, "Awaiting carrie scan" ja tollistaatused, DPD/DHL/FedEx üleandmine ja tugi.
 slug: 17feia-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Jälgi Hiinast tulevat 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) pakki, kleepides selle 17-märgilise `FEI…YQ` numbri (`FEI`, kaks tähte nagu `SZ`, kümme numbrit ja `YQ`) ülalolevasse kasti või lehele www.17feia.com. 17FEIA saadab pakid välja oma Shenzheni või Shanghai ladudest, läbib imporditolli ja annab kohaletoimetamise üle kohalikule partnerile — kui selle kirje nimetab DPD Germany, DHL-i või FedExi koos partneri numbriga, jälgib Peek üleandmist automaatselt.
@@ -87,7 +87,7 @@ Lehel [17feia.com](https://www.17feia.com/) annab 17FEIA (23. detsembri 2026 sei
 
 Kleebi siiski iga muu number, näiteks kohaletoimetava vedaja oma: Peek jälgib enam kui 5 500 vedajat. Kui kuju sobib mitmele vedajale, ühelegi kindlalt mitte, kuvab Peek ümberringi küsides "Checking tracking services…"; kui see ei sobi ühelegi, otsib Peek selle üles kohe, kui paki lisad. Vedaja ise määramiseks puuduta "Change" ja otsi 17FEIA, Feia või 一起飞 või kasuta juba lisatud pakil "Change carrier". Peek küsib 17FEIA-lt ainult numbrite kohta, mis koosnevad osadest FEI, kaks tähte, kümme numbrit ja kaks tähte: muu numbri korral ütleb rida, et 17FEIA "doesn’t issue numbers like this one".
 
-Peek kuvab staatuse, iga rea 17FEIA inglise keeles koos kohaga, kus see on antud, ja sihtriigi. Ta loeb laosammud Pekingi aja järgi ja kohaletoimetava vedaja skannimised nende koha kohaliku aja järgi ning kuvab kellaajad sinu seadme ajavööndis. Lennu- ja tolliread ei nimeta kohta, nii et Peek võtab ümbritsevate ridade kella: Pekingi aeg kuni rida ütleb, et lend saabus, seejärel kohaletoimetava vedaja kell, kui 17FEIA edastab tema skannimisi, vastasel juhul sinu riigi kell. Need kellaajad võivad paar tundi erineda. Peek jätab välja edenemisriba, lähteriigi, postiindeksid ja kaalu. 17FEIA ei anna eeldatavat tarnekuupäeva, teenuse nime, saatja ega saaja andmeid ega kättetoimetamise tõendit.
+Peek kuvab staatuse, iga rea 17FEIA inglise keeles koos kohaga, kus see on antud, ja sihtriigi. Ta loeb laosammud Pekingi aja järgi ja kohaletoimetava vedaja skannimised nende koha kohaliku aja järgi ning kuvab kellaajad sinu seadme ajavööndis. Lennu- ja tolliread ei nimeta kohta, nii et Peek võtab ümbritsevate ridade kella: Pekingi aeg kuni rida ütleb, et lend saabus, seejärel kohaletoimetava vedaja kell, kui 17FEIA edastab tema skannimisi, vastasel juhul sinu riigi kell. Need kellaajad võivad paar tundi erineda. 17FEIA ei anna eeldatavat tarnekuupäeva, teenuse nime, saatja ega saaja andmeid ega kättetoimetamise tõendit.
 
 Kui 17FEIA nimetab DPD Germany, DHL-i või FedExi selle vedaja kujuga numbriga, näitab pakikaart seda (näiteks "Delivery with DPD Germany") ja loetleb selle numbri pärast 17FEIA numbrit. Kuni sellel vedajal on ainult paki eelteade ilma oma skannimiseta, näitab kaart selle asemel "Announced to …, not received yet". Niipea kui see vedaja näitab skannimist, mis on vähemalt sama värske kui 17FEIA uusim, jälgib Peek pakki seal ja säilitab 17FEIA ajaloo. Kui 17FEIA jälgijat ei saa kätte, küsib Peek selle asemel jälgimisteenustelt ja kuvab nende ajaloo nende sõnadega.
 

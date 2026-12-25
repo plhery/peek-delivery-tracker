@@ -3,7 +3,7 @@ title: Suivi CityMail : numéros, statuts et livraison en Suède
 description: Suivre un colis CityMail en Suède : format du numéro BCM, sens des statuts en suédois, délais de livraison, points relais, casiers et contact.
 slug: suivi-citymail
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 CityMail est une entreprise suédoise qui livre des colis et du courrier. Fondée en 1991, elle compte 1 200 employés, 104 bureaux locaux et quatre terminaux. Les boutiques en ligne l’utilisent pour leurs colis, et les entreprises pour les lettres, imprimés publicitaires et magazines. Suis un colis sur la [page de suivi CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), grâce au lien envoyé par SMS par CityMail, ou colle le numéro dans la case ci-dessus. Le numéro de suivi figure dans le SMS ou l’e-mail envoyé par CityMail au sujet du colis.
@@ -81,7 +81,7 @@ Peek ne peut contacter ni CityMail ni la boutique à ta place. Sur citymail.se :
 
 **Ce que montre Peek.** Le statut et chaque scan avec son heure et son lieu, dans les mots suédois de CityMail. Comme CityMail n’indique pas de fuseau horaire, Peek lit ses heures en heure de Suède. La réservation et l’annonce s’affichent en « Étiquette créée ». L’arrivée au terminal et le trajet vers le point relais apparaissent en « En transit » : aucun libellé CityMail dans Peek ne correspond à « En livraison ». `Paketet har levererats till ombud` s’affiche en « Prêt à être retiré » avec le nom du point relais. Les libellés de remise montrent « Livré ». L’échec de livraison montre « Tentative de livraison », avec les mots de CityMail sous « Ce que dit CityMail ». Le retour affiche « Renvoyé à l’expéditeur ».
 
-Peek affiche également le nom de l’expéditeur et, pendant le trajet, le jour de livraison estimé par CityMail. Il laisse de côté la preuve de livraison : pour la voir, utilise « Ouvrir le site CityMail », qui ouvre ton numéro sur le suivi officiel.
+Peek affiche également le nom de l’expéditeur et, pendant le trajet, le jour de livraison estimé par CityMail. Pour la preuve de livraison, utilise « Ouvrir le site CityMail », qui ouvre ton numéro sur le suivi officiel.
 
 Tant que le colis est ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek le vérifie jusqu’à toutes les 10 minutes tant que le suivi propre de CityMail répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes le jour de la livraison). Sinon, et après deux jours sans nouvelle (ou 12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), Peek passe à une vérification par heure, puis toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si le colis reste quatre jours sans nouvelle ligne sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis … » avec le jour de cette ligne et un lien « Demande de l’aide à CityMail ». Les notifications peuvent suivre « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 

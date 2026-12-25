@@ -3,7 +3,7 @@ title: Śledzenie BOX NOW: automaty, kody PIN i statusy
 description: Śledź paczkę BOX NOW w Grecji, na Cyprze, w Bułgarii, Chorwacji i Słowenii: 10-cyfrowy numer, znaczenie statusów, kod PIN, czas odbioru i kontakty.
 slug: sledzenie-box-now
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 BOX NOW to firma kurierska doręczająca do własnych automatów paczkowych czynnych 24/7 w Grecji, na Cyprze, w Bułgarii, Chorwacji i Słowenii. W Chorwacji i Słowenii sklep może też nadać przesyłkę pod twój adres, z doręczeniem za podpisem. Paczkę sprawdzisz za pomocą 10-cyfrowego identyfikatora na stronie „Track your parcel” dla swojego kraju, w aplikacji BOX NOW lub w polu powyżej. Numer przychodzi e-mailem oraz SMS-em lub na Viberze w chwili, gdy sklep zarejestruje przesyłkę.
@@ -90,7 +90,7 @@ Według umowy cypryjskiej połączenie z tamtejszym numerem jest bezpłatne; poz
 
 [Peek](/) nie rozpoznaje BOX NOW po samych 10 cyfrach. Z Grecji, Bułgarii, Chorwacji, Cypru lub Słowenii pyta BOX NOW razem z innymi przewoźnikami pasującymi do numeru i kraju, takimi jak Packeta, [DHL Express](carrier:dhl-express) czy ACS Courier; z innego kraju wybierz BOX NOW samodzielnie. Jeśli numer zna tylko BOX NOW, Peek wybiera BOX NOW; gdy zna go więcej firm, wybierasz sam – z wyjątkiem sytuacji, gdy DHL Express zna numer, a ani ACS, ani Geniki Taxydromiki go nie znają (wtedy wygrywa DHL Express). W pozostałych przypadkach wybierz „BOX NOW” przez „Zmień”. Po linku do strony śledzenia BOX NOW (`/track?track=…`, z językiem w ścieżce lub bez, np. `/en/track`) na boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr lub boxnow.si Peek od razu rozpoznaje BOX NOW.
 
-Peek pokazuje status, historię z miejscowością każdego skanu, przewidywany dzień dostawy w drodze, kraj docelowy, czas doręczenia oraz nazwę i adres automatu, gdy paczka już tam czeka lub została odebrana, z ostatnim dniem odbioru, dopóki czeka. Pomija położenie automatu na mapie, rozmiar skrytki, płatność i nadawcę.
+Peek pokazuje status, historię z miejscowością każdego skanu, przewidywany dzień dostawy w drodze, kraj docelowy, czas doręczenia oraz nazwę i adres automatu, gdy paczka już tam czeka lub została odebrana, z ostatnim dniem odbioru, dopóki czeka.
 
 Komunikaty w Peek mogą różnić się od strony BOX NOW: gotowa do odbioru brzmi `Parcel has reached its final destination, waiting for pickup`, doręczona `Parcel has been delivered`. `Expired`, `Delivery has expired`, `Lost`, `Parcel search - We will update you shortly` oraz anulowania nadawcy trafiają do sekcji „Wymaga uwagi”. Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, dopóki odpowiada własne śledzenie BOX NOW (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia). Poza tym oraz po dwóch dniach bez nowości (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka przez cztery dni nie dostanie nowej linii przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tej linii i link „Poproś przewoźnika BOX NOW o pomoc”. Powiadomienia wybierasz spośród: „Każdy skan”, „Ważne etapy” i „Tylko doręczenie”. Nie może przedłużyć czasu odbioru ani ponownie wysłać kodu PIN.
 

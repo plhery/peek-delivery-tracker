@@ -3,7 +3,7 @@ title: Tracciamento Andreani: numeri e stati in Argentina
 description: Traccia un pacco Andreani in Argentina: come sono i numeri a 15 cifre, cosa significano gli stati in spagnolo e cosa fare se il pacco è fermo.
 slug: tracciamento-andreani
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Andreani è un corriere di pacchi in Argentina. Il catalogo di Peek lo elenca in Argentina e Brasile, anche come Correo Andreani e Grupo Logístico Andreani. Se hai fatto un acquisto online, il negozio potrebbe spedire con Andreani: il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine. Incolla il numero, oppure un link di tracciamento andreani.com, nella casella qui sopra. Il tracciamento di Andreani è su andreani.com; Peek legge direttamente quel servizio e questa pagina spiega ogni passaggio in italiano.
@@ -43,7 +43,7 @@ Il tracciamento Andreani raggruppa le righe sotto titoli in spagnolo. I quattro 
 
 Le filiali e città in tabella sono solo esempi: le tue righe indicano quelle del tuo percorso. `C.a.b.a.` è la Città Autonoma di Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek mostra ogni riga nelle parole spagnole di Andreani, sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Peek rimuove i numeri di documento dalle righe. Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+Peek mostra ogni riga nelle parole spagnole di Andreani, sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 ## Come consegna Andreani in Argentina
 
@@ -89,7 +89,7 @@ Un numero di 15 cifre da solo non dice a [Peek](/) che si tratta di Andreani. In
 
 **Qualsiasi altro numero.** Scegli Andreani manualmente: tocca «Cambia», poi trova Andreani sotto «Tutti i corrieri» o con la ricerca. Per un numero che inizia con `36000`, `31000` o `30000`, appare anche in «Compatibili con questo numero». Su un pacco già aggiunto, usa «Cambia corriere». Per Andreani, Peek accetta da 6 a 30 lettere e cifre con almeno una cifra; per altri formati indica che Andreani «non emette numeri come questo».
 
-**Cosa mostra Peek.** Peek legge il tracciamento di Andreani direttamente, la stessa interrogazione fatta dalla pagina di Andreani. Per ogni riga mostra il testo spagnolo di Andreani, la fase (tabella sopra), la filiale e l’ora. Gli orari di Andreani seguono l’ora argentina, con un solo fuso orario e senza ora legale; Peek li mostra nel fuso orario del tuo dispositivo. Il tracciamento di Andreani include anche nome del mittente, nome dell’autista, note, posizione su mappa e barra di avanzamento: Peek esclude tutto ciò. Mostra l’ultimo giorno di consegna promesso da Andreani, quando c’è, e, per un pacco fermo in filiale, la filiale e l’ultimo giorno per il ritiro.
+**Cosa mostra Peek.** Peek legge il tracciamento di Andreani direttamente, la stessa interrogazione fatta dalla pagina di Andreani. Per ogni riga mostra il testo spagnolo di Andreani, la fase (tabella sopra), la filiale e l’ora. Gli orari di Andreani seguono l’ora argentina, con un solo fuso orario e senza ora legale; Peek li mostra nel fuso orario del tuo dispositivo. Mostra l’ultimo giorno di consegna promesso da Andreani, quando c’è, e, per un pacco fermo in filiale, la filiale e l’ultimo giorno per il ritiro.
 
 **Quando Andreani non risponde.** Peek interroga invece i servizi di tracciamento, mostrando le loro righe nel loro testo originale. Peek non conosce passaggi da Andreani a un altro corriere, quindi segue il pacco con Andreani fino alla fine.
 

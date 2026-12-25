@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) pakket volgen: nummers en status
 description: Volg een Česká pošta (Czech Post) of Balíkovna pakket op postaonline.cz: track & trace-nummers, Engelse statussen, afhaaltermijn en contact.
 slug: ceska-posta-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Om een pakket van Česká pošta (Czech Post, de Tsjechische nationale post, en haar pakketmerk Balíkovna) te volgen, vul je je trackingnummer in op de Engelse pagina [Track & Trace](https://www.postaonline.cz/en/trackandtrace) op postaonline.cz, in de Pošta Online-app of in het zoekvak hierboven. Je vindt het nummer op het verzendlabel, in de sms of e-mail van Česká pošta, of op het afhaalbericht in je brievenbus.
@@ -74,7 +74,7 @@ De contactkanalen van Česká pošta, zoals vermeld op haar websites:
 
 [Peek](/) herkent binnenlandse nummers van Česká pošta die beginnen met `B` of `D`, of met `NB`, `NP` of `NR`, meteen. Andere beginletters in hetzelfde formaat wijzen geen vervoerder aan: kies in dat geval "Česká pošta" via "Change". Voor internationale nummers op `CZ` met een geldig controlecijfer noemt Peek meteen Česká pošta als ze met C, E, L of R beginnen; bij de meeste andere vraagt Peek Česká pošta en toont "Česká pošta has this parcel." zodra het nummer bekend is. Een zending uit het buitenland blijft bij de buitenlandse post en gaat pas over naar Česká pošta zodra die buitenlandse post Tsjechië als bestemming vermeldt (of geen bestemming vermeldt terwijl je in Tsjechië bent) en Česká pošta een gedateerde scan toont die niet ouder is dan de nieuwste scan van de verzendende post; gebruik anders "Change". Links van postaonline.cz met `/trackandtrace/-/zasilka/` en het nummer kun je ook plakken.
 
-Česká pošta dateert elke stap alleen met een dag, zonder tijdstip. Peek toont de stappen van Česká pošta net zo, elk onder de eigen dag, en vraagt [universele trackingdiensten](guide:universal-tracker) alleen als Česká pošta niet antwoordt of na twee dagen nog steeds alleen de gegevens van de afzender heeft. Statussen behouden de Engelse formulering van Česká pošta. Peek kan het postkantoor of Balíkovna-punt waar het pakket wacht tonen (op naam, niet het adres), de laatste afhaaldag en het gewicht. Česká pošta geeft geen verwachte bezorgdag. Peek laat remboursgegevens en het aantal pakketten weg, en kan je meldingen sturen bij elke statuswijziging.
+Česká pošta dateert elke stap alleen met een dag, zonder tijdstip. Peek toont de stappen van Česká pošta net zo, elk onder de eigen dag, en vraagt [universele trackingdiensten](guide:universal-tracker) alleen als Česká pošta niet antwoordt of na twee dagen nog steeds alleen de gegevens van de afzender heeft. Statussen behouden de Engelse formulering van Česká pošta. Peek kan het postkantoor of Balíkovna-punt waar het pakket wacht tonen (op naam, niet het adres), de laatste afhaaldag en het gewicht. Česká pošta geeft geen verwachte bezorgdag. Peek kan je meldingen sturen bij elke statuswijziging.
 
 ## Veelgestelde vragen over Česká pošta tracking
 

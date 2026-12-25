@@ -3,7 +3,7 @@ title: DPD UK sekimas: būsenos, Pickup punktai ir kontaktai
 description: Sekite DPD UK siuntą pagal siuntos numerį arba pranešimo kortelę: būsenų reikšmės, 1 val. Predict langai, 6 000+ Pickup punktų ir 0121 275 0500.
 slug: dpd-uk-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (Geopost ir La Poste grupės dalis) pristato internetinių parduotuvių siuntas visoje Jungtinėje Karalystėje. Sekite siuntą [DPD sekimo puslapyje](https://track.dpd.co.uk/) pagal jos siuntos numerį (pastebėti numeriai turi 14 skaitmenų, daugelis prasideda `1550` arba `1597`) arba kortelės „sorry we missed you“ numerį ir pašto kodą, arba įklijuokite siuntos numerį į laukelį viršuje. Pristatymo dieną DPD Predict atsiunčia vienos valandos pristatymo langą SMS žinute ir el. paštu bei leidžia nukreipti siuntą kaimynui, į saugią vietą arba į vieną iš daugiau nei 6 000 DPD Pickup punktų.
@@ -38,7 +38,7 @@ DPD UK sekimas yra tik anglų kalba. Štai eilutės, kurias rodo dauguma siuntų
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Pasirinkote kitą pristatymo dieną, kartais su valanda. Diena ir valanda skiriasi. | Išlieka ankstesnė būsena |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Šiandien perduota pristatymui, nurodant numatomą valandą, kai DPD ją pateikia. Valandos skiriasi. | „Out for delivery“ |
 | `As requested, your parcel will now be left in your selected safe place` | Jūs (arba Jūsų DPD programėlės nustatymai) pasirinkote saugią vietą, ir vairuotojas paliks siuntą ten. | Išlieka ankstesnė būsena |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vairuotojas negalėjo pristatyti ir grįš DPD nurodytą dieną; diena skiriasi. DPD eilutėje taip pat nurodytas vairuotojo vardas, kurį Peek praleidžia. | „Delivery attempted“ |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Vairuotojas negalėjo pristatyti ir grįš DPD nurodytą dieną; diena skiriasi. DPD eilutėje taip pat nurodytas vairuotojo vardas. | „Delivery attempted“ |
 | `Your parcel has been delivered` | Pristatyta. Antraštė prideda laiką ir dieną. | „Delivered“ |
 | `Your parcel is waiting for you at home (left in safe place)` | Pristatyta ir palikta Jūsų saugioje vietoje. | „Delivered“ |
 | `Your delivery has been cancelled` | Siuntėjas atšaukė pristatymą. DPD prašo susisiekti su nurodyta parduotuve. | „Needs attention“ |
@@ -82,7 +82,7 @@ Pagal 2026 m. lapkričio 14 d. svetainėje dpd.co.uk pateiktus duomenis:
 
 DPD UK skenavimuose nėra laiko juostos: Peek juos skaito Jungtinės Karalystės laiku, rodo Jūsų laiko juostoje ir pateikia pačios DPD istoriją. Svetainėje peektracker.com bei iPhone ir Android programėlėse istorija baigiasi eilute „Times are in your time zone:“ ir jos pavadinimu. Būsenos išlaiko anglišką DPD formuluotę, o atšauktas pristatymas rodomas kaip „Needs attention“. Peek gali pranešti Jums pasikeitus būsenai.
 
-DPD nenurodo savo skenavimų vietos, o Peek nenuskaito DPD numatomos dienos ar Predict lango. Jis pašalina Jūsų duomenis, nuorodas ir pristatymo nuotraukas. Peek rodo pristatymą užsakiusią parduotuvę kaip „From …“, kaip ją pavadina DPD puslapis, išskyrus siuntą, kurią siuntėjas perdavė Pickup Shop punkte: tą etiketę užsakiusi paskyra jos nesiuntė (grąžinimo etiketėje tai parduotuvė, į kurią siunta grįžta). Po kelių mėnesių DPD pakartotinai naudoja numerius, todėl senas numeris gali rodyti naujesnę siuntą.
+DPD nenurodo savo skenavimų vietos. Peek rodo pristatymą užsakiusią parduotuvę kaip „From …“, kaip ją pavadina DPD puslapis, išskyrus siuntą, kurią siuntėjas perdavė Pickup Shop punkte: tą etiketę užsakiusi paskyra jos nesiuntė (grąžinimo etiketėje tai parduotuvė, į kurią siunta grįžta). Po kelių mėnesių DPD pakartotinai naudoja numerius, todėl senas numeris gali rodyti naujesnę siuntą.
 
 Kol siuntą laikote atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba iki kas 2 minutes (kas 5 minutes, kai tikrinimas atidaro DPD UK sekimo puslapį naršyklėje) nuo 6:00 Jungtinės Karalystės laiku tą dieną, kai DPD praneša, kad siunta perduota pristatymui, kol atsako pati DPD UK sekimo sistema; kitu atveju kas valandą. Pristatymo dieną po kelių valandų be naujienų Peek tikrina rečiau. Per sekimo tarnybas Peek tikrina kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną, kai siunta perduota pristatymui, tomis pačiomis sąlygomis. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jo pranešimai gali apimti kiekvieną skenavimą, tik svarbius žingsnius (pristatymą, atsiėmimą, muitinę, nepavykusius bandymus ir grąžinimus) arba tik pristatymo dieną. Jis negali pakeisti pristatymo už Jus: naudokite DPD sekimo puslapį arba programėlę.
 

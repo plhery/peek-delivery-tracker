@@ -3,7 +3,7 @@ title: DAI Post（Parcel Right）物流查询：单号、状态与清关说明
 description: 查询澳大利亚、新西兰及新加坡的 DAI Post（Parcel Right）包裹：了解单号格式、状态含义、免签放门与自提规则及联系方式。
 slug: dai-post-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DAI Post 是一家面向网店的澳大利亚物流公司，于 2000 年创立于墨尔本，负责将来自美国、英国、欧洲和亚洲的包裹运送给澳大利亚、新西兰和新加坡的买家。其自有末端派送服务名为 Parcel Right。你可以在 DAI Post 的 [追踪页面](https://daipost.com/track) 查询，或直接把单号粘贴到上方输入框。单号位于商家的订单确认信息中；找不到请联系商家。
@@ -56,7 +56,7 @@ DAI Post 追踪页会用一句轻松的英文说明每个步骤，部分包裹�
 DAI Post 表示其网络覆盖澳大利亚 100% 的人口。具体送达时刻取决于司机当天的路线、货量及路况。
 
 - **免签放门（Authority to leave）。** 无需签名。若家中无人且司机判断存放地点安全，会直接放下包裹。
-- **不适合放门。** 如果地址过于暴露、不安全，包裹会送往附近最近的自提点，DAI Post 会向你发送取件指引。DAI Post 追踪页上的 `Parcel available for collection` 节点附有地图链接，Peek 则仅显示城镇名称。
+- **不适合放门。** 如果地址过于暴露、不安全，包裹会送往附近最近的自提点，DAI Post 会向你发送取件指引。DAI Post 追踪页上的 `Parcel available for collection` 节点附有地图链接。
 - **7 天取件期限。** 超过 7 天未领取的包裹会退回 DAI Post 仓库，再退回商家；地址信息不完整的包裹同样如此。
 - **状态通知。** 只有商家向 DAI Post 提供了你的电子邮箱和手机号时，你才会收到关键节点通知。
 
@@ -96,7 +96,7 @@ DAI Post 的联系渠道：
 - **其他任意单号。** 照常粘贴，然后点“更换”并选择 DAI Post（搜索 DAI Post 或 Parcel Right）。已添加的包裹请使用“更换快递公司”。
 - **追踪链接。** 粘贴来自 daipost.com、parcelright.com.au 或 parcelrig.ht 的追踪链接，Peek 会立即提取单号并识别为 DAI Post。
 
-Peek 会展示当前状态、DAI Post 原文轨迹、每次扫描的城镇与国家、预计送达日（DAI Post 提供时）以及签收时间；不显示自提点名称、服务名、重量或签收凭证。“打开 DAI Post 官网”会在 DAI Post 的追踪页上打开这个单号。在 Peek 代码中，部分 [Asendia](carrier:asendia) 包裹以及部分发往新西兰的 [ePost Global](carrier:epost-global) 包裹会经由 DAI Post 转运，其轨迹也会包含 DAI Post 的扫描记录。
+Peek 会展示当前状态、DAI Post 原文轨迹、每次扫描的城镇与国家、预计送达日（DAI Post 提供时）以及签收时间。“打开 DAI Post 官网”会在 DAI Post 的追踪页上打开这个单号。在 Peek 代码中，部分 [Asendia](carrier:asendia) 包裹以及部分发往新西兰的 [ePost Global](carrier:epost-global) 包裹会经由 DAI Post 转运，其轨迹也会包含 DAI Post 的扫描记录。
 
 当你打开包裹，或在开启通知的情况下进入派送日时，Peek 最高每 10 分钟检查一次；在 DAI Post 扫描进入派送当天，自当地时间早上 6 点起提高至每 2 分钟一次，前提是 DAI Post 自有追踪系统正常响应（仅通过物流跟踪服务查询时，每小时一次，静默一天后每 3 小时一次，当天最高每 15 分钟一次）。派送当天如果连续几小时没有新动态，Peek 会降低检查频率。连续两天无新动态时（处于“已生成面单”或“已揽收”时为 12 小时）改为每小时检查一次；在“已生成面单”下满七天无新动态则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。通知可按“每次扫描”、“重要环节”或“仅派送当天”设置。Peek 无法代替你联系 DAI Post 或商家。
 

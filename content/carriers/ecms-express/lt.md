@@ -3,7 +3,7 @@ title: ECMS Express sekimas: numeriai, skenavimai ir pristatymas
 description: Sekite ECMS Express (易客满) siuntą: kaip atrodo 16 simbolių numeriai, ką reiškia nuskaitymai, kas pristato ir kaip susisiekti su ECMS.
 slug: ecms-express-siuntos-sekimas
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, taip pat ECMS Global) yra tarptautinė skubiųjų siuntų įmonė, gabenanti siuntas internetinių parduotuvių užsakymu. Jei parduotuvė išsiuntė jūsų užsakymą per ECMS, numerį sudaro 16 simbolių ir jis prasideda EC, ES, AP arba AX: įklijuokite jį į laukelį viršuje. ECMS perveža siuntą per sieną ir muitinę, o tada ją pristato vietinis vežėjas.
@@ -96,7 +96,7 @@ ECMS puslapyje Contact Us pateikti šie numeriai angliškai kalbančioms šalims
 
 ECMS paveikslėlio patikra yra vienaženklių skaičių sudėties arba atimties užduotis. Peek ją perskaito pats ir, jei nepavyksta, pabando dar kartą su nauju paveikslėliu. Kai ECMS vis tiek neatsako, Peek tuo tarpu užklausia sekimo tarnybas ir parodo jų turimą istoriją jų pačių žodžiais.
 
-Peek rodo būseną, kiekvieną nuskaitymą su miestu, regionu ir šalimi bei paskirties šalį, naujausius viršuje, su visais laikais jūsų įrenginio laiko juostoje; svetainėje peektracker.com ir iPhone bei Android programėlėse istorija baigiasi užrašu „Times are in your time zone:“ ir jos pavadinimu. Jis praleidžia parduotuvės užsakymo numerį ir visas mokėjimo nuorodas iš ECMS įrašo bei nerodo svorio ar numatomos pristatymo datos.
+Peek rodo būseną, kiekvieną nuskaitymą su miestu, regionu ir šalimi bei paskirties šalį, naujausius viršuje, su visais laikais jūsų įrenginio laiko juostoje; svetainėje peektracker.com ir iPhone bei Android programėlėse istorija baigiasi užrašu „Times are in your time zone:“ ir jos pavadinimu.
 
 Kai ECMS įrašas nurodo vietinį vežėją, kurį Peek pažįsta, Peek rodo „Delivery with“ tą vežėją su jo numeriu, kai ECMS nuskaitymai tokį pateikia. Kol tas vežėjas turi tik pranešimą apie siuntą be savo nuskaitymo, vietoj to rodoma „Announced to …, not received yet“. Jei Peek skaito to vežėjo sekimą, užklausia ir jį, o kai tik tas vežėjas parodo nuskaitymą, bent jau tokį pat naują kaip paskutinis ECMS, Peek seka siuntą ten ir išsaugo ECMS nuskaitymus. Priešingu atveju pridėkite „LM Tracking No.“ kaip atskirą siuntą: Peek seka daugiau nei 5 500 vežėjų.
 

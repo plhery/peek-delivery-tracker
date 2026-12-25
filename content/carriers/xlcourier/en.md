@@ -3,7 +3,7 @@ title: XLCourier tracking: XLC codes, heavy parcels and help
 description: Track an XLCourier (XL Courier) bulky parcel in the UK or Germany: XLC and ZX codes, 100–1600 scan statuses, 30–90 kg delivery times, POD signatures and support.
 slug: xlcourier-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 XLCourier (*XL Courier Limited*, based in Birmingham, with a German office in Ratingen) specialises in heavy, oversized and bulky B2B and e-commerce deliveries across the UK and Germany — particularly parcels weighing 30 to 90 kg such as furniture, household appliances, electric bicycles, large-capacity batteries, fitness equipment and industrial goods. Operating its own vehicles across the North East, East and South of England as well as western, central and southern Germany, XLCourier quotes an average delivery time of 1 to 3 working days with live GPS tracking and electronic Proof of Delivery (POD). Look up a parcel on [XLCourier's Track Your Order page](https://www.xlcourier.com/trackOrder), or paste your tracking number or `xlcourier.com` link into the box above.
@@ -69,9 +69,9 @@ The message form on XLCourier's Contact Us page asks for a company name, pickup 
 
 Peek can track only `XLC` and 10 to 12 digits, or `ZX` and 8 digits, at XLCourier; for any other number it says "XL Courier doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit (with phone numbers and email addresses stripped out) and the depot or hub an arrival line names. XLCourier gives each scan's time without a time zone: Peek reads each scan on Germany's clock for a parcel with a five-digit German postcode and on UK time otherwise, and shows it in your device's time zone.
+**What Peek shows.** Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit and the depot or hub an arrival line names. XLCourier gives each scan's time without a time zone: Peek reads each scan on Germany's clock for a parcel with a five-digit German postcode and on UK time otherwise, and shows it in your device's time zone.
 
-While the parcel is on its way and XLCourier gives a UK or German postcode or a placed depot scan, your own map can end its route at the destination town (hidden on shared links). Peek shows no expected delivery date, weight, separate delivery time or delivering partner. Tap "Open the XL Courier website" to view the parcel on `xlcourier.com`.
+While the parcel is on its way and XLCourier gives a UK or German postcode or a placed depot scan, your own map can end its route at the destination town (hidden on shared links). Tap "Open the XL Courier website" to view the parcel on `xlcourier.com`.
 
 **How often Peek checks.** While XLCourier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day XLCourier shows `1000` (`Out for Delivery`), from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes. They slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
 

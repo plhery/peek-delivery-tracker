@@ -3,7 +3,7 @@ title: Rastreio C Chez Vous: pedido, status e agendamento
 description: Rastreie sua entrega de móveis ou eletrodomésticos pela C Chez Vous na França: onde achar o número do pedido, o que dizem os status e como reagendar.
 slug: c-chez-vous-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 A C Chez Vous entrega pedidos volumosos com mais de 30 kg na França — como móveis e eletrodomésticos de grande porte — em domicílio ou em pontos de retirada, com horário agendado. A loja escolhe a transportadora no momento da compra. Rastreie na [página de rastreio da C Chez Vous](https://www.cchezvous.fr/suivi-colis) com o número do pedido recebido por e-mail ou SMS, ou cole esse código na caixa acima.
@@ -99,7 +99,7 @@ No Peek, o status aparece como "Etiqueta criada" enquanto o pedido está registr
 
 Alguns limites: `En livraison` continua como "Em trânsito" no Peek, pois o próprio texto da C Chez Vous indica que o pedido ainda vai ao depósito regional e a página não tem etapa de saída para entrega. O Peek também não lê `Annulée`: um pedido cancelado apenas deixa de avançar.
 
-O Peek lê seu nome (em "Destinatário") e o endereço de entrega, omitindo a loja, seu telefone, seu e-mail e os itens comprados. Enquanto o pedido estiver aberto, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos enquanto o próprio rastreador da C Chez Vous responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega); nos demais momentos, de hora em hora, podendo notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Sem etapa de saída para entrega, ele não ativa o intervalo de 2 minutos no dia da entrega, e "Só a entrega" traz apenas o alerta de "Entregue"; "Etapas importantes" também avisa quando um pedido em ponto de retirada fica pronto. Após dois dias sem novidades (12 horas enquanto ainda estiver em "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica a cada hora e, após sete dias em "Etiqueta criada" sem novidades, a cada 6 horas, exceto no dia da entrega. Quando as notificações do pedido estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek não pode reagendar sua entrega.
+O Peek lê seu nome (em "Destinatário") e o endereço de entrega. Enquanto o pedido estiver aberto, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos enquanto o próprio rastreador da C Chez Vous responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega); nos demais momentos, de hora em hora, podendo notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Sem etapa de saída para entrega, ele não ativa o intervalo de 2 minutos no dia da entrega, e "Só a entrega" traz apenas o alerta de "Entregue"; "Etapas importantes" também avisa quando um pedido em ponto de retirada fica pronto. Após dois dias sem novidades (12 horas enquanto ainda estiver em "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica a cada hora e, após sete dias em "Etiqueta criada" sem novidades, a cada 6 horas, exceto no dia da entrega. Quando as notificações do pedido estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek não pode reagendar sua entrega.
 
 ## Perguntas sobre o rastreio C Chez Vous
 

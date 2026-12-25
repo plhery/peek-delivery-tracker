@@ -3,7 +3,7 @@ title: J&T Express Australia izsekošana: JTAU numuri un statusi
 description: Seko J&T Express Australia pakai: kā izskatās JTAU numurs, ko nozīmē katrs statuss un ko darīt, ja paka kavējas, pazudusi vai nav piegādāta.
 slug: jt-express-australia-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) ir J&T Express Austrālijas atzars — sūtījumu grupas, kas pārvalda J&T Dienvidaustrumāzijā un Ķīnā. Tā piegādā pakas Austrālijā e-komercijas platformām, zīmoliem un mazumtirgotājiem, tostarp pasūtījumus no ārvalstīm pēc muitošanas. Ja veikals nosūtīja tavu pasūtījumu ar J&T, izsekošanas numurs sākas ar `JTAU`: ielīmē to augstāk esošajā laukā vai pārbaudi [pašas J&T izsekošanā](https://www.jtexpress.au/tracking). Numurs ir veikalam, kas nosūtīja pasūtījumu — tā nosūtīšanas e-pastā vai tavā pasūtījuma lapā.
@@ -46,13 +46,13 @@ J&T izsekošana katram skenējumam norāda laiku un vienu teikumu bez depo vai p
 
 Teikumam ārpus šīs tabulas piemēro noteikumus, ko Peek izmanto jebkuram pārvadātājam; ja Peek to neatpazīst, tas tiek parādīts tā, kā to uzrakstījis J&T, un uzskatīts par "In transit", ja vien paka jau nav nodota piegādei vai tālāk — tad statuss paliek nemainīgs.
 
-J&T izsekošanā daži teikumi beidzas ar J&T klientu apkalpošanas tālruni vai aicinājumu piezvanīt. Peek to izlaiž. Tas izņem arī visu kvadrātiekavās, tālruņu numurus un kurjeru, šoferu un sūtītāju vārdus. Tas, kurš pievienoja paku, redz, kurš parakstījās, saņēma vai izņēma to; kopīgota saite rāda piegādi kā "Delivered" bez vārda. Tā kā skenējumos nav norādīta vieta, nedz J&T izsekošana, nedz Peek nevar pateikt, kurā štatā vai depo paka atrodas.
+J&T izsekošanā daži teikumi beidzas ar J&T klientu apkalpošanas tālruni vai aicinājumu piezvanīt. Peek to izlaiž. Tas, kurš pievienoja paku, redz, kurš parakstījās, saņēma vai izņēma to; kopīgota saite rāda piegādi kā "Delivered" bez vārda. Tā kā skenējumos nav norādīta vieta, nedz J&T izsekošana, nedz Peek nevar pateikt, kurā štatā vai depo paka atrodas.
 
 ## J&T Express Australia piegāde un piegādes apliecinājums
 
 J&T piesaista piegādes partnerus visā Austrālijā — uzņēmumus, kas veic pēdējās jūdzes piegādi un savākšanu. Reālajās pakās aiz Peek koda J&T kurjers paņem paku piegādei un tad to vai nu piegādā, vai ziņo, kāpēc piegāde neizdevās. Peek kods neuzrāda nodošanu citam pārvadātājam: J&T izsekošana seko pakai līdz tavām durvīm.
 
-**Pakas no ārvalstu līnijām.** Līnijas, kas pārvadā pakas no ārvalstīm, Austrālijā var tās nodot J&T. Ķīnas loģistikas uzņēmums [Yanwen](carrier:yanwen) nodod pakas partijās ierašanās ostā, un Yanwen paša izsekošana tad pārņem J&T teikumus, daļu no tiem ar J&T klientu apkalpošanas tālruni beigās. Ja pasūtījums nāca ar Yanwen numuru, turpini sekot tam numuram: Peek rāda J&T skenējumus tā vēsturē bez tālruņa numura un J&T paņemšanu rāda kā "In transit", jo Yanwen paka bija jau krietni agrāk.
+**Pakas no ārvalstu līnijām.** Līnijas, kas pārvadā pakas no ārvalstīm, Austrālijā var tās nodot J&T. Ķīnas loģistikas uzņēmums [Yanwen](carrier:yanwen) nodod pakas partijās ierašanās ostā, un Yanwen paša izsekošana tad pārņem J&T teikumus, daļu no tiem ar J&T klientu apkalpošanas tālruni beigās. Ja pasūtījums nāca ar Yanwen numuru, turpini sekot tam numuram: Peek rāda J&T skenējumus tā vēsturē un J&T paņemšanu rāda kā "In transit", jo Yanwen paka bija jau krietni agrāk.
 
 **Nodota piegādei.** `Your parcel is out for delivery.` nozīmē, ka paka ir piegādes maršrutā. J&T izsekošana nedod piegādes laika logu vai paredzamo dienu, tāpēc arī Peek to nevar rādīt.
 
@@ -98,7 +98,7 @@ Pēc piegādes J&T var nosūtīt SMS ar piegādes apliecinājuma saiti, tāpēc 
 
 [Peek](/) uzreiz atpazīst J&T Express Australia pēc `JTAU` numura ("Detected carrier"), ievadīta ar vai bez atstarpēm, lielajiem vai mazajiem burtiem, un vaicā pašas J&T izsekošanai tikai ar numuru: bez pasta indeksa vai konta. Darbojas arī www.jtexpress.au/tracking saite ar `?q=` un numuru; ja tajā ir cita veida numurs, Peek nolasa to tā, it kā tu būtu ielīmējis numuru vienu pašu. Ja tev nav `JTAU` numurs, ielīmē to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem. 13 ciparu `JT` numurs atbilst J&T tīkliem Dienvidaustrumāzijā un Ķīnā: Peek jautā J&T Express China un izsekošanas servisiem ("Checking tracking services…"). Izvēloties J&T Express Australia ar "Change" citai formai, tas nepalīdz: Peek paziņo, ka tas "doesn’t issue numbers like this one".
 
-Peek rāda statusu, katru skenējumu precīzā laikā un piegādes laiku. J&T katru skenējumu sniedz kā precīzu brīdi, tāpēc Peek to rāda tavas ierīces laika joslā; vietnē peektracker.com, kā arī iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu. Skenējumi nāk J&T angļu valodā. J&T nesniedz vietu, paredzamo piegādes dienu vai svaru, tāpēc Peek nerāda karti. Peek nerāda arī J&T piegādes apliecinājumu: fotoattēlam atver saiti J&T SMS ziņā. J&T izsekošana var parādīt arī biroja kontaktinformāciju; Peek to izlaiž. Ļoti garā vēsturē tiek saglabāti 100 jaunākie skenējumi. "Open the J&T Express Australia website" pakas lapā atver tavu numuru J&T izsekošanā.
+Peek rāda statusu, katru skenējumu precīzā laikā un piegādes laiku. J&T katru skenējumu sniedz kā precīzu brīdi, tāpēc Peek to rāda tavas ierīces laika joslā; vietnē peektracker.com, kā arī iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu. Skenējumi nāk J&T angļu valodā. J&T nesniedz vietu, paredzamo piegādes dienu vai svaru, tāpēc Peek nerāda karti. Piegādes fotoattēlam atver saiti J&T SMS ziņā. Ļoti garā vēsturē tiek saglabāti 100 jaunākie skenējumi. "Open the J&T Express Australia website" pakas lapā atver tavu numuru J&T izsekošanā.
 
 Kamēr J&T nenoskenē paku, Peek turpina vaicāt un rāda "Waiting for J&T Express Australia" (vai lūgumu pārbaudīt numuru, ja pēc divām dienām J&T to joprojām nepazīst). Kad J&T izsekošana nav sasniedzama vai nepazīst numuru, Peek vaicā izsekošanas servisiem un parāda viņu vēsturi viņu vārdiem.
 

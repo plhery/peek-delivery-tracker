@@ -3,7 +3,7 @@ title: Post Haste 新西兰快递追踪：单号、乡村派送与重派指南
 description: 追踪新西兰 Post Haste Couriers 包裹：单号与链接格式、Freightways 扫描状态、乡村转派说明、在线重派及网点联系方式。
 slug: post-haste-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 **Post Haste**（*Post Haste Couriers*）是一家于 1977 年加入 **Freightways 集团** 并与 Castle Parcels 合作运营的新西兰本土快递网络（[posthaste.co.nz](https://posthaste.co.nz/)）。公司通过遍布北岛和南岛的 20 余家区域网点及 Delivery Link 合作伙伴提供企业与住宅派送，涵盖同城、区域隔夜达、跨岛隔夜达、两日经济件以及乡村派送区域服务。你可以在 [posthaste.co.nz/tools/track/](https://posthaste.co.nz/tools/track/) 查询包裹，或将 Post Haste 追踪链接或运单号粘贴到上方输入框中。
@@ -65,7 +65,7 @@ Post Haste 使用共享的 Freightways 追踪后台（同时服务于 Post Haste
 
 在 [Peek](/) 中添加 Post Haste 包裹最便捷的方式，是直接粘贴发货邮件中的完整追踪链接（`receiver.posthaste.co.nz/?consignmentid=CU..…` 或 `posthaste.co.nz/track?query=`），Peek 会自动识别为 Post Haste，并在需要时提取寄件人账号。如果仅输入裸快递券号、记账标签号或运单号（例如虚构单号 `PH48291736`、`73918462` 或 `KLM4829173`），Peek 无法单凭编号自动锁定 Post Haste（对类似 `PH48291736` 的票号会询问 TNT Italy，对类似 `KLM4829173` 的运单号会询问 Australia Post），因此请在添加时点击“更换”（或在包裹页点击“更换快递公司”）并选择 **Post Haste**（搜索“Post Haste Couriers”或“Posthaste”也可找到）。随后 Peek 会提供可选的“完整物流链接”栏位，方便填入发货邮件链接以携带某些包裹必需的寄件人账号。
 
-Peek 以 Post Haste 名义读取 Freightways 查询接口，并展示阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“已签收”）、扫描文案、郊区与地区、Post Haste 提供的预计送达日以及签收时间。扫描主类与子类用于判定阶段，不会直接显示在 Peek 客户端中。扫描时间以 UTC 时刻传入并按你的设备本地时区展示。若最新扫描由 Castle Parcels 等另一家 Freightways 网络产生，页面会显示“由……派送”及该网络名称。Peek 不保留签收签名、送达照片、授权放门标签、邮编或司机信息。
+Peek 以 Post Haste 名义读取 Freightways 查询接口，并展示阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“已签收”）、扫描文案、郊区与地区、Post Haste 提供的预计送达日以及签收时间。扫描主类与子类用于判定阶段，不会直接显示在 Peek 客户端中。扫描时间以 UTC 时刻传入并按你的设备本地时区展示。若最新扫描由 Castle Parcels 等另一家 Freightways 网络产生，页面会显示“由……派送”及该网络名称。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 Post Haste 显示 `ONBD` 当天，只要 Post Haste 自己的追踪系统有响应，会从新西兰时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当Post Haste 追踪系统无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

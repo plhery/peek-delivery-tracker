@@ -3,7 +3,7 @@ title: Jifan sekimas: JFGJ numeriai, nuskaitymai, Pekino laikas
 description: Sekite Jifan (吉凡国际物流) siuntą iš Kinijos į JAV: JFGJ…CN formatas, būsenų reikšmės, UPS pristatymas, Pekino laiko žymos ir kada kreiptis į pardavėją.
 slug: jifan-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, arba 吉凡国际物流) — yra 2017 m. Šendžene įkurta logistikos įmonė, siunčianti siuntas iš Kinijos į Jungtines Valstijas oru ir jūra; pasak jos, JAV jos siuntas iki 68 kg pristato UPS. Jos sekimo numeriai atitinka formatą `JFGJ` + devyni skaitmenys + `CN`. Įklijuokite savąjį aukščiau esančiame laukelyje arba patikrinkite jį didžiosiomis raidėmis [Jifan sekimo puslapyje](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Puslapis yra tik kinų kalba, be kontaktinės formos, pokalbio ar pagalbos gavė
 
 Bet kokį kitą pardavėjo duotą numerį vis tiek įklijuokite: Peek seka daugiau nei 5 500 vežėjų. Jei numerio forma nenurodo nė vieno, Peek klausia sekimo paslaugų, kai jį pridedate arba iškart po to. Jei jos nenurodo vežėjo, bakstelėkite "Change" ir pasirinkite pardavėjo nurodytą, arba naudokite "Change carrier" jau pridėtai siuntai. Peek skaito Jifan sekimo sistemą tik JFGJ numeriams: jei kitam numeriui pasirinksite Jifan, vežėjo eilutė praneš, kad Jifan "doesn’t issue numbers like this one".
 
-Peek nuskaito siuntą iš Jifan sekimo sistemos: jos būseną, kiekvieną eilutę sekimo sistemos anglų kalba ir paskirties šalį. Kai eilutė JAV prasideda miestu ir valstija, Peek juos nurodo kaip nuskaitymo vietą ir praleidžia ZIP kodą. Kiekvienas laikas skaitomas kaip Pekino laikas ir rodomas jūsų įrenginio laiko juostoje; svetainėje peektracker.com bei iPhone ir Android programėlėse istorija baigiasi tekstu "Times are in your time zone:" ir jos pavadinimu.
+Peek nuskaito siuntą iš Jifan sekimo sistemos: jos būseną, kiekvieną eilutę sekimo sistemos anglų kalba ir paskirties šalį. Kai eilutė JAV prasideda miestu ir valstija, Peek juos nurodo kaip nuskaitymo vietą. Kiekvienas laikas skaitomas kaip Pekino laikas ir rodomas jūsų įrenginio laiko juostoje; svetainėje peektracker.com bei iPhone ir Android programėlėse istorija baigiasi tekstu "Times are in your time zone:" ir jos pavadinimu.
 
 Peek būsena seka naujausią eilutę, kurią jis supranta, o suvestinės būseną (`运输途中`) — tik tada, kai nesupranta nė vienos. Eilutė, kurios Peek nežino, skaitoma pagal jos žodžius.
 

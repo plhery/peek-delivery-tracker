@@ -3,7 +3,7 @@ title: Śledzenie TForce Freight: numery PRO, statusy i szkody
 description: Śledź ładunek TForce Freight w USA lub Kanadzie: numer PRO, znaczenie komunikatów, dostawy pod adres prywatny i reklamacje frachtu.
 slug: sledzenie-tforce-freight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TForce Freight to przewoźnik drobnicy ciężkiej (LTL): przewozi palety i ciężkie ładunki między centrami serwisowymi w całych Stanach Zjednoczonych i Kanadzie oraz do ponad 600 punktów w Meksyku. Jeśli duże zamówienie lub inny ładunek jedzie do ciebie przez TForce, śledź je po numerze PRO otrzymanym od sklepu lub firmy zlecającej transport — wklej go powyżej. Własna wyszukiwarka TForce znajduje się na stronie Tracking pod adresem www.tforcefreight.com.
@@ -97,7 +97,7 @@ Sklep lub nadawca załatwi sprawę często szybciej, bo ma rezerwację w TForce.
 
 Sam kształt numeru PRO nie przesądza o TForce: dziewięć cyfr pasuje też do [TNT](carrier:tnt), XPO i innych przewoźników. Wklej go mimo to — Peek obsługuje ponad 5500 przewoźników. Podczas wyświetlania komunikatu „Sprawdzanie usług śledzenia…” Peek pyta pasujących przewoźników; gdy przesyłkę zna wyłącznie TForce, pojawia się jej nazwa z dopiskiem „ma tę przesyłkę”. Dla numeru PARS (`2205` i PRO) Peek pyta TForce; przy ośmiocyfrowym PRO bez zera na początku wybierz TForce Freight przyciskiem „Zmień” w sekcji „Pasują do numeru” (lub później przez „Zmień przewoźnika”). Link do wyszukiwarki TForce (`proNumbers=`) lub dawnego UPS Freight (`TrackProNumber=`) od razu wskazuje TForce („Wykryty przewoźnik”).
 
-Peek odpytuje TForce po samym numerze PRO. Pokazuje status, każdy wpis z miastem i stanem, szacowany dzień dostawy, kraj docelowy na mapie, wagę w twoich jednostkach oraz, tylko tobie, miejscowość odbiorcy na mapie i jego nazwę w polu „Odbiorca”; pomija nadawcę, umówioną wizytę, numery BOL i PO, liczbę sztuk, naczepy, kody terminali i dokument potwierdzenia doręczenia. „Otwórz stronę przewoźnika TForce Freight” otwiera numer (lub PRO z numeru PARS) w systemie TForce. Gdy strona nie odpowiada lub wymaga CAPTCHA, Peek może zapytać [usługi śledzenia](guide:universal-tracker).
+Peek odpytuje TForce po samym numerze PRO. Pokazuje status, każdy wpis z miastem i stanem, szacowany dzień dostawy, kraj docelowy na mapie, wagę w twoich jednostkach oraz, tylko tobie, miejscowość odbiorcy na mapie i jego nazwę w polu „Odbiorca”. „Otwórz stronę przewoźnika TForce Freight” otwiera numer (lub PRO z numeru PARS) w systemie TForce. Gdy strona nie odpowiada lub wymaga CAPTCHA, Peek może zapytać [usługi śledzenia](guide:universal-tracker).
 
 TForce podaje każdą godzinę w czasie lokalnym centrum serwisowego bez strefy czasowej. Peek odczytuje ją według zegara miejscowości — lub stanu/prowincji, sąsiedniego wpisu albo kraju docelowego, a w ostateczności czasu wschodniego USA (Eastern Time) — i wyświetla w twojej strefie czasowej („Godziny w twojej strefie czasowej:”).
 

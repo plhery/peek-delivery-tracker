@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) követés: számok és állapotok
 description: Kövesse Chunghwa Post (Taiwan Post / 中華郵政) csomagját: 13 karakteres TW-számok, kínai állapotok, európai postaátadás, vám és 0800-700-365 kapcsolat.
 slug: chunghwa-post-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Kövesse a Chunghwa Post (Taiwan Post / 中華郵政, Tajvan nemzeti postája) csomagját a 13 karakteres nemzetközi szám (két betű, például `EE`, `RR`, `LX` vagy `CP`, kilenc számjegy és `TW`) fenti mezőbe vagy a Chunghwa Post [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) oldalára történő beillesztésével. Amint a beolvasások a `已出口－資料詳如右方` (Tajvanról exportálva) állapotot mutatják, a célország nemzeti postája veszi át ugyanazzal a `TW` számmal — a Peek automatikusan ellenőrzi a Chunghwa Postot és a helyi postát is.
@@ -41,7 +41,7 @@ Ezek azok a beolvasások, amelyeket a Peek ismer, a Chunghwa Post kínai szöveg
 | `到達寄達地投遞局` | Egy külföldről érkező küldemény megérkezett a tajvani kézbesítő hivatalába. |
 | `安排投遞中` | A kézbesítő hivatalban, kézbesítési körre vár. |
 | `郵件投遞中` | Kézbesítés alatt. |
-| `投遞不成功` | A kézbesítés sikertelen volt. Az ok és az esetleges feladóhoz történő visszaküldés olyan megjegyzésben szerepel, amelyet a Peek kihagy: nézze meg a Chunghwa Post nyomkövetőjét. |
+| `投遞不成功` | A kézbesítés sikertelen volt. Az ok és az esetleges feladóhoz történő visszaküldés utána zárójelben szerepel. |
 | `投遞成功` | Kézbesítve. |
 | `出口國際郵件交寄註銷` | Az exportot törölték, és a küldemény visszamegy a feladóhoz. Az ezt követő kézbesítést a Peek "Returned to sender" állapotként mutatja. |
 
@@ -105,7 +105,7 @@ Külföldről tárcsázza a +886-ot, és hagyja el az első 0-t a (03) és (04) 
 
 A [Peek](/) azonnal Chunghwa Postként ismeri fel a két betűből, kilenc számjegyből és `TW`-ből álló számot, ha az első betű C, E, L vagy R (vagy a betűk FT, FZ vagy UC), és az ellenőrző számjegy — a kilenc közül az utolsó — stimmel. Hibás számjegynél a Peek nem veszi Chunghwa Postnak: ellenőrizze a számot a nyugtán. A `CSController?MAILNO=` alakú, Chunghwa Post nyomkövetőre mutató hivatkozások is működnek. A Peek alakja alapján nem sorolja Chunghwa Posthoz az UH számot, és nem olvassa a Chunghwa Post 14 vagy 20 számjegyű belföldi számait: illessze be őket nyugodtan, mivel a Peek több mint 5 500 fuvarozót követ.
 
-A Peek a Chunghwa Post nemzetközi nyomkövetőjét olvassa, és minden beolvasást megjelenít a beolvasást végző hivatallal együtt (a kínaiul írt hivatalt a városa nevén jelzi, ha a Peek el tudja helyezni). Ismeri a fenti táblázat sorainak szakaszait. A Peek a Chunghwa Post saját beolvasásait tajvani idő, a külföldön készült beolvasásokat pedig az azokat végző posta helyi ideje szerint olvassa. A Chunghwa Post nem ad meg várható kézbesítési dátumot vagy súlyt, a Peek pedig elhagyja az egyes beolvasások melletti megjegyzéseket.
+A Peek a Chunghwa Post nemzetközi nyomkövetőjét olvassa, és minden beolvasást megjelenít a beolvasást végző hivatallal együtt (a kínaiul írt hivatalt a városa nevén jelzi, ha a Peek el tudja helyezni). Ismeri a fenti táblázat sorainak szakaszait. A Peek a Chunghwa Post saját beolvasásait tajvani idő, a külföldön készült beolvasásokat pedig az azokat végző posta helyi ideje szerint olvassa. A Chunghwa Post nem ad meg várható kézbesítési dátumot vagy súlyt.
 
 `TW` végződésű szám esetén a Peek ugyanazzal a számmal megkérdezi annak az országnak a nemzeti postáját is, ahonnan követi: Olaszországból a Poste Italianét, Németországból a DHL-t, Spanyolországból a Correost, az Egyesült Királyságból a Royal Mailt (EMS esetén a Parcelforce-t). Amint az a posta friss beolvasásokat mutat, átvált rá, és megőrzi a Chunghwa Post előzményeit. Fordítva is: amikor az Ön postájának követése Tajvant adja meg célállomásként, a Peek megkérdezi a Chunghwa Postot a postája számával, hacsak az nem U-val kezdődik.
 

@@ -3,7 +3,7 @@ title: ePost Global tracking: EPG numbers and who delivers
 description: Track an ePost Global (PPX Track / RRD) parcel: EPG 10–15 digit format, "Data Received" and "In transit to" partner handovers, EU customs and who delivers.
 slug: epost-global-tracking
 published: 2026-11-02
-updated: 2026-12-14
+updated: 2026-12-26
 ---
 
 Track an ePost Global (also known as PPX Track, RR Donnelley or RRD International Logistics) parcel by pasting its `EPG` number (`EPG` followed by 10 to 15 digits) in the box above or on epgtrack.com. In the histories Peek's code holds, one of its US processing centres scans the parcel in, then ePost Global hands it to a local postal or courier partner named on the `In transit to … tracking #: …` line — when Peek knows that partner, it follows the handover automatically.
@@ -91,7 +91,7 @@ For an order from a shop, ask the shop first: it booked the delivery. Once a par
 
 [Peek](/) names ePost Global at once from EPG and 10 to 15 digits ("Detected carrier"), and asks ePost Global's tracker by that number alone: no postcode or account is needed. A tracking link from ePost Global's tracker or from PPX Track works too: Peek takes the number from it, the first one if the link holds several. If all you have is the partner's number, paste it all the same: Peek follows more than 5,500 carriers.
 
-Peek shows the status, each line with its place, the destination country, and the partner with its number when ePost Global gives them. It leaves out the tracker's progress bar, postcodes and air waybill numbers. ePost Global's tracker gives no expected delivery date, weight or proof of delivery, so Peek shows none. The link on the parcel's page, "Open the ePost Global website", opens the number on ePost Global's tracker.
+Peek shows the status, each line with its place, the destination country, and the partner with its number when ePost Global gives them. ePost Global's tracker gives no expected delivery date, weight or proof of delivery, so Peek shows none. The link on the parcel's page, "Open the ePost Global website", opens the number on ePost Global's tracker.
 
 The tracker prints times without a time zone. Peek reads `Parcel Received and Processing` and `Parcel Shipped` on the clock of the centre's state, when the whole state keeps one time, GLS's lines on Central European time and Royal Mail's on UK time, and other lines on the clock of their place or of the leg the parcel was on. Every time is shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
 

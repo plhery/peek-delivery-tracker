@@ -3,7 +3,7 @@ title: Seguimiento Mainfreight: números de carga y estados
 description: Sigue un envío Mainfreight en Nueva Zelanda, Australia, Estados Unidos o Europa: números, estados en español, aduanas, reclamaciones y Peek.
 slug: seguimiento-mainfreight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Mainfreight transporta carga por carretera, aire y mar. El catálogo de Peek lo lista para Nueva Zelanda (su país de origen), Australia y Estados Unidos; su rastreador cubre además carga terrestre en Europa y movimientos de contenedores. Para seguir un envío o artículo voluminoso con Mainfreight, pega el número de expedición facilitado por quien reservó el transporte en el campo de arriba. El rastreador oficial de Mainfreight está en www.mainfreight.com.
@@ -112,7 +112,7 @@ Ningún otro formato indica Mainfreight automáticamente a Peek. Pégalo igualme
 
 Peek no requiere cuenta ni código postal. Si la búsqueda de Mainfreight no encuentra 11 dígitos, Peek prueba a la vez sus servicios de Nueva Zelanda, Australia y Estados Unidos; si más de uno conoce el número, Peek no puede saber cuál es tu envío. Para un house bill, master bill o referencia del remitente, Peek muestra el número principal de Mainfreight bajo «Mainfreight lo sigue con el número».
 
-Peek muestra el estado, cada paso con el texto de Mainfreight y su ubicación, y el peso en tus unidades cuando aparece. Omite contactos de sucursal, códigos postales, referencia del remitente y documentos. «Abrir la web de Mainfreight» abre el código en su rastreador. Cuando ese rastreador no responde o no puede leerse, Peek consulta [servicios de seguimiento](guide:universal-tracker) y muestra su historial en sus propias palabras.
+Peek muestra el estado, cada paso con el texto de Mainfreight y su ubicación, y el peso en tus unidades cuando aparece. «Abrir la web de Mainfreight» abre el código en su rastreador. Cuando ese rastreador no responde o no puede leerse, Peek consulta [servicios de seguimiento](guide:universal-tracker) y muestra su historial en sus propias palabras.
 
 Los pasos terrestres que indican zona horaria de Nueva Zelanda, Australia o EE. UU. (`NZDT`, `AEST`, `PST`, etc.) dan su hora exacta. Los demás no llevan zona: Peek los interpreta en la hora del lugar o de los pasos cercanos cuando la conoce, si no en la de Nueva Zelanda (así ocurre con el transporte europeo y los hitos aéreos y marítimos, cuya hora puede desviarse varias horas), y los muestra en tu zona horaria (el historial termina con «Horas en tu zona horaria:» seguido de su nombre).
 

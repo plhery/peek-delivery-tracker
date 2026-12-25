@@ -3,7 +3,7 @@ title: SunYou tracking: numero SY, stati e chi consegna in Italia
 description: Traccia un pacco SunYou (SYPost) dalla Cina: com'è fatto il numero SY, cosa vogliono dire gli stati, chi lo consegna in Italia e a chi chiedere se si ferma.
 slug: sunyou-tracking
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SunYou, scritto anche SYPost, è un'azienda di logistica di Shenzhen che spedisce all'estero i piccoli pacchi dei venditori online cinesi e li affida, nel Paese di arrivo, a un corriere locale per l'ultimo tratto. I suoi numeri cominciano con SY: inserisci il tuo sul sito di tracciamento di SunYou, [sypost.net](https://www.sypost.net), oppure nel box qui sopra. Il numero te lo dà il negozio, con i dati di spedizione dell'ordine.
@@ -82,7 +82,7 @@ Per tutto ciò che richiede un intervento, le persone giuste sono il venditore e
 
 [Peek](/) riconosce subito SunYou da entrambe le forme SY, che nessun altro corriere del suo catalogo condivide. Puoi incollare anche un link di sypost.net con il numero dentro, come quello che copia «Copy Link» sul tracking.
 
-Vedi lo stato, la cronologia (fino a 20 scansioni, con il luogo solo in quelle del corriere locale), il Paese di arrivo, l'ora di consegna e il corriere locale con il suo numero. Una data di consegna prevista e un punto di ritiro, per i pacchi SunYou, non li mostra. Gli orari sono letti nel fuso che dà loro SunYou, prima quello cinese e poi quello del Paese di arrivo, e mostrati nel fuso orario del tuo dispositivo.
+Vedi lo stato, la cronologia (fino a 20 scansioni, con il luogo solo in quelle del corriere locale), il Paese di arrivo, l'ora di consegna e il corriere locale con il suo numero. Gli orari sono letti nel fuso che dà loro SunYou, prima quello cinese e poi quello del Paese di arrivo, e mostrati nel fuso orario del tuo dispositivo.
 
 Quando SunYou dà il numero del corriere locale, Peek può chiedere a quel corriere, per esempio Royal Mail o DHL in Germania, e passare a lui appena mostra passaggi più recenti. Il pacco tiene il numero SunYou e la sua pagina dice «Consegna con» seguito dal corriere, con il suo numero e un link. Finché Peek trova il pacco solo annunciato a quel corriere, senza una sua scansione, la pagina dice invece «Annunciato a …, non ancora ricevuto». Non succede per ogni pacco: un numero postale può passare a Poste Italiane se il pacco è diretto in Italia, alla Posta Svizzera se va in Svizzera.
 

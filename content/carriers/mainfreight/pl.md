@@ -3,7 +3,7 @@ title: Śledzenie Mainfreight: numery listów i statusy
 description: Śledź przesyłkę Mainfreight w Nowej Zelandii, Australii, USA lub Europie: formaty numerów, statusy po polsku, cło, reklamacje i Peek.
 slug: sledzenie-mainfreight
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Mainfreight przewozi ładunki drogą lądową, lotniczą i morską. Katalog Peek przypisuje go do Nowej Zelandii (jego kraju macierzystego), Australii i Stanów Zjednoczonych; jego własny system śledzi też transport drogowy w Europie oraz ruch kontenerów. Aby śledzić przesyłkę lub duży towar wysłany przez Mainfreight, wklej numer listu od zlecającego w pole powyżej. Własna wyszukiwarka Mainfreight działa na www.mainfreight.com.
@@ -112,7 +112,7 @@ Z Nowej Zelandii, Australii lub USA Peek przy 11 cyfrach pyta Mainfreight już w
 
 Peek nie wymaga konta ani kodu pocztowego. Jeśli wyszukiwanie Mainfreight nie znajdzie 11 cyfr, Peek próbuje jednocześnie jego serwisów w Nowej Zelandii, Australii i USA; jeśli kilka z nich zna ten numer, Peek nie potrafi ustalić, który ładunek jest Twój. Dla house bill, master bill lub referencji nadawcy Peek wyświetla główny numer z dopiskiem „Mainfreight śledzi przesyłkę pod numerem”.
 
-Peek pokazuje status, każdy etap w brzmieniu Mainfreight z miejscem oraz wagę w Twoich jednostkach, jeśli jest dostępna. Pomija kontakty oddziałów, kody pocztowe, referencję nadawcy i dokumenty. „Otwórz stronę przewoźnika Mainfreight” otwiera numer w systemie Mainfreight. Gdy system jest niedostępny lub nieczytelny, Peek korzysta z [usług śledzenia](guide:universal-tracker) i pokazuje ich historię w ich brzmieniu.
+Peek pokazuje status, każdy etap w brzmieniu Mainfreight z miejscem oraz wagę w Twoich jednostkach, jeśli jest dostępna. „Otwórz stronę przewoźnika Mainfreight” otwiera numer w systemie Mainfreight. Gdy system jest niedostępny lub nieczytelny, Peek korzysta z [usług śledzenia](guide:universal-tracker) i pokazuje ich historię w ich brzmieniu.
 
 Etapy drogowe z oznaczeniem strefy Nowej Zelandii, Australii lub USA (`NZDT`, `AEST`, `PST` itp.) podają dokładną godzinę. Pozostałe nie mają strefy: Peek odczytuje je w czasie miejsca lub sąsiednich kroków, gdy go zna, a inaczej w czasie Nowej Zelandii (tak jest w europejskim transporcie drogowym i na etapach lotniczych i morskich, których godzina może wtedy odbiegać o kilka godzin), i przelicza na Twoją strefę (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą).
 

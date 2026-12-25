@@ -3,7 +3,7 @@ title: Vinted Go sporing: statuser, pakkeboks og kundeservice
 description: Spor en Vinted Go-pakke (VGS eller 16 sifre): pakkeboks & hentested (7 kalenderdager), engelske statuser, 25-dagersregel og hjelp ved pakkeboks.
 slug: vinted-go-sporing
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Spor en Vinted Go-pakke ved å trykke på sporingsknappen i Vinted-ordresamtalen din eller lime inn `VGS`- eller det 16-sifrede sporingsnummeret ditt på [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) eller i feltet over. Vinted Go (Vinteds eget pakkenettverk i Frankrike, Belgia, Nederland, Spania, Portugal og Finland) leverer til pakkebokser, pakkebutikker og lokale hentepunkter — og oppbevarer pakker i 7 kalenderdager når de er klare — mens alle krav om savnede pakker (etter 25 virkedager) og refusjoner håndteres gjennom Vinteds kundestøtte.
@@ -88,7 +88,7 @@ Vinted advarer om at phishing også kommer på SMS; den franske hjelpesiden ber 
 
 ## Spor en Vinted Go-pakke med Peek
 
-[Peek](/) leser Vinted Gos egen sporing, uten konto eller postnummer: hver skanning med tidspunktet, byen til hvert sorteringssenter og en egen overskrift («Ready for pickup», «Delivered»). Den navngir pakkeboksen eller pakkebutikken pakken venter i, og deretter når og hvor du hentet den, men ikke lokale hentepunkter. Adressen, åpningstidene og hentefristen blir liggende på Vinted Gos side, og det finnes ingen forventet leveringsdag. Skanningene viser også når en pakke er på vei tilbake til selgeren.
+[Peek](/) leser Vinted Gos egen sporing, uten konto eller postnummer: hver skanning med tidspunktet, byen til hvert sorteringssenter og en egen overskrift («Ready for pickup», «Delivered»). Den navngir pakkeboksen eller pakkebutikken pakken venter i, og deretter når og hvor du hentet den. Skanningene viser også når en pakke er på vei tilbake til selgeren.
 
 Peek navngir Vinted Go med én gang for et nummer som starter med `VGS`. Skriv inn det 16-sifrede nummeret alene, så spør Peek Vinted Go og DHL eCommerce (for noen numre også andre transportører) om de kjenner det, navngir Vinted Go når den gjør det, og spør TNT først når ingen av dem gjør det; en `UW`-kode spør den Vinted Go om. Ellers trykker du på «Change» og velger «Vinted Go», eller limer inn sporingslenken fra vintedgo.com, som navngir Vinted Go med én gang.
 

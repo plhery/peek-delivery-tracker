@@ -3,7 +3,7 @@ title: Rastreamento ePost Global: códigos EPG e entrega final
 description: Rastreie encomendas da ePost Global: formato dos códigos EPG, status da ePost e parceiros, alfândega na UE, contato e como o Peek segue a entrega final.
 slug: rastreamento-epost-global
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A ePost Global é uma empresa norte-americana de logística cujos códigos de rastreamento começam com `EPG`. Nos históricos conhecidos pelo código do Peek, um centro de processamento da ePost Global nos Estados Unidos registra a entrada da encomenda e depois a transfere a um parceiro — um serviço postal ou transportadora — que segue com o transporte. A loja ou o remetente informa o código: cole-o na caixa acima. O rastreador oficial da ePost Global fica em epgtrack.com. O catálogo do Peek também reconhece a ePost Global como PPX Track e como RR Donnelley, RRD Donnelley ou RRD International Logistics: buscar qualquer um desses nomes ao escolher a transportadora no Peek leva à ePost Global.
@@ -91,7 +91,7 @@ Em compras de loja, fale primeiro com a loja: foi ela quem contratou o envio. De
 
 O [Peek](/) identifica a ePost Global de imediato por `EPG` seguido de 10 a 15 dígitos ("Transportadora detectada") e consulta o rastreador oficial só com esse código, sem código postal nem login. Links de rastreamento da ePost Global ou da PPX Track também funcionam: o Peek extrai o código do link (o primeiro, se houver vários). Se você só tiver o código do parceiro final, cole-o assim mesmo: o Peek acompanha mais de 5.500 transportadoras.
 
-O Peek exibe o status, cada movimentação com local, o país de destino e o parceiro com o código dele quando a ePost Global informa esses dados. Ele omite barra de progresso, códigos postais e números de conhecimento aéreo (AWB). Como o rastreador da ePost Global não fornece previsão de entrega, peso nem comprovante de entrega, o Peek não exibe esses campos. O link "Abrir o site de ePost Global" na página da encomenda abre o código direto no rastreador oficial.
+O Peek exibe o status, cada movimentação com local, o país de destino e o parceiro com o código dele quando a ePost Global informa esses dados. Como o rastreador da ePost Global não fornece previsão de entrega, peso nem comprovante de entrega, o Peek não exibe esses campos. O link "Abrir o site de ePost Global" na página da encomenda abre o código direto no rastreador oficial.
 
 O rastreador mostra horários sem fuso horário. O Peek lê `Parcel Received and Processing` e `Parcel Shipped` no horário do estado do centro de processamento (quando o estado adota um único fuso), as linhas da GLS no horário da Europa Central, as da Royal Mail no horário do Reino Unido e as demais no relógio do local ou do trecho percorrido. Todos os horários aparecem convertidos para o fuso do seu dispositivo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 

@@ -3,7 +3,7 @@ title: ePost Global paki jälgimine: EPG numbrid ja kes tarnib
 description: Jälgi ePost Globali (PPX Track / RRD) pakki: 10–15-kohaline EPG kuju, "Data Received" ja "In transit to" üleandmised partnerile, ELi toll ja tarnijad.
 slug: epost-global-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Jälgi ePost Globali (tuntud ka nimedega PPX Track, RR Donnelley või RRD International Logistics) pakki, kleepides selle `EPG` numbri (`EPG` ja 10–15 numbrit) ülalolevasse lahtrisse või aadressile epgtrack.com. Peeki koodis olevates ajalugudes skannib paki sisse üks selle USA töötlemiskeskustest, seejärel annab ePost Global paki üle kohalikule posti- või kullerpartnerile, kes on nimetatud real `In transit to … tracking #: …` — kui Peek seda partnerit tunneb, jälgib see üleandmist automaatselt.
@@ -91,7 +91,7 @@ Poest tehtud tellimuse puhul küsi kõigepealt poest: tarne tellis pood. Kui pak
 
 [Peek](/) tunneb ePost Globali kohe ära EPG ja 10–15 numbri järgi ("Detected carrier") ning küsib ePost Globali jälgijast ainult selle numbri alusel: postiindeksit ega kontot pole vaja. Toimib ka jälgimislink ePost Globali jälgijast või PPX Trackist: Peek võtab numbri sellest, esimese kui lingis on mitu. Kui sul on ainult partneri number, kleebi see sellegipoolest: Peek jälgib üle 5500 vedaja.
 
-Peek näitab staatust, iga rida koos selle asukohaga, sihtriiki ning partnerit ja tema numbrit, kui ePost Global need annab. See jätab välja jälgija edenemisriba, postiindeksid ja lennusaatelehtede numbrid. ePost Globali jälgija ei anna eeldatavat tarnekuupäeva, kaalu ega tarnetõendit, seega ei näita neid ka Peek. Paki lehel olev link "Open the ePost Global website" avab numbri ePost Globali jälgijas.
+Peek näitab staatust, iga rida koos selle asukohaga, sihtriiki ning partnerit ja tema numbrit, kui ePost Global need annab. ePost Globali jälgija ei anna eeldatavat tarnekuupäeva, kaalu ega tarnetõendit, seega ei näita neid ka Peek. Paki lehel olev link "Open the ePost Global website" avab numbri ePost Globali jälgijas.
 
 Jälgija kuvab ajad ilma ajavööndita. Peek loeb read `Parcel Received and Processing` ja `Parcel Shipped` töötlemiskeskuse osariigi kella järgi, kui kogu osariik peab üht aega, GLS-i read Kesk-Euroopa aja ja Royal Maili read Ühendkuningriigi aja järgi, ning muud read nende asukoha või paki teelõigu kella järgi. Iga aeg kuvatakse sinu seadme ajavööndis; aadressil peektracker.com ning iPhone'i ja Androidi äppides lõpeb ajalugu reaga "Times are in your time zone:" ja selle nimega.
 

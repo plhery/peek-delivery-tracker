@@ -3,7 +3,7 @@ title: Latvijas Pasts sūtījumu izsekošana — numuri, pakomāti
 description: Izseko Latvijas Pasts sūtījumus: 13 zīmju LV kodi, statusu skaidrojumi, pakomātu 7 dienu glabāšana, pāradresācija, muita un kontakti +371 27008001.
 slug: latvijas-pasts-sutijumu-izsekosana
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Latvijas Pasts** ir Latvijas valsts nacionālais pasta operators ar lielāko pakomātu tīklu valstī, kas nodrošina pasta, loģistikas, kurjera un finanšu pakalpojumus Latvijā un ārvalstīs. Sūtījumu vari izsekot portālā `mans.pasts.lv/track` (atveras latviešu valodā ar pārslēgu uz angļu valodu) vai ievadot sūtījuma numuru laukā augstāk. Sūtījuma numuru saņemsi internetveikala vai sūtītāja nosūtīšanas ziņojumā, vai arī kurjera SMS īsziņā pirms piegādes.
@@ -82,7 +82,7 @@ Ievieto `...LV` pasta numuru ar derīgu kontrolciparu (sākas ar `C`, `E`, `L` v
 
 Ienākošiem ārzemju sūtījumiem Peek vispirms seko sūtītājvalsts pastā. Kad tas norāda galamērķi Latvijā (vai, ja tas galamērķi nenorāda, tu atrodies Latvijā), Peek ar to pašu numuru vaicā arī Latvijas Pastam un automātiski pārslēdzas, tiklīdz parādās jaunāks Latvijas Pasta skens, saglabājot visu iepriekšējo vēsturi.
 
-Peek saņem vēsturi caur atvērtā pirmkoda [universal-parcel-scraper Latvijas Pasts adapteri](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/latvijas-pasts). Latvijas Pasta laikiem nav laika joslas: Peek tos nolasa pēc skenēšanas vietas pulksteņa (Latvijas laiks Latvijas nodaļām) un rāda tavas ierīces laikā. Peek var parādīt pasta nodaļu, kurā sūtījums gaida izņemšanu; paredzamo piegādes dienu un svaru tas nerāda.
+Peek saņem vēsturi caur atvērtā pirmkoda [universal-parcel-scraper Latvijas Pasts adapteri](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/latvijas-pasts). Latvijas Pasta laikiem nav laika joslas: Peek tos nolasa pēc skenēšanas vietas pulksteņa (Latvijas laiks Latvijas nodaļām) un rāda tavas ierīces laikā. Peek var parādīt pasta nodaļu, kurā sūtījums gaida izņemšanu.
 
 Peek sakārto statusus pārskatāmos posmos: **Label created** (elektroniskie dati saņemti), **Received by carrier** (pieņemts no sūtītāja), **In transit** (šķirošana, apmaiņas vieta, muitas atbrīvošana un pāradresācija), **At customs** (muitas kontrole un pagaidu glabāšana), **Out for delivery** (nodots piegādei), **Delivery attempted** (neizdevies mēģinājums), **Ready for pickup** (gaida nodaļā vai saņemšanas punktā) un **Delivered** (piegādāts).
 

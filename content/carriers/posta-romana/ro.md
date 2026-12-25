@@ -3,7 +3,7 @@ title: Urmărire colet Poșta Română — coduri RO, vamă și contact
 description: Urmărește trimiteri Poșta Română: coduri de 13 caractere RO, statusuri Track & Trace, taxe vamale UE, tarif 18 lei, păstrare 5 zile și telefon 021 9393.
 slug: urmarire-colet-posta-romana
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 **Poșta Română** (*Compania Națională Poșta Română*, CNPR) este furnizorul serviciului poștal universal din România și livrează în fiecare oraș și sat din țară ([posta-romana.ro](https://www.posta-romana.ro/)). Poți verifica o trimitere pe pagina oficială [Track & Trace Poșta Română](https://www.posta-romana.ro/track-trace.html) sau lipind codul în câmpul de mai sus. Fiecare poștă națională publică date doar pentru segmentul propriu: coletele din străinătate apar mai întâi la poșta expeditorului și la Poșta Română abia după intrarea în România.
@@ -58,7 +58,7 @@ Toate poștele folosesc același format de 13 caractere, așa că [Peek](/) nu r
 
 Când urmărești un cod `RO` din afara României, Peek întreabă cu același cod și poșta țării tale: [USPS](carrier:usps) din SUA, [Royal Mail](carrier:royal-mail) din Regatul Unit ([Parcelforce](carrier:parcelforce) pentru un cod care începe cu `E`), [DHL](carrier:dhl) din Germania, [La Poste](carrier:la-poste) din Franța, [NZ Post](carrier:nz-post) din Noua Zeelandă și altele. Trece la acea poștă când arată o scanare nu mai veche decât cea mai nouă a Poștei Române și păstrează istoricul Poștei Române. Din România, Peek nu întreabă altă poștă, pentru că urmărirea Poștei Române nu numește destinația: urmărește tu poșta destinației.
 
-Peek citește direct trackerul Poștei Române prin [adaptorul Poșta Română din universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/posta-romana), afișând textele în română cu localitatea/oficiul, ora României și oficiul poștal de ridicare (fără dată estimată, greutate sau programul oficiului; liniile `Programat pentru predare...` datate în viitor apar la data respectivă).
+Peek citește direct trackerul Poștei Române prin [adaptorul Poșta Română din universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/posta-romana), afișând textele în română cu localitatea/oficiul, ora României și oficiul poștal de ridicare (liniile `Programat pentru predare...` datate în viitor apar la data respectivă).
 
 Peek mapează pașii în etape clare: **Received by carrier** (`Primit de la expeditor`), **In transit** (`In prelucrare`, `In transport`, `Sosit in Romania`, `Expediat din Romania`), **Out for delivery** (`Predat la factor`), **Ready for pickup** (`Programat pentru predare incepand cu aceasta data`), **Delivered** (`Predat la destinatar`) și **Returned to sender** (`Predat la destinatar` după `Returnat catre expeditor`).
 

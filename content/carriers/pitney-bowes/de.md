@@ -3,7 +3,7 @@ title: Pitney Bowes Sendungsverfolgung: UPAA, UPBE und PBX
 description: Pitney Bowes Paket (z. B. internationale eBay-Bestellung) verfolgen: UPAA-, UPBE- und PBX-Nummern, Status erklärt und wer am Ziel zustellt.
 slug: pitney-bowes-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Pitney Bowes verschickt Pakete ins Ausland: Im Code von Peek gehören die Nummern zu eBay-Sendungen aus den Vereinigten Staaten und dem Vereinigten Königreich sowie zu anderen Auslandspaketen von Pitney Bowes. In den im Code hinterlegten Verläufen durchläuft das Paket ein Pitney-Bowes-Versandzentrum und reist weiter ins Land des Käufers, wo ein Partner – etwa die dortige Post – zustellt. Die Nummer beginnt mit UPAA, UPBE oder PBX und stammt vom Verkäufer oder Marktplatz: Füge sie oben ein. Der eigene Tracker von Pitney Bowes liegt unter trackpb.shipment.co.
@@ -102,7 +102,7 @@ Pitney Bowes befördert das Paket im Auftrag des Verkäufers oder Marktplatzes, 
 
 [Peek](/) erkennt Pitney Bowes sofort anhand einer UPAA-, UPBE- oder PBX-Nummer („Erkannter Paketdienst“) und fragt den Tracker allein mit dieser Nummer ab: ohne Postleitzahl und ohne Konto. Auch ein Tracking-Link von trackpb.shipment.co oder parceltracking.pb.com funktioniert. Hast du nur die Nummer des ersten Zubringers oder der Post, füge sie trotzdem ein: Peek verfolgt über 5.500 Paketdienste. Für ein anderes Format per „Ändern“ Pitney Bowes auszuwählen hilft nicht: Peek meldet „vergibt keine Nummern wie diese“.
 
-Peek zeigt den Status, jede Zeile mit ihrem Ort sowie das Gewicht in deinen Einheiten (der Tracker liefert Pfund und Unzen). Link und Nummer des nächsten Dienstes blendet es aus. Da der Tracker weder voraussichtliches Lieferdatum noch Zustellnachweis liefert, zeigt Peek beides nicht. „Website von Pitney Bowes öffnen“ auf der Paketseite öffnet die Nummer direkt dort.
+Peek zeigt den Status, jede Zeile mit ihrem Ort sowie das Gewicht in deinen Einheiten (der Tracker liefert Pfund und Unzen). Da der Tracker weder voraussichtliches Lieferdatum noch Zustellnachweis liefert, zeigt Peek beides nicht. „Website von Pitney Bowes öffnen“ auf der Paketseite öffnet die Nummer direkt dort.
 
 Peek übergibt das Paket nicht an die Post: Deren Scans kommen über den Tracker von Pitney Bowes. Ist dieser nicht erreichbar oder kann das Paket nicht lesen, fragt Peek Tracking-Dienste und zeigt deren Verlauf in deren eigenen Worten.
 

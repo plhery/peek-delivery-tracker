@@ -3,7 +3,7 @@ title: 360Lion tracking: WSH and AR codes, statuses and contacts
 description: Track a 360Lion Express parcel from China to Latin America or the US: WSH and AR numbers, scan codes, last-mile handoff, quiet transit gaps and support.
 slug: 360lion-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 360Lion (*360Lion Express*, Chinese *纬狮物流 / 纬狮物联网*) is a Chinese cross-border e-commerce logistics provider founded in 2015 and headquartered in Shenzhen, with branches and operating centres in Shanghai, Guangzhou, Dongguan, Yiwu and Hong Kong. It specialises in dedicated small-parcel air lines, FBA/FBM freight forwarding and overseas warehousing from China to Latin America and the United States (covering Mexico, Chile, Peru, Brazil, Colombia, Ecuador, Argentina, Uruguay, Bolivia, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama and the US) for merchants on platforms such as Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart and Falabella. You can look up shipments on [360Lion's tracking portal](https://toms.360lion.com/track) or [360lion.com/en/](https://www.360lion.com/en/) (up to 50 numbers at once), or paste your tracking number into the box above.
@@ -50,7 +50,7 @@ Because 360Lion contracts with the online store or marketplace rather than the b
 
 **No updates between China and destination.** Long-haul flights from China to Latin America and destination customs queues can leave gaps of several days between `departed from airport` (`WSO04`) and `arrived at airport` (`WSD00`). See [why tracking stops updating](guide:tracking-not-updating).
 
-**Local handoff without a second number.** Peek follows the last-mile carrier's lines through 360Lion's tracker under your `WSH` or `AR` number and shows no separate local tracking number. If delivery fails and you need the local partner's contact or reference, ask the seller or email 360Lion at `info@360lion.com`.
+**Local handoff.** Peek follows the last-mile carrier's lines through 360Lion's tracker under your `WSH` or `AR` number, and shows that carrier's own number when 360Lion gives it, as in Mexico, Brazil and Chile. If delivery fails and you need the local partner's contact or reference, ask the seller or email 360Lion at `info@360lion.com`.
 
 **Delivered, damaged or lost.** Check with household members, neighbours and building reception first if a parcel shows `Delivered`; if it is missing or damaged, document everything and open a dispute with the seller or marketplace before buyer protection expires. See [delivered but not received](guide:delivered-not-received), [damaged parcel](guide:damaged-parcel), [lost parcel](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
@@ -70,7 +70,7 @@ As read on 360lion.com on 17 December 2026, contacts published on [360Lion's Con
 
 Pasting a toms.360lion.com tracking link carrying the number names 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
 
-Peek reads 360Lion's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Sent back" or "Delivered"), each scan's wording (the last-mile carrier's own where 360Lion relays it, otherwise 360Lion's English), the place as a town, country name or three-letter airport code, the destination country and the delivery time. Each scan comes with its place's offset, such as `+8` in China and `-3` in Argentina, and shows on your device's clock. Peek leaves out the site's progress rail, the origin country, the transit-day counter and the proof of delivery, and shows no expected delivery date, service name or weight.
+Peek reads 360Lion's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Sent back" or "Delivered"), each scan's wording (the last-mile carrier's own where 360Lion relays it, otherwise 360Lion's English), the place as a town, country name or three-letter airport code, the destination country and the delivery time. Each scan comes with its place's offset, such as `+8` in China and `-3` in Argentina, and shows on your device's clock.
 
 While 360Lion's tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day 360Lion scans the parcel out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

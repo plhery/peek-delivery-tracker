@@ -3,7 +3,7 @@ title: Seguimento Helthjem: estados, pontos de recolha e contacto
 description: Acompanha uma encomenda Helthjem na Noruega: onde está o número, estados noruegueses traduzidos, entregas noturnas, levantamento e contactos.
 slug: seguimento-helthjem
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Helthjem é um serviço norueguês de entregas para lojas online: deixa encomendas no tapete da porta ou na caixa de correio, incluindo em voltas noturnas, ou envia-as para um ponto de levantamento. Cola o número na caixa acima para acompanhar a tua; o site da Helthjem, `helthjem.no`, também tem rastreador. Como os estados surgem em norueguês, encontras as traduções abaixo.
@@ -53,7 +53,7 @@ A página da Helthjem exibe o estado, os registos com localidade, o dia previsto
 
 **Voltas noturnas.** Na véspera de uma entrega ao domicílio, a Helthjem marca a encomenda para uma volta noturna: `Planlagt levering natt til 8. oktober!` significa saída na noite que antecede 8 de outubro. Nesse momento ainda não está com o estafeta.
 
-**Onde fica.** No tapete (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). Em geral, o estafeta tira uma fotografia do local onde a deixou: podes vê-la na página de seguimento da Helthjem se iniciares sessão com o Vipps. O Peek não a mostra.
+**Onde fica.** No tapete (`Pakken er levert på dørmatten din!`) ou na caixa de correio (`Pakken er levert i postkassen din!`). Em geral, o estafeta tira uma fotografia do local onde a deixou: podes vê-la na página de seguimento da Helthjem se iniciares sessão com o Vipps.
 
 **Pontos de levantamento (*hentested*).** Em 2023 a Helthjem entregava encomendas em lojas parceiras para volumes grandes, destinatários que preferiam levantar e zonas fora da cobertura dos distribuidores. Uma encomenda desviada para lá mostra `På vei til hentested` e recebe uma nova etiqueta com novo número; o teu número inicial continua a encontrá-la. Quando fica disponível passa a `Klar til henting`, mostrando nome e morada na página da Helthjem. Se não for levantada a tempo surge `Pakke ikke hentet` e volta para a loja.
 
@@ -81,7 +81,7 @@ Podes contactar a Helthjem, em norueguês, pelo 400 64 009 (de segunda a sexta, 
 
 O [Peek](/) acompanha mais de 5500 transportadoras e identifica de imediato a Helthjem com 18 dígitos começados por `37072476`, ou os mesmos com `00` à frente, quando o dígito de controlo bate certo («Transportadora detetada»). Outros números de 18 dígitos começados por `370` ou `373` podem ser da Bring: se o dígito de controlo GS1 for válido, o Peek pergunta à Bring, e também à Matkahuolto para `373`; se várias transportadoras conhecerem a encomenda, escolhes tu. Números de envio Helthjem de 17 dígitos e outros códigos de 20 dígitos requerem «Alterar» ou uma ligação em `helthjem.no/sporing/`.
 
-O Peek apresenta o estado, o local de cada registo (incluindo registos de triagem ocultos na página da Helthjem), a hora de entrega, a loja remetente e o nome do ponto de levantamento enquanto aguarda ou depois de levantada. Quando a Helthjem reetiqueta uma encomenda para ponto de levantamento, o Peek mostra também o novo número em «Helthjem segue a encomenda com o número». Os estados permanecem no norueguês da Helthjem e as horas surgem no teu fuso («Horas no teu fuso horário:» seguido do nome). Quando a Helthjem agenda a volta noturna, o Peek mostra a data de `Planlagt levering natt til …` como dia previsto. Ficam de fora a data genérica exibida pela página da Helthjem, a morada do ponto de levantamento, a foto e os códigos postais.
+O Peek apresenta o estado, o local de cada registo (incluindo registos de triagem ocultos na página da Helthjem), a hora de entrega, a loja remetente e o nome do ponto de levantamento enquanto aguarda ou depois de levantada. Quando a Helthjem reetiqueta uma encomenda para ponto de levantamento, o Peek mostra também o novo número em «Helthjem segue a encomenda com o número». Os estados permanecem no norueguês da Helthjem e as horas surgem no teu fuso («Horas no teu fuso horário:» seguido do nome). Quando a Helthjem agenda a volta noturna, o Peek mostra a data de `Planlagt levering natt til …` como dia previsto.
 
 Quando a Helthjem assinala uma encomenda entregue pela PostNord, o cartão mostra «Entrega: PostNord» e o Peek pode acompanhá-la na PostNord com o respetivo número. Enquanto a PostNord tem apenas o anúncio sem registo próprio, surge «Anunciada a PostNord, ainda não recebida».
 

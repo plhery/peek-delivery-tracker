@@ -3,7 +3,7 @@ title: Vinted Go encomenda: rastreio, cacifos e levantamento
 description: Envio pela transportadora Vinted Go em Portugal: rastreio do código, estados, prazo de 7 dias para levantar no cacifo ou loja, demora e apoio ao cliente.
 slug: vinted-go-encomenda
 published: 2026-10-11
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Vinted Go é a transportadora própria da Vinted: faz envios entre cacifos e lojas de encomendas em Portugal (e entre Portugal, Espanha e Itália), com prazo indicativo de 3 a 6 dias úteis e 7 dias consecutivos para levantar. Para acompanhar um envio Vinted Go, abre a conversa da encomenda na Vinted e pressiona «Acompanhar encomenda», ou escreve o código na [página de acompanhamento da Vinted Go](https://vintedgo.com/pt/tracking?country=pt&region=europe) ou no campo acima.
@@ -85,7 +85,7 @@ A Vinted avisa que as tentativas de phishing também chegam por mensagens de tex
 
 ## Acompanhar encomenda Vinted Go com o Peek
 
-O [Peek](/) consulta diretamente o acompanhamento da Vinted Go, sem conta nem código postal. Mostra cada leitura com a hora e a cidade de cada centro de triagem, por baixo de um título com as suas próprias palavras («Pronta para levantamento», «Entregue»). Enquanto a encomenda está à tua espera, vês o nome do cacifo ou da loja de encomendas; depois de a levantares, onde e a que horas. Os pontos em cada zona não são indicados, e a morada do ponto, o horário e o prazo de levantamento ficam na página da Vinted Go. Também não há data prevista de entrega. As leituras também mostram quando a encomenda está a voltar para o vendedor.
+O [Peek](/) consulta diretamente o acompanhamento da Vinted Go, sem conta nem código postal. Mostra cada leitura com a hora e a cidade de cada centro de triagem, por baixo de um título com as suas próprias palavras («Pronta para levantamento», «Entregue»). Enquanto a encomenda está à tua espera, vês o nome do cacifo ou da loja de encomendas; depois de a levantares, onde e a que horas. A morada do ponto, o horário e o prazo de levantamento ficam na página da Vinted Go. As leituras também mostram quando a encomenda está a voltar para o vendedor.
 
 Um código que comece por `VGS`, o Peek reconhece-o logo como Vinted Go. Se escreveres só o código de 16 algarismos, o Peek pergunta à Vinted Go e à DHL eCommerce (com alguns códigos, também a outras transportadoras) se o conhecem, e fica com a Vinted Go quando é ela que o conhece; se nenhuma o conhecer, pergunta por último à TNT. Por um código `UW` pergunta à Vinted Go. Se não, carrega em «Alterar transportadora» e escolhe «Vinted Go», ou cola o link de acompanhamento do vintedgo.com, com ou sem a língua: a Vinted Go é reconhecida logo. A Vinted Go deixa de dar o acompanhamento de uma encomenda seis meses depois de a etiqueta ser criada.
 

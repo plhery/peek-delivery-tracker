@@ -3,7 +3,7 @@ title: Śledzenie nox NachtExpress: statusy, miejsce dostawy
 description: Śledź przesyłkę nox NachtExpress: jak wygląda kod kreskowy, co oznaczają niemieckie statusy, dostawa nocna do ustalonego miejsca, terminy i kontakt.
 slug: sledzenie-nox
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 nox (nox NachtExpress) to niemiecka firma nocnego ekspresu, nox Germany GmbH z siedzibą w Langenfeld. Wozi części zamienne i inne pilne towary dla firm. Odbiera je po południu i dostarcza w nocy, zazwyczaj przed 8:00 (czasu niemieckiego), w miejsce ustalone z odbiorcą: do skrzyni, garażu, warsztatu lub bagażnika samochodu serwisowego. Przesyłkę sprawdzisz po kodzie kreskowym w [systemie śledzenia nox](https://trackandtrace.app.nox.express/scannungen) albo po wklejeniu numeru w pole powyżej. System działa po niemiecku — poniższe tabele go wyjaśniają.
@@ -88,7 +88,7 @@ Peek nie rozpozna nox po samym numerze: kody kreskowe `22000` mają tę samą d�
 
 Jeśli żaden jeszcze nie odpowiada, przesyłka wyświetla „Brak historii śledzenia”, a Peek sprawdza dalej, lub „Oczekiwanie na przewoźnika nox”, gdy wybierzesz nox. Aby wybrać ręcznie, kliknij „Zmień” i wybierz nox: przy kodzie `22000` znajduje się w sekcji „Pasują do numeru”; przy kodzie SWR, RA lub C wyszukaj go (znajdą go także NOX Nachtexpress, Innight Express i TNT Innight). W już dodanej paczce użyj „Zmień przewoźnika”. Gdy wybierzesz nox dla numeru innego kształtu, Peek informuje, że „nie wydaje takich numerów”, i nie pyta nox: po dodaniu, o ile żadna usługa śledzenia nie ma przesyłki, pojawia się „Sprawdź numer śledzenia”. Link z systemu śledzenia nox w domenie `trackandtrace.app.nox.express` lub `tcs.app.nox.express` od razu przypisuje przesyłkę do nox.
 
-Peek odczytuje status, niemiecką treść każdego skanu wraz z godziną (w czasie niemieckim) oraz czas doręczenia. Pomija miejsce skanu i uwagę, nie pyta o kod pocztowy i dlatego nie wyświetla danych dostępnych dopiero po sprawdzeniu kodu pocztowego. Peek nie pokazuje przewidywanej daty dostawy, wagi, miejsca dostawy, zdjęcia z doręczenia ani podpisu odbiorcy.
+Peek odczytuje status, niemiecką treść każdego skanu wraz z godziną (w czasie niemieckim) oraz czas doręczenia. Nie pyta o kod pocztowy i dlatego nie wyświetla danych dostępnych dopiero po sprawdzeniu kodu pocztowego.
 
 W dzień i w nocy, dopóki masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a od 6:00 czasu niemieckiego w dniu zeskanowania jej przez nox do doręczenia nawet co 2 minuty, dopóki własny system nox odpowiada (wyłącznie przez serwisy śledzące co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu). Po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

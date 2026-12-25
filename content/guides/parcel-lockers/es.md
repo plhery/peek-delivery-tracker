@@ -4,7 +4,7 @@ description: Cómo recuperar o pedir el reenvío del PIN de Citypaq (Correos), I
 slug: taquilla-paquetes-codigo-recogida
 picture: Una fila de taquillas con una puerta abierta, un móvil que muestra un código y Pip saliendo de un casillero.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Una taquilla (como Citypaq de Correos, InPost Locker, GLS Parcel Locker o Amazon Locker) se abre con un código o PIN que el transportista te manda por SMS, email o app en cuanto el paquete entra en el casillero. Si no encuentras el PIN de Citypaq de 8 cifras, puedes recuperarlo desde «Reenvío de PIN» en la página de Citypaq con tu número de seguimiento y el móvil o email del envío (o en la app de Correos). Tienes entre 3 y 7 días naturales para recogerlo (5 en Citypaq e InPost) antes de que vuelva al remitente.
@@ -121,7 +121,7 @@ Si el transportista da el nombre del punto, la ficha del paquete lo muestra en P
 
 Las notificaciones te avisan cuando el paquete está listo para recoger y, si el transportista dice hasta cuándo lo guarda, te lo recuerdan la víspera del último día. También hay un email opcional, desactivado hasta que lo activas, que puede hacer lo mismo y te avisa cuando el paquete se entrega.
 
-Peek no muestra ni guarda el código para abrir la taquilla. Ese código solo llega por la app, el SMS o el email del transportista. Si pegas en Peek un código de 6 cifras sin elegir transportista, Peek te avisa «Parece un código de recogida» y te pide en su lugar el número de seguimiento, que viene en el email del envío.
+El código para abrir la taquilla llega por la app, el SMS o el email del transportista. Si pegas en Peek un código de 6 cifras sin elegir transportista, Peek te avisa «Parece un código de recogida» y te pide en su lugar el número de seguimiento, que viene en el email del envío.
 
 Un número de Correos puede ser `PR` + 15 cifras + `C`; el resto de formatos, en [cómo reconocer un número de seguimiento](guide:tracking-number-formats).
 

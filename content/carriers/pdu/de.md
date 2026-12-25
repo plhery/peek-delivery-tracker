@@ -3,7 +3,7 @@ title: PDU Sendungsverfolgung: Parcel Delivery Union & Hilfe
 description: Verfolge ein grenzüberschreitendes PDU-Paket (Parcel Delivery Union / 友递联): Frachtbrief-Formate, Transit- und Zustellstatus, Zoll und Kontakte.
 slug: pdu-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **PDU** (*Parcel Delivery Union*, betrieben von *Shanghai Youdilian Technology Co., Ltd.*, chinesisch *友递联科技*) ist ein 2022 gegründeter grenzüberschreitender Logistikanbieter mit Hauptsitz in Shanghai ([pduni.com](https://www.pduni.com/)). Mit eigenen Niederlassungen und lokalen Betriebs-Hubs in über 10 Ländern in Nordamerika, Europa, Afrika und Asien bietet PDU E-Commerce-Händlern und Herstellern durchgängige Zollabfertigung, Abholung, lokale Zustellung im Ausland sowie Nachnahme-Inkasso (COD). Du kannst eine Sendung im englischen Frachtbriefportal unter [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) prüfen oder deine Sendungsnummer oben einfügen.
@@ -68,7 +68,7 @@ Offizielle Kontaktdaten auf [PDU Waybill Inquiry](https://www.pduni.com/MV/en/cu
 
 Gibst du einen 12-stelligen `..PD`-Code (`MX48291736PD` oder `CO73918462PD`, erfunden) ein, fragt [Peek](/) PDU an und zeigt „PDU hat dieses Paket.“, sobald der PDU-Tracker es kennt. Nutzt deine PDU-Sendungsnummer ein anderes 6- bis 40-stelliges Format, tippe beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ und wähle **PDU** (auch die Suche nach „Parcel Delivery Union“ oder „友递联“ findet ihn).
 
-Peek liest den PDU-Tracker aus und zeigt die Phase („Etikett erstellt“, „Unterwegs“, „In Zustellung“, „Handlungsbedarf“, „Zurück an Absender“, „Zugestellt“), jeden Scan mit seinem Ort und die Zustellzeit an. Die PDU-Statuscodes bestimmen die Phase, bleiben aber in jeder Peek-App ausgeblendet. PDU nennt jede Scan-Zeit mit UTC-Versatz oder andernfalls in Pekinger Zeit, und Peek zeigt sie in der Uhrzeit deines Geräts an. Der PDU-Tracker enthält kein voraussichtliches Lieferdatum.
+Peek liest den PDU-Tracker aus und zeigt die Phase („Etikett erstellt“, „Unterwegs“, „In Zustellung“, „Handlungsbedarf“, „Zurück an Absender“, „Zugestellt“), jeden Scan mit seinem Ort und die Zustellzeit an. PDU nennt jede Scan-Zeit mit UTC-Versatz oder andernfalls in Pekinger Zeit, und Peek zeigt sie in der Uhrzeit deines Geräts an. Der PDU-Tracker enthält kein voraussichtliches Lieferdatum.
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, fragt Peek bis zu alle 10 Minuten nach; an dem Tag, an dem PDU `Salida a Ruta` meldet, ab 6 Uhr auf der Uhr des neuesten Scans alle 2 Minuten, solange der PDU-Tracker antwortet. Andernfalls prüft Peek stündlich. Nach 12 Stunden mit lediglich „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder nach zwei Tagen ohne Neuigkeiten fragt Peek stündlich nach, und nach sieben Tagen auf „Etikett erstellt“ alle 6 Stunden. Antwortet der PDU-Tracker nicht und Peek verfolgt das Paket allein über Tracking-Dienste, prüft Peek stündlich, nach einem ruhigen Tag alle 3 Stunden und an dem Tag, an dem das Paket in Zustellung ist, bis zu alle 15 Minuten, solange du die Sendung geöffnet hast oder Benachrichtigungen aktiviert sind. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 

@@ -3,7 +3,7 @@ title: Suivi J&T Express Brazil : numéro, statuts et contact
 description: Suis un colis J&T Express Brazil : numéro à 15 chiffres 8880, statuts en portugais, Pontos J&T, douane Remessa Conforme et service client.
 slug: suivi-jt-express-brazil
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Brazil est la filiale brésilienne de J&T Express, un réseau de livraison express fondé en 2015 et présent dans de nombreux pays, dont 13 sont nommés sur sa page d'historique. Au Brésil, l'entreprise livre des commandes e-commerce, des colis entre particuliers et des envois transfrontaliers dans les 5 571 municipalités du pays, via plus de 50 centres de transfert, plus de 1 600 liaisons régionales et plus de 6 000 Pontos J&T, des commerces partenaires où les expéditeurs déposent leurs colis. Tu peux vérifier un envoi sur la [page de suivi J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery), ou coller le numéro de lettre de transport dans le champ ci-dessus.
@@ -82,7 +82,7 @@ Contacte d'abord le vendeur pour tout remboursement ou changement d'adresse. Pou
 
 [Peek](/) reconnaît automatiquement un numéro de 15 chiffres commençant par `8880`, `8881` ou `99988` comme J&T Express Brazil (« Transporteur détecté »), ainsi que les liens `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` contenant `waybillNo=`. Peek ne peut interroger J&T Express Brazil que pour un numéro de 15 chiffres commençant par `888` ou `99988`. Si Peek propose un autre transporteur pour un de ces numéros, appuie sur « Changer » à l'ajout ou sur « Changer de transporteur » sur la fiche du colis et choisis J&T Express Brazil (la recherche « J&T Express Brasil » ou « J&T Brazil » le trouve aussi ; Peek suit plus de 5 500 transporteurs). Pour un code d'une autre forme, choisir J&T Express Brazil ne sert à rien.
 
-Peek interroge directement le suivi public de J&T Express Brazil et affiche l'étape en cours (« Étiquette créée », « Pris en charge », « En transit », « À la douane », « En livraison », « Tentative de livraison », « Livré »), les descriptions d'événements en portugais et les horaires lus en heure brésilienne (`America/Sao_Paulo`, affichés dans le fuseau horaire de ton appareil). Peek n'affiche ni date estimée, ni point de retrait, ni photo de livraison. Quand une ligne de J&T mentionne le livreur, Peek omet son nom et la mention de contact qui le suit.
+Peek interroge directement le suivi public de J&T Express Brazil et affiche l'étape en cours (« Étiquette créée », « Pris en charge », « En transit », « À la douane », « En livraison », « Tentative de livraison », « Livré »), les descriptions d'événements en portugais et les horaires lus en heure brésilienne (`America/Sao_Paulo`, affichés dans le fuseau horaire de ton appareil).
 
 Peek interroge J&T Express Brazil au maximum toutes les 30 minutes, y compris lorsque tu gardes le colis ouvert dans Peek ou le jour de la livraison avec les notifications activées ; après un échec, Peek attend une heure. Sinon, Peek vérifie toutes les heures. Après 12 heures en « Étiquette créée » ou « Pris en charge », ou deux jours sans nouvelles, la vérification passe à une fois par heure, puis toutes les 6 heures après sept jours en « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Peek n'interroge aucun service de suivi tiers pour J&T Express Brazil : chaque mise à jour provient directement du suivi de J&T.
 

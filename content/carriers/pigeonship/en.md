@@ -3,7 +3,7 @@ title: PigeonShip tracking — numbers, statuses, and delivery
 description: Track PigeonShip same-day and final-mile deliveries in the US and Canada. Check 18-character numbers, live page statuses, due times, and support contacts.
 slug: pigeonship-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip is a final-mile delivery carrier operating across the United States and Canada, with offices in Provo, Utah, and Oakville, Ontario. Retailers, e-commerce shippers, and local businesses use PigeonShip for same-day, next-day, and regional e-commerce deliveries through services including **Pigeon Flex** (2–5 day nationwide delivery), **Pigeon Express** (2-day nationwide delivery), **Pigeon Connect** (on-demand same-day delivery), and **Pigeon Flash** (scheduled same-day delivery).
@@ -70,7 +70,7 @@ PigeonShip's live recipient page is summary-only: it shows the order's current s
 
 ### Where can I see the PigeonShip delivery photo?
 
-Peek does not store or display delivery photos from PigeonShip. Once your parcel is marked delivered, open the original `admin.pigeonship.com/shipping/tracking/package/...` link from your email or SMS to view PigeonShip's completion page and delivery pictures.
+Once your parcel is marked delivered, open the original `admin.pigeonship.com/shipping/tracking/package/...` link from your email or SMS to view PigeonShip's completion page and delivery pictures.
 
 ### What does status `Assigned` mean on PigeonShip?
 

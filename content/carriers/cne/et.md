@@ -3,7 +3,7 @@ title: CNE Express jälgimine: 3A5V numbrid, staatused ja kontakt
 description: Jälgi Hiinast saadetud CNE Expressi (递一物流) pakki: 3A5V… vorming, Arrived at destination ja toll, kohalikud partnerid, tarneajad ja kontakt.
 slug: cne-express-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Jälgi Hiinast tulevat CNE Expressi (递一物流, CNE EXPRESS CO LTD, asutatud Shanghais 2003. aastal) pakki, kleepides selle `3A5V` + 9 numbri koodi ülalolevasse kasti või [CNE ingliskeelsesse jälgimisse](https://www.cne.com/en/track). CNE saadab piiriüleseid tellimusi eBay, Walmarti, TikToki, Temu ja SHEINi müüjate jaoks ning annab lõpptarne üle kohalikele partneritele nagu USPS, Royal Mail, DHL, La Poste, Evri, GLS või DPD — vaata CNE jälgimises `Shipment Information` alt `Last mile number` välja või lase Peekil tuvastatud üleandmisi automaatselt jälgida.
@@ -103,7 +103,7 @@ CNE ei avalda klienditeeninduse e-posti aadressi; tema teised kontorid üle Hiin
 
 [Peek](/) tunneb CNE Expressi kohe 3A5V-numbri järgi ära ("Detected carrier"). cne.com jälgimislink parameetriga `?no=` liigitab paki CNE Expressi alla sõltumata numbrivormingust; kui lingis on mitu numbrit, võtab Peek esimese. Kleebi julgelt ka muu CNE number: Peek jälgib enam kui 5 500 vedajat. Kui numbri kuju sobib mitmele vedajale, näitab Peek kontrollimise ajal "Checking tracking services…"; kui ei sobi ühelegi, otsib ta numbrit pärast lisamist. Kui Peek ei nimeta CNE-d, puuduta "Change" ja vali CNE Express jaotisest "All carriers" (otsing CNE või 递一物流 leiab selle samuti) või kasuta juba lisatud pakil valikut "Change carrier".
 
-Peek loeb CNE enda jälgimist: staatust, iga rida koos kohaga, sihtriiki ja kohaletoimetavat vedajat, kui CNE nimetab ühe ülalmainitud kolmest koos tema numbriga. Sündmust `Arrived at destination` ja CNE rida kohalikule vedajale üleandmisest loeb ta Pekingi ajas, ülejäänud ridade kellaaja tuletab koha või teekonnaetapi järgi ning näitab kõiki aegu sinu seadme ajavööndis. Müüja tellimuse number, kohaletoimetava vedaja veebileht ja telefon ning CNE kättetoimetamise tõend jäävad välja. CNE ei anna eeldatavat tarnekuupäeva ega kaalu.
+Peek loeb CNE enda jälgimist: staatust, iga rida koos kohaga, sihtriiki ja kohaletoimetavat vedajat, kui CNE nimetab ühe ülalmainitud kolmest koos tema numbriga. Sündmust `Arrived at destination` ja CNE rida kohalikule vedajale üleandmisest loeb ta Pekingi ajas, ülejäänud ridade kellaaja tuletab koha või teekonnaetapi järgi ning näitab kõiki aegu sinu seadme ajavööndis. CNE ei anna eeldatavat tarnekuupäeva ega kaalu.
 
 Kui CNE nimetab kohaletoimetava vedaja ja annab tema numbri, küsib Peek ka sellelt vedajalt: ühelt ülalmainitud kolmest, sinu riigi postilt postisaadetise numbri puhul (kaks tähte, üheksa numbrit, kaks tähte) või ainsalt vedajalt, millele selle numbri kuju viitab. Niipea kui too vedaja näitab vähemalt sama värsket skannimist kui CNE uusim, jälgib Peek pakki seal ja säilitab CNE ajaloo.
 

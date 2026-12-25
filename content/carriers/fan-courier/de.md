@@ -3,7 +3,7 @@ title: FAN Courier Sendungsverfolgung: AWB, Status und FANbox
 description: FAN-Courier-Paket in Rumänien verfolgen: woher die AWB-Nummer kommt, Bedeutung der Status, FANbox-Locker, verpasste Zustellungen und Kontakt.
 slug: fan-courier-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier (rechtlich FAN Courier Express S.R.L.) ist ein rumänischer Paketdienst, gegründet 1998, mit über 3.000 FANbox-Paketstationen im ganzen Land; nach eigenen Angaben ist er seit 2006 Rumäniens Marktführer. Verfolge dein Paket mit seiner AWB-Nummer auf der [AWB-Tracking-Seite von fancourier.ro](https://www.fancourier.ro/en/awb-track/), über den Link in FANs SMS oder in der FAN-Courier-App. Die AWB-Nummer kommt vom Shop oder Absender.
@@ -87,7 +87,7 @@ Peek zeigt jeden Scan von FAN samt Ort und Uhrzeit. Da FAN keine Zeitzone angibt
 
 Solange du das Paket auf dem Bildschirm geöffnet hast – oder am Liefertag mit aktiven Mitteilungen –, prüft Peek bis zu alle 10 Minuten, und am Tag, an dem FAN das Paket in Zustellung scannt, ab 6:00 Uhr rumänischer Zeit alle 2 Minuten, solange FANs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst sowie nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Liefertag prüft Peek nach einigen Stunden ohne Neuigkeiten wieder seltener. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen kannst du auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ stellen.
 
-Peek zeigt weder ein erwartetes Lieferdatum noch den Namen der FANbox und lässt Empfängername, Inhalt, Gewicht und Zahlungsdaten weg. Eine Rücksendung reist unter eigener AWB, daher erscheint die ursprüngliche Sendung nie als zurückgesendet.
+Eine Rücksendung reist unter eigener AWB, daher erscheint die ursprüngliche Sendung nie als zurückgesendet.
 
 ## Fragen zur FAN-Courier-Sendungsverfolgung
 

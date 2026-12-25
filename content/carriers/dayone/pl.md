@@ -3,7 +3,7 @@ title: Śledzenie DayOne: numery DOT, statusy i kto doręcza
 description: Śledź przesyłkę DayOne z Chin: jak wygląda numer DOT, co oznaczają statusy na DayOneTrack, kto ją doręcza i do kogo się zgłosić przy opóźnieniu.
 slug: sledzenie-dayone
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DayOne to magazyn logistyczny realizujący wysyłkę zamówień ze sklepów internetowych z Chin. Nie jest kurierem — określa siebie jako „the order fulfillment warehouse, not a courier delivery service provider”. Paczkę przewożą inne firmy, a serwis śledzenia DayOne, [DayOneTrack](https://www.dayonetrack.com/), dostępny po angielsku i chińsku, wyświetla ich skany. Sprawdź tam swój numer DOT albo wklej go w pole powyżej. Numer podaje sklep w szczegółach wysyłki zamówienia.
@@ -100,7 +100,7 @@ Serwis śledzenia DayOne nie podaje numeru telefonu, czatu, formularza kontaktow
 
 Zarówno dla numerów `DOT0`, jak i `DOT1` Peek odczytuje bezpośrednio własny system DayOne: status, każdy skan z miejscem, kraj docelowy i czas doręczenia.
 
-Gdy DayOne podaje strefę czasową skanu, Peek ją wykorzystuje. Dla skanu bez strefy wylicza czas z miejsca albo sąsiednich skanów (strefę twojego kraju po skanie przylotu). Wszystkie godziny wyświetla w strefie czasowej twojego urządzenia. Pomija kody pocztowe oraz sklepowy `Reference Number`. DayOne nie podaje przewidywanej daty doręczenia ani wagi.
+Gdy DayOne podaje strefę czasową skanu, Peek ją wykorzystuje. Dla skanu bez strefy wylicza czas z miejsca albo sąsiednich skanów (strefę twojego kraju po skanie przylotu). Wszystkie godziny wyświetla w strefie czasowej twojego urządzenia. DayOne nie podaje przewidywanej daty doręczenia ani wagi.
 
 Strona DayOne nie wyświetla numeru doręczającego przewoźnika, ale odpowiedź techniczna czasem go zawiera. Peek odpytuje wtedy także tę firmę: pocztę w twoim kraju dla numeru pocztowego (dwie litery, dziewięć cyfr, dwie litery) jak Royal Mail, USPS, Canada Post, An Post czy Australia Post, albo jednego przewoźnika wynikającego z formatu, np. YunExpress dla numeru `YT`. Gdy ten przewoźnik pokaże skan co najmniej tak świeży jak najnowszy w DayOne, Peek przełącza śledzenie na niego, wyświetla jego numer obok DOT i zachowuje historię DayOne.
 

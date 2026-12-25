@@ -3,7 +3,7 @@ title: PostNord tracking: nummers, statussen en afhaaltijden
 description: Volg een PostNord-pakket in Zweden of Denemarken: hoe het nummer eruitziet, wat de Engelse statussen betekenen, afhaaltermijnen, douane en contact.
 slug: postnord-pakket-volgen
 published: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 PostNord is de post- en pakketgroep van Zweden en Denemarken, ontstaan toen Post Danmark en het Zweedse Posten AB fuseerden. Volg een pakket op de [trackingpagina van PostNord](https://tracking.postnord.com/en/) of in de PostNord-app met het zendingsnummer, of plak het nummer in het vak hierboven. Het nummer krijg je van de webshop die het pakket heeft verzonden.
@@ -84,7 +84,7 @@ Volgens de pagina's van PostNord:
 
 [Peek](/) herkent een internationaal postaal nummer eindigend op `SE` of `DK`, of 11 cijfers plus `SE`, direct als PostNord. Voor een 20-cijferig nummer dat begint met `00` met het Zweedse of Deense voorvoegsel vraagt Peek eerst PostNord, samen met [Swiss Post Cargo](carrier:swiss-post-cargo) en [NZ Post](carrier:nz-post), en bij het Zweedse voorvoegsel ook [Matkahuolto](carrier:matkahuolto), en toont "PostNord has this parcel." wanneer alleen PostNord het nummer kent. Staat er `73402216` na de eerste drie cijfers, dan is het nummer afkomstig van [Early Bird](carrier:early-bird), een Zweedse vervoerder die sommige pakketten aan PostNord overdraagt: Peek vraagt dan eerst Early Bird, en PostNord met de andere. Andere nummers van 10 tot 20 cijfers, zoals een DPD-nummer dat PostNord bezorgt, werken na "Change". Links van tracking.postnord.com werken met elk nummer.
 
-Peek toont de plaats van elke scan, de afzender, het gewicht, de afmetingen, het land van bestemming en, zolang het pakket klaarligt, het adres van het afhaalpunt. Het laat sms- en e-mailmeldingen weg, markeert `The shipment item has been stored.` als probleem en zet elke scan op een kaart. Het toont geen verwachte bezorgdatum, ook niet wanneer de eigen tracking van PostNord die wel geeft.
+Peek toont de plaats van elke scan, de afzender, het gewicht, de afmetingen, het land van bestemming en, zolang het pakket klaarligt, het adres van het afhaalpunt. Het laat sms- en e-mailmeldingen weg, markeert `The shipment item has been stored.` als probleem en zet elke scan op een kaart.
 
 Zolang je het pakket in Peek open hebt staan, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, en tot elke 2 minuten vanaf 6:00 uur lokale tijd op de dag waarop PostNord het pakket als onderweg voor bezorging scant, zolang de eigen tracker van PostNord antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Op de bezorgdag controleert Peek na een paar uur zonder nieuws minder vaak. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur zodra het pakket zeven dagen lang "Label created" toont. Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 

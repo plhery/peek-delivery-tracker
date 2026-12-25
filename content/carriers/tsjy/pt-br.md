@@ -3,7 +3,7 @@ title: Rastreamento TSJY (通世集运): códigos de pedido e status
 description: Rastreie encomendas consolidadas da TSJY (通世集运) vindas da China: formato TSJY…CN, tradução dos status em chinês e quando a 17FEIA assume o envio.
 slug: tsjy-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A TSJY (通世集运) é um serviço de consolidação de compras na China operado pela 苏州通世供应链有限公司, empresa de cadeia de suprimentos sediada em Suzhou. Você compra em plataformas chinesas como Taobao, Tmall, Pinduoduo, JD ou Douyin, e as lojas enviam os produtos para o armazém da TSJY em Suzhou. A TSJY armazena os itens, junta tudo em um só volume e despacha ao exterior. Rastreie seu código TSJY no [site da TSJY](https://www.tsjy56.com/), em 订单查询 (consulta de pedidos), ou cole o código na caixa acima.
@@ -112,7 +112,7 @@ O [Peek](/) identifica a TSJY imediatamente em códigos `TSJY…CN` ou `CFJY…C
 
 Para qualquer outro código, cole-o assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Quando o formato cabe em várias empresas, mostra "Consultando serviços de rastreamento…" enquanto consulta; quando não cabe em nenhuma, pesquisa o código depois que você adiciona. Se o Peek não nomear a transportadora, toque em "Trocar" e escolha em "Todas as transportadoras", ou use "Trocar transportadora" depois. Se escolher TSJY para um código de outro padrão, o Peek avisa que a TSJY "não emite códigos como este".
 
-O Peek lê o próprio rastreador da TSJY: cada movimentação com local e horário, omitindo origem, país de destino e nome da linha. A TSJY não informa data prevista de entrega nem peso. O status no Peek acompanha a linha mais recente compreendida.
+O Peek lê o próprio rastreador da TSJY: cada movimentação com local e horário. A TSJY não informa data prevista de entrega nem peso. O status no Peek acompanha a linha mais recente compreendida.
 
 Quando a TSJY informa um código da 17FEIA, ou o código de uma linha cujo formato aponte uma transportadora conhecida pelo Peek, o Peek passa a consultá-la. Enquanto essa transportadora não tiver uma movimentação ao menos tão recente quanto a última da TSJY, o Peek segue lendo a TSJY, já exibindo quem entrega ("Entrega por 17FEIA", ou "Anunciada a 17FEIA, ainda não recebida" enquanto a 17FEIA tiver apenas o aviso prévio, sem movimentação própria) e o respectivo código. Depois disso, passa a acompanhar por lá mantendo o histórico da TSJY.
 

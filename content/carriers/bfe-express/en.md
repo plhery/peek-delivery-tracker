@@ -3,7 +3,7 @@ title: BFE Express tracking — numbers, statuses, and delivery
 description: Track BFE Express parcels to Argentina, Peru, Uruguay, and the US. Check CK and WYB tracking numbers, customs handoffs, statuses, and regional support emails.
 slug: bfe-express-tracking
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 BFE Express (*BFEexpress*, operated by Hongkong Bfe Info Tech Co Limited and established in 2005) is a cross-border e-commerce logistics and final-mile delivery network connecting international sellers — including Temu Argentina merchants — with recipients in Argentina, Peru, Uruguay, and the United States. The company provides international freight, customs clearance, local warehousing, and hyper-local last-mile delivery tracked through [bfeexpress.com/tracking](https://www.bfeexpress.com/tracking).
@@ -60,7 +60,7 @@ Paste your `CK...` or `WYB...` code into Peek, which follows more than 5,500 car
 
 If BFE Express alone knows the number, Peek names BFE Express; if another carrier knows it too, you choose yours (the box on this page doesn't make Peek favour BFE Express when several carriers know the number). If nobody knows it yet, Peek shows "not found yet · Peek keeps checking" under the number. To follow a parcel with BFE Express from the start, press "Change" and pick BFE Express, or use "Change carrier" on a parcel you've already added. A bfeexpress.com/track link with the number itself in its address goes to BFE Express at once.
 
-Peek queries BFE Express's tracking directly. It reads both groups of rows in time order, takes the city, branch or country as the place, and keeps the planned delivery day and the destination country. A time with its GMT offset keeps that instant. A time without one is dated on its place's zone (Buenos Aires time for Ezeiza, Lima time for Lima, Montevideo time for Montevideo), a scan without a place on its neighbour's, else on Buenos Aires time, and every scan shows on your device's clock. Proof-of-delivery photos shown on BFE's portal are left out.
+Peek queries BFE Express's tracking directly. It reads both groups of rows in time order, takes the city, branch or country as the place, and keeps the planned delivery day and the destination country. A time with its GMT offset keeps that instant. A time without one is dated on its place's zone (Buenos Aires time for Ezeiza, Lima time for Lima, Montevideo time for Montevideo), a scan without a place on its neighbour's, else on Buenos Aires time, and every scan shows on your device's clock.
 
 Peek shows `EN POSESION DEL REMITENTE` and, for the United States, `Shipping Label Created` as **Label created**, `Customs clearance in progress` as **At customs**, `El paquete está en el centro de distribución a la espera de ser recogido.` as **Ready for pickup**, and BFE Express's other rows as **In transit**, except `Reparto en curso` and `En reparto`, which are **Out for delivery**, `NO ENTREGADO`, `Local comercial cerrado` and `Fallo en la entrega`, which are **Delivery attempted**, and `Entregado`, which is **Delivered**. It also marks the parcel **Delivered** when BFE's own status for it says `Delivered`.
 

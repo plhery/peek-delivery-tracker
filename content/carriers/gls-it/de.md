@@ -3,7 +3,7 @@ title: GLS Italy Sendungsverfolgung: Nummern, Status & Kontakt
 description: GLS-Paket in Italien verfolgen: Sendungsnummer, Bedeutung der Status, verpasste Zustellung, GLS Points, Giacenza und Kontakt.
 slug: gls-italy-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GLS Italy ist die italienische Gesellschaft der GLS-Gruppe, ein Netz lokaler Depots (jeweils *Sede* genannt), die als Franchise-Betriebe unter GLS Italy S.p.A. arbeiten. Verfolge ein Paket auf der [Track-&-Trace-Seite von GLS](https://gls-group.com/IT/en/online-services/track-trace/), in der kostenlosen GLS-App oder indem du die Nummer oben einfügst. Die Nummer erhältst du beim Versand vom Absender, meist vom Shop.
@@ -83,7 +83,7 @@ Kanäle von GLS Italy:
 
 Die Scan-Zeiten von GLS Italy enthalten keine Zeitzone: Peek liest sie in italienischer Zeit und zeigt GLS Italys eigenen Verlauf. Hat der neueste Scan ein Datum ohne Uhrzeit, ergänzt Peek Zeiten aus universellen Tracking-Diensten, die das Paket kennen. Auch das Gewicht wird angezeigt.
 
-Als voraussichtlichen Liefertag zeigt Peek den Tag, den ein Depot-Scan ankündigt (den nächsten Werktag oder einen der nächsten Werktage), oder nach einer verpassten Zustellung den gebuchten Termin: GLS schreibt ihn `Consegna prenotata il` samt Datum auf Italienisch, auch zwischen englischen Status. Liegt das Paket in einem GLS Point, zeigt Peek dessen Namen und Adresse. Den Absender zeigt es nicht, und deinen Namen lässt es weg; deine Stadt, die GLS mit der Lieferadresse angibt, markiert das Ende der Route auf deiner eigenen Karte, und geteilte Links zeigen sie nie. Ein unter neuer Nummer weitergeleitetes oder zurückgesandtes Paket wird nicht verfolgt, und alte Sendungen erscheinen als nicht gefunden.
+Als voraussichtlichen Liefertag zeigt Peek den Tag, den ein Depot-Scan ankündigt (den nächsten Werktag oder einen der nächsten Werktage), oder nach einer verpassten Zustellung den gebuchten Termin: GLS schreibt ihn `Consegna prenotata il` samt Datum auf Italienisch, auch zwischen englischen Status. Liegt das Paket in einem GLS Point, zeigt Peek dessen Namen und Adresse. Deine Stadt, die GLS mit der Lieferadresse angibt, markiert das Ende der Route auf deiner eigenen Karte, und geteilte Links zeigen sie nie. Ein unter neuer Nummer weitergeleitetes oder zurückgesandtes Paket wird nicht verfolgt, und alte Sendungen erscheinen als nicht gefunden.
 
 ## Fragen zur GLS-Sendungsverfolgung in Italien
 

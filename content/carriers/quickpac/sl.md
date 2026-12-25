@@ -3,7 +3,7 @@ title: Sledenje Quickpac: 18-mestna številka, statusi in kontakt
 description: Sledite paketu Quickpac z 18-mestno številko. Na angleškem sledenju Planzer »Shipped« pomeni dostavljeno. Za pomoč pokličite Planzer Paket ali pišite.
 slug: quickpac-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Quickpac je švicarska paketna služba, od leta 2024 del podjetja Planzer Paket (v angleščini Planzer Parcel), ki dostavlja pakete trgovin na domove v izbranih poštnih območjih Švice. Vašo 18-mestno sledilno številko pošlje pošiljatelj, običajno v e-pošti o odpremi, natisnjena pa je tudi pod črtno kodo na paketu. Vnesite jo na [strani za sledenje Quickpac](https://quickpac.ch/en/tracking) ali jo prilepite v polje zgoraj.
@@ -89,7 +89,7 @@ Voznikov ni mogoče klicati neposredno. Nobena stran ne navaja, ali številka 08
 
 [Peek](/) prepozna 18-mestno številko z začetkom 44 kot Quickpac in jo bere s sledilne strani Planzerja; deluje tudi povezava za sledenje s quickpac.ch ali tracking.app.planzer.ch.
 
-Prikaže status, zgodovino, predvideno dostavo, težo, mere, čas dostave in namembno državo. Izpusti naslov prejemnika. `Shipped` se prikaže kot dostavljeno.
+Prikaže status, zgodovino, predvideno dostavo, težo, mere, čas dostave in namembno državo. `Shipped` se prikaže kot dostavljeno.
 
 Dokler imate paket odprt v Peeku ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja največ na 10 minut; na dan, ko je paket v dostavi (`In delivery`), od 6. ure zjutraj po švicarskem času na vsaki 2 minuti, dokler odgovarja sledilna stran Planzerja (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut). Sicer preverja vsako uro. Po 12 urah le s statusom »Label created« ali »Received by carrier«, ali po dveh dneh brez novic, preverja vsako uro, in vsakih 6 ur po sedmih dneh v statusu »Label created«. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 

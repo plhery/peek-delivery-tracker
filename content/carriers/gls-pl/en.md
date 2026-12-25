@@ -3,7 +3,7 @@ title: GLS Poland tracking: statuses, GLS Points, lockers and help
 description: Track a GLS Poland parcel: 11- or 12-digit numbers and Track-ID, optional postcode, statuses, GLS Points and ORLEN lockers, FlexDeliveryService and contact.
 slug: gls-poland-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, headquartered in Głuchowo near Poznań, with its central sorting hub in Stryków near Łódź) operates about 50 branches and over 26,000 out-of-home collection locations across Poland — including more than 18,000 GLS Points (among them all 11,000 Żabka convenience stores) and around 8,000 shared [ORLEN Paczka](carrier:orlen-paczka) 24/7 parcel lockers. Track your shipment on [GLS Poland's tracking page](https://gls-group.com/PL/en/parcel-tracking/) using the parcel number or Track-ID, or paste the number into the box above.
@@ -78,7 +78,7 @@ Paste the number in [Peek](/). 11- and 12-digit numbers are shared by several ca
 
 The "Delivery postcode" field is marked "Optional", but GLS shows its scans only with it, as the line under the field says: "GLS Poland shows its scans only with the delivery postcode." Without it, Peek gets GLS's status but no scans: it asks other tracking services for them meanwhile, and the parcel page offers "Add postcode". With an account, Peek tries once the postcode you last gave a GLS Poland parcel, or failing that the one on your latest parcel. If GLS doesn't find the parcel with the postcode, Peek says so and offers "Edit postcode". While GLS waits for the postcode, or doesn't find the parcel with yours, and nothing has answered for a day, Peek checks once a day; adding or changing the postcode checks the parcel at once. The postcode goes to GLS and, when needed, to tracking services, and never shows on shared links.
 
-With the postcode, you see the status, each scan's place on a map, the expected day, the weight, the delivery time and, at a GLS Point, its name and address. Your name, address, contact details, the signature and the sender's reference are dropped. Peek reads GLS's English service rather than the Polish page: there, `W doręczeniu` reads `In delivery` and `Paczka została doręczona` reads `The parcel has been delivered.` A GLS Point or locker arrival shows as "Ready for pickup". Times are read as Polish time.
+With the postcode, you see the status, each scan's place on a map, the expected day, the weight, the delivery time and, at a GLS Point, its name and address. Peek reads GLS's English service rather than the Polish page: there, `W doręczeniu` reads `In delivery` and `Paczka została doręczona` reads `The parcel has been delivered.` A GLS Point or locker arrival shows as "Ready for pickup". Times are read as Polish time.
 
 Peek checks GLS about once an hour, delivery day included (4 hours after a failed check); every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

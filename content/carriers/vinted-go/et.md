@@ -3,7 +3,7 @@ title: Vinted Go jälgimine: staatused, pakiautomaadid, abi
 description: Jälgi Vinted Go pakki (VGS või 16 numbrit): pakiautomaat ja pakipunkt (7 kalendripäeva), ingliskeelsed staatused, 25 päeva reegel ja automaadi abi.
 slug: vinted-go-paki-jalgimine
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Jälgi Vinted Go pakki, puudutades oma Vintedi tellimuse vestluses jälgimisnuppu või kleepides oma `VGS`- või 16-kohalise jälgimisnumbri aadressile [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) või ülalolevasse kasti. Vinted Go (Vintedi enda pakivõrgustik Prantsusmaal, Belgias, Hollandis, Hispaanias, Portugalis ja Soomes) toimetab pakiautomaatidesse, pakipunktidesse ja naabruskonna punktidesse — hoides pakke valmimisest alates 7 kalendripäeva —, samas kui kõik kadunud pakkide nõuded (pärast 25 tööpäeva) ja tagasimaksed lahendatakse Vintedi klienditoe kaudu.
@@ -88,7 +88,7 @@ Vinted hoiatab, et andmepüük saabub ka SMS-iga; prantsuskeelne abi palub andme
 
 ## Vinted Go paki jälgimine Peekiga
 
-[Peek](/) loeb Vinted Go enda jälgimist ilma konto või sihtnumbrita: iga skaneeringu koos kellaajaga, iga sorteerimiskeskuse linna ja oma pealkirja („Ready for pickup“, „Delivered“). See nimetab pakiautomaadi või pakipunkti, kus pakk ootab, ning seejärel millal ja kust sa selle välja võtsid, kuid mitte naabruskonna punkte. Aadress, lahtiolekuajad ja järeletulemise tähtaeg jäävad Vinted Go lehele ning oodatavat tarnepäeva ei ole. Skaneeringutest on näha ka see, kui pakk liigub müüjale tagasi.
+[Peek](/) loeb Vinted Go enda jälgimist ilma konto või sihtnumbrita: iga skaneeringu koos kellaajaga, iga sorteerimiskeskuse linna ja oma pealkirja („Ready for pickup“, „Delivered“). See nimetab pakiautomaadi või pakipunkti, kus pakk ootab, ning seejärel millal ja kust sa selle välja võtsid. Aadress, lahtiolekuajad ja järeletulemise tähtaeg on Vinted Go lehel. Skaneeringutest on näha ka see, kui pakk liigub müüjale tagasi.
 
 Peek nimetab Vinted Go kohe numbri puhul, mis algab tähtedega `VGS`. Sisesta üksnes 16-kohaline number ja Peek küsib Vinted Go-lt ja DHL eCommerce'ilt (mõne numbri puhul ka teistelt vedajatelt), kas nad seda tunnevad, nimetades Vinted Go, kui too tunneb, ning küsib TNT-lt alles siis, kui ükski neist ei tunne; `UW`-koodi kohta küsib ta Vinted Go-lt. Muidu vajuta „Change“ ja vali „Vinted Go“, või kleebi vintedgo.com jälgimislink, mis nimetab Vinted Go kohe.
 

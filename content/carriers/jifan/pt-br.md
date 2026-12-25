@@ -3,7 +3,7 @@ title: Rastreamento Jifan: códigos JFGJ, eventos e horário
 description: Rastreie encomendas da Jifan (吉凡国际物流) da China aos EUA: formato JFGJ…CN, significado dos status em inglês e por que os horários estão no fuso de Pequim.
 slug: rastreamento-jifan
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-26
 ---
 
 A Jifan é a Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, ou 吉凡国际物流), uma empresa de logística de Shenzhen, na China, fundada em 2017. Ela envia encomendas de empresas chinesas para compradores nos Estados Unidos, por via aérea e marítima. Seus códigos de rastreamento têm o formato JFGJ, nove dígitos e CN. Consulte o seu no [rastreador da Jifan](https://www.szjf56.cn/index/tracknumber/track) ou cole o código na caixa acima. O vendedor fornece o código junto aos detalhes de envio do pedido.
@@ -95,7 +95,7 @@ O [Peek](/) identifica a Jifan imediatamente a partir de um código JFGJ…CN ("
 
 Se o vendedor passou qualquer outro código, cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Quando o formato não identifica uma transportadora, o Peek consulta serviços de rastreamento ao adicionar ou logo depois. Se eles não indicarem a transportadora, toque em "Trocar" e escolha a empresa informada pelo vendedor, ou use "Trocar transportadora" em uma encomenda já adicionada. O Peek consulta o rastreador da Jifan apenas para códigos JFGJ: ao escolher Jifan para outro formato, a linha da transportadora avisa que a Jifan "não emite códigos como este".
 
-O Peek lê a encomenda no rastreador da Jifan: o status, cada linha no inglês original do rastreador e o país de destino. Quando uma linha nos EUA começa com cidade e estado, o Peek usa ambos como local da movimentação e remove o CEP. Cada horário é interpretado no horário de Pequim e exibido no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
+O Peek lê a encomenda no rastreador da Jifan: o status, cada linha no inglês original do rastreador e o país de destino. Quando uma linha nos EUA começa com cidade e estado, o Peek usa ambos como local da movimentação. Cada horário é interpretado no horário de Pequim e exibido no fuso horário do seu aparelho; em peektracker.com e nos aplicativos iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 
 O status do Peek acompanha a linha mais recente que ele compreende, recorrendo ao status resumido (`运输途中`) apenas quando não reconhece nenhuma linha. Uma linha desconhecida é interpretada pelas suas palavras.
 

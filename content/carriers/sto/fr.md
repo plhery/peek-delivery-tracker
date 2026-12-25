@@ -3,7 +3,7 @@ title: Suivi STO Express : numéros 申通快递, statuts et contact
 description: Suivi d’un colis STO Express (申通快递) en Chine : formats de numéros, signification de 签收 et des scans STO, points relais, consignes et contacts.
 slug: suivi-sto-express
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) est un transporteur express chinois fondé en 1993 qui se présente comme la première société privée de livraison express de Chine. Un numéro STO appartient généralement à un colis circulant en Chine, souvent une commande en ligne acheminée vers toi, un proche ou l’entrepôt d’un transitaire. Suis-le sur [le site de STO](https://www.sto.cn/pc), dans la case `查快递` (suivre un colis), uniquement en chinois, ou dans la case ci-dessus.
@@ -52,7 +52,7 @@ STO indique que son réseau couvre 99,7 % des cantons chinois. Son contrat de se
 - dans un point de collecte (`代收点`) ou une consigne (`自提柜`) dans le secteur de l’adresse ;
 - selon toute autre modalité demandée par toi ou par l’expéditeur.
 
-Une fois le colis remis selon l’une de ces modalités avec un emballage extérieur intact, le contrat considère la prestation de STO comme accomplie. Le statut « Prêt à être retiré » dans Peek est donc normal : le colis attend dans un point colis ou une consigne près de l’adresse. Le code de retrait (`取件码`) se trouve dans le suivi propre de STO, pas dans Peek.
+Une fois le colis remis selon l’une de ces modalités avec un emballage extérieur intact, le contrat considère la prestation de STO comme accomplie. Le statut « Prêt à être retiré » dans Peek est donc normal : le colis attend dans un point colis ou une consigne près de l’adresse. Le code de retrait (`取件码`) se trouve dans le suivi propre de STO.
 
 Pour modifier les coordonnées du destinataire, le service client en ligne de STO propose un thème dédié (`修改收件人信息`) : fais-en la demande là-bas (contact ci-dessous) ou auprès du vendeur.
 
@@ -107,7 +107,7 @@ STO n’a pas encore scanné le colis, le numéro comporte une erreur ou le coli
 
 ### Où trouver le code de retrait de mon colis STO ?
 
-Dans le suivi propre de STO sur `sto.cn`, avec le point relais ou la consigne qui garde le colis. Peek n’affiche pas le code de retrait (`取件码`) ; il affiche `At a parcel station for collection` ou `In a parcel locker for collection` dès que le colis t’attend.
+Dans le suivi propre de STO sur `sto.cn`, avec le point relais ou la consigne qui garde le colis. Peek affiche `At a parcel station for collection` ou `In a parcel locker for collection` dès que le colis t’attend.
 
 ### Comment contacter STO Express ?
 

@@ -3,7 +3,7 @@ title: Rastreamento Raben: código de envio, status e entregas
 description: Rastreie cargas paletizadas e fracionadas da Raben na Europa: formato do código, significado das etapas no myRaben, descarga, danos e contatos.
 slug: raben-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 O Raben Group é um grupo europeu familiar de logística fundado em 1931 nos Países Baixos e hoje sediado perto de Poznań, na Polônia. Sua rede rodoviária transporta paletes e cargas fracionadas (groupage) por filiais em 17 países europeus e também atende lojas virtuais, então um pedido volumoso pode chegar em um caminhão da Raben. Acompanhe pelo número do envio na caixa "Shipment tracking" em raben-group.com ou cole o código na caixa acima.
@@ -76,7 +76,7 @@ O FAQ de paletes da Raben Polônia detalha o funcionamento local; adicionais sã
 
 Nos sites da Raben:
 
-- **Contato da sua remessa:** a Raben orienta acionar o responsável dedicado exibido na página de status da remessa (não exibido no Peek).
+- **Contato da sua remessa:** a Raben orienta acionar o responsável dedicado exibido na página de status da remessa.
 - **Horário:** o atendimento da Raben Polônia funciona de segunda a sexta, das 8:00 às 16:00 (horário da Polônia), com meta de resposta em 3 horas e atendimento padrão em polonês.
 - **Filiais:** a [página de contato da Raben](https://www.raben-group.com/contact) localiza depósitos por código postal e lista filiais por país; cada site nacional (como `polska.raben-group.com`) informa seus próprios contatos.
 
@@ -86,7 +86,7 @@ Como o formato de 15 dígitos é compartilhado com BRT e Yunda, o Peek não dist
 
 Links de rastreamento de `myraben.com` ou `oftc.myraben.com` (`…/link/ShipmentInformation?ShipmentNumber=…`) já atribuem o envio à Raben na hora. Se seu código Raben tiver outro formato, escolha Raben manualmente: o Peek consulta qualquer código de 4 a 40 letras e dígitos com ao menos um dígito.
 
-O Peek lê o rastreador da Raben em inglês: exibe o status, cada etapa no texto da Raben com cidade e país, a data prevista (ou, quando a rota do motorista define, a janela de horário), o peso e o horário de entrega, convertendo os horários para o fuso do seu aparelho. Etapas que apenas mudam data ou dados mantêm o status anterior. Quantidade de volumes, cubagem, barra de progresso, observações e contato da filial ficam de fora; o rastreador público não informa nomes de remetente ou destinatário, endereço, ponto de retirada, serviço nem comprovante.
+O Peek lê o rastreador da Raben em inglês: exibe o status, cada etapa no texto da Raben com cidade e país, a data prevista (ou, quando a rota do motorista define, a janela de horário), o peso e o horário de entrega, convertendo os horários para o fuso do seu aparelho. Etapas que apenas mudam data ou dados mantêm o status anterior. O rastreador público não informa nomes de remetente ou destinatário, endereço, ponto de retirada, serviço nem comprovante.
 
 Com o envio aberto no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta a Raben diretamente até a cada 10 minutos — e até a cada 2 minutos no dia em que sair para entrega a partir das 6h no relógio do país da última movimentação (ou meia hora antes de abrir a janela informada pela Raben), enquanto o próprio rastreador da Raben responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora; depois de sete dias em "Etiqueta criada", a cada 6 horas. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela de entrega. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega. Após quatro dias sem nova movimentação em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde …" e, depois de "Etiqueta criada", também "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não contata a Raben ou a loja, não agenda descarga nem faz pedidos de indenização por você.
 

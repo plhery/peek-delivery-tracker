@@ -3,7 +3,7 @@ title: JD Logistics sledenje: številke JD, statusi in stik
 description: Sledite paketu JD Logistics (京东物流): videz številk JD in VG, pomen korakov JD, kdo dostavlja v ZDA in kako stopiti v stik z JD.
 slug: jd-logistics-sledenje-posiljki
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) je logistična dejavnost podjetja JD.com, ki tudi sama kotira na borzi v Hongkongu. V tujini deluje pod blagovnima znamkama JoyLogistics in JoyExpress: pošilja zaloge prodajalcev iz svojih skladišč v ZDA, Združenem kraljestvu, Avstraliji in drugih državah ter prevaža pakete iz Kitajske za spletne prodajalce. Sledite paketu na [mednarodnem sledilniku JD](https://www.jingdonglogistics.com/Tracking) v angleščini ali prilepite številko v zgornje polje. Številko pošlje trgovina, ki je odpremila vaše naročilo.
@@ -83,7 +83,7 @@ JD za te ure ne navaja časovnega pasu, ob državnih praznikih je zaprt in ne na
 
 [Peek](/) takoj prepozna JD Logistics iz oblik JD… v zgornji tabeli. Številka VG ustreza tudi obliki La Poste: Peek jo preveri pri La Poste in drugih storitvah sledenja, in če je ne najdejo, tapnite »Change« ter izberite JD Logistics. Povezava za sledenje na jingdonglogistics.com z `waybillCodes=` razvrsti paket pod JD Logistics ne glede na to, katero številko vsebuje; iz povezave jdl.com Peek vzame številko le, če ima eno od oblik JD…. Če je vaša številka JD videti drugače, jo vseeno prilepite: Peek spremlja več kot 5.500 prevoznikov. Nato tapnite »Change« in izberite JD Logistics pod »All carriers« (tudi iskanje Jingdong ali 京东物流 ga najde), ali uporabite »Change carrier« pri paketu, ki ste ga že dodali.
 
-Peek bere mednarodno sledenje JD: status, vsak korak z mestom in državo (v angleščini, tudi kadar JD napiše državo v kitajščini) in čas dostave. Časi se berejo po uri kraja, ki je opravil skeniranje, in prikažejo v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android vrstica pod zgodovino imenuje ta pas. Peek za pakete JD prikaže pričakovani datum dostave le, ko se JD s prejemnikom dogovori za nov dan. Izpusti fotografije dostave, ki jih lahko vsebuje sledenje JD, ter številko lokalnega prevoznika na koncu vrstice o odhodu.
+Peek bere mednarodno sledenje JD: status, vsak korak z mestom in državo (v angleščini, tudi kadar JD napiše državo v kitajščini) in čas dostave. Časi se berejo po uri kraja, ki je opravil skeniranje, in prikažejo v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android vrstica pod zgodovino imenuje ta pas. Peek za pakete JD prikaže pričakovani datum dostave le, ko se JD s prejemnikom dogovori za nov dan.
 
 Za številke JD za pakete znotraj Kitajske (JD in 13 števk, ki se začnejo z 0; JDJ, JDK, JDV ali JDX in 12 števk; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP ali JDAZ in 11) Peek odpre kitajski sledilnik JD na jdl.com namesto mednarodnega. Za JDW in 12 števk bere samo mednarodni sledilnik; za druge številke JD najprej mednarodnega, nato kitajskega, ko prvi nima ničesar. Kitajski sledilnik JD običajno zahteva zadnje 4 števke telefonske številke prejemnika ali pošiljatelja: vpišite jih pod »Last 4 digits of the phone number« ob dodajanju paketa ali menjavi prevoznika. Brez njih Peek za paket znotraj Kitajske pogosto ne pokaže ničesar, zahteva pa jih tudi jdl.com. Prazen odgovor od JD ne dokazuje, da je številka napačna: Peek preverja naprej.
 

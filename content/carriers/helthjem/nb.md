@@ -3,7 +3,7 @@ title: Helthjem sporing — sporingsnummer, statuser og hentested
 description: Spor Helthjem-pakker i Norge: 18- og 20-sifrede numre, nattlevering på dørmatten, hentested, overlevering til PostNord, manglende pakker og kontakt.
 slug: helthjem-sporing
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **Helthjem** (*Helthjem Netthandel AS*, registrert i Oslo — [Brønnøysundregistrene](https://virksomhet.brreg.no/nb/oppslag/enheter/914919010)) er en norsk pakketjeneste for nettbutikker som legger pakker på dørmatten eller i postkassen, også på nattrunder, eller sender dem til et hentested. Lim inn sporingsnummeret i feltet øverst for å følge pakken din, eller søk direkte på `helthjem.no`.
@@ -49,7 +49,7 @@ Helthjems sporingsside viser pakkens status, skanninger med sted, beregnet lever
 
 - **Hvem som leverer:** I 2023 solgte Helthjem pakkelevering til nettbutikker og ga pakkene til avisdistributørene i Helthjem-nettverket, som alle leverte seks dager i uken. Større pakker som ikke kunne settes ved døren, gikk med [PostNord](carrier:postnord).
 - **Nattrunder:** Dagen før hjemmelevering melder Helthjem gjerne `Planlagt levering natt til ...` — det betyr at pakken er booket på runden natt til den angitte datoen, ikke at budet allerede står utenfor.
-- **Levering på dørmatte eller i postkasse:** Den siste meldingen angir om pakken er lagt på dørmatten eller i postkassen. For de fleste hjemleveringer tar budet et bilde av hvor pakken ble lagt. Du ser det på Helthjems sporingsside når du er logget inn med Vipps; Peek viser det ikke.
+- **Levering på dørmatte eller i postkasse:** Den siste meldingen angir om pakken er lagt på dørmatten eller i postkassen. For de fleste hjemleveringer tar budet et bilde av hvor pakken ble lagt. Du ser det på Helthjems sporingsside når du er logget inn med Vipps.
 - **Hentested:** I 2023 delte Helthjem ut pakker i butikker: for store pakker, for dem som heller ville hente selv, og der distributørene ikke leverte. En pakke som sendes dit i stedet for hjem til deg, får `På vei til hentested`, og Helthjem setter en ny etikett med nytt nummer på den; nummeret ditt finner den fortsatt. Når den er klar, endres statusen til `Klar til henting`, og Helthjems side viser hentestedet og adressen. Hentes ikke pakken i tide, følger `Pakke ikke hentet`, og den går tilbake til butikken.
 - **PostNord-pakker og pakker fra Kina via 4PX:** Når Helthjem markerer en pakke som et PostNord-produkt, sender Helthjems sporingsside deg videre til sporingen hos [PostNord](carrier:postnord) med sendingsnummeret. En `Parcel arrival notified`-linje i historikken hos 4PX er Helthjems melding om at butikken har meldt pakken, videreformidlet på engelsk når 4PX overleverer den.
 
@@ -66,7 +66,7 @@ Helthjems sporingsside viser pakkens status, skanninger med sted, beregnet lever
 
 [Peek](/) kjenner igjen Helthjem med en gang fra 18 sifre som starter med `37072476`, eller de samme med `00` foran, når kontrollsifferet stemmer. Andre 18-sifrede numre som starter med `370` eller `373`, kan være Brings: når GS1-kontrollsifferet er gyldig, spør Peek [Bring](carrier:bring), sammen med Matkahuolto for `373`; kjenner flere transportører pakken, velger du. Helthjems 17-sifrede sendingsnumre og andre 20-sifrede strekkoder krever "Change" (eller "Change carrier" på pakkesiden), eller en lenke til pakken på Helthjems sporingsside. Peeks grensesnitt er på engelsk.
 
-Peek leser Helthjems sporing gjennom den åpne [universal-parcel-scraper Helthjem-adapteren](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/helthjem). Peek viser status, stedet for hver skanning (også sorteringsskanninger som Helthjems side skjuler), tidspunktet pakken ble levert, butikken som sendte den, og hentestedets navn mens pakken venter der eller når den er hentet. Når Helthjem setter ny etikett på pakken for et hentested, viser Peek også nummeret på den nye etiketten. Statusene beholder Helthjems norske ordlyd, og tidene stemmer med Helthjems. Når Helthjem booker nattrunden, viser Peek datoen i `Planlagt levering natt til …` som forventet dag. Peek utelater den forventede dagen Helthjems side viser, hentestedets adresse, bildet og postnumre.
+Peek leser Helthjems sporing gjennom den åpne [universal-parcel-scraper Helthjem-adapteren](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/helthjem). Peek viser status, stedet for hver skanning (også sorteringsskanninger som Helthjems side skjuler), tidspunktet pakken ble levert, butikken som sendte den, og hentestedets navn mens pakken venter der eller når den er hentet. Når Helthjem setter ny etikett på pakken for et hentested, viser Peek også nummeret på den nye etiketten. Statusene beholder Helthjems norske ordlyd, og tidene stemmer med Helthjems. Når Helthjem booker nattrunden, viser Peek datoen i `Planlagt levering natt til …` som forventet dag.
 
 Når Helthjem markerer en pakke som PostNord leverer, står det "Delivery with PostNord" på kortet, og Peek kan følge den hos [PostNord](carrier:postnord) under sendingsnummeret. Så lenge PostNord bare har forhåndsmeldingen, uten egen skanning, står det "Announced to PostNord, not received yet" i stedet.
 

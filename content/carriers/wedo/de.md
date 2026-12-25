@@ -3,7 +3,7 @@ title: One by Allegro CZ (WE|DO) Sendungsverfolgung & Abholung
 description: Verfolge One-by-Allegro-CZ-Pakete (WE|DO, IN TIME, Uloženka) in Tschechien: 11-stellige Codes, One Box 48 Std., One Point 5 Tage und Support.
 slug: one-by-allegro-cz-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 One by Allegro CZ ist der tschechische Paketdienst der Allegro-Gruppe (die Website [onedelivery.cz](https://onedelivery.cz/) gehört Allegro Retail a.s.). Er liefert Bestellungen von allegro.cz und anderen Online-Shops über drei Wege aus: **One Box** (über 5.244 Paketautomaten einschließlich der Partner AlzaBox und OX Box), **One Point** (1.960 Partner-Paketshops) und **One Courier** (Haustürzustellung in ganz Tschechien mit mehr als 350 Fahrzeugen und Zustellern). Peeks Suche findet den Dienst auch unter WE|DO, IN TIME oder Uloženka.
@@ -52,7 +52,7 @@ Wenn du eine Abholfrist verpasst hast oder ein Paket suchst, helfen die Leitfäd
 
 Füge deinen 11-stelligen One-by-Allegro-CZ-Code oder einen `onedelivery.cz`- beziehungsweise `trace.wedo.cz`-Link in Peek ein — Peek erkennt **One by Allegro CZ** sofort. Musst du den Dienst jemals wechseln, nutze beim Hinzufügen „Ändern“ oder auf der Paketseite „Paketdienst ändern“.
 
-Peek fragt den öffentlichen Tracking-Endpunkt von One by Allegro CZ (`edge.onedelivery.cz`) direkt über den Open-Source-[One-by-Allegro-CZ-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo) ab und wiederholt bei Netzwerk-Timeouts automatisch. Es übernimmt exakte Zeitstempel samt Zeitzonen-Offset und den Zustellzeitpunkt (`delivered_at`), verwirft jedoch Freitext-Details, die persönliche Daten enthalten könnten. Ein geschätztes Lieferdatum, Depotstädte oder das Paketgewicht liefert die öffentliche Gast-API nicht.
+Peek fragt den öffentlichen Tracking-Endpunkt von One by Allegro CZ (`edge.onedelivery.cz`) direkt über den Open-Source-[One-by-Allegro-CZ-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo) ab und wiederholt bei Netzwerk-Timeouts automatisch. Es übernimmt exakte Zeitstempel samt Zeitzonen-Offset und den Zustellzeitpunkt (`delivered_at`). Ein geschätztes Lieferdatum, Depotstädte oder das Paketgewicht liefert die öffentliche Gast-API nicht.
 
 Peek ordnet die Meldungen den Stufen zu: „Etikett erstellt“ (`Parcel has been prepared by the sender`), „Beim Paketdienst eingegangen“ (`Parcel has been picked up by the courier`), „Unterwegs“ (Abgang, Sortierzentrum und Filiale), „In Zustellung“ (`Parcel has been released for delivery`), „Abholbereit“ (`Parcel is awaiting pick-up`) und „Zugestellt“ (`Parcel has been delivered`). Auch weitere Allegro-One-Meldungen wie `Parcel has been returned to the sender` werden ausgewertet.
 

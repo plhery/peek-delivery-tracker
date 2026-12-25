@@ -3,7 +3,7 @@ title: Seguimiento FedEx Polonia: números de 13 cifras y estados
 description: Sigue un paquete nacional de FedEx Polonia: número de 13 cifras, significado de estados polacos como Przesyłka awizowana y cómo reclamar.
 slug: seguimiento-fedex-polonia
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FedEx Polonia (*FedEx Poland*) es la red de mensajería nacional de FedEx dentro de Polonia. Sus paquetes llevan números de 13 cifras y tienen un rastreador propio: consúltalos en la página de seguimiento nacional de FedEx (en `fedex.com`) o en el cuadro de arriba.
@@ -60,7 +60,7 @@ El día de entrega, FedEx puede añadir una franja prevista bajo el escaneo de s
 
 Un enlace de la página nacional de FedEx (`fds2tracking.emea.fedex.com` o `fedex.com`), o de `poland.fedex.com` con `packageId=`, abre FedEx Polonia al instante («Transportista detectado»).
 
-Peek consulta directamente el servicio nacional de FedEx. Muestra el estado, cada escaneo en polaco con su delegación y hora exacta (convertida a tu zona horaria, con «Horas en tu zona horaria:» seguido de su nombre), la franja horaria del mensajero el día de entrega, la hora de entrega y el peso. Omite el número de bultos, las delegaciones de origen y destino, la fecha de expedición, el número de devolución y el comprobante de entrega; FedEx tampoco muestra ahí remitente, nombre ni dirección.
+Peek consulta directamente el servicio nacional de FedEx. Muestra el estado, cada escaneo en polaco con su delegación y hora exacta (convertida a tu zona horaria, con «Horas en tu zona horaria:» seguido de su nombre), la franja horaria del mensajero el día de entrega, la hora de entrega y el peso. FedEx no muestra ahí remitente, nombre ni dirección.
 
 Mientras tengas el paquete abierto en Peek —o el día de entrega con notificaciones activadas— Peek consulta directamente a FedEx Polonia hasta cada 10 minutos, y hasta cada 2 minutos desde las 6:00 hora de Polonia el día en que FedEx registra «En reparto» (o desde 30 minutos antes de abrirse la franja si FedEx indica una), mientras su rastreador responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); fuera de ese caso y tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora; tras siete días sin novedades en «Etiqueta creada», cada 6 horas. El día de entrega, tras unas horas sin novedades, Peek comprueba con menos frecuencia, salvo que haya una franja horaria. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Para notificaciones, elige «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras cuatro días sin escaneos en un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra la fecha del último escaneo («Sin novedades desde el …») y avisa «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», con el enlace «Pide ayuda a FedEx Poland» a su soporte. Peek no puede cambiar una entrega ni reclamar por ti: eso se gestiona con FedEx o el remitente.
 

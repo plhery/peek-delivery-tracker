@@ -3,7 +3,7 @@ title: MRW seguimiento: número de envío, estados y teléfono
 description: Seguimiento MRW en España y Portugal: número de 12 cifras (sin barra), «No abonados», estados («Pendiente de recoger»), MRW Point y teléfono 91 829 66 89.
 slug: mrw-seguimiento
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Para hacer el seguimiento de un paquete de MRW (más de 550 oficinas en España, Portugal, Andorra y Gibraltar), pega tu número de envío (suele tener 12 cifras; quita la barra si aparece partido en 5 y 7 cifras) en la casilla de arriba o en «No abonados» en [mrw.es/seguimiento](https://www.mrw.es/seguimiento/), sin cuenta. Lo encontrarás en el correo de la tienda, el SMS de «MRW-es» o el justificante de oficina; el teléfono oficial de atención al cliente es `+34 91 829 66 89` (`900 103 668` en sus FAQ).
@@ -97,7 +97,7 @@ En las páginas de MRW no aparece chat. MRW pide que busques sus números en mrw
 
 [Peek](/) reconoce al momento como MRW la forma de cinco cifras, una letra y seis cifras. Un número de 12 cifras encaja con muchos transportistas y no hay forma de preguntar a MRW si lo conoce, así que nunca se asigna a MRW por sí solo: tienes que elegir MRW con «Cambiar». Escribe las 12 cifras sin la barra. Un enlace de seguimiento de mrw.es solo sirve si lleva dentro la forma con letra; los enlaces de los SMS de MRW no sirven.
 
-Verás el estado, el historial y cada oficina (código postal y población, «(Plataforma)» si es un centro logístico) en un mapa, y puede enviarte notificaciones: «Cada escaneo», «Pasos importantes» o «Solo la entrega». En el historial, los estados salen en español, con las palabras de MRW, y los que Peek aún no conoce (como `Retenido en aduana`) como «Actualización de seguimiento»; arriba, Peek resume el paso con las suyas, como «Etiqueta creada» para `Pendiente de recoger` o «Requiere atención» para `Entrega aplazada pendiente de cobro o cita previa`. No muestra la dirección del punto de recogida ni fecha prevista de entrega.
+Verás el estado, el historial y cada oficina (código postal y población, «(Plataforma)» si es un centro logístico) en un mapa, y puede enviarte notificaciones: «Cada escaneo», «Pasos importantes» o «Solo la entrega». En el historial, los estados salen en español, con las palabras de MRW, y los que Peek aún no conoce (como `Retenido en aduana`) como «Actualización de seguimiento»; arriba, Peek resume el paso con las suyas, como «Etiqueta creada» para `Pendiente de recoger` o «Requiere atención» para `Entrega aplazada pendiente de cobro o cita previa`.
 
 Las horas de MRW no llevan zona horaria: Peek las lee con la hora del lugar de cada oficina y muestra el historial propio de MRW. Si MRW da solo un resumen, el historial viene de servicios universales de seguimiento; si ninguno lo tiene, solo ves el estado actual de MRW. Con el paquete en reparto, Peek consulta a MRW hasta una vez cada 2 minutos ese día, desde las 6:00, hora local, y mientras responda su seguimiento; a través de servicios de seguimiento, cada 15 minutos. El día de entrega, tras unas horas sin novedades, Peek consulta con menos frecuencia. Peek no puede acelerar el paquete ni hablar con MRW por ti.
 

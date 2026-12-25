@@ -3,7 +3,7 @@ title: J&T Express Australia sekimas: JTAU numeriai ir būsenos
 description: Sek J&T Express Australia siuntą: kaip atrodo JTAU numeris, ką reiškia kiekviena būsena ir ką daryti, jei siunta vėluoja, dingo ar nepristatyta.
 slug: jt-express-australia-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) yra Australijos J&T Express padalinys, priklausantis siuntų grupei, veikiančiai Pietryčių Azijoje ir Kinijoje. Ji pristato siuntas Australijoje e. prekybos platformoms, prekių ženklams ir parduotuvėms, įskaitant užsakymus iš užsienio po muitinės įforminimo. Jei parduotuvė išsiuntė tavo užsakymą su J&T, sekimo numeris prasideda `JTAU`: įklijuok jį viršuje esančiame laukelyje arba patikrink [pačios J&T sekimo puslapyje](https://www.jtexpress.au/tracking). Numerį turi užsakymą išsiuntusi parduotuvė – išsiuntimo el. laiške arba tavo užsakymo puslapyje.
@@ -46,13 +46,13 @@ J&T sekimo sistema prie kiekvieno nuskaitymo nurodo laiką ir vieną sakinį be 
 
 Sakiniui, kurio nėra šioje lentelėje, taikomos taisyklės, kurias Peek naudoja kiekvienam vežėjui; sakinys, kurio Peek neatpažįsta, rodomas taip, kaip jį parašė J&T, ir laikomas "In transit", nebent siunta jau išvežta pristatyti arba dar toliau – tada ankstesnė būsena išlieka.
 
-J&T sekimo puslapyje kai kurie sakiniai baigiasi J&T klientų aptarnavimo numeriu arba raginimu paskambinti. Peek tai praleidžia. Jis taip pat pašalina viską laužtiniuose skliaustuose, telefono numerius bei kurjerių, vairuotojų ir siuntėjų vardus. Siuntą pridėjęs asmuo mato, kas pasirašė, gavo ar atsiėmė siuntą; bendrinama nuoroda rodo pristatymą kaip "Delivered", be vardo. Kadangi nuskaitymuose nenurodoma vieta, nei J&T sekimo sistema, nei Peek negali pasakyti, kurioje valstijoje ar sandėlyje yra siunta.
+J&T sekimo puslapyje kai kurie sakiniai baigiasi J&T klientų aptarnavimo numeriu arba raginimu paskambinti. Peek tai praleidžia. Siuntą pridėjęs asmuo mato, kas pasirašė, gavo ar atsiėmė siuntą; bendrinama nuoroda rodo pristatymą kaip "Delivered", be vardo. Kadangi nuskaitymuose nenurodoma vieta, nei J&T sekimo sistema, nei Peek negali pasakyti, kurioje valstijoje ar sandėlyje yra siunta.
 
 ## J&T Express Australia pristatymas ir pristatymo įrodymas
 
 J&T visoje Australijoje samdo pristatymo partnerius – įmones, vykdančias paskutinės mylios pristatymą ir surinkimą. Tikrose siuntose, kuriomis remiasi Peek kodas, J&T kurjeris išveža siuntą pristatyti ir tada ją pristato arba praneša, kodėl pristatymas nepavyko. Peek kodas nerodo perdavimo kitam vežėjui: J&T sekimo sistema seka siuntą iki pat tavo durų.
 
-**Siuntos iš užsienio linijų.** Linijos, gabenančios siuntas iš užsienio, Australijoje gali jas perduoti J&T. Kinijos logistikos bendrovė [Yanwen](carrier:yanwen) atvykimo uoste perduoda siuntas partijomis, o pačios Yanwen sekimas tada rodo J&T sakinius, kai kuriuos su J&T klientų aptarnavimo numeriu pabaigoje. Jei tavo užsakymas gavo Yanwen numerį, sek jį toliau: Peek rodo J&T nuskaitymus jo istorijoje be to telefono numerio, o J&T paėmimą žymi kaip "In transit", nes Yanwen siuntą turėjo jau gerokai anksčiau.
+**Siuntos iš užsienio linijų.** Linijos, gabenančios siuntas iš užsienio, Australijoje gali jas perduoti J&T. Kinijos logistikos bendrovė [Yanwen](carrier:yanwen) atvykimo uoste perduoda siuntas partijomis, o pačios Yanwen sekimas tada rodo J&T sakinius, kai kuriuos su J&T klientų aptarnavimo numeriu pabaigoje. Jei tavo užsakymas gavo Yanwen numerį, sek jį toliau: Peek rodo J&T nuskaitymus jo istorijoje, o J&T paėmimą žymi kaip "In transit", nes Yanwen siuntą turėjo jau gerokai anksčiau.
 
 **Išvežta pristatyti.** `Your parcel is out for delivery.` reiškia, kad siunta yra pristatymo maršrute. J&T sekimo sistema nenurodo pristatymo lango ar numatomos dienos, todėl Peek jų taip pat negali parodyti.
 
@@ -98,7 +98,7 @@ Po pristatymo J&T gali atsiųsti SMS su pristatymo įrodymo nuoroda, todėl žin
 
 [Peek](/) iš karto atpažįsta J&T Express Australia pagal `JTAU` numerį ("Detected carrier"), įvestą su tarpais ar be jų, didžiosiomis ar mažosiomis raidėmis, ir tikrina pačios J&T sekimo sistemą vien pagal numerį: be pašto kodo ar paskyros. Veikia ir www.jtexpress.au/tracking nuoroda su `?q=` ir numeriu; jei joje kitokio tipo numeris, Peek perskaito jį taip, lyg būtum įklijavęs tik numerį. Jei turimas numeris nėra `JTAU`, vis tiek jį įklijuok: Peek seka daugiau nei 5 500 vežėjų. 13 skaitmenų `JT` numeris tinka J&T tinklams Pietryčių Azijoje ir Kinijoje: Peek klausia J&T Express China ir sekimo paslaugų ("Checking tracking services…"). Pasirinkti J&T Express Australia per "Change" kitam formatui nepadeda: Peek praneša, kad "doesn’t issue numbers like this one".
 
-Peek rodo būseną, kiekvieną nuskaitymą tiksliu laiku ir pristatymo laiką. J&T kiekvieną nuskaitymą pateikia kaip tikslų momentą, todėl Peek rodo jį tavo įrenginio laiko juostoje; peektracker.com svetainėje bei iPhone ir Android programėlėse istorija baigiasi tekstu "Times are in your time zone:" ir jos pavadinimu. Nuskaitymai pateikiami J&T anglų kalba. J&T nenurodo vietos, numatomos pristatymo dienos ar svorio, todėl Peek nerodo žemėlapio. Peek nerodo ir J&T pristatymo įrodymo: norėdamas pamatyti nuotrauką, atidaryk nuorodą J&T SMS žinutėje. J&T sekimo sistema gali rodyti ir biuro kontaktinius duomenis; Peek juos praleidžia. Esant labai ilgai istorijai, išsaugoma 100 naujausių nuskaitymų. "Open the J&T Express Australia website" siuntos puslapyje atidaro tavo numerį J&T sekimo puslapyje.
+Peek rodo būseną, kiekvieną nuskaitymą tiksliu laiku ir pristatymo laiką. J&T kiekvieną nuskaitymą pateikia kaip tikslų momentą, todėl Peek rodo jį tavo įrenginio laiko juostoje; peektracker.com svetainėje bei iPhone ir Android programėlėse istorija baigiasi tekstu "Times are in your time zone:" ir jos pavadinimu. Nuskaitymai pateikiami J&T anglų kalba. J&T nenurodo vietos, numatomos pristatymo dienos ar svorio, todėl Peek nerodo žemėlapio. Norėdamas pamatyti pristatymo nuotrauką, atidaryk nuorodą J&T SMS žinutėje. Esant labai ilgai istorijai, išsaugoma 100 naujausių nuskaitymų. "Open the J&T Express Australia website" siuntos puslapyje atidaro tavo numerį J&T sekimo puslapyje.
 
 Kol J&T nenuskaito siuntos, Peek toliau tikrina ir rodo "Waiting for J&T Express Australia" (arba prašymą patikrinti numerį, jei po dviejų dienų J&T jo vis dar nežino). Kai J&T sekimo sistema nepasiekiama arba nežino numerio, Peek klausia sekimo paslaugų ir rodo jų istoriją jų pačių žodžiais.
 

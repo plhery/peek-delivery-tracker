@@ -3,7 +3,7 @@ title: Suivi Morning Global : numéros BR…MG, statuts et contacts
 description: Suis un colis Morning Global depuis Hong Kong ou la Chine continentale : format BR…MG, statuts, livraison locale, douane UE et contacts.
 slug: suivi-morning-global
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Morning Global (MG), fondé en 1987, est la branche internationale de Morning Express Group, un groupe de messagerie basé à Hong Kong. Il expédie des colis à l'international pour des boutiques en ligne et des places de marché, dispose de bureaux à Hong Kong et à travers la Chine continentale, et confie généralement la remise finale à un partenaire dans ton pays. Suis le numéro communiqué par la boutique sur la [page Trace & Track de Morning Global](https://www.morninglobal.com/trace-track/), en anglais, ou colle-le dans le champ ci-dessus.
@@ -45,7 +45,7 @@ Le traceur de Morning Global affiche les étapes sous `Shipment Journey`, chacun
 | `Out for Delivery` | En tournée de livraison aujourd'hui. | « En livraison » |
 | `Delivered` | Livré. | « Livré » |
 
-Quand la description d'une ligne précise le statut, Peek affiche le statut suivi de deux-points et de cette description, en retirant les numéros de téléphone. Les formulations absentes de cette liste sont classées selon les règles générales de Peek ou affichées sans changement d'étape.
+Quand la description d'une ligne précise le statut, Peek affiche le statut suivi de deux-points et de cette description. Les formulations absentes de cette liste sont classées selon les règles générales de Peek ou affichées sans changement d'étape.
 
 **Introuvable.** Pour un numéro inconnu, le traceur de Morning Global répond `No shipment record was found for this tracking number.`
 
@@ -86,7 +86,7 @@ Pour les demandes liées à un envoi sur la [page Contact de Morning Global](htt
 
 [Peek](/) ne désigne pas Morning Global sur la seule forme d'un numéro `BR…MG` ou `BS…MG`, mais suit plus de 5 500 transporteurs : colle le numéro, Peek affiche « Vérification des services de suivi… » puis « Morning Global a ce colis. » dès que le traceur de Morning Global le connaît. Un lien `www.morninglobal.com` contenant `tracking_number=` ou `ydh=` classe immédiatement l'envoi sous Morning Global (« Transporteur détecté »). Sinon, touche « Changer » et choisis Morning Global sous « Correspond à ce numéro » ou « Tous les transporteurs » (ou « Changer de transporteur » sur un colis déjà enregistré).
 
-Peek lit directement le traceur de Morning Global sans code postal : il affiche le statut, chaque étape avec son lieu, le pays de destination et l'heure de livraison, lit l'heure selon le décalage UTC indiqué à côté du pays (et sans décalage, selon l'horloge du lieu, d'une étape voisine ou de Hong Kong) et convertit le tout dans le fuseau de ton appareil (« Heures dans ton fuseau horaire : … »). Il écarte l'origine, `Estimated Delivery`, le poids, le nombre de pièces et `Reference` (aucune date de livraison prévue n'est affichée), et suit l'envoi sur Morning Global jusqu'au bout sans interroger la poste de ton pays.
+Peek lit directement le traceur de Morning Global sans code postal : il affiche le statut, chaque étape avec son lieu, le pays de destination et l'heure de livraison, lit l'heure selon le décalage UTC indiqué à côté du pays (et sans décalage, selon l'horloge du lieu, d'une étape voisine ou de Hong Kong) et convertit le tout dans le fuseau de ton appareil (« Heures dans ton fuseau horaire : … »). Il suit l'envoi sur Morning Global jusqu'au bout sans interroger la poste de ton pays.
 
 Peek vérifie au maximum une fois par heure (y compris en « En livraison ») et patiente 2 heures après un échec de vérification. Après sept jours sans nouvelle sur « Étiquette créée », il vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Tu peux activer « Chaque scan », « Étapes importantes » (`Customs Clearance Begins`, `Out for Delivery` et `Delivered`) ou « Livraison seulement ». Peek ne peut contacter ni Morning Global ni la boutique pour toi.
 

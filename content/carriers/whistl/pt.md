@@ -3,7 +3,7 @@ title: Seguimento Whistl: quem entrega a encomenda e o que fazer
 description: Acompanha uma encomenda Whistl (Parcelhub): onde está a referência, significado dos estados, quem faz a entrega final e a quem pedir ajuda.
 slug: seguimento-whistl
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Whistl, antiga TNT Post UK, é uma empresa britânica de entregas que expede encomendas para lojas online e as entrega a transportadoras como [Royal Mail](carrier:royal-mail), [Evri](carrier:evri) ou [DPD UK](carrier:dpd-uk) para a entrega final. Acompanha-a no rastreador Parcelhub da Whistl com a referência do e-mail de expedição da loja, ou cola a ligação na caixa acima. Após a passagem, o número e o rastreador da transportadora final costumam dar mais detalhe.
@@ -96,7 +96,7 @@ Contacta a loja e, após a passagem, a transportadora ou correios locais indicad
 
 O [Peek](/) acompanha mais de 5500 transportadoras. Numa referência de 18 caracteres começada por `L` seguida de 17 dígitos, o Peek pergunta diretamente à Whistl e mostra «Whistl tem esta encomenda.» assim que a Whistl a reconhece. Outras referências Whistl não têm formato próprio: cola uma ligação Whistl (`web.parcelhub.net` ou `despatch.whistl.co.uk` com `/Tracking/reference/…`, ou `trackmyitem.whistl.co.uk` com `/tracking/…`), que identifica logo a Whistl («Transportadora detetada»), ou adiciona a referência e escolhe «Whistl» em «Alterar». Não precisas de código postal. Uma referência com o formato de outra transportadora (como um código Royal Mail acabado em `…GB`) acompanha essa outra transportadora, não a Whistl.
 
-O Peek lê o rastreador Parcelhub da Whistl. As horas não trazem fuso: o Peek lê-as na hora local do lugar do registo quando a Whistl o indica, e senão na hora britânica, e mostra-as no teu fuso («Horas no teu fuso horário:» seguido do nome). Apresenta estado, o número canónico Whistl se diferir da referência e a transportadora final com o respetivo número. Não há dia previsto de entrega, peso nem ponto de levantamento.
+O Peek lê o rastreador Parcelhub da Whistl. As horas não trazem fuso: o Peek lê-as na hora local do lugar do registo quando a Whistl o indica, e senão na hora britânica, e mostra-as no teu fuso («Horas no teu fuso horário:» seguido do nome). Apresenta estado, o número canónico Whistl se diferir da referência e a transportadora final com o respetivo número.
 
 Quando a Whistl indica Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK (DHL eCommerce UK), Amazon Shipping, [InPost](carrier:inpost) (também a Yodel, que o Peek segue como InPost), [UPS](carrier:ups), [FedEx](carrier:fedex) ou Evri, o Peek pode continuar o seguimento lá. Se indicar apenas DPD não continua automaticamente: adiciona o número próprio dessa transportadora. Uma referência que cubra vários volumes não é seguida: adiciona cada número individual.
 

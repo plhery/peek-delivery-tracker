@@ -3,7 +3,7 @@ title: Poste Italiane sledování: čísla, stavy a vyzvednutí
 description: Sledujte balík Poste Italiane: tvary sledovacích kódů, překlad italských stavů, zmeškané doručení a Punto Poste, celní poplatky a telefon.
 slug: poste-italiane-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Poste Italiane je italská národní pošta se sídlem v Římě, která doručuje vnitrostátní balíky z italských obchodů i mezinárodní zásilky přicházející do Itálie. Vložte svůj sledovací kód („codice spedizione“) do pole výše, zadejte ho v sekci „Cerca Spedizioni“ na poste.it nebo si ho zkontrolujte v aplikaci Poste Italiane — kód je na podacím lístku odesílatele nebo v e-mailu o odeslání od obchodu.
@@ -88,7 +88,7 @@ Dvanáctimístné kódy splňující kontrolní číslici Poste Italiane ověřu
 
 Peek čte Poste Italiane přímo (a v případě potřeby přepne do prohlížeče), zobrazuje stav, nejnovějších 20 skenů s jejich poštou nebo městem na mapě, očekávaný den doručení, když jej Poste uvede, a dovozní poplatky, když je Poste zobrazí. Přesné časy se zobrazují ve vašem časovém pásmu; historie končí řádkem „Times are in your time zone: …“.
 
-Pokud Poste uvede adresu příjemce, její město zakončí trasu na mapě pro vlastníka zásilky (na sdílených odkazech je skryto); „Recipient“ se zobrazuje pouze po přihlášení k účtu Peek, nikdy na sdílených odkazech ani bez účtu. Peek vynechává odesílatele i hmotnost. Neznámý kód i kód příliš starý na sledování se oba zobrazí jako nenalezené. Když skeny Poste ukazují platné 13znakové poštovní číslo končící na `IT` (například `RR…IT`, `CW…IT` nebo `ZC…IT`) mířící do zahraničí, Peek jej ověřuje také u doručujícího dopravce v cílové zemi, například Royal Mail, USPS nebo DHL, a přepne na něj, jakmile má novější skeny.
+Pokud Poste uvede adresu příjemce, její město zakončí trasu na mapě pro vlastníka zásilky (na sdílených odkazech je skryto); „Recipient“ se zobrazuje pouze po přihlášení k účtu Peek, nikdy na sdílených odkazech ani bez účtu. Neznámý kód i kód příliš starý na sledování se oba zobrazí jako nenalezené. Když skeny Poste ukazují platné 13znakové poštovní číslo končící na `IT` (například `RR…IT`, `CW…IT` nebo `ZC…IT`) mířící do zahraničí, Peek jej ověřuje také u doručujícího dopravce v cílové zemi, například Royal Mail, USPS nebo DHL, a přepne na něj, jakmile má novější skeny.
 
 Dokud odpovídá vlastní sledování Poste Italiane, Peek kontroluje každou hodinu a až každých 30 minut, když máte zásilku otevřenou v Peeku nebo v den doručení se zapnutými oznámeními; tyto kontroly zrychlí na každých 10 minut od 6:00 italského času v den, kdy je zásilka na rozvozu. Po neúspěšné kontrole čeká hodinu. Pouze přes sledovací služby Peek kontroluje každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den doručení, když ji máte otevřenou nebo s oznámeními. Jakmile zásilku převezme dopravce v zahraničí, platí jeho tempo.
 

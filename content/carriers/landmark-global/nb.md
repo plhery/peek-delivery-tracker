@@ -3,7 +3,7 @@ title: Landmark Global sporing: LTN-numre, statuser og partnere
 description: Spor en Landmark Global-pakke med LTN-nummer: formater, engelske statuser, lokale leveringspartnere (Evri, bpost, UPS, Apple Express) og kundeservice.
 slug: landmark-global-sporing
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 Spor en Landmark Global-pakke med ditt **LTN**-nummer (Landmark Tracking Number — `LTN` pluss 8 eller 9 sifre, av og til med `N1` til slutt) fra nettbutikkens sendingsbekreftelse på [track.landmarkglobal.com](https://track.landmarkglobal.com/) eller i søkefeltet over. Landmark Global er en del av Bnode (bposts konsern i Brussel), frakter netthandelsordrer over landegrenser til over 220 destinasjoner og overlater i de fleste land siste etappe til en lokal leveringspartner som bpost, Apple Express, UPS, DHL eCommerce eller Evri.
@@ -81,7 +81,7 @@ Landmarks generelle kontaktside er kun for bedriftshenvendelser: sporingsspørsm
 
 [Peek](/) kjenner igjen Landmark Global umiddelbart ved et LTN-nummer. En lenke fra track.landmarkglobal.com eller landmarkglobal.com (med `search=` eller `trck=`) fungerer også, selv med en butikkreferanse inni. Skriver du inn en butikks ordre- eller pakkereferanse alene, velger du Landmark Global via "Change".
 
-Peek leser Landmarks engelske side, så tekster vises på engelsk, partnernes skanninger med deres egne ord og Landmarks leveringsskanninger som "Delivered". Det viser status, stedet for hvert steg, mottakerland og leveringspartner med eget nummer, men ingen forventet leveringsdato, og utelater ordre- og pakkereferanser samt betalingsoppfordringer.
+Peek leser Landmarks engelske side, så tekster vises på engelsk, partnernes skanninger med deres egne ord og Landmarks leveringsskanninger som "Delivered". Det viser status, stedet for hvert steg, mottakerland og leveringspartner med eget nummer, men ingen forventet leveringsdato.
 
 Landmark registrerer alle skanningstider i US Central Time. Peek tolker dem slik, viser Landmarks egen historikk og omregner hvert tidspunkt til din egen tidssone.
 

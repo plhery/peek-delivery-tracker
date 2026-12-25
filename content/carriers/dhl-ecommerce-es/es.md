@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia seguimiento: estados y ServicePoints
 description: Seguimiento DHL eCommerce Iberia (antes DHL Parcel) en España y Portugal: números JJD/10 cifras, estados ServicePoint, alianza CTT Express y reclamaciones.
 slug: dhl-ecommerce-iberia-seguimiento
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce Iberia (antes DHL Parcel Iberia) es la red de paquetería de DHL en España y Portugal — distinta de DHL Express y aliada desde mayo de 2026 con CTT Express para entregas a particulares. Pega el número de seguimiento de la tienda en la casilla de arriba para ver los estados (`Out for delivery`, `Delivered to DHL ServicePoint`, `Delivered, POD pending`) y abrir el envío directamente en la web de DHL.
@@ -74,7 +74,7 @@ Para dos letras, 7 cifras y `0` (salvo los números `AD…` y `QR…`, que Peek 
 
 También puedes pegar enlaces de envíos de la página de seguimiento de DHL eCommerce Iberia, en español, portugués o inglés (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` o `ModifyMyShipment`). Indican DHL eCommerce Iberia directamente, sea cual sea el formato del número. Si el enlace lleva un código postal al final, Peek no lo usa, porque no le hace falta.
 
-Los escaneos de DHL no llevan zona horaria: Peek los lee en la hora del lugar de cada escaneo y muestra el historial de la propia DHL. Si la respuesta de DHL trae un número de CTT Express, Peek pregunta también a [CTT Express](carrier:ctt-express) y sigue el paquete allí en cuanto CTT Express muestra un escaneo no más antiguo que el último de DHL. También puede enviarte notificaciones cuando cambia el estado, pero no muestra fecha prevista ni hora de entrega para DHL eCommerce Iberia.
+Los escaneos de DHL no llevan zona horaria: Peek los lee en la hora del lugar de cada escaneo y muestra el historial de la propia DHL. Si la respuesta de DHL trae un número de CTT Express, Peek pregunta también a [CTT Express](carrier:ctt-express) y sigue el paquete allí en cuanto CTT Express muestra un escaneo no más antiguo que el último de DHL. También puede enviarte notificaciones cuando cambia el estado.
 
 ## Preguntas sobre el seguimiento de DHL eCommerce
 

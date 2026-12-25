@@ -3,7 +3,7 @@ title: Kazpost (QazPost) tracking: KZ S10 numbers and statuses
 description: Track a Kazpost (QazPost) parcel by 13-character S10 number or post.kz link: scan meanings, parcel lockers, redirection rules and 1499 support.
 slug: kazpost-tracking
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track a **Kazpost** (also branded **QazPost**, JSC "Kazpost" / АО «Казпочта») parcel by pasting its 13-character international S10 tracking number — or a post.kz tracking link — in the box above. Kazpost is the national postal operator of the Republic of Kazakhstan, handling domestic and international mail, EMS express deliveries, parcel supermarkets and automated parcel lockers (postamats). You can track on [qazpost.kz/en](https://qazpost.kz/en) or the QazPost.kz mobile app, or let [Peek](/) check Kazpost's tracker automatically.
@@ -41,7 +41,7 @@ Kazpost's tracker returns short status codes together with Russian descriptions 
 | `Вручено` / `Доставлено курьером` / `Успешно вручено адресату` | Handed over at the branch/pickup point or delivered by courier. | "Delivered" |
 | `Почтовое отправление возвращено` / `Возврат из пункта выдачи заказов` | Returned to the sender or returned from the pickup point. | "Sent back" |
 
-**Clocks and fields.** Kazpost reports each scan in the scanning office's local wall clock without a time-zone offset: Peek dates each scan on its place's time zone and displays times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Peek also extracts the parcel weight in kilograms, the destination country and, once an item waits for collection, the pickup branch or locker name and address. Sender/recipient names, street addresses and phone numbers are omitted; Kazpost's tracker does not return an estimated delivery date.
+**Clocks and fields.** Kazpost reports each scan in the scanning office's local wall clock without a time-zone offset: Peek dates each scan on its place's time zone and displays times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Peek also extracts the parcel weight in kilograms, the destination country and, once an item waits for collection, the pickup branch or locker name and address. Kazpost's tracker does not return an estimated delivery date.
 
 ## Delivery options, parcel lockers and redirection
 

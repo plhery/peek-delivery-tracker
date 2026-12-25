@@ -3,7 +3,7 @@ title: Kuehne+Nagel tracking — numbers, statuses, and delivery
 description: Track Kuehne+Nagel road, air, and sea shipments by reference or myKN link. Check number formats, milestone meanings, customs steps, and contact options.
 slug: kuehne-nagel-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Kuehne+Nagel is one of the world's leading logistics providers, with close to 92,000 employees at almost 1,300 sites in close to 100 countries. It moves sea, air and road freight, and its [myKN public tracker](https://mykn.kuehne-nagel.com/public-tracking/) looks up shipments of every mode.
@@ -63,7 +63,7 @@ Until Kuehne+Nagel lists a first achieved milestone on a shipment filed under Ku
 
 Peek reads Kuehne+Nagel's public shipment search, route milestones and transport notices directly. It records achieved milestones only (ignoring planned forecast dates) and reads the total weight in kilograms and the destination country when returned. When Kuehne+Nagel returns a destination address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links).
 
-When the search finds the shipment under a customer reference, Peek lists Kuehne+Nagel's own tracking number beside yours, under "Kuehne+Nagel tracks this as"; when a reference matches several shipments, Peek can't tell which one is yours. A scan's time comes with its offset when the scanning system knows it, and Peek keeps that instant; otherwise Peek dates the scan on its place's zone (Berlin time for Hamburg, Zurich time for Basel), a scan without a place on its neighbour's, else on Zurich time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date, volume, proof of delivery, recipient name, service name, sender town or office addresses.
+When the search finds the shipment under a customer reference, Peek lists Kuehne+Nagel's own tracking number beside yours, under "Kuehne+Nagel tracks this as"; when a reference matches several shipments, Peek can't tell which one is yours. A scan's time comes with its offset when the scanning system knows it, and Peek keeps that instant; otherwise Peek dates the scan on its place's zone (Berlin time for Hamburg, Zurich time for Basel), a scan without a place on its neighbour's, else on Zurich time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 Peek maps Kuehne+Nagel milestones into clear stages: "Label created" for bookings and ready-for-pickup notices, "Received by carrier" for pickup, "In transit" for hub, port, rail, and handover movements, "At customs" for export/import clearance and agency holds, "Out for delivery" for `In delivery` and truck arrival at destination, "Delivery attempted" for failed delivery attempts, "Needs attention" for holds, failed pickups, cancellations, and missing documents, and "Delivered" for delivery, freight collection, or proof-of-delivery completion. Bookkeeping notices stay in the timeline without moving the current stage backwards, and a post-delivery customs filing will not revert a delivered shipment.
 

@@ -3,7 +3,7 @@ title: DPD UK seuranta: tilat, Pickup-pisteet ja yhteystiedot
 description: Seuraa DPD UK -pakettia pakettinumerolla tai saapumisilmoituskortilla: tilojen merkitykset, 1 tunnin Predict-aikaikkunat, 6 000+ Pickup-pistettä ja 0121 275 0500.
 slug: dpd-uk-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (osa Geopostia ja La Poste -konsernia) toimittaa verkkokauppojen paketteja eri puolilla Isoa-Britanniaa. Seuraa pakettiasi [DPD:n seurantasivulla](https://track.dpd.co.uk/) pakettinumerolla (havaituissa on 14 numeroa, ja monet alkavat numeroilla `1550` tai `1597`) tai "sorry we missed you" -kortin numerolla ja postinumerolla, tai liitä pakettinumero yllä olevaan kenttään. Toimituspäivänä DPD Predict lähettää yhden tunnin toimitusikkunan tekstiviestillä ja sähköpostilla ja antaa sinun ohjata paketin naapurille, turvalliseen paikkaan tai yhteen yli 6 000 DPD Pickup -pisteestä.
@@ -38,7 +38,7 @@ DPD UK:n seuranta on vain englanniksi. Nämä ovat rivit, jotka useimmat paketit
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Valitsit toisen toimituspäivän, joskus kellonajan kera. Päivä ja tunti vaihtelevat. | Edellinen tila pysyy |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Jakelussa tänään, ja mukana arvioitu kellonaika silloin, kun DPD antaa sellaisen. Ajat vaihtelevat. | "Out for delivery" |
 | `As requested, your parcel will now be left in your selected safe place` | Sinä (tai DPD-sovelluksesi asetukset) valitsit turvallisen paikan, ja kuljettaja jättää paketin sinne. | Edellinen tila pysyy |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Kuljettaja ei päässyt toimittamaan ja palaa DPD:n ilmoittamana päivänä; päivä vaihtelee. DPD:n rivillä näkyy myös kuljettajan nimi, jonka Peek jättää pois. | "Delivery attempted" |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Kuljettaja ei päässyt toimittamaan ja palaa DPD:n ilmoittamana päivänä; päivä vaihtelee. DPD:n rivillä näkyy myös kuljettajan nimi. | "Delivery attempted" |
 | `Your parcel has been delivered` | Toimitettu. Otsikko lisää kellonajan ja päivän. | "Delivered" |
 | `Your parcel is waiting for you at home (left in safe place)` | Toimitettu ja jätetty turvalliseen paikkaasi. | "Delivered" |
 | `Your delivery has been cancelled` | Lähettäjä perui toimituksen. DPD pyytää sinua ottamaan yhteyttä nimettyyn kauppaan. | "Needs attention" |
@@ -82,7 +82,7 @@ Sivustolla dpd.co.uk 14. marraskuuta 2026 ilmoitettujen tietojen mukaan:
 
 DPD UK:n skannauksissa ei ole aikavyöhykettä: Peek lukee ne Ison-Britannian ajassa, näyttää ne omalla aikavyöhykkeelläsi ja listaa DPD:n oman historian. Osoitteessa peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen. Tilat säilyttävät DPD:n englanninkielisen sanamuodon, ja peruttu toimitus näkyy tilassa "Needs attention". Peek voi ilmoittaa sinulle tilan muuttuessa.
 
-DPD ei anna paikkakuntaa skannauksilleen, eikä Peek lue DPD:n arvioitua päivää tai Predict-ikkunaa. Se jättää pois tietosi, viitteet ja toimituskuvat. Peek näyttää toimituksen tilanneen kaupan muodossa "From …" DPD:n sivun mukaisesti, paitsi paketissa, jonka lähettäjä vei Pickup Shopiin: sen etiketin tilannut tili ei lähettänyt sitä (palautusetiketissä se on kauppa, jonne paketti palaa). DPD kierrättää numeroita muutaman kuukauden jälkeen, joten vanha numero voi näyttää uudemman paketin.
+DPD ei anna paikkakuntaa skannauksilleen. Peek näyttää toimituksen tilanneen kaupan muodossa "From …" DPD:n sivun mukaisesti, paitsi paketissa, jonka lähettäjä vei Pickup Shopiin: sen etiketin tilannut tili ei lähettänyt sitä (palautusetiketissä se on kauppa, jonne paketti palaa). DPD kierrättää numeroita muutaman kuukauden jälkeen, joten vanha numero voi näyttää uudemman paketin.
 
 Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein tai enintään 2 minuutin välein (5 minuutin välein, kun tarkistus avaa DPD UK:n seurannan selaimessa) kello 6:00 Ison-Britannian aikaa alkaen päivänä, jona DPD ilmoittaa paketin olevan jakelussa, kunhan DPD UK:n oma seuranta vastaa; muutoin tunnin välein. Seurantapalveluiden kautta tahti on tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja enintään 15 minuutin välein päivänä, jona paketti on jakelussa, samalla ehdolla. Kun toimituspäivänä on kulunut muutama tunti ilman uutisia, Peek tarkistaa harvemmin. Kahden uutisettoman päivän jälkeen (12 tunnin kuluttua, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Sen ilmoitukset voivat kattaa jokaisen skannauksen, vain tärkeät vaiheet (toimitus, nouto, tulli, epäonnistuneet yritykset ja palautukset) tai vain toimituspäivän. Se ei voi muuttaa toimitusta puolestasi: käytä DPD:n seurantasivua tai sovellusta.
 

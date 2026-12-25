@@ -3,7 +3,7 @@ title: Urmărire Chunghwa Post (Taiwan Post): numere și statusuri
 description: Urmărește un colet Chunghwa Post (Taiwan Post / 中華郵政): numere TW de 13 caractere, statusuri chineze, predare poște europene, vamă și 0800-700-365.
 slug: chunghwa-post-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Urmărește un colet Chunghwa Post (Taiwan Post / 中華郵政, poșta națională a Taiwanului) lipind numărul său internațional de 13 caractere (două litere precum `EE`, `RR`, `LX` sau `CP`, nouă cifre și `TW`) în caseta de mai sus sau în serviciul [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) al Chunghwa Post. Odată ce scanările arată `已出口－資料詳如右方` (exportat din Taiwan), poșta națională a țării tale de destinație preia livrarea folosind același număr `TW` — Peek verifică automat atât Chunghwa Post, cât și poșta ta locală.
@@ -41,7 +41,7 @@ Acestea sunt scanările pe care Peek le cunoaște, în chineza Chunghwa Post, ap
 | `到達寄達地投遞局` | O trimitere din străinătate a ajuns la oficiul său de livrare din Taiwan. |
 | `安排投遞中` | La oficiul de livrare, așteaptă să plece pe traseu. |
 | `郵件投遞中` | Ieșit la livrare. |
-| `投遞不成功` | Livrarea a eșuat. Motivul, și un eventual retur la expeditor, apar într-o observație pe care Peek o omite: verifică sistemul de urmărire Chunghwa Post. |
+| `投遞不成功` | Livrarea a eșuat. Motivul, și un eventual retur la expeditor, apar apoi între paranteze. |
 | `投遞成功` | Livrat. |
 | `出口國際郵件交寄註銷` | Exportul a fost anulat, iar trimiterea se întoarce la expeditor. O livrare de după acest pas apare în Peek ca "Returned to sender". |
 
@@ -105,7 +105,7 @@ Din străinătate, formează +886 și omite primul 0 din numerele (03) și (04),
 
 [Peek](/) recunoaște imediat două litere, nouă cifre și `TW` drept Chunghwa Post atunci când prima literă este C, E, L sau R (sau literele sunt FT, FZ ori UC), iar cifra de control, ultima dintre cele nouă, este corectă. Cu una greșită, Peek nu îl consideră Chunghwa Post: verifică numărul pe chitanță. Funcționează și linkurile către sistemul de urmărire Chunghwa Post de forma `CSController?MAILNO=`. Peek nu ia un număr UH drept Chunghwa Post după formă și nu citește numere interne de 14 sau 20 de cifre de la Chunghwa Post: lipește-le oricum, deoarece Peek urmărește peste 5.500 de curieri.
 
-Peek citește sistemul internațional de urmărire al Chunghwa Post și afișează fiecare scanare cu oficiul care a efectuat-o (un oficiu scris în chineză este numit după orașul său acolo unde Peek îl poate localiza). Cunoaște etapele liniilor din tabelul de mai sus. Peek citește scanările proprii ale Chunghwa Post după ora Taiwanului, iar scanările din străinătate după ora locală a poștei care le-a făcut. Chunghwa Post nu oferă dată estimată de livrare sau greutate, iar Peek omite observațiile de lângă fiecare scanare.
+Peek citește sistemul internațional de urmărire al Chunghwa Post și afișează fiecare scanare cu oficiul care a efectuat-o (un oficiu scris în chineză este numit după orașul său acolo unde Peek îl poate localiza). Cunoaște etapele liniilor din tabelul de mai sus. Peek citește scanările proprii ale Chunghwa Post după ora Taiwanului, iar scanările din străinătate după ora locală a poștei care le-a făcut. Chunghwa Post nu oferă dată estimată de livrare sau greutate.
 
 Pentru un număr care se termină în `TW`, Peek întreabă cu același număr și poșta națională a țării din care îl urmărești: Poste Italiane din Italia, DHL din Germania, Correos din Spania, Royal Mail din Regatul Unit (Parcelforce pentru EMS). Comută la acea poștă odată ce afișează scanări noi și păstrează istoricul Chunghwa Post. Invers, când urmărirea poștei tale indică Taiwanul ca destinație, Peek întreabă Chunghwa Post cu numărul poștei tale, cu excepția cazului în care începe cu U.
 

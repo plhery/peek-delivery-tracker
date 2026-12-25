@@ -3,7 +3,7 @@ title: DPD tracking in Germany: what statuses mean and what to do
 description: Track a DPD parcel in Germany: where the 14-digit number is, what DPD's English statuses mean, delivery windows, Pickup parcelshops and who to contact.
 slug: dpd-tracking-germany
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD in Germany is DPD Deutschland GmbH, a parcel carrier in the Geopost network, with more than 12,000 Pickup points. Track a parcel on DPD's tracking page with its 14-digit parcel number, adding your postcode for the details, or paste the number in the box above. It's in the shop's shipping confirmation and in DPD's email or SMS.
@@ -87,7 +87,7 @@ Peek can track 14 digits (with or without a valid check character) or a 25-chara
 
 An optional "Delivery postcode" (5 digits) goes to DPD and, when needed, to tracking services. Without it, Peek reads DPD's German app: scans with their town, weight, size, the expected day or delivery window, and the Pickup parcelshop or station's name and address while the parcel waits. With it, Peek reads DPD's verified tracking first: the sender's name, but no size or Pickup address.
 
-When DPD returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link). Peek shows no proof of delivery. If DPD rejects the postcode, Peek looks up the parcel without it and says so: "DPD Germany didn’t accept postcode …, so it shows fewer details."
+When DPD returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link). If DPD rejects the postcode, Peek looks up the parcel without it and says so: "DPD Germany didn’t accept postcode …, so it shows fewer details."
 
 Filed under DPD Germany, a parcel not yet listed shows "Waiting for DPD Germany" while Peek keeps checking; if DPD Germany still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DPD Germany yet."
 

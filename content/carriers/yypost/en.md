@@ -3,7 +3,7 @@ title: YYpost tracking: YY…CN numbers, statuses & hand-offs
 description: Track a YYpost (Shenzhen Yuanyou International Logistics) YY…CN parcel from China: UPU S10 format, status meanings, local delivery partners and support.
 slug: yypost-tracking
 published: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Track a **YYpost** (Shenzhen Yuanyou International Logistics / 深圳市远邮国际物流有限公司) parcel by pasting its 13-character `YY…CN` tracking number in the box above. YYpost ships cross-border e-commerce parcels from China across major European destinations — including the United Kingdom, France, Germany, Italy, Spain, Portugal, the Netherlands, Belgium and the Nordic countries — as well as routes to the United States and other markets, alongside postal channels such as PostNL, Swiss Post, Australia Post, Singapore Post and China Post (ePacket, EMS and ETK). You can also check a shipment on YYpost's tracking page at `http://www.yypostal.com/track.html`, or paste the number into Peek to read the live timeline and follow the carrying partner's tracking number when YYpost gives one Peek recognises.
@@ -65,7 +65,7 @@ When the parcel has other scans, a `create, Shipment order created` row from the
 
 ## Tracking YYpost with Peek
 
-Peek queries YYpost's tracking lookup directly (`szyy.rtb56.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country and the onward partner tracking number when YYpost provides one Peek recognises. Peek discards the merchant's order reference and proof-of-delivery links, and shows no expected delivery date, weight or service tier because YYpost's tracker provides none. "Open the YYpost website" opens your parcel on yypostal.com/track.html.
+Peek queries YYpost's tracking lookup directly (`szyy.rtb56.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country and the onward partner tracking number when YYpost provides one Peek recognises. YYpost's tracker gives no expected delivery date, weight or service tier. "Open the YYpost website" opens your parcel on yypostal.com/track.html.
 
 While YYpost doesn't list scans for your number yet, Peek shows "Waiting for YYpost" and keeps checking; after two days not found, Peek shows "Check the tracking number". While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. local time on the day it goes out for delivery, while YYpost's tracker answers. YYpost's scans carry no time zone, so Peek takes it from the scan's place or the scans around it, else, once the parcel has landed, from the destination country (New York time for the US), and uses Beijing time only when none of these is known. Otherwise it checks hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When only tracking services answer, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

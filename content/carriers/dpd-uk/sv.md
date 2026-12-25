@@ -3,7 +3,7 @@ title: DPD UK spårning: statusar, Pickup-ombud och kontakt
 description: Spåra ett paket från DPD UK med paketnummer eller avi: vad varje status betyder, 1-timmes Predict-tidsfönster, 6 000+ Pickup-ombud och 0121 275 0500.
 slug: dpd-uk-spara-paket
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (en del av Geopost och La Poste-gruppen) levererar paket i hela Storbritannien åt nätbutiker. Spåra ditt paket på [DPD:s spårningssida](https://track.dpd.co.uk/) med dess paketnummer (de som syns har 14 siffror, många börjar på `1550` eller `1597`) eller numret från en "sorry we missed you"-avi tillsammans med postnummer, eller klistra in paketnumret i rutan ovan. På leveransdagen skickar DPD Predict ett entimmes leveransfönster via sms och mejl, och låter dig styra om paketet till en granne, en säker plats eller ett av fler än 6 000 DPD Pickup-ombud.
@@ -38,7 +38,7 @@ DPD UK:s spårning finns bara på engelska. Här är raderna som de flesta paket
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Du valde en annan leveransdag, ibland med klockslag. Dag och tid varierar. | Föregående status ligger kvar |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Ute för leverans i dag, med tiden DPD räknar med att komma när de anger en. Tiderna varierar. | "Out for delivery" |
 | `As requested, your parcel will now be left in your selected safe place` | Du (eller inställningarna i din DPD-app) valde en säker plats, och föraren lämnar paketet där. | Föregående status ligger kvar |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Föraren kunde inte leverera och kommer tillbaka på den dag DPD anger; dagen varierar. DPD:s rad anger även förarens namn, som Peek utelämnar. | "Delivery attempted" |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Föraren kunde inte leverera och kommer tillbaka på den dag DPD anger; dagen varierar. DPD:s rad anger även förarens namn. | "Delivery attempted" |
 | `Your parcel has been delivered` | Levererat. Rubriken lägger till tid och dag. | "Delivered" |
 | `Your parcel is waiting for you at home (left in safe place)` | Levererat och lämnat på din säkra plats. | "Delivered" |
 | `Your delivery has been cancelled` | Avsändaren avbokade leveransen. DPD ber dig kontakta den angivna butiken. | "Needs attention" |
@@ -82,7 +82,7 @@ Enligt uppgifterna på dpd.co.uk den 14 november 2026:
 
 DPD UK:s skanningar har ingen tidszon: Peek läser dem i brittisk tid, visar dem i din tidszon och listar DPD:s egen historik. På peektracker.com och i iPhone- och Android-apparna slutar historiken med "Times are in your time zone:" och dess namn. Statusarna behåller DPD:s engelska ordalydelse, och en avbokad leverans visas som "Needs attention". Peek kan avisera dig när statusen ändras.
 
-DPD anger ingen plats för sina skanningar, och Peek läser inte in DPD:s beräknade dag eller Predict-fönster. Det utelämnar dina uppgifter, referenser och leveransfoton. Peek visar butiken som bokade leveransen som "From …", så som DPD:s sida namnger den, utom på ett paket som avsändaren lämnade in i en Pickup Shop: kontot som bokade den etiketten skickade det inte (på en returetikett är det butiken paketet går tillbaka till). DPD återanvänder nummer efter några månader, så ett gammalt nummer kan visa ett nyare paket.
+DPD anger ingen plats för sina skanningar. Peek visar butiken som bokade leveransen som "From …", så som DPD:s sida namnger den, utom på ett paket som avsändaren lämnade in i en Pickup Shop: kontot som bokade den etiketten skickade det inte (på en returetikett är det butiken paketet går tillbaka till). DPD återanvänder nummer efter några månader, så ett gammalt nummer kan visa ett nyare paket.
 
 Medan du har paketet öppet, eller på dess leveransdag med aviseringar påslagna, kollar Peek upp till var 10:e minut, eller upp till varannan minut (var 5:e när en kontroll öppnar DPD UK:s spårning i en webbläsare) från 6:00 brittisk tid den dag DPD säger att paketet är ute för leverans så länge DPD UK:s egen spårning svarar; annars en gång i timmen. Via spårningstjänster är det en gång i timmen, var 3:e timme efter en tyst dag och upp till var 15:e minut den dag paketet är ute för leverans, på samma villkor. På leveransdagen kontrollerar Peek mer sällan efter några timmar utan nyheter. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kollar Peek en gång i timmen, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Dess aviseringar kan omfatta varje skanning, bara viktiga steg (leverans, upphämtning, tull, missade försök och returer) eller bara leveransdagen. Det kan inte ändra leveransen åt dig: använd DPD:s spårningssida eller app.
 

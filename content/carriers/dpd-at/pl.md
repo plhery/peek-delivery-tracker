@@ -3,7 +3,7 @@ title: Śledzenie DPD Austria: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD w Austrii: 14-cyfrowy numer i kod PIN, statusy myDPD, terminy odbioru w Pickup, cło i kontakt z DPD Austria.
 slug: sledzenie-dpd-austria
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD Austria to prywatna firma kurierska z siedzibą w Leopoldsdorf. Na terenie Austrii doręcza paczki zazwyczaj w jeden dzień roboczy od przekazania przesyłki przez sklep. Paczkę sprawdzisz w [myDPD](https://www.mydpd.at/) – na stronie i w aplikacji DPD Austria – wpisując 14-cyfrowy numer z potwierdzenia wysyłki ze sklepu albo wklejając go w pole powyżej.
@@ -88,7 +88,7 @@ Inne numery 14-cyfrowe nie wskazują od razu na DPD Austria, bo pasują do wielu
 
 **Od innej spółki DPD.** Dla paczki wysłanej przez [DPD Netherlands](carrier:dpd-nl), DPD Belgium lub DPD Hungary, gdy DPD zarejestruje ją w austriackim oddziale doręczającym lub dalej, Peek pyta DPD Austria pod tym samym numerem i przełącza śledzenie, gdy myDPD pokaże co najmniej równie świeży skan. Do tego czasu karta już wskazuje DPD Austria jako doręczyciela. Paczka z [DPD Germany](carrier:dpd-de) pozostaje pod DPD Germany: po wjeździe do Austrii Peek czyta też myDPD i pokazuje jego skany, jeśli są pełniejsze.
 
-**Co widzisz.** Status, historię w słowach myDPD wraz z miastem i krajem każdego oddziału oraz godzinę doręczenia w czasie austriackim (skan z kraju w innej strefie zachowuje swój czas lokalny). Paczka w punkcie Pickup ma status „Do odbioru”. Peek pomija imiona, adresy, okno czasowe, nazwę punktu Pickup, dane podpisującego oraz opcje doręczenia i nie podaje planowanej daty; myDPD nie udostępnia wagi. Punkt Pickup sprawdzisz w myDPD lub na awizie, a kod odbioru w e-mailu lub SMS-ie DPD.
+**Co widzisz.** Status, historię w słowach myDPD wraz z miastem i krajem każdego oddziału oraz godzinę doręczenia w czasie austriackim (skan z kraju w innej strefie zachowuje swój czas lokalny). Paczka w punkcie Pickup ma status „Do odbioru”. myDPD nie udostępnia wagi. Punkt Pickup sprawdzisz w myDPD lub na awizie, a kod odbioru w e-mailu lub SMS-ie DPD.
 
 Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu austriackiego w dniu, w którym DPD zeskanuje ją do doręczenia, dopóki odpowiada własne śledzenie DPD Austria (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałym czasie co godzinę. W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Powiadomienia ustawisz według preferencji: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Po dwóch dniach bez nowości (po 12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka przez cztery dni nie ma nowego wpisu przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tego wpisu i link „Poproś przewoźnika DPD Austria o pomoc”. Aby zmienić doręczenie, użyj myDPD.
 

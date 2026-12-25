@@ -3,7 +3,7 @@ title: PTT tracking: Turkish Post KP & TR numbers, statuses, help
 description: Track a PTT (PTT Kargo / Turkish Post) domestic or international parcel: KP and TR S10 codes, Turkish status meanings, Kargomat lockers, customs and 444 1 788.
 slug: ptt-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Track a PTT (PTT Kargo / Turkish Post — T.C. Posta ve Telgraf Teşkilatı) parcel inside Turkey or internationally by pasting its `KP` barcode, 13-digit domestic barcode or `TR` UPU S10 code into the box above. Founded in 1840 and headquartered in Ulus, Ankara, PTT operates Turkey's national postal, domestic parcel (`Posta Kargosu` / `Kargo`), `APS Kurye` courier, `Kargomat` 24/7 parcel lockers, and international `Posta Kolisi`, `APG` (EMS) and `Turpex` express networks. You can look up an item on [ptt.gov.tr](https://www.ptt.gov.tr/) or track it in Peek with automatic updates.
@@ -43,7 +43,7 @@ PTT's tracking service returns movement rows in Turkish with the PTT branch/prov
 | `İADE` | Being returned to the sender (typically followed by the reason, such as `Tanınmıyor`). | On its way back to the sender |
 | `TESLİM EDİLDİ` / `Gonderi teslim edildi (Gelen)` | Delivered and signed for. | "Delivered" |
 
-**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it (omitting sender name, postage and the accepting and delivering offices).
+**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it.
 
 ## Delivery rules, Kargomat lockers, customs and inquiry deadlines
 

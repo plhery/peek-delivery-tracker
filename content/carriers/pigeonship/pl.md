@@ -3,7 +3,7 @@ title: Śledzenie PigeonShip: 18-znakowe kody, statusy i pomoc
 description: Śledź dostawy tego samego dnia i ostatniej mili PigeonShip w USA i Kanadzie: 18-znakowe kody, statusy na żywo, godziny dostawy i kontakty.
 slug: sledzenie-pigeonship
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip to przewoźnik ostatniej mili działający w Stanach Zjednoczonych i Kanadzie, z biurami w Provo (Utah) oraz Oakville (Ontario). Sklepy, nadawcy e-commerce i lokalne firmy korzystają z PigeonShip do doręczeń tego samego dnia, następnego dnia oraz regionalnych poprzez usługi takie jak **Pigeon Flex** (dostawa krajowa 2–5 dni), **Pigeon Express** (dostawa krajowa w 2 dni), **Pigeon Connect** (dostawa tego samego dnia na żądanie) oraz **Pigeon Flash** (planowana dostawa tego samego dnia).
@@ -70,7 +70,7 @@ Strona PigeonShip dla odbiorcy jest wyłącznie podsumowaniem: pokazuje aktualny
 
 ### Gdzie mogę obejrzeć zdjęcie z doręczenia PigeonShip?
 
-Peek nie zapisuje ani nie wyświetla zdjęć z doręczenia od PigeonShip. Gdy paczka otrzyma status dostarczonej, otwórz oryginalny link `admin.pigeonship.com/shipping/tracking/package/...` z e-maila lub SMS-a, aby zobaczyć stronę końcową i zdjęcia PigeonShip.
+Gdy paczka otrzyma status dostarczonej, otwórz oryginalny link `admin.pigeonship.com/shipping/tracking/package/...` z e-maila lub SMS-a, aby zobaczyć stronę końcową i zdjęcia PigeonShip.
 
 ### Co oznacza status `Assigned` w PigeonShip?
 

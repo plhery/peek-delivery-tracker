@@ -3,7 +3,7 @@ title: Seguimiento Chunghwa Post: número TW, estados y aduanas
 description: Rastrea un paquete de Chunghwa Post desde o hacia Taiwán: formato del código terminado en TW, estados en chino, entrega con Correos y aduanas.
 slug: chunghwa-post-tracking
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chunghwa Post (中華郵政, Chunghwa Post Co., Ltd.) es el operador postal nacional de Taiwán, una empresa pública propiedad del Ministerio de Transporte y Comunicaciones que también presta servicios de ahorro postal y seguros de vida. Puedes consultar un envío en su portal [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201), en inglés o en chino, o pegar el número directamente en el buscador de arriba. El código figura en el resguardo de admisión del remitente: si esperas una compra enviada desde Taiwán, pídeselo al vendedor o a la tienda. El localizador oficial pide un código gráfico (Captcha) y solo muestra envíos depositados en los últimos seis meses.
@@ -41,7 +41,7 @@ Estos son los escaneos en chino tradicional de Chunghwa Post que Peek reconoce y
 | `到達寄達地投遞局` | Un envío procedente del extranjero ha llegado a su unidad de reparto en Taiwán. |
 | `安排投遞中` | En la oficina de reparto, pendiente de salir en ruta. |
 | `郵件投遞中` | En reparto con el cartero («En reparto»). |
-| `投遞不成功` | Entrega fallida («Intento de entrega»). El motivo concreto o una eventual devolución aparecen en una columna de observaciones que Peek omite: consúltala en el portal de Chunghwa Post. |
+| `投遞不成功` | Entrega fallida («Intento de entrega»). El motivo concreto o una eventual devolución aparecen después, entre paréntesis. |
 | `投遞成功` | Entregado («Entregado»). |
 | `出口國際郵件交寄註銷` | Exportación anulada: el envío vuelve a su remitente. Peek muestra una entrega posterior como «Devuelto al remitente». |
 
@@ -92,7 +92,7 @@ Los horarios corresponden a la hora oficial de Taiwán (`UTC+8`, sin cambio esta
 
 [Peek](/) reconoce al instante como Chunghwa Post cualquier código de dos letras, nueve dígitos y `TW` cuya primera letra sea `C`, `E`, `L` o `R` (o cuyo prefijo sea `FT`, `FZ` o `UC`) siempre que el dígito de control sea válido; si falla, revisa el recibo. También admite enlaces `CSController?MAILNO=`. Un número `UH…TW` se clasifica por su forma bajo correo internacional (puedes elegir Chunghwa Post manualmente con «Cambiar» o «Cambiar transportista»), mientras que otros códigos `U…TW` y los números domésticos de 14 o 20 dígitos son rechazados por el adaptador de Chunghwa Post («no emite números como este»).
 
-Peek consulta el localizador internacional de Chunghwa Post y muestra cada escaneo junto con la oficina (convertida al nombre de su ciudad cuando Peek puede ubicarla). Los eventos registrados en oficinas taiwanesas se interpretan en `Asia/Taipei` y se pasan a tu huso («Horas en tu zona horaria: …»); los escaneos hechos en el extranjero se leen en la hora local del país indicado y también se convierten. Chunghwa Post no facilita fecha estimada de entrega ni peso, y Peek descarta la nota lateral de cada evento.
+Peek consulta el localizador internacional de Chunghwa Post y muestra cada escaneo junto con la oficina (convertida al nombre de su ciudad cuando Peek puede ubicarla). Los eventos registrados en oficinas taiwanesas se interpretan en `Asia/Taipei` y se pasan a tu huso («Horas en tu zona horaria: …»); los escaneos hechos en el extranjero se leen en la hora local del país indicado y también se convierten. Chunghwa Post no facilita fecha estimada de entrega ni peso.
 
 Para un código acabado en `TW`, Peek consulta además al correo nacional del país desde el que miras el envío —por ejemplo [Correos](carrier:correos-spain) desde España o Correo Argentino desde Argentina— y pasa a seguirlo allí en cuanto publica eventos nuevos, conservando el historial de Taiwán. A la inversa, cuando tu correo indica Taiwán como destino, Peek consulta a Chunghwa Post con tu mismo número postal salvo que empiece por `U`.
 

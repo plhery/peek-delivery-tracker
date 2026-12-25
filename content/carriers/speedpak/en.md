@@ -3,7 +3,7 @@ title: SpeedPAK tracking: eBay parcels, statuses and who to ask
 description: Track an eBay SpeedPAK parcel (28-character ES, EE or EX number via Orange Connex): what statuses and LM Carrier mean, transit times and when to claim on eBay.
 slug: speedpak-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 Track an eBay SpeedPAK parcel by pasting its 28-character tracking number (starting `ES`, `EE` or `EX`) into the box above or on [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking). SpeedPAK is eBay's cross-border shipping service run with Orange Connex for parcels from China and other countries; find your number next to the item in your eBay Purchase history, and watch for the `LM Carrier` line naming the local carrier that delivers the last leg.
@@ -90,7 +90,7 @@ eBay prints the same email and hours, in China Standard Time, on a page for sell
 
 ## Track a SpeedPAK parcel with Peek
 
-[Peek](/) recognises a SpeedPAK number (`ES`, `EE` or `EX`, then 13 digits, then 13 letters or digits) straight away and names SpeedPAK. Links from orangeconnex.com or orangeconnex.cn with the number inside can be pasted too. It shows the status, the history with the town and country of each scan, the destination country, the delivery time and the delivering carrier with its number; the `LM Carrier` line itself shows without the number. From SpeedPAK's own tracking, Peek shows no expected delivery day or pickup point.
+[Peek](/) recognises a SpeedPAK number (`ES`, `EE` or `EX`, then 13 digits, then 13 letters or digits) straight away and names SpeedPAK. Links from orangeconnex.com or orangeconnex.cn with the number inside can be pasted too. It shows the status, the history with the town and country of each scan, the destination country, the delivery time and the delivering carrier with its number; the `LM Carrier` line itself shows without the number.
 
 When SpeedPAK names the delivering carrier, Peek can ask that carrier and switch to it once it shows newer progress. The parcel keeps the number you added, its page says "Delivery with" that carrier, and lists the carrier's own number with a link to its tracking. While that carrier has only the announcement of the parcel, with no scan of its own, the page says "Announced to …, not received yet" instead. This depends on what SpeedPAK publishes, so not every parcel gets it.
 

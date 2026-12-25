@@ -3,7 +3,7 @@ title: JD Logistics sekimas: JD numeriai, būsenos ir kontaktai
 description: Sekite JD Logistics (京东物流) siuntą: kaip atrodo JD ir VG numeriai, ką reiškia JD etapai, kas pristato JAV ir kaip susisiekti su JD.
 slug: jd-logistics-siuntos-sekimas
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) yra JD.com logistikos verslas, pats įtrauktas į Honkongo vertybinių popierių biržos sąrašą. Užsienyje jis veikia su prekių ženklais JoyLogistics ir JoyExpress: siunčia pardavėjų prekes iš savo sandėlių JAV, Jungtinėje Karalystėje, Australijoje ir kitose šalyse bei gabena internetinių pardavėjų siuntas iš Kinijos. Sekite siuntą [tarptautiniame JD sekiklyje](https://www.jingdonglogistics.com/Tracking) anglų kalba arba įklijuokite numerį į aukščiau esantį laukelį. Numerį suteikia parduotuvė, išsiuntusi jūsų užsakymą.
@@ -83,7 +83,7 @@ JD nenurodo šių valandų laiko juostos, nedirba per valstybines šventes ir ne
 
 [Peek](/) iš karto atpažįsta JD Logistics iš aukščiau esančios lentelės JD… formų. VG numeris taip pat atitinka La Poste formą: Peek patikrina jį La Poste ir kitose sekimo tarnybose, o jei jos neranda, bakstelėkite „Change“ ir pasirinkite JD Logistics. jingdonglogistics.com sekimo nuoroda su `waybillCodes=` priskiria siuntą JD Logistics, kad ir kokį numerį ji turėtų; iš jdl.com nuorodos Peek paima numerį tik tada, kai jis atitinka vieną iš JD… formų. Jei jūsų JD numeris atrodo kitaip, vis tiek jį įklijuokite: Peek seka daugiau nei 5 500 vežėjų. Tada bakstelėkite „Change“ ir pasirinkite JD Logistics skiltyje „All carriers“ (paieška pagal Jingdong arba 京东物流 jį taip pat randa) arba naudokite „Change carrier“ jau pridėtai siuntai.
 
-Peek skaito tarptautinį JD sekimą: būseną, kiekvieną etapą su miestu ir šalimi (anglų kalba, net kai JD šalį rašo kiniškai) bei pristatymo laiką. Laikai nuskaitomi pagal nuskaitymą atlikusios vietos laikrodį ir rodomi jūsų įrenginio laiko juosta; peektracker.com svetainėje bei iPhone ir Android programėlėse eilutė po istorija įvardija tą juostą. Peek rodo numatomą pristatymo datą JD siuntoms tik tada, kai JD su gavėju sutaria dėl naujos dienos. Ji praleidžia pristatymo nuotraukas, kurių gali būti JD sekime, bei vietinio vežėjo numerį išvykimo eilutės pabaigoje.
+Peek skaito tarptautinį JD sekimą: būseną, kiekvieną etapą su miestu ir šalimi (anglų kalba, net kai JD šalį rašo kiniškai) bei pristatymo laiką. Laikai nuskaitomi pagal nuskaitymą atlikusios vietos laikrodį ir rodomi jūsų įrenginio laiko juosta; peektracker.com svetainėje bei iPhone ir Android programėlėse eilutė po istorija įvardija tą juostą. Peek rodo numatomą pristatymo datą JD siuntoms tik tada, kai JD su gavėju sutaria dėl naujos dienos.
 
 Kinijos viduje esančių siuntų JD numeriams (JD ir 13 skaitmenų, prasidedančių 0; JDJ, JDK, JDV arba JDX ir 12 skaitmenų; JDVA, JDVB, JDVC, JDVE, JDVF, JDAP arba JDAZ ir 11) Peek vietoj tarptautinio atidaro kinišką JD sekiklį svetainėje jdl.com. JDW ir 12 skaitmenų atveju skaito tik tarptautinį sekiklį; kitiems JD numeriams – pirmiausia tarptautinį, o tada kinišką, kai pirmasis nieko neturi. Kiniškas JD sekiklis paprastai prašo paskutinių 4 gavėjo arba siuntėjo telefono skaitmenų: įveskite juos po „Last 4 digits of the phone number“ pridėdami siuntą ar keisdami vežėją. Be jų siunta Kinijos viduje Peek sistemoje dažnai nieko nerodo, o jų prašo ir jdl.com. Tuščias JD atsakymas neįrodo, kad numeris klaidingas: Peek tikrina toliau.
 

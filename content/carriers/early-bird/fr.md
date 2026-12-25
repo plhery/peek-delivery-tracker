@@ -3,7 +3,7 @@ title: Suivi Early Bird : statuts, livraison matinale et casiers
 description: Suivre un colis Early Bird en Suède : où trouver le numéro, signification des statuts, livraison de nuit, casiers iBoxen et contact.
 slug: suivi-early-bird
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Early Bird est un transporteur suédois. Ses livreurs apportent les commandes en ligne avec le journal du matin : ton colis arrive donc en général de nuit ou très tôt le matin, devant ta porte ou dans ta boîte aux lettres. Suis-le sur [la page Track & help d'Early Bird](https://earlybird.se/en/track-and-help) (en suédois sur earlybird.se/spara-och-hjalp), via le lien dans le SMS ou l'e-mail d'Early Bird, ou en collant le numéro dans le champ ci-dessus. Le numéro figure dans le message d'Early Bird ou dans les informations de commande du magasin.
@@ -89,7 +89,7 @@ La [page Contact us d'Early Bird](https://earlybird.se/en/contact-us) ne mention
 - **Une autre référence.** Colle-la tout de même : Peek suit plus de 5 500 transporteurs. Pour la suivre chez Early Bird, appuie sur « Changer » et recherche Early Bird (ou utilise « Changer de transporteur » ensuite). Pour Early Bird, Peek accepte de 8 à 30 lettres et chiffres, et un numéro de 20 chiffres commençant par `00` exige un chiffre de contrôle valide ; sinon il indique qu'Early Bird « n’émet pas de numéros comme celui-ci ».
 - **Pas encore référencé.** Un colis enregistré sous Early Bird affiche « En attente de Early Bird » jusqu'à ce qu'Early Bird le publie, et Peek continue de vérifier. Si Early Bird signale un numéro erroné, Peek affiche « Numéro de suivi à vérifier ».
 
-**Ce que Peek affiche.** Chaque étape avec son heure, le lieu indiqué par chaque scan de terminal et l'heure de livraison. La réservation apparaît comme « Étiquette créée », la réception comme « Pris en charge », les terminaux et l'acheminement vers un casier comme « En transit », les échecs de livraison comme « Tentative de livraison », la mise en casier comme « Prêt à être retiré » et la livraison ou le retrait comme « Livré ». Une nouvelle tentative conserve l'étape précédente. Peek n'affiche ni le jour prévu ni le nom du casier : le jour prévu figure dans le lien du SMS ou de l'e-mail d'Early Bird, et le casier dans son message et l'application iBoxen.
+**Ce que Peek affiche.** Chaque étape avec son heure, le lieu indiqué par chaque scan de terminal et l'heure de livraison. La réservation apparaît comme « Étiquette créée », la réception comme « Pris en charge », les terminaux et l'acheminement vers un casier comme « En transit », les échecs de livraison comme « Tentative de livraison », la mise en casier comme « Prêt à être retiré » et la livraison ou le retrait comme « Livré ». Une nouvelle tentative conserve l'étape précédente. Le jour prévu figure dans le lien du SMS ou de l'e-mail d'Early Bird, et le casier dans son message et l'application iBoxen.
 
 **Quand un autre transporteur prend le relais.** Le suivi d'Early Bird renvoie alors vers celui-ci. Le code de Peek en reconnaît trois : PostNord, DSV et DB Schenker (classé sous [DSV](carrier:dsv)). La fiche indique « Livraison par PostNord » ou « Livraison par DSV », et Peek suit ce transporteur sous le même numéro dès qu'il publie de nouveaux scans. Tant que ce transporteur n'a reçu que l'annonce sans scan propre, la fiche indique « Annoncé à PostNord, pas encore reçu » ou « Annoncé à DSV, pas encore reçu ».
 

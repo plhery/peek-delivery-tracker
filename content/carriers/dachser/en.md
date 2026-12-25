@@ -3,7 +3,7 @@ title: Dachser tracking in Spain and Portugal: link and statuses
 description: Track a Dachser delivery in Spain or Portugal: why the full tracking link matters, what the statuses mean, delivery appointments and who to call.
 slug: dachser-tracking
 published: 2026-10-12
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Dachser is a German logistics group whose Spanish and Portuguese companies carry freight and pallets, mostly between businesses, and deliver bulky orders to homes for shops that book its targo on-site service. To track a delivery in Spain or Portugal, open the tracking link in the email or message you received about the delivery: it leads to Dachser's Customer Iberia page. Pasted whole in the box above, it works too.
@@ -95,7 +95,7 @@ Dachser lists no customer line for recipients. As read on 18 December 2026 on it
 
 Filed under Dachser before its first scan, a shipment shows "Waiting for Dachser". If Dachser still doesn't know the shipment two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Dachser yet."
 
-Peek reads the Customer Iberia page only, so it covers Dachser deliveries in Spain and Portugal. It shows the status, the history and the expected delivery day until the parcel is out for delivery. Each step appears in Peek's own words, such as "Shipment registered by Dachser", "Shipment accepted by Dachser", "Shipment arrived at a Dachser facility", "Out for delivery", "Delivery appointment updated" or "Delivered"; Dachser's own text isn't kept. Times are read in the time zone Dachser gives, else as Madrid time, and shown in your device's time zone; the history ends with "Times are in your time zone:" and its name. Dachser gives no places, so there's little to pin on the map. The sender, your contact details and the signature are left out.
+Peek reads the Customer Iberia page only, so it covers Dachser deliveries in Spain and Portugal. It shows the status, the history and the expected delivery day until the parcel is out for delivery. Each step appears in Peek's own words, such as "Shipment registered by Dachser", "Shipment accepted by Dachser", "Shipment arrived at a Dachser facility", "Out for delivery", "Delivery appointment updated" or "Delivered". Times are read in the time zone Dachser gives, else as Madrid time, and shown in your device's time zone; the history ends with "Times are in your time zone:" and its name. Dachser gives no places, so there's little to pin on the map.
 
 While Dachser's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Dachser shows the shipment out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

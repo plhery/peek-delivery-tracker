@@ -3,7 +3,7 @@ title: Tracciamento Quick Rabbit: codici PKG, stati e Citibox
 description: Traccia un pacco Quick Rabbit in Spagna: formato del codice PKG, stati in spagnolo, armadietti Citibox, modifica della consegna, reclami e contatti.
 slug: tracciamento-quick-rabbit
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Quick Rabbit è una società di consegne spagnola per negozi online e rivenditori, con sede a Madrid. Consegna in tutta la Spagna a domicilio, presso punti di ritiro e negli armadietti Citibox. Traccia un pacco con il suo codice `PKG` sulla [pagina di tracciamento Quick Rabbit](https://web.quickrabbit.es/es/tracking) oppure incollalo nella casella qui sopra. Quick Rabbit indica che il codice si trova nell’e-mail di conferma o sulla ricevuta di spedizione.
@@ -80,7 +80,7 @@ Il modulo sulla pagina contatti è destinato alle aziende che richiedono un prev
 
 [Peek](/) riconosce un codice Quick Rabbit dalla sua forma: `PKG`, tre cifre, la data a otto cifre e nove cifre, oppure il codice più lungo `PKG…ES…`, maiuscolo o minuscolo e anche con spazi. Un riferimento `WT` di 16 cifre da solo non basta: Peek interroga Quick Rabbit e mostra «Quick Rabbit ha questo pacco.» quando conosce il numero; se non lo conosce, Peek consulta anche i servizi di tracciamento e continua a controllare dopo l’aggiunta del pacco. Per un riferimento di altro formato, incollalo comunque (Peek segue più di 5.500 corrieri), premi «Cambia» e seleziona Quick Rabbit. Per un riferimento, Peek mostra poi il codice `PKG` sotto «Quick Rabbit lo traccia con il numero». Funziona anche un link di tracciamento Quick Rabbit con `ref=`.
 
-Peek legge direttamente il tracker di Quick Rabbit: stato, cronologia nelle righe inglesi riportate sopra e ora di consegna, letti sull’ora di Madrid e mostrati nel fuso orario del tuo dispositivo. Quick Rabbit non indica luoghi, quindi non c’è mappa. Peek esclude la data di consegna stimata, la città di destinazione, il riferimento del mittente e le coordinate del corriere, che possono corrispondere al tuo portone. Non ci sono né prova di consegna, né nominativo di chi ha firmato, né codice del locker, e Peek non passa il pacco a Citibox: i passaggi dell’armadietto sono le righe stesse di Quick Rabbit.
+Peek legge direttamente il tracker di Quick Rabbit: stato, cronologia nelle righe inglesi riportate sopra e ora di consegna, letti sull’ora di Madrid e mostrati nel fuso orario del tuo dispositivo. Quick Rabbit non indica luoghi, quindi non c’è mappa. Peek non passa il pacco a Citibox: i passaggi dell’armadietto sono le righe stesse di Quick Rabbit.
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora di Madrid nel giorno in cui Quick Rabbit scansiona il pacco in consegna, finché il tracciamento di Quick Rabbit risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

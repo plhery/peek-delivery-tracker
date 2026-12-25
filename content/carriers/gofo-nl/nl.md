@@ -3,7 +3,7 @@ title: GOFO Nederland pakket volgen: GFNL-nummers en hulp
 description: Volg een GOFO Nederland (CIRRO Parcel NL)-pakket: GFNL- en CINL-codes, Nederlandse statussen, 3 bezorgpogingen, 14 dagen depot en klantenservice.
 slug: gofo-nederland-pakket-volgen
 published: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 GOFO Nederland (`GOFO Netherlands B.V.`, in Peek ook **GOFO Netherlands**, **GOFO NL** en **CIRRO Parcel Netherlands**) is het Nederlandse bezorgnetwerk van GOFO, dat werkt met lokale bezorgpartners (DSP's). Codes beginnen met `GFNL` of `CINL`: volg je pakket op [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) of plak de code hierboven in [Peek](/). Nog geen code? Zie [how to find a tracking number](guide:find-tracking-number) (in het Engels).
@@ -55,7 +55,7 @@ Volgens de [Nederlandse Klantenservice-FAQ](https://www.gofo.com/nl/contact-us/)
 
 - **Douane en EU-heffingen:** Pakketten van buiten de EU kunnen pauzeren tot inklaring klaar is en GOFO ze scant. Voor online aankopen van buiten de EU gelden boven op btw een tijdelijk EU-douanerecht van **€ 3 per "goederenitem"** tot € 150 (1 juli 2026 tot 1 juli 2028, incl. IOSS) en een EU-afhandelingsvergoeding van **€ 2 per artikel**, ongeacht waarde (sinds 1 november 2026); de verkoper of vervoerder int het recht van € 3. Zie [parcels held at customs](guide:customs) (in het Engels).
 - **Langer dan 5 werkdagen stil:** Neem contact op met GOFO als een pakket in Nederland of de EU langer dan **5 werkdagen** geen update heeft. Zie [why tracking stops updating](guide:tracking-not-updating) (in het Engels).
-- **Gemeld als `Bezorgd`, maar niets ontvangen:** Bekijk de **POD-foto** en omschrijving op [gofo.com/nl/](https://www.gofo.com/nl/) of [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) (Peek laat foto's weg). Controleer brievenbus, deur, gedeelde ruimtes en buren en meld het snel via `cs@nl.gofo.com` of `+31 30 249 2200` (foto van je ingang helpt, niet verplicht). Volgens *Your Europe* moet de **verkoper** levering bewijzen. Zie [delivered but not received](guide:delivered-not-received) (in het Engels).
+- **Gemeld als `Bezorgd`, maar niets ontvangen:** Bekijk de **POD-foto** en omschrijving op [gofo.com/nl/](https://www.gofo.com/nl/) of [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/). Controleer brievenbus, deur, gedeelde ruimtes en buren en meld het snel via `cs@nl.gofo.com` of `+31 30 249 2200` (foto van je ingang helpt, niet verplicht). Volgens *Your Europe* moet de **verkoper** levering bewijzen. Zie [delivered but not received](guide:delivered-not-received) (in het Engels).
 - **Kwijt, onvolledig of inhoud beschadigd:** GOFO verwijst je in de FAQ naar de **afzender**. Volgens *Your Europe* moet de verkoper binnen **30 dagen** leveren (tenzij anders afgesproken) — blijft levering na een redelijke extra termijn uit, dan mag je annuleren met terugbetaling (extra tijd hoeft niet bij weigering of vooraf gemelde essentiële datum) — en draagt de verkoper schade tot ontvangst. In Nederland heb je volgens *Rijksoverheid.nl* recht op een **goed product**, zonder vaste garantietermijn: deugt het niet, dan zorgt de verkoper voor gratis reparatie, een nieuw product of je geld terug. Gaat er binnen 12 maanden na aankoop iets mis, dan moet de verkoper bewijzen dat het jouw schuld is; daarna ligt het bewijs bij jou. Eigen schuld en normale slijtage vallen erbuiten. Zie [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel), [missed deliveries](guide:missed-delivery) en [returned to sender](guide:returned-to-sender) (in het Engels).
 
 ## Klantenservice van GOFO Nederland
@@ -69,7 +69,7 @@ Bel of mail GOFO voor bezorgvragen (POD, herbezorging binnen 14 dagen, adreswijz
 
 Plak je `GFNL`- of `CINL`-nummer in [Peek](/). Verschijnt GOFO Netherlands niet vanzelf, kies het dan via "Change" bij het toevoegen (of later via "Change carrier").
 
-Peek toont de Engelse fase, de Nederlandse scanregels in jouw tijdzone, het tijdstip van bezorging en, als GOFO die geeft, een verwachte bezorgdatum. Bezorgfoto's laat Peek weg: "Open the GOFO Netherlands website" opent je pakket op `gofo.com`, waar je ze ziet. Een adres wijzigen of een nieuwe bezorging regelen kan alleen bij GOFO.
+Peek toont de Engelse fase, de Nederlandse scanregels in jouw tijdzone, het tijdstip van bezorging en, als GOFO die geeft, een verwachte bezorgdatum. Voor bezorgfoto's: "Open the GOFO Netherlands website" opent je pakket op `gofo.com`, waar je ze ziet. Een adres wijzigen of een nieuwe bezorging regelen kan alleen bij GOFO.
 
 ## Veelgestelde vragen over GOFO Nederland
 

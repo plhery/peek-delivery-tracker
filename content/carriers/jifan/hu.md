@@ -3,7 +3,7 @@ title: Jifan csomagkövetés: JFGJ-számok, állapotok, pekingi idő
 description: Kövesse a Kínából az USA-ba tartó Jifan (吉凡国际物流) csomagot: JFGJ…CN formátum, állapotok, UPS kézbesítés, pekingi időbélyegek és eladói segítség.
 slug: jifan-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 A Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, vagy 吉凡国际物流) — egy 2017-ben alapított sencseni logisztikai vállalat, amely légi és tengeri úton szállít csomagokat Kínából az Egyesült Államokba, ahol saját közlése szerint a 68 kg-ig terjedő csomagjait a UPS kézbesíti. Követési számai a `JFGJ` + kilenc számjegy + `CN` formátumot követik. Illessze be a sajátját a fenti mezőbe, vagy keressen rá nagybetűkkel a [Jifan nyomkövetőjében](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ A [Peek](/) azonnal felismeri a Jifant a JFGJ…CN számról ("Detected carrier"
 
 Bármilyen más számot adott az eladó, illessze be nyugodtan: a Peek több mint 5 500 futárszolgálatot követ. Ha a szám formája nem jelöl meg egyet sem, a Peek nyomkövető szolgáltatásokat kérdez meg hozzáadáskor vagy közvetlenül utána. Ha azok sem nevezik meg a futárt, koppintson a "Change" lehetőségre, és válassza ki az eladó által megnevezettet, vagy használja a "Change carrier" opciót egy már hozzáadott csomagnál. A Peek csak JFGJ-számokhoz olvassa a Jifan nyomkövetőjét: ha más számhoz választja a Jifant, a futár sora azt írja, hogy a Jifan "doesn’t issue numbers like this one".
 
-A Peek a Jifan nyomkövetőjéből olvassa be a csomagot: az állapotát, minden sort a nyomkövető angol nyelvén, valamint a célországot. Ha egy egyesült államokbeli sor várossal és állammal kezdődik, a Peek ezeket állítja be a beolvasás helyeként, és elhagyja a ZIP-kódot. Minden időpontot pekingi időként olvas be, és az Ön készülékének időzónájában jeleníti meg; a peektracker.com oldalon, valamint az iPhone és Android alkalmazásokban az előzmények a "Times are in your time zone:" felirattal és az időzóna nevével zárulnak.
+A Peek a Jifan nyomkövetőjéből olvassa be a csomagot: az állapotát, minden sort a nyomkövető angol nyelvén, valamint a célországot. Ha egy egyesült államokbeli sor várossal és állammal kezdődik, a Peek ezeket állítja be a beolvasás helyeként. Minden időpontot pekingi időként olvas be, és az Ön készülékének időzónájában jeleníti meg; a peektracker.com oldalon, valamint az iPhone és Android alkalmazásokban az előzmények a "Times are in your time zone:" felirattal és az időzóna nevével zárulnak.
 
 A Peek állapota a legújabb olyan sort követi, amelyet megért, és csak akkor az összefoglaló állapotot (`运输途中`), ha egyet sem ért meg. Az általa nem ismert sorokat a szavai alapján olvassa.
 

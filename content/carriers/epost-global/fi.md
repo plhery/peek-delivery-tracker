@@ -3,7 +3,7 @@ title: ePost Global paketin seuranta: EPG-numerot ja jakelu
 description: Seuraa ePost Global -pakettia (PPX Track / RRD): 10–15-numeroinen EPG-muoto, "Data Received", "In transit to" -siirrot kumppaneille, EU-tulli ja jakelu.
 slug: epost-global-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Seuraa ePost Globalin (tunnetaan myös nimillä PPX Track, RR Donnelley tai RRD International Logistics) pakettia liittämällä sen `EPG`-numero (`EPG` ja 10–15 numeroa) yllä olevaan kenttään tai sivulle epgtrack.com. Peekin koodin tuntemissa seurantahistorioissa jokin sen yhdysvaltalaisista käsittelykeskuksista skannaa paketin sisään, minkä jälkeen ePost Global luovuttaa sen paikalliselle posti- tai kuriirikumppanille, joka nimetään rivillä `In transit to … tracking #: …` — kun Peek tuntee kumppanin, se seuraa siirtoa automaattisesti.
@@ -91,7 +91,7 @@ Kaupasta tehdyn tilauksen kohdalla kysy ensin kaupalta: se tilasi toimituksen. K
 
 [Peek](/) tunnistaa ePost Globalin heti EPG:stä ja 10–15 numerosta ("Detected carrier") ja kysyy ePost Globalin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös seurantalinkki ePost Globalin seurannasta tai PPX Trackista toimii: Peek poimii numeron siitä, ensimmäisen jos linkissä on useita. Jos sinulla on vain kumppanin numero, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
-Peek näyttää tilan, jokaisen rivin paikkoineen, kohdemaan sekä kumppanin ja sen numeron, kun ePost Global antaa ne. Se jättää pois seurannan edistymispalkin, postinumerot ja lentorahtikirjanumerot. ePost Globalin seuranta ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. Pakettisivun linkki "Open the ePost Global website" avaa numeron ePost Globalin seurannassa.
+Peek näyttää tilan, jokaisen rivin paikkoineen, kohdemaan sekä kumppanin ja sen numeron, kun ePost Global antaa ne. ePost Globalin seuranta ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. Pakettisivun linkki "Open the ePost Global website" avaa numeron ePost Globalin seurannassa.
 
 Seuranta tulostaa kellonajat ilman aikavyöhykettä. Peek lukee rivit `Parcel Received and Processing` ja `Parcel Shipped` keskuksen osavaltion kellonajassa, kun koko osavaltio noudattaa yhtä aikaa, GLS:n rivit Keski-Euroopan ajassa ja Royal Mailin Ison-Britannian ajassa, ja muut rivit niiden paikan tai paketin kulkuosuuden kellonajassa. Jokainen aika näytetään laitteesi aikavyöhykkeessä; peektracker.com-sivustolla sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja sen nimeen.
 

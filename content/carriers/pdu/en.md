@@ -3,7 +3,7 @@ title: PDU tracking: Parcel Delivery Union codes, statuses & help
 description: Track a PDU (Parcel Delivery Union / 友递联) cross-border parcel: waybill formats, transit and last-mile statuses, customs clearance and Shanghai contacts.
 slug: pdu-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 **PDU** (*Parcel Delivery Union*, operated by *Shanghai Youdilian Technology Co., Ltd.*, Chinese *友递联科技*) is a Shanghai-headquartered cross-border smart-logistics provider founded in 2022 ([pduni.com](https://www.pduni.com/)). Operating self-run branches and local operations hubs in more than 10 countries across North America, Europe, Africa and Asia, PDU provides e-commerce merchants and manufacturers with end-to-end customs clearance, pickup, overseas last-mile delivery and cash-on-delivery (COD) collection. You can check a shipment on PDU's English waybill portal at [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) or paste your tracking number into the box above.
@@ -68,7 +68,7 @@ Official contact details published on [PDU Waybill Inquiry](https://www.pduni.co
 
 When you enter a 12-character `..PD` code (`MX48291736PD` or `CO73918462PD`, invented), [Peek](/) asks PDU and shows "PDU has this parcel." once PDU's tracker knows it. If your PDU tracking number uses a different 6- to 40-character format, tap "Change" while adding or "Change carrier" on the parcel screen and select **PDU** (searching "Parcel Delivery Union" or "友递联" finds it too).
 
-Peek reads PDU's tracker and shows the stage ("Label created", "In transit", "Out for delivery", "Needs attention", "Returned to sender", "Delivered"), each scan with its place and the delivery time. PDU's state codes set the stage and stay out of every Peek app. PDU gives each scan's time with its UTC offset, or else on Beijing time, and Peek shows them on your device's clock. PDU's tracker gives no estimated delivery date.
+Peek reads PDU's tracker and shows the stage ("Label created", "In transit", "Out for delivery", "Needs attention", "Returned to sender", "Delivered"), each scan with its place and the delivery time. PDU gives each scan's time with its UTC offset, or else on Beijing time, and Peek shows them on your device's clock. PDU's tracker gives no estimated delivery date.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day PDU shows `Salida a Ruta`, every 2 minutes from 6 a.m. on the newest scan's clock, while PDU's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When PDU's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

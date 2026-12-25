@@ -3,7 +3,7 @@ title: Jifan praćenje: JFGJ brojevi, skeniranja i pekinško vrijeme
 description: Pratite Jifan (吉凡国际物流) paket iz Kine u SAD: JFGJ…CN format, značenja statusa, završna dostava UPS-om, pekinško vrijeme i kad pitati prodavatelja.
 slug: jifan-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, ili 吉凡国际物流) — logistička je tvrtka iz Shenzhena osnovana 2017. koja šalje pakete iz Kine u Sjedinjene Države zrakom i morem, pri čemu UPS u SAD-u dostavlja njezine pakete do 68 kg, navodi tvrtka. Njezini brojevi za praćenje slijede oblik `JFGJ` + devet znamenki + `CN`. Zalijepite svoj u gornje polje ili ga potražite velikim slovima na [alatu za praćenje Jifana](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Stranica je samo na kineskom, bez obrasca za kontakt, chata ili pomoći za prima
 
 Za bilo koji drugi broj koji vam je dao prodavatelj zalijepite ga svejedno: Peek prati više od 5.500 prijevoznika. Ako oblik broja ne upućuje na jednoga, Peek pita servise za praćenje dok ga dodajete ili odmah potom. Ako oni ne imenuju prijevoznika, dodirnite "Change" i odaberite onog kojeg navodi prodavatelj, ili upotrijebite "Change carrier" na paketu koji ste već dodali. Peek čita alat za praćenje Jifana samo za JFGJ brojeve: ako odaberete Jifan za drugi broj, redak prijevoznika kaže da Jifan "doesn’t issue numbers like this one".
 
-Peek čita paket iz alata za praćenje Jifana: njegov status, svaki redak na engleskom alata i zemlju u koju putuje. Kada redak u SAD-u počinje gradom i saveznom državom, Peek ih postavlja kao mjesto skeniranja i izostavlja ZIP kod. Svako se vrijeme čita kao pekinško i prikazuje u vremenskoj zoni vašeg uređaja; na peektracker.com i u iPhone i Android aplikacijama povijest završava tekstom "Times are in your time zone:" i njezinim nazivom.
+Peek čita paket iz alata za praćenje Jifana: njegov status, svaki redak na engleskom alata i zemlju u koju putuje. Kada redak u SAD-u počinje gradom i saveznom državom, Peek ih postavlja kao mjesto skeniranja. Svako se vrijeme čita kao pekinško i prikazuje u vremenskoj zoni vašeg uređaja; na peektracker.com i u iPhone i Android aplikacijama povijest završava tekstom "Times are in your time zone:" i njezinim nazivom.
 
 Status u Peeku prati najnoviji redak koji razumije, a sažeti status (`运输途中`) samo kad ne razumije nijedan. Redak koji Peek ne poznaje čita se po njegovim riječima.
 

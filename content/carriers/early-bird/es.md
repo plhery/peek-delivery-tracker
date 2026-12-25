@@ -3,7 +3,7 @@ title: Seguimiento Early Bird: estados, entregas y taquillas
 description: Sigue un paquete de Early Bird en Suecia: dónde está el número, qué significa cada estado, reparto nocturno, taquillas iBoxen y contacto.
 slug: seguimiento-early-bird
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Early Bird es una empresa sueca de paquetería. Sus repartidores llevan los pedidos online junto con el periódico de la mañana, de modo que el paquete suele llegar de noche o a primera hora, a tu puerta o a tu buzón. Síguelo en [la página Track & help de Early Bird](https://earlybird.se/en/track-and-help) (en sueco en earlybird.se/spara-och-hjalp), con el enlace del SMS o correo de Early Bird, o pegando el número en el recuadro superior. El número aparece en el mensaje de Early Bird o en los datos del pedido de la tienda.
@@ -89,7 +89,7 @@ La [página Contact us de Early Bird](https://earlybird.se/en/contact-us) no pub
 - **Otra referencia.** Pégala igualmente: Peek sigue más de 5500 transportistas. Para seguirla en Early Bird, pulsa «Cambiar» y busca Early Bird (o usa «Cambiar transportista» luego). Para Early Bird, Peek acepta de 8 a 30 letras y dígitos, y un número de 20 dígitos empezado por `00` necesita dígito de control válido; de lo contrario avisa que Early Bird «no emite números como este».
 - **Aún sin registrar.** Un envío bajo Early Bird muestra «Esperando a Early Bird» hasta que aparezca, y Peek sigue consultando. Si Early Bird indica que el número es erróneo, Peek muestra «Revisa el número de seguimiento».
 
-**Qué muestra Peek.** Cada paso con su hora, el lugar de cada terminal y la hora de entrega. La reserva aparece como «Etiqueta creada», la recepción como «Admitido por el transportista», terminales y trayecto a taquilla como «En tránsito», intentos fallidos como «Intento de entrega», la taquilla como «Listo para recoger» y entrega o recogida como «Entregado». Un nuevo intento mantiene el paso anterior. Peek no muestra el día previsto ni el nombre de la taquilla: ambos figuran en el enlace del SMS/correo y en la app iBoxen.
+**Qué muestra Peek.** Cada paso con su hora, el lugar de cada terminal y la hora de entrega. La reserva aparece como «Etiqueta creada», la recepción como «Admitido por el transportista», terminales y trayecto a taquilla como «En tránsito», intentos fallidos como «Intento de entrega», la taquilla como «Listo para recoger» y entrega o recogida como «Entregado». Un nuevo intento mantiene el paso anterior. El día previsto y el nombre de la taquilla figuran en el enlace del SMS/correo y en la app iBoxen.
 
 **Cuando toma el relevo otro transportista.** El seguimiento de Early Bird enlaza entonces con el suyo. Peek reconoce tres: PostNord, DSV y DB Schenker (clasificado bajo [DSV](carrier:dsv)). La ficha indica «Entrega con PostNord» o «Entrega con DSV» y Peek lo sigue con el mismo número en cuanto publique nuevos escaneos. Mientras solo tenga el aviso previo sin escaneo propio, muestra «Anunciado a PostNord, aún no recibido» o «Anunciado a DSV, aún no recibido».
 

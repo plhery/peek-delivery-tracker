@@ -3,7 +3,7 @@ title: Suivi GLS US (GSO) : numéros, statuts et livraison
 description: Suivre un colis GLS US (aussi appelé GSO) : format SH, signification des scans, jours de livraison, signatures, absences et contact.
 slug: suivi-gls-us
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS US (General Logistics Systems US, Inc.) est la filiale américaine de GLS Group, qui livre des colis dans tout l'Ouest des États-Unis. Le catalogue de Peek la connaît aussi sous les noms GLS USA, GLS United States, General Logistics Systems US, GSO et Golden State Overnight, l'entreprise rachetée par GLS en 2016. Pour suivre un colis GLS US, colle son numéro dans le champ ci-dessus ou saisis-le sur [la page de suivi américaine de GLS](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -88,7 +88,7 @@ Sur la [page de support client de GLS US](https://gls-group.com/US/en/support/cu
 
 Sur un colis déjà ajouté, utilise « Changer de transporteur ». Peek n'interroge GLS US que pour des numéros de 5 à 20 lettres et chiffres.
 
-**Ce que tu vois.** Peek interroge le suivi de GLS US avec le numéro seul : sans compte ni code ZIP. Il affiche le statut, chaque scan avec sa ville et son État sur une carte, et — lorsque GLS US en fournit un — le jour de livraison prévu jusqu'à la livraison ou au retour. Sur ta propre fiche, il montre le nom du destinataire que donne GLS US (sous « Destinataire ») et termine le trajet de ta carte à la ville de livraison ; les liens partagés ne montrent ni l'un ni l'autre. Il n'affiche ni la signature, ni la preuve de livraison, ni la référence de l'expéditeur. Le code de Peek ne transfère les colis GLS US à aucun autre transporteur. Si GLS US rattache plusieurs envois à un même numéro, Peek suit celui ayant le scan le plus récent. « Ouvrir le site GLS US », sur la fiche du colis, ouvre le numéro directement sur le suivi américain de GLS.
+**Ce que tu vois.** Peek interroge le suivi de GLS US avec le numéro seul : sans compte ni code ZIP. Il affiche le statut, chaque scan avec sa ville et son État sur une carte, et — lorsque GLS US en fournit un — le jour de livraison prévu jusqu'à la livraison ou au retour. Sur ta propre fiche, il montre le nom du destinataire que donne GLS US (sous « Destinataire ») et termine le trajet de ta carte à la ville de livraison ; les liens partagés ne montrent ni l'un ni l'autre. Le code de Peek ne transfère les colis GLS US à aucun autre transporteur. Si GLS US rattache plusieurs envois à un même numéro, Peek suit celui ayant le scan le plus récent. « Ouvrir le site GLS US », sur la fiche du colis, ouvre le numéro directement sur le suivi américain de GLS.
 
 **Horaires.** GLS US fournit l'heure de chaque scan sans fuseau horaire. Peek la lit à l'heure de la ville du scan ou, s'il ne la connaît pas, à celle de l'État (le fuseau principal si l'État en compte plusieurs). Pour un scan sans ville ni État, il reprend le fuseau du scan précédent le plus proche, sinon du suivant, et à défaut l'heure du Pacifique. Peek affiche chaque horaire dans le fuseau horaire de ton appareil.
 

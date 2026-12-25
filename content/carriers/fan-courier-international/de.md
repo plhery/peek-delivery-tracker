@@ -3,7 +3,7 @@ title: FAN Courier International Tracking: AWB und Status
 description: Verfolge ein FAN Courier International-Paket: AWB-Format, Status auf fancourier.eu, Locker, verpasste Zustellungen, Beschwerden und Kontakt.
 slug: fan-courier-international-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International ist der grenzüberschreitende Dienst des rumänischen Paketdienstes FAN Courier, ausgelegt für Online-Shops mit Versand in ganz Europa. Er befördert Pakete auf der Straße über ein eigenes Partnernetzwerk und betreibt ein eigenes Tracking: Gib die AWB-Nummer auf [der Seite Track Delivery von fancourier.eu](https://fancourier.eu/track-order) ein. Die AWB erhältst du vom versendenden Shop, meist in der Versandmail.
@@ -88,7 +88,7 @@ Eine 13-stellige AWB gehört zu FAN Courier: Peek fragt [FAN Courier](carrier:fa
 
 Peek zeigt jeden Schritt im englischen Wortlaut von FAN samt genanntem Hub und Uhrzeit in deiner Gerätezeitzone; auf peektracker.com sowie in der iPhone- und Android-App endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und ihrem Namen. Solange du das Paket in Peek geöffnet hast oder am Liefertag bei aktivierten Mitteilungen, prüft Peek bis zu alle 10 Minuten, solange FANs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und am Liefertag bis zu alle 15 Minuten); sonst stündlich. Der Tracker von FAN Courier International zeigt keinen Schritt für die Zustelltour, daher wechselt Peek nie in den 2-Minuten-Takt am Liefertag. Nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich, und nach sieben Tagen im Status „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt ein Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit…“ mit Datum) sowie über „Etikett erstellt“ hinaus auch „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und „Hol dir Hilfe bei FAN Courier International“. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 
-Peek zeigt weder ein voraussichtliches Lieferdatum noch einen Lockernamen und entfernt Namen von Absender und Empfänger sowie das Gewicht. Eine neue Retourennummer liest es nicht aus: geht das Paket unter einer neuen Nummer zurück, füge diese gesondert hinzu. Kontakt zu FAN oder dem Shop übernimmt Peek nicht.
+Eine neue Retourennummer liest Peek nicht aus: geht das Paket unter einer neuen Nummer zurück, füge diese gesondert hinzu. Kontakt zu FAN oder dem Shop übernimmt Peek nicht.
 
 ## Fragen zum FAN Courier International Tracking
 

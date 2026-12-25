@@ -3,7 +3,7 @@ title: SpeedX sledování zásilky: stavy, pokusy o doručení, kontakt
 description: Sledujte balík SpeedX v USA: jak vypadá sledovací číslo SPX, co znamenají stavy SpeedX, pokusy o doručení, fotografie a jak kontaktovat zákaznickou podporu.
 slug: speedx-sledovani-zasilky
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) je doručovací společnost poslední míle, která přiváží online objednávky až ke dveřím ve Spojených státech. Sledujte balík na [tracking.speedx.io](https://tracking.speedx.io/) nebo vložte jeho číslo do pole výše. Číslo pochází z obchodu, ve kterém jste objednali: SpeedX vytvoří štítek pro obchod, takže ho obchod má dříve, než SpeedX dostane samotný balík.
@@ -88,7 +88,7 @@ Kanály SpeedX pro příjemce v USA, jak jsou uvedeny na jeho [stránce podpory]
 
 [Peek](/) okamžitě určí SpeedX z čísla SPX kteréhokoli z obou tvarů, nebo z odkazu tracking.speedx.io, který toto číslo obsahuje.
 
-Čte vlastní sledovací stránku SpeedX a zobrazuje stav i každý sken s jeho městem na mapě v čase, kdy ho SpeedX zaznamenal, plus čas doručení a — pokud jej stránka SpeedX uvádí — odhadovaný den doručení. Vynechává doručovací fotografii, takže kvůli fotce se podívejte na stránku SpeedX. Dokud je balík na cestě, může trasa na vaší vlastní mapě končit ve vašem městě; sdílené odkazy ji neukazují. Když SpeedX přidá poznámku, kde byl balík ponechán, řádek doručení ji ponechá tak, jak je zapsána; na sdíleném odkazu se zobrazí jen "Delivered". Neexistuje žádné předání jinému dopravci, které by bylo třeba sledovat.
+Čte vlastní sledovací stránku SpeedX a zobrazuje stav i každý sken s jeho městem na mapě v čase, kdy ho SpeedX zaznamenal, plus čas doručení a — pokud jej stránka SpeedX uvádí — odhadovaný den doručení. Doručovací fotografii najdete na stránce SpeedX. Dokud je balík na cestě, může trasa na vaší vlastní mapě končit ve vašem městě; sdílené odkazy ji neukazují. Když SpeedX přidá poznámku, kde byl balík ponechán, řádek doručení ji ponechá tak, jak je zapsána; na sdíleném odkazu se zobrazí jen "Delivered". Neexistuje žádné předání jinému dopravci, které by bylo třeba sledovat.
 
 Dokud máte balík otevřený, nebo v den jeho doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, nebo až každé 2 minuty od 6:00 místního času v den, kdy SpeedX balík naskenuje do rozvozu, dokud odpovídá vlastní sledování SpeedX (pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Může vás upozornit, když se změní stav. Po dvou dnech bez novinek (12 hodin, dokud balík stále ukazuje "Label created" nebo "Received by carrier") kontroluje Peek každou hodinu a každých 6 hodin po sedmi dnech bez novinek ve stavu "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Po čtyřech dnech bez nového skenu, zatímco balík ukazuje "Label created", "Received by carrier" nebo "In transit", Peek uvede, že balík utichl, a odkáže na stránku podpory SpeedX ("Get help from SpeedX"). Balík, který stále ukazuje "Label created", takové upozornění nedostane: Peek uvede "The sender hasn’t handed it to SpeedX yet." Pokud stránka SpeedX neodpovídá, jiné zdroje sledování balíky SpeedX málokdy mají, takže se nic nového nemusí objevit, dokud nezačne odpovídat.
 

@@ -3,7 +3,7 @@ title: Seguimento CouriersPlease: números, estados e ajuda
 description: Acompanhe uma encomenda CouriersPlease na Austrália: formato do número de envio, estados, pontos HUBBED, nova entrega, Delivery Choices e reclamações.
 slug: seguimento-couriersplease
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A CouriersPlease (Couriers Please Pty Limited, parte do FMH Group) é uma transportadora australiana que entrega encomendas nas capitais e nos centros regionais da Austrália através de parceiros franchisados locais (*Franchise Partners*). Para acompanhar uma encomenda, introduza o número na [página de seguimento da CouriersPlease](https://www.couriersplease.com.au/tools-track) — que aceita até 10 números separados por vírgulas — ou cole-o na caixa acima. O número é fornecido pela loja ou pelo remetente que reservou o envio.
@@ -91,7 +91,7 @@ Avisos como `Delivery rescheduled` ou as entradas `Delivery instructions –` (n
 
 O [Peek](/) reconhece imediatamente a CouriersPlease nos números com o padrão `CP` (como `CPABC4829173640` ou `CPA48291736405`) e nas ligações de couriersplease.com.au/tools-track com `no=` ou `trackingCode=`. Não exige conta, código postal nem telefone. Se o número não começar por `CP`, cole a ligação de seguimento ou selecione CouriersPlease com «Alterar» ao adicionar ou «Alterar transportadora» numa encomenda já guardada.
 
-O Peek lê diretamente o sistema oficial da CouriersPlease e apresenta cada registo no texto inglês da transportadora, com a sua hora, o estado australiano quando indicado e a data prevista de entrega (*Delivery ETA*) assim que a encomenda ultrapassa o registo inicial (até à entrega ou devolução). Remove código HTML e ligações de suporte inseridas nos textos e não mostra morada do ponto de recolha, PIN HUBBED nem fotografia de entrega.
+O Peek lê diretamente o sistema oficial da CouriersPlease e apresenta cada registo no texto inglês da transportadora, com a sua hora, o estado australiano quando indicado e a data prevista de entrega (*Delivery ETA*) assim que a encomenda ultrapassa o registo inicial (até à entrega ou devolução).
 
 O Peek consulta diretamente a CouriersPlease até de 10 em 10 minutos enquanto tem a encomenda aberta ou no dia da entrega com alertas ativos, e de 2 em 2 minutos a partir das 6h00 hora local do estado do último registo no dia em que a CouriersPlease regista a saída para entrega (`Onboard for delivery`), enquanto o seu sistema responde; caso contrário, de hora a hora. Após 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», ou após dois dias sem novos registos, passa a verificar de hora a hora mesmo com o ecrã aberto, e de 6 em 6 horas após sete dias ainda em «Etiqueta criada». Quando recorre a serviços de seguimento, consulta de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia da entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

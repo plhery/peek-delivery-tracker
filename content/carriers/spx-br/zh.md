@@ -3,7 +3,7 @@ title: 巴西 SPX Express（Shopee Xpress）单号查询、状态与关税
 description: 查询巴西 SPX Express（Shopee）包裹：BR 单号格式、葡语轨迹状态、自提点取件、Remessa Conforme 税费及退款。
 slug: spx-express-baxi-chaxun
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 SPX Express（Shopee Xpress）是 Shopee 在巴西的自营官方物流网络，负责从卖家处揽收包裹并派送到收件人门口或合作自提点 Agência Shopee。Shopee 将该服务称为 *Entrega Padrão*（标准派送），你可以在 Shopee App 内查看订单、预计送达日及退款入口，也可以在 `spx.com.br` 输入运单号查询，或直接把单号粘贴到上方查询框中。
@@ -87,7 +87,7 @@ Shopee 说明收件人无法就物流查询或派送问题直接联系 SPX，这
 
 在 [Peek](/) 中粘贴 `BR` 加 12 位数字加 1 位数字或字母的运单号，即可立刻识别为 SPX Express Brazil；粘贴来自 `spx.com.br`（含 `/track?` 或 `/detail/`）的链接同样有效（即使短信中省略了 `https://`）。Peek 的 SPX 查询只接受 `BR` 运单号，不接受 Shopee 订单编号。
 
-Peek 读取与 `spx.com.br` 相同的轨迹源，展示标准阶段、SPX 的扫描节点、中心/枢纽/口岸地点和签收时间，还会保留网页端隐藏的部分节点（如到达最后物流中心或卖家处揽收失败）。Peek 不显示预计送达日、重量、自提点或本地合作商；分享链接中妥投仅显示“已签收”而不公开签收人姓名。口令、自提 PIN 与退款仍需在 Shopee App 查看。
+Peek 读取与 `spx.com.br` 相同的轨迹源，展示标准阶段、SPX 的扫描节点、中心/枢纽/口岸地点和签收时间，还会保留网页端隐藏的部分节点（如到达最后物流中心或卖家处揽收失败）。SPX 不提供预计送达日、重量、自提点或本地合作商；分享链接中妥投仅显示“已签收”而不公开签收人姓名。口令、自提 PIN 与退款仍需在 Shopee App 查看。
 
 在 SPX 尚未录入单号前，Peek 会显示“等待 SPX Express Brazil 更新”并持续查询；若两天后仍无记录，则会说明这一点，并提示境外包裹可能要过几天才会显示。在 Peek 账号中，此后只会在添加后第 3 天和第 7 天再次查询，满 14 天后不再查询，除非刷新包裹或打开其链接。包裹在途满 4 天无更新时，Peek 会提供指向 Shopee 客服页面的“向 SPX Express Brazil 寻求帮助”链接。
 

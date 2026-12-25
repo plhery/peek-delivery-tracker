@@ -3,7 +3,7 @@ title: Correos Express sledování zásilek: stavy, výdej a kontakt
 description: Sledování zásilky Correos Express ve Španělsku, Portugalsku a Evropě: 16- a 23místná čísla, španělské stavy česky, výdejny Punto Correos a telefony.
 slug: correos-express-sledovani-zasilek
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Sledujte balík Correos Express ve Španělsku, Portugalsku a po Evropě vložením svého 16místného nebo 23místného čistě číselného kódu zásilky do pole výše nebo na [s.correosexpress.com](https://s.correosexpress.com/). Correos Express je expresní balíkový dopravce španělské skupiny Correos a používá jiná čísla i sledování než národní pošta [Correos](carrier:correos-spain), jejíž kódy obsahují písmena; telefonická podpora ve Španělsku funguje na čísle 900 122 333 (nebo 913 277 020) a v Portugalsku na 229 762 810.
@@ -85,7 +85,7 @@ Kontaktní kanály uvedené na webech Correos Express k 9. říjnu 2026 (bez ang
 
 16místné číslo sdílí více dopravců, proto se [Peek](/) dotazuje nejpravděpodobnějších z nich; 23místné číslo ukazuje na Correos Express s výjimkou výše uvedeného případu Australia Post. Pokud Peek Correos Express nenabídne, zkontrolujte číslice. Vložte samotné číslo, nikoli odkaz.
 
-Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje aktualizace až každých 10 minut a od 6:00 místního času v den, kdy Correos Express naskenuje zásilku na rozvoz, až každé 2 minuty, dokud vlastní tracker Correos Express odpovídá (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Po dvou dnech bez novinek (12 hodinách u stavů „Label created“ nebo „Received by carrier“) kontroluje Peek jednou za hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na každý sken, důležité kroky nebo jen den doručení. Zobrazuje stav, odhadované doručení (pouze dokud je balík na cestě) a historii s polohou každého skenu na mapě. Nezobrazuje potvrzení o doručení, kontaktní údaje ani poznámky k doručení a nemůže za vás Correos Express kontaktovat.
+Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje aktualizace až každých 10 minut a od 6:00 místního času v den, kdy Correos Express naskenuje zásilku na rozvoz, až každé 2 minuty, dokud vlastní tracker Correos Express odpovídá (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. V den doručení Peek po několika hodinách bez zpráv kontroluje méně často. Po dvou dnech bez novinek (12 hodinách u stavů „Label created“ nebo „Received by carrier“) kontroluje Peek jednou za hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na každý sken, důležité kroky nebo jen den doručení. Zobrazuje stav, odhadované doručení (pouze dokud je balík na cestě) a historii s polohou každého skenu na mapě. Nemůže za vás Correos Express kontaktovat.
 
 ## Otázky ke sledování Correos Express
 

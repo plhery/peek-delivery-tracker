@@ -3,7 +3,7 @@ title: Hainan Airlines Cargo tracking: 880 AWB numbers & help
 description: Track a Hainan Airlines Cargo (HNA Cargo) air freight shipment: 880 IATA air waybill format, Mod-7 check digit, Cargo-IMP scans, transfer services and phone.
 slug: hainan-airlines-cargo-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 Track a **Hainan Airlines Cargo** (`HNA Cargo` / 海航货运) air freight shipment by pasting its `880` IATA master air waybill (MAWB) number into the box above. Founded in July 2010 and part of the New HNA Aviation Group (joined Liaoning Fangda Group on 8 December 2021), Hainan Airlines Cargo operates the belly-hold cargo business of 11 New HNA airlines across more than 600 aircraft, nearly 2,000 domestic and international routes and over 300 cities worldwide from headquarters in Haikou and Beijing. You can check an air waybill at [hnacargo.com/Portal2/AwbSearch.aspx](https://www.hnacargo.com/Portal2/AwbSearch.aspx) or follow it in Peek with direct automatic updates.
@@ -34,7 +34,7 @@ Hainan Airlines Cargo's AWB tracker (`/Portal2/AwbSearch.aspx`) prints each scan
 
 Further Cargo-IMP flight, transit, arrival, customs and delivery operations returned on the AWB scan table are classified automatically to "In transit", "At customs" and "Delivered" while preserving the station IATA code and exact operation wording.
 
-**Times and omitted details.** Scan clocks are local airport station wall-clock times with no UTC offset. Peek extracts the station IATA code, timestamp and operation wording (up to 100 events, newest first) and omits raw cargo weight, piece count, origin/destination summary and flight/routing table fields; Hainan Airlines Cargo provides no expected delivery date.
+**Times.** Scan clocks are local airport station wall-clock times with no UTC offset. Peek extracts the station IATA code, timestamp and operation wording (up to 100 events, newest first); Hainan Airlines Cargo provides no expected delivery date.
 
 ## Air cargo network, transfer services and hubs
 
@@ -67,7 +67,7 @@ For freight moved through a forwarder or e-commerce consolidator, contact your f
 - **An `880-` air waybill or `880<airport>` code:** Paste your AWB with its hyphen (for example `880-48291736`, invented) or origin airport code (`880PEK48291736`, invented) into [Peek](/). Peek shows "Detected carrier" for Hainan Airlines Cargo straight away and queries `hnacargo.com` directly.
 - **An 11-digit `880` number without a hyphen:** Keep the dash after `880`, or tap "Change" (or "Change carrier") and select **Hainan Airlines Cargo** (searching `HNA Cargo` or `海航货运` also finds it).
 
-Peek queries Hainan Airlines Cargo's AWB tracker directly and displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered", etc.), up to 100 scan events newest first, each 3-letter airport IATA station code and local station wall clocks. Peek omits raw weight, piece count, route summary and flight tables, and shows no expected delivery date. Tap "Open the Hainan Airlines Cargo website" to open `hnacargo.com`.
+Peek queries Hainan Airlines Cargo's AWB tracker directly and displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered", etc.), up to 100 scan events newest first, each 3-letter airport IATA station code and local station wall clocks. Tap "Open the Hainan Airlines Cargo website" to open `hnacargo.com`.
 
 While Hainan Airlines Cargo has no scans for your AWB yet, Peek shows "Waiting for Hainan Airlines Cargo" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while Hainan Airlines Cargo's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a shipment on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Hainan Airlines Cargo yet."
 

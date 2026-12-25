@@ -3,7 +3,7 @@ title: DPD UK izsekošana: statusi, Pickup punkti un kontakti
 description: Izsekojiet DPD UK sūtījumu ar paku numuru vai paziņojuma kartīti: statusu nozīme, 1 stundas Predict logi, 6 000+ Pickup punkti un 0121 275 0500.
 slug: dpd-uk-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DPD UK (Geopost un La Poste grupas daļa) piegādā pakas visā Apvienotajā Karalistē tiešsaistes veikaliem. Izsekojiet savu sūtījumu [DPD izsekošanas lapā](https://track.dpd.co.uk/) ar tā paku numuru (novērotajiem ir 14 cipari, daudzi sākas ar `1550` vai `1597`) vai „sorry we missed you“ kartītes numuru un pasta indeksu, vai ielīmējiet paku numuru lodziņā augstāk. Piegādes dienā DPD Predict nosūta vienas stundas piegādes logu SMS un e-pastā un ļauj pārvirzīt sūtījumu pie kaimiņa, uz drošu vietu vai uz vienu no vairāk nekā 6 000 DPD Pickup punktiem.
@@ -38,7 +38,7 @@ DPD UK izsekošana ir tikai angļu valodā. Šīs ir rindas, ko rāda lielākā 
 | `As requested, your parcel will now be delivered on Thu 05 November 2026 at 11:00` | Jūs izvēlējāties citu piegādes dienu, reizēm ar stundu. Diena un stunda atšķiras. | Paliek iepriekšējais statuss |
 | `Your parcel will be with you today`, `Your parcel will be with you today between 14:18 and 15:18` | Šodien nodots piegādei, norādot sagaidāmo stundu, kad DPD to sniedz. Stundas atšķiras. | „Out for delivery“ |
 | `As requested, your parcel will now be left in your selected safe place` | Jūs (vai Jūsu DPD lietotnes iestatījumi) izvēlējāties drošu vietu, un šoferis to atstās tur. | Paliek iepriekšējais statuss |
-| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Šoferis nevarēja piegādāt un atgriezīsies DPD nosauktajā dienā; diena atšķiras. DPD rindā ir arī šofera vārds, ko Peek izlaiž. | „Delivery attempted“ |
+| `We missed you. Your driver won't be back today but we'll be back Wed 28 October with your parcel` | Šoferis nevarēja piegādāt un atgriezīsies DPD nosauktajā dienā; diena atšķiras. DPD rindā ir arī šofera vārds. | „Delivery attempted“ |
 | `Your parcel has been delivered` | Piegādāts. Virsraksts pievieno laiku un dienu. | „Delivered“ |
 | `Your parcel is waiting for you at home (left in safe place)` | Piegādāts un atstāts Jūsu drošajā vietā. | „Delivered“ |
 | `Your delivery has been cancelled` | Sūtītājs atcēla piegādi. DPD lūdz sazināties ar nosaukto veikalu. | „Needs attention“ |
@@ -82,7 +82,7 @@ Pēc dpd.co.uk 2026. gada 14. novembra datiem:
 
 DPD UK skenējumos nav laika joslas: Peek tos lasa pēc Apvienotās Karalistes laika, rāda Jūsu laika joslā un uzrāda paša DPD vēsturi. Vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar „Times are in your time zone:“ un tās nosaukumu. Statusi saglabā DPD angļu valodas formulējumu, un atcelta piegāde rādās kā „Needs attention“. Peek var Jums paziņot, kad statuss mainās.
 
-DPD nenorāda vietu saviem skenējumiem, un Peek nelasa DPD paredzamo dienu vai Predict logu. Tas izlaiž Jūsu datus, atsauces un piegādes fotoattēlus. Peek rāda veikalu, kas pasūtīja piegādi, kā „From …“, kā to nosauc DPD lapa, izņemot sūtījumam, ko sūtītājs nodeva Pickup Shop punktā: konts, kas pasūtīja šo etiķeti, to nenosūtīja (uz atgriešanas etiķetes tas ir veikals, uz kuru sūtījums atgriežas). DPD atkārtoti izmanto numurus pēc dažiem mēnešiem, tāpēc vecs numurs var rādīt jaunāku sūtījumu.
+DPD nenorāda vietu saviem skenējumiem. Peek rāda veikalu, kas pasūtīja piegādi, kā „From …“, kā to nosauc DPD lapa, izņemot sūtījumam, ko sūtītājs nodeva Pickup Shop punktā: konts, kas pasūtīja šo etiķeti, to nenosūtīja (uz atgriešanas etiķetes tas ir veikals, uz kuru sūtījums atgriežas). DPD atkārtoti izmanto numurus pēc dažiem mēnešiem, tāpēc vecs numurs var rādīt jaunāku sūtījumu.
 
 Kamēr sūtījums Jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz reizei ik pēc 10 minūtēm vai līdz reizei ik pēc 2 minūtēm (ik pēc 5, kad pārbaude atver DPD UK izsekošanu pārlūkprogrammā) no 6:00 pēc Apvienotās Karalistes laika dienā, kad DPD norāda, ka sūtījums ir nodots piegādei, kamēr atbild paša DPD UK izsekošanas rīks; citādi reizi stundā. Piegādes dienā Peek pēc dažām stundām bez jaunumiem pārbauda retāk. Caur izsekošanas servisiem Peek pārbauda reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz reizei ik pēc 15 minūtēm dienā, kad sūtījums ir nodots piegādei, ar to pašu nosacījumu. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tā paziņojumi var aptvert katru skenējumu, tikai svarīgus soļus (piegādi, saņemšanu, muitu, neveiksmīgus mēģinājumus un atgriešanu) vai tikai piegādes dienu. Tas nevar Jūsu vietā mainīt piegādi: izmantojiet DPD izsekošanas lapu vai lietotni.
 

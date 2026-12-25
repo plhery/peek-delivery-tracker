@@ -3,7 +3,7 @@ title: STO Express Sendungsverfolgung: 申通快递 Nummern & Status
 description: STO Express (申通快递) Paket in China verfolgen: wie die Nummern aussehen, was 签收 und die STO-Scans bedeuten, Abholstationen und Kontakt zu STO.
 slug: sto-express-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) ist ein 1993 gegründeter chinesischer Expressdienst und bezeichnet sich als Chinas erstes privates Expressunternehmen. Eine STO-Nummer gehört meist zu einem Paket innerhalb Chinas — oft einer Online-Bestellung auf dem Weg zu dir, zu Bekannten oder zum Lager eines Weiterleiters. Du verfolgst sie auf [der STO-Website](https://www.sto.cn/pc) im Feld `查快递` (nur auf Chinesisch) oder direkt im Feld oben.
@@ -52,7 +52,7 @@ STO gibt an, mit seinem Netz 99,7 % der Gemeinden in China zu erreichen. Laut Se
 - an eine Annahmestelle (`代收点`) oder einen Abholautomaten (`自提柜`) im Gebiet der Adresse;
 - auf eine andere von dir oder dem Absender gewünschte Weise.
 
-Ist das Paket mit unversehrter Außenverpackung auf eine dieser Arten zugestellt, gilt die Leistung laut Vertrag als erbracht. „Abholbereit“ in Peek ist daher normal: Das Paket wartet an einer Station oder in einem Locker in der Nähe. Der Abholcode (`取件码`) steht im eigenen STO-Tracking, nicht in Peek.
+Ist das Paket mit unversehrter Außenverpackung auf eine dieser Arten zugestellt, gilt die Leistung laut Vertrag als erbracht. „Abholbereit“ in Peek ist daher normal: Das Paket wartet an einer Station oder in einem Locker in der Nähe. Der Abholcode (`取件码`) steht im eigenen STO-Tracking.
 
 Um Empfängerdaten zu ändern, bietet STOs Online-Kundenservice ein eigenes Thema (`修改收件人信息`): Frage dort nach (Kontakt unten) oder beim Verkäufer.
 
@@ -107,7 +107,7 @@ STO hat das Paket noch nicht gescannt, die Nummer ist falsch oder der Versand li
 
 ### Wo finde ich den Abholcode für mein STO-Paket?
 
-Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Den Abholcode (`取件码`) zeigt Peek nicht; es zeigt `At a parcel station for collection` oder `In a parcel locker for collection`, sobald das Paket auf dich wartet.
+Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Peek zeigt `At a parcel station for collection` oder `In a parcel locker for collection`, sobald das Paket auf dich wartet.
 
 ### Wie erreiche ich STO Express?
 

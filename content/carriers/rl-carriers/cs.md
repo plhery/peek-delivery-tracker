@@ -3,7 +3,7 @@ title: R+L Carriers sledování: PRO čísla, stavy a reklamace
 description: Sledujte nákladní zásilku R+L Carriers podle PRO čísla: formát a kontrolní číslice, Shipment Delayed a Not Found, 800-543-5589 a reklamace.
 slug: rl-carriers-sledovani-zasilek
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Sledujte nákladní zásilku R+L Carriers (R&L Carriers) v USA pomocí jejího PRO čísla: devět číslic nebo dvě písmena a sedm číslic končících kontrolní číslicí (někdy zapsané s pomlčkou nebo úvodním `I`). Vložte PRO do pole výše nebo zadejte až 25 PRO čísel či ID požadavků na vyzvednutí na stránce sledování zásilek na rlcarriers.com. Pokud má náklad zpoždění, chybí nebo je poškozen, začněte u obchodu nebo odesílatele, který přepravu objednal, nebo zavolejte R+L Carriers na 800-543-5589.
@@ -83,7 +83,7 @@ Tvar devítimístného PRO Peeku neřekne, že patří R+L: devět číslic sed�
 
 S `I` na začátku číslo sedí k R+L Carriers a Australia Post: Peek se zeptá R+L, ne Australia Post, a zařadí zásilku pod R+L, když R+L PRO zná. Funguje i odkaz na stránku sledování zásilek R+L s PRO v něm (`pro=`): Peek ihned určí R+L („Detected carrier“).
 
-Peek se ptá vyhledávače R+L jen podle PRO: bez účtu nebo PSČ. Ukazuje stav, každý řádek (s městem a státem terminálu, když je řádek uvádí), očekávaný den doručení a hmotnost ve vašich jednotkách (R+L udává libry). Ukazuje vám jméno příjemce a, dokud je zásilka na cestě, město příjemce na mapě (sdílený odkaz vynechává obojí). Vynechává počet kusů, reference, odesílatele, číslo nákladního listu a dokumenty. Vyhledávač R+L nedává Peeku žádný doklad o doručení. „Open the R+L Carriers website“ na stránce zásilky otevře PRO ve vyhledávači R+L.
+Peek se ptá vyhledávače R+L jen podle PRO: bez účtu nebo PSČ. Ukazuje stav, každý řádek (s městem a státem terminálu, když je řádek uvádí), očekávaný den doručení a hmotnost ve vašich jednotkách (R+L udává libry). Ukazuje vám jméno příjemce a, dokud je zásilka na cestě, město příjemce na mapě (sdílený odkaz vynechává obojí). Vyhledávač R+L nedává Peeku žádný doklad o doručení. „Open the R+L Carriers website“ na stránce zásilky otevře PRO ve vyhledávači R+L.
 
 Když vyhledávač R+L není dostupný nebo nemůže zásilku přečíst, ptá se Peek [sledovacích služeb](guide:universal-tracker) a zobrazuje jejich historii jejich vlastními slovy.
 

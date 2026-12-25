@@ -3,7 +3,7 @@ title: TForce Freight tracking: PRO numbers, statuses and claims
 description: Track TForce Freight (formerly UPS Freight) by 9-digit PRO or PARS number: US/Canada LTL status meanings, home delivery appointments, claims and 800-333-7400.
 slug: tforce-freight-tracking
 published: 2026-11-03
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 TForce Freight (formerly UPS Freight) is an LTL freight carrier moving pallets and heavy shipments across the United States, all of Canada and over 600 points in Mexico. Track a delivery with the 9-digit PRO number (or 13-digit `2205` Canadian PARS number) from your shop or shipper in the box above, or look it up by PRO, BOL or PO number on www.tforcefreight.com.
@@ -99,7 +99,7 @@ TForce's pages quoted here, all on www.tforcefreight.com: Tracking; Fact Sheet; 
 
 A PRO's shape doesn't tell Peek it's TForce's: nine digits fit TNT and XPO too. Paste it all the same: Peek follows more than 5,500 carriers. While "Checking tracking services…" shows, Peek asks all three at once, then tracking services if none knows it; if TForce alone has the freight, its name shows with "has this parcel", and if several know it, you choose. For a PARS number, Peek asks TForce; for an eight-digit PRO, Peek asks only tracking services. Or press "Change" and pick TForce Freight under "Fits this number", or use "Change carrier" later. A link to TForce's tracker (`proNumbers=`) or the UPS Freight tracker (`TrackProNumber=`) names TForce at once ("Detected carrier").
 
-Peek asks TForce's tracker by the PRO alone. It shows the status, each line with its town and state, the estimated delivery day, the destination country on the shipment's map, the weight in your own units and, only to you, the recipient's town on the map and name under "Recipient"; it leaves out the shipper, the appointment, BOL and PO numbers and the piece count, and gets no proof of delivery. "Open the TForce Freight website" opens your number on TForce's tracker, or for a PARS number the PRO in it. If that tracker can't be reached or asks for a CAPTCHA, Peek asks [tracking services](guide:universal-tracker).
+Peek asks TForce's tracker by the PRO alone. It shows the status, each line with its town and state, the estimated delivery day, the destination country on the shipment's map, the weight in your own units and, only to you, the recipient's town on the map and name under "Recipient". "Open the TForce Freight website" opens your number on TForce's tracker, or for a PARS number the PRO in it. If that tracker can't be reached or asks for a CAPTCHA, Peek asks [tracking services](guide:universal-tracker).
 
 TForce gives each line its service center's local time, with no time zone. Peek reads it on the clock of the line's town, else of its state or province when Peek can tell which one it is (the main clock where there are several), else of a line next to it or of where the freight is going, else on Eastern time, and shows it in your device's time zone.
 

@@ -3,7 +3,7 @@ title: ECMS Express izsekošana: numuri, skenējumi un piegāde
 description: Izseko ECMS Express (易客满) sūtījumu: kā izskatās 16 rakstzīmju numuri, ko nozīmē skenējumi, kas piegādā un kā sazināties ar ECMS.
 slug: ecms-express-sutijuma-sekosana
 published: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ECMS Express (易客满, arī ECMS Global) ir starptautisks eksprespārvadājumu uzņēmums, kas pārvadā sūtījumus internetveikalu uzdevumā. Ja veikals nosūtīja tavu pasūtījumu ar ECMS, tavam numuram ir 16 rakstzīmes un tas sākas ar EC, ES, AP vai AX: ielīmē to lodziņā augstāk. ECMS pārved sūtījumu pāri robežai un cauri muitai, bet pēc tam to piegādā vietējais pārvadātājs.
@@ -96,7 +96,7 @@ ECMS lapā Contact Us norādīti šie numuri angliski runājošām valstīm bez 
 
 ECMS attēla pārbaude ir viencipara skaitļu saskaitīšanas vai atņemšanas piemērs. Peek to nolasa pats un neveiksmes gadījumā mēģina vēl vienu reizi ar jaunu attēlu. Ja ECMS joprojām neatbild, Peek pa to laiku jautā izsekošanas servisiem un rāda to rīcībā esošo vēsturi viņu pašu vārdiem.
 
-Peek rāda statusu, katru skenējumu ar pilsētu, reģionu un valsti, kā arī galamērķa valsti, jaunākos sākumā, ar visiem laikiem tavas ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar „Times are in your time zone:“ un tās nosaukumu. Tas izlaiž veikala atsauces numuru un jebkādas maksājumu saites ECMS ierakstā un nerāda svaru vai paredzamo piegādes datumu.
+Peek rāda statusu, katru skenējumu ar pilsētu, reģionu un valsti, kā arī galamērķa valsti, jaunākos sākumā, ar visiem laikiem tavas ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar „Times are in your time zone:“ un tās nosaukumu.
 
 Kad ECMS ieraksts nosauc vietējo pārvadātāju, ko Peek pazīst, Peek rāda „Delivery with“ šo pārvadātāju kopā ar tā numuru, kad ECMS skenējumi tādu dod. Kamēr šim pārvadātājam ir tikai paziņojums par sūtījumu bez sava skenējuma, tā vietā rādās „Announced to …, not received yet“. Ja Peek nolasa šī pārvadātāja paša izsekotāju, tas jautā arī tam, un līdzko tas parāda skenējumu, kas ir vismaz tikpat jauns kā pēdējais ECMS, Peek turpina izsekot sūtījumu tur un saglabā ECMS skenējumus. Citādi pievieno „LM Tracking No.“ kā atsevišķu sūtījumu: Peek izseko vairāk nekā 5 500 pārvadātāju.
 

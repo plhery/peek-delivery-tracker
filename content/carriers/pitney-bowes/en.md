@@ -3,7 +3,7 @@ title: Pitney Bowes tracking: UPAA, UPBE and PBX numbers explained
 description: Track a Pitney Bowes parcel, such as an eBay order sent abroad: what UPAA, UPBE and PBX numbers look like, what its tracker's lines mean and who delivers it.
 slug: pitney-bowes-tracking
 published: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 Pitney Bowes ships parcels to other countries: in Peek's code, its numbers belong to eBay parcels from the United States and the United Kingdom, and to its other parcels going abroad. In the histories Peek's code holds, the parcel goes through a Pitney Bowes shipping centre, then on to the buyer's country, where a partner, such as that country's post, delivers it. The number starts with UPAA, UPBE or PBX and comes from the seller or the marketplace: paste it in the box above. Pitney Bowes's own tracker is at trackpb.shipment.co.
@@ -102,7 +102,7 @@ Pitney Bowes ships the parcel for the seller or the marketplace, so ask them fir
 
 [Peek](/) names Pitney Bowes at once from a UPAA, UPBE or PBX number ("Detected carrier") and asks its tracker by that number alone: no postcode or account. A tracking link from trackpb.shipment.co or parceltracking.pb.com works too. If all you have is the seller's first-leg number or the post's number, paste it all the same: Peek follows more than 5,500 carriers. Picking Pitney Bowes with "Change" for another shape doesn't help: Peek says it "doesn’t issue numbers like this one".
 
-Peek shows the status, each line with its place, and the weight in your own units (the tracker gives pounds and ounces). It leaves out the next carrier's link and number. The tracker gives no expected delivery date or proof of delivery, so Peek shows neither. "Open the Pitney Bowes website", on the parcel's page, opens the number on Pitney Bowes's tracker.
+Peek shows the status, each line with its place, and the weight in your own units (the tracker gives pounds and ounces). The next carrier's link and number are on Pitney Bowes's page. The tracker gives no expected delivery date or proof of delivery, so Peek shows neither. "Open the Pitney Bowes website", on the parcel's page, opens the number on Pitney Bowes's tracker.
 
 Peek doesn't hand the parcel over to the post: the post's scans reach you through Pitney Bowes's tracker. When that tracker can't be reached or can't read the parcel, Peek asks tracking services and shows their history, in their own words.
 

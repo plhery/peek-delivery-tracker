@@ -3,7 +3,7 @@ title: GOFO France tracking: GFFR numbers, statuses and help
 description: Track a GOFO parcel in France: what GFFR and CIFR numbers look like, what GOFO's French statuses mean, and who to ask when a parcel is late or lost.
 slug: gofo-france-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GOFO France is the French network of GOFO, a parcel carrier with networks in several countries, and it delivers parcels within France. Peek's carrier list also knows it as CIRRO Parcel France. Its tracking numbers start with `GFFR` or `CIFR`: track one on [GOFO's French tracking page](https://www.gofo.com/fr/tracking-results/), or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -57,7 +57,7 @@ GOFO offers no pickup point, no change of delivery date and no return on request
 
 **Late.** Under EU consumer rules, a shop must deliver within 30 days unless you agreed on another time. If it doesn't, give it an extra, reasonable deadline; if that passes too, you can cancel the order and get your money back.
 
-**Marked `Livré` but not there.** First look at the proof of delivery on GOFO's tracking page: it says where the parcel was left, sometimes with a photo (Peek shows no delivery photos). Check your letterbox, ask your neighbours or the building's caretaker, then report it to GOFO quickly; photos of the outside and entrance of your home or building can speed up its investigation but aren't required. The shop is responsible for delivering your order: it's up to the shop to contact the carrier and prove the parcel was delivered, and if it can't, to send the item again or refund you. More in [delivered but not received](guide:delivered-not-received).
+**Marked `Livré` but not there.** First look at the proof of delivery on GOFO's tracking page: it says where the parcel was left, sometimes with a photo. Check your letterbox, ask your neighbours or the building's caretaker, then report it to GOFO quickly; photos of the outside and entrance of your home or building can speed up its investigation but aren't required. The shop is responsible for delivering your order: it's up to the shop to contact the carrier and prove the parcel was delivered, and if it can't, to send the item again or refund you. More in [delivered but not received](guide:delivered-not-received).
 
 **Damaged.** The shop is responsible for any damage from dispatch until you receive the parcel, even if it happened in transport. When you can, check the parcel in front of the driver. More in [damaged parcels](guide:damaged-parcel).
 
@@ -84,7 +84,7 @@ Peek shows the status, history with the place GOFO names for each scan, delivery
 
 Until GOFO lists a first scan on a parcel filed under GOFO France, Peek shows "Waiting for GOFO France" and keeps asking rather than calling the number unknown at once. If GOFO still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
-If GOFO lists the shipment but hasn't scanned it yet, it knows the number: Peek keeps checking and shows "Waiting for GOFO France", with no request to check the number. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point; Peek shows no weight, delivery photos, recipient verification details or GOFO's notices. It can't contact GOFO or the shop for you.
+If GOFO lists the shipment but hasn't scanned it yet, it knows the number: Peek keeps checking and shows "Waiting for GOFO France", with no request to check the number. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point. It can't contact GOFO or the shop for you.
 
 ## Questions about GOFO tracking
 

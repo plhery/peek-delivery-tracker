@@ -3,7 +3,7 @@ title: Suivi Singapore Post (SingPost) : numéros et statuts
 description: Suivre un colis Singapore Post (SingPost) : format d’un numéro SG, signification des statuts, livraison en Europe, douane et qui contacter.
 slug: suivi-singapore-post
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Singapore Post (SingPost) est issue du service postal national de Singapour, dont l’histoire remonte à 1858, et achemine aujourd’hui des lettres et des colis e-commerce vers plus de 220 destinations. Suis un envoi sur la page [Track Your Item](https://www.singpost.com/track-items) de SingPost, dans l’application SingPost Mobile App, ou en collant le numéro dans le champ ci-dessus. Le numéro figure sur le reçu ou le bordereau remis à l’expéditeur lors du dépôt : pour un achat en ligne, demande-le à la boutique.
@@ -91,7 +91,7 @@ Les canaux publiés par SingPost :
 
 Un numéro `CNSGS` ne désigne pas Singapore Post par sa seule forme : Peek interroge d’abord (« Vérification des services de suivi… »), puis affiche « Singapore Post a ce colis. » lorsqu’un service de suivi le trouve chez Singapore Post. S’il n’y est pas encore, la ligne sous le numéro indique « pas encore trouvé · Peek continue de vérifier » ; choisis Singapore Post avec « Changer » pour que Peek interroge SingPost lui-même.
 
-Peek affiche chaque scan dans le libellé anglais de SingPost avec son lieu, et range les mentions du tableau ci-dessus dans ses propres étapes, comme « En transit » ou « À la douane ». Il omet le motif que SingPost peut ajouter sous un scan, et n’affiche ni date de livraison prévue, ni poids, ni code de retrait POPStation, ni nom de signataire. Les scans Speedpost étant transmis sans fuseau horaire, Peek lit chacun à l’heure du lieu indiqué ou des scans voisins (celle du pays de destination une fois un scan d’arrivée enregistré), sinon à l’heure de Singapour.
+Peek affiche chaque scan dans le libellé anglais de SingPost avec son lieu, et range les mentions du tableau ci-dessus dans ses propres étapes, comme « En transit » ou « À la douane ». Les scans Speedpost étant transmis sans fuseau horaire, Peek lit chacun à l’heure du lieu indiqué ou des scans voisins (celle du pays de destination une fois un scan d’arrivée enregistré), sinon à l’heure de Singapour.
 
 Lorsque SingPost indique le pays de destination, ou n’en indique aucun et que tu suis le colis hors de Singapour, Peek interroge aussi la poste de ce pays avec le même numéro `SG` : [DHL](carrier:dhl) en Allemagne, [La Poste](carrier:la-poste) en France, [Poste Italiane](carrier:poste-italiane) en Italie, [Correos](carrier:correos-spain) en Espagne, [PostNL](carrier:postnl) (seulement avec ton code postal), [bpost](carrier:bpost), la [Poste autrichienne](carrier:austrian-post), la [Poste suisse](carrier:swiss-post), [Poczta Polska](carrier:poczta-polska), [CTT](carrier:ctt) au Portugal, PostNord en Suède et au Danemark, [Royal Mail](carrier:royal-mail), An Post, [USPS](carrier:usps), [Postes Canada](carrier:canada-post) et [Australia Post](carrier:australia-post). Peek bascule sur cette poste dès qu’elle affiche des scans plus récents, tout en conservant l’historique de SingPost. À l’inverse, Singapour comme pays de destination ne suffit pas pour que Peek interroge Singapore Post : il le fait lorsque le transporteur acheminant le colis désigne SingPost comme livreur, comme peut le faire Janio.
 

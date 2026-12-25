@@ -3,7 +3,7 @@ title: Śledzenie GOFO Spain: kody GFES i CIES, 3 próby
 description: Śledź paczkę GOFO Spain (GOFO Express): kody GFES i CIES, hiszpańskie statusy, 3 próby, 2 tygodnie przechowywania, zdjęcia POD i kontakt.
 slug: sledzenie-gofo-spain
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 GOFO Spain to hiszpański oddział GOFO — założonego w USA w sierpniu 2023 roku operatora logistyki ostatniej mili, współpracującego z firmami doręczeniowymi w Stanach Zjednoczonych, Kanadzie, Francji, Holandii, Włoszech i Hiszpanii. W Hiszpanii GOFO doręcza przesyłki dla marek e-commerce, sklepów i operatorów logistycznych; po trzech nieudanych próbach paczka wraca do centrum dystrybucyjnego i jest tam przechowywana przez dwa tygodnie. Przesyłkę sprawdzisz na [stronie śledzenia GOFO Spain](https://www.gofo.com/es/tracking-results/) albo wklejając numer w pole powyżej.
@@ -64,13 +64,13 @@ Oficjalne kontakty opublikowane na [GOFO Spain Customer Support](https://www.gof
 
 [Peek](/) automatycznie rozpoznaje `GFES` + 13 lub 14 cyfr (`GFES26482917364052`, cyfry zmyślone — spełniające sumę kontrolną GOFO Europe) oraz `CIES` + 13 lub 14 cyfr (`CIES4829173640582`) jako GOFO Spain z wysoką pewnością, a także wklejone linki `gofo.com/es/...?id=`. Jeśli trzeba wybrać GOFO Spain ręcznie, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki (wyszukanie „GOFO ES” też go znajdzie).
 
-Peek odczytuje bezpośrednio tracker GOFO Spain i wyświetla etap („Zarejestrowana”, „W transporcie”, „W doręczeniu”, „Próba doręczenia”, „Wymaga uwagi”, „Zwrócona nadawcy”, „Dostarczona”), hiszpańskie opisy skanów z miejscowością, godzinę doręczenia oraz przewidywany dzień dostawy, gdy GOFO go podaje. Kody operacji wyznaczają etap; Peek nie pokazuje ich ani nazwy usługi. Skany mają strefę czasową miejsca w Hiszpanii i są pokazywane w czasie twojego urządzenia. Peek pomija szczegóły dostawy, zdjęcia POD (otwórz [gofo.com/es/](https://www.gofo.com/es/), by je obejrzeć), referencje osobiste, weryfikacje odbiorcy, nieopisane wagi i komunikaty portalu.
+Peek odczytuje bezpośrednio tracker GOFO Spain i wyświetla etap („Zarejestrowana”, „W transporcie”, „W doręczeniu”, „Próba doręczenia”, „Wymaga uwagi”, „Zwrócona nadawcy”, „Dostarczona”), hiszpańskie opisy skanów z miejscowością, godzinę doręczenia oraz przewidywany dzień dostawy, gdy GOFO go podaje. Kody operacji wyznaczają etap; Peek ich nie pokazuje. Skany mają strefę czasową miejsca w Hiszpanii i są pokazywane w czasie twojego urządzenia. Aby obejrzeć zdjęcia z doręczenia, otwórz [gofo.com/es/](https://www.gofo.com/es/).
 
 Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut; w dniu, gdy GOFO Spain pokaże `El paquete está en reparto`, co 2 minuty od 6:00 według zegara najnowszego skanu GOFO Spain, dopóki tracker GOFO Spain odpowiada. Poza tym sprawdza co godzinę. Po 12 godzinach wyłącznie na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika”, albo po dwóch dniach bez zmian, sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy tracker GOFO Spain nie odpowiada i Peek korzysta wyłącznie z zewnętrznych usług śledzenia, sprawdza co godzinę, co 3 godziny po dniu ciszy i do co 15 minut w dniu, w którym paczka jest w doręczeniu, gdy masz paczkę otwartą lub masz włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Gdy najnowszy skan ma cztery dni, a przesyłka nadal widnieje jako „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Na stronie paczki pojawia się wtedy napis: „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”, wraz z linkiem „Poproś przewoźnika GOFO Spain o pomoc” do strony kontaktowej GOFO Spain. Po trzech tygodniach bez nowego skanu widnieje komunikat: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.” Przesyłka, przy której widać tylko `Pedido recibido`, nie dostaje żadnego z tych dwóch komunikatów: Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi GOFO Spain.”
 
-Możesz wybrać powiadomienia: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek tylko monitoruje śledzenie — nie wyświetla zdjęć POD w aplikacji, nie przełoży doręczenia ani nie złoży reklamacji w GOFO Spain w twoim imieniu.
+Możesz wybrać powiadomienia: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek tylko monitoruje śledzenie — nie przełoży doręczenia ani nie złoży reklamacji w GOFO Spain w twoim imieniu.
 
 ## Pytania o śledzenie GOFO Spain
 

@@ -3,7 +3,7 @@ title: Tracking Early Bird: stati, consegna mattutina e locker
 description: Traccia un pacco Early Bird in Svezia: dove trovare il numero, significato degli stati, consegna notturna, locker iBoxen e contatti.
 slug: tracking-early-bird
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Early Bird è un corriere svedese. I suoi fattorini portano gli ordini online insieme al giornale del mattino, quindi il pacco arriva di solito di notte o molto presto al mattino, davanti alla porta o nella cassetta delle lettere. Traccialo sulla [pagina Track & help di Early Bird](https://earlybird.se/en/track-and-help) (in svedese su earlybird.se/spara-och-hjalp), tramite il link nell'SMS o nell'e-mail di Early Bird, oppure incollando il numero nel box qui sopra. Il numero si trova nel messaggio di Early Bird o nei dati d'ordine del negozio.
@@ -89,7 +89,7 @@ La [pagina Contact us di Early Bird](https://earlybird.se/en/contact-us) non ele
 - **Un altro riferimento.** Incollalo comunque: Peek traccia oltre 5.500 corrieri. Per seguirlo con Early Bird premi «Cambia» e cerca Early Bird (o usa «Cambia corriere» in seguito). Per Early Bird Peek accetta 8–30 lettere e cifre, e un codice di 20 cifre che inizia con `00` richiede una cifra di controllo valida; altrimenti segnala che Early Bird «non emette numeri come questo».
 - **Non ancora presente.** Un pacco registrato sotto Early Bird mostra «In attesa di Early Bird» finché non compare, e Peek continua a chiedere. Se Early Bird indica un codice errato, Peek mostra «Controlla il numero di tracciamento».
 
-**Cosa mostra Peek.** Ogni tappa nella dicitura inglese di Early Bird (le vecchie restano in svedese), con orario, nome del terminal e ora di consegna. La prenotazione appare come «Etichetta creata», la ricezione come «Preso in carico», terminal e trasferimento al locker come «In transito», tentativi falliti come «Tentativo di consegna», locker come «Pronto per il ritiro» e consegna o ritiro come «Consegnato». Un nuovo tentativo mantiene lo stato precedente. Peek non mostra il giorno previsto né il nome del locker: il giorno è nel link di SMS/e-mail, il locker nel messaggio e nell'app iBoxen.
+**Cosa mostra Peek.** Ogni tappa nella dicitura inglese di Early Bird (le vecchie restano in svedese), con orario, nome del terminal e ora di consegna. La prenotazione appare come «Etichetta creata», la ricezione come «Preso in carico», terminal e trasferimento al locker come «In transito», tentativi falliti come «Tentativo di consegna», locker come «Pronto per il ritiro» e consegna o ritiro come «Consegnato». Un nuovo tentativo mantiene lo stato precedente. Il giorno previsto è nel link di SMS/e-mail, il nome del locker nel messaggio e nell'app iBoxen.
 
 **Quando subentra un altro corriere.** Il tracciamento Early Bird rimanda a quel corriere. Peek ne riconosce tre: PostNord, DSV e DB Schenker (registrato sotto [DSV](carrier:dsv)). La scheda mostra «Consegna con PostNord» o «Consegna con DSV» e Peek segue quel corriere con lo stesso numero appena registra scansioni nuove. Finché quel corriere ha solo l'annuncio senza scansioni proprie, appare «Annunciato a PostNord, non ancora ricevuto» o «Annunciato a DSV, non ancora ricevuto».
 

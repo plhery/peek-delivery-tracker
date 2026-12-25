@@ -3,7 +3,7 @@ title: Urmărire colet FAN Courier International: AWB și statusuri
 description: Urmărește un colet FAN Courier International: cum arată AWB-ul, ce înseamnă statusurile de pe fancourier.eu, lockere, livrări ratate, reclamații și contact.
 slug: fan-courier-international-urmarire-awb
 published: 2026-11-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International este serviciul FAN Courier pentru livrări transfrontaliere, gândit pentru magazinele online care vând în alte țări din Europa. Coletele circulă pe șosea, printr-o rețea de parteneri internaționali, iar trackingul e separat de cel al FAN Courier din țară: introduci AWB-ul pe [pagina „Află unde este expediția ta” de pe fancourier.eu](https://fancourier.eu/ro/urmareste-comanda). AWB-ul ți-l dă magazinul care a trimis coletul. Îl poți lipi și în căsuța de mai sus.
@@ -94,7 +94,7 @@ Dacă cea mai nouă scanare are patru zile și coletul e încă în „Label cre
 
 Peek te poate anunța la fiecare scanare („Every scan”), doar la pașii importanți („Important steps”) sau doar la livrare („Delivery only”).
 
-Peek nu arată o zi estimată de livrare și nici numele lockerului, și lasă deoparte numele expeditorului și al destinatarului și greutatea coletului. Nu preia singur un AWB de retur din trackingul FAN: dacă coletul se întoarce cu un număr nou, adaugă-l în Peek ca să-l urmărești. Peek nu poate contacta FAN sau magazinul în locul tău.
+Peek nu preia singur un AWB de retur din trackingul FAN: dacă coletul se întoarce cu un număr nou, adaugă-l în Peek ca să-l urmărești. Peek nu poate contacta FAN sau magazinul în locul tău.
 
 ## Întrebări despre urmărirea FAN Courier International
 

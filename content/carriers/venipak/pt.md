@@ -3,7 +3,7 @@ title: Seguimento Venipak: estados, cacifos e entregas falhadas
 description: Acompanhe uma encomenda Venipak na Lituânia, Letónia ou Estónia: número de seguimento, estados, cacifos, pontos de recolha, entrega falhada e contactos.
 slug: seguimento-venipak
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Venipak é uma transportadora que entrega encomendas de lojas online na Lituânia, na Letónia e na Estónia, em casa, num dos seus cacifos automáticos ou num ponto de recolha. Introduza o número na página de seguimento da Venipak do seu país ou cole-o na caixa acima. O número vem da loja ou, na Lituânia, por SMS da própria Venipak.
@@ -89,7 +89,7 @@ Se passarem quatro dias sem novas atualizações enquanto a encomenda continua e
 
 O Peek pode mostrar o cacifo ou ponto de recolha onde a encomenda aguarda, com a respetiva cidade. Pode receber notificações para «Todos os registos», «Passos importantes» ou «Só a entrega».
 
-A Venipak não indica data prevista de chegada nem peso. O Peek omite as coordenadas de mapa, a contagem de volumes e a verificação do destinatário; também não mostra o código PIN nem o código QR do cacifo (enviados pela Venipak por SMS ou e-mail) e não pode contactar a Venipak por si.
+A Venipak não indica data prevista de chegada nem peso. O Peek não pode contactar a Venipak por si.
 
 ## Perguntas sobre o seguimento Venipak
 

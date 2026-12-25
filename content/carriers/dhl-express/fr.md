@@ -3,7 +3,7 @@ title: DHL Express suivi : numéro de bordereau et statuts
 description: Suivre un colis DHL Express : où trouver le numéro de bordereau à 10 chiffres, le sens des statuts, la douane, les livraisons manquées et le contact.
 slug: dhl-express-suivi
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Colle un numéro de bordereau DHL Express, ou un lien de suivi MyDHL+, dans le champ ci-dessus pour suivre ton colis. DHL propose aussi son propre suivi, sur son site (MyDHL+) et dans l'application DHL Express.
@@ -68,7 +68,7 @@ Si tu as acheté dans une boutique, c'est à elle de te faire parvenir le colis,
 
 En France, selon Service-Public.fr, quand la livraison passe par le transporteur proposé par le vendeur, le vendeur est seul responsable : la perte ou l'avarie n'est à ta charge qu'une fois le colis physiquement entre tes mains. Sans date convenue, il doit livrer au plus tard 30 jours après la commande. Passé ce délai, demande-lui de livrer dans un délai supplémentaire raisonnable ; s'il ne livre toujours pas, tu peux annuler la commande, et il doit te rembourser sous 14 jours.
 
-**Livré mais pas reçu ?** La page de suivi de DHL peut montrer la signature, que Peek ne garde pas. Vérifie sur le site de DHL, puis contacte la boutique. Plus de pistes dans [colis livré mais non reçu](guide:delivered-not-received) et [colis perdu](guide:lost-parcel).
+**Livré mais pas reçu ?** La page de suivi de DHL peut montrer la signature. Vérifie sur le site de DHL, puis contacte la boutique. Plus de pistes dans [colis livré mais non reçu](guide:delivered-not-received) et [colis perdu](guide:lost-parcel).
 
 ## DHL Express suivi téléphone : le contact en France
 
@@ -84,7 +84,7 @@ En Belgique et en Suisse, cherche les contacts de DHL Express sur le site de DHL
 
 Peek lit DHL Express par le service de l'application mobile de DHL Express, sinon en ouvrant la page de suivi de dhl.com dans un navigateur sur son serveur, ce qui est plus lent et peut être refusé : des services de suivi prennent alors le relais. Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, il vérifie le suivi jusqu'à toutes les 10 minutes, ou toutes les 2 à 5 minutes (5 quand il doit ouvrir dhl.com dans un navigateur) dès 6 h, heure locale, le jour où DHL Express met le colis en livraison, tant que c'est le suivi de DHL Express qui répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Il peut t'envoyer des notifications : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après deux jours sans nouvelles, ou après 12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge », Peek ne vérifie plus que toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
-Tu vois le statut, chaque scan sur une carte avec son site, et le pays de destination. L'heure d'un scan est placée d'après la ville du site ou, à défaut, d'après les scans qui l'entourent. Peek ne garde pas la signature, ignore les vieux scans d'un bordereau réutilisé et n'affiche ni poids ni Service Point. La date de livraison prévue par DHL apparaît quand Peek lit la page de suivi de dhl.com ; le service de l'application de DHL n'en donne pas. Il ne peut ni payer les droits ni modifier une livraison.
+Tu vois le statut, chaque scan sur une carte avec son site, et le pays de destination. L'heure d'un scan est placée d'après la ville du site ou, à défaut, d'après les scans qui l'entourent. Peek ignore les vieux scans d'un bordereau réutilisé. La date de livraison prévue par DHL apparaît quand Peek lit la page de suivi de dhl.com ; le service de l'application de DHL n'en donne pas. Il ne peut ni payer les droits ni modifier une livraison.
 
 ## Questions sur le suivi DHL Express
 

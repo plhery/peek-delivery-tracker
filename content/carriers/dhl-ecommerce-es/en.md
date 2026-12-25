@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia tracking: statuses and ServicePoints
 description: Track a DHL eCommerce Iberia parcel in Spain or Portugal: 10-digit and JJD numbers, status meanings, ServicePoints, CTT Express handover and claim contacts.
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DHL eCommerce Iberia (formerly DHL Parcel Iberia) is DHL's parcel network in Spain and Portugal, and under a joint venture signed in May 2026, CTT Express takes its deliveries to consumers in Spain and CTT Expresso its business in Portugal. Paste the number from the shop in the box above (and open DHL's tracker directly from the parcel page). Below: English and Spanish status meanings, ServicePoint pickups and what to do if a parcel is delayed or damaged.
@@ -75,7 +75,7 @@ For 10 digits, Peek asks [DHL Express](carrier:dhl-express) when its check digit
 
 Choosing "DHL eCommerce Iberia" with "Change" or "Change carrier" lets Peek track DHL eCommerce Iberia's other formats too (12 or 22 digits, other `JJD` plates, 13-character postal numbers). Shipment links from clientesparcel.dhl.es (in Spanish, Portuguese or English) name DHL eCommerce Iberia straight away, whatever the number's shape; any postcode at the end is left out, as none is needed.
 
-DHL's scans carry no time zone: Peek reads them on the clock of the scan's place and lists DHL's own history. It shows the parcel's weight when DHL gives it, and the ServicePoint shop while ready for collection (and "Picked up at" once collected). When DHL's answer carries a CTT Express number, Peek also asks [CTT Express](carrier:ctt-express) and follows the parcel there once CTT Express shows a scan no older than DHL's newest. Peek shows no expected delivery day or delivery time for DHL eCommerce Iberia.
+DHL's scans carry no time zone: Peek reads them on the clock of the scan's place and lists DHL's own history. It shows the parcel's weight when DHL gives it, and the ServicePoint shop while ready for collection (and "Picked up at" once collected). When DHL's answer carries a CTT Express number, Peek also asks [CTT Express](carrier:ctt-express) and follows the parcel there once CTT Express shows a scan no older than DHL's newest.
 
 While DHL eCommerce Iberia's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. on the scan's local clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once CTT Express takes over, CTT Express's pace applies.
 

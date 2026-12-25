@@ -3,7 +3,7 @@ title: CNE Express sporing: 3A5V-numre, statusser og kontakt
 description: Spor en CNE Express-pakke (递一物流) fra Kina: 3A5V-format, statusser som Arrived at destination og told, lokale partnere, leveringstid og kontakt.
 slug: cne-express-sporing
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Spor en CNE Express-pakke (递一物流, CNE EXPRESS CO LTD, grundlagt i Shanghai i 2003) fra Kina ved at indsætte dit `3A5V`-nummer efterfulgt af 9 cifre i feltet ovenfor eller på [CNE’s engelske sporingsside](https://www.cne.com/en/track). CNE fragter grænseoverskridende ordrer for sælgere på eBay, Walmart, TikTok, Temu og SHEIN og overlader den sidste del af leveringen til lokale partnere som USPS, Royal Mail, DHL, La Poste, Evri, GLS eller DPD — tjek `Last mile number` under `Shipment Information` hos CNE, eller lad Peek følge genkendte overdragelser automatisk.
@@ -103,7 +103,7 @@ CNE oplyser ingen kundeservice-e-mail; de øvrige kontorer i Kina betjener sælg
 
 [Peek](/) genkender straks CNE Express på et `3A5V`-nummer ("Detected carrier"). Et cne.com-sporingslink med `?no=` lægger pakken under CNE Express uanset nummerformat; indeholder linket flere numre, tager Peek det første. For andre CNE-numre indsætter du nummeret alligevel (Peek følger over 5.500 transportører). Passer formen til flere transportører, viser Peek "Checking tracking services…", mens den spørger rundt; passer den ingen, slås nummeret op efter tilføjelse. Vises CNE ikke, tryk "Change" og vælg CNE Express under "All carriers" (søgning på `CNE` eller `递一物流` finder den også), eller brug "Change carrier" på en allerede tilføjet pakke.
 
-Peek læser CNE’s egen sporing: status, hver linje med sted, destinationsland samt den lokale transportør, når CNE opgiver en af de tre ovennævnte med nummer. Den læser `Arrived at destination` og overdragelsen til lokal transportør i Beijing-tid, udleder uret på de øvrige linjer ud fra stedet eller etapen, og viser alle tider i din enheds tidszone. Sælgerens ordrenummer, lokal transportørs webside og telefon samt CNE’s leveringsbevis udelades. CNE angiver ingen forventet leveringsdato eller vægt.
+Peek læser CNE’s egen sporing: status, hver linje med sted, destinationsland samt den lokale transportør, når CNE opgiver en af de tre ovennævnte med nummer. Den læser `Arrived at destination` og overdragelsen til lokal transportør i Beijing-tid, udleder uret på de øvrige linjer ud fra stedet eller etapen, og viser alle tider i din enheds tidszone. CNE angiver ingen forventet leveringsdato eller vægt.
 
 Når CNE opgiver den lokale transportør og dens nummer, spørger Peek også den transportør: en af de tre ovennævnte, dit lands postvæsen for et internationalt postnummer (to bogstaver, ni cifre, to bogstaver), eller den ene transportør nummerformen peger på. Så snart den lokale transportør har en scanning mindst lige så ny som CNE’s seneste, følger Peek pakken der og bevarer CNE’s historik.
 

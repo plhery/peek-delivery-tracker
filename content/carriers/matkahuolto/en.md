@@ -3,7 +3,7 @@ title: Matkahuolto tracking: statuses, pickup points and contact
 description: Track a Matkahuolto parcel in Finland with your shipment ID: English tracking statuses, pickup codes, 5-day pickup time, lockers and phone support.
 slug: matkahuolto-tracking
 published: 2026-10-13
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Matkahuolto is a Finnish parcel carrier with parcel points and lockers across Finland, including some K-markets and R-kiosks. Track your parcel in English on matkahuolto.fi/tracking or in the Paketit app using the shipment ID (lähetystunnus) from the shop's shipping email or Matkahuolto's SMS, or paste it in the box above. Below: what Matkahuolto's English statuses mean, how pickup codes and the 5-day storage limit work, and who to contact if tracking stops.
@@ -87,7 +87,7 @@ As listed on Matkahuolto's English pages:
 
 Matkahuolto's scans carry no time zone: Peek reads each on the clock of its town (Finnish time in Finland; a row with no place on a neighbouring row's, else Finnish time) and lists Matkahuolto's own history. Peek can show the pickup point or locker with its town and street, and can notify you of "Every scan", "Important steps" or "Delivery only".
 
-Peek gets no expected arrival day or weight from Matkahuolto. It leaves out additional services and postcodes and doesn't show the last pickup day separately: it's in the status line and your arrival notice. For an `MH…FI` number tracked from a country other than Finland, Peek also asks that country's post where it knows one (not for Åland; PostNL only with your delivery postcode) and follows the parcel there once it shows a dated scan no older than Matkahuolto's newest, at that post's pace, keeping Matkahuolto's steps; for `MA` numbers and barcodes, Peek doesn't follow the parcel to another carrier.
+Peek gets no expected arrival day or weight from Matkahuolto. The last pickup day is in the status line and your arrival notice. For an `MH…FI` number tracked from a country other than Finland, Peek also asks that country's post where it knows one (not for Åland; PostNL only with your delivery postcode) and follows the parcel there once it shows a dated scan no older than Matkahuolto's newest, at that post's pace, keeping Matkahuolto's steps; for `MA` numbers and barcodes, Peek doesn't follow the parcel to another carrier.
 
 While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the latest scan's clock (Finnish time in Finland) on the day it goes out for delivery, while Matkahuolto's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Matkahuolto" link.
 

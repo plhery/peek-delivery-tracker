@@ -3,7 +3,7 @@ title: Poșta Română 罗马尼亚邮政追踪：单号格式、状态与关税
 description: 追踪罗马尼亚邮政（Poșta Română）包裹：RO 单号格式、罗马尼亚语状态含义、国际来件与海关税费、投诉理赔及客服电话。
 slug: posta-romana-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 罗马尼亚邮政（Poșta Română，全称 Compania Națională Poșta Română / CNPR）是罗马尼亚的普遍邮政服务运营商，派送网络覆盖全国每一个城镇与乡村。你可在其 [Track & Trace 页面](https://www.posta-romana.ro/track-trace.html)查询邮件，或将单号粘贴到上方输入框中。各国邮政仅提供本国境内的物流记录，因此 Poșta Română 追踪器只涵盖罗马尼亚境内段：海外网购包裹会先显示在发件国邮政的追踪系统中，抵达罗马尼亚后才出现在 Poșta Română 页面上。找不到单号？请参阅[如何找到你的追踪单号](guide:find-tracking-number)（英文）。
@@ -77,7 +77,7 @@ Poșta Română 不会要求客户透露银行信息、卡号或密码，也不�
 
 各国邮政都使用相同的 13 位单号格式，因此 [Peek](/) 不会仅凭 `RO` 单号认定为 Poșta Română，但仍可直接粘贴：Peek 跟踪 5,500 多家快递公司。查询时页面显示“正在查询物流服务…”，优先询问 Poșta Română；若其已有记录，会显示“Poșta Română 有这个包裹的记录。”若暂未录入，Peek 会先归类为未知邮政并向追踪服务及（在获知目的地时向）目的地邮政查询；在包裹前 30 天内会继续向 Poșta Română 重查，并在 Poșta Română 显示包裹有动态后切换过去。你也可点击“更换”选择 Poșta Română。若校验位错误，Peek 会提示“这个单号的校验位对不上。”，你可核对单号或选择“按输入的单号跟踪”。粘贴 Poșta Română 追踪链接同样可以：Peek 会从中取出单号。归入 Poșta Română 后，首次扫描前会显示“等待 Poșta Română 更新”。
 
-Peek 直接读取 Poșta Română 自己的追踪数据，保留罗马尼亚语原文并附带扫描地点，并将待领邮局显示为“取件点”（领取后显示为“取件地点”）。由于其追踪页面只显示罗马尼亚境内的扫描，所有时间均按罗马尼亚时间解析。Peek 会隐藏始发地、发出日期和邮局营业时间；若 `Programat pentru predare incepand cu aceasta data` 标注的是未来日期（例如次日），到达该时间后会在 Peek 中显现。其追踪页面不提供预计送达日期、重量或姓名，因此 Peek 也不展示。点击包裹页的“打开 Poșta Română 官网”可直接跳转查询。若为 Poșta Română 查不了的单号选择 Poșta Română，Peek 会显示“不使用这种格式的单号”。
+Peek 直接读取 Poșta Română 自己的追踪数据，保留罗马尼亚语原文并附带扫描地点，并将待领邮局显示为“取件点”（领取后显示为“取件地点”）。由于其追踪页面只显示罗马尼亚境内的扫描，所有时间均按罗马尼亚时间解析。若 `Programat pentru predare incepand cu aceasta data` 标注的是未来日期（例如次日），到达该时间后会在 Peek 中显现。其追踪页面不提供预计送达日期、重量或姓名，因此 Peek 也不展示。点击包裹页的“打开 Poșta Română 官网”可直接跳转查询。若为 Poșta Română 查不了的单号选择 Poșta Română，Peek 会显示“不使用这种格式的单号”。
 
 当你在罗马尼亚境外追踪 `RO` 单号时，Peek 还会用同一单号同步询问你所在国家的邮政：美国 USPS、英国 Royal Mail（`E` 开头为 [Parcelforce](carrier:parcelforce)）、爱尔兰 An Post、Canada Post、Australia Post、[NZ Post](carrier:nz-post)、德国 [DHL](carrier:dhl)、法国 [La Poste](carrier:la-poste)、以色列邮政，以及其他所有欧盟国家邮政（荷兰为 PostNL，需要收件邮编）、瑞士、挪威、摩尔多瓦以至日本、巴西等。一旦当地邮政出现不早于 Poșta Română 最新扫描的记录，Peek 便切换过去，并保留 Poșta Română 的历史记录。在罗马尼亚境内查询时，因 Poșta Română 的追踪不提供目的地，Peek 不会询问其他邮政，请自行查阅目的地邮政；若身处 Peek 未接入邮政的国家（如土耳其或阿联酋）同理。反之，当他国邮政标明目的地为罗马尼亚（或未标明目的地且你从罗马尼亚发起追踪）时，Peek 也会用该单号向 Poșta Română 查询。
 

@@ -3,7 +3,7 @@ title: AnserX tracking: BTYCN...YQ codes, handoffs & contacts
 description: Track an AnserX (斑头雁) cross-border parcel from China: BTYCN...YQ waybills, BTY scan codes, local partner handoffs, customs and Shenzhen customer support.
 slug: anserx-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 AnserX (*Shenzhen AnserX International Logistics Technology Co., Ltd.*, Chinese *斑头雁国际物流*), founded in 2018 and headquartered in Shenzhen, is a Chinese cross-border e-commerce logistics provider operating dedicated small-parcel lines from China to the United States, Europe (including the UK, France and Germany), Japan, Canada, Australia, Southeast Asia, Mexico, Nigeria and Saudi Arabia, alongside FBA air/sea freight (0–30 kg, max side 1.2 m) and overseas warehouses. You can track a shipment on [AnserX's OMS tracking portal](https://oms.anserx.com/tracking), or paste your waybill number into the box above.
@@ -62,9 +62,9 @@ As read on 18 December 2026, AnserX publishes these contacts on [AnserX Contact 
 
 Before AnserX's first scan, the parcel shows "Waiting for AnserX". If AnserX still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to AnserX yet."
 
-Peek reads AnserX's OMS tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the English scan wording (the Chinese when a scan has none), the city or hub without its postcode, and the destination country. While AnserX's own tracker answers, "Open the AnserX website" opens the parcel on AnserX's tracker. AnserX writes its own scans on Beijing time; the local carrier's relayed scans are dated on their place's time zone (Los Angeles's for a scan in Los Angeles, Mexico City's for one in Puebla). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
+Peek reads AnserX's OMS tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the English scan wording (the Chinese when a scan has none), the city or hub, and the destination country. While AnserX's own tracker answers, "Open the AnserX website" opens the parcel on AnserX's tracker. AnserX writes its own scans on Beijing time; the local carrier's relayed scans are dated on their place's time zone (Los Angeles's for a scan in Los Angeles, Mexico City's for one in Puebla). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-When AnserX gives the delivery carrier's number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. A USPS barcode loses its routing ZIP prefix. From AnserX, Peek shows no expected delivery date, weight, separate delivery time or proof of delivery, and leaves out customer account codes and order references.
+When AnserX gives the delivery carrier's number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. A USPS barcode loses its routing ZIP prefix.
 
 While AnserX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day AnserX shows `BTY_LASTMILE_DELIVERING`, from 6 a.m. Beijing time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours with only "Label created" or "Received by carrier", or two days without news, those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created".
 

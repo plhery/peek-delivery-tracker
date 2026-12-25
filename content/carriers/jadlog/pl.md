@@ -3,7 +3,7 @@ title: Śledzenie Jadlog: 14 cyfr, Pickup, Predict i statusy
 description: Śledź paczkę Jadlog w Brazylii: 14-cyfrowe numery, statusy portugalskie i Geopost, punkty Jadlog Pickup, SMS Predict 1 godz. oraz kontakt.
 slug: sledzenie-jadlog
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Jadlog to jeden z największych brazylijskich operatorów przesyłek ekspresowych i logistyki e-commerce oraz brazylijska spółka europejskiej grupy Geopost (obok DPD, Chronopost, SEUR, BRT i Speedy). W całej Brazylii prowadzi ponad 500 franczyz obejmujących ok. 5 000 gmin, ponad 7 000 pojazdów oraz ponad 4 000 punktów partnerskich Jadlog Pickup. Przesyłkę możesz sprawdzić w polu `RASTREIE SUA ENCOMENDA` na [stronie głównej Jadlog](https://www.jadlog.com.br/jadlog/home) albo wkleić 14-cyfrowy numer w pole powyżej.
@@ -71,7 +71,7 @@ Strona [Atendimento Jadlog](https://www.jadlog.com.br/jadlog/atendimento) nie po
 
 Ponieważ 14-cyfrowe numery są współdzielone między przewoźnikami Geopost/DPD na świecie, [Peek](/) kieruje się twoją lokalizacją przy wyborze pierwszego przewoźnika do zapytania. W Brazylii Peek sprawdza Jadlog w pierwszej kolejności wśród 14-cyfrowych kandydatów (przed europejskimi spółkami DPD, Chronopost, SEUR i BRT) i po potwierdzeniu wyświetla „Jadlog ma tę przesyłkę.”. Poza Brazylią Peek traktuje Jadlog jako przewoźnika zapasowego — najpierw sprawdza europejskie firmy Geopost, a Jadlog dopiero gdy żadna nie rozpozna numeru. Wklejenie linku `jadlog.com.br/jadlog/captcha?cte=` wszędzie wskazuje bezpośrednio Jadlog; w innym razie stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki i wybierz Jadlog (wyszukanie „DPD Brazil” też go znajdzie).
 
-Peek odpytuje bezpośrednio publiczne API śledzenia Geopost dla Jadlog bez pytania o kod pocztowy czy CPF. Wyświetla bieżący etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Dostarczona”), skróconą historię skanów (po angielsku z API Geopost lub po portugalsku z lokalnego trackera Jadlog) oraz godzinę doręczenia. Przewidywana data dostawy, waga, adres punktu Jadlog Pickup oraz imię lub podpis odbiorcy nie są w Peek pokazywane.
+Peek odpytuje bezpośrednio publiczne API śledzenia Geopost dla Jadlog bez pytania o kod pocztowy czy CPF. Wyświetla bieżący etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Dostarczona”), skróconą historię skanów (po angielsku z API Geopost lub po portugalsku z lokalnego trackera Jadlog) oraz godzinę doręczenia.
 
 Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut; w dniu, gdy przesyłka rusza do doręczenia, co 2 minuty od 6:00 czasu lokalnego, dopóki śledzenie Jadlog odpowiada. Poza tym sprawdza co godzinę. Po 12 godzinach wyłącznie na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika”, albo po dwóch dniach bez zmian, sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy śledzenie Jadlog nie odpowiada i Peek korzysta wyłącznie z zewnętrznych usług śledzenia, sprawdza co godzinę, co 3 godziny po dniu ciszy i do co 15 minut w dniu, w którym paczka jest w doręczeniu, gdy masz paczkę otwartą lub masz włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

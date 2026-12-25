@@ -3,7 +3,7 @@ title: M-ONE tracking (Milšped ONE): statuses, delivery and help
 description: Track an M-ONE (Milšped ONE) parcel in Serbia: the number, what the Serbian statuses mean, missed deliveries, parcel lockers, claims and contacts.
 slug: m-one-tracking
 published: 2026-11-03
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 M-ONE, also written Milšped ONE, is a Serbian courier founded in 2020 and part of Milšped Group. It delivers parcels for businesses and online shops to any address in Serbia, through its own distribution network across the country, parcel lockers and parcel shops. Track a parcel in the "TRACK" section of [m-one.rs](https://m-one.rs/en), or paste the number in the box above. The number comes from the shop or the sender.
@@ -90,7 +90,7 @@ The documents at the foot of `m-one.rs` include M-ONE's general terms and a comp
 
 A number starting with `C`, `E`, `L`, `R`, `PE`, `PM` or `PX`, ending in `RS` and with a valid check digit is named [Pošta Srbije](carrier:posta-srbije) straight away from its shape, and one starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` is named [Chronopost](carrier:chronopost). If yours came from M-ONE, pick "M-ONE" with "Change" (or "Change carrier" once added). For `RS` and 13 digits, Peek names M-ONE straight away under "Detected carrier". For `RS` and 12 digits, typing it in the box on this page asks M-ONE first; on Peek's main page, pick "M-ONE" with "Change". Peek can track two letters, nine digits and `RS`, or `RS` and 12 or 13 digits, at M-ONE; for any other number it says "M-ONE doesn’t issue numbers like this one". Pasting an `m-one.rs` tracking link with any of those shapes works too, and names M-ONE straight away.
 
-Peek reads M-ONE's own tracker. You get the status and the history in M-ONE's Serbian words, the depot where a scan names one, the destination country and the parcel's weight. M-ONE gives its times without a time zone: Peek dates them on Serbian time and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, pickup point, parcel count, sender name or origin country. The recipient's name, when M-ONE gives it, shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. While M-ONE's own tracker answers, "Open the M-ONE website" opens the parcel on `m-one.rs`.
+Peek reads M-ONE's own tracker. You get the status and the history in M-ONE's Serbian words, the depot where a scan names one, the destination country and the parcel's weight. M-ONE gives its times without a time zone: Peek dates them on Serbian time and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. The recipient's name, when M-ONE gives it, shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. While M-ONE's own tracker answers, "Open the M-ONE website" opens the parcel on `m-one.rs`.
 
 A parcel filed under M-ONE shows "Waiting for M-ONE" until M-ONE knows the number, and Peek keeps checking; if M-ONE still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to M-ONE yet."
 

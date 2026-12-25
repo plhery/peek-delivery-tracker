@@ -3,7 +3,7 @@ title: Rastreamento Early Bird: status, entrega noturna e armários
 description: Rastreie uma encomenda Early Bird na Suécia: onde encontrar o código, significado de cada status, entrega de madrugada, armários iBoxen e contato.
 slug: rastreamento-early-bird
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Early Bird é uma transportadora sueca de encomendas. Seus entregadores levam pedidos de lojas virtuais junto com o jornal da manhã, então seu pacote normalmente chega durante a noite ou de madrugada, na sua porta ou na caixa de correio. Rastreie na [página Track & help da Early Bird](https://earlybird.se/en/track-and-help) (em sueco em earlybird.se/spara-och-hjalp), pelo link no SMS ou e-mail da Early Bird, ou colando o código no campo acima. O código consta na mensagem da Early Bird ou nos dados do pedido na loja.
@@ -89,7 +89,7 @@ A [página Contact us](https://earlybird.se/en/contact-us) da Early Bird não in
 - **Outra referência.** Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Para consultar na Early Bird, toque em "Trocar" e busque por Early Bird, ou use "Trocar transportadora" depois. Para a Early Bird, o Peek aceita de 8 a 30 letras e dígitos, e códigos de 20 dígitos iniciados por `00` precisam de dígito verificador válido; senão, avisa que a Early Bird "não emite códigos como este".
 - **Ainda não registrada.** Uma encomenda classificada em Early Bird mostra "Aguardando Early Bird" até aparecer lá, e o Peek continua consultando. Se a Early Bird responder que o código está errado, o Peek exibe "Confira o código de rastreamento".
 
-**O que o Peek mostra.** Cada etapa no texto em inglês da Early Bird (linhas antigas continuam em sueco), com horário, local citado nas leituras de terminal e horário de entrega. A reserva aparece como "Etiqueta criada", o recebimento como "Recebida pela transportadora", terminais e ida ao armário como "Em trânsito", entregas não realizadas como "Tentativa de entrega", armário como "Pronta para retirada" e entrega ou retirada como "Entregue". Um novo agendamento mantém a etapa anterior. O Peek não exibe dia previsto nem o nome do armário: o dia previsto fica no link do SMS ou e-mail da Early Bird, e o armário na mensagem e no app iBoxen.
+**O que o Peek mostra.** Cada etapa no texto em inglês da Early Bird (linhas antigas continuam em sueco), com horário, local citado nas leituras de terminal e horário de entrega. A reserva aparece como "Etiqueta criada", o recebimento como "Recebida pela transportadora", terminais e ida ao armário como "Em trânsito", entregas não realizadas como "Tentativa de entrega", armário como "Pronta para retirada" e entrega ou retirada como "Entregue". Um novo agendamento mantém a etapa anterior. O dia previsto fica no link do SMS ou e-mail da Early Bird, e o armário na mensagem e no app iBoxen.
 
 **Quando outra transportadora assume.** O rastreamento da Early Bird traz link para a outra empresa. O código do Peek conhece três: PostNord, DSV e DB Schenker, sendo as duas últimas classificadas em [DSV](carrier:dsv). O cartão exibe "Entrega por PostNord" ou "Entrega por DSV", e o Peek acompanha essa transportadora sob o mesmo código assim que surgem novas leituras. Enquanto a nova transportadora tiver apenas o aviso da encomenda, sem leitura própria, o cartão mostra "Anunciada a PostNord, ainda não recebida" ou "Anunciada a DSV, ainda não recebida".
 

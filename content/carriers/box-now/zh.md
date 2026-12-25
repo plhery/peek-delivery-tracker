@@ -3,7 +3,7 @@ title: BOX NOW 物流查询：快递柜、取件 PIN 码与状态
 description: 查询希腊、塞浦路斯、保加利亚、克罗地亚和斯洛文尼亚的 BOX NOW 包裹：10 位单号、状态含义、取件 PIN 码、保管时长与客服电话。
 slug: box-now-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 BOX NOW 是一家在希腊、塞浦路斯、保加利亚、克罗地亚和斯洛文尼亚提供全天候 24/7 自有快递柜投递的包裹服务商。在克罗地亚和斯洛文尼亚，商家也可以选择送货上门、凭签名交付。你可以在所在国家 BOX NOW 网站的“Track your parcel”页面、BOX NOW 应用或上方输入框中输入 10 位包裹 ID（parcel ID）查询包裹。单号来自商家下单时发给你的邮件、短信或 Viber 消息。
@@ -90,7 +90,7 @@ BOX NOW 各国网站公布的信息（希腊、塞浦路斯和保加利亚为东
 
 [Peek](/) 无法仅凭 10 位数字识别出 BOX NOW 包裹。在希腊、保加利亚、克罗地亚、塞浦路斯或斯洛文尼亚查件时，它会同时询问 BOX NOW 和其他符合单号与所在国家的承运商，如 Packeta、[DHL Express](carrier:dhl-express) 或 ACS Courier；在其他国家请手动选择 BOX NOW。如果只有 BOX NOW 查到，Peek 就认定为 BOX NOW；若多家同时查到，则由你选择（但若 DHL Express 查到且 ACS 与 Geniki Taxydromiki 均未查到，则直接归入 DHL Express）。否则点“更换”手动选择“BOX NOW”。粘贴 boxnow.gr、boxnow.cy、boxnow.bg、boxnow.hr 或 boxnow.si 上带 `/track?track=…`（路径中可含语言如 `/en/track`）的查询链接，Peek 会立刻识别为 BOX NOW。
 
-随后 Peek 会展示当前状态、带地点的扫描历史、在途预计送达日、目的国、签收时间，以及包裹待取或已取时的快递柜名称和地址，待取期间还有最晚取件日。快递柜在地图上的位置、格口尺寸、付款信息和寄件人均不显示。
+随后 Peek 会展示当前状态、带地点的扫描历史、在途预计送达日、目的国、签收时间，以及包裹待取或已取时的快递柜名称和地址，待取期间还有最晚取件日。
 
 Peek 的文案可能与 BOX NOW 网站略有不同：待取件显示为 `Parcel has reached its final destination, waiting for pickup`，已取件显示为 `Parcel has been delivered`。`Expired`、`Delivery has expired`、`Lost`、`Parcel search - We will update you shortly` 以及寄件人取消均归在“需要留意”下。当你打开包裹页，或在派送当天开启通知时，只要 BOX NOW 自己的查件系统正常响应，Peek 最多每 10 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间以及连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下连续七天无动态后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。如果包裹在“已生成面单”、“已揽收”或“运输中”状态下连续四天无新记录，Peek 会显示“自……起没有物流更新”（附该记录日期）以及“向 BOX NOW 寻求帮助”链接。通知可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法替你延长取件时间或重发 PIN 码。
 

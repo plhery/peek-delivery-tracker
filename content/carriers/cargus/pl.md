@@ -3,7 +3,7 @@ title: Śledzenie Cargus: numer AWB, statusy i SHIP & GO
 description: Śledź przesyłkę Cargus w Rumunii: skąd pochodzi numer AWB, co oznaczają statusy, punkty SHIP & GO, automaty, nieudane doręczenia i kontakty.
 slug: sledzenie-cargus
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Cargus to rumuńska firma kurierska doręczająca paczki od ponad 30 lat, z własną siecią punktów SHIP & GO i automatów paczkowych. Paczkę sprawdzisz po numerze AWB na [stronie Track your parcel w cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), w aplikacji Cargus Mobile lub wklejając go w pole powyżej. Numer AWB zazwyczaj przysyła sklep, e-mailem lub SMS-em.
@@ -83,8 +83,6 @@ W święta godziny mogą się różnić. Cargus nie podaje osobnego kontaktu dla
 [Peek](/) nie rozpozna AWB Cargus po samych cyfrach. Gdy sprawdzasz numer z Rumunii, Peek pyta Cargus o numery 10-cyfrowe zaczynające się od `1` oraz 9-cyfrowe zaczynające się od `85` lub `86`, razem z innymi pasującymi przewoźnikami, takimi jak [Packeta](carrier:packeta) czy [TNT](carrier:tnt). Z innego kraju Peek pyta Cargus dopiero wtedy, gdy serwisy śledzenia nie znają numeru. Jeśli tylko Cargus go zna, zobaczysz „Cargus ma tę przesyłkę”; gdy zna go także inny przewoźnik, wybór należy do ciebie. Przy innym wzorze wybierz „Cargus” przyciskiem „Zmień”. Możesz też wkleić link śledzenia z cargus.ro (po rumuńsku lub angielsku), który zawsze wskazuje Cargus.
 
 Peek odczytuje usługę stojącą za aplikacją Cargus — która zna część paczek pokazywanych na stronie jako nieznalezione — i wyświetla każdy skan z datą, godziną, miastem i, jeśli nazywa się inaczej, okręgiem. Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a co 2 minuty od 6:00 czasu rumuńskiego w dniu, w którym Cargus zeskanuje ją jako `With courier`, dopóki odpowiada własny tracker Cargus (wyłącznie przez serwisy śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu). W dniu doręczenia po kilku godzinach bez nowości Peek sprawdza rzadziej. Po dwóch dniach bez nowości (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Gdy paczka przez cztery dni nie ma nowej linii przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tej linii i link „Poproś przewoźnika Cargus o pomoc”. Powiadomienia mogą obejmować „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Cargus nie podaje przewidywanej daty dostawy, więc Peek jej nie pokazuje, i nie wskazuje konkretnego punktu SHIP & GO ani automatu: tę informację podaje powiadomienie Cargus.
-
-Nie pokazuje przewidywanego dnia doręczenia, punktu odbioru ani wagi, a także pomija kod PIN doręczenia, referencję nadawcy i liczbę paczek.
 
 ## Pytania o śledzenie Cargus
 

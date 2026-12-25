@@ -3,7 +3,7 @@ title: Śledzenie CityMail: numery, statusy i dostawa w Szwecji
 description: Śledź paczkę CityMail w Szwecji: jak wygląda numer BCM, co oznaczają szwedzkie statusy, godziny doręczeń, punkty odbioru, automaty i kontakt.
 slug: sledzenie-citymail
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 CityMail to szwedzka firma doręczająca paczki i listy. Działa od 1991 roku i ma 1 200 pracowników, 104 oddziały lokalne i cztery terminale. Sklepy internetowe wysyłają z nią paczki, a firmy – listy, druki reklamowe i czasopisma. Paczkę sprawdzisz na [stronie śledzenia CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), przez link w SMS-ie od CityMail albo wklejając numer w pole powyżej. Numer śledzenia znajduje się w SMS-ie lub e-mailu od CityMail dotyczącym przesyłki.
@@ -81,7 +81,7 @@ Peek nie może skontaktować się za ciebie z CityMail ani ze sklepem. Na cityma
 
 **Co pokazuje Peek.** Status i każdy skan z czasem i miejscem w szwedzkich słowach CityMail. Ponieważ CityMail nie podaje strefy czasowej, Peek odczytuje godziny według czasu szwedzkiego. Zamówienie i awizacja wyświetlają się jako „Zarejestrowana”. Terminal i droga do punktu odbioru jako „W transporcie”: żaden komunikat CityMail w Peek nie odpowiada „W doręczeniu”. `Paketet har levererats till ombud` pokazuje się jako „Do odbioru” z nazwą punktu, doręczenia jako „Dostarczona”, nieudana dostawa jako „Próba doręczenia” z tekstem CityMail pod „Co mówi CityMail”, a zwrot jako „Odesłana do nadawcy”.
 
-Peek wyświetla też nazwę nadawcy oraz – w trakcie drogi – przewidywany dzień dostawy z CityMail. Pomija twój kod pocztowy i potwierdzenie doręczenia: aby je sprawdzić, wybierz „Otwórz stronę przewoźnika CityMail”, co otworzy twój numer na oficjalnej stronie śledzenia.
+Peek wyświetla też nazwę nadawcy oraz – w trakcie drogi – przewidywany dzień dostawy z CityMail. Aby sprawdzić potwierdzenie doręczenia, wybierz „Otwórz stronę przewoźnika CityMail”, co otworzy twój numer na oficjalnej stronie śledzenia.
 
 Gdy paczka jest otwarta w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, dopóki odpowiada własne śledzenie CityMail (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia). Poza tym oraz po dwóch dniach bez nowości (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Gdy paczka przez cztery dni nie ma nowej linii przy „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek pokazuje „Brak aktualizacji od …” z dniem tej linii i link „Poproś przewoźnika CityMail o pomoc”. Powiadomienia mogą obejmować „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 

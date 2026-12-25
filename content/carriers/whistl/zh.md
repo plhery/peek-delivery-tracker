@@ -3,7 +3,7 @@ title: Whistl 英国包裹追踪：末端派送快递公司、状态与客服
 description: 追踪英国 Whistl（Parcelhub）包裹：参考号来源、英文状态含义、皇家邮政/Evri/DPD 等末端快递公司交接规则及客服联系。
 slug: whistl-tracking
 published: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Whistl（原名 TNT Post UK）是一家英国物流公司，替线上商家发运包裹并将其交由 [Royal Mail](carrier:royal-mail)、Evri 或 DPD 等承运商执行末端派送。你可使用商家发货通知邮件中的参考编号或追踪链接，在 Whistl 的 Parcelhub 追踪页面查询进度，或直接将追踪链接粘贴到上方输入框中。包裹移交后，实际执行派送的承运商自有单号和追踪页面通常能提供更详尽的信息。
@@ -95,7 +95,7 @@ Whistl 联系页面公布的信息如下：
 
 对于 `L` 后接 17 位数字的参考号（如虚构的 `L48291736482917364`），Peek 会直接询问 Whistl，并在确认后显示“Whistl 有这个包裹的记录。”其他 Whistl 参考号缺乏固定格式，请直接粘贴 Whistl 追踪链接（web.parcelhub.net 或 despatch.whistl.co.uk 的 `/Tracking/reference/…`，或 trackmyitem.whistl.co.uk 的 `/tracking/…`），或添加参考号后点击“更换”并选择“Whistl”，无需输入邮编。若参考号本身符合其他承运商格式（如 Royal Mail 的 `…GB` 单号），则会按该承运商追踪而非 Whistl。
 
-[Peek](/) 直接读取 Whistl 的 Parcelhub 追踪器。其时间不带时区：若 Whistl 标明地点则按当地时钟解析，否则按英国时间解析，并列出 Whistl 自己的记录。Peek 会展示末端派送承运商及其单号，并在状态变更时推送通知。没有预计送达日期、重量或自提点信息。
+[Peek](/) 直接读取 Whistl 的 Parcelhub 追踪器。其时间不带时区：若 Whistl 标明地点则按当地时钟解析，否则按英国时间解析，并列出 Whistl 自己的记录。Peek 会展示末端派送承运商及其单号，并在状态变更时推送通知。
 
 当 Whistl 指明末端承运商为 Royal Mail、Parcelforce Worldwide、DPD UK、DHL Parcel UK、Amazon Shipping、[InPost](carrier:inpost)（含 Yodel，Peek 归入 InPost 追踪）、[UPS](carrier:ups)、[FedEx](carrier:fedex) 或 Evri 时，Peek 可以在该承运商处继续跟进。仅标注为“DPD”的货件不会被跟进，请添加该承运商自己的单号；对应多件包裹的总参考号无法追踪，请逐件添加单个包裹单号。
 

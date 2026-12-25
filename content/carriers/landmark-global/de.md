@@ -3,7 +3,7 @@ title: Landmark Global Sendungsverfolgung: Status, Partner, Kontakt
 description: Landmark Global Sendungsverfolgung: LTN-Nummer prüfen, englische Status auf Deutsch verstehen, Zustellpartner in Deutschland, Österreich und Schweiz & Support.
 slug: landmark-global-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Landmark Global (Teil der Brüsseler Bnode-Gruppe, zu der auch bpost gehört) befördert Online-Bestellungen grenzüberschreitend in über 220 Ziele und übergibt das Paket im Zielland meist an einen lokalen Zustellpartner. Verfolge deine Sendung mit der Landmark Trackingnummer (LTN) aus der Versandbestätigung des Shops auf [Landmarks Tracking-Seite](https://track.landmarkglobal.com/?lang=de) oder direkt im Feld oben.
@@ -79,7 +79,7 @@ Landmarks allgemeine Kontaktseite ist nur für Geschäftsanfragen: Fragen zum Tr
 
 [Peek](/) erkennt eine LTN sofort als Landmark Global. Ein Link von track.landmarkglobal.com oder landmarkglobal.com (mit `search=` oder `trck=`) funktioniert auch, selbst mit einer Shop-Referenz darin. Gibst du nur die Bestell- oder Paketreferenz des Shops ein, wähl Landmark Global mit „Ändern“.
 
-Gelesen wird Landmarks englische Seite. Manche Scans stehen auf Englisch, die des Partners in dessen Worten. Du siehst den Status, den Ort jedes Schritts, das Zielland und den Zustellpartner mit seiner Nummer. Ein voraussichtliches Lieferdatum gibt es nicht, Bestell- und Paketreferenzen und Zahlungsaufforderungen fallen weg.
+Gelesen wird Landmarks englische Seite. Manche Scans stehen auf Englisch, die des Partners in dessen Worten. Du siehst den Status, den Ort jedes Schritts, das Zielland und den Zustellpartner mit seiner Nummer. Ein voraussichtliches Lieferdatum gibt es nicht.
 
 Landmark schreibt jede Scanzeit in US-Central-Zeit. Peek liest sie so, zeigt Landmarks eigenen Verlauf und jede Uhrzeit in der Zeitzone deines Geräts.
 

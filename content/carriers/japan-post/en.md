@@ -3,7 +3,7 @@ title: Japan Post tracking: EMS numbers and statuses explained
 description: Track a Japan Post parcel or EMS from Japan: what a JP number looks like, what each status means, who delivers it in your country, customs, and who to ask.
 slug: japan-post-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Japan Post (日本郵便, Japan Post Co., Ltd.) is Japan's postal company, owned by Japan Post Holdings, with 24,115 post offices as of 31 March 2026. It sends EMS, International Air Packets and parcels abroad, and Yu-Pack parcels within Japan. Track on Japan Post's [Track & Trace Service](https://trackings.post.japanpost.jp/services/srv/search/input?locale=en), up to ten numbers at once, or paste the number in the box above. Bought from a Japanese shop? Ask the seller for the number.
@@ -90,7 +90,7 @@ A 12-digit domestic number (`482917364823`, invented) isn't Japan Post's by shap
 
 Filed under Japan Post before its first scan, a parcel shows "Waiting for Japan Post". If Japan Post still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
-Peek shows each scan with the office and place, filing the wordings in the table above under its own stages, such as "In transit" or "At customs". While Japan Post's own tracker answers, "Open the Japan Post website" opens the parcel on trackings.post.japanpost.jp. Peek leaves out Japan Post's Details column, office postcodes and contacts, and shows no weight, sender name or pickup point. Peek dates each scan on the local clock of the place it names, or of the scans around it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. For a domestic item with a delivery day the sender chose, Peek shows that day and time slot as the expected delivery until it's delivered or the day has passed.
+Peek shows each scan with the office and place, filing the wordings in the table above under its own stages, such as "In transit" or "At customs". While Japan Post's own tracker answers, "Open the Japan Post website" opens the parcel on trackings.post.japanpost.jp. Peek dates each scan on the local clock of the place it names, or of the scans around it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. For a domestic item with a delivery day the sender chose, Peek shows that day and time slot as the expected delivery until it's delivered or the day has passed.
 
 When you look up a `JP` number from many countries, Peek also asks your national post with the same number: USPS when you look it up from the US, [Royal Mail](carrier:royal-mail) from the UK ([Parcelforce Worldwide](carrier:parcelforce), which Japan Post names for EMS, for a number starting with `E`), An Post from Ireland, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) from Germany, [La Poste](carrier:la-poste) from France and every other EU country's post except the Netherlands'. It switches to that post once it has fresh scans and keeps Japan Post's history. From Korea, China, Hong Kong or Singapore it asks no other post. The other way round, when another post's tracking names Japan as the destination, or names none and you track from Japan, Peek asks Japan Post with that post's number, unless it starts with `U`.
 

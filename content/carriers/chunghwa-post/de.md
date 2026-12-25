@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) Tracking: TW-Nummern & Status
 description: Chunghwa-Post-Paket aus oder nach Taiwan verfolgen: Aufbau der TW-Nummer, chinesische Statusmeldungen, Übergabe an DHL, Post AT oder Post CH und Zoll.
 slug: chunghwa-post-tracking
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Chunghwa Post (中華郵政, Chunghwa Post Co., Ltd.) ist die staatliche Postgesellschaft Taiwans im Alleineigentum des Ministeriums für Verkehr und Kommunikation; neben Briefen und Paketen betreibt sie auch Postsparkonten und Lebensversicherungen. Eine Sendung lässt sich im offiziellen [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201) auf Englisch oder Chinesisch abfragen – oder direkt oben im Eingabefeld. Die Sendungsnummer steht auf dem Einlieferungsbeleg des Absenders; bei Bestellungen aus Taiwan erhältst du sie vom Händler. Das Portal verlangt einen Bildcode (Captcha) und speichert nur Sendungen der letzten sechs Monate.
@@ -41,7 +41,7 @@ Diese Scans im traditionellen Chinesisch von Chunghwa Post ordnet Peek den jewei
 | `到達寄達地投遞局` | Eine Sendung aus dem Ausland ist in ihrem Zustellpostamt in Taiwan eingetroffen. |
 | `安排投遞中` | Im Zustellamt eingetroffen und für die Zustelltour eingeplant. |
 | `郵件投遞中` | Mit der Zustellung unterwegs („In Zustellung“). |
-| `投遞不成功` | Zustellung fehlgeschlagen („Zustellversuch“). Grund oder eventuelle Rücksendung stehen in einer Bemerkungsspalte, die Peek ausblendet – prüfe dafür das Portal von Chunghwa Post. |
+| `投遞不成功` | Zustellung fehlgeschlagen („Zustellversuch“). Der Grund und eine eventuelle Rücksendung stehen dahinter in Klammern. |
 | `投遞成功` | Zugestellt („Zugestellt“). |
 | `出口國際郵件交寄註銷` | Export storniert: Die Sendung geht an den Absender zurück. Eine Zustellung danach zeigt Peek als „Zurück an Absender“. |
 
@@ -99,7 +99,7 @@ Alle Uhrzeiten gelten in Taiwan-Zeit (`UTC+8`, ohne Sommerzeit):
 
 [Peek](/) erkennt 13-stellige Codes aus zwei Buchstaben, neun Ziffern und `TW` sofort als Chunghwa Post, wenn der erste Buchstabe `C`, `E`, `L` oder `R` ist (oder das Präfix `FT`, `FZ` oder `UC` lautet) und die Prüfziffer stimmt; bei falscher Prüfziffer kontrolliere den Beleg. Tracking-Links mit `CSController?MAILNO=` funktionieren ebenfalls. Eine `UH…TW`-Nummer ordnet Peek anhand der Form der internationalen Briefpost zu (über „Ändern“ bzw. „Paketdienst ändern“ lässt sich Chunghwa Post manuell auswählen), während andere `U…TW`-Codes und 14- oder 20-stellige Inlandsnummern vom Chunghwa-Post-Adapter abgelehnt werden („vergibt keine Nummern wie diese“).
 
-Peek liest das internationale Tracking von Chunghwa Post und zeigt jeden Scan samt bearbeitendem Amt (chinesische Amtsnamen werden nach Möglichkeit dem Ort zugeordnet). Eigene Scans aus Taiwan interpretiert Peek in `Asia/Taipei` und rechnet sie in deine Zeitzone um („Uhrzeiten in deiner Zeitzone: …“); Auslandsscans liest Peek in der Ortszeit des angegebenen Landes und rechnet sie ebenfalls um. Ein voraussichtliches Lieferdatum oder Gewicht liefert Chunghwa Post nicht, und die Bemerkungsspalte lässt Peek weg.
+Peek liest das internationale Tracking von Chunghwa Post und zeigt jeden Scan samt bearbeitendem Amt (chinesische Amtsnamen werden nach Möglichkeit dem Ort zugeordnet). Eigene Scans aus Taiwan interpretiert Peek in `Asia/Taipei` und rechnet sie in deine Zeitzone um („Uhrzeiten in deiner Zeitzone: …“); Auslandsscans liest Peek in der Ortszeit des angegebenen Landes und rechnet sie ebenfalls um. Ein voraussichtliches Lieferdatum oder Gewicht liefert Chunghwa Post nicht.
 
 Bei einer `TW`-Nummer fragt Peek zusätzlich die Landespost des Landes ab, aus dem du nachsiehst – [DHL](carrier:dhl) aus Deutschland, die [Österreichische Post](carrier:austrian-post) aus Österreich, die [Schweizerische Post](carrier:swiss-post) aus der Schweiz – und wechselt unter Beibehaltung der bisherigen Historie dorthin, sobald aktuelle Scans vorliegen. Umgekehrt fragt Peek bei Sendungen mit Zielangabe Taiwan automatisch Chunghwa Post unter deiner Einlieferungsnummer an, sofern sie nicht mit `U` beginnt.
 

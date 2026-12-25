@@ -3,7 +3,7 @@ title: Suivi Roadie : numéros 1R, statuts et photos de livraison
 description: Suivi d’une livraison Roadie le jour même ou le lendemain aux États-Unis : format du numéro 1R, étapes, photo de livraison avec code postal et contacts.
 slug: suivi-roadie
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-26
 ---
 
 Roadie, société appartenant à UPS, assure des livraisons locales et le jour même partout aux États-Unis grâce à un réseau de chauffeurs indépendants. Roadie t’envoie un e-mail lorsque la livraison est réservée, puis un e-mail, un SMS ou les deux contenant un lien de suivi dès qu’un chauffeur a pris l’envoi en charge. Colle le numéro ou ce lien dans la case ci-dessus, ou ouvre-le sur le suivi Roadie à l’adresse `track.roadie.com`.
@@ -87,9 +87,9 @@ Prépare ton numéro de suivi. Pour un remboursement, un remplacement ou une nou
 
 [Peek](/) identifie Roadie immédiatement à partir des deux formats : `1R` suivi de 14 chiffres ou lettres de `a` à `f`, ou `1R` suivi de 26 lettres ou chiffres. Les liens `track.roadie.com` fonctionnent également : `/id/…`, `/track/…` et `/track?tracking_number=…`, y compris précédés du nom d’un partenaire.
 
-Peek lit le suivi propre de Roadie et affiche ses étapes dans les mots de Roadie, comme dans le tableau ci-dessus. Il peut aussi afficher la progression du chauffeur, comme `Driver at pickup` ou `Driver approaching delivery` ; dès que le chauffeur s’approche ou arrive à ton adresse, le statut passe à « En livraison ». Les horodatages de Roadie portent leur fuseau horaire, et Peek les affiche dans le tien (« Heures dans ton fuseau horaire : » suivi de son nom). Roadie ne donne aucun lieu pour les étapes (il n’y a donc pas de carte) et Peek n’affiche pas l’heure estimée d’arrivée. Tant que Roadie ne connaît pas le numéro, Peek affiche « En attente de Roadie » ; deux jours après que Roadie a répondu ne pas le trouver, Peek te demande de le vérifier. Si le suivi de Roadie ne répond pas à Peek, Peek interroge des services de suivi à la place et affiche l’historique du premier qui trouve la livraison, dans ses propres mots.
+Peek lit le suivi propre de Roadie et affiche ses étapes dans les mots de Roadie, comme dans le tableau ci-dessus. Il peut aussi afficher la progression du chauffeur, comme `Driver at pickup` ou `Driver approaching delivery` ; dès que le chauffeur s’approche ou arrive à ton adresse, le statut passe à « En livraison ». Les horodatages de Roadie portent leur fuseau horaire, et Peek les affiche dans le tien (« Heures dans ton fuseau horaire : » suivi de son nom). Roadie ne donne aucun lieu pour les étapes (il n’y a donc pas de carte). Tant que Roadie ne connaît pas le numéro, Peek affiche « En attente de Roadie » ; deux jours après que Roadie a répondu ne pas le trouver, Peek te demande de le vérifier. Si le suivi de Roadie ne répond pas à Peek, Peek interroge des services de suivi à la place et affiche l’historique du premier qui trouve la livraison, dans ses propres mots.
 
-Peek n’affiche ni la photo de livraison, ni le chauffeur, ni aucun élément placé derrière le verrouillage par code ZIP : « Ouvrir le site Roadie » sur la fiche du colis ouvre le suivi Roadie pour ton numéro. Si un service de suivi a pris le relais, ce lien mène à ce service (par exemple vers Ship24) : pour la photo, ouvre `track.roadie.com` toi-même.
+Pour la photo de livraison et le reste derrière le verrouillage par code ZIP, « Ouvrir le site Roadie » sur la fiche du colis ouvre le suivi Roadie pour ton numéro. Si un service de suivi a pris le relais, ce lien mène à ce service (par exemple vers Ship24) : pour la photo, ouvre `track.roadie.com` toi-même.
 
 Peek ne récupère pas sur le suivi Roadie le numéro du transporteur auquel Roadie transfère un envoi. Après `Transferred to Carrier`, déverrouille ce numéro sur le suivi Roadie avec ton code ZIP et ajoute-le dans Peek : il reconnaît UPS immédiatement pour un numéro `1Z` dont le chiffre de contrôle est valide.
 

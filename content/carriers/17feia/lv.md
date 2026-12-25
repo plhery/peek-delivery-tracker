@@ -3,7 +3,7 @@ title: 17FEIA izsekošana: FEI…YQ numuri, statusi un piegāde
 description: Izsekojiet 17FEIA (一起飞) paku no Ķīnas: 17 rakstzīmju FEI…YQ formāts, "Awaiting carrie scan" un muitas statusi, nodošana DPD/DHL/FedEx un atbalsts.
 slug: 17feia-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Izsekojiet 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) paku no Ķīnas, ielīmējot tās 17 rakstzīmju `FEI…YQ` numuru (`FEI`, divi burti, piemēram `SZ`, desmit cipari un `YQ`) augstāk redzamajā laukā vai vietnē www.17feia.com. 17FEIA nosūta pakas no savām noliktavām Šeņdžeņā vai Šanhajā, veic importa muitošanu un nodod piegādi vietējam partnerim — kad tā ierakstā norādīts DPD Germany, DHL vai FedEx ar partnera numuru, Peek seko nodošanai automātiski.
@@ -87,7 +87,7 @@ Vietnē [17feia.com](https://www.17feia.com/) 17FEIA norāda (2026. gada 23. dec
 
 Jebkuru citu numuru, piemēram, piegādājošā pārvadātāja numuru, tik un tā ielīmējiet: Peek seko vairāk nekā 5 500 pārvadātājiem. Kad forma atbilst vairākiem pārvadātājiem, bet nevienam droši, Peek rāda "Checking tracking services…", kamēr aptaujā tos; kad neatbilst nevienam, Peek to sameklē, kad pievienojat paku. Lai izvēlētos pārvadātāju pats, pieskarieties "Change" un meklējiet 17FEIA, Feia vai 一起飞, vai izmantojiet "Change carrier" jau pievienotai pakai. Peek jautā 17FEIA tikai par numuriem, ko veido FEI, divi burti, desmit cipari un divi burti: citam numuram rinda paziņo, ka 17FEIA "doesn’t issue numbers like this one".
 
-Peek rāda statusu, katru rindu 17FEIA angļu valodā ar tās vietu, kur tā dota, un galamērķa valsti. Noliktavas soļus tas lasa pēc Pekinas laika, bet piegādājošā pārvadātāja skenējumus — pēc to vietas vietējā laika, un rāda laikus jūsu ierīces laika joslā. Lidojuma un muitas rindas vietu nenosauc, tāpēc Peek ņem apkārtējo rindu pulksteni: Pekinas laiku, līdz kāda rinda pasaka, ka reiss ir ieradies, tad piegādājošā pārvadātāja pulksteni, ja 17FEIA pārsūta tā skenējumus, citādi jūsu valsts pulksteni. Šie laiki var atšķirties par dažām stundām. Peek izlaiž progresa joslu, izcelsmes valsti, pasta indeksus un svaru. 17FEIA nesniedz paredzamo piegādes datumu, pakalpojuma nosaukumu, nosūtītāja vai saņēmēja datus, nedz piegādes apliecinājumu.
+Peek rāda statusu, katru rindu 17FEIA angļu valodā ar tās vietu, kur tā dota, un galamērķa valsti. Noliktavas soļus tas lasa pēc Pekinas laika, bet piegādājošā pārvadātāja skenējumus — pēc to vietas vietējā laika, un rāda laikus jūsu ierīces laika joslā. Lidojuma un muitas rindas vietu nenosauc, tāpēc Peek ņem apkārtējo rindu pulksteni: Pekinas laiku, līdz kāda rinda pasaka, ka reiss ir ieradies, tad piegādājošā pārvadātāja pulksteni, ja 17FEIA pārsūta tā skenējumus, citādi jūsu valsts pulksteni. Šie laiki var atšķirties par dažām stundām. 17FEIA nesniedz paredzamo piegādes datumu, pakalpojuma nosaukumu, nosūtītāja vai saņēmēja datus, nedz piegādes apliecinājumu.
 
 Kad 17FEIA nosauc DPD Germany, DHL vai FedEx ar tā pārvadātāja formas numuru, pakas kartīte to pasaka (piemēram, "Delivery with DPD Germany") un aiz 17FEIA numura uzrāda šo numuru. Kamēr tam pārvadātājam ir tikai iepriekšējs paziņojums par paku bez sava skenējuma, kartītē tā vietā rakstīts "Announced to …, not received yet". Tiklīdz šis pārvadātājs parāda skenējumu, kas ir vismaz tikpat svaigs kā 17FEIA jaunākais, Peek seko pakai tur un saglabā 17FEIA vēsturi. Kad 17FEIA izsekotājs nav sasniedzams, Peek tā vietā jautā izsekošanas pakalpojumiem un rāda viņu vēsturi viņu vārdos.
 

@@ -3,7 +3,7 @@ title: DSV-spårning: sändningsnummer, status och DB Schenker
 description: Spåra en DSV- eller tidigare DB Schenker-sändning i Sverige och Europa: nummerformat, statuskoder i myDSV, leverans, reklamation via eClaims och kontakt.
 slug: dsv-sparning
 published: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 DSV är en dansk transport- och logistikkoncern som fraktar gods på väg, flyg och sjö, och 2025 köpte DSV Schenker (DB Schenker) av Deutsche Bahn. På [DSV Sveriges sida för myDSV](https://www.dsv.com/sv-se/digitala-losningar/boka-och-spara) och på [dsv.com](https://www.dsv.com/en/digital-solutions/mydsv) finns två spårningsfält: ”Spåra sändningar bokade med DSV” öppnar DSV:s spårning i myDSV och ”Spåra sändningar bokade i Schenkers system” den tidigare DB Schenker-spårningen; på den engelska sidan heter de ”Track DSV shipment” och ”Track Schenker shipment”. Inget konto krävs. Du får numret av avsändaren eller butiken och kan klistra in det direkt i fältet ovan.
@@ -97,7 +97,7 @@ För de flesta andra nummerformat frågar Peek inte DSV av sig själv, men klist
 
 Peek frågar myDSV först. Om myDSV inte känner igen ett tidigare DB Schenker-vägnummer eller kollinummer provar Peek Schenker-spårningen (som Peek läser för vägfrakt; för flyg- eller sjöfrakt som bara finns där använder du Schenker-fältet på dsv.com).
 
-Peek visar status, varje händelse i DSV:s ordalydelse med ort och land samt beräknad leveransdag. Eftersom DSV skickar lokal tid utan tidszon räknar Peek ut tidszonen från skanningsplatsen (stad, hamn eller flygplatskod) eller omgivande händelser, annars dansk tid (Köpenhamn), vilket i enstaka fall kan avvika. Mottagarens namn, när DSV anger det, visas under "Recipient" på din egen paketsida och mottagarorten kan markera slutmålet på din egen karta, men inget av dem visas på delade länkar. Peek utelämnar tjänstenamn, avsändarort och förloppsindikator samt från Schenker-spårningen avsändare, referenser och varubeskrivning.
+Peek visar status, varje händelse i DSV:s ordalydelse med ort och land samt beräknad leveransdag. Eftersom DSV skickar lokal tid utan tidszon räknar Peek ut tidszonen från skanningsplatsen (stad, hamn eller flygplatskod) eller omgivande händelser, annars dansk tid (Köpenhamn), vilket i enstaka fall kan avvika. Mottagarens namn, när DSV anger det, visas under "Recipient" på din egen paketsida och mottagarorten kan markera slutmålet på din egen karta, men inget av dem visas på delade länkar.
 
 Om [Early Bird](carrier:early-bird) lämnar över ditt paket i Sverige till DSV eller DB Schenker visar Peek DSV som levererande transportör och växlar över till DSV så snart DSV har minst lika färska skanningar.
 

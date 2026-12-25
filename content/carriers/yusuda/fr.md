@@ -3,7 +3,7 @@ title: Suivi Yusuda : numéros SYD…YQ, délais et livraison
 description: Suivre un colis Yusuda depuis la Chine vers la France : numéros SYD…YQ et XM, délais indicatifs, douane UE, étapes planifiées et contacts du transporteur.
 slug: suivi-yusuda
 published: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Yusuda — officiellement Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, également appelée YUSUDA Global Logistics et `裕速达`) — est un transitaire de Guangzhou (Chine). Il expédie des colis e-commerce vers l'Europe (dont la France, l'Allemagne, l'Italie, l'Espagne, les Pays-Bas et le Royaume-Uni), les États-Unis et le Canada, puis les remet à un transporteur local après dédouanement. Colle ton numéro `SYD…YQ` ou ta référence `XM` ci-dessus, ou saisis-le sur la page d'accueil de Yusuda (`www.ysdhy.cn`). Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
@@ -83,7 +83,7 @@ Ignore le formulaire de la page contact : celle-ci précise qu'il s'agit d'un fo
 
 Colle ton numéro `SYD…YQ` ou ta référence `XM` dans [Peek](/). Si Yusuda n'est pas proposé seul, appuie sur « Changer » lors de l'ajout (ou « Changer de transporteur » ensuite) et sélectionne Yusuda (la recherche sur `YUSUDA` ou `裕速达` fonctionne aussi).
 
-Peek affiche le statut, les scans avec leurs lieux en heure locale (convertis depuis l'heure de Pékin), le pays de destination et le transporteur local dès que Yusuda transmet son numéro, tout en séparant les étapes écrites à l'avance des vrais scans. Le bouton « Ouvrir le site Yusuda » ouvre la page de suivi de Yusuda. Peek n'affiche ni date de livraison prévue, ni poids, ni signature ou preuve de livraison, et ne peut pas contacter Yusuda ou le vendeur pour toi.
+Peek affiche le statut, les scans avec leurs lieux en heure locale (convertis depuis l'heure de Pékin), le pays de destination et le transporteur local dès que Yusuda transmet son numéro, tout en séparant les étapes écrites à l'avance des vrais scans. Le bouton « Ouvrir le site Yusuda » ouvre la page de suivi de Yusuda. Peek ne peut pas contacter Yusuda ou le vendeur pour toi.
 
 ## Questions fréquentes sur le suivi Yusuda
 

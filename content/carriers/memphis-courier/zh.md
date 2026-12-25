@@ -3,7 +3,7 @@ title: Memphis Courier 巴西专线追踪：M-MIA 单号、清关与客服
 description: 追踪从美国发往巴西的 Memphis Courier 进口包裹：M-MIA 单号格式、GRU 机场与 ANVISA 查验状态、CPF 核验规则及联系渠道。
 slug: memphis-courier-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 Memphis Courier 是一家拥有超过 25 年历史的纯巴西本土物流公司，承接进出口快件及正式报关货件。公司依托位于圣保罗瓜鲁柳斯国际机场（GRU）的快件货站和圣保罗办事处，提供空运运输、巴西联邦税务局（Receita Federal）清关、巴西国家卫生监督局（ANVISA）合规审批（包括依据 RDC 660 与 RDC 327 进口自美国、欧洲、哥伦比亚及乌拉圭的医用大麻等药品）以及覆盖全巴西的派送服务。
@@ -49,7 +49,7 @@ Memphis Courier 追踪接口会返回 3 位字母状态码、葡萄牙语说明�
 
 将 `M...MIA` 单号粘贴到 Peek 中，对方接口返回数据后 Peek 会自动匹配至 Memphis Courier。如需手动指定或切换承运商，可在添加包裹时点击“更换”，或在追踪页点击“更换快递公司”。
 
-Peek 通过开源的 [universal-parcel-scraper Memphis Courier 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/memphis-courier)直接查询 Memphis Courier 的公开追踪服务，读取每条扫描的状态码、葡萄牙语说明、地点标签以及总重量（千克，如有）。Memphis Courier 的时间以本地墙钟形式给出，仅在末尾附带偏移量时才标明时区。Peek 会保留已有偏移量；若无偏移量，则按扫描地时区解析（`Estados Unidos` 按纽约时间，`SP` 或 `Brasil` 按圣保罗时间），无地点条目沿用相邻条目时区，否则统一按圣保罗时间解析，并以你的设备本地时区展示。客户门户中的内部备注、件数、邮编、目的地及清关附件等字段仅保留在 Memphis Courier 自己的网站上。
+Peek 通过开源的 [universal-parcel-scraper Memphis Courier 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/memphis-courier)直接查询 Memphis Courier 的公开追踪服务，读取每条扫描的状态码、葡萄牙语说明、地点标签以及总重量（千克，如有）。Memphis Courier 的时间以本地墙钟形式给出，仅在末尾附带偏移量时才标明时区。Peek 会保留已有偏移量；若无偏移量，则按扫描地时区解析（`Estados Unidos` 按纽约时间，`SP` 或 `Brasil` 按圣保罗时间），无地点条目沿用相邻条目时区，否则统一按圣保罗时间解析，并以你的设备本地时区展示。
 
 Peek 将 Memphis Courier 的 12 个扫描代码清晰归类：`FLT` 对应 **已生成面单**；`CHK` 至 `AAZ` 以及清关放行后的 `CLA` 对应 **运输中**（Memphis Courier 代码体系直接从建单进入分拨中心转运，未单独设置 **已揽收** 代码）；`BRP`、`HOC` 与 `ANV` 对应 **清关中**；出现 `DLV` 后归为 **已签收**。
 

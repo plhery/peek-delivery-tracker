@@ -3,7 +3,7 @@ title: Rastreio Spee-Dee Delivery: códigos SP, estados e ajuda
 description: Rastreie encomendas Spee-Dee Delivery no Meio-Oeste dos EUA: códigos SP de 18 e 20 caracteres, códigos reutilizados, área atendida e telefone.
 slug: spee-dee-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 A Spee-Dee Delivery (*Spee-Dee Delivery Service, Inc.*) é uma transportadora familiar de segunda geração fundada por Don Weeres em 1978 como serviço de entregas sob demanda. Ela se apresenta como líder em entregas de última milha no Meio-Oeste dos Estados Unidos, com rede para o dia seguinte, além de carga fracionada (LTL), armazenagem, postos presenciais de postagem e devoluções EZR Returns ([speedeedelivery.com](https://speedeedelivery.com/)).
@@ -57,7 +57,7 @@ Alguns pontos úteis quando o rastreamento parece estranho:
 
 Cole qualquer código Spee-Dee de 18 caracteres (`SP` + 16 dígitos) ou 20 caracteres (`SP` + 18 dígitos), ou um link de `speedeedelivery.com`, e o Peek reconhece a Spee-Dee imediatamente. Se precisar trocar a transportadora, use **Trocar** ao adicionar ou **Trocar transportadora** na tela do pacote.
 
-O Peek consulta a página da Spee-Dee diretamente pelo [adaptador Spee-Dee de código aberto do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), recorrendo a uma rede remota quando o host recusa conexão direta. Em **códigos reutilizados**, ele mantém apenas as linhas posteriores à entrega anterior ocorrida um dia ou mais antes, remove comentários de depuração do HTML e o número da rota após `OUT FOR DELIVERY` e registra cidade/terminal e horário de cada leitura. A Spee-Dee informa horários locais sem fuso: o Peek interpreta cada leitura pelo fuso do local (Chicago para St. Cloud, Fargo, Milwaukee ou Sioux Falls; Detroit para Detroit), usando o da leitura vizinha se faltar local — ou Nova York — e exibe tudo no relógio do seu aparelho. O rastreador da Spee-Dee não fornece data prevista de entrega nem peso.
+O Peek consulta a página da Spee-Dee diretamente pelo [adaptador Spee-Dee de código aberto do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), recorrendo a uma rede remota quando o host recusa conexão direta. Em **códigos reutilizados**, ele mantém apenas as linhas posteriores à entrega anterior ocorrida um dia ou mais antes e registra cidade/terminal e horário de cada leitura. A Spee-Dee informa horários locais sem fuso: o Peek interpreta cada leitura pelo fuso do local (Chicago para St. Cloud, Fargo, Milwaukee ou Sioux Falls; Detroit para Detroit), usando o da leitura vizinha se faltar local — ou Nova York — e exibe tudo no relógio do seu aparelho. O rastreador da Spee-Dee não fornece data prevista de entrega nem peso.
 
 O Peek mapeia `ARRIVAL SCAN` para **Em trânsito**, `OUT FOR DELIVERY` para **Saiu para entrega** e `Delivered` para **Entregue**, aplicando regras padrão às demais atividades.
 

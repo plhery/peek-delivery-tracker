@@ -3,7 +3,7 @@ title: Quick Rabbit tracking: PKG codes, statuses and Citibox
 description: Track a Quick Rabbit parcel in Spain: what its PKG code looks like, what each Spanish status means, Citibox lockers, changing a delivery and claims.
 slug: quick-rabbit-tracking
 published: 2026-10-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Quick Rabbit is a Spanish delivery company for online shops and retailers, based in Madrid. It delivers across Spain to your door, to pick-up points and to Citibox lockers. Track a parcel with its `PKG` code on [Quick Rabbit's tracking page](https://web.quickrabbit.es/es/tracking) or paste it in the box above. Quick Rabbit says you'll find the code in your confirmation email or shipping receipt.
@@ -84,7 +84,7 @@ For a reference of another shape, typing it in the box on this page asks Quick R
 
 Filed under Quick Rabbit before its first scan, a parcel shows "Waiting for Quick Rabbit". If Quick Rabbit still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Quick Rabbit yet."
 
-Peek reads Quick Rabbit's own tracker: the status, the history in the English lines above and the delivery time. While Quick Rabbit's own tracker answers, "Open the Quick Rabbit website" opens the parcel on Quick Rabbit's tracker. Times are read on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Quick Rabbit's steps name no places, so there's no map. Peek leaves out the estimated delivery date, the destination city, the shipper's reference and the courier's coordinates, and shows no weight, proof of delivery or locker code. Peek doesn't hand the parcel on to Citibox: the locker steps are Quick Rabbit's own lines.
+Peek reads Quick Rabbit's own tracker: the status, the history in the English lines above and the delivery time. While Quick Rabbit's own tracker answers, "Open the Quick Rabbit website" opens the parcel on Quick Rabbit's tracker. Times are read on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Quick Rabbit's steps name no places, so there's no map. Peek doesn't hand the parcel on to Citibox: the locker steps are Quick Rabbit's own lines.
 
 While Quick Rabbit's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Quick Rabbit scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

@@ -3,7 +3,7 @@ title: Sledovanie Jifan: čísla JFGJ, skeny a pekinský čas
 description: Sledujte balík Jifan (吉凡国际物流) z Číny do USA: formát JFGJ…CN, význam stavov, doručenie cez UPS, pekinský čas a kedy kontaktovať predajcu.
 slug: jifan-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 Jifan — Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司, alebo 吉凡国际物流) — je logistická spoločnosť zo Šen-čenu založená v roku 2017, ktorá posiela balíky z Číny do Spojených štátov letecky a po mori, pričom podľa jej slov v USA doručuje balíky do 68 kg UPS. Jej sledovacie čísla majú formát `JFGJ` + deväť číslic + `CN`. Vložte svoje do poľa vyššie alebo ho vyhľadajte veľkými písmenami v [sledovaní Jifan](https://www.szjf56.cn/index/tracknumber/track).
@@ -95,7 +95,7 @@ Stránka je len v čínštine, bez kontaktného formulára, chatu či pomoci pre
 
 Akékoľvek iné číslo, ktoré vám dal predajca, vložte tak či tak: Peek sleduje viac než 5 500 dopravcov. Ak tvar čísla neurčí jedného, Peek sa spýta sledovacích služieb pri pridávaní alebo hneď po ňom. Ak dopravcu nemenujú, ťuknite na "Change" a vyberte toho, ktorého spomína predajca, alebo použite "Change carrier" pri už pridanom balíku. Peek číta sledovanie Jifan len pre čísla JFGJ: ak zvolíte Jifan pre iné číslo, riadok dopravcu ukáže, že Jifan "doesn’t issue numbers like this one".
 
-Peek číta balík zo sledovania Jifan: jeho stav, každý riadok v angličtine sledovania a cieľovú krajinu. Keď riadok v USA začína mestom a štátom, Peek ich nastaví ako miesto skenu a kód ZIP vynechá. Každý čas sa číta ako pekinský a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom "Times are in your time zone:" a jeho názvom.
+Peek číta balík zo sledovania Jifan: jeho stav, každý riadok v angličtine sledovania a cieľovú krajinu. Keď riadok v USA začína mestom a štátom, Peek ich nastaví ako miesto skenu. Každý čas sa číta ako pekinský a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom "Times are in your time zone:" a jeho názvom.
 
 Stav v Peeku nasleduje najnovší riadok, ktorému rozumie, a súhrnný stav (`运输途中`) len vtedy, keď nerozumie žiadnemu. Riadok, ktorý Peek nepozná, číta podľa jeho slov.
 

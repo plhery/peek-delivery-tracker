@@ -3,7 +3,7 @@ title: Hermes Einrichtungs-Service tracking: furniture deliveries
 description: Track a Hermes Einrichtungs-Service delivery: where the number is, the German statuses in English, changing the appointment and who to contact.
 slug: hermes-einrichtungs-service-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-26
 ---
 
 Hermes Einrichtungs-Service (HES) is the Otto Group company that delivers furniture, large appliances and other bulky goods in Germany, with a two-person crew who carry them into your home on an agreed day. You track the delivery on myhes.de with the number in HES's email or SMS, or in the shop's shipping email. You can also paste it in the box above.
@@ -84,7 +84,7 @@ Hermes Germany sends no SMS, but HES does, so a text from HES can be genuine.
 
 For a 19-digit delivery-note number with a day of the year (001 to 366) in places 2 to 4 and `0000` in places 11 to 14, [Peek](/) asks HES alone, or HES and [Poczta Polska](carrier:poczta-polska) together when it starts with `00`. A 17-digit number on that pattern can be [DHL eCommerce](carrier:dhl-ecommerce)'s too, and a 21-digit one [SEUR](carrier:seur)'s, so Peek asks both (one with `000` in places 13 to 15 that passes [Australia Post](carrier:australia-post)'s check goes straight to Australia Post); if HES alone knows it, Peek names HES, and if another carrier knows it too, you choose yours. Peek doesn't ask HES about a 20-digit piece number (Kollinummer) by its shape alone, but it does when a tracking service names HES or you type it in the box on this page, unless Peek names another carrier for it straight away. If Peek shows another carrier or none, tap "Change" ("Change carrier" on a parcel already added) and choose Hermes Einrichtungs-Service, and the number is looked up on myhes.de, with no postcode needed (a piece number only when it's 20 digits starting `00` with a valid check digit). Paste the number, not a myhes.de link.
 
-Peek shows the status and history in HES's German wording, the planned delivery day with its time window when myhes.de gives one, the shop or dealer that sold the goods and the time of delivery. Peek shows no places on the map and no live van tracking. A cancelled or returned order shows as a problem. Your name, address and delivery instructions are left out, and times are read as German time.
+Peek shows the status and history in HES's German wording, the planned delivery day with its time window when myhes.de gives one, the shop or dealer that sold the goods and the time of delivery. A cancelled or returned order shows as a problem. Times are read as German time.
 
 While HES's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day HES shows the van on its round, from 6 a.m. German time (or, when HES gives a time window starting after 6:30, from half an hour before it opens), those 10-minute checks step up to every 2 minutes; where no time window is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

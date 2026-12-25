@@ -3,7 +3,7 @@ title: Seguimiento Quantium Solutions: números, estados y ayuda
 description: Rastrea un paquete de Quantium Solutions: formatos de número admitidos, qué significa cada estado, servicios de envío, aduanas y contacto con soporte.
 slug: seguimiento-quantium-solutions
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-26
 ---
 
 Quantium Solutions es una empresa de logística para comercio electrónico presente en 10 países de Asia-Pacífico. Transporta pedidos online hacia la región, dentro de ella y desde allí al resto del mundo. Puedes seguir un paquete en la página [Track Your Shipments](https://track.quantiumworldwide.com/) de Quantium o pegando el número en la casilla de arriba. La tienda te entrega ese número en el correo de envío o en la página de tu pedido.
@@ -100,7 +100,7 @@ En un pedido online, pregunta primero a la tienda: contrató el envío y es clie
 
 Un enlace al rastreador de Quantium con `trackno=` también sirve: Peek toma el número y nombra a Quantium Solutions al instante.
 
-Peek muestra el estado de Quantium, cada línea en las palabras de Quantium (tabla anterior), el país de destino, así como el nombre del destinatario (bajo «Destinatario»). Omite la referencia del cliente, el número del socio, los datos del remitente y el origen. Quantium no aporta ubicaciones por línea, fecha estimada de entrega, peso ni comprobante de entrega, por lo que Peek no los muestra. «Abrir la web de Quantium Solutions» abre el número en el rastreador de Quantium.
+Peek muestra el estado de Quantium, cada línea en las palabras de Quantium (tabla anterior), el país de destino, así como el nombre del destinatario (bajo «Destinatario»). Quantium no aporta ubicaciones por línea, fecha estimada de entrega, peso ni comprobante de entrega, por lo que Peek no los muestra. «Abrir la web de Quantium Solutions» abre el número en el rastreador de Quantium.
 
 Como las horas de Quantium no llevan zona horaria, Peek las lee en el reloj del país de destino para envíos a Singapur, Malasia, Tailandia o Australia (hora de Sídney para Australia); para otros destinos, en hora de Singapur hasta la línea de llegada (`Shipment arrived at destination port: Arrive Destination`) y después en la hora del país de destino (una sola zona por país: la de Nueva York para Estados Unidos). Muestra cada hora en la zona horaria de tu dispositivo («Horas en tu zona horaria:»), de modo que una línea escaneada en otro país puede variar unas horas.
 

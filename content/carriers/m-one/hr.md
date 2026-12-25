@@ -3,7 +3,7 @@ title: Praćenje M-ONE (Milšped ONE): statusi, dostava i kontakt
 description: Pratite M-ONE (Milšped ONE) paket u Srbiji: brojevi pošiljki, značenje statusa na srpskom, propuštene dostave, paketomati, prigovori i kontakti.
 slug: m-one-tracking
 published: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 M-ONE, također pisan kao Milšped ONE, srpska je kurirska služba osnovana 2020. godine i dio grupacije Milšped Group. Dostavlja pakete za tvrtke i internetske trgovine na bilo koju adresu u Srbiji, putem vlastite distribucijske mreže diljem zemlje, paketomata i paket-trgovina. Pratite paket u odjeljku „TRACK“ na [m-one.rs](https://m-one.rs/en), ili zalijepite broj u polje iznad. Broj dobivate od trgovine ili pošiljatelja.
@@ -87,7 +87,7 @@ Dokumenti u podnožju stranice m-one.rs uključuju opće uvjete M-ONE-a i obraza
 
 Broj koji počinje sa `C`, `E`, `L` ili `R`, završava na `RS` i ima valjanu kontrolnu znamenku Peek po obliku odmah imenuje kao [Pošta Srbije](carrier:posta-srbije). Ako je vaš stigao preko M-ONE-a, odaberite „M-ONE“ putem „Change“. Za `RS` i 13 znamenki Peek odmah imenuje M-ONE pod „Detected carrier“. Peek ne imenuje nijednog prijevoznika za `RS` i 12 znamenki, pa tada odaberite „M-ONE“ putem „Change“. Zalijepiti možete i poveznicu na praćenje M-ONE s brojem bilo kojeg od tih oblika nakon `?` (m-one.rs/en?…), što odmah imenuje M-ONE.
 
-Peek čita vlastito praćenje M-ONE-a. Dobivate status i povijest izvornim srpskim riječima M-ONE-a, depo kad ga skeniranje navede i težinu paketa. M-ONE daje vremena bez vremenske zone. Peek ih čita po srpskom vremenu i prikazuje u vremenskoj zoni vašeg uređaja. Praćenje M-ONE-a ne navodi očekivani dan dostave ni odredišno mjesto preuzimanja, pa Peek ne prikazuje nijedno. Ime pošiljatelja izostavlja se; ime primatelja, kad ga M-ONE navede, prikazuje se pod „Recipient“ na vašoj stranici paketa, a nikad na podijeljenoj poveznici. Paket zaveden pod M-ONE prikazuje „Waiting for M-ONE“ dok M-ONE ne prepozna broj, a Peek nastavlja provjeravati.
+Peek čita vlastito praćenje M-ONE-a. Dobivate status i povijest izvornim srpskim riječima M-ONE-a, depo kad ga skeniranje navede i težinu paketa. M-ONE daje vremena bez vremenske zone. Peek ih čita po srpskom vremenu i prikazuje u vremenskoj zoni vašeg uređaja. Praćenje M-ONE-a ne navodi očekivani dan dostave ni odredišno mjesto preuzimanja, pa Peek ne prikazuje nijedno. Ime primatelja, kad ga M-ONE navede, prikazuje se pod „Recipient“ na vašoj stranici paketa, a nikad na podijeljenoj poveznici. Paket zaveden pod M-ONE prikazuje „Waiting for M-ONE“ dok M-ONE ne prepozna broj, a Peek nastavlja provjeravati.
 
 Dok vam je paket otvoren u Peeku, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, a na dan kada paket krene na dostavu do svake 2 minute od 6:00 po srpskom vremenu, dok god vlastito praćenje M-ONE-a odgovara (samo putem servisa za praćenje svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan). Inače, i nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“), Peek provjerava svakih sat vremena, a svakih 6 sati kad paket sedam dana prikazuje „Label created“. Na dan dostave Peek nakon nekoliko sati bez novosti provjerava rjeđe. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi.
 

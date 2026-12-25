@@ -3,7 +3,7 @@ title: Seguimiento Venipak: estados, taquillas y contacto
 description: Sigue un paquete Venipak en Lituania, Letonia o Estonia: número de seguimiento, estados, taquillas, puntos de recogida, entrega fallida y contacto.
 slug: seguimiento-venipak
 published: 2026-11-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Venipak es una empresa de mensajería que entrega paquetes de tiendas online en Lituania, Letonia y Estonia, a domicilio, en una de sus taquillas automáticas o en un punto de recogida. Introduce el número en la página de seguimiento de Venipak de tu país o pégalo en el recuadro de arriba. Lo facilita la tienda o, en Lituania, Venipak por SMS.
@@ -89,7 +89,7 @@ Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiquet
 
 Peek puede mostrar la taquilla o el punto de recogida donde espera el paquete, junto con la ciudad. Puedes recibir avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
-Venipak no ofrece fecha prevista de llegada ni peso. Peek omite las coordenadas de mapa, el número de bultos y la verificación del destinatario; tampoco muestra el PIN ni el código QR de la taquilla (que envía Venipak por SMS o correo) y no puede contactar con Venipak por ti.
+Venipak no ofrece fecha prevista de llegada ni peso. Peek no puede contactar con Venipak por ti.
 
 ## Preguntas sobre el seguimiento de Venipak
 

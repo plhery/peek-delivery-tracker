@@ -3,7 +3,7 @@ title: Mainfreight tracking: consignment numbers and statuses
 description: Track a Mainfreight consignment (NZ, Australia, US & Europe): 11-digit road & air/ocean numbers, At Delivery Depot status meanings, NZ customs and US claims.
 slug: mainfreight-tracking
 published: 2026-11-03
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 Mainfreight moves road, air and ocean freight across New Zealand (its home market), Australia, the United States and Europe. Track your consignment by pasting the 11-digit road consignment number — or a job number, house bill, master bill or sender reference — into the box above (or on www.mainfreight.com). Below you'll find what Mainfreight's NZ, AU, US and air/ocean statuses mean, NZ Customs rules and US interstate claim deadlines.
@@ -74,7 +74,7 @@ Peek maps no Mainfreight wording directly to a missed delivery, a problem or a r
 
 Peek couldn't read Mainfreight's website, so this page gives no delivery times, appointments, attempts or rules for collecting freight from a depot. Ask whoever booked the freight how and when it comes to your door.
 
-Peek hands Mainfreight shipments to no other carrier for delivery. The tracker can give an expected delivery day for air and ocean jobs and European road freight, and Peek shows it until the goods are out for delivery. Peek shows no proof of delivery and no name of whoever took the goods.
+Peek hands Mainfreight shipments to no other carrier for delivery. The tracker can give an expected delivery day for air and ocean jobs and European road freight, and Peek shows it until the goods are out for delivery.
 
 **Customs.** For goods coming into New Zealand, NZ Customs says:
 
@@ -112,7 +112,7 @@ Any other number doesn't tell Peek it's Mainfreight. Paste it all the same: Peek
 
 Peek needs no account or postcode. When Mainfreight's search doesn't find 11 digits, Peek tries its New Zealand, Australian and American services at once; if more than one knows the number, Peek can't tell which shipment is yours. For a house bill, a master bill or the sender's reference, Peek shows the number Mainfreight answers under as "Mainfreight tracks this as".
 
-Peek shows the status, each step in Mainfreight's wording with its place, and the weight in your own units when the tracker gives it. It leaves out branch contacts, postcodes, the sender's reference and documents. While Mainfreight's own tracker answers, "Open the Mainfreight website" opens the number on Mainfreight's tracker. When that tracker can't be reached or can't read the shipment, Peek asks [tracking services](guide:universal-tracker) and shows their history, in their own words.
+Peek shows the status, each step in Mainfreight's wording with its place, and the weight in your own units when the tracker gives it. While Mainfreight's own tracker answers, "Open the Mainfreight website" opens the number on Mainfreight's tracker. When that tracker can't be reached or can't read the shipment, Peek asks [tracking services](guide:universal-tracker) and shows their history, in their own words.
 
 Road steps that name a New Zealand, Australian or US time zone (`NZDT`, `AEST`, `PST` and the like) give their exact time. Others have no zone: Peek reads them on the clock of the step's place or the steps around it when it knows one, else on New Zealand time, as for European road scans and air and ocean milestones, whose hour can then be several hours off. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 

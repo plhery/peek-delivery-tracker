@@ -3,7 +3,7 @@ title: Tracciamento Roadie: codici 1R, stati e foto di consegna
 description: Traccia una consegna Roadie in giornata o il giorno dopo negli Stati Uniti: formato 1R, significato degli stati, foto di consegna con ZIP e contatti.
 slug: tracciamento-roadie
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-26
 ---
 
 Roadie, società del gruppo UPS, effettua consegne locali e in giornata in tutti gli Stati Uniti attraverso una rete di autisti indipendenti. Roadie ti invia un’e-mail quando la consegna viene prenotata, poi un’e-mail, un SMS o entrambi con un link di tracciamento non appena un autista ha ritirato l’ordine. Incolla il codice o il link nella casella qui sopra, oppure aprilo sul tracker Roadie su `track.roadie.com`.
@@ -87,9 +87,9 @@ Tieni pronto il codice di tracciamento. Per rimborso, sostituzione o nuova data 
 
 [Peek](/) identifica subito Roadie da entrambi i formati: `1R` più 14 cifre o lettere da `a` a `f`, oppure `1R` più 26 lettere o cifre. Funzionano anche i link `track.roadie.com`: `/id/…`, `/track/…` e `/track?tracking_number=…`, anche preceduti dal nome di un partner.
 
-Peek legge il tracker ufficiale di Roadie e mostra i passaggi con le parole di Roadie, come in tabella. Può mostrare anche l’avanzamento dell’autista, come `Driver at pickup` o `Driver approaching delivery`; appena l’autista si avvicina o arriva al tuo indirizzo, la consegna appare «In consegna». Gli orari di Roadie includono il fuso orario esplicito e Peek li mostra nel fuso del tuo dispositivo («Orari nel tuo fuso orario:»). Roadie non fornisce luoghi per i passaggi (quindi non c’è mappa) e Peek non mostra l’orario stimato di consegna. Finché Roadie non conosce il codice, Peek mostra «In attesa di Roadie»; due giorni dopo che Roadie ha risposto di non trovarlo, Peek ti chiede di controllarlo. Quando il tracker di Roadie non risponde a Peek, Peek interroga invece i servizi di tracciamento e mostra la cronologia del primo che ha la consegna, con le sue parole.
+Peek legge il tracker ufficiale di Roadie e mostra i passaggi con le parole di Roadie, come in tabella. Può mostrare anche l’avanzamento dell’autista, come `Driver at pickup` o `Driver approaching delivery`; appena l’autista si avvicina o arriva al tuo indirizzo, la consegna appare «In consegna». Gli orari di Roadie includono il fuso orario esplicito e Peek li mostra nel fuso del tuo dispositivo («Orari nel tuo fuso orario:»). Roadie non fornisce luoghi per i passaggi (quindi non c’è mappa). Finché Roadie non conosce il codice, Peek mostra «In attesa di Roadie»; due giorni dopo che Roadie ha risposto di non trovarlo, Peek ti chiede di controllarlo. Quando il tracker di Roadie non risponde a Peek, Peek interroga invece i servizi di tracciamento e mostra la cronologia del primo che ha la consegna, con le sue parole.
 
-Peek non mostra la foto di consegna, l’autista né altro protetto dallo ZIP code: «Apri il sito Roadie» sulla scheda del pacco apre il tracker Roadie per il tuo numero. Se un servizio di tracciamento è subentrato, il link porta a quel servizio (ad esempio Ship24): per la foto apri `track.roadie.com` direttamente.
+Per la foto di consegna e il resto protetto dallo ZIP code, «Apri il sito Roadie» sulla scheda del pacco apre il tracker Roadie per il tuo numero. Se un servizio di tracciamento è subentrato, il link porta a quel servizio (ad esempio Ship24): per la foto apri `track.roadie.com` direttamente.
 
 Peek non ottiene dal tracker Roadie il numero del corriere a cui Roadie trasferisce la spedizione. Dopo `Transferred to Carrier`, sblocca quel codice sul tracker Roadie con il tuo ZIP code e aggiungilo in Peek: riconosce subito UPS per un codice `1Z` con cifra di controllo valida.
 

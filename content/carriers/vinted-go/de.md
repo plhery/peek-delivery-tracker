@@ -3,7 +3,7 @@ title: Vinted Go Sendungsverfolgung: Status, Fristen & Hilfe
 description: Vinted-Go-Paket verfolgen: Wo die Sendungsnummer steht, was die englischen Statuszeilen heißen, wie Versand nach Deutschland läuft und wer bei Problemen hilft.
 slug: vinted-go-sendungsverfolgung
 published: 2026-11-16
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Vinted Go ist der eigene Paketdienst von Vinted: Er betreibt ein Netz aus Paketautomaten (*Lockers*), Paketshops und Nachbarschaftspunkten in Frankreich, Belgien, den Niederlanden, Spanien, Portugal und Finnland. Eigene Automaten oder Shops in Deutschland, Österreich oder der Schweiz führt Vinted Go nicht — laut dem französischen Vinted-Hilfe-Center sind vorfrankierte Vinted-Go-Versandscheine aber auch für Sendungen zwischen Frankreich und Deutschland nutzbar, und Pakete, die das eigene Netz von Vinted Go verlassen, reisen im Zielland mit einem Partnernetz weiter. Um deine Sendung zu verfolgen, öffne den Bestell-Chat auf Vinted und tippe auf „Sendung verfolgen“, gib die Nummer auf der [Sendungsverfolgungsseite von Vinted Go](https://vintedgo.com/en/tracking) ein — die keine deutsche Sprachversion hat — oder füge sie oben in das Suchfeld ein.
@@ -80,7 +80,7 @@ Wie am 16. November 2026 geprüft, stellt Vinted Go Käufern weder eine Kundense
 
 ## Vinted-Go-Paket mit Peek verfolgen
 
-[Peek](/) liest die Sendungsverfolgung von Vinted Go direkt aus — ohne Konto und ohne Postleitzahl: jeden Scan mit seiner genauen Uhrzeit, den Ort jedes durchlaufenen Sortierzentrums auf der Karte und eine deutsche Statusüberschrift („Abholbereit“, „Zugestellt“, „Zurück an Absender“). Peek nennt den Automaten oder Paketshop, in dem das Paket auf dich wartet oder abgeholt wurde, lässt aber Nachbarschaftspunkte aus Rücksicht auf Privatadressen unbenannt; genaue Anschrift, Öffnungszeiten und Abholfrist bleiben auf der Seite von Vinted Go, die auch kein voraussichtliches Lieferdatum liefert. In der Zeitleiste siehst du die Uhrzeiten in der Zeitzone deines Geräts; auf peektracker.com und in den Apps für iPhone und Android steht sie in der letzten Zeile unter dem Verlauf („Uhrzeiten in deiner Zeitzone: …“).
+[Peek](/) liest die Sendungsverfolgung von Vinted Go direkt aus — ohne Konto und ohne Postleitzahl: jeden Scan mit seiner genauen Uhrzeit, den Ort jedes durchlaufenen Sortierzentrums auf der Karte und eine deutsche Statusüberschrift („Abholbereit“, „Zugestellt“, „Zurück an Absender“). Peek nennt den Automaten oder Paketshop, in dem das Paket auf dich wartet oder abgeholt wurde. Genaue Anschrift, Öffnungszeiten und Abholfrist stehen auf der Seite von Vinted Go, die kein voraussichtliches Lieferdatum liefert. In der Zeitleiste siehst du die Uhrzeiten in der Zeitzone deines Geräts; auf peektracker.com und in den Apps für iPhone und Android steht sie in der letzten Zeile unter dem Verlauf („Uhrzeiten in deiner Zeitzone: …“).
 
 Bei einer Nummer mit `VGS` — oder wenn du einen `vintedgo.com`-Tracking-Link einfügst — erkennt Peek Vinted Go sofort („Erkannter Paketdienst“). Gibst du eine 16-stellige Nummer mit `17` oder `18` allein ein, fragt Peek bei Vinted Go und [DHL eCommerce](carrier:dhl-ecommerce) (bei manchen Nummern auch bei weiteren Paketdiensten) nach und ordnet das Paket Vinted Go zu, sobald Vinted Go antwortet („Vinted Go hat dieses Paket.“); kennt keiner von ihnen die Nummer, fragt Peek zuletzt bei [TNT](carrier:tnt) nach. Bei einem `UW`-Code fragt Peek direkt Vinted Go ab. Andernfalls tippe auf „Ändern“ und wähle Vinted Go aus.
 

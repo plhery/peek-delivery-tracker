@@ -3,7 +3,7 @@ title: Rastreamento MRW: código de 12 dígitos, status e MRW Point
 description: Rastreie encomendas da MRW na Espanha e em Portugal: onde achar o código de 12 dígitos, status em espanhol traduzidos, MRW Point, reclamações e contato.
 slug: rastreamento-mrw
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 A MRW é uma rede espanhola de franquias de entrega expressa com mais de 550 agências na Espanha, Portugal, Andorra e Gibraltar. Para rastrear uma encomenda, digite o número de envio no campo "No abonados" da [página de rastreamento da MRW](https://www.mrw.es/seguimiento/) (em Portugal, [mrw.pt](https://www.mrw.pt/seguimiento/)), ou cole-o na caixa acima. O número aparece no e-mail de envio da loja, no SMS da MRW ou, se você mesmo postou, no recibo da agência.
@@ -82,7 +82,7 @@ A MRW recomenda consultar seus telefones sempre em mrw.es ou mrw.pt, nunca por r
 
 O [Peek](/) identifica o formato de cinco dígitos, letra e seis dígitos como MRW. Um código de 12 dígitos cabe em muitas transportadoras e o Peek não pode perguntar à MRW se ela o conhece, portanto não a seleciona sozinho: escolha MRW em "Trocar" e digite os 12 dígitos sem a barra. Links de mrw.es funcionam apenas quando trazem o formato com letra; links de SMS da MRW não são lidos.
 
-O Peek mostra o status, o histórico e cada agência (código postal, cidade e "(Plataforma)" em hubs) no mapa, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele omite o endereço do ponto de retirada e não exibe previsão de entrega.
+O Peek mostra o status, o histórico e cada agência (código postal, cidade e "(Plataforma)" em hubs) no mapa, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 Os horários da MRW não informam fuso: o Peek os lê no horário local de cada agência e exibe o histórico oficial. Quando a MRW entrega apenas um resumo, o histórico vem dos serviços universais de rastreamento; se nenhum tiver detalhes, aparece apenas o status atual da MRW. O rastreador espanhol da MRW também responde por envios da MRW Portugal.
 

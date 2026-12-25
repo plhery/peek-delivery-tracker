@@ -3,7 +3,7 @@ title: Yusuda śledzenie przesyłki: numery SYD…YQ, czas i cło
 description: Śledź paczkę Yusuda z Chin do Polski: numery SYD…YQ i XM, orientacyjny czas dostawy, cło UE, zaplanowane kroki i kontakt z przewoźnikiem.
 slug: yusuda-sledzenie
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Yusuda — oficjalnie Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, występująca też jako YUSUDA Global Logistics i `裕速达`) — to chiński spedytor z siedzibą w Kantonie (Guangzhou). Wysyła przesyłki e-commerce do Europy (m.in. Niemiec, Francji, Włoch, Hiszpanii, Holandii i Wielkiej Brytanii), Stanów Zjednoczonych i Kanady, a po odprawie celnej przekazuje je lokalnej sieci doręczeń. Wklej swój numer `SYD…YQ` albo kod `XM` powyżej lub wpisz go na stronie głównej Yusuda (`www.ysdhy.cn`). Nie masz jeszcze numeru? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
@@ -83,7 +83,7 @@ Pomiń formularz na stronie kontaktowej: witryna zaznacza, że to formularz demo
 
 Wklej numer `SYD…YQ` albo kod `XM` w [Peek](/). Jeśli Yusuda nie pojawi się od razu, kliknij „Zmień” przy dodawaniu (albo „Zmień przewoźnika” później) i wybierz Yusuda (wyszukiwarka znajduje też `YUSUDA` i `裕速达`).
 
-Peek wyświetla etap, historię skanów z miejscowościami przeliczoną z czasu pekińskiego na Twoją strefę czasową, kraj docelowy oraz — gdy tylko Yusuda go przekaże — lokalnego przewoźnika z jego numerem, oddzielając kroki zapisane z góry od prawdziwych skanów. Przycisk „Otwórz stronę przewoźnika Yusuda” otwiera przesyłkę w trackerze Yusuda. Peek nie pokazuje przewidywanej daty dostawy, wagi, podpisu ani dowodu doręczenia i nie kontaktuje się z Yusuda ani ze sklepem za Ciebie.
+Peek wyświetla etap, historię skanów z miejscowościami przeliczoną z czasu pekińskiego na Twoją strefę czasową, kraj docelowy oraz — gdy tylko Yusuda go przekaże — lokalnego przewoźnika z jego numerem, oddzielając kroki zapisane z góry od prawdziwych skanów. Przycisk „Otwórz stronę przewoźnika Yusuda” otwiera przesyłkę w trackerze Yusuda. Peek nie kontaktuje się z Yusuda ani ze sklepem za Ciebie.
 
 ## Pytania o śledzenie Yusuda
 

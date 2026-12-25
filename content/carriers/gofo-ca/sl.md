@@ -3,7 +3,7 @@ title: GOFO Canada sledenje: številke GFCA, statusi in zamude
 description: Sledite paketu GOFO v Kanadi: kako je videti številka GFCA, kaj pomenijo skeni GOFO v Peeku in kaj storiti pri zamudi, neuspeli dostavi ali izgubi.
 slug: gofo-canada-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GOFO Canada je kanadsko omrežje podjetja GOFO, dostavljavca paketov z omrežji v več državah, in uporablja enak sistem sledenja kot GOFO v Združenih državah. GOFO navaja, da njegovo kanadsko omrežje deluje v Torontu in Vancouvru, dodatna pokritost pa prihaja. Njegove številke se začnejo z `GFCA`: sledite ji na kanadski strani za sledenje GOFO na gofo.com ali jo prilepite v zgornje polje. Še nimate številke? Glejte [kako najti številko za sledenje](guide:find-tracking-number).
@@ -43,7 +43,7 @@ GOFO nekaterim vrsticam skenov doda svoj telefon in e-pošto podpore; Peek to vr
 
 **Neuspela dostava.** Neuspel poskus se prikaže kot »Delivery attempted« z razlogom GOFO v vrstici skena. GOFO navaja, da paket, ki je bil na dostavi, običajno dobi nov poskus v 24 urah; pri težavi z naslovom, kot je manjkajoča številka stanovanja, se lahko vrne v lokalno skladišče, dokler se naslov ne preveri. Kaj sledi, je odvisno od GOFO in trgovine: glejte [neuspele dostave](guide:missed-delivery) za to, kaj preveriti. Če vas SMS prosi za plačilo ponovne dostave paketa GOFO, pred kakršnim koli klikom preberite [lažni SMS-i o dostavi](guide:delivery-scam-texts).
 
-**Dostavljeno, vendar ne prejeto.** Peek pokaže, kdaj je GOFO paket skeniral kot dostavljen, skupaj s podrobnostmi, ki jih GOFO doda v vrstico dostave, ne pa fotografije dostave GOFO. Lastna stran za sledenje GOFO na gofo.com/ca/track prikaže dokazilo o dostavi, v večini primerov fotografijo mesta, kjer je bil paket puščen; zahteva ime prejemnika iz naročila. Najprej poglejte okoli svojega doma: okoli nabiralnika ali skupnega prostora za nabiralnike ter preverite pri sosedu, sostanovalcih ali recepciji oziroma varovanju stavbe. Če še vedno manjka, to prijavite GOFO (glejte stike spodaj), po možnosti s fotografijo zunanjosti vašega doma ali stavbe, in se obrnite na trgovino s številko naročila in številko `GFCA`. Glejte [dostavljeno, vendar ne prejeto](guide:delivered-not-received).
+**Dostavljeno, vendar ne prejeto.** Peek pokaže, kdaj je GOFO paket skeniral kot dostavljen, skupaj s podrobnostmi, ki jih GOFO doda v vrstico dostave. Lastna stran za sledenje GOFO na gofo.com/ca/track prikaže dokazilo o dostavi, v večini primerov fotografijo mesta, kjer je bil paket puščen; zahteva ime prejemnika iz naročila. Najprej poglejte okoli svojega doma: okoli nabiralnika ali skupnega prostora za nabiralnike ter preverite pri sosedu, sostanovalcih ali recepciji oziroma varovanju stavbe. Če še vedno manjka, to prijavite GOFO (glejte stike spodaj), po možnosti s fotografijo zunanjosti vašega doma ali stavbe, in se obrnite na trgovino s številko naročila in številko `GFCA`. Glejte [dostavljeno, vendar ne prejeto](guide:delivered-not-received).
 
 **Zamuda ali izguba.** Vprašajte trgovino, ki ga je poslala: ima vaše naročilo in podatke o pošiljanju, GOFO pa navaja, da lahko pošiljatelj v vašem imenu odda poizvedbo pri GOFO. Glejte [izgubljeni paketi](guide:lost-parcel), kaj vprašati. Če se paket vrača v trgovino, glejte [vrnjeno pošiljatelju](guide:returned-to-sender): GOFO navaja, da vrnjenega paketa ni mogoče prestreči, zato prosite trgovino za zamenjavo ali novo pošiljko.
 
@@ -64,7 +64,7 @@ Za težavo z dostavo ali vprašanje o sledenju GOFO navaja te kanale na svoji [k
 
 [Peek](/) prepozna številko GOFO Canada po njeni obliki: `GFCA` in 14 števk, z velikimi ali malimi črkami, s presledki ali brez njih. Deluje tudi povezava za sledenje GOFO Canada z gofo.com, ki vsebuje `searchID=` in številko. Peek sledi samo tovornemu listu `GFCA`, ne referenci trgovine.
 
-Peek bere lastno sledenje GOFO Canada: status, vsak sken s časom ter krajem in provinco, ki ju GOFO navede zanj, ta mesta na zemljevidu, čas dostave in ciljno državo. Skeni se prikažejo tako, kot jih napiše GOFO, brez vrstice podpore. Peek prikazuje pričakovani datum dostave GOFO, dokler paket ni na dostavi, dostavljen, vrnjen ali na prevzemnem mestu, ter izpusti fotografije dostave, koordinate in težo.
+Peek bere lastno sledenje GOFO Canada: status, vsak sken s časom ter krajem in provinco, ki ju GOFO navede zanj, ta mesta na zemljevidu, čas dostave in ciljno državo. Skeni se prikažejo tako, kot jih napiše GOFO, brez vrstice podpore. Peek prikazuje pričakovani datum dostave GOFO, dokler paket ni na dostavi, dostavljen, vrnjen ali na prevzemnem mestu.
 
 Dokler imate paket odprt v Peeku ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 30 minut, tudi ko je paket na dostavi (samo prek storitev sledenja vsako uro in vsake 3 ure po mirnem dnevu, dokler paket ne gre na dostavo). Sicer preverja vsako uro. Po neuspelem preverjanju počaka eno uro. Po 12 urah samo z »Label created« ali »Received by carrier«, ali dveh dneh brez novic, preverja vsako uro, in vsakih 6 ur po sedmih dneh pri »Label created«. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 

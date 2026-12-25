@@ -3,7 +3,7 @@ title: Poste Italiane rastreio: códigos 1UW e 3UW e estados
 description: Rastreio Poste Italiane em Portugal (Cerca Spedizioni / Crono / SDA): códigos 1UW, 3UW, 8UW, 5P e IT, estados em italiano, entrega CTT e +39 06 4526 3160.
 slug: poste-italiane-rastreio
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 A Poste Italiane é o operador postal público de Itália e entrega também compras em lojas italianas, Vinted ou eBay através das redes Crono e SDA. Segue a encomenda pelo *codice spedizione* (`1UW`, `3UW`, `8UW`, `5P`, `RA` ou código postal `…IT`) em «Cerca Spedizioni» em poste.it, na app Poste Italiane ou na caixa acima — nos envios `…IT` de Itália para Portugal, o operador português (como os CTT) assume a entrega após o centro internacional italiano.
@@ -88,7 +88,7 @@ Códigos de 12 algarismos que passem no dígito de controlo da Poste Italiane s�
 
 O Peek lê a Poste Italiane diretamente (e recorre a um navegador quando necessário), mostrando o estado, os 20 registos mais recentes com a estação postal ou localidade num mapa, o dia previsto de entrega quando a Poste o indica e os encargos de importação quando a Poste os apresenta. As horas exatas aparecem no teu fuso horário; o histórico termina com «Horas no teu fuso horário: …».
 
-Quando a Poste indica uma morada de destinatário, a respetiva localidade termina a rota no mapa para o proprietário da encomenda (oculta em ligações partilhadas); «Destinatário» só aparece com sessão iniciada numa conta Peek, nunca em ligações partilhadas nem sem conta. O Peek omite o remetente e o peso. Tanto um código desconhecido como um demasiado antigo para rastrear aparecem como não encontrados. Quando os registos da Poste mostram um número postal válido de 13 caracteres acabado em `IT` (como `RR…IT`, `CW…IT` ou `ZC…IT`) a caminho do estrangeiro, o Peek consulta-o também na transportadora que faz a entrega lá, como a Royal Mail, a USPS ou a DHL, e muda para essa transportadora assim que ela tiver registos mais recentes.
+Quando a Poste indica uma morada de destinatário, a respetiva localidade termina a rota no mapa para o proprietário da encomenda (oculta em ligações partilhadas); «Destinatário» só aparece com sessão iniciada numa conta Peek, nunca em ligações partilhadas nem sem conta. Tanto um código desconhecido como um demasiado antigo para rastrear aparecem como não encontrados. Quando os registos da Poste mostram um número postal válido de 13 caracteres acabado em `IT` (como `RR…IT`, `CW…IT` ou `ZC…IT`) a caminho do estrangeiro, o Peek consulta-o também na transportadora que faz a entrega lá, como a Royal Mail, a USPS ou a DHL, e muda para essa transportadora assim que ela tiver registos mais recentes.
 
 Enquanto o rastreio próprio da Poste Italiane responde, o Peek verifica de hora a hora, e até de 30 em 30 minutos enquanto tens a encomenda aberta no Peek ou no dia da entrega com as notificações ativas; essas verificações passam a ser de 10 em 10 minutos a partir das 6h00 hora italiana no dia em que está em distribuição. Depois de uma consulta falhada espera uma hora. Apenas através de serviços de seguimento, o Peek verifica de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia em que está em distribuição enquanto a tens aberta ou com notificações ativas. Assim que uma transportadora no estrangeiro assume, aplica-se o ritmo dela.
 

@@ -3,7 +3,7 @@ title: Seguimiento PigeonShip: códigos, estados y entrega
 description: Sigue entregas el mismo día y de última milla de PigeonShip en EE. UU. y Canadá: códigos de 18 caracteres, estados en vivo, plazos y soporte.
 slug: seguimiento-pigeonship
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PigeonShip es un transportista de entrega de última milla que opera en Estados Unidos y Canadá, con oficinas en Provo (Utah) y Oakville (Ontario). Comercios, tiendas en línea y negocios locales utilizan PigeonShip para entregas en el mismo día, al día siguiente y regionales mediante servicios como **Pigeon Flex** (entrega nacional en 2–5 días), **Pigeon Express** (entrega nacional en 2 días), **Pigeon Connect** (mismo día bajo demanda) y **Pigeon Flash** (mismo día programada).
@@ -70,7 +70,7 @@ La página en vivo de PigeonShip es solo un resumen: muestra el estado actual de
 
 ### ¿Dónde puedo ver la foto de entrega de PigeonShip?
 
-Peek no almacena ni muestra fotos de entrega de PigeonShip. Cuando tu paquete figure como entregado, abre el enlace original `admin.pigeonship.com/shipping/tracking/package/...` de tu correo o SMS para ver la página de finalización y las fotos de PigeonShip.
+Cuando tu paquete figure como entregado, abre el enlace original `admin.pigeonship.com/shipping/tracking/package/...` de tu correo o SMS para ver la página de finalización y las fotos de PigeonShip.
 
 ### ¿Qué significa el estado `Assigned` en PigeonShip?
 

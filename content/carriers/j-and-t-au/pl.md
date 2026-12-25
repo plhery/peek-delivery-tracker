@@ -3,7 +3,7 @@ title: Śledzenie J&T Express Australia: numery JTAU i statusy
 description: Śledź paczkę J&T Express Australia: układ JTAU z 12 cyframi, angielskie statusy, zdjęcie doręczenia, infolinia 13 18 18 oraz śledzenie w Peek.
 slug: sledzenie-jt-express-australia
 published: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (*J&T Express Australia Pty Ltd* z siedzibą w Villawood w Nowej Południowej Walii) to australijski oddział grupy kurierskiej J&T Express działającej w Azji Południowo-Wschodniej i Chinach kontynentalnych. Doręcza przesyłki w całej Australii dla platform e-commerce, marek i sklepów, w tym zamówienia z zagranicy po odprawie celnej. Numery zaczynają się od `JTAU`: wklej swój powyżej albo sprawdź go w [wyszukiwarce J&T Australia](https://www.jtexpress.au/tracking). Numer znajdziesz w wiadomości o wysyłce lub na stronie zamówienia w sklepie.
@@ -41,7 +41,7 @@ Wyszukiwarka J&T podaje przy każdym skanie godzinę i jedno zdanie bez miejscow
 
 Więcej o przesyłkach z zagranicy w poradniku [paczka zatrzymana przez urząd celny](guide:customs). Inne zdania Peek przypisuje na podstawie słów (domyślnie „W transporcie”, chyba że paczka jest już w doręczeniu lub dalej).
 
-W wyszukiwarce J&T część zdań kończy się numerem infolinii — Peek usuwa tę dopiskę, tekst w nawiasach kwadratowych (`[…]`, `【…】`), numery telefonów oraz imiona kuriera lub nadawcy. Jeśli skan doręczenia podaje osobę, która podpisała lub odebrała przesyłkę, Peek zachowuje to nazwisko dla osoby, która dodała paczkę, i ukrywa je na udostępnionych linkach. Ze względu na brak nazw miejscowości ani J&T, ani Peek nie wskażą stanu ani sortowni.
+W wyszukiwarce J&T część zdań kończy się numerem infolinii. Jeśli skan doręczenia podaje osobę, która podpisała lub odebrała przesyłkę, Peek zachowuje to nazwisko dla osoby, która dodała paczkę, i ukrywa je na udostępnionych linkach. Ze względu na brak nazw miejscowości ani J&T, ani Peek nie wskażą stanu ani sortowni.
 
 ## Doręczenie J&T Express Australia i zdjęcie doręczenia
 
@@ -82,7 +82,7 @@ SMS od J&T z linkiem do zdjęcia doręczenia bywa prawdziwy; jeśli jednak wiado
 
 [Peek](/) rozpoznaje J&T Express Australia natychmiast po numerze `JTAU` („Wykryty przewoźnik”) albo linku `www.jtexpress.au/tracking` z parametrem `?q=` i numerem `JTAU` (inny numer w `?q=` sprawdza tak, jakby wklejono go osobno; przy ręcznym wyborze dla innego układu informuje, że przewoźnik „nie wydaje takich numerów”). Dla 13-cyfrowych numerów `JT` Peek odpytuje J&T Express Chiny i serwisy śledzące.
 
-Peek pobiera dane z oficjalnej wyszukiwarki w strefie `UTC` (`GMT+0000`) i przelicza dokładny moment każdego skanu na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), zachowując do 100 najnowszych wpisów, bez mapy, prognozy dostawy, wagi, danych oddziałów ani zdjęcia doręczenia (dostępnego pod linkiem z SMS-a). Gdy wyszukiwarka J&T nie odpowiada lub nie zna jeszcze numeru, Peek odpytuje serwisy śledzące.
+Peek pobiera dane z oficjalnej wyszukiwarki w strefie `UTC` (`GMT+0000`) i przelicza dokładny moment każdego skanu na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), zachowując do 100 najnowszych wpisów, bez mapy. Zdjęcie doręczenia zobaczysz pod linkiem z SMS-a. Gdy wyszukiwarka J&T nie odpowiada lub nie zna jeszcze numeru, Peek odpytuje serwisy śledzące.
 
 Peek sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami, a w dniu skanu „W doręczeniu” od `06:00` czasu lokalnego nawet co 2 minuty, dopóki odpowiada wyszukiwarka J&T (przez serwisy śledzące: co godzinę, co 3 godz. po spokojnej dobie i do co 15 minut w dniu dostawy przy otwartej paczce lub włączonych alertach); poza tym i po 12 godzinach na etapie „Przyjęta przez przewoźnika” lub dwóch dniach bez skanu — co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. W dniu dostawy po kilku godzinach bez nowości Peek sprawdza rzadziej. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia do wyboru: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się z J&T ani sklepem i nie zmieni adresu.
 

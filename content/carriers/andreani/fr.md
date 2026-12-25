@@ -3,7 +3,7 @@ title: Suivi Andreani : numéros de colis et statuts en Argentine
 description: Suivre un colis Andreani en Argentine : format des numéros à 15 chiffres, sens des statuts en espagnol et démarches si le suivi n’avance plus.
 slug: suivi-andreani
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Andreani est un transporteur de colis en Argentine. Le catalogue de Peek le répertorie en Argentine et au Brésil, aussi sous les noms Correo Andreani et Grupo Logístico Andreani. Si tu as commandé en ligne, la boutique peut expédier ton colis avec Andreani : le numéro de suivi se trouve dans son e-mail d’expédition ou sur ta page de commande. Colle le numéro, ou un lien de suivi andreani.com, dans la case ci-dessus. Le suivi d’Andreani est sur andreani.com ; Peek interroge ce suivi et cette page explique chaque étape en français.
@@ -89,7 +89,7 @@ Un numéro à 15 chiffres ne suffit pas à [Peek](/) pour savoir qu’il apparti
 
 **Tout autre numéro.** Choisis Andreani toi-même : appuie sur « Changer », puis cherche Andreani sous « Tous les transporteurs » ou avec la recherche. Pour un numéro commençant par `36000`, `31000` ou `30000`, il apparaît aussi sous « Correspond à ce numéro ». Sur un colis déjà ajouté, utilise « Changer de transporteur ». Pour Andreani, Peek accepte de 6 à 30 lettres et chiffres, avec au moins un chiffre ; sinon, la ligne indique qu’Andreani « n’émet pas de numéros comme celui-ci ».
 
-**Ce que montre Peek.** Peek lit directement le suivi d’Andreani, la même requête que la page officielle. Pour chaque étape, il affiche le texte espagnol d’Andreani, son étape (tableau ci-dessus), l’agence et l’heure. Les horaires d’Andreani suivent l’heure d’Argentine, qui n’a qu’un fuseau horaire et aucun changement d’heure, et Peek les convertit dans ton fuseau horaire. Le site d’Andreani affiche aussi le nom de l’expéditeur, le nom du chauffeur, des remarques, une position sur carte et une barre de progression : Peek laisse tout cela de côté. Il affiche la date limite de livraison promise par Andreani, quand il y en a une, et, pour un colis gardé en agence, l’agence et le dernier jour de retrait.
+**Ce que montre Peek.** Peek lit directement le suivi d’Andreani, la même requête que la page officielle. Pour chaque étape, il affiche le texte espagnol d’Andreani, son étape (tableau ci-dessus), l’agence et l’heure. Les horaires d’Andreani suivent l’heure d’Argentine, qui n’a qu’un fuseau horaire et aucun changement d’heure, et Peek les convertit dans ton fuseau horaire. Le site d’Andreani affiche aussi le nom de l’expéditeur, le nom du chauffeur, des remarques, une position sur carte et une barre de progression. Peek affiche la date limite de livraison promise par Andreani, quand il y en a une, et, pour un colis gardé en agence, l’agence et le dernier jour de retrait.
 
 **Quand Andreani ne répond pas.** Peek interroge alors des services de suivi et affiche leurs lignes dans leurs propres mots. Peek ne connaît aucun relais d’Andreani vers un autre transporteur et suit donc le colis chez Andreani jusqu’au bout.
 

@@ -3,7 +3,7 @@ title: J&T Express Australia spårning: JTAU-nummer och statusar
 description: Spåra ett J&T Express Australia-paket: hur ett JTAU-nummer ser ut, vad varje rad betyder och vad du gör vid försening eller utebliven leverans.
 slug: jt-express-australia-spara-paket
 published: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) är den australiska grenen av J&T Express, paketkoncernen bakom J&T i Sydostasien och Kina. Det levererar paket i Australien för e-handelsplattformar, varumärken och återförsäljare, inklusive beställningar från utlandet när de har passerat tullen. Om en butik skickade din beställning med J&T börjar spårningsnumret med `JTAU`: klistra in det i rutan ovan eller slå upp det på [J&T:s egen spårning](https://www.jtexpress.au/tracking). Butiken som skickade beställningen har numret, i sitt fraktmejl eller på din ordersida.
@@ -46,13 +46,13 @@ J&T:s spårning ger varje skanning som ett klockslag och en mening, utan depå e
 
 En mening som inte finns i tabellen följer de regler Peek använder för varje transportör; en som Peek inte känner igen visas som J&T skrev den och räknas som "In transit", om inte paketet redan är ute för leverans eller längre fram: då stannar statusen kvar som den var.
 
-På J&T:s spårning slutar vissa meningar med J&T:s kundtjänstnummer eller en uppmaning att ringa det. Peek utelämnar det. Det tar också bort allt inom hakparenteser, telefonnummer samt namn på bud, förare och avsändare. Den som lade till paketet ser vem som skrev på, tog emot eller hämtade det; en delad länk visar leveransen som "Delivered", utan namnet. Eftersom skanningarna inte nämner någon plats kan varken J&T:s spårning eller Peek tala om vilken delstat eller depå paketet finns i.
+På J&T:s spårning slutar vissa meningar med J&T:s kundtjänstnummer eller en uppmaning att ringa det. Peek utelämnar det. Den som lade till paketet ser vem som skrev på, tog emot eller hämtade det; en delad länk visar leveransen som "Delivered", utan namnet. Eftersom skanningarna inte nämner någon plats kan varken J&T:s spårning eller Peek tala om vilken delstat eller depå paketet finns i.
 
 ## J&T Express Australia-leverans och leveransbevis
 
 J&T rekryterar leveranspartners över hela Australien, företag som sköter dess sista milen-leveranser och upphämtningar. På de riktiga paketen bakom Peeks kod tar J&T:s bud ut paketet för leverans och levererar det sedan eller rapporterar varför leveransen misslyckades. Peeks kod visar ingen överlämning till någon annan transportör: J&T:s spårning följer paketet fram till din dörr.
 
-**Paket från utländska linjer.** Linjer som fraktar paket från utlandet kan lämna över dem till J&T i Australien. [Yanwen](carrier:yanwen), ett kinesiskt logistikföretag, lämnar över sina paket i partier i ankomsthamnen, och Yanwens egen spårning bär sedan J&T:s meningar, vissa med J&T:s kundtjänstnummer efteråt. Om din beställning kom med ett Yanwen-nummer, fortsätt följa det numret: Peek visar J&T:s skanningar i historiken, utan det numret, och visar J&T:s upphämtning som "In transit", eftersom Yanwen haft paketet långt tidigare.
+**Paket från utländska linjer.** Linjer som fraktar paket från utlandet kan lämna över dem till J&T i Australien. [Yanwen](carrier:yanwen), ett kinesiskt logistikföretag, lämnar över sina paket i partier i ankomsthamnen, och Yanwens egen spårning bär sedan J&T:s meningar, vissa med J&T:s kundtjänstnummer efteråt. Om din beställning kom med ett Yanwen-nummer, fortsätt följa det numret: Peek visar J&T:s skanningar i historiken och visar J&T:s upphämtning som "In transit", eftersom Yanwen haft paketet långt tidigare.
 
 **Ute för leverans.** `Your parcel is out for delivery.` betyder att paketet är ute på utkörning. J&T:s spårning ger inget leveransfönster eller förväntad dag, så Peek kan inte heller visa något.
 
@@ -98,7 +98,7 @@ J&T kan sms:a dig en leveransbevislänk efter en leverans, så ett sms om ett J&
 
 [Peek](/) anger J&T Express Australia direkt från ett `JTAU`-nummer ("Detected carrier"), skrivet med eller utan mellanslag, stora eller små bokstäver, och frågar J&T:s egen spårning med enbart numret: inget postnummer eller konto. En www.jtexpress.au/tracking-länk med `?q=` och numret fungerar också; med en annan typ av nummer i läser Peek det numret som om du hade klistrat in det ensamt. Om det du har inte är ett `JTAU`-nummer, klistra in det ändå: Peek följer mer än 5 500 transportörer. Ett `JT`-nummer med 13 siffror passar J&T:s nätverk i Sydostasien och i Kina: Peek frågar J&T Express China och spårningstjänster ("Checking tracking services…"). Att välja J&T Express Australia med "Change" för en annan form hjälper inte: Peek säger att det "doesn’t issue numbers like this one".
 
-Peek visar statusen, varje skanning vid exakt tidpunkt och leveranstiden. J&T ger varje skanning som ett exakt ögonblick, så Peek visar det i din enhets tidszon; på peektracker.com och i iPhone- och Android-apparna avslutas historiken med "Times are in your time zone:" och dess namn. Skanningar kommer på J&T:s engelska. J&T ger ingen plats, förväntad leveransdag eller vikt, så Peek visar ingen karta. Peek visar inte J&T:s leveransbevis heller: öppna länken i J&T:s sms för fotot. J&T:s spårning kan också visa kontorsuppgifter; Peek utelämnar dem. Vid en mycket lång historik behåller det de 100 senaste skanningarna. "Open the J&T Express Australia website", på paketets sida, öppnar ditt nummer i J&T:s spårning.
+Peek visar statusen, varje skanning vid exakt tidpunkt och leveranstiden. J&T ger varje skanning som ett exakt ögonblick, så Peek visar det i din enhets tidszon; på peektracker.com och i iPhone- och Android-apparna avslutas historiken med "Times are in your time zone:" och dess namn. Skanningar kommer på J&T:s engelska. J&T ger ingen plats, förväntad leveransdag eller vikt, så Peek visar ingen karta. Öppna länken i J&T:s sms för att se leveransfotot. Vid en mycket lång historik behåller Peek de 100 senaste skanningarna. "Open the J&T Express Australia website", på paketets sida, öppnar ditt nummer i J&T:s spårning.
 
 Tills J&T skannar paketet fortsätter Peek att fråga och visar "Waiting for J&T Express Australia" (eller, om J&T fortfarande inte känner till numret två dagar senare, ett besked om att det fortfarande är okänt). När J&T:s spårning inte kan nås eller inte känner till numret frågar Peek spårningstjänster och visar deras historik, med deras egna ord.
 

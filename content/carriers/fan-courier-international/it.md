@@ -3,7 +3,7 @@ title: Tracciamento FAN Courier International: AWB e stati
 description: Traccia un pacco FAN Courier International: formato AWB, stati su fancourier.eu, locker, mancate consegne, reclami e contatti.
 slug: tracciamento-fan-courier-international
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier International è il servizio transfrontaliero del corriere rumeno FAN Courier, pensato per i negozi online che vendono in tutta Europa. Trasporta pacchi su gomma tramite una propria rete di partner e dispone di un proprio tracciamento: inserisci il numero AWB sulla [pagina Track Delivery di fancourier.eu](https://fancourier.eu/track-order). L’AWB arriva dal negozio che ha spedito il pacco, di solito nell’e-mail di spedizione.
@@ -88,7 +88,7 @@ Un AWB di 13 cifre è di FAN Courier: Peek interroga [FAN Courier](carrier:fan-c
 
 Peek mostra ogni passaggio nelle parole inglesi di FAN, con l’hub indicato e l’orario nel fuso del tuo dispositivo; su peektracker.com e nelle app iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» seguito dal nome. Mentre tieni il pacco aperto in Peek, oppure nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti finché il tracciamento diretto di FAN risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti nel giorno della consegna); altrimenti ogni ora. Il tracciamento di FAN Courier International non mostra uno stato in consegna, quindi Peek non passa mai ai controlli ogni 2 minuti nel giorno di consegna. Dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data) e, oltre «Etichetta creata», anche «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e il link «Chiedi aiuto a FAN Courier International». Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
-Peek non mostra data prevista di consegna né nome del locker, e omette nomi di mittente e destinatario e peso. Non rileva un eventuale numero di reso dal tracker FAN: se il pacco rientra con un nuovo codice, aggiungilo per seguirlo. Peek non può contattare FAN né il negozio al posto tuo.
+Peek non rileva un eventuale numero di reso dal tracker FAN: se il pacco rientra con un nuovo codice, aggiungilo per seguirlo. Peek non può contattare FAN né il negozio al posto tuo.
 
 ## Domande sul tracciamento FAN Courier International
 

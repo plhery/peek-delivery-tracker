@@ -3,7 +3,7 @@ title: Śledzenie STO Express: numery 申通快递, statusy i kontakt
 description: Śledź przesyłkę STO Express (申通快递) w Chinach: formaty numerów, znaczenie 签收 i pozostałych skanów STO, punkty odbioru, automaty i kontakt z STO.
 slug: sledzenie-sto-express
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 STO Express (申通快递, Shentong) to chińska firma kurierska założona w 1993 roku, przedstawiająca się jako pierwsze prywatne przedsiębiorstwo kurierskie w Chinach. Numer STO należy zazwyczaj do przesyłki krajowej w Chinach — często zamówienia internetowego jadącego do ciebie, znajomego lub magazynu spedytora. Sprawdzisz ją na [stronie STO](https://www.sto.cn/pc), w polu `查快递` (wyłącznie po chińsku), albo w polu powyżej.
@@ -52,7 +52,7 @@ STO podaje, że jego sieć obejmuje 99,7 % gmin w Chinach. Umowa o świadczenie 
 - do punktu odbioru (`代收点`) albo automatu paczkowego (`自提柜`) w okolicy adresu;
 - w inny sposób wskazany przez ciebie lub nadawcę.
 
-Po pozostawieniu przesyłki w jeden z tych sposobów z nienaruszonym opakowaniem zewnętrznym umowa uznaje usługę STO za wykonaną. Status „Do odbioru” w Peek jest więc normalny: paczka czeka w punkcie lub automacie w pobliżu adresu. Kod odbioru (`取件码`) znajdziesz w śledzeniu samego STO, nie w Peek.
+Po pozostawieniu przesyłki w jeden z tych sposobów z nienaruszonym opakowaniem zewnętrznym umowa uznaje usługę STO za wykonaną. Status „Do odbioru” w Peek jest więc normalny: paczka czeka w punkcie lub automacie w pobliżu adresu. Kod odbioru (`取件码`) znajdziesz w śledzeniu samego STO.
 
 Aby zmienić dane odbiorcy, internetowa obsługa klienta STO ma dedykowany temat (`修改收件人信息`): poproś o to tam (kontakt niżej) albo u sprzedawcy.
 
@@ -107,7 +107,7 @@ STO nie zeskanowało jeszcze paczki, numer jest błędny albo przesyłka został
 
 ### Gdzie znaleźć kod odbioru paczki STO?
 
-W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek nie pokazuje kodu odbioru (`取件码`); pokazuje `At a parcel station for collection` lub `In a parcel locker for collection`, gdy paczka na ciebie czeka.
+W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek pokazuje `At a parcel station for collection` lub `In a parcel locker for collection`, gdy paczka na ciebie czeka.
 
 ### Jak skontaktować się ze STO Express?
 

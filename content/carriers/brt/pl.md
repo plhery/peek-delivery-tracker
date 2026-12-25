@@ -3,7 +3,7 @@ title: Śledzenie przesyłek BRT: paczka z Włoch, statusy i kontakt
 description: Jak śledzić paczkę BRT z Włoch: gdzie znaleźć BRTcode, co oznaczają angielskie statusy, przekazanie do DPD Polska, odbiór w punkcie i reklamacja.
 slug: brt-sledzenie
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 BRT to włoska firma kurierska należąca – podobnie jak [DPD Polska](carrier:dpd-pl) i [Chronopost](carrier:chronopost) – do grupy Geopost. Przesyłkę możesz śledzić z linku w SMS-ie lub e-mailu od BRT, w wyszukiwarce na stronie [brt.it](https://www.brt.it/en/) albo wklejając numer w pole powyżej. Numer ten – *BRTcode* – BRT wysyła od razu po przejęciu paczki, jeśli nadawca przekazał twoje dane kontaktowe.
@@ -97,7 +97,7 @@ Boloński numer telefonu widniejący w *Carta dei servizi* należy do siedziby z
 
 Wklej numer w [Peek](/). Dla kodów `EOB` Peek odpytuje wyłącznie BRT; przy 14 i 15 cyfrach pyta BRT razem z innymi przewoźnikami używającymi tego samego formatu, na przykład sieciami DPD. Przy 12 cyfrach poza Włochami pyta BRT dopiero wtedy, gdy numeru nie zna żaden inny przewoźnik. Jeśli wybrano innego przewoźnika, stuknij „Zmień” i wskaż BRT w sekcji „Pasują do numeru” lub „Wszyscy przewoźnicy” (wyszukiwarka zna też nazwę „Bartolini”). Linki z `vas.brt.it` z parametrem `brtCode=` działają; linki myBRT i numery 19-cyfrowe nie.
 
-Peek odpytuje BRT bezpośrednio bez przeglądarki: pokazuje status, lokalizację każdego skanu na mapie oraz wagę, pomijając dane nadawcy i odbiorcy, referencję sklepu, liczbę paczek i objętość. O punkcie odbioru pokazuje tylko ostatni dzień odbioru, gdy BRT go podaje. Peek pokazuje przewidywany dzień, który BRT podaje przy niektórych paczkach; gdy go brak, przy 14 cyfrach może pobrać termin z sieci DPD albo z [Chronopost](carrier:chronopost) (jeśli to on wiózł paczkę do Włoch); prognoza znika po upływie dnia albo wcześniej przy doręczeniu, zwrocie, złożeniu w punkcie, nieudanej próbie lub problemie. Godziny bez strefy czasowej Peek odczytuje jako czas włoski – taki sam jak w Polsce – a skany z samą datą pozostawia bez godziny.
+Peek odpytuje BRT bezpośrednio bez przeglądarki: pokazuje status, lokalizację każdego skanu na mapie oraz wagę. Pokazuje też ostatni dzień odbioru, gdy BRT go podaje. Peek pokazuje przewidywany dzień, który BRT podaje przy niektórych paczkach; gdy go brak, przy 14 cyfrach może pobrać termin z sieci DPD albo z [Chronopost](carrier:chronopost) (jeśli to on wiózł paczkę do Włoch); prognoza znika po upływie dnia albo wcześniej przy doręczeniu, zwrocie, złożeniu w punkcie, nieudanej próbie lub problemie. Godziny bez strefy czasowej Peek odczytuje jako czas włoski – taki sam jak w Polsce – a skany z samą datą pozostawia bez godziny.
 
 **Z zagranicy do Włoch.** Gdy [Chronopost](carrier:chronopost) lub DPD wiezie paczkę do Włoch i przekazuje ją BRT, Peek uzupełnia 14-cyfrowy numer o wcześniejsze skany partnera, a zanim BRT ją zarejestruje – pokazuje jej drogę do Włoch.
 

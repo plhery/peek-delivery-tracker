@@ -3,7 +3,7 @@ title: Roadie Sendungsverfolgung: 1R-Nummern, Status & Fotos
 description: Roadie Zustellung am selben oder nächsten Tag in den USA verfolgen: 1R-Nummer, Status-Erklärung, Lieferfoto mit ZIP-Code und Kundenservice.
 slug: roadie-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Roadie, ein Unternehmen von UPS, führt lokale und Same-Day-Zustellungen in den gesamten Vereinigten Staaten mit einem Netzwerk unabhängiger Fahrer durch. Roadie schickt dir eine E-Mail, sobald die Zustellung gebucht ist, und danach eine E-Mail, eine SMS oder beides mit einem Tracking-Link, sobald ein Fahrer die Sendung abgeholt hat. Füge die Nummer oder den Link oben ins Feld ein oder öffne sie im Roadie-Tracker auf `track.roadie.com`.
@@ -89,7 +89,7 @@ Halte die Sendungsnummer bereit. Für Erstattung, Ersatz oder einen neuen Liefer
 
 Peek liest den eigenen Tracker von Roadie aus und zeigt dessen Schritte im Wortlaut von Roadie wie in der Tabelle oben. Es zeigt auch den Fortschritt des Fahrers wie `Driver at pickup` oder `Driver approaching delivery`; sobald der Fahrer sich nähert oder an deiner Adresse ist, steht der Status auf „In Zustellung“. Roadie übermittelt Zeitangaben mit Zeitzonen-Offset, und Peek zeigt sie in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Roadie nennt keine Orte zu den Schritten (es gibt daher keine Karte), und Peek zeigt keine geschätzte Ankunftszeit. Bis Roadie die Nummer kennt, zeigt Peek „Warten auf Roadie“; zwei Tage nachdem Roadie sie nicht gefunden hat, weist Peek darauf hin, dass sie noch unbekannt ist. Antwortet Roadies Tracker Peek nicht, fragt Peek stattdessen Tracking-Dienste ab und zeigt den Verlauf des ersten Dienstes, der die Sendung kennt, in dessen Wortlaut.
 
-Das Lieferfoto, den Fahrer und alles Weitere hinter Roadies ZIP-Code-Sperre zeigt Peek nicht an: „Website von Roadie öffnen“ auf der Paketseite öffnet Roadies Tracker direkt für deine Nummer. Ist ein Tracking-Dienst eingesprungen, führt der Link stattdessen zu diesem Dienst (etwa Ship24): Öffne für das Foto `track.roadie.com` selbst.
+Für das Lieferfoto und alles Weitere hinter Roadies ZIP-Code-Sperre öffnet „Website von Roadie öffnen“ auf der Paketseite Roadies Tracker direkt für deine Nummer. Ist ein Tracking-Dienst eingesprungen, führt der Link stattdessen zu diesem Dienst (etwa Ship24): Öffne für das Foto `track.roadie.com` selbst.
 
 Die Nummer des Anschluss-Paketdienstes nach `Transferred to Carrier` erhält Peek nicht von Roadies Tracker. Entsperre diese Nummer im Roadie-Tracker mit deinem ZIP-Code und füge sie in Peek hinzu: Eine `1Z`-Nummer mit gültiger Prüfziffer ordnet Peek sofort UPS zu.
 

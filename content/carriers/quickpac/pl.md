@@ -3,7 +3,7 @@ title: Śledzenie Quickpac: 18-cyfrowy numer, statusy i kontakt
 description: Śledź paczkę Quickpac w Szwajcarii po 18-cyfrowym numerze: w angielskim śledzeniu Planzer słowo Shipped oznacza doręczoną paczkę. Odbiór i kontakt.
 slug: sledzenie-quickpac
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 Quickpac to szwajcarska usługa paczkowa należąca od 2024 roku do Planzer Paket (po angielsku Planzer Parcel), doręczająca zakupy ze sklepów pod adresy w wybranych strefach kodów pocztowych w Szwajcarii. Swój 18-cyfrowy numer śledzenia dostajesz od nadawcy — zwykle w e-mailu z potwierdzeniem wysyłki — i znajdziesz go pod kodem kreskowym na paczce. Wpisz go na [stronie śledzenia Quickpac](https://quickpac.ch/en/tracking) albo wklej w pole powyżej.
@@ -87,7 +87,7 @@ Do kierowców nie można dzwonić bezpośrednio, a żadna strona nie potwierdza,
 
 ## Śledzenie paczki Quickpac w Peek
 
-[Peek](/) natychmiast rozpoznaje 18-cyfrowy numer na `44` jako Quickpac i pobiera dane ze strony Planzer; działają też linki z quickpac.ch lub tracking.app.planzer.ch. Wyświetla status, historię, przewidywany termin doręczenia, wagę, wymiary, godzinę doręczenia oraz kraj docelowy, pomijając adres odbiorcy. `Shipped` wyświetla się poprawnie jako dostarczona.
+[Peek](/) natychmiast rozpoznaje 18-cyfrowy numer na `44` jako Quickpac i pobiera dane ze strony Planzer; działają też linki z quickpac.ch lub tracking.app.planzer.ch. Wyświetla status, historię, przewidywany termin doręczenia, wagę, wymiary, godzinę doręczenia oraz kraj docelowy. `Shipped` wyświetla się poprawnie jako dostarczona.
 
 Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut — a od 6:00 (czasu szwajcarskiego) w dniu, gdy paczka jest w doręczeniu, co 2 minuty, dopóki odpowiada śledzenie Planzer (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Poza tym sprawdza co godzinę. Po dwóch dniach bez zmian (12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą), a po etapie „Zarejestrowana” także komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Quickpac o pomoc”. Peek wysyła powiadomienia w trybie „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Nie może skontaktować się z Quickpac za ciebie.
 

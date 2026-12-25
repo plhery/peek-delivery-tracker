@@ -3,7 +3,7 @@ title: GLS 波兰（GLS Poland）物流查询：状态、自提点、快递柜�
 description: 查询 GLS 波兰（GLS Poland）包裹：11/12 位单号与 Track-ID、收件邮编查询、物流状态、GLS Point 与 ORLEN 快递柜及客服。
 slug: gls-poland-tracking
 published: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 GLS 波兰（GLS Poland，*General Logistics Systems Poland Sp. z o.o.*，总部位于波兹南附近的格乌霍沃 Głuchowo，中央分拣枢纽位于罗兹附近的斯特雷库夫 Stryków）在波兰运营约 50 家分支机构以及超过 26,000 个非上门的取件网点——其中包括超过 18,000 家 GLS Point 自提点（涵盖全部 11,000 家 Żabka 便利店）和约 8,000 座共享 [ORLEN Paczka](carrier:orlen-paczka) 24 小时快递柜。你可以使用包裹号或 Track-ID 在 [GLS Poland 查询页面](https://gls-group.com/PL/en/parcel-tracking/)追踪，或直接将单号粘贴到上方输入框。
@@ -78,7 +78,7 @@ GLS 波兰在波兰语网站显示波兰语扫描说明，并通过 Peek 调用�
 
 添加时的“收件邮编”字段标注为“可选”，但 GLS 仅在核对邮编后才返回详细扫描，正如字段下方提示所示：“GLS Poland 仅在填写收件邮编后才显示扫描记录。”不填邮编时，Peek 只能获取 GLS 主状态而无扫描明细，期间会向其他物流查询服务请求轨迹，并在包裹页面提供“添加邮编”。登录账号后，Peek 会先尝试一次你上次为 GLS Poland 包裹填写的邮编，若无记录则尝试你最近一个包裹的邮编。若 GLS 用该邮编未查到包裹，Peek 会提示并提供“编辑邮编”。当 GLS 等待邮编或邮编不匹配、且已满一天无其他来源返回时，Peek 改为每天查询一次；添加或更改邮编后会立即触发查询。收件邮编仅发给 GLS 及必要时的物流查询服务，绝不会出现在分享链接中。
 
-填写邮编后，你可以看到物流状态、每次扫描的地图位置、预计送达日、重量、签收时间以及送达 GLS Point 时的网点名称与地址；你的姓名、住址、联系方式、签名和寄件人参考号都会被剔除。Peek 读取的是 GLS 的英文服务而非波兰语网页，因此 `W doręczeniu` 会显示为 `In delivery`，`Paczka została doręczona` 显示为 `The parcel has been delivered.`；送达 GLS Point 或快递柜会映射为“待取件”。时间按波兰时间解析。
+填写邮编后，你可以看到物流状态、每次扫描的地图位置、预计送达日、重量、签收时间以及送达 GLS Point 时的网点名称与地址。Peek 读取的是 GLS 的英文服务而非波兰语网页，因此 `W doręczeniu` 会显示为 `In delivery`，`Paczka została doręczona` 显示为 `The parcel has been delivered.`；送达 GLS Point 或快递柜会映射为“待取件”。时间按波兰时间解析。
 
 Peek 大约每小时向 GLS 查询一次（含派送当天；查询失败后等待 4 小时）；包裹停留在“已生成面单”满 7 天无新动态时，改为每 6 小时查询一次。若仅通过物流查询服务跟踪，则每小时查询一次，静默一天后每 3 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

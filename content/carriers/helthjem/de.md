@@ -3,7 +3,7 @@ title: Helthjem Sendungsverfolgung: Status, Abholstellen, Kontakt
 description: Helthjem-Paket in Norwegen verfolgen: Fundort der Nummer, norwegische Status übersetzt, Nachtzustellung, Abholstellen und Kontakt.
 slug: helthjem-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Helthjem ist ein norwegischer Paketdienst für Online-Shops: Er legt Pakete auf deine Fußmatte oder in den Briefkasten — auch auf Nachttouren — oder liefert sie an eine Abholstelle. Füge deine Nummer oben ein, um dein Paket zu verfolgen; auch auf Helthjems eigener Website `helthjem.no` gibt es eine Trackingseite. Da Helthjem Statusmeldungen auf Norwegisch ausgibt, findest du die Übersetzungen weiter unten.
@@ -53,7 +53,7 @@ Helthjems Trackingseite zeigt Status, Scans mit Ort, erwarteten Tag, Absender-Sh
 
 **Nachttouren.** Am Vortag einer Hauszustellung bucht Helthjem das Paket auf eine Nachttour und meldet: `Planlagt levering natt til 8. oktober!` bedeutet Auslieferung in der Nacht auf den 8. Oktober. Zu diesem Zeitpunkt hat es noch kein Kurier.
 
-**Wo es abgelegt wird.** Auf der Fußmatte (`Pakken er levert på dørmatten din!`) oder im Briefkasten (`Pakken er levert i postkassen din!`). Meist macht der Kurier ein Foto der Ablage; du siehst es auf Helthjems Trackingseite, wenn du dort mit Vipps angemeldet bist. Peek zeigt es nicht.
+**Wo es abgelegt wird.** Auf der Fußmatte (`Pakken er levert på dørmatten din!`) oder im Briefkasten (`Pakken er levert i postkassen din!`). Meist macht der Kurier ein Foto der Ablage; du siehst es auf Helthjems Trackingseite, wenn du dort mit Vipps angemeldet bist.
 
 **Abholstellen (*hentested*).** 2023 gab Helthjem Pakete in Geschäften aus: für große Pakete, für Empfänger mit Abholwunsch und dort, wo die Zusteller nicht lieferten. Ein dorthin umgeleitetes Paket zeigt `På vei til hentested` und erhält ein neues Etikett mit neuer Nummer; deine ursprüngliche Nummer findet es weiter. Sobald es bereitliegt, erscheint `Klar til henting` mit Name und Adresse auf Helthjems Seite. Wird es nicht fristgerecht abgeholt, folgt `Pakke ikke hentet` und es geht an den Shop zurück.
 
@@ -81,7 +81,7 @@ Du erreichst Helthjem auf Norwegisch unter 400 64 009 (Montag bis Freitag 8 bis 
 
 [Peek](/) verfolgt über 5.500 Paketdienste und erkennt Helthjem sofort bei 18 Ziffern beginnend mit `37072476` oder denselben mit `00` davor, sobald die Prüfziffer stimmt („Erkannter Paketdienst“). Andere 18-stellige Nummern mit `370` oder `373` können zu Bring gehören: Stimmt ihre GS1-Prüfziffer, fragt Peek Bring, bei `373` auch Matkahuolto; kennen mehrere Dienste das Paket, wählst du. Für Helthjems 17-stellige Sendungsnummern und andere 20-stellige Barcodes nutze „Ändern“ oder einen Link auf `helthjem.no/sporing/`.
 
-Peek zeigt den Status, den Ort jedes Scans (einschließlich Sortier-Scans, die Helthjems Seite ausblendet), die Zustellzeit, den Absender-Shop sowie den Namen der Abholstelle während der Lagerung oder nach Abholung. Klebt Helthjem für eine Abholstelle ein neues Etikett auf, zeigt Peek auch die neue Nummer unter „Helthjem führt die Sendung unter“. Die Texte bleiben in Helthjems Norwegisch und die Zeiten erscheinen in deiner Zeitzone („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen). Plant Helthjem die Nachttour ein, zeigt Peek das Datum aus `Planlagt levering natt til …` als erwarteten Tag. Weggelassen werden das allgemeine Zieldatum der Helthjem-Seite, die Adresse der Abholstelle, das Foto und Postleitzahlen.
+Peek zeigt den Status, den Ort jedes Scans (einschließlich Sortier-Scans, die Helthjems Seite ausblendet), die Zustellzeit, den Absender-Shop sowie den Namen der Abholstelle während der Lagerung oder nach Abholung. Klebt Helthjem für eine Abholstelle ein neues Etikett auf, zeigt Peek auch die neue Nummer unter „Helthjem führt die Sendung unter“. Die Texte bleiben in Helthjems Norwegisch und die Zeiten erscheinen in deiner Zeitzone („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen). Plant Helthjem die Nachttour ein, zeigt Peek das Datum aus `Planlagt levering natt til …` als erwarteten Tag.
 
 Kennzeichnet Helthjem ein Paket als PostNord-Lieferung, zeigt die Karte „Zustellung durch PostNord“, und Peek kann es bei PostNord unter seiner Sendungsnummer weiterverfolgen. Solange PostNord nur die Ankündigung ohne eigenen Scan hat, steht stattdessen „Bei PostNord angekündigt, noch nicht eingetroffen“.
 

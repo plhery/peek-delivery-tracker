@@ -3,7 +3,7 @@ title: Śledzenie CTTYEX: numery CTTY…CN, statusy i czas pekiński
 description: Śledź przesyłkę CTTYEX (诚泰通运) z Shenzhen: układ CTTY…CN, angielskie skany w chińskiej wyszukiwarce, czas pekiński i śledzenie w Peek.
 slug: sledzenie-cttyex
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 CTTYEX to *Shenzhen Chengtai Tongyun International Logistics* (`深圳诚泰通运国际物流`, w skrócie `诚泰通运`) — transgraniczny spedytor e-commerce z Shenzhen w Chinach kontynentalnych, wysyłający zagraniczne paczki dla sprzedawców internetowych. Na swojej stronie podaje powstanie w 2011 roku, zasięg ponad 200 krajów i regionów, przeszło sześć oddziałów w Chinach kontynentalnych oraz obsługę sprzedawców na platformach Amazon, Wish, Tophatter, VOVA i Shopify wraz z lotami czarterowymi do USA, Wielkiej Brytanii, Kanady, Niemiec i Australii. Jego numery mają postać `CTTY`, dziesięć cyfr i `CN` (`CTTY` od *Chengtai Tongyun*): sprawdź swój numer na [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) albo wklej go w polu powyżej.
@@ -88,7 +88,7 @@ Chińskojęzyczna [podstrona 联系我们 (kontakt) CTTYEX](https://www.cttyvip8
 
 [Peek](/) rozpoznaje CTTYEX od razu po samym numerze `CTTY…CN` („Wykryty przewoźnik”), nieużywanym przez żadnego innego przewoźnika w katalogu, albo po linku z `cttyvip888.com` zawierającym numer po `nos=` (przy ręcznym wyborze dla ciągu spoza 8–40 liter i cyfr zawierającego co najmniej jedną cyfrę informuje, że przewoźnik „nie wydaje takich numerów”).
 
-Peek pobiera z wyszukiwarki CTTYEX status, skany oraz kraj docelowy: gdy zagraniczny wiersz otwiera nazwa miasta (lub miasta i stanu), przenosi ją do pola miejsca bez kodu pocztowego, usuwa duplikaty i numery telefonów oraz przelicza każdą godzinę z czasu pekińskiego (`UTC+8`) na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), dopasowując daty do Twojego dnia. O statusie decyduje najnowszy rozpoznany skan (podsumowanie tylko wtedy, gdy żaden nie ma przypisanego etapu); wobec braku prognozy dostawy, wagi i drugiego przewoźnika Peek śledzi paczkę pod numerem CTTY do samego doręczenia.
+Peek pobiera z wyszukiwarki CTTYEX status, skany oraz kraj docelowy: gdy zagraniczny wiersz otwiera nazwa miasta (lub miasta i stanu), przenosi ją do pola miejsca, usuwa duplikaty oraz przelicza każdą godzinę z czasu pekińskiego (`UTC+8`) na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), dopasowując daty do Twojego dnia. O statusie decyduje najnowszy rozpoznany skan (podsumowanie tylko wtedy, gdy żaden nie ma przypisanego etapu); wobec braku prognozy dostawy, wagi i drugiego przewoźnika Peek śledzi paczkę pod numerem CTTY do samego doręczenia.
 
 Peek sprawdza status nawet co 10 minut przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami; poza tym i po 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika” lub dwóch spokojnych dniach — co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. W powiadomieniach wybierasz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za Ciebie z CTTYEX ani ze sprzedawcą.
 

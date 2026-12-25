@@ -3,7 +3,7 @@ title: DAO tracking: statuses, daoSHOP and missed deliveries
 description: Track a DAO parcel in Denmark with your 20-, 13- or 9-digit number: daoSHOP pickup with your 5-digit code, night delivery, tracking statuses and DAO contact.
 slug: dao-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Track a DAO parcel in Denmark by entering your 20-, 13- or 9-digit parcel number on DAO's "Track your parcel" page, in the dao app or in the box above. DAO (Dansk Avis Omdeling, delivering since 1921) brings online orders to your door at night 365 days a year or to a **daoSHOP** pickup point, where you collect with the parcel number and 5-digit collection code sent by text and email.
@@ -86,7 +86,7 @@ As read on dao.as and kontakt.dao.as on 17 December 2026:
 
 Peek doesn't ask DAO about a 13-digit number starting with `7` or a 9-digit e-label code by its shape alone, but it does when you type it in the box on this page or a tracking service names DAO; if another carrier knows it too, you choose yours. Otherwise press "Change" and pick DAO — picked by hand, Peek accepts 20-digit numbers starting `00` whose check digit is right, 13-digit numbers starting `7`, and 9-digit e-label codes. A dao.as tracking link carrying the number names DAO straight away. DAO then answers with the 20-digit number, which is tracked from then on.
 
-DAO's scans carry no time zone: Peek reads them on the clock of the scan's place, Danish time in Denmark, and lists DAO's own history. It can show the daoSHOP the parcel goes to or waits at, and "Picked up at" once collected. For a parcel sent abroad, the partner's tracking number shows, and when DAO's link names a carrier in Peek's list, the parcel can be followed there. Peek shows no expected arrival day and no weight for DAO.
+DAO's scans carry no time zone: Peek reads them on the clock of the scan's place, Danish time in Denmark, and lists DAO's own history. It can show the daoSHOP the parcel goes to or waits at, and "Picked up at" once collected. For a parcel sent abroad, the partner's tracking number shows, and when DAO's link names a carrier in Peek's list, the parcel can be followed there.
 
 While DAO's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DAO scans the parcel out for delivery (`To be delivered today`), from 6 a.m. Danish time, those 10-minute checks step up to every 2 minutes (every 5 minutes when DAO's lookup opens a browser), slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

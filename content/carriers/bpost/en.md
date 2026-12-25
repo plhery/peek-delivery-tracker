@@ -3,7 +3,7 @@ title: bpost tracking: statuses, Pick-up points and contact
 description: Track a bpost parcel with Track & Trace: barcode formats, status meanings, 14-day Pick-up point and 5-day Bbox locker limits, weekend delivery and phone.
 slug: bpost-tracking
 published: 2026-10-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 bpost is Belgium's postal company, the bnode group brand delivering last-mile parcels in Belgium and the Netherlands. Track a bpost parcel on [bpost's Track & Trace](https://track.bpost.cloud/) or in the My bpost app using its barcode, or paste the number in the box above. You'll find the barcode in the shop's shipping email, bpost's email or text, the shipping label or the missed-delivery notice in your letterbox.
@@ -93,8 +93,6 @@ Peek asks bpost directly, without a postcode. You see bpost's own scans, with th
 While bpost's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day bpost scans the parcel out for delivery, from 6 a.m. Belgian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under bpost, if bpost still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to bpost yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from bpost" link to bpost's stuck-parcel FAQ, in Dutch. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek shows no expected delivery day.
 
 ## Questions about bpost tracking
 

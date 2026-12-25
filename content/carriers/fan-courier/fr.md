@@ -3,7 +3,7 @@ title: Suivi FAN Courier : numéros AWB, statuts et FANbox
 description: Suivre un colis FAN Courier en Roumanie : où trouver le numéro AWB, signification des statuts, consignes FANbox, livraisons manquées et contacts.
 slug: suivi-fan-courier
 published: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 FAN Courier (légalement FAN Courier Express S.R.L.) est un transporteur roumain fondé en 1998, doté de plus de 3 000 consignes FANbox dans le pays ; il se présente comme le leader de la messagerie en Roumanie depuis 2006. Suis ton colis grâce à son numéro AWB sur la [page AWB Tracking de fancourier.ro](https://www.fancourier.ro/en/awb-track/), via le lien reçu dans le SMS de FAN ou dans l'application FAN Courier. L'AWB provient de la boutique ou de l'expéditeur.
@@ -87,7 +87,7 @@ Peek affiche chaque scan de FAN avec sa ville et son heure. Les horaires de FAN 
 
 Tant que tu gardes le colis ouvert à l'écran, ou le jour de la livraison avec les notifications activées, Peek vérifie jusqu'à toutes les 10 minutes, ou toutes les 2 minutes à partir de 6 h heure roumaine le jour où FAN scanne le colis en livraison tant que le suivi de FAN répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là). Autrement, et après deux jours sans nouvelle (12 heures tant que le colis affiche encore « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Le jour de la livraison, après quelques heures sans nouvelles, Peek vérifie moins souvent. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Tu peux activer les notifications sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
-Peek n'affiche ni jour de livraison prévu ni nom du FANbox, et laisse de côté le nom du destinataire, le contenu, le poids et les informations de paiement. Un retour voyageant sous son propre AWB, l'envoi initial n'apparaît jamais comme retourné.
+Un retour voyageant sous son propre AWB, l'envoi initial n'apparaît jamais comme retourné.
 
 ## Questions sur le suivi FAN Courier
 

@@ -3,7 +3,7 @@ title: Suivi Forza Delivery : numéros de guía, statuts, contact
 description: Suis un colis Forza Delivery Express au Guatemala, au Salvador ou au Honduras : format de guía FD, statuts espagnols et numéros d’appel.
 slug: suivi-forza-delivery
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Forza Delivery Express est un transporteur de colis présent au Guatemala, au Salvador et au Honduras. Fondé au Guatemala en 2020, il fait partie de Grupo Forza Logistics. Il transporte pour des boutiques en ligne et des vendeurs, livre à domicile ou en agence Express Center et peut encaisser le prix de la commande à la livraison. Suis ton colis sur [le suivi Forza](https://rastreo.forzadelivery.com/) avec le numéro de *guía* donné par la boutique, ou colle ce numéro dans le champ ci-dessus.
@@ -86,7 +86,7 @@ L’en-tête du site Forza affiche du lundi au samedi, de 7 h à 19 h (heure d�
 
 Si Peek ne le trouve pas encore, appuie sur « Changer » et choisis Forza Delivery Express sous « Correspond à ce numéro », ou sous « Tous les transporteurs » pour une guía à neuf chiffres (taper « Forza » le trouve). Sur un colis déjà ajouté, utilise « Changer de transporteur ». Si tu choisis Forza pour un numéro qui n’est pas `FD` suivi de six à neuf chiffres, Peek indique que Forza « n’émet pas de numéros comme celui-ci » : vérifie le numéro.
 
-Peek interroge le suivi Forza avec la seule guía : ni numéro de téléphone ni code postal. Il affiche le statut et chaque ligne avec les mots espagnols de Forza et l’heure. Les lignes de Forza ne nomment aucun lieu. Le site de Forza peut afficher davantage d’éléments, comme une date prévue, la destination, des points sur carte et des informations de paiement : Peek les omet, de sorte qu’il n’affiche ni date de livraison prévue ni carte.
+Peek interroge le suivi Forza avec la seule guía : ni numéro de téléphone ni code postal. Il affiche le statut et chaque ligne avec les mots espagnols de Forza et l’heure. Les lignes de Forza ne nomment aucun lieu.
 
 Les heures de Forza ne portent pas de fuseau horaire : Peek les lit sur l’heure du Guatemala et les convertit dans le fuseau de ton appareil. Le Guatemala, le Salvador et le Honduras partagent le même fuseau (UTC−6, sans heure d’été), donc tout scan dans l’un des trois pays s’affiche à la bonne heure.
 

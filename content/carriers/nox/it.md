@@ -3,7 +3,7 @@ title: Tracciamento nox NachtExpress: stati, deposito e contatti
 description: Traccia una spedizione nox NachtExpress: formato del codice a barre, significato degli stati tedeschi, consegna notturna al punto concordato e contatti.
 slug: tracciamento-nox
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-26
 ---
 
 nox (nox NachtExpress) è un corriere espresso notturno tedesco, nox Germany GmbH, con sede a Langenfeld. Trasporta ricambi e altre merci urgenti per le aziende. Ritira nel pomeriggio e consegna durante la notte, di regola entro le 8:00 (ora tedesca), in un luogo concordato con il destinatario: un box, un garage, un’officina o il bagagliaio di un furgone di assistenza. Traccia una spedizione con il codice a barre sul [tracker di nox](https://trackandtrace.app.nox.express/scannungen) oppure incolla il numero nella casella qui sopra. Il tracker è in tedesco: le tabelle qui sotto lo spiegano.
@@ -88,7 +88,7 @@ Peek non riconosce nox dal solo numero: i codici a barre `22000` hanno la stessa
 
 Se nessuno risponde ancora, la spedizione mostra «Nessuna cronologia di tracciamento per ora» mentre Peek continua a controllare, oppure «In attesa di nox» una volta selezionato nox. Per selezionarlo manualmente premi «Cambia» e scegli nox: lo trovi sotto «Compatibili con questo numero» per un codice `22000`; per un codice SWR, RA o C cercalo (lo trovano anche NOX Nachtexpress, Innight Express e TNT Innight). Su un pacco già aggiunto usa «Cambia corriere». Se scegli nox per un numero di forma diversa, Peek indica che «non emette numeri come questo» e non interroga nox: dopo l’aggiunta, se nessun servizio di tracciamento ha la spedizione, mostra «Controlla il numero di tracciamento». Un link dal tracker nox su `trackandtrace.app.nox.express` o `tcs.app.nox.express` assegna subito la spedizione a nox.
 
-Peek legge lo stato, il testo tedesco e l’orario di ogni scansione (ora tedesca) e l’ora di consegna. Omette luogo e nota della scansione e non chiede il CAP, quindi non mostra ciò che il tracker rivela dopo la verifica del CAP. Peek non mostra giorno stimato di consegna, peso, punto di deposito, foto di consegna né nome del firmatario.
+Peek legge lo stato, il testo tedesco e l’orario di ogni scansione (ora tedesca) e l’ora di consegna. Peek non chiede il CAP, quindi non mostra ciò che il tracker rivela dopo la verifica del CAP.
 
 Giorno e notte, mentre tieni la spedizione aperta in Peek o il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e dalle 6:00 (ora tedesca) del giorno in cui nox registra la spedizione in consegna fino a ogni 2 minuti finché il tracker proprio di nox risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Dopo due giorni senza novità (12 ore finché la spedizione resta su «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore. Quando le notifiche della spedizione sono disattivate e nessuno ha aperto Peek o il link della spedizione da un'ora, Peek la controlla ogni 6 ore, anche quando è in consegna.
 

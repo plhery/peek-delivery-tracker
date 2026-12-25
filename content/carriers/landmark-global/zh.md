@@ -3,7 +3,7 @@ title: Landmark Global 物流查询：LTN 单号、状态与派送商
 description: 查询 Landmark Global 跨境包裹：LTN 运单号来源与格式、各英文状态中文含义、目的国末端派送合作商及停更后的联系方法。
 slug: landmark-global-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Landmark Global 为网店提供跨境订单运输服务。它隶属总部位于布鲁塞尔的 Bnode 集团（比利时邮政 bpost 也属该集团），通常会在最后一程把包裹转交给收件人所在国家的本地配送公司派送。你可以用商家确认邮件中的 Landmark 运单号（LTN）在 [Landmark 网站查询页](https://track.landmarkglobal.com/) 查件，或直接粘贴到上方输入框。
@@ -81,7 +81,7 @@ Landmark 的通用联系页面仅受理商务咨询，发往该处的查件请�
 
 对于 LTN 单号，[Peek](/) 会立刻识别为 Landmark Global。粘贴来自 track.landmarkglobal.com 或 landmarkglobal.com（带 `search=` 或 `trck=` 参数）的链接也能直接识别，即使里面填的是商家参考号。如果只输入商家的订单或包裹参考号，请点“更换”手动选择 Landmark Global。
 
-Peek 读取的是 Landmark 英文页面，部分扫描会保留英文，合作方扫描保留各自原文。Peek 会展示状态、每个环节的地点、目的国以及末端派送合作方与对应单号，但不显示预计送达日期，并略去订单与包裹参考号以及付款提示。
+Peek 读取的是 Landmark 英文页面，部分扫描会保留英文，合作方扫描保留各自原文。Peek 会展示状态、每个环节的地点、目的国以及末端派送合作方与对应单号，但不显示预计送达日期。
 
 Landmark 所有扫描时间均按美国中部时间记录。Peek 会按此读取并列出 Landmark 自身历史，再换算为你所在的时区显示。
 

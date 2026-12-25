@@ -1523,7 +1523,10 @@ enum DateParser {
     }()
     private static let dayLock = NSLock()
 
+    /// A timestamp's moment. The forms servers and carriers write are read here; the others go to Apple's reader, which
+    /// takes 60 µs each and is asked once.
     static func date(_ value: String) -> Date? {
+        if let date = plainTimestamp(value) { return date }
         // Rendering asks for the same event timestamps repeatedly. Reconfiguring
         // a formatter here discards its internal state on every comparison.
         let key = value as NSString
@@ -1536,6 +1539,74 @@ enum DateParser {
             }
             parsedDates.setObject(date as NSDate, forKey: key)
             return date
+        }
+    }
+
+    /// `2026-12-24T10:00:00Z`, with a fraction of a second or a zone's offset, to the same instant as `internetWithFraction`
+    /// and `internet` read, which cut a fraction to the millisecond. `nil` for any other form or a date no calendar has:
+    /// theirs to read.
+    static func plainTimestamp(_ value: String) -> Date? {
+        var value = value
+        return value.withUTF8 { text in
+            guard text.count >= 20 else { return nil }
+            func number(_ at: Int, _ digits: Int) -> Int? {
+                var number = 0
+                for index in at..<(at + digits) {
+                    let digit = Int(text[index]) - 48
+                    guard 0...9 ~= digit else { return nil }
+                    number = number * 10 + digit
+                }
+                return number
+            }
+            guard text[4] == UInt8(ascii: "-"), text[7] == UInt8(ascii: "-"), text[10] == UInt8(ascii: "T"),
+                  text[13] == UInt8(ascii: ":"), text[16] == UInt8(ascii: ":"),
+                  let year = number(0, 4), 1900...2199 ~= year,
+                  let month = number(5, 2), 1...12 ~= month,
+                  let day = number(8, 2), 1...daysIn(month, of: year) ~= day,
+                  let hour = number(11, 2), hour < 24,
+                  let minute = number(14, 2), minute < 60,
+                  let second = number(17, 2), second < 60 else { return nil }
+
+            var at = 19
+            var milliseconds = 0
+            if text[at] == UInt8(ascii: ".") {
+                at += 1
+                let start = at
+                while at < text.count, 48...57 ~= text[at] {
+                    if at < start + 3 { milliseconds = milliseconds * 10 + Int(text[at]) - 48 }
+                    at += 1
+                }
+                guard at > start, at < text.count else { return nil }
+                for _ in min(at - start, 3)..<3 { milliseconds *= 10 }
+            }
+
+            var offset = 0
+            switch text[at] {
+            case UInt8(ascii: "Z"):
+                guard text.count == at + 1 else { return nil }
+            case UInt8(ascii: "+"), UInt8(ascii: "-"):
+                guard text.count == at + 6, text[at + 3] == UInt8(ascii: ":"),
+                      let hours = number(at + 1, 2), hours <= 14,
+                      let minutes = number(at + 4, 2), minutes < 60 else { return nil }
+                offset = (hours * 60 + minutes) * (text[at] == UInt8(ascii: "+") ? 60 : -60)
+            default:
+                return nil
+            }
+
+            // The days since 1970, counted in years that start in March, so that a leap day ends its year.
+            let shifted = month > 2 ? year : year - 1
+            let days = shifted * 365 + shifted / 4 - shifted / 100 + shifted / 400
+                + (153 * (month > 2 ? month - 3 : month + 9) + 2) / 5 + day - 719_469
+            let seconds = days * 86_400 + hour * 3_600 + minute * 60 + second - offset
+            return Date(timeIntervalSinceReferenceDate: Double(seconds * 1_000 + milliseconds) / 1_000 - Date.timeIntervalBetween1970AndReferenceDate)
+        }
+    }
+
+    private static func daysIn(_ month: Int, of year: Int) -> Int {
+        switch month {
+        case 2: year.isMultiple(of: 4) && (!year.isMultiple(of: 100) || year.isMultiple(of: 400)) ? 29 : 28
+        case 4, 6, 9, 11: 30
+        default: 31
         }
     }
 

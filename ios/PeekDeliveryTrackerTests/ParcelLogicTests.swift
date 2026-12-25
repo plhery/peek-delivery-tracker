@@ -2073,6 +2073,43 @@ final class ParcelLogicTests: XCTestCase {
         }
     }
 
+    /// The app reads the usual timestamps itself: to the same instant, to the bit, as Apple's reader, which reads the others.
+    func testTimestampsReadAsApplesReaderReadsThem() throws {
+        let withFraction = ISO8601DateFormatter()
+        withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let plain = ISO8601DateFormatter()
+        plain.formatOptions = [.withInternetDateTime]
+        func apples(_ value: String) -> Date? { withFraction.date(from: value) ?? plain.date(from: value) }
+        let device = NSTimeZone.default
+        defer { NSTimeZone.default = device }
+
+        let fractions = ["", ".5", ".12", ".123", ".1239", ".123456", ".999999"]
+        let zones = ["Z", "+00:00", "-00:00", "+01:00", "+02:00", "-03:30", "+05:45", "+14:00", "-11:00"]
+        // Around both clock changes, the ends of a year and of a leap February, wherever the device is.
+        let days = ["2025-12-31", "2026-01-01", "2026-03-08", "2026-03-29", "2026-10-25", "2026-11-01", "2028-02-29", "2028-03-01", "2000-02-29", "1969-12-31"]
+        for place in ["Europe/Paris", "America/New_York", "Australia/Lord_Howe", "Asia/Kolkata"] {
+            NSTimeZone.default = try XCTUnwrap(TimeZone(identifier: place))
+            for day in days {
+                for (turn, hour) in ["00:00:00", "01:30:00", "02:00:00", "02:30:00", "03:00:00", "23:59:59"].enumerated() {
+                    for (index, zone) in zones.enumerated() {
+                        let value = "\(day)T\(hour)\(fractions[(index + turn) % fractions.count])\(zone)"
+                        let read = try XCTUnwrap(DateParser.plainTimestamp(value), value)
+                        XCTAssertEqual(read.timeIntervalSinceReferenceDate, apples(value)?.timeIntervalSinceReferenceDate, value)
+                        XCTAssertEqual(DateParser.date(value), read, value)
+                    }
+                }
+            }
+        }
+        // Left to Apple's reader, which takes some and refuses others.
+        for value in ["2026-02-30T10:00:00Z", "2026-12-24T24:00:00Z", "2026-12-24T10:00:00z", " 2026-12-24T10:00:00Z", "2026-12-24T10:00:00Z ",
+                      "2026-12-24T10:00:00+0100", "2026-12-24T10:00:00+01", "2026-12-24T10:00:00+25:00", "2026-12-24T10:00:60Z",
+                      "2026-13-01T10:00:00Z", "2026-00-10T10:00:00Z", "2026-12-24 10:00:00Z", "2026-12-24T10:00:00", "2026-12-24T10:00:00.",
+                      "2026-12-24T10:00:00.Z", "2026-12-24T10:00Z", "2026-12-24", "0026-12-24T10:00:00Z", "２０26-12-24T10:00:00Z"] {
+            XCTAssertNil(DateParser.plainTimestamp(value), value)
+            XCTAssertEqual(DateParser.date(value), apples(value), value)
+        }
+    }
+
     func testParcelStatusLookupPerformance() {
         let parcels = (0..<30).map { index in
             let id = UUID()

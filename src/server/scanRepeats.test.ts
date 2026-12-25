@@ -27,6 +27,14 @@ describe('two rows of one minute and place that read as one line', () => {
     ])).toEqual({ one: 'two', between: null, two: null });
   });
 
+  it('shows two wordings of a scan stored before the carrier was known once, as under its name', () => {
+    const early = (id: string) => ({ provider_event_id: `unknown:${id}`, universal_provider: 'Ordertracker' });
+    expect(under([
+      ['one', '11:17:46', 'delivered', 'Delivered', early('one')],
+      ['two', '11:17:58', 'delivered', 'The shipment has been successfully delivered', early('two')],
+    ])).toEqual({ one: 'two', two: null });
+  });
+
   it('keeps two scans of other places, minutes, words or carriers', () => {
     const first: Row = ['one', '11:17:46', 'in_transit', 'Arrived at Facility'];
     expect(under([first, ['two', '11:17:58', 'in_transit', 'Arrived at Facility', { location: 'Other Depot' }]])).toEqual({ one: null, two: null });

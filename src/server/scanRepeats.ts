@@ -45,8 +45,8 @@ export function scanSource(providerEventId: unknown, universalProvider: unknown)
   return carrier && typeof universalProvider === 'string' && universalProvider ? `${carrier}/${universalProvider}` : carrier;
 }
 
-function repeatScan(event: JsonObject, held: ReadonlySet<string>): RepeatScan {
-  const template = servedTemplate(event)?.id;
+function repeatScan(event: JsonObject, held: ReadonlySet<string>, parcelCarrier?: unknown): RepeatScan {
+  const template = servedTemplate(event, parcelCarrier)?.id;
   return {
     id: String(event.id), source: scanSource(event.provider_event_id, event.universal_provider),
     stage: String(event.stage ?? ''), description: String(event.description ?? '').trim(),
@@ -215,8 +215,8 @@ export function repeatedScans(scans: readonly RepeatScan[], fresh?: ReadonlySet<
  * newest's id: YWE tells one arrival under two codes, five seconds apart, and each may head its own copies. `events` are
  * the rows the apps show, newest first; `held` as in `repeatFolds`.
  */
-export function lineLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set()): Map<string, string> {
-  return new Map(sameLines(events.map((event) => repeatScan(event, held)).reverse())
+export function lineLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set(), parcelCarrier?: unknown): Map<string, string> {
+  return new Map(sameLines(events.map((event) => repeatScan(event, held, parcelCarrier)).reverse())
     .flatMap((line) => line.slice(0, -1).map(({ id }): [string, string] => [id, line.at(-1)!.id])));
 }
 

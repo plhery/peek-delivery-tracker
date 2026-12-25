@@ -317,7 +317,7 @@ describe('withEventPlaces', () => {
     expect('recipient_action' in served[2]!).toBe(false);
   });
 
-  it('serves the template of a common scan its carrier worded, and none for a scan of no carrier or another', () => {
+  it('serves the template of a common scan its carrier worded, and none for a scan of another', () => {
     const scan = (id: string, source: string, description: string, extra: Record<string, unknown> = {}) => ({
       ...event(id, null, `2026-01-0${id}T09:00:00+00:00`), provider_event_id: `${source}:${id}`, description, ...extra,
     });
@@ -331,15 +331,16 @@ describe('withEventPlaces', () => {
         scan('3', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR', universal_provider: 'Ordertracker' }),
         // Peek's own row, which carrier scans leave unserved.
         scan('4', 'app', 'Tracking added'),
+        // Stored before the carrier was known: read as the parcel's carrier's, by its words.
         scan('5', 'unknown', 'Item has been collected'),
         scan('6', 'js-express', 'Fixture step in words no record tells'),
       ],
     };
     const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
     const templates = Object.fromEntries(served.map((event) => [event.id, event.template]));
-    expect(templates).toMatchObject({ 1: { id: 'picked_up', language: 'en' }, 2: { id: 'arrived_facility', language: 'en' } });
+    expect(templates).toMatchObject({ 1: { id: 'picked_up', language: 'en' }, 2: { id: 'arrived_facility', language: 'en' }, 5: { id: 'picked_up', language: 'en' } });
     expect(Object.keys(templates)).toEqual(['1', '2', '3', '5', '6']);
-    expect([templates[3], templates[5], templates[6]]).toEqual([undefined, undefined, undefined]);
+    expect([templates[3], templates[6]]).toEqual([undefined, undefined]);
     expect(served.every((event) => !('provider_code' in event) && !('provider_event_id' in event))).toBe(true);
   });
 
@@ -1285,6 +1286,20 @@ describe('withEventPlaces', () => {
     expect(byId['far-copy']).toMatchObject({ relay_of: 'far',
       description: 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt' });
     expect(byId['far-copy']!.template).not.toEqual(byId['far']!.template);
+  });
+
+  it('reads a row stored before the carrier was known by its words alone, and takes no template while no carrier is known', () => {
+    const early = (id: string, description: string, more: Record<string, unknown> = {}) => ({ id, stage: 'in_transit', description,
+      provider_event_id: `unknown:${id}`, occurred_at: `2026-12-1${id}T09:00:00+00:00`, ...more });
+    const templates = (carrier: string, event: Record<string, unknown>) => (withEventPlaces({ id: 'parcel', carrier, carrier_data: {},
+      tracking_events: [event] }) as { tracking_events: Record<string, unknown>[] }).tracking_events[0]!.template;
+    const words = early('1', 'Tu envío está en reparto.', { stage: 'out_for_delivery' });
+    expect(templates('zeleris', words)).toEqual({ id: 'out_for_delivery', language: 'es' });
+    // Not by its code, which may be another carrier's or a provider's.
+    expect(templates('zeleris', { ...early('2', 'Una línea sin plantilla'), provider_code: '6' })).toBeUndefined();
+    // Nothing to read it as, and Peek's own rows, take none.
+    expect(templates('unknown', words)).toBeUndefined();
+    expect(templates('zeleris', { ...words, provider_event_id: 'app:1' })).toBeUndefined();
   });
 
   it('serves a copy a stage before the scan it tells in another language in that scan\'s words, but customs or under a problem', () => {

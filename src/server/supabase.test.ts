@@ -1604,6 +1604,17 @@ describe('notification reads', () => {
       .toContain('parcel:packages(carrier,current_stage,return_held:carrier_data->return_held)');
   });
 
+  it('names the common scan a recent row is, one stored before the carrier was known as the parcel\'s carrier\'s', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const template = async (carrier: string) => {
+      vi.spyOn(client, 'request').mockReset().mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: 'scan', stage: 'delivered',
+        occurred_at: '2026-09-09T14:16:00Z', provider_event_id: 'unknown:a', description: 'Delivered', parcel: { carrier } }]);
+      return (await client.recentScans(['package-1'])).get('package-1')?.[0]?.template;
+    };
+    await expect(template('dhl')).resolves.toBe('delivered');
+    await expect(template('unknown')).resolves.toBeUndefined();
+  });
+
   it('reads the scans of the parcels, with their carriers, for relay copies', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', created_at: '2026-09-09T15:30:01Z', provider_event_id: 'dhl:a' };

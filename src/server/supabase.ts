@@ -1065,7 +1065,7 @@ export class SupabaseClient {
         ['limit', '60'],
       ])}`))] as const))]);
     return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order, timed_position, provider_code, parcel }) => {
-      const template = servedTemplate({ provider_event_id, universal_provider, provider_code, description });
+      const template = servedTemplate({ provider_event_id, universal_provider, provider_code, description }, isRecord(parcel) ? parcel.carrier : undefined);
       return typeof id === 'string' && typeof occurred_at === 'string' ? [{
         id, stage: stage as TrackingEvent['stage'], occurredAt: occurred_at, ...(typeof location === 'string' ? { location } : {}),
         ...(typeof created_at === 'string' ? { storedAt: created_at } : {}),

@@ -15,7 +15,9 @@ translating the rest.
   The server names it on each served scan (`template`: the id and the language of the
   carrier's wording, from `scanTemplate()` by provider code, then wording; `servedTemplate`
   in [`eventPlaces.ts`](../src/server/eventPlaces.ts)); a relay row served in its scan's words names
-  the scan's template, so the apps show the step once. A reader of another language sees
+  the scan's template, so the apps show the step once. A row stored under no carrier (before the
+  parcel's was known, or a provider's row of a third one) is read by its words as the parcel's
+  carrier's. A reader of another language sees
   the template's text in their language, else English; a reader of the wording's language
   keeps the carrier's words. The apps bundle the texts (web imports the JSON; iOS and Android
   read them from `TrackingMessages.json`), so this needs no request per language

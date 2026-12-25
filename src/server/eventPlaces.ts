@@ -54,9 +54,9 @@ let reported = false;
  * it in every language (`template`, scanTemplates.ts): the template of the row whose words it is served in (`words`),
  * its own or another row's of the same scan.
  */
-function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
+function served(event: JsonObject, parcelCarrier: unknown, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
   const action = scanAction(event);
-  const template = servedTemplate(words);
+  const template = servedTemplate(words, parcelCarrier);
   const rest: JsonObject = { ...dated(event), ...(relayOf ? { relay_of: relayOf } : {}), ...(firstOfRun ? { first_of_run: firstOfRun } : {}),
     ...(event.description === UNWORDED_STEP ? { description: '' } : {}), ...(template ? { template } : {}) };
   delete rest.point;
@@ -1160,7 +1160,7 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   const notices = elsewhere.size ? noticeLeads(events, relays, repeats, elsewhere) : folded;
   // Two of the rows left that read as one line are shown as the newer, with what each has under it.
   const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
-  const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored));
+  const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored), stored.carrier);
   for (const [id, lead] of lines) if (starts.has(id) && !starts.has(lead)) starts.set(lead, starts.get(id)!);
   const under = new Set([...headed, ...lines.keys()]);
   const latest = latestNotice(events, under, new Set(relays.keys()));
@@ -1199,7 +1199,8 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const row = byId.get(id);
     const top = byId.get(lead);
     if (!row || !top || !toldBelow(row, top)) continue;
-    const words = servedTemplate(told(top)) || !servedTemplate(told(row)) ? told(top) : told(row);
+    const reads = (event: JsonObject) => servedTemplate(told(event), stored.carrier) !== undefined;
+    const words = reads(top) || !reads(row) ? told(top) : told(row);
     below.set(id, words);
     if (!below.has(lead)) below.set(lead, words);
   }
@@ -1209,7 +1210,7 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
     const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
     const lead = relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id));
-    return served(words === event ? staged : { ...staged, description: words.description },
+    return served(words === event ? staged : { ...staged, description: words.description }, stored.carrier,
       lines.get(lead ?? String(event.id)) ?? lead, starts.get(String(event.id)), words);
   };
   // A map is a nice extra: the parcel still loads without one.

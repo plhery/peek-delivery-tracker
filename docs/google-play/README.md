@@ -29,12 +29,16 @@ The App Store's privacy answers ([docs/app-store](../app-store/README.md)) in Pl
 Photos, Files and docs (the PDFs of a parcel's note) and Purchase history (orders) are collected, not shared, kept
 rather than processed ephemerally, optional, for app functionality; Name is for account management too. Device or other
 IDs are for app functionality, analytics, and fraud prevention, security and compliance (the key that proves the app).
+Approximate location (each parcel's country hint, and what Umami collects) and App interactions (when the apps last
+loaded the parcels, and the use counters) are for app functionality and analytics, as is Other user-generated content
+(notes and feedback; only feedback is counted).
 
 The app's crash reports ([OBSERVABILITY.md](../OBSERVABILITY.md)) are Crash logs, under App info and performance:
 collected, not shared, kept rather than processed ephemerally, required, for app functionality and analytics, which
 Play's definition says covers diagnosing crashes. F-Droid's build sends none. What a shop's page the app couldn't read
-is made of, and the masked page a reader chose to send, are Other app performance data, under App info and performance:
-collected, not shared, optional, for app functionality.
+is made of, and the masked page a reader chose to send, are Diagnostics, also under App info and performance: collected,
+not shared, kept rather than processed ephemerally, optional (only from shops the reader connected), for app
+functionality and analytics.
 
 ## Graphics
 

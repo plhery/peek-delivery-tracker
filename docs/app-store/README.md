@@ -47,8 +47,10 @@ and [PRIVACY.md](../../PRIVACY.md). Nothing is used for tracking.
   addresses carriers show), User ID, Photos or Videos (the photos of a parcel's note), Other
   User Content (tracking numbers, parcel names, notes and their PDFs, and feedback, which is
   kept without the account), Purchase History (orders) and Other Data Types.
+- For analytics too, not linked: Other User Content (feedback alone, never a note).
 - Device ID, for app functionality, linked to the user (the push token), and for analytics, not
-  linked (the counting identifier). The manifest takes one answer for both: linked.
+  linked (the counting identifier).
+- The manifest takes one answer for each of these two types: linked, for both purposes.
 - Linked to the user, for app functionality and analytics: Coarse Location (each parcel's
   country hint and postcode) and Product Interaction (when the apps last loaded the
   parcels). What Umami collects of both is not linked.

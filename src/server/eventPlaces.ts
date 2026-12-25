@@ -326,10 +326,11 @@ function withoutLateStages(row: JsonObject, shown: JsonObject[]): JsonObject[] {
  * The scans of a stored package row its timeline shows: without a provider's copies of its carrier's scans, a
  * forwarder's timetable once another carrier has the parcel (`outdatedTimetable`), a sighting a scan already tells
  * (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
- * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
- * newest scan in the parcel's stored stage when it has none (`withStoredStage`), and one dated after the parcel's end
- * without its stage (`withoutLateStages`). A placeholder number's scans are other people's shipments merged under it:
- * only Peek's own rows are shown. `copied` holds the ids of those copies, for a caller that has them.
+ * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), then one dated
+ * after the parcel's end without its stage (`withoutLateStages`), and then the newest scan in the parcel's stored stage
+ * when it has none (`withStoredStage`): a notice after such a late scan would otherwise be a second delivery. A
+ * placeholder number's scans are other people's shipments merged under it: only Peek's own rows are shown. `copied`
+ * holds the ids of those copies, for a caller that has them.
  */
 export function shownEvents(row: JsonObject, copied: Iterable<string> = providerCopies(row)): JsonObject[] {
   const placeholder = placeholderNumber(row);
@@ -337,7 +338,7 @@ export function shownEvents(row: JsonObject, copied: Iterable<string> = provider
   const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
   const kept = withSightedStage(events.filter((event) => !left.has(String(event.id))));
   const twins = wordingTwins(kept);
-  return withoutLateStages(row, withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event))))));
+  return withStoredStage(row, withoutLateStages(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event))))));
 }
 
 /**

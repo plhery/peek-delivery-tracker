@@ -1958,6 +1958,11 @@ it('lists a scan dated after the end the server keeps the parcel at without its 
     // Without words of its own nothing is left of it.
     expect(page(saved, round, delivered, { ...late, description: 'Tracking update' })).toEqual({ round: 'out_for_delivery', door: 'delivered' });
   }
+  // A notice without a stage after it takes none from the parcel: the delivery stays the door's, not a second one.
+  const notice = at('notice', 'pending', '2026-12-14T21:00:00Z');
+  for (const saved of [{ saved_stage: 'delivered' }, { current_stage: 'delivered' }]) {
+    expect(page(saved, round, delivered, late, notice)).toEqual({ round: 'out_for_delivery', door: 'delivered', hub: 'pending', notice: 'pending' });
+  }
   // The server took the parcel back from its delivery, or what follows is a problem.
   expect(page({ saved_stage: 'in_transit' }, round, delivered, late)).toMatchObject({ hub: 'in_transit' });
   expect(page({ saved_stage: 'delivered' }, round, delivered, { ...late, stage: 'exception' })).toMatchObject({ hub: 'exception' });

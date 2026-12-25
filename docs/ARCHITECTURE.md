@@ -1820,7 +1820,9 @@ number, which no carrier tracks.
   for a carrier whose parcels its calls did not hold for, once the carrier has planned the
   delivery among its steps, when it writes the timeline ahead or the newest moves look
   generated, while an hour or slot it names for today is still to come, or
-  against a window of days it gives, it says nothing. For a parcel out for delivery, "by a time"
+  against a window of days it gives, it says nothing. While the parcel waits on its reader, for the right
+  address or for papers or a payment customs asks for (`waitsOnReader`), it names no day and no hour: it can still
+  say "not today" or doubt the carrier's day. For a parcel out for delivery, "by a time"
   and "not today" say what held, at this hour on the parcel's clock, for the carrier's parcels a
   check had just read as still out. "Today or
   tomorrow" after a carrier's day that has passed waits for the server's own parcels, as the

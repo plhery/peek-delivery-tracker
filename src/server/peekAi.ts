@@ -7,6 +7,7 @@ import type { ApiPackageRow, ApiPeekAi, ApiPeekAiParcelsAbout, ApiPeekAiSays } f
 import { generatedScans } from '../lib/generatedTrack';
 import { currentEvent } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
+import type { ParcelWithEvents, TrackingEvent } from '../types';
 import { checkedAt } from './checkedAt';
 import { scanDay } from './eventIdentity';
 import { captureOperationalError, logOperationalEvent } from './observability';
@@ -156,6 +157,8 @@ const PROVEN_DAYS = 365;
 const FRESH_HOURS = 36;
 const DEFAULT_DELIVERY_DAYS: readonly number[] = [0, 1, 2, 3, 4, 5];
 const NOT_DUE: ReadonlySet<string> = new Set(['delivered', 'returned', 'ready_for_pickup', 'failed_attempt']);
+/** The calls that name no day of their own: they take back the carrier's day or doubt it. */
+const NAMES_NO_DAY: ReadonlySet<string> = new Set(['not_today', 'later']);
 const SNAPSHOT_HOURS = [14, 8] as const;
 const CACHE_SIZE = 5000;
 
@@ -937,18 +940,29 @@ function namesHour(value: unknown): boolean {
 /**
  * What Peek AI says of a stored parcel at `now` (see the module's comment), or null: for an archived parcel, one
  * delivered, returned, waiting at a pickup point or after a delivery attempt by the scans the apps show (`served`), one
- * whose newest moves look generated (`generatedScans`), and whenever no hint is strong enough.
+ * whose newest moves look generated (`generatedScans`), and whenever no hint is strong enough. While the parcel waits on
+ * its reader (`waitsOnReader`), it only takes back or doubts the carrier's day.
  */
 export function peekAiFor(row: JsonObject, served: JsonObject, now = new Date(), blob = state.blob): PeekAi | null {
   return peekAiCall(row, served, now, blob)?.ai ?? null;
+}
+
+/**
+ * Whether the parcel goes nowhere until its reader answers, so its day depends on when they do: the carrier waits for
+ * the right address (`delivery_request`), or customs for papers or a payment its newest scan asks for. A payment asked
+ * for on the way holds nothing: customs is done, and it can be made at the door (La Poste).
+ */
+function waitsOnReader({ deliveryRequest }: ParcelWithEvents, newest: TrackingEvent | null): boolean {
+  if (deliveryRequest) return true;
+  return newest?.recipientAction === 'duties' ? newest.stage === 'customs' || newest.stage === 'exception' : Boolean(newest?.recipientAction);
 }
 
 /** What Peek AI says of a stored parcel at `now` (`peekAiFor`), with what it was said from (`PeekAiCall`), or null. */
 export function peekAiCall(row: JsonObject, served: JsonObject, now = new Date(), blob = state.blob): PeekAiCall | null {
   if (!blob || row.archived_at || NOT_DUE.has(String(row.current_stage))) return null;
   const shown = toParcel(served as unknown as ApiPackageRow);
-  const stage = currentEvent(shown.events, shown.returnHeld)?.stage;
-  if (stage && NOT_DUE.has(stage)) return null;
+  const newest = currentEvent(shown.events, shown.returnHeld);
+  if (newest && NOT_DUE.has(newest.stage)) return null;
   // Made-up moves say nothing of when it will come, and the apps tell the reader they look generated.
   if (generatedScans(shown.events).length) return null;
   const c = modelCarrier(row);
@@ -958,6 +972,7 @@ export function peekAiCall(row: JsonObject, served: JsonObject, now = new Date()
   const read: { features?: AiFeatures | null } = {};
   const ai = call(row, c, placed, local, blob, read);
   if (!ai || !(ai.sure >= (ai.says === 'later' ? MIN_DOUBT : MIN_SURE))) return null;
+  if (!NAMES_NO_DAY.has(ai.says) && waitsOnReader(shown, newest)) return null;
   const ends = endsAt(ai, local);
   return { ai: ends ? { ...ai, ends_at: ends } : ai, local, carrier: c, features: read.features ?? null, version: blob.version };
 }

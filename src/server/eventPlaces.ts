@@ -830,7 +830,8 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const request = marked || back || sentBack ? null : deliveryRequest(row, served, shown);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
-  const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served, withPeekAi !== 'uncounted');
+  const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
+    : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
   if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !request && !back && !sentBack && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},

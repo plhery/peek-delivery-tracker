@@ -566,6 +566,52 @@ describe('served', () => {
     expect(withEventPlaces(ahead)).not.toHaveProperty('peek_ai');
   });
 
+  it("names no day while the carrier waits for the right address, or customs for the reader's papers or payment, until the parcel moves again", () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
+    setPeekAiBlob(blob());
+    const kept = scan('exception', '2026-11-19T19:00:00Z', { location: 'Exampleton' });
+    const moved = scan('in_transit', '2026-11-20T06:00:00Z', { location: 'Sampleville' });
+    const served = (newest: JsonObject, ...later: JsonObject[]) => withEventPlaces(row({}, [ACCEPTED, IN_TRANSIT, newest, ...later]));
+    expect(served(kept).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
+
+    const wrongAddress = { ...kept, description: 'Wrong address' };
+    vi.mocked(recordPeekAiServed).mockClear();
+    expect(served(wrongAddress)).toMatchObject({ delivery_request: { kind: 'address' } });
+    expect(served(wrongAddress)).not.toHaveProperty('peek_ai');
+    for (const asked of ['tax_id', 'duties', 'documents']) {
+      expect(served({ ...kept, stage: 'customs', recipient_action: asked }), asked).not.toHaveProperty('peek_ai');
+    }
+    expect(recordPeekAiServed).not.toHaveBeenCalled();
+
+    expect(served(wrongAddress, moved)).not.toHaveProperty('delivery_request');
+    expect(served(wrongAddress, moved).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
+    expect(served({ ...kept, stage: 'customs', recipient_action: 'duties' }, moved).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
+    // A payment asked for once customs is done is made at the door, as La Poste's: the parcel is on its way.
+    expect(served({ ...kept, stage: 'in_transit', recipient_action: 'duties' }).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
+    // Charges a carrier lists hold nothing by themselves either.
+    expect(withEventPlaces(row({ carrier_data: { timezone: 'Europe/Zurich', import_charges: { currency: 'CHF', customs: 12, paid: false } } })).peek_ai)
+      .toMatchObject({ says: 'today_or_tomorrow' });
+  });
+
+  it("still takes back or doubts the carrier's day, which stays, while the parcel waits on its reader", () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
+    const wrongAddress = scan('exception', '2026-11-19T19:00:00Z', { location: 'Exampleton', description: 'Wrong address' });
+    const papers = scan('customs', '2026-11-19T19:00:00Z', { recipient_action: 'documents' });
+    const served = (newest: JsonObject, expected_delivery: string) => withEventPlaces(row({ expected_delivery }, [ACCEPTED, IN_TRANSIT, newest]));
+    for (const newest of [wrongAddress, papers]) {
+      setPeekAiBlob(blob());
+      expect(served(newest, '2026-11-20')).toMatchObject({ expected_delivery: '2026-11-20', peek_ai: { says: 'not_today' } });
+      setPeekAiBlob(hourly([0.02, 0.15, 0.6, 0.99], { doubt: { label: { sure: 0.62, parcels: 20 }, behind: { ahead: 1, steps: [[0.8, 0.58], [0.9, 0.66]], parcels: 80 } } }));
+      expect(served(newest, '2026-11-21')).toMatchObject({ expected_delivery: '2026-11-21', peek_ai: { says: 'later' } });
+      // Sooner than the carrier's day is a day of Peek's own.
+      setPeekAiBlob(blob([0.6, 0.95, 0.99, 0.99]));
+      expect(served(IN_TRANSIT, '2026-11-27')).toMatchObject({ peek_ai: { says: 'sooner' } });
+      expect(served(newest, '2026-11-27')).not.toHaveProperty('peek_ai');
+    }
+  });
+
   it('counts a parcel once a day for each call, however often a list left open serves it', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     setPeekAiBlob(blob());

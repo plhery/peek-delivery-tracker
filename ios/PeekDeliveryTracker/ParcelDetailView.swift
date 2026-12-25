@@ -45,6 +45,8 @@ struct ParcelDetailView: View {
     @State private var working = false
     @State private var errorMessage: String?
     @State private var carrierEditor: CarrierEditorRequest?
+    /// The carrier that couldn't be asked about the postcode just given, while the page says that Peek keeps trying.
+    @State private var postcodeKeptFor: CarrierID?
     /// The list opened from "Do you know who delivers it?".
     @State private var pickingCarrier: CarrierAskPicking?
     /// The carrier its reader said delivers it, while it is being asked.
@@ -243,7 +245,7 @@ struct ParcelDetailView: View {
         }
         .sheet(item: $carrierEditor) { request in
             if let parcel {
-                ChangeCarrierView(parcel: parcel, initialCarrier: request.initialCarrier)
+                ChangeCarrierView(parcel: parcel, initialCarrier: request.initialCarrier) { postcodeKeptFor = $0 }
                     .environmentObject(store)
                     .environmentObject(localizer)
             }
@@ -277,7 +279,7 @@ struct ParcelDetailView: View {
             }
         }
         .quickLookPreview(editingNote ? .constant(nil) : $noteFile)
-        .overlay(alignment: .bottom) { noteToast }
+        .overlay(alignment: .bottom) { passingWord }
         .onChange(of: voiceOver, initial: true) { _, on in note.assisted = on }
         .onChange(of: [noteRequests.parcelID, parcel?.id], initial: true) { _, _ in
             guard let parcel, let asked = noteRequests.parcelID, asked == parcel.id || asked == parcelID else { return }
@@ -952,13 +954,10 @@ struct ParcelDetailView: View {
                     // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
                     let claiming = error == "carrier:refused_number"
                         ? catalog.claimingCarrier(for: parcel.trackingNumber, besides: parcel.carrier) : nil
-                    // A carrier that could not be reached for a parcel with no scans yet: Peek keeps trying.
                     let awaited = parcel.awaitedCarrier
                     Text(claiming.map { localizer.text("detail.refusedNumberLooksLike", [
                         "carrier": catalog.info(for: $0, language: localizer.language).displayName,
-                    ]) } ?? awaited.map { localizer.text("detail.waitingForCarrier", [
-                        "carrier": catalog.info(for: $0, language: localizer.language).displayName,
-                    ]) } ?? localizer.trackingFailureMessage(error, website: catalog.hasWebsite(parcel.activeTrackingCarrier)))
+                    ]) } ?? awaited.map(localizer.waitingForCarrier) ?? localizer.trackingFailureMessage(error, website: catalog.hasWebsite(parcel.activeTrackingCarrier)))
                         .font(.footnote).foregroundStyle(Brand.warning)
                     if editable, ["carrier:input_required", "carrier:invalid_input"].contains(error), parcel.activeTrackingCarrier == parcel.carrier,
                        !catalog.requirements(for: parcel.carrier, trackingNumber: parcel.trackingNumber).isEmpty {
@@ -1521,8 +1520,9 @@ struct ParcelDetailView: View {
         }
     }
 
-    /// The Undo of a deleted note, or of a file removed from the card, while the sheet is closed.
-    @ViewBuilder private var noteToast: some View {
+    /// The Undo of a deleted note, or of a file removed from the card, while the sheet is closed; else that the postcode
+    /// just given is kept, as its carrier couldn't be reached and Peek keeps trying.
+    @ViewBuilder private var passingWord: some View {
         if !editingNote, let toast = note.toast {
             ParcelNoteToast(kind: toast.kind) { note.undo() }
                 .padding(.horizontal, 16)
@@ -1530,6 +1530,18 @@ struct ParcelDetailView: View {
                 .frame(maxWidth: 560)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .id(toast.id)
+        } else if let carrier = postcodeKeptFor {
+            let words = localizer.waitingForCarrier(carrier)
+            InlineToast(text: words, button: nil, symbol: "info.circle.fill", tint: Brand.secondaryText, lines: nil, action: nil)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 12)
+                .frame(maxWidth: 560)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .onAppear { AccessibilityNotification.Announcement(words).post() }
+                .task {
+                    try? await Task.sleep(for: .seconds(note.undoDelay))
+                    postcodeKeptFor = nil
+                }
         }
     }
 
@@ -1800,6 +1812,11 @@ extension Localizer {
         guard let refused else { return text("detail.providerInputNeeded", ["provider": provider]) }
         return text("detail.postcodeRefused", ["carrier": provider, "postcode": refused])
     }
+
+    /// A carrier that couldn't be reached, for a parcel with no scans yet or about a postcode just given: Peek keeps trying.
+    func waitingForCarrier(_ carrier: CarrierID) -> String {
+        text("detail.waitingForCarrier", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])
+    }
 }
 
 /// A parcel's carrier shows it only with the house number of the delivery address, which its owner can add. Counted once
@@ -1845,6 +1862,8 @@ private struct RefusedDigitsNote: View {
 
 struct ChangeCarrierView: View {
     let parcel: Parcel
+    /// Told the carrier once the sheet closes on a postcode it couldn't be asked about, which is kept.
+    private let onPostcodeKept: (CarrierID) -> Void
 
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
@@ -1877,8 +1896,9 @@ struct ChangeCarrierView: View {
 
     /// `initialCarrier` preselects a carrier, such as one that recognized the number and needs a postcode, or one the
     /// number points to that shows it only with a phone's last 4 digits: its field shows.
-    init(parcel: Parcel, initialCarrier: CarrierID? = nil) {
+    init(parcel: Parcel, initialCarrier: CarrierID? = nil, onPostcodeKept: @escaping (CarrierID) -> Void = { _ in }) {
         self.parcel = parcel
+        self.onPostcodeKept = onPostcodeKept
         let carrier = initialCarrier ?? parcel.carrier
         let unfiled = parcel.carrier == .unknown || parcel.carrier == .internationalPost
         _chosenCarrier = State(initialValue: unfiled && carrier == parcel.carrier
@@ -2415,17 +2435,19 @@ struct ChangeCarrierView: View {
         // Other digits for those the parcel's carrier refused.
         let correctsDigits = parcel.refusedPhoneDigits != nil && selectedCarrier == parcel.carrier
             && normalizedPhoneDigits.nonEmpty != nil && normalizedPhoneDigits != parcel.phoneDigits
-        Task {
+        Task { [selectedCarrier] in
             do {
+                var postcodeKept = false
                 // The service takes a tracking service's postcode only for a parcel saved with the address its carrier
                 // needs; the link of a parcel followed without an account takes one of the two.
                 if addressChanged {
-                    try await change(nil)
+                    postcodeKept = try await change(nil)
                     if givesHouseNumber { DeliveryAnalytics.shared.action("house-number-given", spot: "change") }
                 }
-                if !addressChanged || (provider != nil && !store.isGuest) { try await change(provider) }
+                if !addressChanged || (provider != nil && !store.isGuest) { postcodeKept = try await change(provider) }
                 if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .success) }
                 dismiss()
+                if postcodeKept { onPostcodeKept(selectedCarrier) }
             } catch {
                 if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .error) }
                 errorMessage = localizer.errorMessage(error)

@@ -1722,6 +1722,8 @@ final class ParcelStore: ObservableObject {
         }
     }
 
+    /// Whether the postcode given is kept for a carrier that couldn't be asked about it, which the page then says.
+    @discardableResult
     func changeCarrier(
         _ parcel: Parcel,
         carrier: CarrierID,
@@ -1731,7 +1733,7 @@ final class ParcelStore: ObservableObject {
         dpdPostcodeCountry: String?,
         phoneDigits: String? = nil,
         providerPostcode: String? = nil
-    ) async throws {
+    ) async throws -> Bool {
         let generation = session.generation
         let cleanedURL = trackingURL?
             .trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
@@ -1757,11 +1759,13 @@ final class ParcelStore: ObservableObject {
             let answer = parcel.linkPostcodeAnswer(carrier: carrier, trackingURL: cleanedURL, deliveryAddress: deliveryAddress,
                                                    dpdPostcode: cleanedPostcode, phoneDigits: cleanedDigits,
                                                    providerPostcode: providerPostcode)
+            var postcodeKept = false
             do {
                 _ = try await device.changeCarrier(id: parcel.id, carrier: carrier, trackingURL: cleanedURL,
                                                    deliveryAddress: deliveryAddress,
                                                    dpdPostcode: cleanedPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
-                                                   phoneDigits: cleanedDigits, providerPostcode: providerPostcode)
+                                                   phoneDigits: cleanedDigits, providerPostcode: providerPostcode,
+                                                   postcodeKept: { postcodeKept = true })
             } catch {
                 if let answer { DeliveryAnalytics.shared.action("parcel-link-postcode", .error, reason: answer.ask) }
                 throw error
@@ -1771,7 +1775,7 @@ final class ParcelStore: ObservableObject {
             mutationRevision += 1
             parcels = deviceList()
             beginDevicePolling()
-            return
+            return postcodeKept
         } else {
             let response = try await api.changeCarrier(
                 id: parcel.id,
@@ -1789,6 +1793,7 @@ final class ParcelStore: ObservableObject {
         }
         try session.checkGeneration(generation)
         upsert(updated)
+        return false
     }
 
     /// The bell on a parcel's page. Without an account, it turns the parcel's notifications on this iPhone off or on.

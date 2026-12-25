@@ -1113,10 +1113,11 @@ final class DeviceParcels {
     /// its number points to, goes to the link instead (`POST …/postcode`), as on the website: the service tries it with
     /// that carrier first, and one it refuses changes nothing (`DevicePostcodeRefusal`). So does another postcode for the
     /// parcel's own carrier, which refused or could not check the one it has, and the one a tracking service asks for
-    /// (`providerPostcode` when the carrier has no postcode field of its own).
+    /// (`providerPostcode` when the carrier has no postcode field of its own). One the carrier couldn't be asked about is
+    /// kept for the parcel's next checks: `postcodeKept` is called, for the page to say so.
     func changeCarrier(id: UUID, carrier: CarrierID, trackingURL: String?, deliveryAddress: DeliveryAddress? = nil,
                        dpdPostcode: String?, dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil,
-                       providerPostcode: String? = nil) async throws -> Parcel {
+                       providerPostcode: String? = nil, postcodeKept: () -> Void = {}) async throws -> Parcel {
         guard let client else { throw DeliveryAPIError.serviceFailed(503) }
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change. A copy no
         // longer updated has nothing left to change.
@@ -1145,6 +1146,7 @@ final class DeviceParcels {
             let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: true,
                                      phoneDigitsGiven: entry.phoneDigitsGiven, client)
             postcodes.remember(postcode, for: carrier, country: dpdPostcodeCountry)
+            if response.postcodeKept == true { postcodeKept() }
             return parcel
         }
         let response = try await client.changeCarrier(entry.linkID, key, ParcelLinkCarrierRequest(

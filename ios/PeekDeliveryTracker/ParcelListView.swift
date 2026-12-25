@@ -471,6 +471,15 @@ private struct DeliveryListView: View {
         /// The parcels a full account left on this iPhone: under the archive's box, for the time it takes to read
         /// what to do about them.
         var leftOnDevice = false
+        /// A postcode just given is kept, as its carrier couldn't be reached.
+        var postcodeKept = false
+
+        var symbol: String {
+            leftOnDevice ? "archivebox.fill" : warning ? "exclamationmark.triangle.fill" : postcodeKept ? "info.circle.fill" : "checkmark.circle.fill"
+        }
+        var tint: Color {
+            leftOnDevice ? ExperimentalPalette.ochre : warning ? Brand.warning : postcodeKept ? Brand.secondaryText : ExperimentalPalette.delivered
+        }
     }
 
     /// What a card's menu asked for that waits on the person: a new name, a sheet, or a yes before a delete.
@@ -546,7 +555,11 @@ private struct DeliveryListView: View {
                     .environmentObject(localizer)
             }
             .sheet(item: $prompts.changingCarrier) { parcel in
-                ChangeCarrierView(parcel: parcel)
+                ChangeCarrierView(parcel: parcel) { carrier in
+                    let words = localizer.waitingForCarrier(carrier)
+                    toast = ListToast(text: words, postcodeKept: true)
+                    AccessibilityNotification.Announcement(words).post()
+                }
                     .environmentObject(store)
                     .environmentObject(localizer)
             }
@@ -1837,9 +1850,9 @@ private struct DeliveryListView: View {
             InlineToast(
                 text: toast.text,
                 button: nil,
-                symbol: toast.leftOnDevice ? "archivebox.fill" : toast.warning ? "exclamationmark.triangle.fill" : "checkmark.circle.fill",
-                tint: toast.leftOnDevice ? ExperimentalPalette.ochre : toast.warning ? Brand.warning : ExperimentalPalette.delivered,
-                lines: toast.leftOnDevice ? nil : 2,
+                symbol: toast.symbol,
+                tint: toast.tint,
+                lines: toast.leftOnDevice || toast.postcodeKept ? nil : 2,
                 action: nil
             )
             .padding(.horizontal, 16)

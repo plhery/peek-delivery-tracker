@@ -381,6 +381,36 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertNil(Parcel(shared: package(id, number: number, carrier: .unknown, stage: nil), link: viewer).inputSuggestedPrompt)
     }
 
+    /// A postcode its carrier couldn't be asked about is kept for the parcel's next checks: the change says so, and the
+    /// page names the carrier. One the carrier accepted says nothing.
+    func testAPostcodeKeptForACarrierThatCannotBeReachedIsSaid() async throws {
+        for kept in [true, nil] as [Bool?] {
+            let id = UUID()
+            // Synthetic: eight digits, as Mondial Relay's shipment numbers.
+            let number = "99999990"
+            var asking = link("22222222222A")
+            asking.inputNeeded = ParcelLinkInputNeeded(carrier: .mondialRelay, field: .dpdPostcode)
+            var filed = PublicParcelResponse(link: link("22222222222A"), package: package(id, number: number, carrier: .mondialRelay, stage: nil))
+            filed.postcodeKept = kept
+            let device = DeviceParcels(client: client(
+                Calls(), lookup: PublicLookupResponse(link: asking, key: key, package: package(id, number: number, carrier: .unknown, stage: nil)),
+                postcode: { [filed] _, _ in filed }
+            ), storage: Memory())
+            _ = try await device.add(CreatePackageRequest(trackingNumber: number, label: ""))
+
+            var said = 0
+            _ = try await device.changeCarrier(id: id, carrier: .mondialRelay, trackingURL: nil, dpdPostcode: "75001",
+                                               postcodeKept: { said += 1 })
+
+            XCTAssertEqual(said, kept == true ? 1 : 0)
+        }
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        XCTAssertEqual(localizer.waitingForCarrier(.mondialRelay), "Mondial Relay couldn’t be reached yet. Peek keeps trying.")
+    }
+
     /// The carrier a lookup's number points to that shows it only with the last 4 digits of a phone (J&T China's JT
     /// numbers) shows on the parcel, as an account's suggestion does; the digits move the link to that carrier
     /// (`PATCH …/carrier`), as any change of carrier does, never to the postcode's route. The number is synthetic.

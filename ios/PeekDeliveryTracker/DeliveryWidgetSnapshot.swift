@@ -288,8 +288,10 @@ enum DeliveryWidgetSelection {
 
     /// A delivered parcel leaves the widget a day after it arrived, whenever the app last published it.
     private static func isShown(_ parcel: DeliveryWidgetParcel, now: Date) -> Bool {
-        parcel.deliveredAt.map { now.timeIntervalSince($0) < deliveredFor } ?? true
+        parcel.deliveredAt.map { isShown(deliveredAt: $0, now: now) } ?? true
     }
+
+    static func isShown(deliveredAt arrived: Date, now: Date) -> Bool { now.timeIntervalSince(arrived) < deliveredFor }
 }
 
 /// The Parcels widget: the widgets' parcels as cards, passes, or rows under the app list's sections, by how many there

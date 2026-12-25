@@ -4111,6 +4111,13 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(published.prefix(DeliveryWidgetSelection.limit).allSatisfy { $0.steps != nil })
         XCTAssertEqual(published.dropFirst(DeliveryWidgetSelection.limit).map(\.steps), [nil, nil, nil, nil])
         XCTAssertNil(ParcelStore.widgetDeliveries(of: [quiet], localizer: localizer, now: now).first?.steps)
+
+        // Those delivered more than a day ago, however many, leave the widgets' words as they are without them.
+        let old = (0..<20).map { index in
+            let id = UUID()
+            return makeParcel(id: id, events: [event(id, .delivered, hoursAgo(24 * Double(index + 1)))])
+        }
+        XCTAssertEqual(ParcelStore.widgetDeliveries(of: old + [quiet, arrived, busy, courier] + others, localizer: localizer, now: now), published)
     }
 
     /// Published late on Thursday, Friday's parcel moves under Arriving today at midnight and leads as Next up, and

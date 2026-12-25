@@ -2904,7 +2904,11 @@ final class ParcelStore: ObservableObject {
             }
         }
         let midnights = transitions.sorted()
-        let delivered = ParcelOrganizer.visible(parcels, query: "", status: .delivered, carrier: nil, sort: .updated, now: now)
+        // Only those the widgets show are worded: most of a long list was delivered long ago.
+        let recent = parcels.filter { parcel in
+            parcel.isDelivered && parcel.currentEvent?.displayDate.map { DeliveryWidgetSelection.isShown(deliveredAt: $0, now: now) } == true
+        }
+        let delivered = ParcelOrganizer.visible(recent, query: "", status: .delivered, carrier: nil, sort: .updated, now: now)
             .compactMap { parcel -> DeliveryWidgetParcel? in
                 guard let arrived = parcel.currentEvent?.displayDate else { return nil }
                 var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) {
@@ -2917,15 +2921,18 @@ final class ParcelStore: ObservableObject {
             onTheWay: nextDeliveries(of: parcels, localizer: localizer, now: now, midnights: midnights, peekAi: peekAi),
             delivered: delivered, now: now
         )
+        // A parcel's section doesn't depend on the others, and Next up is one on its way.
+        let ids = Set(ordered.map(\.id))
+        let shown = parcels.filter { ids.contains($0.id) }
         func sections(at date: Date) -> [UUID: String] {
-            let pairs = ParcelOrganizer.sections(from: parcels, now: date).flatMap { section in section.parcels.map { ($0.id, section.kind.rawValue) } }
+            let pairs = ParcelOrganizer.sections(from: shown, now: date).flatMap { section in section.parcels.map { ($0.id, section.kind.rawValue) } }
             return Dictionary(pairs) { first, _ in first }
         }
         let section = sections(at: now)
-        let next = ParcelOrganizer.nextDelivery(from: parcels, now: now)?.id
+        let next = ParcelOrganizer.nextDelivery(from: shown, now: now)?.id
         let sectionLater = midnights.map(sections(at:))
-        let nextLater = midnights.map { ParcelOrganizer.nextDelivery(from: parcels, now: $0)?.id }
-        let byID = Dictionary(parcels.map { ($0.id, $0) }) { first, _ in first }
+        let nextLater = midnights.map { ParcelOrganizer.nextDelivery(from: shown, now: $0)?.id }
+        let byID = Dictionary(shown.map { ($0.id, $0) }) { first, _ in first }
         return ordered.enumerated().map { index, published in
             guard let parcel = byID[published.id] else { return published }
             var item = published

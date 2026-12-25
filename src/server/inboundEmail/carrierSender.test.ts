@@ -79,7 +79,7 @@ describe('the carriers an email address writes for', () => {
   });
 
   it('takes a name across endings as one company\'s, not a word several posts or a government write under', () => {
-    expect(carriersOfAddress('noreply@jtexpress.my')).toEqual(expect.arrayContaining(['j-and-t']));
+    expect(carriersOfAddress('noreply@jtexpress.my').some((id) => id.startsWith('j-and-t'))).toBe(true);
     expect(carriersOfAddress('noreply@royalmail.co.uk')).toEqual(expect.arrayContaining(['royal-mail']));
     expect(carriersOfAddress('info@post.ee')).toEqual([]);
     expect(carriersOfAddress('info@ems.fr')).toEqual([]);

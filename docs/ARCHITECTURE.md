@@ -124,6 +124,8 @@ Key server modules:
   scan is in the country of the town where the account's parcels are usually delivered, to
   that town (`usual_place`, [usualPlace.ts](../src/server/usualPlace.ts)), else to the
   destination country, and ends once the newest scan is within 15 km of the town or in the country.
+  A delivery ends it where it was placed, whatever country the parcel was said to go to, and a returned
+  parcel heads for none of them.
   The usual town comes from the account's own delivered parcels: of its newest ten deliveries
   placed in a town by a last-mile scan, at least two, the town more than half of them lie
   within 50 km of. A parcel takes it while it is on its way, going to that country if the

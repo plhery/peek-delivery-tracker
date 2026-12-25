@@ -100,14 +100,11 @@ export function countryPlace(country: string, name: string, coordinate: Coordina
   return { id: country, name, country, coordinate, precision: 'country' };
 }
 
-/**
- * Whether the parcel is at the last stop: its newest scan was placed or, when the newest scans are deliveries, one of
- * them was placed there. A delivery scan for the whole country doesn't put the parcel at the facility it merged into.
- */
-function newestPlaced(scans: readonly Scan[], last?: Stop): boolean {
+/** The newest scan or, when the newest scans are deliveries, all of those. */
+function newestScans(scans: readonly Scan[]): readonly Scan[] {
   let start = scans.length - 1;
   while (start > 0 && scans[start].stage === 'delivered' && scans[start - 1].stage === 'delivered') start -= 1;
-  return scans.slice(Math.max(start, 0)).some((scan) => scan.place && (scan.stage !== 'delivered' || scan.place.id === last?.place.id));
+  return scans.slice(Math.max(start, 0));
 }
 
 const DAY_MS = 86_400_000;
@@ -129,6 +126,8 @@ function movedOnAt(scans: readonly Scan[]): number | undefined {
 }
 
 export function buildRoute(scans: readonly Scan[], destination?: Place): Route {
+  const newest = newestScans(scans);
+  const delivered = newest.at(-1)?.stage === 'delivered';
   const stops: Stop[] = [];
   for (const scan of scans) {
     const place = scan.place;
@@ -154,13 +153,15 @@ export function buildRoute(scans: readonly Scan[], destination?: Place): Route {
     km: distanceKm(stops[index].place.coordinate, stop.place.coordinate),
   }));
   const current = stops.at(-1);
-  const latestLocated = newestPlaced(scans, current);
-  // A delivery no scan places happened in the destination country, not at the last stop seen there.
-  const unplacedDelivery = scans.at(-1)?.stage === 'delivered' && !latestLocated;
-  const arrived = current && destination && !unplacedDelivery && (current.place.id === destination.id
+  // A delivery scan for the whole country doesn't put the parcel at the facility it merged into.
+  const latestLocated = newest.some((scan) => scan.place && (!delivered || scan.place.id === current?.place.id));
+  // A placed delivery ends the route, whatever country the parcel was said to go to. One no scan places happened in that
+  // country, or in the one its scan names, not at the last stop seen there.
+  const arrived = current && destination && (delivered ? latestLocated : current.place.id === destination.id
     || (destination.precision === 'country' && current.place.country === destination.country)
     || distanceKm(current.place.coordinate, destination.coordinate) < 15);
-  const remaining = current && destination && !arrived ? destination : undefined;
+  const elsewhere = delivered ? newest.find((scan) => scan.place && scan.place.country !== destination?.country)?.place : undefined;
+  const remaining = current && destination && !arrived ? elsewhere ?? destination : undefined;
   const points = [...stops.map((stop) => stop.place.coordinate), ...(remaining ? [remaining.coordinate] : [])];
   let extentKm = 0;
   for (const a of points) for (const b of points) extentKm = Math.max(extentKm, distanceKm(a, b));

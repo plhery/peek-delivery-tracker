@@ -4,7 +4,7 @@ import { useI18n } from '../i18n';
 import { hasPlace } from '../lib/generatedTrack';
 import { useNear } from '../lib/inView';
 import { useModalDialog } from '../lib/modal';
-import { returnInProgress } from '../lib/stages';
+import { lookStage } from '../lib/stages';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents, Stage } from '../types';
 import { Icon } from './Icon';
@@ -23,13 +23,13 @@ export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wa
   const placed = wanted && hasPlace(parcel.events);
   const ready = useWorld(placed);
   const near = parcel.usualPlace ? t('map.usualPlace', { place: parcel.usualPlace.name }) : undefined;
-  const back = returnInProgress(parcel);
+  const back = lookStage(parcel) === 'returned';
   const route = useMemo(() => {
     if (!placed || !ready) return null;
     // The town the parcel is addressed to says more than its country: "To Lyon, 340 km to go". Without it, once the
     // parcel is in the country of the town where the account's parcels are usually delivered, the server names that
     // town, which the map heads for as an estimate: "Usually delivered near Lyon".
-    // One on its way back heads for none of them.
+    // One on its way back, or back, heads for none of them.
     const label = parcel.destinationCountry ? countryLabel(parcel.destinationCountry) : null;
     const destination = back ? undefined : parcel.destinationPlace ? placeFromEvent(parcel.destinationPlace)
       : parcel.usualPlace ? { ...placeFromEvent(parcel.usualPlace), estimate: near }

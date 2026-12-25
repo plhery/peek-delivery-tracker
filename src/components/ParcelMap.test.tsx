@@ -62,6 +62,17 @@ describe('parcel map', () => {
     expect(screen.queryByRole('dialog', { name: /Map of the journey/ })).not.toBeInTheDocument();
   });
 
+  it.each([['delivered', 'Delivered'], ['returned', 'Now']] as const)('ends the map of a parcel %s in another country than it was sent to there', async (stage, says) => {
+    const user = userEvent.setup();
+    show({ events: [event(20, stage, leipzig), event(14, 'in_transit', kyoto)] });
+    const open = screen.getByRole('button', { name: 'Open the map' });
+    await waitFor(() => expect(open).toBeEnabled());
+    await user.click(open);
+    const map = screen.getByRole('dialog', { name: 'Map of the journey from Kyoto to Leipzig' });
+    expect(within(map).getByText(says).nextElementSibling).toHaveTextContent('Leipzig');
+    expect(within(map).queryByText(/Switzerland/)).not.toBeInTheDocument();
+  });
+
   it('opens from the engraving too', async () => {
     const user = userEvent.setup();
     show();

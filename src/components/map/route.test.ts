@@ -77,6 +77,24 @@ describe('buildRoute', () => {
     expect(travelling.destination).toBeUndefined();
   });
 
+  it('ends where the parcel was delivered or given back, whatever country it was said to go to', () => {
+    const slovakia = countryPlace('SK', 'Slovakia', [19.5, 48.7]);
+    const milan = city('Milan', 'IT', 9.19, 45.46);
+    const delivered = buildRoute([scan(leipzig), scan(milan, 'out_for_delivery'), scan(milan, 'delivered')], slovakia);
+    expect([delivered.current?.place, delivered.latestLocated, delivered.destination, delivered.remainingKm]).toEqual([milan, true, undefined, undefined]);
+    expect(delivered.countries).toEqual(['DE', 'IT']);
+    // Before the delivery, and where no scan places it, the country is all that says where the parcel goes.
+    expect(buildRoute([scan(leipzig), scan(milan, 'out_for_delivery')], slovakia).destination).toBe(slovakia);
+    expect(buildRoute([scan(leipzig), scan(milan), scan(undefined, 'delivered')], slovakia).destination).toBe(slovakia);
+    // A delivery told for the whole of Italy was there, not at the hub in Milan nor in Slovakia.
+    const italy = countryPlace('IT', 'Italy', [12.6, 42.8]);
+    const countrywide = buildRoute([scan(leipzig), scan(milan), scan(italy, 'delivered')], slovakia);
+    expect([countrywide.current?.place, countrywide.latestLocated, countrywide.destination]).toEqual([milan, false, italy]);
+    // Refused in Milan and handed back to its sender in Leipzig: the route ends there, not at the first delivery.
+    const back = buildRoute([scan(leipzig), scan(milan, 'delivered'), scan(milan), scan(leipzig, 'delivered')], slovakia);
+    expect([back.current?.place, back.destination]).toEqual([leipzig, undefined]);
+  });
+
   it('knows when newer scans with no place have likely taken the parcel on from its last stop', () => {
     const switzerland = countryPlace('CH', 'Switzerland', [7.46, 46.72]);
     const start = Date.UTC(2026, 8, 28);

@@ -1971,6 +1971,10 @@ it('lists a scan dated after the end the server keeps the parcel at without its 
   // The server took the parcel back from its delivery, or what follows is a problem.
   expect(page({ saved_stage: 'in_transit' }, round, delivered, late)).toMatchObject({ hub: 'in_transit' });
   expect(page({ saved_stage: 'delivered' }, round, delivered, { ...late, stage: 'exception' })).toMatchObject({ hub: 'exception' });
+  // So is a return that starts after the delivery: the page says it, as the notification does.
+  const back = withEventPlaces({ id: 'parcel', carrier: 'fedex', saved_stage: 'delivered',
+    tracking_events: [round, delivered, { ...late, return_state: 'under_way' }] });
+  expect(back).toMatchObject({ return_scan: 'hub', tracking_events: [{}, { stage: 'delivered' }, { id: 'hub', stage: 'in_transit' }] });
   expect(withoutEventSources({ id: 'parcel', saved_stage: 'delivered', tracking_events: [delivered, late] })).toMatchObject({ tracking_events: [{ stage: 'delivered' }, { stage: 'in_transit' }] });
   expect(withoutEventSources({ id: 'parcel', saved_stage: 'delivered', tracking_events: [] })).not.toHaveProperty('saved_stage');
 });

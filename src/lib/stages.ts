@@ -176,6 +176,8 @@ export function withRelays<T extends Pick<TrackingEvent, 'id' | 'relayOf'>>(even
 
 /** A scan as `currentScan` reads it: an app's event (`occurredAt`) or a stored row (`occurred_at`). */
 type CurrentScanInput = { stage?: unknown; occurredAt?: unknown; occurred_at?: unknown };
+/** One as `keptEnd` does, with what it says of a return (`ReturnState`, returnState.ts). */
+type KeptScanInput = CurrentScanInput & { returnState?: unknown; return_state?: unknown };
 
 /** `currentEvent` of a parcel's carrier scans, newest first: the server reads its rows by it too. */
 export function currentScan<T extends CurrentScanInput>(newestFirst: readonly T[]): T | undefined {
@@ -241,10 +243,11 @@ const LATE_ROUND_MS = 12 * 3_600_000;
  * clock. The server weighs what the carrier's own answer says before it takes a parcel back from its end
  * (`movedAfterDelivery`, trackingSync.ts), so while it keeps one there, such a scan heads no page and is no news.
  * Undefined when the scans already show that end, and when what follows may be the parcel's own story: a problem or a
- * return after a delivery, a round past the day's own, a pickup point it had not waited at before, a delivery round after
- * a return, or more and later scans than paperwork has, as under a number its carrier gave to another parcel.
+ * return after a delivery, one a scan in any stage says is under way included, a round past the day's own, a pickup
+ * point it had not waited at before, a delivery round after a return, or more and later scans than paperwork has, as
+ * under a number its carrier gave to another parcel.
  */
-export function keptEnd<T extends CurrentScanInput>(newestFirst: readonly T[], saved: unknown): T | undefined {
+export function keptEnd<T extends KeptScanInput>(newestFirst: readonly T[], saved: unknown): T | undefined {
   if ((saved !== 'delivered' && saved !== 'returned') || currentScan(newestFirst)?.stage === saved) return undefined;
   const index = newestFirst.findIndex((scan) => scan.stage === saved);
   if (index < 1) return undefined;
@@ -253,8 +256,13 @@ export function keptEnd<T extends CurrentScanInput>(newestFirst: readonly T[], s
   if (saved === 'returned') return after.every((scan) => RETURN_HOLDING.has(scan.stage as Stage)) ? end : undefined;
   const at = (scan: T) => Date.parse(String(scan.occurredAt ?? scan.occurred_at ?? ''));
   const waited = newestFirst.slice(index).some((scan) => scan.stage === 'ready_for_pickup');
-  const paperwork = (scan: T) => scan.stage === 'out_for_delivery' || scan.stage === 'failed_attempt' ? at(scan) - at(end) <= LATE_ROUND_MS
-    : scan.stage === 'ready_for_pickup' ? waited : scan.stage !== 'exception' && scan.stage !== 'returned';
+  const says = (scan: T) => scan.returnState ?? scan.return_state;
+  const off = after.findIndex((scan) => says(scan) === 'called_off');
+  // One called off since leaves the parcel where it was.
+  const goesBack = (scan: T, place: number) => says(scan) === 'under_way' && (off < 0 || place < off);
+  const paperwork = (scan: T, place: number) => goesBack(scan, place) ? false
+    : scan.stage === 'out_for_delivery' || scan.stage === 'failed_attempt' ? at(scan) - at(end) <= LATE_ROUND_MS
+      : scan.stage === 'ready_for_pickup' ? waited : scan.stage !== 'exception' && scan.stage !== 'returned';
   return after.length <= LATE_SCANS && at(after[0]!) - at(end) <= LATE_SCANS_MS && after.every(paperwork) ? end : undefined;
 }
 

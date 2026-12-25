@@ -373,6 +373,22 @@ describe('keptEnd', () => {
     expect(keptEnd([scan('out_for_delivery', 11), returned], 'returned')).toBeUndefined();
   });
 
+  it('leaves a return that starts after the delivery to its scans, whatever their stage', () => {
+    // An app's event and a stored row name what the scan says of a return apart.
+    for (const name of ['returnState', 'return_state']) {
+      const back = { ...scan('in_transit', 11), [name]: 'under_way' };
+      expect(keptEnd([back, delivered, round], 'delivered')).toBeUndefined();
+      expect(keptEnd([scan('in_transit', 12), back, delivered, round], 'delivered')).toBeUndefined();
+      // One called off leaves the parcel where it was.
+      expect(keptEnd([{ ...back, [name]: 'called_off' }, delivered, round], 'delivered')).toBe(delivered);
+      const off = { ...scan('in_transit', 12), [name]: 'called_off' };
+      expect(keptEnd([off, back, delivered, round], 'delivered')).toBe(delivered);
+      expect(keptEnd([{ ...back, ...scan('in_transit', 13) }, off, delivered, round], 'delivered')).toBeUndefined();
+      // Delivered after all.
+      expect(keptEnd([scan('in_transit', 11), delivered, { ...round, [name]: 'under_way' }], 'delivered')).toBe(delivered);
+    }
+  });
+
   it('keeps a return over the trip back and a problem told of it', () => {
     expect(keptEnd([scan('exception', 11), returned, round], 'returned')).toBe(returned);
     expect(keptEnd([scan('in_transit', 13), scan('exception', 11), returned], 'returned')).toBe(returned);

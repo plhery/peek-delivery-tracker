@@ -12,7 +12,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-interface Scan { id: string; stage: string; at: string; stored: string }
+interface Scan { id: string; stage: string; at: string; stored: string; back?: 'under_way' | 'called_off' }
 const round: Scan = { id: 'round', stage: 'out_for_delivery', at: '2026-11-05T07:10:00Z', stored: '2026-11-05T08:00:00Z' };
 const delivery: Scan = { id: 'delivery', stage: 'delivered', at: '2026-11-05T10:40:00Z', stored: '2026-11-05T10:45:00Z' };
 const closing: Scan = { id: 'closing', stage: 'in_transit', at: '2026-11-05T10:52:00Z', stored: '2026-11-05T10:55:00Z' };
@@ -27,8 +27,9 @@ async function told(scans: readonly Scan[], pending: readonly string[], said: 't
   vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
   const newestFirst = [...scans].sort((a, b) => b.at.localeCompare(a.at));
-  vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored }) => ({
+  vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored, back }) => ({
     id, stage: stage as 'delivered', occurredAt: at, storedAt: stored, stageSource: 'carrier_map', description: id, location: '', source: 'royal-mail',
+    ...(back ? { returnState: back } : {}),
     ...(saved === 'delivered' || saved === 'returned' ? { end: saved } : {}),
   }))]]));
   vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', newestFirst[0]!.at]]));
@@ -100,6 +101,19 @@ describe('a scan dated after the end the server keeps the parcel at', () => {
     for (const stage of ['exception', 'ready_for_pickup']) {
       expect((await told([round, delivery, { ...late, stage }], ['late'])).sent).toHaveLength(1);
     }
+  });
+
+  it('is news when it starts a return, and so is the way back after it, as the page says both', async () => {
+    const back: Scan = { ...late, back: 'under_way' };
+    expect((await told([round, delivery, back], ['late'])).sent).toEqual(['late: Return in progress']);
+    const hub: Scan = { ...closing, id: 'hub', at: '2026-11-05T12:35:00Z', stored: '2026-11-05T12:40:00Z' };
+    expect((await told([round, delivery, back, hub], ['hub'])).sent).toEqual(['hub: Return in progress']);
+  });
+
+  it('is no news when it calls off the return started before it, as the page keeps the delivery', async () => {
+    const back: Scan = { ...late, back: 'under_way' };
+    const off: Scan = { ...closing, id: 'off', at: '2026-11-05T12:35:00Z', stored: '2026-11-05T12:40:00Z', back: 'called_off' };
+    expect((await told([round, delivery, back, off], ['off'])).sent).toEqual([]);
   });
 
   it('is news when it is the next day\'s round, over a hub\'s scan too', async () => {

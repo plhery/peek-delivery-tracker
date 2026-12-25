@@ -56,6 +56,7 @@
         "label" : "Trail-Wochenend-Set 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Eingegangen",
           "status" : "Beim Paketdienst eingegangen",
           "symbol" : "shippingbox",
           "tint" : [
@@ -93,6 +94,7 @@
         "label" : "Belgian chocolate 🍫",
         "named" : true,
         "stage" : {
+          "short" : "Delivering",
           "status" : "Out for delivery",
           "symbol" : "bicycle",
           "tint" : [
@@ -124,6 +126,7 @@
         "label" : "Trail weekend kit 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "With carrier",
           "status" : "Received by carrier",
           "symbol" : "shippingbox",
           "tint" : [
@@ -192,6 +195,7 @@
         "label" : "Kit trail de fin de semana 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Admitido",
           "status" : "Admitido por el transportista",
           "symbol" : "shippingbox",
           "tint" : [
@@ -260,6 +264,7 @@
         "label" : "Kit week-end trail 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Accepté",
           "status" : "Pris en charge",
           "symbol" : "shippingbox",
           "tint" : [
@@ -328,6 +333,7 @@
         "label" : "Kit weekend trail 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "In carico",
           "status" : "Preso in carico",
           "symbol" : "shippingbox",
           "tint" : [
@@ -365,6 +371,7 @@
         "label" : "Belgijska czekolada 🍫",
         "named" : true,
         "stage" : {
+          "short" : "U kuriera",
           "status" : "W doręczeniu",
           "symbol" : "bicycle",
           "tint" : [
@@ -396,6 +403,7 @@
         "label" : "Zestaw na weekend w górach 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Przyjęta",
           "status" : "Przyjęta przez przewoźnika",
           "symbol" : "shippingbox",
           "tint" : [
@@ -433,6 +441,7 @@
         "label" : "Chocolate belga 🍫",
         "named" : true,
         "stage" : {
+          "short" : "Em entrega",
           "status" : "Em distribuição",
           "symbol" : "bicycle",
           "tint" : [
@@ -464,6 +473,7 @@
         "label" : "Kit trail de fim de semana 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Aceite",
           "status" : "Aceite pela transportadora",
           "symbol" : "shippingbox",
           "tint" : [
@@ -501,6 +511,7 @@
         "label" : "Chocolate belga 🍫",
         "named" : true,
         "stage" : {
+          "short" : "Em rota",
           "status" : "Saiu para entrega",
           "symbol" : "bicycle",
           "tint" : [
@@ -532,6 +543,7 @@
         "label" : "Kit de trilha para o fim de semana 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Recebida",
           "status" : "Recebida pela transportadora",
           "symbol" : "shippingbox",
           "tint" : [
@@ -569,6 +581,7 @@
         "label" : "Бельгийский шоколад 🍫",
         "named" : true,
         "stage" : {
+          "short" : "У курьера",
           "status" : "Передана курьеру",
           "symbol" : "bicycle",
           "tint" : [
@@ -600,6 +613,7 @@
         "label" : "Набор для похода на выходные 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Принята",
           "status" : "Принята службой доставки",
           "symbol" : "shippingbox",
           "tint" : [
@@ -637,6 +651,7 @@
         "label" : "Бельгійський шоколад 🍫",
         "named" : true,
         "stage" : {
+          "short" : "У кур’єра",
           "status" : "Передана кур’єру",
           "symbol" : "bicycle",
           "tint" : [
@@ -668,6 +683,7 @@
         "label" : "Набір для походу на вихідні 🏕️",
         "named" : true,
         "stage" : {
+          "short" : "Прийнята",
           "status" : "Прийнята службою доставки",
           "symbol" : "shippingbox",
           "tint" : [

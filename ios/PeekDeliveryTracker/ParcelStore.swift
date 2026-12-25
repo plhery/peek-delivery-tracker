@@ -2926,7 +2926,7 @@ final class ParcelStore: ObservableObject {
         )
         return ordered.map { parcel in
             var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) {
-                localizer.parcelExpectedDay(parcel, peekAi: peekAi, now: $0)
+                (localizer.parcelExpectedDay(parcel, peekAi: peekAi, now: $0), localizer.parcelExpectedDayAlone(parcel, peekAi: peekAi, now: $0))
             }
             // Where its line holds one or the other, a parcel the carrier has keeps its day, which says it is expected;
             // one not handed over yet keeps its stage, as a label's date often doesn't hold, and so does one that needs
@@ -2973,7 +2973,7 @@ final class ParcelStore: ObservableObject {
             .compactMap { parcel -> DeliveryWidgetParcel? in
                 guard let arrived = parcel.currentEvent?.displayDate else { return nil }
                 var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) {
-                    localizer.parcelCompletionDate(parcel, now: $0)
+                    (localizer.parcelCompletionDate(parcel, now: $0), nil)
                 }
                 item.deliveredAt = arrived
                 return item
@@ -3015,10 +3015,11 @@ final class ParcelStore: ObservableObject {
                 let alone = localizer.peekAiCardWords(ai, estimate: nil, now: now)
                 item.peekAiAlone = alone == item.peekAi ? nil : alone
             }
-            let first = DeliveryWidgetWording(from: now, detail: item.detail, section: item.section, nextUp: item.nextUp)
+            let first = DeliveryWidgetWording(from: now, detail: item.detail, day: item.day, section: item.section, nextUp: item.nextUp)
             item.later = DeliveryWidgetDays.later(than: first, at: midnights) { midnight in
                 let at = midnights.firstIndex(of: midnight) ?? 0
-                return DeliveryWidgetWording(from: midnight, detail: published.worded(at: midnight).detail,
+                let worded = published.worded(at: midnight)
+                return DeliveryWidgetWording(from: midnight, detail: worded.detail, day: worded.day,
                                              section: sectionLater[at][item.id], nextUp: item.id == nextLater[at])
             }
             return item
@@ -3052,17 +3053,22 @@ final class ParcelStore: ObservableObject {
         return shown.isEmpty ? nil : Array(shown.prefix(DeliveryWidgetSelection.steps))
     }
 
-    /// `detail` words when the parcel is expected or arrived, as of a moment.
+    /// `words` says when the parcel is expected or arrived, as of a moment, and that day alone where it is shorter.
     private static func widgetParcel(_ parcel: Parcel, localizer: Localizer, now: Date, midnights: [Date],
-                                     detail: (Date) -> String?) -> DeliveryWidgetParcel {
-        let first = detail(now) ?? localizer.widgetStatus(parcel, now: now)
+                                     words: (Date) -> (detail: String?, day: String?)) -> DeliveryWidgetParcel {
+        func wording(at date: Date) -> DeliveryWidgetWording {
+            let (detail, day) = words(date)
+            return DeliveryWidgetWording(from: date, detail: detail ?? localizer.widgetStatus(parcel, now: date), day: day)
+        }
+        let first = wording(at: now)
         let roundEnd = parcel.isOnDeliveryRound(now: now) ? parcel.deliveryRoundDayEnd : nil
         var item = DeliveryWidgetParcel(
             id: parcel.id,
             label: parcel.label.nonEmpty ?? localizer.text("common.parcel"),
             carrier: CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: localizer.language).displayName,
             trackingNumber: CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier),
-            detail: first,
+            detail: first.detail,
+            day: first.day,
             // Out for delivery on a round that is over, it waits among the others.
             isOutForDelivery: parcel.isOnDeliveryRound(now: now),
             roundEndsAt: roundEnd,
@@ -3071,7 +3077,7 @@ final class ParcelStore: ObservableObject {
             named: parcel.label.nonEmpty != nil
         )
         item.afterRound = roundEnd.map { widgetRowStage(parcel, localizer: localizer, now: $0) }.flatMap { $0 == item.stage ? nil : $0 }
-        item.later = DeliveryWidgetDays.later(than: first, at: midnights) { detail($0) ?? localizer.widgetStatus(parcel, now: $0) }
+        item.later = DeliveryWidgetDays.later(than: first, at: midnights, wording(at:))
         return item
     }
 
@@ -3080,7 +3086,7 @@ final class ParcelStore: ObservableObject {
         let stage = parcel.widgetStage(now: now)
         return DeliveryWidgetStage(
             status: localizer.widgetStatus(parcel, now: now), symbol: stage?.metadata.symbol ?? "shippingbox.fill",
-            tint: ExperimentalPalette.tintHex(for: stage)
+            tint: ExperimentalPalette.tintHex(for: stage), short: localizer.widgetShortStatus(parcel, now: now)
         )
     }
 

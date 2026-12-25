@@ -274,6 +274,9 @@ private struct ParcelListCard: View {
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.locale) private var locale
 
+    /// The route's width, and how much of it the words keep clear of: all but the land before Pip and the names.
+    private static let route: CGFloat = 162, clearance: CGFloat = 130
+
     var body: some View {
         let ink = DeliveryWidgetCardColors.color(card.ink, scheme)
         let look = art.look(scheme)
@@ -283,7 +286,7 @@ private struct ParcelListCard: View {
                 look.mark.resizable().scaledToFit().frame(height: 14)
                     .accessibilityLabel(parcel.carrier)
                 Spacer(minLength: 0)
-                ParcelListDay(day: parcel.listLine.day, peekAi: parcel.peekAi)
+                ParcelListDay(parcel: parcel)
                     .font(.caption).foregroundStyle(ink)
             }
             Spacer(minLength: 2)
@@ -292,21 +295,26 @@ private struct ParcelListCard: View {
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(Color.primary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.82)
                 HStack(spacing: 0) {
                     NewUpdateDot(shown: parcel.newUpdate == true)
-                    Text(card.status)
+                    WidgetLine([card.status, parcel.stage?.short])
                 }
                 .font(.caption)
                 .foregroundStyle(ink)
-                .lineLimit(1)
             }
-            .padding(.trailing, look.route != nil && colored ? 104 : 0)
+            .padding(.trailing, look.route != nil && colored ? Self.clearance : 0)
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 13)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(alignment: .bottomTrailing) {
-            if colored { look.route?.resizable().scaledToFit().frame(width: 162) }
+            if colored {
+                look.route?.resizable().scaledToFit().frame(width: Self.route)
+                    // The land comes in from under the words rather than end in an edge.
+                    .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.2)],
+                                         startPoint: .leading, endPoint: .trailing))
+            }
         }
         .background(colored ? DeliveryWidgetCardColors.color(card.surface, scheme) : Color.primary.opacity(0.12))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -422,7 +430,7 @@ private struct ParcelPass: View {
                 markView(ink)
                 Spacer(minLength: 0)
                 if wide {
-                    ParcelListDay(day: line.day, peekAi: parcel.peekAi)
+                    ParcelListDay(parcel: parcel)
                         .font(.caption2).foregroundStyle(ink)
                 }
             }
@@ -439,26 +447,8 @@ private struct ParcelPass: View {
                 }
             } else {
                 name
-                HStack(spacing: 0) {
-                    NewUpdateDot(shown: marked)
-                    ViewThatFits(in: .horizontal) {
-                        if let words = parcel.peekAi {
-                            HStack(spacing: 4) {
-                                Text(ParcelListStatus.whole(parcel, locale: locale))
-                                Text(verbatim: "·")
-                                peekAiCopy.phrase(words)
-                            }
-                        }
-                        Text(ParcelListStatus.whole(parcel, locale: locale))
-                        if let day = line.day {
-                            if parcel.dayAlone == true { Text(day.openingLine(in: locale)) }
-                            Text(line.status.openingLine(in: locale))
-                        }
-                    }
-                }
-                .font(.caption2)
-                .foregroundStyle(ink)
-                .lineLimit(1)
+                ParcelListStatus(parcel: parcel, ink: ink)
+                    .font(.caption2)
             }
         }
         .padding(.horizontal, 10)
@@ -538,22 +528,21 @@ private struct ParcelSections: View {
     private func list(_ sections: [DeliveryWidgetList.Section], layout: DeliveryWidgetList.Layout, width: CGFloat) -> some View {
         let metrics = ParcelListMetrics(compact: layout.compact, markWidth: layout.compact ? compactMarkWidth : markWidth)
         let lines = DeliveryWidgetList.lines(sections, rows: layout.rows, headings: size != .small && !layout.oneColumn)
-        let oneLine = size == .large || layout.oneColumn
         return Group {
             if size == .medium && !layout.oneColumn {
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(Array(DeliveryWidgetList.columns(lines).enumerated()), id: \.offset) { _, column in
-                        self.column(column, metrics: metrics, oneLine: oneLine, width: width)
+                        self.column(column, layout: layout, metrics: metrics, width: width)
                     }
                 }
             } else {
-                column(lines, metrics: metrics, oneLine: oneLine, width: width)
+                column(lines, layout: layout, metrics: metrics, width: width)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func column(_ lines: [DeliveryWidgetList.Line], metrics: ParcelListMetrics, oneLine: Bool, width: CGFloat) -> some View {
+    private func column(_ lines: [DeliveryWidgetList.Line], layout: DeliveryWidgetList.Layout, metrics: ParcelListMetrics, width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: metrics.rowSpacing) {
             ForEach(lines, id: \.self) { line in
                 switch line {
@@ -565,10 +554,10 @@ private struct ParcelSections: View {
                 case let .row(parcel):
                     let truck = parcel.carrierId.flatMap { trucks[$0] }
                     ParcelListLink(parcel: parcel, size: size) {
-                        if oneLine {
+                        if size == .large || layout.oneColumn {
                             ParcelListLineRow(parcel: parcel, truck: truck, metrics: metrics, width: width)
                         } else {
-                            ParcelListStackedRow(parcel: parcel, truck: truck, metrics: metrics)
+                            ParcelListStackedRow(parcel: parcel, truck: truck, metrics: metrics, smallDay: layout.smallDays)
                         }
                     }
                 }
@@ -693,64 +682,72 @@ private func listAccessibilityLabel(_ parcel: DeliveryWidgetParcel, _ peekAi: Pe
         .compactMap { $0 }.joined(separator: ", ")
 }
 
-/// The day at the top of a card or a large widget's pass, then Peek AI's words where they fit beside it, as the app's
-/// cards write them under the day.
+/// The day at the top of a card or a large widget's pass, without its hours where they don't fit, then Peek AI's words
+/// where they fit beside it, as the app's cards write them under the day.
 private struct ParcelListDay: View {
-    let day: String?
-    let peekAi: String?
+    let parcel: DeliveryWidgetParcel
     @Environment(\.peekAiCopy) private var copy
     @Environment(\.locale) private var locale
 
     var body: some View {
+        let day = parcel.listLine.day
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 6) {
                 if let day { Text(day.openingLine(in: locale)) }
-                if let peekAi { copy.phrase(peekAi) }
+                if let words = parcel.peekAi { copy.phrase(words) }
             }
-            if let day { Text(day.openingLine(in: locale)) }
-            EmptyView()
+            if let day {
+                WidgetLine([day, parcel.day].map { $0?.openingLine(in: locale) })
+            } else {
+                Color.clear.frame(width: 0, height: 0)
+            }
         }
         .lineLimit(1)
     }
 }
 
-/// The stage, then the day, in the warning colour where the parcel needs the reader, after the list's dot where it marks
-/// the parcel. Where the line can't hold both, the day it is expected stays for a parcel the carrier has that needs
-/// nothing of the reader (`dayAlone`), as it says "expected" and the mark still names the carrier; else the stage, never
-/// a bare day. VoiceOver reads both.
+/// The stage, then the day, in a pass's ink, else in the warning colour where the parcel needs the reader, after the
+/// list's dot where it marks the parcel. Where the line can't hold both, the day it is expected stays for a parcel the
+/// carrier has that needs nothing of the reader (`dayAlone`), as it says "expected" and the mark still names the carrier:
+/// a little smaller, without its hours, then on two lines or three where it `wraps`. Else the stage, likewise, in shorter words
+/// where it takes them, never a bare day. VoiceOver reads both.
 private struct ParcelListStatus: View {
     let parcel: DeliveryWidgetParcel
+    var ink: Color?
+    var wraps = true
+    /// A day on two lines is no larger than at the usual text size, and a stage stays on one.
+    var smallDay = false
     @Environment(\.peekAiCopy) private var peekAiCopy
     @Environment(\.locale) private var locale
     @Environment(\.colorScheme) private var scheme
 
-    /// The stage and the day on one line.
-    static func whole(_ parcel: DeliveryWidgetParcel, locale: Locale) -> String {
-        let line = parcel.listLine
-        return (line.day.map { "\(line.status) · \($0)" } ?? line.status).openingLine(in: locale)
-    }
-
     var body: some View {
         let line = parcel.listLine
-        HStack(spacing: 0) {
-            NewUpdateDot(shown: parcel.newUpdate == true)
+        let whole = (line.day.map { "\(line.status) · \($0)" } ?? line.status).openingLine(in: locale)
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            NewUpdateDot(shown: parcel.newUpdate == true).onFirstLine()
             ViewThatFits(in: .horizontal) {
                 if let words = parcel.peekAi {
                     HStack(spacing: 4) {
-                        Text(Self.whole(parcel, locale: locale))
+                        Text(whole)
                         Text(verbatim: "·")
                         peekAiCopy.phrase(words)
                     }
+                    .lineLimit(1)
                 }
-                Text(Self.whole(parcel, locale: locale))
-                if let day = line.day {
-                    if parcel.dayAlone == true { Text(day.openingLine(in: locale)) }
-                    Text(line.status.openingLine(in: locale))
+                Text(whole).lineLimit(1)
+                if let day = line.day, parcel.dayAlone == true {
+                    let alone = parcel.day ?? day
+                    WidgetLine(([day, alone] + (wraps ? alone.onTwoLines + alone.onThreeLines : [])).map { $0.openingLine(in: locale) },
+                               wrapsSmaller: smallDay)
+                } else {
+                    WidgetLine(([line.status, parcel.stage?.short] + (wraps && !smallDay ? line.status.onTwoLines : []))
+                        .map { $0?.openingLine(in: locale) })
                 }
             }
         }
-        .lineLimit(1)
-        .foregroundStyle(parcel.section == "attention" ? AnyShapeStyle(DeliveryWidgetCardColors.warning(scheme)) : AnyShapeStyle(.widgetSecondary))
+        .foregroundStyle(ink.map(AnyShapeStyle.init) ?? (parcel.section == "attention"
+            ? AnyShapeStyle(DeliveryWidgetCardColors.warning(scheme)) : AnyShapeStyle(.widgetSecondary)))
     }
 }
 
@@ -760,6 +757,7 @@ private struct ParcelListStackedRow: View {
     @Environment(\.peekAiCopy) private var peekAiCopy
     let truck: ParcelListTruck?
     let metrics: ParcelListMetrics
+    let smallDay: Bool
 
     var body: some View {
         HStack(spacing: metrics.markSpacing) {
@@ -769,7 +767,7 @@ private struct ParcelListStackedRow: View {
                     .font(metrics.nameFont)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                ParcelListStatus(parcel: parcel)
+                ParcelListStatus(parcel: parcel, smallDay: smallDay)
                     .font(metrics.statusFont)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -781,8 +779,8 @@ private struct ParcelListStackedRow: View {
 }
 
 /// A row of a large widget, or of a medium one down one column, on one line: the mark, the name, and at the end the
-/// stage and the day. Where the row can't
-/// hold them whole, the name keeps at least two fifths of it.
+/// stage and the day. Where the row can't hold them whole, the name keeps up to two fifths of it, or less where the day
+/// the parcel is expected takes more than the rest at its smallest.
 private struct ParcelListLineRow: View {
     let parcel: DeliveryWidgetParcel
     @Environment(\.peekAiCopy) private var peekAiCopy
@@ -790,6 +788,7 @@ private struct ParcelListLineRow: View {
     let metrics: ParcelListMetrics
     /// The widget's width.
     let width: CGFloat
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -797,18 +796,26 @@ private struct ParcelListLineRow: View {
                 ParcelListMark(parcel: parcel, truck: truck, metrics: metrics)
                 name
                 Spacer(minLength: 4)
-                ParcelListStatus(parcel: parcel)
+                ParcelListStatus(parcel: parcel, wraps: false)
                     .font(metrics.lineStatusFont)
                     .fixedSize()
             }
             HStack(spacing: metrics.markSpacing) {
                 ParcelListMark(parcel: parcel, truck: truck, metrics: metrics)
-                name
-                    .frame(minWidth: width * 0.4, maxWidth: .infinity, alignment: .leading)
-                ParcelListStatus(parcel: parcel)
-                    .font(metrics.lineStatusFont)
-                    .padding(.leading, 4)
-                    .layoutPriority(1)
+                ParcelListLineRowEnds(gap: metrics.markSpacing + 4, name: width * 0.4) {
+                    name
+                    ParcelListStatus(parcel: parcel, wraps: false)
+                        .font(metrics.lineStatusFont)
+                    if parcel.dayAlone == true, let day = parcel.day ?? parcel.listLine.day {
+                        HStack(spacing: 0) {
+                            NewUpdateDot(shown: parcel.newUpdate == true)
+                            WidgetLine([day.openingLine(in: locale)])
+                                .dynamicTypeSize(...DynamicTypeSize.large)
+                        }
+                        .font(metrics.lineStatusFont)
+                        .hidden()
+                    }
+                }
             }
         }
         .accessibilityElement(children: .ignore)
@@ -821,6 +828,34 @@ private struct ParcelListLineRow: View {
             .font(metrics.nameFont)
             .foregroundStyle(.primary)
             .lineLimit(1)
+    }
+}
+
+/// A one-line row's name, then its line at the end: the name keeps up to `name` of the width, but for what the line's day
+/// takes at its smallest, the third view.
+private struct ParcelListLineRowEnds: Layout {
+    let gap: CGFloat
+    let name: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let ideal = gap + subviews.prefix(2).map { $0.sizeThatFits(.unspecified).width }.reduce(0, +)
+        let width = proposal.width ?? ideal
+        return CGSize(width: width, height: sizes(in: width, subviews).map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = sizes(in: bounds.width, subviews)
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(sizes[0]))
+        subviews[1].place(at: CGPoint(x: bounds.maxX, y: bounds.midY), anchor: .trailing, proposal: ProposedViewSize(sizes[1]))
+        for day in subviews.dropFirst(2) { day.place(at: bounds.origin, proposal: .unspecified) }
+    }
+
+    private func sizes(in width: CGFloat, _ subviews: Subviews) -> [CGSize] {
+        let beside = max(0, width - gap)
+        let day = subviews.dropFirst(2).first?.sizeThatFits(.unspecified).width ?? 0
+        let kept = min(name, subviews[0].sizeThatFits(.unspecified).width)
+        let line = subviews[1].sizeThatFits(ProposedViewSize(width: min(beside, max(beside - kept, day)), height: nil))
+        return [subviews[0].sizeThatFits(ProposedViewSize(width: max(0, beside - line.width), height: nil)), line]
     }
 }
 

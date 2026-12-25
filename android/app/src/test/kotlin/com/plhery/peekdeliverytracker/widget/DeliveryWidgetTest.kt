@@ -289,8 +289,8 @@ class DeliveryWidgetTest {
 
     /**
      * The new-update dot (#72): a card's status keeps to the room the dot leaves before it, at a smaller size where it
-     * must, its words whole, and the card's mark, its first words, says "New update." to TalkBack before the carrier.
-     * ParcelsWidgetTest has the cards that show it.
+     * must, or without the day, which then takes the line under it, whole; and the card's mark, its first words, says
+     * "New update." to TalkBack before the carrier. ParcelsWidgetTest has the cards that show it.
      */
     @Test
     fun aCardsStatusKeepsToTheRoomTheDotLeaves() {
@@ -304,10 +304,18 @@ class DeliveryWidgetTest {
             val unmarked = words(parcel)
             val dotted = words(parcel.copy(newUpdate = true))
             assertEquals(unmarked.status, dotted.status)
-            assertTrue("$width", dotted.statusPoints <= unmarked.statusPoints)
-            smaller = smaller || dotted.statusPoints < unmarked.statusPoints
-            val fits = type.lines(dotted.status, dotted.statusPoints, FontWeight.Normal, room.width - NEW_UPDATE_DOT - NEW_UPDATE_GAP) <= 1
-            assertTrue("$width", fits || dotted.statusPoints <= caption * 0.8f + 0.01f)
+            val (first, day) = dotted.lines.first() to dotted.lines.getOrNull(1)
+            if (dotted.lines.size == unmarked.lines.size) {
+                assertTrue("$width", first.points <= unmarked.lines.first().points)
+                smaller = smaller || first.points < unmarked.lines.first().points
+            }
+            assertEquals("$width", if (day == null) "Out for delivery · Thursday 12 November" else "Out for delivery", first.text)
+            assertTrue("$width", type.lines(first.text, first.points, FontWeight.Normal, room.width - NEW_UPDATE_DOT - NEW_UPDATE_GAP) <= 1)
+            assertTrue("$width", first.points >= caption * 0.8f - 0.01f)
+            if (day != null) {
+                assertEquals("$width", "Thursday 12 November", day.text.replace('\n', ' '))
+                assertTrue("$width", type.lines(day.text, day.points, FontWeight.Normal, room.width) <= day.lines)
+            }
             assertEquals("New update. ${parcel.carrier}", dotted.markDescription)
             assertEquals(parcel.carrier, unmarked.markDescription)
         }

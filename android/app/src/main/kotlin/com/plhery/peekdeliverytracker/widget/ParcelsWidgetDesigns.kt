@@ -50,13 +50,14 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.listDay
-import com.plhery.peekdeliverytracker.core.listDayAlone
-import com.plhery.peekdeliverytracker.core.listLine
 import com.plhery.peekdeliverytracker.core.listName
+import com.plhery.peekdeliverytracker.core.listShortStatus
+import com.plhery.peekdeliverytracker.core.listStatus
 import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.platform.Device
 import com.plhery.peekdeliverytracker.ui.draw.drawMapDrawings
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import java.util.Locale
 import kotlin.math.floor
 
 // The "Parcels" widget's designs ([DeliveryWidgetList.design]), drawn from the app's design system as the iPhone's
@@ -106,7 +107,7 @@ private fun CardAndSteps(list: DeliveryWidgetList, parcel: DeliveryWidgetParcel,
     val card = parcel.card ?: return
     val steps = parcel.steps.orEmpty()
     val top = DpSize(size.width, if (steps.isEmpty()) size.height else size.height / 3)
-    val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = top.inside(PAGE_MARGIN), type, list.languageCode)
+    val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = top.inside(PAGE_MARGIN), type, list.languageCode, hasRoute = art.route != null)
     Box(root().background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))) {
         Column(GlanceModifier.fillMaxSize()) {
             Box(GlanceModifier.fillMaxWidth().height(top.height)) {
@@ -177,7 +178,7 @@ private fun WideCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParc
             parcels.zip(art).forEachIndexed { index, (parcel, pictures) ->
                 if (index > 0) Spacer(GlanceModifier.height(CARD_GAP))
                 val card = parcel.card ?: return@forEachIndexed
-                val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = each.inside(WIDE_CARD_PADDING), type, list.languageCode)
+                val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = each.inside(WIDE_CARD_PADDING), type, list.languageCode, hasRoute = pictures.route != null)
                 Box(
                     GlanceModifier.fillMaxWidth().defaultWeight().cornerRadius(16.dp).background(WidgetCardColors.pair(card.surface))
                         .clickable(openParcel(context, parcel)),
@@ -220,12 +221,12 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
     val ink = WidgetCardColors.pair(card.ink)
     val caption = type.points(IosTextStyle.Caption)
     val inner = width - LIST_CARD_PADDING * 2
-    val day = parcel.listDay?.openingLine(locale)
+    val day = dayLine(parcel, locale, IosTextStyle.Caption, FontWeight.Medium, inner - 8.dp, type)
     val dayHeight = if (day != null) type.lineHeight(caption, FontWeight.Medium) else 0.dp
     val bottom = type.lineHeight(type.points(IosTextStyle.Headline), FontWeight.Medium) + 2.dp + type.lineHeight(caption, FontWeight.Normal)
     val peekAi = type.peekAiFit(parcel, languageCode, caption, inner - markWidth(art, LIST_CARD_MARK) - PEEK_AI_GAP)
         ?.takeIf { LIST_CARD_PADDING_VERTICAL * 2 + dayHeight + (if (day != null) 2.dp else 0.dp) + it.height + bottom <= size.height }
-    val dayWidth = maxOf(day?.let { type.width(it, caption, FontWeight.Medium) } ?: 0.dp, peekAi?.width ?: 0.dp).let { if (it > 0.dp) it + 8.dp else it }
+    val dayWidth = maxOf(day?.let { type.width(it.text, it.points, FontWeight.Medium) } ?: 0.dp, peekAi?.width ?: 0.dp).let { if (it > 0.dp) it + 8.dp else it }
     Box(
         GlanceModifier.fillMaxSize().cornerRadius(16.dp).background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))
             .semantics { contentDescription = spokenRow(parcel, languageCode) },
@@ -242,7 +243,7 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
                 DayNightPicture(art.mark, R.layout.widget_mark, markSize(art, LIST_CARD_MARK, inner - dayWidth), description = parcel.carrier)
                 Spacer(GlanceModifier.defaultWeight())
                 Column(horizontalAlignment = Alignment.End) {
-                    if (day != null) Text(day, maxLines = 1, style = TextStyle(color = ink, fontSize = type.sp(caption), fontWeight = FontWeight.Medium))
+                    if (day != null) Text(day.text, maxLines = 1, style = TextStyle(color = ink, fontSize = type.sp(day.points), fontWeight = FontWeight.Medium))
                     if (peekAi != null) {
                         if (day != null) Spacer(GlanceModifier.height(2.dp))
                         PeekAiLine(peekAi, ink, WidgetCardColors.pair(card.ink, PEEK_AI_PILL), type)
@@ -250,19 +251,22 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
                 }
             }
             Spacer(GlanceModifier.defaultWeight())
-            Column(GlanceModifier.width(minOf(inner, LIST_CARD_WORDS))) {
-                Text(parcel.listName, maxLines = 1, style = TextStyle(color = WidgetCardColors.primary, fontSize = type.sp(type.points(IosTextStyle.Headline)), fontWeight = FontWeight.Medium))
+            // Clear of Pip and the names on the route, over the land before them at most.
+            val words = if (art.route == null) inner else (width - LIST_CARD_CLEARANCE - LIST_CARD_PADDING).coerceIn(minOf(inner, LIST_CARD_LEAST_WORDS), inner)
+            Column(GlanceModifier.width(words)) {
+                val name = FittedLine.of(parcel.listName, type.points(IosTextStyle.Headline), FontWeight.Medium, words, 1, 0.82f, type)
+                Text(name.text, maxLines = 1, style = TextStyle(color = WidgetCardColors.primary, fontSize = type.sp(name.points), fontWeight = FontWeight.Medium))
                 Spacer(GlanceModifier.height(2.dp))
-                Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    if (parcel.newUpdate == true) NewUpdateDot(WidgetCardColors.pair(card.ink, NEW_UPDATE_OPACITY))
-                    val room = minOf(inner, LIST_CARD_WORDS) - parcel.dotRoom
-                    val status = type.fittingStatus(parcel, locale, caption, room)
-                    Text(status, GlanceModifier.defaultWeight(), maxLines = 1, style = TextStyle(color = ink, fontSize = type.sp(type.lineFit(status, caption, room))))
-                }
+                val status = type.line(listOf(parcel.listStatus, parcel.listShortStatus).map { it?.openingLine(locale) }, IosTextStyle.Caption, words - parcel.dotRoom)
+                MarkedLine(status, ink, if (parcel.newUpdate == true) WidgetCardColors.pair(card.ink, NEW_UPDATE_OPACITY) else null, type)
             }
         }
     }
 }
+
+/** The day at the top of a card or a large widget's pass, `room` wide with the carrier's mark, which shrinks for it; without its hours where they don't fit. */
+private fun dayLine(parcel: DeliveryWidgetParcel, locale: Locale, style: IosTextStyle, weight: FontWeight, room: Dp, type: WidgetText): FittedLine? =
+    parcel.listDay?.let { day -> type.line(listOf(day, parcel.day).map { it?.openingLine(locale) }, style, room - LEAST_MARK, weight = weight) }
 
 // Passes.
 
@@ -273,7 +277,19 @@ private class PassMetrics(type: WidgetText, val oneLine: Boolean) {
     val nameHeight = type.lineHeight(name, FontWeight.Medium)
     val lineHeight = type.lineHeight(caption2, FontWeight.Normal)
     val top: Dp = if (oneLine) maxOf(PASS_MARK, lineHeight) else PASS_MARK
-    val height: Dp = PASS_PADDING_VERTICAL * 2 + top + PASS_SPACING + if (oneLine) maxOf(nameHeight, lineHeight) else nameHeight + lineHeight
+    private val height: Dp = PASS_PADDING_VERTICAL * 2 + top + PASS_SPACING + if (oneLine) maxOf(nameHeight, lineHeight) else nameHeight + lineHeight
+
+    /** The least height of a pass with `line` under its name, or beside it. */
+    fun height(line: FittedLine?): Dp = if (line == null || line.lines == 1) height else height - lineHeight + line.height
+}
+
+/** A pass's line under its name in passes `size` big: smaller where it would take a second line the pass has no height for. */
+private fun PassMetrics.line(parcel: DeliveryWidgetParcel, languageCode: String, size: DpSize, type: WidgetText): FittedLine? {
+    if (oneLine) return null
+    val locale = ExtensionLocalizer.locale(languageCode)
+    val room = size.width - PASS_PADDING * 2 - parcel.dotRoom
+    return type.statusLine(parcel, locale, IosTextStyle.Caption2, room).takeIf { height(it) <= size.height }
+        ?: type.statusLine(parcel, locale, IosTextStyle.Caption2, room, smallDay = true)
 }
 
 /** One column of passes in a small or large widget, two in a medium one. */
@@ -281,40 +297,43 @@ private fun passColumns(listSize: DeliveryWidgetList.Size): Int = if (listSize =
 
 private fun passMetrics(listSize: DeliveryWidgetList.Size, type: WidgetText) = PassMetrics(type, oneLine = listSize == DeliveryWidgetList.Size.Large)
 
+/** The passes' columns, the first holding the fewer, so that three put the first parcel alone, each with its passes' size. */
+private fun <T> passColumns(parcels: List<T>, size: DpSize): List<Pair<List<T>, DpSize>> {
+    val columns = passColumns(listSize(size))
+    val filled = if (columns == 2) listOf(parcels.take(parcels.size / 2), parcels.drop(parcels.size / 2)).filter { it.isNotEmpty() } else listOf(parcels)
+    val width = (size.width - PAGE_MARGIN * 2 - PASS_GAP * (columns - 1)) / columns
+    return filled.map { it to DpSize(width, (size.height - PAGE_MARGIN * 2 - PASS_GAP * (it.size - 1)) / it.size) }
+}
+
 /**
- * Whether `count` passes all stand in the widget at `size`, one above another down their columns: passes show every
+ * Whether the parcels' passes all stand in the widget at `size`, one above another down their columns: passes show every
  * parcel or none, and where they don't all fit, at larger text or in a shorter widget, the parcels are rows
  * ([DeliveryWidgetList.fits], [SectionsLayout]).
  */
-internal fun passesFit(count: Int, size: DpSize, type: WidgetText): Boolean {
-    val listSize = listSize(size)
-    val columns = passColumns(listSize)
-    return fitting(size.height - PAGE_MARGIN * 2, passMetrics(listSize, type).height, PASS_GAP) >= (count + columns - 1) / columns
+internal fun passesFit(list: DeliveryWidgetList, size: DpSize, type: WidgetText): Boolean {
+    val metrics = passMetrics(listSize(size), type)
+    return passColumns(list.parcels, size).all { (column, pass) ->
+        column.all { metrics.height(metrics.line(it, list.languageCode, pass, type)) <= pass.height }
+    }
 }
 
 /**
  * Every parcel's pass, in the widget's order, each with its mark `art`: one column in a small or large widget, two in a
- * medium one, the first column holding the fewer, so that three put the first parcel alone. They share the height,
- * which holds them all ([passesFit]).
+ * medium one ([passColumns]). They share the height, which holds them all ([passesFit]).
  */
 @Composable
 internal fun Passes(list: DeliveryWidgetList, art: List<WidgetCardArt>, size: DpSize, type: WidgetText) {
     val context = LocalContext.current
-    val listSize = listSize(size)
-    val columns = passColumns(listSize)
-    val metrics = passMetrics(listSize, type)
-    val parcels = list.parcels.zip(art)
-    val filled = if (columns == 2) listOf(parcels.take(parcels.size / 2), parcels.drop(parcels.size / 2)) else listOf(parcels)
-    val width = (size.width - PAGE_MARGIN * 2 - PASS_GAP * (columns - 1)) / columns
+    val metrics = passMetrics(listSize(size), type)
     Box(root().background(ListColors.page)) {
         PageTap(listIntent(context))
         // Each pass stands in half the gap above and below it, the page's margins less as much.
         Row(GlanceModifier.fillMaxSize().padding(horizontal = PAGE_MARGIN, vertical = PAGE_MARGIN - PASS_GAP / 2)) {
-            filled.forEachIndexed { index, column ->
+            passColumns(list.parcels.zip(art), size).forEachIndexed { index, (column, pass) ->
                 if (index > 0) Spacer(GlanceModifier.width(PASS_GAP))
                 Column(GlanceModifier.defaultWeight().fillMaxHeight()) {
                     column.forEach { (parcel, pictures) ->
-                        Box(GlanceModifier.fillMaxWidth().defaultWeight().padding(vertical = PASS_GAP / 2)) { Pass(parcel, pictures, metrics, width, type, list.languageCode) }
+                        Box(GlanceModifier.fillMaxWidth().defaultWeight().padding(vertical = PASS_GAP / 2)) { Pass(parcel, pictures, metrics, pass, type, list.languageCode) }
                     }
                 }
             }
@@ -323,32 +342,31 @@ internal fun Passes(list: DeliveryWidgetList, art: List<WidgetCardArt>, size: Dp
 }
 
 /**
- * A parcel's pass, `width` wide, in its carrier's colours: the mark at the top, then the name, over the day, or the
- * stage and day where both fit; in a large widget the day at the top's end, then the name and the stage on one line.
- * The stage or day starts with the new-update dot where the parcel has one (#72), and keeps to the room left to it,
- * at a smaller size where it must ([lineFit]). Peek AI's phrase follows the day where the room left holds it.
+ * A parcel's pass, `size` big, in its carrier's colours: the mark at the top, then the name, over the day, or the stage
+ * and day where both fit ([statusLine]); in a large widget the day at the top's end, then the name and the stage on one
+ * line. The stage or day starts with the new-update dot where the parcel has one (#72), and keeps to the room left to
+ * it. Peek AI's phrase follows the day where the room left holds it.
  */
 @Composable
-private fun Pass(parcel: DeliveryWidgetParcel, art: WidgetCardArt, metrics: PassMetrics, width: Dp, type: WidgetText, languageCode: String) {
+private fun Pass(parcel: DeliveryWidgetParcel, art: WidgetCardArt, metrics: PassMetrics, size: DpSize, type: WidgetText, languageCode: String) {
     val context = LocalContext.current
     val card = parcel.card ?: return
     val locale = ExtensionLocalizer.locale(languageCode)
-    val words = width - PASS_PADDING * 2
+    val words = size.width - PASS_PADDING * 2
     val dot = if (parcel.newUpdate == true) WidgetCardColors.pair(card.ink, NEW_UPDATE_OPACITY) else null
     val nameStyle = TextStyle(color = WidgetCardColors.primary, fontSize = type.sp(metrics.name), fontWeight = FontWeight.Medium)
     val lineStyle = TextStyle(color = WidgetCardColors.pair(card.ink), fontSize = type.sp(metrics.caption2))
-    fun width(text: String) = type.width(text, metrics.caption2, FontWeight.Normal)
     Column(
         GlanceModifier.fillMaxSize().cornerRadius(12.dp).background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))
             .semantics { contentDescription = spokenRow(parcel, languageCode) }.padding(horizontal = PASS_PADDING, vertical = PASS_PADDING_VERTICAL),
     ) {
-        val day = if (metrics.oneLine) parcel.listDay?.openingLine(locale) else null
-        val dayWidth = day?.let { width(it) + 6.dp } ?: 0.dp
+        val day = if (metrics.oneLine) dayLine(parcel, locale, IosTextStyle.Caption2, FontWeight.Normal, words - 6.dp, type) else null
+        val dayWidth = day?.let { type.width(it.text, it.points, FontWeight.Normal) + 6.dp } ?: 0.dp
         val topPeekAi = if (metrics.oneLine) type.peekAiFit(parcel, languageCode, metrics.caption2, words - markWidth(art, PASS_MARK) - dayWidth - PEEK_AI_GAP) else null
         Row(GlanceModifier.fillMaxWidth().height(metrics.top), verticalAlignment = Alignment.CenterVertically) {
             DayNightPicture(art.mark, R.layout.widget_mark, markSize(art, PASS_MARK, words - dayWidth - (topPeekAi?.let { it.width + PEEK_AI_GAP } ?: 0.dp)), description = parcel.carrier)
             if (day != null || topPeekAi != null) Spacer(GlanceModifier.defaultWeight())
-            if (day != null) Text(day, maxLines = 1, style = lineStyle)
+            if (day != null) Text(day.text, maxLines = 1, style = lineStyle.copy(fontSize = type.sp(day.points)))
             if (topPeekAi != null) {
                 if (day != null) Spacer(GlanceModifier.width(PEEK_AI_GAP))
                 PeekAiLine(topPeekAi, WidgetCardColors.pair(card.ink), WidgetCardColors.pair(card.ink, PEEK_AI_PILL), type)
@@ -358,33 +376,23 @@ private fun Pass(parcel: DeliveryWidgetParcel, art: WidgetCardArt, metrics: Pass
         Spacer(GlanceModifier.defaultWeight())
         if (metrics.oneLine) {
             val room = words * 0.5f - parcel.dotRoom
-            val status = type.fittingStatus(parcel, locale, metrics.caption2, room)
+            val status = type.line(listOf(parcel.listStatus, parcel.listShortStatus).map { it?.openingLine(locale) }, IosTextStyle.Caption2, room)
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(parcel.listName, GlanceModifier.defaultWeight(), maxLines = 1, style = nameStyle)
                 Spacer(GlanceModifier.width(6.dp))
-                val points = type.lineFit(status, metrics.caption2, room)
                 dot?.let { NewUpdateDot(it) }
                 Text(
-                    status, GlanceModifier.width(minOf(type.width(status, points, FontWeight.Normal), room)), maxLines = 1,
-                    style = lineStyle.copy(fontSize = type.sp(points), textAlign = TextAlign.End),
+                    status.text, GlanceModifier.width(minOf(type.width(status.text, status.points, FontWeight.Normal), room)), maxLines = 1,
+                    style = lineStyle.copy(fontSize = type.sp(status.points), textAlign = TextAlign.End),
                 )
             }
         } else {
-            val whole = parcel.listLine.openingLine(locale)
-            val room = words - parcel.dotRoom
-            val line = if (width(whole) <= room) whole else parcel.listDayAlone?.openingLine(locale) ?: type.fittingStatus(parcel, locale, metrics.caption2, room)
-            val points = type.lineFit(line, metrics.caption2, room)
-            val peekAi = type.peekAiFit(parcel, languageCode, metrics.caption2, room - type.width(line, points, FontWeight.Normal) - PEEK_AI_GAP)
             Text(parcel.listName, maxLines = 1, style = nameStyle)
-            Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                dot?.let { NewUpdateDot(it) }
-                if (peekAi == null) {
-                    Text(line, GlanceModifier.defaultWeight(), maxLines = 1, style = lineStyle.copy(fontSize = type.sp(points)))
-                } else {
-                    Text(line, maxLines = 1, style = lineStyle.copy(fontSize = type.sp(points)))
-                    Spacer(GlanceModifier.width(PEEK_AI_GAP))
-                    PeekAiLine(peekAi, WidgetCardColors.pair(card.ink), WidgetCardColors.pair(card.ink, PEEK_AI_PILL), type)
-                }
+            metrics.line(parcel, languageCode, size, type)?.let { line ->
+                val peekAi = type.peekAiBeside(line, parcel, languageCode, IosTextStyle.Caption2, words - parcel.dotRoom)
+                MarkedLine(line, WidgetCardColors.pair(card.ink), dot, type, peekAi = peekAi?.let {
+                    { PeekAiLine(it, WidgetCardColors.pair(card.ink), WidgetCardColors.pair(card.ink, PEEK_AI_PILL), type) }
+                })
             }
         }
     }
@@ -425,9 +433,10 @@ internal class SectionsLayout(
         fun attempt(tried: DeliveryWidgetList.Layout): Pair<ListLayout, List<List<DeliveryWidgetList.Line>>> {
             val lines = DeliveryWidgetList.lines(sections, tried.rows, headings = kind != DeliveryWidgetList.Size.Small && !tried.oneColumn)
             val columns = if (kind == DeliveryWidgetList.Size.Medium && !tried.oneColumn) DeliveryWidgetList.columns(lines) else listOf(lines)
-            return ListLayout(list, size, type, tried.compact, columns.size, tried.oneColumn) to columns
+            return ListLayout(list, size, type, tried.compact, columns.size, tried.oneColumn, tried.smallDays) to columns
         }
         val kept = tries.asSequence().map(::attempt)
+            .filter { (layout, columns) -> columns.all { height(it, layout) { layout.rowHeight } <= layout.room.height } }
             .firstOrNull { (layout, columns) -> columns.all { height(it, layout) <= layout.room.height } }
             ?: attempt(tries.last())
         layout = kept.first
@@ -442,12 +451,16 @@ internal class SectionsLayout(
     val more: Int
         get() = columns.flatten().filterIsInstance<DeliveryWidgetList.Line.More>().sumOf { it.count }
 
-    /** How tall `column` stands, each line with the gap above it, in this layout's rows or `layout`'s. */
-    fun height(column: List<DeliveryWidgetList.Line>, layout: ListLayout = this.layout): Dp = column.foldIndexed(0.dp) { at, sum, line ->
+    /** How tall `column` stands, each line with the gap above it, in this layout's rows or `layout`'s, each `row` tall. */
+    fun height(
+        column: List<DeliveryWidgetList.Line>,
+        layout: ListLayout = this.layout,
+        row: (DeliveryWidgetParcel) -> Dp = layout::rowHeight,
+    ): Dp = column.foldIndexed(0.dp) { at, sum, line ->
         val before = column.getOrNull(at - 1)
         sum + when (line) {
             is DeliveryWidgetList.Line.Heading -> headingHeight + HEADING_BOTTOM + if (before == null) 0.dp else HEADING_TOP
-            is DeliveryWidgetList.Line.Row -> layout.rowHeight + if (before == null || before is DeliveryWidgetList.Line.Heading) 0.dp else layout.metrics.rowSpacing
+            is DeliveryWidgetList.Line.Row -> row(line.parcel) + if (before == null || before is DeliveryWidgetList.Line.Heading) 0.dp else layout.metrics.rowSpacing
             is DeliveryWidgetList.Line.More -> layout.moreHeight + layout.metrics.rowSpacing * 2
         }
     }
@@ -592,7 +605,9 @@ private val WIDE_CARD_PADDING = 14.dp
 private val LIST_CARD_PADDING = 14.dp
 private val LIST_CARD_PADDING_VERTICAL = 12.dp
 private val LIST_CARD_MARK = 14.dp
-private val LIST_CARD_WORDS = 200.dp
+private val LIST_CARD_CLEARANCE = 147.dp
+private val LIST_CARD_LEAST_WORDS = 160.dp
+private val LEAST_MARK = 24.dp
 private val STEP_TOP = 4.dp
 private val STEP_GAP = 10.dp
 private val STEP_DOT = 7.dp

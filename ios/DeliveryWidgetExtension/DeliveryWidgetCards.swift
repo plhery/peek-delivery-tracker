@@ -116,20 +116,65 @@ struct DeliveryWidgetCardView: View {
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.peekAiCopy) private var peekAiCopy
+    @Environment(\.locale) private var locale
 
     private var ink: Color { DeliveryWidgetCardColors.color(card.ink, scheme) }
-    private var status: String { card.status == parcel.detail ? card.status : "\(card.status) · \(parcel.detail)" }
+    private var day: String? { card.status == parcel.detail ? nil : parcel.detail }
+    /// The status and the day on one line.
+    private var line: String { day.map { "\(card.status) · \($0)" } ?? card.status }
     /// Peek AI's words as the card shows them. At the top of a whole medium widget they stand apart from the carrier's
     /// date in the bottom line, and say "not today" rather than "unlikely" beside it.
     private var peekAi: String? { shape == .wide ? parcel.peekAiAlone ?? parcel.peekAi : parcel.peekAi }
     /// What VoiceOver reads, Peek AI's words too where the card has no room to show them.
     private var spoken: String {
-        ([parcel.carrier, parcel.label, status, peekAi.map(peekAiCopy.spoken)] as [String?]).compactMap { $0 }.joined(separator: ", ")
+        ([parcel.carrier, parcel.label, line, peekAi.map(peekAiCopy.spoken)] as [String?]).compactMap { $0 }.joined(separator: ", ")
     }
 
     static func markHeight(_ shape: DeliveryWidgetPicture) -> CGFloat { shape == .half ? 13 : 15 }
 
+    /// How far under its mark the words of a card `width` wide inside its margins start, for the parcel's name to keep off
+    /// Pip: its line has a little room of its own over the letters.
+    static func route(_ shape: DeliveryWidgetPicture, width: CGFloat) -> CGFloat {
+        guard let floor = shape.pipFloor else { return 4 }
+        let margin: CGFloat = shape == .half ? 10 : 16
+        return max(4, (width + 2 * margin) * floor - margin - markHeight(shape) - 3)
+    }
+
+    /// What a face of the card leaves out.
+    private struct Face {
+        var nameLines = 1
+        var showsPeekAi = false
+        var showsStatus = true
+        /// The day without its hours, and two lines no larger than at the usual text size.
+        var wrapsSmaller = false
+    }
+
+    /// Where the words would cover Pip, the name's second line gives way, then the status of a parcel whose day can stand
+    /// for it (`dayAlone`) beside Peek AI's words, then those; the others' lines are shorter, then smaller. The day always
+    /// shows, over the route if it must.
     var body: some View {
+        GeometryReader { proxy in
+            let dayStands = parcel.dayAlone == true && day != nil
+            let route = art.look(scheme).route == nil ? 4 : Self.route(shape, width: proxy.size.width)
+            ViewThatFits(in: .vertical) {
+                face(Face(nameLines: 2, showsPeekAi: true), under: route)
+                face(Face(showsPeekAi: true), under: route)
+                if dayStands, peekAi != nil { face(Face(showsPeekAi: true, showsStatus: false), under: route) }
+                face(Face(nameLines: 2), under: route)
+                face(Face(), under: route)
+                if dayStands { face(Face(showsStatus: false), under: route) }
+                face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: route)
+                face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: 4)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
+        .widgetNewUpdateSaidFirst(marked)
+    }
+
+    /// The mark, then the words at least `route` under it.
+    private func face(_ face: Face, under route: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 8) {
                 art.look(scheme).mark
@@ -142,40 +187,146 @@ struct DeliveryWidgetCardView: View {
                 if shape == .wide, let words = peekAi {
                     ViewThatFits(in: .horizontal) {
                         peekAiCopy.phrase(words).font(.caption).foregroundStyle(ink)
-                        EmptyView()
+                        Color.clear.frame(width: 0, height: 0)
                     }
                 }
             }
-            Spacer(minLength: 4)
+            Spacer(minLength: route)
             VStack(alignment: .leading, spacing: shape == .half ? 2 : 3) {
                 Text(parcel.label)
                     .font((shape == .half ? Font.subheadline : shape == .wide ? .title3 : .headline).weight(.semibold))
                     .foregroundStyle(Color.primary)
-                    .lineLimit(2)
+                    .lineLimit(face.nameLines)
                     .minimumScaleFactor(0.82)
-                HStack(spacing: 0) {
-                    NewUpdateDot(shown: marked)
-                    Text(status)
-                }
-                .font(shape == .half ? .caption2 : .caption)
-                .foregroundStyle(ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                // Under the status line on a smaller card, where it fits.
-                if shape != .wide, let words = peekAi {
-                    ViewThatFits(in: .horizontal) {
-                        peekAiCopy.phrase(words)
-                        EmptyView()
-                    }
+                statusLines(face)
                     .font(shape == .half ? .caption2 : .caption)
+                    .foregroundStyle(ink)
+                // Under the status on a smaller card, where it fits.
+                if shape != .wide, face.showsPeekAi, let words = peekAi {
+                    ViewThatFits(in: .horizontal) {
+                        if shape == .small { peekAiCopy.phrase(words).font(.caption) }
+                        peekAiCopy.phrase(words).font(.caption2)
+                        Color.clear.frame(width: 0, height: 0)
+                    }
                     .foregroundStyle(ink)
                 }
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spoken)
-        .widgetNewUpdateSaidFirst(marked)
+    }
+
+    /// The status and the day on one line, else the day whole on a line of its own, or alone where the face says so.
+    @ViewBuilder
+    private func statusLines(_ face: Face) -> some View {
+        let short = parcel.stage?.short
+        if let day {
+            // Both ends of a window between days give way to its last day before it takes two lines; hours take them,
+            // unless the card is short of room.
+            let last = parcel.isBetweenDays || face.wrapsSmaller ? parcel.day ?? day : day
+            let days = WidgetLine(([day, last] + last.onTwoLines).map { $0.openingLine(in: locale) }, wrapsSmaller: face.wrapsSmaller)
+            if face.showsStatus {
+                ViewThatFits(in: .horizontal) {
+                    markedLine(WidgetLine([line]))
+                    VStack(alignment: .leading, spacing: 0) {
+                        markedLine(WidgetLine([card.status, short] + card.status.onTwoLines))
+                        days
+                    }
+                }
+                .dynamicTypeSize(...(face.wrapsSmaller ? DynamicTypeSize.large : .accessibility5))
+            } else {
+                markedLine(days)
+            }
+        } else {
+            markedLine(WidgetLine([card.status] + card.status.onTwoLines + [short] + (short?.onTwoLines ?? []), wrapsSmaller: face.wrapsSmaller))
+        }
+    }
+
+    private func markedLine(_ line: WidgetLine) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            NewUpdateDot(shown: marked).onFirstLine()
+            line
+        }
+    }
+}
+
+/// A line of a widget in the first of its wordings that shows whole, a fifth smaller where it takes that; where none does
+/// at a larger text size, in the first that does at the usual one. A wording may be on two lines (`onTwoLines`), or on
+/// three, no larger than at the usual text size (`onThreeLines`).
+struct WidgetLine: View {
+    let words: [String]
+    /// The wordings on two lines are never larger than at the usual text size, for a widget short of height.
+    let wrapsSmaller: Bool
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(_ words: [String?], wrapsSmaller: Bool = false) {
+        self.words = words.compactMap(\.self).reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
+        self.wrapsSmaller = wrapsSmaller
+    }
+
+    private struct Wording: Hashable {
+        let words: String
+        let size: DynamicTypeSize
+        var lines: [String] { words.components(separatedBy: "\n") }
+    }
+
+    private var wordings: [Wording] {
+        let sizes = typeSize > .large ? [typeSize, .large] : [typeSize]
+        return sizes.flatMap { size in words.map { Wording(words: $0, size: size) } }
+            .filter { $0.size <= .large || $0.lines.count <= (wrapsSmaller ? 1 : 2) }
+    }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            ForEach(wordings, id: \.self) { wording in
+                WidgetLineLayout {
+                    ForEach(Array(wording.lines.enumerated()), id: \.offset) { _, line in
+                        Text(line).lineLimit(1).minimumScaleFactor(WidgetLineLayout.floor)
+                    }
+                }
+                .dynamicTypeSize(wording.size)
+            }
+        }
+    }
+}
+
+/// A wording's lines, one under the other and all as small as the widest needs. Where nothing bounds them they are as
+/// wide as at their smallest: `ViewThatFits`, which would take them for too wide at their full size, then keeps them
+/// wherever they show whole.
+private struct WidgetLineLayout: Layout {
+    static let floor = 0.8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        // Small letters are set a little wider apart: a text at four fifths of its size is wider than four fifths.
+        let smallest = widest(subviews) * (Self.floor + 0.04)
+        let lines = lines(in: proposal.width ?? smallest, subviews)
+        return CGSize(width: proposal.width == nil ? smallest : lines.map(\.width).max() ?? 0, height: lines.map(\.height).reduce(0, +))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var top = bounds.minY
+        for (line, size) in zip(subviews, lines(in: bounds.width, subviews)) {
+            line.place(at: CGPoint(x: bounds.minX, y: top), proposal: ProposedViewSize(size))
+            top += size.height
+        }
+    }
+
+    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews,
+                           cache: inout ()) -> CGFloat? {
+        guard let first = subviews.first, let size = lines(in: bounds.width, subviews).first else { return nil }
+        return bounds.minY + first.dimensions(in: ProposedViewSize(size))[guide]
+    }
+
+    private func widest(_ subviews: Subviews) -> CGFloat {
+        subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+    }
+
+    /// Each line's size where the widest takes `width`.
+    private func lines(in width: CGFloat, _ subviews: Subviews) -> [CGSize] {
+        let scale = min(1, width / max(widest(subviews), 1))
+        return subviews.map { line in
+            let whole = line.sizeThatFits(.unspecified)
+            return line.sizeThatFits(ProposedViewSize(width: (whole.width * scale).rounded(.up), height: nil))
+        }
     }
 }
 
@@ -194,6 +345,13 @@ struct NewUpdateDot: View {
             .padding(.trailing, shown ? size : 0)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: shown)
             .accessibilityHidden(true)
+    }
+}
+
+extension NewUpdateDot {
+    /// Before words that may wrap, aligned with their first baseline: as high on their first line as beside a single one.
+    func onFirstLine() -> some View {
+        alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + $0.height * 0.75 }
     }
 }
 

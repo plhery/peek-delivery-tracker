@@ -374,6 +374,10 @@ final class PeekAiTests: XCTestCase {
         let hidden = try XCTUnwrap(ParcelStore.widgetDeliveries(of: [parcel], localizer: english, now: now).first)
         XCTAssertEqual(hidden.listLine.day, "expected tomorrow")
         XCTAssertEqual(english.parcelExpectedDay(parcel, peekAi: true, now: now), "expected tomorrow?")
+        var hours = parcel
+        hours.carrierData = CarrierData(expectedDeliveryFrom: DateParser.isoString(at(2026, 11, 25, 14)))
+        hours.expectedDelivery = DateParser.isoString(at(2026, 11, 25, 16))
+        XCTAssertEqual(english.parcelExpectedDayAlone(hours, peekAi: true, now: now), "expected tomorrow?", "Without its hours too")
         english.language = .fr
         XCTAssertEqual(english.parcelExpectedDay(parcel, peekAi: true, now: now), "prévu demain\u{202F}?")
         english.language = .es

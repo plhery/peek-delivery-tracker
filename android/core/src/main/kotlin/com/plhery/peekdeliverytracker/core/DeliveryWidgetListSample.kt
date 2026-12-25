@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -66,16 +67,17 @@ object DeliveryWidgetListSample {
             val key = sample.stage?.localizationKey ?: "status.unannounced"
             val status = localizer.text(key)
             val arrived = sample.delivered?.let { now.minus(it) }
-            val estimate = sample.day?.let { offset ->
-                val day = today.plusDays(offset)
+            fun expected(words: String) = localizer.text("parcel.expectedDay", mapOf("date" to words))
+            val day = sample.day?.let { today.plusDays(it).toString() }
+            val estimate = day?.let {
                 val hours = sample.hours
                 val words = if (hours == null) {
-                    localizer.deliveryEstimate(null, day.toString(), now)
+                    localizer.deliveryEstimate(null, day, now)
                 } else {
-                    fun at(time: LocalTime) = day.atTime(time).atZone(zone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                    fun at(time: LocalTime) = LocalDate.parse(day).atTime(time).atZone(zone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
                     localizer.deliveryEstimate(at(hours.first), at(hours.second), now)
                 }
-                localizer.text("parcel.expectedDay", mapOf("date" to words))
+                expected(words)
             }
             val number = index + 1
             DeliveryWidgetParcel(
@@ -84,6 +86,7 @@ object DeliveryWidgetListSample {
                 carrier = sample.carrier,
                 trackingNumber = String.format(Locale.ROOT, "DEMOLIST%04d", number),
                 detail = arrived?.let { localizer.deliveryDate(it, now) } ?: estimate ?: status,
+                day = day?.takeIf { sample.hours != null }?.let { expected(localizer.deliveryEstimateDay(null, it, now)) },
                 isOutForDelivery = sample.stage == TrackingStage.OutForDelivery,
                 deliveredAt = arrived,
                 stage = DeliveryWidgetStage.of(sample.stage, status, localizer.widgetShortStatus(key, status)),

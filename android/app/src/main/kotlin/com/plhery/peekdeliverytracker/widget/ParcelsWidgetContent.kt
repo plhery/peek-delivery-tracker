@@ -53,7 +53,6 @@ import com.plhery.peekdeliverytracker.core.listLine
 import com.plhery.peekdeliverytracker.core.listName
 import com.plhery.peekdeliverytracker.core.listStatus
 import com.plhery.peekdeliverytracker.core.openingLine
-import com.plhery.peekdeliverytracker.core.metadata
 import com.plhery.peekdeliverytracker.ui.symbols.SymbolRenderingMode
 import com.plhery.peekdeliverytracker.ui.symbols.drawSymbol
 import com.plhery.peekdeliverytracker.ui.symbols.materialSymbols
@@ -109,10 +108,19 @@ internal class ListMetrics(val compact: Boolean, type: WidgetText) {
 /**
  * How the list's rows look at `size` (`ParcelListMetrics`): the iPhone's widget the size stands for ([size]), the larger
  * type or, `compact`, the smaller ([ListMetrics.compact]), and in `columns` columns, which give the words their width;
- * `oneColumn`, a medium widget's rows down one column, each on one line ([DeliveryWidgetList.Layout.oneColumn]).
+ * `oneColumn`, a medium widget's rows down one column, each on one line ([DeliveryWidgetList.Layout.oneColumn]), and
+ * `smallDays`, with the days that take two lines smaller ([DeliveryWidgetList.Layout.smallDays]).
  * [SectionsLayout] picks the type and the rows that fit.
  */
-internal class ListLayout(list: DeliveryWidgetList, size: DpSize, val type: WidgetText, compact: Boolean, columns: Int, oneColumn: Boolean = false) {
+internal class ListLayout(
+    list: DeliveryWidgetList,
+    size: DpSize,
+    val type: WidgetText,
+    compact: Boolean,
+    columns: Int,
+    oneColumn: Boolean = false,
+    private val smallDays: Boolean = false,
+) {
     val languageCode: String = list.languageCode
     val locale: Locale = ExtensionLocalizer.locale(list.languageCode)
     val room = DpSize(size.width - MARGIN * 2, size.height - MARGIN * 2)
@@ -126,19 +134,28 @@ internal class ListLayout(list: DeliveryWidgetList, size: DpSize, val type: Widg
     val lineRows = oneColumn || (this.size == DeliveryWidgetList.Size.Large && size.width >= WIDE_WIDTH)
 
     /** The stage and day's size: caption beside the name, caption2 under it and beside the name in the smaller type. */
-    val statusPoints: Float = type.points(if (lineRows && !compact) IosTextStyle.Caption else IosTextStyle.Caption2)
+    val statusStyle: IosTextStyle = if (lineRows && !compact) IosTextStyle.Caption else IosTextStyle.Caption2
+    val statusPoints: Float = type.points(statusStyle)
     val morePoints: Float = type.points(IosTextStyle.Caption)
     val moreHeight: Dp = type.lineHeight(morePoints, FontWeight.Medium)
     val metrics = ListMetrics(compact, type)
-    val rowHeight: Dp = rowHeight(metrics)
+
+    /** A row's height with its line on one line. */
+    val rowHeight: Dp = rowHeight(type.lineHeight(statusPoints, FontWeight.Normal))
 
     /** The width a row leaves its words, past the stage's symbol. */
     val words: Dp = (if (columns == 2) (room.width - COLUMN_GAP) / 2 else room.width) - metrics.markWidth - metrics.markSpacing
 
-    /** A row's height: its name over its line, or both on one line, and the symbol's box. */
-    private fun rowHeight(metrics: ListMetrics): Dp {
+    /** The line under the name of `parcel`'s row, past its new-update dot ([statusLine]). */
+    fun line(parcel: DeliveryWidgetParcel): FittedLine = type.statusLine(parcel, locale, statusStyle, words - parcel.dotRoom, smallDay = smallDays)
+
+    /** The height of `parcel`'s row, whose line under the name may take two. */
+    fun rowHeight(parcel: DeliveryWidgetParcel): Dp =
+        if (lineRows) rowHeight else line(parcel).let { if (it.lines > 1) rowHeight(it.height) else rowHeight }
+
+    /** A row's height: its name over its line, `line` tall, or both on one line, and the symbol's box. */
+    private fun rowHeight(line: Dp): Dp {
         val name = type.lineHeight(metrics.namePoints, FontWeight.Medium)
-        val line = type.lineHeight(statusPoints, FontWeight.Normal)
         return maxOf(if (lineRows) maxOf(name, line) else name + line, metrics.markHeight)
     }
 }
@@ -173,7 +190,7 @@ fun ParcelsWidgetContent(
     val passes = drawnAll && design == DeliveryWidgetList.Design.Passes
     when {
         drawnAll && design == DeliveryWidgetList.Design.Cards -> ListCards(list, shown, drawn.filterNotNull(), size, type)
-        passes && passesFit(list.parcels.size, size, type) -> Passes(list, drawn.filterNotNull(), size, type)
+        passes && passesFit(list, size, type) -> Passes(list, drawn.filterNotNull(), size, type)
         else -> Box(root().background(ListColors.page)) {
             PageTap(listIntent(context))
             Box(GlanceModifier.fillMaxSize().padding(MARGIN)) {
@@ -194,25 +211,9 @@ internal fun listIntent(context: Context): Intent = Intent(Intent.ACTION_VIEW, D
 
 internal fun openList(context: Context): Action = actionStartActivity(listIntent(context))
 
-/**
- * `ParcelListStatus`'s `ViewThatFits`: a row's line where it fits `width`, the stage and the day; else the day it is
- * expected alone, for a parcel the carrier has that needs nothing of the reader ([listDayAlone]), never a bare day;
- * else the stage, in the widget's shorter words where the app's don't fit ([fittingStatus]). What opens the line takes
- * a capital, "Expected tomorrow" ([openingLine]).
- */
-internal fun fittingLine(parcel: DeliveryWidgetParcel, layout: ListLayout, width: Dp): String {
-    fun fits(text: String) = layout.type.width(text, layout.statusPoints, FontWeight.Normal) <= width
-    val whole = parcel.listLine.openingLine(layout.locale)
-    if (fits(whole)) return whole
-    return parcel.listDayAlone?.openingLine(layout.locale)?.takeIf(::fits) ?: layout.type.fittingStatus(parcel, layout.locale, layout.statusPoints, width)
-}
-
 /** `listAccessibilityLabel`: what TalkBack reads for a row, the parcel's name, its carrier, its stage and its day. */
 internal fun rowDescription(parcel: DeliveryWidgetParcel): String =
     listOfNotNull(parcel.listName, parcel.carrier.takeIf { parcel.named != false }, parcel.listStatus, parcel.listDay).joinToString(", ")
-
-/** The size of a row's `line`, `room` wide: the layout's, smaller where it takes that to fit ([lineFit]). */
-internal fun linePoints(layout: ListLayout, line: String, room: Dp): Float = layout.type.lineFit(line, layout.statusPoints, room)
 
 /**
  * What TalkBack reads for a row, a pass or a card of the list: "New update." first while it shows the dot (#72), and
@@ -225,9 +226,10 @@ internal fun spokenRow(parcel: DeliveryWidgetParcel, languageCode: String): Stri
 
 /**
  * The stage and day a large widget's row ends in, `ParcelListLineRow`'s: the whole line where it fits beside the name,
- * else what fits beside the name kept to [NAME_SHARE] of the widget ([fittingLine]); its width, its size ([linePoints]),
- * and the gap before it, and before the line the new-update dot where the parcel has one ([dotRoom]). Peek AI's phrase
- * follows the whole line where the room left holds it.
+ * else what fits beside the name kept to [NAME_SHARE] of the widget ([statusLine]), or to less where the day the parcel
+ * is expected takes more than the rest at its smallest; its width, its size, and the gap before it, and before the line
+ * the new-update dot where the parcel has one ([dotRoom]). Peek AI's phrase follows the whole line where the room left
+ * holds it.
  */
 internal class LineRowEnd(val line: String, val width: Dp, val gap: Dp, val points: Float, val peekAi: PeekAiFit? = null)
 
@@ -244,17 +246,18 @@ internal fun lineRowEnd(parcel: DeliveryWidgetParcel, layout: ListLayout): LineR
         val peekAi = type.peekAiFit(parcel, layout.languageCode, layout.statusPoints, layout.words - name - apart - dot - wholeWidth - PEEK_AI_GAP)
         return LineRowEnd(whole, wholeWidth, apart, layout.statusPoints, peekAi)
     }
-    val room = (layout.words - spacing - END_GAP - layout.room.width * NAME_SHARE - dot).coerceAtLeast(0.dp)
-    val line = fittingLine(parcel, layout, room)
-    val points = linePoints(layout, line, room)
-    return LineRowEnd(line, minOf(type.width(line, points, FontWeight.Normal), room), spacing + END_GAP, points)
+    val beside = (layout.words - spacing - END_GAP - dot).coerceAtLeast(0.dp)
+    val day = parcel.listDayAlone?.let { type.width((parcel.day ?: it).openingLine(layout.locale), leastPoints(layout.statusStyle), FontWeight.Normal) + 1.dp }
+    val room = maxOf(beside - minOf(name + 1.dp, layout.room.width * NAME_SHARE), day ?: 0.dp).coerceIn(0.dp, beside)
+    val line = type.statusLine(parcel, layout.locale, layout.statusStyle, room, wraps = false)
+    return LineRowEnd(line.text, minOf(type.width(line.text, line.points, FontWeight.Normal), room), spacing + END_GAP, line.points)
 }
 
 /**
  * A parcel's row, `top` below the one before it (Glance's padding is inside a view's height): the stage's symbol in its
  * colour, then its name over its stage and day (`ParcelListStackedRow`), or, in a large widget, its name and then its
  * stage and day at the row's end ([lineRowEnd]). The line, in `lineColor`, starts with the new-update dot where the
- * parcel has one (#72), and keeps to the room left to it, at a smaller size where it must ([linePoints]).
+ * parcel has one (#72), and keeps to the room left to it, smaller or on two lines where it must ([ListLayout.line]).
  */
 @Composable
 internal fun ListRow(
@@ -272,7 +275,7 @@ internal fun ListRow(
     val lineStyle = TextStyle(color = ListColors.of(lineColor), fontSize = type.sp(layout.statusPoints))
     val dot = if (parcel.newUpdate == true) ListColors.of(lineColor, NEW_UPDATE_OPACITY) else null
     Row(
-        GlanceModifier.fillMaxWidth().height(layout.rowHeight + top).padding(top = top).semantics { contentDescription = spokenRow(parcel, layout.languageCode) }
+        GlanceModifier.fillMaxWidth().height(layout.rowHeight(parcel) + top).padding(top = top).semantics { contentDescription = spokenRow(parcel, layout.languageCode) }
             .clickable(openParcel(context, parcel)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -291,20 +294,11 @@ internal fun ListRow(
         } else {
             Column(GlanceModifier.defaultWeight()) {
                 Text(name, maxLines = 1, style = nameStyle)
-                Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    val room = layout.words - parcel.dotRoom
-                    val line = fittingLine(parcel, layout, room)
-                    val points = linePoints(layout, line, room)
-                    val peekAi = type.peekAiFit(parcel, layout.languageCode, layout.statusPoints, room - type.width(line, points, FontWeight.Normal) - PEEK_AI_GAP)
-                    dot?.let { NewUpdateDot(it) }
-                    if (peekAi == null) {
-                        Text(line, GlanceModifier.defaultWeight(), maxLines = 1, style = lineStyle.copy(fontSize = type.sp(points)))
-                    } else {
-                        Text(line, maxLines = 1, style = lineStyle.copy(fontSize = type.sp(points)))
-                        Spacer(GlanceModifier.width(PEEK_AI_GAP))
-                        PeekAiLine(peekAi, ListColors.of(lineColor), ListColors.of(lineColor, PEEK_AI_PILL), type)
-                    }
-                }
+                val line = layout.line(parcel)
+                val peekAi = type.peekAiBeside(line, parcel, layout.languageCode, layout.statusStyle, layout.words - parcel.dotRoom)
+                MarkedLine(line, ListColors.of(lineColor), dot, type, peekAi = peekAi?.let {
+                    { PeekAiLine(it, ListColors.of(lineColor), ListColors.of(lineColor, PEEK_AI_PILL), type) }
+                })
             }
         }
     }

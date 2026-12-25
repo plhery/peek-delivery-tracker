@@ -36,9 +36,10 @@ data class DeliveryWidgetList(
     /**
      * `Layout`: how many rows the sections' design shows, and in which type, `compact` being the smaller; `oneColumn`,
      * in a medium widget, down one column with each row on one line, as in a large widget, and without the headings, as
-     * in a small one, rather than in two columns.
+     * in a small one, rather than in two columns; `smallDays`, with a day on two lines no larger than at the usual text
+     * size, and a stage on one.
      */
-    data class Layout(val rows: Int, val compact: Boolean, val oneColumn: Boolean = false)
+    data class Layout(val rows: Int, val compact: Boolean, val oneColumn: Boolean = false, val smallDays: Boolean = false)
 
     /** `Fit`: what the widget shows its parcels as, every parcel's pass or rows. */
     sealed interface Fit {
@@ -111,12 +112,13 @@ data class DeliveryWidgetList(
 
         /**
          * `layouts(count:size:)`: the layouts a widget tries for `count` parcels, the first that fits being the one it
-         * shows: the most rows first, each in the usual type, then in a small or medium widget in smaller type, as more
-         * rows win over larger type. The rows then show every parcel, or the room under the last is shorter than another
-         * row.
+         * shows: the most rows first, each in the usual type, then in a small or medium widget in smaller type, and with
+         * the days that take two lines smaller still, as more rows win over larger type. The rows then show every parcel,
+         * or the room under the last is shorter than another row.
          */
         fun layouts(count: Int, size: Size): List<Layout> = (minOf(size.mostRows, count) downTo 1).flatMap { rows ->
-            listOf(Layout(rows, compact = false)) + if (size == Size.Large) emptyList() else listOf(Layout(rows, compact = true))
+            listOf(Layout(rows, compact = false)) +
+                if (size == Size.Large) emptyList() else listOf(Layout(rows, compact = true), Layout(rows, compact = true, smallDays = true))
         }
 
         /**
@@ -198,12 +200,45 @@ val DeliveryWidgetParcel.listDay: String?
 val DeliveryWidgetParcel.listDayAlone: String?
     get() = listDay?.takeIf { dayAlone == true }
 
-/** `ParcelListStatus.whole`: the stage, then the day. */
+/** Whether [DeliveryWidgetParcel.detail] names both ends of a window between days: "expected Mon 28 Dec – Wed 30 Dec". */
+val DeliveryWidgetParcel.isBetweenDays: Boolean
+    get() = " – " in detail
+
+/** `ParcelListStatus`'s whole line: the stage, then the day. */
 val DeliveryWidgetParcel.listLine: String
     get() = listDay?.let { "$listStatus · $it" } ?: listStatus
 
 /** `openingLine(in:)`: the words as they open a line, where a day the app writes to follow a status, "tomorrow", takes a capital. */
 fun String.openingLine(locale: Locale): String = take(1).uppercase(locale) + drop(1)
+
+/**
+ * `onTwoLines`: the words on two lines, the hours on the second ("Expected Wed 30 Dec," over "14:00–16:00"), then as even
+ * as the spaces allow ("Received" over "by carrier"). A date Chinese writes without a space breaks before its weekday
+ * ("预计10月10日" over "周六送达"). None for a single word.
+ */
+val String.onTwoLines: List<String>
+    get() {
+        if (' ' !in this) return if ("日周" in this) listOf(replaceFirst("日周", "日\n周")) else emptyList()
+        val spaces = indices.filter { this[it] == ' ' }
+        val hours = spaces.lastOrNull { it > 0 && this[it - 1] == ',' }
+        val even = spaces.minByOrNull { maxOf(it, length - it - 1) }
+        return listOfNotNull(hours, even).distinct().map { take(it) + "\n" + drop(it + 1) }
+    }
+
+/**
+ * `onThreeLines`: the words on three lines as even as the spaces allow, for the narrowest rows ("Ожидается" over "до
+ * завтра" over "включительно"). None for fewer than three words.
+ */
+val String.onThreeLines: List<String>
+    get() {
+        val words = split(' ')
+        val ways = (1 until words.size).flatMap { second ->
+            (second + 1 until words.size).map { third ->
+                listOf(words.take(second), words.subList(second, third), words.drop(third)).map { it.joinToString(" ") }
+            }
+        }
+        return listOfNotNull(ways.minByOrNull { lines -> lines.maxOf { it.length } }?.joinToString("\n"))
+    }
 
 object DeliveryWidgetTimeline {
     /** The timeline's `.after(now + 20 min)`: the widget reads the store again that long after it last did. */

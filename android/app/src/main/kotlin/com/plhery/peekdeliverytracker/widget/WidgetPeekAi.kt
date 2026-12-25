@@ -25,6 +25,7 @@ import androidx.glance.unit.ColorProvider
 import com.plhery.peekdeliverytracker.R
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetParcel
 import com.plhery.peekdeliverytracker.core.ExtensionLocalizer
+import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 
 // Peek AI's words on the widgets, as the app's cards write them (ui/deliveries/PeekAi.kt): "✦ Peek AI" in a pill of the
 // line's colour at 14 %, then the words. The parcel carries them while Peek AI has them and the reader shows it
@@ -59,6 +60,10 @@ internal fun WidgetText.peekAiFit(parcel: DeliveryWidgetParcel, languageCode: St
         .firstOrNull { width(it) <= room } ?: return null
     return PeekAiFit(name, words, size, width(size), lineHeight(size, FontWeight.Normal), peekAiSpoken(parcel, languageCode).orEmpty())
 }
+
+/** The phrase after a parcel's `line`, where the `room` it leaves holds it ([peekAiFit]); none beside a line on two. */
+internal fun WidgetText.peekAiBeside(line: FittedLine, parcel: DeliveryWidgetParcel, languageCode: String, style: IosTextStyle, room: Dp): PeekAiFit? =
+    if (line.lines > 1) null else peekAiFit(parcel, languageCode, points(style), room - width(line.text, line.points, FontWeight.Normal) - PEEK_AI_GAP)
 
 /** What TalkBack hears of the parcel's Peek AI words, "Peek AI: by 16:00"; nothing without them. */
 internal fun peekAiSpoken(parcel: DeliveryWidgetParcel, languageCode: String): String? =

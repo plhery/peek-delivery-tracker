@@ -27,6 +27,11 @@ data class DeliveryWidgetParcel(
     val trackingNumber: String,
     /** When it is expected ("expected today") or arrived ("today"), as the app words it when it publishes; else its status. */
     val detail: String,
+    /**
+     * The day [detail] names without its hours or a window's first day ("expected by Sun 27 Dec"), for a line too narrow
+     * for them. None where it says the same, or from an app that didn't publish it.
+     */
+    val day: String? = null,
     /** Whether it is out for delivery on a round that has not ended ([isOnDeliveryRound]): the widgets put it first, with the bicycle. */
     val isOutForDelivery: Boolean,
     /**
@@ -98,7 +103,7 @@ data class DeliveryWidgetParcel(
         val roundOver = roundEndsAt?.let { at >= it } == true
         val held = if (roundOver) called.copy(isOutForDelivery = false) else called
         val worded = later?.lastOrNull { it.midnight() <= at }
-            ?.let { held.copy(detail = it.detail, section = it.section ?: section, nextUp = it.nextUp ?: nextUp) } ?: held
+            ?.let { held.copy(detail = it.detail, day = it.day, section = it.section ?: section, nextUp = it.nextUp ?: nextUp) } ?: held
         val after = afterRound?.takeIf { roundOver } ?: return worded
         val before = stage ?: return worded
         return worded.copy(
@@ -117,6 +122,7 @@ data class DeliveryWidgetWording(
     val section: String? = null,
     val nextUp: Boolean? = null,
     val sourceZone: String? = null,
+    val day: String? = null,
 ) {
     /**
      * The moment it holds from in `zone`: a midnight where the app wrote it is that day's midnight in `zone`; another
@@ -157,10 +163,6 @@ object DeliveryWidgetDays {
         val today = after.atZone(zone).toLocalDate()
         return (1..maxOf(count, 1)).map { today.plusDays(it.toLong()).atStartOfDay(zone).toInstant() }
     }
-
-    /** The detail's words at each of `midnights` where they change from those before. */
-    fun later(than: String, at: List<Instant>, words: (Instant) -> String): List<DeliveryWidgetWording>? =
-        later(DeliveryWidgetWording(Instant.EPOCH, than), at) { DeliveryWidgetWording(it, words(it)) }
 
     /** The parcel's wording at each of `midnights` where it changes from the one before, its moment aside. */
     fun later(than: DeliveryWidgetWording, at: List<Instant>, wording: (Instant) -> DeliveryWidgetWording): List<DeliveryWidgetWording>? {

@@ -196,6 +196,10 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.deliveryEstimate(from: "2026-11-03", to: "2026-11-05", now: now), "by tomorrow")
         XCTAssertEqual(localizer.deliveryEstimate(from: "2026-11-02", to: "2026-11-04", now: now), "today")
         XCTAssertEqual(localizer.deliveryEstimate(from: nil, to: "2026-11-04", now: now), "today")
+        // Where a line has room for one day, its last.
+        XCTAssertEqual(localizer.deliveryEstimateDay(from: "2026-11-05", to: "2026-11-06", now: now), "by Fri 6 Nov")
+        XCTAssertEqual(localizer.deliveryEstimateDay(from: "2026-11-04", to: "2026-11-05", now: now), "by tomorrow")
+        XCTAssertEqual(localizer.deliveryEstimateDay(from: nil, to: "2026-11-06", now: now), "Fri 6 Nov")
         // The parcel's page gives the window whole, dating both ends once its first day has passed.
         XCTAssertEqual(localizer.deliveryWindow(from: "2026-11-04", to: "2026-11-06", now: now), "today – Fri 6 Nov")
         XCTAssertEqual(localizer.deliveryWindow(from: "2026-11-03", to: "2026-11-06", now: now), "Tue 3 Nov – Fri 6 Nov")

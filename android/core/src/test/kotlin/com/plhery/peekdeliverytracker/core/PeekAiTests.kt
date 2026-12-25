@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PeekAi
@@ -346,6 +347,9 @@ class PeekAiTests {
         assertNull(english.parcelPeekAiDoubt(parcel(TrackingStage.InTransit, sooner, expectedDelivery = "2026-11-27"), show = true, now))
         assertEquals("expected Thu 26 Nov?", english.peekAiExpectedDay(doubted, show = true, now))
         assertEquals("expected Thu 26 Nov", english.peekAiExpectedDay(doubted, show = false, now))
+        assertNull("The day says all there is", english.peekAiExpectedDayAlone(doubted, show = true, now))
+        val hours = doubted.copy(expectedDelivery = at(26, 16).toString(), carrierData = CarrierData(expectedDeliveryFrom = at(26, 14).toString()))
+        assertEquals("Without its hours too", "expected Thu 26 Nov?", english.peekAiExpectedDayAlone(hours, show = true, now))
         val spanish = requireNotNull(Localizer(AppLanguage.Es).peekAiExpectedDay(doubted, show = true, now))
         assertTrue(spanish, spanish.startsWith("¿") && spanish.endsWith("?"))
         // Without the call, a parcel with only its label shows its day plainly.

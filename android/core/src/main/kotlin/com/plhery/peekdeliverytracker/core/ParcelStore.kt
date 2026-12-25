@@ -3049,7 +3049,9 @@ class ParcelStore(
         ): List<DeliveryWidgetParcel> {
             val ordered = ParcelOrganizer.visible(parcels, query = "", status = ParcelStatusFilter.Active, carrier = null, sort = ParcelSort.Eta, now = now)
             return ordered.map { parcel ->
-                val item = widgetParcel(parcel, localizer, now, midnights) { localizer.peekAiExpectedDay(parcel, showPeekAi, it) }
+                val item = widgetParcel(parcel, localizer, now, midnights) {
+                    localizer.peekAiExpectedDay(parcel, showPeekAi, it) to localizer.peekAiExpectedDayAlone(parcel, showPeekAi, it)
+                }
                 // Where its line holds one or the other, a parcel the carrier has keeps its day, which says it is
                 // expected; one not handed over yet keeps its stage, as a label's date often doesn't hold, and so does
                 // one that needs the reader ("At customs"), which its day alone would read as on its way.
@@ -3095,7 +3097,7 @@ class ParcelStore(
                 .visible(recent, query = "", status = ParcelStatusFilter.Delivered, carrier = null, sort = ParcelSort.Updated, now = now)
                 .mapNotNull { parcel ->
                     val arrived = parcel.currentEvent?.displayDate ?: return@mapNotNull null
-                    widgetParcel(parcel, localizer, now, days) { localizer.parcelCompletionDate(parcel, it) }.copy(deliveredAt = arrived)
+                    widgetParcel(parcel, localizer, now, days) { localizer.parcelCompletionDate(parcel, it) to null }.copy(deliveredAt = arrived)
                 }
             // The iPhone's nextDeliveries estimates with Date() rather than this `now`; passing it on can only make the two agree.
             val ordered = DeliveryWidgetSelection.ordered(
@@ -3119,9 +3121,10 @@ class ParcelStore(
                 val section = sections[item.id]
                 val nextUp = item.id == next
                 val peekAi = localizer.parcelPeekAiWords(parcel, showPeekAi, now)
-                val later = DeliveryWidgetDays.later(DeliveryWidgetWording(now, item.detail, section, nextUp), days) { midnight ->
+                val later = DeliveryWidgetDays.later(DeliveryWidgetWording(now, item.detail, section, nextUp, day = item.day), days) { midnight ->
                     val at = days.indexOf(midnight)
-                    DeliveryWidgetWording(midnight, item.worded(midnight).detail, sectionsLater[at][item.id], item.id == nextLater[at])
+                    val worded = item.worded(midnight)
+                    DeliveryWidgetWording(midnight, worded.detail, sectionsLater[at][item.id], item.id == nextLater[at], day = worded.day)
                 }
                 item.copy(
                     later = later, section = section, nextUp = nextUp, carrierId = parcel.displayedCarrier.rawValue,
@@ -3151,15 +3154,19 @@ class ParcelStore(
                 )
             }
 
-        /** `detail` words when the parcel is expected or arrived, as of a moment. */
+        /** `words` when the parcel is expected or arrived, as of a moment, and the day it is expected alone where that is shorter. */
         private fun widgetParcel(
             parcel: Parcel,
             localizer: Localizer,
             now: Instant,
             midnights: List<Instant>,
-            detail: (Instant) -> String?,
+            words: (Instant) -> Pair<String?, String?>,
         ): DeliveryWidgetParcel {
-            val first = detail(now) ?: localizer.widgetStatus(parcel, now)
+            fun wording(at: Instant): DeliveryWidgetWording {
+                val (detail, day) = words(at)
+                return DeliveryWidgetWording(at, detail ?: localizer.widgetStatus(parcel, at), day = day)
+            }
+            val first = wording(now)
             val roundEnd = parcel.deliveryRoundDayEnd.takeIf { parcel.isOnDeliveryRound(now) }
             // As the list's rows mark it, in transit again once its round's day is over.
             val stage = widgetRowStage(parcel, localizer, now)
@@ -3168,14 +3175,15 @@ class ParcelStore(
                 label = parcel.label.nonEmpty ?: localizer.text("common.parcel"),
                 carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, localizer.language).displayName,
                 trackingNumber = CarrierCatalog.format(parcel.trackingNumber, parcel.carrier),
-                detail = first,
+                detail = first.detail,
+                day = first.day,
                 // Out for delivery on a round that is over, it waits among the others.
                 isOutForDelivery = parcel.isOnDeliveryRound(now),
                 roundEndsAt = roundEnd,
                 afterRound = roundEnd?.let { widgetRowStage(parcel, localizer, it) }?.takeIf { it != stage },
                 stage = stage,
                 named = parcel.label.nonEmpty != null,
-                later = DeliveryWidgetDays.later(than = first, at = midnights) { detail(it) ?: localizer.widgetStatus(parcel, it) },
+                later = DeliveryWidgetDays.later(than = first, at = midnights, wording = ::wording),
             )
         }
 

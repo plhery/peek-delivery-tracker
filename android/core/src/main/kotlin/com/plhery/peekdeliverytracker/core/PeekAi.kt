@@ -240,10 +240,15 @@ fun Localizer.parcelPeekAiDoubt(parcel: Parcel, show: Boolean, now: Instant = Ap
  * `show` is on and it doubts the carrier's date: "expected tomorrow?". Notifications, shared words and titles keep the
  * day plain.
  */
-fun Localizer.peekAiExpectedDay(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? {
-    val day = parcelExpectedDay(parcel, now) ?: return null
-    return if (show && parcelPeekAi(parcel, now).doubts) text("peekAi.doubted", mapOf("date" to day)) else day
-}
+fun Localizer.peekAiExpectedDay(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? =
+    parcelExpectedDay(parcel, now)?.let { doubted(parcel, it, show, now) }
+
+/** [peekAiExpectedDay] by its day alone ([Localizer.parcelExpectedDayAlone]); none where that says the same. */
+fun Localizer.peekAiExpectedDayAlone(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? =
+    parcelExpectedDayAlone(parcel, now)?.let { doubted(parcel, it, show, now) }
+
+private fun Localizer.doubted(parcel: Parcel, day: String, show: Boolean, now: Instant): String =
+    if (show && parcelPeekAi(parcel, now).doubts) text("peekAi.doubted", mapOf("date" to day)) else day
 
 /**
  * What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow", and with

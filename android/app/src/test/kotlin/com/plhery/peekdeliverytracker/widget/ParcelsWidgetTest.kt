@@ -36,6 +36,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetCard
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetList
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetParcel
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPicture
+import com.plhery.peekdeliverytracker.core.DeliveryWidgetPictures
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSelection
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSnapshot
@@ -53,7 +54,10 @@ import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
+import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import java.time.Duration
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ceil
@@ -121,7 +125,7 @@ class ParcelsWidgetTest {
 
     /** The line a row of the two-by-two widget shows. */
     private fun narrowLine(parcel: DeliveryWidgetParcel, list: DeliveryWidgetList) =
-        sections(list, LIST_SMALL).layout.let { fittingLine(parcel, it, it.words) }
+        sections(list, LIST_SMALL).layout.line(parcel).text
 
     private fun list(parcels: List<DeliveryWidgetParcel>) =
         DeliveryWidgetList.make(CAPTURED, "en", DeliveryWidgetSnapshot(CAPTURED, "en", parcels))
@@ -150,11 +154,11 @@ class ParcelsWidgetTest {
         assertEquals(listOf(LIST_FOUR_BY_THREE, LIST_LARGE), listOf(LIST_SMALL, LIST_MEDIUM, LIST_TWO_BY_FOUR, LIST_FOUR_BY_THREE, LIST_LARGE).filter { layout(it).lineRows })
 
         // Two cells across leave a row's line too little room for its stage and its day. The day it is expected stays,
-        // saying so and opening the line, where it fits; else the stage: none shows a bare day, which reads as the day a
-        // parcel came. One not handed over yet gives its stage there, and its day where the line holds both.
+        // saying so and opening the line: none shows a bare day, which reads as the day a parcel came. One not handed
+        // over yet gives its stage there, and its day where the line holds both.
         fun row(label: String) = sample.parcels.single { it.label == label }
         assertEquals("Expected tomorrow", narrowLine(row("Vintage vinyl records"), sample))
-        assertFalse(narrowLine(row("Ceramic pour-over set"), sample).contains("xpected"))
+        assertEquals("Expected today, 14:00–16:00", narrowLine(row("Ceramic pour-over set"), sample))
         assertEquals("Label created · expected Sun 1 Nov", row("Terracotta plant pots").listLine)
         assertEquals("Label created", narrowLine(row("Terracotta plant pots"), sample))
     }
@@ -279,7 +283,7 @@ class ParcelsWidgetTest {
                     val kind = laid.layout.size
                     val next = DeliveryWidgetList.lines(laid.sections, laid.rows.size + 1, headings = kind != DeliveryWidgetList.Size.Small)
                     val columns = if (kind == DeliveryWidgetList.Size.Medium) DeliveryWidgetList.columns(next) else listOf(next)
-                    val least = ListLayout(sample, size, type, compact = kind != DeliveryWidgetList.Size.Large, columns.size)
+                    val least = ListLayout(sample, size, type, compact = kind != DeliveryWidgetList.Size.Large, columns.size, smallDays = kind != DeliveryWidgetList.Size.Large)
                     val blank = laid.layout.room.height - laid.columns.maxOf { laid.height(it) }
                     assertTrue("$case: ${laid.rows.size} rows over $blank blank", columns.any { laid.height(it, least) > least.room.height })
                 }
@@ -447,15 +451,15 @@ class ParcelsWidgetTest {
         // Two cells by two and four by two hold every pass at every text size a widget takes; four by four holds six at
         // the default text, and at the largest, as on the iPhone, they are rows, every one.
         for (text in listOf(type, largest)) {
-            assertTrue(passesFit(2, LIST_SMALL, text))
-            assertTrue(passesFit(4, LIST_MEDIUM, text))
+            assertTrue(passesFit(some(2), LIST_SMALL, text))
+            assertTrue(passesFit(some(4), LIST_MEDIUM, text))
         }
-        assertTrue(passesFit(6, LIST_LARGE, type))
-        assertFalse(passesFit(6, LIST_LARGE, largest))
+        assertTrue(passesFit(some(6), LIST_LARGE, type))
+        assertFalse(passesFit(some(6), LIST_LARGE, largest))
         assertEquals(6, sections(some(6), LIST_LARGE, largest, DeliveryWidgetList.Design.Passes).rows.size)
         // Four by three holds four passes, not five or six: those are rows, each on one line.
-        assertTrue(passesFit(4, LIST_FOUR_BY_THREE, type))
-        assertFalse(passesFit(5, LIST_FOUR_BY_THREE, type))
+        assertTrue(passesFit(some(4), LIST_FOUR_BY_THREE, type))
+        assertFalse(passesFit(some(5), LIST_FOUR_BY_THREE, type))
         val six = sections(some(6), LIST_FOUR_BY_THREE, type, DeliveryWidgetList.Design.Passes)
         assertEquals(some(6).sections.flatMap { it.parcels }, six.rows)
         assertEquals(0, six.more)
@@ -473,7 +477,7 @@ class ParcelsWidgetTest {
         // A medium widget on a phone on its side: one pass a column, so four parcels are rows. Two columns under their
         // headings hold fewer than four; one column of one-line rows in the smaller type holds every one.
         val side = LAUNCHER_ON_ITS_SIDE
-        assertFalse(passesFit(4, side, type))
+        assertFalse(passesFit(some(4), side, type))
         assertTrue(sections(some(4), side, type).rows.size < 4)
         val down = sections(some(4), side, type, DeliveryWidgetList.Design.Passes)
         assertEquals(some(4).sections.flatMap { it.parcels }, down.rows)
@@ -489,7 +493,7 @@ class ParcelsWidgetTest {
 
         // Two cells by two made short: rows, both parcels. Without the pictures, the sections' design: no single column.
         val short = DpSize(LIST_SMALL.width, 120.dp)
-        assertFalse(passesFit(2, short, type))
+        assertFalse(passesFit(some(2), short, type))
         assertEquals(2, sections(some(2), short, type, DeliveryWidgetList.Design.Passes).rows.size)
         assertTrue(DeliveryWidgetList.fits(DeliveryWidgetList.Design.Sections, 4, DeliveryWidgetList.Size.Medium).none {
             it is DeliveryWidgetList.Fit.Rows && it.layout.oneColumn
@@ -560,7 +564,7 @@ class ParcelsWidgetTest {
         val cut = lineRowEnd(long, layout)
         assertEquals(10.dp, cut.gap)
         assertTrue(cut.width <= layout.words - 10.dp - layout.room.width * 0.4f)
-        assertEquals(fittingLine(long, layout, layout.words - 10.dp - layout.room.width * 0.4f), cut.line)
+        assertEquals(layout.type.statusLine(long, layout.locale, layout.statusStyle, layout.words - 10.dp - layout.room.width * 0.4f, wraps = false).text, cut.line)
     }
 
     /** The unnamed parcel is named by its carrier; a long name keeps its one line, which ends in an ellipsis. */
@@ -579,21 +583,118 @@ class ParcelsWidgetTest {
     }
 
     /**
-     * A line too long for its room keeps the day, and the stage where even the day is too long, in the widget's shorter
-     * words where its own don't fit; TalkBack reads both, in the app's words. The day takes a capital where it opens the
-     * line.
+     * A line too long for its room keeps the day, whole: smaller, then without its hours, then on two lines. The stage
+     * of a parcel whose day can't stand for it takes the widget's shorter words, then two lines. TalkBack reads both, in
+     * the app's words. What opens the line takes a capital.
      */
     @Test
     fun aLineTooLongKeepsTheDay() {
-        val layout = sections(sample, LIST_SMALL).layout
-        val parcel = sample.parcels.first { it.listDay != null }.copy(detail = "tomorrow")
+        val type = WidgetText(app)
+        val style = IosTextStyle.Caption2
+        val parcel = sample.parcels.first { it.listDay != null }.copy(detail = "expected tomorrow, 14:00–16:00", day = "expected tomorrow", dayAlone = true)
         val status = parcel.listStatus
-        fun width(text: String) = layout.type.width(text, layout.statusPoints, FontWeight.Normal)
-        assertEquals("$status · tomorrow", fittingLine(parcel, layout, width(parcel.listLine)))
-        assertEquals("Tomorrow", fittingLine(parcel, layout, width(parcel.listLine) - 1.dp))
         assertEquals("Out for delivery", status)
-        assertEquals("Delivering", fittingLine(parcel, layout, width("Tomorrow") - 1.dp))
-        assertTrue(rowDescription(parcel).endsWith("$status, tomorrow"))
+        fun width(text: String) = type.width(text, type.points(style), FontWeight.Normal)
+        fun line(room: Dp, parcel: DeliveryWidgetParcel, wraps: Boolean = true) = type.statusLine(parcel, Locale.ENGLISH, style, room, wraps)
+        val whole = "$status · expected tomorrow, 14:00–16:00"
+        assertEquals(whole, line(width(whole), parcel).text)
+        assertEquals("Expected tomorrow, 14:00–16:00", line(width(whole) - 1.dp, parcel).text)
+        val smaller = line(width("Expected tomorrow, 14:00–16:00") * 0.85f, parcel)
+        assertEquals("Expected tomorrow, 14:00–16:00", smaller.text)
+        assertTrue(smaller.points < type.points(style))
+        assertEquals("Expected tomorrow", line(width("Expected tomorrow, 14:00–16:00") * 0.75f, parcel).text)
+        assertEquals("Expected\ntomorrow", line(width("Expected tomorrow") * 0.75f, parcel).text)
+        assertEquals("Expected tomorrow", line(width("Expected tomorrow") * 0.75f, parcel, wraps = false).text)
+
+        val stage = parcel.copy(dayAlone = null)
+        assertEquals(status, line(width(whole) - 1.dp, stage).text)
+        assertEquals("Delivering", line(width(status) * 0.75f, stage).text)
+        assertEquals("Out for\ndelivery", line(width("Delivering") * 0.72f, stage).text)
+        assertTrue(rowDescription(parcel).endsWith("$status, expected tomorrow, 14:00–16:00"))
+    }
+
+    /**
+     * The day a parcel is expected shows whole at every size a phone gives the widget, the narrowest two cells by two
+     * included, in every language, at the usual text and the largest a widget takes: in the widest words a year's days
+     * and hours make, on a card, on two side by side, on a pass and in a row, with the new-update dot. On a card the
+     * parcel's name stands under Pip.
+     */
+    @Test
+    fun everyDayShowsWholeInEveryLanguage() {
+        val cut = mutableListOf<String>()
+        val overPip = mutableListOf<String>()
+        for (scale in listOf(1f, 1.3f)) {
+            val type = WidgetText(fontScaled(scale))
+            for (language in AppLanguage.entries) {
+                val list = sampleList(language)
+                for (parcel in widestDays(language, type)) {
+                    val day = parcel.day ?: parcel.detail
+                    fun check(line: FittedLine?, room: Dp, where: String) {
+                        val shown = line?.text.orEmpty().replace("日\n", "日").replace('\n', ' ')
+                        val said = shown.contains(day, ignoreCase = true) || shown.contains(parcel.detail, ignoreCase = true)
+                        if (!said || line == null || type.lines(line.text, line.points, FontWeight.Normal, room) > line.lines) cut += "${language.rawValue} at $scale, $where: $shown"
+                    }
+                    fun checkName(card: CardWords, width: Dp, height: Dp) {
+                        val frame = DeliveryWidgetPictures.frame(card.shape)
+                        val pip = (frame.floor * minOf(1.0, width.value / frame.size.width)).dp
+                        val margin = (width - card.markRoom) / 2
+                        val name = height - margin - card.lines.fold(card.label.height + card.spacing) { words, line -> words + line.height }
+                        // The room a line has over its letters.
+                        if (name + 3.5.dp < pip) overPip += "${language.rawValue} at $scale, $width: $name, $pip"
+                    }
+                    for (side in listOf(148.dp, 158.dp, 179.dp)) {
+                        val room = DpSize(side - 32.dp, side - 32.dp)
+                        val card = CardWords(parcel, requireNotNull(parcel.card), DeliveryWidgetPicture.Small, room, type, language.rawValue)
+                        check(card.lines.last(), room.width, "card $side")
+                        checkName(card, side, side)
+                        val rows = sections(list.copy(parcels = List(3) { parcel }), DpSize(side, side), type)
+                        check(rows.layout.line(parcel), rows.layout.words - parcel.dotRoom, "row $side")
+                    }
+                    val half = DpSize(129.dp, 106.dp)
+                    val card = CardWords(parcel, requireNotNull(parcel.card), DeliveryWidgetPicture.Half, half, type, language.rawValue)
+                    check(card.lines.last(), half.width, "half card")
+                    checkName(card, 149.dp, 126.dp)
+                    // Under a long name in two columns, and beside one in a large widget.
+                    for (size in listOf(LIST_THREE_BY_TWO, DpSize(280.dp, 319.dp), LIST_LARGE)) {
+                        val rows = sections(list.copy(parcels = List(8) { parcel.copy(label = "A parcel with quite a long name of its own") }), size, type)
+                        val (line, points, room) = drawnLine(rows.rows.first(), rows.layout)
+                        check(FittedLine(line, points, 1 + line.count { it == '\n' }, 0.dp), room + 0.5.dp, "row in $size")
+                    }
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), cut)
+        assertEquals(emptyList<String>(), overPip)
+    }
+
+    /** An accepted parcel with each of the widest days a year holds, in `type`: a day, a window's days before it begins and since, and hours. */
+    private fun widestDays(language: AppLanguage, type: WidgetText): List<DeliveryWidgetParcel> {
+        val copy = Localizer(language, systemUses24HourTime = false)
+        val list = sampleList(language)
+        val status = copy.text(TrackingStage.Accepted.localizationKey)
+        val short = copy.widgetShortStatus(TrackingStage.Accepted.localizationKey, status)
+        fun expected(words: String) = copy.text("parcel.expectedDay", mapOf("date" to words))
+        val today = LocalDate.of(2026, 1, 1)
+        val days = (0L..363L).map { today.plusDays(it) }
+        fun moment(day: LocalDate, hour: Int) = day.atTime(hour, 0).atZone(ZoneId.systemDefault()).toOffsetDateTime()
+        fun at(day: LocalDate, hour: Int) = moment(day, hour).toString()
+        val now = moment(today, 9).toInstant()
+        return listOf<(LocalDate) -> Pair<String?, String>>(
+            { null to it.toString() },
+            { today.minusDays(1).toString() to it.toString() },
+            { it.toString() to it.plusDays(1).toString() },
+            { at(it, 10) to at(it, 12) },
+        ).map { window ->
+            days.map(window).map { (from, to) -> expected(copy.deliveryEstimate(from, to, now)) to expected(copy.deliveryEstimateDay(from, to, now)) }
+                .maxBy { (_, alone) -> type.width(alone, 12f, FontWeight.Normal).value }
+                .let { (detail, alone) ->
+                    list.parcels.first().copy(
+                        detail = detail, day = alone.takeIf { it != detail }, dayAlone = true, newUpdate = true, peekAi = null, section = ParcelSectionKind.Active.rawValue,
+                        stage = DeliveryWidgetStage.of(TrackingStage.Accepted, status, short),
+                        card = DeliveryWidgetCard(listOf("#e6deef", "#292235"), listOf("#23093f", "#c1add7"), status, "card", 2.0),
+                    )
+                }
+        }
     }
 
     /**
@@ -621,16 +722,10 @@ class ParcelsWidgetTest {
                         assertTrue("${parcel.listName} at $size", name + end.gap + parcel.dotRoom + end.width <= layout.words)
                         assertTrue("${parcel.listName} at $size: ${end.line}", layout.type.lines(end.line, end.points, FontWeight.Normal, end.width + 0.5.dp) <= 1)
                     } else {
-                        val room = layout.words - parcel.dotRoom
-                        val line = fittingLine(parcel, layout, room)
-                        val points = linePoints(layout, line, room)
-                        // What fitted without the dot fits beside it.
-                        val alone = fittingLine(parcel.copy(newUpdate = null), layout, layout.words)
-                        if (layout.type.lines(alone, layout.statusPoints, FontWeight.Normal, layout.words) <= 1) {
-                            assertTrue("${parcel.listName} at $size: $line", layout.type.lines(line, points, FontWeight.Normal, room) <= 1)
-                            if (points < layout.statusPoints) smaller += 1
-                        }
-                        assertTrue(points >= layout.statusPoints * 0.8f - 0.01f)
+                        val line = layout.line(parcel)
+                        assertTrue("${parcel.listName} at $size: ${line.text}", layout.type.lines(line.text, line.points, FontWeight.Normal, layout.words - parcel.dotRoom) <= line.lines)
+                        if (line.points < layout.line(parcel.copy(newUpdate = null)).points) smaller += 1
+                        assertTrue(line.points >= leastPoints(layout.statusStyle) - 0.01f)
                     }
                 }
             }
@@ -670,9 +765,9 @@ class ParcelsWidgetTest {
     }
 
     /**
-     * A row's line too long for its column takes a smaller size, down to 0.8 of it, before it is cut short, dot or none:
-     * three cells by two, two narrow columns, at the largest text a widget takes, in every language. A line that fits
-     * at a smaller size takes it ("Out for delivery", cut short at its own size); one that still doesn't stands at 0.8.
+     * A row's line too long for its column takes a smaller size, down to 0.8 of its size at the usual text, rather than
+     * being cut short: three cells by two, two narrow columns, at the largest text a widget takes, in every language. A
+     * line that fits at a smaller size takes it ("Out for delivery", cut short at its own size).
      */
     @Test
     fun aLineTooLongForItsColumnTakesASmallerSize() {
@@ -683,25 +778,21 @@ class ParcelsWidgetTest {
             val layout = sections.layout
             assertFalse(layout.lineRows)
             for (parcel in sections.rows) {
-                val line = fittingLine(parcel, layout, layout.words)
-                val points = linePoints(layout, line, layout.words)
-                val fits = type.lines(line, points, FontWeight.Normal, layout.words) <= 1
-                assertTrue("${language.rawValue}: $line at $points", fits || points <= layout.statusPoints * 0.8f + 0.01f)
-                assertTrue("${language.rawValue}: $line at $points", points >= layout.statusPoints * 0.8f - 0.01f)
-                if (fits && type.lines(line, layout.statusPoints, FontWeight.Normal, layout.words) > 1) smaller += 1
-                if (language == AppLanguage.En && line == "Out for delivery") {
-                    assertTrue(type.lines(line, layout.statusPoints, FontWeight.Normal, layout.words) > 1)
-                    assertTrue(fits && points < layout.statusPoints)
-                }
+                val line = layout.line(parcel)
+                val what = "${language.rawValue}: ${line.text} at ${line.points}"
+                assertTrue(what, type.lines(line.text, line.points, FontWeight.Normal, layout.words - parcel.dotRoom) <= line.lines)
+                assertTrue(what, line.points >= leastPoints(layout.statusStyle) - 0.01f)
+                if (line.points < layout.statusPoints) smaller += 1
+                if (language == AppLanguage.En && line.text == "Out for delivery") assertTrue(line.points < layout.statusPoints)
             }
         }
         assertTrue(smaller > 0)
         // A line that fits keeps the layout's size.
         val roomy = sections(sample, LIST_MEDIUM)
         for (parcel in roomy.rows) {
-            val line = fittingLine(parcel, roomy.layout, roomy.layout.words)
-            if (roomy.layout.type.lines(line, roomy.layout.statusPoints, FontWeight.Normal, roomy.layout.words) <= 1) {
-                assertEquals(roomy.layout.statusPoints, linePoints(roomy.layout, line, roomy.layout.words))
+            val line = roomy.layout.line(parcel)
+            if (roomy.layout.type.lines(line.text, roomy.layout.statusPoints, FontWeight.Normal, roomy.layout.words - parcel.dotRoom) <= 1) {
+                assertEquals(roomy.layout.statusPoints, line.points)
             }
         }
     }
@@ -758,8 +849,7 @@ class ParcelsWidgetTest {
     private fun drawnLine(parcel: DeliveryWidgetParcel, layout: ListLayout): Triple<String, Float, Dp> {
         if (layout.lineRows) return lineRowEnd(parcel, layout).let { Triple(it.line, it.points, it.width) }
         val room = layout.words - parcel.dotRoom
-        val line = fittingLine(parcel, layout, room)
-        return Triple(line, linePoints(layout, line, room), room)
+        return layout.line(parcel).let { Triple(it.text, it.points, room) }
     }
 
     /**

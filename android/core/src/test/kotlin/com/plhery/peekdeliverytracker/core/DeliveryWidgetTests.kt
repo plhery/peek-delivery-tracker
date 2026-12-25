@@ -695,22 +695,88 @@ class DeliveryWidgetTests {
     }
 
     /**
+     * Words too long for a widget's line take two: the hours their own, else as even as the spaces allow. In the
+     * narrowest rows a day takes three.
+     */
+    @Test
+    fun aWidgetsLongWordsBreakIntoTwoLines() {
+        for ((words, lines) in listOf(
+            "Expected Wed 30 Dec, 14:00–16:00" to listOf("Expected Wed 30 Dec,\n14:00–16:00", "Expected Wed 30\nDec, 14:00–16:00"),
+            "Recebida pela transportadora" to listOf("Recebida pela\ntransportadora"),
+            "Expected by tomorrow" to listOf("Expected\nby tomorrow"),
+            "预计今天 14:00–16:00送达" to listOf("预计今天\n14:00–16:00送达"),
+            "预计10月10日周六送达" to listOf("预计10月10日\n周六送达"),
+            "Angekündigt" to emptyList(), "请检查运单号" to emptyList(), "" to emptyList(),
+        )) {
+            assertEquals(lines, words.onTwoLines)
+        }
+        assertEquals(listOf("Ожидается\nдо завтра\nвключительно"), "Ожидается до завтра включительно".onThreeLines)
+        assertEquals(emptyList<String>(), "Expected tomorrow".onThreeLines)
+    }
+
+    /**
+     * For a widget's line too narrow for all of it, the app also publishes the day without its hours or a window's first
+     * day, at each midnight, and the stage in its shorter words, where they differ.
+     */
+    @Test
+    fun theAppPublishesAWidgetsShorterWords() {
+        val saved = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Zurich"))
+        try {
+            val localizer = Localizer(AppLanguage.En)
+            val thursday = Instant.parse("2026-11-12T08:00:00Z")
+            val friday = Instant.parse("2026-11-12T23:00:00Z") // midnight in Zurich
+            fun published(stage: TrackingStage, from: String?, to: String?): DeliveryWidgetParcel {
+                val id = UUID.randomUUID()
+                val parcel = ParcelLogicTestFixtures.makeParcel(id = id, events = listOf(ParcelLogicTestFixtures.event(id, stage, "2026-11-12T07:00:00Z")))
+                    .copy(expectedDelivery = to, carrierData = CarrierData(expectedDeliveryFrom = from))
+                return ParcelStore.widgetOrder(listOf(parcel), localizer, thursday).single()
+            }
+
+            val hours = published(TrackingStage.Accepted, from = "2026-11-13T14:00:00+01:00", to = "2026-11-13T16:00:00+01:00")
+            assertEquals("expected tomorrow, 14:00–16:00", hours.detail)
+            assertEquals("expected tomorrow", hours.day)
+            assertFalse(hours.isBetweenDays)
+            assertEquals("Received by carrier", hours.stage?.status)
+            assertEquals("With carrier", hours.stage?.short)
+            assertEquals("expected today, 14:00–16:00", hours.worded(friday).detail)
+            assertEquals("expected today", hours.worded(friday).day)
+
+            val window = published(TrackingStage.InTransit, from = "2026-11-13", to = "2026-11-16")
+            assertEquals("expected tomorrow – Mon 16 Nov", window.detail)
+            assertEquals("expected by Mon 16 Nov", window.day)
+            assertTrue(window.isBetweenDays)
+            assertNull("The same words", window.stage?.short)
+            // Once the window has begun, the day says all there is.
+            assertEquals("expected by Mon 16 Nov", window.worded(friday).detail)
+            assertNull(window.worded(friday).day)
+
+            val day = published(TrackingStage.Accepted, from = null, to = "2026-11-13")
+            assertEquals("expected tomorrow", day.detail)
+            assertNull(day.day)
+            assertNull(published(TrackingStage.Accepted, from = null, to = null).day)
+        } finally {
+            TimeZone.setDefault(saved)
+        }
+    }
+
+    /**
      * The Parcels widget shows as many rows as fit, trying the most first: four parcels in a small widget are four rows
-     * where they fit, in smaller type if they must, before three and a line for the fourth. A large widget's rows keep
-     * the usual type.
+     * where they fit, in smaller type if they must, the days that take two lines last, before three and a line for the
+     * fourth. A large widget's rows keep the usual type.
      */
     @Test
     fun theParcelsWidgetShowsAsManyRowsAsFitBeforeCountingTheOthers() {
-        fun rows(layouts: Iterable<DeliveryWidgetList.Layout>) = layouts.map { "${it.rows}${if (it.compact) " smaller" else ""}" }
+        fun rows(layouts: Iterable<DeliveryWidgetList.Layout>) = layouts.map { "${it.rows}${if (it.compact) " smaller" else ""}${if (it.smallDays) ", days too" else ""}" }
 
         assertEquals(
-            listOf("4", "4 smaller", "3", "3 smaller", "2", "2 smaller", "1", "1 smaller"),
-            rows(DeliveryWidgetList.layouts(4, DeliveryWidgetList.Size.Small)),
+            listOf("2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too"),
+            rows(DeliveryWidgetList.layouts(2, DeliveryWidgetList.Size.Small)),
         )
-        assertEquals(listOf("9", "9 smaller", "8", "8 smaller"), rows(DeliveryWidgetList.layouts(9, DeliveryWidgetList.Size.Medium).take(4)))
+        assertEquals(listOf("9", "9 smaller", "9 smaller, days too", "8"), rows(DeliveryWidgetList.layouts(9, DeliveryWidgetList.Size.Medium).take(4)))
         val large = DeliveryWidgetList.layouts(18, DeliveryWidgetList.Size.Large)
         assertEquals((18 downTo 1).toList(), large.map { it.rows })
-        assertFalse(large.any { it.compact })
+        assertFalse(large.any { it.compact || it.smallDays })
         // However many parcels are listed, the widget measures a bounded number of layouts.
         for (size in DeliveryWidgetList.Size.entries) {
             assertEquals(DeliveryWidgetList.Layout(size.mostRows, compact = false), DeliveryWidgetList.layouts(1_000, size).first())
@@ -729,18 +795,21 @@ class DeliveryWidgetTests {
                 when (fit) {
                     DeliveryWidgetList.Fit.Passes -> "passes"
                     is DeliveryWidgetList.Fit.Rows ->
-                        "${fit.layout.rows}${if (fit.layout.compact) " smaller" else ""}${if (fit.layout.oneColumn) " in one column" else ""}"
+                        "${fit.layout.rows}${if (fit.layout.compact) " smaller" else ""}${if (fit.layout.smallDays) ", days too" else ""}" +
+                            if (fit.layout.oneColumn) " in one column" else ""
                 }
             }
         val passes = DeliveryWidgetList.Design.Passes
-        assertEquals(listOf("passes", "2", "2 smaller", "1", "1 smaller"), fits(passes, 2, DeliveryWidgetList.Size.Small))
         assertEquals(
-            listOf("passes", "3", "3 smaller", "3 smaller in one column", "2", "2 smaller", "1", "1 smaller"),
-            fits(passes, 3, DeliveryWidgetList.Size.Medium),
+            listOf("passes", "2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too"),
+            fits(passes, 2, DeliveryWidgetList.Size.Small),
         )
         assertEquals(
-            listOf("passes", "4", "4 smaller", "4 smaller in one column", "3", "3 smaller", "2", "2 smaller", "1", "1 smaller"),
-            fits(passes, 4, DeliveryWidgetList.Size.Medium),
+            listOf(
+                "passes", "3", "3 smaller", "3 smaller, days too", "3 smaller in one column",
+                "2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too",
+            ),
+            fits(passes, 3, DeliveryWidgetList.Size.Medium),
         )
         assertEquals(listOf("passes", "6", "5", "4", "3", "2", "1"), fits(passes, 6, DeliveryWidgetList.Size.Large))
         for (size in DeliveryWidgetList.Size.entries) {

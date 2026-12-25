@@ -7,6 +7,9 @@ struct DeliveryWidgetParcel: Codable, Equatable, Hashable, Identifiable, Sendabl
     let trackingNumber: String
     /// When it is expected ("expected today") or arrived ("today"), as the app words it when it publishes; else its status.
     var detail: String
+    /// The day `detail` names without its hours or a window's first day ("expected by Sun 27 Dec"), for a line too narrow
+    /// for them. None where it says the same, or from an app that didn't publish it.
+    var day: String? = nil
     /// Whether it is out for delivery on a round that has not ended (`isOnDeliveryRound`): the widgets put it first, with
     /// the bicycle.
     var isOutForDelivery: Bool
@@ -65,6 +68,7 @@ struct DeliveryWidgetParcel: Codable, Equatable, Hashable, Identifiable, Sendabl
 struct DeliveryWidgetWording: Codable, Equatable, Hashable, Sendable {
     let from: Date
     let detail: String
+    var day: String? = nil
     var section: String? = nil
     var nextUp: Bool? = nil
 
@@ -84,7 +88,7 @@ struct DeliveryWidgetWording: Codable, Equatable, Hashable, Sendable {
 
     /// Whether it words the parcel as `other` does, from whichever moment.
     func says(as other: DeliveryWidgetWording) -> Bool {
-        detail == other.detail && section == other.section && nextUp == other.nextUp
+        detail == other.detail && day == other.day && section == other.section && nextUp == other.nextUp
     }
 }
 
@@ -132,13 +136,6 @@ enum DeliveryWidgetDays {
         return (1...max(count, 1)).compactMap { calendar.date(byAdding: .day, value: $0, to: today).map(calendar.startOfDay(for:)) }
     }
 
-    /// The detail's words at each of `midnights` where they change from those before.
-    static func later(than detail: String, at midnights: [Date], _ words: (Date) -> String) -> [DeliveryWidgetWording]? {
-        later(than: DeliveryWidgetWording(from: .distantPast, detail: detail), at: midnights) {
-            DeliveryWidgetWording(from: $0, detail: words($0))
-        }
-    }
-
     /// The parcel's wording at each of `midnights` where it changes from the one before.
     static func later(
         than first: DeliveryWidgetWording, at midnights: [Date], _ wording: (Date) -> DeliveryWidgetWording
@@ -171,6 +168,9 @@ struct DeliveryWidgetStage: Codable, Equatable, Hashable, Sendable {
     let status: String
     let symbol: String
     let tint: [String]
+    /// The status in shorter words, for a line too narrow for it ("With carrier"). None where they are the same, the
+    /// status has none, or from an app that didn't publish them.
+    var short: String? = nil
 }
 
 /// A parcel's card as the widget shows it. A widget has too little memory to draw the map, so the app draws the card's
@@ -193,6 +193,16 @@ enum DeliveryWidgetPicture: String, CaseIterable, Sendable {
     case mark, small, half, wide
 
     static let routes: [DeliveryWidgetPicture] = [.small, .half, .wide]
+
+    /// How far down a card Pip may stand on its route, as a share of the card's width: the card's words start under him.
+    /// None on a whole medium widget's, whose words stand beside him.
+    var pipFloor: Double? {
+        switch self {
+        case .small: 84.0 / 170
+        case .half: 70.0 / 162
+        case .mark, .wide: nil
+        }
+    }
 
     static func folder(appGroupIdentifier: String) -> URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier)?
@@ -393,14 +403,19 @@ enum DeliveryWidgetList {
         /// In a medium widget, down one column with each row on one line, as in a large widget, and without the headings,
         /// as in a small one, rather than in two columns.
         var oneColumn = false
+        /// A day on two lines is no larger than at the usual text size, and a stage stays on one.
+        var smallDays = false
     }
 
     /// The layouts a widget tries for `count` parcels, the first that fits being the one it shows: the most rows first,
-    /// each in the usual type, then in a small or medium widget in smaller type, as more rows win over larger type. The
-    /// rows then show every parcel, or the room under the last is shorter than another row.
+    /// each in the usual type, then in a small or medium widget in smaller type, and with the days that take two lines
+    /// smaller still, as more rows win over larger type. The rows then show every parcel, or the room under the last is
+    /// shorter than another row.
     static func layouts(count: Int, size: Size) -> [Layout] {
         stride(from: min(size.mostRows, count), through: 1, by: -1).flatMap { rows in
-            [Layout(rows: rows, compact: false)] + (size == .large ? [] : [Layout(rows: rows, compact: true)])
+            [Layout(rows: rows, compact: false)] + (size == .large ? [] : [
+                Layout(rows: rows, compact: true), Layout(rows: rows, compact: true, smallDays: true),
+            ])
         }
     }
 
@@ -459,6 +474,33 @@ extension String {
     func openingLine(in locale: Locale) -> String {
         prefix(1).uppercased(with: locale) + dropFirst()
     }
+
+    /// The words on two lines, the hours on the second ("Expected Wed 30 Dec," over "14:00–16:00"), then as even as the
+    /// spaces allow ("Received" over "by carrier"). A date Chinese writes without a space breaks before its weekday
+    /// ("预计10月10日" over "周六送达"). None for a single word.
+    var onTwoLines: [String] {
+        if !contains(" ") {
+            return range(of: "日周").map { [replacingCharacters(in: $0, with: "日\n周")] } ?? []
+        }
+        let spaces = indices.filter { self[$0] == " " }
+        func longer(_ space: Index) -> Int { Swift.max(distance(from: startIndex, to: space), distance(from: space, to: endIndex) - 1) }
+        let hours = spaces.last { $0 > startIndex && self[index(before: $0)] == "," }
+        let even = spaces.min { longer($0) < longer($1) }
+        return [hours, even].compactMap(\.self).map { self[..<$0] + "\n" + self[index(after: $0)...] }
+    }
+
+    /// The words on three lines as even as the spaces allow, for the narrowest rows ("Ожидается" over "до завтра" over
+    /// "включительно"). None for fewer than three words.
+    var onThreeLines: [String] {
+        let words = split(separator: " ")
+        let ways = words.indices.dropFirst().flatMap { second in
+            words.indices.dropFirst(second + 1).map { third in
+                [words[..<second], words[second..<third], words[third...]].map { $0.joined(separator: " ") }
+            }
+        }
+        func widest(_ lines: [String]) -> Int { lines.map(\.count).max() ?? 0 }
+        return ways.min { widest($0) < widest($1) }.map { [$0.joined(separator: "\n")] } ?? []
+    }
 }
 
 extension DeliveryWidgetParcel {
@@ -470,7 +512,7 @@ extension DeliveryWidgetParcel {
         let roundOver = roundEndsAt.map { $0 <= date } ?? false
         if roundOver { parcel.isOutForDelivery = false }
         if let wording = later?.last(where: { $0.midnight() <= date }) {
-            parcel.detail = wording.detail
+            (parcel.detail, parcel.day) = (wording.detail, wording.day)
             parcel.section = wording.section ?? section
             parcel.nextUp = wording.nextUp ?? nextUp
         }
@@ -487,6 +529,9 @@ extension DeliveryWidgetParcel {
 
     /// The name the widget gives the parcel: its own, else its carrier's.
     var listName: String { named == false ? carrier : label }
+
+    /// Whether `detail` names both ends of a window between days, as the app writes one: "expected tomorrow – Wed 30 Dec".
+    var isBetweenDays: Bool { detail.contains(" – ") }
 
     /// The parcel's stage, and the day it is expected or arrived when the app knows one. Published by an app that
     /// didn't publish the stage, the parcel reads as its detail.

@@ -208,6 +208,10 @@ class LocalizationTests {
         // The parcel's page gives the window whole, dating both ends once its first day has passed.
         assertEquals("today – Fri 6 Nov", localizer.deliveryWindow("2026-11-04", "2026-11-06", now))
         assertEquals("Tue 3 Nov – Fri 6 Nov", localizer.deliveryWindow("2026-11-03", "2026-11-06", now))
+        // Where a line has room for one day, its last.
+        assertEquals("by Fri 6 Nov", localizer.deliveryEstimateDay("2026-11-05", "2026-11-06", now))
+        assertEquals("by tomorrow", localizer.deliveryEstimateDay("2026-11-04", "2026-11-05", now))
+        assertEquals("Fri 6 Nov", localizer.deliveryEstimateDay(null, "2026-11-06", now))
         val by = listOf(
             Triple(AppLanguage.De, "bis Fr 6. Nov", "bis morgen"), Triple(AppLanguage.Fr, "d’ici ven 6 nov", "d’ici demain"),
             Triple(AppLanguage.Es, "a más tardar el vie 6 nov", "a más tardar mañana"), Triple(AppLanguage.Pl, "do pt 6 lis", "do jutra"),

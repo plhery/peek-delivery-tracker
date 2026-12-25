@@ -552,12 +552,23 @@ class Localizer(
     fun deliveryEstimate(from: String?, to: String, now: Instant = AppClock.now()): String {
         val today = today(now)
         val days = windowDays(from, to)
-        if (days == null || days.first > today || days.second < today) return deliveryWindow(from, to, now)
-        return when (days.second) {
-            today -> text("time.today")
-            today.plusDays(1) -> text("parcel.byTomorrow")
-            else -> text("parcel.byDate", mapOf("date" to shortDate(dayStart(days.second), now)))
-        }
+        return if (days == null || days.first > today || days.second < today) deliveryWindow(from, to, now) else byDay(days.second, now)
+    }
+
+    /**
+     * The estimate by its day alone, for a line with no room for its hours or both ends of its window: "tomorrow", "by
+     * Fri 6 Nov".
+     */
+    fun deliveryEstimateDay(from: String?, to: String, now: Instant = AppClock.now()): String {
+        windowDays(from, to)?.let { return byDay(it.second, now) }
+        return DateParser.deliveryDate(to)?.let { deliveryDate(it, now) } ?: to
+    }
+
+    /** The day a window ends: "today", "by tomorrow", "by Fri 6 Nov". */
+    private fun byDay(last: LocalDate, now: Instant): String = when (last) {
+        today(now) -> text("time.today")
+        today(now).plusDays(1) -> text("parcel.byTomorrow")
+        else -> text("parcel.byDate", mapOf("date" to shortDate(dayStart(last), now)))
     }
 
     fun relativeTime(from: String, now: Instant = AppClock.now()): String {
@@ -851,6 +862,16 @@ class Localizer(
     fun parcelExpectedDay(parcel: Parcel, now: Instant = AppClock.now()): String? {
         val date = parcelDeliveryEstimate(parcel, now) ?: return null
         return text("parcel.expectedDay", mapOf("date" to date))
+    }
+
+    /**
+     * [parcelExpectedDay] by its day alone ([deliveryEstimateDay]), for a widget's line too narrow for it: "expected
+     * tomorrow". None where that says the same.
+     */
+    fun parcelExpectedDayAlone(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        val value = shownEstimate(parcel, now) ?: return null
+        val day = deliveryEstimateDay(parcel.carrierData?.expectedDeliveryFrom, value, now)
+        return if (day == parcelDeliveryEstimate(parcel, now)) null else text("parcel.expectedDay", mapOf("date" to day))
     }
 
     /** The estimate the parcel's page gives, with a window of days whole. */

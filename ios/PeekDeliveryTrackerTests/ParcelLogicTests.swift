@@ -1940,18 +1940,20 @@ final class ParcelLogicTests: XCTestCase {
     }
 
     /// The Parcels widget shows as many rows as fit, trying the most first: four parcels in a small widget are four rows
-    /// where they fit, in smaller type if they must, before three and a line for the fourth. A large widget's rows keep
-    /// the usual type.
+    /// where they fit, in smaller type if they must, the days that take two lines last, before three and a line for the
+    /// fourth. A large widget's rows keep the usual type.
     func testParcelsWidgetShowsAsManyRowsAsFitBeforeCountingTheOthers() {
         typealias Layout = DeliveryWidgetList.Layout
-        func rows(_ layouts: some Collection<Layout>) -> [String] { layouts.map { "\($0.rows)\($0.compact ? " smaller" : "")" } }
+        func rows(_ layouts: some Collection<Layout>) -> [String] {
+            layouts.map { "\($0.rows)\($0.compact ? " smaller" : "")\($0.smallDays ? ", days too" : "")" }
+        }
 
-        XCTAssertEqual(rows(DeliveryWidgetList.layouts(count: 4, size: .small)),
-                       ["4", "4 smaller", "3", "3 smaller", "2", "2 smaller", "1", "1 smaller"])
-        XCTAssertEqual(rows(DeliveryWidgetList.layouts(count: 9, size: .medium).prefix(4)), ["9", "9 smaller", "8", "8 smaller"])
+        XCTAssertEqual(rows(DeliveryWidgetList.layouts(count: 2, size: .small)),
+                       ["2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too"])
+        XCTAssertEqual(rows(DeliveryWidgetList.layouts(count: 9, size: .medium).prefix(4)), ["9", "9 smaller", "9 smaller, days too", "8"])
         let large = DeliveryWidgetList.layouts(count: 18, size: .large)
         XCTAssertEqual(large.map(\.rows), Array((1...18).reversed()))
-        XCTAssertFalse(large.contains(where: \.compact))
+        XCTAssertFalse(large.contains { $0.compact || $0.smallDays })
         // However many parcels are listed, the widget measures a bounded number of layouts.
         for size in DeliveryWidgetList.Size.allCases {
             XCTAssertEqual(DeliveryWidgetList.layouts(count: 1_000, size: size).first, Layout(rows: size.mostRows, compact: false))
@@ -1967,15 +1969,14 @@ final class ParcelLogicTests: XCTestCase {
                 switch fit {
                 case .passes: "passes"
                 case let .rows(layout):
-                    "\(layout.rows)\(layout.compact ? " smaller" : "")\(layout.oneColumn ? " in one column" : "")"
+                    "\(layout.rows)\(layout.compact ? " smaller" : "")\(layout.smallDays ? ", days too" : "")\(layout.oneColumn ? " in one column" : "")"
                 }
             }
         }
-        XCTAssertEqual(fits(.passes, 2, .small), ["passes", "2", "2 smaller", "1", "1 smaller"])
+        XCTAssertEqual(fits(.passes, 2, .small), ["passes", "2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too"])
         XCTAssertEqual(fits(.passes, 3, .medium),
-                       ["passes", "3", "3 smaller", "3 smaller in one column", "2", "2 smaller", "1", "1 smaller"])
-        XCTAssertEqual(fits(.passes, 4, .medium),
-                       ["passes", "4", "4 smaller", "4 smaller in one column", "3", "3 smaller", "2", "2 smaller", "1", "1 smaller"])
+                       ["passes", "3", "3 smaller", "3 smaller, days too", "3 smaller in one column",
+                        "2", "2 smaller", "2 smaller, days too", "1", "1 smaller", "1 smaller, days too"])
         XCTAssertEqual(fits(.passes, 6, .large), ["passes", "6", "5", "4", "3", "2", "1"])
         for size in DeliveryWidgetList.Size.allCases {
             for count in 1...8 {
@@ -2045,6 +2046,100 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual("明天".openingLine(in: Locale(identifier: "zh-Hans")), "明天")
         XCTAssertEqual("In transit".openingLine(in: Locale(identifier: "en")), "In transit")
         XCTAssertEqual("".openingLine(in: Locale(identifier: "en")), "")
+    }
+
+    /// Words too long for a widget's line take two: the hours their own, else as even as the spaces allow. In the
+    /// narrowest rows a day takes three.
+    func testAWidgetsLongWordsBreakIntoTwoLines() {
+        for (words, lines) in [
+            ("Expected Wed 30 Dec, 14:00–16:00", ["Expected Wed 30 Dec,\n14:00–16:00", "Expected Wed 30\nDec, 14:00–16:00"]),
+            ("Recebida pela transportadora", ["Recebida pela\ntransportadora"]),
+            ("Expected by tomorrow", ["Expected\nby tomorrow"]),
+            ("预计今天 14:00–16:00送达", ["预计今天\n14:00–16:00送达"]),
+            ("预计10月10日周六送达", ["预计10月10日\n周六送达"]),
+            ("Angekündigt", []), ("请检查运单号", []), ("", []),
+        ] {
+            XCTAssertEqual(words.onTwoLines, lines)
+        }
+        XCTAssertEqual("Ожидается до завтра включительно".onThreeLines, ["Ожидается\nдо завтра\nвключительно"])
+        XCTAssertEqual("Expected tomorrow".onThreeLines, [])
+    }
+
+    /// On the narrowest small widget at the usual text size, the day an estimate gives, with its hours, shows whole on a
+    /// line or two in every language, a fifth smaller where it takes that.
+    @MainActor
+    func testASmallWidgetHasRoomForEveryDayInEveryLanguage() throws {
+        let calendar = Calendar.current
+        let now = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 1, day: 1, hour: 9)))
+        let font = UIFont.preferredFont(forTextStyle: .caption1, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let id = UUID()
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for days in 0..<365 {
+                let day = try XCTUnwrap(calendar.date(byAdding: .day, value: days, to: now))
+                func at(_ hour: Int) -> String {
+                    calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day).map { DateParser.isoString($0) } ?? ""
+                }
+                // The day alone, a window that has begun, and hours.
+                for (from, to) in [(nil, at(12).prefix(10)), ("2025-12-31", at(12).prefix(10)), (at(14), at(16)[...])] {
+                    var parcel = makeParcel(id: id, events: [event(id, .inTransit, "2025-12-31T08:00:00Z")])
+                    parcel.expectedDelivery = String(to)
+                    parcel.carrierData = CarrierData(expectedDeliveryFrom: from)
+                    let words = try XCTUnwrap(localizer.parcelExpectedDay(parcel, now: now)).openingLine(in: Locale(identifier: language.rawValue))
+                    let narrowest = ([words] + words.onTwoLines).map { wording in
+                        wording.components(separatedBy: "\n").map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+                    }.min() ?? 0
+                    XCTAssertLessThanOrEqual(narrowest * 0.84, 148 - 2 * 16, "\(language) \(words)")
+                }
+            }
+        }
+    }
+
+    /// For a widget's line too narrow for all of it, the app also publishes the day without its hours or a window's first
+    /// day, at each midnight, and the stage in its shorter words, where they differ.
+    @MainActor
+    func testTheAppPublishesAWidgetsShorterWords() throws {
+        let localizer = Localizer(systemUses24HourTime: { true })
+        localizer.language = .en
+        let calendar = Calendar.current
+        let thursday = try XCTUnwrap(DateParser.deliveryDate("2026-11-12"))
+        let friday = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: thursday))
+        let now = try XCTUnwrap(calendar.date(bySettingHour: 9, minute: 0, second: 0, of: thursday))
+        func published(_ stage: TrackingStage, from: String?, to: String?) throws -> DeliveryWidgetParcel {
+            let id = UUID()
+            var parcel = makeParcel(id: id, events: [event(id, stage, DateParser.isoString(now.addingTimeInterval(-3_600)))])
+            parcel.expectedDelivery = to
+            parcel.carrierData = CarrierData(expectedDeliveryFrom: from)
+            return try XCTUnwrap(ParcelStore.nextDeliveries(of: [parcel], localizer: localizer, now: now,
+                                                            midnights: DeliveryWidgetDays.midnights(after: now)).first)
+        }
+        func at(_ hour: Int) throws -> String {
+            DateParser.isoString(try XCTUnwrap(calendar.date(bySettingHour: hour, minute: 0, second: 0, of: friday)))
+        }
+
+        let hours = try published(.accepted, from: try at(14), to: try at(16))
+        XCTAssertEqual(hours.detail, "expected tomorrow, 14:00–16:00")
+        XCTAssertEqual(hours.day, "expected tomorrow")
+        XCTAssertFalse(hours.isBetweenDays)
+        XCTAssertEqual(hours.stage?.status, "Received by carrier")
+        XCTAssertEqual(hours.stage?.short, "With carrier")
+        XCTAssertEqual(hours.worded(at: friday).detail, "expected today, 14:00–16:00")
+        XCTAssertEqual(hours.worded(at: friday).day, "expected today")
+
+        let window = try published(.inTransit, from: "2026-11-13", to: "2026-11-16")
+        XCTAssertEqual(window.detail, "expected tomorrow – Mon 16 Nov")
+        XCTAssertEqual(window.day, "expected by Mon 16 Nov")
+        XCTAssertTrue(window.isBetweenDays)
+        XCTAssertNil(window.stage?.short, "The same words")
+        // Once the window has begun, the day says all there is.
+        XCTAssertEqual(window.worded(at: friday).detail, "expected by Mon 16 Nov")
+        XCTAssertNil(window.worded(at: friday).day)
+
+        let day = try published(.accepted, from: nil, to: "2026-11-13")
+        XCTAssertEqual(day.detail, "expected tomorrow")
+        XCTAssertNil(day.day)
+        XCTAssertNil(try published(.accepted, from: nil, to: nil).day)
     }
 
     /// The widget's last line counts the parcels left out in the form each language gives the count.

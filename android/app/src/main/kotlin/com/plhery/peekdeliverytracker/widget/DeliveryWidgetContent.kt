@@ -51,6 +51,8 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.semantics.contentDescription
+import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -62,10 +64,16 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetParcel
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPicture
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPictures
 import com.plhery.peekdeliverytracker.core.ExtensionLocalizer
+import com.plhery.peekdeliverytracker.core.isBetweenDays
+import com.plhery.peekdeliverytracker.core.listDayAlone
+import com.plhery.peekdeliverytracker.core.listLine
 import com.plhery.peekdeliverytracker.core.listShortStatus
 import com.plhery.peekdeliverytracker.core.listStatus
+import com.plhery.peekdeliverytracker.core.onThreeLines
+import com.plhery.peekdeliverytracker.core.onTwoLines
 import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.ui.symbols.drawSymbol
+import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -131,7 +139,7 @@ internal fun OneOrTwoCards(
     if (only != null) {
         val shape = if (isMedium(size)) DeliveryWidgetPicture.Wide else DeliveryWidgetPicture.Small
         val (parcel, card, art) = only
-        val words = CardWords(parcel, card, shape, room = size.inside(MARGIN), type, languageCode)
+        val words = CardWords(parcel, card, shape, room = size.inside(MARGIN), type, languageCode, hasRoute = art.route != null)
         Box(root().background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))) {
             CardBackground(art, shape, size)
             Box(GlanceModifier.fillMaxSize().padding(MARGIN)) { CardView(parcel, card, art, words) }
@@ -145,7 +153,7 @@ internal fun OneOrTwoCards(
             Row(GlanceModifier.fillMaxSize().padding(MARGIN)) {
                 cards.forEachIndexed { index, (parcel, card, art) ->
                     if (index > 0) Spacer(GlanceModifier.width(CARD_SPACING))
-                    val words = CardWords(parcel, card, DeliveryWidgetPicture.Half, room = half.inside(CARD_PADDING), type, languageCode)
+                    val words = CardWords(parcel, card, DeliveryWidgetPicture.Half, room = half.inside(CARD_PADDING), type, languageCode, hasRoute = art.route != null)
                     Box(
                         GlanceModifier.defaultWeight().fillMaxHeight().cornerRadius(14.dp).background(WidgetCardColors.pair(card.surface))
                             .clickable(openParcel(context, parcel)),
@@ -160,57 +168,107 @@ internal fun OneOrTwoCards(
 }
 
 /**
- * A card's words as they fit `room`, the card inside its padding: the label on two lines where the card is tall enough
- * for them, else one, shrunk to 0.82 of its style to fit them, and the status line shrunk to 0.8 to fit its one, past
- * the new-update dot where the parcel has one ([newUpdate]); under it Peek AI's phrase ([peekAi]) where the card holds
- * it with the label on one line at least.
+ * A card's words as they fit `room`, the card inside its padding: the name on two lines where the card is tall enough
+ * for them, else one, shrunk to 0.82 of its style to fit them; under it the status and the day on one line, past the
+ * new-update dot where the parcel has one ([newUpdate]), else each on a line of its own, the day whole ([line]); and
+ * Peek AI's phrase ([peekAi]) where the card holds it with the name on one line at least. A card with no room for all
+ * that keeps the day alone of a parcel whose day may stand for its stage ([DeliveryWidgetParcel.dayAlone]).
  */
 internal class CardWords(
     parcel: DeliveryWidgetParcel,
     card: DeliveryWidgetCard,
     val shape: DeliveryWidgetPicture,
-    room: DpSize,
+    private val room: DpSize,
     val type: WidgetText,
     languageCode: String,
+    hasRoute: Boolean = true,
 ) {
-    val half = shape == DeliveryWidgetPicture.Half
+    private val half = shape == DeliveryWidgetPicture.Half
+    private val locale = ExtensionLocalizer.locale(languageCode)
     val markHeight = markHeight(shape)
-    val status = if (card.status == parcel.detail) card.status else "${card.status} · ${parcel.detail}"
+    private val day = parcel.detail.takeIf { it != card.status }
 
-    /** Whether the status line starts with the new-update dot (#72). */
+    /** The status and the day on one line. */
+    val status = day?.let { "${card.status} · $it" } ?: card.status
+
+    /** Whether the status starts with the new-update dot (#72). */
     val newUpdate = parcel.newUpdate == true
-    private val statusWidth = room.width - if (newUpdate) parcel.dotRoom else 0.dp
-    private val statusStyle = type.points(if (half) IosTextStyle.Caption2 else IosTextStyle.Caption)
-    val statusPoints = type.fit(status, statusStyle, FontWeight.Normal, statusWidth, 1, 0.8f)
     val spacing = if (half) 2.dp else 3.dp
-    private val labelStyle = if (half) IosTextStyle.Subheadline else if (shape == DeliveryWidgetPicture.Wide) IosTextStyle.Title3 else IosTextStyle.Headline
-    private val statusHeight = type.height(status, statusPoints, FontWeight.Normal, statusWidth, 1)
+    private val statusStyle = if (half) IosTextStyle.Caption2 else IosTextStyle.Caption
 
     /** What TalkBack reads for the mark, the card's first words: "New update." before the carrier while the dot shows. */
     val markDescription: String = newUpdateSpoken(parcel, languageCode)?.takeIf { newUpdate }?.let { "$it ${parcel.carrier}" } ?: parcel.carrier
-    private val laid: Pair<FittedLine, PeekAiFit?> = run {
-        val labels = listOf(2, 1).map { lines -> FittedLine.of(parcel.label, labelStyle, FontWeight.Medium, room.width, lines, 0.82f, type) }
-        val peekAi = type.peekAiFit(parcel, languageCode, statusStyle, room.width)
-        val tries = peekAi?.let { fit -> labels.map { it to fit } }.orEmpty() + labels.map { it to null }
-        tries.firstOrNull { (label, fit) ->
-            markHeight + 4.dp + label.height + spacing + statusHeight + (fit?.let { spacing + it.height } ?: 0.dp) <= room.height
-        } ?: (labels.last() to null)
-    }
-    val label: FittedLine = laid.first
 
-    /** Peek AI's phrase under the status line, where the card holds it. */
-    val peekAi: PeekAiFit? = laid.second
+    /** `Face`: what the card shows of the parcel. */
+    private class Face(val label: FittedLine, val status: List<FittedLine>, val peekAi: PeekAiFit? = null)
+
+    private val face: Face = run {
+        val dotted = room.width - parcel.dotRoom
+        val short = parcel.listShortStatus
+
+        /** The day whole, its last day alone where it takes that, and without its hours on a card short of room (`wrapsSmaller`). */
+        fun days(width: Dp, wrapsSmaller: Boolean, largest: Float = type.points(statusStyle)): FittedLine? = day?.let {
+            val last = parcel.day.takeIf { parcel.isBetweenDays || wrapsSmaller } ?: it
+            type.line((listOf(it, last) + last.onTwoLines).map { words -> words.openingLine(locale) }, statusStyle, width, wrapsSmaller, largest)
+        }
+
+        fun status(wrapsSmaller: Boolean = false): List<FittedLine> {
+            val largest = if (wrapsSmaller) minOf(type.points(statusStyle), statusStyle.pointSize(DynamicTypeSize.Large)) else type.points(statusStyle)
+            val day = days(room.width, wrapsSmaller, largest)
+                ?: return listOf(type.line(listOf(card.status) + card.status.onTwoLines + short + short?.onTwoLines.orEmpty(), statusStyle, dotted, wrapsSmaller))
+            if (type.lines(status, largest * LINE_FLOOR, FontWeight.Normal, dotted) <= 1) return listOf(type.line(listOf(status), statusStyle, dotted, largest = largest))
+            return listOf(type.line(listOf(card.status, short) + card.status.onTwoLines, statusStyle, dotted, largest = largest), day)
+        }
+
+        val (two, one) = listOf(2, 1).map { lines ->
+            FittedLine.of(
+                parcel.label, type.points(if (half) IosTextStyle.Subheadline else if (shape == DeliveryWidgetPicture.Wide) IosTextStyle.Title3 else IosTextStyle.Headline),
+                FontWeight.Medium, room.width, lines, 0.82f, type,
+            )
+        }
+        val whole = status()
+        fun dayAlone(wrapsSmaller: Boolean = false) = days(dotted, wrapsSmaller)?.takeIf { parcel.dayAlone == true }?.let(::listOf)
+        val called = type.peekAiFit(parcel, languageCode, type.points(statusStyle), room.width)
+            ?.let { listOfNotNull(Face(two, whole, it), Face(one, whole, it), dayAlone()?.let { day -> Face(one, day, it) }) }.orEmpty()
+        val least = Face(one, dayAlone(wrapsSmaller = true) ?: status(wrapsSmaller = true))
+        val faces = called + listOfNotNull(Face(two, whole), Face(one, whole), dayAlone()?.let { Face(one, it) }, least)
+        val route = if (hasRoute && shape != DeliveryWidgetPicture.Wide) underPip() else MARK_GAP
+        faces.firstOrNull { face ->
+            val status = face.status.fold(0.dp) { height, line -> height + line.height }
+            markHeight + route + face.label.height + spacing + status + (face.peekAi?.let { spacing + it.height } ?: 0.dp) <= room.height
+        } ?: least
+    }
+    val label: FittedLine = face.label
+
+    /**
+     * How far under the mark the words start, for the parcel's name to keep off Pip, who stands on the route down to its
+     * `floor`: the name's line has a little room of its own over the letters. A wide card's words stand beside him.
+     */
+    private fun underPip(): Dp {
+        val margin = if (half) CARD_PADDING else MARGIN
+        val card = DpSize(room.width + margin * 2, room.height + margin * 2)
+        return maxOf((DeliveryWidgetPictures.frame(shape).floor * routeScale(shape, card)).dp - margin - markHeight - OVER_LETTERS, MARK_GAP)
+    }
+
+    /** The status, and the day where it takes a line of its own; the day alone where the card has no room for both. */
+    val lines: List<FittedLine> = face.status
+
+    /** What TalkBack reads for [lines] where they leave the status out. */
+    val spoken: String? = status.takeIf { lines.size == 1 && day != null && lines.single().text != status }
+
+    /** Peek AI's phrase under the status, where the card holds it. */
+    val peekAi: PeekAiFit? = face.peekAi
 
     /** The width the top row leaves the mark, which shrinks to it as `scaledToFit` shrinks the iPhone's. */
     val markRoom = room.width
 }
 
-/** A line of text at the size it fits its room, and how tall it stands. */
+/** Text at the size it fits its room, on `lines` lines, and how tall it stands. */
 internal class FittedLine(val text: String, val points: Float, val lines: Int, val height: Dp) {
     companion object {
-        fun of(text: String, style: IosTextStyle, weight: FontWeight, width: Dp, lines: Int, minimumScale: Float, type: WidgetText): FittedLine {
-            val points = type.fit(text, type.points(style), weight, width, lines, minimumScale)
-            return FittedLine(text, points, lines, type.height(text, points, weight, width, lines))
+        fun of(text: String, points: Float, weight: FontWeight, width: Dp, lines: Int, minimumScale: Float, type: WidgetText): FittedLine {
+            val fitting = type.fit(text, points, weight, width, lines, minimumScale)
+            return FittedLine(text, fitting, lines, type.height(text, fitting, weight, width, lines))
         }
     }
 }
@@ -224,13 +282,19 @@ internal class FittedLine(val text: String, val points: Float, val lines: Int, v
 internal fun CardBackground(art: WidgetCardArt, shape: DeliveryWidgetPicture, card: DpSize) {
     val drawn = art.route ?: return
     val frame = DeliveryWidgetPictures.frame(shape)
-    val scale = minOf(1.0, card.width.value / frame.size.width, card.height.value / frame.size.height)
+    val scale = routeScale(shape, card)
     val width = (frame.size.width * scale).dp
     val narrower = width < card.width - 1.dp
     val route = if (narrower) remember(drawn) { fadedSides(drawn.first, frame.size.width) to fadedSides(drawn.second, frame.size.width) } else drawn
     Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         DayNightPicture(route, R.layout.widget_route, GlanceModifier.width(width).height((frame.size.height * scale).dp), description = null)
     }
+}
+
+/** How large a card's route shows, of the size it was drawn at. */
+private fun routeScale(shape: DeliveryWidgetPicture, card: DpSize): Double {
+    val drawn = DeliveryWidgetPictures.frame(shape).size
+    return minOf(1.0, card.width.value / drawn.width, card.height.value / drawn.height)
 }
 
 /** A copy of `picture`, drawn `points` wide, fading out over its outer [SIDE_FADE] on each side. */
@@ -270,9 +334,9 @@ internal fun CardView(parcel: DeliveryWidgetParcel, card: DeliveryWidgetCard, ar
             style = TextStyle(color = WidgetCardColors.primary, fontWeight = FontWeight.Medium, fontSize = type.sp(words.label.points)),
         )
         Spacer(GlanceModifier.height(words.spacing))
-        Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (words.newUpdate) NewUpdateDot(WidgetCardColors.pair(card.ink, NEW_UPDATE_OPACITY))
-            Text(words.status, GlanceModifier.defaultWeight(), maxLines = 1, style = TextStyle(color = WidgetCardColors.pair(card.ink), fontSize = type.sp(words.statusPoints)))
+        words.lines.forEachIndexed { index, line ->
+            val dot = if (index == 0 && words.newUpdate) WidgetCardColors.pair(card.ink, NEW_UPDATE_OPACITY) else null
+            MarkedLine(line, WidgetCardColors.pair(card.ink), dot, type, spoken = words.spoken)
         }
         words.peekAi?.let {
             Spacer(GlanceModifier.height(words.spacing))
@@ -292,34 +356,104 @@ internal fun NewUpdateDot(color: ColorProvider) {
     Spacer(GlanceModifier.width(NEW_UPDATE_GAP))
 }
 
+/**
+ * `line` in `color`, after the new-update dot where the parcel has one (`dot`, its colour), which stands beside its first
+ * line; Peek AI's phrase follows it where `peekAi` gives one. TalkBack reads `spoken` for it where given.
+ */
+@Composable
+internal fun MarkedLine(
+    line: FittedLine,
+    color: ColorProvider,
+    dot: ColorProvider?,
+    type: WidgetText,
+    spoken: String? = null,
+    peekAi: (@Composable () -> Unit)? = null,
+) {
+    val wraps = line.lines > 1
+    val said = if (spoken == null) GlanceModifier else GlanceModifier.semantics { contentDescription = spoken }
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = if (wraps) Alignment.Top else Alignment.CenterVertically) {
+        if (dot != null && wraps) {
+            Column {
+                Spacer(GlanceModifier.height((line.height / line.lines - NEW_UPDATE_DOT) / 2))
+                Row { NewUpdateDot(dot) }
+            }
+        } else if (dot != null) {
+            NewUpdateDot(dot)
+        }
+        Text(line.text, if (peekAi == null) said.defaultWeight() else said, maxLines = line.lines, style = TextStyle(color = color, fontSize = type.sp(line.points)))
+        if (peekAi != null) {
+            Spacer(GlanceModifier.width(PEEK_AI_GAP))
+            peekAi()
+        }
+    }
+}
+
 /** The room the new-update dot takes before the parcel's status line: none without one. */
 internal val DeliveryWidgetParcel.dotRoom: Dp
     get() = if (newUpdate == true) NEW_UPDATE_DOT + NEW_UPDATE_GAP else 0.dp
 
 /**
- * The size of a parcel's stage or day `text` in a line `room` wide, past the new-update dot where it has one: `points`
- * where it fits, else as much smaller as it takes, down to [LINE_FLOOR] of it as a card's status, past which it is cut
- * short.
+ * `WidgetLine`: the first of `words` that shows whole in a line `room` wide, as much smaller as it takes, down to
+ * [LINE_FLOOR] of `largest`, the style's size; where none does at a larger text size, the first that does at the usual
+ * one. Words may be on two lines ([onTwoLines]), which `wrapsSmaller` keeps no larger than at the usual text size, for
+ * a widget short of height, or on three, never larger ([onThreeLines]). Where none shows whole, the last is cut short.
  */
-internal fun WidgetText.lineFit(text: String, points: Float, room: Dp): Float = fit(text, points, FontWeight.Normal, room, 1, LINE_FLOOR)
+internal fun WidgetText.line(
+    words: List<String?>,
+    style: IosTextStyle,
+    room: Dp,
+    wrapsSmaller: Boolean = false,
+    largest: Float = points(style),
+    weight: FontWeight = FontWeight.Normal,
+): FittedLine {
+    val wordings = words.filterNotNull().distinct()
+    val usual = style.pointSize(DynamicTypeSize.Large)
+    val sizes = if (largest > usual) listOf(largest, usual) else listOf(largest)
+    fun lines(wording: String) = 1 + wording.count { it == '\n' }
+    val (wording, points) = sizes.flatMap { size -> wordings.map { it to size } }
+        .filter { (wording, size) -> size <= usual || lines(wording) <= if (wrapsSmaller) 1 else 2 }
+        .firstOrNull { (wording, size) -> lines(wording, size * LINE_FLOOR, weight, room) <= lines(wording) }
+        ?: (wordings.last() to sizes.last())
+    return FittedLine.of(wording, points, weight, room, lines(wording), LINE_FLOOR, this)
+}
 
 /**
- * A parcel's stage as a line `room` wide shows it from `points` ([lineFit]): in the app's words where they fit at
- * [LINE_FLOOR] of that size, else in the widget's shorter ones where the app gave some ([listShortStatus]), so that a
- * stage is cut short only where neither fits.
+ * `ParcelListStatus`'s `ViewThatFits`: a row's or a pass's line, `room` wide: the stage and the day where both fit; else
+ * the day it is expected alone, for a parcel the carrier has that needs nothing of the reader ([listDayAlone]), never a
+ * bare day, without its hours where it takes that, then on two lines or three where the line `wraps`; else the stage
+ * likewise, in the widget's shorter words where the app's don't fit ([listShortStatus]). With `smallDay` a day on two
+ * lines is no larger than at the usual text size, and a stage stays on one. What opens the line takes a capital,
+ * "Expected tomorrow" ([openingLine]).
  */
-internal fun WidgetText.fittingStatus(parcel: DeliveryWidgetParcel, locale: Locale, points: Float, room: Dp): String {
-    val status = parcel.listStatus.openingLine(locale)
-    val short = parcel.listShortStatus?.openingLine(locale) ?: return status
-    return if (lines(status, points * LINE_FLOOR, FontWeight.Normal, room) <= 1) status else short
+internal fun WidgetText.statusLine(
+    parcel: DeliveryWidgetParcel,
+    locale: Locale,
+    style: IosTextStyle,
+    room: Dp,
+    wraps: Boolean = true,
+    smallDay: Boolean = false,
+): FittedLine {
+    val whole = parcel.listLine.openingLine(locale)
+    if (width(whole, points(style), FontWeight.Normal) <= room) return FittedLine.of(whole, points(style), FontWeight.Normal, room, 1, 1f, this)
+    val expected = parcel.listDayAlone
+    val words = if (expected != null) {
+        val alone = parcel.day ?: expected
+        listOf(expected, alone) + if (wraps) alone.onTwoLines + alone.onThreeLines else emptyList()
+    } else {
+        listOf(parcel.listStatus, parcel.listShortStatus) + if (wraps && !smallDay) parcel.listStatus.onTwoLines else emptyList()
+    }
+    return line(words.map { it?.openingLine(locale) }, style, room, wrapsSmaller = smallDay)
 }
 
 /** "New update." as TalkBack reads it first on a parcel with the dot (#72), as the app's cards say it; none without. */
 internal fun newUpdateSpoken(parcel: DeliveryWidgetParcel, languageCode: String): String? =
     if (parcel.newUpdate == true) "${ExtensionLocalizer(languageCode).text("parcel.newUpdate")}." else null
 
-/** The least of its size a parcel's line takes before it is cut short ([lineFit]). */
+/** The least of its size a parcel's line takes before it is cut short ([line]). */
 internal const val LINE_FLOOR = 0.8f
+
+/** The smallest a parcel's line in `style` is written: [LINE_FLOOR] of its size at the usual text. */
+internal fun leastPoints(style: IosTextStyle): Float = style.pointSize(DynamicTypeSize.Large) * LINE_FLOOR
 
 internal val NEW_UPDATE_DOT = 5.dp
 internal val NEW_UPDATE_GAP = 5.dp
@@ -380,3 +514,9 @@ private val MARGIN = 16.dp
 private val CARD_SPACING = 8.dp
 private val CARD_PADDING = 10.dp
 private val SIDE_FADE = 16.dp
+
+/** The least room between a card's mark and its name. */
+private val MARK_GAP = 4.dp
+
+/** The room a line has over its letters. */
+private val OVER_LETTERS = 3.dp

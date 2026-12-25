@@ -990,11 +990,24 @@ final class Localizer: ObservableObject {
         guard let days = windowDays(from: from, to: to), days.first <= today, days.last >= today else {
             return deliveryWindow(from: from, to: to, now: now)
         }
-        if days.last == today { return text("time.today") }
-        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: today), calendar.isDate(days.last, inSameDayAs: tomorrow) {
+        return byDay(days.last, now: now)
+    }
+
+    /// The estimate by its day alone, for a line with no room for its hours or both ends of its window: "tomorrow", "by
+    /// Fri 6 Nov".
+    func deliveryEstimateDay(from: String?, to: String, now: Date = Date()) -> String {
+        if let days = windowDays(from: from, to: to) { return byDay(days.last, now: now) }
+        return DateParser.deliveryDate(to).map { deliveryDate($0, now: now) } ?? to
+    }
+
+    /// The day a window ends: "today", "by tomorrow", "by Fri 6 Nov".
+    private func byDay(_ last: Date, now: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDate(last, inSameDayAs: now) { return text("time.today") }
+        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(last, inSameDayAs: tomorrow) {
             return text("parcel.byTomorrow")
         }
-        return text("parcel.byDate", ["date": shortDate(days.last, now: now)])
+        return text("parcel.byDate", ["date": shortDate(last, now: now)])
     }
 
     func relativeTime(from value: String, now: Date = Date()) -> String {
@@ -1245,6 +1258,15 @@ final class Localizer: ObservableObject {
         parcel.returnInProgress || parcel.widgetStage(now: now) == parcel.currentStage ? parcelStatus(parcel, now: now) : text(TrackingStage.inTransit.localizationKey)
     }
 
+    /// That status in shorter words, `widget.<its key>`, for a widget's line too narrow for it. None where the language's
+    /// are the same or the status has none.
+    func widgetShortStatus(_ parcel: Parcel, now: Date = Date()) -> String? {
+        let shown = parcel.returnInProgress || parcel.widgetStage(now: now) == parcel.currentStage
+        let key = "widget.\(shown ? parcel.displayStatus.key : TrackingStage.inTransit.localizationKey)"
+        let short = text(key)
+        return short == key || short == widgetStatus(parcel, now: now) ? nil : short
+    }
+
     /// A day as a sentence takes it, as the web's `localizedDatePhrase` does: "yesterday", "today" and "tomorrow" alone,
     /// else "on Fri 4 Dec".
     private func datePhrase(_ day: String) -> String {
@@ -1262,7 +1284,18 @@ final class Localizer: ObservableObject {
     /// and the line has no room for its mark, Peek AI's doubt on that day is a "?" after it (`parcelPeekAiDoubts`):
     /// "expected tomorrow?".
     func parcelExpectedDay(_ parcel: Parcel, peekAi: Bool = false, now: Date = Date()) -> String? {
-        guard let date = parcelDeliveryEstimate(parcel, now: now) else { return nil }
+        parcelDeliveryEstimate(parcel, now: now).map { expected(parcel, $0, peekAi: peekAi, now: now) }
+    }
+
+    /// `parcelExpectedDay` by its day alone (`deliveryEstimateDay`), for a widget's line too narrow for it: "expected
+    /// tomorrow". None where that says the same.
+    func parcelExpectedDayAlone(_ parcel: Parcel, peekAi: Bool = false, now: Date = Date()) -> String? {
+        guard let value = shownEstimate(parcel, now: now) else { return nil }
+        let day = deliveryEstimateDay(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
+        return day == parcelDeliveryEstimate(parcel, now: now) ? nil : expected(parcel, day, peekAi: peekAi, now: now)
+    }
+
+    private func expected(_ parcel: Parcel, _ date: String, peekAi: Bool, now: Date) -> String {
         let expected = text("parcel.expectedDay", ["date": date])
         return parcelPeekAiDoubts(parcel, shown: peekAi, now: now) ? text("peekAi.doubted", ["date": expected]) : expected
     }

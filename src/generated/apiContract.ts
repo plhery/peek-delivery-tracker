@@ -1873,7 +1873,8 @@ export const CARRIER_CAPABILITIES = {
           "autoComplete": "postal-code"
         }
       ],
-      "recognitionRank": 740
+      "recognitionRank": 740,
+      "recognitionPattern": "^[A-Z0-9]{12}(?:\\d{5}|[BL]?\\d{4})$"
     },
     "trackingUrlTemplate": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis={trackingNumber}&lang=fr",
     "linkRules": [
@@ -3510,6 +3511,16 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "sc"
         ]
+      },
+      {
+        "domains": [
+          "cttexpress.com",
+          "www.cttexpress.com"
+        ],
+        "pathPattern": "^/localizador-de-envios/?$",
+        "params": [
+          "sc"
+        ]
       }
     ],
     "detectionRules": [
@@ -4632,7 +4643,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yunexpress",
       "browserRecognitionRank": 110,
-      "browserRecognitionPattern": "^PN\\d{11}$"
+      "browserRecognitionPattern": "^(?:PN\\d{11}|SO20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{6})$"
     },
     "linkRules": [
       {
@@ -4667,6 +4678,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^PN\\d{11}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^SO20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{6}$",
         "confidence": "low"
       }
     ],
@@ -14410,8 +14425,9 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^RU\\d{10}Z$",
-        "confidence": "low"
+        "pattern": "^R[A-Z]\\d{10}[A-Z]$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^[A-Z]{2}\\d{9}IL$",
@@ -14627,7 +14643,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^KEX(?:[A-Z]{2}\\d{10}|\\d{11})$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://th.kex-express.com/en/track-parcel",
     "helpUrl": "https://th.kex-express.com/en/faq"
   },
@@ -42849,7 +42870,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Karachi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "citymail-pk"
+      "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -44514,7 +44535,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^WSH[A-Z]{2}\\d{10}YQ$",
-        "confidence": "low"
+        "confidence": "high"
       },
       {
         "pattern": "^AR\\d{10}$",
@@ -44550,7 +44571,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "asiafly",
+      "recognitionRank": 556,
+      "recognitionPattern": "^C1\\d{12}$"
     },
     "trackingUrlTemplate": "https://www.asiaflyexp.com/order-search.html?no={trackingNumber}",
     "linkRules": [
@@ -44565,7 +44588,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^C1\\d{12}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.asiaflyexp.com/order-search.html",
     "helpUrl": "https://www.asiaflyexp.com/contact/"
   },
@@ -56393,10 +56421,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "albatomi"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "albatomi.ro",
+          "www.albatomi.ro"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "query": "(?:^|&)awb=([A-Za-z0-9]{6,40})(?=&|$)"
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.albatomi.ro/",
-    "helpUrl": "https://www.albatomi.ro/contact"
+    "trackingSearchUrl": "https://albatomi.ro/tracking",
+    "helpUrl": "https://albatomi.ro/contact",
+    "trackingUrlTemplate": "https://albatomi.ro/tracking?awb={trackingNumber}"
   },
   "best-courier-ro": {
     "displayName": "Best Courier",

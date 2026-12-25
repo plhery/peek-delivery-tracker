@@ -544,8 +544,10 @@ week as (
     and not exists (select from judged where judged.carrier = one.carrier and judged.measure = one.measure)
     and not exists (select from metrics.known_down as known where known.source = one.carrier and known.until >= friday.told_at::date)
   group by one.carrier, one.measure
-  -- What touched nobody on the last day it could is over.
+  -- What touched nobody on the last day it could is over. One check in a hundred or so fails at every carrier's site
+  -- and passes at the next: failures count from 2 %. The other measures are Peek's own mistakes, at any share.
   having max(one.day) filter (where one.touched > 0) = max(one.day) filter (where one.counted > 0)
+    and (one.measure <> 'failed' or sum(one.touched) >= 0.02 * sum(one.counted))
 ),
 worst as (
   select * from (select distinct on (carrier) * from week order by carrier, touched desc, measure) as one

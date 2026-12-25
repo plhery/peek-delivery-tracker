@@ -3760,6 +3760,23 @@ class CarrierCatalogTests {
         }
     }
 
+    /** A letter O typed among the digits of a Speedaf number is a zero, for the countries and lengths Speedaf's rules take. */
+    @Test
+    fun aLetterOInASpeedafNumberReadsAsAZero() {
+        for ((typed, printed) in listOf(
+            "NGO20099999999" to "NG020099999999", "ng o200 9999 999o" to "NG020099999990", "GHO20099999999T" to "GH020099999999T",
+            "MAO99999999R" to "MA099999999R", "AOO99999999E" to "AO099999999E",
+        )) {
+            assertEquals(printed, CarrierCatalog.normalize(typed))
+            assertEquals(catalog.detect(printed), catalog.detect(typed))
+        }
+        for (number in listOf(
+            "FRO20099999999", "FRO99999999R", "NGO2009999999", "NGO200999999999", "MAO99999999", "MAO99999999T", "MAO99999999C",
+        )) {
+            assertEquals(number, CarrierCatalog.normalize(number))
+        }
+    }
+
     /** An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
      * lays it out; a failing check digit leaves it as typed. */
     @Test

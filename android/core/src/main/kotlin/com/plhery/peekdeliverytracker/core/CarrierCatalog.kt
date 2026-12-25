@@ -2535,7 +2535,7 @@ class CarrierCatalog private constructor(
          * that run typed twice, read with one zero fewer. A number of ten characters or
          * more pasted twice, in a row or into itself when its own check digit holds, reads once, unless it repeats one character or a checked shape takes it whole
          * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
-         * sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT number, an Allegro One AD0 number,
+         * sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT or Speedaf number, an Allegro One AD0 number,
          * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
          * a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O in a UPS 1Z number
          * reads as a zero when the number fails its check digit as typed and holds it with the zero. In the S10 shape,
@@ -2567,6 +2567,11 @@ class CarrierCatalog private constructor(
                 return "JRT" + compact.substring(3, 13).replace('O', '0') + "MM"
             }
             if (matches(compact, "^GF(?:US|CA)O[0-9]{13}$")) return compact.substring(0, 4) + "0" + compact.substring(5)
+            // A Speedaf number is a country's code and digits, with a letter only at its end: a letter O among them is a zero.
+            if (matches(compact, "^[A-Z]{2}(?=[0-9]*O)[0-9O]{9,12}[ERT]?$")) {
+                val zeros = compact.take(2) + compact.substring(2).replace('O', '0')
+                if (speedafRules.any { matches(zeros, it.pattern) }) return zeros
+            }
             // A letter O typed after the C of an Evri UK barcode (C00HHA and ten digits) is one of its zeros.
             if (matches(compact, "^C[0O]{2}HHA[0-9]{10}$") && 'O' in compact.substring(1, 3)) return "C00" + compact.substring(3)
             // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
@@ -2730,9 +2735,15 @@ class CarrierCatalog private constructor(
             return readings.singleOrNull()
         }
 
+        private val bundledCarriers: Map<CarrierId, CarrierDefinition> by lazy { bundledDefinitions() }
+
         /** The bundled catalog's rules, as the shared engine reads its own. */
         private val bundledRules: List<CarrierDefinition.DetectionRule> by lazy {
-            bundledDefinitions().values.flatMap { it.detectionRules }
+            bundledCarriers.values.flatMap { it.detectionRules }
+        }
+
+        private val speedafRules: List<CarrierDefinition.DetectionRule> by lazy {
+            bundledCarriers[CarrierId("speedaf")]?.detectionRules.orEmpty()
         }
 
         /** Whether a carrier's own rule takes the number as typed. A rule that takes it with other first letters too, as

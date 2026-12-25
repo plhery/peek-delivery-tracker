@@ -4129,6 +4129,20 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// A letter O typed among the digits of a Speedaf number is a zero, for the countries and lengths Speedaf's rules take.
+    func testALetterOInASpeedafNumberReadsAsAZero() {
+        for (typed, printed) in [
+            ("NGO20099999999", "NG020099999999"), ("ng o200 9999 999o", "NG020099999990"), ("GHO20099999999T", "GH020099999999T"),
+            ("MAO99999999R", "MA099999999R"), ("AOO99999999E", "AO099999999E"),
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), printed)
+            XCTAssertEqual(catalog.detect(typed), catalog.detect(printed))
+        }
+        for number in ["FRO20099999999", "FRO99999999R", "NGO2009999999", "NGO200999999999", "MAO99999999", "MAO99999999T", "MAO99999999C"] {
+            XCTAssertEqual(CarrierCatalog.normalize(number), number)
+        }
+    }
+
     /// An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
     /// lays it out; a failing check digit leaves it as typed.
     func testAnAustraliaPostLabelBarcodeReadsAsItsArticleId() {

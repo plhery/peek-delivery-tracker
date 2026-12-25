@@ -21,6 +21,7 @@ export default defineConfig({
     environmentOptions: {
       jsdom: { url: 'http://localhost/' },
     },
+    globalSetup: ['./scripts/checks/keep.mjs'],
     setupFiles: ['src/test/setup.ts'],
     css: false,
     // A run took every core of the shared machine beside other projects' suites. Four is the scraper's

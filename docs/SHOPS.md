@@ -93,7 +93,7 @@ the same rules.
    npx vitest run src/lib/shopImportReader.test.ts
    npx vitest run --config vitest.server.config.ts src/server/shopImport src/server/shopImportRoutes.test.ts
    npm run typecheck
-   npx eslint --max-warnings=0 src scripts
+   npm run lint
    ```
 
    One test fails until the rules are signed: "isn't signed with a key in trust.json". That

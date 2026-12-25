@@ -12,6 +12,7 @@ export default defineConfig({
     // `check` command.
     include: ['src/server/**/*.test.ts', 'scripts/migrate/**/*.test.ts', 'scripts/check/**/*.test.ts'],
     environment: 'node',
+    globalSetup: ['./scripts/checks/keep.mjs'],
     setupFiles: ['./src/test/noNetwork.ts'],
     // A run took every core of the shared machine beside other projects' suites. Four is the scraper's
     // cap, and as many as a CI runner has.

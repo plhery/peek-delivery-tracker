@@ -21,10 +21,23 @@ translations in `shared/demo-locales/`; the demo writes them in the app's langua
 Production mode needs Supabase and the server values in `.env.example`. Never expose a
 service-role key through a `NEXT_PUBLIC_` variable.
 
+## While you work
+
+```bash
+npm run check             # contract, types, the tests your change touches, lint
+npm run check -- --near   # only the tests closest to it
+npm run check -- --list   # says what is left to run
+```
+
+It leaves out what passed on your machine with the same files, imports, packages and settings, in this worktree or
+another ([scripts/checks/inputs.mjs](scripts/checks/inputs.mjs) says how it tells), so the first run checks everything.
+`npm run lint` leaves files out the same way; `npm test` never does. What they know stands in `.git/checks/`, which can
+be deleted at any time.
+
 ## Before opening a pull request
 
 ```bash
-npm run lint
+npm run lint -- --all
 npm run typecheck
 npm run test:scripts
 npm run test:contract

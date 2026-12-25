@@ -815,6 +815,24 @@ describe('the MCP endpoint', () => {
     });
   });
 
+  it('reads who took a returned parcel back in the words of its stage', async () => {
+    const parcels = ['Returned to sender, taken by Ann Example', '退回件已由示例签收'].map((words, at) => {
+      const base = stored(at + 1, 'returned');
+      const newest = base.tracking_events.length - 1;
+      return { ...base, last_status_text: words, tracking_events: base.tracking_events.map((event, index) => index === newest ? { ...event, description: words } : event) };
+    });
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue(parcels);
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id) => parcels.find((parcel) => parcel.id === id) ?? null);
+    const secret = connect(['parcels:read']);
+    const answers = [await call(secret, 'list_parcels', { status: 'all' })];
+    for (const { id } of parcels) answers.push(await call(secret, 'get_parcel', { parcel: id }));
+    for (const answer of answers) {
+      expect(answer.result!.structuredContent).toBeTruthy();
+      expect(JSON.stringify(answer)).not.toMatch(/Ann Example|示例/);
+    }
+    expect(answers[1]!.result!.structuredContent!.history).toContainEqual(expect.objectContaining({ status: 'returned', description: 'Returned to sender' }));
+  });
+
   it('reads the scans as a link\'s viewer does: no recipient, signatory, code or door in any text', async () => {
     // Synthetic wording: a delivery that names who took it, a scan and a place that name the receiver, a status line
     // that names the signatory, and a scan with a collection code.

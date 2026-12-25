@@ -252,6 +252,24 @@ describe('what a link shows', () => {
     expect(sender('la-poste', { original_carrier: 'packeta' })).toBeUndefined();
   });
 
+  it('keeps who took a returned parcel back to its owner, in the scans and the status line', () => {
+    for (const handover of ['Returned to sender, taken by Ann Example', '退回件已由示例签收']) {
+      const scan = (id: string, stage: string, description: string, day: string) => ({ id, package_id: 'parcel', stage, description, location: null,
+        occurred_at: `2026-10-${day}T08:00:00+00:00`, provider_event_id: `sto:${id}`, point: null });
+      const shown = (owner: boolean) => publicParcelResponse({
+        link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, owner },
+        package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'sto', sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+          current_stage: 'returned', last_status_text: handover, carrier_data: {},
+          tracking_events: [scan('back', 'returned', handover, '05'), scan('why', 'exception', 'Wrong address', '04')] },
+      }, alerts).package;
+      const words = (owner: boolean) => shown(owner).tracking_events.map(({ stage, description }) => [stage, description]);
+      expect(words(true)).toEqual([['returned', handover], ['exception', 'Wrong address']]);
+      expect(shown(true).last_status_text).toBe(handover);
+      expect(words(false)).toEqual([['returned', ''], ['exception', 'Wrong address']]);
+      expect(shown(false).last_status_text).toBeNull();
+    }
+  });
+
   it('publishes exactly the carrier details the contract lists', () => {
     const schema = contract.components.schemas.PublicPackage;
     const listed = Object.keys(schema.properties.carrier_data.properties).sort();

@@ -265,6 +265,8 @@ Key server modules:
     characters and a digit to count. A viewer reads no signatory, recipient, courier, address,
     delivery note, collection code, PIN or door number either: every delivery reads "Delivered",
     since carriers word it with who took the parcel, and a delivered parcel has no status line.
+    The scan that hands a returned parcel back to its sender, worded the same way, has no words
+    either; one that says why it went back, or moves it on its way, keeps them.
     Another scan that names one keeps its time and stage without its words, so the page names it
     by its stage; a notice in no stage, another scan's copy, a place and a status line that name
     one are left out. A text names one when the scraper's `hasPrivateDeliveryDetails` matches it
@@ -1419,7 +1421,8 @@ Key server modules:
     The tools' answers leave out the receiver's name and postcode, mask the postcode a
     C Chez Vous reference ends with, and read the scans as a
     link's viewer does (`redactedScans`): a delivery reads "Delivered", a scan
-    that names the recipient, the courier, who signed, a code or a door reads its stage's English name,
+    that names the recipient, the courier, who signed, a code or a door, or hands the parcel back to its sender,
+    reads its stage's English name,
     and a status line or place that does is left out. The status and what the parcel needs
     still follow every scan.
     `get_parcel` lists each scan once, as the journal does: a row served under another

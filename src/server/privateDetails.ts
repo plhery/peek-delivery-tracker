@@ -1,5 +1,5 @@
 import 'server-only';
-import { hasPrivateDeliveryDetails } from 'universal-parcel-scraper';
+import { hasPrivateDeliveryDetails, inferStage } from 'universal-parcel-scraper';
 import { senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { isRecord } from './types';
@@ -104,7 +104,7 @@ function namesRecipient(text: string, values: readonly string[]): boolean {
 const digits = (least: number, most: number) => String.raw`\d(?:[\s.-]?\d){${least - 1},${most - 1}}(?![\p{L}\d])`;
 /** The words that say a phone number follows, in the languages couriers' scans name one in. */
 const PHONE_LABEL = String.raw`(?:(?:联系|聯繫|聯絡)?(?:电话|電話|手机|手機)(?:号码|號碼)?`
-  + String.raw`|(?<!\p{L})(?:contact|(?:tele)?phone|mobile|cell|tel|telefon[oeu]?|tel[eé]fono|t[eé]l[eé]phone|tél|celular|m[oó]vil|handy|whats ?app|(?:no\.? ?)?hp)\.?(?:\s+(?:number|no\.?))?)`;
+  + String.raw`|(?<!\p{L})(?:contact|(?:tele)?phone|mobile|cell|tel|telefon[oeu]?|tel[eé]fono|t[eé]l[eé]phone|tél|celular|m[oó]vil|cont[aá]ct[ae]nos al|handy|whats ?app|(?:no\.? ?)?hp)\.?(?:\s+(?:number|no\.?))?)`;
 /**
  * A phone number in a scan's words: after such a word, with a country's prefix or an area's zero, a Chinese mobile, or
  * the last thing in brackets. A longer number, or one with none of these, can be the parcel's.
@@ -125,6 +125,18 @@ function withoutPhones(text: string): string {
 function viewerWords(text: string, values: readonly string[]): string {
   const words = withoutPhones(text);
   return hasPrivateDeliveryDetails(text) || namesRecipient(words, values) ? '' : words;
+}
+
+/** What the words of a parcel's handover read as on their own: the general rules know nothing of some a carrier's own map stages. */
+const HANDOVER_STAGES: ReadonlySet<string> = new Set(['returned', 'delivered', 'accepted', 'pending']);
+
+/**
+ * Whether the words of a `returned` scan are those of the handover to the sender, which carriers write as they write a
+ * delivery: with who took the parcel. The carrier data can't tell that name apart: it says who signed for a delivery to
+ * the recipient, never for a return. A scan of the way back, or one that says why the parcel went back, keeps its words.
+ */
+function tellsReturnHandover(text: string, stage: unknown): boolean {
+  return stage === 'returned' && HANDOVER_STAGES.has(inferStage(text, 'pending'));
 }
 
 /** A postcode no other country writes so, which names a street or a few doors: "ZZ9 9ZZ" in Britain, "X9X 9X9" in Canada. */
@@ -183,15 +195,17 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
 /**
  * A scan as someone other than the parcel's owner reads it, as a shared link's viewers do. A delivery reads
  * VIEWER_DELIVERY_DESCRIPTION, since carriers word it with who took the parcel, where it was left or the
- * code it took. Any other scan that names the recipient or such a detail (`viewerWords`), or whose words were a
- * phone number alone, keeps its moment and stage and loses its words (`''`): the apps name it by its stage, as a scan
- * its carrier gave no words for. The common scan the replaced words were (`template`) goes with them. One that gives
- * a phone number beside other words, as a courier's, loses the number (`withoutPhones`). A place that names such a
- * detail goes, with the point it was found at, and any other loses the postcode that leads to the recipient's street
- * and names the town (`withoutStreetPostcode`). The owner reads every scan as the carrier wrote it.
+ * code it took. Any other scan that names the recipient or such a detail (`viewerWords`), that hands the parcel back
+ * to its sender (`tellsReturnHandover`), or whose words were a phone number alone, keeps its moment and stage and loses
+ * its words (`''`): the apps name it by its stage, as a scan its carrier gave no words for. The common scan the replaced
+ * words were (`template`) goes with them. One that gives a phone number beside other words, as a courier's, loses the
+ * number (`withoutPhones`). A place that names such a detail goes, with the point it was found at, and any other loses
+ * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The owner reads every
+ * scan as the carrier wrote it.
  */
 export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = []): T {
-  const description = scan.stage === 'delivered' ? VIEWER_DELIVERY_DESCRIPTION : viewerWords(scan.description, values);
+  const description = scan.stage === 'delivered' ? VIEWER_DELIVERY_DESCRIPTION
+    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values);
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   if (description === scan.description && !moved) return scan;
@@ -225,7 +239,7 @@ export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (
   });
 }
 
-/** A carrier's status line as a viewer reads it: none for a delivered parcel, or one that names the recipient; without a phone number. */
+/** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number. */
 export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = []): string | null {
-  return text === null || stage === 'delivered' ? null : viewerWords(text, values) || null;
+  return text === null || stage === 'delivered' || tellsReturnHandover(text, stage) ? null : viewerWords(text, values) || null;
 }

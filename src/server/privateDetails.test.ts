@@ -53,6 +53,23 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerScan(sorted, values)).toBe(sorted);
   });
 
+  it('reads the handover to the sender by its stage, since it names who took the parcel as a delivery does and no field holds that name', () => {
+    for (const words of [
+      'Delivered, Ann Example', 'Returned to sender, taken by Ann Example', 'Devolvido ao remetente, recebido por Ann Example',
+      'Die Retoure wurde dem Absender Ann Example erfolgreich übergeben.', 'ANN EXAMPLE',
+      '已签收，示例', '退回件已由示例签收', '快件已退回，示例已签收', '您的邮件已代签收【示例】，成功退回至寄件人',
+    ]) {
+      expect(viewerScan({ ...scan('returned', words), template: { id: 'delivered', language: 'en' } })).toEqual(scan('returned', ''));
+      expect(viewerStatusText(words, 'returned')).toBeNull();
+    }
+    // What says why it goes back, or moves it on its way, keeps its words.
+    for (const words of ['Parcel returned: incorrect address', 'Arrived at the sorting centre', '快件到达分拨中心']) {
+      const kept = scan('returned', words);
+      expect(viewerScan(kept)).toBe(kept);
+      expect(viewerStatusText(words, 'returned')).toBe(words);
+    }
+  });
+
   it('keeps the courier and the note for the delivery to the owner', () => {
     const held = privateValues({ courier_name: 'Sample Rider', courier_phone: '5500000000', delivery_note: 'behind the shed' });
     expect(held).toEqual(['sample rider', '5500000000', 'behind the shed']);
@@ -93,6 +110,7 @@ describe('a scan as a viewer reads it', () => {
       ['Paket 081200000000 sedang diantar', 'Paket sedang diantar'],
       ['On the way, phone +44 7700 900000, today', 'On the way, today'],
       ['In Zustellung, Tel. (030) 1234567', 'In Zustellung'],
+      ['El envío será devuelto. Contáctanos al: 5500000000', 'El envío será devuelto.'],
     ]) expect(read(words!)).toBe(shown);
     for (const words of ['Handed to DHL 00340000000000000000', 'DPD 05000000000000 received', 'Order 123456789012 packed', 'AWB 176-12345675',
       'Planned for 02.04.2026 10:00', 'Arrived 2026-04-02 18:00', 'Hotline 95311']) expect(read(words)).toBe(words);

@@ -3011,8 +3011,12 @@ class ParcelStore(
                 }
             }
             val days = midnights.toList()
+            // Only those the widget shows are worded: most of a long list was delivered long ago.
+            val recent = parcels.filter { parcel ->
+                parcel.isDelivered && parcel.currentEvent?.displayDate?.let { DeliveryWidgetSelection.isShown(it, now) } == true
+            }
             val delivered = ParcelOrganizer
-                .visible(parcels, query = "", status = ParcelStatusFilter.Delivered, carrier = null, sort = ParcelSort.Updated, now = now)
+                .visible(recent, query = "", status = ParcelStatusFilter.Delivered, carrier = null, sort = ParcelSort.Updated, now = now)
                 .mapNotNull { parcel ->
                     val arrived = parcel.currentEvent?.displayDate ?: return@mapNotNull null
                     widgetParcel(parcel, localizer, now, days) { localizer.parcelCompletionDate(parcel, it) }.copy(deliveredAt = arrived)
@@ -3025,12 +3029,15 @@ class ParcelStore(
             // carrier shown, and the last steps of the first parcels. Whichever ends up alone in the list is among
             // them: one on its way comes first, and with none, the one delivered last stays longest and leads. The
             // sections and Next up are also written for the next midnights, as the details are.
-            fun sections(at: Instant) = ParcelOrganizer.sections(parcels, at).flatMap { section -> section.parcels.map { it.id to section.kind.rawValue } }.toMap()
+            // A parcel's section doesn't depend on the others, and Next up is one on its way.
+            val ids = ordered.mapTo(HashSet()) { it.id }
+            val shown = parcels.filter { it.id in ids }
+            fun sections(at: Instant) = ParcelOrganizer.sections(shown, at).flatMap { section -> section.parcels.map { it.id to section.kind.rawValue } }.toMap()
             val sections = sections(now)
-            val next = ParcelOrganizer.nextDelivery(parcels, now)?.id
+            val next = ParcelOrganizer.nextDelivery(shown, now)?.id
             val sectionsLater = days.map(::sections)
-            val nextLater = days.map { ParcelOrganizer.nextDelivery(parcels, it)?.id }
-            val byId = parcels.associateBy { it.id }
+            val nextLater = days.map { ParcelOrganizer.nextDelivery(shown, it)?.id }
+            val byId = shown.associateBy { it.id }
             return ordered.mapIndexed { index, item ->
                 val parcel = byId[item.id] ?: return@mapIndexed item
                 val section = sections[item.id]

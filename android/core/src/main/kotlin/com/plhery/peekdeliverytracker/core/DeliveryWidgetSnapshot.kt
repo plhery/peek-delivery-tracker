@@ -309,7 +309,10 @@ object DeliveryWidgetSelection {
 
     /** A delivered parcel leaves the widget a day after it arrived, whenever the app last published it. */
     fun isShown(parcel: DeliveryWidgetParcel, now: Instant): Boolean =
-        parcel.deliveredAt?.let { now.timeIntervalSince(it) < deliveredFor } ?: true
+        parcel.deliveredAt?.let { isShown(it, now) } ?: true
+
+    /** Whether the widget still shows at `now` a parcel that arrived at `deliveredAt`. */
+    fun isShown(deliveredAt: Instant, now: Instant): Boolean = now.timeIntervalSince(deliveredAt) < deliveredFor
 }
 
 data class DeliveryWidgetSnapshot(

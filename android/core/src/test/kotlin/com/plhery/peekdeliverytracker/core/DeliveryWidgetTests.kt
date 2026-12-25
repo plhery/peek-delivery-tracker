@@ -462,6 +462,22 @@ class DeliveryWidgetTests {
         assertEquals(ParcelStore.widgetDeliveries(parcels, localizer, now), order.take(DeliveryWidgetSelection.limit))
     }
 
+    /** Parcels delivered more than a day ago, however many, leave the widget's words as they are without them. */
+    @Test
+    fun longDeliveredParcelsChangeNothingInTheWidget() {
+        val localizer = Localizer(AppLanguage.En)
+        val parcels = DemoRepository(MemoryDefaults(), language = { AppLanguage.En }).list()
+        val order = ParcelStore.widgetOrder(parcels, localizer, now)
+        val old = parcels.first { it.isDelivered }.let { delivered ->
+            List(20) { index ->
+                val id = UUID.randomUUID()
+                val scan = TrackingEvent(UUID.randomUUID(), id, TrackingStage.Delivered, "Delivered", occurredAt = DateParser.isoString(now.minusSeconds(86_400L * (index + 1))))
+                delivered.copy(id = id, trackingEvents = listOf(scan))
+            }
+        }
+        assertEquals(order, ParcelStore.widgetOrder(old + parcels, localizer, now))
+    }
+
     /**
      * The list's design by how many parcels it shows (for-iphone.md, the same on the iPhone): up to one card a small
      * widget, two a medium one, three a large one; passes up to twice as many; rows under the sections beyond.

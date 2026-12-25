@@ -950,6 +950,26 @@ describe('the MCP endpoint', () => {
     ]);
   });
 
+  it('gives the words told under a scan with their day when that is another one', async () => {
+    // A parcel left at the depot, and what its carrier told about it that day and two days later. Synthetic wording.
+    const base = stored(8, 'exception');
+    const event = (id: number, description: string, occurred: string, relayOf?: number) => ({
+      id: `${base.id}-${id}`, package_id: base.id, stage: 'exception', description, location: 'Example Depot', occurred_at: occurred,
+      provider_event_id: `gls:8:${id}`, ...relayOf ? { relay_of: `${base.id}-${relayOf}` } : {},
+    });
+    const kept = { ...base, tracking_events: [
+      event(1, 'The address is incomplete.', '2026-12-08T09:00:00.000Z'),
+      event(2, 'The parcel is kept at the depot.', '2026-12-08T09:05:00.000Z', 1),
+      event(3, 'The recipient has been asked for the address.', '2026-12-10T08:00:00.000Z', 1),
+    ] };
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id) => (id === kept.id ? kept : null));
+    const read = await call(connect(['parcels:read']), 'get_parcel', { parcel: kept.id });
+    expect(read.result!.structuredContent!.history).toEqual([{
+      time: '2026-12-08T09:00:00.000Z', status: 'exception', description: 'The address is incomplete.', location: 'Example Depot',
+      also: expect.arrayContaining(['The parcel is kept at the depot.', 'The recipient has been asked for the address. (2026-12-10)']),
+    }]);
+  });
+
   it('adds parcels from a text for the caller\'s own account, with the write scope only', async () => {
     vi.mocked(addParcelsFromText).mockResolvedValue([
       { trackingNumber: UPS, carrier: 'ups', outcome: 'added', packageId: '7d000000-0000-4000-a000-0000000000aa', jobId: null },

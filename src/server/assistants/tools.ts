@@ -2009,7 +2009,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   tool('get_parcel', {
     title: 'Get a parcel',
     description: 'One of the user\'s parcels: its status, expected delivery day, pickup point and the carrier\'s scans, newest first. Each scan is listed once: '
-      + 'when another carrier told it in other words, those come as also. note is the user\'s own private note on the parcel, '
+      + 'when another carrier told it in other words, or the carrier added to it, those words come as also, with their day when '
+      + 'it is another one. note is the user\'s own private note on the parcel, '
       + 'which set_parcel_note writes, and files the ids, names, types and sizes in bytes of the photos and PDFs on it, which add_parcel_file '
       + 'and remove_parcel_file change. emailNote is what an email the user forwarded to Peek '
       + 'lists for the parcel, which the user sees above their note: the items with their quantity and size or colour '
@@ -2040,11 +2041,19 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const merged = parcel.mergedParcel;
     const { note, files, emailNote } = assistantNote(row);
     // Each scan once, as the journal lists it: another carrier's copy of a scan, its repeat or its notice is that scan,
-    // and its words come as `also` when they are other words.
+    // and its words come as `also` when they are other words, with the day they were told when that is another one: the
+    // newest notice under a scan can be days younger.
     const { listed, relays } = withRelays(parcel.events);
+    const dayOf = (row: TrackingEvent) => row.day ?? row.occurredAt.slice(0, 10);
     const history = sortEventsDesc(listed).slice(0, MOST_EVENTS).map((event) => {
       const words = (row: { description: string }) => row.description.normalize('NFC').trim();
-      const also = [...new Set((relays.get(event.id) ?? []).map(words))].filter((told) => told && told !== words(event));
+      const seen = new Set(['', words(event)]);
+      const also = (relays.get(event.id) ?? []).flatMap((row) => {
+        const told = words(row);
+        if (seen.has(told)) return [];
+        seen.add(told);
+        return [dayOf(row) === dayOf(event) ? told : `${told} (${dayOf(row)})`];
+      });
       return {
         time: event.day ?? event.occurredAt,
         status: event.stage,

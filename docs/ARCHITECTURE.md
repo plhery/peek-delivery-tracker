@@ -1436,7 +1436,8 @@ Key server modules:
     and a status line or place that does is left out. The status and what the parcel needs
     still follow every scan.
     `get_parcel` lists each scan once, as the journal does: a row served under another
-    (`relay_of`) gives its other words as `also`.
+    (`relay_of`) gives its other words as `also`, with the day they were told when that is
+    another one.
   - A call Peek can't answer says what to do next. No tool takes a parcel by its name: a
     refusal names the parcels the words fit, with their ids, to a grant that may read them,
     says of an id no parcel has any more not to ask again, and of an order without a number,

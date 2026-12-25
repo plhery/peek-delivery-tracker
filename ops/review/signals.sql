@@ -526,9 +526,10 @@ order by worse.touched desc, worse.carrier, worse.measure;
 
 \echo '== Carriers always worst: the three with the most parcels touched by one measure in the week before Friday 17:00 UTC,'
 \echo '   each parcel counted once a day, listed when the window holds that hour. A carrier as bad as ever is never in the section above. Those known to be'
-\echo '   down are left out, and so is what a lane judged fine: add it to `judged` below with its day and the reason'
+\echo '   down are left out, and so are what touched nobody on its last day and what a lane judged fine: add that to `judged` below with its day and the reason'
 with judged (carrier, measure, judged_on, because) as (values
-  ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts')
+  ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts'),
+  ('jd-logistics', 'failed', date '2026-12-25', 'A check that waits for the phone''s last digits is kept as an error: remove once it is kept as an input asked for')
 ),
 friday as (
   select date_trunc('week', (:upto at time zone 'UTC') - interval '4 days 17 hours') + interval '4 days 17 hours' as told_at
@@ -543,9 +544,11 @@ week as (
     and not exists (select from judged where judged.carrier = one.carrier and judged.measure = one.measure)
     and not exists (select from metrics.known_down as known where known.source = one.carrier and known.until >= friday.told_at::date)
   group by one.carrier, one.measure
+  -- What touched nobody on the last day it could is over.
+  having max(one.day) filter (where one.touched > 0) = max(one.day) filter (where one.counted > 0)
 ),
 worst as (
-  select * from (select distinct on (carrier) * from week where touched > 0 order by carrier, touched desc, measure) as one
+  select * from (select distinct on (carrier) * from week order by carrier, touched desc, measure) as one
   order by touched desc, carrier
   limit 3
 )

@@ -684,7 +684,7 @@ samples are kept a week), the hours with ten FedEx checks or more and none that 
 step refused or not asked, so providers served them or nothing did), the carriers that got worse the day before
 (`metrics.carrier_worse`, by measure, with up to three parcels by short id) and, in the window that holds Friday 17:00 UTC, the three
 carriers with the most parcels touched by one measure in the week, as one line: a carrier as bad as ever never got worse
-(what a lane judged fine goes into `judged` there, with its day and the reason), the unfinished parcels a provider tracks, grouped by type, carrier and
+(what touched nobody on the last day it was counted is over; what a lane judged fine goes into `judged` there, with its day and the reason), the unfinished parcels a provider tracks, grouped by type, carrier and
 provider, with `why` they stay with it, followed parcels not checked for 24 h (a scheduler fault: an
 account's parcel with a scan, or a lookup with an alert or a link opened in 24 h, listed at 26 h since one checked once a
 day falls due at 24 h and a busy run takes it up to an hour late; one whose check was queued in the last

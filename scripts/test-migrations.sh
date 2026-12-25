@@ -621,9 +621,10 @@ if [[ "$direct_rescued" != "review-direct|adapters|15|14|12|challenge" ]]; then
   exit 1
 fi
 
-# A carrier that got worse is told the day after; one as bad as ever, once a week on Friday, what a lane judged fine aside.
+# A carrier that got worse is told the day after; one as bad as ever, once a week on Friday, what is over by its last day
+# or a lane judged fine aside.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_carriers_worse.sql"
-for told in 'T16:30Z|' 'T17:30Z|review-bad failed 63 of 70 (59000003); review-worse failed 5 of 70 (59000001 59000002)|adapters'; do
+for told in 'T16:30Z|' 'T17:30Z|review-bad failed 63 of 70 (59000003); review-rare failed 12 of 60 (59000004); review-worse failed 5 of 70 (59000001 59000002)|adapters'; do
   measures=$(psql "$database_url" -X -A -F '|' -v hours=1 -v until="2026-01-02${told%%|*}" -f "$repo_root/ops/review/signals.sql" \
     | awk '/^== Carriers (that got worse|always worst)/ { section = 1; next } /^== / { section = 0 } section' \
     | grep '^review-' || true)

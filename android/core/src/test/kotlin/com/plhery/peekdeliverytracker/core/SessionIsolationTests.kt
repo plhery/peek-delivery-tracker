@@ -1735,4 +1735,52 @@ class SessionIsolationTests {
         taken(6)
         assertEquals(listOf(0L, 30_000L, 60_000L, 90_000L, 160_000L, 180_000L), loads.map { it - loads.first() })
     }
+
+    /** The account's list as a server gives it, with the ETag that names it where it gives one, and the tags it was asked with. */
+    private inner class ListServer(var parcels: List<Parcel>, var tag: String? = null) {
+        val tagsAsked = mutableListOf<String?>()
+
+        /** Completed, the list is answered; until then a request waits. */
+        var answers = CompletableDeferred(Unit)
+
+        fun serve(transport: RecordingTransport) {
+            transport.handler = { request ->
+                when {
+                    request.path == "/api/push/preferences" -> jsonResponse(200, json(NotificationPreferences.serializer(), emailPreferences))
+                    request.method == "GET" && request.path == "/api/packages" -> {
+                        val sent = request.header("If-None-Match")
+                        tagsAsked += sent
+                        val headers = tag?.let { mapOf("ETag" to it) } ?: emptyMap()
+                        val answer = if (sent != null && sent == tag) jsonResponse(304, headers = headers) else jsonResponse(200, packageList(*parcels.toTypedArray()), headers)
+                        answers.await()
+                        answer
+                    }
+                    else -> jsonResponse(200, "{}")
+                }
+            }
+        }
+    }
+
+    /** A read keeps the parcels it left as they were, and the scans of one that changed around them. */
+    @Test
+    fun aReadKeepsTheParcelsItLeftAsTheyWere() = runTest {
+        fun scanned() = parcel().let { parcel ->
+            parcel.copy(trackingEvents = listOf(TrackingEvent(UUID.randomUUID(), parcel.id, TrackingStage.InTransit, "Departed", occurredAt = "2026-09-07T10:00:00Z")))
+        }
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val server = ListServer(listOf(scanned(), scanned()))
+        server.serve(transport)
+        store.load()
+        val held = store.parcels
+        val added = scanned()
+        server.parcels = listOf(added, server.parcels[0], server.parcels[1].copy(label = "Its new name"))
+        store.load()
+        assertEquals(listOf(added.id) + held.map { it.id }, store.parcels.map { it.id })
+        assertSame(held[0], store.parcels[1])
+        assertEquals("Its new name", store.parcels[2].label)
+        assertSame(held[1].trackingEvents, store.parcels[2].trackingEvents)
+    }
 }

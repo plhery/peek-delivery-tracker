@@ -918,7 +918,7 @@ class ParcelStore(
             if (revision != mutationRevision || sequence != loadSequence || pendingMutations.isNotEmpty()) return LoadOutcome.Skipped
             holdingDeliverySurfaces = false
             showingSavedParcels = false
-            val next = seenAsHere(read)
+            val next = keeping(parcels, seenAsHere(read))
             observeChecks(read)
             val changed = next != parcels
             if (changed) {
@@ -2546,6 +2546,24 @@ class ParcelStore(
         if (waiting.isNotEmpty()) followChecks(waiting.map { it.jobId }, ParcelChecks.QUEUED_FOR, fromStart = true)
         if (running.isNotEmpty()) followChecks(running.map { it.jobId })
         return read.packages
+    }
+
+    /**
+     * The list as [read], a parcel that is as it was being the one the app has ([held]), and the scans of one that changed
+     * around them being the list the app has: the cards and what is worked out from the scans then know them at once for
+     * the same, without comparing every scan.
+     */
+    private fun keeping(held: List<Parcel>, read: List<Parcel>): List<Parcel> {
+        val known = held.associateBy { it.id }
+        return read.map { parcel ->
+            val kept = known[parcel.id]
+            when {
+                kept == null -> parcel
+                kept == parcel -> kept
+                kept.trackingEvents == parcel.trackingEvents -> parcel.copy(trackingEvents = kept.trackingEvents)
+                else -> parcel
+            }
+        }
     }
 
     /** Takes in what a read of the account's list says of its checks ([ParcelChecks]), and waits for their next moment. */

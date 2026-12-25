@@ -5157,16 +5157,16 @@ export class TrackingSyncService {
     if (typed) return typed;
     const mark = handoffPostcodeMark(parcel, partner, number);
     if (postcodeGiver(parcel) === 'device') {
-      let kept: JsonObject[];
       try {
-        kept = devicePostcodes(await this.client.linkDeliveryPostcode(String(parcel.id)));
+        const chosen = accountPostcodeFor(partner, number, devicePostcodes(await this.client.linkDeliveryPostcode(String(parcel.id))));
+        if (!chosen || handoffPostcodeMissed(mark, chosen.postcode, this.now())) return null;
+        // Marked before the carrier is asked: another lookup of the number made meanwhile would read what this postcode opens.
+        return mark?.device || await this.client.holdLinkDeliveryPostcode(String(parcel.id), String(parcel.tracking_generation))
+          ? { postcode: chosen.postcode, country: chosen.country, device: true } : null;
       } catch (error) {
         captureOperationalError(error, { component: 'tracking', operation: 'handoff_postcode', carrier: partner });
         return null;
       }
-      const chosen = accountPostcodeFor(partner, number, kept);
-      return chosen && !handoffPostcodeMissed(mark, chosen.postcode, this.now())
-        ? { postcode: chosen.postcode, country: chosen.country, device: true } : null;
     }
     // A postcode the owner cleared leaves the parcel with what they typed alone.
     const cleared = postcodeCleared(parcel);

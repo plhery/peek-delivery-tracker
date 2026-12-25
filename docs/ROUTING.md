@@ -1202,7 +1202,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   with a link's owner key send it (`X-Peek-Postcode`, `none` once cleared,
   [`devicePostcode.ts`](../src/server/devicePostcode.ts)); the link keeps it (`parcel_links.delivery_postcode`) and no
   answer shows it. While that link is its parcel's only one, the lookup is given it in both cases above as an account's
-  parcel is given the Settings one (`give_link_delivery_postcode`), never an account's. Its owner sees it on the page as
+  parcel is given the Settings one (`give_link_delivery_postcode`), never an account's, and a parcel handed to PostNL is
+  asked there with it, kept to that link before it is asked (`hold_link_delivery_postcode`): no other lookup of the number
+  joins it from then on, as it would read what the postcode opened. Its owner sees it on the page as
   one they typed, with whether the carrier refused it, and may type another. With none to give, their page offers to add
   one as an account's does, once a scan is known: the link tells its owner (`postcodeShowsMore`), and the answer is
   checked with the carrier first, as any postcode given to a link, which refuses any for a number it doesn't know yet.

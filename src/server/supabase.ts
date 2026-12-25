@@ -3723,6 +3723,17 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Keeps a one-off parcel to its only link before a carrier is asked with the delivery postcode of that link's device: no
+   * other lookup joins it from here on. False when it isn't that link's alone, or its tracking changed since it was read.
+   */
+  async holdLinkDeliveryPostcode(packageId: string, generation: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/hold_link_delivery_postcode', {
+      method: 'POST',
+      body: { p_package_id: packageId, p_tracking_generation: generation },
+    }) === true;
+  }
+
+  /**
    * Gives a one-off parcel the delivery postcode its owner's device keeps, filed under `carrier` with `carrierData`, while
    * the parcel has that one link, unless its tracking changed or it got a postcode since it was read.
    */

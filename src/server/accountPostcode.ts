@@ -199,8 +199,8 @@ function givenPostcodeWrite(parcel: JsonObject, carrier: string, chosen: Fitting
  * once more HANDOFF_POSTCODE_RETRY_MS later, and not again for that number after a second miss. A postcode the owner
  * typed is sent whatever it missed. Nobody is told of a miss, as nobody gave the account's postcode for this leg. A
  * guest's parcel is asked with the postcode they typed for it, and otherwise with the delivery postcode their device
- * keeps, while theirs is its only link, never with an account's. That lookup's mark says so (`device`), and no other
- * lookup joins the parcel afterwards: its scans were found with that postcode.
+ * keeps, while theirs is its only link, never with an account's. The parcel is marked before it is asked (`device`,
+ * hold_link_delivery_postcode), and no other lookup joins it from then on: its scans were found with that postcode.
  */
 
 /** carrier_data's record of the postcode a handoff's carrier was last asked with, and whether it found the parcel. */

@@ -14,6 +14,7 @@ begin
     foreach service_function in array array[
       'public.set_parcel_link_delivery_postcode(text,text,text,text)',
       'public.give_link_delivery_postcode(uuid,uuid,text,text,jsonb)',
+      'public.hold_link_delivery_postcode(uuid,uuid)',
       'public.give_parcel_link_provider_postcode(text,text,text)'
     ] loop
       if has_function_privilege(role_name, service_function, 'EXECUTE') then
@@ -245,6 +246,43 @@ begin
   if second#>>'{package,id}' = first#>>'{package,id}' then
     raise exception 'Another lookup joined a parcel asked with a guest''s device postcode';
   end if;
+end;
+$$;
+-- A check keeps a guest's parcel to its only link before it asks a carrier with their device's postcode: a lookup made while
+-- the carrier is being asked gets a parcel of its own, and none of what the postcode opened.
+do $$
+declare
+  key_a constant text := repeat('4', 64);
+  key_b constant text := repeat('5', 64);
+  first jsonb;
+  second jsonb;
+  parcel uuid;
+  generation uuid;
+  revision bigint;
+begin
+  first := public.create_one_off_parcel('LX123456781CN', 'unknown', null, null, key_a);
+  parcel := (first#>>'{package,id}')::uuid;
+  update public.packages set carrier_data = '{"handoff_postcode":{"carrier":"spring-gds","found":false},"tracking_provider":"Kept"}' where id = parcel;
+  select tracking_generation, sync_revision into generation, revision from public.packages where id = parcel;
+  if public.hold_link_delivery_postcode(parcel, generation) then raise exception 'A link without a postcode kept its parcel'; end if;
+  perform public.set_parcel_link_delivery_postcode(first#>>'{link,id}', key_a, '1012 AB', 'NL');
+  if public.hold_link_delivery_postcode(parcel, gen_random_uuid()) then raise exception 'A parcel whose tracking changed was kept'; end if;
+
+  second := public.create_one_off_parcel('LX123456781CN', 'unknown', null, null, key_b);
+  if public.hold_link_delivery_postcode(parcel, generation) or (select carrier_data#>'{handoff_postcode,device}' from public.packages where id = parcel) is not null then
+    raise exception 'A parcel two lookups share was kept to one';
+  end if;
+  perform public.forget_parcel_link(second#>>'{link,id}', key_b);
+
+  if not public.hold_link_delivery_postcode(parcel, generation) or not public.hold_link_delivery_postcode(parcel, generation) then
+    raise exception 'A parcel only its link follows was not kept to it';
+  end if;
+  if (select (carrier_data, tracking_generation, sync_revision)::text from public.packages where id = parcel)
+      <> ('{"handoff_postcode":{"carrier":"spring-gds","found":false,"device":true},"tracking_provider":"Kept"}'::jsonb, generation, revision)::text then
+    raise exception 'Keeping a parcel to its link changed more than its mark, which the check under way would not be stored over';
+  end if;
+  second := public.create_one_off_parcel('LX123456781CN', 'unknown', null, null, key_b);
+  if second#>>'{package,id}' = parcel::text then raise exception 'A lookup joined a parcel being asked with another''s postcode'; end if;
 end;
 $$;
 rollback;

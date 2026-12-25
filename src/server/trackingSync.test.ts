@@ -8038,7 +8038,8 @@ describe('TrackingSyncService', () => {
     // PostNL is asked at most every 30 minutes, a refresh by hand included: `later` moves the clock past that.
     const setup = (found: (postcode: string) => boolean, given: JsonObject[] = [{ carrier: 'spring-gds', dpd_postcode: '1011 AB' }]) => {
       const client = { ...fakeClient(), accountPostcodes: vi.fn().mockResolvedValue(given),
-        linkDeliveryPostcode: vi.fn().mockResolvedValue({ postcode: '2511 CV', country: 'NL' }) };
+        linkDeliveryPostcode: vi.fn().mockResolvedValue({ postcode: '2511 CV', country: 'NL' }),
+        holdLinkDeliveryPostcode: vi.fn().mockResolvedValue(true) };
       const adapter = postnl(found);
       let now = new Date('2026-11-18T09:00:00Z');
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
@@ -8153,12 +8154,16 @@ describe('TrackingSyncService', () => {
     });
 
     it('asks with a guest\'s typed postcode, else their device\'s while theirs is the only link, never an account\'s', async () => {
-      const lookup = { ...parcel, user_id: null, one_off: true };
+      const lookup = { ...parcel, user_id: null, one_off: true, tracking_generation: 'generation' };
       const device = setup(() => true);
       await device.service.syncPackage(lookup);
       expect(device.client.accountPostcodes).not.toHaveBeenCalled();
       expect(device.client.linkDeliveryPostcode).toHaveBeenCalledExactlyOnceWith('postnl-handoff');
       expect(asked(device.adapter)).toEqual(['2511 CV']);
+      // Kept to its link before PostNL is asked: a lookup made meanwhile doesn't read what the postcode opens.
+      expect(device.client.holdLinkDeliveryPostcode).toHaveBeenCalledExactlyOnceWith('postnl-handoff', 'generation');
+      const postnl = device.adapter.fetch.mock.calls.findIndex(([carrier]) => carrier === 'spring-gds');
+      expect(device.client.holdLinkDeliveryPostcode.mock.invocationCallOrder[0]).toBeLessThan(device.adapter.fetch.mock.invocationCallOrder[postnl]!);
       // Marked, so that no other lookup joins the parcel (private.one_off_kept_apart).
       expect(device.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode)
         .toMatchObject({ postcode: '2511 CV', found: true, device: true });
@@ -8172,11 +8177,27 @@ describe('TrackingSyncService', () => {
       shared.client.linkDeliveryPostcode.mockResolvedValue(null);
       await shared.service.syncPackage(lookup);
       expect(asked(shared.adapter)).toEqual([null]);
+      expect(shared.client.holdLinkDeliveryPostcode).not.toHaveBeenCalled();
+      // Another lookup joined the parcel since the link was read, or nobody could say.
+      for (const answer of [() => Promise.resolve(false), () => Promise.reject(new Error('down'))]) {
+        const joined = setup(() => true);
+        joined.client.holdLinkDeliveryPostcode.mockImplementation(answer);
+        await joined.service.syncPackage(lookup);
+        expect(asked(joined.adapter)).toEqual([null]);
+        expect(joined.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode).toBeUndefined();
+      }
+      // A parcel marked at an earlier check is asked again without another mark.
+      const marked = setup(() => true);
+      await marked.service.syncPackage({ ...lookup, carrier_data: { handoff_postcode: { carrier: 'spring-gds', number, postcode: '2511 CV',
+        country: null, found: true, device: true } } });
+      expect(marked.client.holdLinkDeliveryPostcode).not.toHaveBeenCalled();
+      expect(asked(marked.adapter)).toEqual(['2511 CV']);
       // The device's one that missed waits for its one more try, as the account's does.
       const missed = setup(() => false);
       await missed.service.syncPackage({ ...lookup, carrier_data: { handoff_postcode: { carrier: 'spring-gds', number, postcode: '2511 CV',
         country: null, found: false, at: '2026-11-18T08:30:00Z', misses: 1, device: true } } });
       expect(asked(missed.adapter)).toEqual([null]);
+      expect(missed.client.holdLinkDeliveryPostcode).not.toHaveBeenCalled();
     });
 
     it('gives none of the account\'s postcodes once the owner cleared the parcel\'s', async () => {

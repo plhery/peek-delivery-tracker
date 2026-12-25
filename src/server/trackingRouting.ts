@@ -1617,7 +1617,7 @@ export class TrackingRouter {
       return failure;
     };
     // The origin this check asks while the filed carrier, which issues the number, knows nothing of it yet (Cainiao
-    // or 360Lion before J&T Mexico, SXW Express before Aramex New Zealand): its answer naming no other carrier for the last leg is the leg before the filed carrier.
+    // or 360Lion before J&T Mexico, SXW Express before Aramex New Zealand) or shows its label alone: its answer naming no other carrier for the last leg is the leg before the filed carrier.
     let originBeforeIssuer: string | undefined;
     // A carrier that hands the parcel to the filed one under this same number,
     // such as a customs agent before the local courier, is an earlier leg of
@@ -2395,21 +2395,25 @@ export class TrackingRouter {
     // not received. Its movement then serves as the leg before that carrier, which stays filed and is asked first on
     // every check, whatever Cainiao says of the destination. An answer it set aside (its label alone, an older
     // one) waits an hour, then 6 h, as the providers beside a partial answer that filled nothing do; its "not found"
-    // waits as its failure says. 360Lion is asked after it in the same way, for the J&T Colombia and J&T Mexico
-    // waybills its parcels carry, and SXW Express for the Aramex New Zealand labels of its line there.
+    // waits as its failure says. Every other origin detection names is asked after it in the same way: 360Lion for the
+    // J&T Colombia and J&T Mexico waybills its parcels carry, SXW Express for the Aramex New Zealand labels of its line
+    // there, 4PX for the Singapore Post items it sends from China, Lingdong for the Australia Post articles it flies over.
+    // They are asked beside the filed carrier's label alone too, which stays filed: Australia Post can show its label
+    // for weeks while Lingdong follows the parcel to it.
     const issuerFailure = state.failures[declared];
     const issuerSilent = !partialDirect && primary === declared && universalNumber === number && !metadata.original_carrier
       && typeof metadata.tracking_provider !== 'string' && detected.confidence === 'high' && detected.carrier === declared
       && (issuerFailure?.kind === 'no_history'
         || issuerFailure?.kind === 'input_required' || (issuerFailure?.kind === 'not_found' && !issuerFailure.passing));
-    for (const origin of ['aliexpress', '360lion', 'sxw-express'] as const) {
-      const named = Boolean(detected.origins?.includes(origin));
+    for (const origin of new Set<string>(['aliexpress', ...(detected.origins ?? [])])) {
+      const named = Boolean(detected.origins?.some((carrier) => carrier === origin));
       const aside = state.set_aside?.[origin];
       const due = !aside || now().getTime() - millis(aside.checked_at) >= (aside.count > 1 ? 6 * HOUR : HOUR);
       const beforeIssuer = issuerSilent && named && due;
-      const besidePartial = Boolean(partialDirect) && origin === 'aliexpress' && (named || detected.candidates.includes(origin));
-      if (primary === origin || !(beforeIssuer || besidePartial)) continue;
-      if (beforeIssuer) originBeforeIssuer = origin;
+      const besidePartial = Boolean(partialDirect) && origin === 'aliexpress' && (named || detected.candidates.includes('aliexpress'));
+      const besideLabelAlone = Boolean(partialDirect?.label) && origin !== 'aliexpress' && named;
+      if (primary === origin || !(beforeIssuer || besidePartial || besideLabelAlone)) continue;
+      if (beforeIssuer || besideLabelAlone) originBeforeIssuer = origin;
       const value = await tryDirect(origin, true, undefined, true);
       if (value) return persistResult(value, origin);
       originBeforeIssuer = undefined;

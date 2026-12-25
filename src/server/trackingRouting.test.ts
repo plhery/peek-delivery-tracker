@@ -4043,6 +4043,93 @@ describe('persistent tracking routing', () => {
         expect(universal).not.toHaveBeenCalled();
       });
 
+      it('asks 4PX when Singapore Post does not know an item of its line, with Singapore Post still filed', async () => {
+        fixedPlan('Ship24');
+        // Named here, so the test holds whether or not the installed release's detection names it.
+        const detection = scraper.detectCarrierMatch('LT999999995SG');
+        expect(detection).toMatchObject({ carrier: 'singapore-post', confidence: 'high' });
+        vi.spyOn(scraper, 'detectCarrierMatch').mockReturnValue({ ...detection, origins: ['four-px'] });
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === 'four-px') return { ...cainiao({ destination_country_name: 'India' }), sourceCarrierId: 'four-px' };
+          throw new NotFoundError(carrier);
+        });
+        const result = await router.fetch(parcel({ carrier: 'singapore-post', tracking_number: 'LT999999995SG' }), false);
+        expect(asked(direct)).toEqual(['singapore-post', 'four-px']);
+        expect(result.sourceCarrierId).toBe('four-px');
+        expect(result).not.toHaveProperty('correction');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'singapore-post' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      describe('an Australia Post article Lingdong flies over', () => {
+        // A made-up article id with a passing check digit.
+        const NUMBER = '39BRK999999999000000002';
+        const article = (overrides: JsonObject = {}) => parcel({ carrier: 'australia-post', tracking_number: NUMBER, created_at: '2026-09-07T09:00:00Z', ...overrides });
+        const lingdong = (extra: CarrierResult = {}): RoutedResult => ({ ...cainiao({ destination_country_name: 'Australia', ...extra }), sourceCarrierId: 'lingdong' });
+        const registered = (extra: CarrierResult = {}): RoutedResult => ({ sourceCarrierId: 'australia-post', swissPostReady: null, handoffFallbackErrorType: null,
+          result: { status: 'pending', current_stage: 'registered', last_update: '2026-09-07T10:00:00Z',
+            events: [{ time: '2026-09-07T10:00:00Z', description: 'Shipping information received', stage: 'registered' }], ...extra } });
+        const named = () => {
+          const detection = scraper.detectCarrierMatch(NUMBER);
+          expect(detection).toMatchObject({ carrier: 'australia-post', confidence: 'high' });
+          vi.spyOn(scraper, 'detectCarrierMatch').mockReturnValue({ ...detection, origins: ['lingdong'] });
+        };
+
+        it.each([
+          ['does not know it', (): RoutedResult => { throw new NotFoundError('australia-post'); }],
+          ['shows its label alone', registered],
+        ] as const)('is followed with Lingdong while Australia Post %s, Australia Post still filed and asked first', async (_case, own) => {
+          fixedPlan('Ship24');
+          named();
+          const { router, direct, universal } = setup();
+          direct.mockImplementation(async (_parcel, carrier) => carrier === 'lingdong' ? lingdong() : own());
+          const result = await router.fetch(article(), false);
+          expect(asked(direct)).toEqual(['australia-post', 'lingdong']);
+          expect(result).toMatchObject({ sourceCarrierId: 'lingdong', result: { current_stage: 'in_transit' } });
+          expect(result).not.toHaveProperty('correction');
+          expect(routingOf(result)).toMatchObject({ configured_carrier: 'australia-post' });
+          expect(routingOf(result).confirmed_carrier).not.toBe('lingdong');
+          expect(universal).not.toHaveBeenCalled();
+          // The next check asks both again, and Australia Post's own scans serve once it has them.
+          const next = setup(new Date('2026-09-10T18:00:00Z'));
+          next.direct.mockImplementation(async (_parcel, carrier) => carrier === 'lingdong' ? lingdong() : own());
+          const input = article({ current_stage: 'in_transit', carrier_data: { active_tracking_carrier: 'lingdong', routing: routingOf(result) } });
+          expect((await next.router.fetch(input, false)).sourceCarrierId).toBe('lingdong');
+          expect(asked(next.direct)).toEqual(['australia-post', 'lingdong']);
+          const last = setup(new Date('2026-09-10T18:00:00Z'));
+          last.direct.mockResolvedValue({ ...directValue('australia-post') });
+          expect((await last.router.fetch(input, false)).sourceCarrierId).toBe('australia-post');
+          expect(asked(last.direct)).toEqual(['australia-post']);
+        });
+
+        it('keeps Australia Post filed once Lingdong names it for the last leg', async () => {
+          fixedPlan('Ship24');
+          named();
+          const { router, direct } = setup();
+          direct.mockImplementation(async (_parcel, carrier) => carrier === 'lingdong'
+            ? lingdong({ delivery_carrier: 'australia-post', delivery_tracking_number: NUMBER }) : registered());
+          const result = await router.fetch(article(), false);
+          expect(result.sourceCarrierId).toBe('lingdong');
+          expect(result).not.toHaveProperty('correction');
+          expect(routingOf(result)).toMatchObject({ configured_carrier: 'australia-post' });
+        });
+
+        it('leaves the label to the providers when Lingdong does not know it, and asks Lingdong nothing beside a partial history', async () => {
+          fixedPlan('Ship24');
+          named();
+          const missed = setup();
+          missed.direct.mockImplementation(async (_parcel, carrier) => { if (carrier === 'lingdong') throw new NotFoundError(carrier); return registered(); });
+          await missed.router.fetch(article(), false);
+          expect(asked(missed.direct)).toEqual(['australia-post', 'lingdong']);
+          expect(missed.universal).toHaveBeenCalledOnce();
+          const partial = setup();
+          partial.direct.mockResolvedValue({ ...directValue('australia-post'), result: { ...directValue('australia-post').result, history_truncated: true } });
+          await partial.router.fetch(article(), false);
+          expect(asked(partial.direct)).toEqual(['australia-post']);
+        });
+      });
+
       it('asks no Cainiao for a number detection names it no origin of', async () => {
         fixedPlan('Ship24');
         const { router, direct } = setup();

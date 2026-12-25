@@ -74,12 +74,12 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Wenn du mehr als zehn Sendungsnummern auf einmal einfügst, geht keine mehr verloren: Peek listet die ersten zehn auf und lässt den Rest im Feld stehen.
-• Sendungsnummern, die du nacheinander mit Peek teilst, bleiben jetzt alle erhalten, und du fügst sie der Reihe nach hinzu. Wird beim Hinzufügen mehrerer Nummern eine abgelehnt, sagt Peek dir, welche.
-• Wenn du ein Paket hinzufügst, siehst du das erste Ergebnis der Sendungsverfolgung jetzt etwas früher. Solange die erste Prüfung noch in der Warteschlange ist, meldet Peek, dass noch geprüft wird, und nicht mehr, dass der Paketdienst nicht geantwortet hat.
-• Wird ein Paket mehr als einmal an einen anderen Paketdienst übergeben, nennt Peek jetzt den, der es tatsächlich zustellt.
-• Weniger Fehlalarme: Ein Paket, das du als zugestellt markiert hast, zeigt nicht mehr „Aktualisierung fehlgeschlagen“, und die neunstellige Postleitzahl einer US-Adresse in einem eingefügten Text wird nicht mehr für die Sendungsnummer eines weiteren Pakets gehalten.
-• Peek erkennt Sendungsnummern in eingefügten Texten zuverlässiger.
-• Sieht eine Nummer nach einer IKEA-Bestellnummer aus, weist Peek dich jetzt darauf hin und sagt dir, wo du die Sendungsnummer findest: in der Versandmail oder bei der Bestellung.
-• Die Texte der App wurden in allen elf Sprachen Korrektur gelesen.
+• Das Feld auf dem ersten Bildschirm öffnet jetzt immer „Paket hinzufügen“, auch nachdem du von „Reisepass“ oder „Freunde“ aus die Demo beendet oder „Alle vergessen“ gewählt hast.
+• Auf dem iPad reagieren „Anmelden“ und „Einstellungen“ auf dem ersten Bildschirm jetzt, egal wo du auf die Schaltfläche tippst.
+• Viel mehr Sendungsupdates erscheinen jetzt in deiner Sprache: Peek kennt fast doppelt so viele gängige Meldungen wie bisher.
+• Wenn ein Paketdienst ein Paket mit den von dir angegebenen Telefonziffern nicht findet, nennt Peek jetzt den Paketdienst, und du kannst die Ziffern gleich dort ändern.
+• Der Link zur Website des Paketdienstes öffnet jetzt bei weiteren Paketdiensten die richtige Seite, etwa bei Yanwen, BRT und Correo Argentino.
+• Wenn iOS Peek schließt, während du den Anmeldecode aus deinen E-Mails holst, kommst du zu dem Schritt zurück, in dem du ihn eingibst. Und wenn deine Anmeldung abgelaufen ist, steht das jetzt auf dem Anmeldebildschirm.
+• Ein Teil der Bestellnummer eines Shops wird nicht mehr für eine Sendungsnummer gehalten.
+• Tippst du in den Einstellungen irgendwo auf eine Zeile wie „Sprache“, öffnet sich jetzt ihr Menü. Außerdem sagt VoiceOver, ob eine Änderung gespeichert wurde.
 ```

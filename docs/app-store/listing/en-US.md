@@ -76,12 +76,12 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Paste more than ten tracking numbers at once and none gets lost: Peek lists the first ten and keeps the rest in the field.
-• Share tracking numbers with Peek one after another and it now keeps them all, so you can add each in turn. And if one of several numbers you add together is refused, Peek tells you which.
-• When you add a parcel, its first tracking result now appears a little sooner. While the first check is still waiting its turn, Peek says it’s still checking, not that the carrier didn’t answer.
-• When a parcel changes carriers more than once, its card now names the one that actually delivers it.
-• Fewer false alarms: “Couldn’t get the latest update” no longer appears on a parcel you’ve marked as delivered, and the nine-digit ZIP code of a US address in pasted text is no longer mistaken for another parcel’s tracking number.
-• Peek now recognizes tracking numbers in pasted text more reliably.
-• When a number looks like an IKEA order number, Peek now says so and tells you where to find the tracking number: in the shipping email or on the order page.
-• The app’s wording has been proofread in all eleven of its languages.
+• The field on the first screen now always opens Add, even if you exit the demo or choose Forget all with Passport or Friends open.
+• On iPad, Sign in and Settings on the first screen respond wherever you tap the button.
+• Many more tracking updates appear in your language: Peek knows nearly twice as many common ones.
+• When a carrier can’t find a parcel with the phone digits you gave, Peek names the carrier and lets you change the digits right there.
+• The link to a carrier’s website opens the right page for more carriers, such as Yanwen, BRT and Correo Argentino.
+• If iOS closes Peek while you fetch your sign-in code from your email, you come back to the step where you enter it. And if your session has expired, the sign-in screen says so.
+• Part of a shop’s order number is no longer mistaken for a tracking number.
+• In Settings, a tap anywhere on a row such as Language opens its menu, and VoiceOver says whether a change was saved.
 ```

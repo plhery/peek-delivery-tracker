@@ -74,12 +74,12 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Wklej naraz więcej niż dziesięć numerów śledzenia, a żaden nie przepadnie: Peek pokaże dziesięć pierwszych, a resztę zostawi w polu tekstowym.
-• Numery śledzenia udostępniane aplikacji Peek jeden po drugim już nie giną: dodajesz je po kolei. A gdy jeden z numerów dodawanych razem zostanie odrzucony, Peek wskaże, który to.
-• Po dodaniu przesyłki pierwszy wynik śledzenia pojawia się teraz nieco szybciej. Dopóki pierwsze sprawdzenie czeka na swoją kolej, Peek informuje, że wciąż sprawdza, zamiast pisać, że przewoźnik nie odpowiedział.
-• Gdy przesyłka więcej niż raz zmienia przewoźnika, jej karta wskazuje teraz tego, który faktycznie ją doręcza.
-• Mniej fałszywych alarmów: przy przesyłce oznaczonej przez ciebie jako dostarczona nie pojawia się już „Najnowsza aktualizacja jest niedostępna”, a dziewięciocyfrowy kod pocztowy z adresu w USA we wklejonym tekście nie jest już brany za numer śledzenia innej przesyłki.
-• Peek lepiej rozpoznaje numery śledzenia we wklejonym tekście.
-• Gdy numer wygląda na numer zamówienia IKEA, Peek teraz o tym informuje i podpowiada, gdzie znaleźć numer śledzenia: w e-mailu o wysyłce albo na stronie zamówienia.
-• Teksty w aplikacji przeszły korektę we wszystkich jedenastu językach.
+• Pole na pierwszym ekranie zawsze otwiera teraz „Dodaj przesyłkę”, także po zakończeniu demo lub wybraniu „Zapomnij o wszystkich” z karty „Paszport” lub „Znajomi”.
+• Na iPadzie przyciski „Zaloguj się” i „Ustawienia” na pierwszym ekranie reagują teraz niezależnie od tego, w którym miejscu ich dotkniesz.
+• Znacznie więcej aktualizacji śledzenia pojawia się teraz w twoim języku: Peek zna prawie dwa razy więcej typowych komunikatów niż dotąd.
+• Gdy przewoźnik nie może znaleźć przesyłki po wpisanych przez ciebie cyfrach telefonu, Peek podaje teraz nazwę przewoźnika i pozwala zmienić cyfry w tym samym miejscu.
+• Link do strony przewoźnika otwiera teraz właściwą stronę u większej liczby przewoźników, takich jak Yanwen, BRT i Correo Argentino.
+• Jeśli iOS zamknie aplikację Peek, gdy szukasz w poczcie kodu logowania, wrócisz do kroku, w którym go wpisujesz. A jeśli sesja wygasła, ekran logowania o tym informuje.
+• Część numeru zamówienia ze sklepu nie jest już brana za numer śledzenia.
+• W Ustawieniach dotknięcie dowolnego miejsca w wierszu takim jak „Język” otwiera teraz jego menu, a VoiceOver mówi, czy zmiana została zapisana.
 ```

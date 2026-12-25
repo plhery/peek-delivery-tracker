@@ -4155,6 +4155,19 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// A Colissimo label's barcode reads as the parcel number it holds, as Colissimo's label note's example lays it out:
+    /// with the check character the label prints, or with the barcode's own % in front.
+    func testAColissimoLabelBarcodeReadsAsItsParcelNumber() {
+        let parcel = "9V00001481952"
+        for raw in ["0010000119V0000148195226250W", "0010 000 119V 0000 1481 95 226 250 w", "%0010000119V0000148195226250"] {
+            XCTAssertEqual(CarrierCatalog.normalize(raw), parcel, raw)
+        }
+        XCTAssertEqual(catalog.detect("0010000119V0000148195226250W"), catalog.detect(parcel))
+        for raw in ["0010000119V0000148195226250A", "0010000119V0000148195226250", "0010000129V0000148195226250F"] {
+            XCTAssertEqual(CarrierCatalog.normalize(raw), raw)
+        }
+    }
+
     /// A label prints its SSCC behind the bracketed GS1 identifier; carriers track the twenty digits.
     func testAnSSCCTypedWithItsBracketedIdentifierReadsAsItsDigits() {
         let sscc = "00370123456789012347"

@@ -408,7 +408,7 @@ fun CarrierCatalog.Companion.isValidChronopostParcelNumber(value: String): Boole
     matches(value, "^[A-Z]{2}[0-9]{12}[0-9A-Z]$") && hasMod3736CheckCharacter(value)
 
 /** ISO/IEC 7064 MOD 37,36 over the capitals and digits before the last character. */
-private fun hasMod3736CheckCharacter(value: String): Boolean {
+internal fun hasMod3736CheckCharacter(value: String): Boolean {
     val alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     var remainder = 36
     for (character in value.dropLast(1)) {

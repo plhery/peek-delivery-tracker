@@ -3790,6 +3790,20 @@ class CarrierCatalogTests {
         }
     }
 
+    /** A Colissimo label's barcode reads as the parcel number it holds, as Colissimo's label note's example lays it out:
+     * with the check character the label prints, or with the barcode's own % in front. */
+    @Test
+    fun aColissimoLabelBarcodeReadsAsItsParcelNumber() {
+        val parcel = "9V00001481952"
+        for (raw in listOf("0010000119V0000148195226250W", "0010 000 119V 0000 1481 95 226 250 w", "%0010000119V0000148195226250")) {
+            assertEquals(raw, parcel, CarrierCatalog.normalize(raw))
+        }
+        assertEquals(catalog.detect(parcel), catalog.detect("0010000119V0000148195226250W"))
+        for (raw in listOf("0010000119V0000148195226250A", "0010000119V0000148195226250", "0010000129V0000148195226250F")) {
+            assertEquals(raw, CarrierCatalog.normalize(raw))
+        }
+    }
+
     /** A label prints its SSCC behind the bracketed GS1 identifier; carriers track the twenty digits. */
     @Test
     fun anSSCCTypedWithItsBracketedIdentifierReadsAsItsDigits() {

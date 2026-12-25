@@ -2934,7 +2934,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Capitals without separators. A label prints its SSCC behind the bracketed GS1 identifier,
     /// "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets;
     /// other bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia
-    /// Post label's whole linear barcode reads as its article ID (`australiaPostBarcodeArticleId`). A NO
+    /// Post label's whole linear barcode reads as its article ID (`australiaPostBarcodeArticleId`), and a
+    /// Colissimo label's as its parcel number (`colissimoBarcodeParcelNumber`). A NO
     /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some
     /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
     /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped, and five letters,
@@ -3003,6 +3004,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             ? String(read.dropLast(2)) + "YQ" : read
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
+        if let parcel = colissimoBarcodeParcelNumber(compact) { return parcel }
         // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
         if matches(compact, pattern: "^\\d{12,}\\(\\d\\)$") { return compact.filter { $0 != "(" && $0 != ")" } }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
@@ -3379,6 +3381,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
               let article = Range(match.range(at: 2), in: value) else { return nil }
         let id = String(value[article])
         return hasGs1CheckDigit(String(value[gtin])) && isValidAustraliaPostArticleId(id) ? id : nil
+    }
+
+    /// The parcel number a Colissimo label's barcode carries (`colissimoBarcodeParcelNumber`), with its key: the
+    /// postcode on seven places, `11`, the number without its key, a service and a country, then the check character
+    /// the label prints, or `%` in front where only the barcode's own characters were read.
+    private static func colissimoBarcodeParcelNumber(_ value: String) -> String? {
+        let pattern = "^(%?)(00[0-9]{5}11([1-9][A-Z][0-9]{10})[0-9]{6})([0-9A-Z]?)$"
+        guard let expression = expression(pattern),
+              let match = expression.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)),
+              let tag = Range(match.range(at: 1), in: value),
+              let characters = Range(match.range(at: 2), in: value),
+              let parcel = Range(match.range(at: 3), in: value),
+              let check = Range(match.range(at: 4), in: value) else { return nil }
+        guard check.isEmpty ? !tag.isEmpty : hasMod3736CheckCharacter(String(value[characters]) + value[check]) else { return nil }
+        return (0...9).lazy.map { "\(value[parcel])\($0)" }.first(where: isValidColissimoParcelNumber)
     }
 
     private static func noLimitShipmentNumber(_ value: String) -> String? {

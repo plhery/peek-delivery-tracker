@@ -2514,7 +2514,8 @@ class CarrierCatalog private constructor(
         /** Capitals without separators. A label prints its SSCC behind the bracketed GS1 identifier,
          * "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets; other
          * bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia Post label's whole
-         * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
+         * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]), and a Colissimo label's as its
+         * parcel number ([colissimoBarcodeParcelNumber]). A NO LIMIT shipment number,
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
          * and others) with its last two letters swapped, and five letters, ten digits, Y and another letter one with that letter typed for its Q, unless it opens with
@@ -2552,6 +2553,7 @@ class CarrierCatalog private constructor(
             val compact = if (matches(read, "^([A-Z]{5}[0-9O]{10}(QY|YO)|(?!FEI|UTECP|WNB|YTTGJ|ZLX)[A-Z]{5}[0-9O]{10}Y[A-Z])$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
+            colissimoBarcodeParcelNumber(compact)?.let { return it }
             // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
             if (matches(compact, "^\\d{12,}\\(\\d\\)$")) return compact.filter { it != '(' && it != ')' }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
@@ -2883,6 +2885,19 @@ class CarrierCatalog private constructor(
             if (matcher == null || !matcher.find()) return null
             val article = matcher.group(2)
             return if (hasGs1CheckDigit(matcher.group(1)) && isValidAustraliaPostArticleId(article)) article else null
+        }
+
+        /** The parcel number a Colissimo label's barcode carries (`colissimoBarcodeParcelNumber`), with its key: the
+         * postcode on seven places, `11`, the number without its key, a service and a country, then the check character
+         * the label prints, or `%` in front where only the barcode's own characters were read. */
+        private fun colissimoBarcodeParcelNumber(value: String): String? {
+            val matcher = CatalogExpressions.expression(
+                "^(%?)(00[0-9]{5}11([1-9][A-Z][0-9]{10})[0-9]{6})([0-9A-Z]?)$",
+            )?.matcher(value)
+            if (matcher == null || !matcher.find()) return null
+            val check = matcher.group(4).orEmpty()
+            val reads = if (check.isEmpty()) matcher.group(1) == "%" else hasMod3736CheckCharacter(matcher.group(2) + check)
+            return if (reads) ('0'..'9').map { matcher.group(3) + it }.first { isValidColissimoParcelNumber(it) } else null
         }
 
         /** A NO LIMIT shipment number without its slashes (`noLimitShipmentNumber`): P and a serial, L and the

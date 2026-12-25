@@ -172,6 +172,10 @@ struct ParcelLinkSheet: View {
                     // What the link carried all along comes out with the delivery.
                     GiftNote(note: links.route?.note, from: links.route?.from, inside: links.route?.name)
                 }
+                // Its carrier waits for the right address: who can give it, with the carrier's page for the parcel's owner.
+                if !wrapped, let request = parcel.openRequest() {
+                    DeliveryRequestNote(parcel: parcel, request: request, owner: response.link.role == .owner, tint: tint)
+                }
                 // After a missed delivery or a problem, or on a return, the carrier's words say why. A wrapped gift tells none.
                 if !wrapped, let words = parcel.carrierWords {
                     CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? checkedCarrier : checkedCarrier)
@@ -189,7 +193,10 @@ struct ParcelLinkSheet: View {
                     }
                     // A gift's recipient usually pays them at the door.
                     if let charges = localizer.importCharges(parcel) {
-                        SharedImportCharges(charges: charges, asksForNumber: parcel.trackingNumber.isEmpty)
+                        VStack(alignment: .leading, spacing: 0) {
+                            SharedImportCharges(charges: charges, asksForNumber: parcel.trackingNumber.isEmpty)
+                            if !wrapped, let page = parcel.paymentPage { PaymentPageLink(parcel: parcel, page: page, tint: tint) }
+                        }
                     }
                     if Self.showsHistory(parcel) {
                         ParcelJournal(parcel: parcel, tint: tint, checkingWith: sweeping ? checkedCarrier : nil)
@@ -604,6 +611,10 @@ private struct SharedParcelCard: View {
                             .foregroundStyle(check == .failed ? Brand.warning : identity.ink)
                             .accessibilityHidden(true)
                             .accessibilityIdentifier("link.check")
+                    }
+                    // What its carrier waits for, which the note under the card says who can give.
+                    if parcel.openRequest() != nil {
+                        ParcelFlag(text: localizer.text(ParcelAttention.address.localizationKey), symbol: "exclamationmark.triangle")
                     }
                     // A carrier that wrote its route ahead past the scans: its plan, the step that route reaches and its day,
                     // not a scan; with no such step and nothing confirmed past the order's registration, that the timeline

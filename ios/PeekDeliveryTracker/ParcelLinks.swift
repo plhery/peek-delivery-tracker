@@ -14,6 +14,7 @@ extension Parcel {
             expectedDelivery: package.expectedDelivery,
             expectedDeliveryPassed: package.expectedDeliveryPassed,
             pickupDeadline: package.pickupDeadline,
+            deliveryRequest: package.deliveryRequest,
             returnScan: package.returnScan,
             latestNotice: package.latestNotice,
             sentBack: package.sentBack,
@@ -594,7 +595,8 @@ extension ParcelLinkStore {
     /// parcel, its scans without a place), `stopped` or `gone`.
     /// `-sdt.debug.parcelLink.signedIn YES` shows it as a signed-in person sees it.
     /// `-sdt.debug.parcelLink.checking YES` has opening it queue a check its carrier never answers.
-    /// `-sdt.debug.importCharges` gives the parcel import charges (see `ImportChargesPreview`).
+    /// `-sdt.debug.importCharges` gives the parcel import charges (see `ImportChargesPreview`), and
+    /// `-sdt.debug.deliveryRequest` a wrong address (see `DeliveryRequestPreview`).
     static func debugPreview(defaults: UserDefaults = .standard) -> ParcelLinkStore? {
         guard let variant = defaults.string(forKey: "sdt.debug.parcelLink") else { return nil }
         struct Fixtures: Decodable {
@@ -665,6 +667,9 @@ extension ParcelLinkStore {
             response?.package.carrier = ImportChargesPreview.carrier
             response?.package.carrierData.importCharges = charges
         }
+        if let scan = response?.package.trackingEvents.first?.id, let request = DeliveryRequestPreview.request(scan: scan) {
+            response?.package.deliveryRequest = request
+        }
         // `-sdt.debug.parcelLink.checking YES`: opening the link queued a check its carrier never answers. The words
         // shimmer, the card says it is still at it from 10 s, and that the carrier didn't answer from 45 s.
         if defaults.bool(forKey: "sdt.debug.parcelLink.checking") {
@@ -684,10 +689,10 @@ extension ParcelLinkStore {
 
 /// Gives a parcel Poste Italiane's import charges at launch, to look at them in the simulator:
 /// `-sdt.debug.importCharges unpaid` (with a lower online price), `closed` (the online window
-/// closed) or `paid`. In the demo (`-sdt.native.experience.v1 demo`) the page of its first parcel
+/// closed) or `paid`, or, with `page`, La Poste's and its page to pay them. In the demo (`-sdt.native.experience.v1 demo`) the page of its first parcel
 /// on its way opens with them; a link opened with `-sdt.debug.parcelLink` carries them.
 enum ImportChargesPreview {
-    static let carrier = CarrierID(rawValue: "poste-italiane")
+    static var carrier: CarrierID { charges?.paymentURL == nil ? CarrierID(rawValue: "poste-italiane") : .laPoste }
 
     static var charges: ImportCharges? {
         var charges = ImportCharges(currency: "EUR", customs: 23.41, carrierFee: 11, carrierFeeOnline: 8.09)
@@ -695,6 +700,7 @@ enum ImportChargesPreview {
         case "unpaid": break
         case "closed": charges.carrierFeeOnline = nil; charges.statusCode = "FINESTRA_PAGAMENTO_CHIUSA"
         case "paid": charges.paid = true; charges.statusCode = "PAGATO"
+        case "page": charges.carrierFeeOnline = nil; charges.paymentURL = "https://www.laposte.fr/"
         default: return nil
         }
         return charges
@@ -716,5 +722,35 @@ enum ImportChargesPreview {
     static func parcel(in parcels: [Parcel]) -> Parcel? {
         charges == nil ? nil : parcels.first { $0.carrierData?.importCharges != nil }
     }
+}
+
+/// Has a parcel's carrier wait for the right address at launch, to look at it in the simulator:
+/// `-sdt.debug.deliveryRequest recipient` (who can correct it on the carrier's page), `today` (until the end of the day),
+/// `sender` or `contact`. In the demo the page of its first parcel on its way opens with it; a link opened with
+/// `-sdt.debug.parcelLink` carries it.
+enum DeliveryRequestPreview {
+    static func request(scan: UUID) -> DeliveryRequest? {
+        let page = "https://www.laposte.fr/"
+        switch UserDefaults.standard.string(forKey: "sdt.debug.deliveryRequest") {
+        case "recipient": return DeliveryRequest(kind: .address, scan: scan, who: .recipient, carrier: .laPoste, url: page)
+        case "today":
+            let midnight = Calendar.current.startOfDay(for: Date()).addingTimeInterval(86_399)
+            return DeliveryRequest(kind: .address, scan: scan, who: .recipient, carrier: .laPoste, url: page, until: DateParser.isoString(midnight))
+        case "sender": return DeliveryRequest(kind: .address, scan: scan, who: .sender, carrier: .laPoste)
+        case "contact": return DeliveryRequest(kind: .address, scan: scan, who: .contact, carrier: .laPoste)
+        default: return nil
+        }
+    }
+
+    static func asking(_ parcels: [Parcel]) -> [Parcel] {
+        guard let index = parcels.firstIndex(where: { $0.currentStage == .inTransit }) ?? parcels.firstIndex(where: \.isActive),
+              let scan = parcels[index].currentEvent?.id, let request = request(scan: scan) else { return parcels }
+        var parcels = parcels
+        parcels[index].deliveryRequest = request
+        return parcels
+    }
+
+    /// The demo parcel whose page opens.
+    static func parcel(in parcels: [Parcel]) -> Parcel? { parcels.first { $0.deliveryRequest != nil } }
 }
 #endif

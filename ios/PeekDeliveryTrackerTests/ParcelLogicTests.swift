@@ -501,6 +501,134 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(released.attention(now: now))
     }
 
+    // As src/lib/deliveryRequest.test.ts.
+    @MainActor
+    func testACarrierThatWaitsForTheRightAddressFlagsTheParcelAndQuotesTheScanThatAsks() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-10-01T12:00:00Z"))
+        let id = UUID()
+        var asks = event(id, .failedAttempt, "2026-09-30T10:00:00Z")
+        asks.description = "Address incorrect"
+        var parcel = makeParcel(id: id, events: [event(id, .registered, "2026-09-29T10:00:00Z"), asks, event(id, .inTransit, "2026-10-01T08:00:00Z")])
+        parcel.expectedDelivery = "2026-10-05"
+        XCTAssertNil(parcel.openRequest(now: now))
+        XCTAssertNotNil(localizer.parcelDeliveryEstimate(parcel, now: now))
+        XCTAssertNil(parcel.carrierWords)
+
+        let request = DeliveryRequest(kind: .address, scan: asks.id, who: .recipient, carrier: .hermesDe)
+        parcel.deliveryRequest = request
+        XCTAssertEqual(parcel.openRequest(now: now), request)
+        XCTAssertEqual(parcel.attention(now: now), .address)
+        XCTAssertEqual(parcel.notice(now: now)?.text(for: parcel, localizer, now: now), "The address is wrong or incomplete")
+        XCTAssertNotNil(parcel.carrierWaits)
+        XCTAssertEqual(parcel.carrierWords, "Address incorrect", "The scan that asks, not the later one that heads the parcel")
+        XCTAssertNil(localizer.parcelDeliveryEstimate(parcel, now: now), "It comes on no day until the carrier moves on")
+        XCTAssertNil(ParcelOrganizer.nextDelivery(from: [parcel], now: now))
+        XCTAssertEqual(ParcelOrganizer.sections(from: [parcel], now: now).map(\.kind), [.attention])
+        // Without that scan in its history it is flagged the same, and quotes the newest.
+        parcel.deliveryRequest?.scan = UUID()
+        XCTAssertEqual(parcel.carrierWords, "Update")
+        parcel.deliveryRequest = request
+
+        // Before what the newest scan says, but after a return and what customs asks for.
+        var failed = parcel
+        failed.trackingEvents.removeLast()
+        XCTAssertEqual(failed.attention(now: now), .address)
+        failed.returnScan = asks.id
+        XCTAssertNil(failed.openRequest(now: now))
+        XCTAssertEqual(failed.attention(now: now), .returning)
+        var held = parcel
+        held.trackingEvents[2].recipientAction = .duties
+        XCTAssertEqual(held.attention(now: now), .customsDuties)
+
+        // Nothing once it is archived, delivered or marked as delivered.
+        var archived = parcel
+        archived.archivedAt = "2026-10-01T11:00:00Z"
+        XCTAssertNil(archived.openRequest(now: now))
+        XCTAssertNil(archived.carrierWords)
+        var delivered = parcel
+        delivered.trackingEvents.append(event(id, .delivered, "2026-10-01T10:00:00Z"))
+        XCTAssertNil(delivered.openRequest(now: now))
+        var marked = parcel
+        marked.markedDeliveredAt = "2026-10-01T10:00:00Z"
+        XCTAssertNil(marked.openRequest(now: now))
+        XCTAssertNil(marked.attention(now: now))
+    }
+
+    @MainActor
+    func testTheLineUnderAWrongAddressSaysWhoCanCorrectIt() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        func request(_ who: DeliveryRequestWho, _ carrier: CarrierID?, url: String? = nil, until: String? = nil) -> DeliveryRequest {
+            DeliveryRequest(kind: .address, scan: id, who: who, carrier: carrier, url: url, until: until)
+        }
+        let today = request(.recipient, .laPoste, url: "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete", until: "2026-10-01T21:59:59.999Z")
+        for (request, line) in [
+            (request(.recipient, .hermesDe), "You can correct it at Hermes Germany. Peek can’t pass an address on."),
+            (today, "You can correct it at La Poste / Colissimo until midnight tonight. Peek can’t pass an address on."),
+            (request(.sender, .austrianPost), "Only the sender can correct it. Tell the shop now."),
+            (request(.contact, .swissPost), "Contact Swiss Post or the shop. Peek can’t pass an address on."),
+            (request(.contact, nil), "Contact the carrier or the shop. Peek can’t pass an address on."),
+            // A carrier a newer server knows and this app doesn't.
+            (request(.recipient, CarrierID(rawValue: "carrier-of-tomorrow")), "Contact the carrier or the shop. Peek can’t pass an address on."),
+        ] {
+            XCTAssertEqual(localizer.deliveryRequestLine(request), line)
+        }
+
+        // Past the last moment the carrier takes the recipient's answer, the carrier or the shop is who to ask.
+        var parcel = makeParcel(id: id, events: [event(id, .failedAttempt, "2026-10-01T08:00:00Z")])
+        parcel.deliveryRequest = today
+        XCTAssertEqual(parcel.openRequest(now: try XCTUnwrap(DateParser.date("2026-10-01T21:59:00Z"))), today)
+        XCTAssertEqual(parcel.openRequest(now: try XCTUnwrap(DateParser.date("2026-10-01T22:00:00Z"))), request(.contact, .laPoste))
+    }
+
+    /// What a newer server's carrier may wait for is left out: the parcel still decodes. An account's and a link's alike.
+    func testADeliveryRequestThisAppDoesNotKnowLeavesTheParcelAsItWas() throws {
+        let scan = UUID()
+        func parcel(_ request: String) throws -> Parcel {
+            try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data("""
+                {"id":"\(UUID())","tracking_number":"1Z999AA10123456784","label":"Test parcel","carrier":"ups","created_at":"2026-08-01T10:00:00Z",
+                 "sync_status":"ok","notifications_muted":false,"tracking_events":[],"delivery_request":\(request)}
+                """.utf8))
+        }
+        let known = try parcel(#"{"kind":"address","scan":"\#(scan)","who":"recipient","carrier":"la-poste","until":"2026-10-01T21:59:59.999Z"}"#)
+        XCTAssertEqual(known.deliveryRequest, DeliveryRequest(kind: .address, scan: scan, who: .recipient, carrier: .laPoste, until: "2026-10-01T21:59:59.999Z"))
+        XCTAssertNil(try parcel(#"{"kind":"signature","scan":"\#(scan)","who":"recipient"}"#).deliveryRequest)
+        XCTAssertNil(try parcel(#"{"kind":"address","scan":"\#(scan)","who":"neighbour"}"#).deliveryRequest)
+        XCTAssertNil(try parcel("null").deliveryRequest)
+
+        var shared = PublicPackage(id: UUID(), label: "", carrier: .laPoste, createdAt: "2026-08-01T10:00:00Z", syncStatus: .ok,
+                                   carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: [])
+        shared.deliveryRequest = known.deliveryRequest
+        XCTAssertEqual(Parcel(shared: shared).deliveryRequest, known.deliveryRequest)
+    }
+
+    @MainActor
+    func testAWrongAddressAndAPaymentPageCountAsShownOnceADayForEachParcelAndLine() throws {
+        let morning = try XCTUnwrap(DateParser.date("2026-12-11T08:00:00Z"))
+        let actions = try XCTUnwrap(AnalyticsCatalog.bundled).actions
+        let id = UUID()
+        let lines = try DeliveryRequestWho.allCases.map { try XCTUnwrap(DeliveryRequestShown[$0]) }
+        XCTAssertEqual(lines.map(\.reason), ["recipient", "sender", "contact"])
+        for shown in lines + [PaymentPageShown] {
+            shown.reset()
+            defer { shown.reset() }
+            XCTAssertEqual(shown.action, shown.reason == nil ? "parcel-import-charges-shown" : "parcel-delivery-request-shown")
+            XCTAssertTrue(actions.contains(shown.action))
+            XCTAssertTrue(shown.take(id, now: morning))
+            XCTAssertFalse(shown.take(id, now: morning))
+            XCTAssertTrue(shown.take(UUID(), now: morning))
+        }
+        XCTAssertTrue(actions.contains("parcel-delivery-request-open"))
+        XCTAssertTrue(actions.contains("parcel-import-charges-open"))
+    }
+
     func testSenderMetadataDecodesWithoutRequiringItOnOlderResponses() throws {
         let sender = try JSONDecoder.deliveryTracker.decode(
             CarrierData.self, from: Data(#"{"sender_name":"Example sender"}"#.utf8)
@@ -3977,6 +4105,36 @@ final class ParcelLogicTests: XCTestCase {
 
         localizer.language = .it
         XCTAssertEqual(line(listed)?.text, "34,41\u{00A0}€ (31,50\u{00A0}€ pagando online)")
+    }
+
+    // As src/lib/importCharges.test.ts.
+    func testImportChargesArePaidOnTheCarriersOwnSiteAloneWhileTheyAreOwed() throws {
+        let page = "https://www.laposte.fr/outils/suivre-vos-envois?code=LA000000005FR"
+        func charges(_ url: String?, paid: Bool? = nil) -> ImportCharges {
+            ImportCharges(currency: "EUR", customs: 23.41, carrierFee: 11, paid: paid, paymentURL: url)
+        }
+        XCTAssertEqual(charges(page).paymentPage, ImportCharges.PaymentPage(url: try XCTUnwrap(URL(string: page)), carrier: .laPoste))
+        XCTAssertNil(charges(page, paid: true).paymentPage)
+        XCTAssertNil(charges(nil).paymentPage)
+        for url in ["http://www.laposte.fr/pay", "https://laposte.fr.example.com/pay", "https://example.com/www.laposte.fr", "https://www.laposte.fr:8443/pay",
+                    "https://user:pass@www.laposte.fr/pay", "https://www.laposte.fr@example.com/pay", "https://www.laposte.fr\\@example.com/pay",
+                    "javascript:alert(1)", "www.laposte.fr/pay", ""] {
+            XCTAssertNil(charges(url).paymentPage, url)
+        }
+
+        // Until the parcel is delivered or archived, and only where its number shows.
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .customs, "2026-10-20T10:00:00Z")])
+        parcel.carrierData = CarrierData(importCharges: charges(page))
+        XCTAssertNotNil(parcel.paymentPage)
+        var hidden = parcel
+        hidden.trackingNumber = ""
+        XCTAssertNil(hidden.paymentPage)
+        var archived = parcel
+        archived.archivedAt = "2026-10-21T10:00:00Z"
+        XCTAssertNil(archived.paymentPage)
+        parcel.trackingEvents.append(event(id, .delivered, "2026-10-21T10:00:00Z"))
+        XCTAssertNil(parcel.paymentPage)
     }
 
     @MainActor

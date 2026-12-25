@@ -492,19 +492,36 @@ extension Parcel {
         returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
     }
 
-    /// After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
-    /// the parcel's page says so and quotes it.
+    /// What the parcel's carrier waits for before it can deliver it (`deliveryRequest`), as it stands at `now`: past the last
+    /// moment the carrier takes the recipient's answer, the carrier or the shop is who to ask. None for a parcel archived,
+    /// delivered, marked as delivered or on its way back, as on the web.
+    func openRequest(now: Date = Date()) -> DeliveryRequest? {
+        guard let request = deliveryRequest, isActive, !returnInProgress else { return nil }
+        guard request.who == .recipient, let until = request.until.flatMap(DateParser.date), now > until else { return request }
+        return DeliveryRequest(kind: request.kind, scan: request.scan, who: .contact, carrier: request.carrier)
+    }
+
+    /// After a missed delivery or a problem, or while it (`openRequest`) or customs asks the reader for something, the
+    /// carrier waits on the reader: the parcel's page says so and quotes it.
     var carrierWaits: TrackingEvent? {
         guard !isArchived, !returnInProgress, let event = currentEvent,
-              event.recipientAction != nil || [.failedAttempt, .exception].contains(event.stage) else { return nil }
+              event.recipientAction != nil || openRequest() != nil || [.failedAttempt, .exception].contains(event.stage) else { return nil }
         return event
     }
 
     /// The carrier's words that the parcel's page and a link's sheet quote: those of the scan it waits on the reader for, or,
-    /// on a return in progress, of the one that started it, which say why.
+    /// on a return in progress, of the one that started it, which say why. A later scan can head the parcel while the carrier
+    /// waits for an address: the one that asks for it is quoted.
     var carrierWords: String? {
-        (returnInProgress ? (isArchived ? nil : returnStart) : carrierWaits)?
+        let asking = openRequest().flatMap { request in trackingEvents.first { $0.id == request.scan } }
+        return (returnInProgress ? (isArchived ? nil : returnStart) : asking ?? carrierWaits)?
             .description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+    }
+
+    /// The carrier's own page to pay the parcel's import charges on, while they are owed. It names the parcel's number, so
+    /// it shows only where the number does.
+    var paymentPage: ImportCharges.PaymentPage? {
+        isActive && !trackingNumber.isEmpty ? carrierData?.importCharges?.paymentPage : nil
     }
 
     /// The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts.
@@ -575,6 +592,8 @@ extension Parcel {
         if returnInProgress { return .returning }
         // The carrier waits on the recipient until a later scan says it moved on.
         if let action = currentEvent?.recipientAction { return ParcelAttention(action) }
+        // Or for the right address, over the scans that leave it waiting.
+        if let request = openRequest(now: now) { return ParcelAttention(request.kind) }
         switch currentStage {
         case .failedAttempt: return .failedAttempt
         case .readyForPickup: return .readyForPickup
@@ -984,9 +1003,14 @@ enum GeneratedTrack {
 @MainActor
 final class ShownOnceADay {
     let action: String
+    /// Which of the action's lines it is, where it has several.
+    let reason: String?
     private var counted = Set<String>()
 
-    init(_ action: String) { self.action = action }
+    init(_ action: String, reason: String? = nil) {
+        self.action = action
+        self.reason = reason
+    }
 
     /// Whether the parcel's line counts as shown at `now`: once each day on the device's calendar.
     func take(_ parcelID: UUID, now: Date = Date(), calendar: Calendar = .current) -> Bool {
@@ -996,7 +1020,7 @@ final class ShownOnceADay {
 
     /// Counts the parcel's line as shown, if it shows and was not counted today.
     func count(_ parcelID: UUID, _ shown: Bool) {
-        if shown, take(parcelID) { DeliveryAnalytics.shared.action(action) }
+        if shown, take(parcelID) { DeliveryAnalytics.shared.action(action, reason: reason) }
     }
 
     /// Forgets what was counted, for tests.
@@ -1077,6 +1101,50 @@ enum WrittenAheadLine: Sendable {
 /// as `ReceivedByShown`.
 @MainActor let DeliveryAddressShown = ShownOnceADay("parcel-delivery-address-shown")
 
+/// Counts `parcel-delivery-request-shown` as a parcel's page says who can give its carrier the right address
+/// (`Parcel.openRequest`), with that line as its reason: each at most once a day for each parcel while the app runs, as the
+/// web counts them on a page load.
+@MainActor let DeliveryRequestShown = Dictionary(uniqueKeysWithValues: DeliveryRequestWho.allCases.map {
+    ($0, ShownOnceADay("parcel-delivery-request-shown", reason: $0.rawValue))
+})
+
+/// Counts `parcel-import-charges-shown` as that page links the carrier's page to pay the import charges
+/// (`Parcel.paymentPage`), as `ReceivedByShown`.
+@MainActor let PaymentPageShown = ShownOnceADay("parcel-import-charges-shown")
+
+extension ImportCharges {
+    struct PaymentPage: Equatable {
+        let url: URL
+        let carrier: CarrierID
+    }
+
+    /// The sites a carrier's charges are paid on: an address anywhere else is never shown as one to pay at.
+    private static let paymentSites: [String: CarrierID] = ["www.laposte.fr": .laPoste]
+
+    /// The carrier's own page for paying the charges online, while they are owed (`paymentURL`).
+    var paymentPage: PaymentPage? {
+        guard paid != true, let paymentURL, let page = URLComponents(string: paymentURL, encodingInvalidCharacters: false),
+              page.scheme?.lowercased() == "https", page.user == nil, page.password == nil, page.port == nil,
+              let carrier = page.host.flatMap({ Self.paymentSites[$0.lowercased()] }), let url = page.url else { return nil }
+        return PaymentPage(url: url, carrier: carrier)
+    }
+}
+
+extension Localizer {
+    /// Who can give the carrier the right address, and how, in a line under the flag that says it has a wrong one.
+    func deliveryRequestLine(_ request: DeliveryRequest, catalog: CarrierCatalog = .shared) -> String {
+        if request.who == .sender { return text("request.sender") }
+        var line = text("request.contactAny")
+        if let carrier = catalog.known(request.carrier) {
+            let name = catalog.info(for: carrier, language: language).displayName
+            let key = request.who == .contact ? "request.contact" : request.until == nil ? "request.address" : "request.addressToday"
+            line = text(key, ["carrier": name])
+        }
+        // Readers have written their address to Peek: it reaches nobody there.
+        return line + " " + text("request.notHere")
+    }
+}
+
 extension Localizer {
     /// Who the carrier says took a delivered parcel: the name or place as it writes it, or "Recipient" where it says only
     /// that the recipient did (`signed_by_recipient`). Nil before delivery and where the carrier names nobody.
@@ -1113,6 +1181,8 @@ enum ParcelAttention: String, Sendable {
     case customsTaxID = "customs_tax_id"
     case customsDuties = "customs_duties"
     case customsDocuments = "customs_documents"
+    /// Its carrier has a wrong or incomplete one (`Parcel.openRequest`).
+    case address
     case readyForPickup = "ready_for_pickup"
     case customs, exception, generated, stalled
     case notAnnounced = "not_announced"
@@ -1123,6 +1193,13 @@ enum ParcelAttention: String, Sendable {
         case .taxID: self = .customsTaxID
         case .duties: self = .customsDuties
         case .documents: self = .customsDocuments
+        }
+    }
+
+    /// What the carrier waits for before it can deliver.
+    init(_ request: DeliveryRequestKind) {
+        switch request {
+        case .address: self = .address
         }
     }
 

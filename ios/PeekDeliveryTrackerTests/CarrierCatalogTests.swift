@@ -2934,6 +2934,22 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertNil(try CarrierCatalog.bundled(helpPages: [.yunexpress: nil]).helpLink(for: parcel, language: .en))
     }
 
+    func testAWrongAddressLinksTheCarriersPageAboutItElseItsHelpWhereNobodyIsKnownToCorrectIt() throws {
+        func link(_ who: DeliveryRequestWho, _ carrier: CarrierID?, url: String? = nil) -> ParcelTrackingLink? {
+            catalog.requestLink(for: DeliveryRequest(kind: .address, scan: UUID(), who: who, carrier: carrier, url: url), language: .it)
+        }
+        let own = try XCTUnwrap(link(.recipient, .laPoste, url: "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete"))
+        XCTAssertEqual(own.url.absoluteString, "https://www.laposte.fr/conseils-pratiques/erreur-adresse-incomplete")
+        XCTAssertEqual(own.name, "La Poste / Colissimo")
+        XCTAssertEqual(link(.contact, .swissPost)?.url.absoluteString, "https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=it")
+        // Only its own page helps where the recipient or the sender can correct it.
+        XCTAssertNil(link(.recipient, .swissPost))
+        XCTAssertNil(link(.sender, .swissPost))
+        XCTAssertNil(link(.recipient, .laPoste, url: "http://www.laposte.fr/"))
+        XCTAssertNil(link(.contact, nil))
+        XCTAssertNil(link(.contact, CarrierID(rawValue: "carrier-of-tomorrow"), url: "https://example.com/"))
+    }
+
     private static var bundledCatalogData: Data {
         get throws {
             let url = try XCTUnwrap(

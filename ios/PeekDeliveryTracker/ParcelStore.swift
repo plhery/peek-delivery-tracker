@@ -3547,7 +3547,7 @@ final class DemoRepository {
     func list(now: Date = Date()) -> [Parcel] {
         let parcels = Self.withPeekAi(withFiles(load(now: now)).sorted { $0.createdAt > $1.createdAt }, now: now)
         #if DEBUG
-        return ParcelCheckPreview.checking(ImportChargesPreview.charging(parcels))
+        return ParcelCheckPreview.checking(DeliveryRequestPreview.asking(ImportChargesPreview.charging(parcels)))
         #else
         return parcels
         #endif

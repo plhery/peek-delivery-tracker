@@ -2689,12 +2689,30 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// filed under. None when neither has a page of its own.
     func helpLink(for parcel: Parcel, language: AppLanguage) -> ParcelTrackingLink? {
         for carrier in [parcel.activeTrackingCarrier, parcel.displayedCarrier] {
-            let definition = info(for: carrier, language: language)
-            if let raw = definition.helpURL, let url = localizedURL(raw, carrier: carrier, language: language) {
-                return ParcelTrackingLink(carrier: carrier, name: definition.displayName, url: url, role: .active)
-            }
+            if let link = helpLink(carrier, language: language) { return link }
         }
         return nil
+    }
+
+    /// The carrier's own help page, if it has one.
+    private func helpLink(_ carrier: CarrierID, language: AppLanguage) -> ParcelTrackingLink? {
+        let definition = info(for: carrier, language: language)
+        guard let raw = definition.helpURL, let url = localizedURL(raw, carrier: carrier, language: language) else { return nil }
+        return ParcelTrackingLink(carrier: carrier, name: definition.displayName, url: url, role: .active)
+    }
+
+    /// Where the parcel's owner gets its carrier the right address (`Parcel.openRequest`): the carrier's own page about it,
+    /// else its help page for an address nobody is known to correct. None under a carrier the app doesn't know.
+    func requestLink(for request: DeliveryRequest, language: AppLanguage) -> ParcelTrackingLink? {
+        guard let carrier = known(request.carrier) else { return nil }
+        guard let raw = request.url else { return request.who == .contact ? helpLink(carrier, language: language) : nil }
+        guard let url = URL(string: raw), url.scheme == "https", url.host() != nil else { return nil }
+        return ParcelTrackingLink(carrier: carrier, name: info(for: carrier, language: language).displayName, url: url, role: .active)
+    }
+
+    /// The carrier, where the catalog names it: a newer server may know one this app doesn't.
+    func known(_ carrier: CarrierID?) -> CarrierID? {
+        carrier.flatMap { $0 != .unknown && definitions[$0] != nil ? $0 : nil }
     }
 
     /// Under the status of a parcel whose carrier shows steps it never scanned (`scheduledDelivery`, `writtenDelivery`):

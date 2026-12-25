@@ -1351,7 +1351,7 @@ final class Localizer: ObservableObject {
         guard let value = parcel.expectedDelivery,
               parcel.currentStage?.isFinal != true, !parcel.returnInProgress,
               parcel.currentStage != .readyForPickup, parcel.currentStage != .failedAttempt,
-              parcel.currentStage != .exception,
+              parcel.currentStage != .exception, parcel.openRequest(now: now) == nil,
               let date = DateParser.deliveryDate(value) else { return nil }
         let calendar = Calendar.current
         guard calendar.startOfDay(for: date) >= calendar.startOfDay(for: now) else { return nil }

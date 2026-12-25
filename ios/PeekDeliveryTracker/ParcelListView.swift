@@ -748,7 +748,7 @@ private struct DeliveryListView: View {
         #if DEBUG
         .task {
             if let parcel = ParcelSharePreview.parcel(in: store.parcels) ?? ParcelFeedbackPreview.parcel(in: store.parcels)
-                ?? ImportChargesPreview.parcel(in: store.parcels) { show(parcel.id) }
+                ?? ImportChargesPreview.parcel(in: store.parcels) ?? DeliveryRequestPreview.parcel(in: store.parcels) { show(parcel.id) }
         }
         #endif
         // An archive is read out with its Undo, from the list or the page of the parcel or the order.
@@ -2782,10 +2782,11 @@ private struct ExperimentalParcelPassCard: View {
     /// The words under the top row keep clear of the route.
     private var clearance: CGFloat { drawsRoute ? CardRoute.clearance : 0 }
     /// Customs, a pickup and a return in progress say all they need in the status line; after a missed delivery or a problem,
-    /// or while customs asks the reader for something, the carrier waits on the reader, but not while it takes the parcel back.
+    /// or while it or customs asks the reader for something, the carrier waits on the reader, but not while it takes the parcel
+    /// back.
     private var actionNeeded: Bool {
         !parcel.returnInProgress
-            && (parcel.currentEvent?.recipientAction != nil || parcel.currentStage == .failedAttempt || parcel.currentStage == .exception)
+            && (parcel.currentEvent?.recipientAction != nil || parcel.openRequest() != nil || parcel.currentStage == .failedAttempt || parcel.currentStage == .exception)
     }
     /// The carrier's site down, or its refusing every check, tells why no update comes, unless the carrier waits on the reader.
     private var trouble: CarrierTrouble? { actionNeeded || frozen ? nil : parcel.shownCarrierTrouble }
@@ -4679,6 +4680,18 @@ extension View {
         }
         .onChange(of: receivedBy) { _, now in ReceivedByShown.count(parcel.id, now) }
         .onChange(of: address) { _, now in DeliveryAddressShown.count(parcel.id, now) }
+    }
+
+    /// Counts a parcel's page saying who can give its carrier the right address (`DeliveryRequestShown`): once a day for each
+    /// parcel and line, as the web counts its page.
+    func countsDeliveryRequest(_ parcel: Parcel, shown: DeliveryRequestWho) -> some View {
+        onAppear { DeliveryRequestShown[shown]?.count(parcel.id, true) }
+            .onChange(of: shown) { _, now in DeliveryRequestShown[now]?.count(parcel.id, true) }
+    }
+
+    /// Counts a parcel's page linking its carrier's page to pay the import charges (`PaymentPageShown`), as often.
+    func countsPaymentPage(_ parcel: Parcel) -> some View {
+        onAppear { PaymentPageShown.count(parcel.id, true) }
     }
 
     /// Counts a card showing the pill of the shop its parcel was bought from (`shop-badge-shown`), or a parcel's page

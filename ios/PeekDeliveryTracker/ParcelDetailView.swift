@@ -420,6 +420,8 @@ struct ParcelDetailView: View {
         let asksHouseNumber = editable && parcel.asksHouseNumber(catalog, linked: store.isGuest)
         // Or for the phone digits its carrier refused.
         let refusedDigits = editable && parcel.isActive ? parcel.refusedPhoneDigits : nil
+        // Its carrier waits for the right address; a copy no longer updated asks nothing of its reader any more.
+        let request = frozen ? nil : parcel.openRequest()
 
         // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
         let waitingAt = parcel.currentStage == .readyForPickup ? PickupPoint(parcel.carrierData?.pickupPoint) : nil
@@ -757,7 +759,8 @@ struct ParcelDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if let waits = parcel.carrierWaits {
-                        ParcelFlag(text: localizer.text(waits.recipientAction.map { ParcelAttention($0).localizationKey }
+                        ParcelFlag(text: localizer.text((waits.recipientAction.map { ParcelAttention($0) }
+                                                         ?? parcel.openRequest().map { ParcelAttention($0.kind) })?.localizationKey
                                                         ?? (waits.stage == .failedAttempt ? "attention.failed_attempt" : "attention.exception")),
                                    symbol: "exclamationmark.triangle")
                     }
@@ -821,6 +824,9 @@ struct ParcelDetailView: View {
                 if let waitingAt {
                     pickupPointCard(waitingAt, identity: branding)
                 }
+                if let request {
+                    DeliveryRequestNote(parcel: parcel, request: request, owner: readerLink == nil, tint: branding.ink)
+                }
                 if let words = parcel.carrierWords {
                     CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
                 }
@@ -861,7 +867,12 @@ struct ParcelDetailView: View {
                     let receivedBy = localizer.receivedBy(parcel), address = parcel.deliveryAddress
                     VStack(alignment: .leading, spacing: 10) {
                         if let charges = localizer.importCharges(parcel) {
-                            shipmentFact("detail.importCharges", value: charges.text)
+                            VStack(alignment: .leading, spacing: 0) {
+                                shipmentFact("detail.importCharges", value: charges.text)
+                                if !frozen, let page = parcel.paymentPage {
+                                    PaymentPageLink(parcel: parcel, page: page, tint: branding.ink)
+                                }
+                            }
                         }
                         if waitingAt == nil, let value = details.pickupPoint?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                             shipmentFact(parcel.currentStage == .delivered ? "detail.collectedAt" : "detail.pickupPoint", value: value)
@@ -3152,6 +3163,87 @@ struct CarrierSaysNote: View {
     }
 }
 
+/// Who can give the carrier the right address (`Parcel.openRequest`), under the flag that says it has a wrong one. Only the
+/// parcel's owner gets the carrier's page to go on to, and nobody a field to write in: Peek passes no address on.
+struct DeliveryRequestNote: View {
+    let parcel: Parcel
+    let request: DeliveryRequest
+    let owner: Bool
+    let tint: Color
+
+    @EnvironmentObject private var localizer: Localizer
+    @ObservedObject private var catalog = CarrierCatalog.shared
+
+    var body: some View {
+        let page = owner ? catalog.requestLink(for: request, language: localizer.language) : nil
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "exclamationmark.triangle")
+                .font(.system(size: 17))
+                .foregroundStyle(Brand.secondaryText)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(localizer.deliveryRequestLine(request, catalog: catalog))
+                    .font(.footnote)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("parcel.deliveryRequest")
+                if let page {
+                    CarrierPageLink(url: page.url, label: localizer.text("link.help", ["carrier": page.name]), tint: tint) {
+                        DeliveryAnalytics.shared.action("parcel-delivery-request-open", reason: request.who.rawValue)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.top, 14)
+        // A link's own height leaves room below it.
+        .padding(.bottom, page == nil ? 14 : 4)
+        .padding(.horizontal, 16)
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.3)))
+        .countsDeliveryRequest(parcel, shown: request.who)
+    }
+}
+
+/// The carrier's own page to pay a parcel's import charges on (`Parcel.paymentPage`), under what they come to.
+struct PaymentPageLink: View {
+    let parcel: Parcel
+    let page: ImportCharges.PaymentPage
+    let tint: Color
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        let carrier = CarrierCatalog.shared.info(for: page.carrier, language: localizer.language).displayName
+        CarrierPageLink(url: page.url, label: localizer.text("detail.importChargesPay", ["carrier": carrier]), tint: tint) {
+            DeliveryAnalytics.shared.action("parcel-import-charges-open")
+        }
+        .accessibilityIdentifier("parcel.importChargesPay")
+        .countsPaymentPage(parcel)
+    }
+}
+
+/// A line that opens a page of the carrier's.
+private struct CarrierPageLink: View {
+    let url: URL
+    let label: String
+    let tint: Color
+    let opened: () -> Void
+
+    var body: some View {
+        Link(destination: url) {
+            HStack(spacing: 6) {
+                Text(label)
+                OutwardArrow()
+            }
+            .font(.footnote.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(tint)
+        .simultaneousGesture(TapGesture().onEnded(opened))
+    }
+}
+
 /// What a parcel that stopped moving is told: why parcels go quiet, or, three weeks on, to ask the seller; that its
 /// carrier doesn't show its journey in the destination country when it doesn't; and where to ask the carrier. No help
 /// page of the carrier's own, no link. A parcel still out for delivery past its round is told only where to ask, and
@@ -3231,19 +3323,6 @@ struct ParcelQuietNote: View {
     }
 
     private func helpLink(_ help: ParcelTrackingLink, label: String) -> some View {
-        Link(destination: help.url) {
-            HStack(spacing: 6) {
-                Text(label)
-                OutwardArrow()
-            }
-            .font(.footnote.weight(.semibold))
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(minHeight: 44, alignment: .leading)
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(tint)
-        .simultaneousGesture(TapGesture().onEnded {
-            DeliveryAnalytics.shared.action("parcel-carrier-help")
-        })
+        CarrierPageLink(url: help.url, label: label, tint: tint) { DeliveryAnalytics.shared.action("parcel-carrier-help") }
     }
 }

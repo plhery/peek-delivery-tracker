@@ -1304,7 +1304,8 @@ class DeviceParcels(
      * once it asks for nothing any more, a link it still shows under another carrier moves with the postcode. So does
      * another for the parcel's own carrier, which refused or could not check the one it has, and the one a tracking
      * service asks for (`providerPostcode` when the carrier has no postcode field of its own): [linkPostcodeAnswer].
-     * The phone digits a link suggests go with the move, as any carrier's do.
+     * The phone digits a link suggests go with the move, as any carrier's do. [onPostcodeKept]: the service kept the
+     * postcode without the carrier, which it couldn't ask, and asks it again by itself.
      */
     suspend fun changeCarrier(
         id: UUID,
@@ -1315,6 +1316,7 @@ class DeviceParcels(
         phoneDigits: String? = null,
         providerPostcode: String? = null,
         deliveryAddress: DeliveryAddress? = null,
+        onPostcodeKept: () -> Unit = {},
     ): Parcel {
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change.
         val entry = entries.firstOrNull { it.parcel.id == id }
@@ -1336,6 +1338,7 @@ class DeviceParcels(
             if (response != null && response.parcel.carrier == carrier) {
                 val parcel = refiled(entry.linkId, id, response, postcodeGiven = true, phoneDigitsGiven = entry.phoneDigitsGiven)
                 postcodes.remember(answer.postcode, carrier, dpdPostcodeCountry)
+                if (response.postcodeKept == true) onPostcodeKept()
                 return parcel
             }
         }

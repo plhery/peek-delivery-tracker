@@ -245,6 +245,9 @@ class FakeDeliveries(
     /** Each carrier change with all it sent, in its order. */
     val carrierRequests = mutableListOf<CarrierChangeRequest>()
 
+    /** Whether a postcode given is kept though its carrier couldn't be asked about it. */
+    var postcodeKept = false
+
     /**
      * The parcels archived, restored and deleted, in their order, each mute of the notifications or the email asked for
      * with its new setting, each answer to the email's offer, each carrier change with its carrier, each name given, and
@@ -557,10 +560,12 @@ class FakeDeliveries(
         providerPostcode: String?,
         phoneDigits: String?,
         deliveryAddress: DeliveryAddress?,
+        onPostcodeKept: () -> Unit,
     ) {
         changing?.await()
         failure?.let { throw it }
         if (trackingUrl != null) linkFailure?.let { throw it }
+        if (postcodeKept) onPostcodeKept()
         carrierChanges += parcel.id to carrier
         carrierRequests += CarrierChangeRequest(
             parcel.id, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits, deliveryAddress,

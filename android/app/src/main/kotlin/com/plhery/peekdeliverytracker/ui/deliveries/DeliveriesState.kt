@@ -384,10 +384,19 @@ internal fun rememberPromptStates(launch: UUID, adding: MutableState<String?>): 
  * A message under the list (`ListToast`): what a check of the parcels found, how many of this phone's parcels a full
  * account left here ([news]), or, up to Android 12L, that a number was copied ([Device.confirmsCopies]). Each one shown
  * is another ([id]), even with the same words, and has its own four seconds; the parcels left here, under the archive's
- * box, have eight, the time it takes to read what to do about them.
+ * box, have eight, the time it takes to read what to do about them. One about the parcel on a page, [pageId], shows on
+ * that page while it is open: a carrier that couldn't be asked about the postcode given there, and is asked again
+ * ([waiting]).
  */
 @Immutable
-internal data class ListToast(val id: Int, val text: String, val warning: Boolean = false, val news: ParcelStore.LeftOnDevice? = null) {
+internal data class ListToast(
+    val id: Int,
+    val text: String,
+    val warning: Boolean = false,
+    val news: ParcelStore.LeftOnDevice? = null,
+    val waiting: Boolean = false,
+    val pageId: UUID? = null,
+) {
     val leftOnDevice: Boolean get() = news != null
 }
 
@@ -1809,12 +1818,19 @@ internal class DeliveriesState(
      * pull's message, whose result TalkBack has already heard. An Undo held for TalkBack or Switch Access gives way to
      * it (`onChange(of: toast)`, [UndoClock.held]).
      */
-    fun show(text: String, warning: Boolean = false, announce: Boolean = true, news: ParcelStore.LeftOnDevice? = null) {
+    fun show(
+        text: String,
+        warning: Boolean = false,
+        announce: Boolean = true,
+        news: ParcelStore.LeftOnDevice? = null,
+        waiting: Boolean = false,
+        pageId: UUID? = null,
+    ) {
         val source = source
         // The parcels left here, said once: a message taking that one's place lets its news go.
         toast?.news?.let(source::forgetLeftOnDevice)
         val undo = combine(source.undoParcel, source.parcelOrders.undoFlow) { parcel, order -> parcel ?: order }
-        source.listMessages.show(text, warning, news, undo, source.scope) { shown ->
+        source.listMessages.show(text, warning, news, waiting, pageId, undo, source.scope) { shown ->
             source.listMessages.dismiss(shown.id)?.news?.let(source::forgetLeftOnDevice)
         }
         if (source.undoClock.held.value) {
@@ -2420,17 +2436,19 @@ internal class DeliveriesState(
      * The editor's Save (`save()`), for `change`: the carrier, the link, the postcode and the phone digits it needs, the
      * postcode's country and a provider's postcode go to the store, in the app's scope while the editor waits, in one save
      * or two ([CarrierChange.saves]), which a window made again still hears of ([PageWork], by the request's id). Saved, the editor closes ([leavePage]); failed, it says
-     * why in its own words, as `localizer.errorMessage(error)` does, for another try.
+     * why in its own words, as `localizer.errorMessage(error)` does, for another try. A postcode kept for a carrier that
+     * couldn't be asked about it is saved, and the page says that Peek keeps trying, or the list for a card's editor.
      */
     fun saveCarrier(request: CarrierEditorRequest, change: CarrierChange) {
         if (!change.canSave || carrierEditor?.id != request.id) return
         val parcel = change.parcel
         source.pageWork.run(request.id, source.scope, source::errorMessage, cards = emptyList()) {
+            var kept = false
             try {
                 change.saves(guest = source.isGuest).forEachIndexed { index, provider ->
                     source.changeCarrier(
                         parcel, change.selectedCarrier, change.sentTrackingUrl, change.sentPostcode, change.sentPostcodeCountry,
-                        provider, change.sentPhoneDigits, change.sentDeliveryAddress,
+                        provider, change.sentPhoneDigits, change.sentDeliveryAddress, onPostcodeKept = { kept = true },
                     )
                     if (index == 0 && change.givesHouseNumber) source.action(HOUSE_NUMBER_GIVEN, spot = "change")
                 }
@@ -2438,6 +2456,10 @@ internal class DeliveriesState(
             } catch (error: Exception) {
                 if (error !is CancellationException && change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Error)
                 throw error
+            }
+            val carrier = localizer?.let(change::carrierName)
+            if (kept && carrier != null) {
+                show(text("detail.waitingForCarrier", mapOf("carrier" to carrier)), waiting = true, pageId = request.pageId)
             }
         }
     }

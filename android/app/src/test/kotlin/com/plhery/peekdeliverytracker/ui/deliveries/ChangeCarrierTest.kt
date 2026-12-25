@@ -825,6 +825,65 @@ class ChangeCarrierTest {
         assertEquals(listOf(FakeDeliveries.CarrierChangeRequest(lamp.id, CarrierId.GlsCh, null, "8001", null, null)), source.carrierRequests)
     }
 
+    /** What the messages at the foot say, on the page or under the list. */
+    private fun messages(page: Boolean): List<String> {
+        val onPage = hasAnyAncestor(hasTestTag(PARCEL_PAGE))
+        return compose.onAllNodes(hasTestTag(INLINE_TOAST) and (if (page) onPage else !onPage)).fetchSemanticsNodes()
+            .flatMap { it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
+    }
+
+    /** Kept for a carrier that couldn't be asked about it, a postcode given on the page closes the sheet, and the page says so. */
+    @Test
+    fun aPostcodeKeptForACarrierThatCouldNotBeAskedIsSaidOnThePage() {
+        show { postcodeKept = true }
+        fromPage(chair)
+        node(CHANGE_CARRIER_POSTCODE).performTextInput("8001")
+        val waiting = "Mondial Relay couldn’t be reached yet. Peek keeps trying."
+        compose.assertAnnounced(waiting) { node(CHANGE_CARRIER_SAVE).performClick() }
+        assertTrue(!exists(CHANGE_CARRIER_SHEET))
+        assertEquals(listOf(waiting), messages(page = true))
+        // Not under the list too, and gone after its four seconds.
+        assertEquals(emptyList<String>(), messages(page = false))
+        compose.mainClock.advanceTimeBy(5_000)
+        compose.waitForIdle()
+        assertTrue(!exists(INLINE_TOAST))
+        // One the carrier accepted says nothing.
+        source.postcodeKept = false
+        compose.runOnUiThread { deliveries.editCarrier(chair.id) }
+        settle()
+        node(CHANGE_CARRIER_POSTCODE).performTextReplacement("8002")
+        node(CHANGE_CARRIER_SAVE).performClick()
+        settle()
+        assertTrue(!exists(CHANGE_CARRIER_SHEET))
+        assertTrue(!exists(INLINE_TOAST))
+        assertEquals(listOf("8001", "8002"), source.carrierRequests.map { it.dpdPostcode })
+    }
+
+    /** From a card's menu the list says it, and so does it once the page that said it has gone. */
+    @Test
+    fun aPostcodeKeptFromACardOrAPageLeftIsSaidUnderTheList() {
+        show { postcodeKept = true }
+        fromCard(chair)
+        node(CHANGE_CARRIER_POSTCODE).performTextInput("8001")
+        node(CHANGE_CARRIER_SAVE).performClick()
+        settle()
+        val waiting = listOf("Mondial Relay couldn’t be reached yet. Peek keeps trying.")
+        assertEquals(waiting, messages(page = false))
+        compose.mainClock.advanceTimeBy(5_000)
+        compose.waitForIdle()
+        assertTrue(!exists(INLINE_TOAST))
+
+        fromPage(chair)
+        node(CHANGE_CARRIER_POSTCODE).performTextReplacement("8002")
+        node(CHANGE_CARRIER_SAVE).performClick()
+        settle()
+        assertEquals(waiting, messages(page = true))
+        back()
+        settle()
+        assertTrue(!exists(PARCEL_PAGE))
+        assertEquals(waiting, messages(page = false))
+    }
+
     @Test
     fun aRefusedNumberSaysSoUnderTheCarrierUntilAnotherIsChosen() {
         // A number of its own: the app asks about each pair once while it runs.

@@ -653,6 +653,47 @@ class DeviceParcelTests {
     }
 
     /**
+     * A postcode the service kept without the carrier, which it couldn't ask, is given as any other, and the store says
+     * that it is still to be asked about (`postcodeKept`); one the carrier accepted says nothing.
+     */
+    @Test
+    fun aPostcodeKeptForACarrierThatCouldNotBeAskedIsGivenAndSaidSo() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        val calls = Calls()
+        val postcodes = PostcodeMemory(MemoryDefaults())
+        var kept: Boolean? = true
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = asking("22222222222A"), key = key, parcel = pkg(id)),
+                postcode = { linkId, _ ->
+                    PublicParcelResponse(link = asking(linkId), parcel = pkg(id, carrier = CarrierId.Dpd), postcodeKept = kept)
+                },
+            ),
+            storage, this, postcodes = postcodes,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "Moon lamp"))
+        val transport = RecordingTransport { jsonResponse(404) }
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, localizer = Localizer(AppLanguage.En), device = device)
+        var said = 0
+        suspend fun give(postcode: String) = store.changeCarrier(
+            device.list().single(), CarrierId.Dpd, trackingUrl = null, dpdPostcode = postcode, dpdPostcodeCountry = "FR", onPostcodeKept = { said += 1 },
+        )
+
+        give("75002")
+        assertEquals(1, said)
+        assertEquals(CarrierId.Dpd, store.parcels.single().carrier)
+        assertEquals(true, storage.parcels.single().postcodeGiven)
+        assertEquals(listOf(GivenPostcode(CarrierId.Dpd, "75002", "FR")), postcodes.entries)
+        kept = null
+        give("75001")
+        assertEquals(1, said)
+        assertEquals(listOf("postcode 22222222222A k dpd 75002 FR", "postcode 22222222222A k dpd 75001 FR"), calls.all.filter { it.startsWith("postcode") })
+    }
+
+    /**
      * The carrier a lookup's number points to that can't be asked without the postcode shows on the parcel, as an
      * account's suggestion does; its postcode goes to the link (`POST …/postcode`), so the carrier is asked before
      * anything moves. Another carrier moves the link as before, and a viewer is offered nothing.

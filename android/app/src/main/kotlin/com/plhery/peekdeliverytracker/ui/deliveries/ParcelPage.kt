@@ -254,14 +254,15 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
         val noteToast = state.source.notes.toast?.takeIf {
             it.pageId == parcelId && !(it.kind.ofFile && state.noting?.parcelId == it.parcelId)
         }
+        val message = state.toast?.takeIf { it.pageId == parcelId }
+        val foot = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(start = start + NOTE_TOAST_SIDE, end = end + NOTE_TOAST_SIDE, bottom = bottom + NOTE_TOAST_BOTTOM)
+            .widthIn(max = NOTE_TOAST_WIDTH)
         if (noteToast != null) {
-            NoteUndoToast(
-                state, noteToast, backdrop,
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(start = start + NOTE_TOAST_SIDE, end = end + NOTE_TOAST_SIDE, bottom = bottom + NOTE_TOAST_BOTTOM)
-                    .widthIn(max = NOTE_TOAST_WIDTH),
-            )
+            NoteUndoToast(state, noteToast, backdrop, foot)
+        } else if (message != null) {
+            MessageToast(message, backdrop, foot)
         }
     }
     if (feedback != null) PageReviewing(state, feedback, parcel, parcelId)

@@ -355,7 +355,8 @@ internal fun DeliveryList(state: DeliveriesState) {
 private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, invitation: Boolean, modifier: Modifier) {
     val undo by state.source.undoParcel.collectAsState()
     val undoOrder by state.source.parcelOrders.undoFlow.collectAsState()
-    val toast = state.toast
+    // What a page says of its own parcel shows here once that page has gone.
+    val toast = state.toast?.takeIf { it.pageId == null || it.pageId != state.navigator.navigation.shown }
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val parcel = undo
@@ -375,20 +376,7 @@ private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, i
             tint = colors.resolve(ExperimentalPalette.ochre), action = { state.restoreOrder(order) }, backdrop = backdrop, modifier = modifier,
         )
         noteToast != null -> NoteUndoToast(state, noteToast, backdrop, modifier)
-        toast != null -> InlineToast(
-            text = toast.text, button = null,
-            symbol = when {
-                toast.leftOnDevice -> "archivebox.fill"
-                toast.warning -> "exclamationmark.triangle.fill"
-                else -> "checkmark.circle.fill"
-            },
-            tint = when {
-                toast.leftOnDevice -> colors.resolve(ExperimentalPalette.ochre)
-                toast.warning -> colors.warning
-                else -> colors.resolve(ExperimentalPalette.delivered)
-            },
-            action = null, backdrop = backdrop, modifier = modifier, maxLines = if (toast.leftOnDevice) Int.MAX_VALUE else 2,
-        )
+        toast != null -> MessageToast(toast, backdrop, modifier)
         invitation -> Box(modifier.padding(bottom = INVITATION_BOTTOM - CONTROLS_BOTTOM), contentAlignment = Alignment.Center) {
             val user by state.source.session.collectAsState()
             key((user as? AuthenticationState.SignedIn)?.user?.id) {
@@ -398,6 +386,29 @@ private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, i
         // Nothing shows: the list comes back down.
         else -> Box(modifier)
     }
+}
+
+/** A message under the list, or on its parcel's page ([ListToast.pageId]). */
+@Composable
+internal fun MessageToast(toast: ListToast, backdrop: MaterialBackdrop, modifier: Modifier = Modifier) {
+    val colors = PeekTheme.colors
+    InlineToast(
+        text = toast.text, button = null,
+        symbol = when {
+            toast.leftOnDevice -> "archivebox.fill"
+            toast.waiting -> "info.circle"
+            toast.warning -> "exclamationmark.triangle.fill"
+            else -> "checkmark.circle.fill"
+        },
+        tint = when {
+            toast.leftOnDevice -> colors.resolve(ExperimentalPalette.ochre)
+            toast.waiting -> colors.label
+            toast.warning -> colors.warning
+            else -> colors.resolve(ExperimentalPalette.delivered)
+        },
+        action = null, backdrop = backdrop, modifier = modifier,
+        maxLines = if (toast.leftOnDevice || toast.waiting) Int.MAX_VALUE else 2,
+    )
 }
 
 /**

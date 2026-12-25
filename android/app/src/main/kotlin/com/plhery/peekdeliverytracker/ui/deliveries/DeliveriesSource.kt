@@ -261,7 +261,8 @@ interface DeliveriesSource {
      * parcel to `carrier`, with the link and the postcode it needs, the postcode's country where it isn't the carrier's
      * home, the phone digits it shows the parcel with (none removes them), and the postcode a provider asked for. The
      * page's switch to the carrier its number names sends none of them. `deliveryAddress`: what the carrier's own link is
-     * built from, in place of a link or a postcode ([CarrierAddressForm]).
+     * built from, in place of a link or a postcode ([CarrierAddressForm]). `onPostcodeKept`: the postcode of a guest's
+     * parcel was kept though the carrier couldn't be asked about it, and Peek asks it again (`postcodeKept`).
      */
     suspend fun changeCarrier(
         parcel: Parcel,
@@ -272,6 +273,7 @@ interface DeliveriesSource {
         providerPostcode: String? = null,
         phoneDigits: String? = null,
         deliveryAddress: DeliveryAddress? = null,
+        onPostcodeKept: () -> Unit = {},
     )
 
     /** `store.isDemo`: the demo's parcels, which no server is asked about. */
@@ -794,6 +796,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         providerPostcode: String?,
         phoneDigits: String?,
         deliveryAddress: DeliveryAddress?,
+        onPostcodeKept: () -> Unit,
     ) {
         // The postcode a guest's link asks for goes to it, counted by why it was asked as the website counts it.
         val answer = if (isGuest) {
@@ -804,6 +807,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         try {
             container.parcels.changeCarrier(
                 parcel, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits, deliveryAddress,
+                onPostcodeKept,
             )
         } catch (error: CancellationException) {
             throw error
@@ -1107,10 +1111,11 @@ class UndoClock {
 
 /**
  * The message under the list ([ListToast]): how a check went, a link's parcel added, a number copied, the parcels a full
- * account left on this phone. As the archive's Undo does, it outlives the window that showed it: a window made again (a
- * rotation, a fold, a resize) shows it still, and its four seconds, or eight for the parcels left here, are counted in
- * the app's scope, while it shows and no Undo stands over it, as the window counted them: from when it came, and whole
- * again once an Undo over it has gone. A window made again doesn't give it more.
+ * account left on this phone, a carrier that couldn't be asked yet, which its parcel's page says. As the archive's
+ * Undo does, it outlives the window that showed it: a window made again (a rotation, a fold, a resize) shows it
+ * still, and its four seconds, or eight for the parcels left here, are counted in the app's scope, while it shows and
+ * no Undo stands over it, as the window counted them: from when it came, and whole again once an Undo over it has
+ * gone. A window made again doesn't give it more.
  */
 @Stable
 class ListMessages {
@@ -1131,11 +1136,13 @@ class ListMessages {
         text: String,
         warning: Boolean,
         news: ParcelStore.LeftOnDevice?,
+        waiting: Boolean,
+        pageId: UUID?,
         undo: Flow<Any?>,
         scope: CoroutineScope,
         end: (ListToast) -> Unit,
     ): ListToast {
-        val toast = ListToast(++count, text, warning, news)
+        val toast = ListToast(++count, text, warning, news, waiting, pageId)
         set(toast)
         scope.launch {
             combine(shown, undo) { now, undoing -> if (now === toast) undoing == null else null }

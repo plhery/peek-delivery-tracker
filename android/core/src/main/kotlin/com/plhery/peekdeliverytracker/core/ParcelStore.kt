@@ -1569,6 +1569,7 @@ class ParcelStore(
         providerPostcode: String? = null,
         phoneDigits: String? = null,
         deliveryAddress: DeliveryAddress? = null,
+        onPostcodeKept: () -> Unit = {},
     ) {
         val generation = session.generation
         val cleanedUrl = trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty
@@ -1583,6 +1584,7 @@ class ParcelStore(
             // The postcode a tracking service asks for goes to the link, as another for the carrier that refused one.
             device.changeCarrier(
                 parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode, deliveryAddress,
+                onPostcodeKept,
             )
             session.checkGeneration(generation)
             mutationRevision += 1

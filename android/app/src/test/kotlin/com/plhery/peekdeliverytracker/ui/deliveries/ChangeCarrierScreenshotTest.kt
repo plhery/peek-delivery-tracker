@@ -49,8 +49,8 @@ import org.robolectric.annotation.GraphicsMode
  * light and dark; Mondial Relay's postcode at the large detent with its country beside it, light and dark, its
  * countries' menu, and at the largest Android text size; DPD's optional postcode while the change is saved, once
  * it failed, and offered from those given before; the bar's Save and Cancel sharing it on the smallest phone in
- * Russian; and the picker pushed in the sheet. On synthetic parcels, with the
- * catalog pinned ([pinnedIdentities]).
+ * Russian; the picker pushed in the sheet; and what the parcel's page says of a postcode kept for a carrier that
+ * couldn't be asked about it. On synthetic parcels, with the catalog pinned ([pinnedIdentities]).
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -77,12 +77,13 @@ class ChangeCarrierScreenshotTest {
     /** Mondial Relay asks for the delivery postcode, from one of several countries. */
     private val chair = parcel(2, "Garden chair", CarrierId.MondialRelay, "76434219")
 
-    /** The demo's list as the captures show it, with the iPhone's bars, then the carrier editor on `parcel`. */
+    /** The demo's list as the captures show it, with the iPhone's bars, then the carrier editor on `parcel`, from its card or its page. */
     private fun show(
         parcel: Parcel,
         dark: Boolean = false,
         fontScale: Float = 1f,
         language: AppLanguage = AppLanguage.En,
+        page: Boolean = false,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         source = FakeDeliveries(DemoCards.parcels(language) + lamp + chair, AuthenticationState.Demo).apply(prepare)
@@ -108,7 +109,12 @@ class ChangeCarrierScreenshotTest {
             ViewCompat.dispatchApplyWindowInsets(view, insets)
         }
         compose.waitForIdle()
-        compose.runOnUiThread { deliveries.chose(ParcelMenuItem.ChangeCarrier, parcel) }
+        if (page) {
+            compose.openCard(parcel.label)
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+        }
+        compose.runOnUiThread { if (page) deliveries.editCarrier(parcel.id) else deliveries.chose(ParcelMenuItem.ChangeCarrier, parcel) }
         compose.waitForIdle()
     }
 
@@ -208,5 +214,26 @@ class ChangeCarrierScreenshotTest {
         show(lamp)
         click(CHANGE_CARRIER_ROW)
         compose.screenshot("change_carrier_picker_light")
+    }
+
+    /** A postcode given on the page and kept for a carrier that couldn't be asked, once the sheet has gone. */
+    private fun keepThePostcode(dark: Boolean = false, fontScale: Float = 1f, language: AppLanguage = AppLanguage.En) {
+        show(chair, dark, fontScale, language, page = true) { postcodeKept = true }
+        compose.onNodeWithTag(CHANGE_CARRIER_POSTCODE).performTextInput("8001")
+        click(CHANGE_CARRIER_SAVE)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun aPostcodeKeptIsSaidOnThePage() {
+        keepThePostcode()
+        compose.screenshot("change_carrier_kept_light")
+    }
+
+    @Test
+    fun aPostcodeKeptIsSaidOnThePageInDarkPolishAtTheLargestTextSize() {
+        keepThePostcode(dark = true, fontScale = 2f, language = AppLanguage.Pl)
+        compose.screenshot("change_carrier_kept_dark_text2")
     }
 }

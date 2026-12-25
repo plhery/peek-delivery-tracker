@@ -2147,6 +2147,7 @@ class ParcelLogicTests {
         assertEquals(ParcelAttention.Generated, generated.attention(now))
         generated = generated.copy(syncStatus = SyncStatus.Error)
         assertEquals(ParcelAttention.Generated, generated.attention(now))
+        assertNull("Its reader has the parcel, by their own word", generated.copy(markedDeliveredAt = "2026-08-08T10:00:00Z").attention(now))
         // Two moves at the interval are not yet a track.
         assertEquals(ParcelAttention.Stalled, makeParcel(trackId, events = moves.take(3)).attention(now))
         // Nor are the positions a carrier posts on a timer.

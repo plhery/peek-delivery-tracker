@@ -633,6 +633,8 @@ val Parcel.updateFailed: Boolean
     get() = syncStatus == SyncStatus.Error && currentStage != TrackingStage.Delivered && !numberToCheck && awaitedCarrier == null
 
 fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
+    // Its reader has the parcel, by their own word.
+    if (isMarkedDelivered) return null
     // On its way back to its sender, whatever its newest scan says.
     if (returnInProgress) return ParcelAttention.Returning
     // The carrier waits on the recipient until a later scan says it moved on.

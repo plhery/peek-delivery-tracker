@@ -1971,6 +1971,8 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(generated.attention(now: now), .generated)
         generated.syncStatus = .error
         XCTAssertEqual(generated.attention(now: now), .generated)
+        generated.markedDeliveredAt = "2026-08-08T10:00:00Z"
+        XCTAssertNil(generated.attention(now: now), "Its reader has the parcel, by their own word")
         // Two moves at the interval are not yet a track.
         XCTAssertEqual(makeParcel(id: trackID, events: Array(moves.prefix(3))).attention(now: now), .stalled)
         // Nor are the positions a carrier posts on a timer.

@@ -569,6 +569,8 @@ extension Parcel {
     var updateFailed: Bool { syncStatus == .error && currentStage != .delivered && !numberToCheck && awaitedCarrier == nil }
 
     func attention(now: Date = Date()) -> ParcelAttention? {
+        // Its reader has the parcel, by their own word.
+        if isMarkedDelivered { return nil }
         // On its way back to its sender, whatever its newest scan says.
         if returnInProgress { return .returning }
         // The carrier waits on the recipient until a later scan says it moved on.

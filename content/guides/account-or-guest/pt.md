@@ -50,7 +50,7 @@ Para esquecer já uma encomenda no site, escolhe «Esquecer agora» no rodapé d
 No site, escolhe «Abre-as noutro dispositivo» por baixo da tua lista «Neste dispositivo», e depois lê o código ou envia a ligação a ti próprio:
 
 :::steps
-- Lê o código ou envia a ligação | «Lê este código com o teu outro telemóvel ou computador, ou envia a ligação a ti próprio.»
+- Lê o código ou envia a ligação | «Lê este código com o teu outro telemóvel ou computador, ou envia-te a ligação.»
 - Abre-a lá | O outro dispositivo adiciona as encomendas para as quais tem espaço e diz quantas chegaram. Abre a ligação outra vez para trazer as restantes.
 :::
 

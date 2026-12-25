@@ -101,8 +101,8 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.deliveryWindow(from: "2026-11-04", to: "2026-11-06", now: now), "today – Fri 6 Nov")
         XCTAssertEqual(localizer.deliveryWindow(from: "2026-11-03", to: "2026-11-06", now: now), "Tue 3 Nov – Fri 6 Nov")
         let by: [(AppLanguage, String, String)] = [
-            (.de, "bis Fr 6. Nov", "bis morgen"), (.fr, "d’ici ven 6 nov", "d’ici demain"), (.es, "para el vie 6 nov", "para mañana"),
-            (.pl, "do pt 6 lis", "do jutra"), (.zh, "11月6日周五前", "最晚明天"),
+            (.de, "bis Fr 6. Nov", "bis morgen"), (.fr, "d’ici ven 6 nov", "d’ici demain"), (.es, "a más tardar el vie 6 nov", "a más tardar mañana"),
+            (.pl, "do pt 6 lis", "do jutra"), (.zh, "最晚11月6日周五", "最晚明天"),
         ]
         for (language, date, tomorrow) in by {
             localizer.language = language

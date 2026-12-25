@@ -161,7 +161,7 @@ final class ParcelLogicTests: XCTestCase {
         let sneakers = try XCTUnwrap(french.first { $0.trackingNumber == "1234567899" })
         XCTAssertEqual(sneakers.label, "Nouvelles baskets 👟")
         XCTAssertEqual(sneakers.pickupPlace, "Kiosk im Hauptbahnhof")
-        XCTAssertTrue(sneakers.trackingEvents.contains { $0.description == "Personne à la maison. Sans doute parti courir." })
+        XCTAssertTrue(sneakers.trackingEvents.contains { $0.description == "Personne à la maison. Sans doute en train de courir." })
         XCTAssertEqual(sneakers.lastStatusText, "T’attend au point de retrait")
         // A refresh adds its scan in the same language.
         let collected = try repo.refresh(id: sneakers.id)

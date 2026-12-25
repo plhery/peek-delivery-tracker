@@ -124,8 +124,8 @@ class LocalizationTests {
         assertEquals("Tue 3 Nov – Fri 6 Nov", localizer.deliveryWindow("2026-11-03", "2026-11-06", now))
         val by = listOf(
             Triple(AppLanguage.De, "bis Fr 6. Nov", "bis morgen"), Triple(AppLanguage.Fr, "d’ici ven 6 nov", "d’ici demain"),
-            Triple(AppLanguage.Es, "para el vie 6 nov", "para mañana"), Triple(AppLanguage.Pl, "do pt 6 lis", "do jutra"),
-            Triple(AppLanguage.Zh, "11月6日周五前", "最晚明天"),
+            Triple(AppLanguage.Es, "a más tardar el vie 6 nov", "a más tardar mañana"), Triple(AppLanguage.Pl, "do pt 6 lis", "do jutra"),
+            Triple(AppLanguage.Zh, "最晚11月6日周五", "最晚明天"),
         )
         for ((language, date, tomorrow) in by) {
             val words = Localizer(language)

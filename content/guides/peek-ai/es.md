@@ -30,7 +30,7 @@ Peek IA solo da una estimación cuando tiene una de estas cinco pistas, cada una
 | El transportista dice hoy; por la tarde aún no ha salido a reparto | «hoy es poco probable» | «Según DPD, llega hoy, pero aún no ha salido a reparto.» |
 | La fecha del transportista era ayer; un escaneo en las últimas 24 horas | «probablemente hoy o mañana» | «La fecha de DPD era ayer, pero vuelve a moverse.» |
 | La fecha del transportista está a unos días; los paquetes como este suelen llegar antes | «quizá antes» | «Según DPD, llega el vie 27 nov. Va adelantado.» |
-| El transportista no da fecha | «probablemente para el jue 26 nov», «probablemente antes de que acabe la semana que viene, más probable el jue 3 dic» y otras | «UPS no da fecha. Llegó a la aduana ayer.» |
+| El transportista no da fecha | «probablemente a más tardar el jue 26 nov», «probablemente antes de que acabe la semana que viene, más probable el jue 3 dic» y otras | «UPS no da fecha. Llegó a la aduana ayer.» |
 
 DPD y UPS ocupan el lugar de tu transportista. En una tarjeta, «hoy es poco probable» se queda en «hoy no», o en «poco probable» junto a una fecha del transportista que es hoy. Las horas siguen tu formato de 12 o 24 horas.
 
@@ -66,7 +66,7 @@ Las horas habituales de cada transportista, y por qué una furgoneta puede segui
 
 ## El transportista no da fecha de entrega: ¿cuánto tardará?
 
-Peek IA puede dar un día o un plazo, lo que su modelo vea con suficiente seguridad: «probablemente para el jue 26 nov», «probablemente hoy o mañana» (solo cuando el transportista reparte los dos días) o «probablemente antes de que acabe la semana que viene» (hasta el domingo de esa semana). Deja fuera los días en que cierran los transportistas: los festivos nacionales de los 19 países a los que más van los paquetes de Peek, y los propios de cada transportista, como los festivos en que cierra Royal Mail. Los festivos regionales siguen contando como días de reparto.
+Peek IA puede dar un día o un plazo, lo que su modelo vea con suficiente seguridad: «probablemente a más tardar el jue 26 nov», «probablemente hoy o mañana» (solo cuando el transportista reparte los dos días) o «probablemente antes de que acabe la semana que viene» (hasta el domingo de esa semana). Deja fuera los días en que cierran los transportistas: los festivos nacionales de los 19 países a los que más van los paquetes de Peek, y los propios de cada transportista, como los festivos en que cierra Royal Mail. Los festivos regionales siguen contando como días de reparto.
 
 Para los plazos habituales desde China, mira [cómo seguir un paquete de China](guide:tracking-from-china).
 

@@ -44,9 +44,8 @@ function deviceClockBody(payload, use24HourTime) {
   // German's "Uhr" goes with the 24-hour clock alone, and the word before an hour suits it: "a la 1:10", "об 11:05",
   // "已于下午1:10" (withClockTime, LITTLE_WORDS and chineseSpaces in src/lib/messages.ts).
   const sentence = body.slice(start, lineEnd).replaceAll(use24HourTime ? '{{time}}' : /\{\{time\}\}(?: Uhr)?/g, () => time)
-    .replaceAll('{{date}}', () => date)
-    .replace(/ las(?= 0?1:)/, ' la').replace(/ às(?= 0?1:)/, ' à').replace(/ alle (?=1:)/, ' all’').replace(/ о(?= 11:)/, ' об')
-    .replace(/(\p{Script=Han}) (?=[上下]午)/u, '$1');
+    .replace(/(\p{Script=Han}) (?=[上下]午)/u, '$1').replaceAll('{{date}}', () => date)
+    .replace(/ las(?= 0?1:)/, ' la').replace(/ às(?= 0?1:)/, ' à').replace(/ alle (?=1:)/, ' all’').replace(/ о(?= 11:)/, ' об');
   return body.slice(0, start) + sentence + body.slice(lineEnd);
 }
 

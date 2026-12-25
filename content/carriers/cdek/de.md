@@ -95,7 +95,7 @@ Bei einem bereits angelegten Paket nutze „Paketdienst ändern“. Ein Paket oh
 
 **Wenn CDEK nicht antwortet.** CDEKs Seiten können automatische Abrufe blockieren. Peek fragt dann Ship24 und 17TRACK und kehrt zu CDEK zurück, sobald es wieder antwortet.
 
-**Nummer eines anderen Dienstes.** Kennt CDEK eine dort angelegte 11-stellige Nummer nicht, prüft Peek in den ersten 30 Tagen andere passende Dienste und wechselt automatisch („Automatisch von CDEK gewechselt“), sobald einer Bewegung meldet.
+**Nummer eines anderen Dienstes.** Kennt CDEK eine dort angelegte 11-stellige Nummer nicht, prüft Peek in den ersten 30 Tagen andere passende Dienste und wechselt automatisch („Automatisch geändert, vorher CDEK“), sobald einer Bewegung meldet.
 
 **An CDEK übergebene Pakete.** Qwintry übergibt manche Pakete an CDEK: Nennt Qwintry CDEK samt Nummer, zeigt das Paket „Zustellung durch CDEK“ (bzw. „Bei CDEK angekündigt, noch nicht eingetroffen“ vor dem ersten CDEK-Scan) und wechselt zu CDEK, sobald dessen Scan mindestens ebenso aktuell ist. DobroPost zeigt CDEK-Schritte im eigenen Tracking (`DBRPST`). Bei einer Auslandspostnummer unter CDEK kann Peek ebenso die Post des Landes fragen, aus dem du suchst, etwa Belpost aus Belarus oder DHL aus Deutschland (nicht aus Russland oder Kasachstan).
 

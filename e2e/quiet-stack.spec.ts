@@ -31,7 +31,7 @@ test('writes the demo in the chosen language and names the pickup point on the n
   await expect(hero.locator('.parcel-card__place')).toHaveText('Kiosk im Hauptbahnhof');
   await expect(page.getByText('Chocolat belge 🍫')).toBeVisible();
   await hero.click();
-  await expect(page.locator('.detail--postcard')).toContainText('Personne à la maison. Sans doute parti courir.');
+  await expect(page.locator('.detail--postcard')).toContainText('Personne à la maison. Sans doute en train de courir.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

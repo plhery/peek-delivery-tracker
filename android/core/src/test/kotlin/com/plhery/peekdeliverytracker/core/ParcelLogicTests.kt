@@ -172,7 +172,7 @@ class ParcelLogicTests {
         val sneakers = french.first { it.trackingNumber == "1234567899" }
         assertEquals("Nouvelles baskets \uD83D\uDC5F", sneakers.label)
         assertEquals("Kiosk im Hauptbahnhof", sneakers.pickupPlace)
-        assertTrue(sneakers.trackingEvents.any { it.description == "Personne à la maison. Sans doute parti courir." })
+        assertTrue(sneakers.trackingEvents.any { it.description == "Personne à la maison. Sans doute en train de courir." })
         assertEquals("T\u2019attend au point de retrait", sneakers.lastStatusText)
         // A refresh adds its scan in the same language.
         val collected = repo.refresh(sneakers.id)

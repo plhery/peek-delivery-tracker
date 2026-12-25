@@ -99,7 +99,7 @@ Bei einem bereits hinzugefügten Paket nutzt du „Paketdienst ändern“. Vor d
 
 **Was du siehst.** Den Status und jede Zeile des Tracking-Dienstes mit Datum und Ort, sofern der Dienst diese liefert. Solange noch kein Dienst das Paket hat, öffnet „Website von Transpress öffnen“ auf der Paketseite die Nummer im Transpress-Tracker auf Bulgarisch; die Website hat auch eine englische Version. Sobald ein Dienst einen Verlauf liefert, öffnet der Link stattdessen dessen Seite.
 
-**Ein anderer Paketdienst.** In den ersten 30 Tagen fragt Peek auch die Paketdienste an, deren Nummernform zu deiner passt. Zeigt einer davon echte Bewegungen unter dieser Nummer, verschiebt Peek das Paket dorthin und meldet „Automatisch von Transpress gewechselt“.
+**Ein anderer Paketdienst.** In den ersten 30 Tagen fragt Peek auch die Paketdienste an, deren Nummernform zu deiner passt. Zeigt einer davon echte Bewegungen unter dieser Nummer, verschiebt Peek das Paket dorthin und meldet „Automatisch geändert, vorher Transpress“.
 
 **Wie oft geprüft wird.** Peek prüft das Paket stündlich, alle 3 Stunden sobald ein Tag ohne Neuigkeiten vergeht, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Tag der Zustellung prüft Peek bis zu alle 15 Minuten, solange du das Paket geöffnet hast oder Benachrichtigungen aktiviert sind. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gelten nach Wahl für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 

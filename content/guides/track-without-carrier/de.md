@@ -39,7 +39,7 @@ Sonst sagt Peek „Keine Sendungsnummer gefunden. Füge die Nummer oder einen Tr
 
 ## Was, wenn in der Mail mehrere Sendungsnummern stehen?
 
-Peek listet sie auf. Nummern, deren Paketdienst sicher ist, stehen etwa unter „3 Sendungsnummern in diesem Text“, jede einmal, mit ihrem Paketdienst, in der Reihenfolge, in der sie dastehen; eine, deren Prüfziffer nicht aufgeht, fehlt. Auf der Startseite verfolgst du sie einzeln: Die erste ist ausgewählt, nimm eine andere, wenn du willst, dann wähle „Diese verfolgen“. In den Apps und im Fenster der Website für Angemeldete sind bis zu 10 schon angehakt: Nimm den Haken bei denen weg, die du nicht willst, dann wähle etwa „3 Pakete hinzufügen“.
+Peek listet sie auf. Nummern, deren Paketdienst sicher ist, stehen etwa unter „3 Sendungsnummern in diesem Text“, jede einmal, mit ihrem Paketdienst, in der Reihenfolge, in der sie dastehen; eine, deren Prüfziffer nicht aufgeht, fehlt. Auf der Startseite verfolgst du sie einzeln: Die erste ist ausgewählt, nimm eine andere, wenn du willst, dann wähle „Diese Nummer verfolgen“. In den Apps und im Fenster der Website für Angemeldete sind bis zu 10 schon angehakt: Nimm den Haken bei denen weg, die du nicht willst, dann wähle etwa „3 Pakete hinzufügen“.
 
 Ohne Konto endet die Liste mit „Verfolgst du alle?“ und einem Knopf „Anmelden, und Peek behält alle im Blick“. Mit Konto kannst du die Versandmail stattdessen weiterleiten, und Peek fügt jedes Paket darin hinzu: siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email).
 

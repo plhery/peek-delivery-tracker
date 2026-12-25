@@ -393,7 +393,7 @@ describe('createDemoRepo', () => {
     expect(french.find(parcel => parcel.id === coffee.id)).toMatchObject({ label: 'My own coffee' });
     const sneakers = french.find(parcel => parcel.trackingNumber === '1234567899')!;
     expect(sneakers.label).toBe('Nouvelles baskets 👟');
-    expect(sneakers.events.map(event => event.description)).toContain('Personne à la maison. Sans doute parti courir.');
+    expect(sneakers.events.map(event => event.description)).toContain('Personne à la maison. Sans doute en train de courir.');
     expect(sneakers.events.map(event => event.location)).toContain('Zürich, Switzerland');
     expect(sneakers).toMatchObject({ senderName: 'Elbe Laufladen', pickupPoint: 'Kiosk im Hauptbahnhof\nBahnhofplatz 15, 8001 Zürich' });
 

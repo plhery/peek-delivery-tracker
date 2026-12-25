@@ -144,7 +144,7 @@ describe('WorldMap', () => {
   it('says what it shows in the reader’s language', async () => {
     const route = buildRoute([scan(kyoto), scan(zurich)]);
     render(<I18nProvider initialLocale="fr" initialMessages={fr}><WorldMap route={route} mode="journey" time={time} /></I18nProvider>);
-    expect(await screen.findByRole('img', { name: 'Carte du trajet de Kyoto à Zürich' })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Carte du trajet : Kyoto – Zürich' })).toBeInTheDocument();
   });
 
   it('names the parcel\u2019s place inside the frame', async () => {

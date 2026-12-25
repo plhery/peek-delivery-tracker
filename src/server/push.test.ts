@@ -330,8 +330,8 @@ describe('friendly parcel notifications', () => {
     ['pt', 'chega até amanhã', 'chega até 11 de setembro', 'chega entre 9 de setembro e 11 de setembro'],
     ['pt-br', 'chega até amanhã', 'chega até 11 de setembro', 'chega entre 9 de setembro e 11 de setembro'],
     ['pl', 'dotrze najpóźniej jutro', 'dotrze najpóźniej 11 września', 'dotrze w dniach 9 września – 11 września'],
-    ['ru', 'прибудет до завтра включительно', 'прибудет до 11 сентября', 'прибудет с 9 сентября по 11 сентября'],
-    ['uk', 'прибуде до завтра включно', 'прибуде до 11 вересня', 'прибуде з 9 вересня по 11 вересня'],
+    ['ru', 'прибудет до завтра включительно', 'прибудет до 11 сентября включительно', 'прибудет с 9 сентября по 11 сентября'],
+    ['uk', 'прибуде до завтра включно', 'прибуде до 11 вересня включно', 'прибуде з 9 вересня по 11 вересня'],
     ['zh', '预计最晚明天送达', '预计最晚9月11日送达', '预计9月9日至9月11日送达'],
   ])('fits a window of days into a %s sentence', (locale, byTomorrow, byDate, ahead) => {
     const row = { ...delivered, locale, stage: 'in_transit', expected_delivery_changed: false };
@@ -495,6 +495,7 @@ describe('service worker fallback copy', () => {
       await show(web.payload({ ...delivered, locale: 'es', occurred_at: '2026-09-07T08:10:00Z' }));
       await show(web.payload({ ...delivered, locale: 'fr', occurred_at: '2026-09-01T20:10:00Z' }));
       await show(web.payload({ ...delivered, locale: 'zh', occurred_at: '2026-09-07T08:10:00Z' }));
+      await show(web.payload({ ...delivered, locale: 'zh', occurred_at: '2026-09-01T08:10:00Z' }));
       await show({ ...web.payload(delivered), scan_at: '2026-09-07T12:50:00Z' });
       const eta = web.payload({ ...delivered, stage: 'out_for_delivery', expected_delivery: '2026-09-07 14:00–16:30' });
       await show(eta);
@@ -505,6 +506,7 @@ describe('service worker fallback copy', () => {
         'Coffee beans · entregado a la 01:10',
         'Coffee beans · livré le 1er septembre à 13:10',
         'Coffee beans · 已于 01:10 送达',
+        'Coffee beans · 已于9月1日 01:10 送达',
         // A scan the device's clock calls the future is told as the service wrote it.
         'Coffee beans · delivered at 14:32',
         eta.body,
@@ -516,6 +518,7 @@ describe('service worker fallback copy', () => {
         'Coffee beans · entregado a la 1:10 a. m.',
         'Coffee beans · livré le 1er septembre à 1:10 PM',
         'Coffee beans · 已于上午1:10 送达',
+        'Coffee beans · 已于9月1日 上午1:10 送达',
         'Coffee beans · delivered at 2:32 PM',
         eta.body_12_hour,
       ]);

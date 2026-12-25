@@ -144,9 +144,9 @@ describe('localization', () => {
     expect(deliveryWindowOpen(undefined, '2026-11-06', now)).toBe(false);
     const by: Record<string, [string, string]> = {
       de: ['bis Fr 6. Nov', 'bis morgen'], fr: ['d’ici ven 6 nov', 'd’ici demain'], it: ['entro ven 6 nov', 'entro domani'],
-      es: ['para el vie 6 nov', 'para mañana'], pt: ['até sex 6 nov', 'até amanhã'], 'pt-br': ['até sex 6 nov', 'até amanhã'],
-      pl: ['do pt 6 lis', 'do jutra'], ru: ['до пт 6 нояб', 'до завтра'], zh: ['11月6日周五前', '最晚明天'],
-      uk: ['до пт 6 лист', 'до завтра'],
+      es: ['a más tardar el vie 6 nov', 'a más tardar mañana'], pt: ['até sex 6 nov', 'até amanhã'], 'pt-br': ['até sex 6 nov', 'até amanhã'],
+      pl: ['do pt 6 lis', 'do jutra'], ru: ['до пт 6 нояб', 'до завтра включительно'], zh: ['最晚11月6日周五', '最晚明天'],
+      uk: ['до пт 6 лист', 'до завтра включно'],
     };
     for (const [locale, [date, tomorrow]] of Object.entries(by)) {
       const words: Translate = (key, variables) => translate(locale as Locale, key, variables);

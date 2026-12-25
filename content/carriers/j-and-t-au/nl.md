@@ -83,12 +83,12 @@ De winkel koos voor J&T, dus bij een online bestelling is de winkel je eerste aa
 
 ## Klantenservice en contact van J&T Express Australia
 
-Zoals vermeld op de [contactpagina van J&T](https://www.jtexpress.au/contact):
+Zoals vermeld op de [contactpagina van J&T](https://www.jtexpress.au/get-help):
 
-- **Telefoon:** 13 18 18, werktijden 08:00 tot 20:00. De pagina noemt geen dagen.
+- **Telefoon:** 13 18 18, elke dag van 08:00 tot 20:00 (tijd in Sydney).
 - **E-mail:** service@jtexpress.au.
 
-Het andere adres op de pagina is voor bedrijven (business@jtexpress.au). De privacyverklaring van J&T zegt dat zijn callcenter en klantenservicepartners in Maleisië en de Filipijnen zitten.
+De privacyverklaring van J&T zegt dat zijn callcenter en klantenservicepartners in Maleisië en de Filipijnen zitten.
 
 Informeer bij een online bestelling ook de winkel: die heeft de bezorging bij J&T geboekt. Gebruik bij een bestelling via een marktplaats de hulp op de bestelpagina. Bij een pakket dat stilstaat opent de link "Get help from J&T Express Australia" in Peek de contactpagina van J&T.
 
@@ -128,8 +128,8 @@ Ja. De privacyverklaring zegt dat bezorgers het pakket en de plek waar ze het ac
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, tracking- of vrachtbriefnummer, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefoon 13 18 18, werktijden, e-mailadressen service en business; e-commerceplatforms, merken en winkeliers
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – bezorgpartners in heel Australië voor laatste-mijlbezorging en ophaling
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefoon 13 18 18, elke dag 08:00-20:00, e-mailadres van de klantenservice
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – bezorgpartners in heel Australië voor laatste-mijlbezorging en ophaling
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express-groep, 01519.HK, opgericht in Indonesië in 2015, Zuidoost-Azië en China
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – bedrijfsnaam en statutaire zetel; ontvangergegevens van afzenders en marktplaatsen; afleverbewijs, foto's en sms-link; instructies zonder foto en privacycontact; onderzoeken; afleverbewijs aan afzenders; supportpartners in Maleisië en de Filipijnen
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – namen, de JTAU-vorm, trackinglinks, zinnen van de tracker gelezen op echte pakketten en hun stappen, douane-ophaling, mislukte bezorgingen, Engelse zinnen, exacte scantijden, geen plaats, verwachte dag, gewicht of afleverbewijs, klantenserviceregels, tekst tussen vierkante haken, namen na een rol en telefoonnummers weggelaten, wie tekende behouden, contactgegevens van kantoren, 100 nieuwste scans, hulppagina

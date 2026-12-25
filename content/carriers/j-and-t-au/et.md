@@ -83,12 +83,12 @@ Pood valis J&T, seega veebitellimuse puhul on pood sinu esimene kontakt.
 
 ## J&T Express Australia klienditeenindus ja kontakt
 
-[J&T kontaktilehe](https://www.jtexpress.au/contact) järgi:
+[J&T kontaktilehe](https://www.jtexpress.au/get-help) järgi:
 
-- **Telefon:** 13 18 18, tööaeg 08:00 kuni 20:00. Lehel ei mainita nädalapäevi.
+- **Telefon:** 13 18 18, iga päev 08:00 kuni 20:00 (Sydney aeg).
 - **E-post:** service@jtexpress.au.
 
-Lehe teine aadress on ettevõtetele (business@jtexpress.au). J&T privaatsusteade ütleb, et selle kõnekeskus ja klienditoe pakkujad asuvad Malaisias ja Filipiinidel.
+J&T privaatsusteade ütleb, et selle kõnekeskus ja klienditoe pakkujad asuvad Malaisias ja Filipiinidel.
 
 Veebitellimuse puhul teavita ka poodi: pood tellis tarne J&T-lt. Turuplatsi tellimuse puhul kasuta tellimuse lehel olevat abi. Seisma jäänud pakil avab Peeki link "Get help from J&T Express Australia" J&T kontaktilehe.
 
@@ -128,8 +128,8 @@ Jah. Selle privaatsusteade ütleb, et autojuhid pildistavad pakki ja kohta, kuhu
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – jälgimine, tracking või waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, tööaeg, klienditeeninduse ja äriklientide e-post; e-kaubanduse platvormid, brändid ja jaemüüjad
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – tarnepartnerid üle Austraalia viimase miili kohaletoimetamiseks ja kogumiseks
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefon 13 18 18, iga päev 08:00–20:00, klienditeeninduse e-post
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – tarnepartnerid üle Austraalia viimase miili kohaletoimetamiseks ja kogumiseks
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Expressi kontsern, 01519.HK, asutatud Indoneesias 2015, Kagu-Aasia ja Hiina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – ettevõtte nimi ja registreeritud kontor; saaja andmed saatjatelt ja turuplatsidelt; tarnekinnitus, fotod ja SMS-link; fotokeelu juhised ja privaatsuskontakt; uurimised; tarnekinnitus saatjatele; tugiteenuse pakkujad Malaisias ja Filipiinidel
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – nimed, JTAU-kuju, jälgimislingid, päris pakkidelt loetud jälgimislaused ja etapid, tollist ülevõtmine, ebaõnnestunud tarned, ingliskeelsed laused, täpsed skannimisajad, asukoha, eeldatava päeva, kaalu ja tarnekinnituse puudumine, välja jäetud klienditeeninduse read, nurksulgudes tekst, rolli järel olevad nimed ja telefoninumbrid, allakirjutaja säilitamine, kontori kontaktandmed, 100 uusimat skannimist, abileht

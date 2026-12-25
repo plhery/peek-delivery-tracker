@@ -69,10 +69,10 @@ Como la tienda contrató a J&T, acude primero al vendedor.
 
 ## Atención al cliente y contacto de J&T Express Australia
 
-En la [página de contacto de J&T Australia](https://www.jtexpress.au/contact) figuran:
+En la [página de contacto de J&T Australia](https://www.jtexpress.au/get-help) figuran:
 
-- **Teléfono:** `13 18 18`, horario laboral `08:00-20:00` (sin especificar días).
-- **Correo de atención:** `service@jtexpress.au` (`business@jtexpress.au` es para empresas y, según su aviso de privacidad, `dataprotection@jtexpress.au` para privacidad en su sede `10/2 Christina Road, Villawood NSW 2163`).
+- **Teléfono:** `13 18 18`, todos los días `08:00-20:00` (hora de Sídney).
+- **Correo de atención:** `service@jtexpress.au` (según su aviso de privacidad, `dataprotection@jtexpress.au` es para privacidad, en su sede `10/2 Christina Road, Villawood NSW 2163`).
 
 Su aviso de privacidad señala que sus proveedores de centro de llamadas y soporte al cliente están en Malasia y Filipinas.
 
@@ -110,8 +110,8 @@ Sí: su aviso de privacidad indica que los repartidores fotografían el paquete 
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – rastreador oficial y aviso `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – teléfono 13 18 18 (08:00-20:00), service@jtexpress.au, business@jtexpress.au y ABN 18 698 743 609
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – socios de recogida y reparto de última milla en Australia
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – teléfono 13 18 18 (08:00-20:00), service@jtexpress.au y ABN 18 698 743 609
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – socios de recogida y reparto de última milla en Australia
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupo J&T Express (01519.HK), fundación en Indonesia en 2015, Sudeste Asiático y China continental
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – sede en 10/2 Christina Road, Villawood NSW 2163, fotos de prueba de entrega y enlace SMS, dataprotection@jtexpress.au, investigaciones y soporte en Malasia y Filipinas
 - [ABN Lookup: J&T Express Australia Pty Ltd](https://abr.business.gov.au/ABN/View?abn=18698743609) – ABN 18 698 743 609 activo desde el 4 de junio de 2026, empresa privada australiana, NSW 2163

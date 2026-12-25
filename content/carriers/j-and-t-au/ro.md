@@ -83,12 +83,12 @@ Magazinul a ales J&T, așa că pentru o comandă online magazinul este primul t�
 
 ## Serviciul clienți și contact J&T Express Australia
 
-Conform [paginii de contact J&T](https://www.jtexpress.au/contact):
+Conform [paginii de contact J&T](https://www.jtexpress.au/get-help):
 
-- **Telefon:** 13 18 18, program 08:00 – 20:00. Pagina nu menționează zilele.
+- **Telefon:** 13 18 18, zilnic, 08:00 – 20:00 (ora din Sydney).
 - **E-mail:** service@jtexpress.au.
 
-Cealaltă adresă de pe pagină este pentru companii (business@jtexpress.au). Nota de confidențialitate J&T menționează că centrul de apeluri și furnizorii săi de asistență clienți sunt în Malaezia și Filipine.
+Nota de confidențialitate J&T menționează că centrul de apeluri și furnizorii săi de asistență clienți sunt în Malaezia și Filipine.
 
 Pentru o comandă online, anunță și magazinul: el a rezervat livrarea cu J&T. Pentru o comandă pe un marketplace, folosește ajutorul de pe pagina comenzii. Pe un colet care s-a oprit din mișcare, linkul "Get help from J&T Express Australia" din Peek deschide pagina de contact J&T.
 
@@ -128,8 +128,8 @@ Da. Nota sa de confidențialitate spune că șoferii fotografiază coletul și l
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, număr de urmărire sau waybill, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, program, e-mailuri de asistență și business; platforme e-commerce, mărci și comercianți
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – parteneri de livrare în toată Australia pentru livrarea pe ultimul kilometru și colectare
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefon 13 18 18, zilnic 08:00 – 20:00, e-mail de asistență
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – parteneri de livrare în toată Australia pentru livrarea pe ultimul kilometru și colectare
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupul J&T Express, 01519.HK, fondat în Indonezia în 2015, Asia de Sud-Est și China
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – numele companiei și sediul social; datele destinatarului de la expeditori și marketplace-uri; dovada livrării, fotografii și link SMS; instrucțiuni fără foto și contact confidențialitate; investigații; dovada livrării pentru expeditori; furnizori de suport în Malaezia și Filipine
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – denumiri, formatul JTAU, linkuri de urmărire, propozițiile trackerului citite pe colete reale și etapele lor, ridicare din vamă, livrări eșuate, propoziții în engleză, ore exacte ale scanărilor, fără loc, zi estimată, greutate sau dovada livrării, linii de asistență, text între paranteze pătrate, nume după rol și numere de telefon omise, cine a semnat păstrat, detalii de contact ale biroului, cele mai noi 100 de scanări, pagina de ajutor

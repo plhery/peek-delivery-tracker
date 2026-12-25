@@ -83,12 +83,12 @@ The shop chose J&T, so for an online order the shop is your first contact.
 
 ## J&T Express Australia customer service and contact
 
-As read on 13 December 2026 on [J&T's contact page](https://www.jtexpress.au/contact):
+As read on 26 December 2026 on [J&T's contact page](https://www.jtexpress.au/get-help):
 
-- **Phone:** 13 18 18, working hours 08:00 to 20:00. The page names no days.
+- **Phone:** 13 18 18, every day from 08:00 to 20:00 (Sydney time).
 - **Email:** service@jtexpress.au.
 
-The contact page also lists business@jtexpress.au for corporate enquiries; prospective delivery partners apply through the form on J&T's [Delivery Partners page](https://www.jtexpress.au/career). J&T's privacy notice says its call centre and customer support providers are in Malaysia and the Philippines.
+Prospective delivery partners apply through the form on J&T's [Delivery Partners page](https://www.jtexpress.au/partner-with-us). J&T's privacy notice says its call centre and customer support providers are in Malaysia and the Philippines.
 
 For an online order, tell the shop or marketplace first; on a quiet parcel, Peek's "Get help from J&T Express Australia" link opens J&T's contact page.
 
@@ -128,8 +128,8 @@ Yes. Its privacy notice says drivers photograph the parcel and where they left i
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, tracking or waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – phone 13 18 18, working hours, service and corporate emails; e-commerce platforms, brands and retailers (read 13 December 2026)
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – delivery partners across Australia for last-mile delivery and collection, partner application form (read 13 December 2026)
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – phone 13 18 18, every day 08:00 to 20:00 Sydney time, service email (read 26 December 2026)
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – delivery partners across Australia for last-mile delivery and collection, partner application form (read 26 December 2026)
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express group, 01519.HK, founded in Indonesia in 2015, South-East Asia and China
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – company name and registered office; recipient details from senders and marketplaces; proof of delivery, photos and SMS link; no-photo instructions and privacy contact; investigations; proof of delivery to senders; support providers in Malaysia and the Philippines
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – names, the JTAU shape, tracking links, the tracker's sentences read on live parcels and their stages, customs pickup, failed deliveries, English sentences, exact scan times, no place, expected day, weight or proof of delivery, customer service lines, square-bracketed text, names after a role and phone numbers left out, who signed kept, office contact details, newest 100 scans, help page

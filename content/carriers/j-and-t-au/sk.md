@@ -83,12 +83,12 @@ J&T vybral obchod, takže pri online objednávke je vaším prvým kontaktom obc
 
 ## Zákaznícka podpora a kontakt J&T Express Australia
 
-Podľa [kontaktnej stránky J&T](https://www.jtexpress.au/contact):
+Podľa [kontaktnej stránky J&T](https://www.jtexpress.au/get-help):
 
-- **Telefón:** 13 18 18, prevádzkový čas 08:00 až 20:00. Stránka neuvádza dni.
+- **Telefón:** 13 18 18, každý deň od 08:00 do 20:00 (sydneyského času).
 - **E-mail:** service@jtexpress.au.
 
-Ďalšia adresa na stránke je pre firmy (business@jtexpress.au). Zásady ochrany údajov J&T uvádzajú, že jeho call centrum a poskytovatelia zákazníckej podpory sú v Malajzii a na Filipínach.
+Zásady ochrany údajov J&T uvádzajú, že jeho call centrum a poskytovatelia zákazníckej podpory sú v Malajzii a na Filipínach.
 
 Pri online objednávke informujte aj obchod: ten doručenie u J&T objednal. Pri objednávke z trhoviska použite pomoc na stránke objednávky. Pri balíku, ktorý sa prestal hýbať, otvorí odkaz "Get help from J&T Express Australia" v Peeku kontaktnú stránku J&T.
 
@@ -128,8 +128,8 @@ Zavolajte na 13 18 18 (prevádzkový čas 08:00 až 20:00) alebo napíšte na se
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – sledovanie, tracking alebo waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefón 13 18 18, prevádzkový čas, servisný a firemný e-mail; e-commerce platformy, značky a obchodníci
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – doručovací partneri po celej Austrálii na doručenie na poslednej míli a zvoz
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefón 13 18 18, každý deň 08:00 – 20:00, servisný e-mail
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – doručovací partneri po celej Austrálii na doručenie na poslednej míli a zvoz
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – skupina J&T Express, 01519.HK, založené v Indonézii v roku 2015, juhovýchodná Ázia a Čína
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – názov spoločnosti a registrované sídlo; údaje príjemcu od odosielateľov a trhovísk; potvrdenie o doručení, fotografie a SMS odkaz; pokyny proti foteniu a kontakt na ochranu údajov; prešetrovania; potvrdenie o doručení odosielateľom; poskytovatelia podpory v Malajzii a na Filipínach
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – názvy, tvar JTAU, sledovacie odkazy, vety zo sledovania prečítané na reálnych balíkoch a ich fázy, prevzatie po colnici, neúspešné doručenia, anglické vety, presné časy skenov, bez miesta, očakávaného dňa, hmotnosti či potvrdenia o doručení, vynechané riadky podpory, text v hranatých zátvorkách, mená za rolou a telefónne čísla, ponechaný podpisujúci, kontakty pobočky, najnovších 100 skenov, stránka pomoci

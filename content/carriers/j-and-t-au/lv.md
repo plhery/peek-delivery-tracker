@@ -83,12 +83,12 @@ Veikals izvēlējās J&T, tāpēc tiešsaistes pasūtījumam veikals ir tavs pir
 
 ## J&T Express Australia klientu apkalpošana un kontakti
 
-Kā norādīts [J&T kontaktu lapā](https://www.jtexpress.au/contact):
+Kā norādīts [J&T kontaktu lapā](https://www.jtexpress.au/get-help):
 
-- **Tālrunis:** 13 18 18, darba laiks no 08:00 līdz 20:00. Lapā dienas nav minētas.
+- **Tālrunis:** 13 18 18, katru dienu no 08:00 līdz 20:00 (pēc Sidnejas laika).
 - **E-pasts:** service@jtexpress.au.
 
-Otra adrese lapā paredzēta uzņēmumiem (business@jtexpress.au). J&T privātuma paziņojumā minēts, ka tā zvanu centrs un klientu atbalsta sniedzēji atrodas Malaizijā un Filipīnās.
+J&T privātuma paziņojumā minēts, ka tā zvanu centrs un klientu atbalsta sniedzēji atrodas Malaizijā un Filipīnās.
 
 Tiešsaistes pasūtījumam informē arī veikalu: tas pasūtīja piegādi ar J&T. Platformas pasūtījumam izmanto palīdzību pasūtījuma lapā. Pakai, kas apstājusies, Peek saite "Get help from J&T Express Australia" atver J&T kontaktu lapu.
 
@@ -128,8 +128,8 @@ Jā. Tā privātuma paziņojumā teikts, ka šoferi fotografē paku un vietu, ku
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – izsekošana, tracking vai waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – tālrunis 13 18 18, darba laiks, klientu apkalpošanas un biznesa e-pasti; e-komercijas platformas, zīmoli un mazumtirgotāji
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – piegādes partneri visā Austrālijā pēdējās jūdzes piegādei un savākšanai
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – tālrunis 13 18 18, katru dienu 08:00–20:00, klientu apkalpošanas e-pasts
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – piegādes partneri visā Austrālijā pēdējās jūdzes piegādei un savākšanai
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express grupa, 01519.HK, dibināta Indonēzijā 2015. gadā, Dienvidaustrumāzija un Ķīna
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – uzņēmuma nosaukums un reģistrēts birojs; saņēmēja dati no sūtītājiem un tirdzniecības platformām; piegādes apliecinājums, fotoattēli un SMS saite; norādījumi bez foto un privātuma kontakts; izmeklēšanas; piegādes apliecinājums sūtītājiem; atbalsta sniedzēji Malaizijā un Filipīnās
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – nosaukumi, JTAU forma, izsekošanas saites, no reālām pakām nolasīti teikumi un to posmi, paņemšana no muitas, neveiksmīgas piegādes, angļu valodas teikumi, precīzi skenēšanas laiki, bez vietas, paredzamās dienas, svara vai piegādes apliecinājuma, izlaistas klientu servisa rindas, teksts kvadrātiekavās, vārdi aiz lomas un tālruņu numuri, saglabāts parakstītājs, biroja kontaktinformācija, 100 jaunākie skenējumi, palīdzības lapa

@@ -83,12 +83,12 @@ Butikken valgte J&T, så ved en onlineordre er butikken din første kontakt.
 
 ## J&T Express Australia kundeservice og kontakt
 
-Som angivet på [J&T's kontaktside](https://www.jtexpress.au/contact):
+Som angivet på [J&T's kontaktside](https://www.jtexpress.au/get-help):
 
-- **Telefon:** 13 18 18, åbningstid 08:00 til 20:00. Siden nævner ingen ugedage.
+- **Telefon:** 13 18 18, hver dag 08:00 til 20:00 (Sydney-tid).
 - **E-mail:** service@jtexpress.au.
 
-Sidens anden adresse er til virksomheder (business@jtexpress.au). J&T's privatlivsmeddelelse siger, at dets callcenter og kundeserviceleverandører ligger i Malaysia og Filippinerne.
+J&T's privatlivsmeddelelse siger, at dets callcenter og kundeserviceleverandører ligger i Malaysia og Filippinerne.
 
 Ved en onlineordre skal du også give butikken besked: den bookede leveringen hos J&T. Ved en markedspladsordre, brug hjælpen på ordresiden. På en pakke, der er holdt op med at bevæge sig, åbner Peeks link "Get help from J&T Express Australia" J&T's kontaktside.
 
@@ -128,8 +128,8 @@ Ja. Dets privatlivsmeddelelse siger, at chauffører fotograferer pakken og hvor 
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – sporing, sporings- eller fragtbrevsnummer, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, åbningstid, e-mails service og business; e-handelsplatforme, mærker og forhandlere
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – leveringspartnere i hele Australien til sidste-mil-levering og afhentning
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefon 13 18 18, hver dag 08:00-20:00, e-mail til kundeservice
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – leveringspartnere i hele Australien til sidste-mil-levering og afhentning
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express-koncernen, 01519.HK, grundlagt i Indonesien i 2015, Sydøstasien og Kina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – virksomhedsnavn og registreret kontor; modtageroplysninger fra afsendere og markedspladser; leveringsbevis, fotos og sms-link; instruktioner mod foto og privatlivskontakt; undersøgelser; leveringsbevis til afsendere; supportleverandører i Malaysia og Filippinerne
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – navne, JTAU-formen, sporingslinks, sporingens sætninger læst på rigtige pakker og deres trin, toldafhentning, mislykkede leveringer, engelske sætninger, nøjagtige scanningstider, intet sted, forventet dag, vægt eller leveringsbevis, kundeservicelinjer, tekst i kantede parenteser, navne efter en rolle og telefonnumre udeladt, hvem der underskrev beholdt, kontoroplysninger, 100 nyeste scanninger, hjælpeside

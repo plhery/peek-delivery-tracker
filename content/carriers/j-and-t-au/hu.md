@@ -83,12 +83,12 @@ Az üzlet választotta a J&T-t, így online rendelésnél az üzlet az első kap
 
 ## J&T Express Australia ügyfélszolgálat és elérhetőségek
 
-A [J&T kapcsolati oldala](https://www.jtexpress.au/contact) alapján:
+A [J&T kapcsolati oldala](https://www.jtexpress.au/get-help) alapján:
 
-- **Telefon:** 13 18 18, nyitvatartás 08:00 és 20:00 között. Az oldal nem nevez meg napokat.
+- **Telefon:** 13 18 18, minden nap 08:00 és 20:00 között (sydney-i idő szerint).
 - **E-mail:** service@jtexpress.au.
 
-Az oldal másik címe cégeknek szól (business@jtexpress.au). A J&T adatvédelmi tájékoztatója szerint a telefonközpont és az ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken találhatók.
+A J&T adatvédelmi tájékoztatója szerint a telefonközpont és az ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken találhatók.
 
 Online rendelésnél az üzletnek is szólj: az üzlet rendelte meg a szállítást a J&T-nél. Piactéri rendelésnél használd a rendelés oldalán lévő súgót. Megállt csomagnál a Peek "Get help from J&T Express Australia" linkje a J&T kapcsolati oldalát nyitja meg.
 
@@ -128,8 +128,8 @@ Igen. Adatvédelmi tájékoztatója szerint a sofőrök lefényképezik a csomag
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – nyomkövető, tracking vagy waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – 13 18 18 telefonszám, nyitvatartás, ügyfélszolgálati és üzleti e-mail-cím; e-kereskedelmi platformok, márkák és kereskedők
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – kézbesítési partnerek Ausztrália-szerte az utolsó mérföldes kiszállításhoz és felvételhez
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – 13 18 18 telefonszám, minden nap 08:00–20:00, ügyfélszolgálati e-mail-cím
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – kézbesítési partnerek Ausztrália-szerte az utolsó mérföldes kiszállításhoz és felvételhez
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express csoport, 01519.HK, Indonéziában alapítva 2015-ben, Délkelet-Ázsia és Kína
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – cégnév és székhely; címzettadatok feladóktól és piacterektől; kézbesítési igazolás, fotók és SMS-link; fotózás elutasításának menete és adatvédelmi kapcsolat; vizsgálatok; kézbesítési igazolás a feladóknak; ügyfélszolgálati partnerek Malajziában és a Fülöp-szigeteken
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – nevek, JTAU formátum, nyomkövetési linkek, valós csomagokon olvasott mondatok és fázisok, vámfelvétel, sikertelen kézbesítések, angol mondatok, pontos beolvasási idők, helyszín, várható nap, súly és kézbesítési igazolás hiánya, ügyfélszolgálati sorok, szögletes zárójeles szöveg, szerep utáni nevek és telefonszámok elhagyása, aláíró megtartása, irodai elérhetőségek, legújabb 100 beolvasás, súgóoldal

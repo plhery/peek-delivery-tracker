@@ -83,12 +83,12 @@ Kauppa valitsi J&T:n, joten verkkokauppatilauksessa kauppa on ensimmäinen yhtey
 
 ## J&T Express Australian asiakaspalvelu ja yhteystiedot
 
-[J&T:n yhteystietosivun](https://www.jtexpress.au/contact) mukaan:
+[J&T:n yhteystietosivun](https://www.jtexpress.au/get-help) mukaan:
 
-- **Puhelin:** 13 18 18, aukioloajat 08:00–20:00. Sivulla ei mainita viikonpäiviä.
+- **Puhelin:** 13 18 18, joka päivä 08:00–20:00 (Sydneyn aikaa).
 - **Sähköposti:** service@jtexpress.au.
 
-Sivun toinen osoite on yrityksille (business@jtexpress.au). J&T:n tietosuojaselosteen mukaan sen puhelinkeskus ja asiakaspalveluntarjoajat sijaitsevat Malesiassa ja Filippiineillä.
+J&T:n tietosuojaselosteen mukaan sen puhelinkeskus ja asiakaspalveluntarjoajat sijaitsevat Malesiassa ja Filippiineillä.
 
 Verkkokauppatilauksessa ilmoita myös kaupalle: se tilasi toimituksen J&T:ltä. Markkinapaikkatilauksessa käytä tilaussivun tukitoimintoa. Pysähtyneessä paketissa Peekin "Get help from J&T Express Australia" -linkki avaa J&T:n yhteystietosivun.
 
@@ -128,8 +128,8 @@ Kyllä. Sen tietosuojaselosteen mukaan kuljettajat kuvaavat paketin ja paikan, j
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – seuranta, seurantanumero tai rahtikirjanumero, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – puhelin 13 18 18, aukioloajat, asiakaspalvelu- ja yrityssähköpostit; verkkokauppa-alustat, brändit ja jälleenmyyjät
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – toimituskumppanit eri puolilla Australiaa viimeisen kilometrin jakeluun ja noutoihin
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – puhelin 13 18 18, joka päivä 08:00–20:00, asiakaspalvelun sähköposti
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – toimituskumppanit eri puolilla Australiaa viimeisen kilometrin jakeluun ja noutoihin
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express -konserni, 01519.HK, perustettu Indonesiassa 2015, Kaakkois-Aasia ja Kiina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – yrityksen nimi ja rekisteröity toimipaikka; vastaanottajatiedot lähettäjiltä ja markkinapaikoilta; toimitustodiste, kuvat ja tekstiviestilinkki; kuvauskielto-ohjeet ja tietosuojayhteys; selvitykset; toimitustodiste lähettäjille; tukipalvelut Malesiassa ja Filippiineillä
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – nimet, JTAU-muoto, seurantalinkit, oikeista paketeista luetut seurantataulukon lauseet ja vaiheet, tullinouto, epäonnistuneet toimitukset, englanninkieliset lauseet, tarkat skannausajat, ei paikkaa, arvioitua päivää, painoa tai toimitustodistetta, asiakaspalvelurivit, hakasulut, roolin jälkeiset nimet ja puhelinnumerot jätetty pois, kuittaajan nimi säilytetty, toimiston yhteystiedot, 100 uusinta skannausta, tukisivu

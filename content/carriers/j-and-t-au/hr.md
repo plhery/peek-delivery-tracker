@@ -83,12 +83,12 @@ Trgovina je odabrala J&T, pa je za online narudžbu trgovina tvoj prvi kontakt.
 
 ## Korisnička služba i kontakt J&T Express Australia
 
-Kako je navedeno na [stranici za kontakt J&T-ja](https://www.jtexpress.au/contact):
+Kako je navedeno na [stranici za kontakt J&T-ja](https://www.jtexpress.au/get-help):
 
-- **Telefon:** 13 18 18, radno vrijeme 08:00 do 20:00. Stranica ne navodi dane.
+- **Telefon:** 13 18 18, svaki dan od 08:00 do 20:00 (po vremenu u Sydneyju).
 - **E-pošta:** service@jtexpress.au.
 
-Druga adresa na stranici namijenjena je poslovnim korisnicima (business@jtexpress.au). Obavijest o privatnosti J&T-ja navodi da su njegov pozivni centar i pružatelji korisničke podrške u Maleziji i na Filipinima.
+Obavijest o privatnosti J&T-ja navodi da su njegov pozivni centar i pružatelji korisničke podrške u Maleziji i na Filipinima.
 
 Za online narudžbu javi i trgovini: ona je ugovorila dostavu s J&T-jem. Za narudžbu putem platforme upotrijebi pomoć na stranici narudžbe. Na paketu koji se prestao kretati poveznica "Get help from J&T Express Australia" u Peeku otvara stranicu za kontakt J&T-ja.
 
@@ -128,8 +128,8 @@ Da. Njegova obavijest o privatnosti navodi da vozači fotografiraju paket i mjes
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – praćenje, tracking ili waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefon 13 18 18, radno vrijeme, e-pošta za korisnike i poslovne korisnike; platforme e-trgovine, brendovi i trgovci
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – partneri za dostavu diljem Australije za dostavu na zadnjoj milji i prikupljanje
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefon 13 18 18, svaki dan 08:00–20:00, e-pošta za korisnike
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – partneri za dostavu diljem Australije za dostavu na zadnjoj milji i prikupljanje
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupa J&T Express, 01519.HK, osnovana u Indoneziji 2015., jugoistočna Azija i Kina
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – naziv tvrtke i registrirani ured; podaci primatelja od pošiljatelja i platformi; potvrda dostave, fotografije i SMS poveznica; upute bez fotografiranja i kontakt za privatnost; istrage; potvrda dostave pošiljateljima; pružatelji podrške u Maleziji i na Filipinima
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – nazivi, oblik JTAU, poveznice za praćenje, rečenice s praćenja pročitane na stvarnim paketima i njihove faze, preuzimanje s carine, neuspješne dostave, engleske rečenice, točna vremena skeniranja, bez mjesta, očekivanog dana, mase ili potvrde dostave, retci korisničke službe, tekst u uglatim zagradama, imena nakon uloge i telefonski brojevi izostavljeni, potpisnik zadržan, kontakti ureda, najnovijih 100 skeniranja, stranica pomoći

@@ -83,12 +83,12 @@ Como a loja escolheu a J&T, para qualquer compra online o vendedor é sempre o p
 
 ## Atendimento ao cliente e contato da J&T Express Austrália
 
-Conforme divulgado na [página de contato da J&T Austrália](https://www.jtexpress.au/contact):
+Conforme divulgado na [página de contato da J&T Austrália](https://www.jtexpress.au/get-help):
 
-- **Telefone:** `13 18 18`, horário de atendimento das `08:00` às `20:00` (a página não especifica os dias da semana).
+- **Telefone:** `13 18 18`, todos os dias das `08:00` às `20:00` (horário de Sydney).
 - **E-mail:** `service@jtexpress.au`.
 
-A mesma página traz um endereço voltado a empresas (`business@jtexpress.au`). O aviso de privacidade informa que os centros de atendimento e suporte ao cliente da J&T ficam na Malásia e nas Filipinas.
+O aviso de privacidade informa que os centros de atendimento e suporte ao cliente da J&T ficam na Malásia e nas Filipinas.
 
 Em pedidos de lojas online, notifique sempre o vendedor; em marketplaces, use a ajuda da página do pedido. Quando a encomenda para de atualizar, o link "Pedir ajuda a J&T Express Australia" no Peek abre diretamente a página de contato da J&T.
 
@@ -128,8 +128,8 @@ Sim. O aviso de privacidade da J&T informa que os motoristas fotografam o pacote
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – rastreador oficial, tracking/waybill number e `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – telefone `13 18 18`, horário de atendimento e e-mails de suporte e comercial
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – parceiros de entrega e coleta de última milha na Austrália
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/get-help) – telefone `13 18 18`, todos os dias das 08:00 às 20:00, e-mail de suporte
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/partner-with-us) – parceiros de entrega e coleta de última milha na Austrália
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – grupo J&T Express (`01519.HK`), fundado na Indonésia em 2015
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – razão social em Villawood NSW, comprovante fotográfico por SMS, `dataprotection@jtexpress.au` e atendimento na Malásia e Filipinas
 - [ABN Lookup: J&T Express Australia Pty Ltd](https://abr.business.gov.au/ABN/View?abn=18698743609) – ABN `18 698 743 609` ativo desde 4 de junho de 2026 em Nova Gales do Sul

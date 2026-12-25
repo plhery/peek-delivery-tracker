@@ -1412,7 +1412,7 @@
   "native.follow.hint.ipad": "Peek schickt diesem iPad Mitteilungen, bis das Paket zugestellt ist. Kein Konto nötig.",
   "native.follow.hint.mac": "Peek schickt diesem Mac Mitteilungen, bis das Paket zugestellt ist. Kein Konto nötig.",
   "native.follow.hint.android": "Peek schickt diesem Gerät Mitteilungen, bis das Paket zugestellt ist. Kein Konto nötig.",
-  "native.pasteLead": "Füge eine Nummer, einen Link oder eine ganze E-Mail ein.",
+  "native.pasteLead": "Füge eine Nummer, einen Link oder eine ganze E‑Mail ein.",
   "door.verification.title": "Eine kurze Browserprüfung",
   "door.verification.body": "Die Prüfung konnte nicht abgeschlossen werden. Schließe sie ab, falls sie angezeigt wird, und versuche es erneut. Deine Nummer bleibt erhalten.",
   "door.verification.blocked": "Ein Blocker oder dein Netzwerk hat die Prüfung gestoppt: Erlaube challenges.cloudflare.com oder nutze ein anderes Netzwerk und versuche es erneut.",

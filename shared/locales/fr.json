@@ -1412,7 +1412,7 @@
   "native.follow.hint.ipad": "Peek envoie des notifications à cet iPad jusqu’à la livraison du colis. Pas besoin de compte.",
   "native.follow.hint.mac": "Peek envoie des notifications à ce Mac jusqu’à la livraison du colis. Pas besoin de compte.",
   "native.follow.hint.android": "Peek envoie des notifications à cet appareil jusqu’à la livraison du colis. Pas besoin de compte.",
-  "native.pasteLead": "Colle un numéro, un lien ou tout un e-mail.",
+  "native.pasteLead": "Colle un numéro, un lien ou tout un e‑mail.",
   "door.verification.title": "Une vérification rapide",
   "door.verification.body": "La vérification n’a pas abouti. Effectue le contrôle s’il apparaît, puis réessaie. Ton numéro est toujours là.",
   "door.verification.blocked": "Un bloqueur ou ton réseau a arrêté la vérification : autorise challenges.cloudflare.com ou change de réseau, puis réessaie.",

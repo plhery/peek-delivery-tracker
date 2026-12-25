@@ -1412,7 +1412,7 @@
   "native.follow.hint.ipad": "Peek invia notifiche a questo iPad finché il pacco non viene consegnato. Non serve un account.",
   "native.follow.hint.mac": "Peek invia notifiche a questo Mac finché il pacco non viene consegnato. Non serve un account.",
   "native.follow.hint.android": "Peek invia notifiche a questo dispositivo finché il pacco non viene consegnato. Non serve un account.",
-  "native.pasteLead": "Incolla un numero, un link o un’intera e-mail.",
+  "native.pasteLead": "Incolla un numero, un link o un’intera e‑mail.",
   "door.verification.title": "Una rapida verifica del browser",
   "door.verification.body": "La verifica non è stata completata. Esegui il controllo se appare, poi riprova. Il tuo numero è ancora qui.",
   "door.verification.blocked": "Un ad blocker o la tua rete ha fermato il controllo: consenti challenges.cloudflare.com o prova un’altra rete, poi riprova.",

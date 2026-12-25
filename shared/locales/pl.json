@@ -1412,7 +1412,7 @@
   "native.follow.hint.ipad": "Peek powiadamia ten iPad, dopóki przesyłka nie zostanie dostarczona. Bez konta.",
   "native.follow.hint.mac": "Peek powiadamia ten Mac, dopóki przesyłka nie zostanie dostarczona. Bez konta.",
   "native.follow.hint.android": "Peek powiadamia to urządzenie, dopóki przesyłka nie zostanie dostarczona. Bez konta.",
-  "native.pasteLead": "Wklej numer, link albo cały e-mail.",
+  "native.pasteLead": "Wklej numer, link albo cały e‑mail.",
   "door.verification.title": "Szybkie sprawdzenie przeglądarki",
   "door.verification.body": "Nie udało się zakończyć weryfikacji. Wykonaj sprawdzenie, jeśli się pojawi, i spróbuj ponownie. Twój numer nadal tu jest.",
   "door.verification.blocked": "Bloker lub twoja sieć zatrzymały sprawdzenie: zezwól na challenges.cloudflare.com lub użyj innej sieci i spróbuj ponownie.",

@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
     // A page names the stylesheets it imports, and no other page's for the sake of one request fewer: the browser draws
     // nothing before they are all in.
     cssChunking: { type: 'graph', requestCost: 1000 },
+    // Code of this size (in bytes of source) and more gets a file of its own, which every screen that needs it shares. Under
+    // the default of 200,000 it is merged into each of theirs, and the service worker downloads all the copies.
+    turbopackChunking: { maxMergeChunkSize: 30_000 },
     // CI's builds and the image's start from nothing and keep nothing for the next one.
     turbopackFileSystemCacheForBuild: !process.env.CI,
     // Keep the server's production stack traces actionable.

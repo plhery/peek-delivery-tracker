@@ -378,12 +378,14 @@ enum PassportDates {
 
     /// The day a stamp was earned, as it is written under it: "12 Aug", with the year when the app's dates want it.
     static func day(_ date: Date, language: AppLanguage, now: Date = Date(), timeZone: TimeZone = .current) -> String {
-        formatter(Localizer.showsYear(date, now: now) ? "dMMMy" : "dMMM", language: language, timeZone: timeZone).string(from: date)
+        let written = formatter(Localizer.showsYear(date, now: now) ? "dMMMy" : "dMMM", language: language, timeZone: timeZone).string(from: date)
+        return LittleWords.firstOfMonth(written, languageCode: language.rawValue)
     }
 
     /// The day in full, for the stamp's details and a screen reader: "12 August 2026".
     static func fullDay(_ date: Date, language: AppLanguage, timeZone: TimeZone = .current) -> String {
-        formatter("dMMMMy", language: language, timeZone: timeZone).string(from: date)
+        LittleWords.firstOfMonth(
+            formatter("dMMMMy", language: language, timeZone: timeZone).string(from: date), languageCode: language.rawValue)
     }
 
     /// A calendar month ("2026-11") in full, as the language names it standing alone: "November 2026", "ноябрь 2026 г.".

@@ -740,30 +740,11 @@ final class Localizer: ObservableObject {
             .map { String(key.dropLast($0.count + 1)) } ?? key
         let pluralKey = "\(baseKey).\(category)"
         let selectedKey = category != "other" && messages[pluralKey] != nil ? pluralKey : key
-        var result = messages[selectedKey]
+        let message = messages[selectedKey]
             ?? dictionaries["en"]?[selectedKey]
             ?? key
-        if language.rawValue == "fr" { result = Self.frenchElided(result, variables) }
-        for (name, value) in variables {
-            result = result.replacingOccurrences(of: "{{\(name)}}", with: value.description)
-        }
-        return result
+        return LittleWords.filled(message, variables.mapValues { $0.description }, languageCode: language.rawValue)
     }
-
-    /// French drops the e of "de" and "que" before a value that starts with a vowel, as the web does: "En attente
-    /// d’Amazon", "qu’UPS". A y before a vowel is a consonant ("de Yodel"), and an h is left alone.
-    static func frenchElided(_ message: String, _ variables: [String: CustomStringConvertible]) -> String {
-        variables.reduce(message) { result, variable in
-            guard variable.value.description.range(of: frenchVowelStart, options: .regularExpression) != nil else { return result }
-            let placeholder = "{{\(variable.key)}}"
-            return result.replacingOccurrences(
-                of: "(?<!\\p{L})([dD]|[qQ]u)e " + NSRegularExpression.escapedPattern(for: placeholder),
-                with: "$1’" + NSRegularExpression.escapedTemplate(for: placeholder),
-                options: .regularExpression)
-        }
-    }
-
-    private static let frenchVowelStart = "^(?i:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))"
 
     /// The form a count takes, which the extensions pick as the app does.
     static func countForm(_ count: Double, in language: AppLanguage) -> String {
@@ -1072,7 +1053,7 @@ final class Localizer: ObservableObject {
 
     func abbreviatedDateTime(_ date: Date) -> String {
         let day = date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(language.locale))
-        return dayAndTime(day, clockTime(date))
+        return dayAndTime(LittleWords.firstOfMonth(day, languageCode: language.rawValue), clockTime(date))
     }
 
     /// A carrier's wall clock ("16:00"), which has no zone, as the reader writes times.
@@ -1138,7 +1119,8 @@ final class Localizer: ObservableObject {
         // Chinese puts the year and the month first and the weekday last, as the web and Android write it: "9月12日周六",
         // "2025年9月12日周六".
         if language == .zh { return "\(year.map { "\($0)年" } ?? "")\(month)\(day)日\(weekdayName)" }
-        return (weekday ? "\(weekdayName) " : "") + "\(day)\(dayPeriod) \(month)" + (year.map { " \($0)" } ?? "")
+        return (weekday ? "\(weekdayName) " : "")
+            + LittleWords.firstOfMonth("\(day)\(dayPeriod) \(month)", languageCode: language.rawValue) + (year.map { " \($0)" } ?? "")
     }
 
     /// How many days from today a short date may stand in another year and still go without it.
@@ -1176,7 +1158,7 @@ final class Localizer: ObservableObject {
             formatter.setLocalizedDateFormatFromTemplate("EEEEdMMMMy")
             formatters[key] = formatter
         }
-        let day = formatter.string(from: date)
+        let day = LittleWords.firstOfMonth(formatter.string(from: date), languageCode: language.rawValue)
         return time ? dayAndTime(day, clockTime(date)) : day
     }
 

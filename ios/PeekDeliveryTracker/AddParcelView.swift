@@ -1503,10 +1503,8 @@ struct AddParcelView: View {
     }
 
     private func carrierNames(_ carriers: [CarrierID]) -> String {
-        let formatter = ListFormatter()
-        formatter.locale = localizer.language.locale
-        let names = carriers.map { catalog.info(for: $0, language: localizer.language).displayName }
-        return formatter.string(from: names) ?? names.joined(separator: ", ")
+        LittleWords.nameList(
+            carriers.map { catalog.info(for: $0, language: localizer.language).displayName }, locale: localizer.language.locale)
     }
 
     private var shippingConfirmed: Bool {

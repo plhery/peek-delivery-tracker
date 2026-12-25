@@ -620,8 +620,7 @@ struct SignInView: View {
 
     /// What signing in gives, then that the parcels on this iPhone come along.
     private func unlockLine(_ reason: UnlockReason) -> String {
-        let comes = localizer.text("unlock.comes")
-        return reason.key.map { "\(localizer.text($0)) \(comes)" } ?? comes
+        LittleWords.sentences(reason.key.map { localizer.text($0) }, localizer.text("unlock.comes"))
     }
 
     private var compactPrivacyNotice: some View {

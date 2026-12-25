@@ -61,10 +61,7 @@ enum NextDeliveryAnswer {
             default: key = "siri.nextDeliveryAndMore.many"
             }
         }
-        return copy.text(key)
-            .replacingOccurrences(of: "{{count}}", with: String(more))
-            .replacingOccurrences(of: "{{carrier}}", with: next.carrier)
-            .replacingOccurrences(of: "{{detail}}", with: next.detail)
+        return copy.text(key, ["count": String(more), "carrier": next.carrier, "detail": next.detail])
             // Last, so that braces in a name the reader gave stay as written.
             .replacingOccurrences(of: "{{name}}", with: next.label)
     }

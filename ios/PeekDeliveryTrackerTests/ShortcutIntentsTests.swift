@@ -73,6 +73,15 @@ final class ShortcutIntentsTests: XCTestCase {
             .hasSuffix("W drodze jest jeszcze 5 przesyłek."))
     }
 
+    func testSuitsItsWordsToTheCarrierAndTheDetail() {
+        let answer = { (carrier: String, detail: String, language: String) in
+            NextDeliveryAnswer.text(snapshot: self.snapshot([self.parcel("Té", carrier: carrier, detail: detail)], language: language),
+                                    copy: ExtensionLocalizer(languageCode: language))
+        }
+        XCTAssertEqual(answer("Correos", "Hoy, 1:10 p. m.", "es"), "Tu próxima entrega es «Té» con Correos: Hoy, 1:10 p. m.")
+        XCTAssertEqual(answer("顺丰速运", "明天", "zh"), "下一个包裹是“Té”，由顺丰速运配送：明天。")
+    }
+
     func testKeepsANamesOwnBraces() {
         XCTAssertEqual(NextDeliveryAnswer.text(snapshot: snapshot([parcel("Gift {{carrier}}")]), copy: english),
                        "Your next delivery is “Gift {{carrier}}” with DHL: Tomorrow.")

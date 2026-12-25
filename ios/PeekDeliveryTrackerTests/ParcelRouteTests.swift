@@ -241,6 +241,8 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertEqual(usual.destination?.estimate, "Near Bern")
         XCTAssertEqual([usual.destination?.name(sites: false), usual.destination?.name(sites: true)], ["Near Bern", "Near Bern"])
         XCTAssertEqual(ParcelRoute(parcel: parcel, atlas: atlas, language: .fr).destination?.estimate, "Près de Bern")
+        parcel.usualPlace?.name = "Aarau"
+        XCTAssertEqual(ParcelRoute(parcel: parcel, atlas: atlas, language: .fr).destination?.estimate, "Près d’Aarau")
         // The town it is addressed to comes before both.
         parcel.destinationPlace = EventPlace(latitude: 47.367, longitude: 8.55, precision: .city, country: "CH", name: "Zürich")
         let route = ParcelRoute(parcel: parcel, atlas: atlas, language: .en)

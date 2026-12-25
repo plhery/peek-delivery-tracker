@@ -1323,7 +1323,7 @@ private struct DeliveryListView: View {
                             NoticeBanner(
                                 symbol: "wifi.exclamationmark",
                                 title: localizer.text(store.authenticationRequired ? "app.signInNeeded" : "app.trackingBreak"),
-                                message: store.usingCachedData ? "\(message) \(localizer.text("app.cachedData"))" : message,
+                                message: store.usingCachedData ? LittleWords.sentences(message, localizer.text("app.cachedData")) : message,
                                 tint: Brand.warning,
                                 actionTitle: localizer.text(store.authenticationRequired ? "app.signInAgain" : "app.tryAgain"),
                                 action: { Task { await store.load(showSpinner: true) } }

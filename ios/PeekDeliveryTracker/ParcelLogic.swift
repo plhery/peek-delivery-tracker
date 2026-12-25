@@ -1171,7 +1171,7 @@ extension Localizer {
             line = text(key, ["carrier": name])
         }
         // Readers have written their address to Peek: it reaches nobody there.
-        return line + " " + text("request.notHere")
+        return LittleWords.sentences(line, text("request.notHere"))
     }
 }
 

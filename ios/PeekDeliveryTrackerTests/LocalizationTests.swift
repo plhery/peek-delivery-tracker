@@ -13,10 +13,90 @@ final class LocalizationTests: XCTestCase {
         for carrier in ["La Poste", "Yodel", "Hermes", "4PX"] {
             XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": carrier]), "En attente de \(carrier)")
         }
-        XCTAssertEqual(Localizer.frenchElided("De {{a}}, ce que {{b}} dit", ["a": "UPS", "b": "InPost"]), "D’{{a}}, ce qu’{{b}} dit")
-        XCTAssertEqual(Localizer.frenchElided("Le monde {{a}}", ["a": "Amazon"]), "Le monde {{a}}")
+        XCTAssertEqual(LittleWords.filled("De {{a}}, ce que {{b}} dit", ["a": "UPS", "b": "InPost"], languageCode: "fr"), "D’UPS, ce qu’InPost dit")
+        XCTAssertEqual(LittleWords.filled("Le monde {{a}}", ["a": "Amazon"], languageCode: "fr"), "Le monde Amazon")
         localizer.language = .en
         XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": "Amazon"]), "Waiting for Amazon")
+    }
+
+    // The cases of src/i18n.test.tsx, "the little words before a value".
+    func testTheLittleWordsSuitTheValueAfterThem() {
+        let cases: [(String, String, String, String)] = [
+            ("it", "Annunciato a {{value}}", "Amazon", "Annunciato ad Amazon"),
+            ("it", "Annunciato a {{value}}", "Evri", "Annunciato a Evri"),
+            ("it", "Vista {{value}}", "Amazon", "Vista Amazon"),
+            ("uk", "Доставлено о {{value}}", "11:05", "Доставлено об 11:05"),
+            ("uk", "Доставлено о {{value}}", "10:05", "Доставлено о 10:05"),
+            ("uk", "Доставлено о {{value}}", "1:05 пп", "Доставлено о 1:05 пп"),
+            ("es", "Entregado a las {{value}}", "1:10 p. m.", "Entregado a la 1:10 p. m."),
+            ("es", "Entregado a las {{value}}", "13:10", "Entregado a las 13:10"),
+            ("es", "después de las {{value}}", "01:10", "después de la 01:10"),
+            ("pt", "Entregue às {{value}}", "01:10", "Entregue à 01:10"),
+            ("pt-br", "desde as {{value}}, depois das {{value}}", "1:10 PM", "desde a 1:10 PM, depois da 1:10 PM"),
+            ("pt", "Mostrar as {{value}} atualizações", "12", "Mostrar as 12 atualizações"),
+            ("it", "Consegnato alle {{value}}", "1:10 PM", "Consegnato all’1:10 PM"),
+            ("it", "entro le {{value}}, dalle {{value}}", "1:10 PM", "entro l’1:10 PM, dall’1:10 PM"),
+            ("it", "Consegnato alle {{value}}", "01:10", "Consegnato alle 01:10"),
+            // Chinese spaces a sentence by what stands in it.
+            ("zh", "预计{{value}}送达", "今天 07:00", "预计今天 07:00 送达"),
+            ("zh", "预计{{value}}送达", "12月27日周日", "预计12月27日周日送达"),
+            ("zh", "已于 {{value}} 签收", "14:09", "已于 14:09 签收"),
+            ("zh", "已于 {{value}} 签收", "下午2:09", "已于下午2:09 签收"),
+            ("zh", "由 {{value}} 派送", "DHL", "由 DHL 派送"),
+            ("zh", "由 {{value}} 派送", "顺丰速运", "由顺丰速运派送"),
+            // A value with a full stop of its own ends the sentence with it.
+            ("es", "Se entregó ayer a las {{value}}.", "2:10 p. m.", "Se entregó ayer a las 2:10 p. m."),
+            ("es", "Se entregó ayer a las {{value}}.", "14:10", "Se entregó ayer a las 14:10."),
+        ]
+        for (language, message, value, expected) in cases {
+            XCTAssertEqual(LittleWords.filled(message, ["value": value], languageCode: language), expected)
+        }
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .it
+        XCTAssertEqual(localizer.text("map.usualPlace", ["place": "Aosta"]), "Vicino ad Aosta")
+        XCTAssertEqual(ExtensionLocalizer(languageCode: "it").text("map.usualPlace", ["place": "Aosta"]), "Vicino ad Aosta")
+    }
+
+    // As src/lib/format.test.ts, for the app's dates and the passport's.
+    func testTheFirstOfAMonthIsWrittenAsTheLanguageSaysIt() throws {
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        let first = try XCTUnwrap(Localizer.dateCalendar.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 14, minute: 5)))
+        let eleventh = try XCTUnwrap(Localizer.dateCalendar.date(from: DateComponents(year: 2027, month: 1, day: 11, hour: 14, minute: 5)))
+        let cases: [(AppLanguage, String)] = [
+            (.fr, "ven 1er janv"), (.ptBR, "sex 1º jan"), (.pt, "sexta 1 jan"), (.it, "ven 1 gen"), (.de, "Fr 1. Jan"),
+        ]
+        for (language, expected) in cases {
+            localizer.language = language
+            XCTAssertEqual(localizer.shortDate(first, now: first), expected)
+        }
+        localizer.language = .fr
+        XCTAssertEqual(localizer.shortDate(eleventh, now: first), "lun 11 janv")
+        XCTAssertEqual(localizer.fullDate(first), "vendredi 1er janvier 2027")
+        XCTAssertEqual(localizer.abbreviatedDateTime(first), "1er janv. 2027, 14:05")
+        XCTAssertEqual(PassportDates.day(first, language: .fr, now: first), "1er janv.")
+        XCTAssertEqual(PassportDates.fullDay(first, language: .fr), "1er janvier 2027")
+        XCTAssertEqual(PassportDates.fullDay(eleventh, language: .fr), "11 janvier 2027")
+        XCTAssertEqual(PassportDates.fullDay(first, language: .ptBR), "1º de janeiro de 2027")
+    }
+
+    // As src/lib/format.test.ts.
+    func testSentencesAndNamesInARow() {
+        XCTAssertEqual(LittleWords.sentences("Ask DHL or the shop.", "Peek can’t pass an address on."), "Ask DHL or the shop. Peek can’t pass an address on.")
+        XCTAssertEqual(LittleWords.sentences("请联系 DHL 或商家。", "Peek 无法转交地址。"), "请联系 DHL 或商家。Peek 无法转交地址。")
+        XCTAssertEqual(LittleWords.sentences(nil, "Peek can’t pass an address on."), "Peek can’t pass an address on.")
+        XCTAssertEqual(LittleWords.ended("Today, 13:00–17:00", languageCode: "en"), "Today, 13:00–17:00.")
+        XCTAssertEqual(LittleWords.ended("No date yet…", languageCode: "en"), "No date yet…")
+        XCTAssertEqual(LittleWords.ended("今天 13:00–17:00", languageCode: "zh"), "今天 13:00–17:00。")
+        XCTAssertEqual(LittleWords.ended("还没有日期。", languageCode: "zh"), "还没有日期。")
+        let chinese = AppLanguage.zh.locale
+        XCTAssertEqual(LittleWords.nameList(["DHL", "UPS", "DPD"], locale: chinese), "DHL、UPS 和 DPD")
+        XCTAssertEqual(LittleWords.nameList(["DHL", "顺丰速运"], locale: chinese), "DHL 和顺丰速运")
+        XCTAssertEqual(LittleWords.nameList(["DHL", "Evri"], locale: AppLanguage.de.locale), "DHL und Evri")
+        XCTAssertEqual(LittleWords.nameList(["DHL"], locale: chinese), "DHL")
     }
 
     func testOIDCSignInCopyUsesTheConfiguredProviderInEveryLanguage() {

@@ -121,6 +121,11 @@ struct ExtensionLocalizer {
             ?? key
     }
 
+    /// A text with its values, as the app's `Localizer` fills it.
+    func text(_ key: String, _ values: [String: String]) -> String {
+        LittleWords.filled(text(key), values, languageCode: languageCode)
+    }
+
     /// A counted text with its count, in the form the app's `Localizer` picks for it: `key` is its `.many` form.
     func text(_ key: String, count: Int) -> String {
         let base = key.hasSuffix(".many") ? String(key.dropLast(5)) : key

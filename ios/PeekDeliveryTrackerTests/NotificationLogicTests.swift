@@ -499,6 +499,36 @@ final class NotificationLogicTests: XCTestCase {
         XCTAssertNotNil(DeviceClock.body(unnamed, now: twoDaysLater, timeZone: california)?.range(of: "16:51"))
     }
 
+    // The cases of src/server/push.test.ts: 01:10 in Zürich on 1 September.
+    func testADeliverysLittleWordsSuitTheTimeAndTheDay() throws {
+        let zurich = try XCTUnwrap(TimeZone(identifier: "Europe/Zurich"))
+        let cases: [(tag: String, body: String, otherDay: Bool, expected: String, twelveHour: String)] = [
+            ("es-ES", "entregado a las {{time}}", false, "entregado a la 01:10", "entregado a la 1:10 a. m."),
+            ("pt-PT", "entregue às {{time}}", false, "entregue à 01:10", "entregue à 1:10 "),
+            ("it-CH", "consegnato alle {{time}}", false, "consegnato alle 01:10", "consegnato all’1:10 AM"),
+            ("fr-CH", "livré le {{date}} à {{time}}", true, "livré le 1er septembre à 01:10", "livré le 1er septembre à 1:10 AM"),
+            ("pt-BR", "entregue em {{date}} às {{time}}", true, "entregue em 1º de setembro à 01:10", "entregue em 1º de setembro à 1:10 AM"),
+            ("zh-CN", "已于 {{time}} 送达", false, "已于 01:10 送达", "已于上午1:10 送达"),
+            ("zh-CN", "已于{{date}} {{time}} 送达", true, "已于9月1日 01:10 送达", "已于9月1日 上午1:10 送达"),
+        ]
+        for (tag, body, otherDay, expected, twelveHour) in cases {
+            let push: [AnyHashable: Any] = [
+                "scan_at": "2026-08-31T23:10:00.000Z", "body_same_day": "Coffee beans · \(body)",
+                "body_other_day": "Coffee beans · \(body)", "date_locale": tag,
+            ]
+            let now = try instant(otherDay ? "2026-09-03T12:00:00Z" : "2026-09-01T12:00:00Z")
+            XCTAssertEqual(DeviceClock.body(push, now: now, timeZone: zurich), "Coffee beans · \(expected)")
+            let written = DeviceClock.body(push, now: now, timeZone: zurich, use24HourTime: false)?
+                .replacingOccurrences(of: "[\u{A0}\u{202F}]", with: " ", options: .regularExpression)
+            XCTAssertEqual(written?.hasPrefix("Coffee beans · \(twelveHour)"), true, written ?? tag)
+        }
+        // Ukrainian's "об" goes with eleven.
+        let push: [AnyHashable: Any] = [
+            "scan_at": "2026-09-07T09:05:00.000Z", "body_same_day": "доставлено о {{time}}", "body_other_day": "", "date_locale": "uk-UA",
+        ]
+        XCTAssertEqual(DeviceClock.body(push, now: try instant("2026-09-07T12:00:00Z"), timeZone: zurich), "доставлено об 11:05")
+    }
+
     func testADeliveryTimeLeavesTheParcelsNameAndPlaceAsTheyWereWritten() throws {
         let california = try XCTUnwrap(TimeZone(identifier: "America/Los_Angeles"))
         let push: [AnyHashable: Any] = [

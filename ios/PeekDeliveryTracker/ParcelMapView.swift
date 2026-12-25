@@ -8,9 +8,9 @@ extension ParcelRoute {
     /// or back, heads for none of them.
     init(parcel: Parcel, atlas: WorldAtlas, language: AppLanguage) {
         let name = { (code: String) in TrackingLocation.countryName(code, language: language) }
-        let near = ExtensionLocalizer(languageCode: language.rawValue).text("map.usualPlace")
+        let copy = ExtensionLocalizer(languageCode: language.rawValue)
         let destination = parcel.lookStage == .returned ? nil : parcel.destinationPlace.map { RoutePlace($0) }
-            ?? parcel.usualPlace.map { RoutePlace($0, estimate: near.replacingOccurrences(of: "{{place}}", with: $0.name)) }
+            ?? parcel.usualPlace.map { RoutePlace($0, estimate: copy.text("map.usualPlace", ["place": $0.name])) }
             ?? parcel.carrierData?.destinationCountry.flatMap { code in
                 atlas.label(of: code).map { RoutePlace.country(code, name: name(code), at: $0) }
             }

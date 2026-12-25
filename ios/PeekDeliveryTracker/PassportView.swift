@@ -691,7 +691,7 @@ struct PassportView: View {
 
     private func averageCard(_ stats: PassportStatistics, _ average: TimeInterval) -> some View {
         timeCard(id: .average, title: copy.average, duration: average, shown: "average",
-                 explanation: "\(copy.timedJourneys(stats.durationSampleCount)). \(copy.timingExplanation)")
+                 explanation: LittleWords.sentences(ended(copy.timedJourneys(stats.durationSampleCount)), copy.timingExplanation))
     }
 
     private func fastestCard(_ stats: PassportStatistics, _ fastest: PassportStatistics.DeliveryRecord) -> some View {
@@ -754,8 +754,10 @@ struct PassportView: View {
     private func expansionValue(_ id: PassportSelection, explanation: String) -> String {
         let expanded = expandedCard == id
         let state = copy.expansionState(expanded: expanded)
-        return expanded ? "\(state). \(explanation)" : state
+        return expanded ? LittleWords.sentences(ended(state), explanation) : state
     }
+
+    private func ended(_ line: String) -> String { LittleWords.ended(line, languageCode: localizer.language.rawValue) }
 
     private func toggle(_ id: PassportSelection) {
         touchCount += 1

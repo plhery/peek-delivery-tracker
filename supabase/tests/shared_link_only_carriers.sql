@@ -1,7 +1,8 @@
 \set ON_ERROR_STOP on
 begin;
 -- Whoever keeps a shared parcel does not get its owner's tracking link, and some carriers cannot be filed without one:
--- the copy keeps an Amazon order's, which its number holds, and is filed without a carrier for the others.
+-- the copy keeps an Amazon order's, which its number holds, and is filed without a carrier for the others. Dachser
+-- needs none for an SSCC, so that copy stays with it.
 insert into auth.users (id, email) values
   ('19000000-0000-0000-0000-000000000071', 'link-only-sharer@example.test'),
   ('19000000-0000-0000-0000-000000000072', 'link-only-keeper@example.test');
@@ -29,7 +30,9 @@ declare
     jsonb_build_object('carrier', 'amazon-order', 'number', '2B3C4D5E6F7A4B8C9D0E1F2A3B4C5D6E', 'kept', 'amazon-order', 'url', amazon),
     jsonb_build_object('carrier', 'temu-order', 'number', 'TESTTEMU00000071', 'kept', 'unknown', 'url', 'https://share.temu.com/AbCdEfGhIjK'),
     jsonb_build_object('carrier', 'dachser', 'number', 'TESTDACHSER0071', 'kept', 'unknown',
-      'url', 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?numeroUnico=TESTDACHSER0071&hash=synthetic'));
+      'url', 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?numeroUnico=TESTDACHSER0071&hash=synthetic'),
+    jsonb_build_object('carrier', 'dachser', 'number', '00999999900000000712', 'kept', 'dachser', 'url', null),
+    jsonb_build_object('carrier', 'dachser', 'number', '999999900000000729', 'kept', 'dachser', 'url', null));
   fixture jsonb;
   shared public.packages;
   link_id text;

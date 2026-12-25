@@ -97,18 +97,19 @@ describe('the account’s code', () => {
     mocks.savedNeedsCatalog = needed;
     const { ApiApplication } = await page();
     const { catalogCode } = await import('./lib/catalogCode');
-    const asked = vi.fn();
-    vi.doMock('./lib/catalogReaders', () => { asked(); return new Promise(() => undefined); });
+    // The catalog never comes by itself. Whether this page asked for it: an earlier test's landing can still ask for its own.
+    vi.doMock('./lib/catalogReaders', () => new Promise(() => undefined));
+    const asked = () => Promise.race([catalogCode.settled().then(() => false), new Promise<boolean>((resolve) => { setTimeout(resolve, 20, true); })]);
     render(<ApiApplication />);
     await act(async () => { mocks.arrive(); });
     if (when === 'with the carrier catalog') {
-      await waitFor(() => expect(asked).toHaveBeenCalled(), WAIT);
+      await waitFor(async () => expect(await asked()).toBe(true), WAIT);
       expect(screen.getByRole('status')).toHaveTextContent('Opening your parcels…');
       expect(root.dataset.entry).toBe('app');
       await act(async () => { catalogCode.provide({} as never); });
     }
     expect(await screen.findByText('The deliveries', {}, WAIT)).toBeVisible();
-    expect(asked).toHaveBeenCalledTimes(needed ? 1 : 0);
+    expect(await asked()).toBe(needed);
     vi.doUnmock('./lib/catalogReaders');
   });
 

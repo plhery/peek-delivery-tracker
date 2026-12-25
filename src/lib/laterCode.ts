@@ -89,6 +89,8 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
 
   /** Asks until the code is here, as `useCode` says. Returns what stops asking. */
   function pursue(giveUp: () => void): () => void {
+    // Kept: the code may come once the page is gone, as between two test files.
+    const page = window;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let stopped = false;
     const attempt = () => {
@@ -103,10 +105,10 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
       if (stopped) return;
       stopped = true;
       clearTimeout(timer);
-      window.removeEventListener('online', attempt);
+      page.removeEventListener('online', attempt);
     }
     attempt();
-    window.addEventListener('online', attempt);
+    page.addEventListener('online', attempt);
     return stop;
   }
 

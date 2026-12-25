@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { Suspense, useEffect } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { laterCode, type LaterCode } from './laterCode';
 
 interface Screens { name: string }
@@ -137,6 +137,20 @@ describe('laterCode', () => {
     await act(async () => { calls[0].resolve({ name: 'late' }); });
     expect(code.read()).toEqual({ name: 'late' });
     expect(removed.mock.calls.filter(([type]) => type === 'online')).toEqual([]);
+  });
+
+  it('takes code that comes once the page is gone, without an error', async () => {
+    const { fetchCode, calls } = deferred();
+    const code = laterCode(fetchCode, () => false);
+    const arrived = code.insist();
+    const removed = vi.spyOn(window, 'removeEventListener');
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    vi.stubGlobal('window', undefined);
+    calls[0]!.resolve({ name: 'the screens' });
+    await arrived;
+    await Promise.resolve();
+    expect(code.read()?.name).toBe('the screens');
+    expect(removed).toHaveBeenCalledWith('online', expect.any(Function));
   });
 
   it('holds back a page that can\'t be drawn without it, asking for it as `useCode` does', async () => {

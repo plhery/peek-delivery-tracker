@@ -10,7 +10,6 @@ import { carrierAdapter } from './carriers';
 import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, type InstantScan } from '../lib/stages';
 
 import { createHash } from 'node:crypto';
-import { setImmediate as othersTurn } from 'node:timers/promises';
 import { DateTime } from 'luxon';
 import { STAGES } from '../generated/apiContract';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
@@ -89,6 +88,7 @@ import { currentCarrier, earlierCarrier } from './relayCopies';
 import { remembered } from './remembered';
 import { RETURN_STATE, returnState } from './returnState';
 import { tellsArrival } from './sentBack';
+import { inTurns, keptInTurns } from './turns';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
@@ -1259,30 +1259,6 @@ export async function allRead<T extends readonly unknown[] | []>(reads: T): Prom
     values.push(result.value);
   }
   return values as { -readonly [K in keyof T]: Awaited<T[K]> };
-}
-
-/** How long a loop over the run's lists (inTurns) holds up the server at a time. */
-const TURN_MS = 40;
-
-/**
- * Takes `step` for each item, and lets the server's other work through every TURN_MS. A scheduled run reads the cadence
- * of thousands of parcels before its first check: in one go, every reader's request would wait for them all.
- */
-async function inTurns<T>(items: Iterable<T>, step: (item: T) => void): Promise<void> {
-  let since = performance.now();
-  for (const item of items) {
-    step(item);
-    if (performance.now() - since < TURN_MS) continue;
-    await othersTurn();
-    since = performance.now();
-  }
-}
-
-/** The items `keep` holds for, read in turns. */
-async function keptInTurns<T>(items: Iterable<T>, keep: (item: T) => boolean): Promise<T[]> {
-  const kept: T[] = [];
-  await inTurns(items, (item) => { if (keep(item)) kept.push(item); });
-  return kept;
 }
 
 /**

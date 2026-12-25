@@ -7,6 +7,7 @@ import { loadAppNotices, peekApp, servedAppNotice } from '../../../src/server/ap
 import { loadCarrierOutages } from '../../../src/server/carrierOutages';
 import { openingChecksFor } from '../../../src/server/openingChecks';
 import { checkingFields } from '../../../src/server/supabase';
+import { mappedInTurns } from '../../../src/server/turns';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -33,7 +34,7 @@ export const GET = apiRoute(async (context) => {
   ]);
   const underWay = new Map(checking.map((check) => [check.packageId, check]));
   const inputs = clientInputs(context.request);
-  const served = packages.map((row) => {
+  const served = await mappedInTurns(packages, (row) => {
     const check = underWay.get(String(row.id));
     return withEventPlaces(withSuggestedInputs(
       check ? { ...row, ...checkingFields(check) } : row, inputs), { destination: true });

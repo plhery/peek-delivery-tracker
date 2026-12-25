@@ -11,6 +11,7 @@ import { withEventPlaces } from './eventPlaces';
 import { captureOperationalError } from './observability';
 import { withSuggestedInputs, type ClientInputs } from './suggestedInputs';
 import type { SupabaseUserClient } from './supabase';
+import { mappedInTurns } from './turns';
 import type { JsonObject } from './types';
 
 /** Scans of the last mile: out for delivery, a missed attempt, a pickup point, the delivery. */
@@ -87,8 +88,8 @@ export async function withUsualPlaces(client: SupabaseUserClient, parcels: JsonO
     const could = read.map((parcel) => !parcel.destinationPlace && !parcel.pickupPoint && ON_ITS_WAY.has(stageOf(parcel) ?? '')
       && parcel.events.some((event) => event.place));
     if (!could.some(Boolean)) return parcels;
-    const town = usualTown(complete ? read : (await client.listDeliveredPackages())
-      .map((row) => toParcel(withEventPlaces(row) as unknown as ApiPackageRow)));
+    const town = usualTown(complete ? read : await mappedInTurns(await client.listDeliveredPackages(),
+      (row) => toParcel(withEventPlaces(row) as unknown as ApiPackageRow)));
     if (!town) return parcels;
     return parcels.map((row, index) => could[index] && headsFor(read[index]!, town) ? { ...row, usual_place: town } : row);
   } catch (error) {

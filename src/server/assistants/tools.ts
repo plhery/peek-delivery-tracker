@@ -48,6 +48,7 @@ import { accountShopWaits, removeShopWait } from '../shopWaits';
 import { assistantServerTitle, parcelFeedbackOn } from '../siteSettings';
 import { SupabaseError, type SameParcelAnswer, type SupabaseServiceClient } from '../supabase';
 import { keptByOwner } from '../toVerify';
+import { mappedInTurns } from '../turns';
 import { isRecord, type JsonObject } from '../types';
 import { packageCarrierValues, packageLabel, packageNote } from '../validation';
 import type { AssistantFamily } from './family';
@@ -265,11 +266,11 @@ export async function listParcels(
     service.listAccountPackages(userId, { note: true }), service.accountShowsPeekAi(userId),
   ]);
   const notes = new Map<string, AssistantNote>();
-  const parcels = stored.map((row) => {
+  const parcels = (await mappedInTurns(stored, (row) => {
     const parcel = asParcel(row);
     notes.set(parcel.id, assistantNote(row));
     return parcel;
-  })
+  }))
     .filter((parcel) => hasStatus(parcel, status, now, days))
     .filter((parcel) => !words || parcelMatchesSearch(parcel, words)
       || [parcel.senderName, parcel.fromShop?.name].some((name) => (name ?? '').toLocaleLowerCase().includes(words))

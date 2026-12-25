@@ -192,6 +192,8 @@ data class CarrierDefinition(
     val trackingUrlTemplate: String? = null,
     /** `trackingUrlTemplate` with the delivery postcode filled in as well, at `{postcode}`, where the page reads it. */
     val postcodeTrackingUrlTemplate: String? = null,
+    /** Which numbers a page takes in another form, or another page opens; the first form that fits is used. */
+    val trackingUrlForms: List<TrackingUrlForm>? = null,
     /** The carrier's page for typing a number in, linked when a parcel link hides the number. */
     val trackingSearchUrl: String? = null,
     /** The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving. */
@@ -203,6 +205,19 @@ data class CarrierDefinition(
     /** Short codes valid only where a text names the carrier beside them: detection never reads them. */
     val namedOnlyRules: List<DetectionRule>? = null,
 ) {
+    /** How the carrier's page takes the numbers of one layout that `trackingUrlTemplate` does not open as they are kept. */
+    @Serializable
+    data class TrackingUrlForm(
+        /** The whole normalized number. */
+        val pattern: String,
+        /** The number as the page takes it, with the pattern's groups at `$1` to `$9`. Null: as it is kept. */
+        val number: String? = null,
+        /** The page takes the number in lower case only. */
+        val lowercase: Boolean? = null,
+        /** The page that knows these numbers, in place of both templates. Without `{trackingNumber}` it opens on its form. */
+        val url: String? = null,
+    )
+
     @Serializable
     data class Tracking(
         val mode: String,

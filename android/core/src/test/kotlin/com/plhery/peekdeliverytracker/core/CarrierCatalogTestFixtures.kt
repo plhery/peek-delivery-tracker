@@ -52,6 +52,7 @@ internal object CarrierCatalogTestFixtures {
             }]
           },
           "trackingUrlTemplate": "https://tracking.future.example/{trackingNumber}",
+          "trackingUrlForms": [{ "pattern": "^FY(\\d{4})(\\d{4})$", "number": "FY-$1-$2", "lowercase": true }],
           "trackingSearchUrl": "https://tracking.future.example/",
           "linkRules": [{
             "domains": ["tracking.future.example"],

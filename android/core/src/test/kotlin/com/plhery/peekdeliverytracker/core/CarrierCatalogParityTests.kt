@@ -253,14 +253,7 @@ class CarrierCatalogParityTests {
         val literals = listOf(
             CarrierRequirement.anyPostcode,
             "^[A-Z0-9]{4,40}$",
-            "^NJVTT[0-9]{11}$",
-            "^(?:NL(SG|MY|ID|PH|TH|VN)[A-Z]{1,2}[0-9]{8,10}|NV(SG|MY|ID|PH|TH|VN)(?!STAMP[A-Z0-9]{9}$)[A-Z0-9]{8,20})$",
-            "^[A-Z0-9]{11}[0-9]{5}$",
-            "^(DD|LD)[A-Z0-9]{6}$",
-            "^[0-9]{10}$",
-            "^PK[0-9]{20}$",
-            "^(?:ESP[0-9]{5}1234[0-9]{11}|PRT[0-9]{7}1234[0-9]{9})$",
-            "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$",
+            "^[A-Z0-9]{12}$",
         )
         for (pattern in requirements + destinationLegs + literals) {
             assertTrue(pattern, meansTheSameOverCharacters(pattern))

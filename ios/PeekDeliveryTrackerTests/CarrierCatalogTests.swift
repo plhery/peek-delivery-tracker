@@ -199,9 +199,27 @@ final class CarrierCatalogTests: XCTestCase {
             (.ponyExpress, "RU260101000001", "RU260101-000001"),
             (.sapxExpress, "TKP010000000A", "TKP01-0000000A"),
             (.tasCourier, "V0000001", "V-0000001"),
+            (.dexPk, "PKDEX000000001", "references=PK-DEX000000001"),
+            (.eurodis, "0000000000001", "https://eurodis.com/track-trace"),
+            (.khazenly, "KHABC0001", "KH-ABC-0001"),
+            (.maerskEcommerce, "TYPABCD00000001", "https://www.trackyourparcel.eu/"),
+            (.mhi, "MHI000P000000001", "MHI-000-P000000001"),
+            (.noest, "ABC00000000001", "ABC-000-00000001"),
+            (.ozonLogistics, "0000000000001", "00000000-0000-1"),
+            (.paperfly, "0101260001A1B1", "010126-0001-A1-B1"),
+            (.paxel, "EM0000000001202601011AAAAAA", "EM.0000000001-20260101-1-AAAAAA"),
+            (.senpex, "ABC0001", "/t2/abc0001"),
+            (.sway, "C000000000000000000A", "/c000000000000000000a"),
+            (.tforceFreight, "2205123456782", "proNumbers=123456782"),
+            (.tnt, "GE000000001WW", "cons=000000001"),
+            (.upaya, "ABCDEF00010000001", "ABCDEF0001-0000001"),
+            (.yandexDelivery, "LO000000001", "LO-000000001"),
+            (.zrExpress, "000000000001ZR", "00-0000000001-ZR"),
         ] {
             XCTAssertTrue(try link(carrier, kept).contains(printed), printed)
         }
+        // Another page that opens on its form takes no number.
+        XCTAssertEqual(try link(.eurodis, "0000000000001"), "https://eurodis.com/track-trace")
         // Another shape of the carrier's stays as it is.
         XCTAssertTrue(try link(.energiaTk, "0000001").hasSuffix("#0000001"))
         let brt = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
@@ -2664,6 +2682,10 @@ final class CarrierCatalogTests: XCTestCase {
         // And the fields a newer build reads.
         XCTAssertEqual(cached.info(for: futureCarrier).trackingSearchURL, "https://tracking.future.example/")
         XCTAssertEqual(cached.parse("https://tracking.future.example/?FX12345678").trackingNumber, "FX12345678")
+        let future = Parcel(id: UUID(), trackingNumber: "FY00000001", label: "Example", carrier: futureCarrier,
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        XCTAssertEqual(try XCTUnwrap(cached.trackingLinks(for: future, language: .en).first).url.absoluteString,
+                       "https://tracking.future.example/fy-0000-0001")
         let cachedResult = await cached.refresh(
             from: URL(string: "https://delivery.example")!,
             force: true
@@ -2674,6 +2696,24 @@ final class CarrierCatalogTests: XCTestCase {
             revalidationRequest?.value(forHTTPHeaderField: "If-None-Match"),
             "\"future-v1\""
         )
+    }
+
+    /// A server older than `trackingUrlForms` takes none of the bundled ones away.
+    @MainActor
+    func testAServerWithoutTrackingFormsKeepsTheBundledOnes() async throws {
+        var contract = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.bundledCatalogData) as? [String: Any])
+        let carriers = try XCTUnwrap(contract["x-carriers"] as? [String: [String: Any]])
+        contract["x-carriers"] = carriers.mapValues { $0.filter { $0.key != "trackingUrlForms" } }
+        let older = try JSONSerialization.data(withJSONObject: contract)
+        let catalog = try CarrierCatalog(data: Self.bundledCatalogData, loader: { request in
+            (older, Self.response(for: request, status: 200))
+        })
+        let result = await catalog.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        XCTAssertEqual(result, .updated)
+        let parcel = Parcel(id: UUID(), trackingNumber: "TKGTL0000000000A", label: "Example", carrier: .gtlGoto,
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let link = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .en).first)
+        XCTAssertTrue(link.url.absoluteString.hasSuffix("=TKGTL-0000000000A"))
     }
 
     /// Whether the site serves its guides is kept with the cached catalog, and a 304 keeps it; the server's ETag covers
@@ -2725,8 +2765,8 @@ final class CarrierCatalogTests: XCTestCase {
     func testASwitchOfServersReadsThatServersCatalogAndDropsTheLastOnesAnswer() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "catalog-switch-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let peekCache = folder.appending(path: "carrier-catalog-v8.json")
-        let otherCache = folder.appending(path: "carrier-catalog-v8-parcels.example.json")
+        let peekCache = folder.appending(path: "carrier-catalog-v9.json")
+        let otherCache = folder.appending(path: "carrier-catalog-v9-parcels.example.json")
         let site = URL(string: "https://delivery.example")!
         let served = try Self.catalogData(guidePages: true)
         let switching = SwitchingCatalog()
@@ -2983,6 +3023,7 @@ final class CarrierCatalogTests: XCTestCase {
             }]
           },
           "trackingUrlTemplate": "https://tracking.future.example/{trackingNumber}",
+          "trackingUrlForms": [{ "pattern": "^FY(\\\\d{4})(\\\\d{4})$", "number": "FY-$1-$2", "lowercase": true }],
           "trackingSearchUrl": "https://tracking.future.example/",
           "linkRules": [{
             "domains": ["tracking.future.example"],

@@ -295,9 +295,27 @@ class CarrierCatalogTests {
             Triple(CarrierId.PonyExpress, "RU260101000001", "RU260101-000001"),
             Triple(CarrierId.SapxExpress, "TKP010000000A", "TKP01-0000000A"),
             Triple(CarrierId.TasCourier, "V0000001", "V-0000001"),
+            Triple(CarrierId.DexPk, "PKDEX000000001", "references=PK-DEX000000001"),
+            Triple(CarrierId.Eurodis, "0000000000001", "https://eurodis.com/track-trace"),
+            Triple(CarrierId.Khazenly, "KHABC0001", "KH-ABC-0001"),
+            Triple(CarrierId.MaerskEcommerce, "TYPABCD00000001", "https://www.trackyourparcel.eu/"),
+            Triple(CarrierId.Mhi, "MHI000P000000001", "MHI-000-P000000001"),
+            Triple(CarrierId.Noest, "ABC00000000001", "ABC-000-00000001"),
+            Triple(CarrierId.OzonLogistics, "0000000000001", "00000000-0000-1"),
+            Triple(CarrierId.Paperfly, "0101260001A1B1", "010126-0001-A1-B1"),
+            Triple(CarrierId.Paxel, "EM0000000001202601011AAAAAA", "EM.0000000001-20260101-1-AAAAAA"),
+            Triple(CarrierId.Senpex, "ABC0001", "/t2/abc0001"),
+            Triple(CarrierId.Sway, "C000000000000000000A", "/c000000000000000000a"),
+            Triple(CarrierId.TforceFreight, "2205123456782", "proNumbers=123456782"),
+            Triple(CarrierId.Tnt, "GE000000001WW", "cons=000000001"),
+            Triple(CarrierId.Upaya, "ABCDEF00010000001", "ABCDEF0001-0000001"),
+            Triple(CarrierId.YandexDelivery, "LO000000001", "LO-000000001"),
+            Triple(CarrierId.ZrExpress, "000000000001ZR", "00-0000000001-ZR"),
         )) {
             assertTrue(printed, link(carrier, kept).contains(printed))
         }
+        // Another page that opens on its form takes no number.
+        assertEquals("https://eurodis.com/track-trace", link(CarrierId.Eurodis, "0000000000001"))
         // Another shape of the carrier's stays as it is.
         assertTrue(link(CarrierId.EnergiaTk, "0000001").endsWith("#0000001"))
         val brt = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
@@ -2475,6 +2493,8 @@ class CarrierCatalogTests {
             // And the fields a newer build reads.
             assertEquals("https://tracking.future.example/", cached.info(futureCarrier).trackingSearchUrl)
             assertEquals("FX12345678", cached.parse("https://tracking.future.example/?FX12345678").trackingNumber)
+            val future = parcel("FY00000001", "Example", futureCarrier, "2026-09-10T12:00:00Z")
+            assertEquals("https://tracking.future.example/fy-0000-0001", cached.trackingLinks(future, AppLanguage.En).first().url)
             val cachedResult = cached.refresh("https://delivery.example", force = true)
             assertEquals(CarrierCatalogRefreshResult.NotModified, cachedResult)
             val revalidationRequest = revalidationRequests.lastOrNull()
@@ -2482,6 +2502,18 @@ class CarrierCatalogTests {
         } finally {
             cacheFile.delete()
         }
+    }
+
+    /** A server older than `trackingUrlForms` takes none of the bundled ones away. */
+    @Test
+    fun aServerWithoutTrackingFormsKeepsTheBundledOnes() = runTest {
+        val contract = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject
+        val carriers = contract.getValue("x-carriers").jsonObject.mapValues { (_, carrier) -> JsonObject(carrier.jsonObject - "trackingUrlForms") }
+        val older = JsonObject(contract + ("x-carriers" to JsonObject(carriers))).toString().toByteArray()
+        val dynamic = CarrierCatalog(bundledCatalogData, loader = { CarrierCatalog.Response(200, body = older) })
+        assertEquals(CarrierCatalogRefreshResult.Updated, dynamic.refresh("https://delivery.example", force = true))
+        val parcel = parcel("TKGTL0000000000A", "Example", CarrierId.GtlGoto, "2026-09-10T12:00:00Z")
+        assertTrue(dynamic.trackingLinks(parcel, AppLanguage.En).first().url.endsWith("=TKGTL-0000000000A"))
     }
 
     /** The future catalog as a server answers it, with `guidePages` set to [value], or without it where null. */
@@ -2748,7 +2780,7 @@ class CarrierCatalogTests {
         val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
         val cacheFile = CarrierCatalog.cacheFile(folder)
         try {
-            assertEquals("carrier-catalog-v9.json", cacheFile.name)
+            assertEquals("carrier-catalog-v10.json", cacheFile.name)
             val catalog = CarrierCatalog(
                 bundledCatalogData,
                 cacheFile = cacheFile,

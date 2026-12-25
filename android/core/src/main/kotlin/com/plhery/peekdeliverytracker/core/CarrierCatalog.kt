@@ -189,6 +189,10 @@ class CarrierCatalog private constructor(
             for (key in contract.unreadable) {
                 definitions[CarrierId(key)]?.let { carriers[key] = it }
             }
+            // A server older than the forms says nothing of them: each carrier keeps those it has.
+            if (carriers.values.none { it.trackingUrlForms != null }) {
+                carriers.replaceAll { key, definition -> definition.copy(trackingUrlForms = definitions[CarrierId(key)]?.trackingUrlForms) }
+            }
             val refreshed = validatedDefinitions(carriers)
             val etag = response.header("ETag")
             publish(refreshed)
@@ -1944,7 +1948,7 @@ class CarrierCatalog private constructor(
             // The postcode is the parcel's carrier's, for the parcel's own number.
             val postcode = if (carrier == parcel.carrier && number == parcel.trackingNumber) parcel.linkPostcode else null
             val raw = savedUrl
-                ?: renderTrackingUrl(definition.trackingUrlTemplate, carrier, number, definition.postcodeTrackingUrlTemplate, postcode)
+                ?: renderTrackingUrl(definition, carrier, number, postcode)
                 ?: return emptyList()
             val url = localizedUrl(raw, carrier, language) ?: return emptyList()
             return listOf(
@@ -2225,7 +2229,7 @@ class CarrierCatalog private constructor(
          * the name when one is added. Each server's catalog is its own: `suffix` is its
          * [AppConfiguration.storageSuffix]. */
         fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
-            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v9$suffix.json")
+            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v10$suffix.json")
 
         /** Reads the catalog a refresh cached in `cacheFile`, or the bundled one where it holds none. */
         fun stored(cacheFile: File?): Stored =
@@ -3475,102 +3479,21 @@ class CarrierCatalog private constructor(
             return text.take(1).filter { it.isLetter() } + text.takeLast(4)
         }
 
-        /** The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one. */
+        /**
+         * The carrier's page for the number, in the form it takes (`trackingUrlForms`); with a postcode, the page that has
+         * it filled in, where the carrier has one. Amazon's and Yanwen's links, and Colis Privé's postcode, are not in the
+         * data.
+         */
         private fun renderTrackingUrl(
-            template: String?,
+            definition: CarrierDefinition,
             carrier: CarrierId,
             trackingNumber: String,
-            postcodeTemplate: String? = null,
             postcode: String? = null,
         ): String? {
             if (carrier == CarrierId.AmazonLogistics) return amazonOrdersUrl(trackingNumber)
             if (carrier == CarrierId.AmazonShipping) return amazonShippingUrl(trackingNumber)
+            val template = definition.trackingUrlTemplate ?: return null
             val normalized = normalize(trackingNumber)
-            // The country in these families chooses Ninja Van's lookup page, not the destination.
-            if (carrier == CarrierId.NinjaVan) {
-                var country = "my"
-                if (foundationMatches(normalized, "^NJVTT[0-9]{11}$")) {
-                    country = "id"
-                } else if (foundationMatches(
-                        normalized,
-                        "^(?:NL(SG|MY|ID|PH|TH|VN)[A-Z]{1,2}[0-9]{8,10}|NV(SG|MY|ID|PH|TH|VN)(?!STAMP[A-Z0-9]{9}$)[A-Z0-9]{8,20})$",
-                    )
-                ) {
-                    country = normalized.drop(2).take(2).lowercase()
-                }
-                val host = if (country == "id") "www.ninjaxpress.co" else "www.ninjavan.co"
-                return "https://$host/en-$country/tracking?id=${urlEncode(normalized)}"
-            }
-            if (template == null) return null
-            var linkNumber = trackingNumber
-            if (carrier == CarrierId.MondialRelay && isValidMondialRelayBarcode(normalized)) linkNumber = normalized.take(12)
-            if (carrier == CarrierId.CChezVous && foundationMatches(normalized, "^[A-Z0-9]{11}[0-9]{5}$")) {
-                linkNumber = "${normalized.take(11)}--${normalized.drop(11)}"
-            }
-            if (carrier == CarrierId.TheCourierGuy && foundationMatches(normalized, "^(DD|LD)[A-Z0-9]{6}$")) {
-                linkNumber = "${normalized.take(2)}-${normalized.drop(2)}"
-            }
-            if (carrier == CarrierId.Postlogistics) linkNumber = format(trackingNumber, carrier)
-            // CDL's page finds an order number only with the hyphen before its last digit.
-            if (carrier == CarrierId.Cdl && foundationMatches(normalized, "^[0-9]{10}$")) {
-                linkNumber = "${normalized.take(9)}-${normalized.takeLast(1)}"
-            }
-            // Orian's page finds a house number only with the hyphen before its last digit.
-            if (carrier == CarrierId.Orian && foundationMatches(normalized, "^[0-9]{10}$")) {
-                linkNumber = "${normalized.take(9)}-${normalized.takeLast(1)}"
-            }
-            // GOFO France's page keeps a shipper reference's hyphens.
-            if (carrier == CarrierId.GofoFr) {
-                linkNumber = if (foundationMatches(normalized, "^PK[0-9]{20}$")) {
-                    "PK-${normalized.drop(2).dropLast(1)}-${normalized.takeLast(1)}"
-                } else {
-                    normalized
-                }
-            }
-            // Ecoscooting's page finds a Cainiao reference only with its CN.
-            if (carrier == CarrierId.Ecoscooting &&
-                foundationMatches(normalized, "^(?:ESP[0-9]{5}1234[0-9]{11}|PRT[0-9]{7}1234[0-9]{9})$")
-            ) {
-                linkNumber = "CN$normalized"
-            }
-            // JD's page finds a waybill, not the number of one of its boxes, which adds the box's place and the count of
-            // boxes.
-            if (carrier == CarrierId.JdLogistics &&
-                foundationMatches(
-                    normalized,
-                    "^JD(?:[A-Z][0-9]{12}|[A-Z]{2}[0-9]{11})" +
-                        "(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}[0-9])$",
-                )
-            ) {
-                linkNumber = normalized.take(15)
-            }
-            // Forza's page finds a guía only without the 1 a piece carries after its eight digits.
-            if (carrier == CarrierId.ForzaDelivery && foundationMatches(normalized, "^FD[0-9]{8}1$")) {
-                linkNumber = normalized.dropLast(1)
-            }
-            // Moova's page finds a UUID only in lower case with its hyphens.
-            if (carrier == CarrierId.Moova && foundationMatches(normalized, "^[0-9A-F]{32}$")) {
-                val id = normalized.lowercase()
-                linkNumber = foundationReplacing(id, "^(.{8})(.{4})(.{4})(.{4})", "\$1-\$2-\$3-\$4-")
-            }
-            PRINTED_FORMS.firstOrNull { it.first == carrier && foundationMatches(normalized, it.second) }
-                ?.let { linkNumber = foundationReplacing(normalized, it.second, it.third) }
-            // BRT's page of a BRTcode knows neither its shipment numbers nor its parcel IDs, which have a page of their own.
-            if (carrier == CarrierId.Brt) {
-                val shipmentPage = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
-                if (foundationMatches(normalized, "^(?:BRT)?[0-9]{12}$")) {
-                    return "$shipmentPage&Nspediz=${normalized.takeLast(12)}&RicercaNumeroSpedizione=Ricerca&lang=en"
-                }
-                if (foundationMatches(normalized, "^(?:[0-9]{15}|EOB[0-9]{17})$")) {
-                    return "$shipmentPage&ChiSono=$normalized&RicercaChiSono=Ricerca&lang=en"
-                }
-            }
-            // Correo Argentino's form for shops' references knows no item code, which has a form of its own. The national
-            // one takes the service letters from a list, so it opens empty.
-            if (carrier == CarrierId.CorreoArgentino && foundationMatches(normalized, "^[A-Z]{2}[0-9]{9}[A-Z]{2}$")) {
-                val forms = "https://www.correoargentino.com.ar/formularios"
-                return if (normalized.endsWith("AR")) "$forms/ondnc" else "$forms/oidn?id=$normalized"
-            }
             // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the
             // number in it. The constant is in the page's public script.
             if (carrier == CarrierId.Yanwen) {
@@ -3579,21 +3502,7 @@ class CarrierCatalog private constructor(
                     .joinToString("") { "%02x".format(it) }
                 return "https://track.yw56.com.cn/en/querydel?nums=${urlEncode(normalized)}&cyp=$signature"
             }
-            // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
-            if (carrier == CarrierId.Inpost &&
-                foundationMatches(normalized, "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$")
-            ) {
-                return "https://inpost.co.uk/tracking/result?parcel_code=${urlEncode(normalized)}"
-            }
-            // Maersk's page knows none of TrackYourParcel's numbers, whose own page opens on its form.
-            if (carrier == CarrierId.MaerskEcommerce && foundationMatches(normalized, "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$")) {
-                return "https://www.trackyourparcel.eu/"
-            }
-            // J&T's page is the Philippine one, which knows none of J&T Thailand's waybills; Thailand's own fills the
-            // number in.
-            if (carrier == CarrierId.JAndT && foundationMatches(normalized, "^JTTH[0-9]{12}$")) {
-                return "https://www.jtexpress.co.th/service/track?waybillNo=$normalized"
-            }
+            val form = definition.trackingUrlForms?.firstOrNull { matches(normalized, it.pattern) }
             // Colis Privé's page takes the postcode at the end of a 12-character number, without a space or a country's
             // second letter. A longer number carries its own.
             val code = if (carrier == CarrierId.ColisPrive) {
@@ -3601,36 +3510,17 @@ class CarrierCatalog private constructor(
             } else {
                 postcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
             }
-            val page = code?.let { postcodeTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) } ?: template
-            return page.replace("{trackingNumber}", urlEncode(linkNumber))
+            val page = form?.url
+                ?: code?.let { definition.postcodeTrackingUrlTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) }
+                ?: template
+            return page.replace("{trackingNumber}", urlEncode(form?.let { formNumber(it, normalized) } ?: trackingNumber))
         }
 
-        /**
-         * Carriers that print a number with separators and whose page looks it up as its address writes it: the layout a
-         * number is kept in, and the printed one. The library's catalog holds the same list.
-         */
-        private val PRINTED_FORMS = listOf(
-            Triple(CarrierId.AqxLogistics, "^HF([0-9A-F]{8})$", "HF-\$1"),
-            Triple(CarrierId.BjsHomeDelivery, "^(B[0-9]{7})([0-9]{4})$", "\$1-\$2"),
-            Triple(CarrierId.E24metroCa, "^([0-9A-F]{6})([0-9A-F]{8})$", "\$1-\$2"),
-            Triple(CarrierId.EnergiaTk, "^([0-9]{3,4})([0-9]{7}R?)$", "\$1-\$2"),
-            Triple(CarrierId.GlobalExpressTz, "^GEL([0-9]{4})([0-9]{6})$", "GEL-\$1-\$2"),
-            Triple(CarrierId.GtlGoto, "^TKGTL([0-9A-Z]{11})$", "TKGTL-\$1"),
-            Triple(CarrierId.IntexPaketdienst, "^([0-9]{7})([0-9])$", "\$1-\$2"),
-            Triple(
-                CarrierId.JoomLogistics,
-                "^([A-Z]{2}[0-9]{3})([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01]))([0-9]{4})$",
-                "\$1-\$2-\$3",
-            ),
-            Triple(CarrierId.MbeEs, "^(ES[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
-            Triple(CarrierId.MbeHr, "^(HR[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
-            Triple(CarrierId.MbeIt, "^(IT[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "\$1-\$2-\$3"),
-            Triple(CarrierId.OlvaCourier, "^ALI(OLVA[0-9]{8})$", "ALI-\$1"),
-            Triple(CarrierId.PonyExpress, "^([0-9]{2})([0-9]{4})([0-9]{4})$", "\$1-\$2-\$3"),
-            Triple(CarrierId.PonyExpress, "^(RU[0-9]{6})([0-9]{6})$", "\$1-\$2"),
-            Triple(CarrierId.SapxExpress, "^TKP01([A-Z0-9]{8})$", "TKP01-\$1"),
-            Triple(CarrierId.TasCourier, "^V([0-9]{6,10})$", "V-\$1"),
-        )
+        /** The number as the form's page takes it. */
+        private fun formNumber(form: CarrierDefinition.TrackingUrlForm, normalized: String): String {
+            val number = form.number?.let { foundationReplacing(normalized, form.pattern, it) } ?: normalized
+            return if (form.lowercase == true) number.lowercase() else number
+        }
 
         private fun bundledDefinitions(): Map<CarrierId, CarrierDefinition> = try {
             val data = SharedResources.open("CarrierCatalog.json").use { it.readBytes() }

@@ -1879,7 +1879,9 @@ missing clock, partial answer or label alone sent the result elsewhere, the resu
 `carrier_answered`, and `carrier_label_alone` too for its label alone, and the link stays with the carrier. Postal Ninja and UPU link to their public forms. No deep links are
 guessed. A carrier whose page fills in the delivery postcode from its link
 (`postcodeTrackingUrlTemplate`, Mondial Relay's) gets the parcel's own postcode under the parcel's own
-number, on the web, iPhone and Android, unless the carrier refused it.
+number, on the web, iPhone and Android, unless the carrier refused it. A page that takes a number only
+in another form, with its hyphens or in lower case, or another page of the carrier's that knows it, is in
+the catalog too (`trackingUrlForms`), so the apps need no release for a new one.
 
 A carrier can answer for a number with one of its own (`canonical_tracking_number`): a
 reference its search resolved to a parcel (Hermes Germany's), or a number typed with more or

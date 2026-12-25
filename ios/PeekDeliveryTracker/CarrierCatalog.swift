@@ -297,6 +297,18 @@ struct CarrierDefinition: Codable, Sendable {
         }
     }
 
+    /// How the carrier's page takes the numbers of one layout that `trackingURLTemplate` does not open as they are kept.
+    struct TrackingURLForm: Codable, Sendable {
+        /// The whole normalized number.
+        let pattern: String
+        /// The number as the page takes it, with the pattern's groups at `$1` to `$9`. Nil: as it is kept.
+        let number: String?
+        /// The page takes the number in lower case only.
+        let lowercase: Bool?
+        /// The page that knows these numbers, in place of both templates. Without `{trackingNumber}` it opens on its form.
+        let url: String?
+    }
+
     struct DetectionRule: Codable, Sendable {
         let pattern: String
         let rawPattern: String?
@@ -326,6 +338,8 @@ struct CarrierDefinition: Codable, Sendable {
     let trackingURLTemplate: String?
     /// `trackingURLTemplate` with the delivery postcode filled in as well, at `{postcode}`, where the page reads it.
     var postcodeTrackingURLTemplate: String? = nil
+    /// Which numbers a page takes in another form, or another page opens; the first form that fits is used.
+    var trackingURLForms: [TrackingURLForm]? = nil
     /// The carrier's page for typing a number in, linked when a parcel link hides the number.
     var trackingSearchURL: String? = nil
     /// The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving.
@@ -342,6 +356,7 @@ struct CarrierDefinition: Codable, Sendable {
         case linkRules, detectionRules, namedOnlyRules, hidesDestinationLeg
         case trackingURLTemplate = "trackingUrlTemplate"
         case postcodeTrackingURLTemplate = "postcodeTrackingUrlTemplate"
+        case trackingURLForms = "trackingUrlForms"
         case trackingSearchURL = "trackingSearchUrl"
         case helpURL = "helpUrl"
     }
@@ -814,6 +829,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             // A carrier this build cannot read keeps the definition it has; the others refresh.
             for key in contract.unreadable {
                 contract.carriers[key] = definitions[CarrierID(rawValue: key)]
+            }
+            // A server older than the forms says nothing of them: each carrier keeps those it has.
+            if !contract.carriers.values.contains(where: { $0.trackingURLForms != nil }) {
+                for key in contract.carriers.keys {
+                    contract.carriers[key]?.trackingURLForms = definitions[CarrierID(rawValue: key)]?.trackingURLForms
+                }
             }
             let refreshed = try Self.validatedDefinitions(contract)
             let etag = response.value(forHTTPHeaderField: "ETag")
@@ -2809,8 +2830,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let postcode = carrier == parcel.carrier && number == parcel.trackingNumber ? parcel.linkPostcode : nil
             guard let raw = savedURL
                     ?? Self.renderTrackingURL(
-                        definition.trackingURLTemplate,
-                        postcodeTemplate: definition.postcodeTrackingURLTemplate,
+                        definition,
                         carrier: carrier,
                         trackingNumber: number,
                         postcode: postcode
@@ -4757,102 +4777,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return String(text.prefix(1).filter(\.isLetter) + text.suffix(4))
     }
 
-    /// The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one.
+    /// The carrier's page for the number, in the form it takes (`trackingURLForms`); with a postcode, the page that has it
+    /// filled in, where the carrier has one. Amazon's and Yanwen's links, and Colis Privé's postcode, are not in the data.
     private static func renderTrackingURL(
-        _ template: String?,
-        postcodeTemplate: String? = nil,
+        _ definition: CarrierDefinition,
         carrier: CarrierID,
         trackingNumber: String,
         postcode: String? = nil
     ) -> String? {
         if carrier == .amazonLogistics { return amazonOrdersURL(trackingNumber).absoluteString }
         if carrier == .amazonShipping { return amazonShippingURL(trackingNumber).absoluteString }
+        guard let template = definition.trackingURLTemplate else { return nil }
         let normalized = normalize(trackingNumber)
-        // The country in these families chooses Ninja Van's lookup page, not the destination.
-        if carrier == .ninjaVan {
-            var country = "my"
-            if normalized.range(of: "^NJVTT[0-9]{11}$", options: .regularExpression) != nil {
-                country = "id"
-            } else if normalized.range(
-                of: "^(?:NL(SG|MY|ID|PH|TH|VN)[A-Z]{1,2}[0-9]{8,10}|NV(SG|MY|ID|PH|TH|VN)(?!STAMP[A-Z0-9]{9}$)[A-Z0-9]{8,20})$",
-                options: .regularExpression
-            ) != nil {
-                country = normalized.dropFirst(2).prefix(2).lowercased()
-            }
-            let host = country == "id" ? "www.ninjaxpress.co" : "www.ninjavan.co"
-            return "https://\(host)/en-\(country)/tracking?id=\(urlEncode(normalized))"
-        }
-        guard let template else { return nil }
-        var linkNumber = trackingNumber
-        if carrier == .mondialRelay, isValidMondialRelayBarcode(normalized) { linkNumber = String(normalized.prefix(12)) }
-        if carrier == .cChezVous,
-           normalized.range(of: "^[A-Z0-9]{11}[0-9]{5}$", options: .regularExpression) != nil {
-            let split = normalized.index(normalized.startIndex, offsetBy: 11)
-            linkNumber = "\(normalized[..<split])--\(normalized[split...])"
-        }
-        if carrier == .theCourierGuy,
-           normalized.range(of: "^(DD|LD)[A-Z0-9]{6}$", options: .regularExpression) != nil {
-            let split = normalized.index(normalized.startIndex, offsetBy: 2)
-            linkNumber = "\(normalized[..<split])-\(normalized[split...])"
-        }
-        if carrier == .postlogistics { linkNumber = format(trackingNumber, carrier: carrier) }
-        // CDL's page finds an order number only with the hyphen before its last digit.
-        if carrier == .cdl, normalized.range(of: "^[0-9]{10}$", options: .regularExpression) != nil {
-            linkNumber = "\(normalized.prefix(9))-\(normalized.suffix(1))"
-        }
-        // Orian's page finds a house number only with the hyphen before its last digit.
-        if carrier == .orian, normalized.range(of: "^[0-9]{10}$", options: .regularExpression) != nil {
-            linkNumber = "\(normalized.prefix(9))-\(normalized.suffix(1))"
-        }
-        // GOFO France's page keeps a shipper reference's hyphens.
-        if carrier == .gofoFr {
-            linkNumber = normalized.range(of: "^PK[0-9]{20}$", options: .regularExpression) != nil
-                ? "PK-\(normalized.dropFirst(2).dropLast())-\(normalized.suffix(1))"
-                : normalized
-        }
-        // Ecoscooting's page finds a Cainiao reference only with its CN.
-        if carrier == .ecoscooting,
-           normalized.range(of: "^(?:ESP[0-9]{5}1234[0-9]{11}|PRT[0-9]{7}1234[0-9]{9})$", options: .regularExpression) != nil {
-            linkNumber = "CN\(normalized)"
-        }
-        // JD's page finds a waybill, not the number of one of its boxes, which adds the box's place and the count of boxes.
-        if carrier == .jdLogistics,
-           normalized.range(
-               of: "^JD(?:[A-Z][0-9]{12}|[A-Z]{2}[0-9]{11})(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}[0-9])$",
-               options: .regularExpression
-           ) != nil {
-            linkNumber = String(normalized.prefix(15))
-        }
-        // Forza's page finds a guía only without the 1 a piece carries after its eight digits.
-        if carrier == .forzaDelivery, normalized.range(of: "^FD[0-9]{8}1$", options: .regularExpression) != nil {
-            linkNumber = String(normalized.dropLast())
-        }
-        // Moova's page finds a UUID only in lower case with its hyphens.
-        if carrier == .moova, normalized.range(of: "^[0-9A-F]{32}$", options: .regularExpression) != nil {
-            linkNumber = normalized.lowercased().replacingOccurrences(
-                of: "^(.{8})(.{4})(.{4})(.{4})", with: "$1-$2-$3-$4-", options: .regularExpression)
-        }
-        if let form = printedForms.first(where: {
-            $0.carrier == carrier && normalized.range(of: $0.kept, options: .regularExpression) != nil
-        }) {
-            linkNumber = normalized.replacingOccurrences(of: form.kept, with: form.printed, options: .regularExpression)
-        }
-        // BRT's page of a BRTcode knows neither its shipment numbers nor its parcel IDs, which have a page of their own.
-        if carrier == .brt {
-            let page = "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm"
-            if normalized.range(of: "^(?:BRT)?[0-9]{12}$", options: .regularExpression) != nil {
-                return "\(page)&Nspediz=\(normalized.suffix(12))&RicercaNumeroSpedizione=Ricerca&lang=en"
-            }
-            if normalized.range(of: "^(?:[0-9]{15}|EOB[0-9]{17})$", options: .regularExpression) != nil {
-                return "\(page)&ChiSono=\(normalized)&RicercaChiSono=Ricerca&lang=en"
-            }
-        }
-        // Correo Argentino's form for shops' references knows no item code, which has a form of its own. The national one
-        // takes the service letters from a list, so it opens empty.
-        if carrier == .correoArgentino, normalized.range(of: "^[A-Z]{2}[0-9]{9}[A-Z]{2}$", options: .regularExpression) != nil {
-            let forms = "https://www.correoargentino.com.ar/formularios"
-            return normalized.hasSuffix("AR") ? "\(forms)/ondnc" : "\(forms)/oidn?id=\(normalized)"
-        }
         // Yanwen's page shows a parcel only under the signature its form makes; without it, it is the form with the number
         // in it. The constant is in the page's public script.
         if carrier == .yanwen {
@@ -4860,51 +4796,32 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 .map { String(format: "%02x", $0) }.joined()
             return "https://track.yw56.com.cn/en/querydel?nums=\(urlEncode(normalized))&cyp=\(signature)"
         }
-        // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
-        if carrier == .inpost,
-           normalized.range(of: "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$", options: .regularExpression) != nil {
-            return "https://inpost.co.uk/tracking/result?parcel_code=\(urlEncode(normalized))"
-        }
-        // Maersk's page knows none of TrackYourParcel's numbers, whose own page opens on its form.
-        if carrier == .maerskEcommerce, normalized.range(of: "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$", options: .regularExpression) != nil {
-            return "https://www.trackyourparcel.eu/"
-        }
-        // J&T's page is the Philippine one, which knows none of J&T Thailand's waybills; Thailand's own fills the number in.
-        if carrier == .jAndT, normalized.range(of: "^JTTH[0-9]{12}$", options: .regularExpression) != nil {
-            return "https://www.jtexpress.co.th/service/track?waybillNo=\(normalized)"
-        }
+        let form = definition.trackingURLForms?.first { matches(normalized, pattern: $0.pattern) }
         // Colis Privé's page takes the postcode at the end of a 12-character number, without a space or a country's second
         // letter. A longer number carries its own.
         let code = carrier == .colisPrive
             ? normalized.range(of: "^[A-Z0-9]{12}$", options: .regularExpression).flatMap { _ in postcode.flatMap(colisPrivePostcode) }
             : postcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
-        let page = code.flatMap { code in postcodeTemplate?.replacingOccurrences(of: "{postcode}", with: postcodeEncode(code)) } ?? template
+        let page = form?.url
+            ?? code.flatMap { code in
+                definition.postcodeTrackingURLTemplate?.replacingOccurrences(of: "{postcode}", with: postcodeEncode(code))
+            }
+            ?? template
         return page.replacingOccurrences(
             of: "{trackingNumber}",
-            with: urlEncode(linkNumber)
+            with: urlEncode(form.map { formNumber($0, normalized) } ?? trackingNumber)
         )
     }
 
-    /// Carriers that print a number with separators and whose page looks it up as its address writes it: the layout a
-    /// number is kept in, and the printed one. The library's catalog holds the same list.
-    private static let printedForms: [(carrier: CarrierID, kept: String, printed: String)] = [
-        (.aqxLogistics, "^HF([0-9A-F]{8})$", "HF-$1"),
-        (.bjsHomeDelivery, "^(B[0-9]{7})([0-9]{4})$", "$1-$2"),
-        (.e24metroCa, "^([0-9A-F]{6})([0-9A-F]{8})$", "$1-$2"),
-        (.energiaTk, "^([0-9]{3,4})([0-9]{7}R?)$", "$1-$2"),
-        (.globalExpressTz, "^GEL([0-9]{4})([0-9]{6})$", "GEL-$1-$2"),
-        (.gtlGoto, "^TKGTL([0-9A-Z]{11})$", "TKGTL-$1"),
-        (.intexPaketdienst, "^([0-9]{7})([0-9])$", "$1-$2"),
-        (.joomLogistics, "^([A-Z]{2}[0-9]{3})([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01]))([0-9]{4})$", "$1-$2-$3"),
-        (.mbeEs, "^(ES[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
-        (.mbeHr, "^(HR[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
-        (.mbeIt, "^(IT[0-9]{4})([0-9A-Z]{2})([0-9A-Z]{10})$", "$1-$2-$3"),
-        (.olvaCourier, "^ALI(OLVA[0-9]{8})$", "ALI-$1"),
-        (.ponyExpress, "^([0-9]{2})([0-9]{4})([0-9]{4})$", "$1-$2-$3"),
-        (.ponyExpress, "^(RU[0-9]{6})([0-9]{6})$", "$1-$2"),
-        (.sapxExpress, "^TKP01([A-Z0-9]{8})$", "TKP01-$1"),
-        (.tasCourier, "^V([0-9]{6,10})$", "V-$1"),
-    ]
+    /// The number as the form's page takes it.
+    private static func formNumber(_ form: CarrierDefinition.TrackingURLForm, _ normalized: String) -> String {
+        var number = normalized
+        if let template = form.number, let expression = expression(form.pattern) {
+            number = expression.stringByReplacingMatches(
+                in: normalized, range: NSRange(normalized.startIndex..., in: normalized), withTemplate: template)
+        }
+        return form.lowercase == true ? number.lowercased() : number
+    }
 
     private static func bundledDefinitions(in bundle: Bundle) -> [CarrierID: CarrierDefinition] {
         guard let url = bundle.url(forResource: "CarrierCatalog", withExtension: "json"),
@@ -4960,7 +4877,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func defaultCacheURL(suffix: String = "") -> URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: "delivery-tracker", directoryHint: .isDirectory)
-            .appending(path: "carrier-catalog-v8\(suffix).json")
+            .appending(path: "carrier-catalog-v9\(suffix).json")
     }
 
     static let emptyMatch = TrackingInputMatch(

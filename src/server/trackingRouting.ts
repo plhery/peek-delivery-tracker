@@ -430,7 +430,7 @@ export function serviceFailure(failure: { kind?: unknown } | undefined): boolean
  * leaves every other wait, the turn's included, as it was.
  */
 export function quietUntil(parcel: JsonObject): number {
-  const state = routingState(parcel);
+  const state = storedRouting(parcel);
   if (state.next_check_at === undefined) return 0;
   if (state.rules === catalogRules()) return millis(state.quiet_until);
   if (Object.entries(state.failures).some(([carrier, failure]) => releaseLapses(carrier, failure))) return 0;
@@ -443,10 +443,26 @@ export function quietUntil(parcel: JsonObject): number {
   return millis(state.quiet_until);
 }
 
+/** The parcel's routing for a check to change: a copy, apart from the parcel. */
 export function routingState(parcel: JsonObject): RoutingState {
+  return routingOf(parcel, structuredClone(keptRouting(parcel)));
+}
+
+type Stored<T> = T extends object ? { readonly [Key in keyof T]: Stored<T[Key]> } : T;
+/**
+ * The parcel's routing to read only, as the schedule does several times for each parcel it looks at: not a copy, so
+ * nothing may write to it.
+ */
+export function storedRouting(parcel: JsonObject): Stored<RoutingState> {
+  return routingOf(parcel, keptRouting(parcel));
+}
+
+function keptRouting(parcel: JsonObject): Partial<RoutingState> {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  const old = isRecord(data.routing) && data.routing.version === 1 ? data.routing : {};
-  const state = structuredClone(old) as Partial<RoutingState>;
+  return isRecord(data.routing) && data.routing.version === 1 ? data.routing : {};
+}
+
+function routingOf(parcel: JsonObject, state: Partial<RoutingState>): RoutingState {
   const changed = state.configured_carrier !== parcel.carrier;
   return {
     ...state, version: 1, configured_carrier: String(parcel.carrier),

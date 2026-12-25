@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
-import { directCarrier, earlierParcelRows, foreignHistory, givenAgainRows, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
+import { directCarrier, earlierParcelRows, foreignHistory, givenAgainRows, minimumInterval, opensBrowser, lastResort, recheckSources, recognitionAsk, recognizers, RoutingDeferred, routingState, storedRouting, suggestedInput, TrackingRouter, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
 import { AUTOMATIC_CARRIER_IDS, carrierAdapter } from './carriers';
 import { refusesNumber } from './numberRefusal';
 import { STORED_EVENT_IDENTITIES } from './supabase';
@@ -3380,6 +3380,15 @@ describe('persistent tracking routing', () => {
   });
   it('resets config-specific cooldowns', () => {
     expect(routingState(parcel({ carrier: 'ups', carrier_data: { routing: state({ next_check_at: '2027-01-01T00:00:00Z' }) } })).next_check_at).toBeUndefined();
+  });
+  it('gives a check a copy of the routing to change, and the schedule the same routing to read', () => {
+    const kept = parcel({ sync_status: 'ok', last_synced_at: '2026-09-10T10:00:00Z',
+      carrier_data: { routing: state({ failures: { ups: { kind: 'not_found', count: 1 } }, consecutive_failures: 30 }) } });
+    for (const one of [kept, { ...kept, carrier: 'ups' }, parcel(), parcel({ carrier_data: { routing: { version: 2, last_event_at: 'x' } } })]) {
+      expect(storedRouting(one)).toEqual(routingState(one));
+    }
+    routingState(kept).failures.ups!.count = 9;
+    expect(storedRouting(kept).failures.ups?.count).toBe(1);
   });
   it('does not guess a regional carrier from a brand or cross-border provider list', () => {
     expect(universalCarrierHints(['DHL']).discovered_carrier).toBeUndefined();

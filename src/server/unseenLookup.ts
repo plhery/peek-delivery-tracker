@@ -1,6 +1,6 @@
 import 'server-only';
 import { REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
-import { accountParcel, CANDIDATE_PROBE_WINDOW, routingState } from './trackingRouting';
+import { accountParcel, CANDIDATE_PROBE_WINDOW, storedRouting } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -61,7 +61,7 @@ export function unseenIntervalHours(unseen: number, opened = false): number {
 export function unseenFor(parcel: JsonObject, now: Date): number | null {
   if (String(parcel.current_stage ?? 'pending') !== 'pending') return null;
   const carrier = String(parcel.carrier);
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   const unfiled = ['unknown', 'intl-post'].includes(carrier) || parcel.sync_error === REFUSED_NUMBER || stoppedWaiting(parcel.sync_error)
     || (parcel.one_off === true && ['not_found', 'no_history'].includes(routing.failures[carrier]?.kind ?? ''));
   if (!unfiled) return null;
@@ -109,7 +109,7 @@ export function unseenRecheckDue(parcel: JsonObject, now: Date): number | null |
 export function unansweredProbeTurn(parcel: JsonObject, now: Date): number | null {
   const unseen = parcel.one_off === true ? unseenFor(parcel, now) : null;
   if (unseen === null || unseen >= CANDIDATE_PROBE_WINDOW) return null;
-  const turns = Object.values(routingState(parcel).candidate_probes ?? {})
+  const turns = Object.values(storedRouting(parcel).candidate_probes ?? {})
     .filter((probe) => probe.unanswered).map((probe) => Date.parse(probe.retry_at)).filter(Number.isFinite);
   return turns.length ? Math.min(...turns) : null;
 }

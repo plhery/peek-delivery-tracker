@@ -7,7 +7,7 @@ import { localClockCarrier } from './directLocalHistory';
 import { normalizedLookupCountry } from './lookupCountry';
 import { refusesNumber } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
-import { asNewAs, catalogRules, directCarrier, lastResort, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
+import { asNewAs, catalogRules, directCarrier, lastResort, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure, storedRouting } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -76,7 +76,7 @@ export interface RerouteLead { carrier: string; rank: 0 | 1 | 2 }
 
 function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: ReadonlySet<string>): RerouteLead | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   const filed = String(parcel.carrier);
   const number = String(parcel.tracking_number ?? '');
   const unfiled = filed === 'unknown' || filed === 'intl-post';
@@ -212,7 +212,7 @@ export function lateUnfiled(parcel: JsonObject, now = Date.now()): boolean {
 export async function lateCarriers(parcel: JsonObject, now = Date.now(),
   refuses: (carrier: string, number: string) => Promise<boolean> = refusesNumber): Promise<string[]> {
   if (!lateUnfiled(parcel, now)) return [];
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   const number = String(parcel.tracking_number ?? '');
   const metered = new Set((process.env.TRACKING_METERED_CARRIERS ?? '').split(',').map((carrier) => carrier.trim()));
   // A carrier that refused the number under an older release counts as not asked.
@@ -238,7 +238,7 @@ export async function lateCarriers(parcel: JsonObject, now = Date.now(),
  * does any check once an account has claimed the lookup: the account keeps the parcel.
  */
 export function carriersForReader(parcel: JsonObject, now = Date.now()): string[] {
-  const awaits = routingState(parcel).awaits_reader;
+  const awaits = storedRouting(parcel).awaits_reader;
   if (!awaits || !lateUnfiled(parcel, now)) return [];
   return Object.entries(awaits).filter(([carrier, from]) => directCarrier(carrier) && Date.parse(from) <= now).map(([carrier]) => carrier);
 }

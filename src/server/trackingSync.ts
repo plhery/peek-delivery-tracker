@@ -72,7 +72,7 @@ import {
 import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
-import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
+import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
 import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
@@ -795,7 +795,7 @@ function limitedBy(parcel: JsonObject, now: Date): string | undefined {
   // As the router starts the check: a carrier picked by hand since is asked at once.
   const configured = isRecord(parcel.carrier_data) && isRecord(parcel.carrier_data.routing) ? parcel.carrier_data.routing.configured_carrier : undefined;
   if (configured !== undefined && configured !== parcel.carrier) return carrier;
-  return Date.parse(String(routingState(parcel).failures[carrier]?.retry_at ?? '')) > now.getTime() ? undefined : carrier;
+  return Date.parse(String(storedRouting(parcel).failures[carrier]?.retry_at ?? '')) > now.getTime() ? undefined : carrier;
 }
 
 /**
@@ -846,7 +846,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   if (isReviewDemoParcel(parcel)) return Infinity;
   if (parcel.sync_status === 'unsupported' && parcel.carrier === 'amazon-shipping' && parcel.sync_error === AMAZON_HISTORY_EXPIRED) return Infinity;
   if (parcel.sync_status === 'unsupported' && requiresAmazonAccount(String(parcel.carrier), String(parcel.tracking_number ?? ''))) return Infinity;
-  const deferred = Date.parse(String(routingState(parcel).next_check_at ?? ''));
+  const deferred = Date.parse(String(storedRouting(parcel).next_check_at ?? ''));
   const after = Number.isFinite(deferred) ? deferred : 0;
   if (awaitsPacedTurn(parcel) || awaitsRefusedCarrier(parcel)) return after;
   const refresh = refreshLimit(parcel);
@@ -855,7 +855,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   if (!Number.isFinite(lastChecked)) return after;
   // A provider just filed the parcel under its carrier and the check did not ask that carrier (`carrier_named_at`,
   // which the next routed check clears): the interval spaces the carrier's own asks, and it has had none yet.
-  if (parcel.sync_status !== 'error' && routingState(parcel).carrier_named_at !== undefined
+  if (parcel.sync_status !== 'error' && storedRouting(parcel).carrier_named_at !== undefined
     && pacedBy(parcel) === String(parcel.carrier)) return after;
   // Counted from the run that made the last check, which lands a little into it, as a scheduled
   // check counts a limit alone (scheduledSyncDue).
@@ -868,7 +868,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
  * its turn (`next_check_at`): it is due at that turn, whatever its cadence and its carrier's interval (pacedTurns.ts).
  */
 function awaitsPacedTurn(parcel: JsonObject): boolean {
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   return routing.paced_turn === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
 
@@ -878,7 +878,7 @@ function awaitsPacedTurn(parcel: JsonObject): boolean {
  * a paced turn, the check asked someone, so its carrier's interval still counts (trackingSyncDueAt).
  */
 function awaitsEarlyRecheck(parcel: JsonObject): boolean {
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   return routing.early_recheck === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
 
@@ -888,7 +888,7 @@ function awaitsEarlyRecheck(parcel: JsonObject): boolean {
  * spaces the asks a carrier answers.
  */
 function awaitsRefusedCarrier(parcel: JsonObject): boolean {
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   return routing.first_refused?.due === true
     && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
@@ -905,7 +905,7 @@ function inconclusiveAnswer(error: unknown): boolean {
 function newestEvent(parcel: JsonObject): number | null {
   // Routing keeps the event watermark; parcels outside routing (Amazon Shipping) keep only the summary time.
   const summaryTime = isRecord(parcel.carrier_data) ? parcel.carrier_data.last_update : undefined;
-  const times = [routingState(parcel).last_event_at, summaryTime]
+  const times = [storedRouting(parcel).last_event_at, summaryTime]
     .map((value) => Date.parse(String(value ?? ''))).filter(Number.isFinite);
   return times.length ? Math.max(...times) : null;
 }
@@ -1130,7 +1130,7 @@ function newestPlaceZone(parcel: JsonObject, carrier: string): string | null {
 function deliveringToday(parcel: JsonObject, now: Date): boolean {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const zone = carrierClock(parcel);
-  const days = [routingState(parcel).last_event_at, data.last_update]
+  const days = [storedRouting(parcel).last_event_at, data.last_update]
     .map((value) => Date.parse(String(value ?? ''))).filter(Number.isFinite)
     .map((time) => DateTime.fromMillis(time, { zone }).toISODate()!);
   // A day-alone scan ("2026-10-21") has no instant, only the carrier's date.
@@ -1286,7 +1286,7 @@ export async function allRead<T extends readonly unknown[] | []>(reads: T): Prom
  */
 function parcelWindowStart(parcel: JsonObject, now: Date, minutes = 60): number {
   const number = normalizeTrackingNumber(String(parcel.tracking_number ?? ''));
-  const slot = routingState(parcel).slot_minute;
+  const slot = storedRouting(parcel).slot_minute;
   const minute = (Number.isInteger(slot) && slot! >= 0 && slot! < 60 ? slot!
     : createHash('sha256').update(number).digest().readUInt32BE(0) % 60) % minutes;
   return windowStart(now.getTime() - minute * MINUTE_MS, minutes) + minute * MINUTE_MS;
@@ -1410,7 +1410,7 @@ function cadenceDue(
   // A provider filed the parcel under a carrier with an adapter of its own that the check did
   // not ask: the next run asks that carrier, archived or delivered too. That check clears the
   // mark; failing that, it lapses.
-  const sinceNamed = now.getTime() - Date.parse(String(routingState(parcel).carrier_named_at ?? ''));
+  const sinceNamed = now.getTime() - Date.parse(String(storedRouting(parcel).carrier_named_at ?? ''));
   if (sinceNamed >= 0 && sinceNamed < NAMED_CARRIER_DUE_MS) return true;
   // A carrier's own limit counts from the last check, from the run that made it, whatever the cadence below: a check
   // late in one window is not followed by another as the next opens.
@@ -1513,7 +1513,7 @@ function cadenceDue(
  * history, which stays saved.
  */
 export function droppedByCarrier(parcel: JsonObject, now: Date): boolean {
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   const carrier = deliveringCarrier(parcel);
   const kind = routing.failures[carrier]?.kind;
   const newest = newestEvent(parcel);
@@ -1530,7 +1530,7 @@ function stuckAtLabel(parcel: JsonObject, now: Date): boolean {
   if (stage !== 'pending' && stage !== 'registered') return false;
   const activity = lastActivity(parcel);
   if (activity !== null && now.getTime() - activity >= STALE_LABEL_AFTER_MS) return true;
-  return routingState(parcel).consecutive_failures >= LABEL_FAILED_CHECKS;
+  return storedRouting(parcel).consecutive_failures >= LABEL_FAILED_CHECKS;
 }
 
 /**
@@ -1542,7 +1542,7 @@ function stuckAtLabel(parcel: JsonObject, now: Date): boolean {
  * provider may track it without one.
  */
 function waitsForPostcode(parcel: JsonObject, now: Date): boolean {
-  const routing = routingState(parcel);
+  const routing = storedRouting(parcel);
   const needed = routing.input_needed;
   const neededBy = isRecord(needed) && needed.field === 'dpdPostcode' && typeof needed.carrier === 'string' ? needed.carrier : null;
   const postcode = typeof parcel.dpd_postcode === 'string' && parcel.dpd_postcode.trim() !== '';
@@ -1645,7 +1645,7 @@ function deliveryFollowedUntil(rows: readonly JsonObject[], now: Date): string |
 function overdueMs(parcel: JsonObject, dueAt: (parcel: JsonObject, at: Date) => boolean, now: Date, startedAt: number): number {
   const minute = (at: number) => new Date(at * 60_000);
   const checked = Date.parse(String(parcel.last_synced_at ?? parcel.created_at ?? ''));
-  const endedEarly = Date.parse(String(routingState(parcel).quiet_until ?? '')) > now.getTime();
+  const endedEarly = Date.parse(String(storedRouting(parcel).quiet_until ?? '')) > now.getTime();
   let low = Math.floor((endedEarly ? Math.max(checked, startedAt) : checked) / 60_000);
   let high = Math.floor(now.getTime() / 60_000);
   if (!(low < high) || !dueAt(parcel, minute(high))) return 0;

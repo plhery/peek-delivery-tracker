@@ -201,9 +201,15 @@ function atClock(value: string, clock: string): boolean {
  * "Delivered" sets no stage, status line, estimate, alert, email, count or drawing.
  */
 export function servedWrittenSteps(row: JsonObject, events: readonly JsonObject[], now = Date.now()): JsonObject[] {
+  return writtenSteps(row, events, now);
+}
+
+/** Those steps, or those of one stage alone: the others are then not dated or matched with the clocks held back. */
+function writtenSteps(row: JsonObject, events: readonly JsonObject[], now: number, stage?: string): JsonObject[] {
   const carrier = servedWrittenAhead(row);
   const listed = keptPlans(row)?.[carrier ?? ''];
   if (!carrier || !Array.isArray(listed)) return [];
+  if (stage && !listed.some((step) => isRecord(step) && step.stage === stage)) return [];
   const routing = (row.carrier_data as JsonObject).routing as JsonObject;
   const held = ((routing.written_ahead as JsonObject).carriers as JsonObject)[carrier] as unknown[];
   const clocks = held.filter((clock): clock is string => typeof clock === 'string');
@@ -213,6 +219,7 @@ export function servedWrittenSteps(row: JsonObject, events: readonly JsonObject[
     .filter((scan) => Number.isFinite(scan.at));
   const zone = carrierTimezone(carrier) ?? 'UTC';
   return plannedSteps(listed, zone, now).flatMap((step) => {
+    if (stage && step.stage !== stage) return [];
     const time = stepTime(step, zone);
     if (!time || time.until > now || !atWrittenClock(step, clocks)) return [];
     const said = words(step.description);
@@ -234,7 +241,7 @@ export const WRITTEN_DELIVERY_FOLLOWED_MS = 30 * DAY_MS;
  * trackingSync.ts), and a scan it brings back puts the parcel back on its cadence. Null otherwise.
  */
 export function writtenDeliveryChecksStop(row: JsonObject, events: readonly JsonObject[], now = Date.now()): string | null {
-  const delivered = servedWrittenSteps(row, events, now).filter((step) => step.stage === 'delivered').at(-1);
+  const delivered = writtenSteps(row, events, now, 'delivered').at(-1);
   const planned = Date.parse(String(delivered?.occurred_at ?? ''));
   const stop = planned + WRITTEN_DELIVERY_FOLLOWED_MS;
   if (!Number.isFinite(planned) || now < stop) return null;

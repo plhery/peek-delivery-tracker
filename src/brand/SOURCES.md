@@ -669,6 +669,7 @@ and [`truck.json`](truck.json).
 | `j-and-t-eg` | [jtexpress-eg.com](https://www.jtexpress-eg.com/icons/favicon-128x128.png) — favicon PNG flat red #e60012 behind a white J&T, also the only colour of the site's nav logo; the catalog keeps #e60000, the J&T red of the other country sites |
 | `j-and-t-middle-east` | [jtexpress.me](https://www.jtexpress.me/KSA) — site script #e60000 |
 | `j-and-t-mx` | [jtexpress.mx](https://www.jtexpress.mx/icons/favicon-128x128.png) — favicon fill #e60012 |
+| `j-and-t-my` | [jtexpress.my](https://www.jtexpress.my/css/style.css) — site CSS #e60000 |
 | `j-and-t-uk` | [jtexpress.uk](https://www.jtexpress.uk/) — tab logo SVG fill #e60000 |
 | `jadlog` | [jadlog.com.br](https://www.jadlog.com.br/jadlog/img/logo_home.png) — logo cube #dc0032 (approximate), same red in site CSS |
 | `jakeluyhtio-suomi` | [seuranta.jakeluyhtio.fi](https://seuranta.jakeluyhtio.fi/favicon.ico) — tracker favicon: a white mark like an angular J on flat cyan #19c8f0 (2,839 of the 64 px icon's 4,096 pixels), the catalog colour, which the tracker CSS also uses for its header rule, buttons and timeline (11 times); the main site's header logo is a white version, jys_logo_white.png |
@@ -1857,7 +1858,7 @@ and [`truck.json`](truck.json).
 | `tracx-logis` | White X of two back-to-back arcs on blue | [tracxlogis.com](https://www.tracxlogis.com/image/home/logo_tracxlogis.svg) — the X of TRACX LOGIS, two opposed arcs; also the site icon |
 | `quantium-solutions` | Lime corner arrow with a starburst on dark teal | [quantiumsolutions.com](https://www.quantiumsolutions.com/homesource/Quantium_Solutions_Logo.png) — logo symbol: lime cut square pointing up-right with an eight-point burst |
 | `janio` | White disc with a triangle cut out on navy | [janio.asia](https://www.janio.asia/brand/janio-icon.png) — brand icon: the o of janio, a disc split by a triangular cut |
-| `j-and-t-cn` (`j-and-t-cn`, `j-and-t-au`, `j-and-t-br`, `j-and-t-co`, `j-and-t-de`, `j-and-t-middle-east`, `j-and-t-mx`, `j-and-t-uk`) | White slanted J&T on red, the J on its foot | [jtexpress.com.cn](https://www.jtexpress.com.cn/images/v3/index/logo_red@2x.png) — J&T wordmark, drawn as the fleet's j-and-t truck |
+| `j-and-t-cn` (`j-and-t-cn`, `j-and-t-au`, `j-and-t-br`, `j-and-t-co`, `j-and-t-de`, `j-and-t-middle-east`, `j-and-t-mx`, `j-and-t-my`, `j-and-t-uk`) | White slanted J&T on red, the J on its foot | [jtexpress.com.cn](https://www.jtexpress.com.cn/images/v3/index/logo_red@2x.png) — J&T wordmark, drawn as the fleet's j-and-t truck |
 | `equick` | White E with a double chevron on dark red | [equick.cn](http://www.equick.cn/favicon.ico) — favicon: white Equick wordmark with a double chevron on dark red; the E is the logo's large rounded capital |
 | `pfc-express` | White crown over PFC on blue | [pfctrack.com](https://www.pfctrack.com/images/logo.png) — logo: white crown above bold PFC on blue |
 | `ecms-express` | White italic ECMS on green | [ecmsglobal.com](https://www.ecmsglobal.com/static/img/logo.638720d1.png) — green ECMS wordmark beside a navy runner carrying a red parcel |

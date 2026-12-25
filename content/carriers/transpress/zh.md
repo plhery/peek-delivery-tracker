@@ -22,7 +22,7 @@ Peek 目录未收录 Transpress 的单号规则，而 Transpress 查询页也只
 
 ## Peek 中 Transpress 物流状态的含义
 
-Peek 不查询 Transpress 的查询页，因此代码中不含 Transpress 的措辞。Peek 会依次向 ParcelsApp、Ship24 和 17TRACK 等追踪服务查询，并展示最先查到记录的那一家提供的轨迹（保留其原文）。追踪服务可能落后于 Transpress 自己的查询页。Peek 会把每条记录归入它自己的以下阶段：
+Peek 不查询 Transpress 的查询页，因此代码中不含 Transpress 的措辞。Peek 会依次向 Ship24 和 17TRACK 等追踪服务查询，并展示最先查到记录的那一家提供的轨迹（保留其原文）。追踪服务可能落后于 Transpress 自己的查询页。Peek 会把每条记录归入它自己的以下阶段：
 
 | Peek 显示 | 对你的含义 |
 | --- | --- |

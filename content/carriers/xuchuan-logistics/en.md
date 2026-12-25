@@ -54,7 +54,7 @@ Xuchuan's website is gone, and Peek knows no other contact for it. If a shop sen
 
 To follow the parcel as Xuchuan's, press "Change": Xuchuan International Logistics is listed under "Fits this number", and typing "Xuchuan" or "旭川" finds it too. If you leave the carrier to Peek and the services name Xuchuan as the carrier, with scans showing the parcel moving, Peek names Xuchuan for you.
 
-Xuchuan has no tracker for Peek to read. So Peek asks ParcelsApp, Ship24 and 17TRACK in turn and keeps the first one that has the parcel. It shows the status and history that service holds, in its wording. That history can lag behind the carrier's own, and for some parcels there's nothing at all. The parcel's tracking link opens that service's page for the number. Peek doesn't pass your IP address or country on to the services.
+Xuchuan has no tracker for Peek to read. So Peek asks Ship24 and 17TRACK in turn and keeps the first one that has the parcel. It shows the status and history that service holds, in its wording. That history can lag behind the carrier's own, and for some parcels there's nothing at all. The parcel's tracking link opens that service's page for the number. Peek doesn't pass your IP address or country on to the services.
 
 Until a service knows the number, the parcel shows "No tracking history yet", or "Waiting for Xuchuan International Logistics" once you've picked Xuchuan. Once the parcel is filed under Xuchuan, a service may name the carrier that took it over, with that carrier's own number. If Peek can read that carrier's own tracking, it asks there too. Once that carrier has a scan at least as new as the newest in the history, Peek follows the parcel there and keeps the earlier scans. The parcel shows "Delivery with" and that carrier's name; while that carrier has only been told the parcel is coming, it shows "Announced to …, not received yet".
 
@@ -72,7 +72,7 @@ A freight forwarder in Xiamen, Fujian, called 旭川国际物流 in Chinese. In 
 
 ### Does Xuchuan have a tracking page?
 
-No. It has no tracker of its own, and its website is gone. Paste the number into Peek instead: it asks ParcelsApp, Ship24 and 17TRACK.
+No. It has no tracker of its own, and its website is gone. Paste the number into Peek instead: it asks Ship24 and 17TRACK.
 
 ### What does a Xuchuan tracking number look like?
 

@@ -54,7 +54,7 @@ O [Peek](/) não identifica um envio Xuchuan apenas pelo número. Como o formato
 
 Para acompanhar como Xuchuan, toque em "Trocar": Xuchuan International Logistics aparece em "Compatível com este código", e pesquisar "Xuchuan" ou "旭川" também encontra. Se você deixar a seleção com o Peek e os serviços apontarem Xuchuan com movimentação, o Peek a define sozinho.
 
-Como a Xuchuan não possui rastreador legível pelo Peek, ele consulta ParcelsApp, Ship24 e 17TRACK em ordem e mantém o primeiro que encontrar o pacote, mostrando status e histórico nas palavras daquele serviço (o que pode atrasar em relação à transportadora real ou não retornar nada). O link do pacote abre a página daquele serviço. O Peek não repassa seu IP nem seu país aos serviços.
+Como a Xuchuan não possui rastreador legível pelo Peek, ele consulta Ship24 e 17TRACK em ordem e mantém o primeiro que encontrar o pacote, mostrando status e histórico nas palavras daquele serviço (o que pode atrasar em relação à transportadora real ou não retornar nada). O link do pacote abre a página daquele serviço. O Peek não repassa seu IP nem seu país aos serviços.
 
 Enquanto nenhum serviço conhecer o número, o pacote exibe "Ainda sem histórico de rastreamento", ou "Aguardando Xuchuan International Logistics" se você a selecionou. Uma vez cadastrado na Xuchuan, um serviço pode informar a transportadora final e o novo código: se o Peek consegue ler o rastreamento dela, passa a consultá-la também e migra assim que houver leitura tão recente quanto o histórico anterior, exibindo "Entrega por …" (ou "Anunciada a …, ainda não recebida" se houver apenas pré-aviso).
 
@@ -72,7 +72,7 @@ O Peek pode avisar você em "Cada movimentação", "Etapas importantes" ou "Só 
 
 ### A Xuchuan tem página própria de rastreamento?
 
-Não. Ela não tem rastreador próprio e seu site não existe mais. No Peek, basta colar o código para consultar ParcelsApp, Ship24 e 17TRACK.
+Não. Ela não tem rastreador próprio e seu site não existe mais. No Peek, basta colar o código para consultar Ship24 e 17TRACK.
 
 ### Como é um código de rastreio da Xuchuan?
 

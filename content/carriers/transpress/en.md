@@ -22,7 +22,7 @@ Peek's catalog has no number shape for Transpress, and Transpress's tracker asks
 
 ## What Transpress tracking statuses mean in Peek
 
-Peek doesn't ask Transpress's tracker, so its code holds no Transpress wordings. It asks tracking services, such as ParcelsApp, Ship24 and 17TRACK, and shows the history of the first one that has the parcel, each line in that service's words. A service can lag behind Transpress's own tracker. Peek sorts each line into one of its own statuses:
+Peek doesn't ask Transpress's tracker, so its code holds no Transpress wordings. It asks tracking services, such as Ship24 and 17TRACK, and shows the history of the first one that has the parcel, each line in that service's words. A service can lag behind Transpress's own tracker. Peek sorts each line into one of its own statuses:
 
 | Peek shows | What it means for you |
 | --- | --- |

@@ -54,7 +54,7 @@ Il sito di Xuchuan non esiste più e Peek non conosce altri contatti. Se ha sped
 
 Per seguire il pacco sotto Xuchuan, premi «Cambia»: Xuchuan International Logistics compare sotto «Compatibili con questo numero», e cercare «Xuchuan» o «旭川» lo trova ugualmente. Se lasci la scelta a Peek e i servizi indicano Xuchuan con scansioni che mostrano movimento, Peek imposta Xuchuan per te.
 
-Xuchuan non ha un tracker che Peek possa leggere direttamente. Quindi Peek interroga a turno ParcelsApp, Ship24 e 17TRACK e conserva il primo che conosce il pacco, mostrando stato e cronologia nelle parole di quel servizio. La cronologia può ritardare rispetto al corriere effettivo o non contenere nulla. Il link apre la pagina di quel servizio. Peek non trasmette il tuo indirizzo IP né il tuo paese ai servizi.
+Xuchuan non ha un tracker che Peek possa leggere direttamente. Quindi Peek interroga a turno Ship24 e 17TRACK, e conserva il primo che conosce il pacco, mostrando stato e cronologia nelle parole di quel servizio. La cronologia può ritardare rispetto al corriere effettivo o non contenere nulla. Il link apre la pagina di quel servizio. Peek non trasmette il tuo indirizzo IP né il tuo paese ai servizi.
 
 Finché nessun servizio conosce il numero, il pacco mostra «Nessuna cronologia di tracciamento per ora», oppure «In attesa di Xuchuan International Logistics» una volta scelto Xuchuan. Registrato il pacco sotto Xuchuan, un servizio può nominare il corriere subentrato con il suo numero. Se Peek legge direttamente quel corriere, interroga anche quello. Appena quel corriere mostra una scansione almeno altrettanto recente quanto l’ultima in cronologia, Peek segue il pacco lì mantenendo le scansioni precedenti. Il pacco mostra «Consegna con» seguito dal nome del corriere; finché il corriere è stato solo avvisato dell’arrivo, mostra «Annunciato a …, non ancora ricevuto».
 
@@ -68,7 +68,7 @@ Uno spedizioniere di Xiamen (Fujian), chiamato 旭川国际物流 in cinese. Su 
 
 ### Xuchuan ha una pagina di tracciamento?
 
-No. Non ha un tracciamento proprio e il suo sito non esiste più. Incolla invece il codice su Peek: interroga ParcelsApp, Ship24 e 17TRACK.
+No. Non ha un tracciamento proprio e il suo sito non esiste più. Incolla invece il codice su Peek: interroga Ship24 e 17TRACK.
 
 ### Com’è fatto un numero di tracciamento Xuchuan?
 

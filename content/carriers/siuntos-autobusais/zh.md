@@ -87,7 +87,7 @@ Peek 无法直接读取 siuntosautobusais.lt，仅展示追踪服务所收录的
 
 要归类到 Siuntos autobusais，请点击“更换”并在“搜索快递公司”中搜索“Siuntos autobusais”（搜索“Kautra”也能找到；它不会出现在“符合这个单号”下）。对已添加包裹请使用“更换快递公司”。粘贴 siuntosautobusais.lt 链接无效，因其网页通过表单提交单号、网址中不含单号，Peek 无法从中提取。
 
-由于 Peek 无法直接读取 Siuntos autobusais 的查询页，它会依次向 ParcelsApp、Ship24 和 17TRACK 查询并采用最先查到的一家，按对方原文显示轨迹；这类记录可能落后于 siuntosautobusais.lt，且许多大巴包裹可能暂无第三方数据。若你让 Peek 来判断快递公司，只要追踪服务标明 Siuntos autobusais 或 Kautra 并有显示包裹在流转的扫描，Peek 就会为你选定 Siuntos autobusais。Peek 没有能带上单号直接打开 Siuntos autobusais 查询页的链接，请在 siuntosautobusais.lt 输入；一旦追踪服务查到包裹，外链会打开该追踪服务页面。Peek 不会向第三方服务传输你的 IP 地址或所在国家。
+由于 Peek 无法直接读取 Siuntos autobusais 的查询页，它会依次向 Ship24 和 17TRACK 查询并采用最先查到的一家，按对方原文显示轨迹；这类记录可能落后于 siuntosautobusais.lt，且许多大巴包裹可能暂无第三方数据。若你让 Peek 来判断快递公司，只要追踪服务标明 Siuntos autobusais 或 Kautra 并有显示包裹在流转的扫描，Peek 就会为你选定 Siuntos autobusais。Peek 没有能带上单号直接打开 Siuntos autobusais 查询页的链接，请在 siuntosautobusais.lt 输入；一旦追踪服务查到包裹，外链会打开该追踪服务页面。Peek 不会向第三方服务传输你的 IP 地址或所在国家。
 
 在追踪服务查到单号前，归入 Siuntos autobusais 的包裹显示“等待 Siuntos autobusais 更新”，未查到的服务隔天重试。一旦查到，Peek 每小时检查一次，连续一天无新扫描后改为每 3 小时一次，停留在“已生成面单”满七天后改为每 6 小时一次；出库派送当天只要你打开页面或开启通知，最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

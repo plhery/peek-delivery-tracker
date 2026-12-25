@@ -96,7 +96,7 @@ Pour décoder un numéro toi-même, lis [à quel transporteur appartient un num�
 - **Le flux de données du transporteur**, selon ses conditions.
 - **Le site du transporteur**, lu automatiquement. Sur Android, l'app de ParcelsApp « affiche des informations provenant des sites officiels des services postaux nationaux ».
 - **Les mises à jour envoyées par le transporteur, souvent payantes.** Chez Parcel, elles arrivent en général en 10 minutes au plus, mais la plupart des transporteurs concernés lui facturent chaque livraison suivie.
-- **Un autre service de suivi.** Celui de PayPal s'appuie sur AfterShip. L'avis de confidentialité de Peek cite ParcelsApp, Ship24, 17TRACK et l'Union postale universelle parmi les services qu'il interroge au besoin.
+- **Un autre service de suivi.** Celui de PayPal s'appuie sur AfterShip. L'avis de confidentialité de Peek cite Ship24, 17TRACK et l'Union postale universelle parmi les services qu'il interroge au besoin.
 - **La boutique.** Selon Apple, « l'app Cartes affiche les informations fournies par le commerçant ».
 
 ### Pourquoi deux sites de suivi ne disent pas la même chose

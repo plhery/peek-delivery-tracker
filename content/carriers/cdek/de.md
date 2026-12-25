@@ -93,7 +93,7 @@ Bei einem bereits angelegten Paket nutze „Paketdienst ändern“. Ein Paket oh
 
 **Zweite Nummer für denselben Auftrag.** Verfolgst du eine mit dem Auftrag verknüpfte Nummer (etwa eine Auslandspostnummer), liefert CDEK seine eigene Bestellnummer zurück, die Peek unter „CDEK führt die Sendung unter“ anzeigt.
 
-**Wenn CDEK nicht antwortet.** CDEKs Seiten können automatische Abrufe blockieren. Peek fragt dann ParcelsApp, Ship24 und 17TRACK (ParcelsApps Kopien nennen teils nur Abschnitte ohne genaue Uhrzeit) und kehrt zu CDEK zurück, sobald es wieder antwortet.
+**Wenn CDEK nicht antwortet.** CDEKs Seiten können automatische Abrufe blockieren. Peek fragt dann Ship24 und 17TRACK und kehrt zu CDEK zurück, sobald es wieder antwortet.
 
 **Nummer eines anderen Dienstes.** Kennt CDEK eine dort angelegte 11-stellige Nummer nicht, prüft Peek in den ersten 30 Tagen andere passende Dienste und wechselt automatisch („Automatisch von CDEK gewechselt“), sobald einer Bewegung meldet.
 
@@ -127,5 +127,5 @@ GLS, PostLogistics und weitere Dienste nutzen ebenfalls 11 Ziffern. Kennen mehre
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – Namen, Länder, 11-stelliges Muster (`10`) und 10-stellige Nummern, my.cdek.ru-Links, Codes, russische Texte und Stufen, UTC-Zeiten, Bestellnummer und Bot-Schutz
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry-Tracking mit CDEK-Nennung und Nummer
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – CDEK-Schritte im DobroPost-Tracking
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – weitere 11-stellige Dienste, Abfragereihenfolge, Tracking-Dienste, ParcelsApp-Kopien, Übergaben und Belpost in Belarus
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – weitere 11-stellige Dienste, Abfragereihenfolge, Tracking-Dienste, Übergaben und Belpost in Belarus
 :::

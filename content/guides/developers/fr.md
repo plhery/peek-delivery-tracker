@@ -51,7 +51,7 @@ Avant de bâtir dessus :
 
 - **Il répond à une recherche à la fois.** Garder les colis et les vérifier à nouveau, c'est à toi de le faire : c'est la part qu'ajoute Peek.
 - **Certains sites de transporteurs ne répondent qu'à un navigateur.** Pour ceux-là, il lui faut un Chromium qu'il pilote via des paquets facultatifs, ou son service de navigateur TRAWL. L'image Docker embarque Chromium.
-- **Les services de repli sont à activer.** Seul UPU est actif par défaut ; ParcelsApp, Ship24, 17TRACK, Postal Ninja et Track718 attendent que tu les actives, et chacun de ceux que tu actives reçoit le numéro de suivi.
+- **Les services de repli sont à activer.** Seul UPU est actif par défaut ; Ship24, 17TRACK, Postal Ninja et Track718 attendent que tu les actives, et chacun de ceux que tu actives reçoit le numéro de suivi.
 - **Une recherche envoie le numéro au transporteur**, avec le code postal, le lien ou les chiffres du numéro de téléphone quand il les demande. Aucune télémétrie.
 
 ## Puis-je héberger mon propre Peek ?

@@ -51,7 +51,7 @@ Bevor du darauf aufbaust:
 
 - **Er beantwortet jeweils eine Abfrage.** Pakete speichern und erneut abfragen musst du selbst: Das ist der Teil, den Peek hinzufügt.
 - **Manche Websites von Paketdiensten antworten nur einem Browser.** Für sie braucht er ein Chromium, das er über optionale Zusatzpakete steuert, oder seinen TRAWL-Browserdienst. Das Docker-Image bringt Chromium mit.
-- **Fallbacks musst du selbst einschalten.** Nur UPU ist standardmäßig an; ParcelsApp, Ship24, 17TRACK, Postal Ninja und Track718 warten, bis du sie aktivierst, und jeder, den du aktivierst, bekommt die Sendungsnummer.
+- **Fallbacks musst du selbst einschalten.** Nur UPU ist standardmäßig an; Ship24, 17TRACK, Postal Ninja und Track718 warten, bis du sie aktivierst, und jeder, den du aktivierst, bekommt die Sendungsnummer.
 - **Eine Abfrage schickt die Nummer an den Paketdienst**, mit Postleitzahl, Link oder Ziffern der Telefonnummer, wenn der Paketdienst danach fragt. Telemetrie gibt es keine.
 
 ## Kann ich Peek selbst hosten?

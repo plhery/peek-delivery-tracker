@@ -35,7 +35,7 @@ O Peek lê o rastreador da própria CVC e mostra cada linha no texto original em
 | `Приета за разнос` | "Saiu para entrega" | Está em rota de entrega. |
 | `Доставена`, `Доставена на …` | "Entregue" | Entregue a você ou a quem recebeu em seu nome. |
 
-Qualquer mensagem não mapeada mantém o status anterior exibindo as palavras originais da CVC. Quando o rastreador da CVC não reconhece o código, responde `Пратката не е открита!` (envio não encontrado). Se o rastreador da CVC falhar, o Peek também pode consultar serviços de rastreamento, como ParcelsApp, Ship24 e 17TRACK, exibindo o histórico do primeiro que localizar o pacote, nos termos desse serviço.
+Qualquer mensagem não mapeada mantém o status anterior exibindo as palavras originais da CVC. Quando o rastreador da CVC não reconhece o código, responde `Пратката не е открита!` (envio não encontrado). Se o rastreador da CVC falhar, o Peek também pode consultar serviços de rastreamento, como Ship24 e 17TRACK, exibindo o histórico do primeiro que localizar o pacote, nos termos desse serviço.
 
 Antes de a CVC retornar alguma linha, o Peek mostra "Buscando atualizações" enquanto consulta e, em seguida, "Aguardando CVC". Se duas verificações seguidas falharem, o pacote continua em "Aguardando CVC" e a página diz "Ainda não foi possível acessar CVC. O Peek continua tentando." Saiba mais em [significado dos status de rastreio](guide:tracking-statuses).
 
@@ -71,7 +71,7 @@ Em um pacote já adicionado, use "Trocar transportadora". Para a CVC, o Peek ace
 
 Se você deixar a escolha com o Peek, ele consulta serviços de rastreamento. Caso algum mostre movimentação e aponte a CVC como transportadora, o Peek associa o pacote à CVC sozinho.
 
-**O que você vê.** O status e cada registro do rastreador da CVC com data e hora lidas no horário da Bulgária. O rastreador da CVC não fornece local, data prevista, ponto de retirada nem peso. "Abrir o site de CVC" abre o código diretamente no rastreador da CVC em búlgaro; se o histórico vier de um serviço de rastreamento, o link abre a página desse serviço, como "Abrir o site de ParcelsApp".
+**O que você vê.** O status e cada registro do rastreador da CVC com data e hora lidas no horário da Bulgária. O rastreador da CVC não fornece local, data prevista, ponto de retirada nem peso. "Abrir o site de CVC" abre o código diretamente no rastreador da CVC em búlgaro; se o histórico vier de um serviço de rastreamento, o link abre a página desse serviço, como "Abrir o site de Ship24".
 
 **Outra transportadora.** Se o rastreador da CVC não conhecer o código, o Peek também consulta, nos primeiros 30 dias da encomenda, outras transportadoras cujo formato combine com seu número. Se alguma mostrar o pacote em movimento com esse código, o Peek passa a encomenda para ela e mostra "Transportadora trocada automaticamente (antes: CVC)".
 

@@ -51,7 +51,7 @@ Zanim zaczniesz na nim budować:
 
 - **Odpowiada na jedno zapytanie naraz.** Zapisywanie przesyłek i ponowne ich sprawdzanie należą do ciebie: to właśnie tę część dokłada Peek.
 - **Niektóre strony przewoźników odpowiadają tylko przeglądarce.** Do nich potrzebuje Chromium, którym steruje przez opcjonalne pakiety, albo swojej usługi przeglądarkowej TRAWL. Obraz Dockera ma Chromium w środku.
-- **Trackery zapasowe trzeba włączyć.** Domyślnie włączony jest tylko UPU; ParcelsApp, Ship24, 17TRACK, Postal Ninja i Track718 czekają, aż je włączysz, a każdy włączony dostaje numer przesyłki.
+- **Trackery zapasowe trzeba włączyć.** Domyślnie włączony jest tylko UPU; Ship24, 17TRACK, Postal Ninja i Track718 czekają, aż je włączysz, a każdy włączony dostaje numer przesyłki.
 - **Zapytanie wysyła numer do przewoźnika**, razem z kodem pocztowym, linkiem albo cyframi telefonu, jeśli przewoźnik o nie prosi. Telemetrii nie ma.
 
 ## Czy mogę hostować własnego Peeka?

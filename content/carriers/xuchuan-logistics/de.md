@@ -54,7 +54,7 @@ Die Website von Xuchuan gibt es nicht mehr, und einen anderen Kontakt kennt Peek
 
 Um die Sendung unter Xuchuan zu führen, tippe auf „Ändern“: Xuchuan International Logistics steht unter „Passt zu dieser Nummer“, und auch die Suche nach „Xuchuan“ oder „旭川“ findet es. Überlässt du Peek die Wahl und nennen die Dienste Xuchuan mit Bewegungsscans, trägt Peek Xuchuan automatisch ein.
 
-Xuchuan hat keinen eigenen Tracker für Peek. Peek fragt daher nacheinander ParcelsApp, Ship24 und 17TRACK und bleibt beim ersten Dienst, der das Paket kennt. Angezeigt werden Status und Verlauf dieses Dienstes in dessen Wortlaut. Das kann hinter dem ausführenden Paketdienst zurückbleiben oder ganz fehlen. Der Tracking-Link öffnet die Seite dieses Dienstes. Peek gibt weder deine IP-Adresse noch dein Land weiter.
+Xuchuan hat keinen eigenen Tracker für Peek. Peek fragt daher nacheinander Ship24 und 17TRACK und bleibt beim ersten Dienst, der das Paket kennt. Angezeigt werden Status und Verlauf dieses Dienstes in dessen Wortlaut. Das kann hinter dem ausführenden Paketdienst zurückbleiben oder ganz fehlen. Der Tracking-Link öffnet die Seite dieses Dienstes. Peek gibt weder deine IP-Adresse noch dein Land weiter.
 
 Bis ein Dienst die Nummer kennt, zeigt das Paket „Noch kein Sendungsverlauf“ – oder „Warten auf Xuchuan International Logistics“, sobald du Xuchuan gewählt hast. Ist das Paket unter Xuchuan eingetragen, kann ein Dienst den übernehmenden Paketdienst samt dessen Nummer melden. Kann Peek diesen Dienst direkt auslesen, fragt es auch dort nach. Sobald dieser Dienst einen Scan hat, der mindestens so aktuell ist wie der neueste im Verlauf, folgt Peek dem Paket dort und behält die früheren Scans. Es erscheint „Zustellung durch“ mit dem Namen dieses Paketdienstes; solange dieser erst vorab informiert wurde, steht dort „Bei … angekündigt, noch nicht eingetroffen“.
 
@@ -68,7 +68,7 @@ Ein Spediteur in Xiamen (Fujian), auf Chinesisch 旭川国际物流. In Peeks Li
 
 ### Hat Xuchuan eine eigene Tracking-Seite?
 
-Nein. Xuchuan hat kein eigenes Tracking, und die Website gibt es nicht mehr. Füge die Nummer stattdessen in Peek ein: Es fragt ParcelsApp, Ship24 und 17TRACK.
+Nein. Xuchuan hat kein eigenes Tracking, und die Website gibt es nicht mehr. Füge die Nummer stattdessen in Peek ein: Es fragt Ship24 und 17TRACK.
 
 ### Wie sieht eine Xuchuan Sendungsnummer aus?
 

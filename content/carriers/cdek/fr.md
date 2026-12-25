@@ -93,7 +93,7 @@ Sur un colis déjà ajouté, utilise « Changer de transporteur ». Un colis ajo
 
 **Autre numéro lié à la commande.** Si tu suis un numéro rattaché par CDEK (comme un code postal étranger), CDEK répond avec son propre numéro de commande, affiché sous « CDEK le suit sous le numéro ».
 
-**Si CDEK ne répond pas.** Les sites de CDEK peuvent limiter les requêtes automatisées. Peek interroge alors ParcelsApp, Ship24 et 17TRACK (les copies de ParcelsApp résument parfois les étapes par tronçons sans l’heure précise) et revient à CDEK dès qu’il répond à nouveau.
+**Si CDEK ne répond pas.** Les sites de CDEK peuvent limiter les requêtes automatisées. Peek interroge alors Ship24 et 17TRACK, et revient à CDEK dès qu’il répond à nouveau.
 
 **Numéro appartenant à un autre transporteur.** Si un numéro à 11 chiffres classé chez CDEK reste inconnu, Peek interroge d’autres transporteurs compatibles pendant les 30 premiers jours ; si l’un d’eux montre un mouvement, Peek le transfère et affiche « Transporteur remplacé automatiquement (ancien : CDEK) ».
 
@@ -127,5 +127,5 @@ GLS, PostLogistics et d’autres transporteurs emploient aussi 11 chiffres. Si p
 - [Universal Parcel Scraper : CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – noms, pays, format 11 chiffres (préfixe 10) et 10 chiffres, liens my.cdek.ru, codes, libellés russes et étapes, horaires UTC, numéro canonique et protection anti-bot
 - [Universal Parcel Scraper : Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – suivi Qwintry nommant CDEK et son numéro
 - [Universal Parcel Scraper : DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – étapes CDEK relayées dans le suivi DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – autres transporteurs partageant le format 11 chiffres, ordre des interrogations et des services tiers, copies ParcelsApp, transferts et Belpost en Biélorussie
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – autres transporteurs partageant le format 11 chiffres, ordre des interrogations et des services tiers, transferts et Belpost en Biélorussie
 :::

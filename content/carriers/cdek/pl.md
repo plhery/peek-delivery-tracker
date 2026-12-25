@@ -93,7 +93,7 @@ W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika p
 
 **Drugi numer tego samego zamówienia.** Jeśli śledzisz numer powiązany w CDEK (np. zagraniczny kod pocztowy), CDEK zwraca własny numer zamówienia, pokazany jako „CDEK śledzi przesyłkę pod numerem”.
 
-**Gdy CDEK nie odpowiada.** Strony CDEK potrafią ograniczać zapytania automatyczne. Peek pyta wtedy ParcelsApp, Ship24 i 17TRACK (kopie z ParcelsApp opisują czasem odcinki trasy bez dokładnej godziny) i wraca do CDEK, gdy ten znów odpowiada.
+**Gdy CDEK nie odpowiada.** Strony CDEK potrafią ograniczać zapytania automatyczne. Peek pyta wtedy Ship24 i 17TRACK i wraca do CDEK, gdy ten znów odpowiada.
 
 **Numer innego przewoźnika.** Jeśli 11-cyfrowy numer zapisany w CDEK pozostaje nieznany, Peek przez pierwsze 30 dni odpytuje innych pasujących przewoźników i przełącza przesyłkę („Automatycznie zmieniono przewoźnika (wcześniej: CDEK)”), gdy inny pokaże ruch.
 
@@ -127,5 +127,5 @@ GLS, PostLogistics i inni przewoźnicy też stosują 11 cyfr. Gdy ten sam numer 
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – nazwy, kraje, format 11 cyfr (`10`) i 10 cyfr, linki my.cdek.ru, kody, rosyjskie teksty i etapy, czasy UTC, numer kanoniczny oraz ochrona antybotowa
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – śledzenie Qwintry wskazujące CDEK i jego numer
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – kroki CDEK w śledzeniu DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – inni przewoźnicy 11-cyfrowi, kolejność odpytywania i serwisów śledzących, kopie z ParcelsApp, przekazania i Belpost na Białorusi
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – inni przewoźnicy 11-cyfrowi, kolejność odpytywania i serwisów śledzących, przekazania i Belpost na Białorusi
 :::

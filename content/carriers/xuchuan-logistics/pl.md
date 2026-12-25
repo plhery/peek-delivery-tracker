@@ -54,7 +54,7 @@ Strona internetowa Xuchuan już nie istnieje, a Peek nie zna innego kontaktu. Je
 
 Aby śledzić paczkę pod Xuchuan, kliknij „Zmień”: Xuchuan International Logistics widnieje pod „Pasują do numeru”, a wpisanie „Xuchuan” lub „旭川” również go znajduje. Jeśli zostawisz wybór Peek, a usługi wskażą Xuchuan ze skanami pokazującymi ruch, Peek sam przypisze Xuchuan.
 
-Xuchuan nie ma własnego śledzenia do odczytu przez Peek. Dlatego Peek pyta kolejno ParcelsApp, Ship24 i 17TRACK i zostaje przy pierwszym, który ma przesyłkę, pokazując status i historię tej usługi w jej brzmieniu. Historia może mieć opóźnienie wobec przewoźnika końcowego albo pozostać pusta. Link śledzenia otwiera stronę tej usługi. Peek nie przekazuje tym usługom twojego adresu IP ani kraju.
+Xuchuan nie ma własnego śledzenia do odczytu przez Peek. Dlatego Peek pyta kolejno Ship24 i 17TRACK i zostaje przy pierwszym, który ma przesyłkę, pokazując status i historię tej usługi w jej brzmieniu. Historia może mieć opóźnienie wobec przewoźnika końcowego albo pozostać pusta. Link śledzenia otwiera stronę tej usługi. Peek nie przekazuje tym usługom twojego adresu IP ani kraju.
 
 Dopóki żadna usługa nie zna numeru, paczka pokazuje „Brak historii śledzenia” lub „Oczekiwanie na przewoźnika Xuchuan International Logistics” po ręcznym wyborze Xuchuan. Po przypisaniu do Xuchuan usługa może wskazać przewoźnika przejmującego paczkę wraz z jego numerem. Jeśli Peek czyta tego przewoźnika bezpośrednio, pyta również tam. Gdy tylko ten przewoźnik pokaże skan co najmniej tak świeży jak najnowszy w historii, Peek śledzi paczkę tam i zachowuje wcześniejsze skany. Widać wówczas „Doręcza:” z nazwą tego przewoźnika; gdy przewoźnik został dopiero powiadomiony o nadchodzącej paczce, wyświetla „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”.
 
@@ -68,7 +68,7 @@ Spedytorem z Xiamenu (Fujian), po chińsku 旭川国际物流. Na liście Peek w
 
 ### Czy Xuchuan ma stronę śledzenia?
 
-Nie. Nie ma własnego systemu śledzenia, a jego strona internetowa już nie istnieje. Wklej numer do Peek — sprawdzi ParcelsApp, Ship24 i 17TRACK.
+Nie. Nie ma własnego systemu śledzenia, a jego strona internetowa już nie istnieje. Wklej numer do Peek — sprawdzi Ship24 i 17TRACK.
 
 ### Jak wygląda numer śledzenia Xuchuan?
 

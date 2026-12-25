@@ -22,7 +22,7 @@ Katalog Peek nie zawiera żadnego wzorca numeru dla Transpress, a wyszukiwarka T
 
 ## Co oznaczają statusy Transpress w Peek
 
-Peek nie odpytuje bezpośrednio systemu Transpress, więc nie zawiera własnych komunikatów Transpress. Korzysta z usług śledzenia takich jak ParcelsApp, Ship24 i 17TRACK i wyświetla historię z pierwszej, która ma daną przesyłkę — każdy wpis w brzmieniu tej usługi. Usługa zewnętrzna może mieć opóźnienie względem oficjalnego śledzenia Transpress. Peek przypisuje każdy wpis do jednego ze swoich statusów:
+Peek nie odpytuje bezpośrednio systemu Transpress, więc nie zawiera własnych komunikatów Transpress. Korzysta z usług śledzenia takich jak Ship24 i 17TRACK i wyświetla historię z pierwszej, która ma daną przesyłkę — każdy wpis w brzmieniu tej usługi. Usługa zewnętrzna może mieć opóźnienie względem oficjalnego śledzenia Transpress. Peek przypisuje każdy wpis do jednego ze swoich statusów:
 
 | Peek pokazuje | Co oznacza dla Ciebie |
 | --- | --- |

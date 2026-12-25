@@ -51,7 +51,7 @@ Antes de construíres em cima dele:
 
 - **Responde a uma pesquisa de cada vez.** Guardar as encomendas e voltar a consultá-las fica a teu cargo: é essa a parte que o Peek acrescenta.
 - **Alguns sites de transportadoras só respondem a um navegador.** Para esses, precisa de um Chromium que controla através de pacotes opcionais, ou do seu serviço de navegador TRAWL. A imagem Docker já traz o Chromium.
-- **Os serviços de recurso têm de ser ativados.** Só o UPU está ativo por omissão; ParcelsApp, Ship24, 17TRACK, Postal Ninja e Track718 esperam até os ativares, e cada um que ativares recebe o número de seguimento.
+- **Os serviços de recurso têm de ser ativados.** Só o UPU está ativo por omissão; Ship24, 17TRACK, Postal Ninja e Track718 esperam até os ativares, e cada um que ativares recebe o número de seguimento.
 - **Uma pesquisa envia o número à transportadora**, com o código postal, a ligação ou os dígitos do telefone quando a transportadora os pede. Não há telemetria.
 
 ## Posso alojar o meu próprio Peek?

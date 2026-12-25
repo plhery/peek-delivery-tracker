@@ -22,7 +22,7 @@ Le catalogue de Peek ne possède aucun format de numéro pour Transpress, et le 
 
 ## Signification des statuts Transpress dans Peek
 
-Peek n’interroge pas le suivi de Transpress directement ; son code ne contient donc aucun libellé propre à Transpress. Il consulte des services de suivi comme ParcelsApp, Ship24 et 17TRACK et affiche l’historique du premier qui trouve le colis, chaque ligne étant rédigée avec les termes de ce service. Un service peut avoir du retard par rapport au propre suivi de Transpress. Peek classe chaque ligne sous l’un de ses statuts :
+Peek n’interroge pas le suivi de Transpress directement ; son code ne contient donc aucun libellé propre à Transpress. Il consulte des services de suivi comme Ship24 et 17TRACK, et affiche l’historique du premier qui trouve le colis, chaque ligne étant rédigée avec les termes de ce service. Un service peut avoir du retard par rapport au propre suivi de Transpress. Peek classe chaque ligne sous l’un de ses statuts :
 
 | Peek affiche | Ce que cela signifie pour vous |
 | --- | --- |

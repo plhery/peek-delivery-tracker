@@ -101,7 +101,7 @@ Wie du eine Nummer selbst entschlüsselst, erklärt der Ratgeber [Sendungsnummer
 - **Die Schnittstelle (API) des Paketdienstes**, zu dessen Bedingungen.
 - **Die Website des Paketdienstes**, automatisch ausgelesen. Die Android-App von ParcelsApp „zeigt Informationen von offiziellen Websites der nationalen Postdienste an“.
 - **Bezahlte Echtzeit-Meldungen.** Manche Paketdienste melden neue Scans direkt an Parcel, laut Parcel meist innerhalb von 10 Minuten. Die meisten davon lassen sich aber jede verfolgte Lieferung von Parcel bezahlen, deshalb gibt es sie nur im Premium-Abo und mit strengen Grenzen. [GLS Deutschland](carrier:gls-de) verlangt dafür derzeit nichts, deshalb bekommen bei GLS laut Parcel alle Kunden diese Meldungen ohne Begrenzung.
-- **Ein anderer Tracker.** Bei PayPal werden die Tracking-Updates „von Aftership unterstützt“. Peeks Datenschutzhinweis nennt ParcelsApp, Ship24, 17TRACK und den Weltpostverein unter den Diensten, die bei Bedarf abgefragt werden.
+- **Ein anderer Tracker.** Bei PayPal werden die Tracking-Updates „von Aftership unterstützt“. Peeks Datenschutzhinweis nennt Ship24, 17TRACK und den Weltpostverein unter den Diensten, die bei Bedarf abgefragt werden.
 - **Der Händler.** In Apple Wallet werden „die vom Händler bereitgestellten Informationen angezeigt“.
 
 ### Warum zwei Tracker Unterschiedliches zeigen

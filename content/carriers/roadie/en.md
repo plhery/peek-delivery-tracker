@@ -89,7 +89,7 @@ Have the tracking number ready. For a refund, a replacement or a new delivery da
 
 Peek reads Roadie's own tracker and shows its steps in Roadie's words, as in the table above. It can also show the driver's progress, such as `Driver at pickup` or `Driver approaching delivery`; once the driver is approaching or at your address, the delivery shows as "Out for delivery". Roadie gives no place for a step, so there's no map, and Peek doesn't show the estimated delivery time. Until Roadie knows the number, Peek shows "Waiting for Roadie"; two days after Roadie answers that it can't find it, Peek asks you to check the number. When Roadie's tracker doesn't answer Peek, Peek asks tracking services instead and shows the history of the first one that has the delivery, in that service's words.
 
-Peek doesn't show the delivery photo, the driver or anything else behind Roadie's ZIP code lock: "Open the Roadie website" on the parcel's page opens Roadie's tracker for your number. If a tracking service filled in, that link goes to the service's page instead, such as "Open the ParcelsApp website": for the photo, open track.roadie.com yourself.
+Peek doesn't show the delivery photo, the driver or anything else behind Roadie's ZIP code lock: "Open the Roadie website" on the parcel's page opens Roadie's tracker for your number. If a tracking service filled in, that link goes to the service's page instead, such as "Open the Ship24 website": for the photo, open track.roadie.com yourself.
 
 Peek doesn't get the number of the carrier Roadie hands a delivery to from Roadie's tracker. After `Transferred to Carrier`, unlock that number on Roadie's tracker with your ZIP code and add it to Peek: it names UPS at once for a `1Z` number whose check digit is right.
 

@@ -22,7 +22,7 @@ O catálogo do Peek não possui um padrão de formato para a Transpress, e o ras
 
 ## O que significam os status da Transpress no Peek
 
-O Peek não acessa diretamente o rastreador da Transpress, por isso não possui glossário próprio dela. Em vez disso, consulta serviços de rastreamento como ParcelsApp, Ship24 e 17TRACK e mostra o histórico do primeiro que encontrar o pacote, nos termos desse serviço (que pode atrasar em relação ao site da Transpress). O Peek enquadra cada leitura em suas etapas padrão:
+O Peek não acessa diretamente o rastreador da Transpress, por isso não possui glossário próprio dela. Em vez disso, consulta serviços de rastreamento como Ship24 e 17TRACK, e mostra o histórico do primeiro que encontrar o pacote, nos termos desse serviço (que pode atrasar em relação ao site da Transpress). O Peek enquadra cada leitura em suas etapas padrão:
 
 | O Peek mostra | O que significa para você |
 | --- | --- |

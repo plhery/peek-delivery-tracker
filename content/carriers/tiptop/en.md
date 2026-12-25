@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-12-22
 ---
 
-Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 22 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
+Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 22 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
 
 ## TipTop tracking number: what it looks like
 
@@ -73,7 +73,7 @@ Because `tiptop56.com` states it has suspended service and is not a courier comp
 - **A `YH…CN` number:** Peek lists TipTop under "Fits this number". Choose it, or tap "Change" (or "Change carrier" on a saved parcel) and choose TipTop (searching `义乌壹皓国际物流有限公司` also finds it).
 - **Another carrier's number:** If the seller gave you a local courier's tracking number instead, paste it straight into Peek — Peek follows more than 5,500 carriers.
 
-Peek reads TipTop parcels through **universal tracking services** (ParcelsApp, Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone. The link under the number opens the tracking service Peek read it from, such as "Open the 17TRACK website", and "Contact TipTop support" in the ••• menu opens TipTop's contact page.
+Peek reads TipTop parcels through **universal tracking services** (Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone. The link under the number opens the tracking service Peek read it from, such as "Open the 17TRACK website", and "Contact TipTop support" in the ••• menu opens TipTop's contact page.
 
 Because TipTop parcels rely on universal tracking services rather than a direct carrier tracker, Peek refreshes them **hourly** (every **3 hours** once the newest scan is over a day old, up to every **15 minutes** when out for delivery today while you have it open or notifications are on, and every **6 hours** after 7 days with no update on "Label created"; without an account, unopened for an hour and with alerts off, daily once the newest scan is over 14 days old). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to TipTop yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes and help link. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags the last scan's date — for example "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from TipTop" linking to TipTop's contact page; after three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from TipTop" link.
 
@@ -87,7 +87,7 @@ TipTop (TipTop Express, 义乌壹皓国际物流有限公司) is a Yiwu cross-bo
 
 ### Why is my TipTop `YHC…CN` parcel tracked via universal services in Peek?
 
-TipTop has no direct carrier tracker connected in Peek, so Peek checks `YHC…CN` numbers through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) to surface scans relayed by carrying partners.
+TipTop has no direct carrier tracker connected in Peek, so Peek checks `YHC…CN` numbers through universal tracking services (such as Ship24 and 17TRACK) to surface scans relayed by carrying partners.
 
 ### Is TipTop Express still operating?
 

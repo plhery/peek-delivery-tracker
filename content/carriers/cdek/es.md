@@ -93,7 +93,7 @@ En un paquete ya guardado usa «Cambiar transportista». Sin transportista asign
 
 **Otro número del mismo pedido.** Si sigues un código vinculado por CDEK (como un código postal extranjero), CDEK devuelve su propio número de pedido, mostrado como «CDEK lo sigue con el número».
 
-**Si CDEK no responde.** Las webs de CDEK pueden limitar consultas automáticas. Peek consulta entonces ParcelsApp, Ship24 y 17TRACK (ParcelsApp resume a veces los pasos por tramos sin hora exacta) y vuelve a CDEK cuando responde de nuevo.
+**Si CDEK no responde.** Las webs de CDEK pueden limitar consultas automáticas. Peek consulta entonces Ship24 y 17TRACK, y vuelve a CDEK cuando responde de nuevo.
 
 **Número de otro transportista.** Si un código de 11 dígitos asignado a CDEK no aparece, Peek prueba otros transportistas compatibles durante los primeros 30 días y lo cambia automáticamente («Cambiado automáticamente; antes, CDEK») si otro muestra movimientos.
 
@@ -127,5 +127,5 @@ GLS, PostLogistics y otros transportistas también usan 11 dígitos. Si más de 
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – nombres, países, formato de 11 dígitos (`10`) y 10 dígitos, enlaces my.cdek.ru, códigos, textos rusos y etapas, horas UTC, número canónico y protección antibot
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – seguimiento Qwintry que indica CDEK y su número
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – pasos de CDEK en el seguimiento de DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – otros transportistas de 11 dígitos, orden de consultas y servicios de seguimiento, copias de ParcelsApp, traspasos y Belpost en Bielorrusia
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – otros transportistas de 11 dígitos, orden de consultas y servicios de seguimiento, traspasos y Belpost en Bielorrusia
 :::

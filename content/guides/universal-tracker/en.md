@@ -97,7 +97,7 @@ To read a number yourself, see [tracking number formats](guide:tracking-number-f
 - **The carrier's data feed**, on its terms.
 - **The carrier's website**, read automatically. ParcelsApp's Android app "shows information from official websites of national postal services".
 - **A paid push.** Parcel says live updates from the carrier usually arrive within 10 minutes, but most such carriers "charge Parcel for each tracked delivery".
-- **Another tracker.** PayPal's tracking is "powered by Aftership". Peek's privacy notice names "ParcelsApp, Ship24, 17TRACK and the Universal Postal Union" among the services it asks when needed.
+- **Another tracker.** PayPal's tracking is "powered by Aftership". Peek's privacy notice names "Ship24, 17TRACK and the Universal Postal Union" among the services it asks when needed.
 - **The shop.** Apple Wallet "displays information provided by the merchant".
 
 ### Why two trackers can disagree

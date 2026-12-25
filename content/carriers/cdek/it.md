@@ -93,7 +93,7 @@ Su un pacco già salvato usa «Cambia corriere». Senza corriere mostra «Nessun
 
 **Un altro numero per lo stesso ordine.** Se tracci un codice collegato da CDEK (come un numero postale estero), CDEK restituisce il proprio numero d’ordine, mostrato come «CDEK lo traccia con il numero».
 
-**Quando CDEK non risponde.** I siti di CDEK possono bloccare le richieste automatiche. Peek interroga allora ParcelsApp, Ship24 e 17TRACK (le copie di ParcelsApp riassumono talvolta i tratti senza l’ora esatta) e torna su CDEK appena riprende a rispondere.
+**Quando CDEK non risponde.** I siti di CDEK possono bloccare le richieste automatiche. Peek interroga allora Ship24 e 17TRACK, e torna su CDEK appena riprende a rispondere.
 
 **Numero di un altro corriere.** Se un codice di 11 cifre salvato sotto CDEK non viene trovato, Peek interroga nei primi 30 giorni altri corrieri compatibili e lo sposta in automatico («Cambio automatico da CDEK») se uno di essi mostra movimenti.
 
@@ -127,5 +127,5 @@ GLS, PostLogistics e altri corrieri usano anch’essi 11 cifre. Se più di uno c
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – nomi, paesi, formato 11 cifre (`10`) e 10 cifre, link my.cdek.ru, codici, testi russi e stati, orari UTC, numero canonico e controllo anti-bot
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – tracciamento Qwintry con riferimento a CDEK e al suo codice
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – passaggi CDEK nel tracciamento DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – altri corrieri a 11 cifre, ordine delle verifiche e dei servizi terzi, copie ParcelsApp, passaggi di consegna e Belpost in Bielorussia
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – altri corrieri a 11 cifre, ordine delle verifiche e dei servizi terzi, passaggi di consegna e Belpost in Bielorussia
 :::

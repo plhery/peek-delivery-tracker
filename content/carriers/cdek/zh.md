@@ -93,7 +93,7 @@ my.cdek.ru 上的 CDEK 订单页会展示自提点名称、地址、联系方式
 
 **同一订单的另一个单号。** 如果你查询的是 CDEK 关联到某笔订单的其他编号（例如海外邮政单号），CDEK 会返回它自己的订单号。Peek 会把该单号列在最后，标为“CDEK 记录的单号为”。
 
-**CDEK 无响应时。** CDEK 的网站有时会拦截程序发起的查询。此时 Peek 会转向物流查询服务：ParcelsApp、Ship24 和 17TRACK。ParcelsApp 复制的 CDEK 记录按运输段命名，而非 CDEK 原有步骤，且可能只保留扫描日期。CDEK 恢复响应后，Peek 会切回 CDEK。
+**CDEK 无响应时。** CDEK 的网站有时会拦截程序发起的查询。此时 Peek 会转向物流查询服务：Ship24 和 17TRACK。CDEK 恢复响应后，Peek 会切回 CDEK。
 
 **单号实际属于其他快递。** 如果你把一个 11 位数字归入 CDEK 但 CDEK 查无此号，Peek 会在包裹添加后的前 30 天询问其他使用该形态的快递公司。一旦其中一家显示包裹在移动，Peek 会把包裹转到那一家，并显示“已自动从 CDEK 切换”。
 
@@ -127,5 +127,5 @@ GLS、PostLogistics 等多家快递也使用 11 位数字。如果有多家快�
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – 名称、国家、11 位形态与弱匹配、CDEK 查询页接受的单号、my.cdek.ru 链接、状态代码、俄语原文及阶段、订单页展示与 Peek 保留字段、精确时间、订单自有编号、反爬验证
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry 查询页标明 CDEK 及单号
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – DobroPost 查询页展示 CDEK 末端步骤
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 共用 11 位形态的承运商与询问顺序、物流查询服务顺序、ParcelsApp 的 CDEK 副本、交接规则、白俄罗斯邮政单号走 Belpost
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 共用 11 位形态的承运商与询问顺序、物流查询服务顺序、交接规则、白俄罗斯邮政单号走 Belpost
 :::

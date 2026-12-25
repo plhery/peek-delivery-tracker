@@ -87,7 +87,7 @@ Jak samemu rozpoznać kuriera po numerze, wyjaśniamy w poradniku [jaki kurier p
 - **Interfejs danych przewoźnika (API)**, na jego warunkach. Poczta Polska udostępnia usługę sieciową (web service), na której można budować aplikacje do śledzenia przesyłek.
 - **Strona przewoźnika**, odczytywana automatycznie. Aplikacja ParcelsApp na Androida „wyświetla informacje z oficjalnych stron internetowych krajowych służb pocztowych”.
 - **Płatne powiadomienia od przewoźnika.** Parcel pisze, że takie aktualizacje przychodzą zwykle w ciągu 10 minut, ale większość tych przewoźników każe Parcelowi płacić za każdą śledzoną przesyłkę.
-- **Inny tracker.** W PayPalu dane o przesyłkach dostarcza AfterShip. Informacja o prywatności Peeka wymienia ParcelsApp, Ship24, 17TRACK i Światowy Związek Pocztowy wśród serwisów, do których w razie potrzeby się zwraca.
+- **Inny tracker.** W PayPalu dane o przesyłkach dostarcza AfterShip. Informacja o prywatności Peeka wymienia Ship24, 17TRACK i Światowy Związek Pocztowy wśród serwisów, do których w razie potrzeby się zwraca.
 - **Sklep.** Portfel Apple „wyświetla informacje podane przez sprzedawcę”.
 
 ### Dlaczego dwa trackery pokazują co innego

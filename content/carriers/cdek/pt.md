@@ -93,7 +93,7 @@ Numa encomenda já adicionada usa «Alterar transportadora». Sem transportadora
 
 **Outro número para o mesmo pedido.** Se seguires um código associado pela CDEK (como um número postal estrangeiro), a CDEK devolve o seu próprio número de pedido, mostrado como «CDEK segue a encomenda com o número».
 
-**Quando a CDEK não responde.** Os sites da CDEK podem bloquear pedidos automáticos. O Peek recorre então a ParcelsApp, Ship24 e 17TRACK (a cópia da ParcelsApp resume por vezes troços sem hora exata) e regressa à CDEK assim que volta a responder.
+**Quando a CDEK não responde.** Os sites da CDEK podem bloquear pedidos automáticos. O Peek recorre então a Ship24 e 17TRACK, e regressa à CDEK assim que volta a responder.
 
 **Número de outra transportadora.** Se um código de 11 dígitos guardado em CDEK permanecer desconhecido, o Peek pergunta a outras transportadoras compatíveis nos primeiros 30 dias e muda automaticamente («Alterada automaticamente (antes: CDEK)») se outra mostrar movimento.
 
@@ -127,5 +127,5 @@ GLS, PostLogistics e outras transportadoras também usam 11 dígitos. Se mais do
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – nomes, países, formato de 11 dígitos (`10`) e 10 dígitos, ligações my.cdek.ru, códigos, textos russos e estados, horas UTC, número canónico e proteção antibot
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – seguimento Qwintry indicando CDEK e o seu número
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – passos CDEK no seguimento DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – outras transportadoras de 11 dígitos, ordem de consulta e serviços de seguimento, cópias ParcelsApp, passagens de entrega e Belpost na Bielorrússia
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – outras transportadoras de 11 dígitos, ordem de consulta e serviços de seguimento, passagens de entrega e Belpost na Bielorrússia
 :::

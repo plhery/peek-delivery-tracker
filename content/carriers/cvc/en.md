@@ -35,7 +35,7 @@ Peek reads CVC's own tracker and shows each line in CVC's Bulgarian words, sorte
 | `Приета за разнос` | "Out for delivery" | It's on the delivery round. |
 | `Доставена`, `Доставена на …` | "Delivered" | Delivered, to you or someone who took it for you. |
 
-A line Peek's code doesn't know keeps the status before it, with CVC's words. When CVC's tracker doesn't know the number, it answers `Пратката не е открита!` (shipment not found). If CVC's tracker fails, Peek can also ask tracking services, such as ParcelsApp, Ship24 and 17TRACK, and show the history of the first one that has the parcel, in that service's words.
+A line Peek's code doesn't know keeps the status before it, with CVC's words. When CVC's tracker doesn't know the number, it answers `Пратката не е открита!` (shipment not found). If CVC's tracker fails, Peek can also ask tracking services, such as Ship24 and 17TRACK, and show the history of the first one that has the parcel, in that service's words.
 
 Before CVC has a line, Peek shows "Checking for updates" while it asks, then "Waiting for CVC". If two checks in a row fail, the parcel still shows "Waiting for CVC", and its page says "CVC couldn’t be reached yet. Peek keeps trying." More in [tracking statuses explained](guide:tracking-statuses).
 
@@ -71,7 +71,7 @@ On a parcel you've already added, use "Change carrier". For CVC, Peek takes 1 to
 
 If you leave the carrier to Peek, it looks the number up with tracking services. If they show the parcel moving and name CVC as its carrier, Peek files the parcel under CVC by itself.
 
-**What you see.** The status, and each line of CVC's tracker with its date and time, read as Bulgarian time. CVC's tracker gives no place, expected day, pickup point or weight. "Open the CVC website" on the parcel's page opens the number on CVC's own tracker, in Bulgarian. If a tracking service shows the history instead, the link opens that service's page, as "Open the ParcelsApp website", for example.
+**What you see.** The status, and each line of CVC's tracker with its date and time, read as Bulgarian time. CVC's tracker gives no place, expected day, pickup point or weight. "Open the CVC website" on the parcel's page opens the number on CVC's own tracker, in Bulgarian. If a tracking service shows the history instead, the link opens that service's page, as "Open the Ship24 website", for example.
 
 **Another carrier.** If CVC's tracker doesn't know the number, Peek also asks, in the parcel's first 30 days, the carriers whose number shapes fit yours. If one of them shows the parcel moving under that number, Peek moves the parcel there and says "Swapped automatically from CVC".
 

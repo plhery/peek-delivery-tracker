@@ -22,7 +22,7 @@ Im Peek-Katalog ist kein Nummernformat für Transpress hinterlegt, und der Trans
 
 ## Was Transpress-Sendungsstatus in Peek bedeuten
 
-Peek fragt den Transpress-Tracker nicht direkt ab und kennt daher keine eigenen Transpress-Texte. Stattdessen fragt es Tracking-Dienste wie ParcelsApp, Ship24 und 17TRACK ab und übernimmt den Verlauf des ersten Dienstes, der das Paket kennt — jede Zeile im Wortlaut dieses Dienstes. Ein Dienst kann hinter dem eigenen Transpress-Tracker zurückliegen. Peek ordnet jede Zeile einem seiner eigenen Status zu:
+Peek fragt den Transpress-Tracker nicht direkt ab und kennt daher keine eigenen Transpress-Texte. Stattdessen fragt es Tracking-Dienste wie Ship24 und 17TRACK ab und übernimmt den Verlauf des ersten Dienstes, der das Paket kennt — jede Zeile im Wortlaut dieses Dienstes. Ein Dienst kann hinter dem eigenen Transpress-Tracker zurückliegen. Peek ordnet jede Zeile einem seiner eigenen Status zu:
 
 | Peek zeigt | Was das für dich bedeutet |
 | --- | --- |

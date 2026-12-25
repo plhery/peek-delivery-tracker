@@ -95,7 +95,7 @@ On a parcel you've already added, use "Change carrier". A parcel added without a
 
 **Another number for the same order.** If you track a number CDEK has linked to an order, such as a postal number from abroad, CDEK answers with its own order number. Peek lists that one last, as "CDEK tracks this as".
 
-**When CDEK doesn't answer.** CDEK's sites can block automated lookups. Then Peek asks tracking services: ParcelsApp, Ship24 and 17TRACK. ParcelsApp's copy of CDEK's scans names the legs of the trip rather than CDEK's steps, and may give only each scan's day. When CDEK answers again, Peek goes back to it.
+**When CDEK doesn't answer.** CDEK's sites can block automated lookups. Then Peek asks tracking services: Ship24 and 17TRACK. When CDEK answers again, Peek goes back to it.
 
 **A number another carrier has.** If you filed an 11-digit number under CDEK and CDEK doesn't know it, Peek asks other carriers whose numbers have this shape, in the parcel's first 30 days. If one of them shows the parcel moving, Peek moves it there and shows "Swapped automatically from CDEK".
 
@@ -129,5 +129,5 @@ GLS, PostLogistics and other carriers also use 11 digits. If more than one of th
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – names, countries, 11-digit `10…` and `AK…` shapes, the numbers CDEK's tracker takes, my.cdek.ru and www.cdek.ru tracking links, codes, Russian wordings and their stages, what the order page shows and what Peek keeps, exact times, the site tracker's days, browser fallback, the bot check, the order's own number
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry's tracker naming CDEK and its number
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – CDEK's steps for the last part of the trip on DobroPost's tracker
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit and `AK` shapes and the order they are asked in, the order of tracking services, ParcelsApp's copies of CDEK's scans, hand-offs, Belpost for postal numbers in Belarus
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit and `AK` shapes and the order they are asked in, the order of tracking services, hand-offs, Belpost for postal numbers in Belarus
 :::

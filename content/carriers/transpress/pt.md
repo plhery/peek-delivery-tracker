@@ -22,7 +22,7 @@ O catálogo do Peek não inclui nenhum formato de número para a Transpress, e o
 
 ## O que significam os estados Transpress no Peek
 
-O Peek não consulta diretamente o site da Transpress, pelo que o seu código não contém textos próprios da Transpress. Consulta serviços de seguimento como ParcelsApp, Ship24 e 17TRACK e mostra o histórico do primeiro que encontrar a encomenda, cada linha nas palavras desse serviço. Um serviço pode atrasar-se face ao seguimento oficial da Transpress. O Peek classifica cada linha num dos seus estados:
+O Peek não consulta diretamente o site da Transpress, pelo que o seu código não contém textos próprios da Transpress. Consulta serviços de seguimento como Ship24 e 17TRACK, e mostra o histórico do primeiro que encontrar a encomenda, cada linha nas palavras desse serviço. Um serviço pode atrasar-se face ao seguimento oficial da Transpress. O Peek classifica cada linha num dos seus estados:
 
 | O Peek mostra | O que significa para si |
 | --- | --- |

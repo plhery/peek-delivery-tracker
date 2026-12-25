@@ -51,7 +51,7 @@ Before you build on it:
 
 - **It answers one lookup at a time.** Storing parcels and checking them again are up to you: that's the part Peek adds.
 - **Some carrier sites only answer a browser.** For those, it needs a Chromium it drives through optional packages, or its TRAWL browser service. The Docker image ships Chromium.
-- **Fallbacks are opt-in.** Only UPU is on by default; ParcelsApp, Ship24, 17TRACK, Postal Ninja and Track718 wait until you enable them, and each one you enable receives the tracking number.
+- **Fallbacks are opt-in.** Only UPU is on by default; Ship24, 17TRACK, Postal Ninja and Track718 wait until you enable them, and each one you enable receives the tracking number.
 - **A lookup sends the number to the carrier**, with the postcode, link or phone digits when the carrier asks. There's no telemetry.
 
 ## Can I host my own Peek?

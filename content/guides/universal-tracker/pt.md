@@ -91,7 +91,7 @@ Para leres um número por tua conta, vê [como saber qual é a transportadora pe
 - **Os dados da transportadora**, com as condições dela.
 - **O site da transportadora**, lido de forma automática. No Google Play, a app da ParcelsApp diz que mostra informação dos sites oficiais dos serviços postais nacionais.
 - **Um aviso pago, enviado pela transportadora.** A Parcel diz que as novidades enviadas pela própria transportadora costumam chegar em menos de 10 minutos, mas que a maioria dessas transportadoras lhe cobra cada entrega seguida.
-- **Outro serviço de seguimento.** O seguimento do PayPal funciona com a AfterShip. O aviso de privacidade do Peek nomeia a ParcelsApp, a Ship24, o 17TRACK e a União Postal Universal entre os serviços a que pergunta quando é preciso.
+- **Outro serviço de seguimento.** O seguimento do PayPal funciona com a AfterShip. O aviso de privacidade do Peek nomeia a Ship24, o 17TRACK e a União Postal Universal entre os serviços a que pergunta quando é preciso.
 - **A loja.** A app Carteira «mostra as informações fornecidas pelo comerciante».
 
 ### Porque é que dois serviços podem mostrar coisas diferentes

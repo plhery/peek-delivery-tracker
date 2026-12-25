@@ -95,7 +95,7 @@ Per decifrare un codice da solo, vedi [come capire il corriere dal numero di tra
 - **Il flusso dati del corriere**, alle sue condizioni.
 - **Il sito del corriere**, letto in automatico. Secondo la sua scheda su Google Play, l'app Android di ParcelsApp «mostra informazioni dai siti ufficiali dei servizi postali nazionali».
 - **Una notifica a pagamento.** Parcel dice che le notifiche in tempo reale inviate dal corriere di solito arrivano entro 10 minuti, ma che la maggior parte di questi corrieri gli fa pagare ogni consegna seguita.
-- **Un altro tracker.** PayPal scrive che gli aggiornamenti del suo tracciamento pacchi «sono forniti da Aftership». L'informativa privacy di Peek cita ParcelsApp, Ship24, 17TRACK e l'Unione postale universale tra i servizi che interroga quando serve.
+- **Un altro tracker.** PayPal scrive che gli aggiornamenti del suo tracciamento pacchi «sono forniti da Aftership». L'informativa privacy di Peek cita Ship24, 17TRACK e l'Unione postale universale tra i servizi che interroga quando serve.
 - **Il negozio.** Apple Wallet mostra le informazioni fornite dai rivenditori.
 
 ### Perché due tracker mostrano cose diverse

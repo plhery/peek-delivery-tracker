@@ -87,7 +87,7 @@ Para leer un número por tu cuenta, mira [los formatos de número de seguimiento
 - **Los datos del transportista**, con sus condiciones.
 - **La web del transportista**, leída de forma automática. En Google Play, Parcels dice que muestra «información de los sitios web oficiales de los servicios postales nacionales».
 - **Avisos que manda el propio transportista, y que se pagan.** Parcel dice que esas novedades no suelen tardar más de 10 minutos, pero que la mayoría de esos transportistas le cobran por cada envío que sigue.
-- **Otro localizador.** El seguimiento de PayPal funciona con AfterShip. El aviso de privacidad de Peek nombra ParcelsApp, Ship24, 17TRACK y la Unión Postal Universal entre los servicios a los que pregunta cuando hace falta.
+- **Otro localizador.** El seguimiento de PayPal funciona con AfterShip. El aviso de privacidad de Peek nombra Ship24, 17TRACK y la Unión Postal Universal entre los servicios a los que pregunta cuando hace falta.
 - **La tienda.** Cartera «muestra la información que ha proporcionado el comercio».
 
 ### Por qué dos localizadores no dicen lo mismo

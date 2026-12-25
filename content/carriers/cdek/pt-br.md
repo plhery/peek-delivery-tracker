@@ -93,7 +93,7 @@ Em uma encomenda já adicionada, use "Trocar transportadora". Uma encomenda adic
 
 **Outro número para o mesmo pedido.** Se você rastrear um código que a CDEK vinculou a um pedido, como um número postal do exterior, a CDEK responde com o próprio número de pedido dela. O Peek o exibe por último, como "CDEK rastreia com o código".
 
-**Quando a CDEK não responde.** Os sites da CDEK podem bloquear consultas automatizadas. Nesses casos, o Peek consulta serviços de rastreamento: ParcelsApp, Ship24 e 17TRACK. A cópia do ParcelsApp para leituras da CDEK descreve os trechos da viagem em vez das etapas da CDEK e pode trazer apenas a data de cada leitura. Quando a CDEK volta a responder, o Peek retorna a ela.
+**Quando a CDEK não responde.** Os sites da CDEK podem bloquear consultas automatizadas. Nesses casos, o Peek consulta serviços de rastreamento: Ship24 e 17TRACK. Quando a CDEK volta a responder, o Peek retorna a ela.
 
 **Número pertencente a outra transportadora.** Se você classificou um código de 11 dígitos como CDEK e a CDEK não o conhece, o Peek consulta outras transportadoras compatíveis nos primeiros 30 dias da encomenda. Se uma delas mostrar movimentação, o Peek transfere para lá e exibe "Transportadora trocada automaticamente (antes: CDEK)".
 
@@ -127,5 +127,5 @@ GLS, PostLogistics e outras transportadoras também usam 11 dígitos. Se mais de
 - [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – nomes, países, formato de 11 dígitos e correspondência fraca, códigos aceitos pelo rastreador da CDEK, links de my.cdek.ru, códigos de etapa, textos em russo e fases, o que a página do pedido exibe e o que o Peek mantém, horários exatos, número próprio do pedido, bloqueio antibot
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – rastreador da Qwintry informando CDEK e seu número
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – etapas da CDEK na parte final da viagem no rastreador da DobroPost
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – transportadoras que compartilham o formato de 11 dígitos e ordem de consulta, ordem dos serviços de rastreamento, cópias do ParcelsApp para a CDEK, transferências, Belpost para números postais em Belarus
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – transportadoras que compartilham o formato de 11 dígitos e ordem de consulta, ordem dos serviços de rastreamento, transferências, Belpost para números postais em Belarus
 :::

@@ -54,7 +54,7 @@ Le site de Xuchuan n’existe plus et Peek ne connaît pas d’autre contact. Si
 
 Pour suivre le colis sous Xuchuan, appuie sur « Changer » : Xuchuan International Logistics figure sous « Correspond à ce numéro », et taper « Xuchuan » ou « 旭川 » le trouve aussi. Si tu laisses le choix à Peek et que les services nomment Xuchuan avec des scans montrant que le colis avance, Peek nomme Xuchuan pour toi.
 
-Xuchuan n’a pas de suivi propre que Peek puisse lire. Peek interroge donc tour à tour ParcelsApp, Ship24 et 17TRACK et garde le premier qui connaît le colis. Il affiche le statut et l’historique détenus par ce service, dans ses mots. Cet historique peut avoir du retard sur celui du transporteur final, et rester vide pour certains colis. Le lien de suivi ouvre la page de ce service pour le numéro. Peek ne transmet ni ton adresse IP ni ton pays à ces services.
+Xuchuan n’a pas de suivi propre que Peek puisse lire. Peek interroge donc tour à tour Ship24 et 17TRACK, et garde le premier qui connaît le colis. Il affiche le statut et l’historique détenus par ce service, dans ses mots. Cet historique peut avoir du retard sur celui du transporteur final, et rester vide pour certains colis. Le lien de suivi ouvre la page de ce service pour le numéro. Peek ne transmet ni ton adresse IP ni ton pays à ces services.
 
 Tant qu’aucun service ne connaît le numéro, le colis affiche « Aucun historique de suivi pour le moment », ou « En attente de Xuchuan International Logistics » une fois Xuchuan sélectionné. Une fois le colis classé sous Xuchuan, un service peut nommer le transporteur qui prend le relais avec son propre numéro. Si Peek peut lire le suivi de ce transporteur, il l’interroge aussi. Dès que ce transporteur a un scan au moins aussi récent que le plus récent dans l’historique, Peek suit le colis chez lui tout en conservant les scans précédents. Le colis affiche « Livraison par » suivi du nom de ce transporteur ; tant que ce transporteur a seulement été prévenu de l’arrivée du colis, il affiche « Annoncé à …, pas encore reçu ».
 
@@ -68,7 +68,7 @@ Un commissionnaire de transport basé à Xiamen, dans le Fujian, appelé 旭川�
 
 ### Xuchuan a-t-il une page de suivi ?
 
-Non. Il n’a pas de suivi propre et son site n’existe plus. Colle plutôt le numéro dans Peek : il interroge ParcelsApp, Ship24 et 17TRACK.
+Non. Il n’a pas de suivi propre et son site n’existe plus. Colle plutôt le numéro dans Peek : il interroge Ship24 et 17TRACK.
 
 ### À quoi ressemble un numéro de suivi Xuchuan ?
 

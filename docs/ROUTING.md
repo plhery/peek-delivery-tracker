@@ -771,10 +771,10 @@ delivery too, but for a number nobody has seen, a postcode awaited, a label with
 7 days, which keep their own cadence (table above), and a return followed for 3 days (below):
 nobody would hear of a new scan before they look, and a look checks it. Opening the
 apps or a link puts it back on its cadence at the next run, and so does turning its
-notifications on; turned off, it waits 6 hours from its last check
-([`unwatched_package_ids`](../supabase/migrations/20261116014500_link_alerts_read_once.sql), read in
-pages by id: the database's API ends each answer at its row limit, and a parcel left past it
-would keep the cadence of one someone is waiting for).
+notifications on; turned off, it waits 6 hours from its last check. A run reads the parcels someone
+waits for ([`waiting_package_ids`](../supabase/migrations/20261117171000_waiting_parcels.sql), in
+pages by id: the database's API ends each answer at its row limit), and nobody waits for any other
+open, unarchived one.
 
 A parcel is **on screen** for 15 minutes after the account's apps or one of its links read it:
 an open page reads at least every 10 minutes. A page or app out of sight says so (`hidden=true`
@@ -782,10 +782,9 @@ on the read): a web page in a background tab keeps reading, so its title can cou
 and the Mac menu bar reloads its deliveries with the window closed, but those reads record no
 opening and queue no check. A parcel is checked up to every 10 minutes,
 and on the last mile every 2 or 5, only while it is on screen, or while an alert is on and it is
-out for delivery or expected today; any other parcel someone waits for is checked hourly
-([`waiting_package_ids`](../supabase/migrations/20261117171000_waiting_parcels.sql), read in
-pages as the unwatched ones are; a parcel neither list holds, or every parcel when the list
-cannot be read, keeps the cadence of one on screen). Opening a link counts as on screen.
+out for delivery or expected today; any other parcel someone waits for is checked hourly.
+An archived parcel on the schedule for a shared link's alert, or every parcel when the list
+cannot be read, keeps the cadence of one on screen. Opening a link counts as on screen.
 Opened after more than 15 minutes out of sight, the account's apps get the checks the schedule then owes their parcels
 out for delivery today or expected today brought forward, at most five, those out for delivery first: the read that
 records the opening queues them, and the readers' lane takes them at once rather than leave them to the next run, behind

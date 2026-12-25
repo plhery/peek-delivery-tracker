@@ -10,7 +10,7 @@ import { idlePollDelay, secondsUntilNextSync, syncWindowStart, workerPollDelay }
 import { deployedVersion } from './reviewQueues';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
 import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, type WaitingReleaseCheck } from './supabase';
-import { withListedParcels } from '../test/listedParcels';
+import { onScreenBut, withListedParcels } from '../test/listedParcels';
 import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
@@ -1869,8 +1869,7 @@ function fakeClient(packages: JsonObject[] = []) {
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]),
     finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
-    listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
-    listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
+    listWaitingPackages: vi.fn().mockResolvedValue(onScreenBut()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
     autoLinkPackages: vi.fn().mockResolvedValue(0),
     reopenScanAnnouncements: vi.fn(async (_packageId: string, ids: string[]) => ids.length),
@@ -5896,7 +5895,7 @@ describe('TrackingSyncService', () => {
       parcel('tied', 'TEST0005', '09:55:00', null),
       parcel('just due', 'TEST0004', '10:01:00', null),
     ]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['unread']);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('unread'));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T10:12:00Z'));
     await expect(service.sync()).resolves.not.toHaveProperty('lookups_left');
@@ -5945,7 +5944,7 @@ describe('TrackingSyncService', () => {
       last_event_at: '2026-09-08T09:00:00Z' };
     client.listUnfiledOneOffPackages.mockResolvedValue([{ ...due, carrier: 'unknown', id: 'unfollowed', user_id: null, one_off: true,
       created_at: '2026-09-05T10:00:00Z', archived_at: null, last_synced_at: '2026-09-09T02:00:00Z', carrier_data: { routing } }]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['unread', 'unfollowed']);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('unread', 'unfollowed'));
     const recorded = vi.spyOn(metrics, 'recordScheduledBacklog');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T10:12:00Z'));
@@ -6032,7 +6031,7 @@ describe('TrackingSyncService', () => {
       tracking_number: 'TEST1234', sync_status: 'ok', id: 'opened', user_id: null, one_off: true, last_synced_at: '2026-09-09T08:00:00Z' }]);
     // Nobody reads it at 10:12, so it is checked every 6 hours: not due. Its link is opened before the run at 10:14, which
     // checks it every 10 minutes, as it would have from 08:10 had anyone read it.
-    client.listUnwatchedPackageIds.mockResolvedValueOnce(['opened']).mockResolvedValue([]);
+    client.listWaitingPackages.mockResolvedValueOnce(onScreenBut('opened'));
     let now = new Date('2026-09-09T10:12:00Z');
     const recorded = vi.spyOn(metrics, 'recordScheduledBacklog');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
@@ -6083,11 +6082,11 @@ describe('TrackingSyncService', () => {
     };
     const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
     const client = fakeClient([]);
-    const unwatched = pending<string[]>();
+    const waiting = pending<Map<string, string>>();
     const active = pending<JsonObject[]>();
     const followed = pending<JsonObject[]>();
     const unfiled = pending<JsonObject[]>();
-    client.listUnwatchedPackageIds.mockReturnValue(unwatched.promise);
+    client.listWaitingPackages.mockReturnValue(waiting.promise);
     client.listActivePackages.mockReturnValue(active.promise);
     client.listFollowedOneOffPackages.mockReturnValue(followed.promise);
     client.listUnfiledOneOffPackages.mockReturnValue(unfiled.promise);
@@ -6097,7 +6096,7 @@ describe('TrackingSyncService', () => {
     const run = service.sync().finally(() => { settled = true; });
     await tick();
     // All four are read before any answers; the shared alerts wait for the parcels they are among.
-    expect(client.listUnwatchedPackageIds).toHaveBeenCalledOnce();
+    expect(client.listWaitingPackages).toHaveBeenCalledOnce();
     expect(client.listActivePackages).toHaveBeenCalledOnce();
     expect(client.listFollowedOneOffPackages).toHaveBeenCalledOnce();
     expect(client.listUnfiledOneOffPackages).toHaveBeenCalledOnce();
@@ -6105,14 +6104,14 @@ describe('TrackingSyncService', () => {
     active.resolve([{ id: 'archived', archived_at: '2026-09-01T00:00:00Z', user_id: 'user' }]);
     await tick();
     expect(client.sharedAlertPackageIds).toHaveBeenCalledExactlyOnceWith(['archived']);
-    unwatched.resolve([]);
+    waiting.resolve(new Map());
     followed.resolve([]);
     unfiled.resolve([]);
     await expect(run).resolves.toMatchObject({ checked: 0 });
 
     // A read that fails fails the run, once the others are in.
-    const lateUnwatched = pending<string[]>();
-    client.listUnwatchedPackageIds.mockReturnValue(lateUnwatched.promise);
+    const lateWaiting = pending<Map<string, string>>();
+    client.listWaitingPackages.mockReturnValue(lateWaiting.promise);
     client.listActivePackages.mockRejectedValue(new Error('timeout'));
     client.listFollowedOneOffPackages.mockResolvedValue([]);
     client.listUnfiledOneOffPackages.mockResolvedValue([]);
@@ -6121,7 +6120,7 @@ describe('TrackingSyncService', () => {
     failing.catch(() => undefined);
     await tick();
     expect(settled).toBe(false);
-    lateUnwatched.resolve([]);
+    lateWaiting.resolve(new Map());
     await expect(failing).rejects.toThrow('timeout');
   });
 
@@ -6138,7 +6137,7 @@ describe('TrackingSyncService', () => {
       ...waited.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T09:40:00Z' })),
       ...unread.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T00:00:00Z' })),
     ]);
-    client.listUnwatchedPackageIds.mockResolvedValue(unread);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut(...unread));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-10T10:00:00Z'));
     await expect(service.sync()).resolves.toMatchObject({ checked: LOOKUPS, lookups_left: true });
@@ -6296,7 +6295,7 @@ describe('TrackingSyncService', () => {
     const client = fakeClient([owned]);
     client.listFollowedOneOffPackages.mockResolvedValue([lookup('followed')]);
     client.listUnfiledOneOffPackages.mockResolvedValue([lookup('unfiled')]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['followed', 'unfiled']);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('followed', 'unfiled'));
     const failure = new Error('unavailable');
     client.listSyncCandidates.mockImplementation(async (ids) => { if (ids.includes('owned')) return [owned]; throw failure; });
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
@@ -6333,7 +6332,7 @@ describe('TrackingSyncService', () => {
       const client = fakeClient();
       client.listFollowedOneOffPackages.mockResolvedValue(followed);
       client.listUnfiledOneOffPackages.mockResolvedValue(unfiled);
-      client.listUnwatchedPackageIds.mockResolvedValue([...unfiled, ...followed].map((parcel) => String(parcel.id)));
+      client.listWaitingPackages.mockResolvedValue(new Map());
       const now = new Date(at);
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
         { fetch: vi.fn(), fetchUniversal: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
@@ -6374,8 +6373,7 @@ describe('TrackingSyncService', () => {
       const client = fakeClient();
       client.listFollowedOneOffPackages.mockResolvedValue(followed);
       client.listUnfiledOneOffPackages.mockResolvedValue(unfiled);
-      client.listUnwatchedPackageIds.mockResolvedValue([...unfiled, ...followed].map((parcel) => String(parcel.id))
-        .filter((id) => !watched.includes(id)));
+      client.listWaitingPackages.mockResolvedValue(new Map(watched.map((id) => [id, 'on_screen'])));
       const now = new Date(at);
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
         { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }), fetchUniversal: vi.fn().mockResolvedValue({ status: 'in_transit' }) },
@@ -6526,13 +6524,13 @@ describe('TrackingSyncService', () => {
       last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok' };
     const client = fakeClient([{ ...parcel, id: 'owned', user_id: 'a' }]);
     client.listFollowedOneOffPackages.mockResolvedValue([{ ...parcel, id: 'one-off', user_id: null, one_off: true }]);
-    client.listUnwatchedPackageIds.mockResolvedValue(unwatched ? ['owned', 'one-off'] : ['another']);
+    client.listWaitingPackages.mockResolvedValue(unwatched ? new Map([['another', 'on_screen']]) : onScreenBut('another'));
     const now = new Date(`2026-09-09T${time}Z`);
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
     await expect(service.sync()).resolves.toMatchObject({ checked });
     // Opened within the last hour is watched; a one-off parcel is still followed for 24 hours.
-    expect(client.listUnwatchedPackageIds).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 3_600_000));
+    expect(client.listWaitingPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 3_600_000), new Date(now.getTime() - 900_000));
     expect(client.listFollowedOneOffPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 86_400_000));
     // A manual refresh is never held back by it.
     if (!checked) await expect(service.syncPackage({ ...parcel, id: 'owned', user_id: 'a' })).resolves.toMatchObject({ checked: 1 });
@@ -6556,8 +6554,7 @@ describe('TrackingSyncService', () => {
     const parcel = { id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: ON_THE_HOUR,
       last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok', ...patch };
     const client = fakeClient([parcel]);
-    client.listUnwatchedPackageIds.mockResolvedValue(waiting ? [] : ['owned']);
-    if (waiting) client.listWaitingPackages.mockResolvedValue(new Map([['owned', waiting]]));
+    client.listWaitingPackages.mockResolvedValue(new Map(waiting ? [['owned', waiting]] : []));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await expect(service.sync()).resolves.toMatchObject({ checked });
@@ -6576,8 +6573,8 @@ describe('TrackingSyncService', () => {
     { name: 'out for delivery, opened in the last hour', waiting: 'opened', stage: 'out_for_delivery', time: '10:10:00', checked: 0 },
     { name: 'opened in the last hour', waiting: 'opened', time: '10:10:00', checked: 0 },
     { name: 'opened in the last hour', waiting: 'opened', time: '11:00:00', checked: 2 },
-    // One the list leaves out keeps the cadence of one on screen.
-    { name: 'the list leaves out', waiting: undefined, time: '10:10:00', checked: 2 },
+    // Nobody waits for one the list leaves out.
+    { name: 'the list leaves out', waiting: undefined, time: '11:00:00', checked: 0 },
   ] as const)('checks a parcel $name at $time: $checked checks', async ({ waiting, stage = 'in_transit', expected, time, checked }) => {
     const parcel = { carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR, expected_delivery: expected,
       last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok' };
@@ -6593,6 +6590,24 @@ describe('TrackingSyncService', () => {
       new Date(now.getTime() - 900_000));
     // Opening a link queues a check at the cadence of one on screen.
     expect(isOpenedParcelSyncDue({ ...parcel, id: 'one-off', one_off: true }, now)).toBe(true);
+  });
+
+  // The list names open parcels alone: archived with a shared link's alert on, one keeps its cadence. A held return and a
+  // delivery its carrier has yet to make are open.
+  it.each([
+    { name: 'archived, a link it was shared by alerting', patch: { archived_at: '2026-09-08T10:00:00Z' }, shared: ['owned'], time: '10:10:00', checked: 1 },
+    { name: 'held on its way back', patch: { current_stage: 'returned', carrier_data: { return_held: true } }, time: '11:00:00', checked: 0 },
+    { name: 'held on its way back', patch: { current_stage: 'returned', carrier_data: { return_held: true } }, time: '16:00:00', checked: 1 },
+    { name: 'to be delivered', patch: { current_stage: 'delivered', last_status_text: 'TO_BE_DELIVERED' }, time: '11:00:00', checked: 0 },
+    { name: 'to be delivered', patch: { current_stage: 'delivered', last_status_text: 'TO_BE_DELIVERED' }, time: '16:00:00', checked: 1 },
+  ])('checks a parcel $name that the list does not name at $time: $checked checks', async ({ patch, shared = [], time, checked }) => {
+    const client = fakeClient([{ id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: ON_THE_HOUR,
+      last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok', ...patch }]);
+    client.sharedAlertPackageIds.mockResolvedValue(new Set(shared));
+    client.listWaitingPackages.mockResolvedValue(new Map());
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
   it('checks every parcel as one on screen when the parcels someone waits for cannot be read', async () => {
@@ -6802,8 +6817,7 @@ describe('TrackingSyncService', () => {
     const client = fakeClient([{ ...parcel, id: 'owned', user_id: 'a' }]);
     client.listFollowedOneOffPackages.mockResolvedValue(['opened', 'unopened'].map((id) => ({ ...parcel, id, user_id: null, one_off: true })));
     // A lookup without an account that nobody opened in the last hour waits 6 hours, overnight too.
-    client.listUnwatchedPackageIds.mockResolvedValue(['unopened']);
-    client.listWaitingPackages.mockResolvedValue(new Map([['owned', 'alert']]));
+    client.listWaitingPackages.mockResolvedValue(new Map([['owned', 'alert'], ['opened', 'on_screen']]));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await expect(service.sync()).resolves.toMatchObject({ checked: checked.length });
@@ -7193,18 +7207,6 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(0);
     expect(client.listRedetectionCandidates).toHaveBeenCalledTimes(2);
     expect(client.enqueueSyncJob).not.toHaveBeenCalled();
-  });
-
-  it('keeps every parcel on the full cadence when the unwatched ones cannot be listed', async () => {
-    const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
-    const client = fakeClient([{ id: 'a1', user_id: 'a', carrier: 'swiss-post', current_stage: 'in_transit',
-      tracking_number: 'TEST1234', last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok' }]);
-    const failure = new Error('function unavailable');
-    client.listUnwatchedPackageIds.mockRejectedValue(failure);
-    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
-      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T10:10:00Z'));
-    await expect(service.sync()).resolves.toMatchObject({ checked: 1, unchanged: 1 });
-    expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'tracking', operation: 'list_unwatched_packages' });
   });
 
   it('leaves a parcel whose every source waits its turn until then, but not a link opened or a refresh by hand', async () => {
@@ -7611,7 +7613,7 @@ describe('TrackingSyncService', () => {
     const check = async (parcels: JsonObject[], at: string, watched = false) => {
       const client = fakeClient();
       client.listFollowedOneOffPackages.mockResolvedValue(parcels);
-      client.listUnwatchedPackageIds.mockResolvedValue(watched ? [] : parcels.map((parcel) => String(parcel.id)));
+      client.listWaitingPackages.mockResolvedValue(watched ? onScreenBut() : new Map());
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
         { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(at));
       return (await service.sync()).checked;
@@ -7674,7 +7676,7 @@ describe('TrackingSyncService', () => {
       const client = fakeClient();
       client.listFollowedOneOffPackages.mockResolvedValue(followed ? [parcel] : []);
       client.listUnfiledOneOffPackages.mockResolvedValue(followed ? [] : [parcel]);
-      client.listUnwatchedPackageIds.mockResolvedValue([String(parcel.id)]);
+      client.listWaitingPackages.mockResolvedValue(new Map());
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
         { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(at));
       return (await service.sync()).checked;
@@ -15260,7 +15262,7 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
       // The second run finds the first one checked, and another account's parcel just due.
       .mockResolvedValueOnce([parcel('b'), parcel('c', { last_synced_at: '2026-09-04T09:55:00Z' })]);
     client.listFollowedOneOffPackages.mockResolvedValue(lookups);
-    client.listUnwatchedPackageIds.mockResolvedValue(['unread']);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('unread'));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-04T10:00:00Z'));
     client.syncJobQueuedAhead.mockResolvedValueOnce(-5);
@@ -15363,7 +15365,7 @@ describe('lookups as the scheduled run reads them', () => {
       listUnfiledOneOffPackages: (since: Date, carriers: readonly string[]) => database.listUnfiledOneOffPackages(since, carriers),
       listSyncCandidates: (ids: string[]) => database.listSyncCandidates(ids),
     };
-    client.listUnwatchedPackageIds.mockResolvedValue([...followed, ...unfiled].map((row) => String(row.id)).filter((id) => !watched.includes(id)));
+    client.listWaitingPackages.mockResolvedValue(new Map(watched.map((id) => [id, 'on_screen'])));
     await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at)).sync();
     reads = request.mock.calls.map(([path]) => decodeURIComponent(path));
     return client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id);

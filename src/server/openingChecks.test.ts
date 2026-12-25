@@ -68,7 +68,6 @@ describe('a check an opening brought forward', () => {
       listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
       waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
       listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-      listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
       listWaitingPackages: vi.fn(async () => new Map(rows.map((row) => [String(row.id), 'on_screen']))),
       sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
       autoLinkPackages: vi.fn().mockResolvedValue(0),

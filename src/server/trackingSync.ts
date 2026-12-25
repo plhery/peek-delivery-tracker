@@ -1297,7 +1297,8 @@ function windowStart(at: number, minutes: number): number {
 
 interface ScheduleContext {
   /**
-   * Nobody is waiting for the parcel, so it is checked every UNWATCHED_HOURS, even out for delivery, once the
+   * Nobody is waiting for the parcel: no notification can reach anyone about it and nobody opened it in the last
+   * hour. The run's list of those someone waits for leaves it out (`canBeWaitedFor`), so it is checked every UNWATCHED_HOURS, even out for delivery, once the
    * slower cadences that hold whoever waits for it have had their say.
    */
   unwatched?: boolean;
@@ -1311,8 +1312,8 @@ interface ScheduleContext {
   opened?: boolean;
   /**
    * Why someone waits for the parcel, from the run's list (waitingPackages): its page or the account's apps on
-   * screen, an alert on, or a read in the last hour alone. A parcel the list leaves out, someone waits for or not
-   * (`unwatched`), keeps the cadence of one on screen, as every parcel does when the list cannot be read.
+   * screen, an alert on, or a read in the last hour alone. One the list never names, such as an archived one, keeps the
+   * cadence of one on screen, as every parcel does when the list cannot be read.
    */
   waiting?: Waiting;
 }
@@ -1353,6 +1354,15 @@ function scheduleReadsRows(parcel: JsonObject, now: Date): boolean {
   const active = isRecord(parcel.carrier_data) ? parcel.carrier_data.active_tracking_carrier : undefined;
   const carrier = deliveringCarrier(parcel);
   return pageClock(carrier) || (typeof active === 'string' && active !== carrier);
+}
+
+/**
+ * Whether the list of the parcels someone waits for (`waiting_package_ids`) names the parcel when someone does: open, a
+ * held return among them, and not archived. Whoever changes which parcels that function lists changes this too.
+ */
+function canBeWaitedFor(parcel: JsonObject): boolean {
+  return parcel.archived_at == null && (!['delivered', 'returned'].includes(String(parcel.current_stage))
+    || parcel.last_status_text === 'TO_BE_DELIVERED' || returnHeld(parcel));
 }
 
 /** Whether the parcel's cadence checks it now (scheduledSyncDue). */
@@ -2794,8 +2804,7 @@ export class TrackingSyncService {
       const started = performance.now();
       // The lists the run starts from are read at once: none needs another's answer but the shared
       // alerts, which need the parcels, so the run waits for the slowest rather than for them all.
-      const [unwatched, waitedFor, { active, shared }, lookupLists, releaseJobs] = await allRead([
-        this.unwatchedPackages(now, context.signal),
+      const [waitedFor, { active, shared }, lookupLists, releaseJobs] = await allRead([
         this.waitingPackages(now, context.signal),
         this.client.listActivePackages().then(async (listed) => {
           const [active, shared] = await allRead([this.withScheduleRows(listed, now), this.sharedAlertPackages(listed, context.signal)]);
@@ -2806,8 +2815,8 @@ export class TrackingSyncService {
       ]);
       for (const [id, check] of this.#broughtForward) if (now.getTime() - check.to > BROUGHT_FORWARD_KEPT_MS) this.#broughtForward.delete(id);
       const schedule = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => scheduledSyncDue(this.scheduledAs(parcel), at, {
-        unwatched: unwatched.has(String(parcel.id)), oneOff, unfollowed, sharedAlerts: shared.has(String(parcel.id)),
-        waiting: waitedFor.get(String(parcel.id)),
+        unwatched: waitedFor !== null && canBeWaitedFor(parcel) && !waitedFor.has(String(parcel.id)),
+        oneOff, unfollowed, sharedAlerts: shared.has(String(parcel.id)), waiting: waitedFor?.get(String(parcel.id)),
       });
       const due = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => schedule(oneOff, unfollowed)(parcel, at) !== false;
       const owned = await keptInTurns(active, (parcel) => due(false)(parcel, now));
@@ -3290,32 +3299,17 @@ export class TrackingSyncService {
   }
 
   /**
-   * The open parcels nobody is waiting for: no notification can reach anyone
-   * about them and nobody opened them in the last hour. When they cannot be
-   * read, every parcel keeps the full cadence.
+   * Why someone waits for each open parcel anyone waits for (listWaitingPackages): nobody waits for another it could
+   * name (`canBeWaitedFor`). Null when it cannot be read: every parcel then keeps the cadence of one on screen.
    */
-  private async unwatchedPackages(now: Date, signal?: AbortSignal): Promise<Set<string>> {
-    try {
-      return new Set(await this.client.listUnwatchedPackageIds(new Date(now.getTime() - WATCHED_AFTER_OPEN_MS)));
-    } catch (error) {
-      signal?.throwIfAborted();
-      captureOperationalError(error, { component: 'tracking', operation: 'list_unwatched_packages' });
-      return new Set();
-    }
-  }
-
-  /**
-   * Why someone waits for each open parcel anyone waits for (listWaitingPackages). When it cannot be read, every
-   * parcel keeps the cadence of one on screen.
-   */
-  private async waitingPackages(now: Date, signal?: AbortSignal): Promise<Map<string, Waiting>> {
+  private async waitingPackages(now: Date, signal?: AbortSignal): Promise<Map<string, Waiting> | null> {
     try {
       return await this.client.listWaitingPackages(new Date(now.getTime() - WATCHED_AFTER_OPEN_MS),
         new Date(now.getTime() - ON_SCREEN_MS));
     } catch (error) {
       signal?.throwIfAborted();
       captureOperationalError(error, { component: 'tracking', operation: 'list_waiting_packages' });
-      return new Map();
+      return null;
     }
   }
 

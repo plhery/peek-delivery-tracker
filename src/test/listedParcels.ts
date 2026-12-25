@@ -1,4 +1,5 @@
 import { vi, type Mock } from 'vitest';
+import type { Waiting } from '../server/supabase';
 
 type Parcel = Record<string, unknown>;
 interface Lists {
@@ -38,4 +39,12 @@ export function withListedParcels<Client extends Lists>(client: Client) {
       (await Promise.all([listActivePackages, listFollowedOneOffPackages, listUnfiledOneOffPackages].map(last))).flat()
         .filter((parcel) => ids.includes(String(parcel.id)))),
   });
+}
+
+/** What `listWaitingPackages` answers when someone has every parcel on screen but these, which nobody waits for. */
+export function onScreenBut(...unwatched: string[]): Map<string, Waiting> {
+  return new (class extends Map<string, Waiting> {
+    override has(id: string): boolean { return !unwatched.includes(id); }
+    override get(id: string): Waiting | undefined { return this.has(id) ? 'on_screen' : undefined; }
+  })();
 }

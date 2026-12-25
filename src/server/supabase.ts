@@ -1448,7 +1448,7 @@ export class SupabaseClient {
 /** How many parcels a page of redetection candidates holds. */
 export const REDETECTION_PAGE = 500;
 /** How many ids a page of the parcels nobody is waiting for holds: the API's row limit. */
-const UNWATCHED_PAGE = 1000;
+const WAITING_PAGE = 1000;
 /** How many parcels a page of scheduled sync candidates holds: the API's row limit. */
 const CANDIDATE_PAGE = 1000;
 /** How many parcels a page of a Friends circle's Passports holds: the API's row limit. */
@@ -1912,35 +1912,16 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * The open parcels nobody is waiting for: no notification can reach anyone
-   * about them, and neither their account's apps nor one of their links were
-   * opened since `openedSince`. They come in pages by id until one adds none:
-   * the database's API ends every answer at its row limit, and a parcel left
-   * past it would be checked as one someone is waiting for.
-   */
-  async listUnwatchedPackageIds(openedSince: Date): Promise<string[]> {
-    const ids = new Set<string>();
-    for (;;) {
-      const after = [...ids].at(-1);
-      const page = rows(await this.request('/rest/v1/rpc/unwatched_package_ids', {
-        method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_after: after ?? null, p_limit: UNWATCHED_PAGE },
-      })).flatMap((row) => typeof row.id === 'string' && !ids.has(row.id) ? [row.id] : []);
-      if (page.length === 0) return [...ids];
-      for (const id of page) ids.add(id);
-    }
-  }
-
-  /**
-   * The open parcels someone is waiting for, the ones listUnwatchedPackageIds leaves out, by id, and why: `on_screen`
-   * when one of their links or their account's apps were read since `onScreenSince`, otherwise `alert` when a
-   * notification can reach someone about them, otherwise `opened`, read since `openedSince` only. They come in pages
-   * by id, as the unwatched ones do.
+   * The open parcels someone is waiting for, by id, and why: `on_screen` when one of their links or their account's
+   * apps were read since `onScreenSince`, otherwise `alert` when a notification can reach someone about them, otherwise
+   * `opened`, read since `openedSince` only. They come in pages by id until one adds none: the database's API ends every
+   * answer at its row limit, and a parcel left past it would be checked as one nobody waits for.
    */
   async listWaitingPackages(openedSince: Date, onScreenSince: Date): Promise<Map<string, Waiting>> {
     const waiting = new Map<string, Waiting>();
     for (;;) {
       const after = [...waiting.keys()].at(-1);
-      const params = query([['select', 'id,on_screen,alerted'], ['order', 'id.asc'], ['limit', String(UNWATCHED_PAGE)],
+      const params = query([['select', 'id,on_screen,alerted'], ['order', 'id.asc'], ['limit', String(WAITING_PAGE)],
         ...(after === undefined ? [] : [['id', `gt.${after}`] as const])]);
       const page = rows(await this.request(`/rest/v1/rpc/waiting_package_ids?${params}`, {
         method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_on_screen_since: onScreenSince.toISOString() },

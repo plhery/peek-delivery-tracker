@@ -4,7 +4,7 @@ import type { CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
 import { TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
-import { withListedParcels } from '../test/listedParcels';
+import { onScreenBut, withListedParcels } from '../test/listedParcels';
 
 vi.mock(import('universal-parcel-scraper'), async (importOriginal) => ({ ...await importOriginal() }));
 afterEach(() => vi.restoreAllMocks());
@@ -23,8 +23,7 @@ function client(packages: JsonObject[]) {
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
-    listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
+    listWaitingPackages: vi.fn().mockResolvedValue(onScreenBut()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
     autoLinkPackages: vi.fn().mockResolvedValue(0),
     reopenScanAnnouncements: vi.fn(async (_id: string, ids: string[]) => ids.length),

@@ -4,7 +4,7 @@ import { NoHistoryError, type CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
 import { isRefreshDue, isTrackingSyncDue, refreshDueAt, refreshHold, TrackingSyncService, trackingSyncDueAt } from './trackingSync';
 import type { JsonObject } from './types';
-import { withListedParcels } from '../test/listedParcels';
+import { onScreenBut, withListedParcels } from '../test/listedParcels';
 
 // A carrier's catalog limit (tracking.refresh.minMinutes) counts from the parcel's last check, whether or not
 // it also sets a wait after a failure: a check late in one clock hour is not followed by another as the next starts.
@@ -17,8 +17,7 @@ function client(packages: JsonObject[], lookups: JsonObject[] = []) {
     listFollowedOneOffPackages: vi.fn().mockResolvedValue(lookups),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
-    listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
+    listWaitingPackages: vi.fn().mockResolvedValue(onScreenBut()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
     autoLinkPackages: vi.fn().mockResolvedValue(0),
     reopenScanAnnouncements: vi.fn(async (_id: string, ids: string[]) => ids.length),

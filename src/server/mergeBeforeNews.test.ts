@@ -3,7 +3,7 @@ import type { CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
 import { TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
-import { withListedParcels } from '../test/listedParcels';
+import { onScreenBut, withListedParcels } from '../test/listedParcels';
 
 // A parcel merges with its other leg before its news goes out, so the merged parcel announces its newest scan once.
 // With two checks at once, the dispatch after one check's merge must not send the news the other check has just
@@ -18,8 +18,7 @@ function client(packages: JsonObject[]) {
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
-    listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
-    listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
+    listWaitingPackages: vi.fn().mockResolvedValue(onScreenBut()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
     autoLinkPackages: vi.fn().mockResolvedValue(0),
     reopenScanAnnouncements: vi.fn(async (_id: string, ids: string[]) => ids.length),

@@ -381,6 +381,8 @@ private struct DeliveryListView: View {
     @State private var pageCovered = false
     /// How often a page was made to give up what it had open over it (`putAway`): the page starts again.
     @State private var pageTurn = 0
+    /// Which of the list's stacks this is: a new one takes its place when its reader has changed under an open page.
+    @State private var stackTurn = 0
     /// The sample parcel, while its page is open from the empty deliveries.
     @State private var sample: Parcel?
     @State private var query = ""
@@ -509,10 +511,12 @@ private struct DeliveryListView: View {
                 if user != nil { navigation = DeliveriesNavigation(); addedParcelID = nil; revealParcelID = nil; parcelBurstID = nil }
             }
             // The demo or an account left: its parcel's page would say that the parcel is gone. One a link just opened
-            // among this device's own stays.
+            // among this device's own stays. The stack is made anew: a page closing as the first screen comes would leave
+            // the list without its bar.
             .onChange(of: session.isGuest) { _, guest in
                 guard guest, let shown = navigation.shown, !store.parcels.contains(where: { $0.id == shown }) else { return }
                 navigation = DeliveriesNavigation()
+                stackTurn += 1
             }
     }
 
@@ -806,6 +810,7 @@ private struct DeliveryListView: View {
                             page($0).id(PageID(parcel: $0, turn: pageTurn)).safeAreaInset(edge: .top, spacing: 0) { DemoModeBar() }
                         }
                 }
+                .id(stackTurn)
             case .sideBySide:
                 NavigationSplitView(columnVisibility: .constant(.all)) {
                     list(layout, leaving: leaving)

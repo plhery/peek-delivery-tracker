@@ -402,6 +402,53 @@ import XCTest
         }
     }
 
+    private enum WayBack: CaseIterable { case exitDemo, signOut, forgetAll, deleteAccount }
+
+    /// Its field and Paste and track open Add after each way back to it taken in Settings, opened from another tab.
+    func testTheFirstScreenOpensAddAfterEveryWayBackToIt() async throws {
+        for tab in 1...2 {
+            for way in WayBack.allCases {
+                let taken = "\(way) on tab \(tab)"
+                let opened = account()
+                try serve(opened)
+                switch way {
+                case .exitDemo: opened.session.enterDemo()
+                case .signOut, .deleteAccount: try await opened.session.verifyCode(email: "test@example.test", code: "123456")
+                case .forgetAll:
+                    opened.session.showWelcome()
+                    _ = try await opened.store.keepOrder(label: "Tent")
+                }
+                try await showTabs(opened, on: tab)
+                try await press { self.onScreen { $0 == self.localizer.text("native.account") } }
+                try await press(localizer.text(way == .exitDemo ? "settings.demoData" : way == .forgetAll ? "peek.onThisDevice" : "settings.accountData"))
+                switch way {
+                case .exitDemo: try await press(localizer.text("native.exitDemo"))
+                case .signOut: try await press(localizer.text("account.signOut"))
+                case .forgetAll:
+                    try await press(localizer.text("door.recents.forgetAll"))
+                    try await answerQuestion(localizer.text("door.recents.forget.yes"))
+                case .deleteAccount:
+                    try await press(localizer.text("account.delete"))
+                    try await answerQuestion(localizer.text("account.deletePermanent"), typing: "test@example.test")
+                    try await wait("The account stayed: \(taken)") { if case .signedOut = opened.session.state { true } else { false } }
+                    try await Task.sleep(for: .milliseconds(700))
+                    opened.session.showWelcome()
+                }
+                try await wait("Settings stayed open: \(taken)") { self.window.rootViewController?.presentedViewController == nil }
+                var buttons = [localizer.text("add.tracking")]
+                // Another app's words on the clipboard would have the system ask first.
+                if !UIPasteboard.general.hasStrings { buttons.append(localizer.text("landing.pasteAndTrack")) }
+                for button in buttons {
+                    try await press { self.onScreen { $0 == button } }
+                    try await wait("\(button) didn't open Add: \(taken)") { self.element("Close") != nil }
+                    try await press("Close")
+                    try await wait("Add stayed open: \(taken)") { self.window.rootViewController?.presentedViewController == nil }
+                }
+                window.rootViewController = nil
+            }
+        }
+    }
+
     /// The picture behind Settings and Sign in took the taps near their edges: each button answers over all of what it
     /// draws, and the picture only under them.
     func testTheFirstScreensButtonsAnswerOverAllOfThem() async throws {
@@ -435,10 +482,83 @@ import XCTest
         try await wait("The demo's parcel is still open") { self.pagesDeep == 1 }
     }
 
+    /// The list a first parcel lands on has its bar, with Add and the account, after the demo was left from a parcel's
+    /// page. An iPad shows the page beside the list, under the same bar.
+    func testTheListHasItsBarAfterTheDemoIsLeftFromAParcelsPage() async throws {
+        let opened = account()
+        try serve(opened)
+        opened.session.showWelcome()
+        try await showTabs(opened, on: 0)
+        // Lost about every other time, so left three times.
+        for _ in 0..<3 {
+            opened.session.enterDemo()
+            try await Task.sleep(for: .seconds(1))
+            // On an iPad the page stands beside the list.
+            if UIDevice.current.userInterfaceIdiom != .pad {
+                let names = opened.store.parcels.compactMap(\.label.nonEmpty)
+                try await press { self.onScreen { card in names.contains { card.contains($0) } } }
+                try await wait("The parcel's page didn't open") { self.pagesDeep == 2 }
+                // Its zoom has ended.
+                try await Task.sleep(for: .seconds(2))
+            }
+            try await tap { self.onScreen { $0.hasSuffix(self.localizer.text("native.exitDemo")) } }
+            try await wait("The first screen didn't come") { self.onScreen { $0 == self.localizer.text("add.tracking") } != nil }
+            try await Task.sleep(for: .seconds(1))
+            XCTAssertFalse(stacks.contains { $0.isNavigationBarHidden }, "A bar was lost")
+        }
+        try await press { self.onScreen { $0 == self.localizer.text("add.tracking") } }
+        try await wait("Add didn't open") { self.typed != nil }
+        typed?.insertText(Self.ups)
+        try await press("Add parcel")
+        try await wait("Add stayed open") { self.window.rootViewController?.presentedViewController == nil }
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(opened.store.parcels.map(\.trackingNumber), [Self.ups])
+        for button in ["app.addParcelAria", "native.account"].map({ localizer.text($0) }) {
+            XCTAssertNotNil(onScreen { $0 == button }, "The list's bar has no \(button): \(accessibilityLabels(window))")
+        }
+    }
+
+    /// Presses as a finger does: on the screen's own beat, where all that the press changes is drawn in one go.
+    private func tap(_ find: @escaping () -> NSObject?) async throws {
+        try await wait("Nothing to tap: \(accessibilityLabels(window))") { find() != nil }
+        await withCheckedContinuation { tapped in
+            Beat {
+                XCTAssertEqual(find()?.accessibilityActivate(), true)
+                tapped.resume()
+            }.wait()
+        }
+    }
+
+    private final class Beat: NSObject {
+        private let act: () -> Void
+
+        init(_ act: @escaping () -> Void) { self.act = act }
+
+        func wait() { CADisplayLink(target: self, selector: #selector(come)).add(to: .main, forMode: .common) }
+
+        @objc private func come(_ link: CADisplayLink) {
+            link.invalidate()
+            act()
+        }
+    }
+
+    /// The field that takes a number in the sheet open now.
+    private var typed: (UIView & UIKeyInput)? {
+        func field(_ view: UIView) -> (UIView & UIKeyInput)? {
+            if view is UITextField || view is UITextView { return view as? UIView & UIKeyInput }
+            return view.subviews.lazy.compactMap(field).first
+        }
+        return window.rootViewController?.presentedViewController.flatMap { field($0.view) }
+    }
+
     private struct Tabs: View {
         @State var tab: Int
+        @EnvironmentObject private var session: SessionStore
 
-        var body: some View { ParcelListView(selection: $tab) }
+        /// The app shows its sign-in screen in place of the tabs once an account is deleted.
+        var body: some View {
+            if case .signedOut = session.state { Color.clear } else { ParcelListView(selection: $tab) }
+        }
     }
 
     private func showTabs(_ opened: Opened, on tab: Int) async throws {
@@ -456,11 +576,13 @@ import XCTest
     }
 
     /// How many pages the deepest stack on screen holds, its first included.
-    private var pagesDeep: Int {
-        func deepest(_ controller: UIViewController) -> Int {
-            max((controller as? UINavigationController)?.viewControllers.count ?? 0, controller.children.map(deepest).max() ?? 0)
+    private var pagesDeep: Int { stacks.map(\.viewControllers.count).max() ?? 0 }
+
+    private var stacks: [UINavigationController] {
+        func all(_ controller: UIViewController) -> [UINavigationController] {
+            (controller as? UINavigationController).map { [$0] + $0.children.flatMap(all) } ?? controller.children.flatMap(all)
         }
-        return window.rootViewController.map(deepest) ?? 0
+        return window.rootViewController.map(all) ?? []
     }
 
     // MARK: - Add over a stubbed service
@@ -525,9 +647,19 @@ import XCTest
             accessToken: "access", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
             refreshToken: "refresh", user: AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
         ))
+        let followed = try JSONEncoder.deliveryTracker.encode(PublicLookupResponse(
+            link: ParcelLink(id: "22222222222A", role: .owner, kind: .lookup, createdAt: "2026-12-05T10:00:00Z", numberShown: true, canKeep: true,
+                             showNumber: false, gift: false, shared: true),
+            key: "key",
+            package: PublicPackage(id: UUID(), trackingNumber: Self.ups, label: "", carrier: .ups, createdAt: "2026-12-05T10:00:00Z", syncStatus: .ok,
+                                   carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: [])
+        ))
         ParcelOrderTestURLProtocol.handler = { request in
             let path = request.url?.path ?? ""
-            if path == "/auth/v1/verify" { return (200, signedIn) }
+            if path == "/auth/v1/verify" || path == "/auth/v1/token" { return (200, signedIn) }
+            if request.httpMethod == "DELETE", path == "/api/account" { return (200, Data(#"{"ok":true}"#.utf8)) }
+            // A guest's number.
+            if request.httpMethod == "POST", path == "/api/public/parcels" { return (201, followed) }
             guard request.httpMethod == "POST", path == "/api/packages" || path.hasSuffix("/number"),
                   let body = ParcelOrderTestURLProtocol.body(of: request).flatMap({ try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }),
                   let number = body["trackingNumber"] as? String else { return (404, Data(#"{"error":"Not found"}"#.utf8)) }
@@ -552,6 +684,7 @@ import XCTest
         return Opened(session: session, store: ParcelStore(
             configuration: configuration, session: session, localizer: localizer, transport: transport,
             device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+            deviceOrders: DeviceOrders(defaults: defaults),
             deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil })
         ))
     }
@@ -584,6 +717,21 @@ import XCTest
         typealias Handler = @convention(block) (UIAlertAction) -> Void
         let handler = try XCTUnwrap(action.value(forKey: "handler"))
         unsafeBitCast(handler as AnyObject, to: Handler.self)(action)
+    }
+
+    /// Answers the question asked over the sheet.
+    private func answerQuestion(_ title: String, typing text: String? = nil) async throws {
+        func question() -> UIAlertController? { window.rootViewController?.presentedViewController?.presentedViewController as? UIAlertController }
+        try await wait("Nothing was asked") { question()?.isBeingPresented == false }
+        let alert = try XCTUnwrap(question())
+        if let text {
+            let field = try XCTUnwrap(alert.textFields?.first)
+            field.text = text
+            field.sendActions(for: .editingChanged)
+            try await wait("\(title) stayed off") { alert.actions.first { $0.title == title }?.isEnabled == true }
+        }
+        try answer(alert, title)
+        if alert.presentingViewController != nil, !alert.isBeingDismissed { alert.dismiss(animated: true) }
     }
 
     private func wait(_ failure: String, every milliseconds: Int = 50, until done: () -> Bool) async throws {

@@ -1668,7 +1668,7 @@ describe('notification reads', () => {
 });
 
 describe('guest postcode country', () => {
-  it('sends the country of a postcode from abroad with both filings, and none for the carrier\'s home', async () => {
+  it('sends the country of a postcode from abroad with every filing, and none for the carrier\'s home', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const hash = 'a'.repeat(64);
     const answer = { link: { id: 'k7Qm2xHd9RtW' }, package: { id: 'parcel' }, created: true };
@@ -1682,6 +1682,12 @@ describe('guest postcode country', () => {
     expect(request.mock.calls[2]![1]).toMatchObject({ body: { p_dpd_postcode: '1000', p_postcode_country: 'BE' } });
     await client.fileParcelLinkPostcode('k7Qm2xHd9RtW', hash, 'spring-gds', '1000', null);
     expect(request.mock.calls[3]![1]!.body).not.toHaveProperty('p_postcode_country');
+    await client.keepParcelLinkPostcode('k7Qm2xHd9RtW', hash, 'spring-gds', '1000', 'BE');
+    expect(request.mock.calls[4]).toEqual(['/rest/v1/rpc/keep_parcel_link_postcode', { method: 'POST', body: {
+      p_link_id: 'k7Qm2xHd9RtW', p_owner_key_hash: hash, p_carrier: 'spring-gds', p_dpd_postcode: '1000', p_postcode_country: 'BE',
+    } }]);
+    await client.keepParcelLinkPostcode('k7Qm2xHd9RtW', hash, 'spring-gds', '1000', null);
+    expect(request.mock.calls[5]![1]!.body).not.toHaveProperty('p_postcode_country');
   });
 });
 

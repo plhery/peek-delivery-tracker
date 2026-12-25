@@ -33,7 +33,7 @@ interface LinkParameters extends RouteParameters {
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-type PostcodeOutcome = 'accepted' | 'given' | 'refused' | 'limited' | 'unavailable' | 'not_asked' | 'unknown';
+type PostcodeOutcome = 'accepted' | 'given' | 'kept' | 'refused' | 'limited' | 'not_asked' | 'unknown';
 
 /**
  * Logs how an added postcode ended, with the carrier once the link asked for
@@ -67,7 +67,9 @@ function takesPostcode(carrier: string, number: string): boolean {
  * holder of its owner key. The carrier is asked first. A postcode it accepts
  * files the lookup under that carrier, as the parcel with that postcode, and
  * queues its check at once. One it refuses shows nothing and counts against
- * the link: a few a day.
+ * the link: a few a day. One it could not be asked about is kept with the
+ * lookup, filed under that carrier for its checks to ask with, and the answer
+ * says so (`postcodeKept`); it counts too, as nobody checked it.
  *
  * A tracking service's ask (`providerAsked`) is answered without asking a
  * carrier: the services are what asked, and each answer counts against the
@@ -101,7 +103,7 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
     return json({ error: 'Too many postcodes were tried for this parcel' }, 429, { 'Retry-After': secondsUntil(Date.parse(claim.retryAt)) });
   }
 
-  // A try the carrier did not refuse is given back; filing the link clears them all.
+  // A try that files nothing is given back unless the carrier refused it; a postcode it accepts clears them all.
   let settled = false;
   try {
     if (claim.providerAsked) return await answerProvider(claim.trackingNumber, claim.provider ?? 'unknown');
@@ -117,19 +119,17 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
         ? json({ error: 'The carrier takes no postcode for now' }, 429, { 'Retry-After': secondsUntil(Date.now() + check.retryAfterMs) })
         : json({ error: 'The carrier does not have the parcel for this postcode' }, 422);
     }
-    if (check.outcome === 'unavailable') {
-      recordPostcode('unavailable', carrier, context.requestId, { trackingNumber: claim.trackingNumber, postcode: values.dpdPostcode });
-      return json({ error: 'The carrier could not be asked. Try again later.' }, 503);
-    }
-
-    const filed = await service.fileParcelLinkPostcode(linkId, keyHash!, values.carrier, values.dpdPostcode, values.dpdPostcodeCountry);
+    const kept = check.outcome === 'unavailable';
+    const filed = kept
+      ? await service.keepParcelLinkPostcode(linkId, keyHash!, values.carrier, values.dpdPostcode, values.dpdPostcodeCountry)
+      : await service.fileParcelLinkPostcode(linkId, keyHash!, values.carrier, values.dpdPostcode, values.dpdPostcodeCountry);
     if (filed === null || filed === 'not_asked') {
       recordPostcode(filed === null ? 'unknown' : 'not_asked', carrier, context.requestId,
         { trackingNumber: claim.trackingNumber, postcode: values.dpdPostcode });
       return filed === null ? json(PARCEL_UNAVAILABLE, 404) : json({ error: 'No postcode is asked for this parcel' }, 409);
     }
     settled = true;
-    recordPostcode('accepted', carrier, context.requestId, { trackingNumber: claim.trackingNumber, postcode: values.dpdPostcode });
+    recordPostcode(kept ? 'kept' : 'accepted', carrier, context.requestId, { trackingNumber: claim.trackingNumber, postcode: values.dpdPostcode });
     await keepDevicePostcode(service, linkId, keyHash, context.request);
     try {
       // The filing stored the postcode's country with it, and shares a parcel only with one from the same country.
@@ -139,7 +139,10 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
       // The parcel is filed; the next read of the link queues its check.
       if (!(error instanceof SupabaseError)) throw error;
     }
-    return json(publicParcelResponse(filed, parcelAlerts(service), { inputs: clientInputs(context.request) }) satisfies ApiPublicParcelResponse);
+    return json({
+      ...publicParcelResponse(filed, parcelAlerts(service), { inputs: clientInputs(context.request) }),
+      ...(kept ? { postcodeKept: true } : {}),
+    } satisfies ApiPublicParcelResponse);
   } finally {
     if (!settled) await service.releaseParcelLinkPostcode(claim.attempt).catch(() => undefined);
   }

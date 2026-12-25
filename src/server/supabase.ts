@@ -3685,6 +3685,20 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Keeps with a lookup the postcode its carrier could not be asked about, filed under that carrier for its checks to ask
+   * with: in place on a parcel only this link follows, whose scans stay, else as fileParcelLinkPostcode files it. The try
+   * claimed stays counted. Answers as fileParcelLinkPostcode.
+   */
+  async keepParcelLinkPostcode(linkId: string, ownerKeyHash: string, carrier: string, dpdPostcode: string, postcodeCountry?: string | null)
+    : Promise<StoredParcelLink & { created: boolean } | 'not_asked' | null> {
+    return filedParcelLink(await this.request('/rest/v1/rpc/keep_parcel_link_postcode', {
+      method: 'POST',
+      body: { p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_carrier: carrier, p_dpd_postcode: dpdPostcode,
+        ...(postcodeCountry ? { p_postcode_country: postcodeCountry } : {}) },
+    }));
+  }
+
+  /**
    * Gives the tracking services the postcode one of them asks a lookup's parcel for, for the holder of its owner key, when
    * its carrier takes none: in place on a parcel only this link follows, else on a parcel of the link's own. Answers as
    * fileParcelLinkPostcode.

@@ -1508,6 +1508,25 @@ describe('ParcelPage actions', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
   });
 
+  it('keeps a postcode the carrier can’t be asked about, and says that Peek keeps trying', async () => {
+    const asked = testView({ parcel: { carrier: 'unknown' } });
+    asked.link = { ...asked.link, inputNeeded: { carrier: 'gls-de', field: 'dpdPostcode' } };
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: asked });
+    mocks.read.mockResolvedValue(asked);
+    const kept = testView({ parcel: { carrier: 'gls-de' } });
+    mocks.addPostcode.mockResolvedValueOnce({ ...kept, postcodeKept: true });
+    const user = userEvent.setup();
+    open();
+    const ask = 'GLS has this parcel. Add the delivery postcode to track it.';
+    await user.click(within((await screen.findByText(ask)).parentElement!).getByRole('button', { name: 'Add postcode' }));
+    const sheet = screen.getByRole('dialog', { name: 'Add postcode' });
+    await user.type(within(sheet).getByRole('textbox'), '10115');
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(await screen.findByText('GLS couldn’t be reached yet. Peek keeps trying.')).toBeVisible();
+    expect(screen.queryByText(ask)).toBeNull();
+  });
+
   it('asks the owner for the postcode the parcel’s own carrier needs to find it', async () => {
     const asked = testView({ parcel: { carrier: 'spring-gds' } });
     asked.link = { ...asked.link, inputNeeded: { carrier: 'spring-gds', field: 'dpdPostcode' } };

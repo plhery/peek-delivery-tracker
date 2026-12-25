@@ -162324,7 +162324,7 @@
       "post": {
         "operationId": "addPublicParcelPostcode",
         "summary": "Add the delivery postcode a carrier or tracking service asks for a lookup's parcel, or may have it with",
-        "description": "For the carrier the link names in inputNeeded or inputSuggested, or the lookup's own carrier: the postcode it lacks where that carrier takes one, another for one it refused or could not check (the link's `postcode`), or the one a tracking service asks for (`providerInputNeeded`). The carrier is asked first. A postcode it accepts files the lookup under it and queues its check at once; one it refuses shows nothing and counts against the link, five a day. A tracking service's ask is answered without asking a carrier first, and each answer counts against the link: filed as the lookup's postcode where its carrier takes one, else given to the services for the number they look up.",
+        "description": "For the carrier the link names in inputNeeded or inputSuggested, or the lookup's own carrier: the postcode it lacks where that carrier takes one, another for one it refused or could not check (the link's `postcode`), or the one a tracking service asks for (`providerInputNeeded`). The carrier is asked first. A postcode it accepts files the lookup under it and queues its check at once; one it refuses shows nothing and counts against the link, five a day. One it could not be asked about is kept with the lookup, filed under that carrier for its checks to ask with, and counts too (`postcodeKept`). A tracking service's ask is answered without asking a carrier first, and each answer counts against the link: filed as the lookup's postcode where its carrier takes one, else given to the services for the number they look up.",
         "security": [],
         "parameters": [
           {
@@ -162416,14 +162416,7 @@
             "$ref": "#/components/responses/ApiError"
           },
           "503": {
-            "description": "The carrier could not be asked; the try does not count",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         }
       }
@@ -174455,6 +174448,10 @@
           "checkQueued": {
             "type": "boolean",
             "description": "Reading the link queued a check of the parcel, or found one queued or under way: its answer lands within seconds. Absent otherwise."
+          },
+          "postcodeKept": {
+            "type": "boolean",
+            "description": "The carrier could not be asked about the postcode this request gave: it is kept, and the checks of the parcel ask with it. Absent otherwise."
           },
           "notice": {
             "$ref": "#/components/schemas/AppNotice",

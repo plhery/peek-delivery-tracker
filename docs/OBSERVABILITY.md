@@ -1058,8 +1058,9 @@ Key JSON events:
   and the `carrier` once the request was read;
 - `parcel_link_postcode` (by `request_id`): how a postcode the owner of a lookup added
   ended: `accepted`, `refused` (the carrier does not have the parcel for it, or takes none
-  for a while), `limited` (the link's tries for the day are spent), `unavailable` (the
-  carrier could not be asked), `not_asked` or `unknown` (no such link, or a wrong key). It
+  for a while), `kept` (the carrier could not be asked: the parcel's checks ask with it),
+  `given` (to the tracking service that asked), `limited` (the link's tries for the day are
+  spent), `not_asked` or `unknown` (no such link, or a wrong key). It
   has the `carrier` once the link asked for that one, the `tracking_number` and the
   `postcode` once the carrier was asked, and never the link;
 - `parcel_link_carrier` (by `request_id`): how a lookup's owner changing its carrier ended:

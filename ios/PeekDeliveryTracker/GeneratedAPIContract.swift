@@ -12342,12 +12342,14 @@ struct PublicParcelResponse: Codable, Equatable, Hashable, Sendable {
     var link: ParcelLink
     var package: PublicPackage
     var checkQueued: Bool? = nil
+    var postcodeKept: Bool? = nil
     var notice: AppNotice? = nil
 
     private enum CodingKeys: String, CodingKey {
         case link
         case package
         case checkQueued
+        case postcodeKept
         case notice
     }
 }
@@ -13777,6 +13779,7 @@ extension PublicParcelResponse {
         link = try values.decode(ParcelLink.self, forKey: .link)
         package = try values.decode(PublicPackage.self, forKey: .package)
         checkQueued = try values.decodeIfPresent(Bool.self, forKey: .checkQueued)
+        postcodeKept = try values.decodeIfPresent(Bool.self, forKey: .postcodeKept)
         notice = try? values.decodeIfPresent(AppNotice.self, forKey: .notice)
     }
 }

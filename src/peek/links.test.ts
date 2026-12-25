@@ -391,10 +391,12 @@ describe('the API backend', () => {
       json({ error: 'Too many postcodes' }, 429, { 'Retry-After': '3600' }),
       json({ error: 'Nothing is asked for this parcel' }, 409), json(owner),
       json({ error: 'Parcel unavailable', code: 'parcel_unavailable' }, 404),
-      json({ error: 'The carrier could not be asked' }, 503),
+      json({ error: 'Service unavailable' }, 503),
+      json({ ...owner, postcodeKept: true }),
     );
     const view = await links.addParcelPostcode(ID, KEY, 'dhl', '99999');
     expect(view.link.role).toBe('owner');
+    expect(view.postcodeKept).toBeUndefined();
     const [path, init] = request.mock.calls[0];
     expect(path).toBe(`/api/public/parcels/${ID}/postcode`);
     expect(init).toMatchObject({ method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
@@ -408,10 +410,12 @@ describe('the API backend', () => {
     expect(new Headers(request.mock.calls[4][1]!.headers).get('X-Parcel-Key')).toBe(KEY);
     expect((await failure(links.addParcelPostcode(ID, KEY, 'dhl', '99995'))).kind).toBe('unavailable');
     expect((await failure(links.addParcelPostcode(ID, KEY, 'dhl', '99994'))).kind).toBe('server');
+    // One the carrier could not be asked about is kept, and the answer says so.
+    expect((await links.addParcelPostcode(ID, KEY, 'dhl', '99993')).postcodeKept).toBe(true);
     // Without a usable key or id nothing is asked.
     expect((await failure(links.addParcelPostcode(ID, 'no key', 'dhl', '99999'))).kind).toBe('unavailable');
     expect((await failure(links.addParcelPostcode('nope', KEY, 'dhl', '99999'))).kind).toBe('unavailable');
-    expect(request).toHaveBeenCalledTimes(7);
+    expect(request).toHaveBeenCalledTimes(8);
   });
 
   it('changes a lookup’s carrier on the same link with the owner key, sending what a lookup sends but the number', async () => {

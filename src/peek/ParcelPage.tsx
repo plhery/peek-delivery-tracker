@@ -116,7 +116,8 @@ export function OverDoor({ linkId, children }: { linkId: string; children: React
   </div>, document.body);
 }
 
-type Word = { kind: 'own-link' | 'copied' | 'copy-failed' | 'calendar' | 'calendar-failed' | 'remove-failed' };
+type Word = { kind: 'own-link' | 'copied' | 'copy-failed' | 'calendar' | 'calendar-failed' | 'remove-failed' }
+  | { kind: 'postcode-kept'; carrier: CarrierId };
 
 /** Hands the front door the number a parcel's note suggests, to look it up asking its carrier first. */
 function handSuggestion(number: string, carrier: CarrierId): void {
@@ -674,6 +675,9 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
       {word?.kind === 'copied' && <Toast>{t('link.copied')}</Toast>}
       {word?.kind === 'copy-failed' && <Toast mark={<Glyph name="info" />}>{t('link.shareFailed')}</Toast>}
       {word?.kind === 'remove-failed' && <Toast mark={<Glyph name="info" />}>{t('link.remove.failed')}</Toast>}
+      {word?.kind === 'postcode-kept' && <Toast mark={<Glyph name="info" />}>
+        {t('detail.waitingForCarrier', { carrier: carrierInfo(word.carrier, locale).name })}
+      </Toast>}
       {word?.kind === 'calendar' && <Toast>{t('alerts.calendar.done')}</Toast>}
       {word?.kind === 'calendar-failed' && <Toast mark={<Glyph name="info" />}>{t('alerts.calendar.failed')}</Toast>}
     </ToastRegion>
@@ -687,7 +691,11 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
       onClose={() => setAlerting(false)} />}
     {postcodeParts && postcodeForm && key && <postcodeParts.PostcodeSheet linkId={linkId} ownerKey={key} request={postcodeForm}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
-      onAdded={(next) => { closePostcode(); adopt(next); }} onClose={closePostcode} />}
+      onAdded={(next) => {
+        closePostcode();
+        adopt(next);
+        if (next.postcodeKept) setWord({ kind: 'postcode-kept', carrier: postcodeForm.carrier });
+      }} onClose={closePostcode} />}
     {digitsParts && digitsForm && key && <digitsParts.PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsForm}
       onChanged={(next) => { setEditingDigits(false); adopt(next); }} onClose={() => setEditingDigits(false)} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}

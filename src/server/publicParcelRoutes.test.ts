@@ -1099,6 +1099,7 @@ describe('the postcode another carrier asks for', () => {
     const answer = await response.json();
     expect(answer.link).toMatchObject({ id: linkId, role: 'owner' });
     expect(answer.link).not.toHaveProperty('inputNeeded');
+    expect(answer).not.toHaveProperty('postcodeKept');
     expect(answer.package).toMatchObject({ id: filedId, carrier: 'dhl', dpd_postcode: null, tracking_events: [] });
     expect(enqueue).toHaveBeenCalledExactlyOnceWith({ packageId: filedId, reason: 'added' });
     expect(wake).toHaveBeenCalledOnce();
@@ -1169,22 +1170,50 @@ describe('the postcode another carrier asks for', () => {
     expect(outcomes()).toEqual(['limited']);
   });
 
-  it('gives the try back when the carrier cannot be asked or the postcode cannot be one', async () => {
+  it('keeps the postcode the carrier cannot be asked about, says so and asks again with the parcel’s check', async () => {
     claim();
-    const checked = check({ outcome: 'unavailable' });
+    check({ outcome: 'unavailable' });
     const filed = file();
-    expect((await add({ carrier: 'dhl', postcode: heldPostcode })).status).toBe(503);
-    expect(release).toHaveBeenCalledExactlyOnceWith('try-1');
+    // In place: the parcel keeps the scans a provider served.
+    const kept = vi.spyOn(SupabaseServiceClient.prototype, 'keepParcelLinkPostcode').mockResolvedValue({
+      link: storedLink({ owner: true }),
+      package: storedPackage({
+        tracking_number: heldNumber, carrier: 'dhl', dpd_postcode: heldPostcode, sync_status: 'pending', last_synced_at: null, carrier_data: {},
+      }),
+      created: false,
+    });
+    const response = await add({ carrier: 'dhl', postcode: heldPostcode, postcodeCountry: 'DE' });
+    expect(response.status).toBe(200);
+    const answer = await response.json();
+    expect(answer.postcodeKept).toBe(true);
+    expect(answer.link).not.toHaveProperty('inputNeeded');
+    expect(answer.package.carrier).toBe('dhl');
+    expect(answer.package.tracking_events.length).toBeGreaterThan(0);
+    expect(kept).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, 'dhl', heldPostcode, null);
     expect(filed).not.toHaveBeenCalled();
+    expect(enqueue).toHaveBeenCalledExactlyOnceWith({ packageId: answer.package.id, reason: 'changed' });
+    // Nobody checked it: the try stays counted.
+    expect(release).not.toHaveBeenCalled();
+    expect(outcomes()).toEqual(['kept']);
 
-    expect((await add({ carrier: 'dhl', postcode: '12' })).status).toBe(400);
+    // A lookup that asks for nothing any more, or is gone, gives the try back.
+    kept.mockResolvedValueOnce('not_asked').mockResolvedValueOnce(null);
+    expect((await add({ carrier: 'dhl', postcode: heldPostcode })).status).toBe(409);
+    expect((await add({ carrier: 'dhl', postcode: heldPostcode })).status).toBe(404);
     expect(release).toHaveBeenCalledTimes(2);
-    expect(checked).toHaveBeenCalledOnce();
+  });
+
+  it('gives the try back when the postcode cannot be one or the check breaks', async () => {
+    claim();
+    const checked = check({ outcome: 'accepted' });
+    expect((await add({ carrier: 'dhl', postcode: '12' })).status).toBe(400);
+    expect(release).toHaveBeenCalledExactlyOnceWith('try-1');
+    expect(checked).not.toHaveBeenCalled();
 
     checked.mockRejectedValue(new Error('carrier crashed'));
     vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     expect((await add({ carrier: 'dhl', postcode: heldPostcode })).status).toBe(500);
-    expect(release).toHaveBeenCalledTimes(3);
+    expect(release).toHaveBeenCalledTimes(2);
   });
 
   it('answers an unknown link, a wrong key and a missing key alike, and a lookup that asks for nothing apart', async () => {

@@ -9,11 +9,12 @@ import { hostStepRecorder } from './stepRecorder';
 /**
  * The delivery postcode the owner of a lookup adds for the carrier that asks
  * for it (`routing.input_needed`): another carrier holding the parcel, or its
- * own. The carrier is asked before anything is filed, so a postcode it refuses
- * shows nothing, and each refusal counts against the link.
+ * own. The carrier is asked first, so a postcode it refuses files nothing, and
+ * each refusal counts against the link. One it could not be asked about is kept
+ * with the lookup, whose checks ask with it.
  */
 
-/** Postcodes a carrier may refuse per link and day. */
+/** Postcodes a carrier may refuse, or not be asked about, per link and day. */
 export const LINK_POSTCODE_TRIES = 5;
 /** How long the owner waits for the carrier's answer. */
 const CHECK_BUDGET_MS = 25_000;

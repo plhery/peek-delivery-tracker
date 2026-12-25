@@ -165999,6 +165999,7 @@ export interface ApiPublicParcelResponse {
   "link": ApiParcelLink;
   "package": ApiPublicPackage;
   "checkQueued"?: boolean;
+  "postcodeKept"?: boolean;
   "notice"?: ApiAppNotice;
 }
 

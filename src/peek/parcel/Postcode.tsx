@@ -87,7 +87,8 @@ export function startingPostcode(carrier: CarrierId, trackingNumber: string, kep
  * given before from, else the parcel's destination when known, else the
  * device's. The server asks the carrier first: a postcode it accepts files the
  * parcel under that carrier and checks it at once, and the page shows the
- * answer; one it refuses shows nothing of the parcel. A tracking service's ask
+ * answer; one it refuses shows nothing of the parcel; one it could not be asked
+ * about is kept, and the page says so (`postcodeKept`). A tracking service's ask
  * is answered without asking a carrier. A postcode taken is kept on this
  * device for the next lookup, as one given at the front door is.
  */
@@ -122,7 +123,7 @@ export function PostcodeSheet({ linkId, ownerKey, request, provider, trackingNum
       const until = new Date(now.getTime() + (reason.retryAfterSeconds ?? 60) * 1_000);
       return t('link.postcode.tries', { time: localizedClockTime(until, languageTag, use24HourTime) });
     }
-    // The carrier could not be asked, or the service is in trouble: either way, later.
+    // The service is in trouble: later.
     if (reason instanceof ParcelLinkError && reason.kind === 'server') return t('link.postcode.unreachable', { carrier: name });
     const key: MessageKey = parcelLinkErrorKey(reason);
     return t(key === 'error.trackingNumber' ? 'error.postcode' : key);

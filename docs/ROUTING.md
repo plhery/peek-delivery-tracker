@@ -1122,15 +1122,17 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   to whoever holds the link's owner key, and to no viewer
   ([`postcode/route.ts`](../app/api/public/parcels/[linkId]/postcode/route.ts)). The server
   asks that carrier's own tracking with the postcode, and its country when the owner names
-  another than the carrier's own ([SCRAPER.md](SCRAPER.md)), before anything is saved or shown. A
+  another than the carrier's own ([SCRAPER.md](SCRAPER.md)), first. A
   postcode it accepts moves the link to the one-off parcel with that number, carrier,
   postcode and postcode country (a new one, stored with the country, or one another link already
   follows: a lookup without an account shares a parcel only with lookups that gave the same
   postcode from the same country), queues its check at once and
   forgets the previous parcel once no link points to it. One it refuses, or finds no parcel
   with, shows nothing of the parcel and counts against the link: five a day, in `parcel_link_postcode_attempts`.
-  A check that could not ask the carrier is not counted, and a carrier that blocks after
-  wrong postcodes answers with its wait. The Android and iPhone apps ask for it on the parcel's page and send it from
+  One the carrier could not be asked about (its site is down) is kept: a parcel only this link follows is filed in place
+  under that carrier with it, its scans staying, and any other as an accepted one is. The try stays counted, the
+  parcel's checks ask with it, and the answer's `postcodeKept` has the page say that the carrier couldn't be reached and
+  Peek keeps trying. A carrier that blocks after wrong postcodes answers with its wait. The Android and iPhone apps ask for it on the parcel's page and send it from
   their carrier editor.
   The owner gives the parcel's own carrier, the same way, the postcode it lacks, and another for one it refused or
   could not check (DPD's): the link's answer tells the owner key alone the postcode the parcel holds, and whether its

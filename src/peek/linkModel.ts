@@ -67,6 +67,8 @@ export interface ParcelLinkView {
   numberHint: ParcelNumberHint | null;
   /** Reading the link queued a check, or found one queued or under way: its answer lands within seconds. */
   checkQueued?: true;
+  /** The carrier could not be asked about the postcode just given: it is kept, and the parcel's checks ask with it. */
+  postcodeKept?: true;
 }
 
 /** What a lookup sends. The parcel's name is not part of it: a name never leaves the device this way. */
@@ -304,6 +306,7 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
     numberHint: hint && typeof hint.head === 'string' && typeof hint.tail === 'string'
       ? { head: hint.head, tail: hint.tail } : null,
     ...(response.checkQueued === true ? { checkQueued: true as const } : {}),
+    ...(response.postcodeKept === true ? { postcodeKept: true as const } : {}),
   };
 }
 

@@ -620,6 +620,26 @@ describe('withEventPlaces', () => {
       .some((scan) => 'relay_of' in scan)).toBe(false);
   });
 
+  it('names the carrier that told each scan where a parcel has scans of more than one', () => {
+    const scan = (id: string, source: string, stage: string, occurredAt: string, description: string) => ({
+      ...event(id, null, occurredAt), stage, description, provider_event_id: `${source}:${id}`,
+    });
+    const tellers = (row: Record<string, unknown>) => (withEventPlaces({ id: 'parcel', carrier: 'yanwen', carrier_data: {}, ...row }) as
+      { tracking_events: Record<string, unknown>[] }).tracking_events.map(({ id, carrier }) => [id, carrier]);
+    const left = scan('left', 'yanwen', 'in_transit', '2026-09-02T09:00:00+00:00', 'Departed from the sorting centre');
+    const missed = scan('missed', 'ywe', 'failed_attempt', '2026-09-09T14:20:00+00:00', 'No safe place to leave the parcel');
+    const provider = scan('relayed', 'unknown', 'in_transit', '2026-09-08T08:00:00+00:00', 'Arrived at the local depot');
+    expect(tellers({ tracking_events: [missed, provider, left] })).toEqual([['missed', 'ywe'], ['relayed', undefined], ['left', 'yanwen']]);
+    // The page names both of a parcel handed over: whose scan it is still matters when one of them told every scan.
+    expect(tellers({ carrier_data: { original_carrier: 'yanwen', active_tracking_carrier: 'ywe' }, tracking_events: [missed] })).toEqual([['missed', 'ywe']]);
+    // Its own carrier's alone, beside a service that names nobody.
+    expect(tellers({ tracking_events: [provider, left] })).toEqual([['relayed', undefined], ['left', undefined]]);
+    expect(tellers({ carrier: 'unknown', tracking_events: [provider] })).toEqual([['relayed', undefined]]);
+    // A row served in the words of the scan it stands under is that scan's carrier's.
+    const [chinese, english] = [scan('zh', 'yanwen', 'in_transit', '2026-09-08T10:00:00+00:00', '到达派送站点'), scan('en', 'ywe', 'in_transit', '2026-09-08T10:00:00+00:00', 'Arrived at the delivery station')];
+    expect(tellers({ tracking_events: [chinese, english] }).map(([, carrier]) => carrier)).toEqual(['ywe', 'ywe']);
+  });
+
   it('places an earlier carrier\'s copy folded under the partner\'s scan in that scan\'s stage', () => {
     // SXW's copy of Australia Post's pre-advice, stored in transit at Melbourne while the parcel is still in China,
     // would place the pre-advice there and send the route to Melbourne and back.

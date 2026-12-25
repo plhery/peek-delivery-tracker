@@ -1000,7 +1000,8 @@ private fun PostcodeNote(text: String, button: String?, modifier: Modifier, acti
 /**
  * The scan whose words the page quotes: on a return in progress, the one that started it, which says why; while the carrier
  * waits for the right address, the one that asks ([askingScan]); else the newest, while the carrier waits on the reader for
- * something else ([waitsOnReaderFor]). None for an archived parcel.
+ * something else ([waitsOnReaderFor]). None for an archived parcel. Where the parcel has scans of more than one carrier, it
+ * names whose words they are ([TrackingEvent.carrier]).
  */
 internal fun carrierSays(parcel: Parcel): TrackingEvent? = when {
     parcel.isArchived -> null

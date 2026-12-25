@@ -524,11 +524,17 @@ extension Parcel {
     /// The carrier's words that the parcel's page and a link's sheet quote: those of the scan it waits on the reader for, or,
     /// on a return in progress, of the one that started it, which say why. A later scan can head the parcel while the carrier
     /// waits for an address: the one that asks for it is quoted.
-    var carrierWords: String? {
+    var carrierWords: String? { quotedScan?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
+
+    /// The scan `carrierWords` are of. Where the parcel has scans of more than one carrier, it names whose they are
+    /// (`TrackingEvent.carrier`).
+    var quotedScan: TrackingEvent? {
         let asking = openRequest().flatMap { request in trackingEvents.first { $0.id == request.scan } }
-        return (returnInProgress ? (isArchived ? nil : returnStart) : asking ?? carrierWaits)?
-            .description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        return returnInProgress ? (isArchived ? nil : returnStart) : asking ?? carrierWaits
     }
+
+    /// The carrier to name over `carrierWords`: the one whose they are, else the one the page names.
+    func quotedCarrier(else named: CarrierID) -> CarrierID { quotedScan?.carrier ?? named }
 
     /// What the card of a shared link flags, as the web's page does: what customs or the carrier waits for, a missed delivery,
     /// a problem, or customs, unless the carrier's site is down or refuses every check, which the card says in its place.

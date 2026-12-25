@@ -695,6 +695,8 @@ export function publicParcelResponse(
       ? { written_place: event.written_place as unknown as ApiTrackingEventRow['written_place'] } : {}),
     ...(typeof event.relay_of === 'string' ? { relay_of: event.relay_of } : {}),
     ...(typeof event.first_of_run === 'string' ? { first_of_run: event.first_of_run } : {}),
+    // Whose words they are, where the parcel has scans of more than one carrier; a gift on its way quotes none.
+    ...(!wrapped && typeof event.carrier === 'string' ? { carrier: event.carrier as ApiTrackingEventRow['carrier'] } : {}),
     ...(typeof event.recipient_action === 'string' ? { recipient_action: event.recipient_action as ApiTrackingEventRow['recipient_action'] } : {}),
     ...(tieOrder(event.tie_order) >= 0 ? { tie_order: tieOrder(event.tie_order) } : {}),
     ...(event.timed_position === true ? { timed_position: true } : {}),

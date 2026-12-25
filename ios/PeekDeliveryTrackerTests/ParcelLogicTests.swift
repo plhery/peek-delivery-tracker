@@ -557,6 +557,10 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(parcel.notice(now: now)?.text(for: parcel, localizer, now: now), "The address is wrong or incomplete")
         XCTAssertNotNil(parcel.carrierWaits)
         XCTAssertEqual(parcel.carrierWords, "Address incorrect", "The scan that asks, not the later one that heads the parcel")
+        // Those of the carrier the page names, or of the one the scan names.
+        XCTAssertEqual(parcel.quotedCarrier(else: .dhl), .dhl)
+        parcel.trackingEvents[1].carrier = .hermesDe
+        XCTAssertEqual(parcel.quotedCarrier(else: .dhl), .hermesDe)
         XCTAssertNil(localizer.parcelDeliveryEstimate(parcel, now: now), "It comes on no day until the carrier moves on")
         XCTAssertNil(ParcelOrganizer.nextDelivery(from: [parcel], now: now))
         XCTAssertEqual(ParcelOrganizer.sections(from: [parcel], now: now).map(\.kind), [.attention])

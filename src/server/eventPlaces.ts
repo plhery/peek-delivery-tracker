@@ -12,7 +12,7 @@ import { placesForEvents, type EventPlace, type EventPoint } from 'universal-par
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
 import { outdatedTimetable } from './forwarderTimetable';
-import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
+import { copyTellsProblem, currentCarrier, earlierCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
 import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS } from './scanTemplates';
@@ -55,7 +55,8 @@ let reported = false;
  * stage. A scan in which the carrier asks
  * the recipient to act names what (`recipient_action`, see `scanAction`), and a common scan the template that words
  * it in every language (`template`, scanTemplates.ts): the template of the row whose words it is served in (`words`),
- * its own or another row's of the same scan, at the stage of the line that shows them.
+ * its own or another row's of the same scan, at the stage of the line that shows them. Where a parcel has scans of
+ * more than one carrier, each names the one whose words it is served in (`carrier`, `scanTellers`).
  */
 function served(event: JsonObject, parcelCarrier: unknown, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
   const action = scanAction(event);
@@ -1255,6 +1256,7 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     if (!below.has(lead)) below.set(lead, words);
   }
   const handed = handedOverAcceptances(events, under);
+  const tellers = scanTellers(events, stored);
   const staged = (event: JsonObject): JsonObject => handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
   const wordsOf = (event: JsonObject, relayOf: string | undefined) =>
     below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
@@ -1268,7 +1270,8 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const row = served(words === event ? staged(event) : { ...staged(event), description: words.description }, stored.carrier,
       later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), { ...words, stage: staged(line).stage });
     if (top && asking.has(String(event.id))) delete row.template;
-    return row;
+    const teller = tellers.get(sourceOf(words));
+    return teller ? { ...row, carrier: teller } : row;
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {
@@ -1283,6 +1286,18 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
       return { ...shown(event), ...located[index] !== event ? { location: located[index]!.location } : {}, place, ...written ? { written_place: written } : {} };
     }),
   } };
+}
+
+/**
+ * The carriers that told a parcel's scans, by their source, for the apps to name where they quote one or say who takes
+ * the parcel back: none while the carrier its page names, which is the one followed too, told them all. A universal
+ * provider's rows don't say whose they are.
+ */
+function scanTellers(events: readonly JsonObject[], row: JsonObject): ReadonlyMap<string, CarrierId> {
+  const known = new Set(events.map(sourceOf).filter((source) => source !== 'unknown' && Object.hasOwn(CARRIER_DEFINITIONS, source)));
+  const followed = currentCarrier(row);
+  const alone = earlierCarrier(row) === null && [...known].every((source) => source === followed);
+  return new Map(alone ? [] : [...known].map((source) => [source, source as CarrierId]));
 }
 
 /** Where a scan was, as it is served: its place, or null, and the country or town its words don't write (`writtenPlaces`). */

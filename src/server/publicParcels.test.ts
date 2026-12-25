@@ -304,6 +304,18 @@ describe('what a link shows', () => {
       .toEqual([undefined, undefined]);
   });
 
+  it('says whose words a scan has where a parcel has two carriers\' scans, and nothing on a gift on its way', () => {
+    const scan = (id: string, source: string, stage: string, day: string) => ({ id, package_id: 'parcel', stage, description: 'Nobody was home', location: null,
+      occurred_at: `2026-12-${day}T08:00:00+00:00`, provider_event_id: `${source}:${id}`, point: null });
+    const read = (link: JsonObject) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-12-02T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'yanwen', sync_status: 'ok', created_at: '2026-12-02T08:00:00Z',
+        current_stage: 'failed_attempt', carrier_data: {}, tracking_events: [scan('door', 'ywe', 'failed_attempt', '09'), scan('left', 'yanwen', 'in_transit', '07')] },
+    }, alerts).package.tracking_events.map((event) => event.carrier);
+    expect(read({})).toEqual(['ywe', 'yanwen']);
+    expect(read({ gift: true, shared: true })).toEqual([undefined, undefined]);
+  });
+
   it('keeps a courier\'s name to the owner in a marked scan, its other carrier\'s copy and the status line, on a page that hides the number too', () => {
     // Synthetic wording: the parcel's carrier data names nobody any more, and the scan is marked from when it did.
     const words = 'On its way with Ben Sample as TESTPARCEL983456';

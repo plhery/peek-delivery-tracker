@@ -289,6 +289,13 @@ describe('shipment details', () => {
     expect(screen.queryByText('What Heppner says')).not.toBeInTheDocument();
   });
 
+  it('names the carrier whose words it quotes, not the one that sent the parcel on', () => {
+    const events = [{ id: 'missed', parcelId: 'parcel', stage: 'failed_attempt' as const, description: 'Receiver not home.', occurredAt: '2026-09-11T12:00:00Z', carrier: 'dpd-fr' as const }];
+    show({ events });
+    expect(screen.getByRole('note')).toHaveTextContent('What DPD France saysReceiver not home.');
+    expect(screen.queryByText('What Heppner says')).not.toBeInTheDocument();
+  });
+
   it('flags a customs request waiting on the reader and quotes it', () => {
     show({ events: [{ id: 'held', parcelId: 'parcel', stage: 'customs', description: 'Need to inform recipient\'s CPF/CNPJ',
       occurredAt: '2026-09-11T12:00:00Z', recipientAction: 'tax_id' }] });

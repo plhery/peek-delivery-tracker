@@ -11307,6 +11307,7 @@ data class TrackingEvent(
     val place: EventPlace? = null,
     @SerialName("relay_of") val relayOf: UUID? = null,
     @SerialName("first_of_run") val firstOfRun: UUID? = null,
+    val carrier: CarrierId? = null,
     @SerialName("recipient_action") val recipientAction: RecipientAction? = null,
     @SerialName("tie_order") val tieOrder: Int? = null,
     @SerialName("timed_position") val timedPosition: Boolean? = null,

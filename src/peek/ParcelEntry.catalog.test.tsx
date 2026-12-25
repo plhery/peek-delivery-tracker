@@ -106,6 +106,20 @@ describe('a parcel\'s page before the carrier catalog', () => {
     expect(screen.queryByText('Checking for updates')).toBeNull();
   });
 
+  it('waits for the name of a carrier it quotes, and for none it doesn\'t', async () => {
+    const told = (stage: 'in_transit' | 'failed_attempt') => {
+      const view = testView({ parcel: { carrier: 'dhl' }, stages: ['accepted', stage] });
+      return { ...view, parcel: { ...view.parcel, events: view.parcel.events.map((event) => event.stage === stage ? { ...event, carrier: UNLISTED } : event) } };
+    };
+    await open(told('in_transit'));
+    await waitFor(() => expect(share()).toBeInTheDocument(), WAIT);
+    await readAgain(told('failed_attempt'));
+    expect(mocks.asked).toBe(1);
+    expect(screen.queryByText(/^What .* says$/)).toBeNull();
+    await act(async () => { mocks.bring(); });
+    await waitFor(() => expect(screen.getByText(`What ${carrierInfo(UNLISTED).name} says`)).toBeVisible(), WAIT);
+  });
+
   it('waits for what tells the carrier to give an address to and its help page, the card shown meanwhile', async () => {
     const carrier = CARRIER_IDS.find((id) => !Object.hasOwn(CARD_CARRIERS, id) && !Object.hasOwn(COMMON_CARRIER_PAGES, id) && carrierPages(id).helpUrl)!;
     const view = testView({ parcel: { carrier: 'dhl', deliveryRequest: { kind: 'address', scan: 'event-1', who: 'contact', carrier } } });

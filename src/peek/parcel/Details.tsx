@@ -12,7 +12,7 @@ import { askingScan, deliveryRequestLine, openDeliveryRequest } from '../../lib/
 import { useDeliveryRequestShown, usePaymentPageShown } from '../../lib/deliveryRequestShown';
 import { importChargesLine, paymentPage } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
-import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, tracksAutomatically, type CardCarrier } from '../../lib/carrierAnswers';
+import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, scanCarrier, tracksAutomatically, type CardCarrier } from '../../lib/carrierAnswers';
 import { carrierPages } from '../../lib/carrierPages';
 import { carrierHasWebsite } from '../../lib/carrierWebsite';
 import { carrierTroubleWords, type CarrierTrouble } from '../../lib/carrierTrouble';
@@ -285,7 +285,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
   if (request) notes.push(requestNote(request, view.link.role === 'owner', t, locale));
   const quoted = returning ? returnStart(parcel) : request ? askingScan(parcel, request) ?? scan : stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction ? scan : null;
   if (quoted?.description.trim()) {
-    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: (returning && backTo) || carrier.name }), body: quoted.description.trim(), quoted: true, paper: true });
+    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: (returning && backTo) || scanCarrier(quoted, carrier, locale).name }), body: quoted.description.trim(), quoted: true, paper: true });
   }
   if (backTo === null && (returning || stage === 'returned')) notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
   if (!notes.length) return null;

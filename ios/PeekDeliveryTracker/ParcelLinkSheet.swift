@@ -178,7 +178,8 @@ struct ParcelLinkSheet: View {
                 }
                 // After a missed delivery or a problem, or on a return, the carrier's words say why. A wrapped gift tells none.
                 if !wrapped, let words = parcel.carrierWords {
-                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? checkedCarrier : checkedCarrier)
+                    let says = CarrierCatalog.shared.info(for: parcel.quotedCarrier(else: parcel.displayedCarrier), language: localizer.language).displayName
+                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? says : says)
                 }
                 // A gift cannot be kept before it is delivered: that would show its number.
                 keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped)

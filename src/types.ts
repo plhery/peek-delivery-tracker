@@ -316,6 +316,8 @@ export interface TrackingEvent {
   relayOf?: string;
   /** The first scan of the carrier's run of this very update, shown under it: the parcel sat since then. */
   firstOfRun?: string;
+  /** The carrier whose words these are, on the scans of a parcel that has some of more than one, or of another than its own. */
+  carrier?: CarrierId;
   /** What the carrier asks the recipient to do in this scan; the parcel needs action while it is the newest. */
   recipientAction?: RecipientAction;
   /** The scan's place among those its source dated alike, from the oldest, in the order the source listed them. */

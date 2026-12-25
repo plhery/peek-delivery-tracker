@@ -1,5 +1,5 @@
 import { AMAZON_NUMBER, CARD_CARRIERS } from '../generated/cardCarriers';
-import type { CarrierId } from '../types';
+import type { CarrierId, TrackingEvent } from '../types';
 import type { CarrierInfo } from './carriers';
 import { catalogLanguage, tagLocale } from './locale';
 import { StillToCome } from './stillToCome';
@@ -105,6 +105,11 @@ export const tracksAutomatically: CarrierAnswers['tracksAutomatically'] = (id) =
 export const inChinaAlone: CarrierAnswers['inChinaAlone'] = (id) => answers.inChinaAlone(id);
 export const activeTrackingCarrierId: CarrierAnswers['activeTrackingCarrierId'] = (parcel) => answers.activeTrackingCarrierId(parcel);
 export const formatTrackingNumber: CarrierAnswers['formatTrackingNumber'] = (number, carrier) => answers.formatTrackingNumber(number, carrier);
+
+/** The carrier whose words a scan is in, where the server names it (`TrackingEvent.carrier`), else the parcel's, `carrier`. */
+export function scanCarrier(scan: Pick<TrackingEvent, 'carrier'> | null | undefined, carrier: CardCarrier, locale?: string): CardCarrier {
+  return scan?.carrier ? carrierInfo(scan.carrier, locale) : carrier;
+}
 
 /** The carrier shown: the one the parcel was added under when it was handed on under another number, else the one followed. */
 export function displayedCarrierId(parcel: CarriedParcel): CarrierId {

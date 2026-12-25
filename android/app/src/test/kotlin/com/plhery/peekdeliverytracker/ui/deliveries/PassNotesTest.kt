@@ -812,6 +812,18 @@ class PassNotesTest {
     }
 
     @Test
+    fun theWordsAreQuotedUnderTheCarrierThatToldThem() {
+        show(
+            demo("Birthday gift") {
+                val failed = it.scanned(TrackingStage.FailedAttempt, "Nobody was home.")
+                failed.copy(trackingEvents = failed.trackingEvents.dropLast(1) + failed.trackingEvents.last().copy(carrier = CarrierId.LaPoste))
+            },
+        )
+        open(gift)
+        assertEquals(listOf("What La Poste / Colissimo says", "“Nobody was home.”"), texts(node(PAGE_CARRIER_SAYS)))
+    }
+
+    @Test
     fun theCarrierSaysNothingWhereItsWordsAreBlankItWaitsOnNobodyOrTheParcelIsArchived() {
         var parcels = demo("Birthday gift") { it.scanned(TrackingStage.Exception, " \n ") }
         show(parcels)

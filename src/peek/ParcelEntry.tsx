@@ -7,6 +7,7 @@ import { CARD_CARRIERS } from '../generated/cardCarriers';
 import { activeTrackingCarrierId, CatalogNeeded, displayedCarrierId, fetchCatalogWith } from '../lib/carrierAnswers';
 import { useCarrierPages } from '../lib/carrierPagesCode';
 import { catalogCode } from '../lib/catalogCode';
+import { currentEvent } from '../lib/stages';
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { parcelLinkErrorKey, type ParcelLinkView } from './links';
 import { EarlyParcel } from './parcel/EarlyParcel';
@@ -45,13 +46,21 @@ export function ParcelEntry({ over = false, ...page }: {
   return whole ? <whole.OverDoor linkId={page.linkId}><Page {...page} /></whole.OverDoor> : null;
 }
 
+/** The carriers whose words the page quotes (Details.tsx): of a request's scan, of a return's, and of the scan on top while it waits on the reader. */
+function quotedCarriers({ events, returnHeld, returnScan, deliveryRequest }: ParcelWithEvents): (CarrierId | undefined)[] {
+  const top = currentEvent(events, returnHeld);
+  const waits = top?.recipientAction || top?.stage === 'exception' || top?.stage === 'failed_attempt';
+  return events.filter(({ id }) => id === returnScan || id === deliveryRequest?.scan || (waits && id === top?.id)).map(({ carrier }) => carrier);
+}
+
 /**
- * The carriers whose own search and help pages the parcel's page links (Details.tsx, EstimatesNote.tsx, feedbackModel.ts),
- * or null while only the catalog can tell.
+ * The carriers whose own search and help pages the parcel's page links (Details.tsx, EstimatesNote.tsx, feedbackModel.ts)
+ * and those it names, or null while only the catalog can tell.
  */
 function linkedCarriers(parcel: ParcelWithEvents): CarrierId[] | null {
   try {
-    return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy, parcel.deliveryRequest?.carrier].filter((id) => id !== undefined);
+    return [displayedCarrierId(parcel), activeTrackingCarrierId(parcel), parcel.writtenAheadBy, parcel.deliveryRequest?.carrier, ...quotedCarriers(parcel)]
+      .filter((id) => id !== undefined);
   } catch (reason) {
     if (reason instanceof CatalogNeeded) return null;
     throw reason;

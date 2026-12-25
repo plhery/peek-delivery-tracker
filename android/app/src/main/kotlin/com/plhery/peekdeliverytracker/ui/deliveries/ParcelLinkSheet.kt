@@ -693,8 +693,11 @@ private fun LinkShared(
                     DeliveryRequestNote(
                         parcel, owner = response.link.role == ParcelLinkRole.Owner, tint, action = source::action, Modifier.testTag(LINK_REQUEST),
                     )
-                    carrierSays(parcel)?.quotedWords?.let { words ->
-                        CarrierSaysNote(words, parcel.returnShop?.takeIf { parcel.returnInProgress } ?: checkedCarrier, Modifier.testTag(LINK_CARRIER_SAYS))
+                    carrierSays(parcel)?.let { quoted ->
+                        val words = quoted.quotedWords ?: return@let
+                        val says = parcel.returnShop?.takeIf { parcel.returnInProgress }
+                            ?: identities.displayName(quoted.carrier ?: parcel.displayedCarrier, language)
+                        CarrierSaysNote(words, says, Modifier.testTag(LINK_CARRIER_SAYS))
                     }
                 }
                 // A gift cannot be kept before it is delivered: that would show its number.

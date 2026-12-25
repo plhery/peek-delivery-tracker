@@ -1699,7 +1699,8 @@ number, which no carrier tracks.
   mid-journey or after its delivery shows the carrier's scans alone. The row never sets
   the stage, an alert or an email. An earlier carrier's relay copy of a scan is served
   under that scan, as is another carrier's row of a scan on a parcel that records no handoff
-  ([handoffs](ROUTING.md#handoffs-two-carriers)). A universal provider's
+  ([handoffs](ROUTING.md#handoffs-two-carriers)). Where a parcel has scans of more than one carrier, or of another than
+  its own, each names the one whose words it is served in (`carrier`), which the apps name where they quote it. A universal provider's
   copy of a confirmed carrier's scan is left out (`src/server/providerCopies.ts`). Two
   providers' rows of one scan no carrier shows, at the same instant and in the same stage, or in
   the same minute and stage when only one instant of it has seconds and no provider has two rows

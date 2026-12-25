@@ -847,6 +847,13 @@ describe('ParcelPage stages and troubles', () => {
     expect(card().querySelector('.peekp-card__detail')).toBeNull();
   });
 
+  it('names the carrier whose words it quotes, where another than the page\'s told the scan', async () => {
+    await shown(view([...journey, scan('failed_attempt', 2, 'Nobody was home.', { carrier: 'la-poste' })]));
+    const note = screen.getByRole('note');
+    expect(within(note).getByText('What La Poste / Colissimo says')).toBeVisible();
+    expect(note.querySelector('blockquote')).toHaveTextContent('Nobody was home.');
+  });
+
   it('flags a customs request until the carrier moves on, and quotes what it asked', async () => {
     const held = scan('customs', 2, 'Waiting for customs payment', { recipientAction: 'duties' });
     await shown(view([...journey, held]));

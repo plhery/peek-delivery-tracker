@@ -98,6 +98,7 @@ import { ProgressTrack } from './ProgressTrack';
 import { PickupPointCard } from './PickupPointCard';
 import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from './PeekAi';
 import { pickupPoint } from '../lib/pickupPoint';
+import { scanCarrier } from '../lib/carrierAnswers';
 import { askingScan, openDeliveryRequest } from '../lib/deliveryRequest';
 import { useDeliveryRequestShown, usePaymentPageShown } from '../lib/deliveryRequestShown';
 import { importChargesLine, paymentPage } from '../lib/importCharges';
@@ -222,7 +223,8 @@ export function ParcelDetail({
   useDeliveryRequestShown(parcel.id, request);
   const carrierWaits = !parcel.archivedAt && !returning
     && (current?.recipientAction || request || current?.stage === 'failed_attempt' || current?.stage === 'exception') ? current : null;
-  const carrierSays = (parcel.archivedAt ? null : returning ? returnStart(parcel) : (request && askingScan(parcel, request)) ?? carrierWaits)?.description.trim();
+  const quoted = parcel.archivedAt ? null : returning ? returnStart(parcel) : (request && askingScan(parcel, request)) ?? carrierWaits;
+  const carrierSays = quoted?.description.trim();
   // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting for its
   // handover has not gone quiet on the way: its stage note says the sender still has it.
   const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
@@ -983,7 +985,7 @@ export function ParcelDetail({
       {request && <div className="detail__quiet"><NoteCard note={requestNote(request, true, t, locale)} /></div>}
       {carrierSays && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
         <span className="peekp-note__icon" aria-hidden="true"><Glyph name="info" /></span>
-        <div><strong>{t('link.carrierSays', { carrier: (returning && returnShop(parcel)) || carrier.name })}</strong><blockquote>{carrierSays}</blockquote></div>
+        <div><strong>{t('link.carrierSays', { carrier: (returning && returnShop(parcel)) || scanCarrier(quoted, carrier, locale).name })}</strong><blockquote>{carrierSays}</blockquote></div>
       </div>}
       {quiet && <div className="detail__quiet"><NoteCard note={quiet} /></div>}
       {noteStore && <ParcelNote

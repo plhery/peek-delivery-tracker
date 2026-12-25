@@ -165262,6 +165262,7 @@ export interface ApiTrackingEventRow {
   "place"?: ApiEventPlace | null;
   "relay_of"?: string;
   "first_of_run"?: string;
+  "carrier"?: ApiCarrierId;
   "recipient_action"?: ApiRecipientAction;
   "tie_order"?: number;
   "timed_position"?: boolean;

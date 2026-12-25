@@ -618,10 +618,11 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
             )
         }
     }
-    val words = carrierSays(parcel)?.quotedWords
-    if (words != null) {
+    val quoted = carrierSays(parcel)
+    val words = quoted?.quotedWords
+    if (quoted != null && words != null) {
         val says = parcel.returnShop?.takeIf { parcel.returnInProgress }
-            ?: LocalCarrierIdentities.current?.displayName(parcel.activeTrackingCarrier, language)
+            ?: LocalCarrierIdentities.current?.displayName(quoted.carrier ?: parcel.activeTrackingCarrier, language)
         if (says != null) CarrierSaysNote(words, says, Modifier.testTag(PAGE_CARRIER_SAYS))
     }
     // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it. A copy no

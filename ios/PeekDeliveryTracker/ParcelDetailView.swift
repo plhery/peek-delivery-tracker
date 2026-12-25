@@ -830,7 +830,8 @@ struct ParcelDetailView: View {
                     DeliveryRequestNote(parcel: parcel, request: request, owner: readerLink == nil, tint: branding.ink)
                 }
                 if let words = parcel.carrierWords {
-                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
+                    let says = catalog.info(for: parcel.quotedCarrier(else: parcel.activeTrackingCarrier), language: localizer.language).displayName
+                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? says : says)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
                 // for its handover has not gone quiet on the way: the card says the sender still has it.

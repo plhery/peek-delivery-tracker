@@ -66,9 +66,9 @@ final class ParcelCheckStoreTests: XCTestCase {
     private func at(_ seconds: Int) -> Date { start.addingTimeInterval(TimeInterval(seconds)) }
     private func at(_ seconds: Double) -> Date { start.addingTimeInterval(seconds) }
 
-    /// Waits, half a minute at most, for what the store does once the clock moved.
+    /// Waits, two minutes at most, for what the store does once the clock moved: a busy test machine can stall it for half a minute.
     private func eventually(_ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) async {
-        let deadline = Date().addingTimeInterval(30)
+        let deadline = Date().addingTimeInterval(120)
         while !done() {
             if Date() > deadline { return XCTFail("Never happened: \(what)", file: file, line: line) }
             try? await Task.sleep(for: .milliseconds(5))

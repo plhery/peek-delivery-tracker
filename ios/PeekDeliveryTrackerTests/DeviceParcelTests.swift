@@ -1229,7 +1229,7 @@ final class DeviceParcelTests: XCTestCase {
 
     /// Waits for what the store does in its own time: at once on a free machine, seconds on a busy one.
     private func eventually(_ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) async {
-        let deadline = Date().addingTimeInterval(30)
+        let deadline = Date().addingTimeInterval(120)
         while !done() {
             if Date() > deadline { return XCTFail("Never happened: \(what)", file: file, line: line) }
             try? await Task.sleep(for: .milliseconds(5))

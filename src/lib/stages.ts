@@ -93,12 +93,10 @@ type OrderedScan = Pick<TrackingEvent, 'id' | 'stage' | 'occurredAt' | 'tieOrder
 
 /** Newest first, scans of one instant as `laterAtOneInstant` orders them, then stable event identity. */
 export function sortEventsDesc<T extends OrderedScan>(events: readonly T[]): T[] {
-  return [...events].sort((a, b) => {
-    const timestamp = (value: string) => Date.parse(value) || 0;
-    return timestamp(b.occurredAt) - timestamp(a.occurredAt)
-      || laterAtOneInstant({ stage: a.stage, tie: a.tieOrder }, { stage: b.stage, tie: b.tieOrder })
-      || b.id.localeCompare(a.id);
-  });
+  const times = new Map(events.map((event) => [event, Date.parse(event.occurredAt) || 0]));
+  return [...events].sort((a, b) => times.get(b)! - times.get(a)!
+    || laterAtOneInstant({ stage: a.stage, tie: a.tieOrder }, { stage: b.stage, tie: b.tieOrder })
+    || b.id.localeCompare(a.id));
 }
 
 export function latestEvent(events: TrackingEvent[]): TrackingEvent | null {

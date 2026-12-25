@@ -86,6 +86,7 @@ import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, ha
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
+import { remembered } from './remembered';
 import { RETURN_STATE, returnState } from './returnState';
 import { tellsArrival } from './sentBack';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
@@ -994,12 +995,16 @@ export function deliveryClock(parcel: JsonObject): DateTime['zone'] | string {
   return knownDeliveryClock(parcel) ?? homeClock(parcel);
 }
 
+/** The clock an answer names, else its carrier's (`resultTimezone`): every parcel served asks for it several times. */
+const clockOf = (carrier: string, { timezone }: JsonObject) => declaredClock(carrier, typeof timezone === 'string' ? timezone : null);
+const declaredClock = remembered((carrier: string, timezone: string | null) => resultTimezone(carrier, { timezone } as CarrierResult));
+
 /** `deliveryClock` where the answer, the catalog or a scan names it; else null. */
 function knownDeliveryClock(parcel: JsonObject): DateTime['zone'] | string | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const carrier = deliveringCarrier(parcel);
   const earlier = typeof data.active_tracking_carrier === 'string' && data.active_tracking_carrier !== carrier;
-  const declared = resultTimezone(carrier, (earlier ? {} : data) as CarrierResult);
+  const declared = clockOf(carrier, earlier ? {} : data);
   return declared !== 'UTC' ? declared : knownCarrierClock(parcel);
 }
 
@@ -1051,18 +1056,18 @@ function carrierClock(parcel: JsonObject): DateTime['zone'] | string {
 function knownCarrierClock(parcel: JsonObject): DateTime['zone'] | string | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const carrier = deliveringCarrier(parcel);
-  const named = (result: CarrierResult) => {
-    const zone = resultTimezone(carrier, result);
+  const named = (result: JsonObject) => {
+    const zone = clockOf(carrier, result);
     return zone === 'UTC' ? null : zone;
   };
   const placed = pageClock(carrier) ? newestPlaceZone(parcel, carrier) : null;
   if (placed) return placed;
   if (typeof data.active_tracking_carrier === 'string' && data.active_tracking_carrier !== carrier) {
-    return newestOffsetZone(parcel, carrier) ?? newestPlaceZone(parcel, carrier) ?? named({} as CarrierResult);
+    return newestOffsetZone(parcel, carrier) ?? newestPlaceZone(parcel, carrier) ?? named({});
   }
   const stated = /T[\d:.]+(?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2})$/.test(String(data.last_update ?? ''))
     ? DateTime.fromISO(String(data.last_update), { setZone: true }) : null;
-  return stated?.isValid ? stated.zone : named(data as CarrierResult);
+  return stated?.isValid ? stated.zone : named(data);
 }
 
 /** The clock of the country the carrier tracking the parcel is at home in, its first one's (`carrierHomeZone`); UTC for a carrier of none. */

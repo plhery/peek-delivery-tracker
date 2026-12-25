@@ -1,9 +1,12 @@
 import { scanTemplate } from 'universal-parcel-scraper/app';
 import { UNWORDED_STEP } from './eventIdentity';
+import { remembered } from './remembered';
 import type { JsonObject } from './types';
 
 /** The words a scan was stored with, beside the plainer ones it is shown in (`plainlyWorded`, eventPlaces.ts). The API returns none of them. */
 export const STORED_WORDS = 'stored_words';
+
+const templateOf = remembered((source: string, providerCode: string | null, description: string) => scanTemplate(source, { providerCode, description }));
 
 /**
  * The template of a carrier's scan whose status record names one for its code or words (`scanTemplate`), with the
@@ -17,7 +20,7 @@ export function servedTemplate(event: JsonObject): { id: string; language: strin
   if (['', 'app', 'unknown'].includes(source) || !description || description === UNWORDED_STEP) return undefined;
   const relayed = typeof event.universal_provider === 'string' && event.universal_provider !== '';
   const providerCode = !relayed && typeof event.provider_code === 'string' ? event.provider_code : null;
-  const template = scanTemplate(source, { providerCode, description })
-    ?? (typeof event[STORED_WORDS] === 'string' ? scanTemplate(source, { providerCode, description: event[STORED_WORDS] }) : undefined);
+  const template = templateOf(source, providerCode, description)
+    ?? (typeof event[STORED_WORDS] === 'string' ? templateOf(source, providerCode, event[STORED_WORDS]) : undefined);
   return template ? { id: template.id, language: template.language } : undefined;
 }

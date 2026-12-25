@@ -87,6 +87,7 @@ import { carrierIdFromName, eventTimestamp, sameInstantIdentityPolicy, statusMap
 import type { CarrierResult } from 'universal-parcel-scraper';
 import { carrierHomeZone, locatePlace } from 'universal-parcel-scraper/places';
 import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { remembered } from './remembered';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -2105,13 +2106,16 @@ const BARE_DATES = ['yyyy-MM-dd', 'dd.MM.yyyy', 'dd/MM/yyyy'];
  * its local time when that is a bare date and its time gives no instant (NACEX's calendar headings).
  */
 export function scanDay(scan: JsonObject): string | null {
-  const time = typeof scan.time === 'string' ? scan.time.trim() : '';
+  return dayGiven(typeof scan.time === 'string' ? scan.time.trim() : '', typeof scan.local_time === 'string' ? scan.local_time : null);
+}
+
+const dayGiven = remembered((time: string, localTime: string | null): string | null => {
   const day = time ? BARE_DATES.map((format) => DateTime.fromFormat(time, format)).find((date) => date.isValid) : undefined;
   if (day) return day.toISODate();
   if (eventTimestamp(time)) return null;
-  const local = typeof scan.local_time === 'string' ? DateTime.fromFormat(scan.local_time, 'yyyy-MM-dd') : undefined;
+  const local = localTime === null ? undefined : DateTime.fromFormat(localTime, 'yyyy-MM-dd');
   return local?.isValid ? local.toISODate() : null;
-}
+});
 
 const LOCAL_CLOCK = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2})?$/;
 /**
@@ -2119,10 +2123,14 @@ const LOCAL_CLOCK = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2})?$/;
  * YunExpress dates some scans of a history so and the others in full.
  */
 export function clockDay(scan: JsonObject): string | null {
-  if (eventTimestamp(timeOf(scan).trim())) return null;
-  const day = LOCAL_CLOCK.exec(localTimeOf(scan))?.[1];
-  return day && DateTime.fromISO(day).isValid ? day : null;
+  return dayOnClock(timeOf(scan).trim(), localTimeOf(scan));
 }
+
+const dayOnClock = remembered((time: string, localTime: string): string | null => {
+  if (eventTimestamp(time)) return null;
+  const day = LOCAL_CLOCK.exec(localTime)?.[1];
+  return day && DateTime.fromISO(day).isValid ? day : null;
+});
 
 /**
  * The newest day, up to `today`, a result gives a scan or its summary without an instant: a bare date, or a wall clock

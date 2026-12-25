@@ -30,6 +30,7 @@ import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
 import { withReceivedBy } from './receivedBy';
+import { remembered } from './remembered';
 import { withShopReading } from './shopImport/served';
 import { isRecord, type JsonObject } from './types';
 
@@ -79,8 +80,10 @@ function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words:
  */
 function scanAction(event: JsonObject): string | undefined {
   return RECIPIENT_ACTIONS.find((action) => action === event.recipient_action)
-    ?? recipientAction(typeof event.description === 'string' ? event.description : null);
+    ?? actionAsked(typeof event.description === 'string' ? event.description : null);
 }
+
+const actionAsked = remembered((description: string | null) => recipientAction(description));
 
 /**
  * A scan with the times it was stored with read: the day it names, if any, and nothing else of
@@ -157,7 +160,7 @@ const SERVED_APART = ['planned', 'written_ahead'];
  * only been told of it (`delivery_announced`), with the import charges it asks for by then, and whether it knows nothing
  * of it yet (`delivery_unlisted`). Planned steps and the rows written ahead are served on their own (`SERVED_APART`).
  */
-function withoutServiceData(row: JsonObject): JsonObject {
+function withoutServiceData(row: JsonObject, shown?: readonly JsonObject[]): JsonObject {
   const stored = isRecord(row.carrier_data) ? row.carrier_data : null;
   const apart = stored && isRecord(stored.routing) && SERVED_APART.some((key) => key in (stored.routing as JsonObject));
   const named = stored && { ...stored, ...probedPartner(stored) };
@@ -166,7 +169,7 @@ function withoutServiceData(row: JsonObject): JsonObject {
   // schedule (GZYL) delivers nothing itself: the partner that only has the parcel announced is why the apps tell the
   // reader to ask the seller (`scheduledDelivery`).
   const probed = named && deliveryProbed(named);
-  const waits = probed !== null && !['delivered', 'returned'].includes(shownStage(row) ?? '');
+  const waits = probed !== null && !['delivered', 'returned'].includes(shownStage(row, shown) ?? '');
   const announced = probed === 'listed' && (waits || SCHEDULED_DELIVERIES.has(String(row.carrier) as CarrierId));
   const unlisted = probed === 'unlisted' && waits;
   const charges = probed === 'listed' && waits && stored && isRecord(stored.delivery_probe) ? stored.delivery_probe.import_charges : null;
@@ -262,9 +265,11 @@ function storedAhead(event: JsonObject): boolean {
 function plainlyWorded(event: JsonObject): JsonObject {
   if (typeof event.description !== 'string' || isOwnRow(event)) return event;
   const text = (value: unknown) => (typeof value === 'string' ? value : null);
-  const description = scanWords(event.description, text(event.stage), text(event.location));
+  const description = plainWords(event.description, text(event.stage), text(event.location));
   return description === event.description ? event : { ...event, description, [STORED_WORDS]: event.description };
 }
+
+const plainWords = remembered((description: string, stage: string | null, location: string | null) => scanWords(description, stage, location));
 
 /** A scan in the words it was stored with, those `plainlyWorded` changed included. */
 function asStored(event: JsonObject): JsonObject {
@@ -321,10 +326,9 @@ function withoutLateStages(row: JsonObject, shown: JsonObject[]): JsonObject[] {
  * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
  * newest scan in the parcel's stored stage when it has none (`withStoredStage`), and one dated after the parcel's end
  * without its stage (`withoutLateStages`). A placeholder number's scans are other people's shipments merged under it:
- * only Peek's own rows are shown.
+ * only Peek's own rows are shown. `copied` holds the ids of those copies, for a caller that has them.
  */
-export function shownEvents(row: JsonObject): JsonObject[] {
-  const copied = providerCopies(row);
+export function shownEvents(row: JsonObject, copied: Iterable<string> = providerCopies(row)): JsonObject[] {
   const placeholder = placeholderNumber(row);
   const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(plainlyWorded).map(withoutStageAhead) : [];
   const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
@@ -335,11 +339,11 @@ export function shownEvents(row: JsonObject): JsonObject[] {
 
 /**
  * The stage a stored row's page heads with: the row's own, or where it has none (an account's read) the stage its shown
- * scans give as the apps read them (`currentScan`), Peek's own rows aside.
+ * scans (`shown`) give as the apps read them (`currentScan`), Peek's own rows aside.
  */
-export function shownStage(row: JsonObject): string | null {
+export function shownStage(row: JsonObject, shown?: readonly JsonObject[]): string | null {
   const stage = row.current_stage
-    ?? currentScan(shownEvents(row).filter((event) => event.stage !== 'pending').sort(newestFirst))?.stage;
+    ?? currentScan((shown ?? shownEvents(row)).filter((event) => event.stage !== 'pending').sort(newestFirst))?.stage;
   return typeof stage === 'string' ? stage : null;
 }
 
@@ -480,9 +484,11 @@ function namesMoreOfThePlace(event: JsonObject, other: JsonObject): boolean {
  * alone tells a problem keeps its words: they are why it is shown on top (`relayLeads`).
  */
 function copyMisleads(copy: JsonObject, scan: JsonObject): boolean {
-  const { stage, source } = classifyWording(typeof copy.description === 'string' ? copy.description : '');
+  const { stage, source } = wordingRead(typeof copy.description === 'string' ? copy.description : '');
   return source !== 'none' && stage !== copy.stage && stage !== scan.stage && !copyTellsProblem(copy, scan);
 }
+
+const wordingRead = remembered((description: string) => classifyWording(description));
 
 /**
  * Whether an earlier carrier's copy in transit and the new carrier's acceptance are one hand-over scan: the same second,
@@ -596,7 +602,7 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
  * The rows with the place of a row under them (`relays`) where they say nothing of where they were: the apps show the
  * upper row's place alone, and TopYou's "in transit" is on top of GOFO's acceptance at its sorting centre in Paris.
  */
-function withPlaceBelow(events: JsonObject[], relays: ReadonlyMap<string, string>): JsonObject[] {
+function withPlaceBelow(events: readonly JsonObject[], relays: ReadonlyMap<string, string>): JsonObject[] {
   const byId = new Map(events.map((event) => [String(event.id), event]));
   const below = new Map<string, JsonObject>();
   for (const [id, lead] of relays) {
@@ -661,13 +667,13 @@ function noticeLeads(events: readonly JsonObject[], relays: ReadonlyMap<string, 
  * Correos Chile names its own office ("OFICINA INTERNACIONAL") where providers name the town. A copy that
  * dates the scan later places none: it names where its source read the scan.
  */
-function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
+function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySet<string>>): Map<string, JsonObject[]> {
   const events = new Map((Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [])
     .map((event) => [String(event.id), event]));
   const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
   const minute = (event: JsonObject) => Math.floor(time(event) / 60_000);
   const lenders = new Map<string, JsonObject[]>();
-  for (const [copy, scans] of providerCopyScans(row)) {
+  for (const [copy, scans] of copyScans) {
     const lender = events.get(copy);
     const [scan] = scans;
     if (scans.size === 1 && lender && placed(lender) && !toldLater(lender, events.get(scan)!)) lenders.set(scan, [...lenders.get(scan) ?? [], lender]);
@@ -718,9 +724,7 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
   { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
   row = withReceivedBy(withShopReading(row));
-  const shown = shownEvents(row);
-  const placed = placedEvents(row);
-  const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));
+  const { shown, placed, news } = readTimeline(row);
   const checked = checkedAt(row);
   const marked = servedMark(row, shown);
   const told: JsonObject = 'marked_delivered_at' in placed || 'saved_stage' in placed ? { ...placed } : placed;
@@ -859,7 +863,8 @@ export function newsAt(shown: readonly JsonObject[], copied: ReadonlyMap<string,
 
 /** The news visible on a shared timeline after removing recipient-only rows. */
 export function visibleNewsAt(row: JsonObject, placed: JsonObject, ids: ReadonlySet<string>): string | null {
-  return newsAt(shownEvents(row).filter((event) => ids.has(String(event.id))), storedAsCopies(row), shownUnder(placed));
+  const copyScans = providerCopyScans(row);
+  return newsAt(shownEvents(row, copyScans.keys()).filter((event) => ids.has(String(event.id))), storedAsCopies(row, copyScans), shownUnder(placed));
 }
 
 /** Two rows of one moment tell one scan when they are in one stage, from two sources or in the same words. */
@@ -882,11 +887,11 @@ function earlier(a: string | null, b: string | null): string | null {
  * When a universal provider's copy of each carrier scan was first stored, for the scans the timeline shows in the
  * carrier's own row (`providerCopyScans`): the provider may have told the scan hours before the carrier answered.
  */
-function storedAsCopies(row: JsonObject): Map<string, string> {
+function storedAsCopies(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySet<string>>): Map<string, string> {
   const events = new Map((Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [])
     .map((event) => [String(event.id), event]));
   const first = new Map<string, string>();
-  for (const [copy, scans] of providerCopyScans(row)) {
+  for (const [copy, scans] of copyScans) {
     const stored = events.get(copy)?.stored_at;
     if (typeof stored !== 'string') continue;
     for (const scan of scans) first.set(scan, earlier(first.get(scan) ?? null, stored)!);
@@ -963,14 +968,31 @@ function countImplausible(row: JsonObject, event: JsonObject): void {
 
 /** Each of a stored parcel's rows its timeline shows as a line under another row, with that row's id. */
 export function rowsShownUnder(row: JsonObject): Map<string, string> {
-  return shownUnder(placedEvents(row));
+  return shownUnder(readTimeline(row).placed);
 }
 
-function placedEvents(row: JsonObject): JsonObject {
+/** What a stored row's own scans say, whenever it is read: nothing here reads the clock, an outage or Peek AI. */
+interface Timeline {
+  /** The scans its timeline shows (`shownEvents`). */
+  shown: JsonObject[];
+  /** The row with those scans placed and worded as they are served (`placedEvents`). */
+  placed: JsonObject;
+  /** When its latest scan was first stored (`newsAt`). */
+  news: string | null;
+}
+
+function readTimeline(row: JsonObject): Timeline {
+  const copyScans = providerCopyScans(row);
+  const shown = shownEvents(row, copyScans.keys());
+  const placed = placedEvents(row, shown, copyScans);
+  return { shown, placed, news: newsAt(shown, storedAsCopies(row, copyScans), shownUnder(placed)) };
+}
+
+/** The row with the scans its timeline shows (`events`) placed and worded as they are served. `copyScans` are its provider copies. */
+function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans: ReadonlyMap<string, ReadonlySet<string>>): JsonObject {
   const stored = row;
-  row = withoutPlaceholderAnswers(withoutServiceData(row));
+  row = withoutPlaceholderAnswers(withoutServiceData(row, events));
   if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return row;
-  const events = shownEvents(stored);
   const relayed = relayCopies({ ...row, tracking_events: events });
   const twins = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);
   const translated = languageTwins(events.map(asStored), new Set([...twins.keys(), ...twins.values()]));
@@ -1060,7 +1082,7 @@ function placedEvents(row: JsonObject): JsonObject {
     // A scan with no place and no point of its own is placed where the best copy of it says, at its own time and stage,
     // in a country the parcel is going to, its carriers deliver in or its scans already show; every other scan keeps
     // the place it had.
-    const lenders = placeLenders(stored);
+    const lenders = placeLenders(stored, copyScans);
     const lent = ordered.map((event, index) => places[index] === null && eventPoint(event.point) === null
       ? lenders.get(String(event.id))?.[0] : undefined);
     if (lent.some(Boolean)) {

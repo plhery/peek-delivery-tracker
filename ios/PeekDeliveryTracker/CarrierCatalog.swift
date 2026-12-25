@@ -381,6 +381,12 @@ struct TrackingInputMatch: Equatable, Sendable {
                            trackingURL: trackingURL, source: source, unrecognized: unrecognized, postcode: postcode)
     }
 
+    /// The same number with what its carrier's own link holds.
+    func holding(link: String?, postcode: String?) -> TrackingInputMatch {
+        TrackingInputMatch(trackingNumber: trackingNumber, carrier: carrier, confidence: confidence, candidates: candidates,
+                           trackingURL: link, source: source, unrecognized: unrecognized, postcode: postcode)
+    }
+
     /// The delivery postcode a pasted link of `carrier`'s own holds, where the carrier's field (`requirement`) takes it
     /// (`linkedPostcode` in src/lib/postcodeMemory.ts).
     func linkedPostcode(for carrier: CarrierID, requirement: CarrierRequirement?) -> String? {
@@ -1506,14 +1512,23 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// which Amazon's shape also fits, one after an order's label is the shop's order number unless its check digit proves
     /// it the carrier's ("Track your order: 1Z999AA10123456784"), and one after a phone's label ("T: 0421/38475926") is the
     /// phone's. A text that names no two so gives those one of its tracking labels lists (`withListedNumbers`), and two that
-    /// can be one number's halves come with the whole (`wholeOfHalves(in:_:)`).
+    /// can be one number's halves come with the whole (`wholeOfHalves(in:_:)`). A number written before its carrier's link
+    /// takes what the link alone holds, the token of a private page and the delivery postcode.
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
         func keep(_ match: TrackingInputMatch) {
             let normalized = Self.normalize(match.trackingNumber)
-            guard !normalized.isEmpty, !found.contains(where: { $0.normalized == normalized }) else { return }
-            found.append(NumberInText(normalized: normalized, match: match))
+            guard !normalized.isEmpty else { return }
+            guard let at = found.firstIndex(where: { $0.normalized == normalized }) else {
+                found.append(NumberInText(normalized: normalized, match: match))
+                return
+            }
+            let first = found[at].match
+            if first.source == .text, match.source == .link, match.carrier == first.carrier,
+               match.trackingURL != nil || match.postcode != nil {
+                found[at] = NumberInText(normalized: normalized, match: first.holding(link: match.trackingURL, postcode: match.postcode))
+            }
         }
         for line in raw.components(separatedBy: "\n") {
             for link in Self.matches(in: line, pattern: Self.linkPattern, caseInsensitive: true) {

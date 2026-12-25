@@ -99,6 +99,20 @@ class SeveralNumbersTests {
         )
     }
 
+    /** Planzer's private page (src/server/carrierLink.test.ts), its number printed before or after its link; synthetic. */
+    @Test
+    fun aNumberPrintedBeforeItsLinkIsSentWithTheLink() {
+        val planzer = "91346097000049361725"
+        val link = "https://tracking.app.planzer.ch/delivery/info?deliveryNumber=$planzer&system=1&t=synthetic-token-0"
+        for (text in listOf("$link\n$planzer\nUPS $UPS", "Sendungsnummer: $planzer\n$link\nUPS $UPS")) {
+            val numbers = catalog.severalNumbers(text, "CH")
+            assertEquals(text, listOf(planzer, UPS), numbers.map { it.normalized })
+            val sent = catalog.oneOfSeveral(numbers.first(), emptyList(), "CH")
+            assertEquals(text, CarrierId.Planzer, sent.carrier)
+            assertTrue(text, sent.trackingUrl.orEmpty().contains("synthetic-token-0"))
+        }
+    }
+
     private companion object {
         const val UPS = "1ZDEMO202600000001"
         const val POST = "LF123436785DE"

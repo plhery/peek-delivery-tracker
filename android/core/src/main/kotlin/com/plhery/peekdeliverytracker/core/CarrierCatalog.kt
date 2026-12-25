@@ -835,14 +835,25 @@ class CarrierCatalog private constructor(
      * IBAN is a business's, which Amazon's shape also fits, and one after an order's label is the shop's order number
      * unless its check digit proves it the carrier's ("Track your order: 1Z999AA10123456784"). A text that names no two
      * so gives those one of its tracking labels lists (`withListedNumbers`), and two that can be one number's halves come
-     * with the whole ([wholeOfHalves]).
+     * with the whole ([wholeOfHalves]). A number written before its carrier's link takes what the link alone holds, the
+     * token of a private page and the delivery postcode.
      */
     fun numbers(raw: String): List<NumberInText> = memos.numbersRead.getOrPut(raw) {
         val found = mutableListOf<NumberInText>()
         fun keep(match: TrackingInputMatch) {
             val normalized = normalize(match.trackingNumber)
-            if (normalized.isEmpty() || found.any { it.normalized == normalized }) return
-            found += NumberInText(normalized, match)
+            if (normalized.isEmpty()) return
+            val at = found.indexOfFirst { it.normalized == normalized }
+            if (at < 0) {
+                found += NumberInText(normalized, match)
+                return
+            }
+            val first = found[at].match
+            if (first.source == TrackingInputMatch.Source.Text && match.source == TrackingInputMatch.Source.Link &&
+                match.carrier == first.carrier && (match.trackingUrl != null || match.postcode != null)
+            ) {
+                found[at] = NumberInText(normalized, first.copy(trackingUrl = match.trackingUrl, postcode = match.postcode))
+            }
         }
         for (line in raw.split("\n")) {
             for (link in matchesIn(line, linkPattern, caseInsensitive = true)) {

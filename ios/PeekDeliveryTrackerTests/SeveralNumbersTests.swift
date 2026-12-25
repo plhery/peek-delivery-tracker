@@ -113,6 +113,20 @@ import XCTest
                        OneOfSeveral(trackingNumber: "01234567890", carrier: .glsDe, postcode: "10115", carrierFrom: .format))
     }
 
+    /// Planzer's private page (src/server/carrierLink.test.ts), its number printed before or after its link; synthetic.
+    func testANumberPrintedBeforeItsLinkIsSentWithTheLink() throws {
+        let catalog = CarrierCatalog.shared
+        let planzer = "91346097000049361725"
+        let link = "https://tracking.app.planzer.ch/delivery/info?deliveryNumber=\(planzer)&system=1&t=synthetic-token-0"
+        for text in ["\(link)\n\(planzer)\nUPS \(Self.ups)", "Sendungsnummer: \(planzer)\n\(link)\nUPS \(Self.ups)"] {
+            let numbers = catalog.severalNumbers(in: text, country: "CH")
+            XCTAssertEqual(numbers.map(\.normalized), [planzer, Self.ups], text)
+            let sent = catalog.oneOfSeveral(try XCTUnwrap(numbers.first), given: [], settings: nil, region: "CH")
+            XCTAssertEqual(sent.carrier, .planzer, text)
+            XCTAssertTrue(sent.trackingURL?.contains("synthetic-token-0") == true, text)
+        }
+    }
+
     // MARK: - Add
 
     func testOneTapAddsThemAllUnderTheNameGiven() async throws {

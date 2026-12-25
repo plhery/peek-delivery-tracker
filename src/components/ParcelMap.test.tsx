@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
@@ -171,6 +171,28 @@ describe('card route', () => {
     await waitFor(() => expect(route.querySelector('.card-route__map')).not.toBeNull());
     scroll(route, 0);
     expect(route.querySelector('.card-route__map')).not.toBeNull();
+  });
+
+  it('draws one card in each frame, down the list', async () => {
+    stubIntersections();
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => frames.push(run));
+    const list = (ids: string[]) => <>{ids.map((id) => <ParcelCard key={id} parcel={{ ...parcel, id }} onOpen={vi.fn()} />)}</>;
+    const { container, rerender } = render(list(['a', 'b', 'c', 'd']));
+    const routes = [...container.querySelectorAll('.card-route')];
+    for (const route of routes) scroll(route, 1);
+    await waitFor(() => expect(frames).toHaveLength(1));
+    const drawnAfter = (frame = () => act(() => { for (const run of frames.splice(0)) run(0); })) => {
+      frame();
+      return routes.map((route) => !!route.querySelector('.card-route__map'));
+    };
+    expect(drawnAfter(() => undefined)).toEqual([false, false, false, false]);
+    expect(drawnAfter()).toEqual([true, false, false, false]);
+    // One that has left the list takes no turn.
+    rerender(list(['a', 'c', 'd']));
+    expect(drawnAfter()).toEqual([true, false, true, false]);
+    expect(drawnAfter()).toEqual([true, false, true, true]);
+    expect(frames).toHaveLength(0);
   });
 });
 

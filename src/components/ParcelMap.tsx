@@ -95,6 +95,33 @@ export function NextUpEngraving({ route, stage }: { route: Route | null; stage?:
   </span>;
 }
 
+/** Cards near the screen whose map is still to draw, in the order of the list. */
+const undrawn = new Set<() => void>();
+let drawing = 0;
+
+function drawNext() {
+  const [draw] = undrawn;
+  if (draw) undrawn.delete(draw);
+  drawing = undrawn.size ? requestAnimationFrame(drawNext) : 0;
+  draw?.();
+}
+
+/**
+ * True from this card's turn to draw its map: one card takes it in each frame. A list opens with a dozen maps at once,
+ * and drawn together they would keep a phone from answering a touch or a scroll until the last is done.
+ */
+function useTurn(wanted: boolean): boolean {
+  const [turn, setTurn] = useState(false);
+  useEffect(() => {
+    if (!wanted || turn) return;
+    const draw = () => setTurn(true);
+    undrawn.add(draw);
+    drawing ||= requestAnimationFrame(drawNext);
+    return () => { undrawn.delete(draw); };
+  }, [wanted, turn]);
+  return turn;
+}
+
 /** Room for the date in the card's top row, and for the land to fade in from under the words, which end short of the route. */
 const CARD_ROUTE_INSETS = { top: 36, right: 20, bottom: 16, left: 78 };
 
@@ -110,8 +137,9 @@ export function CardRoute({ route }: { route: Route | null }) {
   const [time] = useState(() => new Date());
   const frame = useRef<HTMLSpanElement>(null);
   const near = useNear(frame);
+  const turn = useTurn(near && !!route);
   return <span ref={frame} className="card-route" aria-hidden="true">
-    {route && near && <WorldMap route={route} mode="journey" time={time} look="tint" labels="none" context={false} live={false} quiet
+    {route && turn && <WorldMap route={route} mode="journey" time={time} look="tint" labels="none" context={false} live={false} quiet
       languageTag={languageTag} insets={CARD_ROUTE_INSETS} className="card-route__map" />}
   </span>;
 }

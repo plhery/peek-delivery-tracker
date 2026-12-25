@@ -37,6 +37,12 @@ describe('who can give the carrier the right address', () => {
     expect(asks('austrian-post')).toEqual({ kind: 'address', scan: 'asks', who: 'sender', carrier: 'austrian-post' });
   });
 
+  it('is the sender alone for a carrier that asks the sender about a wrong address, whatever else the recipient may change there', () => {
+    expect(asks('dpd-de')).toEqual({ kind: 'address', scan: 'asks', who: 'sender', carrier: 'dpd-de' });
+    expect(request(row('imile', [onItsWay(), wrong()], { carrier_data: { active_tracking_carrier: 'poste-italiane', destination_country: 'IT' } })))
+      .toEqual({ kind: 'address', scan: 'asks', who: 'sender', carrier: 'poste-italiane' });
+  });
+
   it('is the carrier or the shop where no carrier\'s page says who, with its customer service where it names one for it', () => {
     expect(asks('swiss-post')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'swiss-post' });
     expect(asks('gofo')).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier: 'gofo', url: 'https://www.gofo.com/us/customer-service' });
@@ -72,9 +78,10 @@ describe('who can give the carrier the right address', () => {
     expect([who('uniuni', '2026-12-28T09:00:00Z'), who('uniuni', '2026-12-29T09:00:00Z')]).toEqual(['recipient', 'contact']);
   });
 
-  it('is the carrier or the shop for a parcel the post passed on to another country', () => {
+  it('is the carrier or the shop for a parcel bound for a country the carrier\'s page doesn\'t serve', () => {
     const bound = (carrier: string, destination: string) => request(row(carrier, [onItsWay(), wrong()], { carrier_data: { destination_country: destination } }));
-    for (const [carrier, home, abroad] of [['la-poste', 'FR', 'NL'], ['la-poste', 'RE', 'ES'], ['correos-spain', 'ES', 'PT']] as const) {
+    for (const [carrier, home, abroad] of [['la-poste', 'FR', 'NL'], ['la-poste', 'RE', 'ES'], ['correos-spain', 'ES', 'PT'], ['ctt-express', 'ES', 'PT'],
+      ['intelcom', 'CA', 'AU']] as const) {
       expect(bound(carrier, home)?.who, `${carrier} in ${home}`).toBe('recipient');
       expect(bound(carrier, abroad), `${carrier} to ${abroad}`).toEqual({ kind: 'address', scan: 'asks', who: 'contact', carrier });
     }

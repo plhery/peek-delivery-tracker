@@ -1866,7 +1866,7 @@ number, which no carrier tracks.
   at the carrier that delivers, as that carrier's own pages say: the recipient, with the page about it,
   only the sender, or, where no page says, the carrier or the shop. That is the answer too once the
   carrier's own time for a correction is up (La Poste's ends at midnight, which the apps say), after
-  three weeks without a scan, and for a post's parcel that is bound abroad. Another word on the round that failed, within a day of it, or a scan where the parcel
+  three weeks without a scan, and for a parcel bound for a country the page doesn't serve. Another word on the round that failed, within a day of it, or a scan where the parcel
   already was leaves the request standing; any other scan, one that says the parcel left or has a new round, or one that says the recipient answered
   (`isRequestAnswered`, or a common scan that does), clears it, as do a delivery, a return and archiving. A shared link says the
   same without the page. Peek passes no address on, and its line says so.

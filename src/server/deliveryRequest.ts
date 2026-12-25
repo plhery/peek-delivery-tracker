@@ -25,26 +25,41 @@ const RECIPIENT_CORRECTS: Partial<Record<CarrierId, string>> = {
   'gofo-fr': 'https://www.gofo.com/fr/contact-us/',
   speedx: 'https://speedx.io/customer-service-and-support/',
   uniuni: 'https://www.uniuni.com/faqs/',
+  'ctt-express': 'https://www.cttexpress.com/envios/incidencias',
+  intelcom: 'https://dragonflyshipping.ca/en/faq/there-was-a-mistake-in-the-delivery-address/',
 };
 
-/** The carriers that take it from the sender alone. */
+/**
+ * The carriers that take it from the sender alone. DPD Germany leaves the recipient no choice once an address has failed,
+ * and Poste Italiane asks the sender, who has three working days, and keeps such parcels out of the recipient's own page.
+ */
 const SENDER_CORRECTS: ReadonlySet<CarrierId> = new Set<CarrierId>([
   'dhl', 'austrian-post', 'dhl-ecommerce-nl', 'royal-mail', 'j-and-t-uk', 'posti', 'tipsa', 'mrw', 'usps', 'canada-post', 'speedpak', 'andreani',
+  'dpd-de', 'poste-italiane',
 ]);
 
-/** The carriers that point to their customer service for it without promising a correction. */
+/**
+ * The carriers that point to their customer service for it, or take a new address on a page of their own, without
+ * promising a correction. The apps link the help page of any other.
+ */
 const CONTACT_PAGES: Partial<Record<CarrierId, string>> = {
   gofo: 'https://www.gofo.com/us/customer-service',
   'gofo-ca': 'https://www.gofo.com/ca/customer-service',
+  'j-and-t-au': 'https://www.jtexpress.au/get-help',
+  skypostal: 'https://www.skypostal.com/support/',
+  sending: 'https://www.sending.es/formulario-contacto/cambio-direccion-datos/',
+  'dpd-pl': 'https://www.dpd.com/pl/pl/odbieram-paczke/',
 };
 
 /** Lines that only pass on what the carrier delivering the parcel says: nobody to write to about an address. */
 const PASSES_ON: ReadonlySet<CarrierId> = new Set<CarrierId>(['js-express', 'yanwen', 'shouwu', 'aliexpress', 'four-px']);
 
-/** The carriers whose page serves the parcels of their own country alone: abroad, another post has it. */
+/** The carriers whose page serves the parcels of their own country alone: abroad, another carrier has it, or another site. */
 const AT_HOME: Partial<Record<CarrierId, readonly string[]>> = {
   'la-poste': ['FR', 'BL', 'GF', 'GP', 'MC', 'MF', 'MQ', 'NC', 'PF', 'PM', 'RE', 'WF', 'YT'],
   'correos-spain': ['ES'],
+  'ctt-express': ['ES'],
+  intelcom: ['CA'],
 };
 
 /**

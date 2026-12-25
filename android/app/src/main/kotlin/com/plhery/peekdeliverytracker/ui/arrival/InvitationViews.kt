@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.FriendsStore
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.api.FriendProfile
 import com.plhery.peekdeliverytracker.core.api.FriendsAction
 import com.plhery.peekdeliverytracker.core.api.FriendsActionRequest
@@ -281,9 +282,9 @@ private fun SpacedColumn(modifier: Modifier, minHeight: Dp, top: @Composable () 
 }
 
 /**
- * `InvitationHeading`: "friends.invitationTitle" with the sender's name in its `{{name}}` slot, the name in semibold
- * italic serif title, the rest in medium rounded title tightened 0.6, centred; the template alone where it has no slot,
- * and "friends.invitationGeneric" until the name is known. A heading for TalkBack.
+ * `InvitationHeading`: "friends.invitationTitle" around the sender's name, suited to it, the name in semibold italic
+ * serif title, the rest in medium rounded title tightened 0.6, centred; "friends.invitationGeneric" until the name is
+ * known. A heading for TalkBack.
  */
 @Composable
 internal fun InvitationHeading(nickname: String?, modifier: Modifier = Modifier) {
@@ -291,20 +292,19 @@ internal fun InvitationHeading(nickname: String?, modifier: Modifier = Modifier)
     val type = PeekTheme.type
     val generic = localized("friends.invitationGeneric")
     val template = localized("friends.invitationTitle")
+    val language = LocalLocalizer.current.language.rawValue
     val name = type.style(IosTextStyle.Title, FontWeight.SemiBold, FontDesign.Serif)
-    val sentence = remember(nickname, generic, template, name) {
+    val sentence = remember(nickname, generic, template, language, name) {
         buildAnnotatedString {
-            val slot = template.indexOf(NAME_SLOT)
-            when {
-                nickname == null -> append(generic)
-                slot < 0 -> append(template)
-                else -> {
-                    append(template.substring(0, slot))
-                    withStyle(SpanStyle(fontFamily = name.fontFamily, fontWeight = FontWeight.SemiBold, fontStyle = FontStyle.Italic, fontSize = name.fontSize)) {
-                        append(nickname)
-                    }
-                    append(template.substring(slot + NAME_SLOT.length))
+            if (nickname == null) {
+                append(generic)
+            } else {
+                val (before, after) = LittleWords.around(template, "name", nickname, language)
+                append(before)
+                withStyle(SpanStyle(fontFamily = name.fontFamily, fontWeight = FontWeight.SemiBold, fontStyle = FontStyle.Italic, fontSize = name.fontSize)) {
+                    append(nickname)
                 }
+                append(after)
             }
         }
     }
@@ -721,7 +721,6 @@ private fun ProfileSheet(
     }
 }
 
-private const val NAME_SLOT = "{{name}}"
 private const val UNAVAILABLE = "friends.inviteUnavailable"
 private val WELCOME_WIDTH = 520.dp
 

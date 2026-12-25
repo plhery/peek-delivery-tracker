@@ -43,22 +43,32 @@ object LittleWords {
 
     /**
      * A message with its values written in, its little words suited to them. A value with a full stop of its own ends the
-     * sentence with it: "a la 1:10 p. m.", not "p. m..".
+     * sentence with it: "a la 1:10 p. m.", not "p. m..". All in one pass, so that braces in a value stay as they are
+     * written: a reader may name a parcel "Gift {{carrier}}".
      */
     fun filled(message: String, values: Map<String, String>, languageCode: String): String {
         if (values.isEmpty() || "{{" !in message) return message
+        return slot.replace(suited(message, values, languageCode)) {
+            val value = values[it.groupValues[1]]
+            if (value == null) it.value else if (value.endsWith(".")) value else value + it.groupValues[2]
+        }
+    }
+
+    /** What a message says before and after one value, suited to it, for a value drawn in a type of its own. */
+    fun around(message: String, name: String, value: String, languageCode: String): Pair<String, String> {
+        val suited = suited(message, mapOf(name to value), languageCode)
+        return suited.substringBefore("{{$name}}") to suited.substringAfter("{{$name}}", "")
+    }
+
+    /** A message ready for its values: the little words and spaces beside them suited to what they say. */
+    private fun suited(message: String, values: Map<String, String>, languageCode: String): String {
         var result = message
         for (rule in rules[languageCode].orEmpty()) {
             for ((name, value) in values) {
                 if (rule.before.containsMatchIn(value)) result = rule.suited(result, "{{$name}}")
             }
         }
-        if (languageCode == "zh") result = chineseSpaces(result, values)
-        for ((name, value) in values) {
-            if (value.endsWith(".")) result = result.replace("{{$name}}.", value)
-            result = result.replace("{{$name}}", value)
-        }
-        return result
+        return if (languageCode == "zh") chineseSpaces(result, values) else result
     }
 
     /**
@@ -111,10 +121,12 @@ object LittleWords {
         return "${list.dropLast(names.last().length + 1)}${before}和$after${names.last()}"
     }
 
+    /** A placeholder, with the full stop after it, which a value that has its own takes the place of. */
+    private val slot = Regex("\\{\\{(\\w+)\\}\\}(\\.?)")
     private val startsChinese = Regex("^\\p{script=Han}")
-    private val endsChinese = Regex("\\p{script=Han}$")
+    private val endsChinese = Regex("\\p{script=Han}\\z")
     private val startsLatin = Regex("^[\\p{script=Latin}0-9]")
-    private val endsLatin = Regex("[\\p{script=Latin}0-9]$")
+    private val endsLatin = Regex("[\\p{script=Latin}0-9]\\z")
     private val chineseEnd = Regex("(?<=[。？！]) ")
     private val firstDay = Regex("(?<![0-9])1(?= \\p{L})")
 }

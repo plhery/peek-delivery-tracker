@@ -38,6 +38,26 @@ class LocalizationTests {
         assertEquals("Waiting for Amazon", Localizer(AppLanguage.En).text("status.waitingFor", mapOf("carrier" to "Amazon")))
     }
 
+    @Test
+    fun noValueIsReadAsAPlaceholder() {
+        val values = mapOf("name" to "Gift {{carrier}} $1 {{name}}", "carrier" to "DHL {{detail}}", "detail" to "{{count}}", "count" to "2")
+        assertEquals(
+            "Gift {{carrier}} $1 {{name}} from DHL {{detail}}: {{count}}, 2.",
+            LittleWords.filled("{{name}} from {{carrier}}: {{detail}}, {{count}}.", values, "en"),
+        )
+        assertEquals("Lamp at {{time}}", LittleWords.filled("{{name}} at {{time}}", mapOf("name" to "Lamp"), "en"))
+        assertEquals("日.", LittleWords.filled("{{a}}{{b}}", mapOf("a" to "日", "b" to "."), "zh"))
+        assertEquals("1:10 p. m. b", LittleWords.filled("{{time}}. {{b}}", mapOf("time" to "1:10 p. m.", "b" to "b"), "es"))
+    }
+
+    @Test
+    fun theWordsAroundAValueDrawnOnItsOwnSuitIt() {
+        fun around(message: String, value: String, language: String) = LittleWords.around(message, "name", value, language)
+        assertEquals("你的好友" to "给你发来了邀请", around("你的好友 {{name}} 给你发来了邀请", "小明", "zh"))
+        assertEquals("你的好友 " to " 给你发来了邀请", around("你的好友 {{name}} 给你发来了邀请", "Anna", "zh"))
+        assertEquals("Le colis d’" to "", around("Le colis de {{name}}", "Anna", "fr"))
+    }
+
     /** The cases of src/i18n.test.tsx, "the little words before a value". */
     @Test
     fun theLittleWordsSuitTheValueAfterThem() {

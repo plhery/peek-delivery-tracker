@@ -3,7 +3,7 @@ title: PasarEX tracking — Amazon AMZPSR codes, customs & help
 description: Track PasarEX (Pasar Express) packages in Colombia, Chile, Panama and Barbados: AMZPSR numbers, customs statuses, 5-business-day PQR claims and phone numbers.
 slug: pasarex-tracking
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 PasarEX (the commercial brand of *PASAR EXPRESS SAS*, founded in Colombia in 1993) handles cross-border e-commerce courier, air cargo, customs brokerage and last-mile delivery across **Colombia**, **Chile**, **Panama** and **Barbados**, operating a Miami logistics centre and multimodal routes from China. Paste your tracking number (such as a 15-character `AMZPSR…` Amazon code) or a tracking.pasarex.com link above to follow manifest intake, import customs clearance, warehouse scans and final delivery.
@@ -53,7 +53,7 @@ PasarEX's tracker requires an interactive verification step on each lookup, whic
 
 Peek maps PasarEX's scan sentences into clear progress stages: "Label created" for manifest receipt before physical arrival, "In transit" from consolidated import reception through customs release, warehouse intake and domestic transit (PasarEX's wording jumps straight from manifest receipt to consolidated import arrival rather than posting a separate "Received by carrier" scan), "At customs" while inside customs processing, "Out for delivery" when the parcel leaves on the local route, "Delivery attempted" when no one was at home, and "Delivered" upon final delivery.
 
-While PasarEX has no record yet, Peek shows "Waiting for PasarEX" and keeps checking; after two days not found, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. Peek checks PasarEX at most once an hour — the least interval PasarEX allows between two checks, including after a failed check — whether or not you have the parcel open, with no 2-minute checks on the out-for-delivery day. After seven days without news at "Label created", it checks every 6 hours. When PasarEX's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+While PasarEX has no record yet, Peek shows "Waiting for PasarEX" and keeps checking; after two days not found, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. Peek checks PasarEX at most once an hour, after a failed check too, whether or not you have the parcel open and on the out-for-delivery day as well. After seven days without news at "Label created", it checks every 6 hours. When PasarEX's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
 After four days without a new scan on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date — for example "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." (after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."). On "Label created", neither quiet note appears: after 24 hours, Peek says "The sender hasn’t handed it to PasarEX yet." PasarEX has no help page linked in Peek.
 
@@ -81,7 +81,7 @@ It means PasarEX has received the electronic manifest before the physical packag
 
 ### Why does Peek refresh PasarEX hourly instead of every few minutes?
 
-PasarEX's tracker requires an interactive verification step per lookup and permits checks at most once per hour (including after a failed check), so Peek refreshes PasarEX at most hourly, even on delivery day.
+PasarEX's tracker asks for a reCAPTCHA check at every lookup, so Peek asks it at most once an hour, even on the delivery day.
 
 ### How long do I have to file a damage or PQR claim with PasarEX in Colombia?
 

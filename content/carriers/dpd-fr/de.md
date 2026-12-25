@@ -21,7 +21,7 @@ Laut DPD France beginnen Paketnummern mit `250`, `1` oder `0` und haben 12 bis 1
 
 DPDs Tracking akzeptiert auch die Nummer einer Benachrichtigungskarte (*avis de passage*) oder einen Predict-SMS-Code und verlangt keine Postleitzahl. Eine echte SMS von DPD France erscheint mit dem Absender „DPD France“.
 
-Vierzehn Ziffern plus Buchstabe (`48291736405826B`) gehören zu anderen DPD-Netzen oder [Chronopost](carrier:chronopost), nicht zu DPD France. Pakete von [DPD UK](carrier:dpd-uk), [DPD Deutschland](carrier:dpd-de) oder anderen DPD-Gesellschaften werden in Frankreich mitunter an Chronopost übergeben: DPD France meldet dann `Numéro de colis inconnu` (Paketnummer unbekannt) und verweist auf Chronopost.
+Vierzehn Ziffern plus Buchstabe (`48291736405826B`) stehen so auf DPD-Etiketten, der Buchstabe ist nur eine Prüfstelle: Verfolgt wird mit den vierzehn Ziffern. Beginnt die Nummer mit 0 oder 1, kann sie zu DPD France gehören, sonst zu einem anderen DPD-Netz oder zu [Chronopost](carrier:chronopost). Pakete von [DPD UK](carrier:dpd-uk), [DPD Deutschland](carrier:dpd-de) oder anderen DPD-Gesellschaften werden in Frankreich mitunter an Chronopost übergeben: DPD France meldet dann `Numéro de colis inconnu` (Paketnummer unbekannt) und verweist auf Chronopost.
 
 ## Was die französischen Status von DPD France bedeuten
 

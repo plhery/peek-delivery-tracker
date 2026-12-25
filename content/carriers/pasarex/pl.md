@@ -3,7 +3,7 @@ title: Śledzenie PasarEX: kody Amazon AMZPSR, cło i pomoc
 description: Śledź import PasarEX (Pasar Express) w Kolumbii, Chile, Panamie i na Barbadosie: kody AMZPSR, statusy celne, zasady PQR oraz numery telefonów.
 slug: sledzenie-pasarex
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 PasarEX (marka handlowa kolumbijskiej spółki *PASAR EXPRESS SAS* założonej w 1993 roku) oferuje przesyłki ekspresowe, fracht lotniczy oraz doręczenia ostatniej mili dla platform e-commerce. Jej serwisy obejmują **Kolumbię**, **Chile**, **Panamę** i **Barbados**, a oferta obejmuje centrum logistyczne w Miami oraz przewozy multimodalne z Chin.
@@ -51,7 +51,7 @@ Tracker PasarEX wymaga zaznaczenia reCAPTCHA przy każdym zapytaniu, dlatego Pee
 
 Peek przekłada zdania PasarEX na przejrzyste etapy: **Zarejestrowana** dla odbioru manifestu przed fizycznym przybyciem, **W transporcie** od przyjęcia skonsolidowanego importu przez zwolnienie celne, magazyn i transport drogowy (opisy PasarEX przechodzą bezpośrednio z manifestu do przylotu importowego bez osobnego skanu **Przyjęta przez przewoźnika**), **W urzędzie celnym** podczas odprawy celnej, **W doręczeniu** przy wyjeździe na trasę lokalną oraz **Dostarczona** po doręczeniu.
 
-Peek sprawdza tracker PasarEX najwyżej raz na godzinę — najkrótszy odstęp dopuszczany przez PasarEX między dwoma sprawdzeniami, także po nieudanej próbie, niezależnie od tego, czy masz przesyłkę otwartą; w dniu, w którym przesyłka jest w doręczeniu, nie sprawdza co 2 minuty. Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy tracker PasarEX nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę i co 3 godziny po spokojnym dniu. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
+Peek sprawdza tracker PasarEX najwyżej raz na godzinę, także po nieudanej próbie i w dniu doręczenia, niezależnie od tego, czy masz przesyłkę otwartą. Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy tracker PasarEX nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę i co 3 godziny po spokojnym dniu. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Jeśli najnowszy skan ma cztery dni, a przesyłka nadal widnieje jako „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Na stronie przesyłki pojawia się wtedy komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” Po trzech tygodniach bez nowego skanu pojawia się informacja „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
@@ -79,7 +79,7 @@ Oznacza to, że PasarEX otrzymał manifest przesyłki, ale fizyczna paczka nie d
 
 ### Dlaczego Peek odświeża PasarEX rzadziej niż niektórych innych przewoźników?
 
-PasarEX pozwala sprawdzać swój tracker co najwyżej raz na godzinę, również po błędzie, dlatego Peek odpytuje go najwyżej raz na godzinę. Tracker wymaga ponadto zaznaczenia reCAPTCHA przy każdym zapytaniu.
+Tracker PasarEX wymaga zaznaczenia reCAPTCHA przy każdym zapytaniu, dlatego Peek sprawdza go najwyżej raz na godzinę, także w dniu doręczenia.
 
 ### Ile mam czasu na zgłoszenie uszkodzenia przesyłki w PasarEX w Kolumbii?
 

@@ -3,7 +3,7 @@ title: Rastreio PasarEX: códigos Amazon AMZPSR, alfândega e apoio
 description: Acompanha importações PasarEX (Pasar Express) na Colômbia, Chile, Panamá e Barbados: códigos AMZPSR, alfândega, regras PQR e linhas telefónicas.
 slug: rastreio-pasarex
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A PasarEX (marca comercial da *PASAR EXPRESS SAS*, empresa colombiana fundada em 1993) presta serviços de correio expresso, carga aérea e entrega de última milha para plataformas de comércio eletrónico. Os seus sites cobrem a **Colômbia**, o **Chile**, o **Panamá** e os **Barbados**, incluindo um centro logístico em Miami e transporte multimodal desde a China.
@@ -51,7 +51,7 @@ Como o rastreio da PasarEX exige marcar um reCAPTCHA em cada pesquisa, o Peek l�
 
 O Peek traduz as frases da PasarEX em etapas claras: **Etiqueta criada** para receção do manifesto antes da chegada física, **Em trânsito** da chegada da carga consolidada até à libertação aduaneira, entrada em armazém e trânsito rodoviário (os textos da PasarEX passam diretamente do manifesto para a chegada consolidada sem registo separado de **Aceite pela transportadora**), **Na alfândega** durante o tratamento aduaneiro, **Em distribuição** quando sai em rota local, e **Entregue** após a entrega final.
 
-O Peek verifica o rastreio da PasarEX no máximo de hora a hora — o menor intervalo permitido pela PasarEX entre duas consultas, também após uma tentativa falhada, tenhas ou não a encomenda aberta; não faz verificações de 2 em 2 minutos no dia em que a encomenda está em distribuição. Após sete dias em «Etiqueta criada», verifica de 6 em 6 horas. Quando o rastreio da PasarEX não responde e o Peek acompanha a encomenda apenas através de serviços de rastreio, verifica de hora a hora, e de 3 em 3 horas após um dia sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
+O Peek verifica o rastreio da PasarEX no máximo de hora a hora, também após uma tentativa falhada e no dia em que a encomenda está em distribuição, tenhas ou não a encomenda aberta. Após sete dias em «Etiqueta criada», verifica de 6 em 6 horas. Quando o rastreio da PasarEX não responde e o Peek acompanha a encomenda apenas através de serviços de rastreio, verifica de hora a hora, e de 3 em 3 horas após um dia sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 
 Quando o registo mais recente tem quatro dias e a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek assinala-a com o dia desse registo, como «Sem atualizações desde seg 12 out». A página da encomenda apresenta então «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» Passadas três semanas sem novos registos, mostra «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.»
 
@@ -79,7 +79,7 @@ Significa que a PasarEX recebeu o manifesto do envio, mas a encomenda física ai
 
 ### Por que atualiza o Peek a PasarEX com menos frequência do que outras transportadoras?
 
-A PasarEX permite consultar o seu rastreio no máximo uma vez por hora, incluindo após falhas, pelo que o Peek consulta no máximo de hora a hora. O seu rastreio exige ainda confirmar um reCAPTCHA em cada pesquisa.
+O rastreio da PasarEX exige confirmar um reCAPTCHA em cada pesquisa, pelo que o Peek o consulta no máximo de hora a hora, mesmo no dia da entrega.
 
 ### Quanto tempo tenho para apresentar uma reclamação por danos na PasarEX na Colômbia?
 

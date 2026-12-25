@@ -88,7 +88,7 @@ O resultado do rastreamento também mostra um telefone de contato para aquele pa
 
 ## Como rastrear encomendas da UniUni no Peek
 
-O [Peek](/) identifica a UniUni de imediato em códigos iniciados por `UUS`, `UUSC`, `4C` (terminando em `US`) e `U9999`, em códigos `UR` e no formato `CAA0` com `U` logo após `CAA0`. Para outros números com `U` e 15 dígitos, outros códigos `CAA0`, códigos `USA0` e o formato `JY`, ele consulta a UniUni e a exibe quando ela reconhece o código. Links de rastreamento de uniuni.com contendo o código também funcionam. Um número mestre de envio com vários volumes não pode ser rastreado junto: adicione o código individual de cada pacote.
+O [Peek](/) identifica a UniUni de imediato em códigos iniciados por `UUS`, `UUSC`, `4C` (terminando em `US`) e `U9999` e em códigos `UR`. Para outros números com `U` e 15 dígitos, códigos `CAA0` e `USA0` e o formato `JY` (nesse, primeiro a JiaYou Express), ele consulta a UniUni e a exibe quando ela reconhece o código. Um código `CAA0` que começa com `JY` ou `GV` é da JiaYou. Links de rastreamento de uniuni.com contendo o código também funcionam. Um número mestre de envio com vários volumes não pode ser rastreado junto: adicione o código individual de cada pacote.
 
 O Peek lê o rastreamento da UniUni e mostra o status, cada evento com cidade e província ou estado no mapa, o dia previsto ou a janela de horário, o horário da entrega e o país de destino. Os horários aparecem no fuso do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. As fotos de entrega estão na página da UniUni.
 

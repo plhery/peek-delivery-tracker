@@ -21,7 +21,7 @@ A DPD France indica que os números começam por `250`, `1` ou `0` e têm entre 
 
 O seguimento DPD aceita também o número do aviso de passagem (*avis de passage*) ou um código SMS Predict, sem exigir código postal. Os SMS verdadeiros chegam com o remetente «DPD France».
 
-Catorze dígitos seguidos de uma letra (`48291736405826B`) pertencem a outras redes DPD ou à [Chronopost](carrier:chronopost), não à DPD France. Encomendas da [DPD UK](carrier:dpd-uk), [DPD Alemanha](carrier:dpd-de) e outras filiais DPD passam por vezes para a Chronopost ao chegar a França: a DPD France mostra então `Numéro de colis inconnu` (número desconhecido) e encaminha para a Chronopost.
+Catorze dígitos seguidos de uma letra (`48291736405826B`) são o número tal como vem nas etiquetas DPD, com uma letra de controlo no fim: a encomenda segue-se com os catorze dígitos. Se começar por 0 ou 1, pode ser da DPD France; se não, é de outra rede DPD ou da [Chronopost](carrier:chronopost). Encomendas da [DPD UK](carrier:dpd-uk), [DPD Alemanha](carrier:dpd-de) e outras filiais DPD passam por vezes para a Chronopost ao chegar a França: a DPD France mostra então `Numéro de colis inconnu` (número desconhecido) e encaminha para a Chronopost.
 
 ## O que significam os estados de seguimento da DPD France
 

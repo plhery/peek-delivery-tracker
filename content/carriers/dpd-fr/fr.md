@@ -21,7 +21,7 @@ Selon DPD France, le numéro de colis commence par 250, 1 ou 0 et compte 12 à 1
 
 Le suivi de DPD accepte aussi le numéro d'un avis de passage ou le code reçu par SMS Predict. Tu peux y saisir jusqu'à 25 numéros, un par ligne, sans code postal. Un vrai SMS de DPD France arrive sous le nom d'expéditeur « DPD France ».
 
-**Attention aux numéros qui se ressemblent.** 14 chiffres suivis d'une lettre (`48291736405826B`) appartiennent à d'autres réseaux DPD ou à [Chronopost](carrier:chronopost), pas à DPD France. Certains colis expédiés de l'étranger par une filiale DPD (DPD UK, DPD Allemagne…) sont confiés à Chronopost à leur arrivée en France : DPD France affiche alors `Numéro de colis inconnu` et renvoie vers le suivi de Chronopost. Si ton colis est livré par DPD en Suisse, regarde plutôt la page [DPD Suisse](carrier:dpd-ch).
+**Attention aux numéros qui se ressemblent.** 14 chiffres suivis d'une lettre (`48291736405826B`), c'est le numéro tel que l'impriment les étiquettes DPD, avec une lettre de contrôle à la fin : le colis se suit avec les 14 chiffres. S'il commence par 0 ou 1, il peut être à DPD France ; sinon, il est à un autre réseau DPD ou à [Chronopost](carrier:chronopost). Certains colis expédiés de l'étranger par une filiale DPD (DPD UK, DPD Allemagne…) sont confiés à Chronopost à leur arrivée en France : DPD France affiche alors `Numéro de colis inconnu` et renvoie vers le suivi de Chronopost. Si ton colis est livré par DPD en Suisse, regarde plutôt la page [DPD Suisse](carrier:dpd-ch).
 
 ## Suivi colis DPD : ce que veulent dire les statuts
 

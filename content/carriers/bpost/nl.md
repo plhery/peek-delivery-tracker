@@ -21,7 +21,7 @@ De barcodes die bpost zelf het vaakst noemt (voorbeelden verzonnen):
 | 27 tekens, begint met JJBEA | `JJBEA4829105736491827364918` | Barcode van een pakje |
 | 2 letters, 9 cijfers, BE | `CE482910576BE` | Internationaal postnummer uit België |
 | R, een letter, 9 cijfers, 2 letters | `RR482910576BE` | Internationale aangetekende zending |
-| 30 cijfers, begint met 010 | `010482910573649182736491827364` | Aangetekende zending binnen België |
+| 30 cijfers, begint met 010 | `010541288500452621482910573649` | Aangetekende zending binnen België |
 
 **Begint je barcode met een U?** Dan kan je de zending niet volgen. bpost maakt zo'n barcode alleen aan om de zending door de douane te laten gaan: de afzender, of jij bij je aankoop, koos voor levering zonder Track & Trace. Ze wordt verwerkt als een brief en komt binnen maximaal 5 werkdagen nadat de douane ze vrijgeeft.
 
@@ -101,7 +101,7 @@ Hou je barcode bij de hand. Een e-mailadres voor de klantendienst vermeldt bpost
 
 ## Je bpost-pakje volgen met Peek
 
-[Peek](/) herkent bpost meteen aan een geldig postnummer van twee letters, negen cijfers en BE, en aan `JJBE` gevolgd door een letter en 18 of 22 cijfers. Een barcode van 24 cijfers die met 3232 of 3299 begint, vraagt Peek na bij bpost, Austrian Post en InPost; een van 18 cijfers die met 3232 begint, bij bpost, en ook bij Ecoscooting als het 6e tot en met het 9e cijfer nullen zijn, zoals in de nummers van Ecoscooting. Kent bpost het pakje, dan kiest Peek bpost; alleen als Ecoscooting zo'n barcode van 18 cijfers ook kent, kies je zelf, met ‘Choose’. Een aangetekende zending van 30 cijfers volg je door bpost te kiezen met ‘Change’. Een U-barcode koppelt Peek niet aan bpost, want bpost volgt hem niet. Plak je een link van bpost.be of van de Track & Trace-zoekpagina waarin de barcode als `itemCodes` staat, dan kiest Peek bpost.
+[Peek](/) herkent bpost meteen aan een geldig postnummer van twee letters, negen cijfers en BE (behalve als het met U, PZ, XR, XT, XU, XW of XY begint), aan `JJBE` gevolgd door een letter en 18 of 22 cijfers, en aan de 30 cijfers van een aangetekende zending die met `010541288500452621` beginnen. Bij PZ, XR, XT, XU, XW en XY vraagt Peek bpost en [Chronopost](carrier:chronopost); kennen beide het nummer, dan kies je zelf. Een barcode van 24 cijfers die met 3232 of 3299 begint, vraagt Peek na bij bpost, Austrian Post en InPost; een van 18 cijfers die met 3232 begint, bij bpost, en ook bij Ecoscooting als het 6e tot en met het 9e cijfer nullen zijn, zoals in de nummers van Ecoscooting. Kent bpost het pakje, dan kiest Peek bpost; alleen als Ecoscooting zo'n barcode van 18 cijfers ook kent, kies je zelf, met ‘Choose’. Een aangetekende zending met 30 andere cijfers volg je door bpost te kiezen met ‘Change’. Een U-barcode koppelt Peek niet aan bpost, want bpost volgt hem niet. Plak je een link van bpost.be of van de Track & Trace-zoekpagina waarin de barcode als `itemCodes` staat, dan kiest Peek bpost.
 
 Een pakje uit het buitenland met een internationaal postnummer volgt Peek eerst bij de post van het land van verzending. Meldt die dat het naar België gaat, of noemt ze geen land en ben je zelf in België, dan kan Peek ook bpost vragen. Zodra bpost nieuwe scans toont, volgt Peek het pakje daar verder, en de eerdere scans blijven staan.
 

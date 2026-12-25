@@ -21,7 +21,7 @@ DPD France podaje, że numery paczek zaczynają się od `250`, `1` albo `0` i ma
 
 Śledzenie DPD przyjmuje też numer awiza (*avis de passage*) oraz kod SMS Predict i nie wymaga kodu pocztowego. Autentyczne SMS-y przychodzą od nadawcy „DPD France”.
 
-Czternaście cyfr z literą na końcu (`48291736405826B`) należy do innych sieci DPD albo [Chronopost](carrier:chronopost), nie do DPD France. Paczki z [DPD UK](carrier:dpd-uk), [DPD Niemcy](carrier:dpd-de) lub innych spółek DPD trafiają we Francji czasem do Chronopost — DPD France wyświetla wtedy `Numéro de colis inconnu` (nieznany numer) i odsyła do Chronopost.
+Czternaście cyfr z literą na końcu (`48291736405826B`) to numer w postaci z etykiet DPD, z literą kontrolną: paczkę śledzi się po czternastu cyfrach. Numer zaczynający się od 0 lub 1 może należeć do DPD France, każdy inny do innej sieci DPD albo [Chronopost](carrier:chronopost). Paczki z [DPD UK](carrier:dpd-uk), [DPD Niemcy](carrier:dpd-de) lub innych spółek DPD trafiają we Francji czasem do Chronopost — DPD France wyświetla wtedy `Numéro de colis inconnu` (nieznany numer) i odsyła do Chronopost.
 
 ## Co oznaczają statusy śledzenia DPD France
 

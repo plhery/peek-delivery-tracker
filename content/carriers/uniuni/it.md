@@ -73,7 +73,7 @@ UniUni dichiara tempi di recapito dal giorno successivo fino a 7 giorni, coprend
 
 ## Seguire un pacco UniUni con Peek
 
-[Peek](/) riconosce all'istante come UniUni i codici che iniziano con `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` e la forma `…CAA0U…`. Per gli altri numeri `U` a 15 cifre, le altre varianti `CAA0` o `USA0` e il formato `JY`, interroga UniUni e mostra «UniUni ha questo pacco.» quando il portale lo conferma. Funzionano anche i link `uniuni.com` con `no=`; nelle spedizioni multicollo va aggiunto il codice di ciascun pacco.
+[Peek](/) riconosce all'istante come UniUni i codici che iniziano con `UUS`, `UUSC`, `4C…US`, `U9999…` e `UR…`. Per gli altri numeri `U` a 15 cifre, le forme `CAA0` e `USA0` e il formato `JY` (lì prima JiaYou Express), interroga UniUni e mostra «UniUni ha questo pacco.» quando il portale lo conferma. Un codice `CAA0` che inizia con `JY` o `GV` è di JiaYou. Funzionano anche i link `uniuni.com` con `no=`; nelle spedizioni multicollo va aggiunto il codice di ciascun pacco.
 
 Peek mostra stato, cronologia con città e provincia o Stato USA, giorno previsto o fascia oraria e ora di consegna nel tuo fuso («Orari nel tuo fuso orario: …»). Le foto di consegna sono sulla pagina di UniUni. Le spedizioni [SpeedPAK](carrier:speedpak) o DHL eCommerce affidate a UniUni per l'ultimo miglio vengono seguite automaticamente su UniUni; quando invece UniUni cede il pacco a un corriere terzo, le relative scansioni compaiono dentro la cronologia UniUni.
 

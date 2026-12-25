@@ -88,7 +88,7 @@ UniUni 官方渠道如下：
 
 ## 使用 Peek 跟踪 UniUni 包裹
 
-遇到 `UUS`、`UUSC`、`4C`（以 `US` 结尾）、`U9999` 开头单号、`UR` 单号，以及 `CAA0` 后紧跟 `U` 的格式时，[Peek](/) 会立刻识别为 UniUni。对于其他 `U` 加 15 位数字、其他 `CAA0`、`USA0` 以及 `JY` 格式的单号，Peek 会向 UniUni 查询并在确认归属后选中 UniUni。粘贴含单号的 uniuni.com 查询链接同样有效。一票多件的主单号无法整体跟踪，请分别添加每件包裹各自的单号。
+遇到 `UUS`、`UUSC`、`4C`（以 `US` 结尾）、`U9999` 开头单号以及 `UR` 单号时，[Peek](/) 会立刻识别为 UniUni。对于其他 `U` 加 15 位数字、`CAA0`、`USA0` 以及 `JY` 格式的单号，Peek 会向 UniUni 查询（`JY` 格式先问 JiaYou Express）并在确认归属后选中 UniUni。以 `JY` 或 `GV` 开头的 `CAA0` 单号属于 JiaYou。粘贴含单号的 uniuni.com 查询链接同样有效。一票多件的主单号无法整体跟踪，请分别添加每件包裹各自的单号。
 
 Peek 读取 UniUni 跟踪数据，显示包裹状态、每条扫描的城镇与省/州并在地图上标出、预计送达日或派送时段、签收时间以及目的地国家。时间按你的设备时区换算显示；在 peektracker.com 以及 iPhone 和 Android App 中，轨迹末尾会注明“时间按你所在的时区显示：”及对应时区名称。签收照片请前往 UniUni 网站查看。
 

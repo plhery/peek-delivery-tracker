@@ -73,7 +73,7 @@ UniUni nennt Händlern Laufzeiten vom nächsten Tag bis zu 7 Tagen und erreicht 
 
 ## UniUni-Paket mit Peek verfolgen
 
-[Peek](/) erkennt Nummern mit `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` sowie `…CAA0U…` sofort als UniUni. Bei anderen `U`-Nummern mit 15 Ziffern, weiteren `CAA0`-/ `USA0`-Codes und dem `JY`-Muster fragt Peek bei UniUni nach und zeigt „UniUni hat dieses Paket.“, sobald der Tracker antwortet. Links von `uniuni.com` mit `no=` funktionieren ebenfalls; bei Mehrpaketsendungen muss jedes Einzelpaket separat hinzugefügt werden.
+[Peek](/) erkennt Nummern mit `UUS`, `UUSC`, `4C…US`, `U9999…` und `UR…` sofort als UniUni. Bei anderen `U`-Nummern mit 15 Ziffern, bei `CAA0`- und `USA0`-Codes und beim `JY`-Muster (dort zuerst bei JiaYou Express) fragt Peek bei UniUni nach und zeigt „UniUni hat dieses Paket.“, sobald der Tracker antwortet. Ein `CAA0`-Code, der mit `JY` oder `GV` beginnt, gehört JiaYou. Links von `uniuni.com` mit `no=` funktionieren ebenfalls; bei Mehrpaketsendungen muss jedes Einzelpaket separat hinzugefügt werden.
 
 Peek zeigt Status, Verlauf mit Ort und Provinz bzw. US-Bundesstaat, voraussichtliches Lieferdatum oder Zeitfenster sowie die Zustellzeit in deiner Zeitzone („Uhrzeiten in deiner Zeitzone: …“). Zustellfotos siehst du auf `uniuni.com`. Sendungen von [SpeedPAK](carrier:speedpak) oder [DHL eCommerce](carrier:dhl-ecommerce), die UniUni für die letzte Meile benennen, verfolgt Peek automatisch bei UniUni weiter; übergibt UniUni selbst an einen Drittkurier, erscheinen dessen Scans innerhalb der UniUni-Historie.
 

@@ -3,7 +3,7 @@ title: Tracciamento USPS: numero, stati e pacchi dagli Stati Uniti
 description: Traccia un pacco USPS dagli Stati Uniti: dove trovare il numero, cosa significano gli stati in inglese, dogana, pacchi smarriti e contatti USPS.
 slug: tracciamento-usps
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 USPS, lo United States Postal Service, è il servizio postale pubblico degli Stati Uniti: raggiunge ogni indirizzo del paese e include gratuitamente il tracciamento (USPS Tracking) nella maggior parte dei servizi nazionali per i pacchi e in molti prodotti internazionali, anche se non in tutti. Puoi inserire il codice in USPS Tracking su usps.com oppure incollarlo nel riquadro qui sopra; negli Stati Uniti si può inviare anche via SMS al `28777`. Il numero te lo fornisce il mittente, di solito nell’e-mail di spedizione del negozio.
@@ -82,7 +82,7 @@ Pagine di USPS citate qui, lette il 17 novembre 2026: su about.usps.com «Who we
 
 ## Seguire un pacco USPS con Peek
 
-[Peek](/) riconosce subito USPS nella maggior parte delle etichette a 22 cifre con controllo valido, nella maggior parte dei numeri a 26 cifre in `92`, nei codici `420` scansionati (da cui toglie lo ZIP) e nei codici `US` che iniziano per `C` (tranne `CE` e `CV`), `E`, `L` o `R` con controllo valido. Sui formati condivisi (numeri in `9261` o `9361` e, negli Stati Uniti, di 20 cifre) mostra «Verifica dei servizi di tracciamento…», interroga prima gli altri candidati (come DHL eCommerce o Austrian Post) e i servizi di tracciamento, e apre per ultima la pagina di USPS. Se USPS non compare, tocca «Cambia» sotto «Compatibili con questo numero» o usa dopo «Cambia corriere». Vale anche un link di tracciamento usps.com con il numero.
+[Peek](/) riconosce subito USPS nella maggior parte delle etichette a 22 cifre con controllo valido, nella maggior parte dei numeri a 26 cifre in `92`, nei codici `420` scansionati (da cui toglie lo ZIP) e nei codici `US` che iniziano per `C` (tranne `CE` e `CV`), `E`, `L`, `R` o `U` con controllo valido. Sui formati condivisi (numeri in `9261` o `9361` e, negli Stati Uniti, di 20 cifre) mostra «Verifica dei servizi di tracciamento…», interroga prima gli altri candidati (come DHL eCommerce o Austrian Post) e i servizi di tracciamento, e apre per ultima la pagina di USPS. Se USPS non compare, tocca «Cambia» sotto «Compatibili con questo numero» o usa dopo «Cambia corriere». Vale anche un link di tracciamento usps.com con il numero.
 
 Peek apre il tracciamento di USPS in un browser sul proprio server; se USPS devia o rifiuta la richiesta, suppliscono i servizi di tracciamento, non sempre con l’intera cronologia. Mostra stato, tappe con luogo e orario letto nello stato USA dell’evento e convertito sul tuo dispositivo («Orari nel tuo fuso orario: …»), più il giorno previsto e l’eventuale fascia di 2 ore, senza le istruzioni di consegna.
 

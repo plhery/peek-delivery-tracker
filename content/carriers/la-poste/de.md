@@ -3,7 +3,7 @@ title: Colissimo & La Poste Sendungsverfolgung: Status & Zoll
 description: Paket von La Poste oder Colissimo verfolgen: Nummernformate, französische Status auf Deutsch erklärt, Zustellung in D-A-CH, Zoll in der Schweiz und Kontakt.
 slug: colissimo-la-poste-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Colissimo ist der Paketdienst von La Poste, der staatlichen französischen Post. Wenn du in Deutschland, Österreich oder der Schweiz auf ein Paket oder ein Einschreiben aus Frankreich wartest, kannst du die Sendungsnummer – oder einen Tracking-Link von `laposte.fr` – direkt oben ins Suchfeld einfügen. Die eigene Sendungsverfolgung von La Poste läuft auf `laposte.fr`. Die Nummer bekommst du vom Absender, bei Online-Bestellungen meist in der Versandbestätigung des Shops.
@@ -72,7 +72,7 @@ Laut Arcep und dem amtlichen französischen Verwaltungsportal *Service-Public.fr
 
 ## Colissimo-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt La Poste / Colissimo sofort bei 13-stelligen Colissimo-Nummern mit gültiger Prüfziffer, bei 14-stelligen Nummern mit `870` am Anfang sowie bei 15-stelligen Smart-Data-Nummern und französischen Postnummern auf `FR` (außer Chronopost), jeweils mit gültigem Prüfzeichen. Bei anderen Varianten – etwa zwei Buchstaben plus 11 Ziffern, einer abweichenden Prüfziffer oder 14-stelligen Nummern, die auch [DPD](carrier:dpd-de) und andere nutzen – füg die Nummer trotzdem ein: Peek verfolgt über 5.500 Paketdienste und fragt die wahrscheinlichen an, oder du wählst La Poste manuell über „Paketdienst ändern“ (bzw. „Ändern“). Lehnt La Poste eine Nummer wegen eines falschen Formats oder Prüfzeichens ab, meldet Peek sofort: „Dieser Paketdienst vergibt keine Sendungsnummern wie diese. Prüfe die Nummer oder wähle einen anderen Paketdienst.“ Tracking-Links von `laposte.fr` mit `code=`, `idShip=` oder `idship=` funktionieren ebenfalls direkt.
+[Peek](/) erkennt La Poste / Colissimo sofort bei 13-stelligen Colissimo-Nummern mit gültiger Prüfziffer (bei `5P`-Nummern, die auch zu [Poste Italiane](carrier:poste-italiane) passen, fragt es beide), bei 14-stelligen Nummern mit `870` am Anfang sowie bei 15-stelligen Smart-Data-Nummern und französischen Postnummern auf `FR` (außer Chronopost), jeweils mit gültigem Prüfzeichen. Bei anderen Varianten – etwa zwei Buchstaben plus 11 Ziffern, einer abweichenden Prüfziffer oder 14-stelligen Nummern, die auch [DPD](carrier:dpd-de) und andere nutzen – füg die Nummer trotzdem ein: Peek verfolgt über 5.500 Paketdienste und fragt die wahrscheinlichen an, oder du wählst La Poste manuell über „Paketdienst ändern“ (bzw. „Ändern“). Lehnt La Poste eine Nummer wegen eines falschen Formats oder Prüfzeichens ab, meldet Peek sofort: „Dieser Paketdienst vergibt keine Sendungsnummern wie diese. Prüfe die Nummer oder wähle einen anderen Paketdienst.“ Tracking-Links von `laposte.fr` mit `code=`, `idShip=` oder `idship=` funktionieren ebenfalls direkt.
 
 Peek zeigt jeden Ort auf einer Karte, das voraussichtliche Lieferdatum, den Absendernamen, die Zustellzeit und – solange die Sendung zur Abholung bereitliegt – Name und Adresse der Abholstelle. Alle Zeiten werden aus `Europe/Paris` in die Zeitzone deines Geräts umgerechnet, auf `peektracker.com` und in den Apps für iPhone und Android mit dem Hinweis „Uhrzeiten in deiner Zeitzone: …“.
 

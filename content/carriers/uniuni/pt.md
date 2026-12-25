@@ -73,7 +73,7 @@ A UniUni indica prazos desde o dia seguinte até 7 dias, cobrindo 100 % das zona
 
 ## Seguir encomendas UniUni com o Peek
 
-O [Peek](/) identifica de imediato como UniUni os números começados por `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` e o formato `…CAA0U…`. Noutros números `U` de 15 algarismos, outras variantes `CAA0` ou `USA0` e no formato `JY`, consulta a UniUni e mostra «UniUni tem esta encomenda.» quando o sistema confirma o código. Links de `uniuni.com` com `no=` também funcionam; em envios com vários volumes, adiciona o número próprio de cada caixa.
+O [Peek](/) identifica de imediato como UniUni os números começados por `UUS`, `UUSC`, `4C…US`, `U9999…` e `UR…`. Noutros números `U` de 15 algarismos, nos `CAA0` ou `USA0` e no formato `JY` (aí primeiro a JiaYou Express), consulta a UniUni e mostra «UniUni tem esta encomenda.» quando o sistema confirma o código. Um número `CAA0` começado por `JY` ou `GV` é da JiaYou. Links de `uniuni.com` com `no=` também funcionam; em envios com vários volumes, adiciona o número próprio de cada caixa.
 
 O Peek apresenta o estado, cada leitura com cidade e província ou estado norte-americano, a data prevista ou janela horária e a hora de entrega convertida para o teu fuso («Horas no teu fuso horário: …»). As fotografias de entrega estão em `uniuni.com`. Envios da SpeedPAK ou DHL eCommerce que indiquem a UniUni para a última milha passam a ser seguidos na UniUni; quando a UniUni entrega a outra transportadora, as leituras desta surgem dentro do histórico da UniUni.
 

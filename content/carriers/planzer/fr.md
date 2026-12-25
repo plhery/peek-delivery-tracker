@@ -18,12 +18,12 @@ Planzer ne publie aucun format de numéro. Voici les formes que Peek connaît, a
 
 | Numéro | À qui il appartient |
 | --- | --- |
-| `9134 6097 4829 1736 4058` | Planzer : 20 chiffres commençant par 91346097. |
+| `9134 6097 4829 1736 4058` | Planzer : 20 à 22 chiffres, 91 puis le numéro client de l'expéditeur, à six chiffres. |
 | `999.90.48291736` | Un envoi partagé Planzer : 13 chiffres commençant par 99990, avec ou sans points. |
 | `448291736405829173` | [Quickpac](carrier:quickpac), qui fait partie de Planzer Paket depuis 2024 : 18 chiffres commençant par 44. |
 | `99.60.482917.36405829` | [La Poste suisse](carrier:swiss-post) : 18 chiffres, plus long que la forme à points de Planzer. |
 
-Copie-colle le numéro plutôt que de le taper : avec un chiffre de trop, un numéro Planzer passe pour un numéro de [SEUR](carrier:seur). Pour reconnaître d'autres numéros, lis [à quel transporteur appartient un numéro de suivi](guide:tracking-number-formats).
+Copie-colle le numéro plutôt que de le taper : avec un chiffre de trop ou de moins, il peut passer pour celui d'un autre transporteur, comme [SEUR](carrier:seur) à 21 chiffres. Pour reconnaître d'autres numéros, lis [à quel transporteur appartient un numéro de suivi](guide:tracking-number-formats).
 
 ## Suivi Planzer : ce que veulent dire les statuts
 
@@ -87,7 +87,7 @@ Le +41 44 744 64 64 est la centrale du groupe à Dietikon, pas une ligne colis :
 
 ## Suivre un colis Planzer avec Peek
 
-[Peek](/) reconnaît un numéro de 20 chiffres commençant par 91346097, ou un lien de tracking.app.planzer.ch contenant `deliveryNumber=`. Il affiche le statut, l'historique, la livraison prévue, le poids total (si chaque colis en indique un), les dimensions (si l'envoi ne compte qu'un seul colis), l'heure de livraison et le pays de destination. Lorsque Planzer nomme le destinataire, Peek te montre aussi son nom, sous « Destinataire », et, tant que le colis est en route, la ville de destination sur la carte ; une personne avec qui tu partages le colis ne voit ni l’un ni l’autre. `Shipped` y apparaît comme livré.
+[Peek](/) reconnaît un numéro de 20 chiffres commençant par 91346097, ou un lien de tracking.app.planzer.ch contenant `deliveryNumber=`. Il affiche le statut, l'historique, la livraison prévue, le poids total (si chaque colis en indique un), les dimensions (si l'envoi ne compte qu'un seul colis), l'heure de livraison et le pays de destination. Lorsque Planzer nomme le destinataire, Peek te montre aussi son nom, sous « Destinataire », et, tant que le colis est en route, la ville de destination sur la carte ; une personne avec qui tu partages le colis ne voit ni l’un ni l’autre. `Shipped` y apparaît comme livré. Peek interroge aussi Planzer sur les autres numéros de 20 à 22 chiffres commençant par 91 : tout de suite en Suisse, ailleurs seulement si aucun autre transporteur ne les connaît.
 
 Pour un numéro de 13 chiffres commençant par 99990, il te demande le lien partagé complet (trackandtrace.planzergroup.com/shared/…, avec son accessKey), puis n'en lit que les étapes franchies, avec leur heure, et une date de livraison prévue.
 

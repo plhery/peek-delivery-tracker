@@ -21,7 +21,7 @@ DPD France menționează că numerele sale de colet încep cu 250, 1 sau 0 și a
 
 Sistemul de urmărire DPD acceptă și numărul de pe un aviz de livrare (avis de passage) sau un cod SMS Predict și nu cere cod poștal. Un SMS autentic DPD France provine de la expeditorul „DPD France“.
 
-Paisprezece cifre urmate de o literă (`48291736405826B`) aparțin altor rețele DPD sau [Chronopost](carrier:chronopost), nu DPD France. Coletele de la [DPD UK](carrier:dpd-uk), [DPD Germany](carrier:dpd-de) și alte filiale DPD sunt uneori predate către Chronopost la sosirea în Franța: DPD France afișează atunci `Numéro de colis inconnu` (număr de colet necunoscut) și te direcționează către urmărirea Chronopost.
+Paisprezece cifre urmate de o literă (`48291736405826B`) sunt numărul așa cum apare pe etichetele DPD, cu o literă de control la sfârșit: coletul se urmărește cu cele paisprezece cifre. Dacă începe cu 0 sau 1, poate fi al DPD France; altfel aparține altei rețele DPD sau [Chronopost](carrier:chronopost). Coletele de la [DPD UK](carrier:dpd-uk), [DPD Germany](carrier:dpd-de) și alte filiale DPD sunt uneori predate către Chronopost la sosirea în Franța: DPD France afișează atunci `Numéro de colis inconnu` (număr de colet necunoscut) și te direcționează către urmărirea Chronopost.
 
 ## Ce înseamnă statusurile de urmărire DPD France
 

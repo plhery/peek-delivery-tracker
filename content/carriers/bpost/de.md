@@ -21,7 +21,7 @@ Diese Formen nennt bpost, hier mit erfundenen Ziffern:
 | 27 Zeichen, beginnend mit JJBEA | `JJBEA4829105736491827364918` | Paket |
 | 13 Zeichen: CE, EE, CD oder CZ, neun Ziffern, zwei Buchstaben | `CE482910576BE` | Paket |
 | 13 Zeichen, beginnend mit R | `RR482910576BE` | Internationales Einschreiben |
-| 30 Ziffern, beginnend mit 010 | `010482910573649182736491827364` | Einschreiben innerhalb Belgiens |
+| 30 Ziffern, beginnend mit 010 | `010541288500452621482910573649` | Einschreiben innerhalb Belgiens |
 
 Beginnt dein Strichcode mit U, dient er nur dem Zoll: Absender oder Käufer haben beim Bestellen eine Zustellung ohne Track & Trace gewählt. bpost behandelt die Sendung dann wie einen Brief und stellt sie innerhalb von 5 Werktagen nach der Zollabfertigung zu.
 
@@ -117,7 +117,7 @@ Halt den Strichcode bereit.
 
 ## bpost Pakete mit Peek verfolgen
 
-[Peek](/) ordnet sofort bpost zu: eine Nummer aus zwei Buchstaben, neun Ziffern und BE mit gültiger Prüfziffer, außer sie beginnt mit U, und `JJBE` mit einem Buchstaben und 18 oder 22 Ziffern. Eine Nummer mit 24 Ziffern auf 3232 oder 3299 fragt Peek bei bpost, [Austrian Post](carrier:austrian-post) und InPost an. Kennt bpost sie, siehst du „bpost hat dieses Paket.“ Eine mit 18 Ziffern auf 3232 fragt Peek bei bpost an, und auch bei Ecoscooting, wenn ihre 6. bis 9. Ziffer Nullen sind wie in den Nummern von Ecoscooting. Kennen beide sie, tippst du auf „Wählen“ und nimmst bpost. Ein 30-stelliges Einschreiben ordnet Peek keinem Paketdienst zu: Füg es trotzdem ein und wähle bpost mit „Ändern“. Ein Link von bpost.be mit dem Strichcode hinter `itemCodes=` gilt immer als bpost.
+[Peek](/) ordnet sofort bpost zu: eine Nummer aus zwei Buchstaben, neun Ziffern und BE mit gültiger Prüfziffer, außer sie beginnt mit U, PZ, XR, XT, XU, XW oder XY, `JJBE` mit einem Buchstaben und 18 oder 22 Ziffern und die 30 Ziffern eines Einschreibens, die mit `010541288500452621` beginnen. Bei PZ, XR, XT, XU, XW und XY fragt Peek bpost und [Chronopost](carrier:chronopost); kennen beide die Nummer, wählst du. Eine Nummer mit 24 Ziffern auf 3232 oder 3299 fragt Peek bei bpost, [Austrian Post](carrier:austrian-post) und InPost an. Kennt bpost sie, siehst du „bpost hat dieses Paket.“ Eine mit 18 Ziffern auf 3232 fragt Peek bei bpost an, und auch bei Ecoscooting, wenn ihre 6. bis 9. Ziffer Nullen sind wie in den Nummern von Ecoscooting. Kennen beide sie, tippst du auf „Wählen“ und nimmst bpost. Ein Einschreiben mit 30 anderen Ziffern fügst du ein und wählst bpost mit „Ändern“. Ein Link von bpost.be mit dem Strichcode hinter `itemCodes=` gilt immer als bpost.
 
 Schickt eine Post im Ausland das Paket mit ihrer eigenen Nummer (zwei Buchstaben, neun Ziffern, ihr Länderkürzel), verfolgt Peek es zuerst dort. Bei gültiger Prüfziffer fragt Peek auch bpost, wenn diese Post Belgien als Ziel meldet. Meldet sie kein Ziel oder antwortet sie nicht, fragt Peek bpost, wenn es dich in Belgien verortet. Zeigt bpost einen datierten Schritt, der mindestens so neu ist wie der letzte aus dem Ausland, wechselt Peek zu bpost und behält den Verlauf.
 

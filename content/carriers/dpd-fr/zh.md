@@ -21,7 +21,7 @@ DPD France 表示其包裹单号以 250、1 或 0 开头，长度为 12 至 15 �
 
 DPD 查件系统也接受投递通知单编号（*avis de passage*）或 Predict 短信码，且不需要输入邮编。真正的 DPD France 短信发件人名称显示为 “DPD France”。
 
-14 位数字后跟一个字母的单号（如 `48291736405826B`）属于其他 DPD 分支网络或 [Chronopost](carrier:chronopost)，并非 DPD France。来自 [DPD UK](carrier:dpd-uk)、[DPD Germany](carrier:dpd-de) 及其他 DPD 子公司的跨境包裹到达法国后，有时会交由 Chronopost 派送；此时 DPD France 页面会提示 `Numéro de colis inconnu`（未知包裹单号），并引导你去 Chronopost 查询。
+14 位数字后跟一个字母（如 `48291736405826B`）是 DPD 面单上的写法，末尾字母是校验位：用前 14 位数字即可查询。以 0 或 1 开头的可能属于 DPD France，其余属于其他 DPD 分支网络或 [Chronopost](carrier:chronopost)。来自 [DPD UK](carrier:dpd-uk)、[DPD Germany](carrier:dpd-de) 及其他 DPD 子公司的跨境包裹到达法国后，有时会交由 Chronopost 派送；此时 DPD France 页面会提示 `Numéro de colis inconnu`（未知包裹单号），并引导你去 Chronopost 查询。
 
 ## DPD France 法语物流状态中文解读
 

@@ -102,7 +102,7 @@ Les canaux qu'UniUni affiche sur son site en français :
 
 ## Suivre un colis UniUni avec Peek
 
-[Peek](/) reconnaît tout de suite UniUni pour les numéros qui commencent par `UUS`, `UUSC` ou `U9999`, les numéros `4C` terminés par `US`, les numéros `UR` d'UniUni Platform et la forme `CAA0` suivie d'un `U`. Pour les autres numéros `U` à 15 chiffres, la forme `CAA0` suivie d'une autre lettre, la forme `USA0` et la forme `JY`, il pose la question à UniUni et rattache le colis à UniUni si elle connaît le numéro. Un lien de suivi uniuni.com qui contient le numéro fonctionne aussi. Le numéro principal d'un envoi en plusieurs colis ne se suit pas : ajoute le numéro de chaque colis.
+[Peek](/) reconnaît tout de suite UniUni pour les numéros qui commencent par `UUS`, `UUSC` ou `U9999`, les numéros `4C` terminés par `US` et les numéros `UR` d'UniUni Platform. Pour les autres numéros `U` à 15 chiffres, les formes `CAA0` et `USA0` et la forme `JY` (là, d'abord à JiaYou Express), il pose la question à UniUni et rattache le colis à UniUni si elle connaît le numéro. Un numéro `CAA0` qui commence par `JY` ou `GV` est à JiaYou. Un lien de suivi uniuni.com qui contient le numéro fonctionne aussi. Le numéro principal d'un envoi en plusieurs colis ne se suit pas : ajoute le numéro de chaque colis.
 
 Peek lit le suivi d'UniUni et affiche le statut, chaque scan avec sa ville et sa province sur une carte, la date prévue ou la plage horaire quand UniUni en donne une, et l'heure de livraison. Les photos de livraison sont sur le site d'UniUni. Les heures s'affichent dans le fuseau horaire de ton appareil ; sur peektracker.com et dans les applications iPhone et Android, une ligne sous l'historique le nomme (« Heures dans ton fuseau horaire : … »).
 

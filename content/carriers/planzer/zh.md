@@ -3,7 +3,7 @@ title: Planzer 快递查询：状态含义、自提点与瑞士客服
 description: 查询瑞士 Planzer Paket 包裹：单号查找方法、为何 Shipped 表示已签收、Parcel shop 自提、未妥投改约及官方联系方式。
 slug: planzer-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Planzer Paket（英文页面称 Planzer Parcel）是瑞士 Planzer 集团旗下的包裹服务，在瑞士和列支敦士登派送单件最高 30 公斤的包裹。你的运单号位于商家或 Planzer 发来的标题为“A delivery is on its way to you”的邮件或短信中。点击其中的链接可打开 Planzer 收件人门户，也可以直接将单号粘贴到上方输入框查询。
@@ -18,12 +18,12 @@ Planzer 未公布单号格式。Peek 识别以下格式（数字为虚构）：
 
 | 单号 | 归属 |
 | --- | --- |
-| `9134 6097 4829 1736 4058` | Planzer：以 91346097 开头的 20 位数字。 |
+| `9134 6097 4829 1736 4058` | Planzer：20 至 22 位数字，以 91 开头，后接寄件人的六位客户号。 |
 | `999.90.48291736` | Planzer 共享货件（shared shipment）：以 99990 开头的 13 位数字。 |
 | `448291736405829173` | Quickpac（隶属 Planzer Paket）：以 44 开头的 18 位数字。 |
 | `99.60.482917.36405829` | [Swiss Post](carrier:swiss-post)：18 位数字，比 Planzer 带小数点的格式更长。 |
 
-建议直接复制单号而非手动输入：多打一位数字就会让 Planzer 单号被误判为 [SEUR](carrier:seur)（[不同承运商的单号长度会重叠](guide:tracking-number-formats)）。
+建议直接复制单号而非手动输入：多打或少打一位，单号就可能看起来像其他承运商的，例如 21 位时像 [SEUR](carrier:seur)（[不同承运商的单号长度会重叠](guide:tracking-number-formats)）。
 
 ## Planzer 物流状态含义说明
 
@@ -82,7 +82,7 @@ Planzer 收件人门户（tracking.app.planzer.ch）会根据你的浏览器语�
 
 ## 用 Peek 追踪 Planzer 包裹
 
-[Peek](/) 会自动识别以 91346097 开头的 20 位数字，或带有 `deliveryNumber=` 的 tracking.app.planzer.ch 链接，并显示状态、历史记录、预计派送日、送达时间、目的地国家，以及每件均有重量时的总重和单件尺寸。当 Planzer 提供收件人姓名时，你会在“收件人”下看到该姓名，包裹在途时还会在地图上看到目的地城镇；分享包裹链接给他人时对方看不到这两项。`Shipped` 会直接显示为已签收。
+[Peek](/) 会自动识别以 91346097 开头的 20 位数字，或带有 `deliveryNumber=` 的 tracking.app.planzer.ch 链接，并显示状态、历史记录、预计派送日、送达时间、目的地国家，以及每件均有重量时的总重和单件尺寸。当 Planzer 提供收件人姓名时，你会在“收件人”下看到该姓名，包裹在途时还会在地图上看到目的地城镇；分享包裹链接给他人时对方看不到这两项。`Shipped` 会直接显示为已签收。对于其他以 91 开头的 20 至 22 位单号，Peek 也会询问 Planzer：在瑞士立即询问，在其他国家则在没有其他承运商认得时才询问。
 
 对于以 99990 开头的 13 位单号，Peek 会要求提供完整的共享链接（trackandtrace.planzergroup.com/shared/…，须包含其 accessKey），随后读取已到达的步骤、时间及预计日期。
 

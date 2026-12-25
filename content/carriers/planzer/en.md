@@ -3,7 +3,7 @@ title: Planzer tracking: what each status means and what to do
 description: Track a Planzer parcel in Switzerland: where the number is, why Shipped means delivered, parcel shops, missed deliveries and how to reach Planzer.
 slug: planzer-tracking
 published: 2026-10-10
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 Planzer Paket (Planzer Parcel on its English pages) is the Swiss Planzer group's parcel service, delivering senders' parcels of up to 30 kg in Switzerland and Liechtenstein. Your tracking number is in the email or SMS titled "A delivery is on its way to you", from the shop or from Planzer. Its link opens Planzer's recipient portal, or paste the number in the box above.
@@ -18,12 +18,12 @@ Planzer publishes no number format. Peek knows these shapes (digits invented):
 
 | Number | Whose it is |
 | --- | --- |
-| `9134 6097 4829 1736 4058` | Planzer: 20 digits starting 91346097. |
+| `9134 6097 4829 1736 4058` | Planzer: 20 to 22 digits, 91 then the sender's six-digit customer number. |
 | `999.90.48291736` | A Planzer shared shipment: 13 digits starting 99990. |
 | `448291736405829173` | [Quickpac](carrier:quickpac), part of Planzer Paket: 18 digits starting 44. |
 | `99.60.482917.36405829` | [Swiss Post](carrier:swiss-post): 18 digits, longer than Planzer's dotted shape. |
 
-Copy the number rather than typing it: one digit too many and a Planzer number reads as [SEUR](carrier:seur)'s ([lengths overlap between carriers](guide:tracking-number-formats)).
+Copy the number rather than typing it: a digit too many or too few can make it look like another carrier's, such as [SEUR](carrier:seur)'s at 21 digits ([lengths overlap between carriers](guide:tracking-number-formats)).
 
 ## Planzer track and trace statuses explained
 
@@ -82,7 +82,7 @@ As listed on Planzer Paket's and Quickpac's pages:
 
 ## Tracking a Planzer parcel with Peek
 
-[Peek](/) recognises a 20-digit number starting 91346097, or a tracking.app.planzer.ch link with `deliveryNumber=`, and shows the status, history, expected delivery, delivery time and destination country, the total weight when every parcel states one and the dimensions for a single parcel. When Planzer names the recipient, you also see that name under "Recipient" and, while the parcel is on its way, the destination town on the map; someone you share the parcel with sees neither. `Shipped` appears as delivered.
+[Peek](/) recognises a 20-digit number starting 91346097, or a tracking.app.planzer.ch link with `deliveryNumber=`, and shows the status, history, expected delivery, delivery time and destination country, the total weight when every parcel states one and the dimensions for a single parcel. When Planzer names the recipient, you also see that name under "Recipient" and, while the parcel is on its way, the destination town on the map; someone you share the parcel with sees neither. `Shipped` appears as delivered. Peek asks Planzer about other numbers of 20 to 22 digits starting 91 too: at once in Switzerland, elsewhere only when no other carrier knows them.
 
 For a 13-digit number starting 99990, it asks for the complete shared link (trackandtrace.planzergroup.com/shared/…, including its accessKey), then reads the steps reached so far with their times and an expected date.
 

@@ -3,7 +3,7 @@ title: Rastreamento Planzer: status, lojas parceiras e contato
 description: Rastreie um pacote Planzer na Suíça: onde está o código, por que Shipped significa entregue, pontos de retirada, entregas perdidas e como falar com a Planzer.
 slug: rastreamento-planzer
 published: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 A Planzer Paket (Planzer Parcel em suas páginas em inglês) é o serviço de encomendas do grupo suíço Planzer, entregando pacotes de até 30 kg na Suíça e em Liechtenstein. Seu código de rastreamento está no e-mail ou SMS intitulado "A delivery is on its way to you", enviado pela loja ou pela Planzer. O link dele abre o portal do destinatário da Planzer, ou você pode colar o código no campo acima.
@@ -18,12 +18,12 @@ A Planzer não publica um formato de código. O Peek conhece estes formatos (dí
 
 | Código | A quem pertence |
 | --- | --- |
-| `9134 6097 4829 1736 4058` | Planzer: 20 dígitos começando com 91346097. |
+| `9134 6097 4829 1736 4058` | Planzer: 20 a 22 dígitos, 91 e depois o número de cliente do remetente, com seis dígitos. |
 | `999.90.48291736` | Uma remessa compartilhada da Planzer: 13 dígitos começando com 99990. |
 | `448291736405829173` | Quickpac, parte da Planzer Paket: 18 dígitos começando com 44. |
 | `99.60.482917.36405829` | [Swiss Post](carrier:swiss-post): 18 dígitos, mais longo que o formato com pontos da Planzer. |
 
-Copie o código em vez de digitá-lo: um dígito a mais e um código da Planzer passa a ser lido como da [SEUR](carrier:seur) ([tamanhos se sobrepõem entre transportadoras](guide:tracking-number-formats)).
+Copie o código em vez de digitá-lo: com um dígito a mais ou a menos, ele pode parecer de outra transportadora, como a [SEUR](carrier:seur) com 21 dígitos ([tamanhos se sobrepõem entre transportadoras](guide:tracking-number-formats)).
 
 ## Status de rastreamento da Planzer explicados
 
@@ -82,7 +82,7 @@ Conforme listado nas páginas da Planzer Paket e da Quickpac:
 
 ## Rastreando encomendas da Planzer com o Peek
 
-O [Peek](/) reconhece um código de 20 dígitos começando com 91346097, ou um link de tracking.app.planzer.ch com `deliveryNumber=`, e exibe o status, histórico, previsão de entrega, horário de entrega e país de destino, além do peso total quando cada volume informa um e as dimensões de um volume único. Quando a Planzer informa o destinatário, você também vê esse nome em "Destinatário" e, enquanto o pacote está a caminho, a cidade de destino no mapa; quem recebe o link compartilhado da encomenda não vê nenhum dos dois. `Shipped` aparece como entregue.
+O [Peek](/) reconhece um código de 20 dígitos começando com 91346097, ou um link de tracking.app.planzer.ch com `deliveryNumber=`, e exibe o status, histórico, previsão de entrega, horário de entrega e país de destino, além do peso total quando cada volume informa um e as dimensões de um volume único. Quando a Planzer informa o destinatário, você também vê esse nome em "Destinatário" e, enquanto o pacote está a caminho, a cidade de destino no mapa; quem recebe o link compartilhado da encomenda não vê nenhum dos dois. `Shipped` aparece como entregue. O Peek também consulta a Planzer sobre outros códigos de 20 a 22 dígitos que começam com 91: na hora na Suíça, em outros países só se nenhuma outra transportadora os conhecer.
 
 Para um código de 13 dígitos começando com 99990, o Peek pede o link compartilhado completo (trackandtrace.planzergroup.com/shared/…, incluindo sua accessKey), e então lê as etapas alcançadas até o momento com seus horários e uma data prevista.
 

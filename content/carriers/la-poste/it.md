@@ -3,7 +3,7 @@ title: Tracciamento Colissimo e La Poste: stati, consegna e FAQ
 description: Traccia un pacco Colissimo o La Poste dalla Francia: formati del codice, significato degli stati francesi, consegna in Italia e Svizzera, reclami e contatti.
 slug: tracciamento-colissimo-la-poste
 published: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Colissimo è il servizio pacchi di La Poste, l'operatore postale nazionale francese. Se in Italia o nella Svizzera italiana aspetti un ordine o una raccomandata spedita dalla Francia, incolla il numero di tracciamento – oppure un link di `laposte.fr` – nel riquadro qui sopra. Il tracciamento diretto di La Poste si consulta su `laposte.fr`, e il codice ti viene fornito dal mittente o nell'e-mail di spedizione del negozio.
@@ -67,7 +67,7 @@ Secondo l'Arcep e l'annuario ufficiale francese *Service-Public.fr*, puoi contat
 
 ## Tracciare un pacco Colissimo con Peek
 
-[Peek](/) riconosce subito La Poste / Colissimo nei codici Colissimo di 13 caratteri con cifra di controllo valida, nei codici di 14 cifre che iniziano per `870` e nei numeri Smart Data di 15 caratteri o postali che terminano con `FR` (esclusi quelli di Chronopost) con carattere di controllo valido. Con altre varianti – come 2 lettere più 11 cifre, una chiave errata o 14 cifre condivise con [DPD](carrier:dpd-de) e altri – incolla comunque il codice: Peek segue oltre 5.500 corrieri e interroga quelli compatibili, oppure puoi scegliere La Poste toccando «Cambia corriere» (o «Cambia»). Se La Poste rifiuta il codice al primo controllo, Peek avvisa: «Questo corriere non emette numeri di tracciamento come questo. Controlla il numero o scegli un altro corriere.» Funzionano anche i link `laposte.fr` con `code=`, `idShip=` o `idship=`.
+[Peek](/) riconosce subito La Poste / Colissimo nei codici Colissimo di 13 caratteri con cifra di controllo valida (per i codici `5P`, che possono essere anche di [Poste Italiane](carrier:poste-italiane), interroga entrambe), nei codici di 14 cifre che iniziano per `870` e nei numeri Smart Data di 15 caratteri o postali che terminano con `FR` (esclusi quelli di Chronopost) con carattere di controllo valido. Con altre varianti – come 2 lettere più 11 cifre, una chiave errata o 14 cifre condivise con [DPD](carrier:dpd-de) e altri – incolla comunque il codice: Peek segue oltre 5.500 corrieri e interroga quelli compatibili, oppure puoi scegliere La Poste toccando «Cambia corriere» (o «Cambia»). Se La Poste rifiuta il codice al primo controllo, Peek avvisa: «Questo corriere non emette numeri di tracciamento come questo. Controlla il numero o scegli un altro corriere.» Funzionano anche i link `laposte.fr` con `code=`, `idShip=` o `idship=`.
 
 Peek colloca ogni tappa sulla mappa, indica la consegna prevista, il nome del negozio, l'ora di consegna e – finché il collo attende al punto di ritiro – nome e indirizzo della sede. Gli orari vengono convertiti dal fuso `Europe/Paris` a quello del tuo dispositivo, con la nota «Orari nel tuo fuso orario: …» su `peektracker.com` e nelle app per iPhone e Android.
 

@@ -3,7 +3,7 @@ title: Śledzenie Colissimo i La Poste: statusy, doręczenie i cło
 description: Śledź paczkę Colissimo lub La Poste z Francji: formaty numerów, znaczenie francuskich statusów po polsku, doręczenie w Polsce, reklamacje i kontakt.
 slug: sledzenie-colissimo-la-poste
 published: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Colissimo to usługa paczkowa La Poste, narodowego operatora pocztowego Francji. Jeśli czekasz w Polsce na paczkę lub przesyłkę poleconą nadaną we Francji, wklej numer śledzenia – albo link z `laposte.fr` – w pole powyżej. Własna wyszukiwarka La Poste działa na `laposte.fr`, a numer dostajesz od nadawcy, najczęściej w wiadomości e-mail ze sklepu potwierdzającej wysyłkę.
@@ -67,7 +67,7 @@ Według Arcep oraz francuskiego rządowego katalogu *Service-Public.fr* z obsłu
 
 ## Śledzenie przesyłek Colissimo w Peek
 
-[Peek](/) od razu rozpoznaje La Poste / Colissimo po 13-znakowym numerze Colissimo z poprawną cyfrą kontrolną, 14-cyfrowym numerze zaczynającym się od `870` oraz po 15-znakowym numerze Smart Data i francuskim numerze pocztowym zakończonym na `FR` (poza prefiksami Chronopost) z prawidłowym znakiem kontrolnym. W pozostałych przypadkach – na przykład przy dwóch literach i 11 cyfrach, błędnej cyfrze kontrolnej albo 14 cyfrach używanych też przez [DPD Polska](carrier:dpd-pl) i innych – wklej numer tak samo: Peek obsługuje ponad 5500 przewoźników i odpytuje prawdopodobnych, a w razie potrzeby wybierzesz La Poste ręcznie przyciskiem „Zmień przewoźnika” (lub „Zmień”). Jeśli La Poste odrzuci numer już przy pierwszym sprawdzeniu, Peek wyświetli komunikat: „Ten przewoźnik nie wydaje takich numerów śledzenia. Sprawdź numer lub wybierz innego przewoźnika.” Działają również wklejone linki z `laposte.fr` zawierające `code=`, `idShip=` lub `idship=`.
+[Peek](/) od razu rozpoznaje La Poste / Colissimo po 13-znakowym numerze Colissimo z poprawną cyfrą kontrolną (przy numerach `5P`, które pasują też do [Poste Italiane](carrier:poste-italiane), pyta oba przedsiębiorstwa), 14-cyfrowym numerze zaczynającym się od `870` oraz po 15-znakowym numerze Smart Data i francuskim numerze pocztowym zakończonym na `FR` (poza prefiksami Chronopost) z prawidłowym znakiem kontrolnym. W pozostałych przypadkach – na przykład przy dwóch literach i 11 cyfrach, błędnej cyfrze kontrolnej albo 14 cyfrach używanych też przez [DPD Polska](carrier:dpd-pl) i innych – wklej numer tak samo: Peek obsługuje ponad 5500 przewoźników i odpytuje prawdopodobnych, a w razie potrzeby wybierzesz La Poste ręcznie przyciskiem „Zmień przewoźnika” (lub „Zmień”). Jeśli La Poste odrzuci numer już przy pierwszym sprawdzeniu, Peek wyświetli komunikat: „Ten przewoźnik nie wydaje takich numerów śledzenia. Sprawdź numer lub wybierz innego przewoźnika.” Działają również wklejone linki z `laposte.fr` zawierające `code=`, `idShip=` lub `idship=`.
 
 Peek nanosi każdy skan na mapę, pokazuje przewidywaną datę dostawy, nazwę nadawcy, godzinę doręczenia oraz – gdy przesyłka czeka na odbiór – nazwę i adres punktu odbioru. Godziny z francuskiej strefy `Europe/Paris` przeliczane są na strefę twojego urządzenia z dopiskiem „Godziny w twojej strefie czasowej: …” na `peektracker.com` i w aplikacjach na iPhone'a i Androida.
 

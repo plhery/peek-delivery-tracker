@@ -3,7 +3,7 @@ title: Tracciamento PasarEX: codici Amazon AMZPSR, dogana e aiuto
 description: Traccia importazioni PasarEX (Pasar Express) in Colombia, Cile, Panama e Barbados: codici AMZPSR, stati doganali, reclami PQR e numeri di telefono.
 slug: tracciamento-pasarex
 published: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 PasarEX (marchio commerciale di *PASAR EXPRESS SAS*, società colombiana fondata nel 1993) offre corriere espresso, trasporto aereo e consegna dell’ultimo miglio per piattaforme e-commerce. I suoi siti coprono **Colombia**, **Cile**, **Panama** e **Barbados**, e i suoi servizi includono un centro logistico a Miami e spedizioni multimodali dalla Cina.
@@ -51,7 +51,7 @@ Poiché il tracker PasarEX richiede la spunta di un reCAPTCHA a ogni ricerca, Pe
 
 Peek traduce le frasi di PasarEX in fasi chiare: **Etichetta creata** per la ricezione del manifesto prima dell’arrivo fisico, **In transito** dall’arrivo del carico consolidato attraverso sdoganamento, ingresso in magazzino e transito su strada (PasarEX passa direttamente dal manifesto all’arrivo import consolidato senza una scansione separata **Preso in carico**), **In dogana** durante la lavorazione doganale, **In consegna** quando parte sulla rotta locale, e **Consegnato** a consegna avvenuta.
 
-Peek controlla il tracker PasarEX al massimo ogni ora — il minimo intervallo consentito da PasarEX tra due controlli, anche dopo un tentativo fallito, che il pacco sia aperto o meno; non effettua controlli ogni 2 minuti nel giorno in cui il pacco è in consegna. Dopo sette giorni su «Etichetta creata» controlla ogni 6 ore. Quando il tracker PasarEX non risponde e Peek segue il pacco solo tramite servizi di tracciamento, controlla ogni ora e ogni 3 ore dopo una giornata ferma. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
+Peek controlla il tracker PasarEX al massimo ogni ora, anche dopo un tentativo fallito e nel giorno in cui il pacco è in consegna, che tu abbia aperto il pacco o no. Dopo sette giorni su «Etichetta creata» controlla ogni 6 ore. Quando il tracker PasarEX non risponde e Peek segue il pacco solo tramite servizi di tracciamento, controlla ogni ora e ogni 3 ore dopo una giornata ferma. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
 Quando la scansione più recente risale a quattro giorni prima e il pacco è ancora su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala con il giorno di quella scansione, ad esempio «Nessun aggiornamento da lun 12 ott». La pagina del pacco mostra quindi «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» Dopo tre settimane senza nuove scansioni mostra «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.»
 
@@ -79,7 +79,7 @@ Significa che PasarEX ha ricevuto il manifesto della spedizione, ma il pacco fis
 
 ### Perché Peek aggiorna PasarEX meno spesso di altri corrieri?
 
-PasarEX consente al massimo un controllo all’ora sul proprio tracker, anche dopo un errore, quindi Peek lo interroga al massimo ogni ora. Il suo tracker richiede inoltre un reCAPTCHA a ogni ricerca.
+Il tracker di PasarEX richiede un reCAPTCHA a ogni ricerca, quindi Peek lo interroga al massimo ogni ora, anche nel giorno della consegna.
 
 ### Quanto tempo ho per presentare un reclamo per danni con PasarEX in Colombia?
 

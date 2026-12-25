@@ -3,7 +3,7 @@ title: Planzer Sendungsverfolgung: Status, Zustellung und Hilfe
 description: Planzer-Paket verfolgen: wo die Sendungsnummer steht, warum „Shipped“ zugestellt heißt, wie der Paket Shop funktioniert und wen du bei Problemen fragst.
 slug: planzer-sendungsverfolgung
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 Planzer Paket ist der Paketdienst der Schweizer Planzer-Gruppe und stellt im Auftrag von Versendern Pakete bis 30 kg in der Schweiz und in Liechtenstein zu. Deine Sendungsnummer steht in der E-Mail oder SMS „Eine Sendung ist unterwegs für Sie“, die dir der Absender oder Planzer Paket schickt. Über den Link darin verfolgst du das Paket in Planzers Empfängerportal, oder du fügst die Nummer oben ins Feld ein.
@@ -18,12 +18,12 @@ Planzer veröffentlicht kein Nummernformat. Peek erkennt Planzer an den ersten z
 
 | Nummer | Wem sie gehört |
 | --- | --- |
-| `9134 6097 4829 1736 4058` | Planzer: 20 Ziffern, beginnt mit 91346097. |
+| `9134 6097 4829 1736 4058` | Planzer: 20 bis 22 Ziffern, 91 und dann die sechsstellige Kundennummer des Absenders. |
 | `999.90.48291736` | Eine geteilte Planzer-Sendung: 13 Ziffern, beginnt mit 99990, mit oder ohne Punkte. |
 | `448291736405829173` | [Quickpac](carrier:quickpac), seit 2024 Teil von Planzer Paket: 18 Ziffern, beginnt mit 44. |
 | `99.60.482917.36405829` | [Die Post](carrier:swiss-post): 18 Ziffern, also länger als Planzers Form mit Punkten. |
 
-Kopier die Nummer lieber, statt sie abzutippen: Mit einer Ziffer zu viel sieht eine Planzer-Nummer aus wie eine von [SEUR](carrier:seur). Woran du andere Paketdienste an ihrer Nummer erkennst, erklärt [Sendungsnummern erkennen](guide:tracking-number-formats).
+Kopier die Nummer lieber, statt sie abzutippen: Mit einer Ziffer zu viel oder zu wenig kann sie aussehen wie die eines anderen Paketdiensts, mit 21 Ziffern etwa wie eine von [SEUR](carrier:seur). Woran du andere Paketdienste an ihrer Nummer erkennst, erklärt [Sendungsnummern erkennen](guide:tracking-number-formats).
 
 ## Planzer Sendungsverfolgung: was die Status bedeuten
 
@@ -85,7 +85,7 @@ So steht es auf Planzers Seiten:
 
 ## Planzer Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine 20-stellige Nummer, die mit 91346097 beginnt, und einen Link von tracking.app.planzer.ch mit `deliveryNumber=`. Dann zeigt es Status, Sendungsverlauf, voraussichtliche Zustellung, Zeitpunkt der Zustellung und Zielland, dazu das Gesamtgewicht, wenn Planzer für jedes Paket der Sendung eines nennt, und die Abmessungen, wenn es um ein einzelnes Paket geht. Nennt Planzer den Empfänger, zeigt Peek dir auch dessen Namen unter „Empfänger“ und, solange das Paket unterwegs ist, den Zielort auf der Karte; wer das Paket über deinen geteilten Link ansieht, sieht beides nicht. `Shipped` erscheint als zugestellt.
+[Peek](/) erkennt eine 20-stellige Nummer, die mit 91346097 beginnt, und einen Link von tracking.app.planzer.ch mit `deliveryNumber=`. Dann zeigt es Status, Sendungsverlauf, voraussichtliche Zustellung, Zeitpunkt der Zustellung und Zielland, dazu das Gesamtgewicht, wenn Planzer für jedes Paket der Sendung eines nennt, und die Abmessungen, wenn es um ein einzelnes Paket geht. Nennt Planzer den Empfänger, zeigt Peek dir auch dessen Namen unter „Empfänger“ und, solange das Paket unterwegs ist, den Zielort auf der Karte; wer das Paket über deinen geteilten Link ansieht, sieht beides nicht. `Shipped` erscheint als zugestellt. Auch nach anderen Nummern mit 20 bis 22 Ziffern, die mit 91 beginnen, fragt Peek bei Planzer: in der Schweiz sofort, anderswo erst, wenn kein anderer Paketdienst sie kennt.
 
 Bei einer 13-stelligen Nummer mit 99990 am Anfang fragt es nach dem vollständigen Sendungslink (trackandtrace.planzergroup.com/shared/…, mit accessKey) und liest dann die erreichten Schritte mit ihren Zeiten und ein erwartetes Datum.
 

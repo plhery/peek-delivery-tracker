@@ -73,7 +73,7 @@ UniUni deklaruje doręczenia od następnego dnia do 7 dni i obejmuje zasięgiem 
 
 ## Śledzenie przesyłek UniUni w Peek
 
-[Peek](/) od razu rozpoznaje jako UniUni numery zaczynające się od `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` oraz wzorzec `…CAA0U…`. Przy pozostałych numerach `U` z 15 cyframi, innych wariantach `CAA0` lub `USA0` i formacie `JY` odpytuje UniUni i wyświetla „UniUni ma tę przesyłkę.”, gdy serwis potwierdzi numer. Działają też linki z `uniuni.com` zawierające `no=`; przy przesyłkach wielopaczkowych dodaj osobny numer każdej paczki.
+[Peek](/) od razu rozpoznaje jako UniUni numery zaczynające się od `UUS`, `UUSC`, `4C…US`, `U9999…` i `UR…`. Przy pozostałych numerach `U` z 15 cyframi, numerach `CAA0` i `USA0` oraz formacie `JY` (tu najpierw JiaYou Express) odpytuje UniUni i wyświetla „UniUni ma tę przesyłkę.”, gdy serwis potwierdzi numer. Numer `CAA0` zaczynający się od `JY` lub `GV` należy do JiaYou. Działają też linki z `uniuni.com` zawierające `no=`; przy przesyłkach wielopaczkowych dodaj osobny numer każdej paczki.
 
 Peek pokazuje status, historię z miastem i prowincją lub stanem USA, przewidywany dzień lub przedział godzinowy oraz czas doręczenia w Twojej strefie („Godziny w twojej strefie czasowej: …”). Zdjęcia doręczenia znajdziesz na `uniuni.com`. Przesyłki [SpeedPAK](carrier:speedpak) lub DHL eCommerce wskazujące UniUni na ostatniej mili przechodzą w Peek na śledzenie w UniUni; gdy to UniUni przekazuje paczkę podwykonawcy, jego skany widoczne są wewnątrz historii UniUni.
 

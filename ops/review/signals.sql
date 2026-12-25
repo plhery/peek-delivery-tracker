@@ -528,7 +528,9 @@ order by worse.touched desc, worse.carrier, worse.measure;
 \echo '   each parcel counted once a day, listed when the window holds that hour. A carrier as bad as ever is never in the section above. Those known to be'
 \echo '   down are left out, and so are what touched nobody on its last day and what a lane judged fine: add that to `judged` below with its day and the reason'
 with judged (carrier, measure, judged_on, because) as (values
-  ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts')
+  ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts'),
+  ('lex-th', 'lost', date '2026-12-25', 'Its tracker gives the current step alone, so no answer has scans'),
+  ('seur', 'lost', date '2026-12-25', 'Its lookup drops a shipment about 15 days after its first scan')
 ),
 friday as (
   select date_trunc('week', (:upto at time zone 'UTC') - interval '4 days 17 hours') + interval '4 days 17 hours' as told_at

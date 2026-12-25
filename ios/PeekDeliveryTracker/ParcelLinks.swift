@@ -17,6 +17,7 @@ extension Parcel {
             deliveryRequest: package.deliveryRequest,
             returnScan: package.returnScan,
             latestNotice: package.latestNotice,
+            needsDetail: package.needsDetail,
             sentBack: package.sentBack,
             deliveryRoundEndsAt: package.deliveryRoundEndsAt,
             deliveryRoundOverAt: package.deliveryRoundOverAt,

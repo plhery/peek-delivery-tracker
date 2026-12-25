@@ -30,6 +30,7 @@ import com.plhery.peekdeliverytracker.core.api.NativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
 import com.plhery.peekdeliverytracker.core.api.PackageListResponse
+import com.plhery.peekdeliverytracker.core.api.NeededDetail
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -735,6 +736,33 @@ class ParcelLogicTests {
         // A carrier that never reads them, and a parcel followed without an account, whose link never says if it has them.
         assertFalse(parcel.copy(carrier = CarrierId.Dpd, trackingNumber = "06080000000002").showsMoreWithPhoneDigits(catalog))
         assertFalse(parcel.showsMoreWithPhoneDigits(catalog, knowsInputs = false))
+    }
+
+    /** A parcel whose carrier shows nothing before its owner gives a detail says which one, with no failed update beside it. */
+    @Test
+    fun saysWhichDetailTheParcelsCarrierNeeds() {
+        for ((detail, key) in listOf(NeededDetail.Postcode to "status.inputNeeded", NeededDetail.PhoneDigits to "status.phoneDigitsNeeded")) {
+            val failed = makeParcel(UUID.randomUUID(), events = emptyList()).copy(
+                carrier = CarrierId.JAndTCn, createdAt = "2026-12-02T10:00:00Z", lastSyncedAt = "2026-12-20T10:00:00Z",
+                syncStatus = SyncStatus.Error, syncError = "carrier:input_required",
+            )
+            assertEquals("status.failed", failed.displayStatus.key)
+            assertEquals(ParcelAttention.SyncError, failed.notice())
+            assertTrue(failed.updateFailed)
+
+            val needing = failed.copy(needsDetail = detail)
+            assertEquals(ParcelDisplayStatus(key, ParcelTone.Warning, syncing = false), needing.displayStatus)
+            assertNull(needing.notice())
+            assertFalse(needing.updateFailed)
+            val waiting = needing.copy(syncStatus = SyncStatus.Waiting, syncError = null)
+            assertEquals(key, waiting.displayStatus.key)
+            assertNull(waiting.notice())
+            // A check under way, a number to check and a scan say more.
+            assertEquals("status.syncing", needing.copy(syncStatus = SyncStatus.Syncing).displayStatus.key)
+            assertEquals("status.checkNumber", needing.copy(syncError = "carrier:refused_number").displayStatus.key)
+            val moving = needing.copy(trackingEvents = listOf(event(needing.id, TrackingStage.InTransit, "2026-12-02T10:00:00Z")))
+            assertEquals("stage.in_transit", moving.displayStatus.key)
+        }
     }
 
     /** The phone digits its own carrier refused are the owner's to check, until the next check asks with others. */

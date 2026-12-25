@@ -171360,6 +171360,10 @@
             "format": "uuid",
             "description": "The id of the newest row its source dated after the scan the apps head the parcel with, when there is one: a notice in that scan's stage (served under it, see relay_of), a row in no stage, or a label or acceptance told after the parcel moved on. The apps count the days without an update from it (\"No tracking update since\" its day), while the headline stays the scan's. Not Peek's own rows, a status seen without a time, another source's copy of a scan, nor words the source told before at the same place."
           },
+          "needs_detail": {
+            "$ref": "#/components/schemas/NeededDetail",
+            "description": "What a carrier waits for from the parcel's owner before the parcel can show a first scan: the delivery `postcode`, or the last 4 digits of a phone (`phone_digits`). The apps say so in place of waiting for the carrier or of a failed update. Absent once it is given, and with a first scan."
+          },
           "sent_back": {
             "type": "boolean",
             "const": true,
@@ -172279,6 +172283,14 @@
             "description": "The check's sync job, at GET /api/sync/jobs."
           }
         }
+      },
+      "NeededDetail": {
+        "type": "string",
+        "enum": [
+          "postcode",
+          "phone_digits"
+        ],
+        "description": "What a parcel's carrier needs from its owner: the delivery postcode (postcode), or the last 4 digits of a phone (phone_digits)."
       },
       "CheckingReason": {
         "type": "string",
@@ -174200,6 +174212,10 @@
             "type": "string",
             "format": "uuid",
             "description": "The id of the newest row its source dated after the scan the apps head the parcel with, when there is one: a notice in that scan's stage (served under it, see relay_of), a row in no stage, or a label or acceptance told after the parcel moved on. The apps count the days without an update from it (\"No tracking update since\" its day), while the headline stays the scan's. Not Peek's own rows, a status seen without a time, another source's copy of a scan, nor words the source told before at the same place. Not on a wrapped gift."
+          },
+          "needs_detail": {
+            "$ref": "#/components/schemas/NeededDetail",
+            "description": "What a carrier waits for from the parcel's owner before the parcel can show a first scan: the delivery `postcode`, or the last 4 digits of a phone (`phone_digits`). The apps say so in place of waiting for the carrier or of a failed update. Absent once it is given, and with a first scan. For the owner of a lookup alone."
           },
           "sent_back": {
             "type": "boolean",

@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "O Peek não tem certeza de que este código do seu e-mail seja de rastreamento: se nenhuma transportadora o reconhecer em uma semana, o Peek arquiva a encomenda.",
   "status.noHistory": "Ainda sem histórico de rastreamento",
   "status.inputNeeded": "Falta o código postal de entrega",
+  "status.phoneDigitsNeeded": "Faltam os dígitos do telefone",
   "status.postcodeRefused": "Não encontrada com o seu código postal",
   "status.phoneDigitsRefused": "Não encontrada com estes dígitos de telefone",
   "status.checkNumber": "Confira o código de rastreamento",

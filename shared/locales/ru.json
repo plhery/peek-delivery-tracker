@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "Peek не уверен, что этот код из вашего письма — трек-номер: если за неделю ни одна служба доставки его не узнает, Peek перенесёт посылку в архив.",
   "status.noHistory": "Истории отслеживания пока нет",
   "status.inputNeeded": "Нужен индекс получателя",
+  "status.phoneDigitsNeeded": "Нужны цифры телефона",
   "status.postcodeRefused": "Не найдена по вашему индексу",
   "status.phoneDigitsRefused": "Не найдена по этим цифрам телефона",
   "status.checkNumber": "Проверьте трек-номер",

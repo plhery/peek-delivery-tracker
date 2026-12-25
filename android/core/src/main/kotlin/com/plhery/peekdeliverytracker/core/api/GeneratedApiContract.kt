@@ -11470,6 +11470,7 @@ data class Parcel(
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
+    @SerialName("needs_detail") val needsDetail: NeededDetail? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
     @SerialName("delivery_round_ends_at") val deliveryRoundEndsAt: String? = null,
     @SerialName("delivery_round_over_at") val deliveryRoundOverAt: String? = null,
@@ -11577,6 +11578,17 @@ data class OpeningCheck(
     val packageId: UUID,
     val jobId: UUID,
 )
+
+@Serializable
+enum class NeededDetail(val rawValue: String) {
+    @SerialName("postcode") Postcode("postcode"),
+    @SerialName("phone_digits") PhoneDigits("phone_digits"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): NeededDetail? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
 
 @Serializable
 enum class CheckingReason(val rawValue: String) {
@@ -12154,6 +12166,7 @@ data class PublicPackage(
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
+    @SerialName("needs_detail") val needsDetail: NeededDetail? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
     @SerialName("delivery_round_ends_at") val deliveryRoundEndsAt: String? = null,
     @SerialName("delivery_round_over_at") val deliveryRoundOverAt: String? = null,

@@ -261,6 +261,17 @@ export function ownCarrierRefusedDigits(parcel: ParcelWithEvents): boolean {
   return parcel.phoneDigitsRefused === true && Boolean(parcel.phoneDigits);
 }
 
+/**
+ * What the parcel's carrier needs from its owner before the parcel can show a first scan (`needsDetail`), which its
+ * status says in place of waiting for the carrier or of a failed update. Null while a check runs, for a number to check,
+ * and once a scan says more.
+ */
+export function awaitedDetail(parcel: ParcelWithEvents): 'postcode' | 'phone_digits' | null {
+  if (parcelHasCarrierUpdate(parcel) || !['waiting', 'error'].includes(parcel.syncStatus) || numberToCheck(parcel.syncError)
+    || ownCarrierRefusedPostcode(parcel) || ownCarrierRefusedDigits(parcel)) return null;
+  return parcel.needsDetail ?? null;
+}
+
 /** Keep the app's sync lifecycle separate from the carrier's delivery stage. */
 export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStatus {
   const current = currentEvent(parcel.events, parcel.returnHeld);
@@ -278,6 +289,8 @@ export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStat
   }
   if (!hasCarrierUpdate && ownCarrierRefusedPostcode(parcel)) return { label: 'Not found with your postcode', tone: 'warn', syncing: false };
   if (!hasCarrierUpdate && ownCarrierRefusedDigits(parcel)) return { label: 'Not found with these phone digits', tone: 'warn', syncing: false };
+  const detail = awaitedDetail(parcel);
+  if (detail) return { label: detail === 'postcode' ? 'Delivery postcode needed' : 'Phone digits needed', tone: 'warn', syncing: false };
   if (awaitedCarrier(parcel)) return { label: 'Waiting for the carrier', tone: 'ok', syncing: false };
   if (!hasCarrierUpdate && parcel.syncStatus === 'error') {
     return { label: 'Update unavailable', tone: 'warn', syncing: false };
@@ -324,6 +337,9 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
   // the carrier.
   if (!hasCarrierUpdate && ownCarrierRefusedPostcode(parcel)) return 'status.postcodeRefused';
   if (!hasCarrierUpdate && ownCarrierRefusedDigits(parcel)) return 'status.phoneDigitsRefused';
+  // Its carrier shows nothing before its owner gives a detail: neither waiting nor a failed update.
+  const detail = awaitedDetail(parcel);
+  if (detail) return detail === 'postcode' ? 'status.inputNeeded' : 'status.phoneDigitsNeeded';
   // Its carrier has not listed the number yet, or could not be reached: Peek keeps asking.
   if (awaitedCarrier(parcel)) return 'status.waitingFor';
   if (!hasCarrierUpdate && parcel.syncStatus === 'error') return 'status.failed';

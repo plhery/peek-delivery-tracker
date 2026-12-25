@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.NeededDetail
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.RecipientAction
@@ -557,6 +558,19 @@ val Parcel.awaitedCarrier: CarrierId?
     }
 
 /**
+ * What the parcel's carrier needs from its owner before the parcel can show a first scan ([Parcel.needsDetail]), which its
+ * status says in place of waiting for the carrier or of a failed update. Null while a check runs, for a number to check,
+ * and once a scan says more.
+ */
+val Parcel.awaitedDetail: NeededDetail?
+    get() {
+        if (hasCarrierUpdate || (syncStatus != SyncStatus.Waiting && syncStatus != SyncStatus.Error) || numberToCheck ||
+            refusedPostcode != null || refusedPhoneDigits != null
+        ) return null
+        return needsDetail
+    }
+
+/**
  * Whether the parcel is on its way back to its sender ([Parcel.returnScan]): its carrier announced the return and has not
  * brought it back yet. The app says "Return in progress" in place of its stage, and it stays among the active parcels, as
  * on the web and the iPhone.
@@ -594,6 +608,11 @@ val Parcel.displayStatus: ParcelDisplayStatus
         if (!hasCarrierUpdate && refusedPostcode != null) return ParcelDisplayStatus("status.postcodeRefused", ParcelTone.Normal, syncing = false)
         // Or the phone digits.
         if (!hasCarrierUpdate && refusedPhoneDigits != null) return ParcelDisplayStatus("status.phoneDigitsRefused", ParcelTone.Normal, syncing = false)
+        // Its carrier shows nothing before its owner gives a detail: neither waiting nor a failed update.
+        awaitedDetail?.let {
+            val key = if (it == NeededDetail.Postcode) "status.inputNeeded" else "status.phoneDigitsNeeded"
+            return ParcelDisplayStatus(key, ParcelTone.Warning, syncing = false)
+        }
         // Its carrier has not listed the number yet, or could not be reached: Peek keeps asking.
         if (awaitedCarrier != null) return ParcelDisplayStatus("status.waitingFor", ParcelTone.Normal, syncing = false)
         if (!hasCarrierUpdate && syncStatus == SyncStatus.Error) {
@@ -618,19 +637,23 @@ val Parcel.displayStatus: ParcelDisplayStatus
         return ParcelDisplayStatus(currentStage.localizationKey, currentStage.metadata.tone, syncing = false)
     }
 
-/** What a card says the parcel needs: no failed update for a number only the owner can correct, whose status says to check it. */
+/**
+ * What a card says the parcel needs: no failed update for a number only the owner can correct, nor that or days without
+ * news for a parcel whose carrier needs a detail from them, which its status says.
+ */
 fun Parcel.notice(now: Instant = AppClock.now()): ParcelAttention? {
     val reason = attention(now)
-    return if (reason == ParcelAttention.SyncError && numberToCheck) null else reason
+    if (reason == ParcelAttention.SyncError && numberToCheck) return null
+    return reason.takeUnless { (it == ParcelAttention.SyncError || it == ParcelAttention.NotAnnounced) && awaitedDetail != null }
 }
 
 /**
  * Whether a card says the latest update failed: not for a delivered parcel, one its owner marked as delivered among them,
- * nor for a number only the owner can correct, nor for a parcel with no scans whose carrier could not be reached yet,
- * whose status says it waits for that carrier.
+ * nor for a number only the owner can correct, nor for a parcel with no scans whose carrier needs a detail from them or
+ * could not be reached yet, whose status says so.
  */
 val Parcel.updateFailed: Boolean
-    get() = syncStatus == SyncStatus.Error && currentStage != TrackingStage.Delivered && !numberToCheck && awaitedCarrier == null
+    get() = syncStatus == SyncStatus.Error && currentStage != TrackingStage.Delivered && !numberToCheck && awaitedDetail == null && awaitedCarrier == null
 
 fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
     // Its reader has the parcel, by their own word.

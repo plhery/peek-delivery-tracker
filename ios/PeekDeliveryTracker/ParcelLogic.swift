@@ -472,6 +472,15 @@ extension Parcel {
         return waits ? carrier : nil
     }
 
+    /// What the parcel's carrier needs from its owner before the parcel can show a first scan (`needsDetail`), which its
+    /// status says in place of waiting for the carrier or of a failed update. Nil while a check runs, for a number to
+    /// check, and once a scan says more. As the web's `awaitedDetail`.
+    var awaitedDetail: NeededDetail? {
+        guard !hasCarrierUpdate, syncStatus == .waiting || syncStatus == .error, !numberToCheck,
+              refusedPostcode == nil, refusedPhoneDigits == nil else { return nil }
+        return needsDetail
+    }
+
     /// Whether the parcel is on its way back to its sender (`returnScan`): its carrier announced the return and has not
     /// brought it back yet. The app says "Return in progress" in place of its stage, and it stays among the active
     /// parcels, as on the web and Android.
@@ -557,6 +566,10 @@ extension Parcel {
         if !hasCarrierUpdate && refusedPhoneDigits != nil {
             return ParcelDisplayStatus(key: "status.phoneDigitsRefused", tone: .normal, syncing: false)
         }
+        // Its carrier shows nothing before its owner gives a detail: neither waiting nor a failed update.
+        if let detail = awaitedDetail {
+            return ParcelDisplayStatus(key: detail == .postcode ? "status.inputNeeded" : "status.phoneDigitsNeeded", tone: .warning, syncing: false)
+        }
         // Its carrier has not listed the number yet, or could not be reached: Peek keeps asking.
         if awaitedCarrier != nil {
             return ParcelDisplayStatus(key: "status.waitingFor", tone: .normal, syncing: false)
@@ -586,16 +599,18 @@ extension Parcel {
         )
     }
 
-    /// What a card says the parcel needs: no failed update for a number only the owner can correct, whose status says to check it.
+    /// What a card says the parcel needs: no failed update for a number only the owner can correct, nor that or days
+    /// without news for a parcel whose carrier needs a detail from them, which its status says.
     func notice(now: Date = Date()) -> ParcelAttention? {
         let reason = attention(now: now)
-        return reason == .syncError && numberToCheck ? nil : reason
+        if reason == .syncError && numberToCheck { return nil }
+        return (reason == .syncError || reason == .notAnnounced) && awaitedDetail != nil ? nil : reason
     }
 
     /// Whether a card says the latest update failed: not for a delivered parcel, one its owner marked as delivered among
-    /// them, nor for a number only the owner can correct, nor for a parcel with no scans whose carrier could not be
-    /// reached, whose status says it waits for that carrier.
-    var updateFailed: Bool { syncStatus == .error && currentStage != .delivered && !numberToCheck && awaitedCarrier == nil }
+    /// them, nor for a number only the owner can correct, nor for a parcel with no scans whose carrier needs a detail from
+    /// them or could not be reached, whose status says so.
+    var updateFailed: Bool { syncStatus == .error && currentStage != .delivered && !numberToCheck && awaitedDetail == nil && awaitedCarrier == nil }
 
     func attention(now: Date = Date()) -> ParcelAttention? {
         // Its reader has the parcel, by their own word.

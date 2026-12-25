@@ -165374,6 +165374,7 @@ export interface ApiPackageRow {
   "delivery_request"?: ApiDeliveryRequest;
   "return_scan"?: string;
   "latest_notice"?: string;
+  "needs_detail"?: ApiNeededDetail;
   "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
@@ -165542,6 +165543,8 @@ export interface ApiOpeningCheck {
   "packageId": string;
   "jobId": string;
 }
+
+export type ApiNeededDetail = "postcode" | "phone_digits";
 
 export type ApiCheckingReason = "opened" | "refresh";
 
@@ -165971,6 +165974,7 @@ export interface ApiPublicPackage {
   "delivery_request"?: ApiDeliveryRequest;
   "return_scan"?: string;
   "latest_notice"?: string;
+  "needs_detail"?: ApiNeededDetail;
   "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;

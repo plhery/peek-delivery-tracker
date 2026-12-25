@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "O Peek não tem a certeza de que este código do teu e-mail seja um número de seguimento: se nenhuma transportadora o reconhecer numa semana, o Peek arquiva a encomenda.",
   "status.noHistory": "Ainda sem histórico de seguimento",
   "status.inputNeeded": "Código postal de entrega necessário",
+  "status.phoneDigitsNeeded": "Dígitos do telefone necessários",
   "status.postcodeRefused": "Não encontrada com o teu código postal",
   "status.phoneDigitsRefused": "Não encontrada com estes dígitos de telefone",
   "status.checkNumber": "Verifica o número de seguimento",

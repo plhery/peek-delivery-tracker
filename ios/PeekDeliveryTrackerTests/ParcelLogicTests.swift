@@ -967,6 +967,44 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: false))
     }
 
+    /// A parcel whose carrier shows nothing before its owner gives a detail says which one, with no failed update beside it.
+    func testSaysWhichDetailTheParcelsCarrierNeeds() {
+        let id = UUID()
+        for (detail, key) in [(NeededDetail.postcode, "status.inputNeeded"), (.phoneDigits, "status.phoneDigitsNeeded")] {
+            var parcel = makeParcel(id: id, events: [])
+            parcel.carrier = .jAndTCn
+            parcel.createdAt = "2026-12-02T10:00:00Z"
+            parcel.lastSyncedAt = "2026-12-20T10:00:00Z"
+            parcel.syncStatus = .error
+            parcel.syncError = "carrier:input_required"
+            XCTAssertEqual(parcel.displayStatus.key, "status.failed")
+            XCTAssertEqual(parcel.notice(), .syncError)
+            XCTAssertTrue(parcel.updateFailed)
+
+            parcel.needsDetail = detail
+            XCTAssertEqual(parcel.displayStatus.key, key)
+            XCTAssertEqual(parcel.displayStatus.tone, .warning)
+            XCTAssertFalse(parcel.displayStatus.syncing)
+            XCTAssertNil(parcel.notice())
+            XCTAssertFalse(parcel.updateFailed)
+            var waiting = parcel
+            waiting.syncStatus = .waiting
+            waiting.syncError = nil
+            XCTAssertEqual(waiting.displayStatus.key, key)
+            XCTAssertNil(waiting.notice())
+            // A check under way, a number to check and a scan say more.
+            var other = parcel
+            other.syncStatus = .syncing
+            XCTAssertEqual(other.displayStatus.key, "status.syncing")
+            other = parcel
+            other.syncError = "carrier:refused_number"
+            XCTAssertEqual(other.displayStatus.key, "status.checkNumber")
+            other = parcel
+            other.trackingEvents = [event(id, .inTransit, "2026-12-02T10:00:00Z")]
+            XCTAssertEqual(other.displayStatus.key, "stage.in_transit")
+        }
+    }
+
     /// The phone digits its own carrier refused are the owner's to check, until the next check asks with others.
     func testSaysWhichPhoneDigitsTheParcelsCarrierRefused() throws {
         let id = UUID()

@@ -771,6 +771,8 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.return_scan === 'string' ? { return_scan: row.return_scan } : {}),
       // Which says "Sent back" where it does say it is returned.
       ...(row.sent_back === true && (!wrapped || typeof row.return_scan !== 'string') ? { sent_back: true } : {}),
+      // What its carrier needs before it shows anything is its owner's to give, on the link's page.
+      ...(owner && row.one_off === true && (row.needs_detail === 'postcode' || row.needs_detail === 'phone_digits') ? { needs_detail: row.needs_detail } : {}),
       // Nor what its carrier wrote since.
       ...(!wrapped && typeof row.latest_notice === 'string' && viewed.some((event) => event.id === row.latest_notice)
         ? { latest_notice: row.latest_notice } : {}),

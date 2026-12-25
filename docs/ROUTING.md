@@ -286,7 +286,8 @@ asked again in the same check. A pending parcel, or one that only showed its lab
 are all not-found or `no_history` shows as waiting, not as an outage, unless its own carrier asks
 for an input: the missed checks then show that request. The status line names the carrier it waits
 for ("Waiting for DHL"), as it does for a parcel without scans whose carrier could not be reached,
-which shows no error chip either. Two days after its own carrier first said it has not found the
+which shows no error chip either, and the detail it needs from the owner before it shows anything ("Delivery postcode
+needed", "Phone digits needed": `needs_detail`). Two days after its own carrier first said it has not found the
 number or has no history for it (`routing.unknown_since`, which any answer clears, its listing of the
 shipment without a scan yet or of steps it wrote ahead of their time included, and a change of carrier starts again), the check stores `carrier:number_unknown`: the parcel tells its owner
 the carrier doesn't know the number yet, and that a parcel from abroad can take days to show up, with the change of

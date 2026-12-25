@@ -1922,6 +1922,11 @@ number, which no carrier tracks.
   active list nor how often it is checked. A second scan that only says it again sends no notification. A scan of theirs
   that does say the sender has it reads "Returned to sender": such a carrier then comes off the scraper's list
   ([`sentBack.ts`](../src/server/sentBack.ts)).
+- **A detail its carrier needs**: a parcel without a scan whose carrier shows nothing before its owner gives the delivery
+  postcode (`routing.input_needed`) or the last digits of a phone (the catalog's `phoneDigits`) is served with `needs_detail`:
+  the web, the apps and the assistants say "Delivery postcode needed" or "Phone digits needed" as its status, in place of
+  waiting for the carrier or of a failed update. On a link, only its owner is told
+  ([`neededDetail.ts`](../src/server/neededDetail.ts)).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token

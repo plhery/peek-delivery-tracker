@@ -127,6 +127,11 @@ export interface Parcel {
    */
   sentBack?: boolean;
   /**
+   * What its carrier needs from the parcel's owner before the parcel can show a first scan (served `needs_detail`,
+   * neededDetail.ts): the apps say so as its status.
+   */
+  needsDetail?: 'postcode' | 'phone_digits';
+  /**
    * The newest row its carrier dated after the scan that heads the parcel, such as a notice (`latest_notice`,
    * stageNotices.ts): the days without an update count from it (`latestUpdate`, stages.ts).
    */

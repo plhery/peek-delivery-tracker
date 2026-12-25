@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "Peek nie ma pewności, czy ten kod z twojego e-maila to numer śledzenia: jeśli w ciągu tygodnia żaden przewoźnik go nie rozpozna, Peek zarchiwizuje przesyłkę.",
   "status.noHistory": "Brak historii śledzenia",
   "status.inputNeeded": "Wymagany kod pocztowy odbiorcy",
+  "status.phoneDigitsNeeded": "Wymagane cyfry numeru telefonu",
   "status.postcodeRefused": "Nie znaleziono z podanym kodem pocztowym",
   "status.phoneDigitsRefused": "Nie znaleziono z tymi cyframi telefonu",
   "status.checkNumber": "Sprawdź numer śledzenia",

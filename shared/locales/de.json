@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "Peek ist nicht sicher, ob dieser Code aus deiner E-Mail eine Sendungsnummer ist: Kennt ihn innerhalb einer Woche kein Paketdienst, archiviert Peek das Paket.",
   "status.noHistory": "Noch kein Sendungsverlauf",
   "status.inputNeeded": "Postleitzahl der Lieferadresse erforderlich",
+  "status.phoneDigitsNeeded": "Ziffern der Telefonnummer erforderlich",
   "status.postcodeRefused": "Mit deiner Postleitzahl nicht gefunden",
   "status.phoneDigitsRefused": "Mit diesen Telefonziffern nicht gefunden",
   "status.checkNumber": "Sendungsnummer prüfen",

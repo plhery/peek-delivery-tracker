@@ -11460,6 +11460,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         deliveryRequest: DeliveryRequest? = nil,
         returnScan: UUID? = nil,
         latestNotice: UUID? = nil,
+        needsDetail: NeededDetail? = nil,
         sentBack: Bool? = nil,
         deliveryRoundEndsAt: String? = nil,
         deliveryRoundOverAt: String? = nil,
@@ -11513,6 +11514,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             deliveryRequest: deliveryRequest,
             returnScan: returnScan,
             latestNotice: latestNotice,
+            needsDetail: needsDetail,
             sentBack: sentBack,
             deliveryRoundEndsAt: deliveryRoundEndsAt,
             deliveryRoundOverAt: deliveryRoundOverAt,
@@ -11623,6 +11625,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var latestNotice: UUID? {
         get { box.fields.latestNotice }
         set { change { $0.latestNotice = newValue } }
+    }
+    var needsDetail: NeededDetail? {
+        get { box.fields.needsDetail }
+        set { change { $0.needsDetail = newValue } }
     }
     var sentBack: Bool? {
         get { box.fields.sentBack }
@@ -11786,6 +11792,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var deliveryRequest: DeliveryRequest? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
+    var needsDetail: NeededDetail? = nil
     var sentBack: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
@@ -11839,6 +11846,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case deliveryRequest
         case returnScan
         case latestNotice
+        case needsDetail
         case sentBack
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
@@ -11959,6 +11967,13 @@ struct OpeningCheck: Codable, Equatable, Hashable, Sendable {
         case packageID = "packageId"
         case jobID = "jobId"
     }
+}
+
+enum NeededDetail: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case postcode
+    case phoneDigits = "phone_digits"
+
+    var id: String { rawValue }
 }
 
 enum CheckingReason: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
@@ -12602,6 +12617,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var deliveryRequest: DeliveryRequest? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
+    var needsDetail: NeededDetail? = nil
     var sentBack: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
@@ -12643,6 +12659,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case deliveryRequest
         case returnScan
         case latestNotice
+        case needsDetail
         case sentBack
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
@@ -13973,6 +13990,7 @@ extension ParcelFields {
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
+        needsDetail = try values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)
@@ -14078,6 +14096,7 @@ extension PublicPackage {
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
+        needsDetail = try values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)

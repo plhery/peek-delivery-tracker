@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "Peek isn’t sure this code from your email is a tracking number: if no carrier knows it within a week, Peek archives it.",
   "status.noHistory": "No tracking history yet",
   "status.inputNeeded": "Delivery postcode needed",
+  "status.phoneDigitsNeeded": "Phone digits needed",
   "status.postcodeRefused": "Not found with your postcode",
   "status.phoneDigitsRefused": "Not found with these phone digits",
   "status.checkNumber": "Check the tracking number",

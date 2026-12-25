@@ -24,6 +24,7 @@ import { deliveryToday } from './trackingSync';
 import { deliveryRequest } from './deliveryRequest';
 import { deliveryRound } from './deliveryRound';
 import { returnScan } from './returnInProgress';
+import { neededDetail } from './neededDetail';
 import { servedSentBack } from './sentBack';
 import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
 import { RETURN_STATE } from './returnState';
@@ -797,7 +798,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
  * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
  * (`sent_back`, sentBack.ts), one whose carrier waits for the right address says so, with who can give
- * it (`delivery_request`, deliveryRequest.ts), its import charges link the page to pay them only on the carrier's own
+ * it (`delivery_request`, deliveryRequest.ts), one that shows nothing before its owner gives a detail its carrier needs
+ * names it (`needs_detail`, neededDetail.ts), its import charges link the page to pay them only on the carrier's own
  * site while they are owed (`withPaymentPage`),
  * and one Peek has a strong hint for says when Peek thinks it will
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
@@ -828,6 +830,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const refusal = marked || outage ? null : servedCarrierRefusal(row, shown, { storedLink });
   const back = marked ? null : returnScan(served, shown);
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
+  const needed = marked ? null : neededDetail(row, answered.current_stage);
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup
   // point no longer hold.
   const planned = back ? [] : placedSteps(row, servedPlannedSteps(answered, shown));
@@ -840,11 +843,11 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !request && !back && !sentBack && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !request && !back && !sentBack && !needed && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
-    ...refusal ? { carrier_refusal: refusal } : {},
+    ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };

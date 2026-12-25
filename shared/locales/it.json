@@ -1507,6 +1507,7 @@
   "note.email.toVerify": "Peek non è sicuro che questo codice della tua e-mail sia un numero di tracciamento: se entro una settimana nessun corriere lo riconosce, Peek archivia il pacco.",
   "status.noHistory": "Nessuna cronologia di tracciamento per ora",
   "status.inputNeeded": "Codice postale di consegna richiesto",
+  "status.phoneDigitsNeeded": "Cifre del telefono richieste",
   "status.postcodeRefused": "Non trovato con il tuo codice postale",
   "status.phoneDigitsRefused": "Non trovato con queste cifre di telefono",
   "status.checkNumber": "Controlla il numero di tracciamento",

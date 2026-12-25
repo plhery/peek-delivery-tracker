@@ -70,6 +70,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         pickupDeadline = shared.pickupDeadline,
         returnScan = shared.returnScan,
         latestNotice = shared.latestNotice,
+        needsDetail = shared.needsDetail,
         deliveryRequest = shared.deliveryRequest,
         sentBack = shared.sentBack,
         deliveryRoundEndsAt = shared.deliveryRoundEndsAt,

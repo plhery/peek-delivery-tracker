@@ -3089,8 +3089,10 @@ final class DeviceParcelTests: XCTestCase {
         await eventually("the claim was sent") { claim.isHeld }
         store.setActive(true)
         await eventually("the list was asked for") { lists.all.count == 1 }
+        let given = ContinuousClock.now
         claim.give()
         await eventually("the moved parcel shows") { store.parcels.map(\.id) == [moved.id] }
+        XCTAssertLessThan(given.duration(to: .now), .seconds(20), "The list is asked for at once, not 30 seconds later as every open list is")
         XCTAssertEqual(lists.all, ["list after 0 claims", "list after 1 claims"])
         XCTAssertTrue(device.isEmpty)
     }

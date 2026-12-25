@@ -2416,9 +2416,13 @@ export class TrackingRouter {
     // there, 4PX for the Singapore Post items it sends from China, Lingdong for the Australia Post articles it flies over.
     // They are asked beside the filed carrier's label alone too, which stays filed: Australia Post can show its label
     // for weeks while Lingdong follows the parcel to it.
+    // A history the parcel still shows from a provider this check does not ask (one Peek no longer uses, or left out for
+    // this carrier), or whose last ask failed, brings no more news: the origins are asked as if none served it.
     const issuerFailure = state.failures[declared];
+    const shownFrom = metadata.tracking_provider;
+    const providerServes = typeof shownFrom === 'string' && sources.includes(shownFrom as UniversalSource) && !state.failures[shownFrom];
     const issuerSilent = !partialDirect && primary === declared && universalNumber === number && !metadata.original_carrier
-      && typeof metadata.tracking_provider !== 'string' && detected.confidence === 'high' && detected.carrier === declared
+      && !providerServes && detected.confidence === 'high' && detected.carrier === declared
       && (issuerFailure?.kind === 'no_history'
         || issuerFailure?.kind === 'input_required' || (issuerFailure?.kind === 'not_found' && !issuerFailure.passing));
     for (const origin of new Set<string>(['aliexpress', ...(detected.origins ?? [])])) {

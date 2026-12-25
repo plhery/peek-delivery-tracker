@@ -538,7 +538,8 @@ under Cainiao. Its label alone or a miss leaves the rest to the providers.
 Cainiao is asked the same way, as that origin only, while the filed carrier, the one detection
 names for the number, knows nothing of the parcel yet and no provider's history serves it: its
 answer without history, its "not found" (one in passing apart) or a request for an input the
-parcel lacks. J&T Mexico has no history of a `JMX` parcel still on Cainiao's leg and shows
+parcel lacks. A history the parcel still shows from a provider the check doesn't ask, or whose last
+ask failed, serves it no more. J&T Mexico has no history of a `JMX` parcel still on Cainiao's leg and shows
 nothing without the phone digits, and UniUni does not find a `UUSC` parcel it has not received.
 Cainiao's movement then serves as the leg before that carrier, which stays filed and asked first
 on every check, so its own scans serve once it has them, whatever Cainiao says of the destination,

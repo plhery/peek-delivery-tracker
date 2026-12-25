@@ -3994,6 +3994,21 @@ describe('persistent tracking routing', () => {
         expect(universal).toHaveBeenCalledOnce();
       });
 
+      it.each([
+        ['Peek no longer asks', { tracking_provider: 'A provider Peek left' }, {}],
+        ['finds the parcel no more', { tracking_provider: 'Ship24' }, { Ship24: { kind: 'not_found', count: 1, retry_at: '2026-09-10T18:00:00Z' } }],
+      ])('asks Cainiao when the history the parcel shows is from a provider that %s', async (_case, shown, failures) => {
+        fixedPlan('Ship24');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(answers(nothing, () => cainiao()));
+        const result = await router.fetch(jtmx({ carrier_data: { ...shown,
+          routing: state({ configured_carrier: 'j-and-t-mx', failures }) } }), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
+        expect(result.sourceCarrierId).toBe('aliexpress');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
       it('serves J&T Mexico\'s own scans once it answers, without asking Cainiao', async () => {
         fixedPlan('Ship24');
         const { router, direct, universal } = setup();

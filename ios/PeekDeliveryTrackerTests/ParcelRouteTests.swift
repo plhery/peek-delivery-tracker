@@ -123,6 +123,45 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertNil(travelling.destination)
     }
 
+    func testTheRouteEndsWhereTheParcelWasDeliveredOrGivenBackWhateverItsDestination() throws {
+        let slovakia = RoutePlace.country("SK", name: "Slovakia", at: GeoPoint(longitude: 19.5, latitude: 48.7))
+        let italy = RoutePlace.country("IT", name: "Italy", at: GeoPoint(longitude: 12.6, latitude: 42.8))
+        let milan = city("Milan", "IT", 9.19, 45.46)
+        let delivered = ParcelRoute(places: [leipzig, milan, milan], deliveries: 1, destination: slovakia)
+        XCTAssertEqual(delivered.current?.place, milan)
+        XCTAssertTrue(delivered.latestLocated)
+        XCTAssertNil(delivered.destination)
+        XCTAssertNil(delivered.remainingKilometres)
+        XCTAssertEqual(delivered.countries, ["DE", "IT"])
+        // Before the delivery, and where no scan places it, the country is all that says where the parcel goes.
+        XCTAssertEqual(ParcelRoute(places: [leipzig, milan], destination: slovakia).destination, slovakia)
+        XCTAssertEqual(ParcelRoute(places: [leipzig, milan, nil], deliveries: 1, destination: slovakia).destination, slovakia)
+        // A delivery told for the whole of Italy was there, not at the hub in Milan nor in Slovakia.
+        let countrywide = ParcelRoute(places: [leipzig, milan, italy], deliveries: 1, destination: slovakia)
+        XCTAssertEqual(countrywide.current?.place, milan)
+        XCTAssertFalse(countrywide.latestLocated)
+        XCTAssertEqual(countrywide.destination, italy)
+        // Refused in Milan and handed back to its sender in Leipzig: the route ends there, not at the first delivery.
+        let back = ParcelRoute(places: [leipzig, milan, milan, leipzig], deliveries: 1, destination: slovakia)
+        XCTAssertEqual(back.current?.place, leipzig)
+        XCTAssertNil(back.destination)
+
+        // Returned, by a scan that says so, the parcel no longer heads for the country it was sent to.
+        let atlas = try WorldAtlas(data: Data(contentsOf: XCTUnwrap(Bundle.main.url(forResource: "World", withExtension: "json"))))
+        let id = UUID()
+        func parcel(_ stage: TrackingStage) -> Parcel {
+            Parcel(
+                id: id, trackingNumber: "TESTPARCEL001", label: "Tea", carrier: .dhl, createdAt: "2026-08-01T10:00:00Z", syncStatus: .ok,
+                carrierData: CarrierData(destinationCountry: "CH"), notificationsMuted: false, trackingEvents: [TrackingEvent(
+                    id: UUID(), packageID: id, stage: stage, description: "Scan", location: "Leipzig", occurredAt: "2026-08-02T10:00:00Z",
+                    place: EventPlace(latitude: 51.34, longitude: 12.37, precision: .city, country: "DE", name: "Leipzig")
+                )]
+            )
+        }
+        XCTAssertEqual(ParcelRoute(parcel: parcel(.inTransit), atlas: atlas, language: .en).destination?.country, "CH")
+        XCTAssertNil(ParcelRoute(parcel: parcel(.returned), atlas: atlas, language: .en).destination)
+    }
+
     func testTheRemainingLegLastsUntilArrival() {
         let travelling = ParcelRoute(places: [kyoto, leipzig], destination: switzerland)
         XCTAssertEqual(travelling.destination, switzerland)

@@ -164,11 +164,13 @@ struct ParcelRoute: Sendable {
         let located = deliveries > 0 ? newest.contains { $0.id == stops.last?.place.id } : !newest.isEmpty
         var remaining: RoutePlace?
         if let current = stops.last, let destination {
-            // A delivery no scan places happened in the destination country, not at the last stop seen there.
-            let arrived = (deliveries == 0 || located) && (current.place.id == destination.id
+            // A placed delivery ends the route, whatever country the parcel was said to go to. One no scan places happened
+            // in that country, or in the one its scan names, not at the last stop seen there.
+            let arrived = deliveries > 0 ? located : current.place.id == destination.id
                 || (destination.isCountry && current.place.country == destination.country)
-                || current.place.point.kilometres(to: destination.point) < 15)
-            remaining = arrived ? nil : destination
+                || current.place.point.kilometres(to: destination.point) < 15
+            let elsewhere = deliveries > 0 ? newest.first { $0.country != destination.country } : nil
+            remaining = arrived ? nil : elsewhere ?? destination
         }
         let points = stops.map(\.place.point) + (remaining.map { [$0.point] } ?? [])
         let extent = GeoPoint.extent(points) * GeoPoint.earthKilometres

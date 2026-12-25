@@ -4,12 +4,12 @@ extension ParcelRoute {
     /// A parcel's route, with the town it is addressed to when the server placed one (for its owner alone): "To Lyon,
     /// 340 km to go". Else, once the parcel is in the country of the town where the account's parcels are usually
     /// delivered, that town, which the server names for the owner alone and the map heads for as an estimate: "Usually
-    /// delivered near Lyon". Else its destination country when the carrier gave one. One on its way back to its sender
-    /// heads for none of them.
+    /// delivered near Lyon". Else its destination country when the carrier gave one. One on its way back to its sender,
+    /// or back, heads for none of them.
     init(parcel: Parcel, atlas: WorldAtlas, language: AppLanguage) {
         let name = { (code: String) in TrackingLocation.countryName(code, language: language) }
         let near = ExtensionLocalizer(languageCode: language.rawValue).text("map.usualPlace")
-        let destination = parcel.returnInProgress ? nil : parcel.destinationPlace.map { RoutePlace($0) }
+        let destination = parcel.lookStage == .returned ? nil : parcel.destinationPlace.map { RoutePlace($0) }
             ?? parcel.usualPlace.map { RoutePlace($0, estimate: near.replacingOccurrences(of: "{{place}}", with: $0.name)) }
             ?? parcel.carrierData?.destinationCountry.flatMap { code in
                 atlas.label(of: code).map { RoutePlace.country(code, name: name(code), at: $0) }

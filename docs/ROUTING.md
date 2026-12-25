@@ -1283,7 +1283,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   is not the GS1 check digit of the others, as USPS's numbers' is), is a shipping container's
   (three letters, U and seven digits whose ISO 6346 check digit adds up) or has fewer than
   eight characters: the parcel page and the detail (web, iPhone and Android) say where the
-  tracking number is, rather than that Peek keeps looking, and offer to choose the carrier. A
+  tracking number is, rather than that Peek keeps looking, and offer to choose the carrier. So they
+  do for a shop's order number filed under the shop itself, as readers file AliExpress's
+  (`unansweredParcelShape`). A
   likely carrier comes first. One that starts like one carrier's numbers and is one character short of
   their length or one over it is said to be maybe mistyped, naming that carrier. That takes
   a high-confidence rule of one length spelling out at least two characters at its start,

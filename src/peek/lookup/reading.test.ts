@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   carrierNumberInText, checkDigitTrouble, codeFollowsOtherLabel, isContainerNumber, labelledCodesInText, labelledNumbersInText, looksLikeNumber,
-  nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName, unansweredShape,
+  nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName, unansweredParcelShape, unansweredShape,
 } from './reading';
 import type { Translate } from '../../lib/messages';
 import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../../lib/carriers';
@@ -447,6 +447,18 @@ describe('a looked-up number no carrier answered for', () => {
     expect(unansweredShape('92830571946203817468')).toEqual({ kind: 'orderReference' });
     expect(unansweredShape('10293')).toEqual({ kind: 'short' });
     expect(unansweredShape('1Z999AA10123456784')).toBeNull();
+  });
+
+  it('reads a number filed under its own shop as that shop’s order number, and nothing under any other carrier', () => {
+    // Synthetic AliExpress order numbers.
+    for (const number of ['3071234567890123', '8214567890123456']) {
+      expect(unansweredParcelShape(number, 'aliexpress')).toEqual({ kind: 'order', shop: 'aliexpress' });
+      expect(unansweredParcelShape(number, 'unknown')).toEqual({ kind: 'order', shop: 'aliexpress' });
+      expect(unansweredParcelShape(number, 'canada-post')).toBeNull();
+    }
+    expect(unansweredParcelShape('10293', 'unknown')).toEqual({ kind: 'short' });
+    expect(unansweredParcelShape('10293', 'aliexpress')).toBeNull();
+    expect(unansweredParcelShape('576123456789012345', 'aliexpress')).toBeNull();
   });
 
   it('says where the tracking number is for each shape', () => {

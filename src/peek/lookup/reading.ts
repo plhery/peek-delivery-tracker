@@ -421,6 +421,19 @@ export function unansweredShape(normalized: string): NonTrackingShape | null {
   return nonTrackingShape(normalized);
 }
 
+/** The shops whose order numbers `unansweredShape` knows, by the id a carrier of the same name has. */
+const SHOPS_WITH_ORDERS: ReadonlySet<string> = new Set([...rules.shops, ...rules.storedOrders, ...rules.unansweredOrders].flatMap(({ shop }) => shop ?? []));
+
+/**
+ * `unansweredShape` for a parcel filed under `carrier`: under none, any shape; under the shop itself, which readers can
+ * choose as a carrier too (AliExpress), only that shop's order number. Any other carrier may still answer for its number.
+ */
+export function unansweredParcelShape(normalized: string, carrier: string): NonTrackingShape | null {
+  if (carrier !== 'unknown' && !SHOPS_WITH_ORDERS.has(carrier)) return null;
+  const shape = unansweredShape(normalized);
+  return carrier === 'unknown' || (shape?.kind === 'order' && shape.shop === carrier) ? shape : null;
+}
+
 /** What a parcel says about its number's shape, where it would say that no carrier knows the number yet. */
 export function nonTrackingNote(shape: NonTrackingShape, t: Translate, locale?: string): string {
   if (shape.kind === 'order' && shape.shop === 'mercadolibre') return t('link.notTracking.mercadolibre');

@@ -808,6 +808,13 @@ describe('shipment details', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Choose the carrier' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     view.unmount();
+    // Synthetic: an AliExpress order number filed under AliExpress, and under a carrier that may answer for it.
+    const filed = show({ carrier: 'aliexpress', trackingNumber: '3071234567890123', events: added });
+    expect(screen.getByText(/^This looks like an order number from AliExpress\./)).toBeInTheDocument();
+    filed.unmount();
+    const other = show({ carrier: 'canada-post', trackingNumber: '3071234567890123', events: added });
+    expect(screen.queryByText(/^This looks like an order number/)).not.toBeInTheDocument();
+    other.unmount();
     const short = show({ carrier: 'unknown', trackingNumber: '10293', events: added });
     expect(screen.getByText(/^This is shorter than most tracking numbers\./)).toBeInTheDocument();
     short.unmount();

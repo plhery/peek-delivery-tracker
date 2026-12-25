@@ -154,6 +154,22 @@ describe('review queue replay', () => {
       note: 'Six digits filed under no carrier: a pickup code, not a tracking number. The apps ask for the parcel’s tracking number instead.', revision: expect.any(Object) }]);
   });
 
+  it('ignores a shop\'s order number no carrier answered for, under no carrier or under the shop', async () => {
+    const client = fakeClient();
+    // Synthetic AliExpress order numbers.
+    client.listOpenTrackingSupportCases.mockResolvedValue([
+      { id: 'case-order', tracking_number: '3071234567890123', configured_carrier: 'unknown', reasons: ['ambiguous_shape', 'recognition_unknown'] },
+      { id: 'case-shop', tracking_number: '3071234567890124', configured_carrier: 'aliexpress', reasons: ['ambiguous_shape', 'carrier_mismatch'] },
+      { id: 'case-picked', tracking_number: '3071234567890125', configured_carrier: 'canada-post', reasons: ['carrier_mismatch'] },
+    ]);
+    await expect(replayReviewQueues(client as unknown as SupabaseServiceClient, 'v1'))
+      .resolves.toMatchObject({ cases_replayed: 3, cases_fixed: 0, cases_ignored: 2 });
+    expect(client.fixReplayedTrackingSupportCases).not.toHaveBeenCalled();
+    const note = 'A shop’s order number that no carrier answered for, not a tracking number. Its parcel says where the tracking number is.';
+    expect(client.ignoreReplayedTrackingSupportCases).toHaveBeenCalledExactlyOnceWith('v1', [
+      { id: 'case-order', note, revision: expect.any(Object) }, { id: 'case-shop', note, revision: expect.any(Object) }]);
+  });
+
   it('closes a case only as replay read it', async () => {
     const client = fakeClient();
     const read = { configured_carrier: 'unknown', direct_verified_carrier: null, last_outcome: 'waiting', reasons: ['unknown_shape'],

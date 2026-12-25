@@ -654,6 +654,13 @@ class ParcelLogicTests {
         assertNull(parcel.copy(archivedAt = "2026-08-10T10:00:00Z").inputSuggestedPrompt)
         val scanned = parcel.copy(trackingEvents = parcel.trackingEvents + event(packageId, TrackingStage.InTransit, "2026-08-10T10:00:00Z"))
         assertNull(scanned.inputSuggestedPrompt)
+
+        // A shop's order number filed under the shop itself, a synthetic AliExpress one: its owner is told where the
+        // tracking number is. Another carrier may still answer for its number.
+        val order = parcel.copy(trackingNumber = "3071234567890123", carrier = CarrierId.Aliexpress, carrierData = null)
+        assertEquals(NonTrackingShape.Order(shop = "aliexpress"), order.nonTrackingShape)
+        assertNull(order.copy(carrier = CarrierId.CanadaPost).nonTrackingShape)
+        assertNull(order.copy(trackingNumber = "10293").nonTrackingShape)
     }
 
     @Test

@@ -6,6 +6,7 @@ import { DateTime } from 'luxon';
 import { latestResultTime, resultTimezone } from 'universal-parcel-scraper/app';
 import type { ApiCarrierDetectionResponse, ApiCarrierId } from '../generated/apiContract';
 import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
+import { unansweredShape } from '../peek/lookup/reading';
 import { spanishPersonalId } from './cpfNumbers';
 import { directHistoryNumber } from './directLocalHistory';
 import { newestScanDay } from './eventIdentity';
@@ -23,6 +24,18 @@ const DETECTED_AS: Readonly<Record<string, string>> = { 'amazon-shipping': 'amaz
  * Juxi Express has no tracking page left, and StarinTlship's opens a tracker that answers no request.
  */
 const NO_TRACKER: ReadonlySet<string> = new Set(['juxi-express', 'starintlship', 'tiptop']);
+
+/**
+ * Whether a number nobody answered for is a shop's order number, or an order reference no shop is named for, filed under
+ * no carrier or under the shop itself (AliExpress is a carrier too): no carrier issues it, and its parcel says where the
+ * tracking number is (`unansweredParcelShape`). Filed under another carrier, its shape counts like any other.
+ */
+export function unansweredOrderNumber(trackingNumber: string, configuredCarrier: string, answeredBy: string | null = null): boolean {
+  if (answeredBy) return false;
+  const shape = unansweredShape(normalizeTrackingNumber(trackingNumber));
+  if (shape?.kind === 'orderReference') return configuredCarrier === 'unknown';
+  return shape?.kind === 'order' && (configuredCarrier === 'unknown' || configuredCarrier === shape.shop);
+}
 
 /**
  * Capture a detection gap before a successful provider can hide it.
@@ -69,7 +82,8 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     detection_carrier: detection.carrier,
     detection_confidence: detection.confidence,
     detection_candidates: detection.candidates.slice(0, 32),
-    reasons,
+    // An order number leaves detection nothing to learn, whatever carriers its digits fit.
+    reasons: unansweredOrderNumber(number, configuredCarrier, answeredBy) ? [] : reasons,
     ...(process.env.IMAGE_COMMIT ? { app_version: process.env.IMAGE_COMMIT.slice(0, 100) } : {}),
   };
 }
@@ -136,6 +150,8 @@ export async function retainDetectionSupport(
   userId?: string,
 ): Promise<void> {
   if (answer.carrier !== 'unknown' || isPickupCode(answer.trackingNumber) || spanishPersonalId(answer.trackingNumber)) return;
+  // Nor is a shop's order number a case, unless carriers recognized it.
+  if (!answer.recognized?.length && unansweredOrderNumber(answer.trackingNumber, answer.carrier)) return;
   // The start of a number the account saved is that number still being typed, not a case.
   // When the check fails, the case opens as before.
   if (userId && await client.savedLongerTrackingNumber(userId, answer.trackingNumber).catch(() => false)) return;

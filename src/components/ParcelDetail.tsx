@@ -107,7 +107,7 @@ import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelChe
 import type { ApiAuth } from '../lib/apiClient';
 import type { GivenPostcode } from '../lib/postcodeMemory';
 import { createAccountFeedback, createAccountShare, demoAccountShare } from '../peek/links';
-import { nonTrackingNote, unansweredShape } from '../peek/lookup/reading';
+import { nonTrackingNote, unansweredParcelShape } from '../peek/lookup/reading';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from '../peek/parcel/Feedback';
 import { carrierHelp, NoteCard, quietNote, requestNote } from '../peek/parcel/Details';
 import { markable } from '../lib/markedDelivery';
@@ -294,10 +294,11 @@ export function ParcelDetail({
   const digitsRefused = ownCarrierRefusedDigits(parcel) && !parcel.archivedAt && !['delivered', 'returned'].includes(current?.stage ?? '');
   useDigitsAskShown('refused', parcel.id, digitsRefused);
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
-  // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
-  // "Tracking added" event every saved parcel starts with is no answer.
-  const shape = !inputPrompt && !question && !parcel.likelyCarrier && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
-    && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+  // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. So is one filed
+  // under the shop its order number is from. Only the "Tracking added" event every saved parcel starts with is no answer.
+  const shape = !inputPrompt && !question && !parcel.likelyCarrier && !parcel.providerInputNeeded && !parcel.archivedAt
+    && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError)
+    ? unansweredParcelShape(normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier) : null;
   // A shop's order number's note, a Shein package number's and an order reference's are counted once as they show for
   // the parcel, by shop, never with the number.
   const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'

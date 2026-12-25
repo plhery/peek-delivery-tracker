@@ -246,15 +246,17 @@ fun Parcel.unfoundForAWeek(now: Instant = AppClock.now()): Boolean {
  * Nobody has answered for the number, its format points to no carrier of its own, and it looks like a shop's order
  * number or a shipping container's, one carrier's with a character missing or one too many, or is shorter than
  * tracking numbers are: its owner is told where the tracking number is, or that it may be mistyped, and may choose
- * the carrier.
+ * the carrier. So is the owner of a shop's order number filed under the shop itself, which is a carrier too: AliExpress's.
  */
 val Parcel.nonTrackingShape: NonTrackingShape?
     get() {
         if (inputNeededPrompt != null || inputSuggestedPrompt != null || carrierData?.routing?.likelyCarrier != null ||
             carrierData?.routing?.carrierQuestion != null
         ) return null
-        if (carrier != CarrierId.Unknown || isArchived || hasCarrierUpdate || syncError == "carrier:placeholder_number") return null
-        return CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+        if (carrier != CarrierId.Unknown && carrier != CarrierId.Aliexpress) return null
+        if (isArchived || hasCarrierUpdate || syncError == "carrier:placeholder_number") return null
+        val shape = CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+        return shape.takeIf { carrier == CarrierId.Unknown || it == NonTrackingShape.Order(shop = carrier.rawValue) }
     }
 
 /** `Parcel.eventPrecedes` as a comparator, newest first. */

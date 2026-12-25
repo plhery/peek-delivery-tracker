@@ -6,7 +6,7 @@ import manifest from '../../package.json';
 import { isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
 import { captureOperationalError, databaseUnavailable, errorType, inBackgroundScope, logOperationalEvent } from './observability';
 import { SUPPORT_CASE_REVISION, type SupabaseServiceClient } from './supabase';
-import { detectionOffers, trackingSupportContext } from './trackingSupport';
+import { detectionOffers, trackingSupportContext, unansweredOrderNumber } from './trackingSupport';
 import { isRecord, type JsonObject } from './types';
 import { routingState } from './trackingRouting';
 import { leftScheduleUnseen, linkAlertOn } from './unseenLookup';
@@ -60,6 +60,15 @@ export function pickupCodeNote(supportCase: JsonObject): string | null {
   const configured = supportCase.configured_carrier ?? 'unknown';
   return configured === 'unknown' && isPickupCode(String(supportCase.tracking_number ?? ''))
     ? 'Six digits filed under no carrier: a pickup code, not a tracking number. The apps ask for the parcel’s tracking number instead.'
+    : null;
+}
+
+/** A shop's order number no carrier answered for was never a tracking number: its parcel says where that is. */
+export function orderNumberNote(supportCase: JsonObject): string | null {
+  const configured = String(supportCase.configured_carrier ?? 'unknown');
+  const verified = typeof supportCase.direct_verified_carrier === 'string' ? supportCase.direct_verified_carrier : null;
+  return unansweredOrderNumber(String(supportCase.tracking_number ?? ''), configured, verified)
+    ? 'A shop’s order number that no carrier answered for, not a tracking number. Its parcel says where the tracking number is.'
     : null;
 }
 
@@ -384,13 +393,13 @@ async function replayCases(
 ): Promise<{ fixed: number; ignored: number }> {
   // A case is closed only as replay read it: a check since may have found a gap the note does not explain.
   const revision = (supportCase: JsonObject) => Object.fromEntries(SUPPORT_CASE_REVISION.map((field) => [field, supportCase[field] ?? null]));
-  // No replay fixes a pickup code: it was never a number to track.
-  const pickups = cases.flatMap((supportCase) => {
-    const note = pickupCodeNote(supportCase);
+  // No replay fixes a pickup code or a shop's order number: it was never a number to track.
+  const untracked = cases.flatMap((supportCase) => {
+    const note = pickupCodeNote(supportCase) ?? orderNumberNote(supportCase);
     return note ? [{ id: String(supportCase.id), note, revision: revision(supportCase) }] : [];
   });
-  const pickupIds = new Set(pickups.map(({ id }) => id));
-  const resolved = cases.filter((supportCase) => !pickupIds.has(String(supportCase.id))).flatMap((supportCase) => {
+  const untrackedIds = new Set(untracked.map(({ id }) => id));
+  const resolved = cases.filter((supportCase) => !untrackedIds.has(String(supportCase.id))).flatMap((supportCase) => {
     const configuredCarrier = typeof supportCase.configured_carrier === 'string' ? supportCase.configured_carrier : null;
     const verifiedCarrier = typeof supportCase.direct_verified_carrier === 'string' ? supportCase.direct_verified_carrier : null;
     // Each check of a saved parcel replaces its shape and carrier reasons: one it
@@ -411,7 +420,7 @@ async function replayCases(
   });
   // Nor are lookups nobody answered for once they leave the schedule, or once they are gone, nor
   // parcels filed under the carrier that tracked the number, as typed or as its own barcode.
-  const settled = new Set([...resolvedIds, ...pickupIds, ...finished.map(({ id }) => id)]);
+  const settled = new Set([...resolvedIds, ...untrackedIds, ...finished.map(({ id }) => id)]);
   const remaining = cases.filter((supportCase) => !settled.has(String(supportCase.id)));
   const parcels = remaining.length ? await client.trackingNumberParcels(remaining.map((supportCase) => String(supportCase.tracking_number))) : new Map();
   const unseen = remaining.flatMap((supportCase) => {
@@ -420,7 +429,7 @@ async function replayCases(
     const note = filedParcelNote(supportCase, found) ?? (unfiled ? unseenLookupNote(supportCase, found, now) : null);
     return note ? [{ id: String(supportCase.id), note, revision: revision(supportCase) }] : [];
   });
-  const closings = [...pickups, ...finished, ...unseen];
+  const closings = [...untracked, ...finished, ...unseen];
   const ignored = closings.length ? await client.ignoreReplayedTrackingSupportCases(version, closings) : 0;
   return { fixed, ignored };
 }

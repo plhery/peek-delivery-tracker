@@ -200,11 +200,14 @@ extension Parcel {
     /// Nobody has answered for the number, its format points to no carrier of its own, and it looks like
     /// a shop's order number, an order reference or a shipping container's, one carrier's with a character
     /// missing or one too many, or is shorter than tracking numbers are: its owner is told where the tracking
-    /// number is, or that it may be mistyped, and may choose the carrier.
+    /// number is, or that it may be mistyped, and may choose the carrier. So is the owner of a shop's order
+    /// number filed under the shop itself, which is a carrier too: AliExpress's.
     var nonTrackingShape: NonTrackingShape? {
         guard inputNeededPrompt == nil, inputSuggestedPrompt == nil, carrierData?.routing?.likelyCarrier == nil,
-              carrierData?.routing?.carrierQuestion == nil, carrier == .unknown, !isArchived, !hasCarrierUpdate, syncError != "carrier:placeholder_number" else { return nil }
-        return CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+              carrierData?.routing?.carrierQuestion == nil, carrier == .unknown || carrier == .aliexpress,
+              !isArchived, !hasCarrierUpdate, syncError != "carrier:placeholder_number" else { return nil }
+        let shape = CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+        return carrier == .unknown || shape == .order(shop: carrier.rawValue) ? shape : nil
     }
 
     /// The parcel's steps, newest first: its scans, and the delivery its owner marked (`markedStep`) above them.

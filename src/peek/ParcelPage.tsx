@@ -59,7 +59,7 @@ import { useNow, useOffline, useWideLayout } from './parcel/hooks';
 import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
-import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
+import { cardCheck, cardNotes, mayBeShopOrder, parcelCard } from './parcel/parcelCard';
 import { PhoneDigitsMore, PostcodeMore } from './parcel/ShowsMore';
 import { postcodeRequest, type PostcodeRequest } from './parcel/postcodeRequest';
 import { RouteMap } from './parcel/RouteMap';
@@ -199,15 +199,16 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   // No carrier was found for the number yet: its owner may say who delivers it, and that carrier is asked at once.
   const question = !carrierKnown && !placeholder && canChooseCarrier && key && !offline && !afterwards ? parcel.carrierQuestion : undefined;
   // Or a number that looks like a shop's order number or a shipping container's, or is shorter than tracking numbers
-  // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
-  const reading = !carrierKnown && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion && parcel.trackingNumber
-    ? asking() : undefined;
-  const shape = reading?.unansweredShape(reading.normalizeTrackingNumber(parcel.trackingNumber)) ?? null;
+  // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier. So is one filed
+  // under the shop its order number is from.
+  const reading = (!carrierKnown || mayBeShopOrder(parcel)) && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion
+    && parcel.trackingNumber ? asking() : undefined;
+  const shape = reading?.unansweredParcelShape(reading.normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier) ?? null;
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
   const choosing = (!!shape && canChooseCarrier) || chooseAnother;
   const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);
   const notes = cardNotes(view, card, {
-    checking, previousEstimate,
+    checking, previousEstimate, orderNote: carrierKnown && reading && shape ? reading.nonTrackingNote(shape, t, locale) : null,
     unknownNote: () => reading && shape ? reading.nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
       : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber'),
   }, wording).map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);

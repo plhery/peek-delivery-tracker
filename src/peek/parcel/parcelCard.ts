@@ -117,11 +117,23 @@ export interface EstimatesLine {
   askOnly?: boolean;
 }
 
-/** The lines under the card's status. `unknownNote` is the one for a number no carrier was found for yet. */
-export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, previousEstimate, unknownNote }: {
+/**
+ * Whether the parcel waits under AliExpress, a shop too, with as many digits as its order numbers have: its page reads
+ * whether it is one (`unansweredParcelShape`).
+ */
+export function mayBeShopOrder(parcel: ParcelLinkView['parcel']): boolean {
+  return parcel.carrier === 'aliexpress' && parcelIsUnannounced(parcel) && /^[0-9]{16}$/.test(parcel.trackingNumber);
+}
+
+/**
+ * The lines under the card's status. `unknownNote` is the one for a number no carrier was found for yet, and `orderNote`
+ * the one for a shop's order number filed under the shop itself, which no scan will come for.
+ */
+export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, previousEstimate, unknownNote, orderNote }: {
   checking: boolean;
   previousEstimate: string | null;
   unknownNote: () => string;
+  orderNote?: string | null;
 }, wording: PageWording): (string | EstimatesLine)[] {
   const { parcel } = view;
   const { t, languageTag, now } = wording;
@@ -146,6 +158,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? { estimates: parcel.writtenAheadBy! }
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
+      : orderNote ? orderNote
       // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
       : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
@@ -156,12 +169,12 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
 
 /**
  * The card where all its lines are text, for whoever draws it with less than the whole page: the page's first part
- * (`EarlyParcel`), and the server (`sentCard`). Null for one that needs more: a gift, a number without a carrier, and a
- * line with a carrier's help page in it.
+ * (`EarlyParcel`), and the server (`sentCard`). Null for one that needs more: a gift, a number without a carrier or that
+ * may be a shop's order number, and a line with a carrier's help page in it.
  */
 export function plainCard(page: Parameters<typeof parcelCard>[0], { checking, previousEstimate }: Pick<ParcelLinkState, 'checking' | 'previousEstimate'>, wording: PageWording) {
   const card = parcelCard(page, wording);
-  if (card.present || !card.carrierKnown) return null;
+  if (card.present || !card.carrierKnown || mayBeShopOrder(page.view.parcel)) return null;
   const notes = cardNotes(page.view, card, { checking, previousEstimate, unknownNote: () => '' }, wording);
   const lines = notes.filter((note) => typeof note === 'string');
   return lines.length === notes.length ? { ...card, notes: lines } : null;

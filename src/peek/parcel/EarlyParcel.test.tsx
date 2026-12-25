@@ -34,6 +34,7 @@ afterEach(() => {
 const LEFT: Record<string, { parcel?: Partial<ParcelWithEvents>; stages?: Stage[]; view?: Partial<ParcelLinkView['link']>; state?: Partial<ParcelLinkState>; link?: string }> = {
   'a carrier without a page on Peek': { parcel: { carrier: 'no-page' as CarrierId } },
   'no carrier': { parcel: { carrier: 'unknown', syncStatus: 'error' }, stages: ['pending'] },
+  'a shop\'s order number under the shop': { parcel: { carrier: 'aliexpress', syncStatus: 'waiting', trackingNumber: '3071234567890123' }, stages: ['pending'] },
   'a delivery written on a schedule, with its carrier\'s help page': { parcel: { carrier: 'gzyl' }, stages: ['registered', 'delivered'] },
   'Peek AI\'s doubt': { parcel: { expectedDelivery: day(1), peekAi: { says: 'later' } as ParcelWithEvents['peekAi'] } },
   'a gift': { view: { gift: true, role: 'viewer' } },

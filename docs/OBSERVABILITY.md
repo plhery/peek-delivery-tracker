@@ -285,7 +285,10 @@ collects a parcel at a pickup point, not a tracking number: neither their checks
 detection opens a case, and the apps ask for the parcel's tracking number instead. Under a
 carrier picked by hand, six digits are that carrier's number and count like any other.
 Nor does a Spanish DNI or NIE no carrier's rule claims, a person's id rather than a
-tracking number ([ROUTING.md](ROUTING.md)).
+tracking number ([ROUTING.md](ROUTING.md)). Nor does a shop's order number that no carrier answered
+for, filed under no carrier or under the shop itself (AliExpress), or an order reference no shop is
+named for (`unansweredOrderNumber`): its parcel says where the tracking number is. Filed under another
+carrier, or recognized by one, it counts like any other.
 
 Unresolved detection requests also retain their normalized number in this backlog,
 including cached answers and choices between carriers, before any parcel is saved.
@@ -347,8 +350,8 @@ the carrier tracked and resolves to a barcode of its own (`canonical_tracking_nu
 the carrier's shape fits, such as a Hermes Germany order number: every check keeps the
 reference's reasons. So is a case whose parcels are all filed under the carrier that tracked
 the number when the shape alone keeps a reason: an S10 number detection leaves to
-international post. So is a case on a pickup code filed under no carrier, which was never a
-tracking number. A case only the
+international post. So is a case on a pickup code filed under no carrier or on a shop's order
+number, which was never a tracking number. A case only the
 Add sheet's recognition saw stays open, since detection could still learn its shape. A case
 is marked `ignored` only while it holds what the replay read of it: a check that changed it
 since leaves it open for the next replay.

@@ -664,6 +664,18 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(/^This looks like a TikTok Shop order number,/)).toBeVisible();
     expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
     expect(counted.mock.calls.filter(([name]) => String(name).startsWith('parcel-order-hint-'))).toHaveLength(1);
+    // A synthetic AliExpress order number its reader filed under AliExpress, where no scan will come for it.
+    cleanup();
+    const filed = (trackingNumber: string) =>
+      view([scan('pending', 60, 'Tracking added')], { carrier: 'aliexpress', syncStatus: 'waiting', trackingNumber }, true);
+    await shown(filed('3071234567890123'));
+    expect(await within(card()).findByText('This looks like an order number from AliExpress. The tracking number is in the shipping email or on the order page.')).toBeVisible();
+    expect(within(card()).queryByText(/hasn’t scanned/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
+    // Any other number under AliExpress still waits for a scan.
+    cleanup();
+    await shown(filed('4071234567890123'));
+    expect(within(card()).queryByText(/^This looks like an order number/)).toBeNull();
     // A synthetic order reference no shop is named for (20 digits from 92): a shop's order number, counted apart.
     cleanup();
     await shown(unknown('92830571946203817468'));

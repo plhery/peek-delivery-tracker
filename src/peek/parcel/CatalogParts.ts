@@ -3,6 +3,6 @@ import '../../cascade';
 // (`catalogParts`): it brings the carrier catalog along.
 export { CarrierQuestion } from '../../components/CarrierQuestion';
 export { addressForm, carrierRequirements, normalizeTrackingNumber } from '../../lib/carriers';
-export { nonTrackingNote, unansweredShape } from '../lookup/reading';
+export { nonTrackingNote, unansweredParcelShape } from '../lookup/reading';
 export { phoneDigitsField, PhoneDigitsRefused, PhoneDigitsSheet } from './PhoneDigits';
 export { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet } from './Postcode';

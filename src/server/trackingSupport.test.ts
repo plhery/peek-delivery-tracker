@@ -54,6 +54,17 @@ describe('detection support retention', () => {
     expect(retain).not.toHaveBeenCalled();
   });
 
+  it('skips a shop\'s order number unless carriers recognized it', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
+    await retainDetectionSupport(client, { trackingNumber: '3071234567890123', carrier: 'unknown' });
+    await retainDetectionSupport(client, { trackingNumber: '92830571946203817468', carrier: 'unknown', recognized: [] });
+    expect(retain).not.toHaveBeenCalled();
+    await retainDetectionSupport(client, { trackingNumber: '3071234567890123', carrier: 'unknown', recognized: ['tnt', 'dhl-ecommerce'] });
+    expect(retain).toHaveBeenCalledOnce();
+  });
+
   it('skips a Spanish DNI, a person\'s id no carrier issues', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
@@ -132,6 +143,21 @@ describe('tracking support context', () => {
     // A carrier picked by hand takes them as its number.
     expect(trackingSupportContext('204617', 'pannon-xp').reasons).toContain('unknown_shape');
     expect(trackingSupportContext('2046170', 'unknown').reasons).not.toEqual([]);
+  });
+
+  it('gives a shop\'s order number no reason, filed under no carrier or under the shop, until a carrier answers for it', () => {
+    // Synthetic: an AliExpress order number, which has as many digits as some carriers' numbers.
+    const order = '3071234567890123';
+    for (const carrier of ['unknown', 'aliexpress']) {
+      expect(trackingSupportContext(order, carrier)).toMatchObject({ detection_carrier: 'unknown', reasons: [] });
+      expect(trackingSupportGap(order, carrier, null)).toEqual({});
+    }
+    expect(trackingSupportContext('92830571946203817468', 'unknown').reasons).toEqual([]);
+    // Another carrier picked by hand, or one that tracked the number, leaves its shape to learn.
+    expect(trackingSupportContext(order, 'canada-post').reasons).toContain('carrier_mismatch');
+    expect(trackingSupportContext(order, 'unknown', 'canada-post').reasons).toContain('ambiguous_shape');
+    // So does a number of as many digits that is no shop's.
+    expect(trackingSupportContext('4071234567890123', 'unknown').reasons).toContain('ambiguous_shape');
   });
 
   it('gives the token of an Amazon order\'s share link no unknown shape: the number comes from the link, not a label', () => {

@@ -836,6 +836,19 @@ final class ParcelLogicTests: XCTestCase {
         needed.carrierData?.routing?.inputNeeded = CarrierInputNeeded(carrier: .glsCh, field: .dpdPostcode)
         XCTAssertNil(needed.inputSuggestedPrompt)
         XCTAssertEqual(needed.inputNeededPrompt?.carrier, .glsCh)
+
+        // A shop's order number filed under the shop itself, a synthetic AliExpress one: its owner is told where the
+        // tracking number is. Another carrier may still answer for its number.
+        var order = parcel
+        order.trackingNumber = "3071234567890123"
+        order.carrierData = nil
+        order.carrier = .aliexpress
+        XCTAssertEqual(order.nonTrackingShape, .order(shop: "aliexpress"))
+        order.carrier = .canadaPost
+        XCTAssertNil(order.nonTrackingShape)
+        order.carrier = .aliexpress
+        order.trackingNumber = "10293"
+        XCTAssertNil(order.nonTrackingShape)
     }
 
     /// A suggestion for an input this app doesn't know, from a newer service, is left out: the parcel and the rest of its

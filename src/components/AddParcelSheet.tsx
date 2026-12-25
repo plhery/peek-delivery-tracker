@@ -263,6 +263,8 @@ export function AddParcelSheet({
     .sort((a, b) => Number(refusedNumbers.has(a.normalized)) - Number(refusedNumbers.has(b.normalized)));
   const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
   const together = several.length > 0 && !alone;
+  /** What the text names past those offered, once none of them is left to pick: the button goes on to it. */
+  const pastNonePicked = together && !pickedNumbers.length ? textPastOffered(trackingInputValue, dialling) : '';
   const severalCounted = useRef(false);
   const severalShown = several.length > 0;
   useEffect(() => {
@@ -594,7 +596,7 @@ export function AddParcelSheet({
     forgetExistingParcel();
   }
 
-  /** Once those offered are added, the numbers past them stay in the field, as if just pasted, and nothing given before goes to them. */
+  /** Once those offered are added, or none is left to add, the numbers past them stay in the field, as if just pasted, and nothing given before goes to them. */
   function goOnWith(text: string) {
     setTrackingInputValue(text);
     setSettledTrackingInput(text);
@@ -607,10 +609,14 @@ export function AddParcelSheet({
   /**
    * Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. It stops
    * at one that fails, as at the day's limit, and says how many were added; one that was refused is named, and left for
-   * last in a new try.
+   * last in a new try. With none to pick, all followed already or left out, it goes on to the numbers past them.
    */
   async function addTogether() {
-    if (saving || !pickedNumbers.length) return;
+    if (saving) return;
+    if (!pickedNumbers.length) {
+      if (pastNonePicked) goOnWith(pastNonePicked);
+      return;
+    }
     setSaving(true);
     setError(null);
     setHeldText(null);
@@ -1056,7 +1062,7 @@ export function AddParcelSheet({
               ref={addButton}
               type="submit"
               className="button button--primary"
-              disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : together ? saving || !pickedNumbers.length : (
+              disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : together ? saving || !(pickedNumbers.length || pastNonePicked) : (
                 numberHeldBack || saving
               )}
             >

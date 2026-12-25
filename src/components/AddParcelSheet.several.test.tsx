@@ -320,6 +320,40 @@ describe('Add given several numbers', () => {
       expect(counted().at(-1)).toEqual(['add-several-add', 'success', undefined, 'more']);
     });
 
+    it('goes on to the rest where those it offers are followed already', async () => {
+      const heldNumbers = new Map(MANY.slice(0, 10).map((number) => [number, `id-${number}`]));
+      const { onAdd, onClose, user } = sheet({ heldNumbers, initialTrackingInput: MANY.join('\n') });
+      await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+      expect(field()).toHaveValue(MANY.slice(10).join('\n'));
+      expect(onAdd).not.toHaveBeenCalled();
+      await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+      await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+      expect(numbers(onAdd)).toEqual(MANY.slice(10));
+    });
+
+    it('goes on to the rest once the one refused is left out', async () => {
+      const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+        if (trackingNumber === MANY[3]) throw Object.assign(new Error('Not a tracking number'), { status: 400, code: 'invalid_tracking_number' });
+        return { id: trackingNumber };
+      });
+      const { onClose, user } = sheet({ onAdd, initialTrackingInput: MANY.join('\n') });
+      await user.click(screen.getByRole('button', { name: 'Add 10 parcels' }));
+      await screen.findByRole('alert');
+      await user.click(screen.getByRole('button', { name: 'Add 7 parcels' }));
+      await waitFor(() => expect(screen.getAllByRole('checkbox', { checked: true })).toHaveLength(1));
+      await user.click(screen.getByRole('checkbox', { checked: true }));
+      await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+      await user.click(await screen.findByRole('button', { name: 'Add 2 parcels' }));
+      await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+      expect(numbers(onAdd as never).slice(-2)).toEqual(MANY.slice(10));
+    });
+
+    it('stays off where none is left to add and the text names no more', () => {
+      const heldNumbers = new Map(MANY.slice(0, 10).map((number) => [number, `id-${number}`]));
+      sheet({ heldNumbers, initialTrackingInput: MANY.slice(0, 10).join('\n') });
+      expect(screen.getByRole('button', { name: 'Add parcel' })).toBeDisabled();
+    });
+
     it('keeps the whole text where one fails, as at the day’s limit', async () => {
       let limit = true;
       const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {

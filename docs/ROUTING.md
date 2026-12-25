@@ -1908,7 +1908,8 @@ which parcel the carrier answered for. A link shows it only where it shows the p
 - 5 s spacing after a healthy call or one without history;
 - a refused lease says whether another check holds the provider (its lease, or the spacing
   after its call) or the provider rests. A check waits for one another check holds, asking
-  again every 2 s, as long as the call still keeps its full lookup budget; then it moves on
+  again every 2 s, as long as the call still keeps its full lookup budget (a provider asked
+  alone gets its budget once more for this wait); then it moves on
   to the next provider and records no cooldown, and with no other answer checks again
   15 minutes later. A cooldown is waited for only when it ends within 6 s (twice at most);
   otherwise the check records it and moves on. The second ask of Ordertracker left while

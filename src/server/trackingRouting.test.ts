@@ -2852,13 +2852,33 @@ describe('persistent tracking routing', () => {
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_cooldown', expect.anything());
     });
 
+    it('is waited for when it is the only one to ask, whose call then has its whole budget', async () => {
+      fixedPlan('17TRACK');
+      const { router, health, universal, wait } = setup();
+      let clock = 0;
+      vi.spyOn(performance, 'now').mockImplementation(() => clock);
+      wait.mockImplementation(async (ms: number) => { clock += ms; });
+      health.acquireTrackingProvider.mockImplementationOnce(async () => {
+        clock += 10;
+        return held('2026-09-10T12:00:01Z');
+      });
+      const result = await router.fetch(parcel(), false);
+      expect(wait.mock.calls.map(([ms]) => ms)).toEqual([1_000]);
+      expect(universal.mock.calls.map(([source, , budget]) => [source, budget])).toEqual([['17TRACK', scraper.universalSourceBudget('17TRACK')]]);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_held', expect.anything());
+    });
+
     it('brings the next check 15 minutes on when nothing else answers, as a rest did', async () => {
       fixedPlan('Ship24');
-      const { router, health, universal } = setup();
+      const { router, health, universal, wait } = setup();
       health.acquireTrackingProvider.mockResolvedValue(held('2026-09-10T12:01:30Z'));
       // A parcel no carrier is asked for, whose providers alone could answer.
       const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
       expect(deferred).toBeInstanceOf(RoutingDeferred);
+      // The check waits one turn, its call's budget and spacing, 2 s at a time.
+      expect(wait.mock.calls.map(([ms]) => ms)).toEqual(Array(Math.floor((scraper.universalSourceBudget('Ship24') + 5_000) / 2_000)).fill(2_000));
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_held', expect.objectContaining({ provider: 'Ship24' }));
       expect(universal).not.toHaveBeenCalled();
       const routing = (deferred as RoutingDeferred).routing;
       expect(routing.failures).not.toHaveProperty('Ship24');

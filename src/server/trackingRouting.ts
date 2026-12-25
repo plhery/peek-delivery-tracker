@@ -2803,7 +2803,11 @@ export class TrackingRouter {
     };
     // Reserve each source’s lookup budget plus transport allowance (UPU needs only 8s).
     // Start after direct attempts so a slow carrier cannot starve discovery.
-    const universalDeadline = performance.now() + sources.reduce((sum, source) => sum + universalSourceBudget(source) + 5_000, 0);
+    // The time held for the next providers is also what a wait for one another check holds may take. A provider asked
+    // alone gets as much again for it: with its own call's time only, the check left without asking anyone. The call
+    // itself never runs longer than its budget.
+    const universalDeadline = performance.now()
+      + sources.reduce((sum, source) => sum + universalSourceBudget(source) + 5_000, 0) * (sources.length === 1 ? 2 : 1);
     // A label without a local clock (asendia, unknown) defers to the carrier a
     // direct lookup confirmed for this same number.
     const zone = carrierZone(universalCarrier)

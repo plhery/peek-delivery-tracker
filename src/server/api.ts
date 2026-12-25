@@ -250,6 +250,24 @@ export function noContent(status = 204, headers?: HeadersInit): Response {
   });
 }
 
+/**
+ * Whether the caller still holds the answer `tag` names. A tag it sends back counts whether or not it is marked weak
+ * (`W/`): Cloudflare marks one when it compresses the answer.
+ */
+export function holdsAnswer(request: Request, tag: string): boolean {
+  const bare = (value: string) => value.trim().replace(/^W\//, '');
+  return request.headers.get('if-none-match')?.split(',')
+    .some((kept) => kept.trim() === '*' || bare(kept) === bare(tag)) ?? false;
+}
+
+/** The payload with a tag of its content, or a 304 without a body to a caller that sends that tag back. */
+export function jsonUnlessHeld(request: Request, payload: unknown): Response {
+  const body = JSON.stringify(payload);
+  const headers = { ETag: `W/"${createHash('sha256').update(body).digest('base64url').slice(0, 22)}"` };
+  if (holdsAnswer(request, headers.ETag)) return noContent(304, headers);
+  return new Response(body, { headers: { 'Cache-Control': 'no-store', 'Content-Type': 'application/json', ...headers } });
+}
+
 const expectedFailures = new WeakSet<Response>();
 
 /**

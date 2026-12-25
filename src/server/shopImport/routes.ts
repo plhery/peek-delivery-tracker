@@ -1,7 +1,7 @@
 import 'server-only';
 
 import type { NextRequest } from 'next/server';
-import { HttpError, json, noContent } from '../api';
+import { holdsAnswer, HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
 import { recordShopImportRead, recordShopImportReading, recordShopImportReturn, recordShopImportSettings } from '../metrics';
 import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
@@ -31,7 +31,7 @@ export function shopRulesAnswer(request: NextRequest, settings: ShopImportSettin
   // The apps keep the last answer themselves and send its tag back.
   const headers = { ETag: tag };
   recordShopImportSettings(appPlatform(request) ?? 'web', who);
-  if (request.headers.get('if-none-match') === tag) return noContent(304, headers);
+  if (holdsAnswer(request, tag)) return noContent(304, headers);
   return json({ schema: SHOP_RULES_SCHEMA, shops }, 200, headers);
 }
 

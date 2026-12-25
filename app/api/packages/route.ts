@@ -1,5 +1,5 @@
 import { addAccountParcel } from '../../../src/server/accountAdd';
-import { apiRoute, json, requireService, requireUser, requireUserClient } from '../../../src/server/api';
+import { apiRoute, jsonUnlessHeld, requireService, requireUser, requireUserClient } from '../../../src/server/api';
 import { withEventPlaces } from '../../../src/server/eventPlaces';
 import { withUsualPlaces } from '../../../src/server/usualPlace';
 import { clientInputs, withSuggestedInputs } from '../../../src/server/suggestedInputs';
@@ -17,7 +17,8 @@ export const runtime = 'nodejs';
  * sight (`hidden=true`): their parcels are checked at the pace of ones on screen only while someone looks. Opened after
  * a while away, the apps get the parcels out for delivery or expected today checked first: each such check queued or
  * under way, and a refresh's while it runs, is in `checking` and marks its parcel's `checking_since`,
- * `checking_reason` and, until it starts, `checking_queued` (openingChecks.ts), on hidden reads too.
+ * `checking_reason` and, until it starts, `checking_queued` (openingChecks.ts), on hidden reads too. An app that sends
+ * back the last answer's ETag gets a 304 while nothing in it changed; the read counts and queues its checks all the same.
  */
 export const GET = apiRoute(async (context) => {
   const search = new URL(context.request.url).searchParams;
@@ -41,7 +42,7 @@ export const GET = apiRoute(async (context) => {
   });
   // With its archived parcels, the list holds every delivery the usual town is worked out from.
   const notice = servedAppNotice(app, context.request);
-  return json({
+  return jsonUnlessHeld(context.request, {
     packages: await withUsualPlaces(client, served, { complete: includeArchived }),
     ...(notice ? { notice } : {}),
     ...(checking.length > 0 ? { checking: checking.map(({ packageId, jobId }) => ({ packageId, jobId })) } : {}),

@@ -95,6 +95,58 @@ it('does not record a read from an app or page out of sight', async () => {
   expect(recorded).not.toHaveBeenCalled();
 });
 
+describe('sent back the last answer’s tag', () => {
+  const kept = (tag: string, query = '') => list(query, { 'If-None-Match': tag });
+  let recorded: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockImplementation(async () => [{ ...parcel }]);
+    recorded = vi.spyOn(SupabaseUserClient.prototype, 'recordOpened').mockResolvedValue(undefined);
+  });
+
+  it('answers 304 without a body while nothing changed, and still records the look', async () => {
+    const first = await list();
+    const tag = first.headers.get('etag')!;
+    expect(tag).toMatch(/^W\/"[\w-]{22}"$/);
+    expect(first.headers.get('content-type')).toBe('application/json');
+    expect(first.headers.get('cache-control')).toBe('no-store');
+    // Weak or not, alone or among others.
+    for (const sent of [tag, tag.slice(2), `"another", ${tag}`]) {
+      const answer = await kept(sent);
+      expect(answer.status).toBe(304);
+      expect(await answer.text()).toBe('');
+      expect(answer.headers.get('etag')).toBe(tag);
+      expect(answer.headers.get('cache-control')).toBe('no-store');
+    }
+    expect(recorded).toHaveBeenCalledTimes(4);
+    // The same answer to a read out of sight has the same tag.
+    expect((await kept(tag, '?hidden=true')).status).toBe(304);
+  });
+
+  it('answers whole once a parcel, a check or a notice changed', async () => {
+    const tag = (await list()).headers.get('etag')!;
+    expect((await kept('"another"')).status).toBe(200);
+    vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay').mockResolvedValueOnce([
+      { packageId: parcel.id, jobId: '55000000-0000-4000-a000-0000000000b2', reason: 'opened', since: new Date().toISOString(), queued: true },
+    ]);
+    const checked = await kept(tag);
+    expect(checked.status).toBe(200);
+    expect((await checked.json()).checking).toHaveLength(1);
+    vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([{ ...parcel, custom_name: 'Shoes' }]);
+    const renamed = await kept(tag);
+    expect(renamed.status).toBe(200);
+    expect(renamed.headers.get('etag')).not.toBe(tag);
+    expect((await renamed.json()).packages).toMatchObject([{ id: parcel.id, custom_name: 'Shoes' }]);
+  });
+
+  it('gives a failure no tag', async () => {
+    vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockRejectedValue(new SupabaseError('down'));
+    const answer = await kept('*');
+    expect(answer.status).toBeGreaterThanOrEqual(500);
+    expect(answer.headers.has('etag')).toBe(false);
+  });
+});
+
 describe('opened after a while away', () => {
   const open = (id: string, values: Record<string, unknown> = {}) => ({ id, user_id: userId, one_off: false, carrier: 'la-poste',
     tracking_number: 'TEST1234', created_at: new Date(Date.now() - 86_400_000).toISOString(), last_synced_at: new Date(Date.now() - 3_600_000).toISOString(),

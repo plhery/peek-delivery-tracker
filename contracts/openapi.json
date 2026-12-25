@@ -159780,6 +159780,7 @@
     "/api/packages": {
       "get": {
         "operationId": "listPackages",
+        "description": "The account's parcels. An ETag: sent back as If-None-Match, an unchanged answer is a 304, and the read counts all the same.",
         "parameters": [
           {
             "name": "includeArchived",
@@ -159807,6 +159808,13 @@
         "responses": {
           "200": {
             "description": "Signed-in user's parcel collection",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -159814,6 +159822,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Unchanged since the ETag sent"
           },
           "502": {
             "$ref": "#/components/responses/ApiError"

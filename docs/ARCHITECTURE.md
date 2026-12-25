@@ -2197,5 +2197,7 @@ up carrier changes without a release; native carrier ids are plain strings, so u
 decode safely. The apps read a catalog up to 16 MiB, but builds before that limit refuse one over
 4 MiB, so it serves every carrier without what they read no differently
 ([`servedCarrierCatalog.ts`](../src/server/servedCarrierCatalog.ts)), and the route's test keeps it
-under 3.5 MiB while those builds are in use. `contracts/fixtures/delivery-api.json` is decoded by both TypeScript and
+under 3.5 MiB while those builds are in use. `GET /api/packages` has a weak ETag of its whole answer
+too: an app that sends it back gets a 304 while nothing in the answer changed, and the read counts as
+a look and queues its checks all the same (`jsonUnlessHeld`). `contracts/fixtures/delivery-api.json` is decoded by both TypeScript and
 Swift tests to catch payload drift.

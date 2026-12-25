@@ -1,7 +1,8 @@
 import 'server-only';
 
 import { isAmazonTrackingNumber } from '../lib/amazon';
-import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber } from '../lib/carriers';
+import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, requirementSatisfied } from '../lib/carriers';
+import { countryOfPostcode, initialPostcodeCountry, sentPostcodeCountry } from '../lib/postcodeCountry';
 import {
   carrierNumberInText, certainNumbers, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText,
   linkedNumbersOnce, nonTrackingShape, numberAlone,
@@ -46,7 +47,8 @@ export const MOST_TEXT_LENGTH = 16_000;
 /** What became of one number a text named. */
 export type ParcelAddition =
   /**
-   * `postcode`: the parcel was given the delivery postcode the text came with (AddingOptions.postcode, emailPostcode).
+   * `postcode`: the parcel was given the delivery postcode the text came with (AddingOptions.postcode, emailPostcode),
+   * or the one in its carrier's link.
    * `asks`: it was filed under no carrier yet, and its owner is asked for the postcode this carrier needs.
    */
   | {
@@ -567,9 +569,9 @@ export interface AddingOptions {
   /**
    * For an email: the delivery postcode it gives (deliveryPostcode.ts), or null for none. A number whose carrier finds
    * a parcel only with its postcode (GLS Germany's) is added with it, as the Add sheet adds one typed in that carrier's
-   * field. Without one, or with one that field refuses, the number is filed under no carrier yet, and its owner is
-   * asked for the postcode that carrier needs (`routing.input_needed`), as when a carrier asks a check for it: the
-   * database files a parcel under such a carrier only with its postcode.
+   * field, unless its carrier's own link holds the parcel's. Without one, or with one that field refuses, the number is
+   * filed under no carrier yet, and its owner is asked for the postcode that carrier needs (`routing.input_needed`), as
+   * when a carrier asks a check for it: the database files a parcel under such a carrier only with its postcode.
    */
   emailPostcode?: DeliveryPostcode | null;
   /** How the text came in (addedBy.ts): each parcel it adds, and each shop's wait it keeps, says so. */
@@ -606,6 +608,19 @@ export interface AddingOptions {
 export function needsPostcodeOnly(carrier: string, number: string): boolean {
   const required = requiredRequirements(carrier, number);
   return required.length > 0 && required.every(({ field }) => field === 'postcode');
+}
+
+/**
+ * The delivery postcode the carrier's own link gives beside this number, where the carrier takes it. It is this
+ * parcel's own, so it goes ahead of any other, as in Add (`linkedPostcode`, src/lib/postcodeMemory.ts).
+ */
+function linkPostcode({ normalized, match }: NumberInText, country: string | null): DeliveryPostcode | null {
+  if (!match.postcode) return null;
+  const carrier = match.carrier as CarrierId;
+  const requirement = carrierRequirements(carrier, normalized, match.trackingUrl).find(({ field }) => field === 'dpdPostcode');
+  if (!requirement || !requirementSatisfied(requirement, match.postcode)) return null;
+  const from = countryOfPostcode(carrier, normalized, match.postcode, initialPostcodeCountry(carrier, normalized, [country]));
+  return { postcode: match.postcode.trim().toUpperCase(), country: sentPostcodeCountry(carrier, from) ?? '' };
 }
 
 /**
@@ -742,7 +757,7 @@ export async function addNumbersToAccount(
       && carrierRequirements(carrier as CarrierId, normalized).some(({ field }) => field === 'dpdPostcode');
     // An email's number whose carrier needs its postcode: the email's, else none, and the owner is asked for it.
     const askable = !demo && emailPostcode !== undefined && needsPostcodeOnly(carrier, normalized);
-    const given = withPostcode ? postcode : askable ? emailPostcode : null;
+    const given = (demo ? null : linkPostcode(number, await country)) ?? (withPostcode ? postcode : askable ? emailPostcode : null);
     let asks: string | undefined;
     try {
       values = newPackageValues({

@@ -366,6 +366,23 @@ describe('a postcode that comes with a text', () => {
       expect(asked(update)).toEqual([]);
     });
 
+    // Synthetic, as the carrier's own message links its parcel (shared/parse-inputs.json).
+    const SPAIN = '61771001712345';
+    const link = `https://mygls.gls-spain.es/e/${SPAIN}/00000/es`;
+
+    it('is the one its carrier\'s link holds, whatever else the email or the reader gives, and the owner is asked nothing', async () => {
+      for (const options of [{ emailPostcode: null }, { emailPostcode: { postcode: '8500', country: 'BE' } }, { trust: 'named' as const },
+        { trust: 'named' as const, postcode: { postcode: '10115', country: 'DE' } }]) {
+        for (const mail of [`Tu pedido: ${link}`, `GLS ${SPAIN}\nTu pedido: ${link}`]) {
+          const { service, create, update } = database();
+          const [gls] = await addParcelsFromText(service, 'user', mail, 'Example Shop', [], options);
+          expect(created(create), `${mail} ${JSON.stringify(options)}`).toEqual([[SPAIN, 'gls-es', '00000']]);
+          expect(gls).toMatchObject({ carrier: 'gls-es', outcome: 'added', postcode: true });
+          expect(asked(update)).toEqual([]);
+        }
+      }
+    });
+
     it('files the number under no carrier yet and asks its owner, when the email gives none', async () => {
       const { service, create, update } = database();
       const [gls] = await addParcelsFromText(service, 'user', email, 'Example Shop', [], { emailPostcode: null });

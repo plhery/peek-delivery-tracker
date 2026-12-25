@@ -142,11 +142,14 @@ function toldAgain(scans: readonly JsonObject[], times: readonly number[], index
  * one listed after is older, as carriers list theirs newest first. Every scan the map reads so, whoever kept its
  * stage, is marked `kept_stage`: in transit too, where no stage of its own tells it from a scan no rule reads, the
  * apps then show it under the scan before it (stageNotices.ts). The stored replay restages stored rows alike. A label
- * told again on the way (`toldAgain`), which the map reads as registered, is marked too, by the check alone.
+ * told again on the way (`toldAgain`), which the map reads as registered, is marked too, by the check alone. A stage
+ * its adapter gave it as the carrier's map gives one is news and stays: Royal Mail's retention right after a round, which
+ * came back with the item.
  */
 export function keptNotices(carrier: string, scans: readonly JsonObject[], instants: readonly (string | null)[]): JsonObject[] {
   const times = instants.map((instant) => Date.parse(instant ?? ''));
   const marked = scans.map((scan, index) => {
+    if (scan.stage_source === 'carrier_map' && scan.stage !== 'pending' && VALID_STAGES.has(String(scan.stage ?? ''))) return false;
     const answer = statusMapAnswer({ carrier, providerCode: typeof scan.provider_code === 'string' ? scan.provider_code : null,
       description: String(scan.description ?? '') });
     return answer.kind === 'intentional_gap' ? KEEPS_STAGE.test(answer.note)

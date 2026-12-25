@@ -373,6 +373,9 @@ describe('tracking event normalization', () => {
     ]);
     expect(marked({ ...retention('2026-09-10T06:12:40Z'), stage: 'customs', stage_source: 'none' }, scan('2026-09-10T06:12:00Z', 'customs')))
       .toEqual([['customs', true], ['customs', undefined]]);
+    // A stage the adapter gave from the scans around it is news: the round came back with the item.
+    expect(marked({ ...retention('2026-09-10T17:12:40Z'), stage: 'in_transit', stage_source: 'carrier_map' },
+      scan('2026-09-10T08:12:00Z', 'out_for_delivery'))).toEqual([['in_transit', undefined], ['out_for_delivery', undefined]]);
     // Pending is no stage kept: an adapter that gives a notice pending, as AliExpress gives its last-mile notice, leaves
     // it the stage of the scan before it.
     expect(marked({ ...retention('2026-09-10T06:12:40Z'), stage: 'pending', stage_source: 'none' }, scan('2026-09-10T06:12:00Z', 'in_transit')))

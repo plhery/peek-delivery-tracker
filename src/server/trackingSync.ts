@@ -5272,6 +5272,8 @@ export class TrackingSyncService {
                 original_tracking_url: typeof parcel.tracking_url === 'string' ? parcel.tracking_url : null,
                 handed_over_at: this.now().toISOString(),
                 ...(delivery.sender_name === undefined && origin.sender_name ? { sender_name: origin.sender_name } : {}),
+                // The delivery carrier may not say where the parcel is going; the one that hands it over has.
+                ...(delivery.destination_country == null && origin.destination_country ? { destination_country: origin.destination_country } : {}),
               },
               sourceCarrierId: candidate.carrier, swissPostReady: candidate.carrier === 'swiss-post' ? true : null, handoffFallbackErrorType: null,
               // A provider's answer is no earlier carrier's: the rows it wrote stay as they are.

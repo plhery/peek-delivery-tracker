@@ -7825,13 +7825,15 @@ describe('TrackingSyncService', () => {
     const values = client.updatePackage.mock.calls.at(-1)![1];
     expect(values).toMatchObject({ current_stage: 'ready_for_pickup', carrier_data: {
       active_tracking_carrier: 'posti', active_tracking_number: parcel.tracking_number, original_carrier: 'la-poste',
+      // Posti's answer names no destination: La Poste's stays, on this first check as on the next.
+      destination_country: 'FI',
     } });
     expect(client.insertEvents.mock.calls[0][0].map((event: JsonObject) => String(event.provider_event_id).split(':')[0]))
       .toEqual(['la-poste', 'posti']);
     adapter.fetch.mockClear();
     await service.syncPackage({ ...parcel, ...values });
     expect(adapter.fetch).toHaveBeenCalledExactlyOnceWith('posti', parcel.tracking_number, null, null, null);
-    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data.original_carrier).toBe('la-poste');
+    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data).toMatchObject({ original_carrier: 'la-poste', destination_country: 'FI' });
   });
 
   it.each(['dpd-be', 'dpd-nl'])('sends the parcel\'s postcode to DPD Switzerland when %s hands it a Swiss delivery', async (carrier) => {

@@ -2,7 +2,7 @@ import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { CarrierError, IndeterminateError, NoHistoryError, TransportError, UpstreamHttpError } from 'universal-parcel-scraper';
 import type { LookupRecord, StepRecord } from 'universal-parcel-scraper/node';
-import { HANDED_OFF_REASONS, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, sharedQuotaRefusal, summaryOnlyAnswer } from './trackingFailure';
+import { HANDED_OFF_REASONS, PHONE_REASON, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, sharedQuotaRefusal, summaryOnlyAnswer } from './trackingFailure';
 import { proxyTunnelStatus } from './trackingProxy';
 import type { JsonObject } from './types';
 
@@ -74,8 +74,9 @@ function category(record: StepRecord | LookupRecord): string {
       if (HANDED_OFF_REASONS.has(current.reason ?? '')) return 'handed_off';
       // So is a number that names several parcels, such as an Australia Post consignment of
       // two articles: the owner has to give one parcel's number. Counted as a failure, one such
-      // parcel checked hourly kept the carrier's direct incident open.
-      return current.reason === 'several_parcels' ? 'input_required' : outcome;
+      // parcel checked hourly kept the carrier's direct incident open. And so is a carrier that wants
+      // the phone's last digits first, which only the reader has.
+      return current.reason === 'several_parcels' || current.reason === PHONE_REASON ? 'input_required' : outcome;
     }
   }
   return outcome;

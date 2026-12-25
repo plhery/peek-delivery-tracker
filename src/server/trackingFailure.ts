@@ -33,7 +33,8 @@ export const WITHHELD_REASON = 'tracking_withheld';
 
 /**
  * A carrier that says nothing about a number without the last 4 digits of the recipient's or sender's phone, whether
- * or not the number exists (JD Logistics, J&T Thailand): neither a failure nor a sign that it holds the parcel.
+ * or not the number exists (JD Logistics, J&T Thailand): neither a failure nor a sign that it holds the parcel. It is
+ * counted with the missing inputs (`input_required`), and takes no health sample.
  */
 export const PHONE_REASON = 'phone_required';
 

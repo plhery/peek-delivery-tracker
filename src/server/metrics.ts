@@ -7,7 +7,7 @@ import { CarrierError, NoHistoryError } from 'universal-parcel-scraper';
 import { METRICS, type LookupRecord, type StepOutcome, type StepRecord, type StepRecorder } from 'universal-parcel-scraper/node';
 import type { EmailStage } from './email/types';
 import { initObservability } from './observability';
-import { HANDED_OFF_REASONS, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, summaryOnlyAnswer } from './trackingFailure';
+import { HANDED_OFF_REASONS, PHONE_REASON, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, summaryOnlyAnswer } from './trackingFailure';
 
 /**
  * Prometheus sink for carrier telemetry. Labels are deliberately
@@ -664,7 +664,8 @@ function count<L extends string>(counter: Counter<L>, name: string, labels: Labe
  * places the parcel with its group's unit abroad (`handed_off`), so they are
  * told apart from the indeterminate failures their kind files them under, as
  * routing and health do. So has a carrier whose answer gave its status alone,
- * which the check set aside (`summary_only`).
+ * which the check set aside (`summary_only`), and one that wants the phone's last
+ * digits before it says anything (`input_required`).
  */
 export function stepOutcome(outcome: StepOutcome, error: unknown): string {
   if (outcome !== 'indeterminate') return outcome;
@@ -673,6 +674,7 @@ export function stepOutcome(outcome: StepOutcome, error: unknown): string {
     if (current instanceof CarrierError) {
       if (summaryOnlyAnswer(current)) return SUMMARY_ONLY;
       if (current instanceof NoHistoryError || UNKNOWN_ITEM_REASONS.has(current.reason ?? '')) return 'no_history';
+      if (current.reason === PHONE_REASON) return 'input_required';
       return HANDED_OFF_REASONS.has(current.reason ?? '') ? 'handed_off' : outcome;
     }
   }

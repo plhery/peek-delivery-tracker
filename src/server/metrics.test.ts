@@ -211,6 +211,9 @@ describe('prometheus carrier metrics', () => {
     // DPD Germany placing the parcel with DPD France, which the next step asks.
     expect(metrics.stepOutcome('indeterminate', new IndeterminateError('DPD Germany', 'Activity abroad', { reason: 'other_country' })))
       .toBe('handed_off');
+    // JD Logistics saying nothing without the phone's last digits, which only the reader has.
+    expect(metrics.stepOutcome('indeterminate', new IndeterminateError('jd-logistics', 'Digits first', { reason: 'phone_required' })))
+      .toBe('input_required');
     metrics.prometheusStepRecorder.step({
       carrier: 'seur', step: 'direct', attempt: 1, outcome: 'indeterminate', errorType: 'IndeterminateError', durationMs: 200,
       fallbackFrom: null, fallbackReason: null, fallbackErrorType: null, error: unknown,

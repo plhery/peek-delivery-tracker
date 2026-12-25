@@ -17,7 +17,7 @@ import { healthMessage, healthReviewSignal, observeTrackingHealth, type HealthSa
 import { lookupVerdict, withLookupVerdicts } from './stepRecorder';
 import { SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
-import { ABSTAINED_REASONS, CARRIER_DROPS_AFTER_MS, PLACEHOLDER_NUMBER, SUMMARY_ONLY, trackingFailureCode } from './trackingFailure';
+import { ABSTAINED_REASONS, CARRIER_DROPS_AFTER_MS, PHONE_REASON, PLACEHOLDER_NUMBER, SUMMARY_ONLY, trackingFailureCode } from './trackingFailure';
 import { trackingSupportGap, trackingSupportStart } from './trackingSupport';
 
 /**
@@ -523,9 +523,13 @@ export class TrackingSyncAudit {
     // Australia Post consignment of several articles: the owner has to give one parcel's number.
     // After a handoff, the delivery carrier's: the filed carrier asking for an input it no longer needs refuses nothing.
     const subject = this.trackedBy ?? this.configuredCarrier;
+    // So is a check whose carrier says nothing without the phone's last digits (JD Logistics), for as long as that
+    // demand stands: until routing asks it again, the check waits for the digits, not for the carrier.
     const ownAnswer = this.#healthSamples.get(`provider:${subject}`);
+    const ownFailure = isRecord(completion.providerFailures) ? completion.providerFailures[subject] : undefined;
     const refused = (completion.outcome === 'error' || failedFetch) && (refusedNumber(completion, subject)
-      || (ownAnswer?.healthy === true && ownAnswer.details.category === 'input_required'));
+      || (ownAnswer ? ownAnswer.healthy && ownAnswer.details.category === 'input_required'
+        : isRecord(ownFailure) && ownFailure.phone_asked === true));
     // Such a check failed for its parcel, not for its carrier: error rates leave it out.
     const outcome: RecordedOutcome = refused && completion.outcome === 'error' ? 'refused' : completion.outcome;
     if (!this.#steps.some((step) => step.step === 'complete')) {
@@ -542,7 +546,9 @@ export class TrackingSyncAudit {
         outcome,
         ...completion.supportEvidence,
         ...trackingSupportGap(this.trackingNumber, filedCarrier,
-          holds ? filedCarrier : this.#filed ? this.#filed.answeredBy : this.answeredBy, (carrier) => ['error', 'paced'].includes(this.#lookups.get(carrier) ?? '')),
+          holds ? filedCarrier : this.#filed ? this.#filed.answeredBy : this.answeredBy,
+          // Nor does a carrier that wants the phone's digits settle anything: it asks for those of a number it never issued.
+          (carrier) => ['error', 'paced'].includes(this.#lookups.get(carrier) ?? '') || this.#lookupReasons.get(carrier) === PHONE_REASON),
       });
     }
     const completedAt = new Date();
@@ -613,7 +619,6 @@ export class TrackingSyncAudit {
       // A carrier whose adapter declined its verification on purpose, in this check or in the one whose
       // cooldown deferred it, failed no refresh while every other source answered: the check keeps its
       // lookups' samples. Postgres counts deliberate JD abstentions as review data, not an outage.
-      const ownFailure = isRecord(completion.providerFailures) ? completion.providerFailures[subject] : undefined;
       const abstained = !answered && (ownAnswer
         ? !ownAnswer.healthy && !ownAnswer.recovered && ABSTAINED_REASONS.has(String(ownAnswer.details.reason))
         : isRecord(ownFailure) && ownFailure.abstained === true)
@@ -622,9 +627,10 @@ export class TrackingSyncAudit {
       const thin = completion.thinAnswer === undefined ? {} : { thin_answer: completion.thinAnswer };
       // The parcel's own carrier's inconclusive answer before it has answered for the number tells nothing of its
       // health, as a candidate's tells nothing (confirmationLookup): two pending parcels filed under Via Direta, which
-      // never confirmed them, opened its incident.
-      const counted = [...this.#healthSamples.values()].filter((sample) => !(sample.inconclusive
-        && sample.subject === this.configuredCarrier && this.answeredBy !== this.configuredCarrier));
+      // never confirmed them, opened its incident. Nor does a demand for the phone's digits, whoever is asked: JD
+      // Logistics' adapter repeats it for a day without a request, so counted as an answer it would hide an outage.
+      const counted = [...this.#healthSamples.values()].filter((sample) => sample.details.reason !== PHONE_REASON
+        && !(sample.inconclusive && sample.subject === this.configuredCarrier && this.answeredBy !== this.configuredCarrier));
       const samples: JsonObject[] = [...counted, ...(abstained || awaiting ? [] : [{
         kind: 'refresh', subject, healthy,
         // The failing tier's own error class is better evidence than the attempt's summary, unless

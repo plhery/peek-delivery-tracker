@@ -147,6 +147,8 @@ describe('tracking support audit persistence', () => {
       { support_gap_reason: 'generic_postal', support_gap_undecided: true }],
     ['leaves the gap undecided while our own pacing refused the filed carrier\'s lookup', 'paced', null,
       { support_gap_reason: 'generic_postal', support_gap_undecided: true }],
+    ['leaves the gap undecided while the filed carrier wants the phone\'s digits first', 'input_required', null,
+      { support_gap_reason: 'generic_postal', support_gap_undecided: true }],
     ['still opens one while the filed carrier answered without confirming it', 'not_found', null, { support_gap_reason: 'generic_postal' }],
   ] as const)('for an S10 number detection leaves to international post, %s', async (_case, lookup, answeredBy, gap) => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
@@ -156,7 +158,7 @@ describe('tracking support audit persistence', () => {
     const audit = new TrackingSyncAudit(client, 'synthetic-package', 'RR123456785UZ', 'uzbekistan-post', 'pending', { trigger: 'added' });
     await audit.start();
     await audit.observeFetch(async () => {
-      reportTrackingLookup('uzbekistan-post', lookup, { error: 'transport', paced: 'self_paced' }[lookup as string]);
+      reportTrackingLookup('uzbekistan-post', lookup, { error: 'transport', paced: 'self_paced', input_required: 'phone_required' }[lookup as string]);
       reportTrackingLookup('ParcelsApp', 'success');
     });
     audit.filed('uzbekistan-post', answeredBy);
@@ -643,6 +645,56 @@ describe('a check while the carrier waits for the owner', () => {
       expect(client.recordTrackingHealth).toHaveBeenLastCalledWith(audit.attemptId, 'synthetic-package',
         [expect.objectContaining({ kind: 'refresh', subject: 'heppner', healthy: true, details: expect.objectContaining({ category: 'input_required' }) })]);
     }
+  });
+});
+
+describe('a check whose carrier wants the phone\'s last digits', () => {
+  const NUMBER = 'JDV00000012345611';
+  const start = (answeredBy: string | null = null) => {
+    const client = { completeSyncAttempt: vi.fn().mockResolvedValue(true),
+      recordTrackingHealth: vi.fn().mockResolvedValue([]), ackTrackingHealth: vi.fn() };
+    const audit = new TrackingSyncAudit(client as unknown as SupabaseServiceClient,
+      'synthetic-package', NUMBER, 'jd-logistics', 'in_transit', { trigger: 'scheduled' }, new Date(), answeredBy);
+    const samples = () => client.recordTrackingHealth.mock.lastCall![2] as JsonObject[];
+    return { audit, client, samples };
+  };
+  const lookup = { carrier: 'jd-logistics', finalStep: 'trawl', durationMs: 1, attempts: 1 } as const;
+  const digits = { ...lookup, outcome: 'indeterminate', errorType: 'IndeterminateError',
+    error: new IndeterminateError('jd-logistics', 'Shown only with the phone digits', { reason: 'phone_required' }) } as const;
+
+  it.each([null, 'jd-logistics'])('waits for the reader, not for the carrier, and tells nothing of its health (answered by %s)', async (answeredBy) => {
+    const { audit, client, samples } = start(answeredBy);
+    await audit.observeFetch(async () => {
+      reportTrackingLookup('jd-logistics', 'input_required', 'phone_required');
+      healthStepRecorder.lookup(digits);
+      healthStepRecorder.lookup({ carrier: 'ParcelsApp', finalStep: 'api', outcome: 'transport', errorType: 'TransportError', durationMs: 1, attempts: 1 });
+    });
+    expect(audit.lookupOutcome('jd-logistics')).toBe('input_required');
+    expect(audit.lookupReason('jd-logistics')).toBe('phone_required');
+    audit.record('fetch', 'failed', 1, {});
+    await audit.finish({ outcome: 'error', sourceCarrier: null, providerFailures: {
+      'jd-logistics': { kind: 'transport', count: 1, phone_asked: true }, ParcelsApp: { kind: 'transport', count: 1 } } });
+    // The adapter repeats the demand for a day without a request: as an answer it would hide an outage.
+    expect(samples().map(({ kind, subject, healthy }) => [kind, subject, healthy]))
+      .toEqual([['provider', 'ParcelsApp', false], ['refresh', 'jd-logistics', true]]);
+    expect(samples()[1]).toMatchObject({ details: { category: 'input_required' } });
+    expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'refused', lookups: { 'jd-logistics': 'input_required' } });
+  });
+
+  it('still waits for the reader while routing holds the next question back, and fails with a carrier that is down', async () => {
+    const providerFailures = { 'jd-logistics': { kind: 'transport', count: 1, phone_asked: true } };
+    const waiting = start('jd-logistics');
+    waiting.audit.record('fetch', 'failed', 1, {});
+    await waiting.audit.finish({ outcome: 'error', sourceCarrier: null, providerFailures });
+    expect(waiting.samples()).toEqual([expect.objectContaining({ kind: 'refresh', healthy: true,
+      details: expect.objectContaining({ category: 'input_required' }) })]);
+
+    const down = start('jd-logistics');
+    await down.audit.observeFetch(async () => healthStepRecorder.lookup({ ...lookup, outcome: 'transport', errorType: 'TransportError' }));
+    down.audit.record('fetch', 'failed', 1, {});
+    await down.audit.finish({ outcome: 'error', sourceCarrier: null, providerFailures });
+    expect(down.samples().map(({ kind, healthy }) => [kind, healthy])).toEqual([['provider', false], ['refresh', false]]);
+    expect(down.client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'error' });
   });
 });
 

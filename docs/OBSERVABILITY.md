@@ -158,7 +158,7 @@ All tables and views here are service-role only.
   is a successful `fetch` with disposition `unannounced`, and the attempt ends as
   `waiting`. Real failures end as `error`. A check that failed on what only the owner can
   correct, a number its carrier does not issue, one for several parcels, a placeholder, or an
-  input it lacks or refuses, ends `refused`: the carrier answered, so its error counts
+  input it lacks or refuses, such as the phone digits JD Logistics asks for, ends `refused`: the carrier answered, so its error counts
   (`error_percent`, `metrics.health`, `carrier_refresh_total`) leave it out. A check that asked
   no carrier and no provider, each still waiting out a failure or an input, ends `skipped`
   whatever the parcel shows, its `fetch` step `skipped` too, so it logs no error: no refresh
@@ -935,7 +935,8 @@ Key JSON events:
   yet, or a carrier's tracking does not know the item, lists it without a scan or withholds its
   scans (`tracking_withheld`): an inconclusive answer with a reason in `UNKNOWN_ITEM_REASONS`,
   `src/server/trackingFailure.ts`),
-  `input_required`, `invalid_input` or `handed_off` (the carrier places the parcel with its
+  `input_required` (also for an inconclusive answer that asks for the phone's digits,
+  `phone_required`), `invalid_input` or `handed_off` (the carrier places the parcel with its
   group's unit in another country, which the next step asks: a reason in `HANDED_OFF_REASONS`).
   A carrier's empty result, as FedEx's "could not locate the shipment", which the scraper counts a
   success, is recorded as an answer without history, reason `empty_answer`, wherever its lookup is:

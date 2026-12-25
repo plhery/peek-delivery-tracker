@@ -529,7 +529,7 @@ order by worse.touched desc, worse.carrier, worse.measure;
 \echo '   down are left out, and so are what touched nobody on its last day and what a lane judged fine: add that to `judged` below with its day and the reason'
 with judged (carrier, measure, judged_on, because) as (values
   ('brt', 'ahead', date '2026-12-24', 'It lists a delivery round before the round starts'),
-  ('jd-logistics', 'failed', date '2026-12-25', 'A check that waits for the phone''s last digits is kept as an error: remove once it is kept as an input asked for')
+  ('jd-logistics', 'failed', date '2026-12-25', 'Checks that wait for the phone''s last digits were kept as errors until this day: remove after its line of 25 December')
 ),
 friday as (
   select date_trunc('week', (:upto at time zone 'UTC') - interval '4 days 17 hours') + interval '4 days 17 hours' as told_at

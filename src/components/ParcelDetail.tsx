@@ -9,7 +9,7 @@ import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
-import { useDigitsRefusedShown } from '../lib/phoneDigitsAsk';
+import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
@@ -276,17 +276,18 @@ export function ParcelDetail({
     && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore);
   // Or its carrier shows its own scans only with the phone digits it was saved without (J&T Express Mexico and China),
-  // unless the sync error already asks for them.
+  // unless the sync error already asks for them, or says that the carrier refuses the number itself.
   const phoneDigitsShowsMore = !inputPrompt && !postcodeShowsMore && !parcel.phoneDigits && !parcel.archivedAt
-    && Boolean(parcel.lastSyncedAt) && parcel.syncError !== 'carrier:input_required' && !['delivered', 'returned'].includes(current?.stage ?? '')
+    && Boolean(parcel.lastSyncedAt) && parcel.syncError !== 'carrier:input_required' && parcel.syncError !== REFUSED_NUMBER && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field }) => field === 'phoneDigits');
+  useDigitsAskShown('more', parcel.id, phoneDigitsShowsMore);
   // Or its carrier shows it only with the house number of the delivery address, which the parcel's link lacks (trans-o-flex).
   const houseNumberAsked = !parcel.archivedAt && Boolean(parcel.lastSyncedAt) && !['delivered', 'returned'].includes(current?.stage ?? '')
     && addressForm(parcel.carrier, parcel.trackingNumber, parcel.trackingUrl ?? undefined, {})?.given === false;
   useHouseNumberShown(houseNumberAsked, 'page');
   // Or its carrier refused the phone digits it was given.
   const digitsRefused = ownCarrierRefusedDigits(parcel) && !parcel.archivedAt && !['delivered', 'returned'].includes(current?.stage ?? '');
-  useDigitsRefusedShown(parcel.id, digitsRefused);
+  useDigitsAskShown('refused', parcel.id, digitsRefused);
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
   // "Tracking added" event every saved parcel starts with is no answer.

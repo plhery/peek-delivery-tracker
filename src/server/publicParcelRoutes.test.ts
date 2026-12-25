@@ -1262,6 +1262,21 @@ describe('the postcode another carrier asks for', () => {
     }
   });
 
+  it('tells the owner of a lookup made without phone digits, and no one else, that its carrier shows more with them', async () => {
+    const without = { carrier: 'jd-logistics', tracking_number: 'JD0123456789012', phone_digits: null, last_synced_at: '2026-10-02T09:00:00Z',
+      current_stage: 'in_transit', sync_error: null, carrier_data: {} };
+    const asked = async (row: Record<string, unknown>, link: Record<string, unknown> = { owner: true }) => {
+      find(link, { ...without, ...row });
+      return (await (await open(linkId, link.owner ? ownerKey : undefined)).json()).link.phoneDigitsShowMore;
+    };
+    for (const carrier of ['jd-logistics', 'buffalo-ex', 'j-and-t-cn', 'j-and-t-mx']) expect(await asked({ carrier }), carrier).toBe(true);
+    expect(await asked({}, {})).toBeUndefined();
+    // Given digits, whatever the carrier made of them; a first check still to come, one that asked for them itself, a parcel
+    // that is over, and a carrier that shows it all without.
+    for (const row of [{ phone_digits: '0472' }, { last_synced_at: null }, { sync_error: 'carrier:input_required' }, { current_stage: 'delivered' },
+      { current_stage: 'returned' }, { carrier: 'dhl' }, { carrier: 'unknown' }]) expect(await asked(row), JSON.stringify(row)).toBeUndefined();
+  });
+
   it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {
     const service = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode', refused_postcode: heldPostcode } };
     find({ owner: true }, { carrier: 'unknown', dpd_postcode: null, carrier_data: { routing: service } });

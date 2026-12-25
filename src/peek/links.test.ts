@@ -91,6 +91,14 @@ describe('parcel link model', () => {
       .parcel).toMatchObject({ dpdPostcode: '8000', postcodeRefused: undefined, dpdPostcodeVerified: undefined, providerInputNeeded: undefined });
   });
 
+  it('tells its owner alone that the carrier shows more with phone digits', () => {
+    const read = (answer: ApiPublicParcelResponse) =>
+      parcelLinkView({ ...answer, link: { ...answer.link, phoneDigitsShowMore: true } } as ApiPublicParcelResponse).link.phoneDigitsShowMore;
+    expect(read(owner as ApiPublicParcelResponse)).toBe(true);
+    expect(read(viewer)).toBeUndefined();
+    expect(parcelLinkView(owner as ApiPublicParcelResponse).link.phoneDigitsShowMore).toBeUndefined();
+  });
+
   it('gives its owner alone the phone digits the carrier refused', () => {
     const read = (answer: ApiPublicParcelResponse) =>
       parcelLinkView({ ...answer, link: { ...answer.link, refusedPhoneDigits: '0123' } } as ApiPublicParcelResponse).parcel;

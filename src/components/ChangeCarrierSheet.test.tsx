@@ -343,6 +343,21 @@ describe('ChangeCarrierSheet', () => {
     expect(JSON.stringify(counted.mock.calls)).not.toMatch(/0123|4567/);
   });
 
+  it.each([
+    ['once a check has run', { lastSyncedAt: '2026-09-12T10:00:00Z' }, [['phone-digits-more-given', 'success']]],
+    ['but not for a check that asked for them itself', { lastSyncedAt: '2026-09-12T10:00:00Z', syncError: 'carrier:input_required' }, []],
+  ])('counts the phone digits the parcel’s carrier shows more with, %s', async (_, checked, counts) => {
+    const counted = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const user = userEvent.setup();
+    render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'jd-logistics', trackingNumber: 'JD0123456789012', phoneDigits: undefined, ...checked }}
+      onChange={vi.fn().mockResolvedValue(undefined)} onClose={vi.fn()} />);
+    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    await user.type(within(sheet).getByRole('textbox', { name: /^Last 4 digits/ }), '4567');
+    await user.click(within(sheet).getByRole('button', { name: 'Save carrier' }));
+    await waitFor(() => expect(counted.mock.calls.filter(([action]) => action.startsWith('phone-digits'))).toEqual(counts));
+  });
+
   describe('postcodes given before', () => {
     const postcodeField = (sheet: HTMLElement) => within(sheet).getByRole('textbox', { name: /^Delivery postcode/ });
     const save = (sheet: HTMLElement) => within(sheet).getByRole('button', { name: 'Save carrier' });

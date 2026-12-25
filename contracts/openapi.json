@@ -173904,6 +173904,11 @@
           "refusedPhoneDigits": {
             "description": "The last digits of a phone the lookup was given, once its carrier refused them and while the parcel is on its way: they are not this parcel's, or the carrier found nothing with them. The owner gives others with changePublicParcelCarrier, under the same carrier. Sent to the owner of a lookup only.",
             "type": "string"
+          },
+          "phoneDigitsShowMore": {
+            "description": "The lookup's carrier shows its own scans only with the last digits of a phone, and the lookup was made without them: true once a check has run and while the parcel is on its way, unless the check itself asked for them (carrier:input_required). The owner gives them with changePublicParcelCarrier, under the same carrier. Sent to the owner of a lookup only.",
+            "type": "boolean",
+            "const": true
           }
         }
       },

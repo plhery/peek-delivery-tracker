@@ -165818,6 +165818,7 @@ export interface ApiParcelLink {
   "refusedPostcode"?: string;
 };
   "refusedPhoneDigits"?: string;
+  "phoneDigitsShowMore"?: boolean;
 }
 
 export interface ApiParcelNumberHint {

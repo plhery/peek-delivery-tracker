@@ -18,6 +18,7 @@ import type {
   ApiSyncStatus,
   ApiTrackingEventRow,
 } from '../generated/apiContract';
+import { carrierRequirements } from '../lib/carriers';
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { laterAtOneInstant, tieOrder } from '../lib/stages';
 import { clientNetwork, clientSite, json } from './api';
@@ -600,6 +601,18 @@ function ownerRefusedDigits(row: JsonObject): Pick<ApiParcelLink, 'refusedPhoneD
   return refused && typeof row.phone_digits === 'string' && row.phone_digits ? { refusedPhoneDigits: row.phone_digits } : {};
 }
 
+/**
+ * Whether the carrier of a lookup made without phone digits shows its own scans only with them (the catalog's
+ * `phoneDigits`), once a check has run and while the parcel is on its way: its owner is asked for them, as an account's
+ * parcel page asks (ParcelDetail.tsx). Not when the check asked for them itself, which its error says.
+ */
+function ownerDigitsShowMore(row: JsonObject): Pick<ApiParcelLink, 'phoneDigitsShowMore'> {
+  if (row.one_off !== true || row.current_stage === 'delivered' || row.current_stage === 'returned' || row.last_synced_at == null
+    || row.phone_digits || row.sync_error === 'carrier:input_required') return {};
+  return carrierRequirements(String(row.carrier) as ApiCarrierId, String(row.tracking_number ?? '')).some(({ field }) => field === 'phoneDigits')
+    ? { phoneDigitsShowMore: true } : {};
+}
+
 /** Whether the link is a gift still on its way for this caller: everyone but the owner, until the parcel is delivered. */
 export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean {
   return link.gift === true && link.owner !== true && row.current_stage !== 'delivered';
@@ -707,7 +720,7 @@ export function publicParcelResponse(
     shared: link.stopped !== true,
     alerts,
     ...(owner ? inputAsked(row, found.package, inputs) : {}),
-    ...(owner ? { ...ownerPostcodes(found.package), ...ownerRefusedDigits(found.package) } : {}),
+    ...(owner ? { ...ownerPostcodes(found.package), ...ownerRefusedDigits(found.package), ...ownerDigitsShowMore(found.package) } : {}),
   };
   return {
     link: shownLink,

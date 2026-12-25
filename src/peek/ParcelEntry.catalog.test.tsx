@@ -132,6 +132,21 @@ describe('a parcel\'s page before the carrier catalog', () => {
     await waitFor(() => expect(catalogParts.read()).toBeDefined(), WAIT);
   });
 
+  it('asks at once for the phone digits its carrier shows more with, and opens their form once the catalog is here', async () => {
+    const lookup = testView({ parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' } });
+    const view = { ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true } };
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view });
+    await open(view);
+    // The tap asks for the form itself: one whose fetches had failed would never come.
+    const { catalogParts } = await import('./parcelCode');
+    const fetched = vi.spyOn(catalogParts, 'insist');
+    fireEvent.click(await screen.findByRole('button', { name: 'Add the digits' }, WAIT));
+    expect(fetched).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await act(async () => { mocks.bring(); mocks.bringParts(); });
+    expect(await screen.findByRole('dialog', { name: 'Add the digits' }, WAIT)).toBeInTheDocument();
+  });
+
   it('stays open when a later answer asks its owner for something, and shows it once its code is here', async () => {
     const view = testView({ parcel: { carrier: 'dhl', trackingNumber: '00340434161094042557' } });
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view });

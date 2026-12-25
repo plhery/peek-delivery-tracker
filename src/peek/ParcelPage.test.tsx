@@ -22,7 +22,7 @@ import { ParcelEntry as ParcelPage } from './ParcelEntry';
 import { NoticeToast } from './parcel/Toast';
 import { clearPendingKeep, onKeepOutcome, PENDING_KEEP_STORAGE_KEY, pendingKeep, rememberPendingKeep, announceKeepOutcome, type KeepOutcome } from './pending';
 import { resetShopShown } from '../lib/shopShown';
-import { archiveRecent, forgetAllRecents, freezeRecent, MAX_RECENTS, recentFor, rememberParcel } from './recents';
+import { archiveRecent, forgetAllRecents, freezeRecent, markRecentDelivered, MAX_RECENTS, recentFor, rememberParcel } from './recents';
 import { noteLink } from './deviceNotes';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
@@ -1629,6 +1629,79 @@ describe('ParcelPage actions', () => {
     expect(screen.queryByText(words)).toBeNull();
     const calls = counted.mock.calls.filter(([action]) => action.startsWith('phone-digits'));
     expect(calls).toEqual([['phone-digits-refused-shown'], ['phone-digits-refused-given', 'error'], ['phone-digits-refused-given', 'success']]);
+  });
+
+  it('asks the owner for the phone digits the parcel’s carrier shows more with, and stays closed if those are refused', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const parcel = { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' } as const;
+    const lookup = testView({ parcel });
+    const without = { ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true as const } };
+    const refused = testView({ parcel: { ...parcel, phoneDigits: '4567', phoneDigitsRefused: true } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: without });
+    mocks.read.mockResolvedValue(without);
+    mocks.changeCarrier.mockResolvedValueOnce({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    const user = userEvent.setup();
+    open();
+    const words = 'JD Logistics shows its scans with the last 4 digits of the recipient’s or sender’s phone.';
+    const prompt = await screen.findByText(words);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Add the digits' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Add the digits' });
+    // It leaves with its animation, as in a browser.
+    for (const part of [sheet, sheet.closest('.sheet-backdrop')!]) part.animate = () => ({ finished: new Promise((resolve) => setTimeout(resolve, 260)) }) as unknown as Animation;
+    expect(sheet).toHaveTextContent(words);
+    expect(sheet).toHaveTextContent('Never shown on shared links.');
+    await user.type(within(sheet).getByRole('textbox', { name: 'Last 4 digits of the phone number' }), '4567');
+    await user.click(within(sheet).getByRole('button', { name: 'Add the digits' }));
+    expect(mocks.changeCarrier).toHaveBeenLastCalledWith(LINK_ID, OWNER_KEY, { trackingNumber: parcel.trackingNumber, carrier: parcel.carrier, phoneDigits: '4567' });
+    await waitFor(() => expect(screen.queryByText(words)).toBeNull());
+    // The carrier answers later that they are not this parcel's.
+    mocks.read.mockResolvedValue(refused);
+    await user.click(await screen.findByRole('button', { name: /Check now/ }));
+    expect(await screen.findByRole('button', { name: 'Edit the digits' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('phone-digits')))
+      .toEqual([['phone-digits-more-shown'], ['phone-digits-more-given', 'success'], ['phone-digits-refused-shown']]);
+  });
+
+  const digitsLookup = (parcel: Partial<ParcelLinkView['parcel']> = {}, link: Partial<ParcelLinkView['link']> = {}): ParcelLinkView => {
+    const lookup = testView({ parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012', ...parcel } });
+    return { ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true, ...link } };
+  };
+
+  it.each([
+    ['another carrier’s postcode', {}, { inputNeeded: { carrier: 'gls-de', field: 'dpdPostcode' } }, 'Add postcode'],
+    ['a tracking service’s postcode', { providerInputNeeded: { provider: 'Example Tracking', field: 'dpdPostcode' } }, {}, 'Add postcode'],
+    ['another detail for one it refused', { syncError: 'carrier:invalid_input' }, {}, 'Update tracking details'],
+    ['another carrier for a number it refuses', { syncError: 'carrier:refused_number' }, {}, 'Choose another carrier'],
+  ] as const)('asks for no phone digits beside %s', async (_, parcel, link, asked) => {
+    const lookup = digitsLookup(parcel, link);
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    open();
+    expect(await screen.findByRole('button', { name: asked })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull();
+  });
+
+  it.each([
+    ['marked as delivered', markRecentDelivered],
+    ['archived', archiveRecent],
+  ])('asks for no phone digits once its reader has the parcel %s', async (_, put) => {
+    const lookup = digitsLookup();
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    open();
+    expect(await screen.findByRole('button', { name: 'Add the digits' })).toBeInTheDocument();
+    act(() => { put(LINK_ID, true); });
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull());
+  });
+
+  it('asks for no phone digits on a page of someone who only has the link', async () => {
+    const lookup = testView({ owner: false, parcel: { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012' } });
+    mocks.read.mockResolvedValue({ ...lookup, link: { ...lookup.link, phoneDigitsShowMore: true } });
+    open();
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('button', { name: 'Add the digits' })).toBeNull();
   });
 
   it('never offers again the postcode its carrier could not check', async () => {

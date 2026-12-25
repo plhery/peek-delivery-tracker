@@ -60,6 +60,7 @@ import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
 import { cardCheck, cardNotes, parcelCard } from './parcel/parcelCard';
+import { PhoneDigitsMore } from './parcel/PhoneDigitsMore';
 import { postcodeRequest } from './parcel/postcodeRequest';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
@@ -410,9 +411,19 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   const detailAsked = !!key && !frozen && !houseNumberAsked && !digitsField && !requested && !!parcel.trackingNumber
     && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
     && displayed.id === parcel.carrier && !!asking()?.carrierRequirements(parcel.carrier, parcel.trackingNumber).length;
+  // Or it shows its scans only with the digits the lookup was made without (J&T, JD Logistics, BUFFALO), which the server
+  // says: with nothing else asked, on a parcel still followed here. The page asks without waiting for the field, undefined
+  // until the catalog is here.
+  const moreDigitsField = key && !frozen && !marked && !state.archived && link.phoneDigitsShowMore && !requested && !detailAsked
+    && parcel.syncError !== REFUSED_NUMBER ? catalogParts.read()?.phoneDigitsField(parcel) : null;
+  const digitsForm = digitsField ?? moreDigitsField;
+  // An answer takes its ask off the page, and the sheet with it: closed as it comes, the sheet doesn't open by itself when
+  // the carrier later refuses what was given.
   const [addingPostcode, setAddingPostcode] = useState(false);
+  const closePostcode = () => { setAddingPostcode(false); setSaidCarrier(null); };
   const [editingDigits, setEditingDigits] = useState(false);
   const parts = question || requested || digitsSuggested || digitsField ? asking() : null;
+  const digitsParts = editingDigits && digitsForm ? catalogParts.read() : null;
 
   // Archive is among the page's actions once the journey is over; before then, and once they are gone, at its foot.
   const archiveInRow = !afterwards && (final || frozen);
@@ -576,6 +587,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
         {parts && requested && !question && <parts.PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
         {parts && digitsField && <parts.PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
         {parts && digitsSuggested && <parts.PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
+        {moreDigitsField !== null && <PhoneDigitsMore parcel={parcel} onAdd={() => { setEditingDigits(true); void catalogParts.insist(); }} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
         {parts && question && <parts.CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
           inputFor={suggestedInput?.carrier} onAsk={askCarrier} onInput={giveInput} />}
@@ -667,9 +679,9 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
       onClose={() => setAlerting(false)} />}
     {parts && addingPostcode && requested && key && <parts.PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
-      onAdded={adopt} onClose={() => { setAddingPostcode(false); setSaidCarrier(null); }} />}
-    {parts && editingDigits && digitsField && key && <parts.PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsField}
-      onChanged={adopt} onClose={() => setEditingDigits(false)} />}
+      onAdded={(next) => { closePostcode(); adopt(next); }} onClose={closePostcode} />}
+    {digitsParts && digitsForm && key && <digitsParts.PhoneDigitsSheet linkId={linkId} ownerKey={key} parcel={parcel} requirement={digitsForm}
+      onChanged={(next) => { setEditingDigits(false); adopt(next); }} onClose={() => setEditingDigits(false)} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}
     {mapOpen && route && <ParcelMapSheet route={route} stage={stage ?? undefined} brand={brand} onClose={() => setMapOpen(false)} />}
     <FeedbackOverlays feedback={feedback} />

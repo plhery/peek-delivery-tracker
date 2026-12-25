@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { carrierInfo, carrierRequirements, requirementHelpKey, requirementSatisfied, typedRequirementValue, type CarrierInputRequirement } from '../../lib/carriers';
-import { countDigitsGiven, useDigitsRefusedShown } from '../../lib/phoneDigitsAsk';
+import { countDigitsGiven, useDigitsAskShown } from '../../lib/phoneDigitsAsk';
 import type { ParcelWithEvents } from '../../types';
 import { changeParcelCarrier, parcelLinkErrorKey, type ParcelLinkView } from '../links';
 import { Sheet } from './Sheet';
@@ -15,14 +15,17 @@ export function phoneDigitsField(parcel: Pick<ParcelWithEvents, 'carrier' | 'tra
 /** The parcel's carrier refused the phone digits its owner gave, as a parcel in the deliveries says. */
 export function PhoneDigitsRefused({ parcel, onEdit }: { parcel: ParcelWithEvents; onEdit: () => void }) {
   const { t, locale } = useI18n();
-  useDigitsRefusedShown(parcel.id, true);
+  useDigitsAskShown('refused', parcel.id, true);
   return <div className="detail__input-needed peekp-asked" role="status">
     <p>{t('detail.phoneDigitsRefused', { carrier: carrierInfo(parcel.carrier, locale).name, digits: parcel.phoneDigits ?? '' })}</p>
     <button type="button" className="text-button" onClick={onEdit}>{t('detail.editPhoneDigits')}</button>
   </div>;
 }
 
-/** The owner gives other digits: the lookup is asked about again with them, under the same carrier, on this page. */
+/**
+ * The owner gives the digits, or others for those refused: the lookup is asked about again with them, under the same
+ * carrier, on this page.
+ */
 export function PhoneDigitsSheet({ linkId, ownerKey, parcel, requirement, onChanged, onClose }: {
   linkId: string;
   ownerKey: string;
@@ -35,6 +38,8 @@ export function PhoneDigitsSheet({ linkId, ownerKey, parcel, requirement, onChan
   const field = useId();
   const name = carrierInfo(parcel.carrier, locale).name;
   const help = requirementHelpKey(parcel.carrier, requirement);
+  const ask = parcel.phoneDigits ? 'refused' : 'more';
+  const title = t(ask === 'refused' ? 'detail.editPhoneDigits' : 'detail.phoneDigitsAction');
   const [digits, setDigits] = useState('');
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,17 +53,18 @@ export function PhoneDigitsSheet({ linkId, ownerKey, parcel, requirement, onChan
     setError(null);
     try {
       const { view } = await changeParcelCarrier(linkId, ownerKey, { trackingNumber: parcel.trackingNumber, carrier: parcel.carrier, phoneDigits: digits });
-      countDigitsGiven('success');
+      countDigitsGiven(ask, 'success');
       onChanged(view);
       dismiss();
     } catch (reason) {
-      countDigitsGiven('error');
+      countDigitsGiven(ask, 'error');
       setError(t(parcelLinkErrorKey(reason)));
       setWorking(false);
     }
   }
 
-  return <Sheet title={t('detail.editPhoneDigits')} intro={t('detail.phoneDigitsRefused', { carrier: name, digits: parcel.phoneDigits ?? '' })} onClose={onClose}>
+  return <Sheet title={title} onClose={onClose}
+    intro={ask === 'refused' ? t('detail.phoneDigitsRefused', { carrier: name, digits: parcel.phoneDigits! }) : t('detail.phoneDigitsShowsMore', { carrier: name })}>
     {(dismiss) => <form onSubmit={(event) => void send(event, dismiss)} noValidate>
       <div className="peeks-gift">
         <label htmlFor={field}>{locale === 'en' ? requirement.label : t('add.requirement.phoneDigits')}</label>
@@ -71,7 +77,7 @@ export function PhoneDigitsSheet({ linkId, ownerKey, parcel, requirement, onChan
       {error && <p className="sheet__error" role="alert">{error}</p>}
       <div className="peeks__actions">
         <button type="submit" className="button button--primary" disabled={working || !ready} aria-busy={working || undefined}>
-          {t(working ? 'link.postcode.checking' : 'detail.editPhoneDigits', { carrier: name })}
+          {working ? t('link.postcode.checking', { carrier: name }) : title}
         </button>
       </div>
     </form>}

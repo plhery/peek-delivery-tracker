@@ -179,9 +179,10 @@ export function ChangeCarrierSheet({
     setSaving(true);
     setError(null);
     let provider = false;
-    // Other digits for those the parcel's carrier refused.
-    const correctsDigits = ownCarrierRefusedDigits(parcel) && chosenCarrier === parcel.carrier && Boolean(nextPhoneDigits)
-      && nextPhoneDigits !== parcel.phoneDigits;
+    // Digits the parcel's page asked for: others for those its carrier refused, or those it shows more with.
+    const givesDigits = chosenCarrier === parcel.carrier && Boolean(nextPhoneDigits) && nextPhoneDigits !== parcel.phoneDigits;
+    const digitsAsk = !givesDigits ? null : ownCarrierRefusedDigits(parcel) ? 'refused'
+      : !parcel.phoneDigits && parcel.lastSyncedAt && parcel.syncError !== 'carrier:input_required' ? 'more' : null;
     try {
       const change = {
         carrier: chosenCarrier,
@@ -196,13 +197,13 @@ export function ChangeCarrierSheet({
       if (detailsChanged) {
         await onChange(change);
         if (lacksHouseNumber && houseNumber?.trim()) countHouseNumberGiven('change');
-        if (correctsDigits) countDigitsGiven('success');
+        if (digitsAsk) countDigitsGiven(digitsAsk, 'success');
       }
       provider = true;
       if (normalizedProviderPostcode) await onChange({ ...change, providerPostcode: normalizedProviderPostcode });
       onClose();
     } catch (reason) {
-      if (correctsDigits && !provider) countDigitsGiven('error');
+      if (digitsAsk && !provider) countDigitsGiven(digitsAsk, 'error');
       setError({ message: userErrorMessage(reason, t, 'detail.changeCarrierFailed'), provider });
       setSaving(false);
     }

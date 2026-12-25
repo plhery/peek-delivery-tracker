@@ -538,6 +538,21 @@ describe('shipment details', () => {
     expect(screen.getByText(/More information is needed/)).toBeInTheDocument();
   });
 
+  it('says that the parcel’s carrier shows more with the phone digits it was saved without, counted once, and opens the editor', async () => {
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
+    const without = { carrier: 'jd-logistics', trackingNumber: 'JD0123456789012', lastSyncedAt: '2026-09-12T10:00:00Z' } as const;
+    const words = /JD Logistics shows its scans with the last 4 digits/;
+    const view = show(without);
+    expect(screen.getByText(words)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Add the digits' }));
+    expect(within(screen.getByRole('dialog', { name: 'Change carrier' })).getByRole('textbox', { name: /^Last 4 digits/ })).toHaveValue('');
+    expect(tracked.mock.calls.filter(([action]) => action.startsWith('phone-digits'))).toEqual([['phone-digits-more-shown']]);
+    view.unmount();
+    show({ ...without, phoneDigits: '0123' });
+    expect(screen.queryByText(words)).not.toBeInTheDocument();
+  });
+
   it('asks again to check the postcode a provider was sent and asked for one all the same, in the carrier’s field', async () => {
     const view = show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB',
       providerInputNeeded: { provider: 'Ship24', field: 'dpdPostcode', refusedPostcode: '1234 AB' } });

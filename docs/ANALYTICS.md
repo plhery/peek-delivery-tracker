@@ -257,7 +257,8 @@ are virtual names, never real URLs.
   (`spot`): Add in the deliveries (`add`), the web's front door (`door`), the parcel's page (`page`, shown only) or the
   carrier change it opens (`change`). Phone digits a parcel's own carrier refused (J&T China and Mexico, JD) count as
   its page says so (`phone-digits-refused-shown`, once per page) and as others are given
-  (`phone-digits-refused-given`, by outcome). Sharing a parcel from an account counts under the
+  (`phone-digits-refused-given`, by outcome); on the web, so do the digits a carrier shows more with, on the page of a
+  parcel that has none (`phone-digits-more-shown`, `phone-digits-more-given`). Sharing a parcel from an account counts under the
   same names. On the web, a browser's alerts that fail to turn on say why in one word
   (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), no push
   in this browser (`unsupported`), a service worker not ready in time (`worker`), a

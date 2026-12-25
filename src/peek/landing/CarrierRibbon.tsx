@@ -1,4 +1,4 @@
-import { useRef, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
@@ -32,6 +32,15 @@ export function CarrierRibbon() {
   // The page arrives with one line of trucks, standing. Once it is live the line stands twice in the lane and rolls:
   // the second takes over where the first leaves.
   const rolling = useSyncExternalStore(never, () => true, () => false);
+  // Only the trucks in sight ride: a phone shows four of the thirty-two, and moves each one that rides in every frame.
+  useEffect(() => {
+    if (!road.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((trucks) => {
+      for (const { target, isIntersecting } of trucks) target.toggleAttribute('data-away', !isIntersecting);
+    }, { root: road.current, rootMargin: '0px 40px' });
+    for (const truck of road.current.querySelectorAll('.door-ribbon__truck')) observer.observe(truck);
+    return () => observer.disconnect();
+  }, [rolling]);
   const carriers = RIBBON_CARRIERS.map((id) => landingCarrier(id, locale));
   return <div className="door-ribbon">
     <p className="door-ribbon__caption">{t('landing.ribbon.caption', { first: carriers[0].name, last: landingCarrier('usps', locale).name })}</p>

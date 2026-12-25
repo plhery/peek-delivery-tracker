@@ -45,4 +45,15 @@ describe('CarrierRibbon', () => {
     scroll(road, 0);
     expect(road).toHaveAttribute('data-paused');
   });
+
+  it('a truck rides only while it is in sight', () => {
+    render(<CarrierRibbon />);
+    const trucks = screen.getByRole('img', { name: /^Works with/ }).querySelectorAll('.door-ribbon__truck');
+    const riding = () => [...trucks].filter((truck) => !truck.hasAttribute('data-away')).length;
+    for (const truck of trucks) scroll(truck, 0);
+    expect(riding()).toBe(0);
+    scroll(trucks[RIBBON_CARRIERS.length], 1);
+    expect(riding()).toBe(1);
+    expect(trucks[RIBBON_CARRIERS.length]).not.toHaveAttribute('data-away');
+  });
 });

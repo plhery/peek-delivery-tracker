@@ -59,7 +59,7 @@
     "check": "node scripts/check.mjs",
     "lint": "node scripts/lint.mjs",
     "lint:frontend": "npm run lint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit --incremental false",
     "validate:production-config": "node scripts/validate-production-config.mjs",
     "shop-rules:sign": "node scripts/sign-shop-rules.mjs"
   },

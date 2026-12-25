@@ -97,6 +97,17 @@ describe.runIf(activeRequirements('planzer', '528170049361725').length)('Planzer
     expect(read(`Sendungsnummer: 52817.0049361725\n${page('47182935')}`)).toContainEqual(['528170049361725', undefined]);
   });
 
+  it('gives a number printed whole the link that names it whole', () => {
+    // Planzer's own prefix and twelve digits, and one it follows only by its link; both synthetic.
+    for (const number of ['91346097000049361725', '9999049361725']) {
+      const link = page(number);
+      const alone = read(link);
+      expect(alone).toEqual([[number, expect.stringContaining('synthetic-token-0')]]);
+      expect(read(`Sendungsnummer: ${number}\n${link}`), number).toEqual(alone);
+      expect(read(`${link}\nSendungsnummer: ${number}`), number).toEqual(alone);
+    }
+  });
+
   it('gives it to the parcel whose own number the shop gave', async () => {
     const number = '9100000000000000000001';
     const service = new SupabaseServiceClient('https://database.example', 'service-key');

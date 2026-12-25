@@ -472,6 +472,8 @@ const CANDIDATE_PATTERNS = TRACKING_CANDIDATE_PATTERNS.map((pattern) => new RegE
  * number; each line is read on its own, so numbers on neighbouring lines
  * never run together. A link or a candidate met again reads as it did the
  * first time, so each is read once: detection reads a candidate in capitals.
+ * A number written before its carrier's link takes what the link alone holds,
+ * the token of a private page and the delivery postcode.
  * A candidate holds a digit: some carriers' shapes also fit a word,
  * "additional" for one, and a word in a message is not a number. A percent
  * escape is no part of a number, in a link the parser read as text or in the
@@ -487,7 +489,11 @@ export function numbersInText(text: string): NumberInText[] {
   const found = new Map<string, NumberInText>();
   const keep = (match: TrackingInputMatch) => {
     const normalized = normalizeTrackingNumber(match.trackingNumber);
-    if (normalized && !found.has(normalized)) found.set(normalized, { normalized, match });
+    const first = found.get(normalized)?.match;
+    if (normalized && !first) found.set(normalized, { normalized, match });
+    else if (first?.source === 'text' && match.source === 'link' && match.carrier === first.carrier && (match.trackingUrl || match.postcode)) {
+      found.set(normalized, { normalized, match: { ...first, trackingUrl: match.trackingUrl, postcode: match.postcode } });
+    }
   };
   const links = new Set<string>();
   const detections = new Map<string, CarrierDetection>();

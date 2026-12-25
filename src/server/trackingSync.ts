@@ -1869,7 +1869,14 @@ const UNANNOUNCED_PHRASES = [
   'unknown tracking number',
 ];
 
+/**
+ * Whether a failed lookup is the answer that the number is not known yet. An error of the scraper says so by its kind,
+ * whatever its status: a carrier whose tracker has moved answers 404 too, and that says nothing of the parcel. Only an
+ * error without a kind is read by its status and its words.
+ */
 export function isUnannouncedTrackingError(error: unknown): boolean {
+  const kind = carrierErrorKind(error);
+  if (kind) return kind === 'not_found';
   const seen = new Set<unknown>();
   let current = error;
   while (current && !seen.has(current)) {

@@ -63,7 +63,7 @@ import { healthStepRecorder } from './trackingHealth';
 import { hostStepRecorder, markLookup, unmarkLookups } from './stepRecorder';
 import { RoyalBrowserPaused, withRoyalBrowserAdmission } from './royalBrowserAdmission';
 import { leftScheduleUnseen, unseenFor } from './unseenLookup';
-import { BudgetExceededError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError } from 'universal-parcel-scraper';
+import { BudgetExceededError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { lookupPostcode } from '../test/lookupPostcode';
 import { doubled, s10 } from '../test/trackingNumbers';
@@ -954,6 +954,17 @@ describe('tracking event normalization', () => {
     const cause = Object.assign(new Error('provider response'), { status: 404 });
     expect(isUnannouncedTrackingError(new Error('lookup failed', { cause }))).toBe(true);
     expect(isUnannouncedTrackingError(new Error('network down'))).toBe(false);
+  });
+
+  it.each([
+    ['a number the carrier does not know', new NotFoundError('Swiss Post'), true],
+    ['the same behind a wrapper', new Error('lookup failed', { cause: new NotFoundError('Swiss Post') }), true],
+    ['a tracker that has moved', new TransportError('Swiss Post', 'Swiss Post’s tracker is not where it was', { status: 404 }), false],
+    ['the same behind a wrapper', new Error('lookup failed', { cause: new TransportError('Swiss Post', undefined, { status: 404 }) }), false],
+    ['an answer for another parcel', new SchemaError('UPS', 'UPS did not return the requested parcel'), false],
+    ['a challenge met after a miss', new ChallengeError('Swiss Post', undefined, { cause: new NotFoundError('Swiss Post') }), false],
+  ] as const)('goes by the kind of a carrier error, not its status or words: %s', (_case, error, unannounced) => {
+    expect(isUnannouncedTrackingError(error)).toBe(unannounced);
   });
 });
 
@@ -10005,6 +10016,7 @@ describe('TrackingSyncService', () => {
     ['answers inconclusively', () => new IndeterminateError('Swiss Post', 'Swiss Post returned an inconclusive response'), null],
     ['answers inconclusively behind a wrapper', () => new Error('lookup failed', { cause: new IndeterminateError('Swiss Post') }), null],
     ['gets a server error', () => new UpstreamHttpError('Swiss Post', 502), 'transport'],
+    ['finds the tracker moved', () => new TransportError('Swiss Post', undefined, { status: 404 }), 'transport'],
     // The first carrier error in the chain decides: running out of time is not an answer.
     ['runs out of budget after an inconclusive step',
       () => new BudgetExceededError('Swiss Post', 45_000, { cause: new IndeterminateError('Swiss Post') }), 'transport'],
@@ -10289,9 +10301,12 @@ describe('TrackingSyncService', () => {
     expect(await probe('2026-09-10T10:00:00Z')).toMatchObject({ carrier: 'colis-prive', unlisted: true, misses: 1 });
     // A check that does not ask it again keeps what it said.
     expect(await probe('2026-09-10T10:10:00Z')).toMatchObject({ at: '2026-09-10T10:00:00.000Z', unlisted: true });
-    // A site that is down says nothing of the parcel.
+    // A site that is down says nothing of the parcel, nor does one whose tracker has moved.
     partner = () => { throw new ChallengeError('Colis Privé'); };
     expect(await probe('2026-09-10T11:00:00Z')).not.toHaveProperty('unlisted');
+    partner = () => { throw new TransportError('Colis Privé', undefined, { status: 404 }); };
+    expect(await probe('2026-09-10T15:00:00Z')).toMatchObject({ at: '2026-09-10T15:00:00.000Z' });
+    expect((parcel.carrier_data as JsonObject).delivery_probe).not.toHaveProperty('unlisted');
     partner = () => { throw new NotFoundError('Colis Privé'); };
     expect(await probe('2026-09-10T20:00:00Z')).toMatchObject({ unlisted: true });
     partner = () => ({ status: 'pending', current_stage: 'registered', last_update: '2026-09-10T19:00:00+02:00', timezone: 'Europe/Paris',
@@ -10333,6 +10348,8 @@ describe('TrackingSyncService', () => {
     expect(await probe('2026-09-10T10:10:00Z')).toMatchObject({ at: '2026-09-10T10:00:00.000Z', listed: true, import_charges: charges });
     partner = () => { throw new ChallengeError('Poste Italiane'); };
     expect(await probe('2026-09-10T12:00:00Z')).toMatchObject({ at: '2026-09-10T12:00:00.000Z', listed: true, held: true, import_charges: charges });
+    partner = () => { throw new TransportError('Poste Italiane', undefined, { status: 404 }); };
+    expect(await probe('2026-09-10T20:00:00Z')).toMatchObject({ at: '2026-09-10T20:00:00.000Z', listed: true, held: true, import_charges: charges });
     // Paid, they are no longer asked for.
     partner = () => ({ ...announced, import_charges: { ...charges, paid: true } });
     const paid = await probe('2026-09-11T10:00:00Z');

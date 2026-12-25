@@ -1471,7 +1471,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   6 h, then 12 h, then daily, whatever the origin's news, and 5 min after a refresh by hand.
   So is one that withholds its scans (`tracking_withheld`).
   A partner that does not know the item yet, or answers inconclusively, is not
-  reported as `provider_failed`; its network failures and server errors still are.
+  reported as `provider_failed`; its network failures and server errors still are, and so is a
+  tracker that has moved. The scraper's kind of the error tells them apart, not its status: both can be a 404.
 - A parcel filed under a carrier only universal providers track has no origin adapter to name
   a partner, but the provider can (the next number it gives, DPD Poland's for a Z-Leading
   parcel). That partner is asked the same way, at the same gaps, and once adopted answers for

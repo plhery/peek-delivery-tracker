@@ -1,8 +1,9 @@
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, cp, glob, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { brotliCompress, constants } from 'node:zlib';
+import nextConfig from '../next.config.ts';
 
 const compress = promisify(brotliCompress);
 
@@ -38,11 +39,27 @@ export async function dropTraces(directory) {
   return names.length;
 }
 
+/**
+ * The files of the project under `root` that match `patterns` and that the server's folder lacks. The build says nothing
+ * of a pattern it reads otherwise, and the server would only miss the files once it needs them.
+ */
+export async function leftOut(root, standalone, patterns) {
+  const missing = [];
+  for await (const name of glob(patterns, { cwd: root })) {
+    await access(join(standalone, name)).catch(() => missing.push(name));
+  }
+  return missing.sort();
+}
+
 async function main() {
   const root = resolve(import.meta.dirname, '..');
   const standalone = resolve(root, '.next/standalone');
   const standaloneNext = resolve(standalone, '.next');
 
+  const missing = await leftOut(root, standalone, Object.values(nextConfig.outputFileTracingIncludes).flat());
+  if (missing.length > 0) {
+    throw new Error(`The build left out ${missing.length} files next.config.ts ships with the server, such as ${missing.slice(0, 3).join(', ')}`);
+  }
   await mkdir(standaloneNext, { recursive: true });
 
   for (const [source, destination] of [

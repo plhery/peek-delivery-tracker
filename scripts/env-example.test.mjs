@@ -8,8 +8,8 @@ import { describe, it } from 'node:test';
 const root = path.resolve(import.meta.dirname, '..');
 const example = readFileSync(path.join(root, '.env.example'), 'utf8').split('\n');
 
-// Set by Node, Next.js or the build, never by a server's environment file.
-const NOT_SETTINGS = new Set(['NEXT_RUNTIME', 'NODE_ENV', 'PEEK_BUILD_DAY']);
+// Set by Node, Next.js, CI or the build, never by a server's environment file.
+const NOT_SETTINGS = new Set(['BUILD_WITHOUT_TYPES', 'CI', 'NEXT_RUNTIME', 'NODE_ENV', 'PEEK_BUILD_DAY']);
 
 const REQUIRED = [
   'SUPABASE_URL',

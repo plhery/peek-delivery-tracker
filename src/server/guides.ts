@@ -6,7 +6,7 @@ import { guidePath } from '../guides/paths';
 import { GUIDE_LANGUAGES, type GuideLanguage } from '../lib/locale';
 import { pageFiles } from './pageFiles';
 
-const files = pageFiles((language, id) => path.join(process.cwd(), 'content', 'guides', id, `${language}.md`), parseGuide);
+const files = pageFiles((language, id) => path.join(/* turbopackIgnore: true */ process.cwd(), 'content', 'guides', id, `${language}.md`), parseGuide);
 
 /** The guides of a language, in the order the site shows them. */
 export function guideLinks(locale: GuideLanguage): readonly GuideLink[] {

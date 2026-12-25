@@ -27,7 +27,7 @@ ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run validate:production-config \
-    && npm run build
+    && CI=true npm run build
 # The `migrate` and `check` commands, each one script with its Postgres or mail client (docs/SELF-HOSTING.md).
 RUN node scripts/migrate/bundle.mjs /app/migrate.mjs \
     && node scripts/check/bundle.mjs /app/check.mjs

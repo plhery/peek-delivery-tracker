@@ -38,7 +38,7 @@ export function migrationsDirectory(env: NodeJS.ProcessEnv = process.env): strin
 }
 
 async function startsAfterItsServer(file: string): Promise<boolean> {
-  const handle = await open(file, 'r');
+  const handle = await open(/* turbopackIgnore: true */ file, 'r');
   try {
     const buffer = Buffer.alloc(64);
     const { bytesRead } = await handle.read(buffer, 0, buffer.length, 0);
@@ -55,7 +55,8 @@ export async function checkMigrations(
 ): Promise<(MigrationGap & { behind: boolean }) | UncheckedMigrations> {
   let names: string[];
   try {
-    names = (await readdir(directory)).filter((file) => file.endsWith('.sql')).map((file) => file.slice(0, -4)).sort();
+    // The image carries the folder itself (Dockerfile): left to find it here, the build would ship the whole project.
+    names = (await readdir(/* turbopackIgnore: true */ directory)).filter((file) => file.endsWith('.sql')).map((file) => file.slice(0, -4)).sort();
   } catch {
     names = [];
   }

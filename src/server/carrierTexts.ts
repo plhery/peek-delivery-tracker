@@ -7,7 +7,7 @@ import { isLocale, PAGE_LANGUAGES, SUPPORTED_LOCALES, type PageAddresses, type P
 import { pageFiles } from './pageFiles';
 
 // `./carriers` is the scraper's list of every carrier Peek tracks; this is the few with a page of their own.
-const files = pageFiles((language, id) => path.join(process.cwd(), 'content', 'carriers', id, `${language}.md`), parseCarrierText);
+const files = pageFiles((language, id) => path.join(/* turbopackIgnore: true */ process.cwd(), 'content', 'carriers', id, `${language}.md`), parseCarrierText);
 
 /** The carriers with a page in a language, in the order the site shows them. */
 export function carrierLinks(locale: PageLanguage): readonly CarrierLink[] {

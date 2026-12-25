@@ -8,9 +8,13 @@ const nextConfig: NextConfig = {
   // OCR runs in a file-backed worker outside Next's import graph. Include its
   // model and Node WASM runtime so the standalone server can start it locally.
   // Playwright reads its browser list from a path it computes, which Turbopack
-  // does not trace.
+  // does not trace. The standalone server is one folder for every route, so one
+  // route brings them, and the scraper's files no other lists: tens of thousands
+  // in the list of every route took the build as long as compiling. The build
+  // fails when one of them is left out (scripts/prepare-standalone.mjs).
+  outputFileTracingExcludes: { '/*': ['./node_modules/universal-parcel-scraper/**/*'] },
   outputFileTracingIncludes: {
-    '/*': [
+    '/health/live': [
       './node_modules/playwright-core/browsers.json',
       './node_modules/universal-parcel-scraper/dist/**/*',
       './node_modules/universal-parcel-scraper/data/**/*',
@@ -36,7 +40,13 @@ const nextConfig: NextConfig = {
   // Link previews may use browser-like user agents and only inspect the head.
   // Keep social metadata in the initial HTML for every client.
   htmlLimitedBots: /.*/,
+  typescript: {
+    // The browser journeys' builds in CI (ci.yml), whose types `npm run typecheck` checks once for all.
+    ignoreBuildErrors: process.env.BUILD_WITHOUT_TYPES === 'true',
+  },
   experimental: {
+    // CI's builds and the image's start from nothing and keep nothing for the next one.
+    turbopackFileSystemCacheForBuild: !process.env.CI,
     // Keep the server's production stack traces actionable.
     serverSourceMaps: true,
   },

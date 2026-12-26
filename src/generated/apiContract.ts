@@ -474,7 +474,17 @@ export const CARRIER_CAPABILITIES = {
       "CN"
     ],
     "trackingSearchUrl": "https://global.cainiao.com/detail.htm",
-    "helpUrl": "https://www.cainiao.com/en/about-us-contact-us.html"
+    "helpUrl": "https://www.cainiao.com/en/about-us-contact-us.html",
+    "pageLanguages": [
+      {
+        "en": "/detail.htm?mailNoList=",
+        "de": "/detail.htm?lang=de&mailNoList=",
+        "fr": "/detail.htm?lang=fr-FR&mailNoList=",
+        "it": "/detail.htm?lang=it-IT&mailNoList=",
+        "es": "/detail.htm?lang=es-ES&mailNoList=",
+        "pt": "/detail.htm?lang=pt-PT&mailNoList="
+      }
+    ]
   },
   "sunyou": {
     "displayName": "SunYou",
@@ -910,7 +920,13 @@ export const CARRIER_CAPABILITIES = {
       "DE"
     ],
     "trackingSearchUrl": "https://www.dhl.de/en/privatkunden/dhl-sendungsverfolgung.html",
-    "helpUrl": "https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html"
+    "helpUrl": "https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html",
+    "pageLanguages": [
+      {
+        "en": "dhl.de/en/privatkunden/",
+        "de": "dhl.de/de/privatkunden/"
+      }
+    ]
   },
   "dhl-ecommerce": {
     "displayName": "DHL eCommerce",
@@ -1079,7 +1095,27 @@ export const CARRIER_CAPABILITIES = {
       "UPS Airlines"
     ],
     "trackingSearchUrl": "https://www.ups.com/track",
-    "helpUrl": "https://www.ups.com/gb/en/support/contact-us"
+    "helpUrl": "https://www.ups.com/gb/en/support/contact-us",
+    "pageLanguages": [
+      {
+        "en": "/track?tracknum=",
+        "de": "/track?loc=de_DE&tracknum=",
+        "fr": "/track?loc=fr_FR&tracknum=",
+        "it": "/track?loc=it_IT&tracknum=",
+        "es": "/track?loc=es_ES&tracknum=",
+        "pt": "/track?loc=pt_PT&tracknum=",
+        "pl": "/track?loc=pl_PL&tracknum="
+      },
+      {
+        "en": "ups.com/gb/en/support/",
+        "de": "ups.com/de/de/support/",
+        "fr": "ups.com/fr/fr/support/",
+        "it": "ups.com/it/it/support/",
+        "es": "ups.com/es/es/support/",
+        "pt": "ups.com/pt/pt/support/",
+        "pl": "ups.com/pl/pl/support/"
+      }
+    ]
   },
   "amazon-logistics": {
     "displayName": "Amazon Logistics",
@@ -1454,7 +1490,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "trace.dpd.fr"
         ],
-        "path": "^/(?:fr/trace|trace-particuliers)/([^/?#]+)/?$"
+        "path": "^/(?:[a-z]{2}/trace|trace-particuliers)/([^/?#]+)/?$"
       },
       {
         "domains": [
@@ -1507,7 +1543,17 @@ export const CARRIER_CAPABILITIES = {
       "FR"
     ],
     "trackingSearchUrl": "https://trace.dpd.fr/fr/trace",
-    "helpUrl": "https://www.dpd.com/fr/fr/contact/service-clients/"
+    "helpUrl": "https://www.dpd.com/fr/fr/contact/service-clients/",
+    "pageLanguages": [
+      {
+        "fr": "trace.dpd.fr/fr/",
+        "en": "trace.dpd.fr/en/"
+      },
+      {
+        "fr": "/fr/fr/contact/service-clients/",
+        "en": "/fr/en/contact/customer-service/"
+      }
+    ]
   },
   "mondial-relay": {
     "displayName": "Mondial Relay",
@@ -1731,7 +1777,13 @@ export const CARRIER_CAPABILITIES = {
       "FR"
     ],
     "trackingSearchUrl": "https://www.laposte.fr/outils/suivre-vos-envois",
-    "helpUrl": "https://aide.laposte.fr/nous-contacter"
+    "helpUrl": "https://aide.laposte.fr/nous-contacter",
+    "pageLanguages": [
+      {
+        "fr": "/outils/suivre-vos-envois",
+        "en": "/outils/track-a-parcel"
+      }
+    ]
   },
   "chronopost": {
     "displayName": "Chronopost",
@@ -1849,7 +1901,20 @@ export const CARRIER_CAPABILITIES = {
       "FR"
     ],
     "trackingSearchUrl": "https://www.chronopost.fr/fr/suivi-colis",
-    "helpUrl": "https://www.chronopost.fr/fr/particulier/nous-contacter"
+    "helpUrl": "https://www.chronopost.fr/fr/particulier/nous-contacter",
+    "pageLanguages": [
+      {
+        "fr": "?langue=fr&",
+        "en": "?langue=en&",
+        "de": "?langue=de&",
+        "es": "?langue=es&",
+        "pt": "?langue=pt&"
+      },
+      {
+        "fr": "/fr/particulier/nous-contacter",
+        "en": "/en/private/contact-us"
+      }
+    ]
   },
   "gls-fr": {
     "displayName": "GLS France",
@@ -1868,7 +1933,7 @@ export const CARRIER_CAPABILITIES = {
           "moncolis.gls-france.com",
           "gls-france.com"
         ],
-        "path": "^/fr/([^/?#]+)/?$"
+        "path": "^/(?:fr|en)/([^/?#]+)/?$"
       },
       {
         "domains": [
@@ -1910,7 +1975,13 @@ export const CARRIER_CAPABILITIES = {
       "FR"
     ],
     "trackingSearchUrl": "https://gls-group.com/FR/fr/suivi-colis",
-    "helpUrl": "https://gls-group.com/FR/fr/recevoir-colis/aide/"
+    "helpUrl": "https://gls-group.com/FR/fr/recevoir-colis/aide/",
+    "pageLanguages": [
+      {
+        "fr": "moncolis.gls-france.com/fr/",
+        "en": "moncolis.gls-france.com/en/"
+      }
+    ]
   },
   "colis-prive": {
     "displayName": "Colis Privé",
@@ -1976,7 +2047,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx",
     "helpUrl": "https://colisprive.fr/aide/mon-colis-a-du-retard/",
-    "postcodeTrackingUrlTemplate": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis={trackingNumber}{postcode}&lang=fr"
+    "postcodeTrackingUrlTemplate": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis={trackingNumber}{postcode}&lang=fr",
+    "pageLanguages": [
+      {
+        "fr": "&lang=fr",
+        "en": "&lang=en"
+      },
+      {
+        "fr": "colisprive.fr/aide/mon-colis-a-du-retard/",
+        "en": "colisprive.fr/en/help/my-parcel-is-late-2/"
+      }
+    ]
   },
   "geodis": {
     "displayName": "GEODIS",
@@ -2022,7 +2103,15 @@ export const CARRIER_CAPABILITIES = {
       "GEODIS Distribution & Express",
       "GEODIS E-space"
     ],
-    "helpUrl": "https://geodis.com/fr/nous-contacter"
+    "helpUrl": "https://geodis.com/fr/nous-contacter",
+    "pageLanguages": [
+      {
+        "fr": "#/fr/suivi/",
+        "en": "#/en/suivi/",
+        "es": "#/es/suivi/",
+        "it": "#/it/suivi/"
+      }
+    ]
   },
   "colisweb": {
     "displayName": "Colisweb",
@@ -2609,7 +2698,17 @@ export const CARRIER_CAPABILITIES = {
       "DE"
     ],
     "trackingSearchUrl": "https://gls-group.eu/EU/en/parcel-tracking",
-    "helpUrl": "https://www.gls-pakete.de/glossar-privat/kontaktmoeglichkeiten"
+    "helpUrl": "https://www.gls-pakete.de/glossar-privat/kontaktmoeglichkeiten",
+    "pageLanguages": [
+      {
+        "en": "/EU/en/parcel-tracking",
+        "de": "/DE/de/paketverfolgung"
+      },
+      {
+        "de": "gls-pakete.de/glossar-privat/kontaktmoeglichkeiten",
+        "en": "gls-pakete.de/en/glossary-private/contact-options"
+      }
+    ]
   },
   "delivengo": {
     "displayName": "Delivengo",
@@ -2987,6 +3086,16 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^(?:J?JD\\d{16}|8YDR\\d{9}|\\d{2}[A-Z]{3}\\d{7}A\\d{3})$",
         "url": "https://inpost.co.uk/tracking/result?parcel_code={trackingNumber}"
       }
+    ],
+    "pageLanguages": [
+      {
+        "pl": "inpost.pl/sledzenie-przesylek",
+        "en": "inpost.pl/en/find-parcel"
+      },
+      {
+        "pl": "inpost.pl/kontakt",
+        "en": "inpost.pl/en/contact"
+      }
     ]
   },
   "an-post": {
@@ -3094,16 +3203,30 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingUrlTemplate": "https://track.bpost.cloud/",
+    "trackingUrlTemplate": "https://track.bpost.cloud/btr/web/#/home?lang=en",
     "countries": [
       "BE"
     ],
-    "trackingSearchUrl": "https://track.bpost.cloud/",
+    "trackingSearchUrl": "https://track.bpost.cloud/btr/web/#/home?lang=en",
     "helpUrl": "https://www.bpost.be/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace",
     "aliases": [
       "Belgium Post - Bpost",
       "Bpost International",
       "Bpack"
+    ],
+    "pageLanguages": [
+      {
+        "en": "?lang=en",
+        "fr": "?lang=fr",
+        "de": "?lang=de",
+        "nl": "?lang=nl"
+      },
+      {
+        "nl": "/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace",
+        "en": "/en/faq/my-parcel-seems-be-stuck-somewhere-it-has-not-moved-while-track-trace",
+        "fr": "/fr/faq/mon-colis-semble-coince-quelque-part-il-na-pas-bouge-sur-track-trace-depuis-un-moment",
+        "de": "/de/faq/mein-paket-steckt-offenbar-fest-es-bewegt-sich-track-trace-seit-einer-weile-nicht-mehr"
+      }
     ]
   },
   "austrian-post": {
@@ -3160,6 +3283,16 @@ export const CARRIER_CAPABILITIES = {
       "Österreichische Post",
       "Austrian Post (Express)",
       "AustrianPostIntl"
+    ],
+    "pageLanguages": [
+      {
+        "en": "/v2/tnt/en/",
+        "de": "/v2/tnt/de/"
+      },
+      {
+        "de": "post.at/k/c/kontakt",
+        "en": "post.at/en/k/c/contact-us"
+      }
     ]
   },
   "postnord": {
@@ -3558,7 +3691,13 @@ export const CARRIER_CAPABILITIES = {
       "PT"
     ],
     "trackingSearchUrl": "https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx",
-    "helpUrl": "https://www.ctt.pt/ajuda/particulares/apoio-ao-cliente/contactos/formulario-de-contacto"
+    "helpUrl": "https://www.ctt.pt/ajuda/particulares/apoio-ao-cliente/contactos/formulario-de-contacto",
+    "pageLanguages": [
+      {
+        "pt": "/objectSearch.jspx?objects=",
+        "en": "/objectSearch.jspx?request_locale=en&objects="
+      }
+    ]
   },
   "ctt-express": {
     "displayName": "CTT Express",
@@ -3822,6 +3961,14 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?:\\d{15}|EOB\\d{17})$",
         "url": "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm&ChiSono={trackingNumber}&RicercaChiSono=Ricerca&lang=en"
+      }
+    ],
+    "pageLanguages": [
+      {
+        "en": "&lang=en",
+        "it": "&lang=it",
+        "fr": "&lang=fr",
+        "de": "&lang=de"
       }
     ]
   },
@@ -4128,6 +4275,16 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/tracking-status-not-updating.page",
     "aliases": [
       "Postes Canada"
+    ],
+    "pageLanguages": [
+      {
+        "en": "/track-reperage/en/",
+        "fr": "/track-reperage/fr/"
+      },
+      {
+        "en": "/cpc/en/support/kb/tracking/tracking-status-not-updating.page",
+        "fr": "/scp/fr/soutien/bc/reperage/statut-de-suivi-non-mis-a-jour.page"
+      }
     ]
   },
   "purolator": {
@@ -4391,7 +4548,13 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "UNI Express"
     ],
-    "helpUrl": "https://www.uniuni.com/support/"
+    "helpUrl": "https://www.uniuni.com/support/",
+    "pageLanguages": [
+      {
+        "en": "uniuni.com/tracking/",
+        "fr": "uniuni.com/fr/suivi/"
+      }
+    ]
   },
   "landmark-global": {
     "displayName": "Landmark Global",
@@ -5926,11 +6089,11 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       }
     ],
-    "trackingUrlTemplate": "https://www.ems.com.cn/mailtracking/you_jian_cha_xun.html",
+    "trackingUrlTemplate": "https://www.ems.com.cn/queryList",
     "countries": [
       "CN"
     ],
-    "trackingSearchUrl": "https://www.ems.com.cn/mailtracking/you_jian_cha_xun.html",
+    "trackingSearchUrl": "https://www.ems.com.cn/queryList",
     "aliases": [
       "China EMS",
       "China Post Air Mail",
@@ -5995,7 +6158,18 @@ export const CARRIER_CAPABILITIES = {
       "PL"
     ],
     "trackingSearchUrl": "https://tracking.packeta.com/en/",
-    "helpUrl": "https://www.zasilkovna.cz/zakaznicky-servis"
+    "helpUrl": "https://www.zasilkovna.cz/zakaznicky-servis",
+    "pageLanguages": [
+      {
+        "en": "packeta.com/en/",
+        "de": "packeta.com/de/",
+        "fr": "packeta.com/fr/",
+        "es": "packeta.com/es/",
+        "it": "packeta.com/it/",
+        "pt": "packeta.com/pt/",
+        "pl": "packeta.com/pl/"
+      }
+    ]
   },
   "poczta-polska": {
     "displayName": "Poczta Polska",
@@ -6070,7 +6244,17 @@ export const CARRIER_CAPABILITIES = {
       "Allegro Pocztex",
       "Pocztex Kurier"
     ],
-    "helpUrl": "https://www.poczta-polska.pl/kontakt/"
+    "helpUrl": "https://www.poczta-polska.pl/kontakt/",
+    "pageLanguages": [
+      {
+        "en": "?lang=en",
+        "pl": "?lang=pl"
+      },
+      {
+        "pl": "poczta-polska.pl/kontakt/",
+        "en": "poczta-polska.pl/en/kontakt/"
+      }
+    ]
   },
   "bring-posten": {
     "displayName": "Bring",
@@ -6319,7 +6503,17 @@ export const CARRIER_CAPABILITIES = {
       "ES"
     ],
     "trackingSearchUrl": "https://www.correos.es/es/es/herramientas/localizador/envios/detalle",
-    "helpUrl": "https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion"
+    "helpUrl": "https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion",
+    "pageLanguages": [
+      {
+        "es": "/es/es/herramientas/localizador/envios/detalle",
+        "en": "/es/en/tools/tracker/items/details"
+      },
+      {
+        "es": "/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion",
+        "en": "/es/en/customer-service/your-query-your-complaint"
+      }
+    ]
   },
   "yanwen": {
     "displayName": "Yanwen",
@@ -6602,7 +6796,19 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.dhl.com/gb-en/home/tracking.html",
-    "helpUrl": "https://mydhl.express.dhl/gb/en/help-and-support.html"
+    "helpUrl": "https://mydhl.express.dhl/gb/en/help-and-support.html",
+    "pageLanguages": [
+      {
+        "en": "/gb-en/home/tracking/tracking-express.html",
+        "de": "/de-de/home/tracking.html",
+        "it": "/it-it/home/tracking.html"
+      },
+      {
+        "en": "/gb-en/home/tracking.html",
+        "de": "/de-de/home/tracking.html",
+        "it": "/it-it/home/tracking.html"
+      }
+    ]
   },
   "cne": {
     "displayName": "CNE Express",
@@ -6741,7 +6947,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.dpd.com/de/en/empfangen/sendungsverfolgung-und-live-tracking/",
-    "helpUrl": "https://www.dpd.com/de/de/support/empfaenger/"
+    "helpUrl": "https://www.dpd.com/de/de/support/empfaenger/",
+    "pageLanguages": [
+      {
+        "de": "/de/de/support/empfaenger/",
+        "en": "/de/en/support/recipients/"
+      }
+    ]
   },
   "dpd-uk": {
     "displayName": "DPD UK",
@@ -7000,6 +7212,12 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^[A-Z]{5}\\d{15}$",
         "confidence": "low"
+      }
+    ],
+    "pageLanguages": [
+      {
+        "en": "/en/track-your-package/",
+        "fr": "/fr/suivre-un-colis/"
       }
     ]
   },
@@ -7665,7 +7883,21 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://tracktrace.dpd.com.pl/EN/findParcel",
-    "helpUrl": "https://www.dpd.com/pl/pl/obsluga-klienta/"
+    "helpUrl": "https://www.dpd.com/pl/pl/obsluga-klienta/",
+    "pageLanguages": [
+      {
+        "en": "dpd.com.pl/EN/parcelDetails",
+        "pl": "dpd.com.pl/parcelDetails"
+      },
+      {
+        "en": "dpd.com.pl/EN/findParcel",
+        "pl": "dpd.com.pl/findParcel"
+      },
+      {
+        "pl": "/pl/pl/obsluga-klienta/",
+        "en": "/pl/en/customer-service/"
+      }
+    ]
   },
   "emile": {
     "displayName": "Emile Express",
@@ -7771,6 +8003,16 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^PK(\\d{19})(\\d)$",
         "number": "PK-$1-$2"
       }
+    ],
+    "pageLanguages": [
+      {
+        "fr": "/fr/tracking-results/",
+        "en": "/fr/en/tracking-results/"
+      },
+      {
+        "fr": "/fr/contact-us/",
+        "en": "/fr/en/contact-us/"
+      }
     ]
   },
   "gofo-it": {
@@ -7822,7 +8064,17 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.gofo.com/it/tracking-results/",
-    "helpUrl": "https://www.gofo.com/it/contact-us/"
+    "helpUrl": "https://www.gofo.com/it/contact-us/",
+    "pageLanguages": [
+      {
+        "it": "/it/tracking-results/",
+        "en": "/it/en/tracking-results/"
+      },
+      {
+        "it": "/it/contact-us/",
+        "en": "/it/en/contact-us/"
+      }
+    ]
   },
   "abf-freight": {
     "displayName": "ABF Freight",
@@ -8207,7 +8459,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.postaonline.cz/trackandtrace",
-    "helpUrl": "https://www.ceskaposta.cz/kontakty"
+    "helpUrl": "https://www.ceskaposta.cz/kontakty",
+    "pageLanguages": [
+      {
+        "cs": "postaonline.cz/trackandtrace",
+        "en": "postaonline.cz/en/trackandtrace"
+      }
+    ]
   },
   "chit-chats": {
     "displayName": "Chit Chats",
@@ -8319,7 +8577,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.cypruspost.post/en/track-n-trace-results",
-    "helpUrl": "https://www.cypruspost.post/en/faq-track-trace"
+    "helpUrl": "https://www.cypruspost.post/en/faq-track-trace",
+    "trackingUrlTemplate": "https://www.cypruspost.post/en/track-n-trace-results"
   },
   "day-ross": {
     "displayName": "Day & Ross",
@@ -8679,13 +8938,19 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
-        "pattern": "^[2-57]\\d{12}$",
+        "pattern": "^[1-57]\\d{12}$",
         "confidence": "low",
         "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.fancourier.ro/awb-tracking/",
-    "helpUrl": "https://www.fancourier.ro/contact/"
+    "helpUrl": "https://www.fancourier.ro/contact/",
+    "pageLanguages": [
+      {
+        "ro": "/awb-tracking/",
+        "en": "/en/awb-track/"
+      }
+    ]
   },
   "gebrueder-weiss": {
     "displayName": "Gebrüder Weiss",
@@ -8867,7 +9132,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://gls-group.com/ES/es/recibir-paquetes/seguimiento-envio/",
-    "helpUrl": "https://gls-group.com/ES/es/faq/recibir-paquetes/"
+    "helpUrl": "https://gls-group.com/ES/es/faq/recibir-paquetes/",
+    "postcodeTrackingUrlTemplate": "https://mygls.gls-spain.es/e/{trackingNumber}/{postcode}/es"
   },
   "gls-it": {
     "displayName": "GLS Italy",
@@ -8917,7 +9183,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://gls-group.com/IT/it/servizi-online/ricerca-spedizioni/",
-    "helpUrl": "https://gls-group.com/IT/it/servizi-online/contatti/"
+    "helpUrl": "https://gls-group.com/IT/it/servizi-online/contatti/",
+    "pageLanguages": [
+      {
+        "it": "/IT/it/servizi-online/ricerca-spedizioni/",
+        "en": "/IT/en/online-services/track-trace/"
+      }
+    ]
   },
   "jitsu": {
     "displayName": "Jitsu",
@@ -9052,7 +9324,16 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://pasts.lv/izsekot-sutijumu",
-    "helpUrl": "https://pasts.lv/klientu-atbalsts"
+    "helpUrl": "https://pasts.lv/klientu-atbalsts",
+    "pageLanguages": [
+      {
+        "lv": "?locale=lv-LV&",
+        "en": "?locale=en-US&",
+        "de": "?locale=de-DE&",
+        "fr": "?locale=fr-FR&",
+        "es": "?locale=es-ES&"
+      }
+    ]
   },
   "loomis-express": {
     "displayName": "Loomis Express",
@@ -9243,7 +9524,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "t.meest-group.com"
         ],
-        "path": "^/n/([A-Za-z0-9-]{4,40})/?$"
+        "path": "^/(?:[a-z]{2}/)?n/([A-Za-z0-9-]{4,40})/?$"
       },
       {
         "domains": [
@@ -9290,7 +9571,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://t.meest-group.com/n/",
-    "helpUrl": "https://ua.meest.com/contact-center"
+    "helpUrl": "https://ua.meest.com/contact-center",
+    "pageLanguages": [
+      {
+        "uk": "meest-group.com/n/",
+        "en": "meest-group.com/en/n/"
+      }
+    ]
   },
   "mng-kargo": {
     "displayName": "DHL eCommerce Türkiye",
@@ -9505,7 +9792,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.posta.rs/cir/alati/pracenje-posiljke.aspx",
-    "helpUrl": "https://www.posta.rs/cir/korisnicki-servis/kontakt-centar.aspx"
+    "helpUrl": "https://www.posta.rs/cir/korisnicki-servis/kontakt-centar.aspx",
+    "trackingUrlTemplate": "https://www.posta.rs/cir/alati/pracenje-posiljke.aspx"
   },
   "ptt": {
     "displayName": "PTT",
@@ -9620,6 +9908,13 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^[A-Z]{2}\\d{7}$",
         "confidence": "low",
         "standalone": true
+      },
+      {
+        "pattern": "^\\d{9}$",
+        "confidence": "low",
+        "checksum": "rl-carriers",
+        "standalone": true,
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.rlcarriers.com/freight/shipping/shipment-tracing",
@@ -10582,7 +10877,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.econt.com/services/track-shipment",
-    "helpUrl": "https://www.econt.com/client-center"
+    "helpUrl": "https://www.econt.com/client-center",
+    "pageLanguages": [
+      {
+        "bg": "econt.com/services/",
+        "en": "econt.com/en/services/"
+      }
+    ]
   },
   "elta": {
     "displayName": "ELTA Hellenic Post",
@@ -10657,7 +10958,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.elta.gr/track",
-    "helpUrl": "https://www.elta.gr/contact"
+    "helpUrl": "https://www.elta.gr/contact",
+    "pageLanguages": [
+      {
+        "el": "elta.gr/track",
+        "en": "elta.gr/en/track"
+      }
+    ]
   },
   "express-one": {
     "displayName": "Express One",
@@ -10843,7 +11150,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{3}9\\d{8}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.general-overnight.com/deu_de/versenden/sendungsverfolgung.html",
     "helpUrl": "https://www.general-overnight.com/deu_de/online-services/kontakt.html"
   },
@@ -10956,7 +11269,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://posiljka.posta.hr/",
-    "helpUrl": "https://www.posta.hr/kontakt-centar"
+    "helpUrl": "https://www.posta.hr/kontakt-centar",
+    "pageLanguages": [
+      {
+        "hr": "posta.hr/hr/",
+        "en": "posta.hr/en/"
+      }
+    ]
   },
   "instabox": {
     "displayName": "Instabox",
@@ -11005,7 +11324,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://track.instabox.com/en",
-    "helpUrl": "https://instabox.com/en-SE/help"
+    "helpUrl": "https://instabox.com/en-SE/help",
+    "trackingUrlTemplate": "https://track.instabox.com/en"
   },
   "lietuvos-pastas": {
     "displayName": "Lietuvos paštas",
@@ -11712,7 +12032,20 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://vintedgo.com/en/tracking?region=europe",
-    "helpUrl": "https://vintedgo.com/fr/faq?country=fr&region=europe"
+    "helpUrl": "https://vintedgo.com/fr/faq?country=fr&region=europe",
+    "pageLanguages": [
+      {
+        "en": "vintedgo.com/en/tracking",
+        "fr": "vintedgo.com/fr/tracking",
+        "es": "vintedgo.com/es/tracking",
+        "pt": "vintedgo.com/pt/tracking"
+      },
+      {
+        "en": "?region=europe",
+        "es": "?country=es&region=europe",
+        "pt": "?country=pt&region=europe"
+      }
+    ]
   },
   "cacesa": {
     "displayName": "CACESA",
@@ -12664,7 +12997,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.bgpost.bg/postal-services/track-package",
-    "helpUrl": "https://www.bgpost.bg/contacts"
+    "helpUrl": "https://www.bgpost.bg/contacts",
+    "pageLanguages": [
+      {
+        "bg": "bgpost.bg/postal-services/",
+        "en": "bgpost.bg/en/postal-services/"
+      }
+    ]
   },
   "burd-delivery": {
     "displayName": "Burd Delivery",
@@ -12938,7 +13277,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://postserv.post.gov.tw/pstmail/main_mail.html",
-    "helpUrl": "https://www.post.gov.tw/post/internet/Customer_service/default.jsp"
+    "helpUrl": "https://www.post.gov.tw/post/internet/Customer_service/default.jsp",
+    "trackingUrlTemplate": "https://postserv.post.gov.tw/pstmail/main_mail.html"
   },
   "citylink-express": {
     "displayName": "City-Link Express",
@@ -13657,7 +13997,17 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://activetracing.dhl.com/",
-    "helpUrl": "https://www.dhl.com/de-en/home/freight/help-center-for-european-road-and-rail.html"
+    "helpUrl": "https://www.dhl.com/de-en/home/freight/help-center-for-european-road-and-rail.html",
+    "pageLanguages": [
+      {
+        "de": "&l=DE&",
+        "en": "&l=EN&",
+        "fr": "&l=FR&",
+        "es": "&l=ES&",
+        "it": "&l=IT&",
+        "pl": "&l=PL&"
+      }
+    ]
   },
   "direct-freight-express": {
     "displayName": "Direct Freight Express",
@@ -14301,7 +14651,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.ids-logistik.de/de/sendungsverfolgung",
-    "helpUrl": "https://www.ids-logistik.de/de/hilfe"
+    "helpUrl": "https://www.ids-logistik.de/de/hilfe",
+    "trackingUrlTemplate": "https://www.ids-logistik.de/de/sendungsverfolgung"
   },
   "imile": {
     "displayName": "iMile",
@@ -14571,7 +14922,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{9}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.jadlog.com.br/jadlog/home",
@@ -14650,7 +15002,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.jne.co.id/tracking-package",
-    "helpUrl": "https://www.jne.co.id/bantuan"
+    "helpUrl": "https://www.jne.co.id/bantuan",
+    "trackingUrlTemplate": "https://www.jne.co.id/tracking-package"
   },
   "kazpost": {
     "displayName": "Kazpost",
@@ -15031,7 +15384,14 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:(?:en|ar)/)?Track/TrackShipment/(\\d+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[34]\\d{8}$",
+        "confidence": "low",
+        "standalone": true,
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.naqelexpress.com/en/sa/tracking/",
     "helpUrl": "https://www.naqelexpress.com/en/sa/Complaints/reach-us/"
   },
@@ -15361,7 +15721,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.overseas.hr/hr",
-    "helpUrl": "https://www.overseas.hr/hr/overseas-express/kontakt"
+    "helpUrl": "https://www.overseas.hr/hr/overseas-express/kontakt",
+    "trackingUrlTemplate": "https://www.overseas.hr/hr"
   },
   "palletways": {
     "displayName": "Palletways",
@@ -15987,7 +16348,15 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.raben-group.com/",
-    "helpUrl": "https://www.raben-group.com/contact"
+    "helpUrl": "https://www.raben-group.com/contact",
+    "pageLanguages": [
+      {
+        "en": "&Language=EN",
+        "de": "&Language=DE",
+        "pl": "&Language=PL",
+        "it": "&Language=IT"
+      }
+    ]
   },
   "ram-hand-to-hand": {
     "displayName": "RAM Hand-to-Hand Couriers",
@@ -16326,7 +16695,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.serpost.com.pe/Cliente/SegumientoLinea",
-    "helpUrl": "https://www.gob.pe/institucion/serpost/contacto-y-numeros-de-emergencias"
+    "helpUrl": "https://www.gob.pe/institucion/serpost/contacto-y-numeros-de-emergencias",
+    "trackingUrlTemplate": "https://www.serpost.com.pe/Cliente/SegumientoLinea"
   },
   "servientrega": {
     "displayName": "Servientrega",
@@ -16542,7 +16912,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.sicepat.com/",
-    "helpUrl": "https://ekspres.sicepat.com/company/contact"
+    "helpUrl": "https://ekspres.sicepat.com/company/contact",
+    "trackingUrlTemplate": "https://www.sicepat.com/"
   },
   "skynet-worldwide": {
     "displayName": "SkyNet Worldwide Express",
@@ -16789,7 +17160,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Santiago",
     "tracking": {
       "mode": "automatic",
-      "adapter": "starken"
+      "adapter": "starken",
+      "recognitionRank": 372
     },
     "trackingUrlTemplate": "https://www.starken.cl/seguimiento?codigo={trackingNumber}",
     "linkRules": [
@@ -16809,7 +17181,14 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/seguimiento/(\\d+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^2[6-9]\\d{7}$",
+        "confidence": "low",
+        "standalone": true,
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.starken.cl/seguimiento",
     "helpUrl": "https://www.starken.cl/centro-ayuda"
   },
@@ -17152,8 +17531,14 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:101|733)\\d{13}$",
+        "pattern": "^101\\d{13}$",
         "confidence": "low",
+        "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^733\\d{13}$",
+        "confidence": "low",
+        "preferred": true,
         "servedCountryLookupsOnly": true
       }
     ],
@@ -17618,7 +18003,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://strefaklienta.pekaes.geodis.pl/en/",
-    "helpUrl": "https://geodis.com/pl-pl/skontaktuj-sie-z-nami"
+    "helpUrl": "https://geodis.com/pl-pl/skontaktuj-sie-z-nami",
+    "pageLanguages": [
+      {
+        "en": "geodis.pl/en/",
+        "pl": "geodis.pl/pl/"
+      }
+    ]
   },
   "gzyl": {
     "displayName": "GZYL",
@@ -17791,10 +18182,20 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^[BU]P\\d{16}(?:P\\d)?$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^000\\d{7}MM$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "http://106.53.64.22:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://106.53.64.22:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://106.53.64.22:8082/trackIndex.htm",
+    "trackingUrlForms": [
+      {
+        "pattern": "^(000\\d{7}MM)$",
+        "number": "JRT$1"
+      }
+    ]
   },
   "ktd": {
     "displayName": "KTD",
@@ -18823,7 +19224,14 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://mailamericas.com/",
-    "helpUrl": "https://mailamericas.com/help-center"
+    "helpUrl": "https://mailamericas.com/help-center",
+    "pageLanguages": [
+      {
+        "es": "mailamericas.com/tracking",
+        "en": "mailamericas.com/en/tracking",
+        "pt": "mailamericas.com/pt/tracking"
+      }
+    ]
   },
   "139express": {
     "displayName": "139 Express",
@@ -19815,16 +20223,17 @@ export const CARRIER_CAPABILITIES = {
       ],
       "recognitionRank": 521
     },
-    "trackingUrlTemplate": "https://www.jtexpress.com.cn/service.html?indexIpt={trackingNumber}",
+    "trackingUrlTemplate": "https://www.jtexpress.com.cn/distM/serviceSearch.html?waybill={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "www.jtexpress.com.cn",
           "jtexpress.com.cn"
         ],
-        "pathPattern": "^/service\\.html$",
+        "pathPattern": "^/(?:service|distM/serviceSearch)\\.html$",
         "params": [
-          "indexIpt"
+          "indexIpt",
+          "waybill"
         ]
       }
     ],
@@ -21144,7 +21553,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://spx.com.br/track",
-    "helpUrl": "https://help.shopee.com.br/portal/4/article/141507"
+    "helpUrl": "https://help.shopee.com.br/portal/4/article/141507",
+    "pageLanguages": [
+      {
+        "pt": "spx.com.br/track",
+        "en": "spx.com.br/en/track"
+      }
+    ]
   },
   "sri-lanka-post": {
     "displayName": "Sri Lanka Post",
@@ -23938,13 +24353,19 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "rastreo.forzadelivery.com"
         ],
-        "path": "^/(FD\\d+)/?$"
+        "path": "^/(FD\\d+|\\d{8})/?$"
       }
     ],
     "detectionRules": [
       {
         "pattern": "^FD(?:\\d{6,8}|\\d{8}1)$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^[45]\\d{7}$",
+        "confidence": "low",
+        "standalone": true,
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://rastreo.forzadelivery.com/",
@@ -24737,7 +25158,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://track.budbee.com/en",
-    "helpUrl": "https://budbee.com/customer-service/"
+    "helpUrl": "https://budbee.com/customer-service/",
+    "trackingUrlTemplate": "https://track.budbee.com/en"
   },
   "bussgods": {
     "displayName": "Bussgods",
@@ -26167,7 +26589,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.packlink.es/seguimiento-envios/",
-    "helpUrl": "https://support.packlink.com/hc/es-es"
+    "helpUrl": "https://support.packlink.com/hc/es-es",
+    "trackingUrlTemplate": "https://www.packlink.es/seguimiento-envios/"
   },
   "dpd-be": {
     "displayName": "DPD Belgium",
@@ -26218,7 +26641,14 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.dpd.com/be/en/receiving/track-trace/",
-    "helpUrl": "https://www.dpd.com/be/en/contact/"
+    "helpUrl": "https://www.dpd.com/be/en/contact/",
+    "pageLanguages": [
+      {
+        "en": "?lang=en&",
+        "fr": "?lang=fr&",
+        "nl": "?lang=nl&"
+      }
+    ]
   },
   "js-express": {
     "displayName": "JS Express",
@@ -26405,7 +26835,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.gomwd.com/track-a-shipment",
-    "helpUrl": "https://www.gomwd.com/contact-us"
+    "helpUrl": "https://www.gomwd.com/contact-us",
+    "trackingUrlTemplate": "https://www.gomwd.com/track-a-shipment"
   },
   "citymail": {
     "displayName": "CityMail",
@@ -26712,7 +27143,7 @@ export const CARRIER_CAPABILITIES = {
           "www.m-one.rs"
         ],
         "pathPattern": "^/(?:en)?/?$",
-        "query": "^([A-Z]{2}\\d{9}RS|RS\\d{12,13})$"
+        "query": "^([A-Z]{2}\\d{9}RS|RS\\d{12,13}|605\\d{7})$"
       }
     ],
     "detectionRules": [
@@ -26724,6 +27155,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^[A-Z]{2}\\d{9}RS$",
         "confidence": "low",
         "checksum": "s10"
+      },
+      {
+        "pattern": "^605\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://m-one.rs/en",
@@ -27053,7 +27489,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.dpd.pt"
         ],
-        "pathPattern": "^/(?:pt|en)/?$",
+        "pathPattern": "^/(?:pt|en|fr)/?$",
         "params": [
           "reference"
         ]
@@ -27095,7 +27531,14 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://tracking.dpd.pt/pt",
-    "helpUrl": "https://www.dpd.com/pt/pt/faq/a-minha-encomenda-ainda-nao-chegou-e-agora/"
+    "helpUrl": "https://www.dpd.com/pt/pt/faq/a-minha-encomenda-ainda-nao-chegou-e-agora/",
+    "pageLanguages": [
+      {
+        "pt": "tracking.dpd.pt/pt",
+        "en": "tracking.dpd.pt/en",
+        "fr": "tracking.dpd.pt/fr"
+      }
+    ]
   },
   "gls-pl": {
     "displayName": "GLS Poland",
@@ -27157,7 +27600,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://gls-group.com/PL/pl/sledzenie-paczek/",
-    "helpUrl": "https://gls-group.com/PL/pl/gls-kontakt/"
+    "helpUrl": "https://gls-group.com/PL/pl/gls-kontakt/",
+    "pageLanguages": [
+      {
+        "pl": "/PL/pl/sledzenie-paczek/",
+        "en": "/PL/en/parcel-tracking/"
+      }
+    ]
   },
   "kyrgyz-post": {
     "displayName": "Kyrgyz Post",
@@ -28784,7 +29233,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://postmediaparcelservices.com/",
-    "helpUrl": "https://postmediaparcelservices.com/#/support"
+    "helpUrl": "https://postmediaparcelservices.com/#/support",
+    "trackingUrlTemplate": "https://postmediaparcelservices.com/"
   },
   "precision-deliveries": {
     "displayName": "Precision Deliveries",
@@ -31135,7 +31585,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://mydelivery.atuhoraexpress.com/",
-    "helpUrl": "https://atuhoraexpress.com/#contactar"
+    "helpUrl": "https://atuhoraexpress.com/#contactar",
+    "trackingUrlTemplate": "https://mydelivery.atuhoraexpress.com/"
   },
   "chronodiali": {
     "displayName": "Chronodiali",
@@ -31430,7 +31881,17 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.gofo.com/nl/tracking-results/",
-    "helpUrl": "https://www.gofo.com/nl/contact-us/"
+    "helpUrl": "https://www.gofo.com/nl/contact-us/",
+    "pageLanguages": [
+      {
+        "nl": "/nl/tracking-results/",
+        "en": "/nl/en/tracking-results/"
+      },
+      {
+        "nl": "/nl/contact-us/",
+        "en": "/nl/en/contact-us/"
+      }
+    ]
   },
   "next-level-delivery": {
     "displayName": "Next Level",
@@ -34848,7 +35309,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.hh-exp.cn/WebTrack/CargoTrack.html",
-    "helpUrl": "https://www.hh-exp.com/lxwm"
+    "helpUrl": "https://www.hh-exp.com/lxwm",
+    "trackingUrlTemplate": "https://www.hh-exp.cn/WebTrack/CargoTrack.html"
   },
   "anserx": {
     "displayName": "AnserX",
@@ -35293,7 +35755,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.jtexpress.de/tracking",
-    "helpUrl": "https://www.jtexpress.de/get-help"
+    "helpUrl": "https://www.jtexpress.de/get-help",
+    "pageLanguages": [
+      {
+        "de": "/tracking?q=",
+        "en": "/tracking?lang=EN&q="
+      }
+    ]
   },
   "kun-express": {
     "displayName": "Kun Express",
@@ -35403,7 +35871,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "http://www.techlinksz.cn/trajectory"
+    "trackingSearchUrl": "http://www.techlinksz.cn/trajectory",
+    "trackingUrlTemplate": "http://www.techlinksz.cn/trajectory"
   },
   "z-leading": {
     "displayName": "Z-Leading",
@@ -36854,7 +37323,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^PKG\\d{5}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])ES\\d{13}[A-Z]$",
+        "pattern": "^PKG\\d{5}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])ES\\d{13}[0-9A-Z]$",
         "confidence": "high"
       },
       {
@@ -37025,7 +37494,17 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.gofo.com/es/tracking-results/",
-    "helpUrl": "https://www.gofo.com/es/contact-us/"
+    "helpUrl": "https://www.gofo.com/es/contact-us/",
+    "pageLanguages": [
+      {
+        "es": "/es/tracking-results/",
+        "en": "/es/en/tracking-results/"
+      },
+      {
+        "es": "/es/contact-us/",
+        "en": "/es/en/contact-us/"
+      }
+    ]
   },
   "j-and-t-uk": {
     "displayName": "J&T Express UK",
@@ -38264,7 +38743,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.3peex.com/tracking.html",
-    "helpUrl": "https://www.3peex.com/contact.html"
+    "helpUrl": "https://www.3peex.com/contact.html",
+    "trackingUrlTemplate": "https://www.3peex.com/tracking.html"
   },
   "ait-home-delivery": {
     "displayName": "AIT Home Delivery",
@@ -38507,7 +38987,21 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Paris",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jp-home",
+      "requirements": [
+        {
+          "field": "dpdPostcode",
+          "optional": true,
+          "showsMore": true,
+          "label": "Delivery postcode",
+          "type": "text",
+          "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
+          "maxLength": 12,
+          "autoComplete": "postal-code",
+          "help": "JP HOME shows an order only with its delivery postcode. Without it, other sources are asked.",
+          "validator": "internationalPostcode"
+        }
+      ]
     },
     "linkRules": [
       {
@@ -38521,6 +39015,11 @@ export const CARRIER_CAPABILITIES = {
           "commande",
           "numero_commande",
           "numero"
+        ],
+        "postcodeParams": [
+          "zipcode",
+          "code_postal",
+          "cp"
         ]
       },
       {
@@ -38533,7 +39032,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://jphome.eu/suivi-de-livraison/",
-    "helpUrl": "https://jphome.eu/faq-consommateur/"
+    "helpUrl": "https://jphome.eu/faq-consommateur/",
+    "trackingUrlTemplate": "https://jphome.eu/suivi-de-livraison/",
+    "postcodeTrackingUrlTemplate": "https://jphome.eu/suivi-de-livraison/?reference={trackingNumber}&zipcode={postcode}"
   },
   "overnite": {
     "displayName": "OVERNITE",
@@ -38895,7 +39396,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://portal.sengiexpress.com/",
-    "helpUrl": "https://portal.sengiexpress.com/contact/"
+    "helpUrl": "https://portal.sengiexpress.com/contact/",
+    "trackingUrlTemplate": "https://portal.sengiexpress.com/"
   },
   "ace-lt": {
     "displayName": "ACE Logistics Lithuania",
@@ -41318,7 +41820,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://rhenusmydelivery.com/de",
-    "helpUrl": "https://rhenusmydelivery.com/de/contact"
+    "helpUrl": "https://rhenusmydelivery.com/de/contact",
+    "trackingUrlTemplate": "https://rhenusmydelivery.com/de"
   },
   "super-parcel-track": {
     "displayName": "Super Parcel Track",
@@ -42700,7 +43203,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://x-cargo.co/",
-    "helpUrl": "https://x-cargo.co/contact/"
+    "helpUrl": "https://x-cargo.co/contact/",
+    "trackingUrlTemplate": "https://x-cargo.co/"
   },
   "zimpost": {
     "displayName": "Zimpost",
@@ -47149,7 +47653,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE"
+    "trackingSearchUrl": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE",
+    "trackingUrlTemplate": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE"
   },
   "hzt": {
     "displayName": "HZT International Logistics",
@@ -49698,7 +50203,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.7hoursexpress.com/tracking/",
-    "helpUrl": "https://7hoursexpress.com/contact.html"
+    "helpUrl": "https://7hoursexpress.com/contact.html",
+    "trackingUrlTemplate": "https://www.7hoursexpress.com/tracking/"
   },
   "a2b-express": {
     "displayName": "A2B Express Logistics",
@@ -56167,7 +56673,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.alphastline.com/"
+    "trackingSearchUrl": "https://www.alphastline.cn/",
+    "trackingUrlTemplate": "https://www.alphastline.cn/"
   },
   "dpdex": {
     "displayName": "DpdEx",
@@ -58065,7 +58572,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.posta.ba/pracenje-posiljaka/",
-    "helpUrl": "https://www.posta.ba/contact/"
+    "helpUrl": "https://www.posta.ba/contact/",
+    "trackingUrlTemplate": "https://www.posta.ba/pracenje-posiljaka/"
   },
   "cvc": {
     "displayName": "CVC",
@@ -58219,7 +58727,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.postesrpske.com/pracenje-posiljaka/",
-    "helpUrl": "https://www.postesrpske.com/kontakt/"
+    "helpUrl": "https://www.postesrpske.com/kontakt/",
+    "trackingUrlTemplate": "https://www.postesrpske.com/pracenje-posiljaka/"
   },
   "trustexpress": {
     "displayName": "Trustexpress",
@@ -58473,7 +58982,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "FAN Courier (EU)"
     ],
-    "helpUrl": "https://fancourier.eu/contact"
+    "helpUrl": "https://fancourier.eu/contact",
+    "trackingUrlTemplate": "https://fancourier.eu/track-order"
   },
   "adex-al": {
     "displayName": "ADEx",
@@ -59840,7 +60350,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://clients.memphiscourier.com.br/",
-    "helpUrl": "https://memphiscourier.com.br/fale-conosco/"
+    "helpUrl": "https://memphiscourier.com.br/fale-conosco/",
+    "trackingUrlTemplate": "https://clients.memphiscourier.com.br/"
   },
   "4a-express": {
     "displayName": "4A Express",
@@ -60406,7 +60917,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gls-ca"
+      "adapter": "gls-ca",
+      "recognitionRank": 555
     },
     "trackingUrlTemplate": "https://gls-group.com/CA/en/send-and-receive/track-a-shipment/?match={trackingNumber}",
     "linkRules": [
@@ -60421,7 +60933,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[PW]\\d{8}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://gls-group.com/CA/en/send-and-receive/track-a-shipment/",
     "helpUrl": "https://gls-group.com/CA/en/support/contact-us/"
   },
@@ -63555,7 +64073,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.latamcargo.com/en/trackshipment",
-    "helpUrl": "https://www.latamcargo.com/en/customercare"
+    "helpUrl": "https://www.latamcargo.com/en/customercare",
+    "trackingUrlTemplate": "https://www.latamcargo.com/en/trackshipment"
   },
   "liberty-express": {
     "displayName": "Liberty Express",
@@ -68211,7 +68730,13 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://gls-group.com/HU/hu/csomagkovetes/",
-    "helpUrl": "https://gls-group.com/HU/hu/kapcsolat/"
+    "helpUrl": "https://gls-group.com/HU/hu/kapcsolat/",
+    "pageLanguages": [
+      {
+        "hu": "/HU/hu/csomagkovetes/",
+        "en": "/HU/en/parcel-tracking/"
+      }
+    ]
   },
   "muser": {
     "displayName": "Muser International Logistics",
@@ -71257,7 +71782,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.msc.com/en/track-a-shipment",
-    "helpUrl": "https://www.msc.com/en/contact-us"
+    "helpUrl": "https://www.msc.com/en/contact-us",
+    "trackingUrlTemplate": "https://www.msc.com/en/track-a-shipment"
   },
   "ocean-network-express": {
     "displayName": "Ocean Network Express",
@@ -71285,7 +71811,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking",
-    "helpUrl": "https://www.one-line.com/en/contact-us"
+    "helpUrl": "https://www.one-line.com/en/contact-us",
+    "trackingUrlTemplate": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking"
   },
   "oocl": {
     "displayName": "OOCL",
@@ -120697,7 +121224,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "http://www.fourseasonsfly.net/tracking"
+    "trackingSearchUrl": "http://www.fourseasonsfly.net/tracking",
+    "trackingUrlTemplate": "http://www.fourseasonsfly.net/tracking"
   },
   "airfex": {
     "displayName": "Airfex",
@@ -127872,6 +128400,13 @@ export const CARRIER_CAPABILITIES = {
       "LV",
       "SI",
       "SK"
+    ],
+    "pageLanguages": [
+      {
+        "en": "?lang=en&",
+        "fr": "?lang=fr&",
+        "nl": "?lang=nl&"
+      }
     ]
   },
   "jiayou": {
@@ -127907,7 +128442,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://www.jiayouexp.com/inquire",
-    "helpUrl": "http://www.jiayouexp.com/ContactUs"
+    "helpUrl": "http://www.jiayouexp.com/ContactUs",
+    "trackingUrlTemplate": "http://www.jiayouexp.com/inquire"
   },
   "sungwon-global-cargo": {
     "displayName": "Sungwon Global Cargo",
@@ -129538,7 +130074,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.cma-cgm.com/ebusiness/tracking",
-    "helpUrl": "https://mycustomerservice.cma-cgm.com/s/contact-support-guest?language=en_US"
+    "helpUrl": "https://mycustomerservice.cma-cgm.com/s/contact-support-guest?language=en_US",
+    "trackingUrlTemplate": "https://www.cma-cgm.com/ebusiness/tracking"
   },
   "cnor": {
     "displayName": "CNOR",
@@ -133995,7 +134532,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.one-express.cn/app/Index/track",
-    "helpUrl": "https://www.one-express.cn/index.php/web/Index/newdetail/id/4"
+    "helpUrl": "https://www.one-express.cn/index.php/web/Index/newdetail/id/4",
+    "trackingUrlTemplate": "https://www.one-express.cn/app/Index/track"
   },
   "onix-cargo": {
     "displayName": "Onix Cargo",
@@ -144847,7 +145385,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://arxp.com.au/"
+    "trackingSearchUrl": "https://arxp.com.au/",
+    "trackingUrlTemplate": "https://arxp.com.au/"
   },
   "axfba": {
     "displayName": "AX",
@@ -158595,7 +159134,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.nca.aero/icargoportal/portal/trackshipments",
-    "helpUrl": "https://www.nca.aero/e/contact/"
+    "helpUrl": "https://www.nca.aero/e/contact/",
+    "trackingUrlTemplate": "https://www.nca.aero/icargoportal/portal/trackshipments"
   },
   "nordwind-airlines-cargo": {
     "displayName": "Nordwind Airlines Cargo",
@@ -159122,7 +159662,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.unitedcargo.com/en/us/track",
-    "helpUrl": "https://www.unitedcargo.com/en/us/learn/FAQs.html"
+    "helpUrl": "https://www.unitedcargo.com/en/us/learn/FAQs.html",
+    "trackingUrlTemplate": "https://www.unitedcargo.com/en/us/track"
   },
   "utair-cargo": {
     "displayName": "Utair Cargo",
@@ -159278,7 +159819,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.logixtrack123.com/"
+    "trackingSearchUrl": "https://www.logixtrack123.com/",
+    "trackingUrlTemplate": "https://www.logixtrack123.com/"
   },
   "dealfy": {
     "displayName": "Dealfy",
@@ -159589,7 +160131,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.go21.com.ph/tracking",
-    "helpUrl": "https://www.go21.com.ph/contact"
+    "helpUrl": "https://www.go21.com.ph/contact",
+    "trackingUrlTemplate": "https://www.go21.com.ph/tracking"
   },
   "spaceship": {
     "displayName": "Spaceship",

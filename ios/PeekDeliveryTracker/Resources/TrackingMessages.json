@@ -1615,6 +1615,19 @@
       "zh": "预计今天送达",
       "uk": "Доставка очікується сьогодні"
     },
+    "expected_tomorrow": {
+      "en": "Delivery expected tomorrow",
+      "de": "Zustellung voraussichtlich morgen",
+      "fr": "Livraison prévue demain",
+      "it": "Consegna prevista per domani",
+      "es": "Entrega prevista para mañana",
+      "pt": "Entrega prevista para amanhã",
+      "pt-br": "Entrega prevista para amanhã",
+      "pl": "Doręczenie przewidziane na jutro",
+      "ru": "Доставка ожидается завтра",
+      "zh": "预计明天送达",
+      "uk": "Доставка очікується завтра"
+    },
     "out_for_delivery_today": {
       "en": "Out for delivery, expected today",
       "de": "In Zustellung, voraussichtlich heute",
@@ -1953,6 +1966,19 @@
       "zh": "已由邻居代收",
       "uk": "Доставлена сусідові"
     },
+    "delivered_at_address": {
+      "en": "Handed to someone at the address",
+      "de": "An eine Person an der Adresse übergeben",
+      "fr": "Remis à une personne présente à l’adresse",
+      "it": "Consegnato a una persona presente all’indirizzo",
+      "es": "Entregado a una persona en el domicilio",
+      "pt": "Entregue a uma pessoa na morada",
+      "pt-br": "Entregue a uma pessoa no endereço",
+      "pl": "Przekazana osobie pod adresem doręczenia",
+      "ru": "Вручена человеку по адресу доставки",
+      "zh": "已由收件地址的人员签收",
+      "uk": "Вручена людині за адресою доставки"
+    },
     "delivered_door": {
       "en": "Delivered, left at the door",
       "de": "Zugestellt, vor der Tür abgelegt",
@@ -2082,6 +2108,19 @@
       "ru": "Проблема при перевозке",
       "zh": "运输途中出现问题",
       "uk": "Проблема під час перевезення"
+    },
+    "delivery_problem": {
+      "en": "Problem with the delivery",
+      "de": "Problem bei der Zustellung",
+      "fr": "Problème lors de la livraison",
+      "it": "Problema nella consegna",
+      "es": "Incidencia en el reparto",
+      "pt": "Problema na entrega",
+      "pt-br": "Problema na entrega",
+      "pl": "Problem z doręczeniem",
+      "ru": "Проблема при доставке",
+      "zh": "派送出现问题",
+      "uk": "Проблема під час доставки"
     },
     "damaged": {
       "en": "The parcel is damaged",

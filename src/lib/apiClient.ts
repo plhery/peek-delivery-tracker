@@ -112,7 +112,8 @@ const SAYS_WHY = new Set(['parcel-add', 'order-number']);
 /** Why the server refused an Add, by its status alone but for a 409: one that names no parcel is an account that is full. */
 async function refusedAdd(response: Response): Promise<AddFailure> {
   if (response.status === 409) {
-    const body: unknown = await response.json().catch(() => null);
+    // From a copy, taken before the caller reads the answer itself.
+    const body: unknown = await response.clone().json().catch(() => null);
     return body && typeof body === 'object' && 'packageId' in body ? 'duplicate' : 'limit';
   }
   if (response.status === 429) return 'limit';
@@ -126,8 +127,8 @@ export async function authenticatedFetch(path: string, auth: ApiAuth | undefined
   try {
     const response = await performAuthenticatedFetch(path, auth, init);
     if (event && !response.ok && SAYS_WHY.has(event)) {
-      // Read from a copy, which holds up nothing: the caller reads the answer itself.
-      void refusedAdd(response.clone()).then((reason) => trackAction(event, 'error', undefined, reason));
+      // Not waited for: the count holds up nothing.
+      void refusedAdd(response).then((reason) => trackAction(event, 'error', undefined, reason));
     } else if (event) trackAction(event, response.ok ? (response.status === 202 ? 'accepted' : 'success') : 'error');
     return response;
   } catch (error) {

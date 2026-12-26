@@ -9,7 +9,7 @@ import { API_CACHE_KEY, browserStorage, clearApiCache, createApiRepo, SERVER_UPD
 const packageRow = contractFixture.packageList.packages[0];
 
 function response(body: unknown, ok = true, status = 200, headers = new Headers()) {
-  return { ok, status, headers, json: vi.fn().mockResolvedValue(body) };
+  return { ok, status, headers, json: vi.fn().mockResolvedValue(body), clone() { return this; } };
 }
 
 describe('createApiRepo', () => {

@@ -246,7 +246,7 @@ function withoutContacts(text: string): string {
 /**
  * A carrier's words as a viewer reads them: without a phone number, a person's e-mail address or the postcode of the
  * recipient's street, which alone are no reason to lose them, and none (`''`) when they name the recipient or such a
- * detail. `country` is that of the scan's place.
+ * detail. `country` is that of the scan's place, else the parcel's destination.
  */
 function viewerWords(text: string, values: readonly string[], country = ''): string {
   const words = withoutContacts(text);
@@ -298,6 +298,11 @@ function countryOf(place: unknown): string {
   return isRecord(place) && typeof place.country === 'string' ? place.country : '';
 }
 
+/** The country a stored parcel goes to, as its code; none (`''`) when its carrier data does not tell. */
+export function destinationOf(carrierData: unknown): string {
+  return isRecord(carrierData) && typeof carrierData.destination_country === 'string' ? carrierData.destination_country.toUpperCase() : '';
+}
+
 /**
  * A scan's place without the postcode that leads to the recipient's street: the rest of its words with its point,
  * or, where nothing else names the town, that town with its own point. An answer without either names nothing.
@@ -345,12 +350,13 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
  * words were (`template`) goes with them. One that gives a phone number beside other words, as a courier's, loses the
  * number, and a person's e-mail address reads "…" (`withoutContacts`); the postcode of the recipient's street goes
  * too (`wordsWithoutStreetPostcode`). A place that names such a detail goes, with the point it was found at, and any other loses
- * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The owner reads every
+ * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The words of a scan
+ * without a place are read for a postcode of the parcel's `destination` (`destinationOf`). The owner reads every
  * scan as the carrier wrote it.
  */
-export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = []): T {
+export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = [], destination = ''): T {
   const description = scan.stage === 'delivered' ? VIEWER_DELIVERY_DESCRIPTION
-    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values, countryOf(scan.place));
+    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values, countryOf(scan.place) || destination);
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   if (description === scan.description && !moved) return scan;
@@ -365,9 +371,9 @@ export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = 
  * The scans a viewer reads, in their order. One that loses its words stays for its stage, so the history has no hole,
  * except a notice in no stage (`pending`) and another scan's copy (`relay_of`), which have nothing else to say.
  */
-export function viewerScans<T extends Scan>(scans: readonly T[], values: readonly string[] = []): T[] {
+export function viewerScans<T extends Scan>(scans: readonly T[], values: readonly string[] = [], destination = ''): T[] {
   return scans.flatMap((scan) => {
-    const shown = viewerScan(scan, values);
+    const shown = viewerScan(scan, values, destination);
     return shown.description === '' && scan.description !== '' && (scan.stage === 'pending' || scan.relay_of) ? [] : [shown];
   });
 }
@@ -377,14 +383,14 @@ export function viewerScans<T extends Scan>(scans: readonly T[], values: readonl
  * assistant reads the owner's parcel this way: the parcel's status and what it needs follow every scan, while the
  * recipient's details stay out.
  */
-export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (stage: string) => string, values: readonly string[] = []): T[] {
+export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (stage: string) => string, values: readonly string[] = [], destination = ''): T[] {
   return scans.map((scan) => {
-    const shown = viewerScan(scan, values);
+    const shown = viewerScan(scan, values, destination);
     return shown.description === '' && scan.description !== '' ? { ...shown, description: stageWords(scan.stage) } : shown;
   });
 }
 
 /** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number, a person's e-mail address or the postcode of a street. */
-export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = []): string | null {
-  return text === null || stage === 'delivered' || tellsReturnHandover(text, stage) ? null : viewerWords(text, values) || null;
+export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = [], destination = ''): string | null {
+  return text === null || stage === 'delivered' || tellsReturnHandover(text, stage) ? null : viewerWords(text, values, destination) || null;
 }

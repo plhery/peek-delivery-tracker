@@ -34,7 +34,7 @@ import type { LookupVerification } from './lookupVerification';
 import {
   type AllowanceHolder, allowanceForecast, captureOverallAllowance, captureSharedAllowance, logOperationalEvent, type SharedAllowanceSign,
 } from './observability';
-import { parcelPrivateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
+import { destinationOf, parcelPrivateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
 import { pushServices } from './push';
 import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
@@ -717,7 +717,7 @@ export function publicParcelResponse(
     place: (isRecord(stored.place) ? stored.place : null) as ApiPlannedTrackingEvent['place'],
   });
   const recipient = parcelPrivateValues(carrierData, found.package.tracking_events, told);
-  const shown = <T extends ApiTrackingEventRow | ApiPlannedTrackingEvent>(scans: T[]): T[] => owner ? scans : viewerScans(scans, recipient);
+  const shown = <T extends ApiTrackingEventRow | ApiPlannedTrackingEvent>(scans: T[]): T[] => owner ? scans : viewerScans(scans, recipient, destinationOf(carrierData));
   const planned = shown(storedPlanned.map(step));
   const written = shown(storedWritten.map(step));
   const viewed = shown(events);
@@ -788,7 +788,7 @@ export function publicParcelResponse(
       ...(!wrapped && isRecord(row.peek_ai) ? { peek_ai: row.peek_ai as unknown as ApiPeekAi } : {}),
       // The carrier's status line can name the place the newest scan was made.
       last_status_text: wrapped ? null : owner ? toldText(row.last_status_text)
-        : viewerStatusText(toldText(row.last_status_text), row.current_stage, recipient),
+        : viewerStatusText(toldText(row.last_status_text), row.current_stage, recipient, destinationOf(carrierData)),
       last_synced_at: optionalText(row.last_synced_at),
       ...(typeof row.checked_at === 'string' ? { checked_at: row.checked_at } : {}),
       // A wrapped gift tells no scan, nor a check on its way to one.

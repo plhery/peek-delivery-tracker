@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  lastingDetails, markedTexts, parcelPrivateValues, privateValues, redactedScans, senderMayBePrivate, unmarkedPrivateScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan,
+  destinationOf, lastingDetails, markedTexts, parcelPrivateValues, privateValues, redactedScans, senderMayBePrivate, unmarkedPrivateScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan,
   viewerScans, viewerStatusText, withPrivateMarks,
 } from './privateDetails';
 
@@ -220,6 +220,15 @@ describe('a scan as a viewer reads it', () => {
     expect(read('Out for delivery, EXAMPLE TOWN,99999-9999 NY,USA')).toBe('Out for delivery, EXAMPLE TOWN,99999 NY,USA');
     expect(read('In zustellung 9999 ZZ', 'NL')).toBe('In zustellung');
     expect(viewerStatusText('Out for delivery in Example Town, ZZ9 9ZZ', 'out_for_delivery')).toBe('Out for delivery in Example Town');
+    // A scan without a place, and the status line, are read as in the country the parcel goes to.
+    const stationed = 'Sorted at the depot in Example,Town,9999-999';
+    expect(viewerScan(scan('in_transit', stationed), [], 'PT').description).toBe('Sorted at the depot in Example,Town');
+    expect(viewerScan({ ...scan('in_transit', stationed), place: { country: 'ES' } }, [], 'PT').description).toBe(stationed);
+    expect(viewerScans([scan('in_transit', stationed)], [], 'PT')[0]?.description).toBe('Sorted at the depot in Example,Town');
+    expect(redactedScans([scan('in_transit', stationed)], (stage) => stage, [], 'PT')[0]?.description).toBe('Sorted at the depot in Example,Town');
+    expect(viewerStatusText(stationed, 'in_transit', [], 'PT')).toBe('Sorted at the depot in Example,Town');
+    expect(viewerStatusText(stationed, 'in_transit')).toBe(stationed);
+    expect([destinationOf({ destination_country: 'pt' }), destinationOf({}), destinationOf(null)]).toEqual(['PT', '', '']);
     // Another country's shape, a year before a word, and a town's own postcode.
     for (const [words, country] of [['Example Town 9999 ZH', 'CH'], ['Gepland voor 2 december 2026 om 10:00', 'NL'], ['Example Town 99999 ', 'DE'],
       ['Handed to DHL 00340000000000000000'], ['Flight XX9999 landed at T1, 2 pieces']] as const) expect(read(words, country)).toBe(words);

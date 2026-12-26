@@ -215,7 +215,7 @@ it('clears sender information on background and ignores a late preview', async (
 it.each([['小明', '你的好友小明给你发来了邀请'], ['Anna', '你的好友 Anna 给你发来了邀请']])('spaces the Chinese heading by who invites: %s', async (previewNickname, heading) => {
   vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ previewNickname })));
   render(<I18nProvider initialLocale="zh" initialMessages={zh}><Harness /></I18nProvider>);
-  expect((await screen.findAllByRole('heading', { level: 1 })).map((title) => title.textContent)).toContain(heading);
+  await waitFor(() => expect(screen.getAllByRole('heading', { level: 1 }).map((title) => title.textContent)).toContain(heading));
 });
 
 it.each([

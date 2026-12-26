@@ -1696,14 +1696,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
     }
 
+    /// Mobile numbers as dialled at home, by country: only formats no carrier serving the country issues.
+    private static let mobileNumbers = [
+        // Paraguay: the trunk 0, then 9, an operator's range and six digits.
+        "PY": "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$",
+        // Kazakhstan: the trunk 8, then a mobile operator's three digits and seven more.
+        "KZ": "^87(?:0[0-25-8]|47|7[15-8])[0-9]{7}$",
+    ]
+
     /// Whether the number is a mobile number of `country`, the reader's, as it is dialled at home, and none that a carrier
     /// serving the country, or one without a country, could have issued (`isPhoneNumber` in the scraper).
     private func isPhoneNumber(_ number: String, country: String?) -> Bool {
-        // Paraguay: the trunk 0, then 9, an operator's range and six digits.
-        guard country == "PY", Self.matches(number, pattern: "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$") else { return false }
+        guard let country, let mobile = Self.mobileNumbers[country], Self.matches(number, pattern: mobile) else { return false }
         return !definitions.values.contains { definition in
             let countries = definition.countries ?? []
-            return (countries.isEmpty || countries.contains("PY")) && definition.detectionRules.contains { rule in
+            return (countries.isEmpty || countries.contains(country)) && definition.detectionRules.contains { rule in
                 Self.matches(number, pattern: rule.pattern) && (rule.rawPattern.map { Self.matches(number, pattern: $0) } ?? true)
                     && (rule.checksum.map { Self.checksumPasses($0, number) == true } ?? true)
             }

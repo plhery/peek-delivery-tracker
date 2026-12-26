@@ -1014,11 +1014,10 @@ class CarrierCatalog private constructor(
      * serving the country, or one without a country, could have issued (`isPhoneNumber` in the scraper).
      */
     private fun isPhoneNumber(number: String, country: String?): Boolean {
-        // Paraguay: the trunk 0, then 9, an operator's range and six digits.
-        if (country != "PY" || !matches(number, "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$")) return false
+        if (country == null || !matches(number, mobileNumbers[country] ?: return false)) return false
         return definitions.values.none { definition ->
             val countries = definition.countries.orEmpty()
-            (countries.isEmpty() || "PY" in countries) && definition.detectionRules.any { rule ->
+            (countries.isEmpty() || country in countries) && definition.detectionRules.any { rule ->
                 matches(number, rule.pattern) && (rule.rawPattern?.let { matches(number, it) } ?: true) &&
                     (rule.checksum?.let { checksumPasses(it, number) == true } ?: true)
             }
@@ -2725,6 +2724,14 @@ class CarrierCatalog private constructor(
         }
 
         private val countryCodes: Set<String> by lazy { countries.toSet() }
+
+        /** Mobile numbers as dialled at home, by country: only formats no carrier serving the country issues. */
+        private val mobileNumbers = mapOf(
+            // Paraguay: the trunk 0, then 9, an operator's range and six digits.
+            "PY" to "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$",
+            // Kazakhstan: the trunk 8, then a mobile operator's three digits and seven more.
+            "KZ" to "^87(?:0[0-25-8]|47|7[15-8])[0-9]{7}$",
+        )
 
         /** The letters a country's code can end in, by the digit each looks like. */
         private val lookalikeLetters = mapOf('0' to listOf("O"), '1' to listOf("I", "L"))

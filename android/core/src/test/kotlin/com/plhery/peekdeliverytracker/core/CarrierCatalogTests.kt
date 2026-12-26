@@ -3269,6 +3269,18 @@ class CarrierCatalogTests {
         }
     }
 
+    /** A mobile number, made up, as it is dialled in the reader's country is no parcel's; abroad it may be one. */
+    @Test
+    fun aMobileNumberAsDialledAtHomeIsNoParcels() {
+        for ((number, home) in listOf("0961123456" to "PY", "87010000000" to "KZ")) {
+            val text = "$number\n1ZDEMO202600000001"
+            assertEquals(number, emptyList<NumberInText>(), catalog.severalNumbers(text, home))
+            for (country in listOf("CH", null)) {
+                assertEquals(number, listOf(number, "1ZDEMO202600000001"), catalog.severalNumbers(text, country).map { it.normalized })
+            }
+        }
+    }
+
     /**
      * No number is read out of a percent escape in a link (the front door's 32cfee29b): a shop's help link inside its
      * redirect writes "=" as "%3D", which before a nine-digit page id fits WeDo's digit, letter and nine digits. A number

@@ -3654,6 +3654,17 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// A mobile number, made up, as it is dialled in the reader's country is no parcel's; abroad it may be one.
+    func testAMobileNumberAsDialledAtHomeIsNoParcels() {
+        for (number, home) in [("0961123456", "PY"), ("87010000000", "KZ")] {
+            let text = "\(number)\n1ZDEMO202600000001"
+            XCTAssertEqual(catalog.severalNumbers(in: text, country: home).map(\.normalized), [], number)
+            for country in ["CH", nil] {
+                XCTAssertEqual(catalog.severalNumbers(in: text, country: country).map(\.normalized), [number, "1ZDEMO202600000001"], number)
+            }
+        }
+    }
+
     /// What stays in Add's field past the numbers it offers at once (shared/reading.json), as on the website.
     func testTheTextPastTheNumbersOfferedStaysAsTheWebsiteLeavesIt() throws {
         struct Example: Decodable {

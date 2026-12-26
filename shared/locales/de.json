@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "Was drin ist, bleibt bis zur Zustellung eine Überraschung.",
   "share.gift.here": "Es ist da",
   "share.gift.delivered": "Zugestellt {{date}} um {{time}}",
-  "share.gift.inside": "Inhalt:",
+  "share.gift.inside": "Inhalt: {{name}}",
   "share.stopped.title": "Dieses Paket wird nicht mehr geteilt",
   "share.stopped.body": "Die Person, die es geteilt hat, hat das Teilen beendet. Wenn es deins ist, füge die Sendungsnummer ein und verfolge es wieder.",
   "alerts.action.ping": "Sag mir Bescheid",

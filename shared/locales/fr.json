@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "Le contenu reste une surprise jusqu’à la livraison.",
   "share.gift.here": "C’est arrivé",
   "share.gift.delivered": "Livré : {{date}} à {{time}}",
-  "share.gift.inside": "À l’intérieur :",
+  "share.gift.inside": "À l’intérieur : {{name}}",
   "share.stopped.title": "Ce colis n’est plus partagé",
   "share.stopped.body": "La personne qui l’a partagé a arrêté le partage. Si c’est le tien, colle son numéro de suivi pour le suivre à nouveau.",
   "alerts.action.ping": "Préviens-moi",

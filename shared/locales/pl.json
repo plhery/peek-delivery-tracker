@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "Co jest w środku, pozostaje niespodzianką aż do doręczenia.",
   "share.gift.here": "Już jest",
   "share.gift.delivered": "Dostarczono {{date}} o {{time}}",
-  "share.gift.inside": "W środku:",
+  "share.gift.inside": "W środku: {{name}}",
   "share.stopped.title": "Ta przesyłka nie jest już udostępniana",
   "share.stopped.body": "Osoba, która ją udostępniła, zakończyła udostępnianie. Jeśli jest twoja, wklej jej numer śledzenia, aby znów ją śledzić.",
   "alerts.action.ping": "Powiadom mnie",

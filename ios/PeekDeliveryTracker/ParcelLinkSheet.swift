@@ -965,6 +965,8 @@ private struct GiftNote: View {
                         .padding(.top, note == nil ? 0 : 10)
                 }
                 if let inside {
+                    let line = LittleWords.around(
+                        localizer.text("share.gift.inside"), "name", value: inside, languageCode: localizer.language.rawValue)
                     if note != nil || from != nil {
                         Line()
                             .stroke(Self.fold, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
@@ -974,8 +976,8 @@ private struct GiftNote: View {
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: "gift").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
-                        (Text(localizer.text("share.gift.inside") + " ").foregroundStyle(Brand.secondaryText)
-                            + Text(inside).fontWeight(.semibold))
+                        (Text(line.before).foregroundStyle(Brand.secondaryText) + Text(inside).fontWeight(.semibold)
+                            + Text(line.after).foregroundStyle(Brand.secondaryText))
                     }
                     .font(.footnote)
                 }

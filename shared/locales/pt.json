@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "O que vem dentro é surpresa até à entrega.",
   "share.gift.here": "Já chegou",
   "share.gift.delivered": "Entregue {{date}} às {{time}}",
-  "share.gift.inside": "Dentro:",
+  "share.gift.inside": "Dentro: {{name}}",
   "share.stopped.title": "Esta encomenda já não está partilhada",
   "share.stopped.body": "Quem a partilhou deixou de a partilhar. Se for tua, cola o número de seguimento para a seguires de novo.",
   "alerts.action.ping": "Notificar-me",

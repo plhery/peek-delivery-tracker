@@ -56,7 +56,7 @@ export function SharePreview({ parcel, name, shop = null, showNumber, gift, earl
             <ShopBadge shop={badge} />
           </span>
           : <CarrierMark carrier={carrier} />}
-        {name && !wrapped && <span className="peeks-preview__name">{gift ? `${t('share.gift.inside')} ${name}` : name}</span>}
+        {name && !wrapped && <span className="peeks-preview__name">{gift ? t('share.gift.inside', { name }) : name}</span>}
         <strong>{headline}</strong>
         {detail && <span className="peeks-preview__detail">{detail}</span>}
         {!wrapped && <span className="peeks-preview__number">{number}</span>}

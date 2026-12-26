@@ -8,6 +8,7 @@ import { LanguageControl, type MessageKey, useI18n } from '../i18n';
 import { ApiAuthenticationError, ApiRecentSignInError } from '../lib/apiClient';
 import { AppearanceProvider } from '../lib/appearance';
 import { answerAssistantConsent, AssistantRequestError } from '../lib/assistants';
+import { sentences } from '../lib/format';
 import { rememberPendingConsent } from '../lib/pendingConsent';
 import { isReviewAccount } from '../lib/reviewAccount';
 import { dropSignInAgain, noteSignInAgain, takeSignInAgain } from '../lib/signInAgain';
@@ -218,9 +219,10 @@ function Consent({ request, query, busy, reviewAccount }: {
     <h1 id="assistant-consent-title">{t('assistants.consent.title', { name })}</h1>
     <p className="auth-card__intro">{t('assistants.consent.body', { name, email: auth.user?.email ?? '' })}</p>
     <p className={`assistant-consent__who${request.clientHost ? '' : ' assistant-consent__where--local'}`}>
-      {request.clientHost ? t('assistants.consent.from', { host: request.clientHost }) : t('assistants.consent.unverified', { name })}
       {/* Anyone may start a connection and send its link. An app on this device says the same below. */}
-      {request.clientHost && !request.local && ` ${t('assistants.consent.asked', { name })}`}
+      {request.clientHost
+        ? sentences(t('assistants.consent.from', { host: request.clientHost }), request.local ? null : t('assistants.consent.asked', { name }))
+        : t('assistants.consent.unverified', { name })}
     </p>
     <fieldset className="assistant-consent__scopes">
       <legend>{t('assistants.consent.can', { name })}</legend>

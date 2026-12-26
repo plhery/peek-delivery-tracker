@@ -477,7 +477,7 @@ private struct SharePreviewCard: View {
                     }
                     .padding(.bottom, 4)
                     if let name, !wrapped {
-                        Text(gift ? localizer.text("share.gift.inside") + " " + name : name)
+                        Text(gift ? localizer.text("share.gift.inside", ["name": name]) : name)
                             .font(.footnote.weight(.semibold))
                     }
                     Text(headline).font(.title3.weight(.semibold))

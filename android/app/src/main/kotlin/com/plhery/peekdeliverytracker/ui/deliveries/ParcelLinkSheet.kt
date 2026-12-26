@@ -96,6 +96,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ImportChargesLine
+import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelCheck
@@ -1647,12 +1648,15 @@ private fun GiftNote(note: String?, from: String?, inside: String?) {
                     )
                 }
             }
+            val localizer = LocalLocalizer.current
+            val (before, after) = LittleWords.around(localizer.text("share.gift.inside"), "name", inside, localizer.language.rawValue)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PeekSymbol("gift", font = type.footnote, tint = colors.secondaryText)
                 Text(
                     buildAnnotatedString {
-                        withStyle(SpanStyle(color = colors.secondaryText)) { append(LocalLocalizer.current.text("share.gift.inside") + " ") }
+                        withStyle(SpanStyle(color = colors.secondaryText)) { append(before) }
                         withStyle(SpanStyle(color = colors.label, fontWeight = FontWeight.SemiBold)) { append(inside) }
+                        withStyle(SpanStyle(color = colors.secondaryText)) { append(after) }
                     },
                     style = type.footnote.sfLines(),
                 )

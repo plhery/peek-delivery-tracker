@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "里面是什么，送达前都是个惊喜。",
   "share.gift.here": "到了",
   "share.gift.delivered": "已于{{date}} {{time}} 送达",
-  "share.gift.inside": "里面是：",
+  "share.gift.inside": "里面是：{{name}}",
   "share.stopped.title": "这个包裹已不再分享",
   "share.stopped.body": "分享者已停止分享。如果这是你的包裹，粘贴它的运单号即可重新跟踪。",
   "alerts.action.ping": "通知我",

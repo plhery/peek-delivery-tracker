@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "What’s inside stays a surprise until it’s delivered.",
   "share.gift.here": "It’s here",
   "share.gift.delivered": "Delivered {{date}} at {{time}}",
-  "share.gift.inside": "Inside:",
+  "share.gift.inside": "Inside: {{name}}",
   "share.stopped.title": "This parcel isn’t shared any more",
   "share.stopped.body": "The person who shared it stopped sharing. If it’s yours, paste its tracking number to follow it again.",
   "alerts.action.ping": "Notify me",

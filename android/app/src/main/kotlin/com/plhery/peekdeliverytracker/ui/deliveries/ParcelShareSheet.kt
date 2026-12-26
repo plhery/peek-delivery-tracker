@@ -970,7 +970,7 @@ private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean,
                 ) { CarrierFleetMark(identity) }
                 if (name != null && !wrapped) {
                     Text(
-                        if (gift) localizer.text("share.gift.inside") + " " + name else name,
+                        if (gift) localizer.text("share.gift.inside", mapOf("name" to name)) else name,
                         color = colors.label,
                         style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines(),
                     )

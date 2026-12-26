@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "Qué hay dentro es una sorpresa hasta la entrega.",
   "share.gift.here": "Ya está aquí",
   "share.gift.delivered": "Entregado: {{date}}, {{time}}",
-  "share.gift.inside": "Dentro:",
+  "share.gift.inside": "Dentro: {{name}}",
   "share.stopped.title": "Este paquete ya no se comparte",
   "share.stopped.body": "Quien lo compartió ha dejado de compartirlo. Si es tuyo, pega su número de seguimiento para seguirlo de nuevo.",
   "alerts.action.ping": "Notificarme",

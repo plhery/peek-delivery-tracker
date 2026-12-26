@@ -847,7 +847,7 @@
   "share.gift.surpriseInside": "Что внутри — останется сюрпризом до доставки.",
   "share.gift.here": "Уже здесь",
   "share.gift.delivered": "Доставлено {{date}} в {{time}}",
-  "share.gift.inside": "Внутри:",
+  "share.gift.inside": "Внутри: {{name}}",
   "share.stopped.title": "Этой посылкой больше не делятся",
   "share.stopped.body": "Тот, кто поделился посылкой, закрыл доступ. Если она ваша, вставьте её трек-номер, чтобы снова следить за ней.",
   "alerts.action.ping": "Уведомить меня",

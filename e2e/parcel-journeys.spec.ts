@@ -150,9 +150,9 @@ test('accepts a Swiss postcode for GLS and leaves unknown carriers to detection'
   await sheet.getByLabel('Tracking number or link').fill('https://gls-group.eu/DE/de/paketverfolgung?match=123456789018');
   await expect(sheet.getByText('GLS', { exact: true })).toBeVisible();
   const add = sheet.getByRole('button', { name: 'Add parcel' });
-  // The required field starts from the postcode the demo's DPD parcel was given.
+  // The required field starts from the postcode the demo's GLS parcel was given.
   const postcode = sheet.getByLabel(/^Delivery postcode/);
-  await expect(postcode).toHaveValue('8000');
+  await expect(postcode).toHaveValue('80331');
   await postcode.fill('');
   await expect(add).toBeDisabled();
   await postcode.fill('8000');

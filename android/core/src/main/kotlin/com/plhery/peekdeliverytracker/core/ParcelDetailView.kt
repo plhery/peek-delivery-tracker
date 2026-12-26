@@ -243,6 +243,22 @@ fun Localizer.relayedWordings(entry: JournalEntry, sentBack: Boolean = false, no
 }
 
 /**
+ * What a row's copies say in other words than its scan, once each, for an assistant: in the carrier's own words, with the
+ * day they were told where that is another one, as the newest notice under a scan can be days younger. The web's `relayWords`.
+ */
+val JournalEntry.alsoTold: List<String>
+    get() {
+        fun words(row: TrackingEvent) = row.description.nfc().trimmingWhitespacesAndNewlines()
+        fun day(row: TrackingEvent) =
+            row.displayDate?.atZone(ZoneId.systemDefault())?.toLocalDate()?.toString() ?: row.occurredAt.take(DAY_LENGTH)
+        val seen = hashSetOf("", words(event))
+        return relays.filter { seen.add(words(it)) }.map { if (day(it) == day(event)) words(it) else "${words(it)} (${day(it)})" }
+    }
+
+/** The length of a day as `2026-12-28`, which a scan's moment starts with. */
+private const val DAY_LENGTH = 10
+
+/**
  * Under a carrier's run of the very same update (`JournalEventRow.sameSince`), since when the parcel sat: the run's
  * first scan's time when that was on this scan's day in the phone's zone, else its short date, as the days' headings
  * write it. None when the row is no such run, its first scan isn't among its copies, or is dated by this scan's day

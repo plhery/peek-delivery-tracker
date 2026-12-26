@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.JournalEntry
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelOrganizer
 import com.plhery.peekdeliverytracker.core.ParcelSort
@@ -25,17 +26,19 @@ import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.alsoTold
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isMarked
+import com.plhery.peekdeliverytracker.core.isOnDeliveryRound
+import com.plhery.peekdeliverytracker.core.journalEntries
 import com.plhery.peekdeliverytracker.core.lastDayToCollect
 import com.plhery.peekdeliverytracker.core.liveEstimate
 import com.plhery.peekdeliverytracker.core.localizationKey
 import com.plhery.peekdeliverytracker.core.pickupPlace
-import com.plhery.peekdeliverytracker.core.sortedEvents
 import com.plhery.peekdeliverytracker.core.statedTime
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import java.time.Duration
@@ -90,7 +93,10 @@ abstract class PeekAppFunctions : AppFunctionService() {
             val sort = if (filter in ON_THE_WAY) ParcelSort.Eta else ParcelSort.Updated
             // The list's search, but for the reader's notes, which an assistant gets nothing of.
             val unnoted = parcels(stores).map { it.copy(note = null, files = null) }
-            val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now)
+            // Today's are those given with today as their expected day, and those on today's round.
+            val today = filter == ParcelStatusFilter.Today
+            val matching = ParcelOrganizer.visible(unnoted, query, if (today) ParcelStatusFilter.Active else filter, null, sort, now)
+                .filter { !today || comesToday(it, now) }
             ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer, now) }, matching.size)
         }
 
@@ -103,7 +109,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun getParcel(parcelId: String): ParcelDetails = call(GET_PARCEL) { stores ->
         val parcel = parcel(stores, parcelId)
-        ParcelDetails(summary(parcel, stores.localizer), parcel.sortedEvents.take(MOST_SCANS).map { scan(it, stores.localizer) })
+        ParcelDetails(summary(parcel, stores.localizer), scans(parcel, stores.localizer))
     }
 
     /**
@@ -195,8 +201,8 @@ abstract class PeekAppFunctions : AppFunctionService() {
         private const val READING = 8_000L
 
         /**
-         * `parcel` as a function gives it, with the carrier, days and times its page shows, without its note, its sender or what the
-         * reader gave its carrier.
+         * `parcel` as a function gives it, with the carrier, days and times its page shows, without its note, its sender or
+         * what the reader gave its carrier.
          */
         internal fun summary(parcel: Parcel, localizer: Localizer, now: Instant = AppClock.now()): ParcelSummary {
             val latest = parcel.currentEvent
@@ -221,8 +227,18 @@ abstract class PeekAppFunctions : AppFunctionService() {
             )
         }
 
-        internal fun scan(event: TrackingEvent, localizer: Localizer) =
-            ParcelScan(event.statedTime, event.stage.rawValue, words(event, localizer), event.location)
+        /** Whether a parcel on its way comes today: its page expects it today, or it is on today's delivery round. */
+        internal fun comesToday(parcel: Parcel, now: Instant): Boolean =
+            parcel.isOnDeliveryRound(now) ||
+                parcel.liveEstimate(now)?.let { (_, day) -> ParcelOrganizer.dayKey(day) == ParcelOrganizer.dayKey(now) } == true
+
+        /** `parcel`'s scans, newest first, each listed once as its page's journal lists them ([journalEntries]). */
+        internal fun scans(parcel: Parcel, localizer: Localizer): List<ParcelScan> =
+            parcel.journalEntries.take(MOST_SCANS).map { scan(it, localizer) }
+
+        private fun scan(entry: JournalEntry, localizer: Localizer) = entry.event.let {
+            ParcelScan(it.statedTime, it.stage.rawValue, words(it, localizer), it.location, entry.alsoTold)
+        }
 
         /**
          * What a step says, as Peek's assistant tools on the server and the website's page tools word it: its carrier's
@@ -309,7 +325,7 @@ data class ParcelSummary(
 data class ParcelDetails(
     /** The parcel. */
     val parcel: ParcelSummary,
-    /** Its scans, newest first. */
+    /** Its scans, newest first, each listed once. */
     val scans: List<ParcelScan>,
 )
 
@@ -324,6 +340,11 @@ data class ParcelScan(
     val description: String,
     /** Where it happened, if the carrier says. */
     val location: String?,
+    /**
+     * What else was said of this scan, if anything: another carrier's words for it, or what the carrier added to it, with
+     * their day when it is another one.
+     */
+    val also: List<String>,
 )
 
 /** A screen of Peek. */

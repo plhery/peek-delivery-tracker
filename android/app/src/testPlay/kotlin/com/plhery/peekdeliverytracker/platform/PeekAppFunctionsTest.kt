@@ -92,11 +92,50 @@ class PeekAppFunctionsTest {
         val summary = PeekAppFunctions.summary(parcel.copy(trackingEvents = listOf(seen)), localizer, now)
         assertEquals("2026-12-13", summary.deliveredAt)
         assertEquals("2026-12-13", summary.lastUpdateAt)
-        assertEquals("2026-12-13", PeekAppFunctions.scan(seen, localizer).time)
+        assertEquals("2026-12-13", PeekAppFunctions.scans(parcel.copy(trackingEvents = listOf(seen)), localizer).single().time)
 
         val timed = PeekAppFunctions.summary(parcel.copy(trackingEvents = listOf(seen.copy(observed = null))), localizer, now)
         assertEquals("2026-12-13T11:10:40Z", timed.deliveredAt)
         assertEquals("2026-12-13T11:10:40Z", timed.lastUpdateAt)
+    }
+
+    /** As the journal lists them, and as the web's page tools and the assistant tools on the server give them. */
+    @Test
+    fun aScanIsListedOnceWithTheOtherWordsToldOfIt() {
+        val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
+        val first = parcel.currentEvent!!.copy(
+            id = UUID.randomUUID(), occurredAt = "2026-12-08T08:00:00Z", day = null, observed = null, description = "Accepted", location = null, relayOf = null,
+        )
+        val hub = first.copy(id = UUID.randomUUID(), occurredAt = "2026-12-08T10:00:00Z", description = "At the hub", location = "Basel")
+        // Another carrier's copy in the same words, one in other words, and a notice of two days later.
+        val same = hub.copy(id = UUID.randomUUID(), occurredAt = "2026-12-08T10:02:00Z", relayOf = hub.id)
+        val partner = same.copy(id = UUID.randomUUID(), occurredAt = "2026-12-08T10:03:00Z", description = "Arrived at the partner")
+        val kept = same.copy(id = UUID.randomUUID(), occurredAt = "2026-12-10T09:00:00Z", description = "Kept at the hub")
+        val scans = PeekAppFunctions.scans(parcel.copy(trackingEvents = listOf(first, hub, same, partner, kept)), localizer)
+        assertEquals(listOf("At the hub", "Accepted"), scans.map { it.description })
+        assertEquals("2026-12-08T10:00:00Z", scans.first().time)
+        assertEquals("Basel", scans.first().location)
+        assertEquals(setOf("Arrived at the partner", "Kept at the hub (2026-12-10)"), scans.first().also.toSet())
+        assertEquals(emptyList<String>(), scans.last().also)
+    }
+
+    /** Only one given with today as its expected day, or on today's round. */
+    @Test
+    fun aParcelComesTodayByTheDayItIsGivenWith() {
+        val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
+        fun today(stage: TrackingStage, expected: String?, scannedAt: String = "2026-12-14T07:00:00Z") = PeekAppFunctions.comesToday(
+            parcel.copy(
+                trackingEvents = listOf(parcel.currentEvent!!.copy(stage = stage, occurredAt = scannedAt, day = null)),
+                expectedDelivery = expected, deliveryRoundEndsAt = null, deliveryRoundOverAt = null,
+            ),
+            now,
+        )
+        assertTrue(today(TrackingStage.InTransit, "2026-12-14"))
+        assertTrue("On today's round, whichever day was named", today(TrackingStage.OutForDelivery, "2026-12-13"))
+        assertFalse(today(TrackingStage.InTransit, "2026-12-15"))
+        assertFalse(today(TrackingStage.InTransit, null))
+        assertFalse("A missed delivery", today(TrackingStage.FailedAttempt, "2026-12-14"))
+        assertFalse("One waiting at its pickup point", today(TrackingStage.ReadyForPickup, "2026-12-14"))
     }
 
     @Test
@@ -123,8 +162,9 @@ class PeekAppFunctionsTest {
 
     @Test
     fun aScanKeepsItsWordsAndPlace() {
-        val event = parcels.first { it.sortedEvents.isNotEmpty() }.sortedEvents.first()
-        val scan = PeekAppFunctions.scan(event, localizer)
+        val parcel = parcels.first { it.sortedEvents.isNotEmpty() }
+        val event = parcel.sortedEvents.first()
+        val scan = PeekAppFunctions.scans(parcel, localizer).first()
         assertEquals(event.stage.rawValue, scan.status)
         assertEquals(event.description, scan.description)
         assertEquals(event.location, scan.location)
@@ -138,12 +178,12 @@ class PeekAppFunctionsTest {
         val marked = parcel.copy(markedDeliveredAt = "2026-12-14T09:30:00Z")
         assertEquals("Marked as delivered by the user", PeekAppFunctions.summary(marked, localizer).statusText)
         assertEquals("delivered", PeekAppFunctions.summary(marked, localizer).status)
-        assertEquals("Marked as delivered by the user", PeekAppFunctions.scan(marked.sortedEvents.first(), localizer).description)
+        assertEquals("Marked as delivered by the user", PeekAppFunctions.scans(marked, localizer).first().description)
 
         val scan = parcel.currentEvent!!.copy(stage = TrackingStage.OutForDelivery, description = "")
         val unworded = parcel.copy(trackingEvents = listOf(scan), lastStatusText = "Parcel received")
         assertEquals("Out for delivery", PeekAppFunctions.summary(unworded, localizer).statusText)
-        assertEquals("Out for delivery", PeekAppFunctions.scan(scan, localizer).description)
+        assertEquals("Out for delivery", PeekAppFunctions.scans(unworded, localizer).single().description)
 
         // Before a carrier's first scan, the parcel's own line says where it stands, and none is no line at all.
         val waiting = parcel.copy(trackingEvents = listOf(scan.copy(stage = TrackingStage.Pending)))

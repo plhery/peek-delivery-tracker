@@ -3,7 +3,7 @@ title: Rastreio CACESA: alfândega, status e quem entrega
 description: Rastreie encomendas via CACESA para Espanha ou Portugal: qual código usar, o que significam os status, pagamento de impostos, entrega final e contato.
 slug: cacesa-tracking
 published: 2026-11-27
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 A CACESA (Compañía Auxiliar al Cargo Express) é uma despachante aduaneira em Madri para encomendas de compras on-line enviadas da China para a Espanha e Portugal: ela recebe os pacotes em vários aeroportos, faz o desembaraço alfandegário e os repassa à empresa que faz a entrega final. A CACESA não realiza entregas. Rastreie sua encomenda na página de rastreamento da CACESA usando o número de remessa (*shipment number*) fornecido pela loja, ou cole esse código na caixa acima.
@@ -20,7 +20,7 @@ Formatos observados no rastreador da CACESA (dígitos inventados):
 | `CNESP48291736548291736548` | `CNESP` seguido de 20 dígitos, encomenda destinada à Espanha. |
 | `CNPRT48291736548291736548` | `CNPRT` seguido de 20 dígitos, encomenda destinada a Portugal. |
 
-O catálogo do Peek não vincula nenhum desses formatos diretamente à CACESA. Códigos `CNESP` e `CNPRT` também pertencem à [Ecoscooting](carrier:ecoscooting), o serviço de entrega da Cainiao na Espanha e em Portugal, e um código `LP` com 14 dígitos é a referência logística do AliExpress, rastreada pela [Cainiao](carrier:cainiao). Se o rastreador da CACESA não reconhecer seu código, tente a transportadora citada no e-mail da loja. Veja mais em [formatos de código de rastreio](guide:tracking-number-formats).
+O Peek não indica a CACESA para nenhum desses formatos. Códigos `CNESP` e `CNPRT` também pertencem à [Ecoscooting](carrier:ecoscooting), o serviço de entrega da Cainiao na Espanha e em Portugal, e um código `LP` com 14 dígitos é a referência logística do AliExpress, rastreada pela [Cainiao](carrier:cainiao). Se o rastreador da CACESA não reconhecer seu código, tente a transportadora citada no e-mail da loja. Veja mais em [formatos de código de rastreio](guide:tracking-number-formats).
 
 Você pode consultar vários códigos de uma vez no rastreador da CACESA. Não apareceu? A CACESA orienta conferir o número e lembra que pedidos recentes podem ainda não ter entrado no sistema. Encomendas antigas também deixam de aparecer no rastreador.
 
@@ -85,7 +85,7 @@ Conforme listado em cacesa.com. A CACESA não tem site em português nem escrit�
 
 ## Como acompanhar encomendas CACESA no Peek
 
-Como nenhum formato de código é exclusivo da CACESA, o [Peek](/) nunca identifica a CACESA pelo número. Adicione o código e selecione CACESA em "Trocar", ou cole um link de rastreio de cacesa.com (`/en/tracking` ou `/es/seguimiento` com `busqueda=`), que identifica a CACESA para qualquer código. Já códigos `CNESP` ou `CNPRT` identificam a Ecoscooting na hora.
+O [Peek](/) não identifica a CACESA por nenhum dos formatos acima. Adicione o código e selecione CACESA em "Trocar", ou cole um link de rastreio de cacesa.com (`/en/tracking` ou `/es/seguimiento` com `busqueda=`), que identifica a CACESA para qualquer código. Já para um código `CNESP` ou `CNPRT`, o Peek indica a Ecoscooting na hora e consulta também a CACESA enquanto a Ecoscooting não tiver leituras do pacote. Na Espanha e em Portugal, o Peek também consulta a CACESA para um número de pacote da SHEIN que começa com `C`.
 
 O Peek lê os horários no fuso de Madri e os converte para o fuso do seu aparelho. Uma linha de entrega aparece como "Entregue". `Start Custom clearance Process` aparece como "Na alfândega" e a liberação pelo canal verde volta a avançar, mas o Peek não faz pagamentos. Como a CACESA não informa locais, nada é marcado no mapa, e não há previsão de entrega, peso, remetente ou destinatário.
 

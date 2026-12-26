@@ -3,7 +3,7 @@ title: CACESA 物流与清关查询：状态含义、关税缴纳与派送商
 description: 查询经由 CACESA 发往西班牙或葡萄牙的包裹：了解追踪单号、英文状态含义、清关与税费缴纳流程、末端派送说明以及联系方式。
 slug: cacesa-tracking
 published: 2026-11-27
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 CACESA（Compañía Auxiliar al Cargo Express）是一家位于马德里的报关代理机构，负责处理从中国发往西班牙和葡萄牙的网购包裹：它在多个机场接收包裹、办理清关，然后交由末端派送公司投递。CACESA 本身不负责派送。你可以在 CACESA 追踪页上用商家提供的运单号（shipment number）查询，或直接粘贴到上方输入框中。
@@ -20,7 +20,7 @@ CACESA 追踪页上见到的格式（以下数字均为虚构示例）：
 | `CNESP48291736548291736548` | `CNESP` 后接 20 位数字，发往西班牙的包裹。 |
 | `CNPRT48291736548291736548` | `CNPRT` 后接 20 位数字，发往葡萄牙的包裹。 |
 
-Peek 目录没有将上述任何格式直接绑定给 CACESA。`CNESP` 和 `CNPRT` 单号同时也属于菜鸟在西班牙和葡萄牙的派送服务 [Ecoscooting](carrier:ecoscooting)；以 `LP` 开头加 14 位数字则是速卖通物流参考号，可通过 [菜鸟（Cainiao）](carrier:cainiao) 追踪。如果 CACESA 的追踪页查不到你的单号，请尝试商家邮件里标明的承运商。更多格式说明请参阅 [追踪单号格式](guide:tracking-number-formats)（英文）。
+对于上述任何格式，Peek 都不会识别为 CACESA。`CNESP` 和 `CNPRT` 单号同时也属于菜鸟在西班牙和葡萄牙的派送服务 [Ecoscooting](carrier:ecoscooting)；以 `LP` 开头加 14 位数字则是速卖通物流参考号，可通过 [菜鸟（Cainiao）](carrier:cainiao) 追踪。如果 CACESA 的追踪页查不到你的单号，请尝试商家邮件里标明的承运商。更多格式说明请参阅 [追踪单号格式](guide:tracking-number-formats)（英文）。
 
 你可以在 CACESA 追踪页一次输入多个单号。如果提示未找到，CACESA 表示请先核对单号，刚发出的订单可能尚未同步到其系统，较早期的包裹也会从系统中清除。
 
@@ -85,7 +85,7 @@ CACESA 不受理个人买家的退货寄递。如需退货，请与商家或派�
 
 ## 使用 Peek 追踪 CACESA 包裹
 
-由于没有专属于 CACESA 的单号格式，[Peek](/) 不会仅凭单号识别为 CACESA。请添加单号后点“更换”选择 CACESA，或直接粘贴 cacesa.com 追踪链接（带有 `busqueda=` 参数的 `/en/tracking` 或 `/es/seguimiento` 链接），此类链接无论单号格式如何都会直接识别为 CACESA。而 `CNESP` 或 `CNPRT` 单号会立即被识别为 Ecoscooting。
+[Peek](/) 不会凭上述任何格式识别为 CACESA。请添加单号后点“更换”选择 CACESA，或直接粘贴 cacesa.com 追踪链接（带有 `busqueda=` 参数的 `/en/tracking` 或 `/es/seguimiento` 链接），此类链接无论单号格式如何都会直接识别为 CACESA。而 `CNESP` 或 `CNPRT` 单号会立即被识别为 Ecoscooting；在 Ecoscooting 还没有该包裹的扫描记录时，Peek 也会向 CACESA 查询。在西班牙和葡萄牙，对于以 `C` 开头的 SHEIN 包裹单号，Peek 也会向 CACESA 查询。
 
 Peek 会展示 CACESA 的状态，轨迹时间按马德里时间读取并换算为你设备的本地时区。送达记录会显示为“已签收”，`Start Custom clearance Process` 显示为“清关中”，绿色通道放行后显示为继续运输；不过你不能在 Peek 中缴纳税费。由于 CACESA 不提供地点信息，地图上不会显示定位点，也没有预计送达日、重量、寄件人或收件人信息。
 

@@ -3,7 +3,7 @@ title: CACESA rastreio: alfândega, estados e quem entrega
 description: Rastreio CACESA (Cacesa Postal) em Portugal: números CNPRT/CNES, estados da alfândega, pagar impostos, quem entrega (CTT/Ecoscooting) e contacto atc@cacesa.com.
 slug: cacesa-rastreio
 published: 2026-10-12
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 A CACESA (*Compañía Auxiliar al Cargo Express*, também chamada Cacesa Postal) é um agente aduaneiro de Madrid (adquirido pelos CTT em 2025) que desalfandega encomendas de compras online da China para Espanha e Portugal. A CACESA não faz entregas: recebe as encomendas em vários aeroportos, trata da alfândega e passa-as à transportadora escolhida pelo vendedor. Segue o teu envio no cacesa.com com o número de envio da loja (`CNPRT`, `CNESP`, `CNES`, etc.) ou cola-o na caixa acima.
@@ -80,7 +80,7 @@ Assim os lista o cacesa.com. A CACESA não tem site em português nem escritóri
 
 ## Seguir encomendas CACESA com o Peek
 
-Nenhuma forma de número é da CACESA, por isso o [Peek](/) nunca a reconhece pelo número e não lhe pode perguntar se o conhece. Adiciona o número e escolhe CACESA em «Alterar», ou cola uma ligação de seguimento do cacesa.com (`/es/seguimiento` ou `/en/tracking` com `busqueda=`), que leva à CACESA seja qual for o número. Um número CNPRT ou CNESP vai logo para a Ecoscooting; um CNES fica sem transportadora até a escolheres.
+O [Peek](/) não reconhece a CACESA por nenhuma das formas acima. Adiciona o número e escolhe CACESA em «Alterar», ou cola uma ligação de seguimento do cacesa.com (`/es/seguimiento` ou `/en/tracking` com `busqueda=`), que leva à CACESA seja qual for o número. Um número CNPRT ou CNESP vai logo para a Ecoscooting, e o Peek pergunta também à CACESA enquanto a Ecoscooting não tiver registos da encomenda; um CNES fica sem transportadora até a escolheres. Em Portugal e Espanha, o Peek também pergunta à CACESA por um número de encomenda da SHEIN que começa por C.
 
 O Peek lê as horas da CACESA como hora de Madrid. Uma linha de entrega aparece como «Entregue». `Start Custom clearance Process` aparece como «Na alfândega» e a libertação pelo canal verde como «Em trânsito», mas o Peek não pode fazer o pagamento. A CACESA não dá locais, por isso não há nada para pôr no mapa, nem entrega prevista, peso, remetente ou destinatário.
 

@@ -3,7 +3,7 @@ title: CACESA Sendungsverfolgung: Zoll, Status und Zustellung
 description: Verfolge ein CACESA-Paket nach Spanien oder Portugal: welche Nummer gilt, was die Status bedeuten, Zollzahlung, wer zustellt und Kontakt zu CACESA.
 slug: cacesa-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) ist ein Zollagent mit Sitz in Madrid für Online-Bestellungen aus China nach Spanien und Portugal: Das Unternehmen nimmt die Sendungen an mehreren Flughäfen entgegen, erledigt die Zollabfertigung und übergibt sie an den Zustelldienst. CACESA liefert selbst keine Pakete aus. Verfolge eine Sendung auf der [Tracking-Seite von CACESA](https://www.cacesa.com/en/tracking) mit der Sendungsnummer aus dem Shop oder füge die Nummer oben in das Feld ein.
@@ -20,7 +20,7 @@ Typische Nummernformen in der CACESA-Sendungsverfolgung (erfundene Ziffern):
 | `CNESP48291736548291736548` | `CNESP` und 20 Ziffern, ein Paket für Spanien. |
 | `CNPRT48291736548291736548` | `CNPRT` und 20 Ziffern, ein Paket für Portugal. |
 
-Im Peek-Katalog ist keines dieser Formate CACESA zugeordnet. Nummern mit `CNESP` und `CNPRT` gehören auch zu [Ecoscooting](carrier:ecoscooting), dem Zustelldienst von Cainiao in Spanien und Portugal, und eine `LP`-Nummer mit 14 Ziffern ist die Logistikreferenz von AliExpress, die über [Cainiao](carrier:cainiao) verfolgt wird. Kennt die CACESA-Suche deine Nummer nicht, probiere den Paketdienst aus der E-Mail des Shops. Mehr dazu steht in den [Formaten von Sendungsnummern](guide:tracking-number-formats).
+Bei keinem dieser Formate nennt Peek CACESA. Nummern mit `CNESP` und `CNPRT` gehören auch zu [Ecoscooting](carrier:ecoscooting), dem Zustelldienst von Cainiao in Spanien und Portugal, und eine `LP`-Nummer mit 14 Ziffern ist die Logistikreferenz von AliExpress, die über [Cainiao](carrier:cainiao) verfolgt wird. Kennt die CACESA-Suche deine Nummer nicht, probiere den Paketdienst aus der E-Mail des Shops. Mehr dazu steht in den [Formaten von Sendungsnummern](guide:tracking-number-formats).
 
 Auf der CACESA-Website lassen sich mehrere Nummern zugleich abfragen. Wird nichts gefunden, empfiehlt CACESA, die Nummer zu prüfen, und weist darauf hin, dass eine ganz neue Bestellung eventuell noch nicht im System steht. Auch ältere Sendungen verschwinden nach einiger Zeit aus der Suche.
 
@@ -87,7 +87,7 @@ CACESA hat weder eine portugiesische Website noch ein Büro in Portugal; für Sp
 
 ## CACESA-Pakete mit Peek verfolgen
 
-[Peek](/) verfolgt über 5500 Paketdienste, ordnet aber kein Nummernformat direkt CACESA zu. Füge deine Nummer ein und wähle CACESA über „Ändern“, oder füge einen cacesa.com-Tracking-Link ein (`/en/tracking` oder `/es/seguimiento` mit `busqueda=`), womit jede Nummer direkt CACESA zugeordnet wird. `CNESP`- und `CNPRT`-Nummern erkennen sofort [Ecoscooting](carrier:ecoscooting).
+[Peek](/) verfolgt über 5500 Paketdienste, ordnet aber keines der Formate oben CACESA zu. Füge deine Nummer ein und wähle CACESA über „Ändern“, oder füge einen cacesa.com-Tracking-Link ein (`/en/tracking` oder `/es/seguimiento` mit `busqueda=`), womit jede Nummer direkt CACESA zugeordnet wird. Bei `CNESP`- und `CNPRT`-Nummern nennt Peek sofort [Ecoscooting](carrier:ecoscooting) und fragt auch bei CACESA nach, solange Ecoscooting keine Scans dazu hat. In Spanien und Portugal fragt Peek auch bei einer SHEIN-Paketnummer mit `C` am Anfang bei CACESA nach.
 
 Peek liest die Zeiten von CACESA in Madrider Ortszeit und rechnet sie in deine Zeitzone um (am Ende des Verlaufs steht „Uhrzeiten in deiner Zeitzone:“ mit ihrem Namen). Ein Zustell-Eintrag erscheint als zugestellt, `Start Custom clearance Process` als Zollschritt und die Freigabe im grünen Kanal als Weitertransport; Zollbeträge zeigt Peek nicht an und Zahlungen sind darüber nicht möglich. Da CACESA keine Orte übermittelt, gibt es keine Kartenpunkte, ebenso wenig Lieferprognose, Gewicht, Absender oder Empfänger.
 

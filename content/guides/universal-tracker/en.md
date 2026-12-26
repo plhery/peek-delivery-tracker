@@ -4,7 +4,7 @@ description: How universal parcel tracking works, what no tracker can see, and h
 slug: universal-parcel-tracking
 picture: Five vans in different colours, their dotted paths leading into one list on a phone, and Pip beaming from an open box.
 published: 2026-10-09
-updated: 2026-10-27
+updated: 2026-12-27
 ---
 
 A universal parcel tracker (or universal package tracker) is a website or app that takes a tracking number from any carrier, works out whose it is, fetches the scans and keeps all your parcels in one list. It only shows scans the carrier has recorded, so it is never ahead of the carrier. Trackers differ in what they ask of you: an account, your inbox, a subscription for notifications or your patience with ads.
@@ -83,7 +83,7 @@ Prices change: check "In-App Purchases" on your country's store.
 Most trackers work in five steps:
 
 :::steps
-- You paste | A tracking number, the carrier's link or the shipping email. A link is safest: it names the carrier, and for [Dachser](carrier:dachser) it's the only thing that works.
+- You paste | A tracking number, the carrier's link or the shipping email. A link is safest: it names the carrier, and for most [Dachser](carrier:dachser) numbers it's the only thing that works.
 - It reads the shape | Letters, length and check digit narrow it down. `1Z999AA10123456784` starts with [UPS](carrier:ups)'s `1Z`; `RR000000005CH` has the 13-character shape national posts share.
 - It weighs the candidates | Some shapes fit several carriers: a plain 14-digit number can be DPD, [SEUR](carrier:seur), [BRT](carrier:brt) or [Hermes Germany](carrier:hermes-de), among others. It asks more than one, or lets you choose.
 - It fetches the scans | From the carrier or another tracker, into one timeline.

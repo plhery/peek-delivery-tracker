@@ -3,7 +3,7 @@ title: Tracciamento CACESA: dogana, stati e chi consegna
 description: Segui un pacco CACESA verso Spagna o Portogallo: quale numero usare, cosa significano gli stati, pagamenti doganali, chi consegna e contatti CACESA.
 slug: tracciamento-cacesa
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) è un agente doganale con sede a Madrid che gestisce gli acquisti online spediti dalla Cina verso la Spagna e il Portogallo: riceve i pacchi in diversi aeroporti, svolge le pratiche doganali e li affida al corriere incaricato della consegna finale. Non consegna nulla in proprio. Puoi seguire una spedizione sulla [pagina di tracciamento di CACESA](https://www.cacesa.com/en/tracking) con il numero fornito dal negozio, oppure incollando il codice nel riquadro qui sopra.
@@ -20,7 +20,7 @@ Formati visti di frequente sul tracciamento CACESA (cifre inventate):
 | `CNESP48291736548291736548` | `CNESP` seguito da 20 cifre, per un pacco diretto in Spagna. |
 | `CNPRT48291736548291736548` | `CNPRT` seguito da 20 cifre, per un pacco diretto in Portogallo. |
 
-Il catalogo di Peek non collega nessuno di questi formati a CACESA. I codici `CNESP` e `CNPRT` sono anche quelli di [Ecoscooting](carrier:ecoscooting), il servizio di consegna di Cainiao in Spagna e Portogallo, mentre un codice `LP` con 14 cifre è il riferimento logistico di AliExpress, tracciato con [Cainiao](carrier:cainiao). Se il tracciamento di CACESA non riconosce il tuo numero, prova il corriere indicato nell’e-mail del negozio. Altri esempi sono in [formati dei numeri di tracciamento](guide:tracking-number-formats).
+Per nessuno di questi formati Peek indica CACESA. I codici `CNESP` e `CNPRT` sono anche quelli di [Ecoscooting](carrier:ecoscooting), il servizio di consegna di Cainiao in Spagna e Portogallo, mentre un codice `LP` con 14 cifre è il riferimento logistico di AliExpress, tracciato con [Cainiao](carrier:cainiao). Se il tracciamento di CACESA non riconosce il tuo numero, prova il corriere indicato nell’e-mail del negozio. Altri esempi sono in [formati dei numeri di tracciamento](guide:tracking-number-formats).
 
 Sul sito di CACESA puoi inserire più numeri contemporaneamente. Se non trova nulla, CACESA consiglia di ricontrollare il codice e ricorda che un ordine recente potrebbe non essere ancora nei suoi sistemi. Anche i pacchi più vecchi spariscono dal tracciamento.
 
@@ -87,7 +87,7 @@ CACESA non ha un sito in portoghese né una sede in Portogallo; valgono gli stes
 
 ## Seguire i pacchi CACESA con Peek
 
-[Peek](/) traccia oltre 5.500 corrieri, ma nessun formato di codice identifica CACESA da solo, quindi Peek non la seleziona mai in automatico dal numero. Aggiungi il codice e scegli CACESA con «Cambia», oppure incolla un link di tracciamento cacesa.com (`/en/tracking` o `/es/seguimiento` con `busqueda=`), che imposta subito CACESA per qualunque numero. I codici `CNESP` e `CNPRT` riconoscono invece subito [Ecoscooting](carrier:ecoscooting).
+[Peek](/) traccia oltre 5.500 corrieri, ma non seleziona CACESA in automatico per nessuno dei formati qui sopra. Aggiungi il codice e scegli CACESA con «Cambia», oppure incolla un link di tracciamento cacesa.com (`/en/tracking` o `/es/seguimiento` con `busqueda=`), che imposta subito CACESA per qualunque numero. Per un codice `CNESP` o `CNPRT` Peek indica subito [Ecoscooting](carrier:ecoscooting) e chiede anche a CACESA finché Ecoscooting non ha scansioni del pacco. In Spagna e Portogallo, Peek chiede a CACESA anche per un numero di pacco SHEIN che inizia con `C`.
 
 Peek mostra le diciture di CACESA, interpretando gli orari sull’ora di Madrid e mostrandoli nel tuo fuso orario (in fondo alla cronologia compare «Orari nel tuo fuso orario:» con il suo nome). Una riga di consegna risulta come consegnato, `Start Custom clearance Process` come passaggio doganale e lo svincolo su canale verde come proseguimento, ma in Peek non puoi pagare i dazi. Poiché CACESA non fornisce località, non ci sono punti sulla mappa, né data prevista di consegna, peso, mittente o destinatario.
 

@@ -3,7 +3,7 @@ title: CACESA seguimiento: aduanas, estados y quién entrega
 description: Seguimiento de CACESA (Cacesa Postal) en España y Portugal: número de envío, estados de aduanas (canal verde/naranja/rojo), cómo pagar tasas y atc@cacesa.com.
 slug: cacesa-seguimiento
 published: 2026-10-12
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, conocida también como Cacesa Postal) es el agente de aduanas de Madrid que despacha los pedidos online llegados de China a España y Portugal antes de pasarlos a la empresa de reparto local — CACESA no entrega paquetes a domicilio. Para seguir tu envío, pega en la casilla de arriba el número que te dio la tienda o introdúcelo en el localizador de cacesa.com.
@@ -20,7 +20,7 @@ Formatos vistos en el localizador de CACESA (cifras inventadas):
 | `CNESP48291736548291736548` | CNESP y 20 cifras, un paquete para España. |
 | `CNPRT48291736548291736548` | CNPRT y 20 cifras, un paquete para Portugal. |
 
-El catálogo de Peek no asocia ninguno a CACESA. Los números CNESP y CNPRT son también de [Ecoscooting](carrier:ecoscooting), el servicio de reparto de Cainiao en España y Portugal, y un número LP con 14 cifras es la referencia logística de AliExpress, que se sigue con [Cainiao](carrier:cainiao). Si el localizador de CACESA no conoce tu número, prueba con la empresa que nombra el correo de la tienda. Más en [¿de qué empresa es este número de seguimiento?](guide:tracking-number-formats).
+Peek no nombra a CACESA por ninguno de ellos. Los números CNESP y CNPRT son también de [Ecoscooting](carrier:ecoscooting), el servicio de reparto de Cainiao en España y Portugal, y un número LP con 14 cifras es la referencia logística de AliExpress, que se sigue con [Cainiao](carrier:cainiao). Si el localizador de CACESA no conoce tu número, prueba con la empresa que nombra el correo de la tienda. Más en [¿de qué empresa es este número de seguimiento?](guide:tracking-number-formats).
 
 En el localizador puedes buscar varios números a la vez. ¿Sale «no encontrado»? CACESA responde: «Asegúrate que el código de seguimiento es el correcto. Debes tener en cuenta que si el pedido es reciente puede que aún no dispongamos de información.» Los paquetes antiguos también desaparecen de su localizador.
 
@@ -85,7 +85,7 @@ Según cacesa.com:
 
 ## Seguir un paquete de CACESA con Peek
 
-Ningún formato de número es de CACESA, así que [Peek](/) nunca nombra a CACESA solo por el número. Añade el número y elige CACESA con «Cambiar», o pega un enlace del localizador de cacesa.com (`/es/seguimiento` o `/en/tracking` con `busqueda=`), que nombra a CACESA sea cual sea el número. Un número CNESP o CNPRT nombra a Ecoscooting al momento.
+[Peek](/) no nombra a CACESA por ninguno de los formatos de arriba. Añade el número y elige CACESA con «Cambiar», o pega un enlace del localizador de cacesa.com (`/es/seguimiento` o `/en/tracking` con `busqueda=`), que nombra a CACESA sea cual sea el número. Con un número CNESP o CNPRT, Peek nombra a Ecoscooting al momento y pregunta también a CACESA mientras Ecoscooting no tenga movimientos del paquete. En España y Portugal, Peek también pregunta a CACESA por un número de paquete de SHEIN que empieza por C.
 
 Peek lee las horas del historial en hora de Madrid y las muestra en la zona horaria de tu dispositivo. Una línea de entregado sale como entregado. `Start Custom clearance Process` aparece como paso de aduanas y `Customs cleared-Green channel` como que el paquete sigue su camino, pero Peek no muestra cuánto pagar ni permite pagarlo. CACESA no da lugares, así que no hay nada que marcar en el mapa; tampoco da fecha prevista, peso, remitente ni destinatario.
 

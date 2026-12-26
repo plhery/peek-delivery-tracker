@@ -4,7 +4,7 @@ description: Como seguir todas as encomendas num só lugar em Portugal: apps gr�
 slug: seguir-todas-as-encomendas
 picture: Cinco carrinhas coloridas cujos caminhos tracejados acabam numa lista num telemóvel, e o Pip, radiante, numa caixa aberta.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-27
 ---
 
 Um serviço universal de seguimento (ou rastreio) de encomendas junta num só site ou app códigos dos CTT, DPD, GLS, InPost e transportadoras internacionais, descobre qual é o operador e organiza tudo numa única lista. Como só mostra as leituras publicadas por cada transportadora, nunca vai à frente do site oficial; o que muda entre serviços é o que pedem em troca: conta, acesso ao e-mail, assinatura para notificações ou anúncios. Abaixo comparamos as principais apps em Portugal, como funcionam e o que verificar em privacidade.
@@ -77,7 +77,7 @@ Os preços mudam: vê «Compras integradas» na App Store portuguesa antes de as
 Quase todos seguem cinco passos:
 
 :::steps
-- Colas | Um número de seguimento, a ligação da transportadora ou o e-mail de envio. A ligação é o mais seguro: diz qual é a transportadora, e com a [Dachser](carrier:dachser) é a única coisa que funciona.
+- Colas | Um número de seguimento, a ligação da transportadora ou o e-mail de envio. A ligação é o mais seguro: diz qual é a transportadora, e com quase todos os números da [Dachser](carrier:dachser) é a única coisa que funciona.
 - Lê o formato | As letras, o comprimento e o dígito de controlo encurtam a lista. `1Z999AA10123456784` começa pelo `1Z` da [UPS](carrier:ups); `RR000000005CH` tem o formato de 13 caracteres que os operadores postais partilham, como os CTT.
 - Desempata | Alguns formatos servem a várias transportadoras: um número só com 14 algarismos pode ser da DPD, da SEUR, da BRT ou da Hermes alemã, e um de 16, da [Correos Express](carrier:correos-express) ou da TNT, entre outras. Pergunta a mais do que uma, ou deixa-te escolher.
 - Vai buscar as leituras | À transportadora ou a outro serviço de seguimento, para um só histórico.

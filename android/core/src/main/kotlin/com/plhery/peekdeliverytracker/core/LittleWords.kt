@@ -19,6 +19,35 @@ object LittleWords {
             Regex(word + Regex.escape(placeholder)).replace(message) { "${it.groupValues[1]}$written$placeholder" }
     }
 
+    /** What Portugal says before a weekday's "na" or "no": "Chega na seg 4 jan", but "Chega seg 4 jan – qua 6 jan". */
+    private const val PORTUGUESE_DAY =
+        "(?<!\\p{L})(distribuição|levantamento|[cC]hega|[eE]ntregue|abre|[eE]ncomendado|[aA]dicionado|prevista|provável) "
+
+    /**
+     * The names Portugal says with an article, by the article: "À espera da DHL", "seguimento dos CTT", "pedido no
+     * AliExpress". A name covers the longer ones it starts ("DHL Express"), but no list ("DHL e UPS"). A name whose gender
+     * nobody can be sure of is not here and keeps the bare word: "de iMile". Brazil writes no article at all.
+     */
+    private val portugueseNames: List<Rule> = listOf(
+        "a" to "4PX|Amazon(?! order)|Asendia|Azul Cargo Express|BRT|bpost|Cainiao|Celeritas|China Post|Chronopost|Correos(?! de| Panamá)|CTT Express|Delnext|Deutsche Post|DHL|DPD|Ecoscooting|Envialia|Evri|FedEx|GLS|Hermes|InPost|J&T|Jadlog|JD Logistics|Landmark Global|La Poste|Loggi|Mondial Relay|MRW|NACEX|Paack|Packeta|PostNL|PostNord|Poste Italiane|Rangel|Royal Mail|Santos e Vale|Sending|SEUR|SF Express|Shein|SkyPostal|SPX|Swiss Post|Temu(?! order)|TIPSA|TNT|Torrestir|Total Express|UPS|USPS|Vasp Expresso|Vinted|Yanwen|YTO|YunExpress|Zeleris|ZTO",
+        "o" to "AliExpress|eBay",
+        "os" to "Correios|CTT(?! Express)",
+    ).flatMap { (article, names) ->
+        // Beside its verb a plural name stays bare, as the text's verb is singular: "O que diz a DHL", "O que diz CTT".
+        val besideVerb = if (article == "os") "" else "|só|diz|que|postal,|agora,"
+        listOf(
+            "([dD])e " to "$article ", "()em " to "n$article ", "([pP])or " to "el$article ",
+            "()a " to if (article == "a") "à " else "a$article ",
+            "([cC]om|para|ou|[cC]ontacta|contactar|consultar|[uU]sar|Desligar|Escolheste$besideVerb) " to " $article ",
+        ).map { (word, written) ->
+            Rule(
+                "(?<!\\p{L})$word(?=\\{\\{(?:carriers?|picked|shop|platform)\\}\\})",
+                before = "^(?:$names)(?= |$)(?!.*(?:,| e| ou) )",
+                written = written,
+            )
+        }
+    }
+
     private val portuguese = listOf(Rule("(?<!\\p{L})([àa]|da)s ", before = "^0?1:", written = " "))
 
     /**
@@ -26,7 +55,8 @@ object LittleWords {
      * consonant ("de Yodel"), and an h is left alone, as most names keep it aspirated. Italian writes "ad" before an a
      * ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об 11:05"). One o'clock is singular: "a la 1:10",
      * "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10". A calendar day takes its article, and "hier" or
-     * "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic".
+     * "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic", "Saiu para distribuição na seg 4 jan". Portugal says a
+     * carrier's or a shop's name with its article: [portugueseNames].
      */
     private val rules: Map<String, List<Rule>> = mapOf(
         "fr" to listOf(
@@ -41,7 +71,10 @@ object LittleWords {
             Rule("(?<!\\p{L})(la)s ", before = "^0?1:", written = " "),
             Rule("(?<!\\p{L})([pP]ara) ", before = "^(?:lun|mar|mié|jue|vie|sáb|dom) [0-9]", written = " el "),
         ),
-        "pt" to portuguese,
+        "pt" to portuguese + listOf(
+            Rule(PORTUGUESE_DAY, before = "^(?:seg|ter|qua|qui|sex)\\p{L}* [0-9](?!.* – )", written = " na "),
+            Rule(PORTUGUESE_DAY, before = "^(?:sáb|dom)\\p{L}* [0-9](?!.* – )", written = " no "),
+        ) + portugueseNames,
         "pt-br" to portuguese,
         "uk" to listOf(Rule("(?<!\\p{L})([оО]) ", before = "^11(?![0-9])", written = "б ")),
     )

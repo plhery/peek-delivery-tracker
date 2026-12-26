@@ -360,6 +360,8 @@ const outputs = new Map([
   ['PassportCases.json', fs.readFileSync(path.join(root, 'shared', 'passport-cases.json'), 'utf8')],
   // Which scan is a parcel's current one, as the web reads it: the iPhone and Android replay the same cases.
   ['CurrentScanCases.json', fs.readFileSync(path.join(root, 'shared', 'current-scan-cases.json'), 'utf8')],
+  // What the little words beside a value become ("À espera da DHL"): the web, the iPhone and Android replay the same cases.
+  ['LittleWordCases.json', fs.readFileSync(path.join(root, 'shared', 'little-word-cases.json'), 'utf8')],
   ['ParseGolden.json', parseGolden()],
   // Import from shops: the reader both apps run in a shop's web view, with the rules the server serves.
   ['ShopReader.js', fs.readFileSync(path.join(root, 'shared', 'shop-import', 'reader.js'), 'utf8')],

@@ -23,7 +23,8 @@ enum LittleWords {
     /// consonant ("de Yodel"), and an h is left alone, as most names keep it aspirated. Italian writes "ad" before an a
     /// ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об 11:05"). One o'clock is singular: "a la 1:10",
     /// "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10". A calendar day takes its article, and "hier" or
-    /// "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic".
+    /// "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic", "Saiu para distribuição na seg 4 jan". Portugal says
+    /// a carrier's or a shop's name with its article: `portugueseNames`.
     private static let rules: [String: [Rule]] = {
         let portuguese = [Rule("(?<!\\p{L})([àa]|da)s ", before: "^0?1:", written: " ")]
         return [
@@ -40,11 +41,38 @@ enum LittleWords {
                 Rule("(?<!\\p{L})(la)s ", before: "^0?1:", written: " "),
                 Rule("(?<!\\p{L})([pP]ara) ", before: "^(?:lun|mar|mié|jue|vie|sáb|dom) [0-9]", written: " el "),
             ],
-            "pt": portuguese,
+            "pt": portuguese + [
+                Rule(portugueseDay, before: "^(?:seg|ter|qua|qui|sex)\\p{L}* [0-9](?!.* – )", written: " na "),
+                Rule(portugueseDay, before: "^(?:sáb|dom)\\p{L}* [0-9](?!.* – )", written: " no "),
+            ] + portugueseNames,
             "pt-br": portuguese,
             "uk": [Rule("(?<!\\p{L})([оО]) ", before: "^11(?![0-9])", written: "б ")],
         ]
     }()
+
+    /// What Portugal says before a weekday's "na" or "no": "Chega na seg 4 jan", but "Chega seg 4 jan – qua 6 jan".
+    private static let portugueseDay =
+        "(?<!\\p{L})(distribuição|levantamento|[cC]hega|[eE]ntregue|abre|[eE]ncomendado|[aA]dicionado|prevista|provável) "
+
+    /// The names Portugal says with an article, by the article: "À espera da DHL", "seguimento dos CTT", "pedido no
+    /// AliExpress". A name covers the longer ones it starts ("DHL Express"), but no list ("DHL e UPS"). A name whose
+    /// gender nobody can be sure of is not here and keeps the bare word: "de iMile". Brazil writes no article at all.
+    private static let portugueseNames: [Rule] = [
+        (article: "a", names: "4PX|Amazon(?! order)|Asendia|Azul Cargo Express|BRT|bpost|Cainiao|Celeritas|China Post|Chronopost|Correos(?! de| Panamá)|CTT Express|Delnext|Deutsche Post|DHL|DPD|Ecoscooting|Envialia|Evri|FedEx|GLS|Hermes|InPost|J&T|Jadlog|JD Logistics|Landmark Global|La Poste|Loggi|Mondial Relay|MRW|NACEX|Paack|Packeta|PostNL|PostNord|Poste Italiane|Rangel|Royal Mail|Santos e Vale|Sending|SEUR|SF Express|Shein|SkyPostal|SPX|Swiss Post|Temu(?! order)|TIPSA|TNT|Torrestir|Total Express|UPS|USPS|Vasp Expresso|Vinted|Yanwen|YTO|YunExpress|Zeleris|ZTO"),
+        (article: "o", names: "AliExpress|eBay"),
+        (article: "os", names: "Correios|CTT(?! Express)"),
+    ].flatMap { article, names in
+        // Beside its verb a plural name stays bare, as the text's verb is singular: "O que diz a DHL", "O que diz CTT".
+        let besideVerb = article == "os" ? "" : "|só|diz|que|postal,|agora,"
+        return [
+            ("([dD])e ", "\(article) "), ("()em ", "n\(article) "), ("([pP])or ", "el\(article) "),
+            ("()a ", article == "a" ? "à " : "a\(article) "),
+            ("([cC]om|para|ou|[cC]ontacta|contactar|consultar|[uU]sar|Desligar|Escolheste\(besideVerb)) ", " \(article) "),
+        ].map { word, written in
+            Rule("(?<!\\p{L})\(word)(?=\\{\\{(?:carriers?|picked|shop|platform)\\}\\})",
+                 before: "^(?:\(names))(?= |$)(?!.*(?:,| e| ou) )", written: written)
+        }
+    }
 
     /// A message with its values written in, its little words suited to them. A value with a full stop of its own ends
     /// the sentence with it: "a la 1:10 p. m.", not "p. m..". All in one pass, so that braces in a value stay as they are

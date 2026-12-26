@@ -28,14 +28,46 @@ const countRules: Partial<Record<Locale, Intl.PluralRules>> = {
   pl: new Intl.PluralRules('pl-PL'), ru: new Intl.PluralRules('ru-RU'), uk: new Intl.PluralRules('uk-UA'),
 };
 
+type LittleWord = { word: RegExp; before: RegExp; written: string };
+
+/**
+ * The names Portugal says with an article, by the article: "À espera da DHL", "seguimento dos CTT", "pedido no
+ * AliExpress". A name covers the longer ones it starts ("DHL Express"), but no list ("DHL e UPS"). A name whose gender
+ * nobody can be sure of is not here and keeps the bare word: "de iMile". Brazil writes no article at all.
+ */
+const PORTUGUESE_NAMES = {
+  a: '4PX|Amazon(?! order)|Asendia|Azul Cargo Express|BRT|bpost|Cainiao|Celeritas|China Post|Chronopost|Correos(?! de| Panamá)|CTT Express|Delnext|Deutsche Post|DHL|DPD|Ecoscooting|Envialia|Evri|FedEx|GLS|Hermes|InPost|J&T|Jadlog|JD Logistics|Landmark Global|La Poste|Loggi|Mondial Relay|MRW|NACEX|Paack|Packeta|PostNL|PostNord|Poste Italiane|Rangel|Royal Mail|Santos e Vale|Sending|SEUR|SF Express|Shein|SkyPostal|SPX|Swiss Post|Temu(?! order)|TIPSA|TNT|Torrestir|Total Express|UPS|USPS|Vasp Expresso|Vinted|Yanwen|YTO|YunExpress|Zeleris|ZTO',
+  o: 'AliExpress|eBay',
+  os: 'Correios|CTT(?! Express)',
+};
+
+/** What Portugal says before a weekday's "na" or "no": "Chega na seg 4 jan", but "Chega seg 4 jan – qua 6 jan". */
+const PORTUGUESE_DAY = /(?<!\p{L})(distribuição|levantamento|[cC]hega|[eE]ntregue|abre|[eE]ncomendado|[aA]dicionado|prevista|provável) \{\{(\w+)\}\}/gu;
+
+function portugueseNames(): LittleWord[] {
+  const name = '(?=\\{\\{(?:carriers?|picked|shop|platform)\\}\\})\\{\\{(\\w+)\\}\\}';
+  return Object.entries(PORTUGUESE_NAMES).flatMap(([article, names]) => {
+    const before = new RegExp(`^(?:${names})(?= |$)(?!.*(?:,| e| ou) )`, 'u');
+    const rule = (word: string, written: string) => ({ word: new RegExp(`(?<!\\p{L})${word} ${name}`, 'gu'), before, written });
+    // Beside its verb a plural name stays bare, as the text's verb is singular: "O que diz a DHL", "O que diz CTT".
+    const besideVerb = article === 'os' ? '' : '|só|diz|que|postal,|agora,';
+    return [
+      rule('([dD])e', `${article} `), rule('()em', `n${article} `), rule('([pP])or', `el${article} `),
+      rule('()a', `${article === 'a' ? 'à' : `a${article}`} `),
+      rule(`([cC]om|para|ou|[cC]ontacta|contactar|consultar|[uU]sar|Desligar|Escolheste${besideVerb})`, ` ${article} `),
+    ];
+  });
+}
+
 /**
  * The little words a language writes otherwise before some values. French drops the e of "de" and "que" before a vowel:
  * "En attente d’Amazon", "qu’UPS"; a y before a vowel is a consonant ("de Yodel"), and an h is left alone, as most names
  * keep it aspirated. Italian writes "ad" before an a ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об
  * 11:05"). One o'clock is singular: "a la 1:10", "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10". A calendar
- * day takes its article, and "hier" or "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic".
+ * day takes its article, and "hier" or "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic", "Saiu para
+ * distribuição na seg 4 jan". Portugal says a carrier's or a shop's name with its article: `portugueseNames`.
  */
-const LITTLE_WORDS: Partial<Record<Locale, readonly { word: RegExp; before: RegExp; written: string }[]>> = {
+const LITTLE_WORDS: Partial<Record<Locale, readonly LittleWord[]>> = {
   fr: [
     { word: /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu, before: /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu, written: '’' },
     { word: /(?<!\p{L})([dD]epuis|[pP]our) \{\{(\w+)\}\}/gu, before: /^(?:lun|mar|mer|jeu|ven|sam|dim) \d/u, written: ' le ' },
@@ -48,7 +80,12 @@ const LITTLE_WORDS: Partial<Record<Locale, readonly { word: RegExp; before: RegE
     { word: /(?<!\p{L})(la)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' },
     { word: /(?<!\p{L})([pP]ara) \{\{(\w+)\}\}/gu, before: /^(?:lun|mar|mié|jue|vie|sáb|dom) \d/u, written: ' el ' },
   ],
-  pt: [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
+  pt: [
+    { word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' },
+    { word: PORTUGUESE_DAY, before: /^(?:seg|ter|qua|qui|sex)\p{L}* \d(?!.* – )/u, written: ' na ' },
+    { word: PORTUGUESE_DAY, before: /^(?:sáb|dom)\p{L}* \d(?!.* – )/u, written: ' no ' },
+    ...portugueseNames(),
+  ],
   'pt-br': [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
   uk: [{ word: /(?<!\p{L})([оО]) \{\{(\w+)\}\}/gu, before: /^11(?!\d)/u, written: 'б ' }],
 };

@@ -48,7 +48,7 @@ export function CarrierPage({ text, carrier, locale, language = locale, t, guide
         <GuideMeta updated={text.updated} blocks={text.blocks} locale={locale} t={t} />
       </header>
       <CarrierTracker locale={locale} carrier={carrier.id} color={carrier.color} label={t('carriers.track.label', { carrier: carrier.name })}
-        placeholder={t('add.trackingPlaceholder')} action={t('sample.yours.action')} note={t(independent, { carrier: carrier.name })} />
+        placeholder={t('add.trackingPlaceholder')} action={t('sample.yours.action')} note={t(independent, { company: carrier.name })} />
       <GuideText blocks={text.blocks} locale={locale} language={language} t={t} links={guides}
         anchors={statuses ? { [statuses]: STATUS_ANCHOR } : undefined} calls={callsNumbers(carrier.id, language)} />
       <GuideCta locale={locale} t={t} />

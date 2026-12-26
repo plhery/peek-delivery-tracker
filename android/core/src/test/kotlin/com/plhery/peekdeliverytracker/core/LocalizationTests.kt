@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ErrorResponse
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseScope
 import com.plhery.peekdeliverytracker.core.api.EventPlace
@@ -12,6 +13,9 @@ import com.plhery.peekdeliverytracker.core.api.WrittenPlace
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -58,42 +62,17 @@ class LocalizationTests {
         assertEquals("Le colis d’" to "", around("Le colis de {{name}}", "Anna", "fr"))
     }
 
-    /** The cases of src/i18n.test.tsx, "the little words before a value". */
+    /** The cases the web (src/i18n.test.tsx) and the iPhone replay too (shared/little-word-cases.json). */
     @Test
     fun theLittleWordsSuitTheValueAfterThem() {
-        fun written(language: String, message: String, value: String) = LittleWords.filled(message, mapOf("value" to value), language)
-        assertEquals("Annunciato ad Amazon", written("it", "Annunciato a {{value}}", "Amazon"))
-        assertEquals("Annunciato a Evri", written("it", "Annunciato a {{value}}", "Evri"))
-        assertEquals("Vista Amazon", written("it", "Vista {{value}}", "Amazon"))
-        assertEquals("Доставлено об 11:05", written("uk", "Доставлено о {{value}}", "11:05"))
-        assertEquals("Доставлено о 10:05", written("uk", "Доставлено о {{value}}", "10:05"))
-        assertEquals("Доставлено о 1:05 пп", written("uk", "Доставлено о {{value}}", "1:05 пп"))
-        assertEquals("Entregado a la 1:10 p. m.", written("es", "Entregado a las {{value}}", "1:10 p. m."))
-        assertEquals("Entregado a las 13:10", written("es", "Entregado a las {{value}}", "13:10"))
-        assertEquals("después de la 01:10", written("es", "después de las {{value}}", "01:10"))
-        assertEquals("Entregue à 01:10", written("pt", "Entregue às {{value}}", "01:10"))
-        assertEquals("desde a 1:10 PM, depois da 1:10 PM", written("pt-br", "desde as {{value}}, depois das {{value}}", "1:10 PM"))
-        assertEquals("Mostrar as 12 atualizações", written("pt", "Mostrar as {{value}} atualizações", "12"))
-        assertEquals("Consegnato all’1:10 PM", written("it", "Consegnato alle {{value}}", "1:10 PM"))
-        assertEquals("entro l’1:10 PM, dall’1:10 PM", written("it", "entro le {{value}}, dalle {{value}}", "1:10 PM"))
-        assertEquals("Consegnato alle 01:10", written("it", "Consegnato alle {{value}}", "01:10"))
-        // A calendar day takes its article, a relative one none.
-        assertEquals("Aucune mise à jour depuis le lun 21 déc", written("fr", "Aucune mise à jour depuis {{value}}", "lun 21 déc"))
-        assertEquals("Aucune mise à jour depuis hier", written("fr", "Aucune mise à jour depuis {{value}}", "hier"))
-        assertEquals("Prévu pour le mar 1er déc, 09:00", written("fr", "Prévu pour {{value}}", "mar 1er déc, 09:00"))
-        assertEquals("Importer depuis Dimanche", written("fr", "Importer depuis {{value}}", "Dimanche"))
-        assertEquals("Escrito por adelantado para el mié 4 ene", written("es", "Escrito por adelantado para {{value}}", "mié 4 ene"))
-        assertEquals("Escrito por adelantado para mañana, 9:00", written("es", "Escrito por adelantado para {{value}}", "mañana, 9:00"))
-        // Chinese spaces a sentence by what stands in it.
-        assertEquals("预计今天 07:00 送达", written("zh", "预计{{value}}送达", "今天 07:00"))
-        assertEquals("预计12月27日周日送达", written("zh", "预计{{value}}送达", "12月27日周日"))
-        assertEquals("已于 14:09 签收", written("zh", "已于 {{value}} 签收", "14:09"))
-        assertEquals("已于下午2:09 签收", written("zh", "已于 {{value}} 签收", "下午2:09"))
-        assertEquals("由 DHL 派送", written("zh", "由 {{value}} 派送", "DHL"))
-        assertEquals("由顺丰速运派送", written("zh", "由 {{value}} 派送", "顺丰速运"))
-        // A value with a full stop of its own ends the sentence with it.
-        assertEquals("Se entregó ayer a las 2:10 p. m.", written("es", "Se entregó ayer a las {{value}}.", "2:10 p. m."))
-        assertEquals("Se entregó ayer a las 14:10.", written("es", "Se entregó ayer a las {{value}}.", "14:10"))
+        val text = javaClass.getResourceAsStream("/peek/LittleWordCases.json")!!.use { it.readBytes().decodeToString() }
+        val cases = ApiJson.parseToJsonElement(text).jsonObject.getValue("cases").jsonArray
+            .map { row -> row.jsonArray.map { it.jsonPrimitive.content } }
+        assertTrue(cases.isNotEmpty())
+        for ((language, message, value, expected) in cases) {
+            val name = message.substringAfter("{{").substringBefore("}}")
+            assertEquals(expected, LittleWords.filled(message, mapOf(name to value), language))
+        }
         assertEquals("Vicino ad Aosta", Localizer(AppLanguage.It).text("map.usualPlace", mapOf("place" to "Aosta")))
         assertEquals("Vicino ad Aosta", ExtensionLocalizer("it").text("map.usualPlace", mapOf("place" to "Aosta")))
     }

@@ -38,44 +38,16 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual([around.before, around.after], ["Le colis d’", ""])
     }
 
-    // The cases of src/i18n.test.tsx, "the little words before a value".
-    func testTheLittleWordsSuitTheValueAfterThem() {
-        let cases: [(String, String, String, String)] = [
-            ("it", "Annunciato a {{value}}", "Amazon", "Annunciato ad Amazon"),
-            ("it", "Annunciato a {{value}}", "Evri", "Annunciato a Evri"),
-            ("it", "Vista {{value}}", "Amazon", "Vista Amazon"),
-            ("uk", "Доставлено о {{value}}", "11:05", "Доставлено об 11:05"),
-            ("uk", "Доставлено о {{value}}", "10:05", "Доставлено о 10:05"),
-            ("uk", "Доставлено о {{value}}", "1:05 пп", "Доставлено о 1:05 пп"),
-            ("es", "Entregado a las {{value}}", "1:10 p. m.", "Entregado a la 1:10 p. m."),
-            ("es", "Entregado a las {{value}}", "13:10", "Entregado a las 13:10"),
-            ("es", "después de las {{value}}", "01:10", "después de la 01:10"),
-            ("pt", "Entregue às {{value}}", "01:10", "Entregue à 01:10"),
-            ("pt-br", "desde as {{value}}, depois das {{value}}", "1:10 PM", "desde a 1:10 PM, depois da 1:10 PM"),
-            ("pt", "Mostrar as {{value}} atualizações", "12", "Mostrar as 12 atualizações"),
-            ("it", "Consegnato alle {{value}}", "1:10 PM", "Consegnato all’1:10 PM"),
-            ("it", "entro le {{value}}, dalle {{value}}", "1:10 PM", "entro l’1:10 PM, dall’1:10 PM"),
-            ("it", "Consegnato alle {{value}}", "01:10", "Consegnato alle 01:10"),
-            // A calendar day takes its article, a relative one none.
-            ("fr", "Aucune mise à jour depuis {{value}}", "lun 21 déc", "Aucune mise à jour depuis le lun 21 déc"),
-            ("fr", "Aucune mise à jour depuis {{value}}", "hier", "Aucune mise à jour depuis hier"),
-            ("fr", "Prévu pour {{value}}", "mar 1er déc, 09:00", "Prévu pour le mar 1er déc, 09:00"),
-            ("fr", "Importer depuis {{value}}", "Dimanche", "Importer depuis Dimanche"),
-            ("es", "Escrito por adelantado para {{value}}", "mié 4 ene", "Escrito por adelantado para el mié 4 ene"),
-            ("es", "Escrito por adelantado para {{value}}", "mañana, 9:00", "Escrito por adelantado para mañana, 9:00"),
-            // Chinese spaces a sentence by what stands in it.
-            ("zh", "预计{{value}}送达", "今天 07:00", "预计今天 07:00 送达"),
-            ("zh", "预计{{value}}送达", "12月27日周日", "预计12月27日周日送达"),
-            ("zh", "已于 {{value}} 签收", "14:09", "已于 14:09 签收"),
-            ("zh", "已于 {{value}} 签收", "下午2:09", "已于下午2:09 签收"),
-            ("zh", "由 {{value}} 派送", "DHL", "由 DHL 派送"),
-            ("zh", "由 {{value}} 派送", "顺丰速运", "由顺丰速运派送"),
-            // A value with a full stop of its own ends the sentence with it.
-            ("es", "Se entregó ayer a las {{value}}.", "2:10 p. m.", "Se entregó ayer a las 2:10 p. m."),
-            ("es", "Se entregó ayer a las {{value}}.", "14:10", "Se entregó ayer a las 14:10."),
-        ]
-        for (language, message, value, expected) in cases {
-            XCTAssertEqual(LittleWords.filled(message, ["value": value], languageCode: language), expected)
+    /// The cases the web (src/i18n.test.tsx) and Android replay too (shared/little-word-cases.json).
+    func testTheLittleWordsSuitTheValueAfterThem() throws {
+        struct Cases: Decodable { let cases: [[String]] }
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "LittleWordCases", withExtension: "json"))
+        let cases = try JSONDecoder().decode(Cases.self, from: Data(contentsOf: url)).cases
+        XCTAssertFalse(cases.isEmpty)
+        for row in cases {
+            let (language, message, value, expected) = (row[0], row[1], row[2], row[3])
+            let name = String(message.components(separatedBy: "{{")[1].prefix { $0 != "}" })
+            XCTAssertEqual(LittleWords.filled(message, [name: value], languageCode: language), expected)
         }
         let localizer = Localizer()
         let originalLanguage = localizer.language

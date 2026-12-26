@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import de from '../shared/locales/de.json';
 import fr from '../shared/locales/fr.json';
 import itMessages from '../shared/locales/it.json';
+import littleWordCases from '../shared/little-word-cases.json';
 import trackingMessages from '../shared/tracking-messages.json';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -518,51 +519,10 @@ describe('the little words before a value', () => {
   const written = (locale: Parameters<typeof translateMessage>[0], sentence: string, values: Record<string, string | number>) =>
     translateMessage(locale, 'status.waitingFor', values, { 'status.waitingFor': sentence } as typeof fr);
 
-  it('writes the Italian ad before an a alone', () => {
-    expect(written('it', 'Annunciato a {{carrier}}', { carrier: 'Amazon' })).toBe('Annunciato ad Amazon');
-    expect(written('it', 'Annunciato a {{carrier}}', { carrier: 'Evri' })).toBe('Annunciato a Evri');
-    expect(written('it', 'Vista {{carrier}}', { carrier: 'Amazon' })).toBe('Vista Amazon');
-  });
-
-  it('writes the Ukrainian об before eleven alone', () => {
-    expect(written('uk', 'Доставлено о {{time}}', { time: '11:05' })).toBe('Доставлено об 11:05');
-    expect(written('uk', 'Доставлено о {{time}}', { time: '10:05' })).toBe('Доставлено о 10:05');
-    expect(written('uk', 'Доставлено о {{time}}', { time: '1:05 пп' })).toBe('Доставлено о 1:05 пп');
-  });
-
-  it('makes one o’clock singular', () => {
-    expect(written('es', 'Entregado a las {{time}}', { time: '1:10 p. m.' })).toBe('Entregado a la 1:10 p. m.');
-    expect(written('es', 'Entregado a las {{time}}', { time: '13:10' })).toBe('Entregado a las 13:10');
-    expect(written('es', 'después de las {{time}}', { time: '01:10' })).toBe('después de la 01:10');
-    expect(written('pt', 'Entregue às {{time}}', { time: '01:10' })).toBe('Entregue à 01:10');
-    expect(written('pt-br', 'desde as {{time}}, depois das {{time}}', { time: '1:10 PM' })).toBe('desde a 1:10 PM, depois da 1:10 PM');
-    expect(written('pt', 'Mostrar as {{count}} atualizações', { count: 12 })).toBe('Mostrar as 12 atualizações');
-    expect(written('it', 'Consegnato alle {{time}}', { time: '1:10 PM' })).toBe('Consegnato all’1:10 PM');
-    expect(written('it', 'entro le {{time}}, dalle {{time}}', { time: '1:10 PM' })).toBe('entro l’1:10 PM, dall’1:10 PM');
-    expect(written('it', 'Consegnato alle {{time}}', { time: '01:10' })).toBe('Consegnato alle 01:10');
-  });
-
-  it('gives a calendar day its article, and a relative one none', () => {
-    expect(written('fr', 'Aucune mise à jour depuis {{date}}', { date: 'lun 21 déc' })).toBe('Aucune mise à jour depuis le lun 21 déc');
-    expect(written('fr', 'Aucune mise à jour depuis {{date}}', { date: 'hier' })).toBe('Aucune mise à jour depuis hier');
-    expect(written('fr', 'Prévu pour {{when}}', { when: 'mar 1er déc, 09:00' })).toBe('Prévu pour le mar 1er déc, 09:00');
-    expect(written('fr', 'Importer depuis {{shop}}', { shop: 'Dimanche' })).toBe('Importer depuis Dimanche');
-    expect(written('es', 'Escrito por adelantado para {{when}}', { when: 'mié 4 ene' })).toBe('Escrito por adelantado para el mié 4 ene');
-    expect(written('es', 'Escrito por adelantado para {{when}}', { when: 'mañana, 9:00' })).toBe('Escrito por adelantado para mañana, 9:00');
-  });
-
-  it('spaces a Chinese sentence by what stands in it', () => {
-    expect(written('zh', '预计{{date}}送达', { date: '今天 07:00' })).toBe('预计今天 07:00 送达');
-    expect(written('zh', '预计{{date}}送达', { date: '12月27日周日' })).toBe('预计12月27日周日送达');
-    expect(written('zh', '已于 {{time}} 签收', { time: '14:09' })).toBe('已于 14:09 签收');
-    expect(written('zh', '已于 {{time}} 签收', { time: '下午2:09' })).toBe('已于下午2:09 签收');
-    expect(written('zh', '由 {{carrier}} 派送', { carrier: 'DHL' })).toBe('由 DHL 派送');
-    expect(written('zh', '由 {{carrier}} 派送', { carrier: '顺丰速运' })).toBe('由顺丰速运派送');
-  });
-
-  it('ends a sentence with one full stop after a value that has its own', () => {
-    expect(written('es', 'Se entregó ayer a las {{time}}.', { time: '2:10 p. m.' })).toBe('Se entregó ayer a las 2:10 p. m.');
-    expect(written('es', 'Se entregó ayer a las {{time}}.', { time: '14:10' })).toBe('Se entregó ayer a las 14:10.');
+  // Which the iPhone and Android replay too (shared/little-word-cases.json).
+  it.each(littleWordCases.cases)('in %s, "%s" with %s', (locale, sentence, value, expected) => {
+    const name = /\{\{(\w+)\}\}/.exec(sentence)![1];
+    expect(written(locale as Parameters<typeof translateMessage>[0], sentence, { [name]: value })).toBe(expected);
   });
 
   it('reads no value as a placeholder, whichever comes first', () => {

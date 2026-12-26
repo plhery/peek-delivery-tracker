@@ -100,8 +100,17 @@ carrier: the page says when it last checked.
 **Other little words.** Copy writes the usual form and the web and both apps suit it to the value:
 Italian *a {{carrier}}* (*ad Amazon*) and *alle {{time}}* (*all’1:10*), Spanish *a las {{time}}* (*a la 1:10*),
 Portuguese *às {{time}}* (*à 1:10*), Ukrainian *о {{time}}* (*об 11:05*). A calendar day takes its article after the
-French *depuis {{date}}* and *pour {{date}}* (*depuis le lun 21 déc*, *depuis hier*) and the Spanish *para {{date}}*
-(*para el lun 21 dic*).
+French *depuis {{date}}* and *pour {{date}}* (*depuis le lun 21 déc*, *depuis hier*), the Spanish *para {{date}}*
+(*para el lun 21 dic*) and the European Portuguese words of a day (*Chega na seg 4 jan*, *no sáb 2 jan*).
+
+European Portuguese also says a carrier's or a shop's name with its article. Copy writes the bare word, *de {{carrier}}*,
+*a {{carrier}}*, *em {{shop}}*, *por {{shop}}* or *com {{carrier}}*, and the reader sees *da DHL*, *aos CTT*, *no
+AliExpress*, *pela Amazon*, *com a GLS*. The names and their articles are a table in
+[`messages.ts`](../../src/lib/messages.ts), `LittleWords.swift` and `LittleWords.kt`; a name whose gender isn't sure stays
+out of it and keeps the bare word (*de iMile*). A name that starts a sentence or stands alone has none.
+
+All these rules are in those three files, and [`little-word-cases.json`](../little-word-cases.json) holds the cases the
+three platforms' tests replay: a new rule or name goes in all four.
 
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's
 CLDR rule in Polish, Russian and Ukrainian, and `.one` for 1 in the other languages. Russian and

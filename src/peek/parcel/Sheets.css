@@ -97,8 +97,9 @@
 .peeks-all small { color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
 .peeks-all:disabled { cursor: default; opacity: .6; }
 .peeks-on > span:nth-of-type(1) { color: var(--green); }
-.peeks-presets { display: flex; gap: 5px; padding: 5px; border-radius: 17px; background: var(--control); }
-.peeks-presets button { flex: 1; min-width: 0; min-height: 44px; padding: 8px 6px; border-radius: 13px; background: transparent; color: var(--ink-soft); font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+/* Side by side while each word fits whole; at large text sizes a choice takes the next line. */
+.peeks-presets { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; border-radius: 17px; background: var(--control); }
+.peeks-presets button { flex: 1; min-width: min-content; min-height: 44px; padding: 8px 6px; border-radius: 13px; background: transparent; color: var(--ink-soft); font-size: 12px; line-height: 1.25; }
 .peeks-presets button[aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: 0 3px 15px rgb(25 35 20 / 4%); }
 
 /* The way into the share sheet from a parcel of the deliveries. */

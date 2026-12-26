@@ -2,10 +2,14 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestKind
+import com.plhery.peekdeliverytracker.core.api.DeliveryRequestWho
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
+import java.util.TimeZone
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -72,6 +76,45 @@ class ParcelSortTests {
 
         assertEquals("The filter keeps what the list has under Arriving today", setOf("out", "due"), today(out, due).toSet())
         assertEquals("The round is over: it did not come", emptyList<String>(), today(out.copy(deliveryRoundEndsAt = "2026-08-04T22:00:00Z")))
+    }
+
+    /** The card of each of these shows no expected day, so neither the filter nor the section has it come today. */
+    @Test
+    fun arrivingTodayLeavesOutAParcelWhoseCardShowsNoExpectedDay() {
+        fun due(name: String, stage: TrackingStage) = parcel(name, stage, moved = "2026-08-05T06:00:00Z").copy(expectedDelivery = "2026-08-05")
+        val moving = due("moving", TrackingStage.InTransit)
+        val hidden = listOf(
+            due("missed", TrackingStage.FailedAttempt), due("waiting", TrackingStage.ReadyForPickup), due("problem", TrackingStage.Exception),
+            due("returning", TrackingStage.InTransit).let { it.copy(returnScan = it.trackingEvents.single().id) },
+            due("address", TrackingStage.InTransit)
+                .let { it.copy(deliveryRequest = DeliveryRequest(DeliveryRequestKind.Address, it.trackingEvents.single().id, DeliveryRequestWho.Recipient)) },
+        )
+        for (parcel in hidden) assertEquals(parcel.label, null, parcel.liveEstimate(NOW))
+
+        assertEquals(listOf("moving"), names(ParcelOrganizer.visible(hidden + moving, "", ParcelStatusFilter.Today, null, ParcelSort.Eta, NOW)))
+        assertEquals(
+            mapOf(ParcelSectionKind.Attention to hidden.map { it.label }.toSet(), ParcelSectionKind.Today to setOf(moving.label)),
+            ParcelOrganizer.sections(hidden + moving, NOW).associate { section -> section.kind to section.parcels.map { it.label }.toSet() },
+        )
+    }
+
+    /** An estimate given as a moment comes on the day it is for the reader, as its card says, whichever day it is written with. */
+    @Test
+    fun arrivingTodayGoesByTheReadersDay() {
+        val saved = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Zurich"))
+        try {
+            // 04:00 on the 6th in Zurich, and 23:00 on the 4th.
+            val evening = parcel("evening", TrackingStage.InTransit, moved = "2026-08-04T09:00:00Z").copy(expectedDelivery = "2026-08-05T21:00:00-05:00")
+            val morning = parcel("morning", TrackingStage.InTransit, moved = "2026-08-04T09:00:00Z").copy(expectedDelivery = "2026-08-05T06:00:00+09:00")
+            fun onDay(day: Int): List<String> {
+                val now = Instant.parse("2026-08-0${day}T10:00:00Z")
+                return names(ParcelOrganizer.visible(listOf(evening, morning), "", ParcelStatusFilter.Today, null, ParcelSort.Eta, now))
+            }
+            assertEquals(listOf(listOf("morning"), emptyList(), listOf("evening")), listOf(4, 5, 6).map(::onDay))
+        } finally {
+            TimeZone.setDefault(saved)
+        }
     }
 
     @Test

@@ -33,7 +33,6 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isMarked
-import com.plhery.peekdeliverytracker.core.isOnDeliveryRound
 import com.plhery.peekdeliverytracker.core.journalEntries
 import com.plhery.peekdeliverytracker.core.lastDayToCollect
 import com.plhery.peekdeliverytracker.core.liveEstimate
@@ -93,10 +92,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
             val sort = if (filter in ON_THE_WAY) ParcelSort.Eta else ParcelSort.Updated
             // The list's search, but for the reader's notes, which an assistant gets nothing of.
             val unnoted = parcels(stores).map { it.copy(note = null, files = null) }
-            // Today's are those given with today as their expected day, and those on today's round.
-            val today = filter == ParcelStatusFilter.Today
-            val matching = ParcelOrganizer.visible(unnoted, query, if (today) ParcelStatusFilter.Active else filter, null, sort, now)
-                .filter { !today || comesToday(it, now) }
+            val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now)
             ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer, now) }, matching.size)
         }
 
@@ -226,11 +222,6 @@ abstract class PeekAppFunctions : AppFunctionService() {
                 archived = parcel.isArchived,
             )
         }
-
-        /** Whether a parcel on its way comes today: its page expects it today, or it is on today's delivery round. */
-        internal fun comesToday(parcel: Parcel, now: Instant): Boolean =
-            parcel.isOnDeliveryRound(now) ||
-                parcel.liveEstimate(now)?.let { (_, day) -> ParcelOrganizer.dayKey(day) == ParcelOrganizer.dayKey(now) } == true
 
         /** `parcel`'s scans, newest first, each listed once as its page's journal lists them ([journalEntries]). */
         internal fun scans(parcel: Parcel, localizer: Localizer): List<ParcelScan> =

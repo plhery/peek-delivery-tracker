@@ -1380,11 +1380,11 @@ object ParcelOrganizer {
     }
 
     /**
-     * Whether a parcel comes today: its carrier expects it then, or it is on today's round, whichever day its estimate
-     * named.
+     * Whether a parcel comes today: the estimate its card goes by ([liveEstimate]) falls today where the reader is, or it
+     * is on today's round, whichever day its estimate named.
      */
     private fun comesToday(parcel: Parcel, now: Instant): Boolean =
-        parcel.expectedDayKey == dayKey(now) || parcel.isOnDeliveryRound(now)
+        parcel.isOnDeliveryRound(now) || parcel.liveEstimate(now)?.let { (_, date) -> dayKey(date) == dayKey(now) } == true
 
     /** Reads each parcel's sort fields once, instead of twice per comparison. */
     fun sorted(

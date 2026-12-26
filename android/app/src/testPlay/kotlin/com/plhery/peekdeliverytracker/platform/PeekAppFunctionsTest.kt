@@ -119,25 +119,6 @@ class PeekAppFunctionsTest {
         assertEquals(emptyList<String>(), scans.last().also)
     }
 
-    /** Only one given with today as its expected day, or on today's round. */
-    @Test
-    fun aParcelComesTodayByTheDayItIsGivenWith() {
-        val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
-        fun today(stage: TrackingStage, expected: String?, scannedAt: String = "2026-12-14T07:00:00Z") = PeekAppFunctions.comesToday(
-            parcel.copy(
-                trackingEvents = listOf(parcel.currentEvent!!.copy(stage = stage, occurredAt = scannedAt, day = null)),
-                expectedDelivery = expected, deliveryRoundEndsAt = null, deliveryRoundOverAt = null,
-            ),
-            now,
-        )
-        assertTrue(today(TrackingStage.InTransit, "2026-12-14"))
-        assertTrue("On today's round, whichever day was named", today(TrackingStage.OutForDelivery, "2026-12-13"))
-        assertFalse(today(TrackingStage.InTransit, "2026-12-15"))
-        assertFalse(today(TrackingStage.InTransit, null))
-        assertFalse("A missed delivery", today(TrackingStage.FailedAttempt, "2026-12-14"))
-        assertFalse("One waiting at its pickup point", today(TrackingStage.ReadyForPickup, "2026-12-14"))
-    }
-
     @Test
     fun anUnknownCarrierIsNamedInTheReadersLanguage() {
         val parcel = parcels.first().copy(carrier = CarrierId.Unknown, carrierData = null)

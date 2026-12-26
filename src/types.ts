@@ -114,6 +114,11 @@ export interface Parcel {
   expectedDeliveryPassed?: string;
   /** The last day to collect the parcel (YYYY-MM-DD), while it waits at its pickup point (`pickup_deadline`, collectBy.ts). */
   pickupDeadline?: string;
+  /**
+   * The scan since which the parcel waits at its pickup point, once its carrier has said nothing more for three weeks
+   * (`waiting_scan`, longWait.ts): its page says that it may have gone back to the sender (`longWaitLine`).
+   */
+  waitingScan?: string;
   /** What the carrier delivering the parcel waits for before it can deliver it, and who can give it (`delivery_request`, deliveryRequest.ts). */
   deliveryRequest?: ApiDeliveryRequest;
   /**

@@ -13,7 +13,7 @@ import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, 
 import type { CarrierId } from '../../types';
 import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../linkModel';
 import type { ParcelLinkState } from '../useParcelLink';
-import { forgetDate, giftArrival, giftDelivered, journeyEndedBefore, parcelDetail, parcelFlag, parcelHeadline, parcelStage, previousEstimateLine, type Wording } from './summary';
+import { forgetDate, giftArrival, giftDelivered, journeyEndedBefore, longWaitLine, parcelDetail, parcelFlag, parcelHeadline, parcelStage, previousEstimateLine, type Wording } from './summary';
 
 /** The words of a page open in a browser, which knows the reader's language, clock and time. */
 export type PageWording = Wording & { locale: string; now: number };
@@ -63,7 +63,7 @@ export function parcelCard({ view, trouble, name: named, shop: from, offline: di
   const roundOver = !present && parcelRoundOver(parcel, now);
   const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
-    ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
+    ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : longWaitLine(parcel, wording) ?? parcelDetail(parcel, wording, true, true));
   const offline = disconnected || trouble?.kind === 'offline';
   // The server down for maintenance is not the parcel's trouble: the page keeps it as it was, and says so.
   const down = !offline ? trouble?.down ?? null : null;

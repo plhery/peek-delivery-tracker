@@ -171477,6 +171477,11 @@
             "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back.",
             "$ref": "#/components/schemas/DeliveryRequest"
           },
+          "waiting_scan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The scan since which the parcel waits at its pickup point, once its carrier has said nothing more of it for three weeks; absent otherwise, and while the carrier's own last day to collect is still ahead. The parcel's page writes it: \"Waiting since Fri 30 Oct. It may have gone back to the sender.\""
+          },
           "return_scan": {
             "type": "string",
             "format": "uuid",
@@ -174334,6 +174339,11 @@
           "delivery_request": {
             "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back. Without its url for a link's viewer, and not on a wrapped gift.",
             "$ref": "#/components/schemas/DeliveryRequest"
+          },
+          "waiting_scan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The scan since which the parcel waits at its pickup point, once its carrier has said nothing more of it for three weeks; absent otherwise, and while the carrier's own last day to collect is still ahead. The parcel's page writes it: \"Waiting since Fri 30 Oct. It may have gone back to the sender.\" Not on a wrapped gift."
           },
           "return_scan": {
             "type": "string",

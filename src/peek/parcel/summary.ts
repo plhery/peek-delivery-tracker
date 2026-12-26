@@ -1,4 +1,4 @@
-import { dayAndTime, ended, firstOfMonth, localizedClockTime, scanDate, sentences } from '../../lib/format';
+import { dayAndTime, ended, firstOfMonth, localizedCalendarDate, localizedClockTime, scanDate, sentences } from '../../lib/format';
 import {
   deliveryWindowOpen,
   localizedDeliveryDate,
@@ -80,6 +80,14 @@ export function returningSince(parcel: ParcelWithEvents, { t, languageTag, now =
   const start = returnShop(parcel) === null ? returnStart(parcel) : null;
   const when = start && scanDate(start);
   return when ? t('link.returningSince', { date: localizedDeliveryDate(when.date, t, languageTag, now) }) : null;
+}
+
+/** "Waiting since Fri 30 Oct. It may have gone back to the sender.", for a parcel at its pickup point whose carrier has
+ * said nothing more for three weeks (`waitingScan`), on its page alone. */
+export function longWaitLine(parcel: ParcelWithEvents, { t, languageTag, now = Date.now() }: Wording): string | null {
+  const scan = parcelStage(parcel) === 'ready_for_pickup' ? parcel.events.find((event) => event.id === parcel.waitingScan) : undefined;
+  const when = scan && scanDate(scan);
+  return when ? t('link.waitingSince', { date: localizedCalendarDate(when.date, languageTag, now) }) : null;
 }
 
 /**

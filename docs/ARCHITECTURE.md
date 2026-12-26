@@ -1928,6 +1928,10 @@ number, which no carrier tracks.
   Mon 28 Dec", "Collect by tomorrow", then "Last day to collect". The "Ready for pickup"
   notification and email say it too; a gift still wrapped does not
   ([`collectBy.ts`](../src/server/collectBy.ts)). Its reader is reminded the day before (Notifications).
+- **A long wait at the pickup point**: once a waiting parcel's carrier has said nothing more for three weeks, and no last day
+  to collect is ahead, the parcel is served with the id of the scan since which it waits (`waiting_scan`). Its page then says
+  "Waiting since Fri 30 Oct. It may have gone back to the sender."; cards, links' previews and notifications say nothing of it,
+  and its next scan of any kind ends it ([`longWait.ts`](../src/server/longWait.ts)).
 - **A return in progress**: the scraper marks on a scan, or on an answer that lists none, that the carrier takes the
   parcel back to its sender, or no longer does (`return_state`), whatever the stage. From the first such scan until the parcel is back (`returned`), is
   delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without

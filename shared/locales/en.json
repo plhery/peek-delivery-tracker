@@ -505,6 +505,7 @@
   "link.notScanned": "{{carrier}} hasn’t scanned the parcel yet. That usually happens within a day or two.",
   "link.notAnswered": "Peek hasn’t been able to read {{carrier}}’s tracking yet.",
   "link.returningSince": "On its way back since {{date}}",
+  "link.waitingSince": "Waiting since {{date}}. It may have gone back to the sender.",
   "link.returning": "{{carrier}} is taking it back to the sender. Contact the sender about a refund or a new delivery.",
   "link.returned": "{{carrier}} sent it back to the sender. Contact the sender about a refund or a new delivery.",
   "link.quiet": "Parcels often go quiet on long flights, at customs or over a weekend.",

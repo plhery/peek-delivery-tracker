@@ -207,6 +207,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     expectedDelivery: row.expected_delivery ?? undefined,
     ...(row.expected_delivery_passed ? { expectedDeliveryPassed: row.expected_delivery_passed } : {}),
     ...(row.pickup_deadline ? { pickupDeadline: row.pickup_deadline } : {}),
+    ...(row.waiting_scan ? { waitingScan: row.waiting_scan } : {}),
     ...(row.delivery_request ? { deliveryRequest: row.delivery_request } : {}),
     ...(row.return_scan ? { returnScan: row.return_scan } : {}),
     ...(row.sent_back ? { sentBack: true } : {}),

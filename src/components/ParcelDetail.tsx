@@ -10,7 +10,7 @@ import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
-import { useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -116,7 +116,7 @@ import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
-import { capitalized, estimateLine, returningSince } from '../peek/parcel/summary';
+import { capitalized, estimateLine, longWaitLine, returningSince } from '../peek/parcel/summary';
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
@@ -322,6 +322,8 @@ export function ParcelDetail({
   const estimate = parcelDeliveryEstimate(parcel);
   const collectBy = parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
+  const longWait = longWaitLine(parcel, { t, languageTag });
+  useLongWaitShown(parcel.id, longWait !== null);
   useReturningShown(parcel);
   useRefusalShown(parcel.id, outage?.refused === true);
   const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
@@ -972,6 +974,7 @@ export function ParcelDetail({
           </p>
         )}
         {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
+        {longWait && <p className="detail__arrival">{longWait}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
         <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} sentBack={wasSentBack(parcel)} toPoint={goesToPickupPoint(parcel)} /></div>
       </section>

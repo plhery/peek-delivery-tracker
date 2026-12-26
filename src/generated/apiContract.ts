@@ -165485,6 +165485,7 @@ export interface ApiPackageRow {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "delivery_request"?: ApiDeliveryRequest;
+  "waiting_scan"?: string;
   "return_scan"?: string;
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;
@@ -166086,6 +166087,7 @@ export interface ApiPublicPackage {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "delivery_request"?: ApiDeliveryRequest;
+  "waiting_scan"?: string;
   "return_scan"?: string;
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;

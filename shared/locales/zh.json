@@ -505,6 +505,7 @@
   "link.notScanned": "{{carrier}} 还没有扫描这个包裹。通常一两天内就会扫描。",
   "link.notAnswered": "Peek 暂时还没能读取 {{carrier}} 的跟踪信息。",
   "link.returningSince": "自{{date}}起正在退回",
+  "link.waitingSince": "自{{date}}起等待取件，可能已退回寄件人。",
   "link.returning": "{{carrier}} 正在把它退回给寄件人。请联系寄件人，商量退款或重新寄送。",
   "link.returned": "{{carrier}} 已把它寄回给寄件人。请联系寄件人，商量退款或重新寄送。",
   "link.quiet": "包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。",

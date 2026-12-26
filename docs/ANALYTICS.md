@@ -115,6 +115,9 @@ are virtual names, never real URLs.
   A parcel at a pickup point whose card or page names its last day to collect ("Collect by Mon 28 Dec") counts
   `parcel-collect-by-shown` the same way. The dashboard's "Last day to collect" row counts, per platform, the
   sessions that then opened the way there or copied the address.
+  The page of a parcel that waits there for three weeks without a word ("Waiting since Fri 30 Oct. It may have gone back to the
+  sender.") counts `parcel-long-wait-shown` the same way. The dashboard's "Waiting at the pickup point for three weeks" table counts,
+  per platform, the sessions that then opened the carrier's link or help page, or marked the parcel as delivered.
   A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way, and one its
   carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. The dashboard's "Return
   in progress and Sent back" table counts, for each, the sessions and parcels it showed for, and the sessions that then

@@ -18,7 +18,7 @@ import { localizedDeliveryWindow, stageLabel, useI18n, type MessageKey } from '.
 import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from '../lib/carrierAnswers';
@@ -69,6 +69,7 @@ import { LinkShareSheet } from './parcel/ShareSheet';
 import {
   capitalized,
   forgetDate,
+  longWaitLine,
   momentLabel,
   parcelFreshness,
   parcelTabTitle,
@@ -173,6 +174,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   useRoundOverShown(parcel.id, roundOver);
   // Until when it can be collected is the line under the headline while it waits at a pickup point (`parcelDetail`).
   useCollectByShown(parcel.id, !present && parcelCollectBy(parcel, t, languageTag, now) !== null);
+  useLongWaitShown(parcel.id, !present && longWaitLine(parcel, wording) !== null);
   useReturningShown(parcel);
   // Peek AI's doubt on the carrier's date: a "?" after it on the card, and its own card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !present && !!parcelDeliveryEstimate(parcel, now));

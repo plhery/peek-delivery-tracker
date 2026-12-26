@@ -11461,6 +11461,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         expectedDeliveryPassed: String? = nil,
         pickupDeadline: String? = nil,
         deliveryRequest: DeliveryRequest? = nil,
+        waitingScan: UUID? = nil,
         returnScan: UUID? = nil,
         latestNotice: UUID? = nil,
         needsDetail: NeededDetail? = nil,
@@ -11516,6 +11517,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             expectedDeliveryPassed: expectedDeliveryPassed,
             pickupDeadline: pickupDeadline,
             deliveryRequest: deliveryRequest,
+            waitingScan: waitingScan,
             returnScan: returnScan,
             latestNotice: latestNotice,
             needsDetail: needsDetail,
@@ -11622,6 +11624,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var deliveryRequest: DeliveryRequest? {
         get { box.fields.deliveryRequest }
         set { change { $0.deliveryRequest = newValue } }
+    }
+    var waitingScan: UUID? {
+        get { box.fields.waitingScan }
+        set { change { $0.waitingScan = newValue } }
     }
     var returnScan: UUID? {
         get { box.fields.returnScan }
@@ -11799,6 +11805,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
     var deliveryRequest: DeliveryRequest? = nil
+    var waitingScan: UUID? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var needsDetail: NeededDetail? = nil
@@ -11854,6 +11861,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case expectedDeliveryPassed
         case pickupDeadline
         case deliveryRequest
+        case waitingScan
         case returnScan
         case latestNotice
         case needsDetail
@@ -12626,6 +12634,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
     var deliveryRequest: DeliveryRequest? = nil
+    var waitingScan: UUID? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var needsDetail: NeededDetail? = nil
@@ -12669,6 +12678,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case expectedDeliveryPassed
         case pickupDeadline
         case deliveryRequest
+        case waitingScan
         case returnScan
         case latestNotice
         case needsDetail
@@ -14002,6 +14012,7 @@ extension ParcelFields {
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
+        waitingScan = try values.decodeIfPresent(UUID.self, forKey: .waitingScan)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         needsDetail = try values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)
@@ -14109,6 +14120,7 @@ extension PublicPackage {
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
+        waitingScan = try values.decodeIfPresent(UUID.self, forKey: .waitingScan)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         needsDetail = try values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)

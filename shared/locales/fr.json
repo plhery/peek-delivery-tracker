@@ -505,6 +505,7 @@
   "link.notScanned": "{{carrier}} n’a pas encore scanné le colis. Cela arrive en général sous un jour ou deux.",
   "link.notAnswered": "Peek n’a pas encore pu lire le suivi de {{carrier}}.",
   "link.returningSince": "Sur le chemin du retour depuis {{date}}",
+  "link.waitingSince": "En attente depuis le {{date}}. Le colis est peut-être reparti chez l’expéditeur.",
   "link.returning": "{{carrier}} le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison.",
   "link.returned": "{{carrier}} l’a renvoyé à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison.",
   "link.quiet": "Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end.",

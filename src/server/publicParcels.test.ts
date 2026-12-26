@@ -615,6 +615,18 @@ describe('what a link shows', () => {
     for (const link of [{}, { owner: true }, { gift: true }]) expect(JSON.stringify(shown(link))).not.toContain('collect_by');
   });
 
+  it('says since when a parcel waits after three weeks without a word, except to whom a gift is still wrapped', () => {
+    const scan = { id: 'ready', package_id: 'parcel', stage: 'ready_for_pickup', description: 'Ready for pickup', location: null,
+      occurred_at: new Date(Date.now() - 25 * 86_400_000).toISOString(), provider_event_id: 'swiss-post:ready', point: null, recipient_action: null };
+    const shown = (link: Record<string, unknown>) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-01T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'swiss-post', sync_status: 'ok', current_stage: 'ready_for_pickup',
+        created_at: '2026-10-01T08:00:00Z', expected_delivery: null, carrier_data: {}, tracking_events: [scan] },
+    }, alerts).package;
+    expect(shown({}).waiting_scan).toBe('ready');
+    expect(shown({ gift: true })).not.toHaveProperty('waiting_scan');
+  });
+
   it('asks the owner to correct a placeholder number, showing nothing of the shipments merged under it', () => {
     const merged = { id: 'merged', package_id: 'parcel', stage: 'delivered', description: 'Delivered', location: 'Lyon',
       occurred_at: '2026-10-02T07:00:00+00:00', provider_event_id: 'unknown:merged', point: null };

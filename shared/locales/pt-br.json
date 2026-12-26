@@ -505,6 +505,7 @@
   "link.notScanned": "{{carrier}} ainda não registrou a encomenda. Isso costuma acontecer em um ou dois dias.",
   "link.notAnswered": "O Peek ainda não conseguiu ler o rastreamento de {{carrier}}.",
   "link.returningSince": "Em devolução desde {{date}}",
+  "link.waitingSince": "Aguardando retirada desde {{date}}. Pode já ter voltado ao remetente.",
   "link.returning": "{{carrier}} está devolvendo a encomenda ao remetente. Fale com o remetente sobre um reembolso ou uma nova entrega.",
   "link.returned": "{{carrier}} enviou a encomenda de volta ao remetente. Fale com o remetente sobre um reembolso ou uma nova entrega.",
   "link.quiet": "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.",

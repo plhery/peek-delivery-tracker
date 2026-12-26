@@ -29,6 +29,11 @@ export function useReturningShown(parcel: ParcelWithEvents): void {
   useShown('parcel-to-point-shown', parcel.id, goesToPickupPoint(parcel));
 }
 
+/** Counts `parcel-long-wait-shown` when a parcel's page says since when it waits at its pickup point (`longWaitLine`). */
+export function useLongWaitShown(parcelId: string, shown: boolean): void {
+  useShown('parcel-long-wait-shown', parcelId, shown);
+}
+
 /** Counts `carrier-refusal-shown` when a card or a parcel's page says its carrier can't be checked (`carrierTrouble`). */
 export function useRefusalShown(parcelId: string, shown: boolean): void {
   useShown('carrier-refusal-shown', parcelId, shown);

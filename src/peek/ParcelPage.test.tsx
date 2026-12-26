@@ -923,6 +923,13 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByRole('heading', { name: 'Out for delivery' })).toBeNull();
   });
 
+  it('says since when a parcel waits at its pickup point once its carrier has said nothing more for three weeks', async () => {
+    const waits = scan('ready_for_pickup', 25 * 24);
+    await shown(view([waits], { waitingScan: waits.id }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Ready for pickup' })).toBeVisible();
+    expect(card()).toHaveTextContent(/Waiting since \w{3} \d+ \w+(?: \d{4})?\. It may have gone back to the sender\./);
+  });
+
   it('says when a parcel was returned, and what to do about it', async () => {
     await shown(view([...journey, scan('returned', 0)]));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();

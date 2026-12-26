@@ -505,6 +505,7 @@
   "link.notScanned": "{{carrier}} ainda não registou a encomenda. Costuma acontecer dentro de um ou dois dias.",
   "link.notAnswered": "O Peek ainda não conseguiu ler o seguimento de {{carrier}}.",
   "link.returningSince": "Em devolução desde {{date}}",
+  "link.waitingSince": "À espera desde {{date}}. Pode já ter voltado ao remetente.",
   "link.returning": "{{carrier}} está a devolvê-la ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
   "link.returned": "{{carrier}} enviou-a de volta ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
   "link.quiet": "É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.",

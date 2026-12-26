@@ -505,6 +505,7 @@
   "link.notScanned": "Przewoźnik {{carrier}} nie zeskanował jeszcze przesyłki. Zwykle dzieje się to w ciągu dnia lub dwóch.",
   "link.notAnswered": "Peek nie mógł jeszcze odczytać śledzenia przewoźnika {{carrier}}.",
   "link.returningSince": "W drodze powrotnej od {{date}}",
+  "link.waitingSince": "Czeka od {{date}}. Paczka mogła już wrócić do nadawcy.",
   "link.returning": "Przewoźnik {{carrier}} odsyła ją do nadawcy. Skontaktuj się z nadawcą w sprawie zwrotu pieniędzy lub ponownej wysyłki.",
   "link.returned": "Przewoźnik {{carrier}} odesłał ją do nadawcy. Skontaktuj się z nadawcą w sprawie zwrotu pieniędzy lub ponownej wysyłki.",
   "link.quiet": "Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.",

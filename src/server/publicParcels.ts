@@ -775,6 +775,7 @@ export function publicParcelResponse(
       ...(!wrapped && row.round_to_pickup_point === true ? { round_to_pickup_point: true } : {}),
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
+      ...(!wrapped && typeof row.waiting_scan === 'string' ? { waiting_scan: row.waiting_scan } : {}),
       // Nor what its carrier waits for. Only the parcel's owner gets the page to answer on.
       ...(!wrapped && isRecord(row.delivery_request) ? { delivery_request: shownRequest(row.delivery_request, owner) } : {}),
       // Nor that it is on its way back.

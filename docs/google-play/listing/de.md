@@ -37,7 +37,7 @@ MUSS ICH JEDE NUMMER EINFÜGEN?
 Nein. Verbinde Amazon, Temu, AliExpress, eBay oder Shein einmal, und deine Bestellungen kommen von selbst dazu. Du meldest dich direkt auf der Seite des Shops an, und Peek sieht dein Passwort nie. Mit Konto kannst du auch die Versandmail an deine Peek-Adresse weiterleiten oder es Claude, ChatGPT oder Gemini überlassen.
 
 MEHR ALS EIN PAKET UNTERWEGS?
-Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Smartphone und im Web unter peektracker.com.
+Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Handy und im Web unter peektracker.com.
 
 WARTET NOCH JEMAND DARAUF?
 Teile die Seite des Pakets per Link. Zum Öffnen braucht es weder App noch Konto. Verpacke es als Geschenk, und was drin ist, bleibt bis zur Zustellung eine Überraschung.
@@ -57,4 +57,4 @@ Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sie
 Peek ist unabhängig von den Paketdiensten und Shops, deren Daten die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
-(2681 characters)
+(2676 characters)

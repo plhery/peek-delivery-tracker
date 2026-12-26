@@ -4,13 +4,13 @@ Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmai
 
 Kein Konto nötig. Keine Werbung.
 
-Erfahre ich, wenn sich etwas tut? Ja, mit oder ohne Konto. Diese Version kommt ohne Google-Bibliotheken aus: Mit einer UnifiedPush-App wie ntfy auf dem Smartphone kommen die Benachrichtigungen über diese App; ohne sie sieht Peek etwa alle 15 Minuten nach Neuigkeiten. Unter Einstellungen › Mitteilungen steht, welcher Weg gerade genutzt wird. Melde dich mit Google oder einem Code per E-Mail an, um zu wählen, wie viel Peek dir meldet, und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+Erfahre ich, wenn sich etwas tut? Ja, mit oder ohne Konto. Diese Version kommt ohne Google-Bibliotheken aus: Mit einer UnifiedPush-App wie ntfy auf dem Handy kommen die Mitteilungen über diese App; ohne sie sieht Peek etwa alle 15 Minuten nach Neuigkeiten. Unter Einstellungen › Mitteilungen steht, welcher Weg gerade genutzt wird. Melde dich mit Google oder einem Code per E-Mail an, um zu wählen, wie viel Peek dir meldet, und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 Wann kommt es wirklich an? Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
 
 Muss ich jede Nummer einfügen? Nein. Verbinde Amazon, Temu, AliExpress, eBay oder Shein einmal, und deine Bestellungen kommen von selbst dazu. Du meldest dich direkt auf der Seite des Shops an, und Peek sieht dein Passwort nie. Mit Konto kannst du auch die Versandmail an deine Peek-Adresse weiterleiten oder es Claude, ChatGPT oder Gemini überlassen.
 
-Mehr als ein Paket unterwegs? Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Smartphone und im Web unter peektracker.com. Ein Widget zeigt deine Lieferungen auf dem Startbildschirm.
+Mehr als ein Paket unterwegs? Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Handy und im Web unter peektracker.com. Ein Widget zeigt deine Lieferungen auf dem Startbildschirm.
 
 Wartet noch jemand darauf? Teile die Seite des Pakets per Link. Zum Öffnen braucht es weder App noch Konto. Verpacke es als Geschenk, und was drin ist, bleibt bis zur Zustellung eine Überraschung.
 

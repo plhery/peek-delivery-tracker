@@ -28,16 +28,16 @@ Verfolge jedes Paket und jede Bestellung: Füge eine Sendungsnummer ein, und Pee
 Kein Konto nötig. Keine Werbung.
 
 ERFAHRE ICH, WENN SICH ETWAS TUT?
-Ja, mit oder ohne Konto: Eine Windows-Benachrichtigung sagt es dir, und eine Markierung am Peek-Symbol in der Taskleiste wartet, bis du nachschaust. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+Ja, mit oder ohne Konto: Eine Windows-Benachrichtigung sagt es dir, und ein Badge am Peek-Symbol in der Taskleiste wartet, bis du nachschaust. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto: Verbinde deine Shops in der Peek-App auf deinem Smartphone, und deine Bestellungen erscheinen auch hier. Du kannst auch die Versandmail an deine Peek-Adresse weiterleiten oder es deinem KI-Assistenten überlassen. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
+Nicht mit Konto: Verbinde deine Shops in der Peek-App auf deinem Handy, und deine Bestellungen erscheinen auch hier. Du kannst auch die Versandmail an deine Peek-Adresse weiterleiten oder es deinem KI-Assistenten überlassen. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
 
 MEHR ALS EIN PAKET UNTERWEGS?
-Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem PC, deinem Smartphone und im Web. Melde dich mit Google, Apple oder einem Code per E-Mail an.
+Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem PC, deinem Handy und im Web. Melde dich mit Google, Apple oder einem Code per E-Mail an.
 
 WARTET NOCH JEMAND DARAUF?
 Teile die Seite des Pakets per Link. Zum Öffnen braucht es weder App noch Konto. Verpacke es als Geschenk, und was drin ist, bleibt bis zur Zustellung eine Überraschung.
@@ -46,7 +46,7 @@ Teile die Seite des Pakets per Link. Zum Öffnen braucht es weder App noch Konto
 DHL, Hermes, DPD, GLS, UPS, FedEx, Österreichische Post, Schweizerische Post, PostNL, La Poste, Royal Mail, InPost, China Post, Cainiao, YunExpress und Tausende weitere: nationale Postgesellschaften, Kurierdienste und die Zustelldienste großer Onlineshops.
 
 AUSSERDEM IM PAKET
-• Ein Windows-Widget mit deinen Paketen unterwegs, das nächste zuerst
+• Ein Windows-Widget zeigt deine Pakete unterwegs, das nächste zuerst
 • Mit Konto ein Reisepass voller Lieferungen, den du mit Freunden vergleichen kannst
 • Helle und dunkle Darstellung, in elf Sprachen
 
@@ -56,7 +56,7 @@ Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sie
 Peek ist unabhängig von den Paketdiensten und Shops, deren Daten die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
-(2841 characters)
+(2825 characters)
 
 ## Product features
 
@@ -65,17 +65,17 @@ Pakete und Bestellungen von über 5500 Paketdiensten verfolgen
 Sendungsnummer, Link vom Paketdienst oder ganze Versandmail einfügen
 Die Reise jedes Pakets auf der Karte, mit jedem Scan
 Peek AI schätzt den Ankunftstag, wenn der Paketdienst keinen nennt
-Windows-Benachrichtigungen, wenn sich ein Paket bewegt, und eine Markierung am Symbol in der Taskleiste
+Windows-Benachrichtigungen, wenn sich ein Paket bewegt, und ein Badge am Symbol in der Taskleiste
 Rechtsklick auf Peek in der Taskleiste: Paket hinzufügen oder Sendungsnummer einfügen
-Ein Windows-Widget mit deinen Paketen unterwegs, das nächste zuerst
+Ein Windows-Widget zeigt deine Pakete unterwegs, das nächste zuerst
 Sendungsnummern und Tracking-Links aus anderen Apps mit Peek teilen
 Die Seite eines Pakets per Link teilen, auch als Geschenk verpackt
-Mit Konto Versandmails an Peek weiterleiten und dieselbe Liste auf PC, Smartphone und im Web haben
+Mit Konto Versandmails an Peek weiterleiten und dieselbe Liste auf PC, Handy und im Web haben
 Helle und dunkle Darstellung, in elf Sprachen
 Ohne Konto, ohne Werbung, kein Verkauf von Daten, Open Source
 ```
 
-(12 features, longest 103 characters)
+(12 features, longest 97 characters)
 
 ## Keywords
 

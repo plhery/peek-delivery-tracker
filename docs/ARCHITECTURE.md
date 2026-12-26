@@ -1017,11 +1017,13 @@ Key server modules:
   - A shop whose script builds its pages after they load (AliExpress) is read again every half
     second until the reader understands the page (`understood`), up to the page's 30 seconds:
     an orders page once it shows a card or its empty list, a Track page once it shows one of
-    the elements the rules' `read.track.page` names. AliExpress's orders page links each order
-    to its details, which give the order's one Track page (`read.orders.overview` without a
-    shipment parameter); an order whose card's status is one of the rules' `cancelled` words
-    is nothing to add. Its Track page has no state of the shop's, so its stage comes from the
-    words of its promise line (`read.track.updateStages`), matched as the line's first words.
+    the elements the rules' `read.track.page` names. AliExpress's orders page links each
+    order to its details (its card is the link on a phone, and holds it on a wide screen),
+    which give the order's one Track page (`read.orders.overview` without a shipment
+    parameter); an order whose card's status is one of the rules' `cancelled` words is
+    nothing to add. Its Track page has no state of the shop's, so its stage comes from the
+    words of its promise line (`read.track.updateStages`), matched as the line's first
+    words.
   - The reader reads by page structure, link paths and the page's state, not by one
     language's words, so it reads any site in any display language. Days, months, the order
     of a date in numbers, the words after a number (年 月 日) and before or after noon come

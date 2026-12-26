@@ -2,7 +2,7 @@
   "shop": "aliexpress",
   "name": "AliExpress",
   "schema": 1,
-  "version": "2026-12-18.1",
+  "version": "2026-12-27.1",
   "enabled": true,
   "samples": true,
   "computer": true,
@@ -27,7 +27,23 @@
         "login.aliexpress.com",
         "passport.aliexpress.com",
         "www.aliexpress.us",
-        "login.aliexpress.us"
+        "login.aliexpress.us",
+        "ar.aliexpress.com",
+        "de.aliexpress.com",
+        "es.aliexpress.com",
+        "fr.aliexpress.com",
+        "he.aliexpress.com",
+        "id.aliexpress.com",
+        "it.aliexpress.com",
+        "ja.aliexpress.com",
+        "ko.aliexpress.com",
+        "nl.aliexpress.com",
+        "pl.aliexpress.com",
+        "pt.aliexpress.com",
+        "ru.aliexpress.com",
+        "th.aliexpress.com",
+        "tr.aliexpress.com",
+        "vi.aliexpress.com"
       ],
       "locales": [
         "en-US",
@@ -55,7 +71,8 @@
   "read": {
     "orders": {
       "links": [
-        "a.order-item[href]"
+        "a.order-item[href]",
+        ".order-item a[href*='/p/order/detail.html']"
       ],
       "overview": {
         "paths": [
@@ -69,14 +86,17 @@
         ]
       },
       "card": [
-        "a.order-item"
+        "a.order-item",
+        ".order-item:has(a[href*='/p/order/detail.html'])"
       ],
       "orderPattern": "[?&]orderId=(\\d{12,20})",
       "placed": [
-        ".order-item-header-date"
+        ".order-item-header-date",
+        ".order-item-header-right-info > div"
       ],
       "box": [
-        "a.order-item"
+        "a.order-item",
+        ".order-item:has(a[href*='/p/order/detail.html'])"
       ],
       "items": [
         ".order-item-content-info-name"

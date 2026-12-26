@@ -903,6 +903,19 @@ describe('the shop reader on AliExpress', () => {
     ]);
   });
 
+  it('reads the page a wide screen gets, whose cards aren\'t links, as the one a phone gets', () => {
+    const wide = readAli(aliPage('orders-computer.html'));
+
+    expect(wide).toMatchObject({ page: 'orders', understood: true, next: null });
+    expect(wide.orders).toEqual(readAli(aliPage('orders-mobile.html')).orders);
+    const german = readAli(aliPage('orders-computer.html').replace('Order date: Dec 4, 2026', 'Bestelldatum: 4. Dez. 2026'));
+    expect(german.orders).toEqual(wide.orders);
+    // A card its script hasn't filled yet names no order: it is none.
+    const filling = readAli(aliPage('orders-computer.html').replace('<div class="order-item">', '<div class="order-item"></div><div class="order-item">'));
+    expect(filling.orders).toEqual(wide.orders);
+    expect(readAli('<html><body><div class="order-wrap"><div class="order-item"></div></div></body></html>')).toMatchObject({ page: 'orders', understood: false });
+  });
+
   it('reads an empty list as nothing to add, and the page before its script has built the list as not understood yet', () => {
     expect(readAli(aliPage('orders-empty-mobile.html'))).toMatchObject({ page: 'orders', understood: true, orders: [] });
     expect(readAli('<html><body><div class="order-wrap order-mobile"></div></body></html>'))
@@ -947,6 +960,8 @@ describe('the shop reader on AliExpress', () => {
     expect(readAli('<html><body></body></html>', 'https://login.aliexpress.com/p/ug-login-page/login.html').page).toBe('signIn');
     expect(readAli('<html><body></body></html>', 'https://www.aliexpress.com/_____tmd_____/punish?x5secdata=synthetic').page).toBe('check');
     expect(readAli(aliPage('orders-mobile.html'), 'https://www.aliexpress.ru/p/order/index.html')).toMatchObject({ page: 'other', understood: false });
+    // The same pages under a language's own address are the shop's.
+    expect(readAli(aliPage('orders-mobile.html'), 'https://fr.aliexpress.com/p/order/index.html')).toMatchObject({ page: 'orders', understood: true });
   });
 });
 

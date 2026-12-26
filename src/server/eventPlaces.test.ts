@@ -2079,6 +2079,33 @@ it('leaves out a sighting a scan of its source tells in another stage, once the 
   expect(exported.tracking_events).toHaveLength(3);
 });
 
+it("shows a delivery to the sender as the return of a parcel the server keeps returned", () => {
+  const at = (id: string, stage: string, occurredAt: string, more: object = {}) => ({
+    ...event(id, null, occurredAt), provider_event_id: `yto:${id}`, stage, description: `Fixture ${id}`, stored_at: '2026-12-15T14:31:07+00:00', ...more });
+  const page = (row: Record<string, unknown>, ...tracking_events: object[]) => Object.fromEntries((withEventPlaces({
+    id: 'parcel', carrier: 'yto', tracking_events, ...row }) as { tracking_events: Array<Record<string, unknown>> }).tracking_events.map((shown) => [shown.id, shown.stage]));
+  const told = at('told', 'exception', '2026-12-11T07:00:00Z', { return_state: 'under_way' });
+  const round = at('round', 'out_for_delivery', '2026-12-14T07:00:00Z');
+  const door = at('door', 'delivered', '2026-12-14T09:00:00Z');
+  for (const name of ['saved_stage', 'current_stage']) {
+    // A return under way, then a delivery that names nobody: the sender's.
+    expect(page({ [name]: 'returned' }, told, round, door), name).toEqual({ told: 'exception', round: 'out_for_delivery', door: 'returned' });
+    // Another row of the delivery's instant says who has it.
+    const sender = at('sender', 'returned', '2026-12-14T09:00:00Z', { provider_event_id: 'wanbexpress:sender' });
+    expect(page({ [name]: 'returned' }, round, sender, door), name).toMatchObject({ sender: 'returned', door: 'returned' });
+    // Its own source does, and tells the delivery after it: the return leads by its stage.
+    const back = at('back', 'returned', '2026-12-14T09:00:00Z', { tie_order: 0 });
+    expect(page({ [name]: 'returned' }, round, back, { ...door, tie_order: 1 }), name).toMatchObject({ back: 'returned', door: 'delivered' });
+    // The return was called off, nothing tells of one, or the server keeps the parcel delivered.
+    const off = at('off', 'exception', '2026-12-12T07:00:00Z', { return_state: 'called_off' });
+    expect(page({ [name]: 'returned' }, told, off, round, door), name).toMatchObject({ door: 'delivered' });
+    expect(page({ [name]: 'returned' }, round, door), name).toMatchObject({ door: 'delivered' });
+    expect(page({ [name]: 'delivered' }, told, round, door), name).toMatchObject({ door: 'delivered' });
+    // A scan after the delivery is the news.
+    expect(page({ [name]: 'returned' }, told, door, at('later', 'exception', '2026-12-15T07:00:00Z')), name).toMatchObject({ door: 'delivered', later: 'exception' });
+  }
+});
+
 it('lists a scan dated after the end the server keeps the parcel at without its stage, so the page stays delivered', () => {
   const at = (id: string, stage: string, occurredAt: string, description = `Fixture ${id}`) => ({
     ...event(id, null, occurredAt), provider_event_id: `fedex:${id}`, stage, description, stored_at: '2026-12-15T14:31:07+00:00',

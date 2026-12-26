@@ -349,6 +349,28 @@ function withoutLateStages(row: JsonObject, shown: JsonObject[]): JsonObject[] {
   return shown.flatMap((event) => event.stage === 'pending' || !isLate(event) ? [event] : worded(event) ? [{ ...event, stage: 'pending' }] : []);
 }
 
+/**
+ * The newest delivery of a parcel the server keeps returned (`savedStage`) in that stage, when another row of its instant
+ * says the sender has the parcel, or the last scan to say anything of a return says it is under way: the delivery is the
+ * sender's. WanB Express tells "delivered to sender" where Poste Italiane, whose row is on top, says "delivered", and a
+ * tracking service told a return whose arrival another one tells as a delivery. Otherwise the apps would tell the
+ * recipient that their parcel came. A source that tells the return itself in that instant keeps its delivery: the return
+ * leads by its stage, and the two in one stage would go by the source's order, which may put "Delivered" on top.
+ */
+function withReturnedEnd(row: JsonObject, shown: JsonObject[]): JsonObject[] {
+  if (savedStage(row) !== 'returned') return shown;
+  const at = (event: JsonObject) => Date.parse(String(event.occurred_at));
+  const scans = shown.filter((event) => !isOwnRow(event) && event.stage !== 'pending').sort(newestFirst);
+  const newest = scans.find((event) => event.stage === 'delivered' || event.stage === 'returned');
+  if (!newest || at(newest) !== at(scans[0]!)) return shown;
+  const end = scans.filter((event) => at(event) === at(newest));
+  if (!end.some((event) => event.stage === 'returned')
+    && scans.find((event) => event[RETURN_STATE])?.[RETURN_STATE] !== 'under_way') return shown;
+  const source = (event: JsonObject) => scanSource(event.provider_event_id, event.universal_provider);
+  const told = new Set(end.filter((event) => event.stage === 'returned').map(source));
+  return shown.map((event) => event.stage === 'delivered' && end.includes(event) && !told.has(source(event)) ? { ...event, stage: 'returned' } : event);
+}
+
 /** The row a row is shown under at the end of `under`, which names the one above each: itself when nothing is above it. */
 function topRow(under: ReadonlyMap<string, string>, id: string): string {
   const seen = new Set<string>();
@@ -366,7 +388,8 @@ function topRow(under: ReadonlyMap<string, string>, id: string): string {
  * (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
  * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), then one dated
  * after the parcel's end without its stage (`withoutLateStages`), and then the newest scan in the parcel's stored stage
- * when it has none (`withStoredStage`): a notice after such a late scan would otherwise be a second delivery. A
+ * when it has none (`withStoredStage`): a notice after such a late scan would otherwise be a second delivery. Last, a
+ * delivery to the sender as the return it is (`withReturnedEnd`). A
  * placeholder number's scans are other people's shipments merged under it: only Peek's own rows are shown. `copied`
  * holds the ids of those copies, for a caller that has them.
  */
@@ -376,7 +399,8 @@ export function shownEvents(row: JsonObject, copied: Iterable<string> = provider
   const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
   const kept = withSightedStage(events.filter((event) => !left.has(String(event.id))));
   const twins = wordingTwins(kept);
-  return withStoredStage(row, withoutLateStages(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event))))));
+  return withReturnedEnd(row, withStoredStage(row, withoutLateStages(row, timeline(kept.filter((event) => !twins.has(String(event.id))
+    && (!placeholder || isOwnRow(event)))))));
 }
 
 /**

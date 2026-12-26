@@ -810,7 +810,7 @@ final class Localizer: ObservableObject {
             case .unreachable: return text("link.postcode.unreachable", carrier)
             }
         }
-        if let down = error as? ServerDown { return maintenanceText(down.notice ?? .unannounced, readAt: nil) }
+        if let down = error as? ServerDown { return maintenanceText(down.told, readAt: nil) }
         if let error = error as? AuthenticationError {
             switch error {
             case .notConfigured:
@@ -1234,7 +1234,12 @@ final class Localizer: ObservableObject {
 
     /// What the list says while the server is down for maintenance: that Peek is down for a few minutes, or until when
     /// an announced maintenance runs, and how old the parcels below are. Without a time for them, only the first part.
+    /// Where no answer came at all it speaks of the connection, as it does offline.
     func maintenanceText(_ notice: MaintenanceNotice, readAt: Date?, now: Date = Date()) -> String {
+        if notice.unanswered {
+            guard let readAt else { return text("error.connection") }
+            return LittleWords.sentences(text("app.trackingBreak"), text("detail.lastChecked", ["date": moment(readAt, now: now)]))
+        }
         let back = notice.planned ? notice.backAround.map { moment($0, now: now) } : nil
         guard let readAt else { return back.map { text("maintenance.shortPlanned", ["back": $0]) } ?? text("maintenance.short") }
         let time = moment(readAt, now: now)
@@ -1432,6 +1437,9 @@ extension Error {
     /// Work given up on, which says nothing went wrong and shows no message. URLSession ends a cancelled task's request
     /// with URLError.cancelled rather than CancellationError.
     var isCancellation: Bool { self is CancellationError || (self as? URLError)?.code == .cancelled }
+
+    /// A request that got no answer: the line or the server is down, and nothing was refused.
+    var isUnanswered: Bool { !isCancellation && (self is URLError || (self as? ServerDown)?.unanswered == true) }
 }
 
 /// The line a parcel's import charges read as, and whether they can still be paid online.

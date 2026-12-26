@@ -1317,7 +1317,7 @@ private struct DeliveryListView: View {
                         if hasCustomView { filterChips }
                         // The server is down for maintenance: the list stays, and comes back up to date by itself.
                         if let notice = store.serverDown, !store.parcels.isEmpty {
-                            MaintenanceBanner(text: localizer.maintenanceText(notice, readAt: store.listReadAt))
+                            MaintenanceBanner(text: localizer.maintenanceText(notice, readAt: store.listReadAt), symbol: notice.symbol)
                         }
                         if let message = store.errorMessage {
                             NoticeBanner(
@@ -1729,9 +1729,9 @@ private struct DeliveryListView: View {
             if store.parcels.isEmpty, let notice = store.serverDown {
                 // Nothing saved to show while the server is down: no invitation to add a first parcel, only when it is back.
                 ContentUnavailableView {
-                    Label(localizer.text("maintenance.title"), systemImage: "clock")
+                    Label(localizer.text(notice.unanswered ? "app.trackingBreak" : "maintenance.title"), systemImage: notice.symbol)
                 } description: {
-                    Text(notice.planned && notice.backAround != nil
+                    Text(notice.unanswered || notice.planned && notice.backAround != nil
                          ? localizer.maintenanceText(notice, readAt: nil) : localizer.text("maintenance.description"))
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 32)
@@ -1782,7 +1782,7 @@ private struct DeliveryListView: View {
         switch result {
         case .failed? where store.serverDown != nil:
             // The notice above the list already says the server is down: no warning on top of it.
-            finishPull(succeeded: false, label: localizer.text("maintenance.title"))
+            finishPull(succeeded: false, label: localizer.text(store.serverDown?.unanswered == true ? "detail.checkFailed" : "maintenance.title"))
             try? await Task.sleep(for: .milliseconds(1100))
         case .failed(let message)?:
             finishPull(succeeded: false, label: localizer.text("detail.checkFailed"))
@@ -1808,7 +1808,7 @@ private struct DeliveryListView: View {
     private func refreshFromButton() async {
         switch await checkAllParcels() {
         case .failed? where store.serverDown != nil:
-            AccessibilityNotification.Announcement(localizer.text("maintenance.short")).post()
+            AccessibilityNotification.Announcement(localizer.maintenanceText(store.serverDown ?? .unannounced, readAt: nil)).post()
         case .failed(let message)?:
             toast = ListToast(text: message, warning: true)
             AccessibilityNotification.Announcement(message).post()

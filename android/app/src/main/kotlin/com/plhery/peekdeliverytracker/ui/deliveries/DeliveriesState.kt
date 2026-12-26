@@ -2644,7 +2644,7 @@ internal class DeliveriesState(
             when {
                 result is ParcelStore.RefreshResult.Failed && source.serverDown.value != null -> {
                     // The notice above the list already says the server is down: no warning on top of it.
-                    finishPull(succeeded = false, label = text("maintenance.title"))
+                    finishPull(succeeded = false, label = text(if (source.serverDown.value?.unanswered == true) "detail.checkFailed" else "maintenance.title"))
                     delay(PULL_RESULT)
                 }
                 result is ParcelStore.RefreshResult.Failed -> {
@@ -2685,8 +2685,9 @@ internal class DeliveriesState(
 
     /** How a check went, under the list: only said aloud while the server is down, as the notice above the list shows it. */
     private fun showResult(result: ParcelStore.RefreshResult) {
+        val down = source.serverDown.value
         when {
-            result is ParcelStore.RefreshResult.Failed && source.serverDown.value != null -> announce(text("maintenance.short"))
+            result is ParcelStore.RefreshResult.Failed && down != null -> localizer?.let { announce(it.maintenanceText(down, readAt = null)) }
             result is ParcelStore.RefreshResult.Failed -> show(result.message, warning = true)
             else -> show(text(result.messageKey))
         }

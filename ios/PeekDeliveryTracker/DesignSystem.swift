@@ -719,10 +719,11 @@ struct CountPill: View {
 /// shown stays, and the app asks again by itself, so there is nothing to press.
 struct MaintenanceBanner: View {
     let text: String
+    var symbol = MaintenanceNotice.unannounced.symbol
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: "clock").font(.subheadline.weight(.semibold)).accessibilityHidden(true)
+            Image(systemName: symbol).font(.subheadline.weight(.semibold)).accessibilityHidden(true)
             Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -733,6 +734,11 @@ struct MaintenanceBanner: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("deliveries.maintenance")
     }
+}
+
+extension MaintenanceNotice {
+    /// A clock for a maintenance; the offline notice's symbol where no answer came.
+    var symbol: String { unanswered ? "wifi.exclamationmark" : "clock" }
 }
 
 /// The notice the server sets at the top of the parcel list (`AppNotices`), in the maintenance banner's shape: its

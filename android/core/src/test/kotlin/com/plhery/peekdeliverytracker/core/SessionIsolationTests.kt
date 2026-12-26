@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncSummary
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.IOException
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -734,9 +735,12 @@ class SessionIsolationTests {
         assertEquals("The list said Peek was down for a lost connection", listOf<MaintenanceNotice?>(null), shown)
     }
 
-    /** A server that still gives no answer a second later is down: the list says so then. */
+    /**
+     * Still no answer a second later: the list says it can't be reached. The line may be what failed, so no word of a
+     * maintenance, until something answers in the server's place.
+     */
     @Test
-    fun aRequestStillUnansweredASecondLaterSaysPeekIsDown() = runTest {
+    fun aRequestStillUnansweredASecondLaterSaysPeekCannotBeReached() = runTest {
         val transport = RecordingTransport()
         val session = sessionStore(transport)
         authorize(session, transport)
@@ -749,29 +753,42 @@ class SessionIsolationTests {
         assertNull(store.serverDown)
         advanceTimeBy(1_001)
         runCurrent()
-        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertEquals(MaintenanceNotice.Unanswered, store.serverDown)
         assertNull(store.errorMessage)
         assertEquals(2, transport.requests.count { it.path == "/api/packages" })
         assertEquals(1, transport.requests.count { it.path == "/maintenance.json" })
+
+        transport.respond("Bad gateway", status = 502)
+        store.load()
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        // A request lost on its way after that doesn't take the maintenance back.
+        transport.handler = { throw IOException("Connection refused") }
+        store.load()
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
     }
 
     /**
      * A pull to refresh as the app comes back: the check asked for gets no answer and is asked for again a second later,
-     * without saying Peek is down. One asked for again that still gets none says so at once, as the pull does.
+     * without saying Peek is down. One asked for again that still gets none says so at once, as the pull does. One that
+     * waited in vain on a slow line isn't sent again behind the reader's back: the arrow would turn as long again.
      */
     @Test
-    fun aRefreshWithNoAnswerIsAskedForAgainBeforeSayingPeekIsDown() = runTest {
+    fun aRefreshWithNoAnswerIsAskedForAgainBeforeSayingSo() = runTest {
         val transport = RecordingTransport()
         val session = sessionStore(transport)
         authorize(session, transport)
-        val store = store(session, transport)
+        var waited = Duration.ZERO
+        val store = testParcelStore(configuration, session, transport, backgroundScope, defaults, cacheFiles, now = { now + waited })
         val list = packageList(parcel())
         var syncs = 0
         var unanswered = 1
+        var wait = Duration.ZERO
         transport.handler = { request ->
             when (request.path) {
-                "/api/sync" -> if (++syncs <= unanswered) throw IOException("Connection reset")
-                    else jsonResponse(200, """{"queued":false,"pending":0,"jobIds":[]}""")
+                "/api/sync" -> if (++syncs <= unanswered) {
+                    waited += wait
+                    throw IOException("Connection reset")
+                } else jsonResponse(200, """{"queued":false,"pending":0,"jobIds":[]}""")
                 "/api/packages" -> jsonResponse(200, list)
                 "/maintenance.json" -> jsonResponse(404, "<!doctype html>")
                 else -> jsonResponse(404, """{"error":"Not found"}""")
@@ -795,7 +812,18 @@ class SessionIsolationTests {
         } catch (_: ServerDown) {
         }
         assertEquals(2, syncs)
-        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertEquals(MaintenanceNotice.Unanswered, store.serverDown)
+        assertFalse(store.refreshing)
+
+        syncs = 0
+        wait = Duration.ofSeconds(30)
+        try {
+            store.refreshAll()
+            fail("Expected no answer")
+        } catch (down: ServerDown) {
+            assertTrue(down.unanswered)
+        }
+        assertEquals(1, syncs)
         assertFalse(store.refreshing)
     }
 

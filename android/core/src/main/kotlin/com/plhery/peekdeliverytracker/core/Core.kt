@@ -433,7 +433,7 @@ class Localizer(
                 is DevicePostcodeRefusal.Unreachable -> text("link.postcode.unreachable", carrier)
             }
         }
-        if (error is ServerDown) return maintenanceText(error.notice ?: MaintenanceNotice.Unannounced, readAt = null)
+        if (error is ServerDown) return maintenanceText(error.told, readAt = null)
         if (error is AuthenticationError) {
             return when (error) {
                 is AuthenticationError.NotConfigured -> text("native.auth.notConfigured")
@@ -745,8 +745,13 @@ class Localizer(
     /**
      * What the list says while the server is down for maintenance: that Peek is down for a few minutes, or until when an
      * announced maintenance runs, and how old the parcels below are. Without a time for them, only the first part.
+     * Where no answer came at all it speaks of the connection, as it does offline.
      */
     fun maintenanceText(notice: MaintenanceNotice, readAt: Instant?, now: Instant = AppClock.now()): String {
+        if (notice.unanswered) {
+            if (readAt == null) return text("error.connection")
+            return LittleWords.sentences(text("app.trackingBreak"), text("detail.lastChecked", mapOf("date" to moment(readAt, now))))
+        }
         val back = if (notice.planned) notice.backAround?.let { moment(it, now) } else null
         if (readAt == null) return back?.let { text("maintenance.shortPlanned", mapOf("back" to it)) } ?: text("maintenance.short")
         val time = moment(readAt, now)

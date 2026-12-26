@@ -284,10 +284,14 @@ sealed class DeliveryApiError(message: String) : Exception(message) {
     }
 }
 
-/** What the edge in front of the server says about a maintenance: announced or not, and the end it gave, if any. */
-data class MaintenanceNotice(val planned: Boolean, val backAround: Instant? = null) {
+/**
+ * What the edge in front of the server says about a maintenance: announced or not, and the end it gave, if any.
+ * `unanswered`: no answer came at all. A bad line looks the same as the server down, so no words say it is maintenance.
+ */
+data class MaintenanceNotice(val planned: Boolean, val backAround: Instant? = null, val unanswered: Boolean = false) {
     companion object {
         val Unannounced = MaintenanceNotice(planned = false)
+        val Unanswered = MaintenanceNotice(planned = false, unanswered = true)
     }
 }
 
@@ -302,7 +306,13 @@ data class ServerDown(
     val retryAfter: Double = 0.0,
     val notice: MaintenanceNotice? = null,
     val unanswered: Boolean = false,
-) : Exception("Peek is down for maintenance")
+) : Exception("Peek is down for maintenance") {
+    /** What the reader is told: what the edge announced, else that Peek is down where something answered for it. */
+    val told: MaintenanceNotice get() = notice ?: if (unanswered) MaintenanceNotice.Unanswered else MaintenanceNotice.Unannounced
+}
+
+/** A request that got no answer: the line or the server is down, and nothing was refused. */
+val Throwable.isUnanswered: Boolean get() = this is IOException || (this is ServerDown && unanswered)
 
 /** Tells the server down for maintenance from the server refusing or failing, as the web app does (docs/ARCHITECTURE.md). */
 object Maintenance {
@@ -362,6 +372,9 @@ object Maintenance {
 
     /** How long after a request that got no answer it is asked again, in seconds, before the server counts as down. */
     const val UNANSWERED_RECHECK = 1.0
+
+    /** How soon a request fails that went out on a connection already closed, in seconds. One that waited longer had a new one. */
+    const val CLOSED_CONNECTION = 5L
 
     /** How long to wait before asking again, in seconds: what the server asked for and the backoff from 5 s, whichever is longer, at most a minute. */
     fun retryDelay(attempt: Int, retryAfter: Double = 0.0): Double {

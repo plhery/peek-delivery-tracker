@@ -790,6 +790,23 @@ class DeliveryListTest {
         compose.onNodeWithTag(LIST_MAINTENANCE_EMPTY).assertDoesNotExist()
     }
 
+    /** No answer at all: the line may be what failed, so the notice speaks of the connection, not of a maintenance. */
+    @Test
+    fun aListThatGotNoAnswerSpeaksOfTheConnection() {
+        show(width = 600.dp, session = reader)
+        compose.runOnUiThread {
+            source.serverDown.value = MaintenanceNotice.Unanswered
+            source.listReadAt.value = java.time.Instant.now().minusSeconds(40 * 60)
+        }
+        compose.waitForIdle()
+        compose.onNode(hasTestTag(LIST_MAINTENANCE) and hasText(localizer.text("app.trackingBreak"), substring = true)).assertExists()
+
+        compose.runOnUiThread { source.parcels.value = emptyList() }
+        compose.waitForIdle()
+        compose.onNode(hasText(localizer.text("app.trackingBreak")) and hasAnyAncestor(hasTestTag(LIST_MAINTENANCE_EMPTY))).assertExists()
+        compose.onNode(hasText(localizer.text("error.connection")) and hasAnyAncestor(hasTestTag(LIST_MAINTENANCE_EMPTY))).assertExists()
+    }
+
     /**
      * The server's notice for this app ([com.plhery.peekdeliverytracker.core.AppNotices]): first in the list, as
      * ParcelListView's, over the overview, the maintenance banner and the cards, in the app's language, with its button.

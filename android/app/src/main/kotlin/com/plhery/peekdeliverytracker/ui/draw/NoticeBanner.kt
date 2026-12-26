@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
@@ -30,12 +31,12 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 
 /**
  * `MaintenanceBanner` (DesignSystem.swift): the calm notice shown in place of an error while the server is down for
- * maintenance, [text] in subheadline in the ink after the clock in semibold subheadline, 10 apart, 16 in and 12 down
+ * maintenance, [text] in subheadline in the ink after the [symbol] in semibold subheadline, 10 apart, 16 in and 12 down
  * from the edges of Peek's soft yellow with corners of 14. What is shown stays, and the app asks again by itself, so
  * there is nothing to press. A parcel's page shows one over a copy the service forgot.
  */
 @Composable
-fun MaintenanceBanner(text: String, modifier: Modifier = Modifier) {
+fun MaintenanceBanner(text: String, modifier: Modifier = Modifier, symbol: String = MaintenanceNotice.Unannounced.symbol) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     Row(
@@ -47,10 +48,13 @@ fun MaintenanceBanner(text: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        PeekSymbol("clock", Modifier.clearAndSetSemantics {}, font = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold), tint = colors.ink)
+        PeekSymbol(symbol, Modifier.clearAndSetSemantics {}, font = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold), tint = colors.ink)
         Text(text, Modifier.weight(1f), color = colors.ink, style = type.style(IosTextStyle.Subheadline).sfLines())
     }
 }
+
+/** A clock for a maintenance; the offline notice's symbol where no answer came. */
+val MaintenanceNotice.symbol: String get() = if (unanswered) "wifi.exclamationmark" else "clock"
 
 /**
  * `NoticeBanner` (DesignSystem.swift): [symbol] in semibold body in [tint], in a circle of the tint at 12 %, 28 across

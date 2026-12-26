@@ -411,6 +411,35 @@ class ListFeedbackTest {
         assertFalse(toastShown())
     }
 
+    /** No answer at all: neither the arrow nor the pull says that Peek is down. */
+    @Test
+    @Config(qualifiers = "w1032dp-h1376dp-xhdpi")
+    fun aCheckThatGotNoAnswerSpeaksOfTheConnection() {
+        show()
+        compose.runOnUiThread { source.serverDown.value = MaintenanceNotice.Unanswered }
+        source.checkResult = ParcelStore.RefreshResult.Failed("Check your internet connection and try again.")
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(REFRESH_BUTTON).performClick()
+        advance(100)
+        assertEquals("Check your internet connection and try again.", announced())
+        advance(1500)
+        assertFalse(toastShown())
+    }
+
+    @Test
+    fun aPullThatGotNoAnswerSaysTheCheckFailed() {
+        show()
+        compose.runOnUiThread { source.serverDown.value = MaintenanceNotice.Unanswered }
+        val checked = CompletableDeferred<ParcelStore.RefreshResult?>()
+        source.checking = checked
+        compose.mainClock.autoAdvance = false
+        pull(520f)
+        checked.complete(ParcelStore.RefreshResult.Failed("Check your internet connection and try again."))
+        advanceUntil { announced() == "Couldn’t check. Try again." }
+        advance(1500)
+        assertFalse(toastShown())
+    }
+
     /** A pull's check goes on as the window is made again; the window made again, with no pull open, says how it went under the list. */
     @Test
     fun aPullsCheckIsSaidUnderTheListOfTheWindowMadeAgain() {

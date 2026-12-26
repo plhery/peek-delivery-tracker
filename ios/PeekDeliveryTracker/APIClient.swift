@@ -157,8 +157,11 @@ enum AppNotices {
 struct MaintenanceNotice: Equatable, Sendable {
     var planned: Bool
     var backAround: Date?
+    /// No answer came at all: a bad line looks the same as the server down, so no words say it is maintenance.
+    var unanswered = false
 
     static let unannounced = MaintenanceNotice(planned: false, backAround: nil)
+    static let unanswered = MaintenanceNotice(planned: false, backAround: nil, unanswered: true)
 }
 
 /// The server is down for a few minutes of maintenance: the machine restarting, or its database being upgraded.
@@ -170,6 +173,9 @@ struct ServerDown: Error, Equatable {
     var notice: MaintenanceNotice?
     /// No answer came at all: the request failed on its way, rather than a proxy or the edge answering for the server.
     var unanswered = false
+
+    /// What the reader is told: what the edge announced, else that Peek is down where something answered for it.
+    var told: MaintenanceNotice { notice ?? (unanswered ? .unanswered : .unannounced) }
 }
 
 /// Tells the server down for maintenance from the server refusing or failing, as the web app does (docs/ARCHITECTURE.md).
@@ -226,6 +232,9 @@ enum Maintenance {
 
     /// How long after a request that got no answer it is asked again, before the server counts as down.
     static let unansweredRecheck: TimeInterval = 1
+
+    /// How soon a request fails that iOS sent on a connection already closed. One that waited longer had a new one.
+    static let closedConnection: TimeInterval = 5
 
     /// How long to wait before asking again: what the server asked for and the backoff from 5 s, whichever is longer,
     /// at most a minute.

@@ -367,9 +367,8 @@ enum class ParcelLinkFailure {
         operator fun invoke(error: Throwable): ParcelLinkFailure? = when (error) {
             is TimeoutCancellationException -> Offline
             is CancellationException -> null
-            is IOException -> Offline
             is DeliveryApiError.RateLimited -> RateLimited
-            else -> Service
+            else -> if (error.isUnanswered) Offline else Service
         }
     }
 }

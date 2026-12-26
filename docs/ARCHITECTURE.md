@@ -2068,6 +2068,9 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   about Amazon's, a carrier's or the browser check, is that part failing, as is any other
   status. On the web a 404 is always an error, such as a route a deploy removed or a CDN's;
   the iPhone and Android apps also count a 404 that isn't the service's JSON.
+- **No answer at all**: a bad line looks the same as the server down. The iPhone, Mac and Android apps
+  then say that Peek can't be reached and when the deliveries were last checked, and an action that fails
+  speaks of the connection; they say it is maintenance once something answers in the server's place.
 - **What stays**: the deliveries, the device's parcels and an open parcel page keep what
   they last read, under a soft yellow strip that says Peek is down for a few minutes of
   maintenance and how old what is shown is; the browser and the apps keep when the list was
@@ -2082,7 +2085,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   most a minute apart. The first answer takes the strip away. The iPhone, Mac and Android
   apps ask a read that got no answer again a second later before the strip shows, and send
   a check asked for by hand again once, which the service takes as one: the first requests
-  after the app comes back can go out on a connection closed while it was away.
+  after the app comes back can go out on a connection closed while it was away. A check that
+  waited in vain on a slow line isn't sent again.
 - **Pages**: a page that comes back down opens from the service worker's copy, else from
   the edge's maintenance page, else from the offline page, which says Peek is down when
   the device is online. The assistants' sign-in (`/oauth/authorize`) says so when its

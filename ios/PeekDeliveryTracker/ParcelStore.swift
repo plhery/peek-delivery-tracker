@@ -3216,7 +3216,8 @@ final class ParcelStore: ObservableObject {
             }
             if Date().timeIntervalSince(since) < Maintenance.unansweredRecheck { return }
         }
-        let notice = down.notice ?? serverDown ?? .unannounced
+        // A request lost on its way says nothing of a maintenance something answered about before.
+        let notice = down.notice ?? serverDown.flatMap { $0.unanswered ? nil : $0 } ?? down.told
         if serverDown != notice { serverDown = notice }
         if down.notice == nil, !askedEdge {
             askedEdge = true
@@ -3242,12 +3243,14 @@ final class ParcelStore: ObservableObject {
 
     /// Sends a check asked for by hand again a second later, once, when it got no answer, as a read is
     /// (`noteDown`): the first requests after the app comes back can go out on a connection iOS closed while it was
-    /// suspended. The service takes a check asked for twice as one.
+    /// suspended. Not one that waited in vain on a slow line: the reader would wait as long again. The service takes a
+    /// check asked for twice as one.
     @discardableResult
     private func askingAgainIfUnanswered<T>(_ send: () async throws -> T) async throws -> T {
+        let asked = ContinuousClock.now
         do {
             return try await send()
-        } catch let down as ServerDown where down.unanswered {
+        } catch let down as ServerDown where down.unanswered && ContinuousClock.now - asked < .seconds(Maintenance.closedConnection) {
             try await Task.sleep(for: .seconds(Maintenance.unansweredRecheck))
             return try await send()
         }

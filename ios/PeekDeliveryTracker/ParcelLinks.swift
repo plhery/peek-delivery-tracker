@@ -280,7 +280,7 @@ enum ParcelLinkFailure: Equatable, Sendable {
     /// Nil for a read that was cancelled.
     init?(_ error: Error) {
         if error.isCancellation { return nil }
-        if error is URLError {
+        if error.isUnanswered {
             self = .offline
         } else if case DeliveryAPIError.rateLimited = error {
             self = .rateLimited

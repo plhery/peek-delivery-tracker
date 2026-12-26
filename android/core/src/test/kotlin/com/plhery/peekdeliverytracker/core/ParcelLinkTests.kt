@@ -439,6 +439,8 @@ class ParcelLinkTests {
 
         for ((error, failure) in listOf(
             SocketTimeoutException() to ParcelLinkFailure.Offline,
+            ServerDown(unanswered = true) to ParcelLinkFailure.Offline,
+            ServerDown() to ParcelLinkFailure.Service,
             DeliveryApiError.RateLimited(30.0) to ParcelLinkFailure.RateLimited,
             DeliveryApiError.ServiceFailed(502) to ParcelLinkFailure.Service,
             DeliveryApiError.InvalidResponse() to ParcelLinkFailure.Service,

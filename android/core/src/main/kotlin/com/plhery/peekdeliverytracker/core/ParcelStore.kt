@@ -2854,7 +2854,8 @@ class ParcelStore(
                 Recheck.Sent -> Unit
             }
         }
-        val notice = down.notice ?: serverDown ?: MaintenanceNotice.Unannounced
+        // A request lost on its way says nothing of a maintenance something answered about before.
+        val notice = down.notice ?: serverDown?.takeIf { !it.unanswered } ?: down.told
         if (serverDown != notice) serverDown = notice
         if (down.notice == null && !askedEdge) {
             askedEdge = true
@@ -2879,15 +2880,18 @@ class ParcelStore(
 
     /**
      * Sends a check asked for by hand again a second later, once, when it got no answer, as a read is (`noteDown`): the
-     * first requests after the app comes back can go out on a connection closed while it was away. The service takes
-     * a check asked for twice as one.
+     * first requests after the app comes back can go out on a connection closed while it was away. Not one that waited
+     * in vain on a slow line: the reader would wait as long again. The service takes a check asked for twice as one.
      */
-    private suspend fun <T> askingAgainIfUnanswered(send: suspend () -> T): T = try {
-        send()
-    } catch (down: ServerDown) {
-        if (!down.unanswered) throw down
-        delay(Maintenance.UNANSWERED_RECHECK.seconds)
-        send()
+    private suspend fun <T> askingAgainIfUnanswered(send: suspend () -> T): T {
+        val asked = now()
+        return try {
+            send()
+        } catch (down: ServerDown) {
+            if (!down.unanswered || !now().isBefore(asked.plusSeconds(Maintenance.CLOSED_CONNECTION))) throw down
+            delay(Maintenance.UNANSWERED_RECHECK.seconds)
+            send()
+        }
     }
 
     /** The server answered, the phone went offline or the account changed: the notice goes, and with it the retries. */

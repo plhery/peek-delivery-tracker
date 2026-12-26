@@ -105,6 +105,7 @@ import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.shopStoppedBanners
+import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
@@ -141,6 +142,7 @@ import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.LocalPipSight
 import com.plhery.peekdeliverytracker.ui.draw.MaintenanceBanner
 import com.plhery.peekdeliverytracker.ui.draw.NoticeBanner
+import com.plhery.peekdeliverytracker.ui.draw.symbol
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
@@ -246,11 +248,16 @@ internal fun DeliveryList(state: DeliveriesState) {
     val maintenance = serverDown?.let { down ->
         if (state.parcels.isEmpty()) {
             ListItem.MaintenanceEmpty(
-                localizer.text("maintenance.title"),
-                if (down.planned && down.backAround != null) localizer.maintenanceText(down, readAt = null) else localizer.text("maintenance.description"),
+                localizer.text(if (down.unanswered) "app.trackingBreak" else "maintenance.title"),
+                if (down.unanswered || (down.planned && down.backAround != null)) {
+                    localizer.maintenanceText(down, readAt = null)
+                } else {
+                    localizer.text("maintenance.description")
+                },
+                down.symbol,
             )
         } else {
-            ListItem.Maintenance(localizer.maintenanceText(down, readAt = listReadAt))
+            ListItem.Maintenance(localizer.maintenanceText(down, readAt = listReadAt), down.symbol)
         }
     }
     val shopWaits = rememberShopWaits(source, session)
@@ -608,11 +615,11 @@ private sealed interface ListItem {
 
     /** The server is down for maintenance: the parcels shown stay, and come back up to date by themselves ([MaintenanceBanner]). */
     @Immutable
-    data class Maintenance(val text: String) : ListItem
+    data class Maintenance(val text: String, val symbol: String = MaintenanceNotice.Unannounced.symbol) : ListItem
 
     /** The server is down and nothing is saved to show: when it is back, not an invitation to add a first parcel. */
     @Immutable
-    data class MaintenanceEmpty(val title: String, val description: String) : ListItem
+    data class MaintenanceEmpty(val title: String, val description: String, val symbol: String = MaintenanceNotice.Unannounced.symbol) : ListItem
 
     /** What went wrong as the parcels last loaded ([ListNotice]). */
     @Immutable
@@ -796,9 +803,9 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         }
         ListItem.AllArrived -> AllArrived(state)
         ListItem.Chips -> FilterChips(state)
-        is ListItem.Maintenance -> MaintenanceBanner(item.text, Modifier.testTag(LIST_MAINTENANCE))
+        is ListItem.Maintenance -> MaintenanceBanner(item.text, Modifier.testTag(LIST_MAINTENANCE), item.symbol)
         is ListItem.MaintenanceEmpty -> ContentUnavailable(
-            "clock",
+            item.symbol,
             item.title,
             item.description,
             Modifier.fillMaxWidth().padding(vertical = 32.dp).testTag(LIST_MAINTENANCE_EMPTY),

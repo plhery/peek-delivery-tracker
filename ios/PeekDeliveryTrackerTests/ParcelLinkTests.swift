@@ -361,6 +361,8 @@ final class ParcelLinkTests: XCTestCase {
 
         for (error, failure) in [
             (URLError(.timedOut) as Error, ParcelLinkFailure.offline),
+            (ServerDown(unanswered: true), .offline),
+            (ServerDown(), .service),
             (DeliveryAPIError.rateLimited(30), .rateLimited),
             (DeliveryAPIError.serviceFailed(502), .service),
             (DeliveryAPIError.invalidResponse, .service),

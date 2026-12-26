@@ -145,5 +145,15 @@ class MaintenanceTests {
             localizer.maintenanceText(MaintenanceNotice.Unannounced, readAt = now.minusSeconds(86_400), now = now),
         )
         assertEquals("Peek is down for a few minutes of maintenance.", localizer.errorMessage(ServerDown()))
+        // No answer at all: the line may be what failed.
+        assertEquals(
+            "Peek can’t reach the tracking service right now. Last checked: 11:30",
+            localizer.maintenanceText(MaintenanceNotice.Unanswered, readAt = readAt, now = now),
+        )
+        assertEquals("Check your internet connection and try again.", localizer.errorMessage(ServerDown(unanswered = true)))
+        assertEquals(
+            "Peek is down for a few minutes of maintenance.",
+            localizer.errorMessage(ServerDown(notice = MaintenanceNotice.Unannounced, unanswered = true)),
+        )
     }
 }

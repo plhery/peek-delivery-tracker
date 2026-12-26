@@ -3026,31 +3026,23 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// The parcel's last steps, latest first, as its history words them: when, the carrier's words, the place, else its
-    /// name on the map, and the time. A delivery its owner marked comes first, in its own words.
+    /// The parcel's last steps, latest first: the first rows of its page's history (`Parcel.journalEntries`), so another
+    /// carrier's copy of a scan is none, as that history words them: when, the carrier's words, the place, else its name on
+    /// the map, and the time. A delivery its owner marked is in its own words.
     private static func widgetSteps(_ parcel: Parcel, localizer: Localizer) -> [DeliveryWidgetStep]? {
-        let marked = parcel.markedStep.flatMap { step in DateParser.date(step.occurredAt).map { at in
-            DeliveryWidgetStep(at: at, text: localizer.text("parcel.markedByYou"), place: nil, clock: localizer.clockTime(at))
-        } }
-        let dated = parcel.trackingEvents.enumerated().compactMap { offset, event in
-            DateParser.date(event.occurredAt).map { (offset: offset, event: event, at: $0) }
-        }
-        let steps = dated
-            .sorted { $0.at != $1.at ? $0.at > $1.at : $0.offset < $1.offset }
-            .prefix(DeliveryWidgetSelection.steps)
-            .map { step in
-                let event = step.event
-                let location = event.location?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
-                return DeliveryWidgetStep(
-                    // A step dated by its day alone is on that day where the reader is.
-                    at: event.calendarDay ?? step.at,
-                    text: localizer.eventWording(event, sentBack: parcel.wasSentBack),
-                    place: location.map { EventLocation.spoken($0, placed: event.place, written: event.writtenPlace, language: localizer.language) } ?? event.place?.name,
-                    clock: event.calendarDay == nil ? localizer.clockTime(step.at) : ""
-                )
-            }
-        let shown = (marked.map { [$0] } ?? []) + steps
-        return shown.isEmpty ? nil : Array(shown.prefix(DeliveryWidgetSelection.steps))
+        let steps = Array(parcel.journalEntries.lazy.compactMap { entry -> DeliveryWidgetStep? in
+            let event = entry.event
+            // A step dated by its day alone is on that day where the reader is.
+            guard let at = event.displayDate else { return nil }
+            let location = event.location?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+            return DeliveryWidgetStep(
+                at: at,
+                text: event.isMarked ? localizer.text("parcel.markedByYou") : localizer.eventWording(event, sentBack: parcel.wasSentBack),
+                place: location.map { EventLocation.spoken($0, placed: event.place, written: event.writtenPlace, language: localizer.language) } ?? event.place?.name,
+                clock: event.showsTime ? localizer.clockTime(at) : ""
+            )
+        }.prefix(DeliveryWidgetSelection.steps))
+        return steps.isEmpty ? nil : steps
     }
 
     /// `words` says when the parcel is expected or arrived, as of a moment, and that day alone where it is shorter.

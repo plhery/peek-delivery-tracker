@@ -4333,6 +4333,50 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(ParcelStore.widgetDeliveries(of: old + [quiet, arrived, busy, courier] + others, localizer: localizer, now: now), published)
     }
 
+    /// A large widget's last steps are the first rows of the parcel's page: another carrier's copy of a scan is none of
+    /// them unless its scan is missing, two scans of one minute stand in the page's order, and the owner's mark leads.
+    @MainActor
+    func testAWidgetsLastStepsAreTheFirstRowsOfTheParcelsPage() throws {
+        let localizer = Localizer(systemUses24HourTime: { true })
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-11-12T12:00:00Z"))
+        let id = UUID()
+        func scan(_ stage: TrackingStage, _ words: String, _ time: String, copyOf: UUID? = nil, order: Int? = nil) -> TrackingEvent {
+            var event = TrackingEvent(id: UUID(), packageID: id, stage: stage, description: words, occurredAt: "2026-11-12T\(time):00Z")
+            event.relayOf = copyOf
+            event.tieOrder = order
+            return event
+        }
+        func steps(_ scans: [TrackingEvent], markedAt: String? = nil) -> [String]? {
+            var parcel = makeParcel(id: id, events: scans)
+            parcel.markedDeliveredAt = markedAt
+            let page = parcel.journalEntries.prefix(DeliveryWidgetSelection.steps).map { $0.event.isMarked ? "Marked as delivered by you" : $0.event.description }
+            let shown = ParcelStore.widgetDeliveries(of: [parcel], localizer: localizer, now: now).first?.steps?.map(\.text)
+            XCTAssertEqual(shown, page, "The page's own rows")
+            return shown
+        }
+        // The answer's order says nothing, so each case is read both ways round.
+        func check(_ scans: [TrackingEvent], markedAt: String? = nil, _ expected: [String], line: UInt = #line) {
+            XCTAssertEqual(steps(scans, markedAt: markedAt), expected, line: line)
+            XCTAssertEqual(steps(scans.reversed(), markedAt: markedAt), expected, line: line)
+        }
+
+        // Another carrier's copy, five minutes after the scan it repeats, takes no older scan's line.
+        let older = ["Collected", "Sorted", "Left the hub"].enumerated().map { scan(.inTransit, $1, "0\($0 + 5):00") }
+        let arrived = scan(.inTransit, "Arrived in Lyon", "10:00")
+        check(older + [arrived, scan(.inTransit, "Arrival, Lyon", "10:05", copyOf: arrived.id)],
+              ["Arrived in Lyon", "Left the hub", "Sorted", "Collected"])
+        // One whose scan isn't in the answer keeps its line.
+        check([arrived, scan(.inTransit, "Arrival, Lyon", "10:05", copyOf: UUID())], ["Arrival, Lyon", "Arrived in Lyon"])
+
+        // Two scans of one minute: the one further along first, then the order their carrier listed them in.
+        check([scan(.inTransit, "Left Lyon", "08:00"), scan(.outForDelivery, "With the courier", "08:00")], ["With the courier", "Left Lyon"])
+        check([scan(.inTransit, "Unloaded", "08:00", order: 1), scan(.inTransit, "Loaded", "08:00", order: 2)], ["Loaded", "Unloaded"])
+
+        // The delivery its owner marked leads, and counts as one of the steps.
+        check(older + [arrived], markedAt: "2026-11-12T11:00:00Z", ["Marked as delivered by you", "Arrived in Lyon", "Left the hub", "Sorted"])
+    }
+
     /// Published late on Thursday, Friday's parcel moves under Arriving today at midnight and leads as Next up, and
     /// Thursday's goes back under On the way. The steps then name their weekday, so the widget is drawn again at the
     /// midnight after each.

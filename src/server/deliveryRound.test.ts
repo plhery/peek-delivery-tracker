@@ -78,6 +78,27 @@ describe('delivery_round_ends_at', () => {
     ] })).delivery_round_ends_at).toBe('2026-11-28T00:00:00+01:00');
   });
 
+  it('ends a round scanned in the evening with the next day: the van leaves in the morning', () => {
+    const ca = (time: string, fields: JsonObject = {}, carrier = 'js-express') => withEventPlaces(row({ carrier, carrier_data: { destination_country: 'CA' }, tracking_events: [
+      { ...scan('in_transit', '2026-11-19T15:00:00Z'), provider_event_id: `${carrier}:hub`, location: 'Toronto, ON, CA' },
+      { ...scan('out_for_delivery', new Date(time).toISOString()), provider_event_id: `${carrier}:ofd`, location: 'Toronto, ON, CA', time, ...fields },
+    ] }));
+    // 19:00 in Toronto on the 20th: the 21st's round, for the list and the widgets too.
+    expect(ca('2026-11-20T19:00:00-05:00').delivery_round_ends_at).toBe('2026-11-22T00:00:00-05:00');
+    expect(ca('2026-11-20T19:00:00-05:00').delivery_round_over_at).toBe('2026-11-22T00:00:00-05:00');
+    // Before that, the day's own.
+    expect(ca('2026-11-20T18:59:59-05:00').delivery_round_ends_at).toBe('2026-11-21T00:00:00-05:00');
+    // The hour is the place's, not that of a forwarder's clock: 21:00 in China is 08:00 in Toronto.
+    expect(ca('2026-11-20T21:00:00+08:00').delivery_round_ends_at).toBe('2026-11-21T00:00:00-05:00');
+    // Where no town or region is known, the hour can be another place's.
+    expect(served({ tracking_events: out('2026-11-20T20:00:00Z') })).toBe('2026-11-21T00:00:00+01:00');
+    // A scan dated by its day alone, or by the check that saw it, gives no hour.
+    expect(ca('2026-11-20T19:00:00-05:00', { time: '2026-11-20' }).delivery_round_ends_at).toBe('2026-11-21T00:00:00-05:00');
+    expect(ca('2026-11-20T19:00:00-05:00', { observed: true }).delivery_round_ends_at).toBe('2026-11-21T00:00:00-05:00');
+    // China Post's relayed round lasts longer already.
+    expect(ca('2026-11-20T20:00:00-05:00', {}, 'china-post').delivery_round_ends_at).toBe('2026-11-24T00:00:00-05:00');
+  });
+
   it('is left out for a parcel whose newest scan is not out for delivery, or that is archived', () => {
     expect(served()).toBeUndefined();
     expect(served({ tracking_events: [...out('2026-11-20T06:10:00Z'), scan('delivered', '2026-11-20T11:00:00Z')] })).toBeUndefined();

@@ -1851,6 +1851,13 @@ final class ParcelLogicTests: XCTestCase {
                 }
             })
         }
+        // The demo's parcels stand only in the gallery, never on a placed widget, and only until there are some.
+        XCTAssertTrue(DeliveryWidgetList.showsSample(inGallery: true, parcels: 0))
+        XCTAssertFalse(DeliveryWidgetList.showsSample(inGallery: true, parcels: 1))
+        XCTAssertFalse(DeliveryWidgetList.showsSample(inGallery: false, parcels: 0))
+        // The mark beside a name follows the text a little, then leaves the room to the name.
+        XCTAssertEqual([18, 20, 22, 44].map { DeliveryWidgetList.markWidth($0, from: 20) }, [18, 20, 22, 24])
+
         XCTAssertEqual(DeliveryWidgetList.Size.allCases.map(\.cards), [1, 2, 3])
         XCTAssertEqual(designs(.small), "CPSSSSSS")
         XCTAssertEqual(designs(.medium), "CCPPSSSS")

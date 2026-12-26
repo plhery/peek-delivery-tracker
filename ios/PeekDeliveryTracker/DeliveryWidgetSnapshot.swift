@@ -314,6 +314,14 @@ enum DeliveryWidgetList {
     /// Opens the deliveries.
     static let link = URL(string: "peekdeliverytracker://parcels?\(marker)")!
 
+    /// Whether the demo's parcels stand in for the reader's: in the gallery, until there are some. On a placed widget
+    /// they would pass for the reader's own.
+    static func showsSample(inGallery: Bool, parcels: Int) -> Bool { inGallery && parcels == 0 }
+
+    /// The most a row's mark grows with the text: Home Screen widgets hold their type back at the largest sizes, and a
+    /// mark that kept growing would cut the names beside it.
+    static func markWidth(_ scaled: CGFloat, from width: CGFloat) -> CGFloat { min(scaled, (width * 1.2).rounded()) }
+
     enum Size: CaseIterable, Sendable {
         case small, medium, large
 

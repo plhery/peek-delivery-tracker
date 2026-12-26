@@ -17,8 +17,20 @@ private struct ParcelListEntry: TimelineEntry {
 }
 
 private struct ParcelListProvider: TimelineProvider {
-    /// The demo's next deliveries, in the reader's language, with Peek AI unless the reader switched it off.
+    /// What the widget shows until its timeline comes, such as after the text size changed: the reader's parcels, which
+    /// WidgetKit redacts.
     func placeholder(in context: Context) -> ParcelListEntry {
+        entry(in: context)
+    }
+
+    /// The reader's parcels, or in the gallery the demo's until there are some.
+    private func entry(in context: Context) -> ParcelListEntry {
+        let entry = currentEntry(context.family, at: Date())
+        return DeliveryWidgetList.showsSample(inGallery: context.isPreview, parcels: entry.parcels.count) ? sample(in: context) : entry
+    }
+
+    /// The demo's next deliveries, in the reader's language, with Peek AI unless the reader switched it off.
+    private func sample(in context: Context) -> ParcelListEntry {
         let store = DeliveryWidgetSharedStore(appGroupIdentifier: DeliveryWidgetSharedStore.appGroupIdentifier())
         let languageCode = ExtensionLocalizer(savedLanguageCode: store?.languageCode).languageCode
         let folder = Bundle.main.url(forResource: DeliveryWidgetSample.folderName, withExtension: nil)
@@ -35,9 +47,7 @@ private struct ParcelListProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ParcelListEntry) -> Void) {
-        // The gallery shows the reader's parcels, and the demo's until there are some.
-        let entry = currentEntry(context.family, at: Date())
-        completion(context.isPreview && entry.parcels.isEmpty ? placeholder(in: context) : entry)
+        completion(entry(in: context))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ParcelListEntry>) -> Void) {
@@ -433,9 +443,11 @@ private struct ParcelSections: View {
     let size: DeliveryWidgetList.Size
     let copy: ExtensionLocalizer
 
-    /// The width of a row's mark, which grows with the text.
-    @ScaledMetric(relativeTo: .footnote) private var markWidth: CGFloat = 20
-    @ScaledMetric(relativeTo: .caption) private var compactMarkWidth: CGFloat = 18
+    private static let markWidth: CGFloat = 20
+    private static let compactMarkWidth: CGFloat = 18
+    /// The width of a row's mark, which grows with the text (`DeliveryWidgetList.markWidth`).
+    @ScaledMetric(relativeTo: .footnote) private var scaledMarkWidth = Self.markWidth
+    @ScaledMetric(relativeTo: .caption) private var scaledCompactMarkWidth = Self.compactMarkWidth
 
     static let titles = [
         "attention": "app.needsAttention", "today": "app.arrivingToday", "active": "app.onTheWaySection",
@@ -465,7 +477,9 @@ private struct ParcelSections: View {
     /// layout says one; a small widget, and a medium one's single column, having no room for headings. The line for the
     /// others at the foot of the column they would follow.
     private func list(_ sections: [DeliveryWidgetList.Section], layout: DeliveryWidgetList.Layout, width: CGFloat) -> some View {
-        let metrics = ParcelListMetrics(compact: layout.compact, markWidth: layout.compact ? compactMarkWidth : markWidth)
+        let markWidth = layout.compact ? DeliveryWidgetList.markWidth(scaledCompactMarkWidth, from: Self.compactMarkWidth)
+            : DeliveryWidgetList.markWidth(scaledMarkWidth, from: Self.markWidth)
+        let metrics = ParcelListMetrics(compact: layout.compact, markWidth: markWidth)
         let lines = DeliveryWidgetList.lines(sections, rows: layout.rows, headings: size != .small && !layout.oneColumn)
         return Group {
             if size == .medium && !layout.oneColumn {

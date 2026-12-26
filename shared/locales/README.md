@@ -23,6 +23,13 @@ de envio*. It is *pronta para levantamento* at a *ponto de levantamento* and *le
 the recipient, while a carrier *recolhe* it from the sender; Peek sends *notificações*.
 Passport collectibles are postage stamps (sellos, selos, znaczki, марки, 邮票).
 
+- **German** says *du*, lowercase, and *ihr* only to two friends together; the spelling is Germany's (ß).
+  A *Paket* has a *Sendungsnummer* and is collected at an *Abholstelle* (not *Abholort*) or from a
+  *Paketstation*; a scan is a *Scan*, a carrier a *Paketdienst*, the local one an *örtlicher Zustelldienst*
+  (a *Zusteller* is the person), a delivery round a *Zustelltour*. A parcel on its way back is a
+  *Rücksendung*; *Retoure* and *Rückgabe* are goods given back to a shop. Peek sends *Mitteilungen*;
+  *Benachrichtigung* is Android's setting and the card a driver leaves. A step written ahead is *im
+  Voraus eingetragen*, and the reader *meldet sich an* to a *Konto*.
 - **French** says *tu*, and writes *Vos commandes* only as the name of a shop's own menu. The parcel is a
   *colis* with a *numéro de suivi*, collected at a *point de retrait* or from a *consigne*; a scan is a
   *scan*, a carrier a *transporteur*, a delivery round a *tournée*, a carrier's steps written ahead its

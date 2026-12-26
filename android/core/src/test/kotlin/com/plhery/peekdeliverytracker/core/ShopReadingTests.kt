@@ -557,7 +557,7 @@ class ShopReadingTests {
         assertEquals("Kettle", shopAddedNames(listOf("Kettle"), english))
         assertEquals("Kettle · Lamp · Tea", shopAddedNames(listOf("Kettle", "Lamp", "Tea"), english))
         assertEquals("Kettle · Lamp · Tea + 2 more", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), english))
-        assertEquals("Kettle · Lamp · Tea + 2 weitere", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), Localizer(AppLanguage.De)))
+        assertEquals("Kettle · Lamp · Tea +2", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), Localizer(AppLanguage.De)))
     }
 
     /**

@@ -304,7 +304,7 @@ describe('a delivery round that is over, in the tab and the link preview', () =>
     expect(parcelTabTitle({ parcel: roundOver() }, wording)).toBe('Out for delivery yesterday · Peek');
     expect(parcelPreviewText(roundOver(), 'Swiss Post', wording).title).toBe('Out for delivery yesterday · Swiss Post');
     expect(parcelPreviewText(roundOver(), 'Swiss Post', { ...wording, now: new Date(2026, 9, 6, 12).getTime() }).headline).toMatch(/^Out for delivery on Thu 1 Oct/);
-    expect(parcelPreviewText(roundOver(), 'Swiss Post', german).headline).toBe('In Zustellung gestern');
+    expect(parcelPreviewText(roundOver(), 'Swiss Post', german).headline).toBe('War gestern in Zustellung');
   });
 
   it('says out for delivery while the round lasts', () => {

@@ -3577,7 +3577,7 @@ final class ParcelLogicTests: XCTestCase {
         // The page says no delivery was recorded instead of the day it was expected.
         XCTAssertNil(localizer.parcelPageDate(out, frozen: false, now: nextMorning))
         localizer.language = .de
-        XCTAssertEqual(localizer.parcelStatus(out, now: later), "In Zustellung am Fr 4. Dez")
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "War am Fr 4. Dez in Zustellung")
         localizer.language = .en
 
         // Another stalled parcel keeps the day it went quiet.
@@ -3781,7 +3781,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(localizer.widgetShortStatus(out, now: later))
         localizer.language = .de
         XCTAssertEqual(localizer.parcelStatus(out, now: during), "Unterwegs zur Abholstelle")
-        XCTAssertEqual(localizer.parcelStatus(out, now: later), "Unterwegs zur Abholstelle am Fr 4. Dez")
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "War am Fr 4. Dez unterwegs zur Abholstelle")
         localizer.language = .en
 
         // The widget, published during the round, goes back to "In transit" by itself.

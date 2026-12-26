@@ -23,7 +23,7 @@ Segue as tuas encomendas de qualquer transportadora num mapa, sem conta.
 ```text
 Onde está a minha encomenda?
 
-Segue qualquer encomenda ou pedido: cola um número de seguimento e o Peek diz-te qual das mais de 5500 transportadoras tem o envio, onde está num mapa, cada registo e o dia em que deve chegar. Também funciona com uma ligação da transportadora, um e-mail de envio inteiro ou o código de barras da etiqueta.
+Segue qualquer encomenda ou pedido: cola um número de seguimento e o Peek diz-te qual das mais de 5500 transportadoras tem a encomenda, onde está num mapa, cada registo e o dia em que deve chegar. Também funciona com uma ligação da transportadora, um e-mail de envio inteiro ou o código de barras da etiqueta.
 
 Não precisas de conta. Sem anúncios.
 
@@ -57,4 +57,4 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas: nenhum se
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com que funciona. Os nomes deles pertencem aos respetivos titulares.
 ```
 
-(2538 characters)
+(2542 characters)

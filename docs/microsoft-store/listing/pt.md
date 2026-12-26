@@ -23,7 +23,7 @@ Segue encomendas e pedidos de qualquer transportadora num mapa. O Windows avisa-
 ```text
 Onde está a minha encomenda?
 
-Segue qualquer encomenda ou pedido: cola um número de seguimento e o Peek diz-te qual das mais de 5500 transportadoras tem o envio, onde está num mapa, cada registo e o dia em que deve chegar. Também funciona com uma ligação da transportadora ou um e-mail de envio inteiro.
+Segue qualquer encomenda ou pedido: cola um número de seguimento e o Peek diz-te qual das mais de 5500 transportadoras tem a encomenda, onde está num mapa, cada registo e o dia em que deve chegar. Também funciona com uma ligação da transportadora ou um e-mail de envio inteiro.
 
 Não precisas de conta. Sem anúncios.
 
@@ -34,7 +34,7 @@ QUANDO CHEGA MESMO?
 As transportadoras dão uma data, ou nenhuma. O Peek IA acrescenta a sua própria estimativa quando tem uma pista forte: uma hora, um dia mais provável ou que hoje não chega.
 
 TENHO DE COLAR CADA NÚMERO?
-Com uma conta, não. Liga as tuas lojas na app Peek do teu telemóvel e os teus pedidos aparecem também aqui, reencaminha o e-mail de envio para o teu endereço Peek ou deixa isso com o teu assistente de IA. Com ou sem conta, partilha um número ou uma ligação de seguimento com o Peek a partir de outra app, ou clica com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um número de seguimento.
+Com uma conta, não. Liga na app Peek do teu telemóvel as lojas onde compras e os teus pedidos aparecem também aqui, reencaminha o e-mail de envio para o teu endereço Peek ou deixa isso com o teu assistente de IA. Com ou sem conta, partilha um número ou uma ligação de seguimento com o Peek a partir de outra app, ou clica com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um número de seguimento.
 
 SEGUES MAIS DO QUE UMA?
 Ficam todas numa só lista, com a próxima a chegar no topo, a viajar no seu mapa. Com uma conta, tens a mesma lista no teu PC, no teu telemóvel e na web. Inicia sessão com o Google, a Apple ou um código enviado por e-mail.
@@ -56,7 +56,7 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas: nenhum se
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com que funciona. Os nomes deles pertencem aos respetivos titulares.
 ```
 
-(2596 characters)
+(2608 characters)
 
 ## Product features
 
@@ -72,7 +72,7 @@ Partilha números e ligações de seguimento com o Peek a partir de outras apps
 Partilha a página de uma encomenda com uma ligação, ou embrulha-a como presente
 Com uma conta, reencaminha e-mails de envio para o Peek e tem a mesma lista no PC, no telemóvel e na web
 Temas claro e escuro, em onze línguas
-Sem conta, sem anúncios, sem venda de dados e de código aberto
+De código aberto, sem conta, sem anúncios e sem venda de dados
 ```
 
 (12 features, longest 104 characters)

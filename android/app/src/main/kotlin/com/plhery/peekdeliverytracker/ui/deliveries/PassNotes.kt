@@ -83,7 +83,8 @@ import kotlinx.coroutines.delay
  * `pickupPointCard` (B-S05): where the parcel waits for collection, with a way to get there, 16 in from a stroke in
  * the carrier's ink at 18 % with 16-point corners, its parts 14 apart. The storefront in the ink on the carrier's
  * surface, 40 square with 12-point corners (none at the accessibility sizes), 12 beside "Pickup point" in caption
- * secondary, the point's name in semibold callout and its address in footnote, which TalkBack reads as one.
+ * secondary, the point's name in semibold callout, its address in footnote and when it is open (`hours`), where its
+ * carrier says ([com.plhery.peekdeliverytracker.core.pickupHoursLine]), which TalkBack reads as one.
  *
  * Under them the directions, in the surface on the ink, and the address's copy, in a stroke of the secondary grey at
  * 30 %, 12-point corners and 44 tall each, their symbol and words in subheadline, giving under the finger: side by side
@@ -99,6 +100,7 @@ internal fun PickupPointCard(
     onDirections: () -> Unit,
     onCopy: () -> Unit,
     modifier: Modifier = Modifier,
+    hours: String? = null,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -139,6 +141,7 @@ internal fun PickupPointCard(
                 Text(localizer.text("detail.pickupPoint"), color = secondary, style = type.caption.sfLines())
                 Text(point.name, color = colors.label, style = type.style(IosTextStyle.Callout, FontWeight.SemiBold).sfLines())
                 if (address != null) Text(address, color = colors.label, style = type.footnote.sfLines())
+                if (hours != null) Text(hours, color = colors.label, style = type.footnote.sfLines())
             }
         }
         PickupButtons(stacked = large) {

@@ -48,6 +48,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
 import com.plhery.peekdeliverytracker.core.ImportChargesShown
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
+import com.plhery.peekdeliverytracker.core.PickupHoursShown
 import com.plhery.peekdeliverytracker.core.ReceivedByShown
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.api.CarrierData
@@ -86,6 +87,7 @@ import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.hapticFeedbackConstant
 import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
@@ -121,6 +123,9 @@ class PassNotesTest {
     /** The text's size, times the normal. */
     private var fontScale by mutableFloatStateOf(1f)
 
+    /** The app's clock, at the captures' moment until a test moves it. */
+    private var now = CAPTURED
+
     private val localizer = Localizer(AppLanguage.En, variant = "android")
     private val identities get() = DemoCards.identities
 
@@ -149,7 +154,7 @@ class PassNotesTest {
                 LocalDensity provides Density(density.density, fontScale),
                 LocalDeliveriesState provides { deliveries = it },
             ) {
-                RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = true, identities = identities)
+                RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = true, identities = identities, now = { now })
             }
         }
         compose.waitForIdle()
@@ -682,6 +687,32 @@ class PassNotesTest {
         assertFalse(exists(PAGE_PICKUP))
         assertTrue(textExists("Picked up at"))
         assertTrue(textExists("Paketshop Stadelhofen\nStadelhoferstrasse 8, 8001 Zürich"))
+    }
+
+    /** As PickupPointCard.test.tsx: under the address, kept true while the page is open, and counted once. */
+    @Test
+    fun thePointsCardSaysWhenItIsOpenAndKeepsItTrueWhileThePageIsOpenCountedOnce() {
+        PickupHoursShown.reset()
+        now = Instant.parse("2026-10-29T17:58:30Z")
+        show(demo("New trainers") { it.copy(pickupHours = DemoCards.pickupHours) })
+        open(trainers)
+        val place = listOf("Pickup point", "Kiosk im Hauptbahnhof", "Bahnhofplatz 15, 8001 Zürich")
+        assertEquals(place + "Open today until 19:00", texts(node(PAGE_PICKUP_POINT)))
+        now = now.plusSeconds(120)
+        compose.mainClock.advanceTimeBy(60_000)
+        compose.waitForIdle()
+        assertEquals(place + "Closed now, opens tomorrow at 08:00", texts(node(PAGE_PICKUP_POINT)))
+        assertEquals(1, source.actions.count { it == "parcel-pickup-hours-shown" })
+        PickupHoursShown.reset()
+    }
+
+    @Test
+    fun thePointsCardSaysAndCountsNothingWhereTheCarrierTellsNoHours() {
+        PickupHoursShown.reset()
+        show()
+        open(trainers)
+        assertEquals(listOf("Pickup point", "Kiosk im Hauptbahnhof", "Bahnhofplatz 15, 8001 Zürich"), texts(node(PAGE_PICKUP_POINT)))
+        assertEquals(0, source.actions.count { it == "parcel-pickup-hours-shown" })
     }
 
     /** Up to Android 12L nothing of the system's says so: TalkBack is told, as VoiceOver is. */

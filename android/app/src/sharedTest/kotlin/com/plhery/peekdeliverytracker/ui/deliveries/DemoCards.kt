@@ -20,6 +20,9 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PeekAi
 import com.plhery.peekdeliverytracker.core.api.PeekAiSays
 import com.plhery.peekdeliverytracker.core.api.PeekAiWhy
+import com.plhery.peekdeliverytracker.core.api.PickupDay
+import com.plhery.peekdeliverytracker.core.api.PickupHours
+import com.plhery.peekdeliverytracker.core.api.PickupOpening
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.currentStage
@@ -90,6 +93,9 @@ object DemoCards {
     /** The demo's parcel out for delivery, whose carrier says its round goes to a shop or a locker. */
     fun toPickupPoint(language: AppLanguage = AppLanguage.En): Parcel =
         parcels(language).first { it.currentStage == TrackingStage.OutForDelivery && it.archivedAt == null }.copy(roundToPickupPoint = true)
+
+    /** When the trainers' pickup point is open: 08:00 to 19:00 at [CAPTURED], and again the day after. */
+    val pickupHours = PickupHours("Europe/Zurich", listOf("2026-10-29", "2026-10-30").map { PickupDay(it, listOf(PickupOpening("08:00", "19:00"))) })
 
     /** The trainers at their pickup point since 2 October, with no word from their carrier after it. */
     fun longWaiting(language: AppLanguage = AppLanguage.En): Parcel {

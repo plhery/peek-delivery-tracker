@@ -147,8 +147,8 @@ class PassNotesScreenshotTest {
     private val trainers get() = DemoCards.parcel("New trainers")
 
     @Composable
-    private fun pickupCard() {
-        PickupPointCard(trainers.waitingAt!!, DemoCards.identities.of(trainers.carrier, AppLanguage.En), onDirections = {}, onCopy = {})
+    private fun pickupCard(hours: String? = null) {
+        PickupPointCard(trainers.waitingAt!!, DemoCards.identities.of(trainers.carrier, AppLanguage.En), onDirections = {}, onCopy = {}, hours = hours)
     }
 
     @Test
@@ -160,6 +160,18 @@ class PassNotesScreenshotTest {
     /** At twice the text size, an accessibility size: no storefront, and the buttons one under the other. */
     @Test
     fun thePickupCardAtLargeText() = shot("notes_pickup_light_text2", fontScale = 2f) { pickupCard() }
+
+    /** When the point is open, under its address, on one line and on two. */
+    @Test
+    fun thePickupCardWithItsHours() = shot("notes_pickup_hours_light") {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            pickupCard("Open today until 19:00")
+            pickupCard("Usual hours, may differ today: 09:00–12:00 and 14:00–19:00")
+        }
+    }
+
+    @Test
+    fun thePickupCardWithItsHoursAtLargeText() = shot("notes_pickup_hours_light_text2", fontScale = 2f) { pickupCard("Closed now, opens tomorrow at 09:00") }
 
     /** Just copied: the button says so in the room of its own words. */
     @Test

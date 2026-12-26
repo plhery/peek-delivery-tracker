@@ -321,9 +321,9 @@ export function matchesOnlyLettersAndDigits(pattern) {
   return true;
 }
 
-function inputFacet(carrier, requirement) {
+function inputFacet(carrier, requirement, once = '') {
   return [
-    `${carrier}: ${requirement.field}`,
+    `${carrier}: ${requirement.field}${once}`,
     `validator ${requirement.validator}`,
     requirement.optional ? 'optional' : 'required',
     ...(requirement.whenTrackingNumber ? [`for numbers matching ${requirement.whenTrackingNumber}`] : []),
@@ -345,6 +345,8 @@ export function databaseFacets({ catalog, stages, providers }) {
     for (const requirement of catalog[carrier].tracking?.requirements ?? []) {
       inputs.push(inputFacet(carrier, requirement));
     }
+    const { pickupInput } = catalog[carrier].tracking ?? {};
+    if (pickupInput) inputs.push(inputFacet(carrier, pickupInput, ' once the parcel waits'));
     for (const rule of catalog[carrier].detectionRules ?? []) {
       if (!matchesOnlyLettersAndDigits(rule.pattern)) numberShapes.push(`${carrier}: ${rule.pattern}`);
       if (carriersForcedByNumber.includes(carrier) && rule.confidence === 'high') {

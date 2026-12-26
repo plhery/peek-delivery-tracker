@@ -419,6 +419,14 @@ describe('what the database enforces', () => {
       added: ['swiss-post: trackingUrl, validator planzerSharedUrl, required, for numbers matching ^99990\\d{8}$'],
       removed: [],
     }]);
+
+    const waiting = release();
+    waiting.catalog['swiss-post'].tracking.pickupInput = { ...postcode, optional: true };
+    assert.deepEqual(changesBetween(release(), waiting), [{
+      facet: 'inputs',
+      added: ['swiss-post: dpdPostcode once the parcel waits, validator swissPostcode, optional, pattern ^[0-9]{4}$'],
+      removed: [],
+    }]);
   });
 
   it('reports stages and providers the database has never seen', () => {

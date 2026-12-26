@@ -737,7 +737,7 @@ begin
 
   begin
     perform test_support.add_parcel(
-      'NOTDPD8000', '', 'dhl', null, '8000'
+      'NOTDPD8000', '', 'dsv', null, '8000'
     );
     raise exception 'delivery postcode was accepted for a different carrier';
   exception when invalid_parameter_value then

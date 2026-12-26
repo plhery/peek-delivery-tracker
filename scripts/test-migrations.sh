@@ -534,7 +534,7 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/postmedia_postcode.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/dhl_twelve_digit_postcode.sql"
+  -f "$repo_root/supabase/tests/dhl_postcode.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/postnl_domestic_postcode.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \

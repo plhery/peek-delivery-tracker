@@ -1,7 +1,11 @@
+import { UnsecuredJWT } from 'jose';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubPeekEnv } from '../../test/peekEnv';
 import { HttpError } from '../api';
+import { metricsText } from '../metrics';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
+import { findClient, type AssistantClient } from './clients';
+import { KeysUnreadable, signatureProblem } from './clientSignature';
 import {
   authorizationServerMetadata,
   exchangeToken,
@@ -13,9 +17,16 @@ import {
 } from './oauth';
 import { assistantSettings, newClientId, newSecret, pkceChallenge, secretDigest } from './settings';
 
+vi.mock('./clients', async (original) => ({ ...await original<typeof import('./clients')>(), findClient: vi.fn() }));
+vi.mock('./clientSignature', async (original) => ({ ...await original<typeof import('./clientSignature')>(), signatureProblem: vi.fn() }));
+
 // Synthetic ids only.
 beforeEach(stubPeekEnv);
-afterEach(() => { vi.unstubAllEnvs(); });
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.mocked(findClient).mockReset();
+  vi.mocked(signatureProblem).mockReset();
+});
 
 const userId = '5b000000-0000-4000-a000-0000000000a1';
 const grantId = '6c000000-0000-4000-a000-0000000000a1';
@@ -58,7 +69,7 @@ describe('the metadata', () => {
     });
   });
 
-  it('describes a public-client server with PKCE S256, metadata documents and the issuer in redirects', () => {
+  it('describes a server of public clients and clients that sign, with PKCE S256, metadata documents and the issuer in redirects', () => {
     expect(authorizationServerMetadata(settings)).toEqual({
       issuer: 'https://peek.example',
       authorization_endpoint: 'https://peek.example/oauth/authorize',
@@ -69,8 +80,10 @@ describe('the metadata', () => {
       response_types_supported: ['code'],
       response_modes_supported: ['query'],
       grant_types_supported: ['authorization_code', 'refresh_token'],
-      token_endpoint_auth_methods_supported: ['none'],
-      revocation_endpoint_auth_methods_supported: ['none'],
+      token_endpoint_auth_methods_supported: ['none', 'private_key_jwt'],
+      token_endpoint_auth_signing_alg_values_supported: ['ES256', 'PS384', 'RS256'],
+      revocation_endpoint_auth_methods_supported: ['none', 'private_key_jwt'],
+      revocation_endpoint_auth_signing_alg_values_supported: ['ES256', 'PS384', 'RS256'],
       code_challenge_methods_supported: ['S256'],
       client_id_metadata_document_supported: true,
       authorization_response_iss_parameter_supported: true,
@@ -120,6 +133,7 @@ describe('the token endpoint', () => {
       clientId,
       redirectUri: callback,
       challenge: pkceChallenge(verifier),
+      signatureChecked: false,
       accessDigest: secretDigest(body.access_token),
       accessExpires: new Date(now + 3_600_000),
       refreshDigest: secretDigest(body.refresh_token),
@@ -180,6 +194,7 @@ describe('the token endpoint', () => {
     expect(db.refreshAssistantTokens).toHaveBeenCalledWith({
       refreshDigest: secretDigest(presented),
       clientId,
+      signatureChecked: false,
       accessDigest: secretDigest(rotated.access_token),
       accessExpires: new Date(now + 3_600_000),
       newRefreshDigest: secretDigest(rotated.refresh_token),
@@ -212,6 +227,91 @@ describe('the token endpoint', () => {
     }
     const password = await exchangeToken(settings, db.client, form({ grant_type: 'password', client_id: clientId }), now);
     expect((await password.json()).error).toBe('unsupported_grant_type');
+  });
+});
+
+describe('the token endpoint, for a client that signs its requests', () => {
+  const agent = 'https://agent.example.com/agent.json';
+  const client: AssistantClient = {
+    id: agent, name: 'Example Agent', uri: null, redirectUris: ['https://agent.example.com/callback'], keysUrl: 'https://agent.example.com/jwks.json',
+  };
+  const signed = { client_id: agent, client_assertion_type: 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer', client_assertion: 'synthetic' };
+  const code = { ...signed, grant_type: 'authorization_code', code: 'peek_ac_synthetic', redirect_uri: 'https://agent.example.com/callback', code_verifier: verifier };
+  const refresh = { ...signed, grant_type: 'refresh_token', refresh_token: 'peek_rt_synthetic' };
+
+  /** The database, whose grants give nothing to an unchecked signature. */
+  function signing() {
+    const db = service();
+    db.redeemAssistantCode.mockImplementation(async ({ signatureChecked }) => signatureChecked ? { userId, grantId, scopes: ['parcels:read'] } : 'invalid_client');
+    db.refreshAssistantTokens.mockImplementation(async ({ signatureChecked }) =>
+      signatureChecked ? { userId, grantId, scopes: ['parcels:read'], rotated: true } : 'invalid_client');
+    return db;
+  }
+  const steps = async () => {
+    await metricsText();
+    const text = await metricsText();
+    return Object.fromEntries(['connected', 'refused', 'unreadable'].map((step) =>
+      [step, Number(new RegExp(`^personal_agent_sign_ins_total\\{agent="other",step="${step}"\\} (\\d+)`, 'm').exec(text)?.[1] ?? 0)]));
+  };
+
+  it('gives tokens once the signature is checked, and counts the connection', async () => {
+    vi.mocked(findClient).mockResolvedValue(client);
+    vi.mocked(signatureProblem).mockResolvedValue(null);
+    const before = await steps();
+    for (const values of [code, refresh]) {
+      const db = signing();
+      const sent = form(values);
+      const response = await exchangeToken(settings, db.client, sent, now);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({ token_type: 'Bearer', scope: 'parcels:read', refresh_token: expect.stringMatching(/^peek_rt_/) });
+      expect(signatureProblem).toHaveBeenLastCalledWith('https://peek.example', agent, client.keysUrl, sent, now);
+    }
+    expect(await steps()).toEqual({ ...before, connected: before.connected! + 1 });
+  });
+
+  it('refuses it as invalid_client when the signature is wrong, or its document names no keys', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.mocked(findClient).mockResolvedValue(client);
+    vi.mocked(signatureProblem).mockResolvedValue('unexpected "aud" claim value');
+    const before = await steps();
+    const db = signing();
+    const refused = await exchangeToken(settings, db.client, form(refresh), now);
+    expect(refused.status).toBe(401);
+    expect(await refused.json()).toEqual({ error: 'invalid_client', error_description: 'The client\'s signature is refused: unexpected "aud" claim value' });
+    expect(db.refreshAssistantTokens).toHaveBeenCalledTimes(1);
+    vi.mocked(findClient).mockResolvedValue({ ...client, keysUrl: undefined });
+    expect((await exchangeToken(settings, db.client, form(code), now)).status).toBe(401);
+    expect(await steps()).toEqual({ ...before, refused: before.refused! + 2 });
+    expect(JSON.parse(String(warned.mock.calls[0]![0]))).toMatchObject({ event: 'client_signature_refused', client: agent, step: 'refused' });
+    expect(JSON.stringify(warned.mock.calls)).not.toContain('synthetic');
+    warned.mockRestore();
+  });
+
+  it('asks it to come back while its document or keys can\'t be read, its token untouched', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const db = signing();
+    vi.mocked(findClient).mockResolvedValue(null);
+    expect((await exchangeToken(settings, db.client, form(refresh), now)).status).toBe(503);
+    vi.mocked(findClient).mockResolvedValue(client);
+    vi.mocked(signatureProblem).mockRejectedValue(new KeysUnreadable());
+    const response = await exchangeToken(settings, db.client, form(refresh), now);
+    expect(response.status).toBe(503);
+    expect((await response.json()).error).toBe('temporarily_unavailable');
+    expect(db.refreshAssistantTokens.mock.calls.every(([{ signatureChecked }]) => !signatureChecked)).toBe(true);
+    warned.mockRestore();
+  });
+
+  it('never reads a public client\'s signature, and finds a client named only there', async () => {
+    const db = service();
+    // What ChatGPT may send wherever a server takes signatures: its own document says it needs none.
+    const assertion = new UnsecuredJWT({ sub: agent }).encode();
+    const response = await exchangeToken(settings, db.client, form({
+      grant_type: 'refresh_token', refresh_token: newSecret('refresh'), client_assertion_type: signed.client_assertion_type, client_assertion: assertion,
+    }), now);
+    expect(response.status).toBe(200);
+    expect(db.refreshAssistantTokens).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ clientId: agent, signatureChecked: false }));
+    expect(findClient).not.toHaveBeenCalled();
+    expect(signatureProblem).not.toHaveBeenCalled();
   });
 });
 

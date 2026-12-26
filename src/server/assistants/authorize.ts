@@ -42,7 +42,8 @@ function requestClient(settings: AssistantSettings, service: SupabaseServiceClie
 
 /**
  * Reads an authorization request (OAuth 2.1 with PKCE S256), as the consent page and its answer both do. Lenient
- * where clients differ: scopes Peek doesn't know are left out, and a missing `resource` means `/mcp`.
+ * where clients differ: scopes Peek doesn't know are left out, a missing `scope` means all of them, except from a
+ * client that signs, and a missing `resource` means `/mcp`.
  */
 export async function readAuthorizationRequest(
   settings: AssistantSettings,
@@ -80,5 +81,7 @@ export async function readAuthorizationRequest(
   if (resource !== null && !namesResource(settings, resource)) return back('invalid_target', `Tokens are only issued for ${settings.resource}`);
   const named = knownScopes(parameters.get('scope'));
   if (parameters.has('scope') && !named.length) return back('invalid_scope', 'No requested parcel scope is supported');
+  // A personal agent is given nothing it didn't name (Personal Agent Protocol §4.7).
+  if (client.keysUrl && !named.length) return back('invalid_scope', 'scope is required');
   return { request: { client, redirectUri, state, challenge, scopes: named.length ? named : [...SCOPES] } };
 }

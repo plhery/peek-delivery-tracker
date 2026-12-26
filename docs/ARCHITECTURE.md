@@ -1263,12 +1263,12 @@ Key server modules:
   `/api/account/assistants`, `/mcp`, `/oauth/*` and their `.well-known` documents are not
   there, and the row goes.
   - Peek is the OAuth 2.1 authorization server of its own MCP endpoint, `/mcp`, with the
-    canonical origin as issuer. Clients are public: PKCE with S256 only, the exact redirect
+    canonical origin as issuer. Clients are public or sign their token requests: PKCE with S256 only, the exact redirect
     address they registered (any port on this computer's loopback), and the issuer in each
     answer (RFC 9207). A redirect address is HTTPS, HTTP to the loopback, or an app's own
     scheme, never one a browser or the system handles (`javascript:`, `search-ms:`,
-    `itms-services:`…), checked again at each consent. A metadata document may prefer
-    another way to reach the token endpoint, as ChatGPT's does, if it lists `none` too. A
+    `itms-services:`…), checked again at each consent. A metadata document that lists `none` is a public client's, whatever way to
+    reach the token endpoint it prefers, as ChatGPT's does: a signature it sends is not read. A
     client registers (`/oauth/register`: 20 an hour per address, IPv6 /64 and /48; past 2,000 clients no grant uses, a new one
     pushes out the oldest of them) or names its metadata document
     by its URL; the server fetches that over HTTPS from public addresses only (IPv6 global
@@ -1281,6 +1281,16 @@ Key server modules:
     integration, `/oauth/clients/home-assistant.json`, since every Home Assistant answers at
     the same redirect (`my.home-assistant.io`), and reads that client from memory rather
     than fetching the document back.
+  - A personal agent such as Meta's Muse signs its token requests (`private_key_jwt`, as the
+    [Personal Agent Protocol](https://personalagentprotocol.org/docs/1.0/spec) has it): its
+    metadata document names no other way, and publishes its keys and is answered on its own
+    host. Its grant remembers that, so the database gives no token, and spends no code or refresh token,
+    until the server has checked the signature: by one of those keys, for this issuer
+    alone, five minutes old at most and used once
+    ([`clientSignature.ts`](../src/server/assistants/clientSignature.ts)). The server keeps the keys an
+    hour and reads them again for one it doesn't know, at most every 30 seconds; they stand in for a day while
+    their site can't be read. It must name the scopes it asks for. Ending a grant (`/oauth/revoke`)
+    takes the token alone.
   - The consent page, `/oauth/authorize`, names the client, the host its metadata document
     comes from (or warns that a registered name can't be checked) and where the answer goes,
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
@@ -1293,7 +1303,7 @@ Key server modules:
     scopes wouldn't read. A grant without `parcels:edit` keeps adding, and a call to edit, share,
     archive or delete asks the owner for a new consent. It sends the browser nowhere before
     the owner answers: a request it can't take is shown as one. A request without `scope`
-    asks for every scope; one whose `scope` names none of them gets `invalid_scope`. The
+    asks for every scope, except from a client that signs; one whose `scope` names none of them gets `invalid_scope`. The
     answer is a code valid once for ten minutes; one used twice ends its grant. An exchange
     with the wrong client, redirect or PKCE verifier leaves the code as it was.
   - Every grant lists every tool, each naming the scope it needs in

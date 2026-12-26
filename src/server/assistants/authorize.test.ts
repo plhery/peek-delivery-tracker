@@ -11,8 +11,10 @@ const single: AssistantClient = { id: newClientId(), name: 'Example Assistant', 
 const several: AssistantClient = { id: newClientId(), name: 'Example App', uri: null, redirectUris: ['http://127.0.0.1/callback', 'com.example.assistant:/oauth'] };
 /** Registered before its scheme was refused. */
 const older: AssistantClient = { id: newClientId(), name: 'Example Old App', uri: null, redirectUris: ['ms-officecmd:callback'] };
+/** A personal agent, which signs its token requests. */
+const agent: AssistantClient = { ...single, id: newClientId(), keysUrl: 'https://assistant.example.com/jwks.json' };
 const service = {
-  assistantClient: vi.fn(async (id: string) => [single, several, older].find((client) => client.id === id) ?? null),
+  assistantClient: vi.fn(async (id: string) => [single, several, older, agent].find((client) => client.id === id) ?? null),
 } as unknown as SupabaseServiceClient;
 
 function query(values: Record<string, string | null> = {}): URLSearchParams {
@@ -125,6 +127,10 @@ describe('an authorization request', () => {
     expect((await returned({ scope: 'openid profile' })).error).toBe('invalid_scope');
     expect((await returned({ scope: '' })).error).toBe('invalid_scope');
     expect(await scopes(null)).toEqual(['parcels:read', 'parcels:write', 'parcels:edit']);
+    // A client that signs is given nothing it didn't name.
+    expect((await returned({ client_id: agent.id, scope: null })).error).toBe('invalid_scope');
+    expect((await readAuthorizationRequest(settings, service, query({ client_id: agent.id }))))
+      .toMatchObject({ request: { client: agent, scopes: ['parcels:read'] } });
   });
 });
 

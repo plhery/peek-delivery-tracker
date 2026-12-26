@@ -12221,6 +12221,70 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 191,
+      "title": "Personal agents: signing in to Peek, per day",
+      "description": "The sign-ins personal agents such as Meta's Muse start from /.well-known/poppy.json, each day, from Prometheus (personal_agent_sign_ins_total): opened is the page that asks, each time it opens (reloads and link previews included), allowed and declined the answers given there, connected the agents that then took their tokens. Refused is a signature Peek didn't take and unreadable an agent whose document or keys couldn't be read; the client_signature_refused log line says why. The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 783,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (agent, step) (increase(personal_agent_sign_ins_total[1d]))",
+          "legendFormat": "{{agent}}: {{step}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "table",
       "id": 189,
       "title": "On its way to the pickup point: shown and what readers did next, per week",
@@ -12231,7 +12295,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 783,
+        "y": 792,
         "w": 24,
         "h": 8
       },
@@ -12321,7 +12385,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 791,
+        "y": 800,
         "w": 24,
         "h": 8
       },

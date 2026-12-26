@@ -168,7 +168,7 @@ function Consent({ request, query, busy, reviewAccount }: {
     return <main className="auth-screen assistant-consent">
       <div className="feedback-language"><LanguageControl /></div>
       <SignInScreen card configured={auth.status !== 'unconfigured'} title={t(again ? 'assistants.consent.signInAgain' : 'assistants.consent.signIn', { name })}
-        subtitle={t('assistants.consent.signInBody', { name })}
+        subtitle={t(again ? 'assistants.consent.signInBody' : 'assistants.consent.signInFirst', { name })}
         googleEnabled={auth.googleEnabled} appleEnabled={auth.appleEnabled} emailOtpEnabled={auth.emailOtpEnabled} oidcName={auth.oidcName}
         signInWithGoogle={noted(auth.signInWithGoogle)} signInWithApple={noted(auth.signInWithApple)} signInWithOidc={noted(auth.signInWithOidc)}
         sendCode={auth.sendCode} verifyCode={auth.verifyCode} {...password} />
@@ -219,6 +219,8 @@ function Consent({ request, query, busy, reviewAccount }: {
     <p className="auth-card__intro">{t('assistants.consent.body', { name, email: auth.user?.email ?? '' })}</p>
     <p className={`assistant-consent__who${request.clientHost ? '' : ' assistant-consent__where--local'}`}>
       {request.clientHost ? t('assistants.consent.from', { host: request.clientHost }) : t('assistants.consent.unverified', { name })}
+      {/* Anyone may start a connection and send its link. An app on this device says the same below. */}
+      {request.clientHost && !request.local && ` ${t('assistants.consent.asked', { name })}`}
     </p>
     <fieldset className="assistant-consent__scopes">
       <legend>{t('assistants.consent.can', { name })}</legend>

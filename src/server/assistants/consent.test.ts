@@ -1,10 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 import { HttpError } from '../api';
+import { metricsText } from '../metrics';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 import { readAuthorizationRequest } from './authorize';
-import type { AssistantClient } from './clients';
+import { findClient, type AssistantClient } from './clients';
 import { answerConsent, consentDetails } from './consent';
 import { assistantSettings, newClientId, pkceChallenge, secretDigest } from './settings';
+
+vi.mock('./clients', async (original) => {
+  const clients = await original<typeof import('./clients')>();
+  return { ...clients, findClient: vi.fn(clients.findClient) };
+});
 
 // Synthetic ids only.
 const userId = '5b000000-0000-4000-a000-0000000000a1';
@@ -59,6 +65,7 @@ describe('the owner\'s answer', () => {
       codeDigest: secretDigest(code),
       redirectUri: 'https://assistant.example.com/oauth/callback',
       challenge,
+      signedClient: false,
     });
     expect(JSON.stringify(db.openAssistantCode.mock.calls)).not.toContain(code);
   });
@@ -79,6 +86,27 @@ describe('the owner\'s answer', () => {
     expect(db.openAssistantCode).toHaveBeenLastCalledWith(expect.objectContaining({
       rotate: true, redirectHost: 'localhost', redirectUri: 'http://127.0.0.1:50123/callback',
     }));
+  });
+
+  it('opens a grant only its signature opens for a client that signs, and counts the answers', async () => {
+    const db = service();
+    const agent: AssistantClient = {
+      ...client, id: 'https://muse.ai/poppy/agent.json', redirectUris: ['https://muse.ai/callback'], keysUrl: 'https://muse.ai/poppy/jwks.json',
+    };
+    vi.mocked(findClient).mockResolvedValueOnce(agent).mockResolvedValueOnce(agent);
+    const steps = async () => {
+      await metricsText();
+      const text = await metricsText();
+      return ['allowed', 'declined'].map((step) =>
+        Number(new RegExp(`^personal_agent_sign_ins_total\\{agent="muse",step="${step}"\\} (\\d+)`, 'm').exec(text)?.[1] ?? 0));
+    };
+    const before = await steps();
+    const asked = query({ client_id: agent.id, redirect_uri: agent.redirectUris[0]! });
+    await answerConsent(settings, db.client, userId, asked, false, null);
+    expect(db.openAssistantCode).not.toHaveBeenCalled();
+    await answerConsent(settings, db.client, userId, asked, true, null);
+    expect(db.openAssistantCode).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ clientId: agent.id, redirectHost: 'muse.ai', signedClient: true }));
+    expect((await steps()).map((value, index) => value - before[index]!)).toEqual([1, 1]);
   });
 
   it('refuses an approval that keeps nothing, and a full account with 409', async () => {

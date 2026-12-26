@@ -1,10 +1,13 @@
 import 'server-only';
 
 import { readBodyBytes, withErrorCode } from '../api';
+import { logOperationalEvent } from '../observability';
 import { assistantServerTitle } from '../siteSettings';
 import type { SupabaseServiceClient } from '../supabase';
 import type { JsonObject } from '../types';
-import { clientName, clientUri, MOST_REDIRECT_URIS, redirectHost, redirectUriProblem } from './clients';
+import { clientName, clientUri, findClient, MOST_REDIRECT_URIS, redirectHost, redirectUriProblem } from './clients';
+import { claimedClient, KeysUnreadable, signatureProblem, SIGNING_ALGORITHMS } from './clientSignature';
+import { countPersonalAgent } from './personalAgents';
 import { noteValidToken } from './recentTokens';
 import {
   ACCESS_TOKEN_SECONDS,
@@ -55,8 +58,10 @@ export function authorizationServerMetadata(settings: AssistantSettings) {
     response_types_supported: ['code'],
     response_modes_supported: ['query'],
     grant_types_supported: ['authorization_code', 'refresh_token'],
-    token_endpoint_auth_methods_supported: ['none'],
-    revocation_endpoint_auth_methods_supported: ['none'],
+    token_endpoint_auth_methods_supported: ['none', 'private_key_jwt'],
+    token_endpoint_auth_signing_alg_values_supported: SIGNING_ALGORITHMS,
+    revocation_endpoint_auth_methods_supported: ['none', 'private_key_jwt'],
+    revocation_endpoint_auth_signing_alg_values_supported: SIGNING_ALGORITHMS,
     code_challenge_methods_supported: ['S256'],
     client_id_metadata_document_supported: true,
     authorization_response_iss_parameter_supported: true,
@@ -116,10 +121,46 @@ function tokenAnswer(access: string, expires: Date, refresh: string | null, scop
   }, { headers: NO_STORE });
 }
 
+/**
+ * Asks the database for a grant's tokens. It answers `invalid_client`, spending nothing, for a grant whose client signs
+ * its requests: the signature is checked then, and the database asked again. A public client's signature, which ChatGPT
+ * sends wherever a server takes one, is never read, so no client's document or keys stand between it and its tokens.
+ */
+async function askForTokens<Issue>(
+  settings: AssistantSettings,
+  service: SupabaseServiceClient,
+  form: URLSearchParams,
+  clientId: string,
+  now: number,
+  ask: (signatureChecked: boolean) => Promise<Issue | 'invalid_client'>,
+): Promise<Issue | Response> {
+  const issued = await ask(false);
+  if (issued !== 'invalid_client') return issued;
+  const refused = (step: 'refused' | 'unreadable', reason: string) => {
+    countPersonalAgent(clientId, step);
+    logOperationalEvent('client_signature_refused', { client: clientId, step, reason }, 'warning');
+    return step === 'refused' ? oauthError('invalid_client', `The client's signature is refused: ${reason}`, 401)
+      : oauthError('temporarily_unavailable', reason, 503);
+  };
+  const client = await findClient(service, clientId);
+  if (!client) return refused('unreadable', 'The client\'s metadata document can\'t be read');
+  if (!client.keysUrl) return refused('refused', 'its metadata document names no keys');
+  let problem: string | null;
+  try {
+    problem = await signatureProblem(settings.issuer, clientId, client.keysUrl, form, now);
+  } catch (error) {
+    if (!(error instanceof KeysUnreadable)) throw error;
+    return refused('unreadable', 'The client\'s keys can\'t be read');
+  }
+  const answer = problem === null ? await ask(true) : 'invalid_client';
+  if (answer === 'invalid_client') return refused('refused', problem ?? 'its grant takes none');
+  if (answer && form.get('grant_type') === 'authorization_code') countPersonalAgent(clientId, 'connected');
+  return answer;
+}
 
 /**
- * The token endpoint: a code (with its PKCE verifier) or a refresh token, for a public client. An account the setting
- * is no longer open to gets no token, so its grants lapse rather than renew.
+ * The token endpoint: a code (with its PKCE verifier) or a refresh token, for a public client or one that signs its
+ * requests. An account the setting is no longer open to gets no token, so its grants lapse rather than renew.
  */
 export async function exchangeToken(
   settings: AssistantSettings,
@@ -127,7 +168,8 @@ export async function exchangeToken(
   form: URLSearchParams,
   now = Date.now(),
 ): Promise<Response> {
-  const clientId = form.get('client_id');
+  // A client that signs may name itself in the signature alone (RFC 7521 §4.2). Its grant says whether that is checked.
+  const clientId = form.get('client_id') ?? claimedClient(form);
   if (!clientId) return oauthError('invalid_request', 'client_id is required');
   const resource = form.get('resource');
   if (resource !== null && !namesResource(settings, resource)) {
@@ -144,10 +186,11 @@ export async function exchangeToken(
       const verifier = form.get('code_verifier') ?? '';
       if (!code || !redirectUri) return oauthError('invalid_request', 'code and redirect_uri are required');
       if (!PKCE_VERIFIER.test(verifier)) return oauthError('invalid_request', 'A PKCE code_verifier is required');
-      const issued = await service.redeemAssistantCode({
-        codeDigest: secretDigest(code), clientId, redirectUri, challenge: pkceChallenge(verifier),
+      const issued = await askForTokens(settings, service, form, clientId, now, (signatureChecked) => service.redeemAssistantCode({
+        codeDigest: secretDigest(code), clientId, redirectUri, challenge: pkceChallenge(verifier), signatureChecked,
         accessDigest: secretDigest(access), accessExpires, refreshDigest: secretDigest(refresh), refreshExpires,
-      });
+      }));
+      if (issued instanceof Response) return issued;
       if (!issued) return oauthError('invalid_grant', 'The code is unknown, expired, already used, or not this client\'s');
       return tokenAnswer(access, accessExpires, refresh, issued.scopes);
     }
@@ -157,11 +200,12 @@ export async function exchangeToken(
       const scope = form.get('scope');
       const scopes = scope === null ? undefined : [...new Set(scope.trim().split(/\s+/))];
       if (scopes?.some((s) => !SCOPES.includes(s as Scope))) return oauthError('invalid_scope', 'Unsupported refresh scope');
-      const issued = await service.refreshAssistantTokens({
+      const issued = await askForTokens(settings, service, form, clientId, now, (signatureChecked) => service.refreshAssistantTokens({
         ...(scopes ? { scopes } : {}),
-        refreshDigest: secretDigest(presented), clientId, accessDigest: secretDigest(access), accessExpires,
+        refreshDigest: secretDigest(presented), clientId, accessDigest: secretDigest(access), accessExpires, signatureChecked,
         newRefreshDigest: secretDigest(refresh), refreshExpires,
-      });
+      }));
+      if (issued instanceof Response) return issued;
       if (issued === 'invalid_scope') return oauthError('invalid_scope', 'Scope exceeds the original grant');
       if (!issued) return oauthError('invalid_grant', 'The refresh token is unknown, expired or revoked');
       return tokenAnswer(access, accessExpires, issued.rotated ? refresh : null, issued.scopes);

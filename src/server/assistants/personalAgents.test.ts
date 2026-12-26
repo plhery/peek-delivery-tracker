@@ -21,7 +21,7 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); });
 
 describe('the document personal agents read', () => {
-  it('leads them to the MCP server, and asks them not to browse', async () => {
+  it('leads them to the MCP server and its sign-in, and asks them not to browse', async () => {
     const response = read();
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toMatch(/^application\/json/);
@@ -30,15 +30,30 @@ describe('the document personal agents read', () => {
     expect(document).toEqual({
       protocol_version: '1.0',
       organization: { name: 'Peek', domain: 'peek.example', logo_uri: 'https://peek.example/icons/icon-512.png' },
-      auth: { disabled: true },
-      apis: [{ type: 'mcp', url: 'https://peek.example/mcp', description: expect.stringContaining('https://peek.example/assistants') }],
+      auth: {
+        scopes: { 'parcels:read': expect.any(String), 'parcels:write': expect.any(String), 'parcels:edit': expect.any(String) },
+        scope_hints: {
+          'parcels:read': { changes: 'none', personal_data: true },
+          'parcels:write': { changes: 'reversible', personal_data: true },
+          'parcels:edit': { changes: 'irreversible', personal_data: true },
+        },
+      },
+      apis: [{ type: 'mcp', url: 'https://peek.example/mcp', description: expect.stringContaining('their own Peek account') }],
       web: { disabled: true },
     });
     // What the protocol has an agent check before it uses the document.
     const settings = assistantSettings()!;
     const site = `https://${document.organization.domain}`;
     expect(protectedResourceMetadata(settings, settings.issuer)).toMatchObject({ resource: site, authorization_servers: [settings.issuer] });
-    expect(authorizationServerMetadata(settings).protected_resources).toEqual(expect.arrayContaining([site, document.apis[0].url]));
+    const server = authorizationServerMetadata(settings);
+    expect(server.protected_resources).toEqual(expect.arrayContaining([site, document.apis[0].url]));
+    // And what it needs to sign its person in.
+    expect(server).toMatchObject({
+      authorization_endpoint: `${site}/oauth/authorize`, token_endpoint: `${site}/oauth/token`, revocation_endpoint: `${site}/oauth/revoke`,
+      grant_types_supported: ['authorization_code', 'refresh_token'], scopes_supported: Object.keys(document.auth.scopes),
+      token_endpoint_auth_methods_supported: expect.arrayContaining(['private_key_jwt']),
+      token_endpoint_auth_signing_alg_values_supported: expect.arrayContaining(['ES256', 'PS384']),
+    });
   });
 
   it('leaves browsing open where lookups check no browser', async () => {

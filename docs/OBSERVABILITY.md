@@ -1139,6 +1139,9 @@ Key JSON events:
   `payload_too_large` when a UnifiedPush distributor answered 413 and `non_public_address`
   when its endpoint resolved to an address that is not public, and the `error_type`; never
   the endpoint, keys or token. The scan stays pending and the next dispatch sends it again.
+- `client_signature_refused` (warning): a token request from a client that signs, answered without a token: the
+  `client`, by its metadata document's address, the `step` (`refused` for its signature, `unreadable` when its document
+  or keys can't be read) and the `reason`; never the signature, code or token.
 - `push_relay_sent`: a message from another server relayed to an app ([DEPLOYMENT.md](DEPLOYMENT.md)), by
   `transport` (`apns` or `fcm`) and `outcome`: `sent`, `too_large` (sent as the line alone), `expired` when APNs
   or FCM dropped the token, or `limited` and `failed` (warnings) when it didn't take the message; never the endpoint,
@@ -1558,6 +1561,7 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `lookup_proof_total` (kind, proof, client) | What let a `lookup` or `detection` without an account through: `app_attest`, `key_attestation` or `play_integrity` (Android), `turnstile` (a browser proof) or `none` (no verification configured), or that it was `refused`; and who sent it: `agent` (a browser that says it is automated: Cloudflare Browser Run's headers, a Web Bot Auth signature, headless Chrome), `muse` (Chrome on Windows or Linux on the networks Meta's Muse browses from, or its second try from elsewhere), `linux_chrome` (any other Chrome on desktop Linux, which most automated visitors on cloud hosts use) or `other`. Grafana's refusals by automated browsers are the first three, the others hold the readers |
 | `automated_browsers_refused_total` (rule) | Automated browsers turned away beside the browser check, by rule ([`automatedBrowsers.ts`](../src/server/automatedBrowsers.ts)): no proof for one that says so in its headers (`declared`) or to the page (`webdriver`), or for Linux Chrome with the screen only one has (`linux_screen`), and Muse's lookup made again from another network (`second_try`). The usage dashboard's "Automated browsers turned away" panel draws it. No alert |
 | `personal_agent_document_total` (agent) | Reads of `/.well-known/poppy.json`, by Meta's Muse (`muse`) or anyone else (`other`). The usage dashboard's "Muse: led to the MCP server" panel draws them beside the tool calls of the accounts that connected it (`assistant_tool_calls_total{assistant="muse"}`) |
+| `personal_agent_sign_ins_total` (agent, step) | Sign-ins to Peek that personal agents start (clients that sign their token requests, [ARCHITECTURE.md](ARCHITECTURE.md)), by Meta's Muse (`muse`) or another (`other`): the consent page `opened`, each time it opens, `allowed` or `declined` there, `connected` once the agent takes its tokens, `refused` for a signature Peek doesn't take, `unreadable` while the agent's document or keys can't be read. The usage dashboard's "Personal agents: signing in to Peek" panel draws them |
 | `track_address_total` | Visits to `/track/<number>`, by people, assistants and robots alike, never with the number |
 | `public_parcel_read_total` (outcome) | Reads of a parcel link: `ok`, `not_found` or `stopped` (its sharing was stopped) |
 | `peek_ai_served_total` (says) | Parcels served with a Peek AI estimate, by what it says (`not_today`, `by_time`, `by_day`…), each counted once a day for each call however often a list left open asks for it: zero while the routes have no model |

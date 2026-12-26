@@ -2477,46 +2477,57 @@ export class SupabaseServiceClient extends SupabaseClient {
   async openAssistantCode(input: {
     userId: string; clientId: string; name: string; redirectHost: string; rotate: boolean; scopes: Scope[];
     codeDigest: string; redirectUri: string; challenge: string;
+    /** The client signs its token requests: this grant gives nothing to one whose signature isn't checked. */
+    signedClient: boolean;
   }): Promise<void> {
     await this.request('/rest/v1/rpc/open_assistant_code', {
       method: 'POST',
       body: {
         p_user_id: input.userId, p_client_id: input.clientId, p_name: input.name, p_redirect_host: input.redirectHost,
         p_rotate: input.rotate, p_scopes: input.scopes, p_hash: input.codeDigest, p_redirect_uri: input.redirectUri,
-        p_challenge: input.challenge,
+        p_challenge: input.challenge, p_signed_client: input.signedClient,
       },
     });
   }
 
-  /** Redeems a code for the tokens whose digests are given; null when the code, client, address or challenge is wrong. */
+  /**
+   * Redeems a code for the tokens whose digests are given; null when the code, client, address or challenge is wrong,
+   * and `invalid_client`, the code still good, when the client signs its requests and this one's isn't checked.
+   */
   async redeemAssistantCode(input: {
-    codeDigest: string; clientId: string; redirectUri: string; challenge: string;
+    codeDigest: string; clientId: string; redirectUri: string; challenge: string; signatureChecked: boolean;
     accessDigest: string; accessExpires: Date; refreshDigest: string; refreshExpires: Date;
-  }): Promise<AssistantIssue | null> {
-    return assistantIssue(await this.request('/rest/v1/rpc/redeem_assistant_code', {
+  }): Promise<AssistantIssue | 'invalid_client' | null> {
+    const result = await this.request('/rest/v1/rpc/redeem_assistant_code', {
       method: 'POST',
       body: {
         p_hash: input.codeDigest, p_client_id: input.clientId, p_redirect_uri: input.redirectUri, p_challenge: input.challenge,
         p_access: input.accessDigest, p_access_expires: input.accessExpires.toISOString(),
         p_refresh: input.refreshDigest, p_refresh_expires: input.refreshExpires.toISOString(),
+        p_signature_checked: input.signatureChecked,
       },
-    }));
+    });
+    return isRecord(result) && result.error === 'invalid_client' ? 'invalid_client' : assistantIssue(result);
   }
 
-  /** Trades a refresh token for a new access token, and a new refresh token unless the grant keeps its own. */
+  /**
+   * Trades a refresh token for a new access token, and a new refresh token unless the grant keeps its own. As with a
+   * code, `invalid_client` leaves the token as it was.
+   */
   async refreshAssistantTokens(input: {
     scopes?: string[]; refreshDigest: string; clientId: string; accessDigest: string; accessExpires: Date; newRefreshDigest: string; refreshExpires: Date;
-  }): Promise<(AssistantIssue & { rotated: boolean }) | 'invalid_scope' | null> {
+    signatureChecked: boolean;
+  }): Promise<(AssistantIssue & { rotated: boolean }) | 'invalid_client' | 'invalid_scope' | null> {
     const result = await this.request('/rest/v1/rpc/refresh_assistant_tokens', {
       method: 'POST',
       body: {
         ...(input.scopes ? { p_scopes: input.scopes } : {}),
         p_refresh: input.refreshDigest, p_client_id: input.clientId, p_access: input.accessDigest,
         p_access_expires: input.accessExpires.toISOString(), p_new_refresh: input.newRefreshDigest,
-        p_refresh_expires: input.refreshExpires.toISOString(),
+        p_refresh_expires: input.refreshExpires.toISOString(), p_signature_checked: input.signatureChecked,
       },
     });
-    if (isRecord(result) && result.error === 'invalid_scope') return 'invalid_scope';
+    if (isRecord(result) && (result.error === 'invalid_client' || result.error === 'invalid_scope')) return result.error;
     const issue = assistantIssue(result);
     return issue && isRecord(result) ? { ...issue, rotated: result.rotated === true } : null;
   }

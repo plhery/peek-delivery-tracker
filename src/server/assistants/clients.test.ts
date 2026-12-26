@@ -226,6 +226,22 @@ describe('client id metadata documents', () => {
     expect(clientFromDocument(id, { ...document, token_endpoint_auth_methods_supported: [] })).toBeNull();
   });
 
+  it('serves a client that signs its requests, as Meta\'s Muse does, only with its keys and answers on its own host', () => {
+    const agent = { ...document, token_endpoint_auth_method: 'private_key_jwt', jwks_uri: 'https://assistant.example.com/jwks.json' };
+    expect(clientFromDocument(id, agent)).toEqual({
+      id, name: 'Example Assistant', uri: 'https://assistant.example.com', redirectUris: document.redirect_uris, keysUrl: agent.jwks_uri,
+    });
+    // It may be an app on this computer, and no public client needs its keys.
+    expect(clientFromDocument(id, { ...agent, redirect_uris: ['http://127.0.0.1/callback'] })?.keysUrl).toBe(agent.jwks_uri);
+    expect(clientFromDocument(id, { ...agent, token_endpoint_auth_methods_supported: ['none', 'private_key_jwt'] })).not.toHaveProperty('keysUrl');
+    for (const jwks_uri of [undefined, 42, 'jwks.json', 'http://assistant.example.com/jwks.json', 'https://assistant.example.com:8443/jwks.json', 'https://keys.example.com/jwks.json']) {
+      expect(clientFromDocument(id, { ...agent, jwks_uri }), String(jwks_uri)).toBeNull();
+    }
+    for (const uri of ['https://elsewhere.example.com/callback', 'com.example.assistant:/oauth/callback']) {
+      expect(clientFromDocument(id, { ...agent, redirect_uris: [...document.redirect_uris, uri] }), uri).toBeNull();
+    }
+  });
+
   it('refuses a document for another id, a confidential client, or bad redirects', () => {
     expect(clientFromDocument(id, { ...document, client_id: 'https://assistant.example.com/other.json' })).toBeNull();
     expect(clientFromDocument(id, { ...document, client_id: undefined })).toBeNull();

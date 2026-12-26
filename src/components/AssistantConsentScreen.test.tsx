@@ -91,6 +91,7 @@ describe('the page where an assistant asks to connect', () => {
     const user = userEvent.setup();
     render(<AssistantConsentScreen request={request} query={QUERY} />);
     expect(screen.getByRole('heading', { name: 'Sign in to connect Claude' })).toBeInTheDocument();
+    expect(screen.getByText('Claude asks to use your Peek account. Signing in for the first time creates one, for free.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Continue with Google' }));
     expect(signInWithGoogle).toHaveBeenCalled();
     expect(JSON.parse(window.sessionStorage.getItem(PENDING_CONSENT_STORAGE_KEY)!)).toMatchObject({ query: `?${QUERY}` });
@@ -103,7 +104,7 @@ describe('the page where an assistant asks to connect', () => {
     render(<AssistantConsentScreen request={{ ...request, scopes: ['parcels:read', 'parcels:write', 'parcels:edit'] }} query={QUERY} />);
     expect(screen.getByRole('heading', { name: 'Connect Claude to Peek?' })).toBeInTheDocument();
     expect(screen.getByText('Claude asks to use your Peek account, owner@example.test.')).toBeInTheDocument();
-    expect(screen.getByText('Its name comes from claude.example.')).toBeInTheDocument();
+    expect(screen.getByText('Its name comes from claude.example. Allow it only if you just connected Peek from Claude.')).toBeInTheDocument();
     expect(screen.getByText('Peek then sends you back to claude.example.')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Add parcels from the tracking numbers you give it' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Change your parcels’ name, note, shop, carrier or notifications, share them, archive, restore or delete them, and remove orders not shipped yet' })).toBeChecked();

@@ -4,6 +4,7 @@ import { HttpError } from '../api';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 import { readAuthorizationRequest, redirectWith, type AuthorizationRequest } from './authorize';
 import { isMetadataDocumentId, keepsRefreshToken, redirectHost } from './clients';
+import { countPersonalAgent } from './personalAgents';
 import { newSecret, secretDigest, type AssistantSettings, type Scope } from './settings';
 
 /** What the consent page shows about a request: who asks, where its answer goes, and for what. */
@@ -48,7 +49,11 @@ export async function answerConsent(
     throw new HttpError(400, read.problem.reason === 'client' ? 'Unknown client' : 'Unknown redirect address');
   }
   const { request } = read;
-  if (!approved) return redirectWith(settings, request.redirectUri, { error: 'access_denied', state: request.state });
+  const signedClient = Boolean(request.client.keysUrl);
+  if (!approved) {
+    if (signedClient) countPersonalAgent(request.client.id, 'declined');
+    return redirectWith(settings, request.redirectUri, { error: 'access_denied', state: request.state });
+  }
   const scopes = kept ? request.scopes.filter((scope) => kept.includes(scope)) : request.scopes;
   if (!scopes.length) throw new HttpError(400, 'Allow at least one thing');
   const code = newSecret('code');
@@ -63,6 +68,7 @@ export async function answerConsent(
       codeDigest: secretDigest(code),
       redirectUri: request.redirectUri,
       challenge: request.challenge,
+      signedClient,
     });
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
@@ -70,5 +76,6 @@ export async function answerConsent(
     }
     throw error;
   }
+  if (signedClient) countPersonalAgent(request.client.id, 'allowed');
   return redirectWith(settings, request.redirectUri, { code, state: request.state });
 }

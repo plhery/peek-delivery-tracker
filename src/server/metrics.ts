@@ -116,6 +116,7 @@ interface PrometheusRuntime {
   lookupProofTotal: Counter<'kind' | 'proof' | 'client'>;
   automatedBrowsersRefusedTotal: Counter<'rule'>;
   personalAgentDocumentTotal: Counter<'agent'>;
+  personalAgentSignInsTotal: Counter<'agent' | 'step'>;
   assistantToolCallTotal: Counter<'assistant' | 'tool' | 'outcome'>;
   refreshHeldTotal: Counter<'via' | 'reason'>;
   publicLookupClients: Gauge;
@@ -549,6 +550,12 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['agent'] as const,
       registers: [registry],
     }),
+    personalAgentSignInsTotal: new Counter({
+      name: 'personal_agent_sign_ins_total',
+      help: 'Steps of the sign-ins personal agents start (clients that sign their requests), by agent (muse, other): opened (the page that asks, each time it opens), allowed or declined there, connected (tokens given), refused (its signature) and unreadable (its document or keys).',
+      labelNames: ['agent', 'step'] as const,
+      registers: [registry],
+    }),
     assistantToolCallTotal: new Counter({
       name: 'assistant_tool_calls_total',
       help: 'Assistant tool calls by assistant kind (claude, chatgpt, …), tool (an MCP tool, or api_parcels) and outcome (ok, empty, refused, invalid, scope, failed).',
@@ -858,6 +865,13 @@ export function recordAutomatedRefusal(rule: string): void {
 /** A read of the document personal agents look for: by Meta's Muse, or by anyone else. */
 export function recordPersonalAgentDocument(agent: 'muse' | 'other'): void {
   count(runtime.personalAgentDocumentTotal, 'personal_agent_document_total', { agent });
+}
+
+export type PersonalAgentStep = 'opened' | 'allowed' | 'declined' | 'connected' | 'refused' | 'unreadable';
+
+/** A step of a sign-in a personal agent started (`countPersonalAgent`): never whose. */
+export function recordPersonalAgentSignIn(agent: 'muse' | 'other', step: PersonalAgentStep): void {
+  count(runtime.personalAgentSignInsTotal, 'personal_agent_sign_ins_total', { agent, step });
 }
 
 export function recordPublicParcelRead(outcome: 'ok' | 'not_found' | 'stopped'): void {

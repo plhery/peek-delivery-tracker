@@ -360,8 +360,9 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 - **Personal agents**: `/.well-known/poppy.json`, which Meta's Muse asks for before it opens a site
   ([Personal Agent Protocol](https://personalagentprotocol.org/docs/1.0/spec)), leads them to the MCP server and,
   where lookups check browsers, asks them not to browse the site ([`personalAgents.ts`](../src/server/assistants/personalAgents.ts)).
-  People connect it as any MCP server; the protocol's own sign-in is off. It answers 404 where assistants can't
-  connect or the origin is not HTTPS.
+  It also names what an agent may ask for, so the agent can offer to sign its person in to their account by itself;
+  the consent page is the one every assistant gets. It answers 404 where assistants can't connect or the origin is
+  not HTTPS.
 - **In the browser**: the pages give an agent built into the browser, such as Gemini in
   Chrome, the parcels of the account signed in or of the guest, through WebMCP, whatever
   `ASSISTANTS` says ([ARCHITECTURE.md](ARCHITECTURE.md)). Chrome turns it on for an origin

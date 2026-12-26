@@ -9,6 +9,7 @@ import { PageWords } from '../../../src/PageWords';
 import { clientIp, clientNetwork, clientSite } from '../../../src/server/api';
 import { readAuthorizationRequest } from '../../../src/server/assistants/authorize';
 import { consentDetails } from '../../../src/server/assistants/consent';
+import { countPersonalAgent } from '../../../src/server/assistants/personalAgents';
 import { reviewAccountDigest } from '../../../src/server/assistants/review';
 import { databaseUnavailable } from '../../../src/server/observability';
 import { assistantsConfigured } from '../../../src/server/assistants/settings';
@@ -71,6 +72,7 @@ export default async function AuthorizePage({ searchParams }: Props) {
   // The database down for maintenance: said calmly, and the same request can be opened again in a few minutes.
   if (read === null) return <FeedbackScreen title="maintenance.title" description="maintenance.description" {...await requestFeedbackLanguage()} />;
   if (!('request' in read)) return <PageWords locale={locale}><AssistantConsentScreen request={null} query="" /></PageWords>;
+  if (read.request.client.keysUrl) countPersonalAgent(read.request.client.id, 'opened');
   // The answer goes where the page says, even if the client's document names another address by then.
   parameters.set('redirect_uri', read.request.redirectUri);
   return <PageWords locale={locale}>

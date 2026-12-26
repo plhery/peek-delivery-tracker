@@ -14,6 +14,8 @@ export interface AssistantClient {
   name: string;
   uri: string | null;
   redirectUris: string[];
+  /** Where a client that signs its token requests publishes its keys (`private_key_jwt`); none for a public client. */
+  keysUrl?: string;
 }
 
 const BLOCKED_SCHEMES = new Set([
@@ -208,10 +210,10 @@ function remember<Value>(cache: Map<string, Value>, key: string, value: Value): 
 class WithdrawnDocument extends Error {}
 
 /**
- * The document at an address. It settles only once the connection has closed, so a fetch counts among those at once
+ * The JSON document at a client's address. It settles only once the connection has closed, so a fetch counts among those at once
  * until its socket is gone; any answer refused closes the connection there and then, without reading on.
  */
-function readDocument(url: string): Promise<unknown> {
+export function readDocument(url: string, mostBytes = MOST_DOCUMENT_BYTES): Promise<unknown> {
   return new Promise((resolve, reject) => {
     let outcome: { document: unknown } | { error: unknown } | undefined;
     let answer: IncomingMessage | undefined;
@@ -236,7 +238,7 @@ function readDocument(url: string): Promise<unknown> {
       let size = 0;
       response.on('data', (chunk: Buffer) => {
         size += chunk.length;
-        if (size > MOST_DOCUMENT_BYTES) return fail(new Error('The metadata document is too large'));
+        if (size > mostBytes) return fail(new Error('The metadata document is too large'));
         chunks.push(chunk);
       });
       response.on('end', () => {
@@ -261,21 +263,36 @@ function readDocument(url: string): Promise<unknown> {
   });
 }
 
+/** Whether an address is one of the client's own: HTTPS, on the host of its document. */
+function onHostOf(id: string, uri: string): boolean {
+  if (!URL.canParse(uri)) return false;
+  const url = new URL(uri);
+  return url.protocol === 'https:' && url.host === new URL(id).host;
+}
+
 /**
- * The client a metadata document describes, when it is one Peek can serve: a public client, with its own address as id.
- * A document that lists the methods it can sign in to the token endpoint with (ChatGPT's) must list `none`, whatever
- * method it prefers; one that names a single method must name `none`.
+ * The client a metadata document describes, when it is one Peek can serve, with its own address as id: a public client,
+ * or one that signs its token requests, as the Personal Agent Protocol has every agent do. A document names the one
+ * method it signs in to the token endpoint with, or lists those it can use (ChatGPT's): one that lists `none` is a
+ * public client, whatever method it prefers. The keys of a client that signs, and the addresses it is answered at,
+ * must be on its own host.
  */
 export function clientFromDocument(id: string, document: unknown): AssistantClient | null {
   if (!isRecord(document) || document.client_id !== id) return null;
-  const methods = document.token_endpoint_auth_methods_supported;
-  const method = document.token_endpoint_auth_method;
-  if (methods !== undefined ? !Array.isArray(methods) || !methods.includes('none') : method !== undefined && method !== 'none') return null;
+  const listed = document.token_endpoint_auth_methods_supported;
+  const methods: unknown[] = listed === undefined ? [document.token_endpoint_auth_method ?? 'none'] : Array.isArray(listed) ? listed : [];
+  const signs = !methods.includes('none');
+  if (signs && !methods.includes('private_key_jwt')) return null;
   const uris = document.redirect_uris;
   if (!Array.isArray(uris) || !uris.length || uris.length > MOST_REDIRECT_URIS) return null;
   if (!uris.every((uri) => typeof uri === 'string' && redirectUriProblem(uri) === null)) return null;
   const name = clientName(document.client_name) ?? new URL(id).hostname;
-  return { id, name, uri: clientUri(document.client_uri), redirectUris: uris as string[] };
+  const client = { id, name, uri: clientUri(document.client_uri), redirectUris: uris as string[] };
+  if (!signs) return client;
+  const keysUrl = document.jwks_uri;
+  if (typeof keysUrl !== 'string' || !onHostOf(id, keysUrl)) return null;
+  if (!client.redirectUris.every((uri) => onHostOf(id, uri) || loopback(new URL(uri)))) return null;
+  return { ...client, keysUrl };
 }
 
 /**

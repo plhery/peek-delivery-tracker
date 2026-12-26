@@ -12,9 +12,9 @@ begin
   foreach role_name in array array['anon', 'authenticated'] loop
     foreach function_name in array array[
       'public.register_assistant_client(text,text,text,text[])', 'public.assistant_client(text)',
-      'public.open_assistant_code(uuid,text,text,text,boolean,text[],text,text,text)',
-      'public.redeem_assistant_code(text,text,text,text,text,timestamptz,text,timestamptz)',
-      'public.refresh_assistant_tokens(text,text,text,timestamptz,text,timestamptz,text[])',
+      'public.open_assistant_code(uuid,text,text,text,boolean,text[],text,text,text,boolean)',
+      'public.redeem_assistant_code(text,text,text,text,text,timestamptz,text,timestamptz,boolean)',
+      'public.refresh_assistant_tokens(text,text,text,timestamptz,text,timestamptz,text[],boolean)',
       'public.assistant_token(text)', 'public.assistant_grants(uuid)', 'public.revoke_assistant_grant(uuid,uuid)',
       'public.create_personal_token(uuid,text,text[],text)', 'public.revoke_assistant_token(text,text)'
     ] loop
@@ -170,6 +170,32 @@ begin
       or (select expires_at from private.assistant_tokens where hash = repeat('bc', 32)) < now() + interval '59 days' then
     raise exception 'A kept refresh token was replaced or not extended: %', issued;
   end if;
+
+  -- A client that signs its requests: without its signature checked, nothing is given or spent, whatever is replayed.
+  perform public.open_assistant_code(one, 'https://agent.example.test/agent.json', 'Example agent', 'agent.example.test', true,
+    array['parcels:read'], repeat('a1', 32), 'https://agent.example.test/callback', challenge, true);
+  for i in 1..2 loop
+    if public.redeem_assistant_code(repeat('a1', 32), 'https://agent.example.test/agent.json', 'https://agent.example.test/callback',
+        challenge, repeat('a2', 32), later, repeat('a3', 32), much_later) is distinct from '{"error": "invalid_client"}'::jsonb then
+      raise exception 'An unsigned request redeemed a signing client''s code';
+    end if;
+  end loop;
+  issued := public.redeem_assistant_code(repeat('a1', 32), 'https://agent.example.test/agent.json', 'https://agent.example.test/callback',
+    challenge, repeat('a2', 32), later, repeat('a3', 32), much_later, true);
+  if issued->'scopes' is distinct from '["parcels:read"]'::jsonb then raise exception 'The signed request got no tokens: %', issued; end if;
+  if public.redeem_assistant_code(repeat('a1', 32), 'https://agent.example.test/agent.json', 'https://agent.example.test/callback',
+      challenge, repeat('a4', 32), later, repeat('a5', 32), much_later) is distinct from '{"error": "invalid_client"}'::jsonb
+      or public.assistant_token(repeat('a2', 32)) is null then
+    raise exception 'A code replayed without the signature ended the grant';
+  end if;
+  if public.refresh_assistant_tokens(repeat('a3', 32), 'https://agent.example.test/agent.json', repeat('a4', 32), later,
+      repeat('a5', 32), much_later) is distinct from '{"error": "invalid_client"}'::jsonb then
+    raise exception 'An unsigned request refreshed a signing client''s grant';
+  end if;
+  issued := public.refresh_assistant_tokens(repeat('a3', 32), 'https://agent.example.test/agent.json', repeat('a4', 32), later,
+    repeat('a5', 32), much_later, p_signature_checked => true);
+  if not (issued->>'rotated')::boolean then raise exception 'The signed request did not refresh: %', issued; end if;
+  delete from private.assistant_grants where client_id = 'https://agent.example.test/agent.json';
 
   -- Editing is a scope of its own: a grant allowed all three keeps them through its code and tokens.
   perform public.open_assistant_code(one, 'peek_c_aaaaaaaaaaaaaaaaaaaaaa', 'Example assistant', 'assistant.example.test', true,

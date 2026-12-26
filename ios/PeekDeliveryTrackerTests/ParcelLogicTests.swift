@@ -2740,6 +2740,8 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual([1.2, 0.35, 0.02, 0.4536, 8.6, 25].map { WeightUnit.pounds.format(kilograms: $0, locale: english) },
                        ["2.6 lb", "0.8 lb", "0.044 lb", "1 lb", "19 lb", "55.1 lb"])
         XCTAssertEqual(WeightUnit.pounds.format(kilograms: 1.2, locale: german), "2,6 lb")
+        XCTAssertEqual([AppLanguage.ru, .uk, .zh].map { WeightUnit.kilograms.format(kilograms: 1.2, locale: $0.locale) },
+                       ["1,2 кг", "1,2 кг", "1.2 kg"])
 
         // A carrier's sides in centimetres go to inches with pounds, to one decimal; any other text stays as written.
         XCTAssertEqual(WeightUnit.pounds.dimensions("40 × 30 × 20 cm", locale: english), "15.7 × 11.8 × 7.9 in")

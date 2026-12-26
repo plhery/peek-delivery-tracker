@@ -540,11 +540,13 @@ enum WeightUnit: String, CaseIterable {
     private static let kilogramsPerPound = 0.45359237
 
     /// A weight Peek read as a number of kilograms, in this unit and `locale`'s digits: kilograms to three decimals,
-    /// pounds to one, or to three under a tenth of a pound, as the web and Android apps write it.
+    /// pounds to one, or to three under a tenth of a pound, and kilograms "кг" in Russian and Ukrainian, as the web and
+    /// Android apps write it.
     func format(kilograms: Double, locale: Locale) -> String {
         switch self {
         case .kilograms:
-            return kilograms.formatted(.number.locale(locale).precision(.fractionLength(0...3))) + " kg"
+            let cyrillic = ["ru", "uk"].contains(locale.language.languageCode?.identifier)
+            return kilograms.formatted(.number.locale(locale).precision(.fractionLength(0...3))) + (cyrillic ? " кг" : " kg")
         case .pounds:
             let pounds = kilograms / Self.kilogramsPerPound
             return pounds.formatted(.number.locale(locale).precision(.fractionLength(0...(pounds < 0.1 ? 3 : 1)))) + " lb"

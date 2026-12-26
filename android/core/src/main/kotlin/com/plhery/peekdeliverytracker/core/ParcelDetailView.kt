@@ -77,10 +77,11 @@ enum class WeightUnit(val code: String) {
 
     /**
      * A weight Peek read as a number of kilograms, in this unit and the language's digits: kilograms to three decimals,
-     * pounds to one, or to three under a tenth of a pound, as the iPhone and web apps write it.
+     * pounds to one, or to three under a tenth of a pound, and kilograms "кг" in Russian and Ukrainian, as the iPhone
+     * and web apps write it.
      */
     fun format(kilograms: Double, language: AppLanguage): String = when (this) {
-        Kilograms -> foundationDecimal(kilograms, 3, language) + " kg"
+        Kilograms -> foundationDecimal(kilograms, 3, language) + if (language == AppLanguage.Ru || language == AppLanguage.Uk) " кг" else " kg"
         Pounds -> (kilograms / KILOGRAMS_PER_POUND).let { pounds -> foundationDecimal(pounds, if (pounds < 0.1) 3 else 1, language) + " lb" }
     }
 

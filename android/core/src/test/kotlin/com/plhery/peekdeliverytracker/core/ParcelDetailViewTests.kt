@@ -160,6 +160,7 @@ class ParcelDetailViewTests {
         assertEquals(listOf("2.6 lb", "0.8 lb", "0.044 lb", "1 lb", "19 lb", "55.1 lb"),
             listOf(1.2, 0.35, 0.02, 0.4536, 8.6, 25.0).map { WeightUnit.Pounds.format(it, AppLanguage.En) })
         assertEquals("2,6 lb", WeightUnit.Pounds.format(1.2, AppLanguage.De))
+        assertEquals(listOf("1,2 кг", "1,2 кг", "1.2 kg"), listOf(AppLanguage.Ru, AppLanguage.Uk, AppLanguage.Zh).map { WeightUnit.Kilograms.format(1.2, it) })
     }
 
     @Test

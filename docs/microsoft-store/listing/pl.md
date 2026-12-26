@@ -28,19 +28,19 @@ Gdzie jest moja paczka?
 Bez konta. Bez reklam.
 
 CZY DOWIEM SIĘ, GDY RUSZY?
-Tak, z kontem i bez: powie ci o tym powiadomienie Windows, a znaczek na ikonie Peeka na pasku zadań poczeka, aż zajrzysz. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
+Tak, z kontem i bez: powie ci o tym powiadomienie Windows, a wskaźnik na ikonie Peeka na pasku zadań poczeka, aż zajrzysz. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.
+Przewoźnicy podają datę albo nie podają żadnej. Gdy ma mocną wskazówkę, Peek AI dodaje własną prognozę: godzinę, bardziej prawdopodobny dzień albo to, że dziś paczka nie dotrze.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
-Nie, jeśli masz konto. Połącz swoje sklepy w aplikacji Peek na telefonie, a zamówienia pojawią się też tutaj. Możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to swojemu asystentowi AI. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.
+Nie, jeśli masz konto. Połącz sklepy z aplikacją Peek na telefonie, a zamówienia pojawią się też tutaj. Możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to swojemu asystentowi AI. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na komputerze, na telefonie i w przeglądarce. Zaloguj się przez Google, Apple albo kodem wysłanym e-mailem.
 
 KTOŚ JESZCZE NA NIĄ CZEKA?
-Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj ją na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
+Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj paczkę na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
 
 PONAD 5500 PRZEWOŹNIKÓW
 InPost, Poczta Polska, DPD, DHL, GLS, UPS, FedEx, Packeta, Nova Poshta, Cainiao, China Post, YunExpress i tysiące innych: poczty narodowe, firmy kurierskie i przewoźnicy dużych platform zakupowych.
@@ -56,7 +56,7 @@ Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis 
 Peek jest niezależny od przewoźników i sklepów, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
-(2516 characters)
+(2522 characters)
 
 ## Product features
 
@@ -65,11 +65,11 @@ Peek jest niezależny od przewoźników i sklepów, których dane odczytuje, i o
 Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce
 Podróż każdej paczki na mapie, z każdym skanem
 Peek AI szacuje dzień doręczenia, gdy przewoźnik go nie podaje
-Powiadomienia Windows, gdy paczka ruszy, i znaczek na ikonie na pasku zadań
+Powiadomienia Windows, gdy paczka ruszy, i wskaźnik na ikonie na pasku zadań
 Prawy przycisk myszy na ikonie Peeka na pasku zadań: dodaj przesyłkę albo wklej numer śledzenia
 Widżet Windows z przesyłkami w drodze, najbliższą na początku
 Udostępniaj Peekowi numery i linki śledzenia z innych aplikacji
-Udostępnij stronę paczki linkiem albo zapakuj ją na prezent
+Udostępnij link do paczki albo zapakuj ją na prezent
 Z kontem przekazuj e-maile o wysyłce do Peeka i miej tę samą listę na komputerze, telefonie i w przeglądarce
 Jasny i ciemny motyw, jedenaście języków
 Bez konta, bez reklam, bez sprzedawania danych, z otwartym kodem

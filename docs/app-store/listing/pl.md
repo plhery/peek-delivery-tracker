@@ -37,7 +37,7 @@ CZY DOWIEM SIĘ, GDY RUSZY?
 Tak, z kontem i bez. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.
+Przewoźnicy podają datę albo nie podają żadnej. Gdy ma mocną wskazówkę, Peek AI dodaje własną prognozę: godzinę, bardziej prawdopodobny dzień albo to, że dziś paczka nie dotrze.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
 Nie. Wystarczy raz połączyć Amazon, Temu, AliExpress, eBay lub Shein, a zamówienia będą się dodawać same. Logujesz się bezpośrednio na stronie sklepu, a Peek nigdy nie widzi twojego hasła. Z kontem możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to Claude, ChatGPT lub Gemini.
@@ -46,13 +46,13 @@ Nie. Wystarczy raz połączyć Amazon, Temu, AliExpress, eBay lub Shein, a zamó
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na iPhonie i w przeglądarce, pod adresem peektracker.com.
 
 KTOŚ JESZCZE NA NIĄ CZEKA?
-Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj ją na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
+Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj paczkę na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
 
 PONAD 5500 PRZEWOŹNIKÓW
 InPost, Poczta Polska, DPD, DHL, GLS, UPS, FedEx, Packeta, Nova Poshta, Cainiao, China Post, YunExpress i tysiące innych: poczty narodowe, firmy kurierskie i przewoźnicy dużych platform zakupowych.
 
 W PACZCE ZNAJDZIESZ TEŻ
-• Widżet na ekranie początkowym i skaner kodów kreskowych
+• Widżet na ekranie głównym i skaner kodów kreskowych
 • Udostępnianie numeru lub linku śledzenia z aplikacji Poczta, Wiadomości albo Safari prosto do Peeka
 • Z kontem: paszport dostaw do porównywania ze znajomymi
 • Jasny i ciemny motyw oraz jedenaście języków

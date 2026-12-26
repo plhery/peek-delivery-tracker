@@ -658,6 +658,21 @@ describe('ParcelPage stages and troubles', () => {
     });
   });
 
+  it('calls a number that carriers use too a shop’s order number only once its first check found no carrier', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    // A made-up number of GLS's eleven digits, which Zara's orders have too.
+    const numbered = { carrier: 'unknown', trackingNumber: '54500000017' } as const;
+    const tracked = scan('pending', 0, 'Tracking added');
+    await shown(view([tracked], { ...numbered, syncStatus: 'syncing', lastSyncedAt: undefined }));
+    expect(screen.queryByText(/^This looks like an order number/)).toBeNull();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-hint-zara')).toHaveLength(0);
+    cleanup();
+    await shown(view([tracked], { ...numbered, syncStatus: 'waiting' }));
+    expect(within(card()).getByText(/^This looks like an order number from Zara\./)).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-hint-zara')).toHaveLength(1);
+    counted.mockRestore();
+  });
+
   it('says where the tracking number is when the number no carrier knows looks like an order number, and lets its owner choose the carrier', async () => {
     const unknown = (trackingNumber: string, owner = true) =>
       view([scan('pending', 60, 'Tracking added')], { carrier: 'unknown', syncStatus: 'waiting', trackingNumber }, owner);

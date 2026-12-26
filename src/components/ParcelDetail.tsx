@@ -299,7 +299,7 @@ export function ParcelDetail({
   // under the shop its order number is from. Only the "Tracking added" event every saved parcel starts with is no answer.
   const shape = !inputPrompt && !question && !parcel.likelyCarrier && !parcel.providerInputNeeded && !parcel.archivedAt
     && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError)
-    ? unansweredParcelShape(normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier) : null;
+    ? unansweredParcelShape(normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier, Boolean(parcel.lastSyncedAt)) : null;
   // A shop's order number's note, a Shein package number's and an order reference's are counted once as they show for
   // the parcel, by shop, never with the number.
   const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'

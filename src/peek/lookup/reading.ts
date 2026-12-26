@@ -431,10 +431,12 @@ const SHOPS_WITH_ORDERS: ReadonlySet<string> = new Set([...rules.shops, ...rules
 /**
  * `unansweredShape` for a parcel filed under `carrier`: under none, any shape; under the shop itself, which readers can
  * choose as a carrier too (AliExpress), only that shop's order number. Any other carrier may still answer for its number.
+ * While its first check runs (`checked` false), a number under no carrier is read by the shapes no carrier uses alone
+ * (`nonTrackingShape`): the others fit some carriers' numbers too.
  */
-export function unansweredParcelShape(normalized: string, carrier: string): NonTrackingShape | null {
+export function unansweredParcelShape(normalized: string, carrier: string, checked: boolean): NonTrackingShape | null {
   if (carrier !== 'unknown' && !SHOPS_WITH_ORDERS.has(carrier)) return null;
-  const shape = unansweredShape(normalized);
+  const shape = (checked || carrier !== 'unknown' ? unansweredShape : nonTrackingShape)(normalized);
   return carrier === 'unknown' || (shape?.kind === 'order' && shape.shop === carrier) ? shape : null;
 }
 

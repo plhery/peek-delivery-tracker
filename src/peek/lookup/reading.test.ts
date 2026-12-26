@@ -506,13 +506,18 @@ describe('a looked-up number no carrier answered for', () => {
   it('reads a number filed under its own shop as that shop’s order number, and nothing under any other carrier', () => {
     // Synthetic AliExpress order numbers.
     for (const number of ['3071234567890123', '8214567890123456']) {
-      expect(unansweredParcelShape(number, 'aliexpress')).toEqual({ kind: 'order', shop: 'aliexpress' });
-      expect(unansweredParcelShape(number, 'unknown')).toEqual({ kind: 'order', shop: 'aliexpress' });
-      expect(unansweredParcelShape(number, 'canada-post')).toBeNull();
+      expect(unansweredParcelShape(number, 'aliexpress', true)).toEqual({ kind: 'order', shop: 'aliexpress' });
+      expect(unansweredParcelShape(number, 'unknown', true)).toEqual({ kind: 'order', shop: 'aliexpress' });
+      expect(unansweredParcelShape(number, 'canada-post', true)).toBeNull();
     }
-    expect(unansweredParcelShape('10293', 'unknown')).toEqual({ kind: 'short' });
-    expect(unansweredParcelShape('10293', 'aliexpress')).toBeNull();
-    expect(unansweredParcelShape('576123456789012345', 'aliexpress')).toBeNull();
+    expect(unansweredParcelShape('10293', 'unknown', true)).toEqual({ kind: 'short' });
+    expect(unansweredParcelShape('10293', 'aliexpress', true)).toBeNull();
+    expect(unansweredParcelShape('576123456789012345', 'aliexpress', true)).toBeNull();
+    // While the first check asks GLS of a number Zara's orders look like, only a shape no carrier uses is said.
+    expect(unansweredParcelShape('54500000017', 'unknown', true)).toEqual({ kind: 'order', shop: 'zara' });
+    expect(unansweredParcelShape('54500000017', 'unknown', false)).toBeNull();
+    expect(unansweredParcelShape('3071234567890123', 'unknown', false)).toEqual({ kind: 'order', shop: 'aliexpress' });
+    expect(unansweredParcelShape('8214567890123456', 'aliexpress', false)).toEqual({ kind: 'order', shop: 'aliexpress' });
   });
 
   it('says where the tracking number is for each shape', () => {

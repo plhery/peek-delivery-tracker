@@ -205,7 +205,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   // under the shop its order number is from.
   const reading = (!carrierKnown || mayBeShopOrder(parcel)) && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion
     && parcel.trackingNumber ? asking() : undefined;
-  const shape = reading?.unansweredParcelShape(reading.normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier) ?? null;
+  const shape = reading?.unansweredParcelShape(reading.normalizeTrackingNumber(parcel.trackingNumber), parcel.carrier, !!parcel.lastSyncedAt) ?? null;
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
   const choosing = (!!shape && canChooseCarrier) || chooseAnother;
   const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);

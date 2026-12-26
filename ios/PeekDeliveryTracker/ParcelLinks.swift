@@ -86,7 +86,8 @@ extension Parcel {
     /// phone digits its carrier refused (`link.refusedPhoneDigits`), a tracking service's ask for a postcode
     /// (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none was found for
     /// (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and
-    /// `DeviceParcels.changeCarrier` gives them.
+    /// `DeviceParcels.changeCarrier` gives them. The owner's names, as an account's does, who the parcel is for and, once
+    /// delivered, who took it and where it was addressed to.
     init(shared package: PublicPackage, link: ParcelLink) {
         self.init(shared: package)
         // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
@@ -94,6 +95,10 @@ extension Parcel {
         checkingReason = nil
         checkingQueued = nil
         guard link.role == .owner else { return }
+        carrierData?.receiverName = package.carrierData.receiverName
+        carrierData?.receiverAddress = package.carrierData.receiverAddress
+        carrierData?.signedBy = package.carrierData.signedBy
+        carrierData?.signedByRecipient = package.carrierData.signedByRecipient
         if let given = link.postcode, let postcode = given.postcode.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
             dpdPostcode = postcode
             if let country = given.country?.nonEmpty {

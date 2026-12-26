@@ -3567,6 +3567,11 @@ struct DeviceExport: Encodable {
             shown.checkingReason = nil
             shown.checkingQueued = nil
             shown.files = nil
+            // The file goes round with the parcel's link: who it is for, where it was addressed to and who took it stay out.
+            shown.carrierData?.receiverName = nil
+            shown.carrierData?.receiverAddress = nil
+            shown.carrierData?.signedBy = nil
+            shown.carrierData?.signedByRecipient = nil
             try shown.encode(to: encoder)
             var container = encoder.container(keyedBy: Keys.self)
             try container.encodeIfPresent(link?.absoluteString, forKey: .link)

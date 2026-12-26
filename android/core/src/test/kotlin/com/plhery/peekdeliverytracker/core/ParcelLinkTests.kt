@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.api.PackageListResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelAppAlertRequest
+import com.plhery.peekdeliverytracker.core.api.ParcelLink
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkKind
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
 import com.plhery.peekdeliverytracker.core.api.ParcelNumberHint
@@ -28,6 +29,7 @@ import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -252,6 +254,39 @@ class ParcelLinkTests {
         assertNull(data.originalTrackingUrl)
         assertNull(data.dpdPostcodeVerified)
         assertNull(parcel.inputNeededPrompt)
+    }
+
+    /**
+     * Who the parcel is for, who took it and where it was addressed to: the server sends them to the link's owner alone, and a
+     * viewer's parcel would not take them.
+     */
+    @Test
+    fun theOwnersParcelNamesItsRecipientAndAViewersDoesNot() {
+        val id = UUID.randomUUID()
+        val shared = PublicPackage(
+            id = id, trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, createdAt = "2026-10-01T08:00:00Z",
+            syncStatus = SyncStatus.Ok, notificationsMuted = false,
+            carrierData = PublicPackageCarrierData(
+                receiverName = "Alex Example", receiverAddress = "1 Sample Street\n9999 Sampletown", signedBy = "N. Example", signedByRecipient = true,
+            ),
+            trackingEvents = listOf(
+                TrackingEvent(id = UUID.randomUUID(), packageId = id, stage = TrackingStage.Delivered, description = "", occurredAt = "2026-10-02T08:00:00Z"),
+            ),
+        )
+        fun parcel(role: ParcelLinkRole) = Parcel(
+            shared = shared,
+            link = ParcelLink(id = "22222222222A", role = role, kind = ParcelLinkKind.Lookup, createdAt = "2026-10-01T08:00:00Z", numberShown = true, canKeep = true),
+        )
+        val own = parcel(ParcelLinkRole.Owner)
+        val viewed = parcel(ParcelLinkRole.Viewer)
+        assertEquals("Alex Example", own.carrierData?.receiverName)
+        assertEquals("N. Example", own.carrierData?.signedBy)
+        assertEquals(true, own.carrierData?.signedByRecipient)
+        assertEquals("1 Sample Street\n9999 Sampletown", own.deliveryAddress)
+        assertNull(viewed.carrierData?.receiverName)
+        assertNull(viewed.carrierData?.signedBy)
+        assertNull(viewed.carrierData?.signedByRecipient)
+        assertNull(viewed.deliveryAddress)
     }
 
     // Keeping

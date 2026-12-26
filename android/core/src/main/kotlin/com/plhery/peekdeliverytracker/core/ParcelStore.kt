@@ -2012,8 +2012,13 @@ class ParcelStore(
      */
     fun deviceExport(): JsonObject {
         val packages = parcels.map { parcel ->
-            // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
-            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, checkingReason = null, checkingQueued = null, files = null)).jsonObject
+            // A file is no live view: the check under way stays out, and the note's files are named, not their bytes. It goes
+            // round with the parcel's link: who it is for, where it was addressed to and who took it stay out.
+            val told = parcel.copy(
+                checkingSince = null, checkingReason = null, checkingQueued = null, files = null,
+                carrierData = parcel.carrierData?.copy(receiverName = null, receiverAddress = null, signedBy = null, signedByRecipient = null),
+            )
+            val shown = exportEncoder.element(Parcel.serializer(), told).jsonObject
             val files = parcel.files.orEmpty().map { file ->
                 JsonObject(
                     mapOf(

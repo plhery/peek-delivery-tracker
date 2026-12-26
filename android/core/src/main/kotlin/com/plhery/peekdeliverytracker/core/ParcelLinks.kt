@@ -142,13 +142,18 @@ fun Parcel(shared: PublicPackage): Parcel {
  * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), the phone digits
  * its carrier refused (`link.refusedPhoneDigits`), a tracking service's ask for a postcode (`link.providerInputNeeded`),
  * and the carriers its owner may say deliver a parcel none was found for (`link.carrierQuestion`). The parcel's page asks
- * for them as an account's does, and [DeviceParcels.changeCarrier] gives them.
+ * for them as an account's does, and [DeviceParcels.changeCarrier] gives them. The owner's names, as an account's does, who
+ * the parcel is for and, once delivered, who took it and where it was addressed to.
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
     var parcel = Parcel(shared = shared).copy(checkingSince = null, checkingReason = null, checkingQueued = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
-    var data = parcel.carrierData ?: CarrierData()
+    var data = (parcel.carrierData ?: CarrierData()).copy(
+        receiverName = shared.carrierData.receiverName, receiverAddress = shared.carrierData.receiverAddress,
+        signedBy = shared.carrierData.signedBy, signedByRecipient = shared.carrierData.signedByRecipient,
+    )
+    parcel = parcel.copy(carrierData = data)
     var routing = (data.routing ?: CarrierDataRouting()).copy(carrierQuestion = link.carrierQuestion)
     var asks = link.carrierQuestion != null
     val given = link.postcode?.takeIf { it.postcode.isNotBlank() }

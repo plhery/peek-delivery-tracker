@@ -2183,7 +2183,13 @@ class DeviceParcelTests {
                 ),
             )
             val underWay = PublicParcelResponse(
-                link = link("22222222222A"), parcel = pkg(shoes).copy(checkingSince = "2026-12-05T10:00:00Z", checkingReason = CheckingReason.Opened),
+                link = link("22222222222A"),
+                parcel = pkg(shoes).copy(
+                    checkingSince = "2026-12-05T10:00:00Z", checkingReason = CheckingReason.Opened,
+                    carrierData = PublicPackageCarrierData(
+                        receiverName = "Rosa Example", receiverAddress = "1 Example Lane\n75001 Paris", signedBy = "S. Example", signedByRecipient = true,
+                    ),
+                ),
             )
             val device = device(client(Calls(), read = { linkId -> underWay.takeIf { linkId == "22222222222A" } }), storage, backgroundScope, now = { now }, noteFiles = noteFiles)
             val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
@@ -2196,6 +2202,7 @@ class DeviceParcelTests {
             )
             store.readNotifiedLink("22222222222A", opened = true)
             assertEquals("2026-12-05T10:00:00Z", store.parcels.single { it.id == shoes }.checkingSince)
+            assertEquals("Rosa Example", store.parcels.single { it.id == shoes }.carrierData?.receiverName)
 
             assertEquals("peek-export-2026-12-05.json", store.exportAccount().name)
             val text = written!!.decodeToString()
@@ -2229,6 +2236,9 @@ class DeviceParcelTests {
                 file["orders"],
             )
             assertFalse("No owner key goes in the file", key in text)
+            for (told in listOf("Rosa", "Example Lane", "S. Example", "receiverName", "receiverAddress", "signedBy")) {
+                assertFalse("The page alone says who the parcel is for, where it was addressed to and who took it", told in text)
+            }
         } finally {
             folder.deleteRecursively()
         }

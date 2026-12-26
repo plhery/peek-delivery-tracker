@@ -233,6 +233,31 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(parcel.inputNeededPrompt)
     }
 
+    /// Who the parcel is for, who took it and where it was addressed to: the server sends them to the link's owner alone,
+    /// and a viewer's parcel would not take them.
+    @MainActor func testTheOwnersParcelNamesItsRecipientAndAViewersDoesNot() {
+        let id = UUID()
+        let package = PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-10-01T08:00:00Z", syncStatus: .ok,
+            carrierData: PublicPackageCarrierData(receiverName: "Alex Example", receiverAddress: "1 Sample Street\n9999 Sampletown",
+                                                  signedBy: "N. Example", signedByRecipient: true),
+            notificationsMuted: false,
+            trackingEvents: [TrackingEvent(id: UUID(), packageID: id, stage: .delivered, description: "", occurredAt: "2026-10-02T08:00:00Z")]
+        )
+        func parcel(_ role: ParcelLinkRole) -> Parcel {
+            Parcel(shared: package, link: ParcelLink(id: "22222222222A", role: role, kind: .lookup, createdAt: "2026-10-01T08:00:00Z",
+                                                     numberShown: true, canKeep: true))
+        }
+        let own = parcel(.owner), viewed = parcel(.viewer)
+        XCTAssertEqual(own.carrierData?.receiverName, "Alex Example")
+        XCTAssertEqual(Localizer().receivedBy(own), "N. Example")
+        XCTAssertEqual(own.deliveryAddress, "1 Sample Street\n9999 Sampletown")
+        XCTAssertEqual(own.carrierData?.signedByRecipient, true)
+        XCTAssertNil(viewed.carrierData?.receiverName)
+        XCTAssertNil(Localizer().receivedBy(viewed))
+        XCTAssertNil(viewed.deliveryAddress)
+    }
+
     // MARK: - Keeping
 
     func testClaimOutcomesNameWhatTheSheetDoesNext() throws {

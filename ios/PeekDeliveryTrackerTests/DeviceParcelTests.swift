@@ -1421,6 +1421,8 @@ final class DeviceParcelTests: XCTestCase {
         var underWay = package(id)
         underWay.checkingSince = DateParser.isoString(Date())
         underWay.checkingReason = .opened
+        underWay.carrierData = PublicPackageCarrierData(receiverName: "Rosa Example", receiverAddress: "1 Example Lane\n75001 Paris",
+                                                        signedBy: "S. Example", signedByRecipient: true)
         let answer = PublicParcelResponse(link: link("22222222222A"), package: underWay)
         let device = DeviceParcels(client: client(Calls(), read: { $0 == "22222222222A" ? answer : nil }), storage: storage, noteFiles: files)
         let orders = DeviceOrders(defaults: defaults)
@@ -1439,6 +1441,7 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.orders.count, 2)
         await store.readNotifiedLink("22222222222A", opened: true)
         XCTAssertNotNil(store.parcels.first { $0.id == id }?.checkingSince)
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.carrierData?.receiverName, "Rosa Example")
 
         let data = try JSONEncoder.deliveryTracker.encode(store.deviceExport(now: Date(timeIntervalSince1970: 1_796_000_000)))
         let file = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -1469,6 +1472,9 @@ final class DeviceParcelTests: XCTestCase {
         ] as [NSDictionary])
         let text = String(decoding: data, as: UTF8.self)
         XCTAssertFalse(text.contains(key), "No owner key goes in the file")
+        for told in ["Rosa", "Example Lane", "S. Example", "receiverName", "receiverAddress", "signedBy"] {
+            XCTAssertFalse(text.contains(told), "The page alone says who the parcel is for, where it was addressed to and who took it")
+        }
         XCTAssertFalse(text.contains("alertToken"))
     }
 

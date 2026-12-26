@@ -253,8 +253,8 @@ function sameSecond(copy: Scan, scan: Scan): boolean {
  * The relay pairs of a handed-over parcel, each copy with the id of the scan it repeats. The earlier carrier's scans
  * repeat a scan of another source at the same stage within a minute, or in its words within a minute from a place that
  * does not conflict, or in any stage at the same second, the closest
- * pairs first (`relayGap`: a row on a minute's first second is as close as can be to a scan within that minute) and, of
- * pairs as close, the nearer to the second, then the new carrier's scan before a third carrier's (that row then goes under
+ * pairs first (`relayGap`: a row on a minute's first second is as close as can be to a scan within that minute, so there
+ * the two telling the same words pair first) and, of pairs as close, the nearer to the second, then the new carrier's scan before a third carrier's (that row then goes under
  * the new carrier's scan of its second), then those telling the same words, then the same stage. Then, in any stage, a row on
  * a minute's first second repeats one with seconds within that minute (`sameMinuteScan`, which the sync's
  * `relayedScans` shares). Then a row of the new carrier placed only in a country
@@ -328,9 +328,12 @@ export function relayCopies(row: JsonObject): Map<string, string> {
   // goes under its own scan: a third carrier's row of that scan pairs with it after (otherCarrierCopies).
   const unlike = ({ copy, scan }: (typeof candidates)[number]) => (copy.text === scan.text ? 0 : 2) + (copy.stage === scan.stage ? 0 : 1);
   const other = ({ scan }: (typeof candidates)[number]) => scan.source === current ? 0 : 1;
+  // Where only one of the two keeps seconds, how far they lie apart says nothing of which scan of the minute a copy tells.
+  const reworded = ({ copy, scan }: (typeof candidates)[number]) =>
+    (copy.at % MINUTE_MS === 0) !== (scan.at % MINUTE_MS === 0) && told(copy.text) !== told(scan.text) ? 1 : 0;
   for (const list of [candidates, minutes, exchanged, twins, clocked]) {
     const apart = ({ copy, scan }: (typeof candidates)[number]) => Math.abs(scan.at - copy.at);
-    list.sort((a, b) => a.gap - b.gap || apart(a) - apart(b) || other(a) - other(b) || unlike(a) - unlike(b) || a.copy.at - b.copy.at
+    list.sort((a, b) => a.gap - b.gap || reworded(a) - reworded(b) || apart(a) - apart(b) || other(a) - other(b) || unlike(a) - unlike(b) || a.copy.at - b.copy.at
       || a.copy.id.localeCompare(b.copy.id) || a.scan.id.localeCompare(b.scan.id));
     for (const { copy, scan } of list) {
       if (paired.has(copy.id) || paired.has(scan.id)) continue;

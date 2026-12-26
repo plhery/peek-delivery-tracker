@@ -38,6 +38,20 @@ describe('relayCopies', () => {
     ]))).toEqual(new Map());
   });
 
+  it('pairs the same words first where only one of the two carriers keeps seconds', () => {
+    const told = (id: string, source: string, occurred_at: string, description: string) =>
+      ({ ...scan(id, source, 'in_transit', occurred_at), description });
+    // Three scans of one minute: how far a copy lies from the full minute says nothing of which one it tells.
+    expect(relayCopies(handedOver([
+      told('arrived', 'swiss-post', '2026-09-11T03:20:00Z', 'Arrived at the drop point'),
+      told('departed', 'swiss-post', '2026-09-11T03:20:00Z', 'Departed from the sorting centre'),
+      told('received', 'swiss-post', '2026-09-11T03:20:00Z', 'Parcel received by Swiss Post'),
+      told('arrived-copy', 'dhl', '2026-09-11T03:20:47Z', 'Arrived in the area'),
+      told('departed-copy', 'dhl', '2026-09-11T03:20:29Z', 'departed from the sorting centre'),
+      told('received-copy', 'dhl', '2026-09-11T03:20:13Z', 'PARCEL RECEIVED BY SWISS POST'),
+    ]))).toEqual(new Map([['received-copy', 'received'], ['departed-copy', 'departed'], ['arrived-copy', 'arrived']]));
+  });
+
   it('pairs a copy in the scan\'s own words within a minute, in another stage, when the places do not conflict', () => {
     const told = (id: string, source: string, stage: string, occurred_at: string, description: string, location?: string) =>
       ({ ...scan(id, source, stage, occurred_at), description, location });

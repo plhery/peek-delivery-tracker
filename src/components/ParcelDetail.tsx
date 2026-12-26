@@ -982,7 +982,7 @@ export function ParcelDetail({
         onInput={(id) => { setCarrierSheetInitial(id); setEditingCarrier(true); }} /></div>}
       <ShopStoppedNotice parcel={parcel} className="detail__quiet" />
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
-      {waitingAt && <PickupPointCard point={waitingAt} />}
+      {waitingAt && <PickupPointCard parcel={parcel} point={waitingAt} />}
       {request && <div className="detail__quiet"><NoteCard note={requestNote(request, true, t, locale)} /></div>}
       {carrierSays && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
         <span className="peekp-note__icon" aria-hidden="true"><Glyph name="info" /></span>

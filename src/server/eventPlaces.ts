@@ -22,6 +22,7 @@ import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNoti
 import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
+import { servedPickupHours } from './pickupHours';
 import { deliveryToday } from './trackingSync';
 import { deliveryRequest } from './deliveryRequest';
 import { deliveryRound } from './deliveryRound';
@@ -146,9 +147,9 @@ function probedPartner(data: JsonObject): JsonObject {
 /**
  * The carrier data only the service reads, the delivering carrier's last check with its number (`delivery_probe`) among
  * them, the expected day a check stopped keeping once it passed, which is served as `expected_delivery_passed`, and the
- * last day to collect the parcel, served as `pickup_deadline` while it waits.
+ * last day to collect the parcel, served as `pickup_deadline` while it waits, as is the week of its point (`pickup_hours`).
  */
-const SERVICE_DATA = ['add_recognition_pending', DIRECT_HISTORY, 'delivery_probe', 'last_expected_delivery', 'pickup_deadline', COLLECT_BY];
+const SERVICE_DATA = ['add_recognition_pending', DIRECT_HISTORY, 'delivery_probe', 'last_expected_delivery', 'pickup_deadline', COLLECT_BY, 'pickup_hours'];
 
 /**
  * The routing state served on its own: planned steps (`planned_events`) and the rows written ahead (`written_ahead_by`,
@@ -848,7 +849,7 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts) and whether its carrier says it goes to a shop or a
  * locker (`round_to_pickup_point`, roundToPoint.ts), one waiting at a pickup point names the last
  * day to collect it where its carrier states one (`pickup_deadline`, collectBy.ts) or, after three weeks without a word, the scan since which it
- * waits (`waiting_scan`, longWait.ts), one on its way back to its sender the scan that started
+ * waits (`waiting_scan`, longWait.ts), and when that point is open (`pickup_hours`, pickupHours.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
  * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
  * (`sent_back`, sentBack.ts), one whose carrier waits for the right address says so, with who can give
@@ -893,19 +894,20 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const toPoint = !marked && !back && !sentBack && roundToPoint(row, served, shown);
   const lastDay = marked || back ? null : shownLastDay(row, served, deliveryToday(row, new Date()));
   const waiting = marked || back || sentBack ? null : waitingScan(row, served, lastDay);
+  const hours = marked || back || sentBack ? null : servedPickupHours(row, served);
   const request = marked || back || sentBack ? null : deliveryRequest(row, served, shown);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !request && !back && !sentBack && !needed && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
-    ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
+    ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }
 

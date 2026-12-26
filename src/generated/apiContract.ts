@@ -165425,6 +165425,22 @@ export type ApiPeekAiWhy = "no_out_for_delivery" | "out_for_delivery" | "late_ou
 
 export type ApiPeekAiParcelsAbout = "dozens" | "hundreds" | "thousands";
 
+export interface ApiPickupHours {
+  "time_zone": string;
+  "days": Array<ApiPickupDay>;
+}
+
+export interface ApiPickupDay {
+  "date": string;
+  "open": Array<ApiPickupOpening>;
+  "usual"?: boolean;
+}
+
+export interface ApiPickupOpening {
+  "from": string;
+  "to": string;
+}
+
 export interface ApiPeekAi {
   "says": ApiPeekAiSays;
   "why": ApiPeekAiWhy;
@@ -165485,6 +165501,7 @@ export interface ApiPackageRow {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "delivery_request"?: ApiDeliveryRequest;
+  "pickup_hours"?: ApiPickupHours;
   "waiting_scan"?: string;
   "return_scan"?: string;
   "latest_notice"?: string;
@@ -166087,6 +166104,7 @@ export interface ApiPublicPackage {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "delivery_request"?: ApiDeliveryRequest;
+  "pickup_hours"?: ApiPickupHours;
   "waiting_scan"?: string;
   "return_scan"?: string;
   "latest_notice"?: string;

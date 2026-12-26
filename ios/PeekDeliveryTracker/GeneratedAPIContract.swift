@@ -11392,6 +11392,22 @@ enum PeekAiParcelsAbout: String, Codable, CaseIterable, Hashable, Sendable, Iden
     var id: String { rawValue }
 }
 
+struct PickupHours: Codable, Equatable, Hashable, Sendable {
+    var timeZone: String
+    var days: [PickupDay]
+}
+
+struct PickupDay: Codable, Equatable, Hashable, Sendable {
+    var date: String
+    var open: [PickupOpening]
+    var usual: Bool? = nil
+}
+
+struct PickupOpening: Codable, Equatable, Hashable, Sendable {
+    var from: String
+    var to: String
+}
+
 struct PeekAi: Codable, Equatable, Hashable, Sendable {
     var says: PeekAiSays
     var why: PeekAiWhy
@@ -11461,6 +11477,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         expectedDeliveryPassed: String? = nil,
         pickupDeadline: String? = nil,
         deliveryRequest: DeliveryRequest? = nil,
+        pickupHours: PickupHours? = nil,
         waitingScan: UUID? = nil,
         returnScan: UUID? = nil,
         latestNotice: UUID? = nil,
@@ -11517,6 +11534,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             expectedDeliveryPassed: expectedDeliveryPassed,
             pickupDeadline: pickupDeadline,
             deliveryRequest: deliveryRequest,
+            pickupHours: pickupHours,
             waitingScan: waitingScan,
             returnScan: returnScan,
             latestNotice: latestNotice,
@@ -11624,6 +11642,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var deliveryRequest: DeliveryRequest? {
         get { box.fields.deliveryRequest }
         set { change { $0.deliveryRequest = newValue } }
+    }
+    var pickupHours: PickupHours? {
+        get { box.fields.pickupHours }
+        set { change { $0.pickupHours = newValue } }
     }
     var waitingScan: UUID? {
         get { box.fields.waitingScan }
@@ -11805,6 +11827,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
     var deliveryRequest: DeliveryRequest? = nil
+    var pickupHours: PickupHours? = nil
     var waitingScan: UUID? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
@@ -11861,6 +11884,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case expectedDeliveryPassed
         case pickupDeadline
         case deliveryRequest
+        case pickupHours
         case waitingScan
         case returnScan
         case latestNotice
@@ -12634,6 +12658,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var expectedDeliveryPassed: String? = nil
     var pickupDeadline: String? = nil
     var deliveryRequest: DeliveryRequest? = nil
+    var pickupHours: PickupHours? = nil
     var waitingScan: UUID? = nil
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
@@ -12678,6 +12703,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case expectedDeliveryPassed
         case pickupDeadline
         case deliveryRequest
+        case pickupHours
         case waitingScan
         case returnScan
         case latestNotice
@@ -14012,6 +14038,7 @@ extension ParcelFields {
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
+        pickupHours = try values.decodeIfPresent(PickupHours.self, forKey: .pickupHours)
         waitingScan = try values.decodeIfPresent(UUID.self, forKey: .waitingScan)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
@@ -14120,6 +14147,7 @@ extension PublicPackage {
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
         pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRequest = try? values.decodeIfPresent(DeliveryRequest.self, forKey: .deliveryRequest)
+        pickupHours = try values.decodeIfPresent(PickupHours.self, forKey: .pickupHours)
         waitingScan = try values.decodeIfPresent(UUID.self, forKey: .waitingScan)
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)

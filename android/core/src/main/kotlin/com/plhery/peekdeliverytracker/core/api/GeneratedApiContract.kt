@@ -11405,6 +11405,25 @@ enum class PeekAiParcelsAbout(val rawValue: String) {
 }
 
 @Serializable
+data class PickupHours(
+    @SerialName("time_zone") val timeZone: String,
+    val days: List<PickupDay>,
+)
+
+@Serializable
+data class PickupDay(
+    val date: String,
+    val open: List<PickupOpening>,
+    val usual: Boolean? = null,
+)
+
+@Serializable
+data class PickupOpening(
+    val from: String,
+    val to: String,
+)
+
+@Serializable
 data class PeekAi(
     val says: PeekAiSays,
     val why: PeekAiWhy,
@@ -11470,6 +11489,7 @@ data class Parcel(
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
+    @SerialName("pickup_hours") val pickupHours: PickupHours? = null,
     @SerialName("waiting_scan") val waitingScan: UUID? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
@@ -12168,6 +12188,7 @@ data class PublicPackage(
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
+    @SerialName("pickup_hours") val pickupHours: PickupHours? = null,
     @SerialName("waiting_scan") val waitingScan: UUID? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,

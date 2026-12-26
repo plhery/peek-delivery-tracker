@@ -34,6 +34,11 @@ export function useLongWaitShown(parcelId: string, shown: boolean): void {
   useShown('parcel-long-wait-shown', parcelId, shown);
 }
 
+/** Counts `parcel-pickup-hours-shown` when a parcel's page says when its pickup point is open (`pickupHoursLine`). */
+export function usePickupHoursShown(parcelId: string, shown: boolean): void {
+  useShown('parcel-pickup-hours-shown', parcelId, shown);
+}
+
 /** Counts `carrier-refusal-shown` when a card or a parcel's page says its carrier can't be checked (`carrierTrouble`). */
 export function useRefusalShown(parcelId: string, shown: boolean): void {
   useShown('carrier-refusal-shown', parcelId, shown);

@@ -171184,6 +171184,71 @@
         ],
         "description": "About how many parcels Peek has followed a call stands on, which the sheet's \"Why\" says in words (\"thousands of parcels\"), never as a number: dozens from 24, hundreds from 100, thousands from 1,000. For no_out_for_delivery, those its carrier dated that day and not out for delivery by this hour; for out_for_delivery, the carrier's that went out before `start_before`; for late_out, those still out for delivery this late; for ahead and no_date, those the model learned from. Absent under 24, when the model does not say, and for missed_date."
       },
+      "PickupHours": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time_zone",
+          "days"
+        ],
+        "description": "When the pickup point the parcel waits at is open, as its carrier told it of that very point within the last week. The apps say it under the point's address: \"Open today until 19:00\", \"Closed now, opens tomorrow at 09:00\". They show nothing on a day that isn't listed.",
+        "properties": {
+          "time_zone": {
+            "type": "string",
+            "description": "The point's own time zone, such as Europe/Paris: its days and times are on that clock, and so is the app's now."
+          },
+          "days": {
+            "type": "array",
+            "description": "The days its carrier tells, from today for up to a week, in order.",
+            "items": {
+              "$ref": "#/components/schemas/PickupDay"
+            }
+          }
+        }
+      },
+      "PickupDay": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "open"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "open": {
+            "type": "array",
+            "description": "When the point is open that day, in order; empty when it stays closed.",
+            "items": {
+              "$ref": "#/components/schemas/PickupOpening"
+            }
+          },
+          "usual": {
+            "type": "boolean",
+            "description": "Set when these are the ordinary hours of a day that a public holiday may change: the apps give them as such, never as \"open\", and never name the day as the next the point opens."
+          }
+        }
+      },
+      "PickupOpening": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "A time as 09:00."
+          },
+          "to": {
+            "type": "string",
+            "description": "A time as 19:00; 24:00 at the end of the day."
+          }
+        }
+      },
       "PeekAi": {
         "type": "object",
         "additionalProperties": false,
@@ -171476,6 +171541,10 @@
           "delivery_request": {
             "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back.",
             "$ref": "#/components/schemas/DeliveryRequest"
+          },
+          "pickup_hours": {
+            "description": "When the pickup point the parcel waits at is open, as its carrier told it within the last week; absent when it tells nothing, and once the parcel is archived or has left the point.",
+            "$ref": "#/components/schemas/PickupHours"
           },
           "waiting_scan": {
             "type": "string",
@@ -174339,6 +174408,10 @@
           "delivery_request": {
             "description": "Set while the carrier delivering the parcel waits for the right address before it can deliver it, over the scans since that leave it waiting; not once it is archived, marked as delivered, delivered or on its way back. Without its url for a link's viewer, and not on a wrapped gift.",
             "$ref": "#/components/schemas/DeliveryRequest"
+          },
+          "pickup_hours": {
+            "description": "When the pickup point the parcel waits at is open, as its carrier told it within the last week; absent when it tells nothing, and once the parcel is archived or has left the point. Not on a wrapped gift.",
+            "$ref": "#/components/schemas/PickupHours"
           },
           "waiting_scan": {
             "type": "string",

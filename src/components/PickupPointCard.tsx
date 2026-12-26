@@ -1,11 +1,17 @@
 import { useEffect, useId, useState } from 'react';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
+import { pickupHoursLine } from '../lib/pickupHours';
 import { pickupPointMapsUrl, prefersAppleMaps, type PickupPoint } from '../lib/pickupPoint';
+import { usePickupHoursShown } from '../lib/returningShown';
+import { useNow } from '../peek/parcel/hooks';
+import type { Parcel } from '../types';
 
-/** Where a parcel waits for collection, with a way to get there. */
-export function PickupPointCard({ point }: { point: PickupPoint }) {
-  const { t } = useI18n();
+/** Where a parcel waits for collection, when it is open where its carrier says, and a way to get there. */
+export function PickupPointCard({ parcel, point }: { parcel: Pick<Parcel, 'id' | 'pickupHours'>; point: PickupPoint }) {
+  const { t, languageTag, use24HourTime } = useI18n();
+  const hours = pickupHoursLine(parcel.pickupHours, { t, languageTag, use24HourTime, now: useNow() });
+  usePickupHoursShown(parcel.id, hours !== null);
   const labelId = useId();
   const [copy, setCopy] = useState<'idle' | 'copied' | 'error'>('idle');
 
@@ -36,6 +42,7 @@ export function PickupPointCard({ point }: { point: PickupPoint }) {
           <p className="pickup-card__label" id={labelId}>{t('detail.pickupPoint')}</p>
           <p className="pickup-card__name">{point.name}</p>
           {point.address && <p className="pickup-card__address">{point.address}</p>}
+          {hours && <p className="pickup-card__hours">{hours}</p>}
         </div>
       </div>
       <div className="pickup-card__actions">

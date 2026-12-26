@@ -4,6 +4,7 @@ import type {
   ApiCarrierQuestion,
   ApiDeliveryAddress,
   ApiDeliveryRequest,
+  ApiPickupHours,
   ApiEventPlace,
   ApiFromShop,
   ApiImportCharges,
@@ -119,6 +120,8 @@ export interface Parcel {
    * (`waiting_scan`, longWait.ts): its page says that it may have gone back to the sender (`longWaitLine`).
    */
   waitingScan?: string;
+  /** When that pickup point is open, as the parcel's carrier told it within the last week (`pickup_hours`, src/server/pickupHours.ts). */
+  pickupHours?: ApiPickupHours;
   /** What the carrier delivering the parcel waits for before it can deliver it, and who can give it (`delivery_request`, deliveryRequest.ts). */
   deliveryRequest?: ApiDeliveryRequest;
   /**

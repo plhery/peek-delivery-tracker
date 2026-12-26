@@ -1941,6 +1941,14 @@ number, which no carrier tracks.
   to collect is ahead, the parcel is served with the id of the scan since which it waits (`waiting_scan`). Its page then says
   "Waiting since Fri 30 Oct. It may have gone back to the sender."; cards, links' previews and notifications say nothing of it,
   and its next scan of any kind ends it ([`longWait.ts`](../src/server/longWait.ts)).
+- **The pickup point's opening hours**: while a parcel waits, its page says under the point's address when that point is
+  open, where its carrier tells it of that very point (La Poste, DPD Germany and Mondial Relay): "Open today until 19:00", "Open today
+  14:00–19:00", "Closed now, opens tomorrow at 09:00". The server lists the days (`pickup_hours`, up to a week from the day
+  they were read), and the app reads them on the point's own clock. An ordinary week tells nothing of a public holiday: on one in
+  France, Belgium, Luxembourg, the Netherlands or Germany, a single region's and the two eves included, and on any day
+  elsewhere, those hours are "Usual hours, may differ today", and no such day is named as the next the point opens. A day the
+  carrier writes by its date holds as it is. No hours for a day it leaves out, nor on a gift still wrapped
+  ([`pickupHours.ts`](../src/server/pickupHours.ts)).
 - **A return in progress**: the scraper marks on a scan, or on an answer that lists none, that the carrier takes the
   parcel back to its sender, or no longer does (`return_state`), whatever the stage. From the first such scan until the parcel is back (`returned`), is
   delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without

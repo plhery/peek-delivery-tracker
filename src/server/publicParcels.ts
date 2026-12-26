@@ -6,6 +6,7 @@ import type {
   ApiCarrierId,
   ApiEventPlace,
   ApiDeliveryRequest,
+  ApiPickupHours,
   ApiImportCharges,
   ApiLikelyCarrier,
   ApiParcelAlerts,
@@ -776,6 +777,7 @@ export function publicParcelResponse(
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
       ...(!wrapped && typeof row.waiting_scan === 'string' ? { waiting_scan: row.waiting_scan } : {}),
+      ...(!wrapped && isRecord(row.pickup_hours) ? { pickup_hours: row.pickup_hours as unknown as ApiPickupHours } : {}),
       // Nor what its carrier waits for. Only the parcel's owner gets the page to answer on.
       ...(!wrapped && isRecord(row.delivery_request) ? { delivery_request: shownRequest(row.delivery_request, owner) } : {}),
       // Nor that it is on its way back.

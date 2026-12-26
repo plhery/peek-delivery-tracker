@@ -627,6 +627,23 @@ describe('what a link shows', () => {
     expect(shown({ gift: true })).not.toHaveProperty('waiting_scan');
   });
 
+  it('says when the pickup point is open wherever it names the point, never as the carrier data holds it', () => {
+    const now = Date.now(), date = new Date(now).toISOString().slice(0, 10);
+    const scan = { id: 'ready', package_id: 'parcel', stage: 'ready_for_pickup', description: 'Ready for pickup', location: null,
+      occurred_at: new Date(now - 3_600_000).toISOString(), provider_event_id: 'la-poste:ready', point: null, recipient_action: null };
+    const shown = (link: Record<string, unknown>) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-01T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'la-poste', sync_status: 'ok', current_stage: 'ready_for_pickup',
+        created_at: '2026-10-01T08:00:00Z', expected_delivery: null, tracking_events: [scan],
+        carrier_data: { pickup_point: 'Example Kiosk', pickup_hours: { time_zone: 'UTC', read_at: new Date(now).toISOString(), days: { [date]: [['00:00', '24:00']] } } } },
+    }, alerts).package;
+    for (const link of [{}, { owner: true }]) {
+      expect(shown(link).pickup_hours).toEqual({ time_zone: 'UTC', days: [{ date, open: [{ from: '00:00', to: '24:00' }] }] });
+      expect(shown(link).carrier_data).not.toHaveProperty('pickup_hours');
+    }
+    expect(shown({ gift: true })).not.toHaveProperty('pickup_hours');
+  });
+
   it('asks the owner to correct a placeholder number, showing nothing of the shipments merged under it', () => {
     const merged = { id: 'merged', package_id: 'parcel', stage: 'delivered', description: 'Delivered', location: 'Lyon',
       occurred_at: '2026-10-02T07:00:00+00:00', provider_event_id: 'unknown:merged', point: null };

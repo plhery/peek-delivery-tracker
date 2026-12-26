@@ -94,6 +94,7 @@
 .pickup-card__label { color: var(--ink-soft); font-size: 12px; }
 .pickup-card__name { font-size: 16px; font-weight: 600; line-height: 1.3; }
 .pickup-card__address { font-size: 13px; line-height: 1.4; }
+.pickup-card__hours { font-size: 13px; line-height: 1.4; }
 .pickup-card__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .pickup-card__action { display: flex; flex: 1 1 140px; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
 .pickup-card__action--primary { border-color: var(--tone); background: var(--tone); color: var(--paper); font-weight: 600; }

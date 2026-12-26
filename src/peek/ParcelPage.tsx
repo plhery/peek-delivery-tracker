@@ -636,7 +636,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
           onAddHouseNumber={houseNumberAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onUpdateDetails={detailAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onMarkDelivered={canMark && !marked ? () => markFrom('parcel-mark-delivered-quiet', true) : undefined} />}
-        {waitingAt && <PickupPointCard point={waitingAt} />}
+        {waitingAt && <PickupPointCard parcel={parcel} point={waitingAt} />}
         {notable && <GuestNote linkId={linkId} name={name ?? t('common.parcel')} text={state.note ?? ''}
           editing={editingNote} onEditing={setEditingNote} fallbackFocus={noteButton} />}
         {!beside && teaser}

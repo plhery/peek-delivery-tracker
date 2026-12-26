@@ -1366,23 +1366,11 @@ final class Localizer: ObservableObject {
         words.prefix(1).uppercased(with: language.locale) + words.dropFirst()
     }
 
-    /// The carrier's estimate while the parcel is on its way and the estimate's last day has not passed.
-    private func liveEstimate(_ parcel: Parcel, now: Date) -> (value: String, date: Date)? {
-        guard let value = parcel.expectedDelivery,
-              parcel.currentStage?.isFinal != true, !parcel.returnInProgress,
-              parcel.currentStage != .readyForPickup, parcel.currentStage != .failedAttempt,
-              parcel.currentStage != .exception, parcel.openRequest(now: now) == nil,
-              let date = DateParser.deliveryDate(value) else { return nil }
-        let calendar = Calendar.current
-        guard calendar.startOfDay(for: date) >= calendar.startOfDay(for: now) else { return nil }
-        return (value, date)
-    }
-
     /// The carrier's estimate while it still explains what happens next: the parcel is on its way and its last day has not passed.
     /// Out for delivery already says the parcel comes today, so only the hours a carrier gives for today are kept, not a
     /// day, nor the last day of a window.
     func shownEstimate(_ parcel: Parcel, now: Date) -> String? {
-        guard let (value, date) = liveEstimate(parcel, now: now) else { return nil }
+        guard let (value, date) = parcel.liveEstimate(now: now) else { return nil }
         if parcel.currentStage == .outForDelivery {
             let calendar = Calendar.current
             let today = calendar.startOfDay(for: now)
@@ -1396,7 +1384,7 @@ final class Localizer: ObservableObject {
     /// Whether a parcel out for delivery with an estimate comes today: it was sent out today, whichever day the
     /// estimate named, or the estimate names today. Sent out on an earlier day and due on a later one, it doesn't.
     func parcelArrivesToday(_ parcel: Parcel, now: Date = Date()) -> Bool {
-        guard parcel.currentStage == .outForDelivery, let (_, date) = liveEstimate(parcel, now: now) else { return false }
+        guard parcel.currentStage == .outForDelivery, let (_, date) = parcel.liveEstimate(now: now) else { return false }
         let calendar = Calendar.current
         return calendar.isDate(date, inSameDayAs: now) || parcel.currentEvent?.displayDate.map { calendar.isDate($0, inSameDayAs: now) } == true
     }

@@ -3094,6 +3094,29 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(today([over]), [], "The round is over: it did not come")
     }
 
+    func testArrivingTodayAsAFilterLeavesOutAParcelWhoseCardNoLongerExpectsItToday() throws {
+        let now = ISO8601DateFormatter().date(from: "2026-08-05T12:00:00Z")!
+        func isToday(_ stage: TrackingStage, expected: String = "2026-08-05", returned: Bool = false) -> Bool {
+            var parcel = sortParcel("due", moved: "2026-08-04T09:00:00Z", expected: expected)
+            parcel.trackingEvents[0].stage = stage
+            if returned { parcel.returnScan = parcel.trackingEvents[0].id }
+            return !ParcelOrganizer.visible([parcel], query: "", status: .today, carrier: nil, sort: .eta, now: now).isEmpty
+        }
+        XCTAssertTrue(isToday(.inTransit))
+        XCTAssertFalse(isToday(.failedAttempt))
+        XCTAssertFalse(isToday(.readyForPickup))
+        XCTAssertFalse(isToday(.exception))
+        XCTAssertFalse(isToday(.inTransit, returned: true))
+
+        // An hour with an offset is a day of the device's own calendar, as on the card: half past midnight here is still the
+        // evening before two hours further west.
+        let midnight = Calendar.current.startOfDay(for: now)
+        let west = ISO8601DateFormatter()
+        west.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: TimeZone.current.secondsFromGMT(for: now) - 7_200))
+        XCTAssertTrue(isToday(.inTransit, expected: west.string(from: midnight.addingTimeInterval(1_800))))
+        XCTAssertFalse(isToday(.inTransit, expected: west.string(from: midnight.addingTimeInterval(88_200))))
+    }
+
     func testAParcelWithoutAScanMovedWhenItWasAdded() {
         let scanned = sortParcel("scanned", moved: "2026-08-03T09:00:00Z", expected: "2026-08-08")
         var unscanned = sortParcel("unscanned", moved: nil, expected: "2026-08-08")

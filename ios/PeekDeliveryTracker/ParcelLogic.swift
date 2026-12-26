@@ -872,6 +872,16 @@ extension Parcel {
         return String(expectedDelivery[swiftRange])
     }
 
+    /// The carrier's estimate while the parcel is on its way and the estimate's last day has not passed.
+    func liveEstimate(now: Date) -> (value: String, date: Date)? {
+        guard let value = expectedDelivery, currentStage?.isFinal != true, !returnInProgress, currentStage != .readyForPickup,
+              currentStage != .failedAttempt, currentStage != .exception, openRequest(now: now) == nil,
+              let date = DateParser.deliveryDate(value) else { return nil }
+        let calendar = Calendar.current
+        guard calendar.startOfDay(for: date) >= calendar.startOfDay(for: now) else { return nil }
+        return (value, date)
+    }
+
     /// What the list's search reads: the name, number, status and scans, and the note's words and its files' names.
     var searchText: String {
         ([label, trackingNumber, lastStatusText ?? "", noteSearchText]
@@ -1345,10 +1355,10 @@ enum ParcelOrganizer {
         return sorted(matching, by: sort, now: now, catalog: catalog)
     }
 
-    /// Whether a parcel comes today: its carrier expects it then, or it is on today's round, whichever day its estimate
-    /// named.
+    /// Whether a parcel comes today: the day its card expects it (`Parcel.liveEstimate`) is today, or it is on today's
+    /// round, whichever day its estimate named.
     private static func comesToday(_ parcel: Parcel, now: Date) -> Bool {
-        parcel.expectedDayKey == dayKey(now) || parcel.isOnDeliveryRound(now: now)
+        parcel.liveEstimate(now: now).map { Calendar.current.isDate($0.date, inSameDayAs: now) } == true || parcel.isOnDeliveryRound(now: now)
     }
 
     /// Reads each parcel's sort fields once, instead of twice per comparison.
@@ -1387,8 +1397,9 @@ enum ParcelOrganizer {
     static func sections(from parcels: [Parcel], now: Date = Date()) -> [ParcelSection] {
         let active = parcels.filter(\.isActive).map { (parcel: $0, attention: $0.attention(now: now)) }
         let attention = active.filter { $0.attention != nil }.map(\.parcel)
-        let arrivingToday = active.filter { $0.attention == nil && comesToday($0.parcel, now: now) }.map(\.parcel)
-        let onTheWay = active.filter { $0.attention == nil && !comesToday($0.parcel, now: now) }.map(\.parcel)
+        let others = active.filter { $0.attention == nil }.map { (parcel: $0.parcel, today: comesToday($0.parcel, now: now)) }
+        let arrivingToday = others.filter(\.today).map(\.parcel)
+        let onTheWay = others.filter { !$0.today }.map(\.parcel)
         let archived = sortPastParcels(parcels.filter(\.isArchived))
         let values: [(ParcelSectionKind, [Parcel])] = [
             (.attention, attention),

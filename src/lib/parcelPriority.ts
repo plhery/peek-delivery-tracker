@@ -2,7 +2,7 @@ import type { ApiDeliveryRequest } from '../generated/apiContract';
 import { openDeliveryRequest } from './deliveryRequest';
 import { generatedScans } from './generatedTrack';
 import { currentEvent, currentStage, latestUpdate, returnInProgress } from './stages';
-import { awaitedCarrier, parcelIsUnannounced } from './parcelStatus';
+import { awaitedCarrier, liveEstimateDay, parcelIsUnannounced } from './parcelStatus';
 import type { ParcelWithEvents, RecipientAction } from '../types';
 
 const DAY = 86_400_000;
@@ -122,9 +122,9 @@ export function parcelOnDeliveryRound(parcel: ParcelWithEvents, now = Date.now()
   return !Number.isNaN(sent.getTime()) && dateKey(sent) === dateKey(new Date(now));
 }
 
-/** Whether a parcel comes today: its carrier expects it then, or it is on today's delivery round. */
+/** Whether a parcel comes today: the day its page expects it is today, or it is on today's delivery round. */
 export function parcelArrivesToday(parcel: ParcelWithEvents, now = Date.now()): boolean {
-  return expectedDeliveryDay(parcel.expectedDelivery) === dateKey(new Date(now)) || parcelOnDeliveryRound(parcel, now);
+  return liveEstimateDay(parcel, now) === dateKey(new Date(now)) || parcelOnDeliveryRound(parcel, now);
 }
 
 export function prioritizeActiveParcels(

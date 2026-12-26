@@ -80,6 +80,20 @@ describe('parcel view', () => {
     expect(parcelMatchesStatus({ ...out, deliveryRoundEndsAt: new Date(2026, 7, 4, 23, 59).toISOString() }, 'today', NOW)).toBe(false);
   });
 
+  it('leaves out of "Arriving today" a parcel whose card no longer expects it today', () => {
+    const due = (stage: Stage, more: Partial<ParcelWithEvents> = {}) => (
+      parcelMatchesStatus({ ...parcel('due', stage), expectedDelivery: '2026-08-05', ...more }, 'today', NOW)
+    );
+    expect(due('in_transit')).toBe(true);
+    expect(due('failed_attempt')).toBe(false);
+    expect(due('ready_for_pickup')).toBe(false);
+    expect(due('exception')).toBe(false);
+    expect(due('in_transit', { returnScan: 'event-due' })).toBe(false);
+    // An hour with an offset is a day of the reader's own calendar, as on the card: UTC here.
+    expect(due('in_transit', { expectedDelivery: '2026-08-04T22:30:00-02:00' })).toBe(true);
+    expect(due('in_transit', { expectedDelivery: '2026-08-05T22:30:00-02:00' })).toBe(false);
+  });
+
   it('combines search, status, carrier, and stable sort choices', () => {
     const swiss = parcel('long-name', 'in_transit', 'swiss-post');
     swiss.expectedDelivery = '2026-08-08';

@@ -6,11 +6,11 @@ import { isoDay, scanDate } from './format';
 import type { Locale } from './locale';
 import type { Translate } from './messages';
 import { modelContext, type ModelContextTool } from './modelContext';
-import { parcelAttention, parcelOnDeliveryRound } from './parcelPriority';
+import { parcelAttention } from './parcelPriority';
 import { viewParcels, type ParcelStatusFilter } from './parcelView';
 import { pickupPoint } from './pickupPoint';
 import { currentEvent, relayWords, sortEventsDesc, wasSentBack, withRelays } from './stages';
-import { lastDayToCollect, liveEstimate, liveEstimateDay, parcelHasCarrierUpdate } from './parcelStatus';
+import { lastDayToCollect, liveEstimate, parcelHasCarrierUpdate } from './parcelStatus';
 import type { ParcelWithEvents, TrackingEvent } from '../types';
 
 /**
@@ -162,11 +162,6 @@ function pageScans(parcel: ParcelWithEvents, t: Translate): PageScan[] {
   });
 }
 
-/** Whether a parcel on its way comes today: the page expects it today, or it is on today's delivery round. */
-function comesToday(parcel: ParcelWithEvents, now: number): boolean {
-  return liveEstimateDay(parcel, now) === isoDay(new Date(now)) || parcelOnDeliveryRound(parcel, now);
-}
-
 /** Waits for `work` until it settles, `ms` pass, or `signal` aborts, whichever comes first. */
 async function within(work: Promise<unknown>, ms: number, signal?: AbortSignal): Promise<void> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -300,12 +295,9 @@ export function pageTools(source: () => PageToolSource, words: PageToolWords): M
           throw invalid(`limit is from 1 to ${MOST_LISTED}.`);
         }
         const now = Date.now();
-        // The list's own order; and its search, but for the reader's notes, which `parcelsOf` leaves out. "today" goes by
-        // the expected day each parcel is given with.
+        // The list's own order; and its search, but for the reader's notes, which `parcelsOf` leaves out.
         const sort = ON_THE_WAY.includes(filter) ? 'eta' : 'updated';
-        const today = filter === 'today';
-        const matching = viewParcels(await parcelsOf(source(), signalOf(options)), { query, status: today ? 'active' : filter, sort, now })
-          .filter((parcel) => !today || comesToday(parcel, now));
+        const matching = viewParcels(await parcelsOf(source(), signalOf(options)), { query, status: filter, sort, now });
         return { parcels: matching.slice(0, limit).map((parcel) => pageParcel(parcel, words, now)), total: matching.length };
       }),
     },

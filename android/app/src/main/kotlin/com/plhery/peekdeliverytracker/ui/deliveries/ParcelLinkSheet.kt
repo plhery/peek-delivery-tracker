@@ -108,7 +108,6 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStore
 import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
-import com.plhery.peekdeliverytracker.core.PickupPoint
 import com.plhery.peekdeliverytracker.core.PipGeometry
 import com.plhery.peekdeliverytracker.core.PipLabel
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
@@ -126,6 +125,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.collapsingGiftRows
+import com.plhery.peekdeliverytracker.core.collectedPlace
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
@@ -1192,7 +1192,7 @@ private fun SharedParcelCard(
                         ParcelFlag(localizer.text(it.localizationKey), "exclamationmark.triangle", Modifier.testTag(LINK_FLAG))
                     }
                     val sender = parcel.carrierData?.senderName?.ifEmpty { null }
-                    val pickedUpAt = if (parcel.currentStage == TrackingStage.Delivered) PickupPoint(parcel.carrierData?.pickupPoint)?.name else null
+                    val pickedUpAt = parcel.collectedPlace
                     if (sender != null || pickedUpAt != null || deliveryLine != null) {
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp), horizontalAlignment = center) {
                             val caption = type.caption.sfLines()

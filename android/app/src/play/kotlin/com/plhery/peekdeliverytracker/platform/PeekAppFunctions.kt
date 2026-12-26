@@ -28,6 +28,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.alsoTold
 import com.plhery.peekdeliverytracker.core.attention
+import com.plhery.peekdeliverytracker.core.collectedPlace
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
@@ -219,6 +220,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
                 lastUpdateLocation = latest?.location,
                 pickupPoint = parcel.pickupPlace,
                 lastDayToCollect = parcel.lastDayToCollect(now)?.toString(),
+                collectedFrom = parcel.collectedPlace,
                 archived = parcel.isArchived,
             )
         }
@@ -307,6 +309,8 @@ data class ParcelSummary(
     val pickupPoint: String?,
     /** The last day to collect it there (ISO 8601), if its carrier names one. */
     val lastDayToCollect: String?,
+    /** The pickup point it was collected from, once it is delivered, if its carrier names one. */
+    val collectedFrom: String?,
     /** Whether the user put it away in the archive. */
     val archived: Boolean,
 )

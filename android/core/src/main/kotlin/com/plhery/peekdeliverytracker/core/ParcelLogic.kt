@@ -371,6 +371,10 @@ val Parcel.currentStage: TrackingStage? get() = currentEvent?.stage
 val Parcel.pickupPlace: String?
     get() = if (currentStage == TrackingStage.ReadyForPickup) PickupPoint(carrierData?.pickupPoint)?.name else null
 
+/** Where a delivered parcel was collected, as its page says "Picked up at". */
+val Parcel.collectedPlace: String?
+    get() = if (currentStage == TrackingStage.Delivered) PickupPoint(carrierData?.pickupPoint)?.name else null
+
 val Parcel.hasCarrierUpdate: Boolean get() = currentEvent?.let { it.stage != TrackingStage.Pending } ?: false
 val Parcel.isUnannounced: Boolean get() = !hasCarrierUpdate && syncStatus == SyncStatus.Waiting
 val Parcel.isArchived: Boolean get() = archivedAt != null

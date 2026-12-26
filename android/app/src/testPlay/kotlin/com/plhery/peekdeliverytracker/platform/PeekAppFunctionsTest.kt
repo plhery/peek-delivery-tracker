@@ -53,7 +53,21 @@ class PeekAppFunctionsTest {
         val summary = PeekAppFunctions.summary(waiting, localizer)
         assertNotNull(summary.pickupPoint)
         assertEquals(waiting.pickupPlace, summary.pickupPoint)
+        assertNull(summary.collectedFrom)
         assertTrue(summary.name!!.isNotBlank())
+    }
+
+    /** Its page says "Picked up at" once it is delivered, and the parcel waits nowhere any more. */
+    @Test
+    fun aParcelCollectedAtAPickupPointSaysWhere() {
+        val waiting = parcels.first { it.currentEvent?.stage == TrackingStage.ReadyForPickup }
+        val collected = waiting.currentEvent!!.copy(id = UUID.randomUUID(), stage = TrackingStage.Delivered, occurredAt = "2026-12-14T09:00:00Z")
+        val summary = PeekAppFunctions.summary(waiting.copy(trackingEvents = waiting.trackingEvents + collected), localizer, now)
+        assertEquals(waiting.pickupPlace, summary.collectedFrom)
+        assertNull(summary.pickupPoint)
+        assertNull(summary.lastDayToCollect)
+        val moving = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
+        assertNull(PeekAppFunctions.summary(moving.copy(carrierData = waiting.carrierData), localizer, now).collectedFrom)
     }
 
     /** As the parcel's page, the web's page tools and the assistant tools on the server do. */

@@ -35,6 +35,12 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   *scan*, a carrier a *transporteur*, a delivery round a *tournée*, a carrier's steps written ahead its
   *planning*. Peek sends *notifications* and has *Réglages*, as Apple does; *Paramètres* is Android's,
   Gmail's and Outlook's. A shop is a *boutique*, and a button or a link is an infinitive.
+- **Spanish** says *tú*, and *vosotros* only to two friends together. A *paquete* has a *número de
+  seguimiento* and is collected at a *punto de recogida* or from a *taquilla* (not *locker*); *envío* is
+  the sending. A scan is an *escaneo*, a carrier a *transportista* (*el*), its depot a *centro de reparto*
+  (not *depósito*), and a parcel *sale a reparto*. Peek *avisa* and sends *notificaciones*. What has just
+  happened takes the perfect (*Peek ha añadido*, not *añadió*), and *comprobar* its object (*Peek lo
+  comprueba*). Settings are *Ajustes*; *Configuración* is Outlook's.
 - **Brazilian Portuguese** (`pt-br`) says *você*. The parcel is an *encomenda* with a *código
   de rastreamento*, ready for *retirada* at a *ponto de retirada*; a scan is a *movimentação*,
   a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*).

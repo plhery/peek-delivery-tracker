@@ -16,7 +16,7 @@ const NOTE = {
   pl: { note: 'Czytasz zapisaną kopię tej strony. Peek ma kilkuminutową przerwę techniczną, śledzenie jest wstrzymane.', back: 'Wracamy około {{time}}.' },
   ru: { note: 'Это сохранённая копия страницы. В Peek идут технические работы на несколько минут, отслеживание приостановлено.', back: 'Вернёмся примерно в {{time}}.' },
   zh: { note: '你看到的是这个页面的已存副本。Peek 正在维护，几分钟后恢复，期间暂停包裹跟踪。', back: '预计 {{time}} 左右恢复。' },
-  uk: { note: 'Це збережена копія сторінки. Peek на технічному обслуговуванні кілька хвилин, відстеження призупинено.', back: 'Повернемося приблизно о {{time}}.' },
+  uk: { note: 'Це збережена копія сторінки. У Peek технічні роботи на кілька хвилин, відстеження призупинено.', back: 'Повернемося приблизно о {{time}}.' },
 };
 
 const API = {
@@ -30,7 +30,7 @@ const API = {
   pl: 'Peek ma kilkuminutową przerwę techniczną. Spróbuj ponownie za chwilę.',
   ru: 'В Peek идут технические работы на несколько минут. Попробуйте чуть позже.',
   zh: 'Peek 正在维护，几分钟后恢复，请稍后再试。',
-  uk: 'Peek на технічному обслуговуванні кілька хвилин. Спробуйте трохи згодом.',
+  uk: 'У Peek технічні роботи на кілька хвилин. Спробуйте трохи згодом.',
 };
 
 function clock(iso, lang, timeZone) {

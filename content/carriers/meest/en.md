@@ -123,7 +123,7 @@ Call +1 862-682-4224 (US), +1-800-361-7345 (Canada), +44 330 533 0230 (UK) or +4
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – English tracking box
 - [Meest International](https://international.meest.com/) – cross-border delivery for online shops
 - [Meest International: Contact Us](https://international.meest.com/en/contact-us) – contact form, Warsaw
-- [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 working days' free storage, daily fee, return from partner branches
+- [Meest: Правила пересилання по Україні](https://ua.meest.com/ukraine-shipping-rules) – 5 working days' free storage, daily fee, return from partner branches
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – who may claim, deadlines
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – phone, email, hours

@@ -114,7 +114,7 @@ Nie w trackerze WWW FAN, który wymaga AWB lub referencji. Zapytaj sklep, otwór
 :::sources
 - [FAN Courier: AWB Tracking](https://www.fancourier.ro/en/awb-track/) – formularz, komunikaty, etykiety statusów, ostrzeżenie przed oszustwami
 - [FAN Courier: Tracking AWB](https://www.fancourier.ro/awb-tracking/) – rumuńskie opisy, zmiana języka, komunikaty FANbox i Collect Point
-- [FAN Courier: skrypt strony śledzenia](https://www.fancourier.ro/wp-content/themes/fancourier/dist/tracking-DIhaHmX7.js) – etapy, linia statusu, ukryte kroki, AWB zwrotny
+- [FAN Courier: skrypt strony śledzenia](https://www.fancourier.ro/awb-tracking/) – etapy, linia statusu, ukryte kroki, AWB zwrotny
 - [FAN Courier: F.A.Q.](https://www.fancourier.ro/en/faq/) – AWB, zlecenie odbioru, SMS, przekierowanie, FANbox tego samego dnia, PIN, płatność, szkody, MEEST, FANbox, Collect Point, lokalizacje, e-maile
 - [FAN Courier: F.A.Q. (rumuński)](https://www.fancourier.ro/f-a-q/) – Collect Point 7 dni
 - [FAN Courier: Contact](https://www.fancourier.ro/en/contact-us/) – telefony, godziny, e-maile, ȘteFAN

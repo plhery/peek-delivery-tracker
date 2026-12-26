@@ -79,7 +79,6 @@ Laut den Seiten von ZTO International:
 - **Festlandchina:** 95311 (nach der Ansage nach internationalen Anfragen fragen). Business-Hotline: 021-59804505. Montag bis Sonntag 08:30–17:30 Uhr Pekinger Zeit.
 - **Kambodscha:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 oder 0236715000, 08:30–17:30 Uhr Ortszeit.
 - **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 oder 020-76596666.
-- **Südkorea (Pakete nach China):** Service-Hotline 010-5729-1681.
 
 In der Fußzeile von `www.ztoglobal.com` steht außerdem „Online Customer Service“ bereit.
 
@@ -107,12 +106,12 @@ Dein Paket hat eine ZTO-Station oder ein Drehkreuz verlassen. Das ist kein Zolls
 
 ### Wie lautet die Telefonnummer von ZTO International?
 
-In Festlandchina 95311 (nach der Ansage nach internationalen Anfragen fragen; täglich 08:30–17:30 Uhr Pekinger Zeit). Die Nummern für Kambodscha, Laos und Südkorea stehen oben.
+In Festlandchina 95311 (nach der Ansage nach internationalen Anfragen fragen; täglich 08:30–17:30 Uhr Pekinger Zeit). Die Nummern für Kambodscha und Laos stehen oben.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – internationale Sparte von ZTO Express, gegründet 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – internationale Sparte von ZTO Express, Börsennotierungen in New York und Hongkong
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – Zustellnetze und Telefonnummern in Kambodscha und Laos, Hotline für Südkorea; 95311
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – Zustellnetze und Telefonnummern in Kambodscha und Laos; 95311
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – Laufzeiten in Werktagen je Dienst und Land
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 und 1210, persönliche Sendungen und Ausweis, Steuerfreibetrag, EMS-Route
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – Lager in China, Hongkong und im Ausland

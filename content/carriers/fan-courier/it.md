@@ -114,7 +114,7 @@ Non sul tracker web di FAN, che richiede l'AWB o un riferimento. Chiedi al negoz
 :::sources
 - [FAN Courier: AWB Tracking](https://www.fancourier.ro/en/awb-track/) – modulo, messaggi, etichette di stato, avviso frodi
 - [FAN Courier: Tracking AWB](https://www.fancourier.ro/awb-tracking/) – testi in rumeno, cambio lingua, messaggi FANbox e Collect Point
-- [FAN Courier: script pagina tracking](https://www.fancourier.ro/wp-content/themes/fancourier/dist/tracking-DIhaHmX7.js) – tappe, riga stato, passaggi nascosti, AWB di reso
+- [FAN Courier: script pagina tracking](https://www.fancourier.ro/awb-tracking/) – tappe, riga stato, passaggi nascosti, AWB di reso
 - [FAN Courier: F.A.Q.](https://www.fancourier.ro/en/faq/) – AWB, ordine ritiro, SMS, reindirizzamento, FANbox in giornata, PIN, pagamento, danni, MEEST, FANbox, Collect Point, sedi, e-mail
 - [FAN Courier: F.A.Q. (rumeno)](https://www.fancourier.ro/f-a-q/) – Collect Point 7 giorni
 - [FAN Courier: Contact](https://www.fancourier.ro/en/contact-us/) – telefoni, orari, e-mail, ȘteFAN

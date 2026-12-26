@@ -112,7 +112,7 @@ Não no rastreador da FAN, que exige o AWB ou uma referência. Peça à loja, ab
 :::sources
 - [FAN Courier: AWB Tracking](https://www.fancourier.ro/en/awb-track/) – formulário, mensagens, rótulos de status e alerta de fraude
 - [FAN Courier: Tracking AWB](https://www.fancourier.ro/awb-tracking/) – rótulos em romeno, troca de idioma, mensagens de FANbox e Collect Point
-- [FAN Courier: tracking page script](https://www.fancourier.ro/wp-content/themes/fancourier/dist/tracking-DIhaHmX7.js) – marcos, linha de status, etapas ocultas e AWB de devolução
+- [FAN Courier: tracking page script](https://www.fancourier.ro/awb-tracking/) – marcos, linha de status, etapas ocultas e AWB de devolução
 - [FAN Courier: F.A.Q.](https://www.fancourier.ro/en/faq/) – AWB, pedido de coleta, SMS, redirecionamento, FANbox no mesmo dia, PIN, pagamento, avaria, MEEST, FANbox, Collect Point, locais e e-mails
 - [FAN Courier: F.A.Q. (Romanian)](https://www.fancourier.ro/f-a-q/) – Collect Point 7 dias
 - [FAN Courier: Contact](https://www.fancourier.ro/en/contact-us/) – telefones, horários, e-mail e ȘteFAN

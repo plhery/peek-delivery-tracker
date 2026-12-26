@@ -112,7 +112,7 @@ Peek 会显示 FAN 的每一条扫描记录及其所在城镇和时间。FAN 的
 :::sources
 - [FAN Courier: AWB Tracking](https://www.fancourier.ro/en/awb-track/) – 查询表单、提示语、状态标签与防诈骗提醒
 - [FAN Courier: Tracking AWB](https://www.fancourier.ro/awb-tracking/) – 罗马尼亚语标签、语言切换、FANbox 与 Collect Point 提示
-- [FAN Courier: tracking page script](https://www.fancourier.ro/wp-content/themes/fancourier/dist/tracking-DIhaHmX7.js) – 阶段节点、状态行、签收后隐藏条目与退件 AWB
+- [FAN Courier: tracking page script](https://www.fancourier.ro/awb-tracking/) – 阶段节点、状态行、签收后隐藏条目与退件 AWB
 - [FAN Courier: F.A.Q.](https://www.fancourier.ro/en/faq/) – AWB、预约取件、短信、改派、当日转投 FANbox、PIN 码、付款、破损、MEEST、FANbox、Collect Point、网点与邮箱
 - [FAN Courier: F.A.Q. (Romanian)](https://www.fancourier.ro/f-a-q/) – Collect Point 保留 7 天
 - [FAN Courier: Contact](https://www.fancourier.ro/en/contact-us/) – 客服电话、时间、邮箱与 ȘteFAN

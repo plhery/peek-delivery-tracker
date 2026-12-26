@@ -110,7 +110,7 @@ Laut Meest America beginnt sie meist mit einem Buchstabencode gefolgt von Ziffer
 - [Meest UK: Contact Center](https://uk.meest.com/contact-center) – Telefon, help.uk@meest.com, britische Geschäftszeiten
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – englisches Tracking-Feld
 - [Meest International: Contact Us](https://international.meest.com/en/contact-us) – Meest International Sp. z o.o. in Warschau, pl.sales@meest.com, Kontaktformular
-- [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 Werktage kostenlose Lagerung, Tagesgebühr, Rücksendung bei Partnerfilialen
+- [Meest: Правила пересилання по Україні](https://ua.meest.com/ukraine-shipping-rules) – 5 Werktage kostenlose Lagerung, Tagesgebühr, Rücksendung bei Partnerfilialen
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – Anspruchsberechtigte, Fristen von 6 Monaten und 7 Tagen
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – Telefon, info@meestpost.com, CET-Zeiten

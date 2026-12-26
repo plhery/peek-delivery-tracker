@@ -76,7 +76,7 @@ Em compras feitas fora da UE e enviadas para a UE, incide desde 1º de julho de 
 Números publicados nas páginas por país de tnt.com:
 
 - **Reino Unido:** 0800 100 600, segunda a sexta das 8h às 18h e sábado das 8h às 13h.
-- **Irlanda:** +353 818 400 600.
+- **Irlanda:** 1800 535 800.
 - **Austrália:** 13 11 50, segunda a sexta das 8h às 18h e sábado das 8h às 12h.
 - **Estados Unidos e Canadá:** 1-800-558-5555 (tnt.com informa que a TNT opera como FedEx nesses países).
 - **Outros países:** a página de ajuda do site tnt.com do seu país informa o telefone local.

@@ -76,7 +76,7 @@ For parcels bought from outside the EU and sent into the EU, a flat €3 customs
 As read on tnt.com's country pages on 23 October 2026:
 
 - **United Kingdom:** 0800 100 600. Monday to Friday 08:00 to 18:00, Saturday 08:00 to 13:00.
-- **Ireland:** +353 818 400 600.
+- **Ireland:** 1800 535 800.
 - **Australia:** 13 11 50. Monday to Friday 08:00 to 18:00, Saturday 08:00 to 12:00.
 - **United States and Canada:** 1-800-558-5555. tnt.com says TNT is operating as FedEx there.
 - **Elsewhere:** the support page of your country's tnt.com site lists the national number.

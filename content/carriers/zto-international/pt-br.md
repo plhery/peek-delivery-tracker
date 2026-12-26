@@ -79,7 +79,6 @@ Canais divulgados pela ZTO International:
 - **China continental:** 95311 (após a gravação, solicite atendimento internacional); linha comercial 021-59804505. Segunda a domingo, das 8h30 às 17h30 (horário de Pequim).
 - **Camboja:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 ou 0236715000, das 8h30 às 17h30 (horário do Camboja).
 - **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 ou 020-76596666.
-- **Coreia do Sul (envios para a China):** linha de atendimento 010-5729-1681.
 
 O rodapé de www.ztoglobal.com oferece ainda o recurso "Online Customer Service".
 
@@ -107,12 +106,12 @@ Significa que sua encomenda saiu de uma estação ou hub da ZTO. Não é etapa a
 
 ### Qual é o telefone da ZTO International?
 
-Na China continental, ligue para 95311 e peça o canal internacional após o menu de voz. Os telefones do Camboja, do Laos e da Coreia do Sul estão listados acima.
+Na China continental, ligue para 95311 e peça o canal internacional após o menu de voz. Os telefones do Camboja e do Laos estão listados acima.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – braço internacional da ZTO Express, criado em 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – braço internacional da ZTO Express, listagem nas bolsas de Nova York e Hong Kong
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – redes e telefones no Camboja e no Laos, linha para a Coreia do Sul; 95311
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – redes e telefones no Camboja e no Laos; 95311
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – prazos em dias úteis por serviço e país
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 e 1210, itens pessoais e documento de identidade, isenção de impostos, rota EMS
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – armazéns na China, em Hong Kong e no exterior

@@ -115,7 +115,7 @@ A Meest America diz que ele geralmente começa com um código de letras seguido 
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – caixa de rastreamento em inglês
 - [Meest International](https://international.meest.com/) – entregas internacionais para lojas virtuais
 - [Meest International: Contact Us](https://international.meest.com/en/contact-us) – formulário de contato, Varsóvia
-- [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 dias úteis de guarda gratuita, taxa diária, devolução em agências parceiras
+- [Meest: Правила пересилання по Україні](https://ua.meest.com/ukraine-shipping-rules) – 5 dias úteis de guarda gratuita, taxa diária, devolução em agências parceiras
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – quem pode pedir indenização, prazos
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – telefone, e-mail, horários

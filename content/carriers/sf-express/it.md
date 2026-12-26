@@ -84,7 +84,7 @@ Sulla pagina mondiale dei contatti di SF International sono elencate tra le altr
 
 - **Cina continentale**: `95338`, dall’estero `+86 755 95338`, tutti i giorni dalle 8:00 alle 21:00 (dalle 9:00 alle 20:00 per E-Parcel ed E-Commerce Express).
 - **Hong Kong**: `273 00 273`, dall’estero `+852 2730 0273`, dal lunedì al venerdì dalle 8:00 alle 20:30, fine settimana e festivi dalle 8:00 alle 20:00.
-- **Taiwan**: `412 8830` (anteponendo `02` da cellulare), dall’estero secondo SF `+886 412 8830`, dal lunedì al venerdì dalle 8:00 alle 20:00 e il sabato dalle 8:00 alle 17:30.
+- **Taiwan**: `412 8830` (anteponendo `02` da cellulare), dall’estero secondo SF `+886 2 2192 6063`, dal lunedì al venerdì dalle 8:00 alle 20:00 e il sabato dalle 8:00 alle 17:30.
 
 Tieni a portata di mano il numero di lettera di vettura. Per domande sull’ordine o sul rimborso rivolgiti direttamente al venditore.
 

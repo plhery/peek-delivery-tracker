@@ -82,7 +82,7 @@ En la página mundial de contacto de SF International aparecen además estas lí
 
 - **China continental**: `95338`, o `+86 755 95338` desde el extranjero, todos los días de 8:00 a 21:00 (de 9:00 a 20:00 para E-Parcel y E-Commerce Express).
 - **Hong Kong**: `273 00 273`, o `+852 2730 0273`, de lunes a viernes de 8:00 a 20:30, fines de semana y festivos de 8:00 a 20:00.
-- **Taiwán**: `412 8830` (marcando `02` delante desde móvil), o `+886 412 8830` desde fuera según SF, de lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 17:30.
+- **Taiwán**: `412 8830` (marcando `02` delante desde móvil), o `+886 2 2192 6063` desde fuera según SF, de lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 17:30.
 
 Ten a mano el número de guía. Para gestiones del pedido o reembolsos, dirígete al vendedor.
 
@@ -116,7 +116,7 @@ En Península, Baleares y Canarias, los envíos de comercio electrónico desde f
 
 ### ¿Cuál es el teléfono de SF Express y a quién reclamo si se pierde?
 
-La web europea de SF International no publica teléfono local para España ni Latinoamérica, sino un WhatsApp europeo (`+31 6 43249528`, lunes a viernes de 9:00 a 17:00), además de las líneas internacionales en China (`+86 755 95338`), Hong Kong (`+852 2730 0273`) y Taiwán (`+886 412 8830`). En compras en línea reclama primero al vendedor: en la UE responde del envío hasta que lo recibes y dispone por defecto de 30 días para entregarlo.
+La web europea de SF International no publica teléfono local para España ni Latinoamérica, sino un WhatsApp europeo (`+31 6 43249528`, lunes a viernes de 9:00 a 17:00), además de las líneas internacionales en China (`+86 755 95338`), Hong Kong (`+852 2730 0273`) y Taiwán (`+886 2 2192 6063`). En compras en línea reclama primero al vendedor: en la UE responde del envío hasta que lo recibes y dispone por defecto de 30 días para entregarlo.
 
 :::sources
 - [Comisión Europea: EU customs reform (en inglés)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – arancel de 3 € hasta 150 € desde el 1 de julio de 2026 y tasa de gestión de 2 € desde el 1 de noviembre de 2026

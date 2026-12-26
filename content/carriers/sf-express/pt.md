@@ -82,7 +82,7 @@ Na página mundial de contactos da SF International constam entre outras estas l
 
 - **China continental**: `95338`, ou `+86 755 95338` a partir do estrangeiro, todos os dias das 8:00 às 21:00 (das 9:00 às 20:00 para E-Parcel e E-Commerce Express).
 - **Hong Kong**: `273 00 273`, ou `+852 2730 0273`, de segunda a sexta-feira das 8:00 às 20:30, fins de semana e feriados das 8:00 às 20:00.
-- **Taiwan**: `412 8830` (marcando `02` antes a partir de telemóvel), ou `+886 412 8830` do estrangeiro segundo a SF, de segunda a sexta-feira das 8:00 às 20:00 e ao sábado das 8:00 às 17:30.
+- **Taiwan**: `412 8830` (marcando `02` antes a partir de telemóvel), ou `+886 2 2192 6063` do estrangeiro segundo a SF, de segunda a sexta-feira das 8:00 às 20:00 e ao sábado das 8:00 às 17:30.
 
 Tem à mão o número da carta de porte. Para questões sobre a compra ou reembolso, fala diretamente com o vendedor.
 

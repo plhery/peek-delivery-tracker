@@ -82,7 +82,7 @@ Auf der weltweiten Kontaktseite von SF International stehen unter anderem diese 
 
 - **Festlandchina**: 95338, aus dem Ausland +86 755 95338, täglich 8:00 bis 21:00 Uhr (für E-Parcel und E-Commerce Express 9:00 bis 20:00 Uhr).
 - **Hongkong**: 273 00 273, aus dem Ausland +852 2730 0273, Montag bis Freitag 8:00 bis 20:30 Uhr, am Wochenende und an Feiertagen 8:00 bis 20:00 Uhr.
-- **Taiwan**: 412 8830 (vom Handy mit 02 davor), aus dem Ausland laut SF +886 412 8830, Montag bis Freitag 8:00 bis 20:00 Uhr, Samstag 8:00 bis 17:30 Uhr.
+- **Taiwan**: 412 8830 (vom Handy mit 02 davor), aus dem Ausland laut SF +886 2 2192 6063, Montag bis Freitag 8:00 bis 20:00 Uhr, Samstag 8:00 bis 17:30 Uhr.
 
 Halte die Frachtbriefnummer bereit. Für die Bestellung selbst frag den Händler.
 

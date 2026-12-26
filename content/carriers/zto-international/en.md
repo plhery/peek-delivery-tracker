@@ -3,7 +3,7 @@ title: ZTO International tracking: 771 numbers and statuses
 description: Track a ZTO International (ZTO Global) parcel to Southeast Asia or into China: the 771 number, what each status means, delivery, customs and contacts.
 slug: zto-international-tracking
 published: 2026-10-28
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 ZTO International (中通国际), which calls itself ZTO Global Logistics in English, is the international arm of the Chinese express company ZTO Express. It carries parcels both ways: from China to Southeast Asia, where it runs its own delivery companies, and from its warehouses abroad into China. Track a parcel on [ZTO's mobile tracker](https://m.ztoglobal.com/?path=Search&lang=en) or in the box above. The same number usually follows it to the door.
@@ -79,7 +79,6 @@ ZTO International lists:
 - **Mainland China:** 95311; after the voice prompt, ask for international queries. Business line 021-59804505. Monday to Sunday, 8:30 to 17:30 Beijing time.
 - **Cambodia:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 or 0236715000, 8:30 to 17:30 Cambodia time.
 - **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 or 020-76596666.
-- **South Korea (parcels to China):** service hotline 010-5729-1681.
 
 The footer of www.ztoglobal.com also offers "Online Customer Service".
 
@@ -107,12 +106,12 @@ Your parcel left a ZTO station or hub. It's not a customs step: ZTO words every 
 
 ### What is ZTO International's phone number?
 
-95311 in mainland China: ask for international queries after the voice prompt. The lines for Cambodia, Laos and South Korea are listed above.
+95311 in mainland China: ask for international queries after the voice prompt. The lines for Cambodia and Laos are listed above.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express's international window, set up in 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – international window of ZTO Express, New York and Hong Kong listings
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – networks and phone numbers in Cambodia and Laos, hotline for South Korea; 95311
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – networks and phone numbers in Cambodia and Laos; 95311
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – working days by service and country
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 and 1210, personal items and ID, tax exemption, EMS route
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – warehouses in China, Hong Kong and abroad

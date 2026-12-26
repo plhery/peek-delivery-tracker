@@ -81,7 +81,7 @@ Secondo le pagine ufficiali di contatto di TNT:
 
 - **Italia (FedEx Express Italy S.r.l.):** `02.36017467` (`+39 02 36017467` dall'estero), attivo dal lunedì al venerdì dalle 8:30 alle 18:30 da fisso e mobile alla tariffa del proprio operatore telefonico, con operatori che rispondono dall'Italia; numero verde gratuito dall'Italia `800.123.868` per reclami formali, quotazioni e tempi di consegna; modulo gratuito [Contattaci online](https://www.tnt.com/express/it_it/site/support/numero-unico.html) attivo 24 ore su 24, 7 giorni su 7.
 - **Svizzera italiana (TNT Switzerland):** `0800 55 55 55` e modulo di messaggio sulla [pagina Servizio Clienti svizzera](https://www.tnt.com/express/it_ch/site/support.html).
-- **Regno Unito e altri Paesi:** `0800 100 600` nel Regno Unito, `+353 818 400 600` in Irlanda, `1-800-558-5555` negli USA e in Canada.
+- **Regno Unito e altri Paesi:** `0800 100 600` nel Regno Unito, `1800 535 800` in Irlanda, `1-800-558-5555` negli USA e in Canada.
 
 ## Seguire una spedizione TNT con Peek
 

@@ -85,7 +85,7 @@ La page mondiale de contact de SF International indique par ailleurs ces lignes 
 - **Canada** : `1 289 203 2630` (depuis l’étranger `+1 289 203 2630`), du lundi au vendredi de 9 h 00 à 17 h 30 heure de l’Est (EST), fermé le week-end et les jours fériés.
 - **Chine continentale** : `95338`, ou `+86 755 95338` depuis l’étranger, tous les jours de 8 h 00 à 21 h 00, ou de 9 h 00 à 20 h 00 pour l’E-Parcel et l’E-Commerce Express (UTC+8, soit 7 heures d’avance sur Paris, Bruxelles et Genève en hiver, 6 en été).
 - **Hong Kong** : `273 00 273`, ou `+852 2730 0273`, du lundi au vendredi de 8 h 00 à 20 h 30, week-ends et jours fériés de 8 h 00 à 20 h 00.
-- **Taïwan** : `412 8830` (composer le `02` devant depuis un mobile), ou `+886 412 8830` depuis l’étranger selon SF, du lundi au vendredi de 8 h 00 à 20 h 00 et le samedi de 8 h 00 à 17 h 30.
+- **Taïwan** : `412 8830` (composer le `02` devant depuis un mobile), ou `+886 2 2192 6063` depuis l’étranger selon SF, du lundi au vendredi de 8 h 00 à 20 h 00 et le samedi de 8 h 00 à 17 h 30.
 
 Garde ton numéro de bordereau sous la main. Pour toute question sur la commande elle-même, adresse-toi au vendeur.
 

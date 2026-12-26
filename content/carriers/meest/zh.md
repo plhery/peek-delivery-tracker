@@ -115,7 +115,7 @@ Meest America 说明，单号通常以字母代码开头后接数字，位于发
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – 英文查询框
 - [Meest International](https://international.meest.com/) – 面向网店的跨境派送
 - [Meest International: Contact Us](https://international.meest.com/en/contact-us) – 联系表单、华沙
-- [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 免费保管 5 个工作日、超期按天收费、合作网点退件
+- [Meest: Правила пересилання по Україні](https://ua.meest.com/ukraine-shipping-rules) – 免费保管 5 个工作日、超期按天收费、合作网点退件
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska、Meest Group、1989 年
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – 索赔主体与时限
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – 电话、邮箱、时间

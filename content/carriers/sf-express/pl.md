@@ -76,7 +76,7 @@ Według europejskiej strony kontaktowej SF International przewoźnik nie prowadz
 
 - **Chiny kontynentalne:** `95338` (z zagranicy `+86 755 95338`), codziennie `08:00–21:00`, a dla E-Parcel i E-Commerce Express `09:00–20:00` czasu chińskiego (`UTC+8`, czyli o 7 godzin później niż w Polsce zimą i o 6 godzin latem).
 - **Hongkong:** `273 00 273` (`+852 2730 0273`), pon.–pt. `08:00–20:30`, weekendy i święta `08:00–20:00`.
-- **Tajwan:** `412 8830` (z telefonu komórkowego z prefiksem `02`, z zagranicy `+886 412 8830`), pon.–pt. `08:00–20:00`, sobota `08:00–17:30`.
+- **Tajwan:** `412 8830` (z telefonu komórkowego z prefiksem `02`, z zagranicy `+886 2 2192 6063`), pon.–pt. `08:00–20:00`, sobota `08:00–17:30`.
 
 Strony SF przywołane w tym poradniku: na `www.sf-express.com` zakładki „About SF” i „Track & Trace”; na `htm.sf-express.com` wyszukiwarka dla Tajwanu; na `www.sf-international.com` strony „Company Profile”, „Tracking”, „Contact Us” (świat i Europa), „E-Parcel”, „E-Commerce Express”, „Address Correction Service” oraz „Terms and Conditions of Waybill (Chinese Mainland to Overseas Countries)”.
 

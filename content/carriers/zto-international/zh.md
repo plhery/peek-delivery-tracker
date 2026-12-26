@@ -79,7 +79,6 @@ updated: 2026-12-26
 - **中国内地：** 95311（语音提示后按指引转接国际件查询），商务热线 021-59804505，服务时间为周一至周日北京时间 8:30 至 17:30。
 - **柬埔寨：** [柬埔寨中通](https://kh.zto.com/kh/contents/82/615.html) 066666088 或 0236715000，服务时间为柬埔寨时间 8:30 至 17:30。
 - **老挝：** [老挝中通](https://laos.zto.com/la/contents/119/781.html) 020-52452001 或 020-76596666。
-- **韩国（发往中国包裹）：** 服务热线 010-5729-1681。
 
 www.ztoglobal.com 页脚还提供“Online Customer Service”在线客服入口。
 
@@ -107,12 +106,12 @@ Peek 读取中通国际自己的查询页：每条记录的地点取自中通中
 
 ### 中通国际的客服电话是多少？
 
-中国内地请拨打 95311，听语音提示后转接国际件查询；柬埔寨、老挝及韩国的号码均列于上方联系方式部分。
+中国内地请拨打 95311，听语音提示后转接国际件查询；柬埔寨和老挝的号码均列于上方联系方式部分。
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express 的国际业务窗口、2014 年成立
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – ZTO Express 的国际业务窗口、纽约与香港上市
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: 联系我们](https://kh.zto.com/kh/contents/82/615.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – 柬埔寨与老挝派送网络及电话、韩国服务热线；95311
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: 联系我们](https://kh.zto.com/kh/contents/82/615.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – 柬埔寨与老挝派送网络及电话；95311
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – 各产品发往各国的时效（工作日）
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 与 1210、个人物品与身份证、免税额度、EMS 渠道
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – 中国内地、香港及海外仓库

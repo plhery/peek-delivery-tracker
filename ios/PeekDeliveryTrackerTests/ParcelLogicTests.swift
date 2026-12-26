@@ -10478,6 +10478,37 @@ extension ParcelLogicTests {
         XCTAssertNil(host.presentedViewController, "The bubble stayed over the deliveries")
     }
 
+    /// A card of the list is read whole, the first one and the smaller ones after it, with or without the swipe: its
+    /// carrier, its parcel's name and its status in one go, after "New update" while it is marked.
+    @MainActor func testEveryCardOfTheListIsReadWhole() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.isHidden = false
+        defer { window.isHidden = true; window.rootViewController = nil }
+        let id = UUID()
+        var parcel = Parcel(id: id, trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "In transit",
+                                               occurredAt: "2026-12-02T09:00:00Z")]
+        for (kind, swipes) in [(ParcelListCardPicture.Kind.card, true), (.card, false), (.nextUp, true)] {
+            window.rootViewController = UIHostingController(rootView: ParcelListCardPicture(parcel: parcel, kind: kind, swipes: swipes)
+                .environmentObject(localizer))
+            let card = { self.accessibilityElements(window).first { $0.accessibilityLabel?.contains("DHL") == true } }
+            for _ in 0..<100 where card() == nil { try await Task.sleep(for: .milliseconds(50)) }
+            let heard = accessibilityLabels(window)
+            let label = try XCTUnwrap(card()?.accessibilityLabel, "\(kind) \(swipes): \(heard)")
+            XCTAssertTrue(label.contains("Desk lamp"), "\(kind) \(swipes): \(heard)")
+            XCTAssertTrue(label.contains("In transit"), "\(kind) \(swipes): \(heard)")
+            XCTAssertEqual(card()?.accessibilityTraits.contains(.button), true, "\(kind) \(swipes)")
+            XCTAssertEqual(heard.filter { $0.contains("Desk lamp") }.count, 1, "\(kind) \(swipes): \(heard)")
+        }
+    }
+
     /// A carrier's row in the picker, the row that opens it and a number's row in Add are read as one button and pressed as one.
     @MainActor func testTheCarriersRowsAreReadAndPressedAsButtons() async throws {
         let localizer = Localizer()

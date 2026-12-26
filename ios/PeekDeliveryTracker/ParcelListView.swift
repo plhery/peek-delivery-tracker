@@ -2847,17 +2847,14 @@ private struct ExperimentalParcelPassCard: View {
         } else {
             card
                 .matchedTransitionSource(id: parcel.id, in: transition)
-                #if os(macOS)
-                // Read as one before the swipe's layers go round it, as the first card is: a Mac would keep only the
-                // carrier's name.
+                // Read as one before the swipe's layers go round it, as the first card is: read after them, VoiceOver
+                // would say the carrier's name alone.
                 .accessibilityElement(children: .combine)
-                #endif
+                .newUpdateSaidFirst(marked)
                 .experimentalSwipeToArchive(
                     title: localizer.text(swipeAction.titleKey), kind: swipeAction, cornerRadius: 16, shadow: false,
                     onOpen: { opened() }, action: onArchive
                 )
-                .accessibilityElement(children: .combine)
-                .newUpdateSaidFirst(marked)
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
@@ -3036,12 +3033,15 @@ struct ParcelListCardPicture: View {
     /// What the list is searching for.
     var search = ""
     var kind = Kind.card
+    /// The card can be swiped left, as in the list.
+    var swipes = false
     @Namespace private var transition
 
     var body: some View {
         Group {
             switch kind {
-            case .card: ExperimentalParcelPassCard(parcel: parcel, notice: nil, transition: transition, onOpen: {}, onArchive: nil)
+            case .card: ExperimentalParcelPassCard(parcel: parcel, notice: nil, transition: transition, onOpen: {},
+                                                   onArchive: swipes ? { false } : nil)
             case .nextUp: ExperimentalNextDeliveryPass(parcel: parcel, transition: transition, onOpen: {}, onArchive: { false })
             case .archived: ExperimentalArchivedParcelRow(parcel: parcel, transition: transition, onOpen: {})
             }

@@ -129,8 +129,6 @@ struct OrderMenuButtons: View {
     var busy = false
     /// The items show their keys, on the order the keyboard acts on, while a keyboard is connected.
     var shortcuts = false
-    /// Told of each item as the menu opens with it, for those counted as shown.
-    var shown: (OrderMenuItem) -> Void = { _ in }
     let choose: (OrderMenuItem) -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -143,7 +141,6 @@ struct OrderMenuButtons: View {
                 Button(localizer.text(item.titleKey, item.titleValues), systemImage: item.symbol) { choose(item) }
                     .keyboardShortcut(shortcuts && keyboard.isConnected ? item.shortcut : nil)
                     .disabled(busy && item == .delete)
-                    .onAppear { shown(item) }
             }
         }
     }
@@ -411,12 +408,9 @@ struct OrderPage: View {
         .toolbar {
             if let order {
                 ToolbarItem(placement: .topBarTrailing) {
+                    let items = OrderMenuItem.menu(for: order, onCard: false, shopPage: store.offersShopPage(order))
                     Menu {
-                        OrderMenuButtons(items: OrderMenuItem.menu(for: order, onCard: false, shopPage: store.offersShopPage(order)),
-                                         busy: working, shortcuts: keyboard,
-                                         // The menu opened with the shop's order page in it.
-                                         shown: { if case .shopPage = $0 { ShopOrderPage.shown(.order, shop: order.fromShop) } }
-                        ) { chose($0, on: order) }
+                        OrderMenuButtons(items: items, busy: working, shortcuts: keyboard) { chose($0, on: order) }
                     } label: {
                         Image(systemName: "ellipsis")
                     }
@@ -425,6 +419,10 @@ struct OrderPage: View {
                     #if os(macOS)
                     .menuIndicator(.hidden)
                     #endif
+                    // The menu opens with the shop's order page in it.
+                    .onMenuOpen {
+                        for case .shopPage in items.joined() { ShopOrderPage.shown(.order, shop: order.fromShop) }
+                    }
                     // On an iPad the question is a popover: off the menu, as a parcel's page asks it.
                     .parcelDeleteConfirmation(isPresented: $deleting, order: true, popover: .deleteOrder) { delete(order) }
                 }

@@ -777,10 +777,11 @@ describe('FrontDoor', () => {
   });
 
   it.each([
-    [new ParcelLinkError('server'), 'Peek couldn’t look it up', 'Try again'],
-    [new ParcelLinkError('validation', { guidance: 'error.trackingNumber' }), 'Check the tracking number and selected carrier, then try again.', 'Track'],
-    [new Error('unexpected'), 'Peek couldn’t look it up', 'Try again'],
-  ])('explains a failed lookup and loses nothing: %s', async (error, message, button) => {
+    [new ParcelLinkError('server'), 'Peek couldn’t look it up', 'Try again', 'server'],
+    [new ParcelLinkError('validation', { guidance: 'error.trackingNumber' }), 'Check the tracking number and selected carrier, then try again.', 'Track', 'refused'],
+    [new Error('unexpected'), 'Peek couldn’t look it up', 'Try again', 'server'],
+  ])('explains a failed lookup, counts why and loses nothing: %s', async (error, message, button, why) => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     mocks.lookup.mockRejectedValueOnce(error);
     const { user, field } = door();
     await user.type(field, `${UPS}{Enter}`);
@@ -790,6 +791,10 @@ describe('FrontDoor', () => {
     expect(field).toBeVisible();
     await user.click(screen.getByRole('button', { name: button }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-lookup')).toEqual([
+      ['parcel-lookup', 'error', undefined, why], ['parcel-lookup', 'success'],
+    ]);
+    counted.mockRestore();
   });
 
   it('says in one word why the browser check failed with its notice, and nothing more', async () => {

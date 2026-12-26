@@ -1,5 +1,5 @@
 import type { ApiErrorResponse } from '../generated/apiContract';
-import { apiAnalyticsEvent, trackAction } from './analytics';
+import { type AddFailure, apiAnalyticsEvent, trackAction } from './analytics';
 import { CLIENT_INPUTS } from './clientInputs';
 
 export class ApiAuthenticationError extends Error {
@@ -106,15 +106,35 @@ async function performAuthenticatedFetch(
   return response;
 }
 
+/** The actions whose failure says why: a number added to an account, and an order's. */
+const SAYS_WHY = new Set(['parcel-add', 'order-number']);
+
+/** Why the server refused an Add, by its status alone but for a 409: one that names no parcel is an account that is full. */
+async function refusedAdd(response: Response): Promise<AddFailure> {
+  if (response.status === 409) {
+    const body: unknown = await response.json().catch(() => null);
+    return body && typeof body === 'object' && 'packageId' in body ? 'duplicate' : 'limit';
+  }
+  if (response.status === 429) return 'limit';
+  if (response.status === 403) return 'check';
+  return response.status >= 500 ? 'server' : 'refused';
+}
+
 /** Record one result after any auth retry; background reads are excluded. */
 export async function authenticatedFetch(path: string, auth: ApiAuth | undefined, init?: RequestInit): Promise<Response> {
   const event = apiAnalyticsEvent(path, init?.method ?? 'GET', init?.body);
   try {
     const response = await performAuthenticatedFetch(path, auth, init);
-    if (event) trackAction(event, response.ok ? (response.status === 202 ? 'accepted' : 'success') : 'error');
+    if (event && !response.ok && SAYS_WHY.has(event)) {
+      // Read from a copy, which holds up nothing: the caller reads the answer itself.
+      void refusedAdd(response.clone()).then((reason) => trackAction(event, 'error', undefined, reason));
+    } else if (event) trackAction(event, response.ok ? (response.status === 202 ? 'accepted' : 'success') : 'error');
     return response;
   } catch (error) {
-    if (event && !(error instanceof DOMException && error.name === 'AbortError')) trackAction(event, 'error');
+    if (event && !(error instanceof DOMException && error.name === 'AbortError')) {
+      const lostSession = error instanceof ApiAuthenticationError || error instanceof ApiRecentSignInError;
+      trackAction(event, 'error', undefined, SAYS_WHY.has(event) ? (lostSession ? 'signed-out' : 'offline') : undefined);
+    }
     throw error;
   }
 }

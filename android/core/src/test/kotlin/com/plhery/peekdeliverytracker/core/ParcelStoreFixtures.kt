@@ -127,6 +127,7 @@ internal fun testParcelStore(
     appNotices: AppNotices? = null,
     orders: ParcelOrdersStore? = null,
     countCheck: ((String, String?) -> Unit)? = null,
+    countFailure: ((String, String) -> Unit)? = null,
 ): ParcelStore = ParcelStore(
     configuration = configuration,
     session = session,
@@ -155,5 +156,6 @@ internal fun testParcelStore(
     noteFileContext = scope.coroutineContext[ContinuationInterceptor] ?: Dispatchers.Default,
     orders = orders,
     countCheck = countCheck ?: { event, _ -> analytics(event, null) },
+    countFailure = countFailure ?: { event, _ -> analytics(event, DeliveryAnalytics.Outcome.Error) },
 )
 

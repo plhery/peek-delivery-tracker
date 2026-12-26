@@ -1228,7 +1228,15 @@ final class ParcelStore: ObservableObject {
                 try session.checkGeneration(generation)
                 guard let followed = device.list().first(where: { $0.id == existing }) else { throw DeliveryAPIError.duplicateTracking(existing) }
                 added = followed
+            } catch {
+                // How a lookup from Add ends, as the web counts it; what Import from shops adds has counts of its own.
+                if shopSite == nil, !error.isCancellation {
+                    DeliveryAnalytics.shared.action(order == nil ? "parcel-lookup" : "order-number", .error, reason: AddFailure(error).rawValue)
+                }
+                throw error
             }
+            // An order's number is counted as the order takes it (`numbered`).
+            if shopSite == nil, order == nil { DeliveryAnalytics.shared.action("parcel-lookup", .success) }
             try session.checkGeneration(generation)
             // A package read on a shop's site is that shop's, as the server files an account's.
             if let shopSite, added.fromShop == nil, let taken = try? device.setShop(id: added.id, shop: shopSite) { added = taken }

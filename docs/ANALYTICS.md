@@ -158,6 +158,8 @@ are virtual names, never real URLs.
   opened, `error` when Peek could not read it), each with `spot` `parcel` or `order` and by shop (`reason`: a shop
   Peek knows, else `other`). A parcel's page that says where the shop's page has the parcel ("H&M says: being
   prepared") counts `shop-stage-shown` once per parcel and page load or launch, by shop.
+  "Mark as delivered" in a parcel page's ••• menu counts the same way as `parcel-mark-delivered-menu-shown`. The iPhone
+  app hears its menu open by the touch: one opened with VoiceOver, and the Mac app's, aren't counted.
   An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
   and opened (`shop-order-open`), and a parcel card's shop badge counts the same (`shop-badge-shown`,
   `shop-badge-open`), as does the badge on a parcel's page (`shop-badge-page-shown`), a shared link's included. The
@@ -402,9 +404,13 @@ path, such as `/front-door`, or an action:
    iPhone it stands for the launch.
 2. **Lookup**: on the web `parcel-lookup`, and a `door-*` action for each notice that stops
    it, which the usage dashboard's "Front door notices" table shows with the lookups that
-   followed; on the iPhone `add-parcel`. A number this browser already follows opens its parcel
-   without a lookup and counts `parcel-lookup-existing` instead. Someone signed in who adds a parcel counts `parcel-add`,
-   with outcome `error` when it fails ("Adding a parcel to an account" on the usage dashboard).
+   followed; in the apps the view `add-parcel`. A number this browser already follows opens its parcel
+   without a lookup and counts `parcel-lookup-existing` instead. Add without an account in the apps counts `parcel-lookup`
+   too, and someone signed in who adds a parcel `parcel-add`, on every platform. A failure is an `error` with why as
+   `reason`: `duplicate` (a parcel here has the number), `limit` (too many requests, the day's lookups used up or the
+   account full), `refused` (the number, link or postcode), `check` (the device's or the browser's), `signed-out`,
+   `offline` (no answer came), `server` or `other`; so does an order's number (`order-number`). The usage dashboard's
+   "Adds that failed, by reason" and "How an opened Add ends" show them.
    A carrier page's own field counts `carrier-page-lookup`, and a guide's number checker
    `guide-lookup`, as it hands the number to the landing, which then counts one of the two.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.
@@ -434,8 +440,6 @@ Gaps:
 
 - Web and iPhone are separate properties, so nothing joins one person across them, or
   across browsers and devices.
-- A visitor's lookup on the iPhone sends nothing, so `add-parcel` doesn't say whether it
-  found the parcel.
 - A parcel page opened from a share and one reached by a lookup are the same `parcel-link`;
   only a `parcel-lookup` just before tells them apart.
 - `parcel-link-keep` counts requests, not parcels: one keeps the parcel on its page, one

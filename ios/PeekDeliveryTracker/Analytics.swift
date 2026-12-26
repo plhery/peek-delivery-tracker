@@ -43,6 +43,45 @@ struct AnalyticsCatalog: Decodable {
     }
 }
 
+/// Why adding a number failed, as one fixed word (docs/ANALYTICS.md): never the service's message, which can hold more.
+enum AddFailure: String {
+    /// A parcel here has the number already.
+    case duplicate
+    /// Too many requests, the day's lookups or allowance used up, or as many parcels as an account holds.
+    case limit
+    /// The service takes no such number, link or postcode.
+    case refused
+    /// The device's or the browser's check didn't pass.
+    case check
+    case signedOut = "signed-out"
+    /// No answer came: the device is offline, or the line or the server is down.
+    case offline
+    /// The service answered that it failed, or something in front of it did.
+    case server
+    case other
+
+    /// The actions that carry it: a number added to an account, one looked up without an account, and an order's.
+    static let events: Set<String> = ["parcel-add", "parcel-lookup", "order-number"]
+
+    /// `status`: the answer's, where the error keeps only its message.
+    init(_ error: Error, status: Int? = nil) {
+        self = switch error {
+        case _ where error.isUnanswered: .offline
+        case is ServerDown: .server
+        case is DeviceLookupsSpent: .limit
+        case is NativeVerificationFailed: .check
+        case DeliveryAPIError.duplicateTracking: .duplicate
+        case DeliveryAPIError.rateLimited, DeliveryAPIError.allowanceUsed: .limit
+        case DeliveryAPIError.authenticationExpired: .signedOut
+        case DeliveryAPIError.invalidResponse: .server
+        // A 409 that names no parcel is an account with as many as it holds.
+        case DeliveryAPIError.service: status == 409 ? .limit : (status ?? 400) >= 500 ? .server : .refused
+        case DeliveryAPIError.serviceFailed(let status): status >= 500 ? .server : .refused
+        default: .other
+        }
+    }
+}
+
 /// The counting id (docs/ANALYTICS.md): a random UUID this device keeps to tell installs that
 /// come back from one-time ones. It is sent alone to /api/public/seen, at most once a UTC day and again once the reader
 /// signs in, and a new one replaces it after 13 months.

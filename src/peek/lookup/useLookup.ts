@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { trackAction } from '../../lib/analytics';
+import { type AddFailure, trackAction } from '../../lib/analytics';
 import { useDevicePostcode } from '../../lib/devicePostcode';
 import { countHouseNumberGiven } from '../../lib/houseNumberAsk';
 import type { GivenPostcode } from '../../lib/postcodeMemory';
@@ -29,6 +29,11 @@ function troubleOf(error: unknown, now: number): LookupTrouble {
   if (error.kind === 'validation') return { kind: 'validation', message: parcelLinkErrorKey(error) };
   return { kind: 'server' };
 }
+
+/** A lookup's trouble as `parcel-lookup` names it, in the words of every failed Add ([ANALYTICS.md](../../../docs/ANALYTICS.md)). */
+const WHY: Record<LookupTrouble['kind'], AddFailure> = {
+  burst: 'limit', daily: 'limit', offline: 'offline', server: 'server', verification: 'check', validation: 'refused',
+};
 
 const still = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 const NO_PARCELS: DeviceParcel[] = [];
@@ -149,8 +154,9 @@ export function useLookup(
           if (!controller.signal.aborted) handOver = setTimeout(() => dispatch({ type: 'done' }), HAND_OVER_MS);
         }, (error: unknown) => {
           if (controller.signal.aborted) return;
-          trackAction(action, 'error');
-          dispatch({ type: 'failed', trouble: troubleOf(error, Date.now()) });
+          const trouble = troubleOf(error, Date.now());
+          trackAction(action, 'error', undefined, key ? undefined : WHY[trouble.kind]);
+          dispatch({ type: 'failed', trouble });
         });
       }
     }

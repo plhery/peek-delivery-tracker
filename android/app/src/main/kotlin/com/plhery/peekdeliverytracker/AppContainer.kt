@@ -364,7 +364,7 @@ class AppContainer(
     /** The account's service, which the parcels and the friends ask (`DeliveryAPIClient`). */
     private val api = DeliveryApiClient(
         configuration, session, transport, verification, deviceName = Device.name, region = Device::region,
-        analytics = analytics::action, notices = appNotices,
+        analytics = { event, outcome, reason -> analytics.action(event, outcome, reason = reason) }, notices = appNotices,
     )
 
     /**
@@ -421,6 +421,7 @@ class AppContainer(
             appNotices = appNotices,
             orders = parcelOrders,
             countCheck = { event, reason -> analytics.action(event, reason = reason) },
+            countFailure = { event, reason -> analytics.action(event, DeliveryAnalytics.Outcome.Error, reason = reason) },
         )
     }
 

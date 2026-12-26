@@ -1,7 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { trackAction } from './analytics';
 import { ApiAuthenticationError, ApiRecentSignInError, authenticatedFetch } from './apiClient';
 
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+vi.mock('./analytics', async (original) => ({ ...await original<typeof import('./analytics')>(), trackAction: vi.fn() }));
+
+afterEach(() => { vi.mocked(trackAction).mockClear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 it.each(['token', 'request', 'refresh'])('bounds a stalled %s without signing out a recoverable session', async (stage) => {
   vi.useFakeTimers();
@@ -98,4 +101,41 @@ it('reads a refusal with another code, or none readable, as a lost session', asy
       .rejects.toBeInstanceOf(ApiAuthenticationError);
     expect(onAuthenticationFailure).toHaveBeenCalledOnce();
   }
+});
+
+const add = { method: 'POST', body: '{}' };
+
+it.each([
+  ['duplicate', 409, { error: 'This tracking number is already in your delivery box', packageId: 'p1' }],
+  ['limit', 409, { error: 'Your delivery box has reached its parcel limit' }],
+  ['limit', 429, { error: 'Too many requests. Try again shortly.' }],
+  ['check', 403, { error: 'Please verify this device and try again.' }],
+  ['refused', 400, { error: 'Enter a valid tracking number' }],
+  ['server', 502, { error: 'The delivery database is temporarily unavailable' }],
+])('counts a failed Add with one fixed word: %s for a %i', async (reason, status, body) => {
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(body, { status })));
+  const response = await authenticatedFetch('/api/packages', undefined, add);
+  // The answer stays whole for the caller.
+  expect(await response.json()).toEqual(body);
+  await vi.waitFor(() => expect(trackAction).toHaveBeenCalledOnce());
+  expect(trackAction).toHaveBeenCalledWith('parcel-add', 'error', undefined, reason);
+});
+
+it('counts an Add that got no answer as offline, and one the reader left not at all', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch'); }));
+  await expect(authenticatedFetch('/api/orders/o1/number', undefined, add)).rejects.toThrow(TypeError);
+  expect(trackAction).toHaveBeenCalledWith('order-number', 'error', undefined, 'offline');
+  vi.mocked(trackAction).mockClear();
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new DOMException('Aborted', 'AbortError'); }));
+  await expect(authenticatedFetch('/api/packages', undefined, add)).rejects.toThrow('Aborted');
+  expect(trackAction).not.toHaveBeenCalled();
+});
+
+it('gives no reason for other actions, nor for an Add that worked', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'Not found' }, { status: 404 })));
+  await authenticatedFetch('/api/packages/p1', undefined, { method: 'DELETE' });
+  expect(trackAction).toHaveBeenLastCalledWith('parcel-archive', 'error');
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({}, { status: 201 })));
+  await authenticatedFetch('/api/packages', undefined, add);
+  expect(trackAction).toHaveBeenLastCalledWith('parcel-add', 'success');
 });

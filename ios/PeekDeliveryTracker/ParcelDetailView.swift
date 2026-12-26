@@ -185,24 +185,14 @@ struct ParcelDetailView: View {
         .toolbar {
             if let parcel, sample == nil {
                 ToolbarItem(placement: .topBarTrailing) {
+                    let items = ParcelMenuItem.menu(for: parcel, onCard: false, reader: store.viewerLink(for: parcel) != nil,
+                                                    frozen: store.isFrozen(parcel),
+                                                    help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
+                                                    report: feedback.standing && feedback.moment == .held,
+                                                    notes: takesNote(parcel), own: store.ownsDelivery(parcel),
+                                                    shopPage: store.offersShopPage(parcel))
                     Menu {
-                        ParcelMenuButtons(
-                            items: ParcelMenuItem.menu(for: parcel, onCard: false, reader: store.viewerLink(for: parcel) != nil,
-                                                       frozen: store.isFrozen(parcel),
-                                                       help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
-                                                       report: feedback.standing && feedback.moment == .held,
-                                                       notes: takesNote(parcel), own: store.ownsDelivery(parcel),
-                                                       shopPage: store.offersShopPage(parcel)),
-                            busy: working, shortcuts: keyboard,
-                            // The menu opened with "Mark as delivered" or the shop's order page in it.
-                            shown: { item in
-                                switch item {
-                                case .markDelivered: DeliveryAnalytics.shared.action("parcel-mark-delivered-menu-shown")
-                                case .shopPage: ShopOrderPage.shown(.parcel, shop: parcel.badgeShop)
-                                default: break
-                                }
-                            }
-                        ) { chose($0, on: parcel) }
+                        ParcelMenuButtons(items: items, busy: working, shortcuts: keyboard) { chose($0, on: parcel) }
                     } label: {
                         Image(systemName: "ellipsis")
                     }
@@ -210,6 +200,16 @@ struct ParcelDetailView: View {
                     #if os(macOS)
                     .menuIndicator(.hidden)
                     #endif
+                    // The menu opens with "Mark as delivered" or the shop's order page in it.
+                    .onMenuOpen {
+                        for item in items.joined() {
+                            switch item {
+                            case .markDelivered: DeliveryAnalytics.shared.action("parcel-mark-delivered-menu-shown")
+                            case .shopPage: ShopOrderPage.shown(.parcel, shop: parcel.badgeShop)
+                            default: break
+                            }
+                        }
+                    }
                     // On an iPad the question is a popover: off the menu, not off the page, where it covered the list.
                     .parcelDeleteConfirmation(isPresented: $showingDeleteConfirmation, popover: .deleteParcel) { delete(parcel) }
                 }
@@ -1708,8 +1708,6 @@ struct ParcelMenuButtons: View {
     var busy = false
     /// The items show their keys, on the parcel the keyboard acts on, while a keyboard is connected.
     var shortcuts = false
-    /// Told of each item as the menu opens with it, for those counted as shown.
-    var shown: (ParcelMenuItem) -> Void = { _ in }
     let choose: (ParcelMenuItem) -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -1722,9 +1720,20 @@ struct ParcelMenuButtons: View {
                 Button(localizer.text(item.titleKey, item.titleValues), systemImage: item.symbol) { choose(item) }
                     .keyboardShortcut(shortcuts && keyboard.isConnected ? item.shortcut : nil)
                     .disabled(busy && (item == .delete || item == .markDelivered || item == .unmarkDelivered))
-                    .onAppear { shown(item) }
             }
         }
+    }
+}
+
+extension View {
+    /// Hears a bar's `Menu` as it opens, at the touch that opens it. SwiftUI makes the items with the page, so their
+    /// `onAppear` doesn't tell. The Mac's menus and VoiceOver open one without a touch: those aren't heard.
+    func onMenuOpen(_ opened: @escaping () -> Void) -> some View {
+        #if os(macOS)
+        self
+        #else
+        simultaneousGesture(LongPressGesture(minimumDuration: 0).onEnded { _ in opened() })
+        #endif
     }
 }
 

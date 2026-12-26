@@ -935,7 +935,7 @@ final class DeliveryAPIClient {
 
     /// `accepted`: a status besides 2xx that the caller reads itself, such as a 404 that means "not offered".
     /// `contentType` and `headers`: a body that isn't JSON, such as a file's bytes. `refusal`: the error for a refusal the
-    /// caller words itself, by status and the service's error.
+    /// caller words itself, by status and the service's error. `refused`: takes the status of an answer that throws.
     private func performRawRequest(
         _ path: String,
         method: String = "GET",
@@ -944,7 +944,8 @@ final class DeliveryAPIClient {
         contentType: String = "application/json",
         headers: [String: String] = [:],
         timeout: TimeInterval = 30,
-        refusal: (@Sendable (Int, ErrorResponse?) -> Error)? = nil
+        refusal: (@Sendable (Int, ErrorResponse?) -> Error)? = nil,
+        refused: inout Int?
     ) async throws -> (Data, HTTPURLResponse) {
         let generation = session.generation
         try session.checkGeneration(generation)
@@ -1001,6 +1002,7 @@ final class DeliveryAPIClient {
         // A 304 answers a request that sent its last answer's tag: what it asked for hasn't changed.
         let unchanged = result.1.statusCode == 304 && headers[Self.ifNoneMatch] != nil
         guard (200..<300).contains(result.1.statusCode) || result.1.statusCode == accepted || unchanged else {
+            refused = result.1.statusCode
             if let down = Maintenance.serverDown(result.0, result.1) { throw down }
             let error = try? JSONDecoder().decode(ErrorResponse.self, from: result.0)
             if result.1.statusCode == 429 {
@@ -1041,13 +1043,17 @@ final class DeliveryAPIClient {
     ) async throws -> (Data, HTTPURLResponse) {
         // A file's bytes are never read for the counts.
         let event = contentType == "application/json" ? AnalyticsCatalog.bundled?.event(path: path, method: method, body: body) : nil
+        var refused: Int?
         do {
             let result = try await performRawRequest(path, method: method, body: body, accepting: accepted, contentType: contentType,
-                                                     headers: headers, timeout: timeout, refusal: refusal)
+                                                     headers: headers, timeout: timeout, refusal: refusal, refused: &refused)
             if let event { DeliveryAnalytics.shared.action(event, result.1.statusCode == 202 ? .accepted : .success) }
             return result
         } catch {
-            if let event, !error.isCancellation { DeliveryAnalytics.shared.action(event, .error) }
+            if let event, !error.isCancellation {
+                DeliveryAnalytics.shared.action(event, .error, reason: AddFailure.events.contains(event)
+                    ? AddFailure(error, status: refused).rawValue : nil)
+            }
             throw error
         }
     }

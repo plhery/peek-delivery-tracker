@@ -39,6 +39,26 @@ final class AnalyticsTests: XCTestCase {
         for name in ["chatgpt-listing-shown", "chatgpt-listing-open"] { XCTAssertTrue(catalog.actions.contains(name), name) }
     }
 
+    func testAFailedAddIsCountedWithOneFixedWord() throws {
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        for event in AddFailure.events { XCTAssertTrue(catalog.actions.contains(event), event) }
+        let cases: [(Error, Int?, AddFailure)] = [
+            (DeliveryAPIError.duplicateTracking(UUID()), 409, .duplicate),
+            (DeliveryAPIError.service("Your delivery box has reached its parcel limit"), 409, .limit),
+            (DeliveryAPIError.rateLimited(30), 429, .limit), (DeliveryAPIError.allowanceUsed, 429, .limit), (DeviceLookupsSpent(), nil, .limit),
+            // A guest's lookup keeps no status: the service words only what it refuses there.
+            (DeliveryAPIError.service("Enter a valid tracking number"), 400, .refused), (DeliveryAPIError.service("Enter a valid tracking number"), nil, .refused),
+            (DeliveryAPIError.serviceFailed(404), 404, .refused), (NativeVerificationFailed(), nil, .check),
+            (DeliveryAPIError.authenticationExpired, nil, .signedOut),
+            (URLError(.notConnectedToInternet), nil, .offline), (ServerDown(unanswered: true), nil, .offline),
+            (ServerDown(), 502, .server), (DeliveryAPIError.service("The request could not be completed"), 500, .server),
+            (DeliveryAPIError.serviceFailed(500), 500, .server), (DeliveryAPIError.invalidResponse, nil, .server),
+            (DeliveryAPIError.labelTooLong, nil, .other),
+        ]
+        for (error, status, expected) in cases { XCTAssertEqual(AddFailure(error, status: status), expected, "\(error)") }
+        XCTAssertEqual(AddFailure.signedOut.rawValue, "signed-out")
+    }
+
     @MainActor func testPayloadContainsOnlyFixedNamesAndDeviceMetadata() throws {
         let configuration = DeliveryAnalytics.Configuration(endpoint: URL(string: "https://analytics.example/api/send")!, hostname: "delivery.example", iosWebsite: UUID().uuidString)
         let payload = DeliveryAnalytics.payload(.init(screen: "parcel", name: "parcel-add", outcome: .success, mode: .account), configuration: configuration)

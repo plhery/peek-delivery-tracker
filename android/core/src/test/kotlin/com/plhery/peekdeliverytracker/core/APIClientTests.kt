@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushTransport
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
@@ -60,7 +61,7 @@ class APIClientTests {
         region: Locale = Locale.forLanguageTag("de-DE"),
     ) = DeliveryApiClient(
         configuration, session, transport, verification, deviceName = "Synthetic phone", region = { region },
-        analytics = { event, outcome -> analytics += "$event ${outcome.rawValue}" }, now = now,
+        analytics = { event, outcome, reason -> analytics += listOfNotNull(event, outcome.rawValue, reason).joinToString(" ") }, now = now,
     )
 
     /** A server that gives its answers in turn, the last one again and again. An exception is a failed request. */
@@ -508,6 +509,26 @@ class APIClientTests {
         Maintenance.deviceOnline = { false }
         for (failure in listOf(IOException("offline"), SocketTimeoutException("timeout"))) {
             assertEquals("network", outcome { client(serving(failure), TestSession()).archive(parcelId) })
+        }
+    }
+
+    /** A failed Add says why in one fixed word, never in the service's. */
+    @Test
+    fun aFailedAddIsCountedWithWhy() = runTest {
+        val cases = listOf<Pair<Any, String>>(
+            jsonResponse(409, """{"error":"This tracking number is already in your delivery box","packageId":"$parcelId"}""") to "duplicate",
+            jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}""") to "limit",
+            jsonResponse(429, """{"error":"Too many requests. Try again shortly."}""", mapOf("Retry-After" to "30")) to "limit",
+            jsonResponse(429, """{"error":"Today’s tracking allowance is used up. Try again tomorrow."}""") to "limit",
+            jsonResponse(400, """{"error":"Enter a valid tracking number"}""") to "refused",
+            jsonResponse(500, """{"error":"The request could not be completed"}""") to "server",
+            jsonResponse(502, "<html>Bad gateway</html>") to "server",
+            IOException("no answer") to "offline",
+        )
+        for ((answer, why) in cases) {
+            analytics.clear()
+            outcome { client(serving(answer), TestSession()).add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789")) }
+            assertEquals(why, listOf("parcel-add error $why"), analytics)
         }
     }
 

@@ -234,6 +234,8 @@ class ParcelStore(
      * `DeliveryAnalytics.shared.action(name, reason:)` does: without it they go to `analytics` without one.
      */
     private val countCheck: (event: String, reason: String?) -> Unit = { event, _ -> analytics(event, null) },
+    /** Counts a guest's Add that failed, with why ([AddFailure]): without it, it goes to `analytics` without the reason. */
+    private val countFailure: (event: String, reason: String) -> Unit = { event, _ -> analytics(event, DeliveryAnalytics.Outcome.Error) },
 ) {
     sealed class RefreshStart {
         data object Queued : RefreshStart()
@@ -1073,10 +1075,21 @@ class ParcelStore(
                 device.add(request)
             } catch (error: DeliveryApiError.DuplicateTracking) {
                 // An order's number this phone follows already: that parcel takes the order's place, as a lookup's would.
-                if (taken == null) throw error
+                if (taken == null) {
+                    if (shopSite == null) countFailure("parcel-lookup", AddFailure.of(error).word)
+                    throw error
+                }
                 session.checkGeneration(generation)
                 device.list().firstOrNull { it.id == error.parcelId } ?: throw error
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                // How a lookup from Add ends, as the web counts it; what Import from shops adds has counts of its own.
+                if (shopSite == null) countFailure(if (taken == null) "parcel-lookup" else "order-number", AddFailure.of(error).word)
+                throw error
             }
+            // An order's number is counted as the order takes it ([ParcelOrdersStore.numbered]).
+            if (shopSite == null && taken == null) analytics("parcel-lookup", DeliveryAnalytics.Outcome.Success)
             session.checkGeneration(generation)
             if (taken != null) {
                 added = numbered(added, taken)

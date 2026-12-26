@@ -9703,7 +9703,7 @@
       "type": "table",
       "id": 130,
       "title": "Mark as delivered: offered, used and taken back, per week",
-      "description": "A reader's own parcel marked as delivered when its carrier never said so, from three places: the parcel page's ••• menu, the line under the note on a parcel gone quiet, and Pip's \"It has arrived\" answer, on the web, in the iPhone, iPad and Mac app and in the Android app, guests and accounts together, each week (from Monday, UTC). Sessions shown counts each session once a week that was offered the mark there; sessions that marked, those that saved one (outcome success); marked of shown is the share of those offered that marked. Failed counts saves that did not go through. The Taken back row counts marks undone, from the menu or Pip's Undo, which nothing offers on its own. From Umami's parcel-mark-delivered-* events.",
+      "description": "A reader's own parcel marked as delivered when its carrier never said so, from three places: the parcel page's ••• menu, the line under the note on a parcel gone quiet, and Pip's \"It has arrived\" answer, on the web, in the iPhone, iPad and Mac app and in the Android app, guests and accounts together, each week (from Monday, UTC). Sessions shown counts each session once a week that was offered the mark there, the ••• menu's as it opens (in the iPhone, iPad and Mac app from the version that hears it open: before, each parcel's page counted); sessions that marked, those that saved one (outcome success); marked of shown is the share of those offered that marked. Failed counts saves that did not go through. The Taken back row counts marks undone, from the menu or Pip's Undo, which nothing offers on its own. From Umami's parcel-mark-delivered-* events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -9724,7 +9724,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), places(place, shown_event, used_event) as (values\n  ('1 ••• menu', 'parcel-mark-delivered-menu-shown', 'parcel-mark-delivered-menu'),\n  ('2 Quiet note', 'parcel-mark-delivered-quiet-shown', 'parcel-mark-delivered-quiet'),\n  ('3 \"It has arrived\"', 'parcel-mark-delivered-answer-shown', 'parcel-mark-delivered-answer'),\n  ('4 Taken back', null, 'parcel-mark-delivered-undo')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, p.place, e.session_id,\n    bool_or(e.event_name = p.shown_event) as shown,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'success') as marks,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'error') as failed\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join places p on e.event_name = p.shown_event or e.event_name = p.used_event\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name like 'parcel-mark-delivered-%'\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(place, 3) as \"Where\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where marks > 0) as \"Sessions that marked\",\n  round(100.0 * count(*) filter (where shown and marks > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Marked of shown\",\n  sum(marks) as \"Marks\",\n  sum(failed) as \"Failed\"\nfrom sessions\ngroup by week, platform, place\norder by week desc, platform, place"
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), places(place, shown_event, used_event) as (values\n  ('1 ••• menu', 'parcel-mark-delivered-menu-shown', 'parcel-mark-delivered-menu'),\n  ('2 Quiet note', 'parcel-mark-delivered-quiet-shown', 'parcel-mark-delivered-quiet'),\n  ('3 \"It has arrived\"', 'parcel-mark-delivered-answer-shown', 'parcel-mark-delivered-answer'),\n  ('4 Taken back', null, 'parcel-mark-delivered-undo')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, p.place, e.session_id,\n    bool_or(e.event_name = p.shown_event and (e.event_name <> 'parcel-mark-delivered-menu-shown' or s.platform <> '2 iPhone, iPad and Mac'\n      or substring(v.string_value from '\\((\\d+)\\)')::int >= 10413)) as shown,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'success') as marks,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'error') as failed\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join places p on e.event_name = p.shown_event or e.event_name = p.used_event\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  left join event_data v on v.website_event_id = e.event_id and v.data_key = 'version'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name like 'parcel-mark-delivered-%'\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(place, 3) as \"Where\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where marks > 0) as \"Sessions that marked\",\n  round(100.0 * count(*) filter (where shown and marks > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Marked of shown\",\n  sum(marks) as \"Marks\",\n  sum(failed) as \"Failed\"\nfrom sessions\ngroup by week, platform, place\norder by week desc, platform, place"
         }
       ],
       "fieldConfig": {
@@ -11388,7 +11388,7 @@
       "type": "table",
       "id": 177,
       "title": "Adding a parcel to an account: failures, per week",
-      "description": "Sessions of signed-in readers who pressed Add, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: how many saw at least one add fail, their share, how many of them added a parcel after a failure, how many sessions added none, and all the failures. A number refused, a parcel already in the list and a server error all count as a failure: the event doesn't say which. Guests' adds in the apps aren't counted. The sample parcels are left out. From Umami's parcel-add events.",
+      "description": "Sessions of signed-in readers who pressed Add, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: how many saw at least one add fail, their share, how many of them added a parcel after a failure, how many sessions added none, and all the failures. A number refused, a parcel already in the list and a server error all count as a failure: the next table says which. The sample parcels are left out. From Umami's parcel-add events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -11460,6 +11460,154 @@
     },
     {
       "type": "table",
+      "id": 192,
+      "title": "Adds that failed, by reason, per week",
+      "description": "Every number added with an account, or looked up without one, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: how many failed, their share, and why. Already followed: a parcel here has the number; on the web's front door it opens that parcel and isn't counted. A limit: too many requests, the day's lookups used up or the account full. Number refused: the number, its link or its postcode. Check failed: the device's or the browser's check. No answer: offline, or the line or the server is down. Not said: from before the reason was sent, as app versions not yet updated do. Packages imported from a shop with an account count too. The sample parcels are left out. From Umami's parcel-add and parcel-lookup events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 736,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), tries as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case when m.string_value = 'account' then '1 Yes' else '2 No' end as account,\n    o.string_value = 'error' as failed, r.string_value as reason\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  left join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode'\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name in ('parcel-add', 'parcel-lookup')\n    and m.string_value is distinct from 'demo'\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(account, 3) as \"Account\",\n  count(*) as \"Adds\", count(*) filter (where failed) as \"Failed\",\n  round(100.0 * count(*) filter (where failed) / count(*), 1) as \"Share\",\n  count(*) filter (where failed and reason = 'duplicate') as \"Already followed\",\n  count(*) filter (where failed and reason = 'limit') as \"A limit\",\n  count(*) filter (where failed and reason = 'refused') as \"Number refused\",\n  count(*) filter (where failed and reason = 'check') as \"Check failed\",\n  count(*) filter (where failed and reason = 'signed-out') as \"Signed out\",\n  count(*) filter (where failed and reason = 'offline') as \"No answer\",\n  count(*) filter (where failed and reason = 'server') as \"Server error\",\n  count(*) filter (where failed and reason = 'other') as \"Other\",\n  count(*) filter (where failed and reason is null) as \"Not said\"\nfrom tries group by week, platform, account order by week desc, platform, account"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 193,
+      "title": "How an opened Add ends, per week",
+      "description": "Sessions that opened Add each week (from Monday, UTC), with an account on the web and in the apps, and without one in the apps: how many added a parcel or an order after it, how many tried and saw only failures, and how many closed it without trying. Without an account only from the app versions that count it. From Umami's add-parcel views and its parcel-add, parcel-lookup, order-number and order-add events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 745,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), opened as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case when m.string_value = 'account' then '1 Yes' else '2 No' end as account,\n    e.session_id, min(e.created_at) as at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  left join event_data v on v.website_event_id = e.event_id and v.data_key = 'version'\n  where $__timeFilter(e.created_at) and e.event_type = 1 and e.url_path = '/add-parcel'\n    -- Without an account the apps count how an Add ends from these builds on; the web has its front door for that.\n    and (m.string_value = 'account' or substring(v.string_value from '\\((\\d+)\\)')::int\n      >= case s.platform when '2 iPhone, iPad and Mac' then 10413 when '3 Android' then 48 end)\n  group by 1, 2, 3, 4\n), ended as (\n  select o.week, o.platform, o.account, o.session_id,\n    bool_or(d.string_value <> 'error') as added, bool_or(d.string_value = 'error') as failed\n  from opened o\n  left join website_event e on e.session_id = o.session_id and e.created_at >= o.at and e.event_type = 2\n    and e.event_name in ('parcel-add', 'parcel-lookup', 'order-number', 'order-add')\n  left join event_data d on d.website_event_id = e.event_id and d.data_key = 'outcome'\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(account, 3) as \"Account\",\n  count(*) as \"Sessions that opened Add\",\n  count(*) filter (where added) as \"Added one\",\n  round(100.0 * count(*) filter (where added) / count(*), 1) as \"Share\",\n  count(*) filter (where added is not true and failed) as \"Tried, none went in\",\n  count(*) filter (where added is null and failed is null) as \"Closed without trying\"\nfrom ended group by week, platform, account order by week desc, platform, account"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
       "id": 178,
       "title": "A parcel's page and the list: buttons used, per week",
       "description": "Sessions, each counted once per week (from Monday, UTC) and button, on the web, in the iPhone, iPad and Mac app and in the Android app. On a parcel's page: the sessions that opened one, then those that opened its map and copied its number, with their share of the sessions that opened a parcel, those that turned on alerts from a shared or looked-up parcel's page or failed to (mostly the browser's question dismissed), and those that shared its link. Elsewhere: a number pasted with the button, a paste that failed (the web says so: the browser kept the clipboard, or it was empty), the list's filters opened, and the notification choices changed in Settings. Some of the website's sessions are scripts, which open a parcel and press nothing, so its shares read low: compare each platform with itself. The sample parcels are left out. From Umami's page views and events.",
@@ -11469,7 +11617,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 736,
+        "y": 754,
         "w": 24,
         "h": 9
       },
@@ -11559,7 +11707,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 745,
+        "y": 763,
         "w": 24,
         "h": 8
       },
@@ -11613,7 +11761,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 753,
+        "y": 771,
         "w": 24,
         "h": 1
       },
@@ -11630,7 +11778,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 754,
+        "y": 772,
         "w": 12,
         "h": 9
       },
@@ -11782,7 +11930,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 754,
+        "y": 772,
         "w": 12,
         "h": 9
       },
@@ -11934,7 +12082,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 763,
+        "y": 781,
         "w": 24,
         "h": 10
       },
@@ -12056,7 +12204,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 773,
+        "y": 791,
         "w": 24,
         "h": 1
       },
@@ -12073,7 +12221,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 774,
+        "y": 792,
         "w": 12,
         "h": 9
       },
@@ -12137,7 +12285,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 774,
+        "y": 792,
         "w": 12,
         "h": 9
       },
@@ -12231,7 +12379,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 783,
+        "y": 801,
         "w": 24,
         "h": 9
       },
@@ -12295,7 +12443,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 792,
+        "y": 810,
         "w": 24,
         "h": 9
       },
@@ -12360,7 +12508,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 801,
+        "y": 819,
         "w": 24,
         "h": 8
       },
@@ -12450,7 +12598,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 809,
+        "y": 827,
         "w": 24,
         "h": 8
       },
@@ -12536,7 +12684,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 817,
+        "y": 835,
         "w": 24,
         "h": 1
       },
@@ -12552,7 +12700,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 818,
+            "y": 836,
             "w": 14,
             "h": 9
           },
@@ -12626,7 +12774,7 @@
           },
           "gridPos": {
             "x": 14,
-            "y": 818,
+            "y": 836,
             "w": 10,
             "h": 9
           },
@@ -12700,7 +12848,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 827,
+            "y": 845,
             "w": 16,
             "h": 12
           },
@@ -12790,7 +12938,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 839,
+            "y": 857,
             "w": 24,
             "h": 8
           },
@@ -12864,7 +13012,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 847,
+            "y": 865,
             "w": 24,
             "h": 9
           },
@@ -13002,7 +13150,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 856,
+            "y": 874,
             "w": 24,
             "h": 9
           },
@@ -13092,7 +13240,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 865,
+            "y": 883,
             "w": 24,
             "h": 9
           },
@@ -13166,7 +13314,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 874,
+            "y": 892,
             "w": 24,
             "h": 9
           },
@@ -13224,7 +13372,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 883,
+            "y": 901,
             "w": 24,
             "h": 8
           },
@@ -13282,7 +13430,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 891,
+            "y": 909,
             "w": 24,
             "h": 9
           },
@@ -13356,7 +13504,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 900,
+            "y": 918,
             "w": 24,
             "h": 8
           },
@@ -13414,7 +13562,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 908,
+            "y": 926,
             "w": 24,
             "h": 8
           },
@@ -13472,7 +13620,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 916,
+            "y": 934,
             "w": 24,
             "h": 9
           },
@@ -13517,7 +13665,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 925,
+            "y": 943,
             "w": 24,
             "h": 9
           },
@@ -13591,7 +13739,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 934,
+            "y": 952,
             "w": 24,
             "h": 8
           },
@@ -13665,7 +13813,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 942,
+            "y": 960,
             "w": 24,
             "h": 8
           },
@@ -13739,7 +13887,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 950,
+            "y": 968,
             "w": 12,
             "h": 8
           },
@@ -13813,7 +13961,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 958,
+            "y": 976,
             "w": 24,
             "h": 9
           },
@@ -13903,7 +14051,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 967,
+            "y": 985,
             "w": 24,
             "h": 9
           },
@@ -14025,7 +14173,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 976,
+            "y": 994,
             "w": 14,
             "h": 9
           },
@@ -14099,7 +14247,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 985,
+            "y": 1003,
             "w": 24,
             "h": 9
           },
@@ -14173,7 +14321,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 994,
+            "y": 1012,
             "w": 12,
             "h": 9
           },

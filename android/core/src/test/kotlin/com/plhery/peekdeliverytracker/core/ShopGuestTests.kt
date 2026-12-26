@@ -167,6 +167,44 @@ class ShopGuestTests {
         assertEquals("Amazon", store.parcels.single().fromShop?.name)
     }
 
+    /** How a guest's Add ends is counted, with why it failed; what Import from shops adds has counts of its own. */
+    @Test
+    fun aGuestsAddIsCountedByHowItEnds() = runTest {
+        var failure: Exception? = null
+        val device = device(
+            client(lookup = {
+                failure?.let { throw it }
+                PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(UUID.randomUUID()))
+            }),
+            backgroundScope,
+        )
+        val counted = mutableListOf<String>()
+        val store = guestStore(device, counted)
+        suspend fun add(number: String, shopSite: String? = null) = runCatching {
+            store.add(trackingNumber = number, label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, shopSite = shopSite)
+        }
+
+        for ((error, why) in listOf(
+            DeviceLookupsSpent() to "limit",
+            DeliveryApiError.RateLimited(60.0) to "limit",
+            DeliveryApiError.Service("Enter a valid tracking number") to "refused",
+            NativeVerificationFailed() to "check",
+            ServerDown(unanswered = true) to "offline",
+            ServerDown() to "server",
+        )) {
+            failure = error
+            assertTrue(add("TESTPARCEL123789").isFailure)
+            assertTrue(add("TESTPARCEL123789", shopSite = "amazon.fr").isFailure)
+            assertEquals(listOf("parcel-lookup error $why"), counted.toList())
+            counted.clear()
+        }
+        failure = null
+        assertTrue(add("TESTPARCEL123789").isSuccess)
+        assertTrue(add("TESTPARCEL123789").isFailure)
+        assertTrue(add("TESTPARCEL456", shopSite = "amazon.fr").isSuccess)
+        assertEquals(listOf("parcel-lookup success", "parcel-lookup error duplicate"), counted.toList())
+    }
+
     @Test
     fun aGuestsReadingTakesTheAnswerAndASignedOutSiteStopsItsParcelsUpdates() = runTest {
         val id = UUID.randomUUID()
@@ -340,13 +378,16 @@ class ShopGuestTests {
     private fun device(client: DeviceParcelClient, scope: CoroutineScope) =
         DeviceParcels(client, MemoryDeviceParcelStorage(), PostcodeMemory(MemoryDefaults()), scope, region = { Locale.UK }, language = { AppLanguage.En })
 
-    private fun TestScope.guestStore(device: DeviceParcels): ParcelStore {
+    /** `counted`: takes what the store counts, as `event outcome reason`. */
+    private fun TestScope.guestStore(device: DeviceParcels, counted: MutableList<String> = mutableListOf()): ParcelStore {
         val transport = RecordingTransport { jsonResponse(404) }
         val session = testSessionStore(configuration, backgroundScope, transport = transport)
         session.showWelcome()
         return testParcelStore(
             configuration, session, transport, backgroundScope, device = device,
             deviceNotifications = DeviceNotificationAccess(status = { NotificationAuthorizationStatus.Denied }, request = {}, register = {}, token = { null }),
+            analytics = { event, outcome -> counted += listOfNotNull(event, outcome?.rawValue).joinToString(" ") },
+            countFailure = { event, reason -> counted += "$event error $reason" },
         )
     }
 }

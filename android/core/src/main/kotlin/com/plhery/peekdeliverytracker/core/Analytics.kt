@@ -16,6 +16,49 @@ import kotlinx.serialization.json.JsonPrimitive
 // Analytics.swift. The iPhone's AnalyticsLifecycleObserver is a SwiftUI view; its logic is the class of that name
 // here, which the app's root calls as its state changes.
 
+/** Why adding a number failed, as one fixed word (docs/ANALYTICS.md): never the service's message, which can hold more. */
+enum class AddFailure(val word: String) {
+    /** A parcel here has the number already. */
+    Duplicate("duplicate"),
+
+    /** Too many requests, the day's lookups or allowance used up, or as many parcels as an account holds. */
+    Limit("limit"),
+
+    /** The service takes no such number, link or postcode. */
+    Refused("refused"),
+
+    /** The device's or the browser's check didn't pass. */
+    Check("check"),
+    SignedOut("signed-out"),
+
+    /** No answer came: the device is offline, or the line or the server is down. */
+    Offline("offline"),
+
+    /** The service answered that it failed, or something in front of it did. */
+    Server("server"),
+    Other("other"),
+    ;
+
+    companion object {
+        /** The actions that carry it: a number added to an account, one looked up without an account, and an order's. */
+        val events = setOf("parcel-add", "parcel-lookup", "order-number")
+
+        fun of(error: Throwable): AddFailure = when (error) {
+            is DeviceLookupsSpent, is DeliveryApiError.RateLimited, is DeliveryApiError.AllowanceUsed -> Limit
+            is NativeVerificationFailed -> Check
+            is DeliveryApiError.DuplicateTracking -> Duplicate
+            is DeliveryApiError.AuthenticationExpired -> SignedOut
+            is DeliveryApiError.InvalidResponse -> Server
+            // A 409 that names no parcel is an account with as many as it holds.
+            is DeliveryApiError.Service -> if (error.status == 409) Limit else ofStatus(error.status ?: 400)
+            is DeliveryApiError.ServiceFailed -> ofStatus(error.status)
+            else -> if (error.isUnanswered) Offline else if (error is ServerDown) Server else Other
+        }
+
+        private fun ofStatus(status: Int) = if (status >= 500) Server else Refused
+    }
+}
+
 /** One catalog shared with the web app; only these names can leave the device. */
 @Serializable
 data class AnalyticsCatalog(

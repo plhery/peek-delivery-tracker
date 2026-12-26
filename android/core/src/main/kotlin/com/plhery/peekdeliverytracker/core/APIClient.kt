@@ -269,7 +269,8 @@ sealed class DeliveryApiError(message: String) : Exception(message) {
     class RateLimited(val retryAfter: Double) : DeliveryApiError("Too many requests. Try again shortly.")
     /** The account's tracking allowance for the day is used up: it lasts until tomorrow, not a moment. */
     class AllowanceUsed : DeliveryApiError("Today’s tracking allowance is used up. Try again tomorrow.")
-    class Service(val serviceMessage: String) : DeliveryApiError(serviceMessage)
+    /** `status` is the answer's, where it was kept. */
+    class Service(val serviceMessage: String, val status: Int? = null) : DeliveryApiError(serviceMessage)
     class ServiceFailed(val status: Int) : DeliveryApiError("Delivery service failed ($status).")
 
     /**
@@ -421,7 +422,7 @@ class DeliveryApiClient(
     private val verification: NativeVerification,
     private val deviceName: String,
     private val region: () -> Locale,
-    private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome) -> Unit = { _, _ -> },
+    private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome, reason: String?) -> Unit = { _, _, _ -> },
     private val now: () -> Instant = AppClock::now,
     private val decoding: CoroutineDispatcher = Dispatchers.Default,
     private val notices: AppNotices? = null,
@@ -1093,7 +1094,7 @@ class DeliveryApiClient(
             if (code != null && code != ErrorResponseCode.RecentSignIn || (path.endsWith("/files") && result.statusCode in setOf(413, 415))) {
                 throw FileRefused(result.statusCode, code)
             }
-            error?.error?.let { throw DeliveryApiError.Service(it) }
+            error?.error?.let { throw DeliveryApiError.Service(it, result.statusCode) }
             throw DeliveryApiError.ServiceFailed(result.statusCode)
         }
         return result
@@ -1110,10 +1111,12 @@ class DeliveryApiClient(
         val event = AnalyticsCatalog.bundled?.event(path, method, body.takeIf { headers["Content-Type"] == null })
         try {
             val result = performRawRequest(path, method, body, missing, headers, timeout)
-            if (event != null) analytics(event, if (result.statusCode == 202) DeliveryAnalytics.Outcome.Accepted else DeliveryAnalytics.Outcome.Success)
+            if (event != null) analytics(event, if (result.statusCode == 202) DeliveryAnalytics.Outcome.Accepted else DeliveryAnalytics.Outcome.Success, null)
             return result
         } catch (error: Exception) {
-            if (event != null && error !is CancellationException) analytics(event, DeliveryAnalytics.Outcome.Error)
+            if (event != null && error !is CancellationException) {
+                analytics(event, DeliveryAnalytics.Outcome.Error, if (event in AddFailure.events) AddFailure.of(error).word else null)
+            }
             throw error
         }
     }

@@ -2428,6 +2428,8 @@ describe('persistent tracking routing', () => {
       const routing = { ...(deferred as RoutingDeferred).routing };
       expect(suggestedInput({ ...lookup, carrier: 'mondial-relay' }, routing)).toBeUndefined();
       expect(suggestedInput(lookup, { ...routing, input_needed: { carrier: 'gls-de', field: 'dpdPostcode' } })).toBeUndefined();
+      // From Italy too, where InPost delivers its parcels though the catalog doesn't list the country.
+      expect(suggestedInput({ ...lookup, carrier_data: { lookup_country_hint: 'IT' } }, routing)).toEqual({ carrier: 'mondial-relay', field: 'dpdPostcode' });
       // Nor from a country the carrier does not serve, without a country, or for a number of another shape.
       expect(suggestedInput({ ...lookup, carrier_data: { lookup_country_hint: 'DE' } }, routing)).toBeUndefined();
       expect(suggestedInput({ ...lookup, carrier_data: {} }, routing)).toBeUndefined();

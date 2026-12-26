@@ -708,7 +708,8 @@ export function servedInputRequest(carrier: string | undefined, country: string 
 }
 /**
  * The carrier to offer for a number no carrier or provider has answered for yet: the first
- * carrier detection lists for it that serves the country it was looked up from, takes the
+ * carrier detection lists for it that serves the country it was looked up from (Italy for Mondial
+ * Relay too, `ALSO_SERVES`; a carrier of every country's mail only where the catalog places it), takes the
  * delivery postcode and nothing else for numbers of this shape, and that recognition cannot ask
  * about it without it (Mondial Relay's 8-digit shipments, and Paack's SHEIN numbers, whose
  * postcode is optional because other sources are asked without it). Nothing says that carrier
@@ -721,7 +722,7 @@ export function suggestedPostcodeCarrier(number: string, country: string | null)
   const askable = new Set([...recognitionCandidates(number, { countryHint: country }),
     ...recognitionCandidates(number, { countryHint: country, phase: 'browser' })].map(({ carrier }) => carrier));
   return detected.candidates.find((candidate) => AUTOMATIC_CARRIER_IDS.has(candidate) && !askable.has(candidate)
-    && (CARRIER_DEFINITIONS[candidate]?.countries ?? []).includes(country)
+    && [...CARRIER_DEFINITIONS[candidate]?.countries ?? [], ...Array.isArray(ALSO_SERVES[candidate]) ? ALSO_SERVES[candidate] : []].includes(country)
     && activeRequirements(candidate, number).map(({ field }) => field).join() === 'postcode');
 }
 /** The carrier to offer the owner of a parcel filed under no carrier that no carrier or provider has answered for yet (suggestedPostcodeCarrier). */

@@ -1162,7 +1162,7 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   way; where the link no longer answers to the device's key, they look the number up afresh.
   A parcel filed under no carrier that no carrier or provider has answered for yet is offered
   the first carrier detection lists for its number that serves the country it was looked up
-  from and takes only the delivery postcode for numbers of its shape, which recognition
+  from (Italy for Mondial Relay too) and takes only the delivery postcode for numbers of its shape, which recognition
   cannot ask without it (Mondial Relay's 8-digit shipments, and Paack's SHEIN numbers, whose
   postcode is optional because other sources are asked without it): `routing.input_suggested`, set
   at each check. The prompt says the carrier may have the parcel; the owner adding the postcode

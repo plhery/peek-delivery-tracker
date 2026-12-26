@@ -104,6 +104,41 @@ class WidgetStepsTest {
         assertEquals(null, step(scan.copy(location = "  ")).place)
     }
 
+    /** `events`' words as the widget lists them, and as the parcel's page does, whatever order the answer gives them in. */
+    private fun assertSteps(expected: List<String>, vararg events: TrackingEvent) {
+        for (order in listOf(events.toList(), events.reversed())) {
+            val parcel = makeParcel(id = id, trackingNumber = "TEST0000000001").copy(trackingEvents = order)
+            val steps = ParcelStore.widgetOrder(listOf(parcel), localizer, friday).single().steps!!
+            assertEquals(expected, steps.map { it.text })
+            assertEquals(parcel.journalEntries.take(expected.size).map { it.event.description }, expected)
+        }
+    }
+
+    private fun scan(description: String, occurredAt: String, stage: TrackingStage = TrackingStage.InTransit) =
+        event(id, stage, occurredAt).copy(description = description)
+
+    /** Another carrier's copy of a scan goes under it on the page: it is no step, and pushes none of the page's off. */
+    @Test
+    fun anotherCarriersCopyOfAScanIsNoStep() {
+        val left = scan("Left Lyon", "2026-11-12T10:00:00Z")
+        val copy = scan("Departed from facility", "2026-11-12T10:05:00Z").copy(relayOf = left.id)
+        val older = arrayOf(
+            scan("Sorted in Lyon", "2026-11-12T08:00:00Z"), scan("Received in Lyon", "2026-11-12T07:00:00Z"),
+            scan("Handed over", "2026-11-11T16:00:00Z"), scan("Label printed", "2026-11-11T09:00:00Z"),
+        )
+        assertSteps(listOf("Left Lyon", "Sorted in Lyon", "Received in Lyon", "Handed over"), copy, left, *older)
+        // A copy whose scan isn't in the answer keeps its own line, as on the page.
+        assertSteps(listOf("Departed from facility"), copy)
+    }
+
+    /** Two scans of one minute read in the page's order: the one further along first, then as their source lists them. */
+    @Test
+    fun scansOfOneMinuteReadInThePagesOrder() {
+        val at = "2026-11-12T10:00:00Z"
+        assertSteps(listOf("With the courier", "Left Lyon"), scan("Left Lyon", at), scan("With the courier", at, TrackingStage.OutForDelivery))
+        assertSteps(listOf("Left Lyon", "Sorted in Lyon"), scan("Sorted in Lyon", at).copy(tieOrder = 0), scan("Left Lyon", at).copy(tieOrder = 1))
+    }
+
     /** What the widget reads back keeps the step's clock. */
     @Test
     fun theStoredSnapshotKeepsTheStepsClock() {

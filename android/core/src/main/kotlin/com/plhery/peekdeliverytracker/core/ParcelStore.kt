@@ -3136,12 +3136,12 @@ class ParcelStore(
         }
 
         /**
-         * The parcel's last steps, latest first, as its page words them: when, the carrier's words (else its stage's), the
-         * place, else its name on the map, and the time.
+         * The parcel's last steps, the first rows of its page's journal ([journalEntries]), so another carrier's copy of a
+         * scan is no step of its own; as the page words them: when, the carrier's words (else its stage's), the place, else
+         * its name on the map, and the time.
          */
-        private fun widgetSteps(parcel: Parcel, localizer: Localizer): List<DeliveryWidgetStep> = parcel.steps
-            .mapNotNull { event -> DateParser.date(event.occurredAt)?.let { event to it } }
-            .sortedByDescending { it.second }
+        private fun widgetSteps(parcel: Parcel, localizer: Localizer): List<DeliveryWidgetStep> = parcel.journalEntries
+            .mapNotNull { (event) -> DateParser.date(event.occurredAt)?.let { event to it } }
             .take(DeliveryWidgetSelection.steps)
             .map { (event, at) ->
                 val day = event.calendarDay

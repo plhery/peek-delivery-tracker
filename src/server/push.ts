@@ -22,7 +22,7 @@ import { pickupPoint } from '../lib/pickupPoint';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
 import { capitalized } from '../peek/parcel/summary';
-import { PRIVATE_CARRIER_DATA, privateValues, viewerLocation } from './privateDetails';
+import { parcelPrivateValues, PRIVATE_CARRIER_DATA, viewerLocation } from './privateDetails';
 import { FCMAuthError, FcmClient, FCMError, fcmTokenGone } from './fcm';
 import { parcelNumberMask } from './hiddenNumbers';
 import { EVENING_HOUR } from './deliveryRound';
@@ -1839,16 +1839,18 @@ export class ParcelLinkAlertService {
 
   /**
    * The scan as the alert may tell it: for a viewer, without a delivery's place or a place that names a signatory,
-   * a code, a door or a recipient detail its parcel holds, and without a street's postcode in any other
-   * (`viewerLocation`), as its page leaves them out; for a viewer of a link that hides its number, its place with the parcel's numbers masked as its page masks them
-   * (`parcelNumberMask`). Without its place when either could not be read.
+   * a code, a door or a recipient detail its parcel holds or held (`parcelPrivateValues`), and without a street's
+   * postcode in any other (`viewerLocation`), as its page leaves them out; for a viewer of a link that hides its
+   * number, its place with the parcel's numbers masked as its page masks them (`parcelNumberMask`). Without its place
+   * when either could not be read.
    */
   viewerScan(row: JsonObject, hiding: ReadonlyMap<string, JsonObject> | null,
     recipients: ReadonlyMap<string, JsonObject> | null = new Map()): JsonObject {
     if (row.owner === true || typeof row.location !== 'string') return row;
     // A delivery's place can be the recipient's door; the page names it only when it names nobody's details.
     if (hiding === null || recipients === null || row.stage === 'delivered') return { ...row, location: null };
-    const location = viewerLocation(row.location, privateValues(recipients.get(stringField(row, 'link_id'))));
+    const details = recipients.get(stringField(row, 'link_id'));
+    const location = viewerLocation(row.location, parcelPrivateValues(details, details?.tracking_events));
     const parcel = hiding.get(stringField(row, 'link_id'));
     if (location === null || !parcel) return location === row.location ? row : { ...row, location };
     const events = Array.isArray(parcel.tracking_events) ? parcel.tracking_events.filter(isRecord) : [];

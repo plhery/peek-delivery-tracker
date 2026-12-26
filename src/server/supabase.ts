@@ -3943,14 +3943,17 @@ export class SupabaseServiceClient extends SupabaseClient {
     return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && isRecord(row.package) ? [[row.id, row.package]] : []));
   }
 
-  /** These fields of each link's parcel's carrier data: the recipient details a viewer's alert names in no scan's place. */
+  /**
+   * What a viewer's alert names in no scan's place, by link: these fields of the parcel's carrier data, which hold the
+   * recipient's details, and its scans with the marks of those that held one (privateDetails.ts).
+   */
   async linkRecipientDetails(linkIds: string[], keys: readonly string[]): Promise<Map<string, JsonObject>> {
     const ids = [...new Set(linkIds)];
     const pages = Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
     const fields = keys.map((key) => `${key}:carrier_data->${key}`).join(',');
     const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/parcel_links?${query([
       ['id', `in.(${page.join(',')})`],
-      ['select', `id,package:packages(${fields})`],
+      ['select', `id,package:packages(${fields},tracking_events(stage,description,location,private_words:raw_data->private_words,private_place:raw_data->private_place))`],
     ])}`))));
     return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && isRecord(row.package) ? [[row.id, row.package]] : []));
   }

@@ -595,6 +595,22 @@ describe('what an alert says', () => {
     expect(send.mock.calls[3]![1]?.body).toBe('One step closer');
   });
 
+  it('tells a viewer no place marked for a detail the parcel no longer holds, nor a copy of it, as the page does', async () => {
+    const scan = { stage: 'in_transit', description: 'Arrived', location: 'Example Town' };
+    recipients.mockResolvedValue(new Map([[linkId, {
+      receiver_name: null, tracking_events: [scan, { ...scan, location: 'Ada Example, Example Town', private_place: true }],
+    }]]));
+    pending([row({ location: 'ADA EXAMPLE, Example Town' })]);
+    await alerts.dispatch();
+    expect(send.mock.calls[0]![1]?.body).toBe('One step closer');
+    pending([row({ event_id: 'event-2' })]);
+    await alerts.dispatch();
+    expect(send.mock.calls[1]![1]?.body).toBe('One step closer\nExample Town');
+    pending([row({ owner: true, location: 'Ada Example, Example Town' })]);
+    await alerts.dispatch();
+    expect(send.mock.calls[2]![1]?.body).toBe('One step closer\nAda Example, Example Town');
+  });
+
   it('tells the owner of a gift lookup like the owner of any parcel', () => {
     expect(alerts.payload(row({ gift: true, owner: true }))).toEqual(alerts.payload(row()));
   });

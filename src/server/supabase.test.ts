@@ -972,7 +972,7 @@ describe('one-off parcels and their links', () => {
     });
   });
 
-  it('reads the recipient details of the alerts\' parcels, and nothing else of their carrier data', async () => {
+  it('reads the recipient details of the alerts\' parcels and their scans\' marks, and nothing else of their carrier data', async () => {
     const client = service();
     const details = { receiver_name: 'Ada Example', receiver_address: null };
     const request = vi.spyOn(client, 'request').mockResolvedValue([
@@ -983,7 +983,8 @@ describe('one-off parcels and their links', () => {
     const [path] = request.mock.calls[0]!;
     expect(Object.fromEntries(params(path))).toEqual({
       id: 'in.(k7Qm2xHd9RtW,m8Rn3yJe4SuX)',
-      select: 'id,package:packages(receiver_name:carrier_data->receiver_name,receiver_address:carrier_data->receiver_address)',
+      select: 'id,package:packages(receiver_name:carrier_data->receiver_name,receiver_address:carrier_data->receiver_address,'
+        + 'tracking_events(stage,description,location,private_words:raw_data->private_words,private_place:raw_data->private_place))',
     });
   });
 

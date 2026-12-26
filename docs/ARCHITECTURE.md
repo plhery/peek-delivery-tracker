@@ -286,8 +286,8 @@ Key server modules:
     A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.
-    A viewer's delivery alert names no place, and another alert no place that names one (with
-    none when the parcel's details can't be read). The owner reads them as the carrier wrote them. A viewer's carrier link opens the carrier's page for typing a number in (the
+    A viewer's delivery alert names no place, and another alert no place that names one or is
+    marked (with none when these can't be read). The owner reads them as the carrier wrote them. A viewer's carrier link opens the carrier's page for typing a number in (the
     catalog's `trackingSearchUrl`), or is left out when the carrier has none.
   - A parcel registered, accepted or in transit with no new scan for four days, or out for delivery
     on a day that has ended where its scan was (for a scan placed only by its country, where the parcel last showed in

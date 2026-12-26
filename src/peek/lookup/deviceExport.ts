@@ -24,7 +24,7 @@ export interface ExportedFile { name: string; type: string; size: number; added:
  * from (`fromShop`, as a parcel names it), its link, when it was archived, and its private note with its files' names,
  * then the orders still waiting for a number, each with its shop, the day it was ordered and its stage, under the
  * names an account's file gives them. The owner keys stay out: a file passed around would let anyone forget the
- * lookups or keep them.
+ * lookups or keep them. So does what the carrier tells of the recipient, which no link shows.
  */
 export function deviceExport(
   recents: readonly RecentParcel[], now = new Date(), origin = window.location.origin, files: readonly DeviceNoteFile[] = [],
@@ -40,6 +40,8 @@ export function deviceExport(
       const shown: Omit<ParcelWithEvents, 'note' | 'files'> = recent.snapshot.parcel;
       return {
         ...shown,
+        // What the carrier tells of the recipient is for the parcel's page alone: the file leaves it out.
+        receiverName: undefined, receiverAddress: undefined, signedBy: undefined, signedByRecipient: undefined,
         label: recent.name ?? recent.snapshot.parcel.label,
         ...(shop ? { fromShop: shop } : {}),
         link: parcelLinkURL(recent.id, origin),

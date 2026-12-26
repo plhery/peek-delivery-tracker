@@ -24,6 +24,14 @@ describe('deviceExport', () => {
     expect(file).not.toHaveProperty('orders');
   });
 
+  it('leaves out who a parcel is for, where it was addressed to and who took it, which its page alone shows', () => {
+    const view = testView();
+    const parcel = { ...view.parcel, receiverName: 'Rosa Example', receiverAddress: '1 Example Lane\n75001 Paris', signedBy: 'S. Example', signedByRecipient: true };
+    const file = JSON.stringify(deviceExport([recent({ snapshot: { ...view, parcel } })], new Date(0), 'https://peek.example'));
+    expect(file).toContain(view.parcel.trackingNumber);
+    expect(file).not.toMatch(/Rosa|Example|receiver|signedBy/);
+  });
+
   it('lists the orders waiting for a tracking number after the parcels, as an account’s file does', () => {
     const file = deviceExport([recent()], new Date('2026-11-19T08:00:00.000Z'), 'https://peek.example', [], [
       { id: 'o1', name: 'Running shoes', note: 'Size 42', createdAt: '2026-11-18T09:00:00.000Z' },

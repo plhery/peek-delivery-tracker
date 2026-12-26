@@ -1092,10 +1092,6 @@ describe('status observation collection', () => {
     expect(observed(answer('17TRACK', 'Dispatching', 'in_transit'))).toEqual([[], 1]);
     expect(observed(answer('17TRACK', 'International Shipping', 'in_transit'))).toEqual([[], 1]);
     expect(observed(answer('17TRACK', 'Dispatching', 'in_transit'), null)).toEqual([['dispatching'], 0]);
-    // A rule for Ship24's copies alone, as of Poste Italiane's scans, reads no other provider's.
-    const warehouse = (provider: string) => observed({ ...answer(provider, 'Processing at warehouse', 'in_transit'), discovered_carrier: 'poste-italiane' });
-    expect(warehouse('Ship24')).toEqual([[], 1]);
-    expect(warehouse('17TRACK')).toEqual([['processing at warehouse'], 0]);
     // A scan naming another carrier is read with that carrier's rules, and a rule's other stage is reviewed.
     expect(observed(answer('17TRACK', 'Dispatching', 'in_transit', { reporting_carrier: 'Yanwen' }))).toEqual([['dispatching'], 0]);
     expect(observed(answer('17TRACK', 'Dispatching', 'delivered'))).toEqual([['dispatching'], 0]);

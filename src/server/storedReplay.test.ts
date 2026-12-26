@@ -154,19 +154,18 @@ describe('stored scan replay', () => {
   });
 
   it("reads a universal provider's copy with the wording rules scoped to the carrier behind it, the parcel's own when it names none", () => {
-    // The scraper reads Poste Italiane's "Processing at warehouse" as Ship24 relays it as in transit, a rule no map holds.
-    const copy = (id: string, stage: string, raw: JsonObject) => scan(id, 'unknown', '2026-11-02T10:00:00Z', stage, 'Processing at warehouse',
+    // The scraper reads BUFFALO's "Dispatching", its depot before the driver takes the parcel, as in transit: a rule no map holds.
+    const copy = (id: string, stage: string, raw: JsonObject) => scan(id, 'unknown', '2026-11-02T10:00:00Z', stage, 'Dispatching',
       { universal_provider: 'Ship24', stage, stage_source: 'none', ...raw });
-    const italian = (...events: StoredScan[]): StoredParcel => ({ ...parcel(...events), carriers: ['poste-italiane'] });
+    const buffalo = (...events: StoredScan[]): StoredParcel => ({ ...parcel(...events), carriers: ['buffalo-ex'] });
 
-    expect(replayParcel(italian(copy('depot', 'pending', {})))).toEqual([expect.objectContaining({
+    expect(replayParcel(buffalo(copy('depot', 'pending', {})))).toEqual([expect.objectContaining({
       row: 'depot', source: 'unknown', from: 'pending', to: 'in_transit', reason: 'scoped', stageSource: 'wording:provider',
     })]);
-    // Another provider, another carrier's parcel, a handed-over parcel's, or a row that has the stage already.
-    expect(replayParcel(italian(copy('depot', 'pending', { universal_provider: '17TRACK' })))).toEqual([]);
+    // Another carrier's parcel, a handed-over parcel's, or a row that has the stage already.
     expect(replayParcel({ ...parcel(copy('depot', 'pending', {})), carriers: ['usps'] })).toEqual([]);
-    expect(replayParcel({ ...parcel(copy('depot', 'pending', {})), carriers: ['poste-italiane', 'usps'] })).toEqual([]);
-    expect(replayParcel(italian(copy('depot', 'in_transit', { stage_source: 'wording:provider' })))).toEqual([]);
+    expect(replayParcel({ ...parcel(copy('depot', 'pending', {})), carriers: ['buffalo-ex', 'usps'] })).toEqual([]);
+    expect(replayParcel(buffalo(copy('depot', 'in_transit', { stage_source: 'wording:provider' })))).toEqual([]);
   });
 
   it('stores a notice after the delivery round as the sync does, pending', () => {

@@ -13,7 +13,7 @@ import { saveDevicePostcode } from '../lib/devicePostcode';
 import { POSTCODES_STORAGE_KEY } from '../lib/postcodeMemory';
 import { carrierPages } from '../lib/carrierPages';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
-import { carrierInfo } from '../lib/carriers';
+import { carrierInfo, localizedCarrierUrl } from '../lib/carriers';
 import { CHATGPT_VISIT_STORAGE_KEY, forgetSentCode, noteSentCode } from '../lib/codeFirst';
 import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
@@ -34,6 +34,8 @@ import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
 // one with no page to type a number in, whatever the catalog gives them.
 everyCarrierPages.provide(withoutPages(pages, { helpUrl: ['gzyl', 'yunexpress'], trackingSearchUrl: ['ciblex'] }));
+/** DHL's help page as an English reader opens it. */
+const DHL_HELP = localizedCarrierUrl('dhl', carrierPages('dhl').helpUrl!, 'en');
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn(), changeCarrier: vi.fn() }));
 vi.mock('./links', async (original) => ({
@@ -742,7 +744,7 @@ describe('ParcelPage stages and troubles', () => {
     expect(more).toHaveAccessibleName('Parcel actions');
     await userEvent.click(more);
     const support = await screen.findByRole('link', { name: 'Contact DHL support' });
-    expect(support).toHaveAttribute('href', carrierPages('dhl').helpUrl);
+    expect(support).toHaveAttribute('href', DHL_HELP);
     expect(support).toHaveAttribute('target', '_blank');
     // Escape closes the menu and gives the keyboard back to its button.
     await userEvent.keyboard('{Escape}');
@@ -903,7 +905,7 @@ describe('ParcelPage stages and troubles', () => {
     // Where nobody is known to correct it, the help page of the carrier that delivers.
     await shown(view(events, { carrier: 'yanwen', deliveryRequest: { kind: 'address', scan: wrong.id, who: 'contact', carrier: 'dhl' } }));
     expect(screen.getAllByRole('note')[0]).toHaveTextContent('Contact DHL or the shop. Peek can’t pass an address on.');
-    expect(within(screen.getAllByRole('note')[0]!).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', pages.carrierPages('dhl').helpUrl);
+    expect(within(screen.getAllByRole('note')[0]!).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', DHL_HELP);
   });
 
   it('shows where a parcel waits for pickup, with a way to get there', async () => {
@@ -1030,7 +1032,7 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(`No tracking update since ${part('weekday')} ${part('day')} ${part('month')}`)).toBeVisible();
     const note = screen.getByRole('note');
     expect(note.querySelector('p')).toHaveTextContent(/^Parcels often go quiet on long flights, at customs or over a weekend\.$/);
-    expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
+    expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', DHL_HELP);
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
 
@@ -1049,7 +1051,7 @@ describe('ParcelPage stages and troubles', () => {
     // No in-transit reasons for a parcel already on the van: only the way to its carrier's support.
     const note = screen.getByRole('note');
     expect(note.querySelector('p')).toBeNull();
-    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
+    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', DHL_HELP);
     cleanup();
 
     // YunExpress has no help page: the line under the status stays, with no note.

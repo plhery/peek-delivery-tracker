@@ -65,6 +65,8 @@ function commonCarrierPagesSource() {
     const own = localizedCarrierUrl(id, url, language);
     if (own !== url) ((byLanguage[id] ??= {})[url] ??= {})[language] = own;
   }
+  // The other page of such a carrier, the same in every language: left out, it would send the parcel's page to the whole catalog.
+  for (const id of Object.keys(byLanguage)) for (const url of Object.values(carrierPages(id))) if (url) byLanguage[id][url] ??= {};
   const withPage = PROVIDERS.filter((trackingProvider) => parcelTrackingLinks({ carrier: 'dhl', trackingNumber: 'TEST1234', trackingProvider })[0].name === trackingProvider);
   return `// Generated from Universal Parcel Scraper's catalog by scripts/generate-card-carriers.mjs. Do not edit.
 

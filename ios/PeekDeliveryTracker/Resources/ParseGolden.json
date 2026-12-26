@@ -1,7 +1,7 @@
 [
 {"input":" PSQWERTYUIOPA ","trackingNumber":"PSQWERTYUIOPA","carrier":"bulgarian-posts","confidence":"high","candidates":["bulgarian-posts"],"source":"number"},
 {"input":"# de suivi Intelcom : ABCDE999999999999999","trackingNumber":"ABCDE999999999999999","carrier":"intelcom","confidence":"high","candidates":["intelcom"],"source":"text"},
-{"input":"(00) 370123456789012347","trackingNumber":"(00) 370123456789012347","carrier":"unknown","confidence":"low","candidates":["swiss-post-cargo","postnord","usps","nz-post","bring-posten","dsv"],"source":"number"},
+{"input":"(00) 370123456789012347","trackingNumber":"(00) 370123456789012347","carrier":"unknown","confidence":"low","candidates":["swiss-post-cargo","dachser","postnord","usps","nz-post","bring-posten","dhl-ecommerce-nl","dsv"],"source":"number"},
 {"input":"(J)JD014600012345678901","trackingNumber":"JD014600012345678901","carrier":"dhl-express","confidence":"high","candidates":["dhl-express"],"source":"text"},
 {"input":"(spx.ph/track?PH407182635901)","trackingNumber":"PH407182635901","carrier":"spx-ph","confidence":"high","candidates":["spx-ph"],"source":"link"},
 {"input":"000000A000BC0D00","trackingNumber":"000000A000BC0D00","carrier":"unknown","confidence":"low","candidates":["royal-mail"],"source":"number"},

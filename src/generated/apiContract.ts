@@ -445,6 +445,20 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "s10",
         "preferred": true
+      },
+      {
+        "pattern": "^(?:LV\\d{9}FR|NN\\d{9}BR|(?:CH|LR)\\d{9}NL|LW\\d{9}CH|LA\\d{9}AE|QP\\d{9}GB)$",
+        "confidence": "low",
+        "checksum": "s10"
+      },
+      {
+        "pattern": "^YY\\d{9}CN$",
+        "confidence": "low",
+        "checksum": "s10"
+      },
+      {
+        "pattern": "^1ST\\d{11}$",
+        "confidence": "low"
       }
     ],
     "aliases": [
@@ -701,13 +715,15 @@ export const CARRIER_CAPABILITIES = {
       "requirements": [
         {
           "field": "trackingUrl",
+          "whenTrackingNumber": "^(?!(?:00)?\\d{18}$).*$",
           "validator": "dachserCapabilityUrl",
           "label": "Dachser tracking URL",
           "type": "url",
           "placeholder": "https://customeriberia.dachser.com/customerarea/…",
           "help": "Paste the complete public detail link, including its access parameters."
         }
-      ]
+      ],
+      "recognitionRank": 553
     },
     "linkRules": [
       {
@@ -718,18 +734,52 @@ export const CARRIER_CAPABILITIES = {
           "numeroUnico"
         ],
         "keepsCapabilityUrl": true
+      },
+      {
+        "domains": [
+          "elogistics.dachser.com"
+        ],
+        "params": [
+          "n"
+        ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^00\\d{18}$",
+        "confidence": "low",
+        "checksum": "sscc"
+      }
+    ],
     "aliases": [
       "Dachser SE",
       "Dachser Customer Iberia"
     ],
     "countries": [
       "ES",
-      "PT"
+      "PT",
+      "DE",
+      "FR",
+      "AT",
+      "BE",
+      "CH",
+      "CZ",
+      "DK",
+      "GB",
+      "HU",
+      "IE",
+      "IT",
+      "LU",
+      "NL",
+      "NO",
+      "PL",
+      "RO",
+      "SE",
+      "SK"
     ],
-    "helpUrl": "https://www.dachser.es/es/contacto-275"
+    "helpUrl": "https://www.dachser.es/es/contacto-275",
+    "trackingUrlTemplate": "https://elogistics.dachser.com/shpdl/?l=en_GB&c=10&n={trackingNumber}",
+    "trackingSearchUrl": "https://elogistics.dachser.com/shp2s/"
   },
   "dhl": {
     "displayName": "DHL",
@@ -1231,6 +1281,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^(?:612|748)9\\d{16}$",
         "confidence": "high",
         "checksum": "fedex-ground-economy"
+      },
+      {
+        "pattern": "^92(?:612|748)9\\d{16}$",
+        "confidence": "low",
+        "checksum": "usps"
       }
     ],
     "trackingSearchUrl": "https://www.fedex.com/en-ch/tracking.html",
@@ -1239,6 +1294,12 @@ export const CARRIER_CAPABILITIES = {
       "FedEx SmartPost",
       "FedEx France",
       "FedEx UK"
+    ],
+    "trackingUrlForms": [
+      {
+        "pattern": "^92((?:612|748)9\\d{16})$",
+        "number": "$1"
+      }
     ]
   },
   "gls-ch": {
@@ -1252,6 +1313,7 @@ export const CARRIER_CAPABILITIES = {
       "requirements": [
         {
           "field": "dpdPostcode",
+          "showsMore": true,
           "validator": "swissPostcode",
           "label": "Delivery postcode",
           "type": "text",
@@ -2234,9 +2296,9 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 675,
-      "recognitionPattern": "^(?!(?:AW|BOOM)\\d{9}$)[A-Z0-9]+$",
+      "recognitionPattern": "^(?!(?:(?:AW|BOOM)\\d{9}|925\\d{11})$)[A-Z0-9]+$",
       "browserRecognitionRank": 675,
-      "browserRecognitionPattern": "^(?:AW|BOOM)\\d{9}$"
+      "browserRecognitionPattern": "^(?:(?:AW|BOOM)\\d{9}|925\\d{11})$"
     },
     "trackingUrlTemplate": "https://track.asendia.com/track/{trackingNumber}",
     "linkRules": [
@@ -2284,6 +2346,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^BOOM\\d{9}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^925\\d{11}$",
         "confidence": "low"
       }
     ],
@@ -2434,6 +2500,7 @@ export const CARRIER_CAPABILITIES = {
         {
           "field": "dpdPostcode",
           "whenTrackingNumber": "^(?!(?:(?=[A-Z0-9]{8}$)(?=.*[A-Z])[A-Z0-9]{8}|[A-Z]{6})$).*$",
+          "showsMore": true,
           "validator": "internationalPostcode",
           "label": "Delivery postcode",
           "type": "text",
@@ -4763,6 +4830,21 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^L[FT]\\d{9}SG$",
         "confidence": "low",
         "checksum": "s10"
+      },
+      {
+        "pattern": "^CM\\d{9}DE$",
+        "confidence": "low",
+        "checksum": "s10"
+      },
+      {
+        "pattern": "^QP\\d{9}GB$",
+        "confidence": "low",
+        "checksum": "s10"
+      },
+      {
+        "pattern": "^PX\\d{10}$",
+        "confidence": "low",
+        "checksum": "poczta-polska-px"
       }
     ],
     "trackingUrlTemplate": "https://track.4px.com/#/result/0/{trackingNumber}",
@@ -7403,6 +7485,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^3SABCM\\d{9}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^00\\d{18}$",
+        "confidence": "low",
+        "checksum": "sscc"
       }
     ],
     "trackingSearchUrl": "https://my.dhlecommerce.nl/home/tracktrace/",
@@ -8506,6 +8593,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^EPG\\d{10,15}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^(?:LV|RL|UM)\\d{9}US$",
+        "confidence": "low",
+        "checksum": "s10"
       }
     ],
     "trackingSearchUrl": "https://epgtrack.com/",
@@ -11657,6 +11749,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^C2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{8}$",
         "confidence": "low",
         "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^CN(?:ESP|PRT)\\d{20}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.cacesa.com/en/tracking",
@@ -18719,6 +18815,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "s10",
         "preferred": true
+      },
+      {
+        "pattern": "^LA\\d{9}AE$",
+        "confidence": "low",
+        "checksum": "s10"
       }
     ],
     "trackingSearchUrl": "https://mailamericas.com/",
@@ -28344,7 +28445,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^N\\d{2}[ET]\\dD\\d{10}$",
-        "confidence": "low"
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://neighbourexpress.com/track",
@@ -34977,6 +35079,15 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^LD\\d{6}JP$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^\\d{2}(?:B36|BRK)\\d{9}00\\d{7}$",
+        "confidence": "low",
+        "checksum": "australia-post"
+      },
+      {
+        "pattern": "^\\d{2}EQE\\d{7}$",
         "confidence": "low"
       }
     ],
@@ -59211,7 +59322,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://post.magnit.ru/tracking/",
-    "helpUrl": "https://post.magnit.ru/contacts/"
+    "helpUrl": "https://post.magnit.ru/"
   },
   "night-star-express": {
     "displayName": "Night Star Express",
@@ -133903,7 +134014,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.onixcargo.com/index.php?m=home&c=Lists&a=index&tid=6"
+    "helpUrl": "https://onixcargo.com/en/contact/"
   },
   "p2p-global": {
     "displayName": "Point 2 Point Global",

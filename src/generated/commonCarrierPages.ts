@@ -75,7 +75,7 @@ export const COMMON_CARRIER_PAGES: Readonly<Partial<Record<string, readonly [sea
   "cttyex": ["https://www.cttyvip888.com/assets/html/search.html","https://www.cttyvip888.com/assets/html/contact.html"],
   "cvc": ["https://my.e-cvc.bg/track",""],
   "cyprus-post": ["https://www.cypruspost.post/en/track-n-trace-results","https://www.cypruspost.post/en/faq-track-trace"],
-  "dachser": ["","https://www.dachser.es/es/contacto-275"],
+  "dachser": ["https://elogistics.dachser.com/shp2s/","https://www.dachser.es/es/contacto-275"],
   "dai-post": ["https://daipost.com/track","https://daipost.com/help-and-support"],
   "dao": ["https://dao.as/find-din-pakke/","https://kontakt.dao.as/hc/da"],
   "dayone": ["https://www.dayonetrack.com/","https://www.dayonetrack.com/contact"],
@@ -380,7 +380,7 @@ export const PAGES_BY_LANGUAGE: Readonly<Partial<Record<string, Readonly<Partial
 export const SITE_NAMES: Readonly<Partial<Record<string, string>>> = {"unknown":"17TRACK"};
 
 /** The carriers without a page that shows one parcel. */
-export const WITHOUT_PARCEL_PAGE: readonly string[] = ["a-tu-hora-express","alphastline","atual-cargas","bh-posta","chunghwa-post","cyprus-post","dachser","dk-logistics-ee","fan-courier-international","huahan","juxi-express","kuayuan-express","memphis-courier","metropolitan-warehouse","packlink","posta-srbije","russian-post","sengi-express","serpost","siuntos-autobusais","starintlship","takesend","techlink","tiptop","xuchuan-logistics","xyl-ships","z-leading"];
+export const WITHOUT_PARCEL_PAGE: readonly string[] = ["a-tu-hora-express","alphastline","atual-cargas","bh-posta","chunghwa-post","cyprus-post","dk-logistics-ee","fan-courier-international","huahan","juxi-express","kuayuan-express","memphis-courier","metropolitan-warehouse","packlink","posta-srbije","russian-post","sengi-express","serpost","siuntos-autobusais","starintlship","takesend","techlink","tiptop","xuchuan-logistics","xyl-ships","z-leading"];
 
 /** The carriers whose page doesn't show some parcels' journey in the destination country. */
 export const HIDE_DESTINATION_LEG: readonly string[] = ["spring-gds"];

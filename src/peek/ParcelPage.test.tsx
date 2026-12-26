@@ -431,6 +431,19 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/hasn’t scanned the parcel yet/)).toBeNull();
   });
 
+  it('asks its reader to wait for nothing, and tells of no failed update, while the carrier needs the delivery postcode', async () => {
+    const tracked = scan('pending', 72, 'Tracking added');
+    const needed = { carrier: 'dpd', needsDetail: 'postcode', createdAt: ago(72) } as const;
+    await shown(view([tracked], { ...needed, syncStatus: 'waiting' }, true));
+    expect(screen.getByRole('heading', { level: 1, name: 'Delivery postcode needed' })).toBeVisible();
+    const waits = /hasn’t scanned the parcel yet|first update|latest update|hasn’t been able/;
+    expect(within(card()).queryByText(waits)).toBeNull();
+    cleanup();
+    await shown(view([tracked], { ...needed, syncStatus: 'error', syncError: 'carrier:input_required', carrierUnanswered: true }, true));
+    expect(screen.getByRole('heading', { level: 1, name: 'Delivery postcode needed' })).toBeVisible();
+    expect(within(card()).queryByText(waits)).toBeNull();
+  });
+
   it('says when a parcel past its expected day was expected, muted, in place of the estimate', async () => {
     const day = new Date(Date.now() - 72 * HOUR);
     const passed = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;

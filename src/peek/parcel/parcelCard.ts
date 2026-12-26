@@ -7,7 +7,7 @@ import { hasPlace } from '../../lib/generatedTrack';
 import { numberToCheck, trackingFailureMessage, type Translate } from '../../lib/messages';
 import type { ParcelCheck } from '../../lib/parcelCheck';
 import {
-  parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep,
+  awaitedDetail, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep,
 } from '../../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
 import type { CarrierId } from '../../types';
@@ -158,6 +158,8 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
       ? { estimates: parcel.writtenAheadBy! }
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
       : orderNote ? orderNote
+      // Its carrier waits for a postcode or phone digits, as the headline says: no scan comes until it has them.
+      : awaitedDetail(parcel) ? null
       // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
       : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })

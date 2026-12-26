@@ -9,7 +9,7 @@ import {
   type Translate,
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
-import { parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { awaitedDetail, parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
 import { currentEvent, heldReturn, isFinal, parcelStage, returnInProgress, returnStart } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
@@ -122,9 +122,14 @@ export function previousEstimateLine(previous: string | null, parcel: ParcelWith
   return t('link.was', { date: localizedDeliveryWindow(undefined, previous, t, languageTag, now, use24HourTime) });
 }
 
-/** What needs a word on the card, as the deliveries list would flag it. Waiting at a pickup point and a return in progress are the headline already. */
+/**
+ * What needs a word on the card, as the deliveries list would flag it. Waiting at a pickup point, a return in progress
+ * and a postcode or phone digits the carrier needs (`awaitedDetail`) are the headline already, and for the last no update
+ * was missed and none is awaited.
+ */
 export function parcelFlag(parcel: ParcelWithEvents, now = Date.now()): Exclude<ParcelAttention, 'ready_for_pickup' | 'returning'> | null {
   const reason = parcelAttention(parcel, now);
+  if ((reason === 'sync_error' || reason === 'not_announced') && awaitedDetail(parcel)) return null;
   return reason === 'ready_for_pickup' || reason === 'returning' ? null : reason;
 }
 
@@ -216,7 +221,7 @@ function shortEstimate(parcel: ParcelWithEvents, wording: Wording): string | nul
 /**
  * The tab's title follows the parcel: "Out for delivery · 13:00–17:00",
  * "(1) In transit · Peek" when a scan landed in a background tab,
- * "Delivered at 14:12 · Peek".
+ * "Delivered at 14:12 · Peek". A first check says it looks for the carrier until one's scans show.
  */
 export function parcelTabTitle({ parcel, name, checking, unseen = 0 }: {
   parcel: ParcelWithEvents;
@@ -226,7 +231,7 @@ export function parcelTabTitle({ parcel, name, checking, unseen = 0 }: {
 }, wording: Wording): string {
   const { t, languageTag, now = Date.now(), use24HourTime } = wording;
   const app = t('app.title');
-  if (checking) return `${t('link.title.checking')} · ${app}`;
+  if (checking && !parcelHasCarrierUpdate(parcel)) return `${t('link.title.checking')} · ${app}`;
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const when = current ? scanDate(current) : null;
   const deliveredToday = parcelStage(parcel) === 'delivered' && when?.timed && sameDay(when.date, new Date(now));

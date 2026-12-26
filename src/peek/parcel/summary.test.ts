@@ -123,6 +123,12 @@ describe('what the card says under the headline', () => {
     expect(parcelFlag(parcel([['in_transit', at(1, 9)]]), NOW + 5 * 86_400_000)).toBe('stalled');
     expect(parcelFlag(moving({ syncStatus: 'error' }), NOW)).toBe('sync_error');
     expect(parcelFlag(moving(), NOW)).toBeNull();
+    // A postcode its carrier needs is the headline: no first update is awaited, and none failed.
+    const unscanned = { createdAt: at(1, 8), syncStatus: 'waiting' } as const;
+    const later = NOW + 3 * 86_400_000;
+    expect(parcelFlag(parcel([['pending', at(1, 8)]], unscanned), later)).toBe('not_announced');
+    expect(parcelFlag(parcel([['pending', at(1, 8)]], { ...unscanned, needsDetail: 'postcode' }), later)).toBeNull();
+    expect(parcelFlag(parcel([['pending', at(1, 8)]], { ...unscanned, syncStatus: 'error', needsDetail: 'phone_digits' }), later)).toBeNull();
   });
 
   it('knows when the journey ended a day ago', () => {
@@ -237,7 +243,9 @@ describe('the tab’s title and the link preview', () => {
   it('counts the scans that landed in a background tab, and says a lookup is still finding its carrier', () => {
     expect(parcelTabTitle({ parcel: moving(), unseen: 1 }, wording)).toBe('(1) In transit · Peek');
     expect(parcelTabTitle({ parcel: moving(), unseen: 0 }, wording)).toBe('In transit · Peek');
-    expect(parcelTabTitle({ parcel: moving(), checking: true, unseen: 2 }, wording)).toBe('Finding the carrier… · Peek');
+    expect(parcelTabTitle({ parcel: parcel([['pending', at(2, 9)]]), checking: true }, wording)).toBe('Finding the carrier… · Peek');
+    // A carrier's scans show while the first check still asks others: the tab says what the page says.
+    expect(parcelTabTitle({ parcel: moving(), checking: true, unseen: 2 }, wording)).toBe('(2) In transit · Peek');
   });
 
   it('says when the parcel arrived today, and only that it arrived on a later day', () => {

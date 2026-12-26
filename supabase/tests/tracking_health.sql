@@ -128,6 +128,32 @@ begin
   perform public.ack_tracking_health(array[(result->0->>'id')::uuid]);
   for i in 1..3 loop result := pg_temp.health_sample('streak-carrier',true,'refresh','20000000-0000-4000-8000-000000000001'); end loop;
   assert result='[]', 'Another parcel answering must not clear two still-failing parcels';
+  -- Nor does it alert hours later, at night, when no other parcel was asked in the last hour but the newest check of
+  -- another since the first of the three answered. It does once another parcel's newest check failed too, or when the
+  -- others' last answer is older than the three.
+  insert into public.tracking_health_samples(attempt_id,kind,subject,package_id,healthy,details,observed_at)
+    select gen_random_uuid(),'refresh',subject,parcel::uuid,healthy,details::jsonb,now()-make_interval(mins => age)
+    from (values
+      ('night-answered','10000000-0000-4000-8000-000000000001',false,'{}',900),
+      ('night-answered','10000000-0000-4000-8000-000000000001',false,'{}',600),
+      ('night-answered','20000000-0000-4000-8000-000000000001',false,'{}',500),
+      ('night-answered','20000000-0000-4000-8000-000000000001',true,'{}',150),
+      ('night-answered','20000000-0000-4000-8000-000000000002',true,'{"category":"input_required"}',30),
+      ('night-failed','10000000-0000-4000-8000-000000000001',false,'{}',900),
+      ('night-failed','10000000-0000-4000-8000-000000000001',false,'{}',600),
+      ('night-failed','20000000-0000-4000-8000-000000000001',true,'{}',500),
+      ('night-failed','20000000-0000-4000-8000-000000000002',false,'{}',150),
+      ('night-failed','20000000-0000-4000-8000-000000000002',true,'{"category":"input_required"}',30),
+      ('night-earlier','20000000-0000-4000-8000-000000000001',true,'{}',910),
+      ('night-earlier','10000000-0000-4000-8000-000000000001',false,'{}',900),
+      ('night-earlier','10000000-0000-4000-8000-000000000001',false,'{}',600)
+    ) as sample(subject,parcel,healthy,details,age);
+  assert pg_temp.health_sample('night-answered',false,'refresh')='[]',
+    'One parcel failing for hours while the newest check of another answered must not alert';
+  assert pg_temp.health_sample('night-failed',false,'refresh')->0->>'consecutive_failures'='true',
+    'One parcel failing for hours must alert once the newest check of another failed too';
+  assert pg_temp.health_sample('night-earlier',false,'refresh')->0->>'consecutive_failures'='true',
+    'An answer from before the three failures must not hold the alert back';
   -- Copies of one number, followed in an account and without one, are one parcel: their streaks are one.
   insert into auth.users(id, email) values ('30000000-0000-4000-8000-000000000009', 'health-test@example.invalid');
   insert into public.packages(id, user_id, tracking_number, carrier, one_off) values

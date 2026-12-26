@@ -18,7 +18,7 @@ failure that recovers never opens an issue. See [OBSERVABILITY.md](../../docs/OB
 
 | Incident | Opens when | Recovers when |
 | --- | --- | --- |
-| Shipment refresh | The 3 latest scheduled checks of two parcels failed, the last within the hour, or of one parcel while no other parcel's latest check that hour answered; or ≥ 5 failures and > 20 % of checks in one hour | The 3 latest checks succeed and no threshold is still breached |
+| Shipment refresh | The 3 latest scheduled checks of two parcels failed, the last within the hour, or of one parcel, unless another parcel's latest check that hour, or the newest check of any other since the first of the three, answered; or ≥ 5 failures and > 20 % of checks in one hour | The 3 latest checks succeed and no threshold is still breached |
 | Provider lookup | > 50 % of ≥ 10 lookups failed in 24 h | The 3 latest lookups succeed and no more than half of the 24 h's failed |
 | Direct transport (no issue) | ≥ 10 direct probes in 24 h failed in checks that went unanswered, and they are ≥ 20 % of the day's direct probes | The 3 latest direct probes succeed, the unanswered ones are under the threshold and none came in 2 h |
 

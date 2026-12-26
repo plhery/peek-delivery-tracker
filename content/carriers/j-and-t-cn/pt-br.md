@@ -60,7 +60,7 @@ As Medidas de Administração do Mercado Expresso da China continental, em vigor
 
 ## Encomenda J&T sem atualização, perdida ou devolvida
 
-**Nada ainda.** Se o rastreador da J&T responder que não encontrou o conhecimento (`抱歉！未查到此运单`), confirme o código com o vendedor. Enquanto isso, o Peek mostra "Ainda sem histórico de rastreamento" quando salvo sem transportadora e "Aguardando J&T Express China" quando associado a ela. Sem os últimos quatro dígitos do telefone, se nenhum serviço de rastreamento localizar o pacote, o Peek exibe "Atualização indisponível" a partir da segunda tentativa, com o botão "Atualizar dados de rastreamento" para incluí-los.
+**Nada ainda.** Se o rastreador da J&T responder que não encontrou o conhecimento (`抱歉！未查到此运单`), confirme o código com o vendedor. Enquanto isso, o Peek mostra "Ainda sem histórico de rastreamento" quando salvo sem transportadora e "Aguardando J&T Express China" quando associado a ela. Sem os últimos quatro dígitos do telefone, se nenhum serviço de rastreamento localizar o pacote, o Peek exibe "Faltam os dígitos do telefone", com o botão "Atualizar dados de rastreamento" para incluí-los.
 
 **Sem atualização.** Quando um pacote em trajeto passa 4 dias sem nova etapa, o Peek marca a data da última ("Sem atualizações desde seg 12 out"), lembra que encomendas costumam ficar quietas e continua verificando; após três semanas sem novidades, orienta falar com o vendedor. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating) e [rastrear encomendas da China](guide:tracking-from-china).
 

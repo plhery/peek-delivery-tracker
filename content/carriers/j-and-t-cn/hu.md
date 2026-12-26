@@ -60,7 +60,7 @@ A szárazföldi Kínában 2024. március 1. óta hatályos expresszpiaci szabál
 
 ## A J&T csomag nem frissül, elveszett vagy visszaküldték
 
-**Még semmi.** Ha a J&T nyomkövetője szerint nem található a fuvarlevél (`抱歉！未查到此运单`), ellenőrizd a számot az eladónál. Eközben a Peek a fuvarozó nélküli csomagnál „No tracking history yet”, a J&T Express China alá sorolt csomagnál pedig „Waiting for J&T Express China” feliratot mutat. Az utolsó négy telefonszámjegy nélkül, ha egyik nyomkövető szolgáltatás sem ismeri a csomagot, a Peek a második ellenőrzéstől kezdve „Update unavailable” üzenetet jelenít meg az „Update tracking details” gombbal a megadásukhoz.
+**Még semmi.** Ha a J&T nyomkövetője szerint nem található a fuvarlevél (`抱歉！未查到此运单`), ellenőrizd a számot az eladónál. Eközben a Peek a fuvarozó nélküli csomagnál „No tracking history yet”, a J&T Express China alá sorolt csomagnál pedig „Waiting for J&T Express China” feliratot mutat. Az utolsó négy telefonszámjegy nélkül, ha egyik nyomkövető szolgáltatás sem ismeri a csomagot, a Peek „Phone digits needed” üzenetet jelenít meg az „Update tracking details” gombbal a megadásukhoz.
 
 **Nincs frissítés.** Ha egy még úton lévő csomagnál 4 napja nincs új lépés, a Peek a legutóbbi lépés napjával jelöli: „No tracking update since Mon 12 Oct”. Megjegyzi, hogy a csomagok gyakran elcsendesednek, és tovább kérdez; három hét újdonság nélkül viszont azt tanácsolja, kérdezd az eladót. Lásd [miért áll le a nyomkövetés frissítése](guide:tracking-not-updating) és [Kínából érkező csomagok követése](guide:tracking-from-china).
 

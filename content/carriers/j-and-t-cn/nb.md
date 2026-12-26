@@ -60,7 +60,7 @@ Fastlands-Kinas regler for ekspressmarkedet (Express Market Administration Measu
 
 ## J&T-pakke oppdaterer ikke, tapt eller returnert
 
-**Ingenting ennå.** Hvis J&Ts sporing sier at den ikke finner fraktbrevet (`抱歉！未查到此运单`), sjekk nummeret med selgeren. Imens viser Peek «No tracking history yet» for en pakke registrert uten transportør, og «Waiting for J&T Express China» for én under J&T Express China. Uten de fire siste telefonsifrene viser Peek, hvis ingen sporingstjeneste heller har pakken, «Update unavailable» fra andre sjekk og videre, med «Update tracking details» for å legge dem til.
+**Ingenting ennå.** Hvis J&Ts sporing sier at den ikke finner fraktbrevet (`抱歉！未查到此运单`), sjekk nummeret med selgeren. Imens viser Peek «No tracking history yet» for en pakke registrert uten transportør, og «Waiting for J&T Express China» for én under J&T Express China. Uten de fire siste telefonsifrene viser Peek, hvis ingen sporingstjeneste heller har pakken, «Phone digits needed» med «Update tracking details» for å legge dem til.
 
 **Ingen oppdatering.** Når en pakke som fortsatt er underveis ikke har hatt noe nytt trinn på 4 dager, merker Peek den med dagen for siste trinn: «No tracking update since Mon 12 Oct». Den bemerker at pakker ofte blir stille og fortsetter å spørre; etter tre uker uten noe nytt sier den at du bør spørre selgeren i stedet. Se [hvorfor sporing slutter å oppdatere](guide:tracking-not-updating) og [sporing av pakker fra Kina](guide:tracking-from-china).
 

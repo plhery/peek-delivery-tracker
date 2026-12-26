@@ -60,7 +60,7 @@ Opatrenia pre správu expresného trhu v pevninskej Číne (Express Market Admin
 
 ## Balík J&T sa neaktualizuje, stratil sa alebo sa vrátil
 
-**Zatiaľ nič.** Ak sledovanie J&T hovorí, že nákladný list nevie nájsť (`抱歉！未查到此运单`), overte číslo u predajcu. Medzitým Peek zobrazuje „No tracking history yet“ pre balík vedený bez dopravcu a „Waiting for J&T Express China“ pre balík vedený pod J&T Express China. Bez posledných štyroch číslic telefónu, ak zásielku nemá ani žiadna sledovacia služba, Peek od druhej kontroly zobrazuje „Update unavailable“ s voľbou „Update tracking details“ na ich doplnenie.
+**Zatiaľ nič.** Ak sledovanie J&T hovorí, že nákladný list nevie nájsť (`抱歉！未查到此运单`), overte číslo u predajcu. Medzitým Peek zobrazuje „No tracking history yet“ pre balík vedený bez dopravcu a „Waiting for J&T Express China“ pre balík vedený pod J&T Express China. Bez posledných štyroch číslic telefónu, ak zásielku nemá ani žiadna sledovacia služba, Peek zobrazuje „Phone digits needed“ s voľbou „Update tracking details“ na ich doplnenie.
 
 **Žiadna aktualizácia.** Keď balík stále na ceste nemá žiaden nový krok 4 dni, Peek ho označí dňom posledného kroku: „No tracking update since Mon 12 Oct“. Poznamená, že zásielky sa často odmlčia, a pýta sa ďalej; po troch týždňoch bez novinky odporučí opýtať sa namiesto toho predajcu. Pozri [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating) a [sledovanie balíkov z Číny](guide:tracking-from-china).
 

@@ -56,7 +56,7 @@ Na twoją prośbę lub za twoją zgodą kurier może też zostawić przesyłkę 
 
 ## Paczka J&T stoi w miejscu, zaginęła lub wraca
 
-**Brak wpisów.** Jeśli wyszukiwarka J&T zwraca komunikat `抱歉！未查到此运单` (nie znaleziono listu przewozowego), zweryfikuj numer u sprzedawcy. Tymczasem Peek pokazuje „Brak historii śledzenia” dla paczki bez przypisanego przewoźnika albo „Oczekiwanie na przewoźnika J&T Express China” po przypisaniu do J&T Express China. Bez czterech ostatnich cyfr telefonu, gdy żaden serwis śledzenia również nie ma paczki, od drugiego sprawdzenia Peek wyświetla „Aktualizacja niedostępna” z przyciskiem „Uzupełnij dane śledzenia”.
+**Brak wpisów.** Jeśli wyszukiwarka J&T zwraca komunikat `抱歉！未查到此运单` (nie znaleziono listu przewozowego), zweryfikuj numer u sprzedawcy. Tymczasem Peek pokazuje „Brak historii śledzenia” dla paczki bez przypisanego przewoźnika albo „Oczekiwanie na przewoźnika J&T Express China” po przypisaniu do J&T Express China. Bez czterech ostatnich cyfr telefonu, gdy żaden serwis śledzenia również nie ma paczki, Peek wyświetla „Wymagane cyfry numeru telefonu” z przyciskiem „Uzupełnij dane śledzenia”.
 
 **Brak nowych skanów.** Po czterech dniach w drodze bez nowego kroku Peek oznacza przesyłkę dniem ostatniego kroku: „Brak aktualizacji od pon 12 paź” (z przyciskiem „Poproś przewoźnika J&T Express China o pomoc”). Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating) i [śledzenie paczek z Chin](guide:tracking-from-china).
 

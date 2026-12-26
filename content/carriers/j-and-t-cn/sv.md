@@ -60,7 +60,7 @@ Fastlands-Kinas regler för expressmarknaden (Express Market Administration Meas
 
 ## J&T-paket uppdateras inte, försvunnet eller returnerat
 
-**Inget ännu.** Om J&T:s spårning säger att den inte kan hitta fraktsedeln (`抱歉！未查到此运单`), kontrollera numret med säljaren. Under tiden visar Peek "No tracking history yet" för ett paket utan angiven transportör, och "Waiting for J&T Express China" för ett som lagts under J&T Express China. Utan de sista fyra telefonsiffrorna visar Peek, om inte heller någon spårningstjänst har paketet, "Update unavailable" från andra kontrollen och framåt, med "Update tracking details" för att lägga till dem.
+**Inget ännu.** Om J&T:s spårning säger att den inte kan hitta fraktsedeln (`抱歉！未查到此运单`), kontrollera numret med säljaren. Under tiden visar Peek "No tracking history yet" för ett paket utan angiven transportör, och "Waiting for J&T Express China" för ett som lagts under J&T Express China. Utan de sista fyra telefonsiffrorna visar Peek, om inte heller någon spårningstjänst har paketet, "Phone digits needed" med "Update tracking details" för att lägga till dem.
 
 **Ingen uppdatering.** När ett paket som fortfarande är på väg inte har haft något nytt steg på 4 dagar markerar Peek det med dagen för senaste steget: "No tracking update since Mon 12 Oct". Det påpekar att paket ofta blir tysta och fortsätter fråga; efter tre veckor utan något nytt säger det att du bör fråga säljaren i stället. Se [varför spårningen slutar uppdateras](guide:tracking-not-updating) och [spåra paket från Kina](guide:tracking-from-china).
 

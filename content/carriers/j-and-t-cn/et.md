@@ -60,7 +60,7 @@ Mandri-Hiina ekspressturu haldusmeetmed (Express Market Administration Measures)
 
 ## J&T pakk ei uuene, on kadunud või tagastatud
 
-**Veel mitte midagi.** Kui J&T jälgija ütleb, et ei leia saatelehte (`抱歉！未查到此运单`), kontrolli numbrit müüjalt. Samal ajal näitab Peek „No tracking history yet“ ilma vedajata lisatud pakile ja „Waiting for J&T Express China“ pakile, mis on J&T Express China all. Ilma telefoni nelja viimase numbrita, kui pakki pole ka ühelgi jälgimisteenusel, näitab Peek alates teisest kontrollist „Update unavailable“ koos nupuga „Update tracking details“ nende lisamiseks.
+**Veel mitte midagi.** Kui J&T jälgija ütleb, et ei leia saatelehte (`抱歉！未查到此运单`), kontrolli numbrit müüjalt. Samal ajal näitab Peek „No tracking history yet“ ilma vedajata lisatud pakile ja „Waiting for J&T Express China“ pakile, mis on J&T Express China all. Ilma telefoni nelja viimase numbrita, kui pakki pole ka ühelgi jälgimisteenusel, näitab Peek „Phone digits needed“ koos nupuga „Update tracking details“ nende lisamiseks.
 
 **Uuendusi pole.** Kui endiselt teel oleval pakil pole 4 päeva ühtegi uut sammu olnud, märgistab Peek selle viimase sammu päevaga: „No tracking update since Mon 12 Oct“. See märgib, et pakid jäävad sageli vaikseks, ja küsib edasi; pärast kolme nädalat ilma uudisteta soovitab küsida hoopis müüjalt. Vaata [miks jälgimine ei uuene](guide:tracking-not-updating) ja [Hiinast tellitud pakkide jälgimine](guide:tracking-from-china).
 

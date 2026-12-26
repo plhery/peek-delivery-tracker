@@ -60,7 +60,7 @@ Kontinentālās Ķīnas eksprestirgus pārvaldības pasākumi (Express Market Ad
 
 ## J&T sūtījums neatjauninās, ir pazudis vai atgriezts
 
-**Vēl nekā.** Ja J&T izsekotājs saka, ka nevar atrast pavadzīmi (`抱歉！未查到此运单`), pārbaudiet numuru pie pārdevēja. Tikmēr Peek rāda „No tracking history yet“ sūtījumam bez pārvadātāja un „Waiting for J&T Express China“ sūtījumam zem J&T Express China. Bez pēdējiem četriem tālruņa cipariem, ja nevienam izsekošanas servisam arī nav sūtījuma, Peek no otrās pārbaudes rāda „Update unavailable“ ar „Update tracking details“ to pievienošanai.
+**Vēl nekā.** Ja J&T izsekotājs saka, ka nevar atrast pavadzīmi (`抱歉！未查到此运单`), pārbaudiet numuru pie pārdevēja. Tikmēr Peek rāda „No tracking history yet“ sūtījumam bez pārvadātāja un „Waiting for J&T Express China“ sūtījumam zem J&T Express China. Bez pēdējiem četriem tālruņa cipariem, ja nevienam izsekošanas servisam arī nav sūtījuma, Peek rāda „Phone digits needed“ ar „Update tracking details“ to pievienošanai.
 
 **Nav atjauninājumu.** Kad vēl ceļā esošam sūtījumam 4 dienas nav bijis jauna soļa, Peek to atzīmē ar pēdējā soļa dienu: „No tracking update since Mon 12 Oct“. Tas norāda, ka sūtījumi bieži apklust, un turpina jautāt; pēc trim nedēļām bez jaunumiem iesaka jautāt pārdevējam. Skatiet [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating) un [sūtījumu izsekošana no Ķīnas](guide:tracking-from-china).
 

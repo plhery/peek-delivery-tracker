@@ -56,7 +56,7 @@ Se pedires ou concordares, o estafeta pode ainda deixá-la noutra morada indicad
 
 ## Encomenda J&T sem atualizações, perdida ou devolvida
 
-**Ainda sem registo.** Se o localizador da J&T indicar `抱歉！未查到此运单` (carta de porte não encontrada), confirma o código com o vendedor. Entretanto, o Peek mostra «Ainda sem histórico de seguimento» para uma encomenda sem transportadora atribuída, ou «À espera de J&T Express China» quando registada na J&T Express China. Sem os últimos quatro dígitos do telefone, se nenhum serviço de seguimento encontrar a encomenda, a partir da segunda verificação o Peek mostra «Atualização indisponível» com «Atualizar dados de seguimento» para os adicionares.
+**Ainda sem registo.** Se o localizador da J&T indicar `抱歉！未查到此运单` (carta de porte não encontrada), confirma o código com o vendedor. Entretanto, o Peek mostra «Ainda sem histórico de seguimento» para uma encomenda sem transportadora atribuída, ou «À espera de J&T Express China» quando registada na J&T Express China. Sem os últimos quatro dígitos do telefone, se nenhum serviço de seguimento encontrar a encomenda, o Peek mostra «Dígitos do telefone necessários» com «Atualizar dados de seguimento» para os adicionares.
 
 **Sem movimento.** Quando uma encomenda em viagem passa quatro dias sem nova etapa, o Peek assinala o dia da última etapa: «Sem atualizações desde seg 12 out» (com o botão «Pede ajuda a J&T Express China»). Lê [porque é que o seguimento não atualiza](guide:tracking-not-updating) e [seguir encomendas vindas da China](guide:tracking-from-china).
 

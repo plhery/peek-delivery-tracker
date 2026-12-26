@@ -56,7 +56,7 @@ Si lo pides o aceptas, el repartidor también puede dejarlo en otra dirección i
 
 ## Paquete de J&T sin actualizar, perdido o devuelto
 
-**Sin resultados aún.** Si el buscador de J&T responde `抱歉！未查到此运单` (guía no encontrada), revisa el código con el vendedor. Entretanto, Peek muestra «Todavía no hay historial de seguimiento» si aún no tiene transportista asignado, o «Esperando a J&T Express China» si ya figura bajo J&T Express China. Sin los cuatro últimos dígitos del teléfono, si ningún servicio de seguimiento lo localiza tampoco, desde la segunda comprobación Peek muestra «Actualización no disponible» con «Actualizar datos de seguimiento» para añadirlos.
+**Sin resultados aún.** Si el buscador de J&T responde `抱歉！未查到此运单` (guía no encontrada), revisa el código con el vendedor. Entretanto, Peek muestra «Todavía no hay historial de seguimiento» si aún no tiene transportista asignado, o «Esperando a J&T Express China» si ya figura bajo J&T Express China. Sin los cuatro últimos dígitos del teléfono, si ningún servicio de seguimiento lo localiza tampoco, Peek muestra «Se necesitan los dígitos del teléfono» con «Actualizar datos de seguimiento» para añadirlos.
 
 **Sin avances.** Cuando un envío en camino lleva cuatro días sin pasos nuevos, Peek avisa con el día del último paso: «Sin novedades desde el lun 12 oct» (con el enlace «Pide ayuda a J&T Express China»). Consulta [por qué no se actualiza el seguimiento](guide:tracking-not-updating) y [seguimiento de paquetes desde China](guide:tracking-from-china).
 

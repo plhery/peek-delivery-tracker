@@ -56,7 +56,7 @@ Su tua richiesta o con il tuo consenso il corriere può lasciarlo anche a un alt
 
 ## Pacco J&T fermo, smarrito o restituito
 
-**Ancora nessun dato.** Se il tracker di J&T risponde `抱歉！未查到此运单` (lettera di vettura non trovata), verifica il codice con il venditore. Nel frattempo Peek mostra «Nessuna cronologia di tracciamento per ora» per un pacco senza corriere assegnato, oppure «In attesa di J&T Express China» se registrato sotto J&T Express China. Senza le ultime quattro cifre telefoniche, se nessun servizio di tracciamento trova la spedizione, dal secondo controllo Peek mostra «Aggiornamento non disponibile» con «Aggiorna i dati di tracciamento».
+**Ancora nessun dato.** Se il tracker di J&T risponde `抱歉！未查到此运单` (lettera di vettura non trovata), verifica il codice con il venditore. Nel frattempo Peek mostra «Nessuna cronologia di tracciamento per ora» per un pacco senza corriere assegnato, oppure «In attesa di J&T Express China» se registrato sotto J&T Express China. Senza le ultime quattro cifre telefoniche, se nessun servizio di tracciamento trova la spedizione, Peek mostra «Cifre del telefono richieste» con «Aggiorna i dati di tracciamento».
 
 **Nessun aggiornamento.** Dopo quattro giorni senza nuovi passaggi in viaggio, Peek segnala il giorno dell'ultimo passaggio: «Nessun aggiornamento da lun 12 ott» (con il pulsante «Chiedi aiuto a J&T Express China»). Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
 

@@ -60,7 +60,7 @@ Manner-Kiinan pikakuljetusmarkkinoiden hallintamääräykset (Express Market Adm
 
 ## J&T-paketti ei päivity, katosi tai palautettiin
 
-**Ei mitään vielä.** Jos J&T:n seuranta sanoo, ettei rahtikirjaa löydy (`抱歉！未查到此运单`), tarkista numero myyjältä. Sillä välin Peek näyttää "No tracking history yet" paketille, jolle ei ole valittu kuljetusyhtiötä, ja "Waiting for J&T Express China" paketille, joka on merkitty J&T Express Chinalle. Ilman neljää viimeistä puhelinnumeroa, jos millään seurantapalvelullakaan ei ole pakettia, Peek näyttää toisesta tarkistuksesta alkaen "Update unavailable" ja painikkeen "Update tracking details" niiden lisäämistä varten.
+**Ei mitään vielä.** Jos J&T:n seuranta sanoo, ettei rahtikirjaa löydy (`抱歉！未查到此运单`), tarkista numero myyjältä. Sillä välin Peek näyttää "No tracking history yet" paketille, jolle ei ole valittu kuljetusyhtiötä, ja "Waiting for J&T Express China" paketille, joka on merkitty J&T Express Chinalle. Ilman neljää viimeistä puhelinnumeroa, jos millään seurantapalvelullakaan ei ole pakettia, Peek näyttää "Phone digits needed" ja painikkeen "Update tracking details" niiden lisäämistä varten.
 
 **Ei päivitystä.** Kun matkalla olevassa paketissa ei ole ollut uutta vaihetta 4 päivään, Peek merkitsee sen viimeisimmän vaiheen päivällä: "No tracking update since Mon 12 Oct". Se huomauttaa, että paketit hiljenevät usein, ja jatkaa kyselyä; kolmen viikon jälkeen ilman uutta se kehottaa kysymään myyjältä. Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating) ja [pakettien seuranta Kiinasta](guide:tracking-from-china).
 

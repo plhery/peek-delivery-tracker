@@ -60,7 +60,7 @@ Măsurile de administrare a pieței de curierat expres din China continentală (
 
 ## Colet J&T care nu se actualizează, pierdut sau returnat
 
-**Încă nimic.** Dacă sistemul de urmărire J&T spune că nu găsește scrisoarea de trăsură (`抱歉！未查到此运单`), verifică numărul cu vânzătorul. Între timp, Peek afișează „No tracking history yet” pentru un colet fără transportator ales și „Waiting for J&T Express China” pentru unul trecut la J&T Express China. Fără ultimele patru cifre de telefon, dacă niciun serviciu de urmărire nu are coletul, Peek afișează „Update unavailable” începând cu a doua verificare, cu „Update tracking details” pentru a le adăuga.
+**Încă nimic.** Dacă sistemul de urmărire J&T spune că nu găsește scrisoarea de trăsură (`抱歉！未查到此运单`), verifică numărul cu vânzătorul. Între timp, Peek afișează „No tracking history yet” pentru un colet fără transportator ales și „Waiting for J&T Express China” pentru unul trecut la J&T Express China. Fără ultimele patru cifre de telefon, dacă niciun serviciu de urmărire nu are coletul, Peek afișează „Phone digits needed”, cu „Update tracking details” pentru a le adăuga.
 
 **Fără actualizare.** Când un colet încă pe drum nu a avut niciun pas nou timp de 4 zile, Peek îl marchează cu ziua ultimului pas: „No tracking update since Mon 12 Oct”. Notează că adesea coletele devin tăcute și continuă să întrebe; după trei săptămâni fără noutăți, recomandă să întrebi vânzătorul. Vezi [de ce urmărirea se oprește din actualizat](guide:tracking-not-updating) și [urmărirea coletelor din China](guide:tracking-from-china).
 

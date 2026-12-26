@@ -56,7 +56,7 @@ Les conditions de bordereau électronique de J&T en Chine continentale prévoien
 
 ## Colis J&T bloqué, perdu ou retourné
 
-**Rien pour l'instant.** Si le traceur de J&T répond `抱歉！未查到此运单` (bordereau introuvable), vérifie le numéro auprès du vendeur. En attendant, Peek affiche « Aucun historique de suivi pour le moment » tant qu'aucun transporteur n'est retenu, ou « En attente de J&T Express China » une fois classé sous J&T Express China. Sans les quatre derniers chiffres du téléphone, si aucun service de suivi ne trouve non plus le colis, Peek affiche « Mise à jour indisponible » dès la deuxième vérification, avec « Compléter les informations de suivi » pour saisir les chiffres.
+**Rien pour l'instant.** Si le traceur de J&T répond `抱歉！未查到此运单` (bordereau introuvable), vérifie le numéro auprès du vendeur. En attendant, Peek affiche « Aucun historique de suivi pour le moment » tant qu'aucun transporteur n'est retenu, ou « En attente de J&T Express China » une fois classé sous J&T Express China. Sans les quatre derniers chiffres du téléphone, si aucun service de suivi ne trouve non plus le colis, Peek affiche « Chiffres du téléphone requis », avec « Compléter les informations de suivi » pour saisir les chiffres.
 
 **Aucune évolution.** Après quatre jours sans nouvelle étape en transit, Peek affiche le jour de la dernière étape : « Aucune mise à jour depuis lun 12 oct » (avec le lien « Demande de l’aide à J&T Express China »). Vois [pourquoi le suivi ne bouge plus](guide:tracking-not-updating) et [suivre un colis venu de Chine](guide:tracking-from-china).
 

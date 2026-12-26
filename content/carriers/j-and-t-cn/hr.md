@@ -60,7 +60,7 @@ Mjere upravljanja ekspresnim tržištem kontinentalne Kine (Express Market Admin
 
 ## Paket J&T ne ažurira se, izgubljen je ili vraćen
 
-**Još ništa.** Ako praćenje J&T-a kaže da ne može pronaći tovarni list (`抱歉！未查到此运单`), provjerite broj kod prodavača. U međuvremenu Peek prikazuje „No tracking history yet“ za paket bez odabranog prijevoznika i „Waiting for J&T Express China“ za paket pod J&T Express China. Bez posljednjih četiriju znamenki telefona, ako paket nema ni jedan servis za praćenje, Peek od druge provjere nadalje prikazuje „Update unavailable“ uz „Update tracking details“ za njihovo dodavanje.
+**Još ništa.** Ako praćenje J&T-a kaže da ne može pronaći tovarni list (`抱歉！未查到此运单`), provjerite broj kod prodavača. U međuvremenu Peek prikazuje „No tracking history yet“ za paket bez odabranog prijevoznika i „Waiting for J&T Express China“ za paket pod J&T Express China. Bez posljednjih četiriju znamenki telefona, ako paket nema ni jedan servis za praćenje, Peek prikazuje „Phone digits needed“ uz „Update tracking details“ za njihovo dodavanje.
 
 **Nema ažuriranja.** Kad paket koji je još na putu nema novog koraka 4 dana, Peek ga označava danom posljednjeg koraka: „No tracking update since Mon 12 Oct“. Napominje da paketi često utihnu i nastavlja pitati; nakon tri tjedna bez novosti preporučuje da umjesto toga pitate prodavača. Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating) i [praćenje paketa iz Kine](guide:tracking-from-china).
 

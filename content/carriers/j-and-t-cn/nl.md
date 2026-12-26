@@ -60,7 +60,7 @@ De Chinese maatregelen voor het beheer van de expresmarkt (Express Market Admini
 
 ## J&T-pakket werkt niet bij, kwijt of teruggestuurd
 
-**Nog niets.** Als de tracker van J&T zegt dat hij de vrachtbrief niet kan vinden (`抱歉！未查到此运单`), controleer het nummer dan bij de verkoper. Ondertussen toont Peek "No tracking history yet" voor een pakket zonder gekozen vervoerder en "Waiting for J&T Express China" voor een pakket onder J&T Express China. Zonder de laatste vier telefooncijfers toont Peek, als ook geen enkele trackingdienst het pakket heeft, vanaf de tweede controle "Update unavailable" met "Update tracking details" om ze toe te voegen.
+**Nog niets.** Als de tracker van J&T zegt dat hij de vrachtbrief niet kan vinden (`抱歉！未查到此运单`), controleer het nummer dan bij de verkoper. Ondertussen toont Peek "No tracking history yet" voor een pakket zonder gekozen vervoerder en "Waiting for J&T Express China" voor een pakket onder J&T Express China. Zonder de laatste vier telefooncijfers toont Peek, als ook geen enkele trackingdienst het pakket heeft, "Phone digits needed" met "Update tracking details" om ze toe te voegen.
 
 **Geen update.** Wanneer een pakket dat nog onderweg is 4 dagen geen nieuwe stap heeft gehad, markeert Peek het met de dag van de laatste stap: "No tracking update since Mon 12 Oct". Het merkt op dat pakketten vaak stilvallen en blijft vragen; na drie weken zonder nieuws raadt het aan om in plaats daarvan de verkoper te vragen. Zie [waarom tracking stopt met bijwerken](guide:tracking-not-updating) en [pakketten uit China volgen](guide:tracking-from-china).
 

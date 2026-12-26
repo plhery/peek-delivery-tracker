@@ -60,7 +60,7 @@ Jei paprašysite arba sutiksite, kurjeris taip pat gali ją palikti kitu jūsų 
 
 ## J&T siunta nesinaujina, dingo arba grąžinta
 
-**Kol kas nieko.** Jei J&T sekiklis sako, kad neranda važtaraščio (`抱歉！未查到此运单`), patikrinkite numerį su pardavėju. Tuo metu Peek rodo „No tracking history yet“ siuntai be vežėjo ir „Waiting for J&T Express China“ siuntai, priskirtai „J&T Express China“. Be paskutinių keturių telefono skaitmenų, jei siuntos neturi ir jokia sekimo paslauga, Peek nuo antrojo patikrinimo rodo „Update unavailable“ su „Update tracking details“ jiems pridėti.
+**Kol kas nieko.** Jei J&T sekiklis sako, kad neranda važtaraščio (`抱歉！未查到此运单`), patikrinkite numerį su pardavėju. Tuo metu Peek rodo „No tracking history yet“ siuntai be vežėjo ir „Waiting for J&T Express China“ siuntai, priskirtai „J&T Express China“. Be paskutinių keturių telefono skaitmenų, jei siuntos neturi ir jokia sekimo paslauga, Peek rodo „Phone digits needed“ su „Update tracking details“ jiems pridėti.
 
 **Nėra atnaujinimo.** Kai vis dar kelyje esanti siunta 4 dienas neturi naujo žingsnio, Peek pažymi ją paskutinio žingsnio diena: „No tracking update since Mon 12 Oct“. Jis atkreipia dėmesį, kad siuntos dažnai nutyla, ir klausia toliau; po trijų savaičių be naujienų siūlo klausti pardavėjo. Žr. [kodėl sekimas nebeatsinaujina](guide:tracking-not-updating) ir [siuntų iš Kinijos sekimas](guide:tracking-from-china).
 

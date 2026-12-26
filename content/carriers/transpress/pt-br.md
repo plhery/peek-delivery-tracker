@@ -3,10 +3,10 @@ title: Rastreamento Transpress (Транспрес): encomendas na Bulgária
 description: Rastreie uma encomenda Transpress (Транспрес) na Bulgária: como adicionar o código no Peek, tentativas de entrega, devoluções, reclamações e contatos.
 slug: transpress-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-27
 ---
 
-A Transpress (Транспрес) é uma empresa búlgara de entregas expressas e logística com sede no parque industrial Sofia-Bozhurishte. Seus serviços de courier operam por meio de duas operadoras postais registradas sob os mesmos termos gerais: Транспрес ООД e Транспрес Деливъри ЕООД. Para acompanhar um pacote, cole o link do rastreador da Transpress na caixa acima ou cole o número e selecione Transpress você mesmo, pois o Peek não reconhece números da Transpress apenas pelo formato.
+A Transpress (Транспрес) é uma empresa búlgara de entregas expressas e logística com sede no parque industrial Sofia-Bozhurishte. Seus serviços de courier operam por meio de duas operadoras postais registradas sob os mesmos termos gerais: Транспрес ООД e Транспрес Деливъри ЕООД. Para acompanhar um pacote, cole o número ou um link do rastreador da Transpress na caixa acima.
 
 ## Código de rastreamento Transpress: como identificar
 
@@ -14,7 +14,7 @@ O catálogo do Peek não possui um padrão de formato para a Transpress, e o ras
 
 | O que você cola | O que o Peek faz |
 | --- | --- |
-| Apenas o número Transpress | O Peek pode listar outras transportadoras em "Compatível com este código": elas só combinam com o formato. Selecione Transpress você mesmo (veja abaixo). |
+| Apenas o número Transpress | Na caixa acima, o Peek consulta a Transpress primeiro. Fora dessa caixa, pode listar outras transportadoras em "Compatível com este código": elas só combinam com o formato. Selecione Transpress você mesmo (veja abaixo). |
 | Link do rastreador Transpress: `transpress.bg/bg/prosledjavane?track-number=` ou `/en/prosledjavane?track-number=` seguido do número | O Peek extrai o número do link e identifica Transpress na hora ("Transportadora detectada"). |
 | Número que a loja diz ser de outra transportadora | Rastreie nessa transportadora: o e-mail da loja é a melhor pista sobre quem entrega. |
 
@@ -22,7 +22,7 @@ O catálogo do Peek não possui um padrão de formato para a Transpress, e o ras
 
 ## O que significam os status da Transpress no Peek
 
-O Peek não acessa diretamente o rastreador da Transpress, por isso não possui glossário próprio dela. Em vez disso, consulta serviços de rastreamento como Ship24 e 17TRACK, e mostra o histórico do primeiro que encontrar o pacote, nos termos desse serviço (que pode atrasar em relação ao site da Transpress). O Peek enquadra cada leitura em suas etapas padrão:
+O Peek lê o rastreador da própria Transpress, em inglês, e mostra cada linha nos termos dela, como `Picked up by courier` ou `Being delivered to client`. Quando esse rastreador não responde ou não conhece o número, o Peek consulta serviços de rastreamento como Ship24 e 17TRACK, que podem atrasar em relação a ele. O Peek enquadra cada leitura em suas etapas padrão:
 
 | O Peek mostra | O que significa para você |
 | --- | --- |
@@ -35,9 +35,9 @@ O Peek não acessa diretamente o rastreador da Transpress, por isso não possui 
 | "Pronta para retirada" | Aguardando você para retirada, por exemplo em uma agência Transpress. Confirme o local no rastreador da Transpress ou com a loja. |
 | "Entregue" | Entregue a você ou a quem recebeu em seu nome. |
 | "Devolvida ao remetente" | Voltou para quem enviou. |
-| "Precisa de atenção" | O serviço apontou um problema; leia a linha logo abaixo. |
+| "Precisa de atenção" | O rastreador apontou um problema; leia a linha logo abaixo. |
 
-Antes que algum serviço retorne dados, o Peek mostra "Buscando atualizações" e depois "Aguardando Transpress". Se duas consultas seguidas falharem, continua exibindo "Aguardando Transpress", e a página diz "Ainda não foi possível acessar Transpress. O Peek continua tentando." Se você deixar a seleção com o Peek, a espera aparece como "Ainda sem histórico de rastreamento", e "Atualização indisponível" indica duas falhas seguidas enquanto ele segue tentando. Mais em [status de rastreamento explicados](guide:tracking-statuses), em inglês.
+Antes de haver uma linha, o Peek mostra "Buscando atualizações" e depois "Aguardando Transpress". Se duas consultas seguidas falharem, continua exibindo "Aguardando Transpress", e a página diz "Ainda não foi possível acessar Transpress. O Peek continua tentando." Se você deixar a seleção com o Peek, a espera aparece como "Ainda sem histórico de rastreamento", e "Atualização indisponível" indica duas falhas seguidas enquanto ele segue tentando. Mais em [status de rastreamento explicados](guide:tracking-statuses), em inglês.
 
 ## Entrega da Transpress na Bulgária
 
@@ -61,7 +61,7 @@ Se a entrega não for realizada ou a encomenda ficar esperando por você, veja [
 
 ## Encomenda Transpress parada, extraviada ou devolvida
 
-**Nada ainda.** Pode ser que o serviço de rastreamento ainda não conheça o número ou não acompanhe envios da Transpress. O Peek tenta novamente cada serviço sem dados no máximo a cada dia. Se passarem dois dias sem linha alguma, o Peek sinaliza: "Aguardando a primeira atualização da transportadora". Confira o número no e-mail da loja; se nada surgir após alguns dias, abra o rastreador da própria Transpress com "Abrir o site de Transpress" e pergunte à loja se já foi despachada.
+**Nada ainda.** Pode ser que o rastreador da Transpress ainda não conheça o número. O Peek continua consultando. Se passarem dois dias sem linha alguma, o Peek sinaliza: "Aguardando a primeira atualização da transportadora". Confira o número no e-mail da loja; se nada surgir após alguns dias, abra o rastreador da própria Transpress com "Abrir o site de Transpress" e pergunte à loja se já foi despachada.
 
 **Sem novidades por dias.** Após quatro dias sem nova leitura em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da última linha ("Sem atualizações desde seg 12 out") e, depois de "Etiqueta criada", também exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a Transpress" para a página de contatos. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating), em inglês.
 
@@ -87,9 +87,9 @@ Conforme a página de contatos em transpress.bg:
 
 ## Como rastrear uma encomenda Transpress no Peek
 
-O [Peek](/) acompanha mais de 5.500 transportadoras, mas não identifica códigos da Transpress pelo formato. Um link do rastreador da Transpress já a seleciona na hora; com o número sozinho, escolha você mesmo:
+O [Peek](/) acompanha mais de 5.500 transportadoras, mas não identifica códigos da Transpress pelo formato. Um link do rastreador da Transpress já a seleciona na hora; com o número sozinho, o Peek consulta a Transpress primeiro na caixa desta página. Fora dessa caixa, escolha você mesmo:
 
-1. Cole o código na caixa acima.
+1. Cole o código no Peek.
 2. Toque em "Trocar" ao lado da linha da transportadora e busque por Transpress. "Транспрес" também a encontra, com "Também chamada de …", assim como "Bulgaria".
 3. Selecione Transpress: a linha passa a mostrar "Escolhida por você". Rastreie a encomenda.
 
@@ -97,11 +97,11 @@ Em pacotes já adicionados, use "Trocar transportadora". Antes de escolher, a li
 
 Se você deixar a transportadora em aberto, o Peek consulta serviços de rastreamento e registra sob Transpress sozinho assim que houver movimentação indicando Transpress.
 
-**O que você vê.** A etapa e cada linha retornada pelo serviço de rastreamento, com data e local quando informados. Antes que um serviço tenha o pacote, "Abrir o site de Transpress" abre seu código no rastreador da própria Transpress, em búlgaro (há versão em inglês); depois que um serviço mostra o histórico, o link passa a abrir a página do serviço.
+**O que você vê.** A etapa e cada linha do rastreador da Transpress, com data e local. "Abrir o site de Transpress" abre seu código nesse rastreador, em búlgaro (há versão em inglês); enquanto só um serviço de rastreamento tiver o pacote, o link abre a página do serviço.
 
-**Outra transportadora.** Nos primeiros 30 dias, o Peek também consulta transportadoras cujo formato combine com o código e, se alguma delas mostrar a encomenda em movimento com esse código, passa a encomenda para ela ("Transportadora trocada automaticamente (antes: Transpress)").
+**Outra transportadora.** Quando o rastreador da Transpress não conhece o código, o Peek também consulta, nos primeiros 30 dias, transportadoras cujo formato combine com ele e, se alguma delas mostrar a encomenda em movimento com esse código, passa a encomenda para ela ("Transportadora trocada automaticamente (antes: Transpress)").
 
-**Frequência.** Consulta de hora em hora, a cada 3 horas após um dia sem novidades e a cada 6 horas após sete dias em "Etiqueta criada". No dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas cobrem "Cada movimentação", "Etapas importantes" ou "Só a entrega".
+**Frequência.** Com a encomenda aberta no Peek, ou no dia da entrega com notificações ativas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário da Bulgária) no dia em que a Transpress mostra a saída para entrega, enquanto o rastreador da própria Transpress responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora disso, de hora em hora. Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas cobrem "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 O Peek não pode contatar a Transpress, a loja ou o remetente por você, alterar a entrega nem abrir reclamação.
 
@@ -109,7 +109,7 @@ O Peek não pode contatar a Transpress, a loja ou o remetente por você, alterar
 
 ### Como rastrear uma encomenda Transpress?
 
-Cole um link do rastreador da Transpress na caixa acima e o Peek identifica a Transpress sozinho, ou cole o número, toque em "Trocar" e escolha Transpress (o Peek não a reconhece só pelo formato) para acompanhar via serviços de rastreamento. O rastreador da própria Transpress fica em "Shipment tracking" em transpress.bg.
+Cole o número ou um link do rastreador da Transpress na caixa acima: o Peek lê esse rastreador. Se adicionar o número em outro lugar do Peek, toque em "Trocar" e escolha Transpress (o Peek não a reconhece só pelo formato). O rastreador da própria Transpress fica em "Shipment tracking" em transpress.bg.
 
 ### Quantas vezes a Transpress tenta entregar?
 
@@ -132,6 +132,6 @@ Por escrito, em até 6 meses da data em que a Transpress aceitou o pacote, pelo 
 - [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – termos dos serviços de courier das duas empresas
 - [Transpress: Контакти](https://transpress.bg/bg/kontakti) – telefones, horários, e-mails, escritórios, horário do chat
 - [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – calendário por localidade
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nomes e nomes alternativos, Bulgária, endereço do rastreador, regra de link, sem formato de número, sem textos, apenas serviços de rastreamento
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nomes e nomes alternativos, Bulgária, endereço do rastreador, regra de link, sem formato de número, rastreador lido pelo Peek, serviços de rastreamento
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – serviços de rastreamento, associação do nome de transportadora de um serviço à Transpress, links para a página da transportadora ou do serviço
 :::

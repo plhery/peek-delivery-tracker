@@ -3,7 +3,7 @@ title: Śledzenie ZipasGo: Parcel Stars, partnerzy i pomoc
 description: Śledź paczkę ZipasGo (dawniej Parcel Stars): jakiego numeru użyć, który kurier doręcza, co zrobić przy szkodzie i kontakt.
 slug: sledzenie-zipasgo
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-27
 ---
 
 ZipasGo to litewska usługa paczkowa wysyłająca przesyłki do każdego kraju na świecie. Nadawcy składają zamówienia na jej platformie, porównują oferty kilku kurierów i wybierają jedną z nich; paczkę odbiera kurier ZipasGo albo partner. Wcześniejsza nazwa usługi to Parcel Stars — pod nią widnieje na eBayu. ZipasGo realizuje całą trasę, ale ostatni odcinek, czyli doręczenie pod drzwi, może wykonać partnerski kurier lub poczta, np. UPS, DHL, DPD, Royal Mail lub Lietuvos paštas. Paczkę wyśledzisz na [zipasgo.com w polu „Where is my shipment?”](https://zipasgo.com/en) albo wklejając numer w pole powyżej.
@@ -26,7 +26,7 @@ Jeśli numer ma kształt dużego przewoźnika, np. `1Z` w UPS, to ten przewoźni
 
 ZipasGo nie publikuje listy statusów. W FAQ podaje, że nadawcy widzą na swoim koncie ZipasGo komunikaty „In transit” (wysłana) oraz „Delivered”. Narzędzie na zipasgo.com pokazuje etapy przesyłki po wpisaniu numeru.
 
-Peek nie potrafi bezpośrednio odczytać strony ZipasGo. Pokazuje historię zapisaną przez usługę śledzenia, w jej własnym brzmieniu: zobacz „Śledzenie paczki ZipasGo w Peek” poniżej. Znaczenie typowych wpisów opisuje poradnik [znaczenie statusów śledzenia](guide:tracking-statuses).
+Peek odczytuje śledzenie ZipasGo i pokazuje etapy przesyłki w brzmieniu ZipasGo, z godziną i miejscem. Znaczenie typowych wpisów opisuje poradnik [znaczenie statusów śledzenia](guide:tracking-statuses).
 
 ## Kto doręcza paczki ZipasGo
 
@@ -63,17 +63,17 @@ Strony nie podają telefonu ani adresu biura dla odbiorców. W wiadomości podaj
 
 ## Śledzenie paczki ZipasGo w Peek
 
-[Peek](/) nie rozpoznaje paczki ZipasGo po samym numerze, bo nie zna żadnego wzoru dla ZipasGo. Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Jeśli numer ma kształt partnera, np. UPS, Peek może wskazać tego przewoźnika.
+Wpisz numer w pole na tej stronie, a [Peek](/) najpierw zapyta ZipasGo. W innych miejscach Peek nie rozpoznaje paczki ZipasGo po samym numerze. Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Jeśli numer ma kształt partnera, np. UPS, Peek może wskazać tego przewoźnika.
 
 Aby śledzić przesyłkę jako ZipasGo, kliknij „Zmień” i wpisz „ZipasGo” w polu „Szukaj przewoźnika”. Znajdują go też hasła „Parcel Stars” i „Zipas”. Nie pojawia się w sekcji „Pasują do numeru”. W już dodanej paczce kliknij „Zmień przewoźnika”.
 
 Możesz też wkleić link z litewskiego śledzenia ZipasGo, zakończony `/lt/siuntimas?tid=` i numerem. Peek odczytuje wówczas numer i wybiera ZipasGo („Wykryty przewoźnik”). Link z angielskiego śledzenia (`/en/tracking`) nic Peek nie daje — skopiuj sam numer.
 
-ZipasGo nie ma strony śledzenia odczytywanej bezpośrednio przez Peek. Dlatego Peek pyta kolejno Ship24 i 17TRACK i zostaje przy pierwszym, który ma przesyłkę, wyświetlając status i historię tej usługi w jej brzmieniu. Historia może mieć opóźnienie wobec strony ZipasGo albo pozostać pusta. Jeśli zostawiłeś wybór Peek, a usługi wskażą ZipasGo lub Parcel Stars ze skanami pokazującymi ruch, Peek sam ustawi ZipasGo. Dopóki żadna usługa nie zna paczki, link w Peek otwiera śledzenie ZipasGo z twoim numerem; potem otwiera stronę tej usługi. Peek nie przekazuje tym usługom twojego adresu IP ani kraju.
+Peek odczytuje stronę śledzenia ZipasGo. Gdy ona nie odpowiada lub nie zna numeru, Peek pyta usługi śledzenia, Ship24 i 17TRACK, których historia może mieć opóźnienie wobec strony ZipasGo. Jeśli zostawiłeś wybór Peek, a usługi wskażą ZipasGo lub Parcel Stars ze skanami pokazującymi ruch, Peek sam ustawi ZipasGo. Link w Peek otwiera śledzenie ZipasGo z twoim numerem albo, gdy paczkę ma tylko usługa śledzenia, stronę tej usługi. Peek nie przekazuje tym usługom twojego adresu IP ani kraju.
 
-Dopóki żadna usługa nie zna numeru, paczka przypisana do ZipasGo pokazuje „Oczekiwanie na przewoźnika ZipasGo”. Po przypisaniu do ZipasGo usługa może wskazać przewoźnika przejmującego przesyłkę z jego numerem. Jeśli Peek czyta tego przewoźnika bezpośrednio, pyta również tam. Gdy tylko ten przewoźnik pokaże skan co najmniej tak świeży jak najnowszy w historii, Peek śledzi paczkę tam i zachowuje wcześniejsze skany. Widać wówczas „Doręcza:” z nazwą tego przewoźnika; gdy przewoźnik został dopiero poinformowany o nadchodzącej przesyłce, wyświetla „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”.
+Dopóki ani ZipasGo, ani żadna usługa nie zna numeru, paczka przypisana do ZipasGo pokazuje „Oczekiwanie na przewoźnika ZipasGo”. Po przypisaniu do ZipasGo usługa może wskazać przewoźnika przejmującego przesyłkę z jego numerem. Jeśli Peek czyta tego przewoźnika bezpośrednio, pyta również tam. Gdy tylko ten przewoźnik pokaże skan co najmniej tak świeży jak najnowszy w historii, Peek śledzi paczkę tam i zachowuje wcześniejsze skany. Widać wówczas „Doręcza:” z nazwą tego przewoźnika; gdy przewoźnik został dopiero poinformowany o nadchodzącej przesyłce, wyświetla „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”.
 
-Gdy usługa ma paczkę, Peek sprawdza co godzinę, co 3 godziny po dniu bez nowego skanu oraz co 6 godzin po siedmiu dniach na etapie „Zarejestrowana”. W dniu, w którym paczka jest w doręczeniu, sprawdza nawet co 15 minut, dopóki masz ją otwartą w Peek lub masz włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Usługa, która nie znała numeru, jest pytana ponownie po dniu. Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą), a po etapie „Zarejestrowana” także komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika ZipasGo o pomoc”. Może wysyłać powiadomienia w trybie „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Nie może kontaktować się z ZipasGo ani ze sprzedawcą w twoim imieniu.
+Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut, a od 6:00 czasu lokalnego w dniu, w którym ZipasGo pokazuje, że paczka jest w doręczeniu — nawet co 2 minuty, dopóki działa śledzenie ZipasGo (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia), a poza tym co godzinę. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą), a po etapie „Zarejestrowana” także komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika ZipasGo o pomoc”. Może wysyłać powiadomienia w trybie „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Nie może kontaktować się z ZipasGo ani ze sprzedawcą w twoim imieniu.
 
 ## Pytania o śledzenie ZipasGo
 
@@ -102,5 +102,5 @@ E-mailem na help@zipasgo.com. Strony nie podają numeru telefonu. Jeśli paczkę
 - [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – międzynarodowa usługa paczkowa na cały świat, odbiór i magazyny w Wilnie i Kownie, „In transit” i „Delivered”, dane celne poza UE, numer wewnętrzny, Parcel Stars jako dawna nazwa, reklamacje i odszkodowanie (po litewsku)
 - [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB lub MB ZipasGo, MB, przewoźnik zamiast pośrednika, partnerzy doręczenia końcowego, orientacyjne czasy, dopłaty, cła importowe po stronie nadawcy, sprawdzenie przy odbiorze, 3 dni kalendarzowe na reklamację, prawo litewskie
 - [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – litewskie śledzenie, link z `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – brak formatu numeru i statusów ZipasGo, linki śledzenia, nazwy Parcel Stars i Zipas, odpytywane usługi śledzenia, przekazanie partnerowi
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – brak formatu numeru i statusów ZipasGo, linki śledzenia, nazwy Parcel Stars i Zipas, śledzenie ZipasGo odczytywane przez Peek, usługi śledzenia, przekazanie partnerowi
 :::

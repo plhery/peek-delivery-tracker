@@ -3,10 +3,10 @@ title: Śledzenie Transpress (Транспрес): paczki w Bułgarii
 description: Śledź paczkę Transpress (Транспрес) w Bułgarii: jak dodać numer w Peek, statusy, próby doręczenia, zwroty, reklamacje i kontakt z Transpress.
 slug: sledzenie-transpress
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
-Transpress (Транспрес) to bułgarska firma kurierska i logistyczna z centralą w parku przemysłowym Sofia-Bozhurishte. Jej usługi kurierskie działają przez dwóch zarejestrowanych operatorów pocztowych z identycznym regulaminem: Транспрес ООД oraz Транспрес Деливъри ЕООД. Aby śledzić przesyłkę, wklej link do wyszukiwarki Transpress w pole powyżej albo wklej sam numer i wybierz Transpress jako przewoźnika — Peek nie rozpoznaje numeru Transpress po jego kształcie.
+Transpress (Транспрес) to bułgarska firma kurierska i logistyczna z centralą w parku przemysłowym Sofia-Bozhurishte. Jej usługi kurierskie działają przez dwóch zarejestrowanych operatorów pocztowych z identycznym regulaminem: Транспрес ООД oraz Транспрес Деливъри ЕООД. Aby śledzić przesyłkę, wklej jej numer albo link do wyszukiwarki Transpress w pole powyżej.
 
 ## Numer śledzenia Transpress: jak wygląda
 
@@ -14,7 +14,7 @@ Katalog Peek nie zawiera żadnego wzorca numeru dla Transpress, a wyszukiwarka T
 
 | Co wklejasz | Co robi Peek |
 | --- | --- |
-| Sam numer Transpress | Peek może pokazać innych przewoźników w sekcji „Pasują do numeru” — pasują oni jedynie kształtem. Wybierz Transpress ręcznie (patrz niżej). |
+| Sam numer Transpress | W polu powyżej Peek najpierw pyta Transpress. W innych miejscach może pokazać innych przewoźników w sekcji „Pasują do numeru” — pasują oni jedynie kształtem. Wybierz Transpress ręcznie (patrz niżej). |
 | Link do wyszukiwarki Transpress: `transpress.bg/bg/prosledjavane?track-number=` lub `/en/prosledjavane?track-number=` i numer | Peek wyciąga numer z linku i od razu wskazuje Transpress („Wykryty przewoźnik”). |
 | Numer przypisany przez sklep do innego przewoźnika | Śledź go u tego przewoźnika — mail ze sklepu to najlepsza wskazówka, kto dostarcza przesyłkę. |
 
@@ -22,7 +22,7 @@ Katalog Peek nie zawiera żadnego wzorca numeru dla Transpress, a wyszukiwarka T
 
 ## Co oznaczają statusy Transpress w Peek
 
-Peek nie odpytuje bezpośrednio systemu Transpress, więc nie zawiera własnych komunikatów Transpress. Korzysta z usług śledzenia takich jak Ship24 i 17TRACK i wyświetla historię z pierwszej, która ma daną przesyłkę — każdy wpis w brzmieniu tej usługi. Usługa zewnętrzna może mieć opóźnienie względem oficjalnego śledzenia Transpress. Peek przypisuje każdy wpis do jednego ze swoich statusów:
+Peek odczytuje angielską wersję wyszukiwarki Transpress i pokazuje każdy wpis w jej brzmieniu, np. `Picked up by courier` lub `Being delivered to client`. Gdy wyszukiwarka nie odpowiada lub nie zna numeru, Peek pyta usługi śledzenia, takie jak Ship24 i 17TRACK, które mogą mieć względem niej opóźnienie. Peek przypisuje każdy wpis do jednego ze swoich statusów:
 
 | Peek pokazuje | Co oznacza dla Ciebie |
 | --- | --- |
@@ -35,9 +35,9 @@ Peek nie odpytuje bezpośrednio systemu Transpress, więc nie zawiera własnych 
 | „Do odbioru” | Paczka czeka na odbiór, np. w oddziale Transpress. Sprawdź miejsce w śledzeniu Transpress lub zapytaj sklep. |
 | „Dostarczona” | Doręczona Tobie lub osobie, która ją odebrała w Twoim imieniu. |
 | „Zwrócona nadawcy” | Paczka wróciła do nadawcy. |
-| „Wymaga uwagi” | Usługa zgłasza problem. Przeczytaj wpis pod spodem. |
+| „Wymaga uwagi” | Śledzenie pokazuje problem. Przeczytaj wpis pod spodem. |
 
-Zanim jakakolwiek usługa zwróci wpis, Peek pokazuje „Sprawdzanie aktualizacji” podczas odpytywania, a potem „Oczekiwanie na przewoźnika Transpress”. Jeśli dwa kolejne sprawdzenia się nie powiodą, przesyłka nadal wyświetla „Oczekiwanie na przewoźnika Transpress”, a jej strona informuje: „Nie udało się jeszcze połączyć z przewoźnikiem Transpress. Peek próbuje dalej.”. Jeśli zostawisz wybór przewoźnika aplikacji Peek, to samo oczekiwanie zwykle pokazuje „Brak historii śledzenia”, a „Aktualizacja niedostępna” oznacza dwie nieudane próby pod rząd; Peek próbuje dalej. Więcej w [wyjaśnieniu statusów śledzenia](guide:tracking-statuses).
+Zanim pojawi się pierwszy wpis, Peek pokazuje „Sprawdzanie aktualizacji” podczas odpytywania, a potem „Oczekiwanie na przewoźnika Transpress”. Jeśli dwa kolejne sprawdzenia się nie powiodą, przesyłka nadal wyświetla „Oczekiwanie na przewoźnika Transpress”, a jej strona informuje: „Nie udało się jeszcze połączyć z przewoźnikiem Transpress. Peek próbuje dalej.”. Jeśli zostawisz wybór przewoźnika aplikacji Peek, to samo oczekiwanie zwykle pokazuje „Brak historii śledzenia”, a „Aktualizacja niedostępna” oznacza dwie nieudane próby pod rząd; Peek próbuje dalej. Więcej w [wyjaśnieniu statusów śledzenia](guide:tracking-statuses).
 
 ## Doręczenia Transpress w Bułgarii
 
@@ -61,7 +61,7 @@ Gdy doręczenie się nie uda lub paczka czeka na odbiór, zobacz [nieudane dorę
 
 ## Paczka Transpress bez aktualizacji, zaginiona lub zwrócona
 
-**Jeszcze nic nie ma.** Usługa śledzenia może jeszcze nie znać numeru albo w ogóle nie obsługiwać przesyłek Transpress. Peek ponawia pytania, wracając do każdej usługi najpóźniej dobę po ostatnim pustym wyniku. Jeśli dwa dni po dodaniu paczki nadal nie ma żadnego wpisu, Peek wyświetla alert „Oczekiwanie na pierwszą aktualizację od przewoźnika”. Porównaj numer z mailem ze sklepu. Jeśli po kilku dniach nic się nie pojawi, otwórz oficjalne śledzenie przyciskiem „Otwórz stronę przewoźnika Transpress” i zapytaj sklep, czy paczkę naprawdę wysłano.
+**Jeszcze nic nie ma.** Wyszukiwarka Transpress może jeszcze nie znać numeru. Peek ponawia pytania. Jeśli dwa dni po dodaniu paczki nadal nie ma żadnego wpisu, Peek wyświetla alert „Oczekiwanie na pierwszą aktualizację od przewoźnika”. Porównaj numer z mailem ze sklepu. Jeśli po kilku dniach nic się nie pojawi, otwórz oficjalne śledzenie przyciskiem „Otwórz stronę przewoźnika Transpress” i zapytaj sklep, czy paczkę naprawdę wysłano.
 
 **Brak wiadomości od dni.** Po czterech dniach bez nowego wpisu przesyłka pozostająca na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” otrzymuje komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), a po etapie „Zarejestrowana” także dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Transpress o pomoc”. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
 
@@ -87,9 +87,9 @@ Według strony Kontakt na transpress.bg (godziny czasu bułgarskiego):
 
 ## Śledzenie paczki Transpress w Peek
 
-[Peek](/) obsługuje ponad 5 500 przewoźników, ale nie rozpoznaje numeru Transpress po kształcie. Link do wyszukiwarki Transpress ustawia Transpress od razu; mając sam numer, wybierz przewoźnika ręcznie:
+[Peek](/) obsługuje ponad 5 500 przewoźników, ale nie rozpoznaje numeru Transpress po kształcie. Link do wyszukiwarki Transpress ustawia Transpress od razu; gdy masz sam numer, Peek w polu na tej stronie najpierw pyta Transpress. W innych miejscach wybierz przewoźnika ręcznie:
 
-1. Wklej numer w pole powyżej.
+1. Wklej numer w Peek.
 2. Kliknij „Zmień” obok wiersza przewoźnika i wyszukaj Transpress. „Транспрес” również go znajduje, z dopiskiem „Znany też jako …”, podobnie jak „Bulgaria”.
 3. Wybierz Transpress: wiersz pokaże wtedy „Wybrano ręcznie”. Rozpocznij śledzenie.
 
@@ -97,11 +97,11 @@ W przypadku już dodanej przesyłki użyj opcji „Zmień przewoźnika”. Przed
 
 Jeśli zostawisz wybór przewoźnika aplikacji Peek, zapyta ona usługi śledzenia i automatycznie przypisze przesyłkę do Transpress, gdy tylko pojawią się skany z Transpress wskazanym jako przewoźnik.
 
-**Co widzisz.** Status oraz każdy wpis z usługi śledzenia wraz z datą i miejscem, jeśli usługa je podaje. Dopóki żadna usługa nie ma przesyłki, przycisk „Otwórz stronę przewoźnika Transpress” na stronie paczki otwiera numer w śledzeniu Transpress po bułgarsku; strona ma też wersję angielską. Gdy usługa zwróci historię, link otwiera zamiast tego stronę tej usługi.
+**Co widzisz.** Status oraz każdy wpis z wyszukiwarki Transpress wraz z datą i miejscem. Przycisk „Otwórz stronę przewoźnika Transpress” na stronie paczki otwiera numer w tej wyszukiwarce po bułgarsku; strona ma też wersję angielską. Gdy przesyłkę ma tylko usługa śledzenia, link otwiera zamiast tego stronę tej usługi.
 
-**Inny przewoźnik.** Przez pierwsze 30 dni przesyłki Peek pyta również przewoźników, których wzorzec pasuje do Twojego numeru. Jeśli któryś pokaże przesyłkę w ruchu pod tym numerem, Peek przeniesie ją do tego przewoźnika i wyświetli „Automatycznie zmieniono przewoźnika (wcześniej: Transpress)”.
+**Inny przewoźnik.** Gdy wyszukiwarka Transpress nie zna numeru, przez pierwsze 30 dni przesyłki Peek pyta również przewoźników, których wzorzec pasuje do Twojego numeru. Jeśli któryś pokaże przesyłkę w ruchu pod tym numerem, Peek przeniesie ją do tego przewoźnika i wyświetli „Automatycznie zmieniono przewoźnika (wcześniej: Transpress)”.
 
-**Jak często sprawdza.** Peek sprawdza paczkę co godzinę, co 3 godziny gdy minie dzień bez nowości, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. W dniu doręczenia Peek sprawdza nawet co 15 minut, gdy masz paczkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą dotyczyć opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+**Jak często sprawdza.** Gdy masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut, a od 6:00 czasu bułgarskiego w dniu, w którym Transpress pokazuje, że paczka jest w doręczeniu — nawet co 2 minuty, dopóki działa wyszukiwarka Transpress (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia), a poza tym co godzinę. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą dotyczyć opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 Peek nie może skontaktować się w Twoim imieniu z Transpress, sklepem lub nadawcą, zmienić dostawy ani złożyć reklamacji.
 
@@ -109,7 +109,7 @@ Peek nie może skontaktować się w Twoim imieniu z Transpress, sklepem lub nada
 
 ### Jak śledzić paczkę Transpress?
 
-Wklej link do wyszukiwarki Transpress w pole powyżej, a Peek sam wybierze Transpress. Mając sam numer, kliknij „Zmień” i wybierz Transpress — Peek nie rozpoznaje numeru Transpress po kształcie. Następnie śledzi przesyłkę przez usługi śledzenia. Własna wyszukiwarka Transpress to „Shipment tracking” na transpress.bg.
+Wklej numer albo link do wyszukiwarki Transpress w pole powyżej: Peek odczytuje tę wyszukiwarkę. Jeśli dodajesz numer w innym miejscu Peek, kliknij „Zmień” i wybierz Transpress — Peek nie rozpoznaje numeru Transpress po kształcie. Własna wyszukiwarka Transpress to „Shipment tracking” na transpress.bg.
 
 ### Ile razy Transpress próbuje doręczyć paczkę?
 
@@ -132,6 +132,6 @@ Pisemnie, w ciągu 6 miesięcy od dnia przyjęcia paczki przez Transpress, przez
 - [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – regulaminy kurierskie obu spółek
 - [Transpress: Контакти](https://transpress.bg/bg/kontakti) – telefony, godziny, e-maile, oddziały, godziny czatu
 - [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – harmonogram według miejscowości
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nazwy i aliasy, Bułgaria, adres wyszukiwarki, reguła linku, brak wzorca numeru, brak własnych komunikatów, wyłącznie usługi śledzenia
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nazwy i aliasy, Bułgaria, adres wyszukiwarki, reguła linku, brak wzorca numeru, wyszukiwarka odczytywana przez Peek, usługi śledzenia
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – usługi śledzenia, dopasowanie nazwy przewoźnika do Transpress, linki do strony przewoźnika lub usługi
 :::

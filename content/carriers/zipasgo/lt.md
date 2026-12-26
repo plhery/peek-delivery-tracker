@@ -3,7 +3,7 @@ title: ZipasGo siuntų sekimas: Parcel Stars, kurjeriai ir pagalba
 description: Sekite ZipasGo (anksčiau Parcel Stars) siuntą: kurį numerį naudoti, kuris kurjeris ją pristato, ką daryti, jei ji pažeista, ir kur kreiptis.
 slug: zipasgo-siuntu-sekimas
 published: 2026-11-14
-updated: 2026-11-17
+updated: 2026-12-27
 ---
 
 „ZipasGo“ – tarptautinių siuntų tarnyba, siunčianti siuntas į visas pasaulio šalis. Siuntėjas užsakymą pateikia jos platformoje, palygina kelių kurjerių pasiūlymus ir išsirenka tinkamiausią, o siuntą paima „ZipasGo“ arba partnerių kurjeris. Ankstesnis „ZipasGo“ pavadinimas – „Parcel Stars“, taip ją vadina ir „Ebay“. Visą siuntos kelią organizuoja „ZipasGo“, tačiau galutinį pristatymą gali atlikti partneris – kurjerių ar pašto tarnyba, pavyzdžiui, UPS, DHL, DPD ar Lietuvos paštas. Siuntą sekite [zipasgo.com skiltyje „Kur mano siunta?“](https://zipasgo.com/lt/siuntimas) arba įklijuokite numerį į laukelį viršuje.
@@ -26,7 +26,7 @@ Jei numeris tokios formos kaip didelio vežėjo, pavyzdžiui, UPS numeriai, pras
 
 Būsenų sąrašo „ZipasGo“ neskelbia. DUK nurodo, kad siuntėjas savo „ZipasGo“ paskyroje mato būseną „In transit“ (siunta išsiųsta) arba „Delivered“ (pristatyta). Sekimas zipasgo.com parodo siuntos žingsnius, kai įvedate numerį.
 
-Peek „ZipasGo“ sekimo nuskaityti negali. Jis rodo sekimo paslaugos turimą istoriją, tos paslaugos žodžiais. Daugiau apie tai rasite skyriuje apie sekimą su Peek žemiau.
+Peek nuskaito „ZipasGo“ sekimą ir rodo siuntos žingsnius „ZipasGo“ žodžiais, su laiku ir vieta.
 
 ## Kas pristato „ZipasGo“ siuntas
 
@@ -63,17 +63,17 @@ Telefono ar biuro adreso gavėjams svetainės puslapiuose nerasite. Rašydami nu
 
 ## „ZipasGo“ siuntos sekimas su Peek
 
-[Peek](/) pagal numerį „ZipasGo“ siuntos atpažinti negali, nes jokios šios tarnybos numerio formos nežino. Vis tiek numerį įklijuokite – Peek seka daugiau nei 5 500 vežėjų. Jei numeris tokios formos kaip partnerio, pavyzdžiui, UPS, Peek gali nurodyti tą vežėją.
+Įrašykite numerį į šio puslapio laukelį, ir [Peek](/) pirmiausia paklaus „ZipasGo“. Kitur vien pagal numerį Peek „ZipasGo“ siuntos atpažinti negali. Vis tiek numerį įklijuokite – Peek seka daugiau nei 5 500 vežėjų. Jei numeris tokios formos kaip partnerio, pavyzdžiui, UPS, Peek gali nurodyti tą vežėją.
 
 Kad siunta būtų sekama kaip „ZipasGo“, paspauskite „Change“ ir lauke „Search carriers“ įrašykite „ZipasGo“; tinka ir „Parcel Stars“ ar „Zipas“. Skiltyje „Fits this number“ jos nebus. Jau pridėtai siuntai spauskite „Change carrier“.
 
 Galite įklijuoti ir „ZipasGo“ lietuviško sekimo puslapio nuorodą, kuri baigiasi `/lt/siuntimas?tid=` ir numeriu. Tada Peek nuskaito numerį ir pasirenka „ZipasGo“ („Detected carrier“). Angliško puslapio nuoroda (`/en/tracking`) Peek nieko neduoda: nukopijuokite patį numerį.
 
-„ZipasGo“ sekimo, kurį Peek galėtų nuskaityti, nėra. Todėl Peek paeiliui klausia „Ship24“ ir „17TRACK“ ir pasilieka pirmąją paslaugą, kuri siuntą turi. Peek rodo tos paslaugos turimą būseną ir istoriją, jos žodžiais. Ši istorija gali atsilikti nuo „ZipasGo“ sekimo, o kai kurių siuntų joje nėra visai. Jei vežėjo nepasirinkote, o paslaugos nurodo „ZipasGo“ ar „Parcel Stars“ ir rodo siuntos judėjimą, Peek „ZipasGo“ priskiria pats. Kol nė viena paslauga siuntos neturi, Peek nuoroda atidaro „ZipasGo“ sekimo puslapį su jūsų numeriu, o vėliau – tos paslaugos puslapį. Jūsų IP adreso ar šalies Peek paslaugoms neperduoda.
+Peek nuskaito pačios „ZipasGo“ sekimą. Jei jis neatsako ar numerio nežino, Peek klausia sekimo paslaugų „Ship24“ ir „17TRACK“, kurių istorija gali atsilikti nuo „ZipasGo“ sekimo. Jei vežėjo nepasirinkote, o paslaugos nurodo „ZipasGo“ ar „Parcel Stars“ ir rodo siuntos judėjimą, Peek „ZipasGo“ priskiria pats. Peek nuoroda atidaro „ZipasGo“ sekimo puslapį su jūsų numeriu, o kol siuntą turi tik sekimo paslauga – tos paslaugos puslapį. Jūsų IP adreso ar šalies Peek paslaugoms neperduoda.
 
-Kol nė viena paslauga numerio nežino, „ZipasGo“ priskirta siunta svetainėje peektracker.com rodo „Waiting for ZipasGo“. Kai siunta priskirta „ZipasGo“, paslauga gali nurodyti ją perėmusį vežėją su jo numeriu. Jei Peek gali skaityti to vežėjo sekimą, jis klausia ir jo. Kai to vežėjo naujausias įrašas yra ne senesnis už naujausią istorijoje, Peek toliau seka siuntą ten, išsaugodamas ankstesnius įrašus. Tada siunta rodo „Delivery with“ ir vežėjo pavadinimą, o kol vežėjas tik informuotas, kad siunta atvyks, – „Announced to …, not received yet“.
+Kol numerio nežino nei „ZipasGo“, nei sekimo paslaugos, „ZipasGo“ priskirta siunta svetainėje peektracker.com rodo „Waiting for ZipasGo“. Kai siunta priskirta „ZipasGo“, paslauga gali nurodyti ją perėmusį vežėją su jo numeriu. Jei Peek gali skaityti to vežėjo sekimą, jis klausia ir jo. Kai to vežėjo naujausias įrašas yra ne senesnis už naujausią istorijoje, Peek toliau seka siuntą ten, išsaugodamas ankstesnius įrašus. Tada siunta rodo „Delivery with“ ir vežėjo pavadinimą, o kol vežėjas tik informuotas, kad siunta atvyks, – „Announced to …, not received yet“.
 
-Kol paslauga siuntą turi, Peek ją tikrina kartą per valandą, parą nesant naujų įrašų – kas 3 valandas, o siuntai septynias dienas išbuvus „Label created“ – kas 6 valandas. Tą dieną, kai siunta išvežta pristatyti, Peek ją tikrina net kas 15 minučių, kol siuntą turite atsivertę arba esate įjungę pranešimus. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Numerio nežinojusios paslaugos Peek dar kartą klausia po paros.
+Kol siunta atidaryta Peek arba pristatymo dieną, jei pranešimai įjungti, Peek ją tikrina ne dažniau kaip kas 10 minučių, o tą dieną, kai „ZipasGo“ rodo, kad siunta išvežta pristatyti, nuo 6 val. vietos laiku – ne dažniau kaip kas 2 minutes, kol atsako pati „ZipasGo“ (tik per sekimo paslaugas – kas valandą, po ramios dienos kas 3 valandas, o tą dieną ne dažniau kaip kas 15 minučių); kitu atveju kartą per valandą. Jei dvi dienas nėra naujienų (arba 12 valandų, kol siunta dar „Label created“ ar „Received by carrier“), Peek ją tikrina kartą per valandą, o jei siunta septynias dienas be naujienų lieka „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 
 Jei keturias dienas naujo įrašo nėra, o siunta vis dar „Label created“, „Received by carrier“ arba „In transit“, Peek ją pažymi paskutinio įrašo diena, pvz., „No tracking update since Mon 12 Oct“. Po būsenos „Label created“ siuntos puslapyje taip pat rodoma „Parcels often go quiet on long flights, at customs or over a weekend.“ ir nuoroda „Get help from ZipasGo“ į „ZipasGo“ pagalbos puslapį. Kai Peek seka pristatančią įmonę, turinčią savo pagalbos puslapį, nuoroda veda ten. Po trijų savaičių be naujų įrašų ta pastaba pasikeičia į „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
@@ -106,5 +106,5 @@ Rašykite help@zipasgo.com. Telefono svetainės puslapiuose nerasite. Jei siunt�
 - [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – tarptautinių siuntų tarnyba, paėmimas ir sandėliai Vilniuje ir Kaune, „In transit“ ir „Delivered“, muitinės duomenys ne ES šalims, vidinis sekimo numeris, „Parcel Stars“ kaip senasis pavadinimas, pretenzijos ir kompensacija
 - [ZipasGo: Nuostatos](https://zipasgo.com/lt/nuostatos) – Zipas, UAB arba MB ZipasGo, MB, vežėjas, o ne tarpininkas, partneriai galutiniam pristatymui, preliminarūs terminai, papildomi mokesčiai, importo muitus moka siuntėjas, patikrinimas gavus, 3 kalendorinės dienos pretenzijai, Lietuvos teisė
 - [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – lietuviškas sekimo puslapis, nuoroda su `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nėra „ZipasGo“ numerio formos ir būsenų tekstų, „ZipasGo“ sekimo nuorodos, „Parcel Stars“ ir „Zipas“ kaip „ZipasGo“ pavadinimai, klausiamos sekimo paslaugos, perdavimas partneriui
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nėra „ZipasGo“ numerio formos ir būsenų tekstų, „ZipasGo“ sekimo nuorodos, „Parcel Stars“ ir „Zipas“ kaip „ZipasGo“ pavadinimai, „ZipasGo“ sekimas, kurį nuskaito Peek, sekimo paslaugos, perdavimas partneriui
 :::

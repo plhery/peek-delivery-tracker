@@ -3,10 +3,10 @@ title: Suivi Transpress (Транспрес) : suivre un colis en Bulgarie
 description: Suivez un colis Transpress (Транспрес) en Bulgarie : ajouter le numéro dans Peek, statuts, tentatives de livraison, retours, réclamations et contact.
 slug: suivi-transpress
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
-Transpress (Транспрес) est une société bulgare de messagerie et de logistique dont le siège se trouve dans le parc industriel de Sofia-Bozhurishte. Ses services de messagerie s’appuient sur deux opérateurs postaux enregistrés soumis aux mêmes conditions générales : Транспрес ООД et Транспрес Деливъри ЕООД. Pour suivre un colis, collez un lien vers le suivi de Transpress dans le champ ci-dessus, ou collez le numéro et sélectionnez Transpress comme transporteur : Peek ne peut pas reconnaître un numéro Transpress à sa seule forme.
+Transpress (Транспрес) est une société bulgare de messagerie et de logistique dont le siège se trouve dans le parc industriel de Sofia-Bozhurishte. Ses services de messagerie s’appuient sur deux opérateurs postaux enregistrés soumis aux mêmes conditions générales : Транспрес ООД et Транспрес Деливъри ЕООД. Pour suivre un colis, collez son numéro ou un lien vers le suivi de Transpress dans le champ ci-dessus.
 
 ## Numéro de suivi Transpress : à quoi il ressemble
 
@@ -14,7 +14,7 @@ Le catalogue de Peek ne possède aucun format de numéro pour Transpress, et le 
 
 | Ce que vous collez | Ce que fait Peek |
 | --- | --- |
-| Le numéro Transpress seul | Peek peut lister d’autres transporteurs sous « Correspond à ce numéro » : ils correspondent seulement à la forme du numéro. Sélectionnez Transpress vous-même (voir ci-dessous). |
+| Le numéro Transpress seul | Dans le champ ci-dessus, Peek interroge d’abord Transpress. Ailleurs, Peek peut lister d’autres transporteurs sous « Correspond à ce numéro » : ils correspondent seulement à la forme du numéro. Sélectionnez Transpress vous-même (voir ci-dessous). |
 | Un lien vers le suivi Transpress : `transpress.bg/bg/prosledjavane?track-number=` ou `/en/prosledjavane?track-number=`, suivi du numéro | Peek extrait le numéro du lien et sélectionne immédiatement Transpress (« Transporteur détecté »). |
 | Un numéro que la boutique attribue à un autre transporteur | Suivez-le avec ce transporteur : l’e-mail de la boutique reste le meilleur indice pour savoir qui assure la livraison. |
 
@@ -22,7 +22,7 @@ Le catalogue de Peek ne possède aucun format de numéro pour Transpress, et le 
 
 ## Signification des statuts Transpress dans Peek
 
-Peek n’interroge pas le suivi de Transpress directement ; son code ne contient donc aucun libellé propre à Transpress. Il consulte des services de suivi comme Ship24 et 17TRACK, et affiche l’historique du premier qui trouve le colis, chaque ligne étant rédigée avec les termes de ce service. Un service peut avoir du retard par rapport au propre suivi de Transpress. Peek classe chaque ligne sous l’un de ses statuts :
+Peek lit le suivi de Transpress, en anglais, et affiche chaque ligne dans ses termes, comme `Picked up by courier` ou `Being delivered to client`. Quand ce suivi ne répond pas ou ne connaît pas le numéro, Peek interroge des services de suivi comme Ship24 et 17TRACK, qui peuvent avoir du retard. Peek classe chaque ligne sous l’un de ses statuts :
 
 | Peek affiche | Ce que cela signifie pour vous |
 | --- | --- |
@@ -35,9 +35,9 @@ Peek n’interroge pas le suivi de Transpress directement ; son code ne contient
 | « Prêt à être retiré » | Le colis attend que vous veniez le chercher, par exemple dans un bureau Transpress. Vérifiez où sur le suivi Transpress ou demandez à la boutique. |
 | « Livré » | Livré à vous ou à la personne qui l’a réceptionné pour vous. |
 | « Retourné à l’expéditeur » | Le colis est reparti chez l’expéditeur. |
-| « À vérifier » | Le service indique un incident. Lisez la ligne située juste dessous. |
+| « À vérifier » | Le suivi indique un incident. Lisez la ligne située juste dessous. |
 
-Avant qu’un service ne renvoie une ligne, Peek affiche « Recherche de mises à jour » pendant la requête, puis « En attente de Transpress ». Si deux vérifications de suite échouent, le colis continue d’afficher « En attente de Transpress » et sa fiche indique « Impossible de joindre Transpress pour l’instant. Peek continue d’essayer. ». Si vous laissez Peek détecter le transporteur, la même attente affiche généralement « Aucun historique de suivi pour le moment », et « Mise à jour indisponible » signifie que deux vérifications de suite ont échoué ; Peek continue d’essayer. Plus de détails dans [signification des statuts de suivi](guide:tracking-statuses).
+Avant la première ligne, Peek affiche « Recherche de mises à jour » pendant la requête, puis « En attente de Transpress ». Si deux vérifications de suite échouent, le colis continue d’afficher « En attente de Transpress » et sa fiche indique « Impossible de joindre Transpress pour l’instant. Peek continue d’essayer. ». Si vous laissez Peek détecter le transporteur, la même attente affiche généralement « Aucun historique de suivi pour le moment », et « Mise à jour indisponible » signifie que deux vérifications de suite ont échoué ; Peek continue d’essayer. Plus de détails dans [signification des statuts de suivi](guide:tracking-statuses).
 
 ## Livraison Transpress en Bulgarie
 
@@ -61,7 +61,7 @@ Si une livraison échoue ou si le colis vous attend, consultez [livraison manqu�
 
 ## Colis Transpress sans mise à jour, perdu ou retourné
 
-**Rien pour le moment.** Un service de suivi peut ne pas encore connaître le numéro ou ne pas suivre du tout les colis Transpress. Peek continue de demander, chaque service étant réinterrogé au plus tard un jour après sa dernière absence de résultat. S’il n’y a toujours aucune ligne deux jours après l’ajout du colis, Peek affiche l’alerte « En attente de la première mise à jour du transporteur ». Vérifiez le numéro dans l’e-mail de la boutique. Si rien n’apparaît après quelques jours, ouvrez le propre suivi de Transpress avec « Ouvrir le site Transpress » et demandez à la boutique si le colis a bien été expédié.
+**Rien pour le moment.** Le suivi de Transpress peut ne pas encore connaître le numéro. Peek continue de demander. S’il n’y a toujours aucune ligne deux jours après l’ajout du colis, Peek affiche l’alerte « En attente de la première mise à jour du transporteur ». Vérifiez le numéro dans l’e-mail de la boutique. Si rien n’apparaît après quelques jours, ouvrez le propre suivi de Transpress avec « Ouvrir le site Transpress » et demandez à la boutique si le colis a bien été expédié.
 
 **Aucune nouvelle depuis des jours.** Après quatre jours sans nouvelle ligne alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche l’alerte « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), et une fois passé « Étiquette créée », avec le message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et le lien « Demande de l’aide à Transpress ». Voir [pourquoi le suivi ne se met plus à jour](guide:tracking-not-updating).
 
@@ -87,9 +87,9 @@ Selon la page Contacts de transpress.bg (horaires en heure bulgare) :
 
 ## Suivre un colis Transpress avec Peek
 
-[Peek](/) suit plus de 5 500 transporteurs mais ne peut pas reconnaître un numéro Transpress à sa forme. Un lien vers le suivi Transpress sélectionne Transpress d’emblée ; avec le numéro seul, choisissez le transporteur vous-même :
+[Peek](/) suit plus de 5 500 transporteurs mais ne peut pas reconnaître un numéro Transpress à sa forme. Un lien vers le suivi Transpress sélectionne Transpress d’emblée ; avec le numéro seul, dans le champ de cette page, Peek interroge d’abord Transpress. Ailleurs, choisissez le transporteur vous-même :
 
-1. Collez le numéro dans le champ ci-dessus.
+1. Collez le numéro dans Peek.
 2. Appuyez sur « Changer » à côté de la ligne du transporteur et recherchez Transpress. « Транспрес » le trouve aussi, affiché avec « Aussi appelé … », tout comme « Bulgaria ».
 3. Sélectionnez Transpress : la ligne affiche alors « Choisi par toi ». Lancez le suivi du colis.
 
@@ -97,11 +97,11 @@ Sur un colis déjà ajouté, utilisez « Changer de transporteur ». Avant votre
 
 Si vous laissez le choix du transporteur à Peek, il interroge les services de suivi et classe automatiquement le colis sous Transpress dès qu’ils le montrent en mouvement avec Transpress comme transporteur.
 
-**Ce que vous voyez.** Le statut et chaque ligne remontée par le service de suivi, avec sa date et son lieu lorsque le service les indique. Tant qu’aucun service n’a trouvé le colis, « Ouvrir le site Transpress » sur la page du colis ouvre le numéro sur le suivi de Transpress, en bulgare ; le site propose aussi une version anglaise. Dès qu’un service affiche un historique, ce lien ouvre la page du service à la place.
+**Ce que vous voyez.** Le statut et chaque ligne du suivi de Transpress, avec sa date et son lieu. « Ouvrir le site Transpress » sur la page du colis ouvre le numéro sur le suivi de Transpress, en bulgare ; le site propose aussi une version anglaise. Tant que seul un service de suivi a le colis, ce lien ouvre la page du service à la place.
 
-**Un autre transporteur.** Pendant les 30 premiers jours du colis, Peek interroge aussi les transporteurs dont le format correspond à votre numéro. Si l’un d’eux montre le colis en mouvement sous ce numéro, Peek transfère le colis vers ce transporteur et affiche « Transporteur remplacé automatiquement (ancien : Transpress) ».
+**Un autre transporteur.** Quand le suivi de Transpress ne connaît pas le numéro, Peek interroge aussi, pendant les 30 premiers jours du colis, les transporteurs dont le format correspond à votre numéro. Si l’un d’eux montre le colis en mouvement sous ce numéro, Peek transfère le colis vers ce transporteur et affiche « Transporteur remplacé automatiquement (ancien : Transpress) ».
 
-**Fréquence des vérifications.** Peek vérifie le colis toutes les heures, et toutes les 3 heures dès qu’une journée passe sans nouvelles ; après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures. Le jour où il est en livraison, Peek vérifie jusqu’à toutes les 15 minutes tant que la page est ouverte ou que les notifications sont activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Les notifications peuvent porter sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+**Fréquence des vérifications.** Tant que le colis est ouvert dans Peek, ou le jour de sa livraison si les notifications sont activées, Peek vérifie le suivi jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes à partir de 6 h (heure bulgare) le jour où Transpress l’indique en cours de livraison, tant que le suivi de Transpress répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelles et jusqu’à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Après deux jours sans nouvelles (12 heures tant que le colis affiche encore « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Les notifications peuvent porter sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 Peek ne peut ni contacter Transpress, la boutique ou l’expéditeur pour vous, ni modifier la livraison ou déposer une réclamation.
 
@@ -109,7 +109,7 @@ Peek ne peut ni contacter Transpress, la boutique ou l’expéditeur pour vous, 
 
 ### Comment suivre un colis Transpress ?
 
-Collez un lien vers le suivi de Transpress dans le champ ci-dessus et Peek reconnaît Transpress automatiquement. Avec le numéro seul, appuyez sur « Changer » et sélectionnez Transpress : Peek ne peut pas identifier un numéro Transpress à sa forme. Il suit ensuite le colis via des services de suivi. Le suivi de Transpress se trouve sous « Shipment tracking » sur transpress.bg.
+Collez son numéro, ou un lien vers le suivi de Transpress, dans le champ ci-dessus : Peek lit le suivi de Transpress. Si vous ajoutez le numéro ailleurs dans Peek, appuyez sur « Changer » et sélectionnez Transpress : Peek ne peut pas identifier un numéro Transpress à sa forme. Le suivi de Transpress se trouve sous « Shipment tracking » sur transpress.bg.
 
 ### Combien de fois Transpress tente-t-il de livrer ?
 
@@ -132,6 +132,6 @@ Par écrit, dans les 6 mois suivant le jour où Transpress a accepté le colis, 
 - [Transpress : Общи условия](https://transpress.bg/bg/obshti-uslovija) – conditions de messagerie des deux sociétés
 - [Transpress : Контакти](https://transpress.bg/bg/kontakti) – téléphones, horaires, e-mails, bureaux, horaires du chat
 - [Transpress : График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – calendrier par localité
-- [Universal Parcel Scraper : Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – noms et alias, Bulgarie, adresse du suivi, règle de lien, aucun format de numéro, aucun libellé, services de suivi uniquement
+- [Universal Parcel Scraper : Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – noms et alias, Bulgarie, adresse du suivi, règle de lien, aucun format de numéro, suivi lu par Peek, services de suivi
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – services de suivi, association du nom de transporteur à Transpress, liens vers la page du transporteur ou du service
 :::

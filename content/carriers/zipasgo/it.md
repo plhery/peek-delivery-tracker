@@ -3,7 +3,7 @@ title: Tracciamento ZipasGo: Parcel Stars, partner e aiuto
 description: Traccia un pacco ZipasGo (ex Parcel Stars): quale numero usare, quale corriere consegna, cosa fare in caso di danni e contatti.
 slug: tracciamento-zipasgo
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-27
 ---
 
 ZipasGo è un servizio pacchi lituano che spedisce in tutti i paesi del mondo. I mittenti prenotano sulla sua piattaforma, confrontano offerte di diversi corrieri e ne scelgono una; il ritiro avviene tramite corriere ZipasGo o un partner. Il nome precedente era Parcel Stars, con cui compare ancora su eBay. ZipasGo gestisce l’intero trasporto, ma la consegna finale a domicilio può essere affidata a un corriere o servizio postale partner come UPS, DHL, DPD, Royal Mail o Lietuvos paštas. Traccia il pacco su [zipasgo.com, sotto «Where is my shipment?»](https://zipasgo.com/en), oppure incolla il numero nel campo qui sopra.
@@ -26,7 +26,7 @@ Se il numero ha la forma di un grande corriere, come i codici `1Z` di UPS, è qu
 
 ZipasGo non pubblica una lista di stati. Le sue FAQ dicono che i mittenti vedono «In transit» (spedito) e «Delivered» nel proprio account ZipasGo. Il tracker su zipasgo.com mostra i passaggi una volta inserito il numero.
 
-Peek non può leggere direttamente il tracker di ZipasGo. Mostra la cronologia conservata da un servizio di tracciamento, nelle parole di quel servizio: vedi «Tracciare un pacco ZipasGo con Peek» sotto. Per il significato dei messaggi comuni, vedi [significato degli stati di tracciamento](guide:tracking-statuses).
+Peek legge il tracker di ZipasGo e ne mostra i passaggi nelle parole di ZipasGo, con ora e luogo. Per il significato dei messaggi comuni, vedi [significato degli stati di tracciamento](guide:tracking-statuses).
 
 ## Chi consegna i pacchi ZipasGo
 
@@ -63,17 +63,17 @@ Le pagine non mostrano telefono né indirizzo d’ufficio per i destinatari. Ind
 
 ## Tracciare un pacco ZipasGo con Peek
 
-[Peek](/) non riconosce un pacco ZipasGo dal solo numero, perché non gli associa alcuna forma. Incollalo comunque: Peek segue oltre 5.500 corrieri. Se il codice ha la forma di un partner, come UPS, Peek può indicare quel corriere.
+Scrivi il numero nel campo in cima a questa pagina e [Peek](/) interroga prima ZipasGo. Altrove, Peek non riconosce un pacco ZipasGo dal solo numero. Incollalo comunque: Peek segue oltre 5.500 corrieri. Se il codice ha la forma di un partner, come UPS, Peek può indicare quel corriere.
 
 Per seguire il pacco come ZipasGo, premi «Cambia» e digita «ZipasGo» in «Cerca un corriere». Anche «Parcel Stars» e «Zipas» lo trovano. Non compare sotto «Compatibili con questo numero». Su un pacco già aggiunto premi «Cambia corriere».
 
 Puoi anche incollare un link dal tracker lituano di ZipasGo, che termina con `/lt/siuntimas?tid=` seguito dal numero: Peek estrae il codice e seleziona ZipasGo («Corriere rilevato»). Un link dal tracker inglese (`/en/tracking`) non fornisce nulla a Peek: copia direttamente il codice.
 
-ZipasGo non ha un tracker che Peek possa leggere direttamente. Peek interroga quindi a turno Ship24 e 17TRACK, e conserva il primo che conosce il pacco, mostrando stato e cronologia nelle parole di quel servizio. La cronologia può restare indietro rispetto a quella di ZipasGo o essere vuota. Se hai lasciato la scelta a Peek e i servizi indicano ZipasGo o Parcel Stars con scansioni che mostrano movimento, Peek assegna ZipasGo per te. Finché nessun servizio ha il pacco, il link di Peek apre il tracker di ZipasGo con il tuo codice; in seguito apre la pagina di quel servizio. Peek non comunica il tuo indirizzo IP né il tuo paese ai servizi.
+Peek legge il tracker di ZipasGo. Quando il tracker non risponde o non conosce il codice, Peek interroga i servizi di tracciamento Ship24 e 17TRACK, la cui cronologia può restare indietro rispetto a quella di ZipasGo. Se hai lasciato la scelta a Peek e i servizi indicano ZipasGo o Parcel Stars con scansioni che mostrano movimento, Peek assegna ZipasGo per te. Il link di Peek apre il tracker di ZipasGo con il tuo codice, o la pagina del servizio finché solo un servizio ha il pacco. Peek non comunica il tuo indirizzo IP né il tuo paese ai servizi.
 
-Finché nessun servizio conosce il codice, un pacco registrato sotto ZipasGo mostra «In attesa di ZipasGo». Registrato sotto ZipasGo, un servizio può indicare il corriere subentrato con il suo numero. Se Peek legge direttamente quel corriere, interroga anche quello. Appena quel corriere mostra una scansione almeno altrettanto recente quanto l’ultima in cronologia, Peek segue il pacco lì mantenendo le scansioni precedenti. Il pacco mostra «Consegna con» seguito dal nome di quel corriere; finché il corriere è stato solo avvisato dell’arrivo, mostra «Annunciato a …, non ancora ricevuto».
+Finché né ZipasGo né un servizio conoscono il codice, un pacco registrato sotto ZipasGo mostra «In attesa di ZipasGo». Registrato sotto ZipasGo, un servizio può indicare il corriere subentrato con il suo numero. Se Peek legge direttamente quel corriere, interroga anche quello. Appena quel corriere mostra una scansione almeno altrettanto recente quanto l’ultima in cronologia, Peek segue il pacco lì mantenendo le scansioni precedenti. Il pacco mostra «Consegna con» seguito dal nome di quel corriere; finché il corriere è stato solo avvisato dell’arrivo, mostra «Annunciato a …, non ancora ricevuto».
 
-Mentre un servizio ha il pacco, Peek controlla ogni ora, ogni 3 ore dopo un giorno senza nuove scansioni e ogni 6 ore dopo sette giorni su «Etichetta creata». Nel giorno in cui è in consegna, controlla fino a ogni 15 minuti finché lo tieni aperto in Peek o hai le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Un servizio che non conosceva il codice viene interrogato di nuovo il giorno dopo. Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data) e, oltre «Etichetta creata», anche «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e il link «Chiedi aiuto a ZipasGo». Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può contattare ZipasGo né il venditore al posto tuo.
+Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 (ora locale) del giorno in cui ZipasGo lo mostra in consegna, finché il tracker di ZipasGo risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data) e, oltre «Etichetta creata», anche «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e il link «Chiedi aiuto a ZipasGo». Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può contattare ZipasGo né il venditore al posto tuo.
 
 ## Domande sul tracciamento ZipasGo
 
@@ -102,5 +102,5 @@ Via e-mail a help@zipasgo.com. Le sue pagine non riportano numeri di telefono. S
 - [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – servizio pacchi internazionale verso ogni paese, ritiro e magazzini a Vilnius e Kaunas, «In transit» e «Delivered», dati doganali extra-UE, codice interno, Parcel Stars come nome precedente, reclami e indennizzo (in lituano)
 - [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB o MB ZipasGo, MB, vettore non intermediario, partner per consegna finale, tempi indicativi, costi extra, dazi a carico del mittente, controllo alla consegna, 3 giorni di calendario per reclami, legge lituana
 - [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – tracker lituano, link con `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nessun formato numero né testo di stato ZipasGo, link tracker ZipasGo, nomi Parcel Stars e Zipas, servizi interrogati, passaggio a corriere partner
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nessun formato numero né testo di stato ZipasGo, link tracker ZipasGo, nomi Parcel Stars e Zipas, tracker di ZipasGo letto da Peek, servizi di tracciamento, passaggio a corriere partner
 :::

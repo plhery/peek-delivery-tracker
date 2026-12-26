@@ -3,7 +3,7 @@ title: Seguimento ZipasGo: Parcel Stars, parceiros e ajuda
 description: Segue uma encomenda ZipasGo (ex-Parcel Stars): que número usar, que transportadora entrega, o que fazer em caso de danos e contactos.
 slug: seguimento-zipasgo
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-27
 ---
 
 A ZipasGo é um serviço lituano de encomendas que expede para todos os países do mundo. Os remetentes reservam na sua plataforma, comparam propostas de várias transportadoras e escolhem uma; o estafeta da ZipasGo ou um parceiro recolhe a encomenda. O seu nome anterior era Parcel Stars, que é como o eBay a lista. A ZipasGo assegura todo o percurso, mas a etapa final — a entrega à tua porta — pode ser feita por uma transportadora ou serviço postal parceiro, como UPS, DHL, DPD, Royal Mail ou Lietuvos paštas. Segue a encomenda em [zipasgo.com, em «Where is my shipment?»](https://zipasgo.com/en), ou cola o número na caixa acima.
@@ -26,7 +26,7 @@ Se o número tiver o formato de uma grande transportadora, como os números `1Z`
 
 A ZipasGo não publica uma lista de estados. As suas FAQ indicam que os remetentes veem «In transit» (enviada) e «Delivered» na conta ZipasGo. O seguimento em zipasgo.com mostra os passos da encomenda ao introduzires o número.
 
-O Peek não consegue ler diretamente o seguimento da ZipasGo. Apresenta o histórico guardado por um serviço de seguimento, nas palavras desse serviço: vê «Seguir uma encomenda ZipasGo com o Peek» abaixo. Para o sentido das linhas mais comuns, consulta [significado dos estados de seguimento](guide:tracking-statuses).
+O Peek lê o seguimento da ZipasGo e mostra os passos nas palavras da ZipasGo, com hora e local. Para o sentido das linhas mais comuns, consulta [significado dos estados de seguimento](guide:tracking-statuses).
 
 ## Quem entrega encomendas ZipasGo
 
@@ -63,17 +63,17 @@ As páginas não mostram telefone nem morada de escritório para destinatários.
 
 ## Seguir uma encomenda ZipasGo com o Peek
 
-O [Peek](/) não consegue identificar uma encomenda ZipasGo só pelo número porque não conhece nenhuma forma associada. Cola-o na mesma: o Peek segue mais de 5.500 transportadoras. Se o número tiver o formato de um parceiro, como a UPS, o Peek pode indicar essa transportadora.
+Escreve o número na caixa desta página e o [Peek](/) pergunta primeiro à ZipasGo. Fora dessa caixa, o Peek não consegue identificar uma encomenda ZipasGo só pelo número. Cola-o na mesma: o Peek segue mais de 5.500 transportadoras. Se o número tiver o formato de um parceiro, como a UPS, o Peek pode indicar essa transportadora.
 
 Para seguir a encomenda sob a ZipasGo, prime «Alterar» e escreve «ZipasGo» em «Pesquisar transportadoras». «Parcel Stars» e «Zipas» também a encontram. Não aparece em «Corresponde a este número». Numa encomenda já adicionada, prime «Alterar transportadora».
 
 Podes também colar uma ligação do seguimento lituano da ZipasGo, terminada em `/lt/siuntimas?tid=` e o número. O Peek lê então o número e seleciona ZipasGo («Transportadora detetada»). Uma ligação do seguimento em inglês (`/en/tracking`) não dá nada ao Peek: copia antes o número.
 
-A ZipasGo não tem seguimento que o Peek possa ler. Por isso o Peek consulta por ordem Ship24 e 17TRACK, e fica com o primeiro que tiver a encomenda, mostrando estado e histórico nas palavras desse serviço. Esse histórico pode atrasar-se face ao da ZipasGo ou ficar vazio. Se deixaste a escolha ao Peek e os serviços indicarem ZipasGo ou Parcel Stars com registos de movimento, o Peek associa a ZipasGo por ti. Até um serviço ter a encomenda, a ligação do Peek abre o seguimento da ZipasGo com o teu número; depois disso, abre a página desse serviço. O Peek não partilha o teu endereço IP nem o teu país com os serviços.
+O Peek lê o seguimento da própria ZipasGo. Quando este não responde ou não conhece o número, o Peek consulta serviços de seguimento, Ship24 e 17TRACK, cujo histórico pode atrasar-se face ao da ZipasGo. Se deixaste a escolha ao Peek e os serviços indicarem ZipasGo ou Parcel Stars com registos de movimento, o Peek associa a ZipasGo por ti. A ligação do Peek abre o seguimento da ZipasGo com o teu número, ou a página do serviço enquanto só um serviço tiver a encomenda. O Peek não partilha o teu endereço IP nem o teu país com os serviços.
 
-Enquanto nenhum serviço conhece o número, uma encomenda na ZipasGo mostra «À espera de ZipasGo». Registada na ZipasGo, um serviço pode indicar a transportadora que assumiu a entrega com o respetivo número. Se o Peek ler diretamente essa transportadora, consulta-a também. Assim que essa transportadora mostrar um registo pelo menos tão recente quanto o mais recente no histórico, o Peek segue a encomenda aí mantendo os registos anteriores. A encomenda mostra «Entrega:» com o nome dessa transportadora; enquanto esta tiver apenas sido avisada, mostra «Anunciada a …, ainda não recebida».
+Enquanto nem a ZipasGo nem os serviços conhecem o número, uma encomenda na ZipasGo mostra «À espera de ZipasGo». Registada na ZipasGo, um serviço pode indicar a transportadora que assumiu a entrega com o respetivo número. Se o Peek ler diretamente essa transportadora, consulta-a também. Assim que essa transportadora mostrar um registo pelo menos tão recente quanto o mais recente no histórico, o Peek segue a encomenda aí mantendo os registos anteriores. A encomenda mostra «Entrega:» com o nome dessa transportadora; enquanto esta tiver apenas sido avisada, mostra «Anunciada a …, ainda não recebida».
 
-Enquanto um serviço tem a encomenda, o Peek verifica de hora a hora, a cada 3 horas após um dia sem novos registos e a cada 6 horas após sete dias em «Etiqueta criada». No dia em que está em distribuição, verifica até de 15 em 15 minutos enquanto a tiveres aberta no Peek ou com as notificações ativadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Um serviço que não conhecia o número é consultado novamente no dia seguinte. Se uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novos registos, o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde…» com a data) e, depois de «Etiqueta criada», também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e a ligação «Pede ajuda a ZipasGo». Pode avisar-te com «Todos os registos», «Passos importantes» ou «Só a entrega». Não pode contactar a ZipasGo nem o vendedor por ti.
+Enquanto tiveres a encomenda aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6h (hora local) no dia em que a ZipasGo a mostra em distribuição, enquanto o seguimento da ZipasGo responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. Após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora a hora, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Se uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novos registos, o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde…» com a data) e, depois de «Etiqueta criada», também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e a ligação «Pede ajuda a ZipasGo». Pode avisar-te com «Todos os registos», «Passos importantes» ou «Só a entrega». Não pode contactar a ZipasGo nem o vendedor por ti.
 
 ## Perguntas sobre o seguimento ZipasGo
 
@@ -102,5 +102,5 @@ Por e-mail para help@zipasgo.com. As páginas não mostram telefone. Se um vende
 - [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – serviço internacional para todos os países, recolha e armazéns em Vílnius e Kaunas, «In transit» e «Delivered», dados alfandegários fora da UE, número interno, Parcel Stars como nome anterior, reclamações e indemnização (em lituano)
 - [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB ou MB ZipasGo, MB, transportadora e não intermediária, parceiros na entrega final, prazos indicativos, custos adicionais, direitos de importação pagos pelo remetente, verificação à entrega, 3 dias de calendário para reclamações, lei lituana
 - [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – seguimento lituano, ligação com `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem formato de número nem textos de estado ZipasGo, ligações de seguimento, nomes Parcel Stars e Zipas, serviços consultados, passagem a transportadora parceira
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem formato de número nem textos de estado ZipasGo, ligações de seguimento, nomes Parcel Stars e Zipas, seguimento da ZipasGo lido pelo Peek, serviços de seguimento, passagem a transportadora parceira
 :::

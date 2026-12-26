@@ -3,7 +3,7 @@ title: SAMUS siuntų sekimas: numeris, būsenos ir atsiėmimas
 description: Sekite SAMUS laišką ar siuntą: kur rasti siuntos numerį, ką reiškia būsenos, kur atsiimti siuntą Vilniuje ir kaip susisiekti su SAMUS.
 slug: samus-siuntu-sekimas
 published: 2026-11-14
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 „SAMUS“ – nuo 2011 m. Lietuvoje veikianti kurjerių tarnyba, pristatanti korespondenciją ir siuntas. Ji dirba su sutartį sudariusiomis įmonėmis: pristato registruotus ir skubius laiškus, įteikia juos gavėjams asmeniškai pasirašytinai, veža skubias siuntas Lietuvoje ir į užsienį. Siuntą sekite [samus.lt skiltyje „Siuntų sekimas“](https://www.samus.lt/siuntu-sekimas/) arba įklijuokite numerį į laukelį viršuje.
@@ -49,7 +49,7 @@ Jei numeris kitokios formos, siuntą greičiausiai veža kitas vežėjas, pavyzd
 | `Siunta neįteikta. Grąžinama siuntėjui` | Siunta keliauja atgal pas siuntėją, o `Siunta grąžinta siuntėjui` reiškia, kad jau grąžinta. |
 | `Siunta pamesta` | Siunta pamesta. |
 
-Peek „SAMUS“ sekimo nuskaityti negali, todėl šių būsenų nerodo. Daugiau apie tai rasite skyriuje apie sekimą su Peek žemiau.
+Peek nuskaito „SAMUS“ sekimą ir rodo šias būsenas bei jų laiką.
 
 ## Pristatymas ir atsiėmimas
 
@@ -93,15 +93,15 @@ Rašydami nurodykite siuntos numerį. Dėl paties užsakymo, grąžinimo ar pini
 
 ## „SAMUS“ siuntos sekimas su Peek
 
-[Peek](/) pagal numerį „SAMUS“ siuntos atpažinti negali. „SAMUS“ formos numerį – dvi raides, devynis skaitmenis ir LT – Peek laiko pašto numeriu. Kol siuntą pridedate („Checking tracking services…“), Peek klausia Lietuvos pašto, kuris tokios formos numerius pažįsta, o paskui – sekimo paslaugų. Jei kuris nors jų siuntą turi, tai matysite vežėjų sąraše; jei paslauga nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek pasirenka „SAMUS“. Jei siuntos dar niekas neturi, sąraše bus parašyta „Not found by tracking services yet. Peek will keep checking after you add it.“
+Įrašykite numerį į šio puslapio laukelį, ir [Peek](/) pirmiausia paklaus „SAMUS“. Kitur vien pagal numerį Peek „SAMUS“ siuntos atpažinti negali: dvi raides, devynis skaitmenis ir LT jis laiko pašto numeriu. Kol siuntą pridedate („Checking tracking services…“), Peek klausia Lietuvos pašto, kuris tokios formos numerius pažįsta, o paskui – sekimo paslaugų. Jei kuris nors jų siuntą turi, tai matysite vežėjų sąraše; jei paslauga nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek pasirenka „SAMUS“. Jei siuntos dar niekas neturi, sąraše bus parašyta „Not found by tracking services yet. Peek will keep checking after you add it.“
 
 Kad siunta būtų sekama kaip „SAMUS“, paspauskite „Change“ ir lauke „Search carriers“ įrašykite „SAMUS“; tinka ir „UAB SAMUS“. Skiltyje „Fits this number“ „SAMUS“ nerasite. Jau pridėtai siuntai spauskite „Change carrier“.
 
 Galite įklijuoti ir „SAMUS“ lietuviško sekimo puslapio nuorodą, kuri baigiasi `/siuntu-sekimas/?id=` ir numeriu. Tada Peek nuskaito numerį ir pasirenka „SAMUS“ („Detected carrier“). Angliško puslapio nuoroda (`/en/parcel-tracking/?id=`) „SAMUS“ Peek nenurodo: numerį Peek nuskaito tik tada, jei jis pašto formos, ir laiko jį pašto numeriu. Todėl įklijuokite numerį arba lietuviško puslapio nuorodą.
 
-Kai siunta priskirta „SAMUS“, Peek paeiliui klausia „Ship24“ ir „17TRACK“ ir pasilieka pirmąją paslaugą, kuri siuntą turi; numerio su tinkamu kontroliniu skaitmeniu galiausiai klausiama ir Pasaulinės pašto sąjungos (UPU) sekimo. Kol siunta keliauja, pirmąsias 30 dienų Peek pirmiausia klausia Lietuvos pašto ir „Chronopost“; jei kuris nors jų rodo tikrą siuntos judėjimą, Peek siuntą perkelia ten („Swapped automatically from SAMUS“). Peek rodo paslaugos turimą būseną ir istoriją, jos žodžiais. Ji gali atsilikti nuo „SAMUS“ sekimo, o kai kurių siuntų joje nėra visai. Jei vežėjo nepasirinkote, o paslaugos nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek „SAMUS“ priskiria pats. Kol nė viena paslauga siuntos neturi, Peek nuoroda atidaro „SAMUS“ sekimo puslapį su jūsų numeriu, o vėliau – tos paslaugos puslapį. Jūsų IP adreso ar šalies Peek paslaugoms neperduoda.
+Kai siunta priskirta „SAMUS“, Peek nuskaito pačios „SAMUS“ sekimą. Prie būsenų „SAMUS“ nenurodo vietos, nepateikia ir numatomos pristatymo dienos. Jei sekimas neatsako ar numerio nežino, pirmąsias 30 dienų Peek klausia Lietuvos pašto ir „Chronopost“; jei kuris nors jų rodo tikrą siuntos judėjimą, Peek siuntą perkelia ten („Swapped automatically from SAMUS“). Toliau Peek klausia sekimo paslaugų: „Ship24“ ir „17TRACK“, o jei numerio kontrolinis skaitmuo tinkamas – ir Pasaulinės pašto sąjungos (UPU). Jų istorija gali atsilikti nuo „SAMUS“ sekimo. Jei vežėjo nepasirinkote, o paslaugos nurodo „SAMUS“ ir rodo siuntos judėjimą, Peek „SAMUS“ priskiria pats. Peek nuoroda atidaro „SAMUS“ sekimo puslapį su jūsų numeriu, o kol siuntą turi tik sekimo paslauga – tos paslaugos puslapį. Jūsų IP adreso ar šalies Peek paslaugoms neperduoda.
 
-Kol nė viena paslauga numerio nežino, „SAMUS“ priskirta siunta svetainėje peektracker.com rodo „Waiting for SAMUS“. Numerio nežinojusios paslaugos Peek dar kartą klausia po paros. Kol paslauga siuntą turi, Peek ją tikrina kartą per valandą, parą nesant naujų įrašų – kas 3 valandas, o siuntai septynias dienas išbuvus „Label created“ – kas 6 valandas. Tą dieną, kai siunta išvežta pristatyti, Peek ją tikrina net kas 15 minučių, kol siuntą turite atsivertę arba esate įjungę pranešimus. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
+Kol numerio nežino nei „SAMUS“, nei sekimo paslaugos, „SAMUS“ priskirta siunta svetainėje peektracker.com rodo „Waiting for SAMUS“. Kol siunta atidaryta Peek arba pristatymo dieną, jei pranešimai įjungti, Peek ją tikrina ne dažniau kaip kas 10 minučių, o tą dieną, kai „SAMUS“ rodo, kad siunta išvežta pristatyti, nuo 6 val. Lietuvos laiku – ne dažniau kaip kas 2 minutes, kol atsako pati „SAMUS“ (tik per sekimo paslaugas – kas valandą, po ramios dienos kas 3 valandas, o tą dieną ne dažniau kaip kas 15 minučių); kitu atveju kartą per valandą. Jei dvi dienas nėra naujienų (arba 12 valandų, kol siunta dar „Label created“ ar „Received by carrier“), Peek ją tikrina kartą per valandą, o jei siunta septynias dienas be naujienų lieka „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 
 Jei keturias dienas naujo įrašo nėra, o siunta vis dar „Label created“, „Received by carrier“ arba „In transit“, Peek ją pažymi paskutinio įrašo diena, pvz., „No tracking update since Mon 12 Oct“. Po būsenos „Label created“ siuntos puslapyje taip pat rodoma „Parcels often go quiet on long flights, at customs or over a weekend.“ ir nuoroda „Get help from SAMUS“ į „SAMUS“ kontaktų puslapį. Po trijų savaičių be naujų įrašų ta pastaba pasikeičia į „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
@@ -138,5 +138,5 @@ Skambinkite +370 602 33354 arba rašykite info@samus.lt (dėl siuntų – paiesk
 - [SAMUS: Kontaktai](https://www.samus.lt/kontaktai/) – bendras numeris, el. paštas, atsiėmimo vieta Vilniuje ir kaip ją rasti, padaliniai Kaune, Klaipėdoje ir Šiauliuose
 - [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – darbo laikas, pristatymo terminai, pašto dėžutė ar pasirašytinai, kas gali priimti, pranešimai, 10 minučių, 14 darbo dienų, 3 dienos terminale, pažeidimo aktas, muitai, pretenzijos, 200 €, ginčai
 - [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – numerio ir brūkšninio kodo forma, brūkšninis kodas ant lipduko
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – „SAMUS“ neturi numerio formos ir būsenų tekstų, S10 numeriai laikomi pašto numeriais, „SAMUS“ sekimo nuorodos, „SAMUS“ pavadinimai, klausiamos sekimo paslaugos
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – „SAMUS“ neturi numerio formos, S10 numeriai laikomi pašto numeriais, „SAMUS“ sekimo nuorodos, „SAMUS“ pavadinimai, „SAMUS“ sekimas, kurį nuskaito Peek, sekimo paslaugos
 :::

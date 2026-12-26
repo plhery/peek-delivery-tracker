@@ -3,7 +3,7 @@ title: BUFFALO 国际物流单号查询：BUFZA 轨迹、南非清关与客服
 description: 查询 BUFFALO 国际物流中国至南非专线包裹：BUFZA…YQ 单号格式、南非海关增值税与关税节点、周一至周六派送时段及客服邮箱。
 slug: buffalo-ex-nanfei-chaxun
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 **BUFFALO**（*BUFFALO International Logistics*，常称 *Buffaloex* 或 *Buffalo Express*）是一家自 2017 年 4 月开始运营的中国至非洲跨境电商物流承运商（[buffaloex.com](https://www.buffaloex.com/)）。公司总部位于上海，非洲分公司设在南非约翰内斯堡，拥有 35,000 平方米综合仓储（含 6,500 平方米保税仓）和 300 辆自营配送车。BUFFALO 网站介绍其系统已与南非海关及银行系统直连，并在中国至南非跨境电商小包市场份额位居第一。你可以在 [buffaloex.com/tracks.html](https://www.buffaloex.com/tracks.html) 查询快件，也可以直接把 `BUFZA` 单号粘贴到上方查询框中。
@@ -63,9 +63,9 @@ BUFFALO 联系页面注明，以 `BUFEX-` 开头的订单号归属南非端 ZA-B
 
 在 [Peek](/) 输入 17 位 `BUFZA…YQ` 单号（例如虚构单号 `BUFZA6482917305YQ` 或 `BUFZA4SK73918BUYQ`）时，BUFFALO 是唯一匹配候选，Peek 会自动识别；同时也能直接识别粘贴的 `buffaloex.com/tracks.html?order=`、`buffaloex.com/track.html?order=` 和 `buffaloex.com/express/record?order=` 追踪链接。如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“Buffaloex”、“Buffalo Express”或“BUFFALO International”均可找到）。
 
-Peek 目前没有 BUFFALO 直连查询接口，而是通过第三方聚合追踪服务跟进 BUFFALO 包裹，并按 BUFFALO 专属状态规则解析扫描文本——因此傍晚的 `RETURNS` 显示“派送未成功”，`SCAN VEHICLE DEPARTURE` 显示“派送中”，`Returned to BUFFALO warehouse[...]` 显示“需要留意”——同时呈现每条扫描对应的阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“需要留意”、“已签收”）。
+BUFFALO 的查询页需要收件人手机号的后 4 位才会显示包裹。请在添加包裹时填写“手机号后 4 位”，或在包裹页点击“填写号码后 4 位”，Peek 就会读取 BUFFALO 的查询页，且只把这 4 位数字发给 BUFFALO。如果不填写，Peek 会查询第三方追踪服务。傍晚的 `RETURNS` 显示“派送未成功”，`SCAN VEHICLE DEPARTURE` 显示“派送中”，`Returned to BUFFALO warehouse[...]` 显示“需要留意”，同时呈现每条扫描对应的阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“需要留意”、“已签收”）。
 
-在通过聚合追踪服务跟进期间，Peek 每小时检查一次；超过一天无新扫描后降为每 3 小时检查一次；在包裹“派送中”当天，在你打开包裹页面或开启提醒时最高每 15 分钟检查一次。停在“已生成面单”七天无新动态后，改为每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
+填写手机号后 4 位后，当你打开包裹页面，或在派送日开启通知时，Peek 最高每 10 分钟检查一次 BUFFALO 的查询页；包裹“派送中”当天，南非时间早上 6 点起最高每 5 分钟检查一次；其余时间每小时一次。仅通过追踪服务时，Peek 每小时检查一次，超过一天无新扫描后每 3 小时一次，包裹“派送中”当天最高每 15 分钟一次。停在“已生成面单”七天无新动态后，改为每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描满四天且包裹仍停留在“已生成面单”、“已揽收”或“运输中”时，Peek 会标出该扫描日期（如“自10月12日周一起没有物流更新”）；离开“已生成面单”阶段后，还会在页面提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，附带指向 BUFFALO 联系页面的“向 BUFFALO 寻求帮助”链接。若超过三周没有新扫描，则显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 
@@ -95,5 +95,5 @@ Peek 目前没有 BUFFALO 直连查询接口，而是通过第三方聚合追踪
 - [BUFFALO 支持与常见问题](https://www.buffaloex.com/support.html) – 官方状态含义（`Order Confirmed` 至 `Client Received`）、周一至周六 08:00–17:00 派送时段、1–5 天在途时效及修改地址截止规则
 - [BUFFALO 联系我们](https://www.buffaloex.com/contact.html) – `support@buffaloex.com`、`service@bufflogistics.com`、`+86-400-921-9066` 及办公仓储地址（Peek 帮助链接指向此页）
 - [BUFFALO 包裹查询](https://www.buffaloex.com/tracks.html) – 官方运单追踪查询页
-- [Universal Parcel Scraper: buffalo-ex](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/buffalo-ex) – `BUFZA…YQ` 识别规则、`buffaloex.com` 链接规则、状态词典（`RETURNS`、`SCAN VEHICLE DEPARTURE`、`Returned to BUFFALO warehouse`）、第三方聚合追踪路由及帮助链接
+- [Universal Parcel Scraper: buffalo-ex](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/buffalo-ex) – `BUFZA…YQ` 识别规则、`buffaloex.com` 链接规则、状态词典（`RETURNS`、`SCAN VEHICLE DEPARTURE`、`Returned to BUFFALO warehouse`）、使用手机号后 4 位的 BUFFALO 查询页、追踪服务及帮助链接
 :::

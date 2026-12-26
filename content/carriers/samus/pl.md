@@ -3,7 +3,7 @@ title: Śledzenie SAMUS: numery, statusy i odbiór w Wilnie
 description: Śledź list lub paczkę SAMUS na Litwie: gdzie znaleźć numer, co oznaczają litewskie statusy, punkt odbioru w Wilnie i kontakt z firmą SAMUS.
 slug: sledzenie-samus
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 SAMUS (UAB „SAMUS”) to litewska firma kurierska dostarczająca listy i paczki, działająca od 2011 roku. Obsługuje firmy mające z nią umowę: listy polecone i ekspresowe, przesyłki wręczane adresatowi osobiście za podpisem oraz paczki ekspresowe na Litwie i za granicą. Przesyłkę sprawdzisz na [samus.lt w zakładce „Parcel tracking”](https://www.samus.lt/en/parcel-tracking/) albo wklejając numer w pole powyżej.
@@ -49,7 +49,7 @@ SAMUS podaje statusy na stronie śledzenia wyłącznie po litewsku. Również an
 | `Siunta neįteikta. Grąžinama siuntėjui` | Niedoręczona i w drodze powrotnej do nadawcy. `Siunta grąžinta siuntėjui` oznacza, że już wróciła. |
 | `Siunta pamesta` | Przesyłka zaginęła. |
 
-Peek nie potrafi odczytać wyszukiwarki SAMUS, więc nie pokazuje tych komunikatów — patrz sekcja „Śledzenie paczki SAMUS w Peek” niżej. Popularne wpisy omawia [wyjaśnienie statusów śledzenia](guide:tracking-statuses).
+Peek odczytuje wyszukiwarkę SAMUS i pokazuje te komunikaty wraz z godziną. Popularne wpisy omawia [wyjaśnienie statusów śledzenia](guide:tracking-statuses).
 
 ## Doręczenie i odbiór w SAMUS
 
@@ -93,15 +93,15 @@ Pisząc, podaj numer przesyłki. W sprawie samego zamówienia, zwrotu lub pieni�
 
 ## Śledzenie paczki SAMUS w Peek
 
-[Peek](/) nie rozpoznaje przesyłki SAMUS po samym numerze. Numer w formacie SAMUS — dwie litery, dziewięć cyfr i LT — jest dla Peek numerem pocztowym. Podczas dodawania („Sprawdzanie usług śledzenia…”) Peek pyta Lietuvos paštas, która zna taki format, a potem usługi śledzenia. Jeśli któryś ma przesyłkę, lista przewoźników to wyświetla; jeśli usługa wskaże SAMUS ze skanami pokazującymi ruch, Peek wybiera SAMUS. Jeśli żaden jej jeszcze nie ma, lista pokazuje „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”.
+Wpisz numer w pole na tej stronie, a [Peek](/) najpierw zapyta SAMUS. W innych miejscach Peek nie rozpoznaje przesyłki SAMUS po samym numerze: dwie litery, dziewięć cyfr i LT to dla Peek numer pocztowy. Podczas dodawania („Sprawdzanie usług śledzenia…”) Peek pyta Lietuvos paštas, która zna taki format, a potem usługi śledzenia. Jeśli któryś ma przesyłkę, lista przewoźników to wyświetla; jeśli usługa wskaże SAMUS ze skanami pokazującymi ruch, Peek wybiera SAMUS. Jeśli żaden jej jeszcze nie ma, lista pokazuje „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”.
 
 Aby śledzić przesyłkę jako SAMUS, kliknij „Zmień” i wpisz „SAMUS” w polu „Szukaj przewoźnika”. „UAB SAMUS” też go znajduje. Przewoźnik nie pojawia się w sekcji „Pasują do numeru”. W już dodanej przesyłce użyj „Zmień przewoźnika”.
 
 Możesz też wkleić link z litewskiej wyszukiwarki SAMUS zakończony `/siuntu-sekimas/?id=` i numerem. Peek odczyta numer i wybierze SAMUS („Wykryty przewoźnik”). Link z angielskiej wyszukiwarki `/en/parcel-tracking/?id=` nie wskazuje SAMUS dla Peek: Peek odczyta numer tylko w układzie pocztowym i potraktuje go jako przesyłkę pocztową. Wklej więc sam numer albo litewski link.
 
-Dla przesyłki zapisanej pod SAMUS Peek pyta kolejno Ship24 i 17TRACK i zostawia pierwszy serwis z wynikiem; przy poprawnej cyfrze kontrolnej na końcu sprawdza śledzenie Światowego Związku Pocztowego (UPU). Przez pierwsze 30 dni w Peek, gdy przesyłka jest w drodze, Peek pyta najpierw Lietuvos paštas i Chronopost; jeśli któryś pokaże realny postęp, Peek przenosi tam przesyłkę („Automatycznie zmieniono przewoźnika (wcześniej: SAMUS)”). Peek wyświetla status i historię z usługi w jej własnym brzmieniu. Mogą mieć opóźnienie względem samus.lt, a dla części przesyłek nie będzie żadnych wpisów. Jeśli zostawiłeś wybór Peek, a usługi wskażą SAMUS ze skanami w ruchu, Peek wybierze SAMUS automatycznie. Dopóki żadna usługa nie ma przesyłki, link w Peek otwiera wyszukiwarkę SAMUS z Twoim numerem; potem stronę danej usługi. Peek nie przekazuje usługom Twojego adresu IP ani kraju.
+Dla przesyłki zapisanej pod SAMUS Peek odczytuje wyszukiwarkę SAMUS. SAMUS nie podaje miejsca przy swoich komunikatach ani przewidywanego dnia doręczenia. Gdy wyszukiwarka nie odpowiada lub nie zna numeru, Peek przez pierwsze 30 dni przesyłki w Peek pyta Lietuvos paštas i Chronopost; jeśli któryś pokaże realny postęp, Peek przenosi tam przesyłkę („Automatycznie zmieniono przewoźnika (wcześniej: SAMUS)”). Potem pyta usługi śledzenia: Ship24 i 17TRACK, a przy poprawnej cyfrze kontrolnej także Światowy Związek Pocztowy (UPU). Ich historia może mieć opóźnienie względem samus.lt. Jeśli zostawiłeś wybór Peek, a usługi wskażą SAMUS ze skanami w ruchu, Peek wybierze SAMUS automatycznie. Link w Peek otwiera wyszukiwarkę SAMUS z Twoim numerem albo, gdy przesyłkę ma tylko usługa śledzenia, stronę tej usługi. Peek nie przekazuje usługom Twojego adresu IP ani kraju.
 
-Dopóki żadna usługa nie zna numeru, przesyłka przypisana do SAMUS pokazuje „Oczekiwanie na przewoźnika SAMUS”. Gdy usługa ją śledzi, Peek sprawdza co godzinę, co 3 godziny po dobie bez nowego skanu, po siedmiu dniach bez nowości przy statusie „Zarejestrowana” co 6 godzin, a w dniu doręczenia do co 15 minut, gdy masz ją otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Usługa bez wyniku jest pytana ponownie następnego dnia.
+Dopóki ani SAMUS, ani żadna usługa nie zna numeru, przesyłka przypisana do SAMUS pokazuje „Oczekiwanie na przewoźnika SAMUS”. Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut, a od 6:00 czasu litewskiego w dniu, w którym SAMUS pokazuje, że przesyłka jest w doręczeniu — nawet co 2 minuty, dopóki działa wyszukiwarka SAMUS (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i nawet co 15 minut tego dnia), a poza tym co godzinę. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), a po etapie „Zarejestrowana” także dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika SAMUS o pomoc”.
 
@@ -139,5 +139,5 @@ Zadzwoń pod +370 602 33354 albo napisz na info@samus.lt (paieska@samus.lt w spr
 - [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – telefon, e-maile, punkt odbioru w Wilnie, biura
 - [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – godziny, czasy dostawy, podpis, awizo, przechowywanie, szkody, cło, reklamacje, spory (po litewsku)
 - [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – format numeru i kodu kreskowego, kod kreskowy na etykiecie
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – brak własnego wzorca SAMUS, pocztowe rozpoznawanie numerów S10, linki wyszukiwarki, nazwy, usługi śledzenia
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – brak własnego wzorca SAMUS, pocztowe rozpoznawanie numerów S10, linki wyszukiwarki, nazwy, wyszukiwarka SAMUS odczytywana przez Peek, usługi śledzenia
 :::

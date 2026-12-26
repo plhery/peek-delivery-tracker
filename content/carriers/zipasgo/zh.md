@@ -3,7 +3,7 @@ title: ZipasGo 快递查询：Parcel Stars、合作快递公司与帮助
 description: 查询立陶宛 ZipasGo（原 Parcel Stars）国际包裹：单号区分、末端合作派送商、破损 3 天索赔规则及客服邮箱。
 slug: zipasgo-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-27
 ---
 
 ZipasGo 是一家面向全球各国发货的立陶宛包裹物流服务商。寄件人在其平台上比较多家快递方案并下单，再由 ZipasGo 自有快递员或合作商上门揽收。该公司早年名为 Parcel Stars，eBay 上目前仍常以此名称列出。ZipasGo 负责全程承运，但送货上门的最后一段可能交由合作快递或邮政（如 UPS、DHL、DPD、Royal Mail 或 Lietuvos paštas）完成。你可以在 [zipasgo.com 的“Where is my shipment?”页面](https://zipasgo.com/en)查询，或将单号粘贴到上方输入框。
@@ -26,7 +26,7 @@ ZipasGo FAQ 说明，其内部单号会将揽收和起运节点同步给 eBay，
 
 ZipasGo 未公布状态清单。其 FAQ 提到寄件人在 ZipasGo 账号里会看到“In transit”（已寄出）和“Delivered”（已送达）；输入单号后，zipasgo.com 查询页会列出具体节点。
 
-Peek 无法读取 ZipasGo 的查询页，仅展示追踪服务所保存的历史并保留对方原文，详见下文“使用 Peek 追踪 ZipasGo 包裹”。通用物流状态含义见[物流状态详解](guide:tracking-statuses)（英文）。
+Peek 会读取 ZipasGo 的查询页，并按 ZipasGo 原文展示各个节点及其时间和地点。通用物流状态含义见[物流状态详解](guide:tracking-statuses)（英文）。
 
 ## 谁负责派送 ZipasGo 包裹
 
@@ -63,17 +63,17 @@ zipasgo.com 公布的信息：
 
 ## 使用 Peek 追踪 ZipasGo 包裹
 
-由于 Peek 未收录 ZipasGo 单号规则，[Peek](/) 无法单凭号码识别。尽管粘贴：Peek 跟踪 5,500 多家快递公司。如果单号属于合作快递公司的格式（如 UPS），Peek 可能会标出该快递公司。
+在本页输入框中输入单号，[Peek](/) 会先查询 ZipasGo。在其他地方添加时，Peek 无法单凭号码识别 ZipasGo 包裹。尽管粘贴：Peek 跟踪 5,500 多家快递公司。如果单号属于合作快递公司的格式（如 UPS），Peek 可能会标出该快递公司。
 
 要按 ZipasGo 追踪，请点击“更换”并在“搜索快递公司”中输入“ZipasGo”（搜索“Parcel Stars”或“Zipas”也可找到；它不会列在“符合这个单号”下）。对已添加包裹请点击“更换快递公司”。
 
 你也可以粘贴 ZipasGo 立陶宛语追踪页链接（以 `/lt/siuntimas?tid=` 加单号结尾），Peek 会提取单号并选定 ZipasGo（“识别出的快递公司”）。英文版追踪页链接 `/en/tracking` 不含可供提取的参数，请直接复制粘贴单号本身。
 
-由于 Peek 无法读取 ZipasGo 的查询页，它会依次向 Ship24 和 17TRACK 查询并采用最先查到的一家，按对方原文展示状态和历史；这类记录可能落后于 ZipasGo 自己的记录，部分包裹也可能暂无数据。如果你让 Peek 来判断快递公司，且追踪服务标明了 ZipasGo 或 Parcel Stars、扫描显示包裹在流转，Peek 会为你选定 ZipasGo。在追踪服务查到前，Peek 的链接会带单号打开 ZipasGo 的查询页，查到后改为打开该追踪服务页面。Peek 不会向追踪服务传递你的 IP 地址或所在国家。
+Peek 会读取 ZipasGo 自己的查询页。如果它没有响应或查不到单号，Peek 会查询追踪服务 Ship24 和 17TRACK，这些服务的记录可能落后于 ZipasGo 自己的记录。如果你让 Peek 来判断快递公司，且追踪服务标明了 ZipasGo 或 Parcel Stars、扫描显示包裹在流转，Peek 会为你选定 ZipasGo。Peek 的链接会带单号打开 ZipasGo 的查询页；如果只有追踪服务查到记录，则打开该追踪服务页面。Peek 不会向追踪服务传递你的 IP 地址或所在国家。
 
-在追踪服务收录单号前，归入 ZipasGo 的包裹显示“等待 ZipasGo 更新”。一旦归入 ZipasGo 后追踪服务返回了接手的快递公司及其单号，只要 Peek 能读取该公司自己的查询页，也会去那里查询；当该公司出现不早于现有最新记录的扫描时，Peek 会转到那里跟进并保留先前记录，卡片显示“由……派送”（若对方仅收到预报尚未扫描则显示“…… 已收到预报，尚未收到包裹”）。
+在 ZipasGo 或追踪服务查到单号前，归入 ZipasGo 的包裹显示“等待 ZipasGo 更新”。一旦归入 ZipasGo 后追踪服务返回了接手的快递公司及其单号，只要 Peek 能读取该公司自己的查询页，也会去那里查询；当该公司出现不早于现有最新记录的扫描时，Peek 会转到那里跟进并保留先前记录，卡片显示“由……派送”（若对方仅收到预报尚未扫描则显示“…… 已收到预报，尚未收到包裹”）。
 
-追踪服务查到包裹后，Peek 每小时检查一次；连续一天无新扫描后改为每 3 小时一次；在“已生成面单”满七天无更新后改为每 6 小时一次；出库派送当天只要你打开页面或开启通知，最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。未查到的服务隔天重试。
+当你在 Peek 中打开包裹页面，或在派送日开启通知时，只要 ZipasGo 自己的查询页正常响应，Peek 最高每 10 分钟检查一次；在 ZipasGo 显示派送中的当天，当地时间早上 6 点起最高每 2 分钟检查一次（仅通过追踪服务时，每小时一次，一天无新动态后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时间每小时一次。连续两天无新动态后（处于“已生成面单”或“已揽收”状态时为 12 小时）改为每小时一次；在“已生成面单”满七天无新动态后改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当包裹在“已生成面单”、“已揽收”或“运输中”状态且最新扫描满四天时，Peek 会标出该扫描日期（如“自10月12日周一起没有物流更新”）；离开“已生成面单”阶段后，还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并提供指向 ZipasGo 帮助页的“向 ZipasGo 寻求帮助”链接（一旦 Peek 转到有自己帮助页的派送公司跟进，链接也会改指那里）。超过三周无新扫描时则提示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 
@@ -106,5 +106,5 @@ ZipasGo 条款要求在送达后 3 个自然日内书面提交索赔，并附照
 - [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – 寄往所有国家的国际包裹服务、维尔纽斯与考纳斯的揽收和仓库、"In transit" 与 "Delivered"、欧盟境外的报关资料、内部单号、Parcel Stars 为曾用名、索赔与赔偿（立陶宛语）
 - [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB 或 MB ZipasGo, MB、承运人而非中介、末端派送合作伙伴、时效仅供参考、额外费用、进口关税由寄件人支付、收货时检查、3 个自然日内索赔、立陶宛法律
 - [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – 立陶宛语查询页、带 `tid` 的链接
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 ZipasGo 单号格式或状态文案、ZipasGo 查询页链接、Parcel Stars 与 Zipas 作为 ZipasGo 的别名、所询问的追踪服务、向合作快递公司交接
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 ZipasGo 单号格式或状态文案、ZipasGo 查询页链接、Parcel Stars 与 Zipas 作为 ZipasGo 的别名、由 Peek 读取的 ZipasGo 查询页、追踪服务、向合作快递公司交接
 :::

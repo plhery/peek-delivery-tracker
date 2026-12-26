@@ -3,10 +3,10 @@ title: Transpress (Транспрес) Sendungsverfolgung in Bulgarien
 description: Verfolge ein Transpress-Paket (Транспрес) in Bulgarien: Nummer in Peek hinzufügen, Status, Zustellversuche, Rücksendungen, Reklamationen und Kontakt.
 slug: transpress-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
-Transpress (Транспрес) ist ein bulgarisches Kurier- und Logistikunternehmen mit Zentrale im Industriepark Sofia-Bozhurishte. Die Kurierdienste laufen über zwei registrierte Postbetreiber mit identischen allgemeinen Geschäftsbedingungen: Транспрес ООД und Транспрес Деливъри ЕООД. Um ein Paket zu verfolgen, füge oben einen Link zum Transpress-Tracker ein oder gib die Nummer ein und wähle Transpress als Paketdienst: Peek kann eine Transpress-Nummer nicht anhand ihrer Form erkennen.
+Transpress (Транспрес) ist ein bulgarisches Kurier- und Logistikunternehmen mit Zentrale im Industriepark Sofia-Bozhurishte. Die Kurierdienste laufen über zwei registrierte Postbetreiber mit identischen allgemeinen Geschäftsbedingungen: Транспрес ООД und Транспрес Деливъри ЕООД. Um ein Paket zu verfolgen, füge oben die Nummer oder einen Link zum Transpress-Tracker ein.
 
 ## Transpress-Sendungsnummer: Wie sie aussieht
 
@@ -14,7 +14,7 @@ Im Peek-Katalog ist kein Nummernformat für Transpress hinterlegt, und der Trans
 
 | Was du einfügst | Was Peek tut |
 | --- | --- |
-| Die Transpress-Nummer allein | Peek zeigt eventuell andere Paketdienste unter „Passt zu dieser Nummer“: Sie passen nur zufällig zur Form. Wähle Transpress selbst aus (siehe unten). |
+| Die Transpress-Nummer allein | Im Feld oben fragt Peek zuerst Transpress an. An anderer Stelle zeigt Peek eventuell andere Paketdienste unter „Passt zu dieser Nummer“: Sie passen nur zufällig zur Form. Wähle Transpress selbst aus (siehe unten). |
 | Einen Link zum Transpress-Tracker: `transpress.bg/bg/prosledjavane?track-number=` oder `/en/prosledjavane?track-number=` gefolgt von der Nummer | Peek liest die Nummer aus dem Link aus und wählt sofort Transpress („Erkannter Paketdienst“). |
 | Eine Nummer, die der Shop einem anderen Paketdienst zuordnet | Verfolge sie bei diesem Paketdienst: Die E-Mail des Shops ist der beste Hinweis darauf, wer tatsächlich zustellt. |
 
@@ -22,7 +22,7 @@ Im Peek-Katalog ist kein Nummernformat für Transpress hinterlegt, und der Trans
 
 ## Was Transpress-Sendungsstatus in Peek bedeuten
 
-Peek fragt den Transpress-Tracker nicht direkt ab und kennt daher keine eigenen Transpress-Texte. Stattdessen fragt es Tracking-Dienste wie Ship24 und 17TRACK ab und übernimmt den Verlauf des ersten Dienstes, der das Paket kennt — jede Zeile im Wortlaut dieses Dienstes. Ein Dienst kann hinter dem eigenen Transpress-Tracker zurückliegen. Peek ordnet jede Zeile einem seiner eigenen Status zu:
+Peek liest die englische Version des Transpress-Trackers aus und zeigt jede Zeile in deren Wortlaut, etwa `Picked up by courier` oder `Being delivered to client`. Antwortet der Tracker nicht oder kennt er die Nummer nicht, fragt Peek Tracking-Dienste wie Ship24 und 17TRACK ab, die hinter ihm zurückliegen können. Peek ordnet jede Zeile einem seiner eigenen Status zu:
 
 | Peek zeigt | Was das für dich bedeutet |
 | --- | --- |
@@ -35,9 +35,9 @@ Peek fragt den Transpress-Tracker nicht direkt ab und kennt daher keine eigenen 
 | „Abholbereit“ | Das Paket wartet auf deine Abholung, etwa in einer Transpress-Filiale. Prüfe den Ort im Transpress-Tracker oder frage beim Shop nach. |
 | „Zugestellt“ | Zugestellt an dich oder jemanden, der es für dich entgegengenommen hat. |
 | „Zurück an Absender“ | Das Paket ist an den Absender zurückgegangen. |
-| „Handlungsbedarf“ | Der Tracking-Dienst meldet eine Störung. Lies die Zeile darunter. |
+| „Handlungsbedarf“ | Der Tracker meldet ein Problem. Lies die Zeile darunter. |
 
-Solange noch kein Dienst einen Eintrag liefert, zeigt Peek während der Abfrage „Suche nach Aktualisierungen“ und anschließend „Warten auf Transpress“. Scheitern zwei Abfragen hintereinander, bleibt es bei „Warten auf Transpress“, und auf der Detailseite steht „Transpress war noch nicht erreichbar. Peek versucht es weiter.“. Überlässt du Peek die Wahl des Paketdienstes, steht dort meist „Noch kein Sendungsverlauf“, und „Aktualisierung nicht verfügbar“ bedeutet zwei fehlgeschlagene Prüfungen in Folge; Peek versucht es weiter. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).
+Solange es noch keinen Eintrag gibt, zeigt Peek während der Abfrage „Suche nach Aktualisierungen“ und anschließend „Warten auf Transpress“. Scheitern zwei Abfragen hintereinander, bleibt es bei „Warten auf Transpress“, und auf der Detailseite steht „Transpress war noch nicht erreichbar. Peek versucht es weiter.“. Überlässt du Peek die Wahl des Paketdienstes, steht dort meist „Noch kein Sendungsverlauf“, und „Aktualisierung nicht verfügbar“ bedeutet zwei fehlgeschlagene Prüfungen in Folge; Peek versucht es weiter. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).
 
 ## Transpress-Zustellung in Bulgarien
 
@@ -61,7 +61,7 @@ Scheitert eine Zustellung oder wartet das Paket auf dich, lies [verpasste Zustel
 
 ## Transpress-Paket ohne Update, verloren oder zurückgesendet
 
-**Noch keine Einträge.** Ein Tracking-Dienst kennt die Nummer vielleicht noch nicht oder verfolgt Transpress-Pakete überhaupt nicht. Peek fragt weiter nach — jeden Dienst spätestens einen Tag nach seiner letzten leeren Antwort erneut. Gibt es zwei Tage nach dem Hinzufügen noch immer keine Zeile, markiert Peek das Paket mit „Warten auf das erste Update des Paketdienstes“. Vergleiche die Nummer mit der E-Mail des Shops. Bleibt nach einigen Tagen weiter alles leer, öffne den eigenen Transpress-Tracker über „Website von Transpress öffnen“ und frage beim Shop nach, ob das Paket tatsächlich verschickt wurde.
+**Noch keine Einträge.** Der Transpress-Tracker kennt die Nummer vielleicht noch nicht. Peek fragt weiter nach. Gibt es zwei Tage nach dem Hinzufügen noch immer keine Zeile, markiert Peek das Paket mit „Warten auf das erste Update des Paketdienstes“. Vergleiche die Nummer mit der E-Mail des Shops. Bleibt nach einigen Tagen weiter alles leer, öffne den eigenen Transpress-Tracker über „Website von Transpress öffnen“ und frage beim Shop nach, ob das Paket tatsächlich verschickt wurde.
 
 **Tagelang keine Neuigkeiten.** Nach vier Tagen ohne neuen Eintrag erhält ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ den Hinweis „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), und über „Etikett erstellt“ hinaus zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Transpress“. Siehe [warum die Sendungsverfolgung nicht mehr aktualisiert](guide:tracking-not-updating).
 
@@ -87,9 +87,9 @@ Laut der Kontaktseite von transpress.bg (alle Zeiten bulgarische Ortszeit):
 
 ## Ein Transpress-Paket mit Peek verfolgen
 
-[Peek](/) unterstützt mehr als 5.500 Paketdienste, erkennt eine Transpress-Nummer jedoch nicht an ihrer Form. Ein Link zum Transpress-Tracker wählt Transpress sofort aus; bei der bloßen Nummer wählst du den Paketdienst selbst:
+[Peek](/) unterstützt mehr als 5.500 Paketdienste, erkennt eine Transpress-Nummer jedoch nicht an ihrer Form. Ein Link zum Transpress-Tracker wählt Transpress sofort aus; bei der bloßen Nummer fragt Peek im Feld auf dieser Seite zuerst Transpress an. An anderer Stelle wählst du den Paketdienst selbst:
 
-1. Füge die Nummer oben in das Feld ein.
+1. Füge die Nummer in Peek ein.
 2. Tippe neben der Paketdienst-Zeile auf „Ändern“ und suche nach Transpress. „Транспрес“ findet ihn ebenfalls, angezeigt mit „Auch …“, ebenso wie „Bulgaria“.
 3. Wähle Transpress aus: Die Zeile zeigt dann „Von dir gewählt“. Starte die Verfolgung.
 
@@ -97,11 +97,11 @@ Bei einem bereits hinzugefügten Paket nutzt du „Paketdienst ändern“. Vor d
 
 Überlässt du Peek die Auswahl, fragt es Tracking-Dienste ab und ordnet das Paket automatisch Transpress zu, sobald dort Bewegungen mit Transpress als Paketdienst erscheinen.
 
-**Was du siehst.** Den Status und jede Zeile des Tracking-Dienstes mit Datum und Ort, sofern der Dienst diese liefert. Solange noch kein Dienst das Paket hat, öffnet „Website von Transpress öffnen“ auf der Paketseite die Nummer im Transpress-Tracker auf Bulgarisch; die Website hat auch eine englische Version. Sobald ein Dienst einen Verlauf liefert, öffnet der Link stattdessen dessen Seite.
+**Was du siehst.** Den Status und jede Zeile des Transpress-Trackers mit Datum und Ort. „Website von Transpress öffnen“ auf der Paketseite öffnet die Nummer in diesem Tracker auf Bulgarisch; die Website hat auch eine englische Version. Solange nur ein Tracking-Dienst das Paket hat, öffnet der Link stattdessen dessen Seite.
 
-**Ein anderer Paketdienst.** In den ersten 30 Tagen fragt Peek auch die Paketdienste an, deren Nummernform zu deiner passt. Zeigt einer davon echte Bewegungen unter dieser Nummer, verschiebt Peek das Paket dorthin und meldet „Automatisch geändert, vorher Transpress“.
+**Ein anderer Paketdienst.** Kennt der Transpress-Tracker die Nummer nicht, fragt Peek in den ersten 30 Tagen auch die Paketdienste an, deren Nummernform zu deiner passt. Zeigt einer davon echte Bewegungen unter dieser Nummer, verschiebt Peek das Paket dorthin und meldet „Automatisch geändert, vorher Transpress“.
 
-**Wie oft geprüft wird.** Peek prüft das Paket stündlich, alle 3 Stunden sobald ein Tag ohne Neuigkeiten vergeht, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Am Tag der Zustellung prüft Peek bis zu alle 15 Minuten, solange du das Paket geöffnet hast oder Benachrichtigungen aktiviert sind. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gelten nach Wahl für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
+**Wie oft geprüft wird.** Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek den Status bis zu alle 10 Minuten und ab 6 Uhr morgens bulgarischer Zeit bis zu alle 2 Minuten an dem Tag, an dem Transpress das Paket als in Zustellung meldet, solange der Transpress-Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten), sonst stündlich. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gelten nach Wahl für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 
 Peek kann weder Transpress, den Shop oder den Absender für dich kontaktieren noch die Zustellung ändern oder eine Reklamation einreichen.
 
@@ -109,7 +109,7 @@ Peek kann weder Transpress, den Shop oder den Absender für dich kontaktieren no
 
 ### Wie verfolge ich ein Transpress-Paket?
 
-Füge oben einen Link zum Transpress-Tracker ein, dann erkennt Peek Transpress von selbst. Bei der Nummer allein tippst du auf „Ändern“ und wählst Transpress, da Peek die Nummer nicht anhand ihrer Form erkennen kann. Anschließend verfolgt Peek das Paket über Tracking-Dienste. Der eigene Transpress-Tracker heißt „Shipment tracking“ auf transpress.bg.
+Füge oben die Nummer oder einen Link zum Transpress-Tracker ein: Peek liest diesen Tracker selbst aus. Fügst du die Nummer an anderer Stelle in Peek hinzu, tippe auf „Ändern“ und wähle Transpress, da Peek die Nummer nicht anhand ihrer Form erkennen kann. Der eigene Transpress-Tracker heißt „Shipment tracking“ auf transpress.bg.
 
 ### Wie oft versucht Transpress zuzustellen?
 
@@ -132,6 +132,6 @@ Schriftlich innerhalb von 6 Monaten ab dem Tag der Übernahme durch Transpress �
 - [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – Kurierbedingungen beider Gesellschaften
 - [Transpress: Контакти](https://transpress.bg/bg/kontakti) – Telefonnummern, Zeiten, E-Mails, Filialen, Chatzeiten
 - [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – Fahrplan nach Ortschaft
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – Namen und Alternativnamen, Bulgarien, Tracker-Adresse, Link-Regel, kein Nummernformat, keine Wortlaute, nur Tracking-Dienste
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – Namen und Alternativnamen, Bulgarien, Tracker-Adresse, Link-Regel, kein Nummernformat, von Peek ausgelesener Tracker, Tracking-Dienste
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Tracking-Dienste, Zuordnung eines Dienstnamens zu Transpress, Links zur Seite des Paketdienstes oder Dienstes
 :::

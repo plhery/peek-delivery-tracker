@@ -3,7 +3,7 @@ title: Seguimento SAMUS: números, estados e recolha em Vilnius
 description: Acompanhe uma carta ou encomenda SAMUS na Lituânia: onde está o número, o que significam os estados lituanos, recolha em Vilnius e contactos da SAMUS.
 slug: seguimento-samus
 published: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 A SAMUS (UAB „SAMUS“) é um serviço lituano de estafeta para cartas e encomendas, em atividade desde 2011. Entrega para empresas com contrato: cartas registadas e expresso, cartas entregues em mão mediante assinatura e encomendas expresso na Lituânia e no estrangeiro. Pode seguir um envio em [samus.lt, em «Parcel tracking»](https://www.samus.lt/en/parcel-tracking/), ou colar o número na caixa acima.
@@ -49,7 +49,7 @@ A SAMUS apresenta os estados na sua página de seguimento apenas em lituano. A p
 | `Siunta neįteikta. Grąžinama siuntėjui` | Não entregue e a regressar ao remetente. `Siunta grąžinta siuntėjui` significa que já regressou. |
 | `Siunta pamesta` | O envio perdeu-se. |
 
-O Peek não consegue ler o sistema da SAMUS, pelo que não apresenta estas linhas: veja «Seguir uma encomenda SAMUS com o Peek» abaixo. Para linhas habituais, consulte [estados de seguimento explicados](guide:tracking-statuses).
+O Peek lê o seguimento da SAMUS e mostra estas linhas com a respetiva hora. Para linhas habituais, consulte [estados de seguimento explicados](guide:tracking-statuses).
 
 ## Entrega e levantamento SAMUS
 
@@ -93,15 +93,15 @@ Indique o número da encomenda quando escrever. Para o pedido em si, devolução
 
 ## Seguir uma encomenda SAMUS com o Peek
 
-O [Peek](/) não reconhece um envio SAMUS apenas pelo número. Um número no formato SAMUS — duas letras, nove dígitos e LT — é um número postal para o Peek. Ao adicioná-lo («A verificar serviços de seguimento…»), o Peek pergunta à Lietuvos paštas, que conhece esse formato, e depois aos serviços de seguimento. Se algum tiver o envio, a lista de transportadoras indica-o; se um serviço nomear SAMUS com registos de movimento, o Peek escolhe SAMUS. Se nenhum o encontrar ainda, a lista diz «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de a adicionares.».
+Introduza o número na caixa desta página e o [Peek](/) pergunta primeiro à SAMUS. Fora dessa caixa, o Peek não reconhece um envio SAMUS apenas pelo número: duas letras, nove dígitos e LT são, para o Peek, um número postal. Ao adicioná-lo («A verificar serviços de seguimento…»), o Peek pergunta à Lietuvos paštas, que conhece esse formato, e depois aos serviços de seguimento. Se algum tiver o envio, a lista de transportadoras indica-o; se um serviço nomear SAMUS com registos de movimento, o Peek escolhe SAMUS. Se nenhum o encontrar ainda, a lista diz «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de a adicionares.».
 
 Para acompanhar o envio como SAMUS, carregue em «Alterar» e escreva «SAMUS» em «Pesquisar transportadoras». «UAB SAMUS» também o encontra. Não aparece em «Corresponde a este número». Num envio já adicionado, carregue em «Alterar transportadora».
 
 Pode ainda colar uma ligação do seguimento lituano da SAMUS terminada em `/siuntu-sekimas/?id=` seguido do número: o Peek lê o número e escolhe SAMUS («Transportadora detetada»). Uma ligação do seguimento em inglês, `/en/parcel-tracking/?id=`, não indica SAMUS ao Peek: lê o número apenas se tiver forma postal e trata-o como envio postal. Cole antes o número ou a ligação lituana.
 
-Para um envio classificado em SAMUS, o Peek pergunta por ordem a Ship24 e 17TRACK, e fica com o primeiro que o tenha; para um número com dígito de controlo válido, consulta em último lugar o seguimento da União Postal Universal (UPU). Enquanto segue viagem, nos primeiros 30 dias no Peek, o Peek consulta primeiro a Lietuvos paštas e a Chronopost; se uma mostrar progresso real, o Peek transfere o envio para lá («Alterada automaticamente (antes: SAMUS)»). O Peek mostra o estado e o histórico do serviço nas suas próprias palavras. Pode atrasar-se face a samus.lt e para alguns envios não há qualquer dado. Se deixou a escolha ao Peek e os serviços indicarem SAMUS com registos de movimento, o Peek escolhe SAMUS automaticamente. Enquanto nenhum serviço tiver o envio, a ligação do Peek abre o seguimento da SAMUS com o seu número; depois disso, abre a página do serviço. O Peek não partilha o seu endereço IP nem o seu país com os serviços.
+Para um envio classificado em SAMUS, o Peek lê o seguimento da própria SAMUS, que não indica o local de cada linha nem o dia previsto de entrega. Quando esse seguimento não responde ou não conhece o número, o Peek pergunta à Lietuvos paštas e à Chronopost, nos primeiros 30 dias do envio no Peek; se uma mostrar progresso real, o Peek transfere o envio para lá («Alterada automaticamente (antes: SAMUS)»). Depois consulta serviços de seguimento: Ship24 e 17TRACK e, para um número com dígito de controlo válido, o da União Postal Universal (UPU). O histórico deles pode atrasar-se face ao da SAMUS. Se deixou a escolha ao Peek e os serviços indicarem SAMUS com registos de movimento, o Peek escolhe SAMUS automaticamente. A ligação do Peek abre o seguimento da SAMUS com o seu número, ou a página do serviço enquanto só um serviço tiver o envio. O Peek não partilha o seu endereço IP nem o seu país com os serviços.
 
-Enquanto nenhum serviço conhecer o número, um envio em SAMUS mostra «À espera de SAMUS». Quando um serviço o segue, o Peek verifica de hora a hora, de 3 em 3 horas assim que passe um dia sem novos registos, após sete dias sem novidades em «Etiqueta criada» de 6 em 6 horas, e até de 15 em 15 minutos no dia em que sai para distribuição enquanto o mantiver aberto ou tiver notificações ligadas. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição. Um serviço que não conhecia o número volta a ser consultado um dia depois.
+Enquanto nem a SAMUS nem os serviços conhecerem o número, um envio em SAMUS mostra «À espera de SAMUS». Enquanto tiver o envio aberto no Peek, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6:00 (hora da Lituânia) no dia em que a SAMUS o mostra em distribuição, enquanto o seguimento da SAMUS responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. Após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora a hora, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-o de 6 em 6 horas, mesmo em distribuição.
 
 Se passarem quatro dias sem novas atualizações enquanto o envio continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), e depois de «Etiqueta criada», acompanhado pela nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e pela ligação «Pede ajuda a SAMUS».
 
@@ -139,5 +139,5 @@ Ligue +370 602 33354 ou escreva para info@samus.lt (paieska@samus.lt para encome
 - [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – telefone, e-mails, ponto de recolha em Vilnius, escritórios
 - [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – horários, prazos de entrega, assinatura, avisos, guarda, danos, direitos aduaneiros, reclamações, litígios (em lituano)
 - [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – formato do número e código de barras, código de barras impresso na etiqueta
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem formato próprio SAMUS, leitura postal de números S10, ligações do seguimento, nomes, serviços de seguimento
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem formato próprio SAMUS, leitura postal de números S10, ligações do seguimento, nomes, seguimento da SAMUS lido pelo Peek, serviços de seguimento
 :::

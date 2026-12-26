@@ -3,7 +3,7 @@ title: Rastreamento SAMUS: códigos, status e retirada em Vilnius
 description: Rastreie uma carta ou encomenda SAMUS na Lituânia: onde achar o código LT, significado dos status em lituano, ponto de retirada em Vilnius e contatos.
 slug: samus-tracking
 published: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 A SAMUS (UAB „SAMUS“) é uma transportadora lituana de cartas e encomendas em atividade desde 2011. Ela realiza entregas para empresas contratantes: cartas registradas e expressas, correspondências entregues em mãos mediante assinatura e encomendas expressas na Lituânia e no exterior. Você pode rastrear um objeto em [samus.lt, na seção "Parcel tracking"](https://www.samus.lt/en/parcel-tracking/), ou colar o código na caixa acima.
@@ -49,7 +49,7 @@ A SAMUS exibe seus status apenas em lituano na página de rastreamento — mesmo
 | `Siunta neįteikta. Grąžinama siuntėjui` | Não entregue e retornando ao remetente. `Siunta grąžinta siuntėjui` indica que já foi devolvido. |
 | `Siunta pamesta` | Extraviado. |
 
-O Peek não consegue ler diretamente o rastreador da SAMUS e por isso não mostra essas linhas em lituano: veja "Como rastrear SAMUS no Peek" abaixo. Para status gerais, consulte [status de rastreamento explicados](guide:tracking-statuses), em inglês.
+O Peek lê o rastreador da SAMUS e mostra essas linhas em lituano com o horário de cada uma. Para status gerais, consulte [status de rastreamento explicados](guide:tracking-statuses), em inglês.
 
 ## Entrega e retirada da SAMUS
 
@@ -93,15 +93,15 @@ Informe o código do volume ao escrever. Para questões sobre o pedido, devoluç
 
 ## Como rastrear SAMUS no Peek
 
-O [Peek](/) não reconhece um objeto da SAMUS só pelo código: duas letras, nove dígitos e `LT` seguem o padrão postal lituano. Ao adicioná-lo ("Consultando serviços de rastreamento…"), o Peek consulta Lietuvos paštas e depois serviços de rastreamento. Se algum já tiver o objeto, o resultado indica qual; se um serviço identificar SAMUS com leituras reais de trânsito, o Peek seleciona SAMUS; se nenhum encontrar ainda, mostra "Ainda não encontrada pelos serviços de rastreamento. O Peek continua verificando depois que você adicionar."
+Digite o código na caixa desta página e o [Peek](/) consulta a SAMUS primeiro. Fora dessa caixa, ele não reconhece um objeto da SAMUS só pelo código: duas letras, nove dígitos e `LT` seguem o padrão postal lituano. Ao adicioná-lo ("Consultando serviços de rastreamento…"), o Peek consulta Lietuvos paštas e depois serviços de rastreamento. Se algum já tiver o objeto, o resultado indica qual; se um serviço identificar SAMUS com leituras reais de trânsito, o Peek seleciona SAMUS; se nenhum encontrar ainda, mostra "Ainda não encontrada pelos serviços de rastreamento. O Peek continua verificando depois que você adicionar."
 
 Para acompanhar especificamente como SAMUS, toque em "Trocar" e digite "SAMUS" em "Buscar transportadoras" ("UAB SAMUS" também encontra; ela não aparece em "Compatível com este código"). Em itens já adicionados, use "Trocar transportadora".
 
 Você também pode colar um link do rastreador em lituano da SAMUS terminado em `/siuntu-sekimas/?id=` seguido do código: o Peek extrai o número e escolhe SAMUS ("Transportadora detectada"). Links do rastreador em inglês (`/en/parcel-tracking/?id=`) não identificam SAMUS — o Peek lê apenas se tiver formato postal e trata como postal. Prefira colar o código ou o link em lituano.
 
-Em objetos atribuídos à SAMUS, o Peek consulta Ship24 e 17TRACK em sequência e fica com o primeiro que tiver dados; se o dígito verificador estiver correto, tenta por último a UPU. Durante os primeiros 30 dias em trânsito, também consulta Lietuvos paštas e Chronopost e passa o objeto para ele se um deles mostrar avanço real ("Transportadora trocada automaticamente (antes: SAMUS)"). O histórico exibido usa os termos do serviço, podendo atrasar em relação a samus.lt ou não trazer dados. Se você deixou a escolha da transportadora com o Peek e os serviços indicam SAMUS, com leituras que mostram o objeto em trânsito, o Peek escolhe SAMUS para você. Antes que um serviço encontre o código, o link do Peek abre o rastreador da SAMUS; depois, abre o do serviço. O Peek não envia seu IP nem seu país a esses serviços.
+Em objetos atribuídos à SAMUS, o Peek lê o rastreador da própria SAMUS, que não informa o local de cada linha nem a previsão de entrega. Quando ele não responde ou não conhece o código, o Peek consulta Lietuvos paštas e Chronopost, nos primeiros 30 dias do objeto no Peek; se um deles mostrar avanço real, o Peek passa o objeto para ele ("Transportadora trocada automaticamente (antes: SAMUS)"). Depois consulta serviços de rastreamento: Ship24 e 17TRACK e, se o dígito verificador estiver correto, a UPU. O histórico deles pode atrasar em relação ao da SAMUS. Se você deixou a escolha da transportadora com o Peek e os serviços indicam SAMUS, com leituras que mostram o objeto em trânsito, o Peek escolhe SAMUS para você. O link do Peek abre o rastreador da SAMUS com seu código, ou a página do serviço enquanto só um serviço tiver o objeto. O Peek não envia seu IP nem seu país a esses serviços.
 
-Enquanto nenhum serviço conhecer o código, aparece "Aguardando SAMUS", com nova tentativa diária para cada serviço sem resposta. Quando há dados, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidade e a cada 6 horas após sete dias em "Etiqueta criada"; no dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ligadas. Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega.
+Enquanto nem a SAMUS nem os serviços conhecerem o código, aparece "Aguardando SAMUS". Com o objeto aberto no Peek, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos a partir das 6h (horário da Lituânia) no dia em que a SAMUS mostra a saída para entrega, enquanto o rastreador da própria SAMUS responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidade e até a cada 15 minutos nesse dia); fora disso, de hora em hora. Após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidade em "Etiqueta criada". Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde seg 12 out" e, depois de "Etiqueta criada", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a SAMUS", que abre a página de contato da SAMUS. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
@@ -139,5 +139,5 @@ Ligue para +370 602 33354 ou escreva para info@samus.lt (paieska@samus.lt para e
 - [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – telefone, e-mails, ponto de retirada em Vilnius, escritórios
 - [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – horários, prazos de entrega, assinatura, avisos, guarda, danos, impostos aduaneiros, reclamações, disputas (em lituano)
 - [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – formato do número e do código de barras, código de barras impresso na etiqueta
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de formato de número da SAMUS, leitura postal de números S10, links do rastreador, nomes, serviços de rastreamento
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de formato de número da SAMUS, leitura postal de números S10, links do rastreador, nomes, rastreador da SAMUS lido pelo Peek, serviços de rastreamento
 :::

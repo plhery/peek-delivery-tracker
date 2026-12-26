@@ -3,10 +3,10 @@ title: Seguimento Transpress (Транспрес): encomendas na Bulgária
 description: Acompanhe uma encomenda Transpress (Транспрес) na Bulgária: adicionar o número no Peek, estados, tentativas de entrega, devoluções, reclamações e contactos.
 slug: seguimento-transpress
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
-A Transpress (Транспрес) é uma empresa búlgara de entregas rápidas e logística com sede no parque industrial Sofia-Bozhurishte. Os seus serviços de estafeta funcionam através de dois operadores postais registados com as mesmas condições gerais: Транспрес ООД e Транспрес Деливъри ЕООД. Para seguir uma encomenda, cole uma ligação para o sistema de seguimento da Transpress na caixa acima, ou cole o número e selecione Transpress como transportadora: o Peek não consegue identificar um número Transpress apenas pelo formato.
+A Transpress (Транспрес) é uma empresa búlgara de entregas rápidas e logística com sede no parque industrial Sofia-Bozhurishte. Os seus serviços de estafeta funcionam através de dois operadores postais registados com as mesmas condições gerais: Транспрес ООД e Транспрес Деливъри ЕООД. Para seguir uma encomenda, cole na caixa acima o número ou uma ligação do seguimento da Transpress.
 
 ## Número de seguimento Transpress: como é
 
@@ -14,7 +14,7 @@ O catálogo do Peek não inclui nenhum formato de número para a Transpress, e o
 
 | O que cola | O que o Peek faz |
 | --- | --- |
-| Apenas o número Transpress | O Peek pode listar outras transportadoras em «Corresponde a este número»: apenas coincidem com o formato. Escolha Transpress manualmente (ver abaixo). |
+| Apenas o número Transpress | Na caixa acima, o Peek pergunta primeiro à Transpress. Fora dessa caixa, pode listar outras transportadoras em «Corresponde a este número»: apenas coincidem com o formato. Escolha Transpress manualmente (ver abaixo). |
 | Uma ligação do seguimento Transpress: `transpress.bg/bg/prosledjavane?track-number=` ou `/en/prosledjavane?track-number=`, seguida do número | O Peek extrai o número da ligação e escolhe imediatamente a Transpress («Transportadora detetada»). |
 | Um número que a loja indica ser de outra transportadora | Siga-o com essa transportadora: o e-mail da loja é a melhor pista sobre quem faz a entrega. |
 
@@ -22,7 +22,7 @@ O catálogo do Peek não inclui nenhum formato de número para a Transpress, e o
 
 ## O que significam os estados Transpress no Peek
 
-O Peek não consulta diretamente o site da Transpress, pelo que o seu código não contém textos próprios da Transpress. Consulta serviços de seguimento como Ship24 e 17TRACK, e mostra o histórico do primeiro que encontrar a encomenda, cada linha nas palavras desse serviço. Um serviço pode atrasar-se face ao seguimento oficial da Transpress. O Peek classifica cada linha num dos seus estados:
+O Peek lê o seguimento da própria Transpress, em inglês, e mostra cada linha nas palavras dela, como `Picked up by courier` ou `Being delivered to client`. Quando esse seguimento não responde ou não conhece o número, o Peek consulta serviços de seguimento como Ship24 e 17TRACK, que podem atrasar-se face a ele. O Peek classifica cada linha num dos seus estados:
 
 | O Peek mostra | O que significa para si |
 | --- | --- |
@@ -35,9 +35,9 @@ O Peek não consulta diretamente o site da Transpress, pelo que o seu código n�
 | «Pronta para levantamento» | Está à espera que a levante, por exemplo num escritório da Transpress. Confirme onde no seguimento da Transpress ou pergunte à loja. |
 | «Entregue» | Entregue a si ou a quem a recebeu por si. |
 | «Devolvida ao remetente» | Regressou ao remetente. |
-| «Precisa de atenção» | O serviço reporta um problema. Leia a linha por baixo. |
+| «Precisa de atenção» | O seguimento indica um problema. Leia a linha por baixo. |
 
-Antes de algum serviço devolver uma linha, o Peek mostra «A procurar atualizações» enquanto consulta e depois «À espera de Transpress». Se duas verificações seguidas falharem, a encomenda continua a mostrar «À espera de Transpress» e a respetiva página indica «Ainda não foi possível contactar Transpress. O Peek continua a tentar.». Se deixar a transportadora ao critério do Peek, a mesma espera mostra normalmente «Ainda sem histórico de seguimento», e «Atualização indisponível» significa duas falhas seguidas; o Peek continua a tentar. Mais em [estados de seguimento explicados](guide:tracking-statuses).
+Antes de haver uma linha, o Peek mostra «A procurar atualizações» enquanto consulta e depois «À espera de Transpress». Se duas verificações seguidas falharem, a encomenda continua a mostrar «À espera de Transpress» e a respetiva página indica «Ainda não foi possível contactar Transpress. O Peek continua a tentar.». Se deixar a transportadora ao critério do Peek, a mesma espera mostra normalmente «Ainda sem histórico de seguimento», e «Atualização indisponível» significa duas falhas seguidas; o Peek continua a tentar. Mais em [estados de seguimento explicados](guide:tracking-statuses).
 
 ## Entrega Transpress na Bulgária
 
@@ -61,7 +61,7 @@ Se uma entrega falhar ou a encomenda ficar à sua espera, consulte [entrega falh
 
 ## Encomenda Transpress sem atualizações, perdida ou devolvida
 
-**Ainda sem dados.** Um serviço de seguimento pode ainda não conhecer o número ou não acompanhar encomendas da Transpress. O Peek continua a perguntar, voltando a consultar cada serviço no máximo um dia após este nada ter encontrado. Se dois dias depois de adicionar a encomenda continuar sem haver linhas, o Peek assinala «À espera da primeira atualização da transportadora». Confirme o número no e-mail da loja. Se após alguns dias nada aparecer, abra o seguimento oficial em «Abrir o site de Transpress» e pergunte à loja se a encomenda foi mesmo enviada.
+**Ainda sem dados.** O seguimento da Transpress pode ainda não conhecer o número. O Peek continua a perguntar. Se dois dias depois de adicionar a encomenda continuar sem haver linhas, o Peek assinala «À espera da primeira atualização da transportadora». Confirme o número no e-mail da loja. Se após alguns dias nada aparecer, abra o seguimento oficial em «Abrir o site de Transpress» e pergunte à loja se a encomenda foi mesmo enviada.
 
 **Sem novidades há dias.** Após quatro dias sem uma nova linha, uma encomenda ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»); depois de «Etiqueta criada», mostra também a nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e a ligação «Pede ajuda a Transpress». Veja [porque o seguimento deixa de atualizar](guide:tracking-not-updating).
 
@@ -87,9 +87,9 @@ Segundo a página de Contactos em transpress.bg (horários na hora da Bulgária)
 
 ## Seguir uma encomenda Transpress com o Peek
 
-O [Peek](/) segue mais de 5 500 transportadoras mas não reconhece um número Transpress pelo formato. Uma ligação do seguimento Transpress escolhe a Transpress de imediato; com o número isolado, selecione-a manualmente:
+O [Peek](/) segue mais de 5 500 transportadoras mas não reconhece um número Transpress pelo formato. Uma ligação do seguimento Transpress escolhe a Transpress de imediato; com o número isolado, o Peek pergunta primeiro à Transpress na caixa desta página. Fora dessa caixa, escolha a transportadora manualmente:
 
-1. Cole o número na caixa acima.
+1. Cole o número no Peek.
 2. Carregue em «Alterar» junto à linha da transportadora e procure Transpress. «Транспрес» também encontra o resultado, indicado com «Também conhecida como …», assim como «Bulgaria».
 3. Escolha Transpress: a linha passa a ler «Escolhida por ti». Inicie o seguimento.
 
@@ -97,11 +97,11 @@ Numa encomenda já adicionada, use «Alterar transportadora». Antes de escolher
 
 Se deixar a escolha para o Peek, ele consulta os serviços de seguimento e atribui a encomenda à Transpress automaticamente assim que surgirem movimentos com a Transpress indicada como transportadora.
 
-**O que vê.** O estado e cada linha do serviço de seguimento, com data e local quando disponíveis. Enquanto nenhum serviço tiver a encomenda, «Abrir o site de Transpress» na página da encomenda abre o número no seguimento da Transpress, em búlgaro; o site também dispõe de versão inglesa. Assim que um serviço apresentar histórico, essa ligação passa a abrir a página do serviço.
+**O que vê.** O estado e cada linha do seguimento da Transpress, com data e local. «Abrir o site de Transpress» na página da encomenda abre o número no seguimento da Transpress, em búlgaro; o site também dispõe de versão inglesa. Enquanto só um serviço de seguimento tiver a encomenda, essa ligação abre a página do serviço.
 
-**Outra transportadora.** Nos primeiros 30 dias da encomenda, o Peek pergunta também às transportadoras cujo formato corresponde ao seu número. Se alguma mostrar a encomenda em movimento com esse número, o Peek transfere-a para lá e indica «Alterada automaticamente (antes: Transpress)».
+**Outra transportadora.** Quando o seguimento da Transpress não conhece o número, o Peek pergunta também às transportadoras cujo formato corresponde ao seu número, nos primeiros 30 dias da encomenda. Se alguma mostrar a encomenda em movimento com esse número, o Peek transfere-a para lá e indica «Alterada automaticamente (antes: Transpress)».
 
-**Com que frequência verifica.** O Peek verifica a encomenda de hora a hora, de 3 em 3 horas assim que passe um dia sem novidades, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. No dia em que sai para distribuição, o Peek verifica até de 15 em 15 minutos enquanto a mantiver aberta ou tiver as notificações ligadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. As notificações podem cobrir «Todos os registos», «Passos importantes» ou «Só a entrega».
+**Com que frequência verifica.** Enquanto tiver a encomenda aberta no Peek, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6:00 (hora da Bulgária) no dia em que a Transpress a mostra em distribuição, enquanto o seguimento da Transpress responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. Após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora a hora, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. As notificações podem cobrir «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 O Peek não pode contactar a Transpress, a loja ou o remetente por si, alterar a entrega ou apresentar reclamações.
 
@@ -109,7 +109,7 @@ O Peek não pode contactar a Transpress, a loja ou o remetente por si, alterar a
 
 ### Como sigo uma encomenda Transpress?
 
-Cole uma ligação do seguimento da Transpress na caixa acima e o Peek escolhe a Transpress automaticamente. Apenas com o número, carregue em «Alterar» e escolha Transpress: o Peek não reconhece um número Transpress pelo formato. Depois acompanha a encomenda através de serviços de seguimento. O seguimento oficial está em «Shipment tracking» em transpress.bg.
+Cole na caixa acima o número ou uma ligação do seguimento da Transpress: o Peek lê esse seguimento. Se adicionar o número noutro sítio do Peek, carregue em «Alterar» e escolha Transpress: o Peek não reconhece um número Transpress pelo formato. O seguimento oficial está em «Shipment tracking» em transpress.bg.
 
 ### Quantas vezes a Transpress tenta entregar?
 
@@ -132,6 +132,6 @@ Por escrito, no prazo de 6 meses após a data de aceitação pela Transpress, at
 - [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – condições de estafeta das duas empresas
 - [Transpress: Контакти](https://transpress.bg/bg/kontakti) – telefones, horários, e-mails, escritórios, horário do chat
 - [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – calendário por localidade
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nomes e outros nomes, Bulgária, endereço do seguimento, regra de ligação, sem formato de número, sem textos próprios, apenas serviços de seguimento
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nomes e outros nomes, Bulgária, endereço do seguimento, regra de ligação, sem formato de número, seguimento lido pelo Peek, serviços de seguimento
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – serviços de seguimento, correspondência de nome para Transpress, ligações para a página da transportadora ou do serviço
 :::

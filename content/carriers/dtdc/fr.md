@@ -3,7 +3,7 @@ title: Suivi DTDC : formats AWB, statuts RTO, délais et aide
 description: Suis un colis DTDC en Inde ou à l’international : codes AWB N, 7D et 7X, scans de hub, retours RTO, délais WorldWyde et service client.
 slug: suivi-dtdc
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 DTDC (*DTDC Express Limited*), fondé le 26 juillet 1990 et basé à Bengaluru, est l’un des plus grands réseaux de logistique express d’Inde. Avec plus de 16 500 partenaires couvrant 96 % de la population indienne, un service Express Parcel desservant plus de 15 300 codes postaux, une présence locale dans 7 pays et une portée internationale vers plus de 220 destinations, DTDC assure les colis nationaux, *Express Premium* lendemain, *AirMax*, *Raftaar*, la logistique 3PL, le fret LTL et l’expédition internationale *DTDC WorldWyde*. Tu peux consulter un envoi sur [la page de suivi DTDC](https://www.dtdc.com/track-your-shipment/) ou [MyDTDC](https://web.mydtdc.in/), ou coller ton numéro AWB dans le champ ci-dessus.
@@ -31,7 +31,7 @@ DTDC publie des étapes et mouvements de hub (comme `Arrived at DELHI`, `Dispatc
 | `In Transit`, `On The Way`, `At Processing Centre`, `At Destination`, `Reattempt Initiated`, `Arrived at ...`, `Dispatched from ...` | En transit entre les centres de tri DTDC, arrivé au centre de destination ou programmé pour une nouvelle tentative. | « En transit » |
 | `Out For Delivery` | Confié au livreur local pour une livraison à domicile aujourd’hui. | « En livraison » |
 | `Undelivered` | Tentative de livraison non aboutie (par exemple destinataire absent ou problème d’adresse). | « Tentative de livraison » |
-| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Retour à l’origine (RTO) déclenché pour renvoyer le colis à l’expéditeur. | «À vérifier» (`Return Initiated`, `Return - Initiated` : «Retour en cours») |
+| `RTO Booked`, `Return Approval awaited`, `Return Initiated` / `Return - Initiated` | Retour à l’origine (RTO) déclenché pour renvoyer le colis à l’expéditeur. | « À vérifier » (`Return Initiated`, `Return - Initiated` : « Retour en cours ») |
 | `Delivered` (trajet aller) | Livré au destinataire. | « Livré » |
 | `Delivered` (sur un trajet `RTO`) | Retourné et remis à l’expéditeur d’origine. | « Retourné à l’expéditeur » |
 

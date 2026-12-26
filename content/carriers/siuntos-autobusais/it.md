@@ -3,7 +3,7 @@ title: Tracciamento Siuntos autobusais: pacchi in bus in Lituania
 description: Traccia un pacco in autobus Siuntos autobusais in Lituania: dove trovare il numero, terminal di ritiro, giacenza, documento d’identità e contatti.
 slug: tracciamento-siuntos-autobusais
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-27
 ---
 
 Siuntos autobusais («pacchi in autobus») trasporta pacchi su autobus interurbani in tutta la Lituania, spesso in giornata, e verso altri paesi europei. I pacchi si consegnano e si ritirano presso i terminal nelle autostazioni. La riga del copyright sul sito indica UAB Kautra, e le tariffe pubblicate valgono nei terminal gestiti da UAB „Kautra“. Traccia un pacco su [siuntosautobusais.lt, sotto «Siuntos sekimas»](https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/), oppure incolla il numero nella casella qui sopra. Il sito è disponibile solo in lituano.
@@ -91,7 +91,7 @@ Siuntos autobusais non ha un tracker leggibile direttamente da Peek. Peek interr
 
 Finché nessun servizio conosce il numero, un pacco assegnato a Siuntos autobusais mostra «In attesa di Siuntos autobusais». Quando un servizio ha il pacco, Peek controlla ogni ora, ogni 3 ore dopo un giorno senza nuovi aggiornamenti, dopo sette giorni senza novità su «Etichetta creata» ogni 6 ore, e fino a ogni 15 minuti il giorno in cui è in consegna mentre lo tieni aperto o hai le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Un servizio che non conosceva il numero viene ricontrollato un giorno dopo.
 
-Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»); oltre «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a Siuntos autobusais».
+Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»); oltre «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e il link «Chiedi aiuto a Siuntos autobusais».
 
 Peek può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può contattare Siuntos autobusais o il mittente al posto tuo.
 

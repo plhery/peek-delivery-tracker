@@ -3,7 +3,7 @@ title: Suivi EMS : numéros S10, statuts et aide postale
 description: Suis un colis international EMS (Express Mail Service) : numéros S10 de 13 caractères en E, statuts douane et livraison UPU, délais et contacts postaux.
 slug: suivi-ems
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 **EMS** (*Express Mail Service*) est le service postal express international dédié aux documents et aux marchandises. L’**Union postale universelle (UPU)** a créé la **Coopérative EMS** ([ems.post](https://www.ems.post/en)) pour le développer ; la Coopérative comptait 179 membres en juin 2026. Plutôt que d’exploiter ses propres avions ou camionnettes, EMS relie les opérateurs postaux nationaux désignés dans le monde entier — comme [Japan Post](carrier:japan-post), [China Post](carrier:china-post), [Korea Post](carrier:korea-post), [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [La Poste](carrier:la-poste), [Poste Italiane](carrier:poste-italiane) et [Australia Post](carrier:australia-post) — afin que documents et marchandises express circulent sous un identifiant normalisé de 13 caractères. Tu peux vérifier un envoi sur le suivi mondial EMS à [items.ems.post](https://items.ems.post/) ou coller ton numéro d’envoi EMS dans le champ ci-dessus.
@@ -31,7 +31,7 @@ Le tableau public de suivi de la Coopérative EMS sur [items.ems.post](https://i
 | `Released from export customs and security` | Contrôles export terminés ; prêt pour l’acheminement international. | « En transit » |
 | `Export cancelled` | L’expédition export a été annulée ou renvoyée avant de quitter le pays d’origine ; contacte l’expéditeur. | « À vérifier » |
 | `Arrived at destination import office`, `Departed from destination import office` | Arrivé au centre d’échange international du pays de destination ou reparti vers le tri national. | « En transit » |
-| `Held at destination import office`, `Presented to import customs` | Retenu au bureau d’échange frontalier ou présenté à la douane d’importation du pays de destination. | «À la douane» (`Held at destination import office` : «En transit») |
+| `Held at destination import office`, `Presented to import customs` | Retenu au bureau d’échange frontalier ou présenté à la douane d’importation du pays de destination. | « À la douane » (`Held at destination import office` : « En transit ») |
 | `Released from import customs` | Dédouané à l’importation et remis au réseau postal national. | « En transit » |
 | `Arrived at sorting center`, `Arrived at post office` | En transit dans les centres de tri nationaux de la poste de destination ou arrivé au bureau de poste distributeur. | « En transit » |
 | `Out for delivery` | En cours de tournée avec le facteur local ou le livreur EMS pour la livraison finale. | « En livraison » |

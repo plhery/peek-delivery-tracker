@@ -1191,30 +1191,6 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   const folded = noticeLeads(events, relays, repeats);
   const elsewhere = places ? noticesElsewhere(events, new Set([...relays.keys(), ...repeats.keys()]), folded, places) : new Set<string>();
   const notices = elsewhere.size ? noticeLeads(events, relays, repeats, elsewhere) : folded;
-  // Two of the rows left that read as one line are shown as the newer, with what each has under it.
-  const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
-  const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst), heldRows(stored), stored.carrier);
-  for (const [id, lead] of lines) if (starts.has(id) && !starts.has(lead)) starts.set(lead, starts.get(id)!);
-  const steps = new Map(events.flatMap(({ id }): [string, string][] => {
-    const lead = relays.get(String(id)) ?? notices.get(String(id)) ?? repeats.get(String(id));
-    const line = lines.get(lead ?? String(id)) ?? lead;
-    return line ? [[String(id), line]] : [];
-  }));
-  // Of the rows left, the announcements of a parcel nobody has yet are shown as the newest, whoever tells them, and a scan as the one its carrier moves it on with.
-  // Two of one instant go in the apps' order (`sortEventsDesc`): the database gives them in any.
-  const later = laterLeads(events.filter((event) => !steps.has(String(event.id)))
-    .sort((left, right) => newestFirst(left, right) || String(right.id).localeCompare(String(left.id))), heldRows(stored), stored.carrier);
-  // Such an announcement says since when it was told, as a parcel that sat does: from its oldest row, or the first of that row's own run.
-  const timeOf = new Map(events.map((event) => [String(event.id), Date.parse(String(event.occurred_at))]));
-  const stageOf = new Map(events.map((event) => [String(event.id), event.stage]));
-  for (const lead of new Set(later.values())) {
-    const rows = [lead, ...[...later].flatMap(([id, top]) => top === lead && stageOf.get(id) === stageOf.get(lead) ? [id] : [])];
-    const first = rows.map((id) => starts.get(id) ?? id).reduce((oldest, id) => timeOf.get(id)! < timeOf.get(oldest)! ? id : oldest);
-    if (timeOf.get(lead)! - timeOf.get(first)! > RUN_MS) starts.set(lead, first);
-  }
-  const under = new Set([...steps.keys(), ...later.keys()]);
-  const latest = latestNotice(events, under, new Set(relays.keys()));
-  row = latest ? { ...row, latest_notice: latest } : row;
   const byId = new Map(events.map((event) => [String(event.id), event]));
   // The apps show a relay row's words under the other row unless they are that row's: in the same words spelt
   // otherwise, it is served in the other row's spelling, so they are shown once. So is an earlier carrier's copy whose
@@ -1238,6 +1214,38 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     const words = retold.get(String(event.id)) ?? event;
     return english.get(String(words.id)) ?? words;
   };
+  // A forwarder's copy on top of its carrier's scan is read as that scan, whose words it is served in: iMile receives a
+  // parcel and has it arrive at the centre half a minute later, whichever of the four rows are on top. A copy that
+  // moved is no announcement.
+  const asRead = (event: JsonObject): JsonObject => {
+    const words = told(event);
+    return words === event || words.stage === 'registered' ? event
+      : { ...words, id: event.id, occurred_at: event.occurred_at, location: event.location || words.location };
+  };
+  // Two of the rows left that read as one line are shown as the newer, with what each has under it.
+  const headed = new Set([...relays.keys(), ...repeats.keys(), ...notices.keys()]);
+  const lines = lineLeads(events.filter((event) => !headed.has(String(event.id))).sort(newestFirst).map(asRead), heldRows(stored), stored.carrier);
+  for (const [id, lead] of lines) if (starts.has(id) && !starts.has(lead)) starts.set(lead, starts.get(id)!);
+  const steps = new Map(events.flatMap(({ id }): [string, string][] => {
+    const lead = relays.get(String(id)) ?? notices.get(String(id)) ?? repeats.get(String(id));
+    const line = lines.get(lead ?? String(id)) ?? lead;
+    return line ? [[String(id), line]] : [];
+  }));
+  // Of the rows left, the announcements of a parcel nobody has yet are shown as the newest, whoever tells them, and a scan as the one its carrier moves it on with.
+  // Two of one instant go in the apps' order (`sortEventsDesc`): the database gives them in any.
+  const later = laterLeads(events.filter((event) => !steps.has(String(event.id)))
+    .sort((left, right) => newestFirst(left, right) || String(right.id).localeCompare(String(left.id))).map(asRead), heldRows(stored), stored.carrier);
+  // Such an announcement says since when it was told, as a parcel that sat does: from its oldest row, or the first of that row's own run.
+  const timeOf = new Map(events.map((event) => [String(event.id), Date.parse(String(event.occurred_at))]));
+  const stageOf = new Map(events.map((event) => [String(event.id), event.stage]));
+  for (const lead of new Set(later.values())) {
+    const rows = [lead, ...[...later].flatMap(([id, top]) => top === lead && stageOf.get(id) === stageOf.get(lead) ? [id] : [])];
+    const first = rows.map((id) => starts.get(id) ?? id).reduce((oldest, id) => timeOf.get(id)! < timeOf.get(oldest)! ? id : oldest);
+    if (timeOf.get(lead)! - timeOf.get(first)! > RUN_MS) starts.set(lead, first);
+  }
+  const under = new Set([...steps.keys(), ...later.keys()]);
+  const latest = latestNotice(events, under, new Set(relays.keys()));
+  row = latest ? { ...row, latest_notice: latest } : row;
   const wordedBy = (event: JsonObject, under: JsonObject | undefined) => {
     const own = told(event);
     const other = under && told(under);

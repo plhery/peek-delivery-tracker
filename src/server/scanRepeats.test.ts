@@ -167,6 +167,21 @@ describe('a scan told as one common scan in two stages', () => {
       .toEqual({ received: null, between: null, arrived: null });
   });
 
+  it('shows both under one line when the forwarder\'s copies are on top', () => {
+    // 4PX tells iMile's two scans in its own words, a stage on, at their seconds: each pair is served in iMile's words.
+    const copy = (id: string, time: string, words: string): Row => [id, time, 'in_transit', words, { provider_event_id: `four-px:${id}` }];
+    const rows = [received, arrived, copy('received-copy', '10:15:40', '【Example Center】received.'), copy('arrived-copy', '10:16:10', '【Example Center】arrived.')];
+    const shown = (withEventPlaces({
+      id: 'parcel', carrier: 'four-px', carrier_data: { original_carrier: 'four-px', active_tracking_carrier: 'imile' },
+      tracking_events: rows.map(([id, time, stage, words, extra]) => ({
+        id, package_id: 'parcel', stage, description: words, location: 'Example Center', occurred_at: `2026-12-20T${time}Z`,
+        point: null, recipient_action: null, ...extra,
+      })),
+    }) as { tracking_events: JsonObject[] }).tracking_events.filter(({ relay_of }) => relay_of === undefined);
+    expect(shown.map(({ occurred_at, description }) => [occurred_at, description]))
+      .toEqual([['2026-12-20T10:16:10Z', 'Your order has arrived at Example Center']]);
+  });
+
   it('announces both', () => {
     const scan = (id: string, stage: string, at: string): RepeatScan => ({ id, source: 'imile', stage, description: id, location: '',
       at: Date.parse(`2026-12-20T${at}Z`), template: 'arrived_facility' });

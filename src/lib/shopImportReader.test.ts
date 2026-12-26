@@ -892,10 +892,10 @@ describe('the shop reader on AliExpress', () => {
         }],
       },
       {
-        order: '8100000000000002', placed: '2026-11-20', nothing: false, items: ['Seed tray, 12 cells'],
+        order: '8100000000000002', placed: '2026-11-20', stage: 'delivered', nothing: false, items: ['Seed tray, 12 cells'],
         packages: [{
           order: '8100000000000002', shipment: null, item: null, index: null, track: aliTrack('8100000000000002'),
-          items: ['Seed tray, 12 cells'], status: 'Completed',
+          items: ['Seed tray, 12 cells'], status: 'Completed', stage: 'delivered',
         }],
       },
       // A cancelled order's card still links to its details, but there is nothing to track.
@@ -914,6 +914,15 @@ describe('the shop reader on AliExpress', () => {
     const filling = readAli(aliPage('orders-computer.html').replace('<div class="order-item">', '<div class="order-item"></div><div class="order-item">'));
     expect(filling.orders).toEqual(wide.orders);
     expect(readAli('<html><body><div class="order-wrap"><div class="order-item"></div></div></body></html>')).toMatchObject({ page: 'orders', understood: false });
+  });
+
+  it('takes a completed order\'s package as delivered in each language AliExpress writes it, and no other status', () => {
+    const stage = (status: string) => (readAli(aliPage('orders-mobile.html').replace('>Completed<', `>${status}<`))
+      .orders as { packages: { stage?: string }[] }[])[1].packages[0].stage;
+
+    for (const status of ['Terminées', 'Abgeschlossen', 'Finalizado', 'Chiuso', 'Concluído ', 'Voltooid', 'Ukończony', 'Завершено', '완료',
+      '完了', 'Bitmiş', 'تم التسليم', 'סיים', 'เสร็จแล้ว', 'Hoàn tất']) expect(stage(status), status).toBe('delivered');
+    for (const status of ['Awaiting delivery', 'Processing', 'Processed', 'To pay']) expect(stage(status), status).toBeUndefined();
   });
 
   it('reads an empty list as nothing to add, and the page before its script has built the list as not understood yet', () => {
@@ -945,6 +954,9 @@ describe('the shop reader on AliExpress', () => {
     // A promise line that only starts like a stage's word is none.
     const delivery = aliPage('track-delivered.html').replace('Delivered Dec. 10', 'Delivery expected Dec. 18');
     expect(readAli(delivery, aliTrack('8100000000000002')).parcel).toMatchObject({ stage: null });
+    // Nor is one that starts with the orders page's word for a completed order.
+    const cleared = aliPage('track-delivered.html').replace('Delivered Dec. 10', 'Hoàn tất thông quan');
+    expect(readAli(cleared, aliTrack('8100000000000002')).parcel).toMatchObject({ stage: null });
   });
 
   it('reads a Track page before the seller ships: AliExpress\'s own service and no number, and a page still loading as not understood', () => {

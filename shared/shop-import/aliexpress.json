@@ -2,7 +2,7 @@
   "shop": "aliexpress",
   "name": "AliExpress",
   "schema": 1,
-  "version": "2026-12-27.1",
+  "version": "2026-12-27.2",
   "enabled": true,
   "samples": true,
   "computer": true,
@@ -137,6 +137,24 @@
           "ปิด",
           "Đã hủy",
           "Hết hạn"
+        ],
+        "delivered": [
+          "Completed",
+          "Terminées",
+          "Abgeschlossen",
+          "Finalizado",
+          "Chiuso",
+          "Concluído",
+          "Voltooid",
+          "Ukończony",
+          "Завершено",
+          "완료",
+          "完了",
+          "Bitmiş",
+          "تم التسليم",
+          "סיים",
+          "เสร็จแล้ว",
+          "Hoàn tất"
         ]
       },
       "list": [

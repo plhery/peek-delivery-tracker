@@ -555,9 +555,9 @@
   /**
    * The orders on the page, each with its Track links' packages: an order card's number, day, items and stage (its
    * status line in the words of the rules' `stages`), and per package the items and status line of the box its link sits
-   * in, `delivered` where that line says so or, unless it says another stage, its link is one only a delivered package has
-   * (`overview.stage`), and `returned` where its box says it goes back to the shop (`returnOf`), so that nothing more of
-   * it is to come, or that its money went back; `stays` where it says that it doesn't.
+   * in, `delivered` where that line or its order's card says so or, unless it says another stage, its link is one only a
+   * delivered package has (`overview.stage`), and `returned` where its box says it goes back to the shop (`returnOf`), so
+   * that nothing more of it is to come, or that its money went back; `stays` where it says that it doesn't.
    * An order with no Track link has no packages: not shipped yet, or one with
    * nothing to send (`nothing`), which a cancelled one is too: its links are left, as a shop's page for an order that
    * won't ship tracks nothing (AliExpress shows an expired order's as an error). Without cards, the packages are grouped
@@ -621,9 +621,9 @@
         status: first(box || card || link, rule.status, 120),
       };
       boxes[key] = box ? [box] : [];
-      // Delivered, by its link or in the words the rules know a Track page's updates by: the apps open its Track page
-      // last, if at all.
-      var told = stageOfUpdate(seen[key].status);
+      // Delivered, by its link, in the words the rules know a Track page's updates by or as its order's card says: the
+      // apps go by it where the Track page says no stage, and open Amazon's last, if at all.
+      var told = stageOfUpdate(seen[key].status) || (entry.stage === 'delivered' ? 'delivered' : null);
       if (told === 'delivered' || (arrived && !told)) seen[key].stage = 'delivered';
       entry.packages.push(seen[key]);
     });

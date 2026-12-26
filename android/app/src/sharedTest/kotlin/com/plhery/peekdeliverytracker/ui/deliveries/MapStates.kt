@@ -36,8 +36,8 @@ object MapStates {
     /** Kind of Blue scanned again an hour before the captures, nowhere said: last seen where it last was. */
     fun unplaced(): Parcel = DemoCards.parcel("Kind of Blue").scanned(TrackingStage.InTransit, "Sorted for its next leg", null)
 
-    /** Moon lamp sent back to Berlin an hour before the captures: a journey over, its length and nothing to go. */
-    fun returned(): Parcel = DemoCards.parcel("Moon lamp").scanned(TrackingStage.Returned, "Returned to the design studio", BERLIN)
+    /** Moon lamp sent back to Münster an hour before the captures: a journey over, its length and nothing to go. */
+    fun returned(): Parcel = DemoCards.parcel("Moon lamp").scanned(TrackingStage.Returned, "Returned to the design studio", STUDIO)
 
     private fun Parcel.scanned(stage: TrackingStage, words: String, place: EventPlace?): Parcel = copy(
         trackingEvents = trackingEvents + TrackingEvent(
@@ -48,5 +48,5 @@ object MapStates {
     )
 
     /** Where the demo's Moon lamp was first scanned. */
-    private val BERLIN = EventPlace(latitude = 52.524, longitude = 13.411, precision = EventPlacePrecision.City, country = "DE", name = "Berlin")
+    private val STUDIO = EventPlace(latitude = 51.962, longitude = 7.626, precision = EventPlacePrecision.City, country = "DE", name = "Münster")
 }

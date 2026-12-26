@@ -258,13 +258,13 @@
         "stage": "accepted",
         "hoursAgo": 40,
         "description": "Collected from the design studio",
-        "location": "Berlin, Germany",
+        "location": "Münster, Germany",
         "place": {
-          "latitude": 52.524,
-          "longitude": 13.411,
+          "latitude": 51.962,
+          "longitude": 7.626,
           "precision": "city",
           "country": "DE",
-          "name": "Berlin"
+          "name": "Münster"
         }
       },
       {

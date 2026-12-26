@@ -106,7 +106,7 @@ class ParcelMapStatesDeviceShots {
         closeMap()
 
         openMap(parcels.named("Moon lamp"))
-        assertEquals(listOf("From, Berlin, Germany", "Now, Neuenstein, Germany"), ends())
+        assertEquals(listOf("From, Münster, Germany", "Now, Neuenstein, Germany"), ends())
         assertFigures("$KILOMETRES so far")
         assertTrue(walk.exists(MAP_VIEWS))
         walk.shot("A-ST30-now", alsoDark = false)
@@ -126,7 +126,7 @@ class ParcelMapStatesDeviceShots {
         walk.show(parcels)
 
         openMap(parcels.named("Moon lamp"))
-        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        assertEquals(listOf("From, Münster, Germany", "To, Switzerland"), ends())
         assertFigures("$KILOMETRES so far", "$KILOMETRES to go")
         walk.shot("A-ST30-to", alsoDark = false)
         closeMap()
@@ -143,7 +143,7 @@ class ParcelMapStatesDeviceShots {
         val parcels = demo(MapStates.returned())
         walk.show(parcels)
         openMap(parcels.named("Moon lamp"))
-        assertEquals(listOf("From, Berlin, Germany", "Now, Berlin, Germany"), ends())
+        assertEquals(listOf("From, Münster, Germany", "Now, Münster, Germany"), ends())
         assertFigures(KILOMETRES)
         walk.shot("A-ST30-returned", alsoDark = false)
     }

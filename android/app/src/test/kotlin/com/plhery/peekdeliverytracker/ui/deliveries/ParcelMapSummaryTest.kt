@@ -117,7 +117,7 @@ class ParcelMapSummaryTest {
     @Test
     fun headedSomewhereTheEndIsWhereItGoesWithHowFarItCameAndHasToGo() {
         openMap("Moon lamp", MapStates.headed())
-        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        assertEquals(listOf("From, Münster, Germany", "To, Switzerland"), ends())
         val figures = figures()
         assertEquals(2, figures.size)
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures[0]))
@@ -128,7 +128,7 @@ class ParcelMapSummaryTest {
     @Test
     fun headedSomewhereAndScannedNowhereSaidAnHourAgoTheWayToGoStillHolds() {
         openMap("Moon lamp", MapStates.headedUnplaced())
-        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        assertEquals(listOf("From, Münster, Germany", "To, Switzerland"), ends())
         val figures = figures()
         assertEquals(figures.toString(), 2, figures.size)
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures[0]))
@@ -139,7 +139,7 @@ class ParcelMapSummaryTest {
     fun headedSomewhereAndMovedOnNowhereSaidForADayTheSummaryHasNothingToGo() {
         // Opened a day after the scan an hour before the captures.
         openMap("Moon lamp", MapStates.headedUnplaced(), at = CAPTURED.plus(Duration.ofHours(23)))
-        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        assertEquals(listOf("From, Münster, Germany", "To, Switzerland"), ends())
         val figures = figures()
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))
     }
@@ -147,7 +147,7 @@ class ParcelMapSummaryTest {
     @Test
     fun headedSomewhereAndThroughCustomsNowhereSaidTheSummaryHasNothingToGo() {
         openMap("Moon lamp", MapStates.headedThroughCustoms())
-        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        assertEquals(listOf("From, Münster, Germany", "To, Switzerland"), ends())
         val figures = figures()
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))
     }
@@ -155,7 +155,7 @@ class ParcelMapSummaryTest {
     @Test
     fun scannedWhereItIsTheEndIsNow() {
         openMap("Moon lamp")
-        assertEquals(listOf("From, Berlin, Germany", "Now, Neuenstein, Germany"), ends())
+        assertEquals(listOf("From, Münster, Germany", "Now, Neuenstein, Germany"), ends())
         val figures = figures()
         assertEquals(1, figures.size)
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))
@@ -179,7 +179,7 @@ class ParcelMapSummaryTest {
     @Test
     fun returnedTheJourneyHasItsLengthAndNothingToGo() {
         openMap("Moon lamp", MapStates.returned())
-        assertEquals(listOf("From, Berlin, Germany", "Now, Berlin, Germany"), ends())
+        assertEquals(listOf("From, Münster, Germany", "Now, Münster, Germany"), ends())
         val figures = figures()
         assertEquals(1, figures.size)
         assertTrue(figures.toString(), Regex("\\d+ km").matches(figures.single()))

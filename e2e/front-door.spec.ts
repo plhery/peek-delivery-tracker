@@ -162,7 +162,7 @@ test('lists the parcels of this device, opens one already followed instead of lo
   await expect(links.nth(0)).toContainText('DEMOGLS…0001');
   await expect(links.nth(0)).toHaveClass(/door-nextup/);
   await expect(links.nth(0).locator('strong')).toHaveText('In transit');
-  await expect(links.nth(0).locator('.door-nextup__map').getByText('Berlin', { exact: true })).toBeVisible();
+  await expect(links.nth(0).locator('.door-nextup__map').getByText('Münster', { exact: true })).toBeVisible();
   await expect(links.nth(1)).toContainText('1ZDEMO2…0001');
   await expect(links.nth(1).getByLabel('UPS', { exact: true })).toBeVisible();
   await expect(links.nth(1)).toContainText('In transit');

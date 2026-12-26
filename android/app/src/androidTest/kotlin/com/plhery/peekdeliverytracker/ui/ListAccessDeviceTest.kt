@@ -517,7 +517,7 @@ class ListAccessDeviceTest {
         assertEquals(0, map.childCount)
         assertTrue(map.spoken, walk.pattern("map.label", "from", "to").matches(map.spoken))
         val bar = tree.within(MAP_BAR)
-        for (end in listOf("From, Berlin, Germany", "Now, Neuenstein, Germany")) {
+        for (end in listOf("From, Münster, Germany", "Now, Neuenstein, Germany")) {
             val node = checkNotNull(bar.firstOrNull { it.isScreenReaderFocusable && it.spoken == end }) { "No end read \"$end\"\n${tree.dump(bar)}" }
             assertEquals(0, node.childCount)
         }

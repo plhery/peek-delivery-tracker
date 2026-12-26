@@ -1224,6 +1224,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   (`packages_forget_phone_digits`). A lookup without an account shares its one-off parcel only
   with lookups that gave the same digits, and only the key holder keeps them when the parcel
   goes to an account.
+  A lookup without an account that its check files under another carrier loses the postcode, digits and link its first
+  carrier was asked with, and keeps the scans they opened. It is marked (`kept_apart`, `packages_keep_apart`): no other
+  lookup of the number joins it from then on.
   JD Logistics and J&T Thailand say nothing about a number without those digits, whether or not it exists
   (`phone_required`, `phone_asked` in the routing's failures). Until the digits are given, a parcel without scans
   waits for them instead of showing a failure, and nothing says the carrier has it. A number of JD's shape alone,

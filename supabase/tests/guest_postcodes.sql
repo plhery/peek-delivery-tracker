@@ -285,4 +285,49 @@ begin
   if second#>>'{package,id}' = parcel::text then raise exception 'A lookup joined a parcel being asked with another''s postcode'; end if;
 end;
 $$;
+-- A check that files a guest's lookup under another carrier takes off what its first carrier was asked with, and leaves the
+-- scans that opened: no other lookup joins it from then on. One filed without any is joined as before, under either carrier.
+do $$
+declare
+  key_a constant text := repeat('6', 64);
+  key_b constant text := repeat('7', 64);
+  given record;
+  first jsonb;
+  second jsonb;
+  parcel public.packages;
+  stored jsonb;
+  typed text;
+begin
+  for given in select * from (values
+    ('its postcode', '1Z999AA10123456784', 'dpd', null, '75001', null, false),
+    ('its phone digits', 'JMX000000000001', 'j-and-t-mx', null, null, '1234', false),
+    ('its tracking link', '1234567890', 'trans-o-flex', 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=1234567890&zip=10115', null, null, false),
+    ('its number alone', '1Z999AA10123456795', 'dpd', null, null, null, true)
+  ) as rows(asked_with, tracking_number, carrier, tracking_url, postcode, digits, joined) loop
+    first := public.create_one_off_parcel(given.tracking_number, given.carrier, given.tracking_url, given.postcode, key_a, given.digits);
+    -- As the server stores the check that files it under UPS, then a later one: the parcel's data anew each time.
+    stored := jsonb_build_object('auto_changed_from', given.carrier, 'auto_changed_to', 'ups', 'routing', jsonb_build_object(
+      'configured_carrier', 'ups', 'confirmed_carrier', 'ups', 'confirmed_number', given.tracking_number));
+    for checked in 1..2 loop
+      select * into parcel from public.packages where id = (first#>>'{package,id}')::uuid;
+      perform public.apply_tracking_sync(parcel.id, parcel.tracking_generation, jsonb_build_object('carrier_data', stored)
+        || case checked when 1 then '{"carrier": "ups", "tracking_url": null, "dpd_postcode": null}'::jsonb else '{}' end, '[]');
+      select * into parcel from public.packages where id = parcel.id;
+      if (parcel.carrier, parcel.tracking_url, parcel.dpd_postcode, parcel.phone_digits) is distinct from ('ups', null::text, null::text, null::text) then
+        raise exception 'A lookup made with % was not filed under UPS without it: %', given.asked_with, parcel.carrier;
+      end if;
+      foreach typed in array array['ups', given.carrier] loop
+        second := public.create_one_off_parcel(given.tracking_number, typed, null, null, key_b);
+        if ((second#>>'{package,id}')::uuid = parcel.id) <> given.joined then
+          raise exception 'After check %, a lookup under % of a parcel first asked with % joined it: %', checked, typed, given.asked_with, not given.joined;
+        end if;
+        perform public.forget_parcel_link(second#>>'{link,id}', key_b);
+      end loop;
+    end loop;
+    if public.change_parcel_link_carrier(first#>>'{link,id}', key_a, 'ups', null, null)->'changed' <> 'false' then
+      raise exception 'A guest left their own parcel, first asked with %', given.asked_with;
+    end if;
+  end loop;
+end;
+$$;
 rollback;

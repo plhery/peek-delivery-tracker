@@ -80,10 +80,12 @@ pages and emails declare `pt-PT`. Passport collectibles are postage stamps (sell
   The shops a reader buys from are 商店 or 常用的商店: 你的商店 is a shop one runs. One 轻点 on a
   phone, 点击 on a computer, and 登录 to an 账号.
 - **Ukrainian** says *ви*, lowercase mid-sentence, with no Russianisms. A посилка (feminine) has a
-  трек-номер and is picked up at a пункт видачі, a поштомат or a відділення; a scan is a
-  відмітка, a carrier a служба доставки, an app a застосунок, a map a мапа, and Pip is Піп.
-  Apple's Settings app is Параметри, Peek's and Android's Налаштування. Quotes are «ялинки» and
-  the apostrophe is ’ (п’ятниця).
+  трек-номер and is picked up at a пункт видачі, a поштомат (a комірка is one of its compartments) or a
+  відділення; a scan is a відмітка, an app a застосунок, a map a мапа, and Pip is Піп. A carrier is a служба
+  доставки (the кур’єр is the person), its steps written ahead a плановий графік, записано наперед. Peek
+  запитує a carrier: перевіряти one is to vet it, and перевіряти новини to fact-check them. Shops are магазини,
+  де ви купуєте, as свої магазини are ones you run. Apple's Settings app is Параметри, Peek's and Android's
+  Налаштування. Quotes are «ялинки» and the apostrophe is ’ (п’ятниця).
 
 **Parcel card.** Keep the sentences in the card short: under a parcel's status line, one short
 sentence. Cut a sentence that tells the reader nothing new and nothing they can act on ("Tracking

@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { createHash } from 'node:crypto';
+import { classifyWording } from 'universal-parcel-scraper';
 import type { ApiShopReturn, ApiStage } from '../../generated/apiContract';
 import { HttpError } from '../api';
 import { namesPickupNetwork } from '../inboundEmail/delivered';
@@ -101,6 +102,15 @@ function stageOf(rules: ShopRules, stage: unknown, code: unknown): ApiStage | nu
   if (code === undefined || code === null) return null;
   if (typeof code !== 'string' || !CODE.test(code)) throw new HttpError(400, 'code must be the page\'s code');
   return rules.codes[code] ?? null;
+}
+
+/**
+ * The stage an update's own words tell, for one the phone gave none: its rules know the shops' usual words, and a page can
+ * say them longer or in another language ("Package is out for delivery.", "Falha na entrega ...").
+ */
+function wordedStage(words: string): ApiStage | null {
+  const { stage, source } = classifyWording(words, 'in_transit');
+  return source !== 'none' && STAGES.has(stage) ? stage : null;
 }
 
 /** An update's id: its site, its minute and its words, so a later read of the same update finds it. */
@@ -213,7 +223,7 @@ export function readShopReading(body: JsonObject, rules: ShopRules, site: string
     else unstaged.add(id);
     byId.set(id, {
       id, at: entry.at, occurred_at: occurredAt, text: words,
-      stage: stage ?? 'in_transit',
+      stage: stage ?? wordedStage(words) ?? 'in_transit',
       place: text(entry.place, 'An update\'s place', 120),
     });
   }

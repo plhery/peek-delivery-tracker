@@ -230,6 +230,18 @@ describe('a reading', () => {
       raw_data: { source: 'shop', site: 'amazon.fr', time: '2026-12-11T18:00:30+01:00' } });
   });
 
+  it.each([
+    ['Package is out for delivery.', 'out_for_delivery'], ['Pacote saiu para entrega.', 'out_for_delivery'], ['Available for collection', 'ready_for_pickup'],
+    ['Falha na entrega devido a condições climáticas adversas.', 'failed_attempt'], ['Package arrived at a carrier facility.', 'in_transit'],
+  ])('reads "%s" as %s where the phone gives no stage', (words, stage) => {
+    const reading = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, updates: [update('2026-12-11T18:00:00+01:00', words)] }, amazon, 'amazon.fr', now);
+    expect(reading.updates.map((entry) => entry.stage)).toEqual([stage]);
+    // The newest update of a page that says the parcel waits at its point is that step, whatever its words tell.
+    const waiting = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, status: { code: 'AVAILABLE_FOR_PICKUP' },
+      updates: [update('2026-12-11T18:00:00+01:00', words)] }, amazon, 'amazon.fr', now);
+    expect(waiting.updates.map((entry) => entry.stage)).toEqual(['ready_for_pickup']);
+  });
+
   describe('of a parcel in a locker or at a pickup point', () => {
     const stages = (code: string, ...updates: Array<Record<string, unknown>>) => {
       const reading = readShopReading({ site: 'amazon.de', rulesVersion: amazon.version, status: { code }, updates }, amazon, 'amazon.de', now);

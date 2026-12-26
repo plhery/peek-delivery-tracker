@@ -117,6 +117,26 @@ describe('parcelLinkPreview', () => {
     expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ detail: 'Expected: Mon 5 Oct' });
   });
 
+  it('takes an offset the country a parcel goes to never keeps for the carrier\'s own clock, not for the one there', async () => {
+    const at = (country: string | null, location: string, expected: string) => stored({ expected_delivery: expected, carrier_data: { destination_country: country } }, [
+      { id: 'e1', package_id: 'p', stage: 'in_transit', description: 'Scan', location, occurred_at: '2026-10-02T06:00:00Z' },
+    ]);
+    const found = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel');
+    const detail = async (row: ReturnType<typeof stored>) => {
+      found.mockResolvedValue(row);
+      return (await parcelLinkPreview(linkId, new Headers(), 'en'))?.detail;
+    };
+    // Six in the evening in China is the middle of the night in the United States: no hour until a scan tells which clock is meant.
+    expect(await detail(at('US', 'Shanghai, CN', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct');
+    expect(await detail(at('US', 'Los Angeles, CA, US', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct, 03:00');
+    // Half past two at night there is still the day before in the United States.
+    expect(await detail(at('US', 'Shanghai, CN', '2026-10-06T02:30:00+08:00'))).toBe('Expected: Mon 5 Oct');
+    // One of the country's own clocks, summer time as on that day, and a country nobody knows: as the carrier wrote it.
+    expect(await detail(at('CN', 'Shanghai, CN', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct, 18:00');
+    expect(await detail(at('US', 'Shanghai, CN', '2026-10-05T18:00:00-07:00'))).toBe('Expected: Mon 5 Oct, 18:00');
+    expect(await detail(at(null, 'Shanghai, CN', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct, 18:00');
+  });
+
   it('gives a delivered parcel its day where it was delivered', async () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(stored({ expected_delivery: null }, [
       // Eight in the evening of 1 October in Los Angeles, where it is still the night of the 2nd.

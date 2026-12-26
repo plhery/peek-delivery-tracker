@@ -101,20 +101,30 @@ export async function viewParcel(linkId: string, headers: Headers): Promise<View
 
 const refused = (headers: Headers) => !!limiter.retryAfter(`parcel-link-preview:${clientNetwork(clientIp({ headers }))}`, { limit: 60, window: 60 });
 
-/** An hour with its offset, and one in UTC, which says nothing of the clock where the parcel goes. */
+/** An hour with its offset, and one on any clock, UTC's included, which says nothing of the clock where the parcel goes. */
 const STATED_OFFSET = /T\d{2}:\d{2}.*([+-])(\d{2}):?(\d{2})$/;
-const UTC_HOUR = /T\d{2}:\d{2}.*Z$/;
+const CLOCKED_HOUR = /T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/;
+
+/** Whether some place in a country has that offset at that moment. A country unknown, or whose zones are, may well. */
+function offsetKept(country: string | null | undefined, moment: string, minutes: number): boolean {
+  if (!country || !/^[A-Z]{2}$/.test(country)) return true;
+  // The language's own list, which TypeScript's libraries leave out for now.
+  const zones = (new Intl.Locale(`und-${country}`) as Intl.Locale & { getTimeZones?: () => string[] | undefined }).getTimeZones?.() ?? [];
+  return !zones.length || zones.some((zone) => DateTime.fromISO(moment, { zone }).offset === minutes);
+}
 
 /**
  * How many minutes east of UTC the clock where a parcel goes is: the one its carrier wrote the estimate by, or that of
  * the place of its newest scan, once the parcel is there: over, out for delivery or in the country it goes to. Null when
- * neither tells.
+ * neither tells. Some carriers write every hour on their own clock, wherever the parcel goes: SF Express on China's. An
+ * offset the country it goes to never has is one of those.
  */
 function clockWhereItGoes(parcel: ParcelWithEvents): number | null {
   const scan = currentEvent(parcel.events, parcel.returnHeld);
   const ended = !!scan && isFinal(scan.stage);
   const stated = ended ? null : STATED_OFFSET.exec(parcel.expectedDelivery ?? '');
-  if (stated) return (stated[1] === '-' ? -1 : 1) * (Number(stated[2]) * 60 + Number(stated[3]));
+  const minutes = stated && (stated[1] === '-' ? -1 : 1) * (Number(stated[2]) * 60 + Number(stated[3]));
+  if (minutes !== null && offsetKept(parcel.destinationCountry, parcel.expectedDelivery!, minutes)) return minutes;
   const place = scan?.place;
   if (!place || !(ended || scan.stage === 'out_for_delivery' || place.country === parcel.destinationCountry)) return null;
   const zone = placeTimeZone(place);
@@ -123,12 +133,14 @@ function clockWhereItGoes(parcel: ParcelWithEvents): number | null {
 
 /**
  * A parcel and the moment as the clock where it goes has them, for a preview: nobody knows the clock of whoever reads it,
- * and the server's own is none of theirs. Where that clock is unknown too, an hour in UTC goes without, and leaves its day.
+ * and the server's own is none of theirs. Where that clock is unknown too, an hour goes without, and leaves its day in UTC.
  */
 function whereItGoes(parcel: ParcelWithEvents, now: number): { parcel: ParcelWithEvents; now: number } {
   const minutes = clockWhereItGoes(parcel);
   const clock = readerClock(now, minutes ?? 0);
-  const hourless = (value: string | undefined) => minutes === null && value && UTC_HOUR.test(value) ? value.slice(0, 10) : value;
+  const hourless = (value: string | undefined) => minutes === null && value && CLOCKED_HOUR.test(value)
+    ? DateTime.fromISO(value, { zone: 'utc' }).toISODate() ?? value.slice(0, 10)
+    : value;
   return {
     parcel: clock.seen({ ...parcel, expectedDelivery: hourless(parcel.expectedDelivery), expectedDeliveryFrom: hourless(parcel.expectedDeliveryFrom) }),
     now: clock.now,

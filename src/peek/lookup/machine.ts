@@ -115,7 +115,8 @@ export interface LookupState {
 }
 
 export type LookupEvent =
-  | { type: 'edit'; text: string; via: 'typing' | 'paste' }
+  /** `sent`: Track was pressed before the text could be read, here or on a carrier's page. None of its questions was in view then: it is read as a paste, and what stops it is said at once. */
+  | { type: 'edit'; text: string; via: 'typing' | 'paste' | 'sent' }
   | { type: 'pause'; text: string }
   | { type: 'blur' }
   | { type: 'submit' }
@@ -411,12 +412,12 @@ export function lookupStep(
     case 'edit': {
       if (state.job) return state;
       const before = survey(state, device, postcodes).normalized;
-      let next: LookupState = { ...state, text: event.text, intent: 'none', raised: false, paste: null, trouble: lasting(state.trouble) };
+      let next: LookupState = { ...state, text: event.text, intent: 'none', raised: event.via === 'sent', paste: null, trouble: lasting(state.trouble) };
       const after = survey(next, device, postcodes);
       if (!after.several.some((number) => number.normalized === next.pick)) next = { ...next, pick: null };
       // A carrier chosen by hand was chosen for the number it stood beside.
       if (after.normalized !== before) next = { ...next, carrier: 'auto' };
-      if (event.via !== 'paste') return next;
+      if (event.via === 'typing') return next;
       return advance({ ...next, settled: event.text, asked: after.normalized || null, intent: 'paste' }, device, postcodes);
     }
     case 'pause':

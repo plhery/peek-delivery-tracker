@@ -7,7 +7,8 @@ import { carrierPageLanguage, carrierPathLanguage } from './src/carriers/paths';
 import { guideIdDestination, namesNoGuide } from './src/guides/guideLookup';
 import { guidePathLanguage } from './src/guides/paths';
 import { APPEARANCE_BOOTSTRAP } from './src/lib/appearanceConfig';
-import { CARRIER_HANDOFF_BOOTSTRAP, CARRIER_HANDOFF_SHOWN } from './src/lib/carrierHandoffConfig';
+import { CARRIER_HANDOFF_BOOTSTRAP } from './src/lib/carrierHandoffConfig';
+import { DOOR_BOOTSTRAP } from './src/lib/doorWaitConfig';
 import { isPageOnlyLanguage, LOCALE_COOKIE, PAGE_LANGUAGE_HEADER, pathLanguage } from './src/lib/locale';
 import { MAIL_LINK_BOOTSTRAP } from './src/lib/mailLinkConfig';
 import { PHONE_APP_PATH, phoneAppDestination, phoneAppSource } from './src/lib/phoneApp';
@@ -28,8 +29,8 @@ const appearanceScriptHash = createHash('sha256').update(APPEARANCE_BOOTSTRAP).d
 const prepaintScriptHash = createHash('sha256').update(PREPAINT_BOOTSTRAP).digest('base64');
 // The script above a carrier's page's box, and a guide's number checker, until the page is live.
 const carrierHandoffScriptHash = createHash('sha256').update(CARRIER_HANDOFF_BOOTSTRAP).digest('base64');
-// The script below the landing's field, which shows what such a box handed over.
-const carrierHandoffShownScriptHash = createHash('sha256').update(CARRIER_HANDOFF_SHOWN).digest('base64');
+// The script behind the landing's field, which shows what such a box handed over, until the page is live too.
+const doorScriptHash = createHash('sha256').update(DOOR_BOOTSTRAP).digest('base64');
 // The static documents' own script: it writes their scrambled addresses back.
 const mailLinkScriptHash = createHash('sha256').update(MAIL_LINK_BOOTSTRAP).digest('base64');
 
@@ -87,7 +88,7 @@ export function proxy(request: NextRequest) {
     img-src 'self' blob: data:;
     manifest-src 'self';
     object-src 'none';
-    script-src 'self' 'nonce-${nonce}' 'sha256-${appearanceScriptHash}' 'sha256-${prepaintScriptHash}' 'sha256-${mailLinkScriptHash}' 'sha256-${carrierHandoffScriptHash}' 'sha256-${carrierHandoffShownScriptHash}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ''};
+    script-src 'self' 'nonce-${nonce}' 'sha256-${appearanceScriptHash}' 'sha256-${prepaintScriptHash}' 'sha256-${mailLinkScriptHash}' 'sha256-${carrierHandoffScriptHash}' 'sha256-${doorScriptHash}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ''};
     style-src 'self' 'unsafe-inline';
     style-src-attr 'unsafe-inline';
     style-src-elem 'self' ${isDevelopment ? "'unsafe-inline'" : `'nonce-${nonce}'`};

@@ -181,7 +181,7 @@ describe('FrontDoor', () => {
     expect(document.querySelector('.door-pip .parcel-illustration__label-name')).toHaveTextContent('UPS');
     expect(document.querySelector('.door-wash')).toBeInTheDocument();
     expect(document.querySelector('.door-skeleton')).toBeInTheDocument();
-    expect(screen.getByText('Opening your parcel…')).toHaveAttribute('role', 'status');
+    expect(screen.getByText('Opening your parcel…').closest('[role=status]')).not.toBeNull();
     expect(track).toBeDisabled();
     await act(async () => { answer(lookup); });
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
@@ -953,10 +953,10 @@ describe('FrontDoor', () => {
     const container = document.createElement('div');
     document.body.append(container);
     container.innerHTML = renderToString(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />);
-    // The page as the server sent it: the field takes text, the buttons wait.
+    // The page as the server sent it: the field takes text, and what is tracked waits (`DOOR_BOOTSTRAP`).
     const field = container.querySelector('textarea')!;
     expect(within(container).getByRole('button', { name: 'Sign in' })).toBeDisabled();
-    expect(within(container).getByRole('button', { name: 'Track' })).toBeDisabled();
+    expect(within(container).getByRole('button', { name: 'Track' })).toBeEnabled();
     expect(within(container).getByRole('button', { name: 'Paste' })).toBeDisabled();
     field.value = UPS;
     let root: Root;

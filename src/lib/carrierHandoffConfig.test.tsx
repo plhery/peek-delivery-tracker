@@ -4,8 +4,8 @@ import type { ReactElement } from 'react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { CarrierTracker } from '../carriers/CarrierTracker';
 import { NumberChecker, type CheckerWords } from '../guides/NumberChecker';
-import { takeCarrierHandoff, writeCarrierHandoff } from './carrierHandoff';
-import { CARRIER_HANDOFF_BOOTSTRAP, CARRIER_HANDOFF_SHOWN, DOOR_FIELD_ID } from './carrierHandoffConfig';
+import { takeCarrierHandoff } from './carrierHandoff';
+import { CARRIER_HANDOFF_BOOTSTRAP } from './carrierHandoffConfig';
 
 vi.mock('./analytics', () => ({ trackAction: vi.fn() }));
 vi.mock('./landingAhead', () => ({ fetchLandingAhead: vi.fn() }));
@@ -91,22 +91,4 @@ it('leaves a page that is live, and any other form, to themselves', () => {
   document.querySelector('button')!.click();
   expect(opened).toHaveBeenCalledExactlyOnceWith('/search');
   expect(takeCarrierHandoff()).toBeNull();
-});
-
-it('shows a handed number in the landing’s field, and takes nothing', () => {
-  const field = document.body.appendChild(document.createElement('textarea'));
-  field.id = DOOR_FIELD_ID;
-  const shown = () => { window.eval(CARRIER_HANDOFF_SHOWN); return field.value; };
-  expect(shown()).toBe('');
-  // One whose carrier is to be picked waits for the picker, and one left long ago is not looked up.
-  writeCarrierHandoff(NUMBER, Date.now(), { pick: true });
-  expect(shown()).toBe('');
-  writeCarrierHandoff(NUMBER, Date.now() - 11 * 60_000);
-  expect(shown()).toBe('');
-  writeCarrierHandoff(NUMBER, Date.now(), { carrier: 'brt' });
-  expect(shown()).toBe(NUMBER);
-  expect(takeCarrierHandoff()).toEqual({ text: NUMBER, pick: false, carrier: 'brt' });
-  // What stands in the field stays.
-  writeCarrierHandoff('something else');
-  expect(shown()).toBe(NUMBER);
 });

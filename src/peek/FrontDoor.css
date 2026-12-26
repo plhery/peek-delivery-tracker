@@ -79,7 +79,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-field__placeholder { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--ink-soft); opacity: max(.72, var(--unfaded)); white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 .door-field textarea:placeholder-shown + .door-field__placeholder { display: block; }
 /* A number is set like the label it was read from. 16px keeps iPhone from zooming into the field. */
-.door-field textarea[data-number], .door-field__number, .door-input__field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2px; }
+.door-field textarea[data-number], html[data-door-wait=number] .door-field textarea, .door-field__number, .door-input__field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2px; }
 .door-field__number { overflow-wrap: anywhere; }
 .door-field__check { display: grid; place-items: center; align-self: center; flex-shrink: 0; width: 42px; height: 42px; color: var(--tone, var(--ochre)); }
 .door-field__check svg { width: 18px; height: 18px; stroke-width: 2; }
@@ -94,6 +94,18 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 /* A phone's first visit has one button that pastes and tracks; a wider screen keeps Paste in the field and Track beside it. */
 .door-action__paste { display: none; }
 .door-action__paste svg { width: 19px; height: 19px; }
+/* Until the page can read the field, Paste gives way to Track as soon as there is text in it, as it does after. */
+.door-entry:has(textarea:not(:placeholder-shown)) :is(.door-paste, .door-action__paste) { display: none; }
+/* A number tracked before then, here or on a carrier's page, waits as its lookup will: the check mark, Track greyed, and
+   on a phone the card that is about to arrive (doorWaitConfig.ts). */
+html:not([data-door-wait]) .door-waits { display: none; }
+html[data-door-wait] { --door-track: .48; }
+html[data-door-wait] :is(.door-paste, .door-action__paste, .door-ways) { display: none; }
+html[data-door-wait] .door[data-view] .door-action .button[type=submit] { opacity: var(--door-track); }
+html[data-door-wait] .door-hint { visibility: hidden; }
+/* A screen reader says what changes on a page, not what it opens with: the wait's words come a second after its drawing. */
+.sr-only > .door-waits { animation: door-wait-said .01s 1s backwards; }
+@keyframes door-wait-said { from { visibility: hidden; } }
 
 /* The field shows itself while nobody has touched it: a sample lands over the placeholder, and the carrier answers on the line below. */
 .door-sample { position: absolute; inset: 0; display: flex; align-items: center; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .18s linear; }
@@ -267,6 +279,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
   .door-action .door-action__paste { display: inline-flex; }
   .door-action[data-paste] .button[type=submit]:not(:focus-visible) { opacity: 0; pointer-events: none; }
   .door-action[data-paste] .button[type=submit]:focus-visible { z-index: 1; }
+  .door-entry:has(textarea:not(:placeholder-shown)) .door-action[data-paste] .button[type=submit]:not(:focus-visible) { opacity: var(--door-track, 1); pointer-events: auto; }
   .door-says { min-height: 50px; }
   .door-sample-line { top: 6px; }
   .door-feedback { margin-top: 6px; }

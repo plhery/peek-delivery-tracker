@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { servingGuides } from '../test/guidePages';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
-import { CARRIER_HANDOFF_SHOWN } from '../lib/carrierHandoffConfig';
+import { DOOR_BOOTSTRAP } from '../lib/doorWaitConfig';
 import type { Opening } from '../lib/openingTimesConfig';
+import { ownScripts } from '../test/ownScripts';
 import { FrontDoor } from './FrontDoor';
 import type { ParcelLookup } from './links';
+import { doorWaits, endDoorWait } from './lookup/doorWait';
 import { forgetAllRecents } from './recents';
 
 // What reads the door's field comes when the test lets it, as it comes after the page in a browser.
@@ -36,7 +38,8 @@ vi.mock('./lookup/verification', async (original) => ({
   ...await original<typeof import('./lookup/verification')>(),
   mountLookupVerification: () => ({ warm: check.warm, dispose: vi.fn() }),
 }));
-const mocks = vi.hoisted(() => ({ lookup: vi.fn(), detect: vi.fn() }));
+const mocks = vi.hoisted(() => ({ lookup: vi.fn(), detect: vi.fn(), track: vi.fn() }));
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 vi.mock('./links', async (original) => ({
   ...await original<typeof import('./links')>(),
   lookupParcel: mocks.lookup,
@@ -47,6 +50,7 @@ vi.mock('./links', async (original) => ({
 const UPS = '1ZDEMO202600000001';
 const lookup: ParcelLookup = { id: LINK_ID, key: OWNER_KEY, view: testView() };
 const onTracked = vi.fn();
+const waits = () => mocks.track.mock.calls.filter(([name]) => name === 'door-wait');
 const door = () => <FrontDoor onTracked={onTracked} onSample={vi.fn()} onSignIn={vi.fn()} />;
 
 beforeEach(() => {
@@ -58,6 +62,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   sessionStorage.clear();
+  endDoorWait();
   forgetAllRecents();
 });
 
@@ -66,11 +71,14 @@ describe('FrontDoor before what reads its field is here', () => {
   async function alive(before: (field: HTMLTextAreaElement) => void) {
     const container = document.body.appendChild(document.createElement('div'));
     container.innerHTML = renderToString(servingGuides({ children: door() }));
-    // The script below the door, as the server wrote it.
-    window.eval(CARRIER_HANDOFF_SHOWN);
+    // The script the server wrote right behind the field, which the site's policy lets the browser run.
+    expect(ownScripts(container.innerHTML)).toEqual([{ code: DOOR_BOOTSTRAP, allowed: true }]);
+    expect(container.querySelector('script')!.previousElementSibling).toContainElement(container.querySelector('textarea'));
+    window.eval(DOOR_BOOTSTRAP);
     before(container.querySelector('textarea')!);
     const view = render(door(), { wrapper: servingGuides, container, hydrate: true });
     await act(async () => undefined);
+    expect(container.querySelector('script')).toBeNull();
     return { end: () => { view.unmount(); container.remove(); } };
   }
 
@@ -107,12 +115,26 @@ describe('FrontDoor before what reads its field is here', () => {
     // It is asked for as soon as the page is live.
     expect(fetching.asked).toBe(1);
     expect(screen.getByRole('button', { name: 'Paste' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Track' })).toBeDisabled();
+    const track = screen.getByRole('button', { name: 'Track' });
+    expect(track).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+    // Without a number Track leads to the field.
+    fireEvent.click(track);
+    expect(field).toHaveFocus();
+    expect(doorWaits()).toBe(false);
 
     fireEvent.focus(field);
+    fireEvent.input(field, { target: { value: '1ZDEMO' } });
+    fireEvent.click(track);
+    expect(doorWaits()).toBe(true);
+    expect(track).toBeDisabled();
+    // A number changed meanwhile is not looked up half-typed.
     fireEvent.input(field, { target: { value: UPS } });
+    expect(doorWaits()).toBe(false);
+    expect(track).toBeEnabled();
     fireEvent.keyDown(field, { key: 'Enter' });
+    expect(doorWaits()).toBe(true);
+    expect(waits()).toEqual([['door-wait', undefined, 'door'], ['door-wait', undefined, 'door']]);
     expect(field).toHaveValue(UPS);
     expect(feedback.outerHTML).toBe(nothing);
     expect(mocks.lookup).not.toHaveBeenCalled();
@@ -122,6 +144,49 @@ describe('FrontDoor before what reads its field is here', () => {
     await waitFor(() => expect(onTracked).toHaveBeenCalledWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'dhl', response: lookup.view }));
     expect(opening.works).toEqual(expect.any(Number));
     expect(mocks.lookup).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: UPS, carrier: 'ups' }), expect.any(AbortSignal));
+    expect(doorWaits()).toBe(false);
+  });
+
+  it('looks up what was tracked before the page was live, with its wait counted once', async () => {
+    const pressed = await alive((field) => {
+      field.value = UPS;
+      field.form!.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+      expect(doorWaits()).toBe(true);
+    });
+    await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    expect(mocks.lookup).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ trackingNumber: UPS, carrier: 'ups' }), expect.any(AbortSignal));
+    expect(waits()).toEqual([['door-wait', undefined, 'door']]);
+    expect(doorWaits()).toBe(false);
+    pressed.end();
+  });
+
+  it('goes back to the door for a text it can’t look up', async () => {
+    writeCarrierHandoff('Order 112-0000000-0000000');
+    const refused = await alive(() => { expect(doorWaits()).toBe(true); });
+    await waitFor(() => expect(doorWaits()).toBe(false));
+    expect(mocks.lookup).not.toHaveBeenCalled();
+    expect(waits()).toEqual([['door-wait', undefined, 'page']]);
+    expect(screen.getByRole('button', { name: 'Track' })).toBeEnabled();
+    expect(document.querySelector('.door-waits')).toBeNull();
+    // Track was pressed: what stops it is said at once, as after a press here.
+    expect(screen.getByRole('alert')).toHaveTextContent('Amazon order number');
+    refused.end();
+  });
+
+  it.each([['on a carrier’s page', true], ['before it could be read', false]])('leaves the choice among several numbers tracked %s to the visitor', async (_, handed) => {
+    const text = `${UPS} and 00340434161094042557`;
+    if (handed) writeCarrierHandoff(text, Date.now(), { carrier: 'ups' });
+    const asked = await alive((field) => {
+      if (!handed) {
+        field.value = text;
+        field.form!.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+      }
+      expect(doorWaits()).toBe(true);
+    });
+    await waitFor(() => expect(doorWaits()).toBe(false));
+    expect(screen.getByRole('group', { name: '2 tracking numbers in this text' })).toBeInTheDocument();
+    expect(mocks.lookup).not.toHaveBeenCalled();
+    asked.end();
   });
 
   it('looks up the number a carrier’s page handed over once, and leaves alone what was typed in its place', async () => {
@@ -134,7 +199,7 @@ describe('FrontDoor before what reads its field is here', () => {
 
     mocks.lookup.mockClear();
     writeCarrierHandoff(UPS, Date.now(), { carrier: 'ups' });
-    const changed = await alive((field) => { field.value = `${UPS}2`; });
+    const changed = await alive((field) => { fireEvent.input(field, { target: { value: `${UPS}2` } }); });
     expect(document.querySelector('textarea')).toHaveValue(`${UPS}2`);
     expect(mocks.lookup).not.toHaveBeenCalled();
     expect(sessionStorage).toHaveLength(0);

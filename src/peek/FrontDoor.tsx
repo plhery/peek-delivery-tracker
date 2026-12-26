@@ -9,6 +9,7 @@ import { useI18n } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
 import { readCarrierHandoff, takeCarrierHandoff } from '../lib/carrierHandoff';
 import { DOOR_FIELD_ID } from '../lib/carrierHandoffConfig';
+import { DOOR_BOOTSTRAP } from '../lib/doorWaitConfig';
 import { takeAppShortcut } from '../lib/appShortcutLaunch';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -39,6 +40,7 @@ import { deviceCode } from './lookup/deviceCode';
 import { afterDoor, doorCode } from './lookup/doorCode';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
+import { doorWaits, endDoorWait, startDoorWait, useDoorWaits } from './lookup/doorWait';
 import { countdown } from './lookup/resting';
 import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
@@ -132,7 +134,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const header = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   // What reads the field, the carrier catalog with it, is fetched once the page is live: until it is here the door
-  // stands as the server drew it, and Paste and Track wait.
+  // stands as the server drew it: Paste waits, and what is tracked is looked up then.
   const fetched = doorCode.useCode(true);
   const works = ready ? fetched : undefined;
   // A parcel's page that hands its number back for its carrier to be chosen names its link, which the choice moves.
@@ -168,8 +170,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const pasting = useRef(false);
   // How the field's text last came, for the lookup to read it so once what reads the field is here.
   const came = useRef<'typing' | 'paste'>('typing');
-  // Enter pressed before then: the text is tracked once it is read.
-  const submitted = useRef(false);
+  // The text is to be looked up as soon as it can be read: a carrier's page handed it over, or it was tracked before then.
+  const pending = useDoorWaits();
   const [picking, setPicking] = useState(false);
   // Each carrier chosen, in the picker or by a parcel's page, leads to the field it asks for (below).
   const [led, setLed] = useState(0);
@@ -224,6 +226,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   }, [account, covered]);
   // How long the field took to work is measured for some openings.
   useEffect(() => { if (works && account !== 'checking' && !covered) openingWorks('front'); }, [works, account, covered]);
+  // A wait drawn before the page was live is counted then, by where its number was tracked: a page's box, or here.
+  useEffect(() => {
+    if (account !== 'checking' && !covered && doorWaits()) trackAction('door-wait', undefined, readCarrierHandoff() ? 'page' : 'door');
+  }, [account, covered]);
   // The installed app's first screen is counted once a page load, as it shows (`app-door-view`).
   useEffect(() => {
     if (poster && account !== 'checking' && !covered) countShown('app-door', () => trackAction('app-door-view'));
@@ -256,16 +262,19 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     }
   }, [account, covered, touch]);
 
-  // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and tracked if
-  // Enter was pressed. What a carrier's page handed over stands in it too (`CARRIER_HANDOFF_SHOWN`), and is taken below.
+  // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and looked up if
+  // it was tracked. What a carrier's page handed over stands in it too (`DOOR_BOOTSTRAP`), and is taken below.
   useEffect(() => {
     const typed = field.current?.value;
     if (!works || !typed || typed === readCarrierHandoff()?.text) return;
     touch();
-    send({ type: 'edit', text: typed, via: came.current });
-    if (submitted.current) send({ type: 'submit' });
-    submitted.current = false;
+    send({ type: 'edit', text: typed, via: doorWaits() ? 'sent' : came.current });
   }, [works, send, touch]);
+
+  // The wait gives way to the lookup, which draws its own, or to what the visitor has to settle first.
+  useEffect(() => {
+    if (pending && works && (state.text ? state.job || state.intent === 'none' : !field.current?.value)) endDoorWait();
+  }, [pending, works, state]);
 
   // One line fits a number; the field grows for a pasted link or message.
   useLayoutEffect(() => {
@@ -275,12 +284,12 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     input.style.height = `${input.scrollHeight}px`;
   }, [state.text]);
 
-  /** Puts a text in the field as if it had been pasted there. */
-  const put = useCallback((text: string) => {
+  /** Puts a text in the field as if it had been pasted there, or sent from a page's box. */
+  const put = useCallback((text: string, via: 'paste' | 'sent' = 'paste') => {
     if (field.current) field.current.value = text;
     came.current = 'paste';
     touch();
-    send({ type: 'edit', text, via: 'paste' });
+    send({ type: 'edit', text, via });
   }, [send, touch]);
 
   /** The number an order's page was given: the field takes it for the order, and its lookup gives the parcel the order's name. */
@@ -305,7 +314,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     if (!handed.pick) {
       // The page's carrier is asked first about the number, and alone about one no carrier's shape takes.
       if (handed.carrier && works.isCatalogCarrier(handed.carrier)) send({ type: 'hint', carrier: handed.carrier });
-      if (!field.current?.value || field.current.value === handed.text) put(handed.text);
+      if (!field.current?.value || field.current.value === handed.text) put(handed.text, 'sent');
       return;
     }
     relinking.current = handed.link && isParcelLinkId(handed.link) ? { id: handed.link, number: works.normalizeTrackingNumber(handed.text) } : null;
@@ -426,12 +435,15 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
 
   function track(event: FormEvent) {
     event.preventDefault();
-    if (!ready) return;
+    const typed = field.current?.value ?? '';
     if (!works) {
-      submitted.current = true;
+      if (!typed.trim()) return field.current?.focus();
+      startDoorWait(typed);
+      trackAction('door-wait', undefined, 'door');
+      // The keyboard leaves the screen to the wait, as it does to a lookup.
+      if (pointer === 'touch') field.current?.blur();
       return;
     }
-    const typed = field.current?.value ?? '';
     if (typed !== state.text) send({ type: 'edit', text: typed, via: 'typing' });
     if (fromLink.current && !linkNames(fromLink.current, typed)) fromLink.current = null;
     countLink('track-link-tap');
@@ -448,6 +460,9 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
 
   const opening = state.job?.type === 'lookup';
   const busy = Boolean(state.job);
+  // Until the door can tell, what a wait shows is on the page and the stylesheet hides it (`DOOR_WAIT_ATTRIBUTE`).
+  const mayWait = opening || pending || !works;
+  const unlessWaiting = opening ? '' : ' door-waits';
   const carrier = works?.carrierInfo(found.carrier, locale);
   const named = Boolean(carrier && found.match) && found.source !== 'none' && found.carrier !== 'unknown' && found.carrier !== 'intl-post';
   const number = found.match && works ? works.formatTrackingNumber(found.match.trackingNumber, found.carrier) : '';
@@ -527,6 +542,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                   }}
                   onInput={(event) => {
                     touch();
+                    endDoorWait();
                     came.current = pasting.current ? 'paste' : 'typing';
                     send({ type: 'edit', text: event.currentTarget.value, via: came.current });
                   }}
@@ -536,13 +552,15 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                   <span className="door-field__placeholder" aria-hidden="true">{t('add.trackingPlaceholder')}</span>
                   {firstVisit && !written && !app && <SampleText beat={beat} />}
                 </span>
+                {/* Right behind the field, so that a number handed over stands in it as it is first painted. */}
+                {!ready && <script dangerouslySetInnerHTML={{ __html: DOOR_BOOTSTRAP }} />}
                 {opening && <span className="door-field__number">{number}</span>}
-                {opening && <span className="door-field__check"><Icon name="check" /></span>}
+                {mayWait && <span className={`door-field__check${unlessWaiting}`}><Icon name="check" /></span>}
                 {!written && canPaste && <button type="button" className="door-paste" disabled={!works} data-press={beat.phase === 'paste' || undefined}
                   onClick={() => void paste()}><DoorIcon name="clipboard" />{t('add.paste')}</button>}
               </div>
               <div className="door-action" data-idle={idle || undefined} data-paste={pasteFirst || undefined}>
-                <button type="submit" className={`button ${waiting ? 'button--secondary' : 'button--primary'}`} disabled={!works || busy || waiting}>{label}</button>
+                <button type="submit" className={`button ${waiting ? 'button--secondary' : 'button--primary'}`} disabled={busy || waiting || pending}>{label}</button>
                 {/* A phone's first visit has one button for both: it pastes, and what was pasted is tracked. It stands where Track will. */}
                 {pasteFirst && <button type="button" className="button button--primary door-action__paste" disabled={!works} onClick={() => void paste()}>
                   <DoorIcon name="clipboard" />{t('landing.pasteAndTrack')}
@@ -560,14 +578,14 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
               <LookupVerification active={touched} />
             </div>
           </form>
-          <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
+          <p className="sr-only" role="status">{mayWait && <span className={unlessWaiting.trim() || undefined}>{t('door.opening')}</span>}</p>
           {linked && written && !app && !opening && <TrackLinkApp className="door-app" text={state.text.trim()} />}
           {/* A guest's Add: the other ways, which the server draws with the landing, counted there as its parts are. */}
           {account !== 'signed-in' && !opening && <AddWays className="door-ways" landing={firstVisit && !app} signedIn={false} onOpen={onSignIn} />}
-          {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
+          {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written && !pending} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
-          {opening && <div className="door-skeleton" aria-hidden="true"><span /><span /><span /></div>}
+          {mayWait && <div className={`door-skeleton${unlessWaiting}`} aria-hidden="true"><span /><span /><span /></div>}
           {deviceList && <deviceList.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
         </div>
         {poster && <AppJourney header={header} body={body} paused={written || unboxing || covered} onOpen={openSample} />}

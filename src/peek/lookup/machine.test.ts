@@ -262,6 +262,15 @@ describe('input edge cases', () => {
     expect(run([typed(`UPS ${UPS}\nUPS 1ZDEMO202600000029`)], [], picked).pick).toBeNull();
   });
 
+  it('asks what a text sent before it could be read leaves open, and says at once what stops it', () => {
+    const sent = (text: string) => run([{ type: 'edit', text, via: 'sent' }]);
+    expect(sent(UPS).job).toMatchObject({ type: 'lookup', carrier: 'ups' });
+    // Track pressed with these in view would answer them.
+    expect(sent(TYPO)).toMatchObject({ job: null, raised: true, halted: 1 });
+    expect(survey(sent(TYPO)).typo).not.toBeNull();
+    expect(sent(`${UPS} and 00340434161094042557`)).toMatchObject({ job: null, raised: true, halted: 1 });
+  });
+
   it('asks about a check digit that does not add up, with the likely number', () => {
     const typing = run([typed(TYPO)]);
     expect(survey(typing).typo).toBeNull();

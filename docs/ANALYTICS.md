@@ -418,6 +418,9 @@ path, such as `/front-door`, or an action:
    "Adds that failed, by reason" and "How an opened Add ends" show them.
    A carrier page's own field counts `carrier-page-lookup`, and a guide's number checker
    `guide-lookup`, as it hands the number to the landing, which then counts one of the two.
+   A number tracked before the landing can read it counts `door-wait` once, with where Track was pressed as `spot`: in
+   a carrier's page or a guide (`page`) or on the landing (`door`). The usage dashboard's "Numbers tracked before the
+   landing was ready" shows how many then looked a parcel up.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.
 4. **Account**: `parcel-link-sign-in` (and `parcel-link-email`), the sign-in actions and
    `sign-in-complete`, then `parcel-link-keep` as the parcel joins the account.

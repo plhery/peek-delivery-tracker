@@ -28,6 +28,8 @@
 .door[data-app][data-view=first] .door-action__paste svg { width: 21px; height: 21px; }
 .door[data-app][data-view=first] .door-action[data-paste] .button[type=submit]:not(:focus-visible) { opacity: 0; pointer-events: none; }
 .door[data-app][data-view=first] .door-action[data-paste] .button[type=submit]:focus-visible { z-index: 1; }
+.door[data-app][data-view=first] .door-entry:has(textarea:not(:placeholder-shown)) .door-action[data-paste] .button[type=submit]:not(:focus-visible) { opacity: var(--door-track, 1); pointer-events: auto; }
+.door[data-app][data-view=first] .door-entry:has(textarea:not(:placeholder-shown)) .door-action__paste { display: none; }
 .door[data-app][data-view=first] .door-ribbon { margin-top: 0; padding-bottom: 20px; }
 
 /* The picture fills the window in its carrier's colours, under everything else on it. */

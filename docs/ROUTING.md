@@ -1235,7 +1235,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   `pickupInput`). Such a parcel, waiting without a pickup point, is given one the same way, of those from Germany, and
   its page asks for one when there is none ([`pickupPostcode.ts`](../src/lib/pickupPostcode.ts)). DHL is asked in a
   browser of the server's (`DHL_DEVTOOLS_WS_ENDPOINT`), once for each parcel's wait. A postcode an account's parcel was
-  given that DHL refuses is taken back, and its page asks for the right one.
+  given that DHL refuses is taken back, and its page asks for the right one. The page asks only while a postcode would
+  bring something: on a server with that browser, and not while DHL's page refuses it (`pickup_postcode_asked`,
+  [`carrierOutages.ts`](../src/server/carrierOutages.ts)). One given in the meantime is kept and used once DHL is asked again.
   A parcel a carrier knows but shows only with the postcode, which its check asks the owner for
   (`routing.input_needed`: PostNL's for a 3S barcode), filed under no carrier or under that one and saved
   without a postcode, link or phone digits, is filed under that carrier with the delivery postcode

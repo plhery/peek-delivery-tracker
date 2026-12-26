@@ -195,6 +195,8 @@ export interface Parcel {
   carrierOutage?: { carrier: CarrierId; since: string; trackingUrl?: string };
   /** The carrier tracking the parcel now, which has refused every check of Peek's since `since`, and its page for the number. */
   carrierRefusal?: { carrier: CarrierId; since: string; trackingUrl?: string };
+  /** The parcel waits at a place its carrier names only with the delivery postcode (DHL), which it lacks: its page asks for it. */
+  pickupPostcodeAsked?: true;
   originalParcelId?: string;
   originalCarrier?: CarrierId;
   /**

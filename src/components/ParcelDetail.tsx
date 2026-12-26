@@ -98,6 +98,7 @@ import { PickupPointCard } from './PickupPointCard';
 import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from './PeekAi';
 import { pickupPoint } from '../lib/pickupPoint';
 import { parcelRequirements, waitsForPickupPostcode } from '../lib/pickupPostcode';
+import { usePickupPostcodeAskShown } from '../lib/pickupPostcodeAsk';
 import { scanCarrier } from '../lib/carrierAnswers';
 import { askingScan, openDeliveryRequest } from '../lib/deliveryRequest';
 import { useDeliveryRequestShown, usePaymentPageShown } from '../lib/deliveryRequestShown';
@@ -278,11 +279,13 @@ export function ParcelDetail({
   const inputPrompt = inputNeeded ?? inputSuggested;
   // Or its carrier shows more with the delivery postcode it was saved without. An account's own postcode is given at
   // the next check (docs/ROUTING.md), so this asks those who gave none, once the parcel has been checked, and not about a
-  // number the carrier refuses. DHL names with it the place where the parcel waits, and nothing before.
+  // number the carrier refuses. DHL names with it the place where the parcel waits, and nothing before: the server says
+  // when it can ask DHL for that.
   const postcodeNamesPickup = waitsForPickupPostcode(parcel);
   const postcodeShowsMore = !inputPrompt && !parcel.dpdPostcode && !parcel.archivedAt && Boolean(parcel.lastSyncedAt)
     && parcel.syncError !== REFUSED_NUMBER && !['delivered', 'returned'].includes(current?.stage ?? '')
     && (postcodeNamesPickup || carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore));
+  usePickupPostcodeAskShown(parcel.id, postcodeShowsMore && postcodeNamesPickup);
   // Or its carrier shows its own scans only with the phone digits it was saved without (J&T Express Mexico and China),
   // unless the sync error already asks for them, or says that the carrier refuses the number itself.
   const phoneDigitsShowsMore = !inputPrompt && !postcodeShowsMore && !parcel.phoneDigits && !parcel.archivedAt

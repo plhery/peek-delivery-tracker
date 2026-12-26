@@ -343,6 +343,24 @@ describe('ChangeCarrierSheet', () => {
     expect(JSON.stringify(counted.mock.calls)).not.toMatch(/0123|4567/);
   });
 
+  it('counts the postcode given for the place where a DHL parcel waits, never the postcode', async () => {
+    const counted = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const onChange = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'dhl', trackingNumber: '00340434161094000001', pickupPostcodeAsked: true }}
+      onChange={onChange} onClose={vi.fn()} />);
+    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    await user.type(within(sheet).getByRole('textbox', { name: /^Delivery postcode/ }), '10115');
+    const save = within(sheet).getByRole('button', { name: 'Save carrier' });
+    await user.click(save);
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('pickup-postcode-given', 'error'));
+    await user.click(save);
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('pickup-postcode-given', 'success'));
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ carrier: 'dhl', dpdPostcode: '10115' }));
+    expect(JSON.stringify(counted.mock.calls)).not.toMatch(/10115/);
+  });
+
   it.each([
     ['once a check has run', { lastSyncedAt: '2026-09-12T10:00:00Z' }, [['phone-digits-more-given', 'success']]],
     ['but not for a check that asked for them itself', { lastSyncedAt: '2026-09-12T10:00:00Z', syncError: 'carrier:input_required' }, []],

@@ -166274,6 +166274,7 @@ export interface ApiPackageRow {
   "checks_stopped_at"?: string;
   "carrier_outage"?: ApiCarrierOutage;
   "carrier_refusal"?: ApiCarrierRefusal;
+  "pickup_postcode_asked"?: boolean;
   "destination_place"?: ApiEventPlace;
   "usual_place"?: ApiEventPlace;
   "email_muted"?: boolean;
@@ -166837,6 +166838,7 @@ export interface ApiPublicPackage {
   "checks_stopped_at"?: string;
   "carrier_outage"?: ApiCarrierOutage;
   "carrier_refusal"?: ApiCarrierRefusal;
+  "pickup_postcode_asked"?: boolean;
   "destination_place"?: ApiEventPlace;
   "news_at"?: string;
   "shop"?: {

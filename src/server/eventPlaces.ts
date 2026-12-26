@@ -19,7 +19,7 @@ import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, word
 import { servedTemplate, STORED_WORDS, templateInCountry } from './scanTemplates';
 import { inCountry } from './mainland';
 import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
-import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
+import { servedCarrierOutage, servedCarrierRefusal, servedPickupAsk } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
 import { servedPickupHours } from './pickupHours';
@@ -889,6 +889,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const back = marked ? null : returnScan(served, shown);
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
   const needed = marked ? null : neededDetail(row, answered.current_stage);
+  const pickupAsk = !marked && !back && !sentBack && servedPickupAsk(answered);
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup
   // point no longer hold.
   const planned = back ? [] : placedSteps(row, servedPlannedSteps(answered, shown));
@@ -904,11 +905,12 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !pickupAsk && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
+    ...pickupAsk ? { pickup_postcode_asked: true } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };

@@ -26,7 +26,6 @@ import { paymentPage } from '../lib/importCharges';
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { laterAtOneInstant, parcelStage, tieOrder } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
-import { waitsForPickupPostcode } from './accountPostcode';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
@@ -651,19 +650,19 @@ function ownerRefusedDigits(row: JsonObject): Pick<ApiParcelLink, 'refusedPhoneD
 
 /**
  * What the carrier of a lookup shows more with, and the lookup was made without: the delivery postcode (the catalog's
- * `showsMore`: DPD, Evri, J&T Germany; DHL while the parcel waits at a place it has not named), or the last digits of a phone (its `phoneDigits`: J&T China, JD Logistics). Once a
+ * `showsMore`: DPD, Evri, J&T Germany; DHL while the parcel waits at a place it has not named, `servedPickupAsk`), or the last digits of a phone (its `phoneDigits`: J&T China, JD Logistics). Once a
  * check has run and while the parcel is on its way, its owner is asked for it, as an account's parcel page asks
  * (ParcelDetail.tsx): for one of the two, the postcode first as there, though no carrier takes both. Not when the check
  * asked for it itself, which its error says.
  */
-function ownerInputShowsMore(row: JsonObject): Pick<ApiParcelLink, 'postcodeShowsMore' | 'phoneDigitsShowMore'> {
+function ownerInputShowsMore(row: JsonObject, pickupAsked: boolean): Pick<ApiParcelLink, 'postcodeShowsMore' | 'phoneDigitsShowMore'> {
   if (row.one_off !== true || row.current_stage === 'delivered' || row.current_stage === 'returned' || row.last_synced_at == null
     || row.sync_error === 'carrier:input_required') return {};
   const inputs = carrierRequirements(String(row.carrier) as ApiCarrierId, String(row.tracking_number ?? ''));
   // The postcode not before a scan: the carrier is asked with it first (linkPostcodes.ts), and refuses any for a number it
   // doesn't know yet. The digits before one too: without them such a carrier may show nothing at all.
   if (row.current_stage !== 'pending' && !String(row.dpd_postcode ?? '').trim()
-    && (inputs.some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore) || waitsForPickupPostcode(row, String(row.carrier)))) return { postcodeShowsMore: true };
+    && (pickupAsked || inputs.some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore))) return { postcodeShowsMore: true };
   return !row.phone_digits && inputs.some(({ field }) => field === 'phoneDigits') ? { phoneDigitsShowMore: true } : {};
 }
 
@@ -758,6 +757,8 @@ export function publicParcelResponse(
     : visibleNewsAt(found.package, new Set(viewed.map((event) => event.id)));
   const destination = typeof carrierData.destination_country === 'string' && /^[A-Za-z]{2}$/.test(carrierData.destination_country)
     ? carrierData.destination_country.toUpperCase() : null;
+  const pickupAsked = row.pickup_postcode_asked === true;
+  const showsMore = owner ? ownerInputShowsMore(found.package, pickupAsked) : {};
   const shownLink: ApiParcelLink = {
     id: String(link.id),
     role: owner ? 'owner' : 'viewer',
@@ -785,7 +786,7 @@ export function publicParcelResponse(
     shared: link.stopped !== true,
     alerts,
     ...(owner ? inputAsked(row, found.package, inputs) : {}),
-    ...(owner ? { ...ownerPostcodes(found.package), ...ownerRefusedDigits(found.package), ...ownerInputShowsMore(found.package) } : {}),
+    ...(owner ? { ...ownerPostcodes(found.package), ...ownerRefusedDigits(found.package), ...showsMore } : {}),
   };
   return {
     link: shownLink,
@@ -856,6 +857,8 @@ export function publicParcelResponse(
       ...(!wrapped && isRecord(row.carrier_refusal) ? {
         carrier_refusal: (numberShown ? row.carrier_refusal : { carrier: row.carrier_refusal.carrier, since: row.carrier_refusal.since }) as unknown as ApiCarrierRefusal,
       } : {}),
+      // Said beside the link's `postcodeShowsMore`, for the page's words.
+      ...(pickupAsked && showsMore.postcodeShowsMore ? { pickup_postcode_asked: true } : {}),
       ...(owner && isRecord(row.destination_place) ? { destination_place: row.destination_place as unknown as ApiEventPlace } : {}),
       // The site a guest's app imported the parcel from, and when it last read it: the owner's alone.
       ...(owner && isRecord(row.shop) ? { shop: row.shop as unknown as NonNullable<ApiPublicPackage['shop']> } : {}),

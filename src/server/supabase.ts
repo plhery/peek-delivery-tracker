@@ -4125,6 +4125,16 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
+  /** Whether the adapters' hold saved under `key` still runs. */
+  async adapterHoldRuns(key: string): Promise<boolean> {
+    return rows(await this.request(`/rest/v1/scraper_holds?${query([
+      ['select', 'key'],
+      ['key', `eq.${key}`],
+      ['until', `gt.${new Date().toISOString()}`],
+      ['limit', '1'],
+    ])}`)).length > 0;
+  }
+
   /** Saves an adapter's hold, replacing what was saved under its key. */
   async saveAdapterHold(hold: AdapterHold): Promise<void> {
     await this.request(`/rest/v1/scraper_holds?${query({ on_conflict: 'key' })}`, {

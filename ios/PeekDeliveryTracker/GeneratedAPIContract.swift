@@ -11511,6 +11511,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         checksStoppedAt: String? = nil,
         carrierOutage: CarrierOutage? = nil,
         carrierRefusal: CarrierRefusal? = nil,
+        pickupPostcodeAsked: Bool? = nil,
         destinationPlace: EventPlace? = nil,
         usualPlace: EventPlace? = nil,
         emailMuted: Bool? = nil,
@@ -11568,6 +11569,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             checksStoppedAt: checksStoppedAt,
             carrierOutage: carrierOutage,
             carrierRefusal: carrierRefusal,
+            pickupPostcodeAsked: pickupPostcodeAsked,
             destinationPlace: destinationPlace,
             usualPlace: usualPlace,
             emailMuted: emailMuted,
@@ -11773,6 +11775,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         get { box.fields.carrierRefusal }
         set { change { $0.carrierRefusal = newValue } }
     }
+    var pickupPostcodeAsked: Bool? {
+        get { box.fields.pickupPostcodeAsked }
+        set { change { $0.pickupPostcodeAsked = newValue } }
+    }
     var destinationPlace: EventPlace? {
         get { box.fields.destinationPlace }
         set { change { $0.destinationPlace = newValue } }
@@ -11861,6 +11867,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var checksStoppedAt: String? = nil
     var carrierOutage: CarrierOutage? = nil
     var carrierRefusal: CarrierRefusal? = nil
+    var pickupPostcodeAsked: Bool? = nil
     var destinationPlace: EventPlace? = nil
     var usualPlace: EventPlace? = nil
     var emailMuted: Bool? = nil
@@ -11918,6 +11925,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case checksStoppedAt
         case carrierOutage
         case carrierRefusal
+        case pickupPostcodeAsked
         case destinationPlace
         case usualPlace
         case emailMuted
@@ -12690,6 +12698,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var checksStoppedAt: String? = nil
     var carrierOutage: CarrierOutage? = nil
     var carrierRefusal: CarrierRefusal? = nil
+    var pickupPostcodeAsked: Bool? = nil
     var destinationPlace: EventPlace? = nil
     var newsAt: String? = nil
     var shop: ParcelShop? = nil
@@ -12735,6 +12744,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case checksStoppedAt
         case carrierOutage
         case carrierRefusal
+        case pickupPostcodeAsked
         case destinationPlace
         case newsAt
         case shop
@@ -14095,6 +14105,7 @@ extension ParcelFields {
         checksStoppedAt = try values.decodeIfPresent(String.self, forKey: .checksStoppedAt)
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
         carrierRefusal = try values.decodeIfPresent(CarrierRefusal.self, forKey: .carrierRefusal)
+        pickupPostcodeAsked = try values.decodeIfPresent(Bool.self, forKey: .pickupPostcodeAsked)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         usualPlace = try values.decodeIfPresent(EventPlace.self, forKey: .usualPlace)
         emailMuted = try values.decodeIfPresent(Bool.self, forKey: .emailMuted)
@@ -14202,6 +14213,7 @@ extension PublicPackage {
         checksStoppedAt = try values.decodeIfPresent(String.self, forKey: .checksStoppedAt)
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
         carrierRefusal = try values.decodeIfPresent(CarrierRefusal.self, forKey: .carrierRefusal)
+        pickupPostcodeAsked = try values.decodeIfPresent(Bool.self, forKey: .pickupPostcodeAsked)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
         shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)

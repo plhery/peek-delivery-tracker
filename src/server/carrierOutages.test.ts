@@ -6,8 +6,9 @@ import type { JsonObject } from './types';
 
 const SINCE = '2026-11-19T12:20:41.000Z';
 const NOW = Date.parse('2026-11-19T18:00:00Z');
-const client = (outages: Record<string, string>, refusals: Record<string, string> = {}) => ({
+const client = (outages: Record<string, string>, refusals: Record<string, string> = {}, holds: readonly string[] = []) => ({
   carrierOutages: vi.fn(async () => new Map(Object.entries(outages))), carrierRefusals: vi.fn(async () => new Map(Object.entries(refusals))),
+  adapterHoldRuns: vi.fn(async (key: string) => holds.includes(key)),
 });
 
 function parcel(overrides: JsonObject = {}): JsonObject {
@@ -23,6 +24,7 @@ function parcel(overrides: JsonObject = {}): JsonObject {
 afterEach(() => {
   forgetCarrierOutages();
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe('carrier outages', () => {
@@ -217,5 +219,64 @@ describe('a carrier that refuses one parcel\'s checks', () => {
     ['one marked as delivered', { marked_delivered_at: '2026-11-19T16:00:00Z' }, {}],
   ])('says nothing on %s', (_, overrides, routing) => {
     expect(withEventPlaces(alone(overrides, routing))).not.toHaveProperty('carrier_refusal');
+  });
+});
+
+describe('the postcode that names where a DHL parcel waits', () => {
+  const waiting = (overrides: JsonObject = {}, data: JsonObject = {}) => parcel({
+    carrier: 'dhl', tracking_number: '00340434161094000001', sync_status: 'ok', sync_error: null, last_synced_at: '2026-11-19T15:00:00Z',
+    current_stage: 'ready_for_pickup', dpd_postcode: null, carrier_data: data,
+    tracking_events: [{ id: 'waits', stage: 'ready_for_pickup', description: 'Ready for pickup', location: null,
+      occurred_at: '2026-11-19T10:00:00Z', created_at: '2026-11-19T10:05:00Z' }], ...overrides,
+  });
+  const withBrowser = () => vi.stubEnv('DHL_DEVTOOLS_WS_ENDPOINT', 'ws://browser.invalid/devtools');
+
+  it('is asked while the server can ask DHL with it', async () => {
+    withBrowser();
+    await loadCarrierOutages(client({}), NOW);
+    expect(withEventPlaces(waiting()).pickup_postcode_asked).toBe(true);
+  });
+
+  it.each([
+    ['one given', { dpd_postcode: '10115' }, {}],
+    ['a place named', {}, { pickup_point: 'Packstation 101' }],
+    ['a parcel on its way', { current_stage: 'in_transit' }, {}],
+    ['a parcel never checked', { last_synced_at: null }, {}],
+    ['a carrier that asked for it itself', { sync_error: 'carrier:input_required' }, {}],
+    ['a carrier that refuses the number', { sync_error: 'carrier:refused_number' }, {}],
+    ['another carrier', { carrier: 'nacex', tracking_number: 'TESTNX00001' }, {}],
+    ['a parcel marked as delivered', { marked_delivered_at: '2026-11-19T16:00:00Z' }, {}],
+  ])('is not asked with %s', async (_, overrides, data) => {
+    withBrowser();
+    await loadCarrierOutages(client({}), NOW);
+    expect(withEventPlaces(waiting(overrides, data))).not.toHaveProperty('pickup_postcode_asked');
+  });
+
+  it('is not asked by a server without the browser, which reads no hold, nor while DHL refuses it', async () => {
+    const without = client({});
+    await loadCarrierOutages(without, NOW);
+    expect(withEventPlaces(waiting())).not.toHaveProperty('pickup_postcode_asked');
+    expect(without.adapterHoldRuns).not.toHaveBeenCalled();
+
+    withBrowser();
+    forgetCarrierOutages();
+    await loadCarrierOutages(client({}, {}, ['dhl-point-refused/page']), NOW);
+    expect(withEventPlaces(waiting())).not.toHaveProperty('pickup_postcode_asked');
+    // Asked again once DHL's page is no longer left alone.
+    await loadCarrierOutages(client({}), NOW + 60_000);
+    await vi.waitFor(() => expect(withEventPlaces(waiting()).pickup_postcode_asked).toBe(true));
+  });
+
+  it('is asked of a lookup\'s owner alone', async () => {
+    withBrowser();
+    await loadCarrierOutages(client({}), NOW);
+    const shown = (link: JsonObject, row: JsonObject = { one_off: true }) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-11-18T08:00:00Z', forget_at: null, ...link }, package: waiting(row),
+    } as Parameters<typeof publicParcelResponse>[0], { available: true, vapidPublicKey: `B${'A'.repeat(86)}` });
+    expect(shown({ owner: true })).toMatchObject({ link: { postcodeShowsMore: true }, package: { pickup_postcode_asked: true } });
+    for (const answer of [shown({ owner: false }), shown({ owner: true }, { one_off: false }), shown({ owner: true }, { one_off: true, dpd_postcode: '10115' })]) {
+      expect(answer.link).not.toHaveProperty('postcodeShowsMore');
+      expect(answer.package).not.toHaveProperty('pickup_postcode_asked');
+    }
   });
 });

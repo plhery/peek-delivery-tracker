@@ -297,6 +297,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     ...(row.checks_stopped_at ? { checksStoppedAt: row.checks_stopped_at } : {}),
     ...(row.carrier_outage ? { carrierOutage: toTrouble(row.carrier_outage) } : {}),
     ...(row.carrier_refusal ? { carrierRefusal: toTrouble(row.carrier_refusal) } : {}),
+    ...(row.pickup_postcode_asked ? { pickupPostcodeAsked: true as const } : {}),
   };
 }
 

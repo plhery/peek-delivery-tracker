@@ -172825,6 +172825,11 @@
             "description": "Set while the carrier tracking the parcel refuses every check of Peek's, or this parcel's, and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierRefusal"
           },
+          "pickup_postcode_asked": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set while the parcel waits at a place its carrier names only to a reader who gives the delivery postcode (DHL's branch or Packstation), holds none, and Peek can ask the carrier with one: the apps ask for the postcode on the parcel's page and save it as dpd_postcode, under the same carrier. Goes once the place is known, the parcel leaves it, or the carrier refuses Peek's questions. Absent otherwise."
+          },
           "destination_place": {
             "description": "The town the parcel is addressed to, placed from the address the carrier gives, for the parcel's owner alone: the map's route reads \"To <town>, 340 km to go\" until the newest scan is within 15 km of it, as it does with destination_country's country. Only a town in the country the parcel is going to (or, when the carrier names none, the country of its newest placed scan), and only while the parcel is on its way: absent once it waits at a pickup point, is delivered or returned, when the carrier gives no town, and to a link's viewers.",
             "$ref": "#/components/schemas/EventPlace"
@@ -175352,6 +175357,11 @@
           "carrier_refusal": {
             "description": "Set while the carrier tracking the parcel refuses every check of Peek's, or this parcel's, and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierRefusal"
+          },
+          "pickup_postcode_asked": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set beside the link's postcodeShowsMore where the postcode names the place the parcel waits at (DHL's branch or Packstation): the page says so in place of \"shows more\". Sent to the owner of a lookup only. Absent otherwise."
           },
           "destination_place": {
             "description": "The town the parcel is addressed to, placed from the address the carrier gives, for the parcel's owner alone: the map's route reads \"To <town>, 340 km to go\" until the newest scan is within 15 km of it, as it does with destination_country's country. Only a town in the country the parcel is going to (or, when the carrier names none, the country of its newest placed scan), and only while the parcel is on its way: absent once it waits at a pickup point, is delivered or returned, when the carrier gives no town, and to a link's viewers.",

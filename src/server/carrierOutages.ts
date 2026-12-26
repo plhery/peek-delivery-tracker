@@ -2,7 +2,8 @@ import 'server-only';
 
 import type { CarrierId } from 'universal-parcel-scraper';
 import { activeTrackingCarrierId, parcelTrackingLinks, type TrackedParcel } from 'universal-parcel-scraper/app';
-import { numberToCheck } from '../lib/messages';
+import { numberToCheck, REFUSED_NUMBER } from '../lib/messages';
+import { waitsForPickupPostcode } from './accountPostcode';
 import { errorType, logOperationalEvent } from './observability';
 import type { SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
@@ -18,23 +19,27 @@ const FIRST_READ_MS = 2_000;
 const REFUSED_MS = 3 * 60 * 60 * 1_000;
 /** One not checked for this long no longer does: nobody follows it. */
 const UNCHECKED_MS = 48 * 60 * 60 * 1_000;
+/** The hold the scraper's DHL adapter saves while DHL's page refuses the server's browser (`scraper_holds`). */
+const DHL_POINT_REFUSED = 'dhl-point-refused/page';
+
+type Client = Pick<SupabaseServiceClient, 'carrierOutages' | 'carrierRefusals' | 'adapterHoldRuns'>;
 
 /** A list's carriers, each with the time it began. */
 type Carriers = ReadonlyMap<string, string>;
 
-let known: { at: number; outages: Carriers; refusals: Carriers } | undefined;
+let known: { at: number; outages: Carriers; refusals: Carriers; pickupPlaces: boolean } | undefined;
 let reading: Promise<void> | undefined;
 
 /**
  * Reads which carriers' sites are down (`carrier_outages`) and which refuse every check of Peek's (`carrier_refusals`),
- * at most once a minute per server, so the parcels served next say so (`servedCarrierOutage`, `servedCarrierRefusal`). A
- * list a minute old is served while the next is read; a server's first read is waited for two seconds at most. Never
- * throws: parcels are served without it.
+ * and whether DHL can be asked where a parcel waits, at most once a minute per server, so the parcels served next say so
+ * (`servedCarrierOutage`, `servedCarrierRefusal`, `servedPickupAsk`). A list a minute old is served while the next is read;
+ * a server's first read is waited for two seconds at most. Never throws: parcels are served without it.
  */
-export async function loadCarrierOutages(client: Pick<SupabaseServiceClient, 'carrierOutages' | 'carrierRefusals'>, now = Date.now()): Promise<void> {
+export async function loadCarrierOutages(client: Client, now = Date.now()): Promise<void> {
   if (known && now - known.at < FRESH_MS) return;
-  reading ??= Promise.all([client.carrierOutages(), client.carrierRefusals()]).then(
-    ([outages, refusals]) => { known = { at: now, outages, refusals }; },
+  reading ??= Promise.all([client.carrierOutages(), client.carrierRefusals(), readsPickupPlaces(client)]).then(
+    ([outages, refusals, pickupPlaces]) => { known = { at: now, outages, refusals, pickupPlaces }; },
     (error: unknown) => {
       logOperationalEvent('carrier_outages_unread', { error_type: errorType(error) }, 'warning');
       if (known && now - known.at >= KEPT_MS) known = undefined;
@@ -46,10 +51,25 @@ export async function loadCarrierOutages(client: Pick<SupabaseServiceClient, 'ca
   clearTimeout(timer);
 }
 
+/** Whether the server has a browser to ask DHL's page where a parcel waits, which the page isn't refusing now. */
+async function readsPickupPlaces(client: Client): Promise<boolean> {
+  return Boolean(process.env.DHL_DEVTOOLS_WS_ENDPOINT?.trim()) && !await client.adapterHoldRuns(DHL_POINT_REFUSED);
+}
+
 /** Forgets the lists read, for tests. */
 export function forgetCarrierOutages(): void {
   known = undefined;
   reading = undefined;
+}
+
+/**
+ * Whether a served parcel's page asks for the delivery postcode (`pickup_postcode_asked`): it waits at a place its carrier
+ * names only with one (DHL's branch or Packstation), it holds none, and the server can ask for the place now. Nobody is
+ * asked while a postcode would bring nothing, nor beside an ask of the carrier's own.
+ */
+export function servedPickupAsk(row: JsonObject): boolean {
+  return known?.pickupPlaces === true && row.last_synced_at != null && !String(row.dpd_postcode ?? '').trim()
+    && row.sync_error !== REFUSED_NUMBER && row.sync_error !== 'carrier:input_required' && waitsForPickupPostcode(row, String(row.carrier));
 }
 
 interface Served { storedLink?: boolean }

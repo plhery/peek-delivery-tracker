@@ -1883,6 +1883,30 @@ describe('ParcelPage actions', () => {
       .toEqual([['phone-digits-more-shown'], ['phone-digits-more-given', 'success'], ['phone-digits-refused-shown']]);
   });
 
+  it('asks the owner of a waiting DHL lookup for the postcode that names the place, and counts it by that reason', async () => {
+    onTestFinished(() => window.localStorage.clear());
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const waiting = testView({ owner: true, parcel: { carrier: 'dhl', trackingNumber: '00340434161094000001', pickupPostcodeAsked: true } });
+    const lookup = { ...waiting, link: { ...waiting.link, postcodeShowsMore: true as const } };
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    mocks.addPostcode.mockResolvedValueOnce(view(journey, { carrier: 'dhl', dpdPostcode: '10115' }));
+    const user = userEvent.setup();
+    open();
+    const words = 'DHL shows the pickup point only with the delivery postcode.';
+    const prompt = await screen.findByText(words);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Add postcode' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Add postcode' });
+    expect(sheet).toHaveTextContent(words);
+    await user.type(within(sheet).getByRole('textbox'), '10115');
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    await waitFor(() => expect(screen.queryByText(words)).toBeNull());
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('parcel-link-postcode'))).toEqual([
+      ['parcel-link-postcode-shown', undefined, undefined, 'pickup'], ['parcel-link-postcode', 'success', undefined, 'pickup'],
+    ]);
+  });
+
   /** A lookup made without what its carrier shows more with, by the link's field that says so. */
   const MORE = {
     postcodeShowsMore: { carrier: 'dpd-de', trackingNumber: '01234567890123', words: 'DPD Germany shows more with the delivery postcode.' },

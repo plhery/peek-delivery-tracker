@@ -17,9 +17,10 @@ import { inReaderCountryFirst } from '../lib/carrierPicker';
 import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import { countDigitsGiven } from '../lib/phoneDigitsAsk';
+import { countPickupPostcodeGiven } from '../lib/pickupPostcodeAsk';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample } from '../lib/postcodeExample';
 import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
-import { parcelRequirements } from '../lib/pickupPostcode';
+import { parcelRequirements, waitsForPickupPostcode } from '../lib/pickupPostcode';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { useI18n } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
@@ -183,6 +184,7 @@ export function ChangeCarrierSheet({
     const givesDigits = chosenCarrier === parcel.carrier && Boolean(nextPhoneDigits) && nextPhoneDigits !== parcel.phoneDigits;
     const digitsAsk = !givesDigits ? null : ownCarrierRefusedDigits(parcel) ? 'refused'
       : !parcel.phoneDigits && parcel.lastSyncedAt && parcel.syncError !== 'carrier:input_required' ? 'more' : null;
+    const givesPickupPostcode = chosenCarrier === parcel.carrier && Boolean(nextPostcode) && waitsForPickupPostcode(parcel);
     try {
       const change = {
         carrier: chosenCarrier,
@@ -198,12 +200,14 @@ export function ChangeCarrierSheet({
         await onChange(change);
         if (lacksHouseNumber && houseNumber?.trim()) countHouseNumberGiven('change');
         if (digitsAsk) countDigitsGiven(digitsAsk, 'success');
+        if (givesPickupPostcode) countPickupPostcodeGiven('success');
       }
       provider = true;
       if (normalizedProviderPostcode) await onChange({ ...change, providerPostcode: normalizedProviderPostcode });
       onClose();
     } catch (reason) {
       if (digitsAsk && !provider) countDigitsGiven(digitsAsk, 'error');
+      if (givesPickupPostcode && !provider) countPickupPostcodeGiven('error');
       setError({ message: userErrorMessage(reason, t, 'detail.changeCarrierFailed'), provider });
       setSaving(false);
     }

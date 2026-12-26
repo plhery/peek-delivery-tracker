@@ -552,9 +552,11 @@ describe('shipment details', () => {
     expect(screen.queryByText(/shows more with the delivery postcode/)).not.toBeInTheDocument();
   });
 
-  it('asks for the postcode that names the place where a DHL parcel waits', async () => {
+  it('asks for the postcode that names the place where a DHL parcel waits, counted once, while the server says so', async () => {
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
     const words = /DHL shows the pickup point only with the delivery postcode\./;
-    const waiting = { carrier: 'dhl', trackingNumber: '00340434161094000001', lastSyncedAt: '2026-10-20T08:00:00Z',
+    const waiting = { carrier: 'dhl', trackingNumber: '00340434161094000001', lastSyncedAt: '2026-10-20T08:00:00Z', pickupPostcodeAsked: true,
       events: [{ id: 'waits', parcelId: 'parcel', stage: 'ready_for_pickup', description: 'Ready for pickup', occurredAt: '2026-10-20T07:00:00Z' }] } as const;
     const view = show({ ...waiting, events: [...waiting.events] });
     expect(screen.getByText(words)).toBeInTheDocument();
@@ -562,14 +564,15 @@ describe('shipment details', () => {
     const sheet = screen.getByRole('dialog');
     expect(within(sheet).getByRole('textbox', { name: /^Delivery postcode/ })).toHaveValue('');
     expect(sheet).toHaveTextContent(words);
+    expect(tracked.mock.calls.filter(([action]) => action.startsWith('pickup-postcode'))).toEqual([['pickup-postcode-shown']]);
     view.unmount();
-    // Not once it is named or given, nor while the parcel is on its way.
-    for (const values of [{ pickupPoint: 'Packstation 101' }, { dpdPostcode: '10115' },
-      { events: [{ ...waiting.events[0], stage: 'in_transit' as const }] }]) {
+    // Not once one is given, nor when the server says nothing: the place is named, or it can't ask DHL now.
+    for (const values of [{ dpdPostcode: '10115' }, { pickupPostcodeAsked: undefined }]) {
       const again = show({ ...waiting, events: [...waiting.events], ...values });
       expect(screen.queryByText(words)).not.toBeInTheDocument();
       again.unmount();
     }
+    expect(tracked.mock.calls.filter(([action]) => action.startsWith('pickup-postcode'))).toHaveLength(1);
   });
 
   it('dates “Last checked” by when the carrier last answered, not by a later check no source answered', () => {

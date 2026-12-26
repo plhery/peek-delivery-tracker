@@ -1,12 +1,13 @@
 import { carrierRequirements, pickupPostcodeField, requirementSatisfied, type FormRequirement } from './carriers';
 import { askedPostcodeField } from './postcodeCountry';
-import { currentEvent } from './stages';
 import type { CarrierId, ParcelWithEvents } from '../types';
 
-/** Whether the parcel waits at a place its carrier has not named, and names with the delivery postcode (DHL). */
+/**
+ * Whether the parcel's page asks for the delivery postcode, with which its carrier names the place where the parcel waits
+ * (DHL). The server says so while the place is unknown and it can ask for it (`pickupPostcodeAsked`).
+ */
 export function waitsForPickupPostcode(parcel: ParcelWithEvents): boolean {
-  return !parcel.pickupPoint?.trim() && currentEvent(parcel.events, parcel.returnHeld)?.stage === 'ready_for_pickup'
-    && Boolean(pickupPostcodeField(parcel.carrier, parcel.trackingNumber));
+  return parcel.pickupPostcodeAsked === true && !parcel.dpdPostcode && Boolean(pickupPostcodeField(parcel.carrier, parcel.trackingNumber));
 }
 
 /** Whether `carrier` asked for the delivery postcode to show the parcel, or refused the one it was given. */

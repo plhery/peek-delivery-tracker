@@ -1412,13 +1412,8 @@ describe('the postcode another carrier asks for', () => {
       { carrier: 'mondial-relay', tracking_number: '12345678' }, { carrier: 'fedex' }, { carrier: 'unknown' }]) {
       expect(await asked(row), JSON.stringify(row)).not.toHaveProperty('postcodeShowsMore');
     }
-    // DHL shows more with it only while the parcel waits at a place it has not named.
-    const dhl = { carrier: 'dhl', tracking_number: '00340434161094000001' };
-    expect(await asked({ ...dhl, current_stage: 'ready_for_pickup' })).toMatchObject({ postcodeShowsMore: true });
-    for (const row of [{ current_stage: 'in_transit' }, { current_stage: 'ready_for_pickup', dpd_postcode: heldPostcode },
-      { current_stage: 'ready_for_pickup', carrier_data: { pickup_point: 'Packstation 101' } }]) {
-      expect(await asked({ ...dhl, ...row }), JSON.stringify(row)).not.toHaveProperty('postcodeShowsMore');
-    }
+    // Nor DHL on a server that can't ask it where the parcel waits (carrierOutages.test.ts has the one that can).
+    expect(await asked({ carrier: 'dhl', tracking_number: '00340434161094000001', current_stage: 'ready_for_pickup' })).not.toHaveProperty('postcodeShowsMore');
   });
 
   it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {

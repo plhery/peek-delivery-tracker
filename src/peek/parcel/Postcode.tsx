@@ -24,7 +24,7 @@ function askedWords({ ask, given }: PostcodeRequest, provider: ParcelWithEvents[
   if (ask === 'refused' || ask === 'unverified') {
     return t(ask === 'refused' ? 'detail.postcodeRefused' : 'detail.postcodeNotVerified', { carrier: name, postcode: given ?? '' });
   }
-  return t(ask === 'more' ? 'detail.postcodeShowsMore' : ask === 'suggested' ? 'detail.inputSuggested'
+  return t(ask === 'more' ? 'detail.postcodeShowsMore' : ask === 'pickup' ? 'detail.postcodeNamesPickup' : ask === 'suggested' ? 'detail.inputSuggested'
     : ask === 'other' ? 'detail.inputNeeded' : 'detail.carrierInputNeeded', { carrier: name });
 }
 

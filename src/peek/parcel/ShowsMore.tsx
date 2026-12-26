@@ -21,10 +21,10 @@ function ShowsMore({ parcel, onAdd, words, action }: Props & { words: MessageKey
   </div>;
 }
 
-/** Counted once per parcel as it shows, among the postcode asks (`more`). */
-export function PostcodeMore({ parcel, onAdd }: Props) {
-  useEffect(() => { trackAction('parcel-link-postcode-shown', undefined, undefined, 'more'); }, [parcel.id]);
-  return <ShowsMore parcel={parcel} onAdd={onAdd} words="detail.postcodeShowsMore" action="detail.inputNeededAction" />;
+/** Counted once per parcel as it shows, among the postcode asks (`more`, or `pickup` for the place where the parcel waits). */
+export function PostcodeMore({ parcel, ask, onAdd }: Props & { ask: 'more' | 'pickup' }) {
+  useEffect(() => { trackAction('parcel-link-postcode-shown', undefined, undefined, ask); }, [parcel.id, ask]);
+  return <ShowsMore parcel={parcel} onAdd={onAdd} words={ask === 'pickup' ? 'detail.postcodeNamesPickup' : 'detail.postcodeShowsMore'} action="detail.inputNeededAction" />;
 }
 
 export function PhoneDigitsMore({ parcel, onAdd }: Props) {

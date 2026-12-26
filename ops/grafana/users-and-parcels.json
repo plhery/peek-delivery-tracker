@@ -9565,7 +9565,7 @@
       "type": "table",
       "id": 125,
       "title": "Postcode asks on a lookup's page: shown and answered, per week",
-      "description": "The postcode a lookup's owner is asked for on its page, each week (from Monday, UTC), by platform and why: another carrier holds the parcel (other), its own carrier needs one (own), a carrier the number points to may have it (suggested), its own carrier refused the postcode given (refused) or could not check it (unverified), a tracking service asks for one (provider), or its own carrier shows more with one (more: DPD, Evri, J&T Germany; counted on the web alone, the apps ask without counting). Older pages and apps say nothing (not sent). Shown: the ask shown, once per page load or open, and the sessions it was shown in. Given: a postcode the service took. Refused or failed: one the carrier refused, or that could not be sent. From Umami's parcel-link-postcode-shown and parcel-link-postcode events.",
+      "description": "The postcode a lookup's owner is asked for on its page, each week (from Monday, UTC), by platform and why: another carrier holds the parcel (other), its own carrier needs one (own), a carrier the number points to may have it (suggested), its own carrier refused the postcode given (refused) or could not check it (unverified), a tracking service asks for one (provider), its own carrier shows more with one (more: DPD, Evri, J&T Germany; counted on the web alone, the apps ask without counting), or names with it where the parcel waits (pickup: DHL). Older pages and apps say nothing (not sent). Shown: the ask shown, once per page load or open, and the sessions it was shown in. Given: a postcode the service took. Refused or failed: one the carrier refused, or that could not be sent. From Umami's parcel-link-postcode-shown and parcel-link-postcode events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -13261,13 +13261,71 @@
       }
     },
     {
+      "type": "table",
+      "id": 1937,
+      "title": "The postcode that names where a DHL parcel waits: asked and given, per week",
+      "description": "DHL names the branch or Packstation where a parcel waits only with the delivery postcode, so the parcel's page asks for it, each week (from Monday, UTC): on an account's page or on a lookup's. Only while Peek can ask DHL with it, and not once the place is known. Shown: the sentence shown, once per page load, and the sessions it was shown in. Given: a postcode saved. Failed: one DHL refused at once, or that could not be sent. From Umami's pickup-postcode-shown and pickup-postcode-given events, and from parcel-link-postcode-shown and parcel-link-postcode with the reason pickup. The postcodes Peek gives by itself are in \"account_postcode_given_total\" with the reason pickup.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 880,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  case when e.event_name like 'pickup-postcode-%' then 'account' else 'lookup' end as \"Page\",\n  count(*) filter (where e.event_name like '%-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name like '%-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name not like '%-shown' and o.string_value = 'success') as \"Given\",\n  count(*) filter (where e.event_name not like '%-shown' and o.string_value = 'error') as \"Failed\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and (e.event_name in ('pickup-postcode-shown', 'pickup-postcode-given')\n    or (e.event_name in ('parcel-link-postcode-shown', 'parcel-link-postcode') and r.string_value = 'pickup'))\ngroup by 1, 2, 3\norder by 1 desc, 2, 3"
+        }
+      ]
+    },
+    {
       "id": 1900,
       "type": "row",
       "title": "As counted before 26 December 2026 (goes on 26 January 2027)",
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 880,
+        "y": 888,
         "w": 24,
         "h": 1
       },

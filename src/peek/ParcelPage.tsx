@@ -416,10 +416,10 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
     && (parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input')
     && displayed.id === parcel.carrier && !!asking()?.carrierRequirements(parcel.carrier, parcel.trackingNumber).length;
   // Or it shows more with what the lookup was made without, which the server says, one of the two at most: the postcode
-  // (DPD, Evri, J&T Germany) or the phone digits (J&T, JD Logistics, BUFFALO). With nothing else asked, on a parcel still
+  // (DPD, Evri, J&T Germany; DHL, for the place where the parcel waits) or the phone digits (J&T, JD Logistics, BUFFALO). With nothing else asked, on a parcel still
   // followed here. The page asks without waiting for the catalog: the digits' field is undefined until it is here.
   const mayTellMore = !!key && !frozen && !marked && !state.archived && !requested && !detailAsked && parcel.syncError !== REFUSED_NUMBER;
-  const postcodeMore = mayTellMore && !!link.postcodeShowsMore;
+  const postcodeMore = mayTellMore && link.postcodeShowsMore ? parcel.pickupPostcodeAsked ? 'pickup' : 'more' : null;
   const moreDigitsField = mayTellMore && link.phoneDigitsShowMore ? catalogParts.read()?.phoneDigitsField(parcel) : null;
   const digitsForm = digitsField ?? moreDigitsField;
   // An answer takes its ask off the page, and the sheet with it: closed as it comes, the sheet doesn't open by itself when
@@ -429,7 +429,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   const [editingDigits, setEditingDigits] = useState(false);
   const parts = question || requested || digitsSuggested || digitsField ? asking() : null;
   const digitsParts = editingDigits && digitsForm ? catalogParts.read() : null;
-  const postcodeForm: PostcodeRequest | null = requested ?? (postcodeMore ? { carrier: parcel.carrier, ask: 'more' } : null);
+  const postcodeForm: PostcodeRequest | null = requested ?? (postcodeMore ? { carrier: parcel.carrier, ask: postcodeMore } : null);
   // An ask that goes while its sheet is open takes the sheet's state too: the next ask opens nothing by itself. The digits'
   // field is undefined, not null, while a tap waits for the catalog.
   if (addingPostcode && !postcodeForm) closePostcode();
@@ -598,7 +598,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
         {parts && requested && !question && <parts.PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
         {parts && digitsField && <parts.PhoneDigitsRefused parcel={parcel} onEdit={() => setEditingDigits(true)} />}
         {parts && digitsSuggested && <parts.PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
-        {postcodeMore && <PostcodeMore parcel={parcel} onAdd={() => { setAddingPostcode(true); void catalogParts.insist(); }} />}
+        {postcodeMore && <PostcodeMore parcel={parcel} ask={postcodeMore} onAdd={() => { setAddingPostcode(true); void catalogParts.insist(); }} />}
         {moreDigitsField !== null && <PhoneDigitsMore parcel={parcel} onAdd={() => { setEditingDigits(true); void catalogParts.insist(); }} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
         {parts && question && <parts.CarrierQuestion question={question} early={!parcel.lastSyncedAt} parcelId={linkId} trackingNumber={parcel.trackingNumber}

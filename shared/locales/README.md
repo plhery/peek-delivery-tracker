@@ -54,6 +54,14 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   movimenta*, never *se mexe*, and *saiu para entrega* on a *rota*. The reader *entra* and *exclui*.
   The postcode stays *código postal*, as the field takes any country's. *Ajustes* is Apple's
   Settings app, *Configurações* Peek's and Android's.
+- **Polish** says *ty*, lowercase, with no past tense that would give the reader a gender (never *dodałeś*).
+  The parcel is a *przesyłka* (feminine, so statuses and pronouns agree), or a *paczka* on the front door and in
+  shop texts, with a *numer śledzenia*, collected at a *punkt odbioru* or from an *automat paczkowy* (not
+  *skrytka*); a scan is a *skan*, a delivery round a *trasa*, a carrier's steps written ahead its *harmonogram*,
+  *wpisany z góry*. The company is the *przewoźnik* (the *kurier* is the person), and that word before a name
+  keeps the name undeclined: *przewoźnika {{carrier}}*, *ze sklepu {{shop}}*. Peek *wysyła powiadomienia na* a
+  phone: only a person is *powiadamiany*. The shops a reader buys from are *sklepy*, as *twoje sklepy* are shops
+  one runs.
 - **Russian** says *вы*, lowercase mid-sentence; its past tense is plural and marks no gender. A
   посылка has a трек-номер and is picked up at a пункт выдачи or a постамат; a scan is an
   отметка, a carrier a служба доставки, and Pip is Пип.

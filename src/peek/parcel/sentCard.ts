@@ -2,6 +2,7 @@ import type { CardCarrier } from '../../lib/carrierAnswers';
 import type { Locale } from '../../lib/locale';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { attentionLabel, autoChangeLine } from '../../lib/parcelStatus';
+import { readerClock } from '../../lib/readerClock';
 import { returnInProgress, wasSentBack } from '../../lib/stages';
 import type { Stage } from '../../types';
 import { sentCardReader } from '../earlyRead';
@@ -60,16 +61,6 @@ const OFFSETS = [
 const OWN_DATES: ReadonlySet<Locale> = new Set(['ru', 'zh']);
 const MINUTE = 60_000;
 const DAY = 86_400_000;
-const INSTANT = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})/g;
-
-/** The same story read `minutes` further east: every moment is that much later on the server's clock, and a day stays that day. */
-function movedEast(view: ParcelLinkView, minutes: number): ParcelLinkView {
-  if (!minutes) return view;
-  return JSON.parse(JSON.stringify(view).replace(INSTANT, (instant) => {
-    const at = Date.parse(instant);
-    return Number.isNaN(at) ? instant : new Date(at + minutes * MINUTE).toISOString();
-  })) as ParcelLinkView;
-}
 
 /** The room a line takes, without what it says: a letter and a digit for each of its own. */
 function shapeOf(line: string): string {
@@ -88,10 +79,9 @@ type SentWording = PageWording & {
 /** The card one reader sees, `minutes` east of UTC, or null where it needs more than text. */
 function faceAt(view: ParcelLinkView, minutes: number, wording: SentWording): Omit<SentFace, 'readers'> | null {
   const { t, locale, languageTag } = wording;
-  // The server's own zone is one of them: its offset is taken off.
-  const east = minutes + new Date(wording.now).getTimezoneOffset();
-  const now = wording.now + east * MINUTE;
-  const seen = movedEast(view, east);
+  const clock = readerClock(wording.now, minutes);
+  const { now } = clock;
+  const seen = clock.seen(view);
   const card = plainCard({ view: seen, trouble: null, name: null, shop: null, offline: false, wide: false }, { checking: !firstCheckLanded(view), previousEstimate: null },
     { t, locale, languageTag, now, get use24HourTime() { return wording.use24HourTime; } });
   if (!card) return null;

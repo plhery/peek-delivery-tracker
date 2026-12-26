@@ -16,13 +16,14 @@ import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
 import { tagLocale } from '../../lib/locale';
 import { translateMessage, type Translate } from '../../lib/messages';
 import {
-  carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, selectableCarriers,
+  carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, normalizeTrackingNumber, selectableCarriers,
 } from '../../lib/carriers';
 import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
-import { parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { liveEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
+import { readerClock } from '../../lib/readerClock';
 import { scanPlace } from '../../lib/scanPlace';
 import { currentEvent, currentStage, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
 import { cleanParcelName } from '../../peek/parcelName';
@@ -94,18 +95,47 @@ function displayReference(parcel: { carrier: string; trackingNumber: string }): 
     : parcel.trackingNumber;
 }
 
+/** How an account reads its parcels: the timezone its days are in, and whether it shows Peek AI's estimates. */
+interface AccountReader {
+  timeZone: string;
+  showPeekAi: boolean;
+}
+
+/** The account as a reader, on `timeZone`'s clock when the call names one, else on the one it chose. */
+async function accountReader(service: SupabaseServiceClient, userId: string, timeZone?: string): Promise<AccountReader> {
+  const { timeZone: chosen, showPeekAi } = await service.accountReader(userId);
+  const named = timeZone ?? chosen;
+  return { timeZone: named && knownTimeZone(named) ? named : DEFAULT_TIME_ZONE, showPeekAi };
+}
+
+/**
+ * When a scan was, as the page dates it (`scanDate`): its time, or its day alone where the carrier gave no time. A status
+ * Peek saw at a check is of that check's day, on the account's calendar.
+ */
+function scanTime(event: TrackingEvent, timeZone: string): string {
+  if (event.day) return event.day;
+  return event.observed && DateTime.fromISO(event.occurredAt, { zone: timeZone }).toISODate() || event.occurredAt;
+}
+
+/** The estimate the page still goes by (`liveEstimate`), on the account's calendar. */
+function expectedDelivery(parcel: ParcelWithEvents, timeZone: string, now: number): string | null {
+  const clock = readerClock(now, DateTime.fromMillis(now, { zone: timeZone }).offset);
+  return liveEstimate({ ...parcel, expectedDelivery: clock.seen(parcel.expectedDelivery) }, clock.now) ? parcel.expectedDelivery! : null;
+}
+
 /**
  * A parcel as a tool describes it: what an assistant needs to answer, without the recipient's name or postcode, and
  * without Peek AI's estimate when the account switched it off (`showPeekAi`).
  */
-function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date.now(), noted?: AssistantNote): ApiTokenParcel {
+function parcelSummary(parcel: ParcelWithEvents, { timeZone, showPeekAi }: AccountReader, now = Date.now(), noted?: AssistantNote): ApiTokenParcel {
   const latest = currentEvent(parcel.events, parcel.returnHeld);
-  const delivered = latest?.stage === 'delivered' ? latest : null;
+  const time = latest && scanTime(latest, timeZone);
+  const expected = expectedDelivery(parcel, timeZone, now);
   const ask = postcodeAsk(parcel);
   return {
     id: parcel.id,
     name: parcel.label || null,
-    carrier: carrierInfo(parcel.carrier).name,
+    carrier: carrierInfo(displayedCarrierId(parcel)).name,
     trackingNumber: parcel.trackingNumber,
     status: currentStage(parcel.events, parcel.returnHeld) ?? 'pending',
     // The newest scan, as the apps head the parcel and as `status` and `lastUpdate` read it: the saved summary is the
@@ -117,11 +147,11 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     ...(ask ? { postcodeAsk: ask } : {}),
     ...(parcel.servedElsewhere ? { carrierWarning: ENGLISH['detail.pickedCarrierSilent']!
       .replace('{{picked}}', carrierInfo(parcel.carrier).name).replace('{{carrier}}', carrierInfo(parcel.servedElsewhere).name) } : {}),
-    expectedDelivery: parcel.expectedDelivery ?? null,
-    ...(parcel.expectedDelivery && parcel.expectedDeliveryFrom ? { expectedDeliveryFrom: parcel.expectedDeliveryFrom } : {}),
+    expectedDelivery: expected,
+    ...(expected && parcel.expectedDeliveryFrom ? { expectedDeliveryFrom: parcel.expectedDeliveryFrom } : {}),
     ...(parcel.peekAi && showPeekAi ? { peekAi: tokenPeekAi(parcel.peekAi) } : {}),
-    deliveredAt: delivered ? delivered.day ?? delivered.occurredAt : null,
-    lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: stepWords(latest), location: locationWords(latest) } : null,
+    deliveredAt: latest?.stage === 'delivered' ? time : null,
+    lastUpdate: latest && time ? { time, description: stepWords(latest), location: locationWords(latest) } : null,
     pickupPoint: parcel.pickupPoint ?? null,
     ...(parcel.pickupDeadline ? { lastDayToCollect: parcel.pickupDeadline } : {}),
     sender: parcel.senderName ?? null,
@@ -262,12 +292,11 @@ export async function listParcels(
   const status = query.status ?? (search ? 'all' : 'active');
   const sort = query.sort ?? (search ? 'updated' : defaultSort(status));
   const words = search.toLocaleLowerCase();
-  // "Today" is the user's: the timezone given, else the one the account chose for its notifications.
-  const timeZone = status === 'today' || status === 'week' ? query.timeZone ?? await service.accountTimeZone(userId) : null;
-  const days = daysAhead(now, timeZone && knownTimeZone(timeZone) ? timeZone : DEFAULT_TIME_ZONE);
-  const [stored, showPeekAi] = await Promise.all([
-    service.listAccountPackages(userId, { note: true }), service.accountShowsPeekAi(userId),
+  const [stored, reader] = await Promise.all([
+    service.listAccountPackages(userId, { note: true }), accountReader(service, userId, query.timeZone),
   ]);
+  // "Today" is the user's: the timezone given, else the one the account chose for its notifications.
+  const days = daysAhead(now, reader.timeZone);
   const notes = new Map<string, AssistantNote>();
   const parcels = (await mappedInTurns(stored, (row) => {
     const parcel = asParcel(row);
@@ -283,7 +312,7 @@ export async function listParcels(
     total: parcels.length,
     status,
     sort,
-    parcels: parcels.slice(0, query.limit ?? 20).map((parcel) => parcelSummary(parcel, showPeekAi, now, notes.get(parcel.id))),
+    parcels: parcels.slice(0, query.limit ?? 20).map((parcel) => parcelSummary(parcel, reader, now, notes.get(parcel.id))),
   };
 }
 
@@ -2027,8 +2056,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('get_parcel'),
   }, async ({ parcel: named }: { parcel: string }) => {
-    const [row, showPeekAi] = await Promise.all([
-      ownedRow(service, caller.userId, named, { note: true }), service.accountShowsPeekAi(caller.userId),
+    const [row, reader] = await Promise.all([
+      ownedRow(service, caller.userId, named, { note: true }), accountReader(service, caller.userId),
     ]);
     if (!row) {
       const order = await findOrder(service, caller.userId, named);
@@ -2045,7 +2074,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // and its words come as `also` when they are other words, with the day they were told when that is another one: the
     // newest notice under a scan can be days younger.
     const { listed, relays } = withRelays(parcel.events);
-    const dayOf = (row: TrackingEvent) => row.day ?? row.occurredAt.slice(0, 10);
+    const timeOf = (row: TrackingEvent) => scanTime(row, reader.timeZone);
+    const dayOf = (row: TrackingEvent) => timeOf(row).slice(0, 10);
     const history = sortEventsDesc(listed).slice(0, MOST_EVENTS).map((event) => {
       const words = (row: { description: string }) => row.description.normalize('NFC').trim();
       const seen = new Set(['', words(event)]);
@@ -2056,7 +2086,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         return [dayOf(row) === dayOf(event) ? told : `${told} (${dayOf(row)})`];
       });
       return {
-        time: event.day ?? event.occurredAt,
+        time: timeOf(event),
         status: event.stage,
         description: stepWords(event),
         location: locationWords(event),
@@ -2064,7 +2094,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       };
     });
     return answer({
-      ...parcelSummary(parcel, showPeekAi), note, files, emailNote,
+      ...parcelSummary(parcel, reader), note, files, emailNote,
       shared, notifications: !parcel.notificationsMuted, emails: !parcel.emailMuted,
       ...same ? { sameParcelAs: { id: same.id, trackingNumber: same.trackingNumber, name: same.label || null } } : {},
       ...merged ? {
@@ -2102,9 +2132,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const hold = refreshHold(row, now, (await service.refreshChecks([id], now)).get(id));
     if (hold && Number.isFinite(hold.until)) {
       recordRefreshHeld('assistant', hold.reason);
-      const showPeekAi = await service.accountShowsPeekAi(caller.userId);
       return answer({
-        ...parcelSummary(asParcel(row), showPeekAi),
+        ...parcelSummary(asParcel(row), await accountReader(service, caller.userId)),
         check: 'held',
         news: false,
         held: hold.reason === 'daily'
@@ -2126,11 +2155,11 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return refusal('Peek could not start the check: try again in a minute.');
     }
     const check = jobId ? await checkEnd(service, caller.userId, jobId) : 'running';
-    const [after, showPeekAi] = await Promise.all([ownedRow(service, caller.userId, id), service.accountShowsPeekAi(caller.userId)]);
+    const [after, reader] = await Promise.all([ownedRow(service, caller.userId, id), accountReader(service, caller.userId)]);
     if (!after) return refusal(NO_PARCEL);
     const parcel = asParcel(after);
     const news = parcel.events.some((event) => !before.has(event.id));
-    return answer({ ...parcelSummary(parcel, showPeekAi), check, news });
+    return answer({ ...parcelSummary(parcel, reader), check, news });
   });
 
   tool('report_tracking_difference', {

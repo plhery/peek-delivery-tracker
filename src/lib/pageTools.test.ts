@@ -144,12 +144,38 @@ describe('the page\'s assistant functions', () => {
       lastUpdateAt: '2026-12-10T08:00:00.000Z',
       lastUpdateLocation: 'Köln',
       pickupPoint: null,
+      lastDayToCollect: null,
       archived: false,
     });
     expect(listed.parcels[2]).toMatchObject({
       name: null, carrier: carrierInfo('dpd', 'en').name, status: 'ready_for_pickup', needsAttention: 'ready_for_pickup', pickupPoint: 'Kiosk Central',
     });
     expect(tracked).toHaveBeenCalledWith('app-function', 'success', 'list-parcels');
+  });
+
+  it('gives an expected day and a last day to collect only while the parcel\'s page shows them', async () => {
+    const scan = (stage: Stage): [Stage, string][] => [[stage, '2026-12-10T08:00:00.000Z']];
+    const list = [
+      parcel(SOON, { expectedDelivery: '2026-12-10' }, scan('in_transit')),
+      parcel(TODAY, { expectedDelivery: '2026-12-14' }, scan('failed_attempt')),
+      parcel(PICKUP, { expectedDelivery: '2026-12-14', pickupDeadline: '2026-12-15' }, scan('ready_for_pickup')),
+      parcel(DELIVERED, { pickupDeadline: '2026-12-10' }, scan('ready_for_pickup')),
+      parcel(ARCHIVED, { expectedDelivery: '2026-12-11', pickupDeadline: '2026-12-15' }, scan('out_for_delivery')),
+    ];
+    const { call } = await registered(source({ parcels: () => list }));
+    const { parcels: given } = await call('list_parcels', { status: 'all' }) as { parcels: Record<string, unknown>[] };
+    expect(Object.fromEntries(given.map((summary) => [summary.id, [summary.expectedDelivery, summary.lastDayToCollect]]))).toEqual({
+      [SOON]: [null, null], [TODAY]: [null, null], [PICKUP]: [null, '2026-12-15'], [DELIVERED]: [null, null], [ARCHIVED]: ['2026-12-11', null],
+    });
+  });
+
+  it('gives the day alone of a status seen at a check, whose time is not the scan\'s', async () => {
+    const seen = parcel(SOON, {}, [['in_transit', '2026-12-09T08:00:00.000Z'], ['delivered', '2026-12-10T15:10:40.000Z']]);
+    seen.events[1]!.observed = true;
+    const { call } = await registered(source({ parcels: () => [seen] }));
+    expect(await call('get_parcel', { parcelId: SOON })).toMatchObject({
+      parcel: { deliveredAt: '2026-12-10', lastUpdateAt: '2026-12-10' }, scans: [{ time: '2026-12-10' }, { time: '2026-12-09T08:00:00.000Z' }],
+    });
   });
 
   it('lists by status, the others by their latest news', async () => {

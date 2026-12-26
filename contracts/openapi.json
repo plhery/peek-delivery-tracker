@@ -175724,7 +175724,7 @@
         "properties": {
           "time": {
             "type": "string",
-            "description": "The scan's time, or its day (YYYY-MM-DD) when the carrier gave only the day."
+            "description": "The scan's time, or its day (YYYY-MM-DD) when the carrier gave no time."
           },
           "description": {
             "type": "string"
@@ -175771,7 +175771,7 @@
           },
           "carrier": {
             "type": "string",
-            "description": "The carrier's name."
+            "description": "The name of the carrier the parcel's page shows: the one whose parcel it is, when another carrier serves its scans."
           },
           "trackingNumber": {
             "type": "string"
@@ -175811,7 +175811,7 @@
               "string",
               "null"
             ],
-            "description": "When the carrier expects to deliver it: a day (YYYY-MM-DD), a day with its hours, or a time with its offset; the end of the window when the carrier gave one (see expectedDeliveryFrom)."
+            "description": "When the carrier expects to deliver it: a day (YYYY-MM-DD), a day with its hours, or a time with its offset; the end of the window when the carrier gave one (see expectedDeliveryFrom). Null when the parcel's page shows none: once its day has passed, and when the parcel is delivered, waits at a pickup point, was missed, has a problem or goes back."
           },
           "expectedDeliveryFrom": {
             "type": "string",
@@ -175826,7 +175826,7 @@
               "string",
               "null"
             ],
-            "description": "When it was delivered: the delivery scan's time, or its day (YYYY-MM-DD) when the carrier gave only the day; null until then."
+            "description": "When it was delivered: the delivery scan's time, or its day (YYYY-MM-DD) when the carrier gave no time; null until then."
           },
           "lastUpdate": {
             "anyOf": [

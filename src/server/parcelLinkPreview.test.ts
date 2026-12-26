@@ -96,6 +96,35 @@ describe('parcelLinkPreview', () => {
     expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ title: 'Ready for pickup · DHL', description: 'Follow it on Peek.' });
   });
 
+  it('writes an estimate\'s hours as the carrier gave them, on the clock of its offset, never on the server\'s', async () => {
+    const moving = [{ id: 'e1', package_id: 'p', stage: 'in_transit', description: 'In transit', location: null, occurred_at: '2026-10-01T06:00:00Z' }];
+    const timed = stored({ expected_delivery: '2026-10-02T16:30:00-06:00', carrier_data: { expected_delivery_from: '2026-10-02T12:30:00-06:00' } }, moving);
+    const found = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(timed);
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ detail: 'Today, 12:30–16:30' });
+    // 21:00 there is the next day on the server.
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en', Date.parse('2026-10-03T03:00:00Z'))).toMatchObject({ detail: 'Today, 12:30–16:30' });
+    found.mockResolvedValue({ ...timed, link: { ...timed.link, gift: true } });
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ gift: true, detail: 'Arrives today, 12:30–16:30' });
+  });
+
+  it('writes an hour given in UTC on the clock where the parcel goes, once it is there, and leaves it out before', async () => {
+    const at = (stage: string, location: string, expected: string) => stored({ expected_delivery: expected, carrier_data: { destination_country: 'GB' } }, [
+      { id: 'e1', package_id: 'p', stage, description: 'Scan', location, occurred_at: '2026-10-02T06:00:00Z' },
+    ]);
+    const found = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(at('out_for_delivery', 'London, GB', '2026-10-02T14:55:00Z'));
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ detail: 'Today, 15:55' });
+    found.mockResolvedValue(at('in_transit', 'Shanghai, CN', '2026-10-05T14:55:00Z'));
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ detail: 'Expected: Mon 5 Oct' });
+  });
+
+  it('gives a delivered parcel its day where it was delivered', async () => {
+    vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(stored({ expected_delivery: null }, [
+      // Eight in the evening of 1 October in Los Angeles, where it is still the night of the 2nd.
+      { id: 'e1', package_id: 'p', stage: 'delivered', description: 'Delivered', location: 'Los Angeles, CA, US', occurred_at: '2026-10-02T03:00:00Z' },
+    ]));
+    expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toMatchObject({ detail: 'Yesterday' });
+  });
+
   it('names no carrier while none is known for the number', async () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(stored({ carrier: 'unknown', sync_status: 'waiting', expected_delivery: null }, [
       { id: 'e1', package_id: 'p', stage: 'pending', description: 'Tracking added', location: null, occurred_at: '2026-10-01T08:00:00Z' },

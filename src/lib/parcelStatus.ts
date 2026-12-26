@@ -13,7 +13,7 @@ export interface ParcelDisplayStatus {
 }
 
 /** The carrier's estimate while the parcel is on its way and the estimate's last day has not passed. */
-function liveEstimate(parcel: ParcelWithEvents, now: number): { value: string; day: Date; today: Date } | null {
+export function liveEstimate(parcel: ParcelWithEvents, now: number): { value: string; day: Date; today: Date } | null {
   const value = parcel.expectedDelivery;
   const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
   if (!value || returnInProgress(parcel) || openDeliveryRequest(parcel, now) || (stage && ['delivered', 'returned', 'ready_for_pickup', 'failed_attempt', 'exception'].includes(stage))) return null;
@@ -71,10 +71,17 @@ export function collectByWords(lastDay: string, today: string, t: Translate, lan
     : t('parcel.collectBy', { date: localizedCalendarDate(day, languageTag, written.getTime()) });
 }
 
+/** The last day (YYYY-MM-DD) to collect a parcel waiting at its pickup point, where its carrier names one and it has not passed. */
+export function lastDayToCollect(parcel: ParcelWithEvents, now = Date.now()): string | null {
+  const day = parcel.pickupDeadline;
+  if (!day || parcel.archivedAt || currentEvent(parcel.events, parcel.returnHeld)?.stage !== 'ready_for_pickup') return null;
+  return day >= isoDay(new Date(now)) ? day : null;
+}
+
 /** Until when a parcel waiting at its pickup point can be collected (`collectByWords`), where its carrier says. */
 export function parcelCollectBy(parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string | null {
-  if (!parcel.pickupDeadline || parcel.archivedAt || currentEvent(parcel.events, parcel.returnHeld)?.stage !== 'ready_for_pickup') return null;
-  return collectByWords(parcel.pickupDeadline, isoDay(new Date(now)), t, languageTag);
+  const day = lastDayToCollect(parcel, now);
+  return day && collectByWords(day, isoDay(new Date(now)), t, languageTag);
 }
 
 /** How many days after its expected day the parcel's page still says when the parcel was expected. */

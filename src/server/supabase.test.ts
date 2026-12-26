@@ -1399,9 +1399,9 @@ describe('delivery emails', () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ show_peek_ai: false }]).mockResolvedValueOnce([{ show_peek_ai: true }])
       .mockResolvedValueOnce([]);
-    await expect(client.accountShowsPeekAi('account')).resolves.toBe(false);
-    await expect(client.accountShowsPeekAi('account')).resolves.toBe(true);
-    await expect(client.accountShowsPeekAi('account')).resolves.toBe(true);
+    await expect(client.accountReader('account')).resolves.toMatchObject({ showPeekAi: false });
+    await expect(client.accountReader('account')).resolves.toMatchObject({ showPeekAi: true });
+    await expect(client.accountReader('account')).resolves.toMatchObject({ showPeekAi: true });
     expect(new URL(`https://database.example${request.mock.calls[0]![0]}`).searchParams.get('user_id')).toBe('eq.account');
   });
 
@@ -1421,9 +1421,9 @@ describe('delivery emails', () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     vi.spyOn(client, 'request').mockResolvedValueOnce([{ timezone: 'America/New_York', timezone_chosen: true }])
       .mockResolvedValueOnce([{ timezone: 'Europe/Zurich', timezone_chosen: false }]).mockResolvedValueOnce([]);
-    await expect(client.accountTimeZone('account')).resolves.toBe('America/New_York');
-    await expect(client.accountTimeZone('account')).resolves.toBeNull();
-    await expect(client.accountTimeZone('account')).resolves.toBeNull();
+    await expect(client.accountReader('account')).resolves.toMatchObject({ timeZone: 'America/New_York' });
+    await expect(client.accountReader('account')).resolves.toMatchObject({ timeZone: null });
+    await expect(client.accountReader('account')).resolves.toMatchObject({ timeZone: null });
   });
 
   it('reads the email choice with the preferences, and says never chosen without a row', async () => {

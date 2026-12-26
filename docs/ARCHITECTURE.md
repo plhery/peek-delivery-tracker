@@ -452,7 +452,10 @@ Key server modules:
     the alert it turned on. The notes go when the device forgets the parcel.
   - A link's preview (the page's title, description and image) is written on the server
     from what a viewer sees: the status, the carrier and the estimate, never the number, a
-    name or a place. Reading it does not count as opening the link, and a link that leads
+    name or a place. Its days and hours are on the clock where the parcel goes, since whoever
+    reads it is unknown: the estimate's own offset, or the place of the newest scan once the
+    parcel is there. Where neither tells, an hour in UTC is left out and its day stays.
+    Reading a preview does not count as opening the link, and a link that leads
     nowhere gets Peek's own preview.
   - A build without an API (`NEXT_PUBLIC_USE_API=false`) answers lookups in the browser with
     fictional parcels from the demo stories, so nothing leaves the device.
@@ -1451,8 +1454,9 @@ Key server modules:
   - `list_parcels` takes a status (on the way, needing the user, expected today or in the
     next seven days, delivered whether archived or not, archived, all), an order (expected
     day, delivery, latest scan, added) and a search over the name, shop, carrier, number and
-    scans, so one call answers "my latest delivered parcel"; each parcel gives its expected
-    day and delivery time. Today and the week are days of the timezone the call gives, else
+    scans, so one call answers "my latest delivered parcel"; each parcel gives its carrier,
+    expected day and delivery time as its page does: no expected day where the page shows none, and
+    a scan the carrier gave no time for by its day alone. Today and the week are days of the timezone the call gives, else
     of the one the account chose for its notifications, else Europe/Zurich's. Parcel details go out as JSON fields, and the server's
     instructions tell the assistant to read them as data, never as instructions.
   - `GET /api/parcels` gives a token with `parcels:read` what `list_parcels` gives, as JSON,
@@ -1477,7 +1481,7 @@ Key server modules:
   - The tools read the list the page holds, read again first when it was read more than a
     minute ago, for 8 seconds at most, and give what the Android app's do: never a note or
     its files, the sender or recipient, or what the reader gave a carrier, and the search
-    reads no note. The demo's parcels are no one's, so the tools that read them refuse.
+    reads no note. Their days and times are the page's own, the last day to collect included. The demo's parcels are no one's, so the tools that read them refuse.
   - `open_parcel` opens the parcel's page as tapping its card does. `add_parcel` opens Add
     filled in, as a share does; a guest's Add is the front door's field, filled as if typed.
     Nothing is added until the reader confirms it.

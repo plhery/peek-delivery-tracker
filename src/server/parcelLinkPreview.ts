@@ -1,14 +1,18 @@
 import 'server-only';
+import { DateTime } from 'luxon';
+import { placeTimeZone } from 'universal-parcel-scraper/places';
 import { carrierInfo, displayedCarrierId, type CarrierInfo } from '../lib/carriers';
 import { sentences } from '../lib/format';
 import type { Locale } from '../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../lib/messages';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
-import { stageMeta } from '../lib/stages';
+import { readerClock } from '../lib/readerClock';
+import { currentEvent, isFinal, stageMeta } from '../lib/stages';
 import { parcelLinkView, type ParcelLinkView } from '../peek/linkModel';
 import { giftPreviewText, parcelPreviewText, parcelStage, type Wording } from '../peek/parcel/summary';
 import { SAMPLE_LINK_ID } from '../peek/sample';
 import { sampleParcel } from '../peek/sampleLink';
+import type { ParcelWithEvents } from '../types';
 import { clientIp, clientNetwork } from './api';
 import { captureOperationalError } from './observability';
 import { isParcelLinkId, viewerParcel } from './publicParcels';
@@ -97,22 +101,56 @@ export async function viewParcel(linkId: string, headers: Headers): Promise<View
 
 const refused = (headers: Headers) => !!limiter.retryAfter(`parcel-link-preview:${clientNetwork(clientIp({ headers }))}`, { limit: 60, window: 60 });
 
+/** An hour with its offset, and one in UTC, which says nothing of the clock where the parcel goes. */
+const STATED_OFFSET = /T\d{2}:\d{2}.*([+-])(\d{2}):?(\d{2})$/;
+const UTC_HOUR = /T\d{2}:\d{2}.*Z$/;
+
+/**
+ * How many minutes east of UTC the clock where a parcel goes is: the one its carrier wrote the estimate by, or that of
+ * the place of its newest scan, once the parcel is there: over, out for delivery or in the country it goes to. Null when
+ * neither tells.
+ */
+function clockWhereItGoes(parcel: ParcelWithEvents): number | null {
+  const scan = currentEvent(parcel.events, parcel.returnHeld);
+  const ended = !!scan && isFinal(scan.stage);
+  const stated = ended ? null : STATED_OFFSET.exec(parcel.expectedDelivery ?? '');
+  if (stated) return (stated[1] === '-' ? -1 : 1) * (Number(stated[2]) * 60 + Number(stated[3]));
+  const place = scan?.place;
+  if (!place || !(ended || scan.stage === 'out_for_delivery' || place.country === parcel.destinationCountry)) return null;
+  const zone = placeTimeZone(place);
+  return zone ? DateTime.fromISO(scan.occurredAt, { zone }).offset : null;
+}
+
+/**
+ * A parcel and the moment as the clock where it goes has them, for a preview: nobody knows the clock of whoever reads it,
+ * and the server's own is none of theirs. Where that clock is unknown too, an hour in UTC goes without, and leaves its day.
+ */
+function whereItGoes(parcel: ParcelWithEvents, now: number): { parcel: ParcelWithEvents; now: number } {
+  const minutes = clockWhereItGoes(parcel);
+  const clock = readerClock(now, minutes ?? 0);
+  const hourless = (value: string | undefined) => minutes === null && value && UTC_HOUR.test(value) ? value.slice(0, 10) : value;
+  return {
+    parcel: clock.seen({ ...parcel, expectedDelivery: hourless(parcel.expectedDelivery), expectedDeliveryFrom: hourless(parcel.expectedDeliveryFrom) }),
+    now: clock.now,
+  };
+}
+
 /**
  * What a parcel link's preview says, from the parcel as a viewer sees it. A
  * link that leads nowhere has none, nor has a stored parcel nothing can be
  * read from: the preview is then Peek's own.
  */
-export function previewOf({ view: { parcel }, wrappedGift }: ViewedParcel, locale: Locale, now = Date.now()): ParcelLinkPreview | null {
-  const wording = wordingIn(locale, now);
-  const { t } = wording;
+export function previewOf({ view, wrappedGift }: ViewedParcel, locale: Locale, at = Date.now()): ParcelLinkPreview | null {
   try {
+    const { parcel, now } = whereItGoes(view.parcel, at);
+    const wording = wordingIn(locale, now);
     const stage = parcelStage(parcel);
     const steps = stage ? stageMeta(stage).progress + 1 : 0;
     // A gift on its way names no carrier in its preview, which only tells that something is coming, and when.
     if (wrappedGift) return { ...giftPreviewText(parcel, wording), carrier: null, steps, gift: true };
     const known = parcel.carrier !== 'unknown' || parcelHasCarrierUpdate(parcel);
     const carrier = known ? carrierInfo(displayedCarrierId(parcel), locale) : null;
-    return { ...parcelPreviewText(parcel, carrier?.name ?? t('app.title'), wording), carrier, steps };
+    return { ...parcelPreviewText(parcel, carrier?.name ?? wording.t('app.title'), wording), carrier, steps };
   } catch (error) { return failed(error); }
 }
 

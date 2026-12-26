@@ -109,8 +109,7 @@ beforeEach(() => {
   vi.spyOn(service, 'parcelsAddedByAssistant').mockResolvedValue(0);
   vi.spyOn(service, 'assistantAddedNotify').mockResolvedValue(true);
   // The account's days are this machine's, as `dayFromToday` counts them.
-  vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
-  vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
+  vi.spyOn(service, 'accountReader').mockResolvedValue({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, showPeekAi: true });
   // A refusal looks among the account's parcels for the words it was given, and a number followed already in the archive.
   vi.spyOn(service, 'listAccountPackages').mockResolvedValue([]);
   vi.spyOn(service, 'archivedAccountPackages').mockResolvedValue(new Set());
@@ -686,6 +685,55 @@ describe('the MCP endpoint', () => {
     expect((await call(connect(['parcels:read']), 'get_parcel', { parcel: UPS })).result!.structuredContent).not.toHaveProperty('expectedDeliveryFrom');
   });
 
+  it('dates a status Peek saw at a check by that day in the account\'s timezone, never by the check\'s time', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-18T09:00:00Z'));
+    onTestFinished(() => { vi.useRealTimers(); });
+    const base = stored(65, 'delivered', { trackingNumber: UPS });
+    const parcel = { ...base, tracking_events: [
+      { ...base.tracking_events[0]!, occurred_at: '2026-11-16T09:12:00Z' },
+      // Seen at half past ten in the evening of the 17th in New York.
+      { ...base.tracking_events[1]!, occurred_at: '2026-11-18T03:30:40Z', observed: true },
+    ] };
+    ownParcel(parcel);
+    vi.mocked(service.accountReader).mockResolvedValue({ timeZone: 'America/New_York', showPeekAi: true });
+    const answer = (await call(connect(['parcels:read']), 'get_parcel', { parcel: UPS })).result!.structuredContent!;
+    expect(answer).toMatchObject({ status: 'delivered', deliveredAt: '2026-11-17', lastUpdate: { time: '2026-11-17' } });
+    expect((answer.history as Array<{ time: string }>).map(({ time }) => time)).toEqual(['2026-11-17', '2026-11-16T09:12:00Z']);
+  });
+
+  it('gives an expected day only while the parcel\'s page shows one', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    // The evening of 18 November in New York, the 19th on the server.
+    vi.setSystemTime(new Date('2026-11-19T02:00:00Z'));
+    onTestFinished(() => { vi.useRealTimers(); });
+    vi.mocked(service.accountReader).mockResolvedValue({ timeZone: 'America/New_York', showPeekAi: true });
+    const windowed = (index: number, stage: Parameters<typeof stored>[1], expected: string) => {
+      const parcel = stored(index, stage, { expected });
+      return { ...parcel, carrier_data: { ...parcel.carrier_data, expected_delivery_from: '2026-11-16' } };
+    };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([
+      windowed(1, 'in_transit', '2026-11-18'), windowed(2, 'in_transit', '2026-11-17'), windowed(3, 'failed_attempt', '2026-11-20'),
+      windowed(4, 'ready_for_pickup', '2026-11-20'), windowed(5, 'delivered', '2026-11-20'), windowed(6, 'out_for_delivery', '2026-11-18'),
+      windowed(7, 'in_transit', '2026-11-18T20:00:00-05:00'),
+    ]);
+    const { parcels } = (await call(connect(['parcels:read']), 'list_parcels', { status: 'all' })).result!.structuredContent as {
+      parcels: { id: string; expectedDelivery: string | null; expectedDeliveryFrom?: string }[];
+    };
+    const shown = Object.fromEntries(parcels.map((parcel) => [Number(parcel.id.slice(-2)), [parcel.expectedDelivery, parcel.expectedDeliveryFrom]]));
+    const none = [null, undefined];
+    expect(shown).toEqual({
+      1: ['2026-11-18', '2026-11-16'], 2: none, 3: none, 4: none, 5: none, 6: ['2026-11-18', '2026-11-16'], 7: ['2026-11-18T20:00:00-05:00', '2026-11-16'],
+    });
+  });
+
+  it('names the carrier the parcel\'s page names: the one it was added under, when it was handed on under another number', async () => {
+    const base = stored(66, 'in_transit', { trackingNumber: UPS });
+    const handedOn = { ...base, carrier: 'dhl', carrier_data: { ...base.carrier_data, original_carrier: 'yanwen' } };
+    ownParcel(handedOn);
+    expect((await call(connect(['parcels:read']), 'get_parcel', { parcel: UPS })).result!.structuredContent).toMatchObject({ carrier: 'Yanwen' });
+  });
+
   it("gives Peek AI's estimate as Peek AI's, and none to an account that switched it off", async () => {
     peekAiSays.value = { says: 'by_day', why: 'no_date', day: '2026-11-24', sure: 0.85, days: [{ day: '2026-11-24', p: 0.6 }] };
     const parcel = stored(7, 'in_transit');
@@ -693,7 +741,7 @@ describe('the MCP endpoint', () => {
     vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(parcel);
     const listed = async () => (await call(connect(['parcels:read']), 'list_parcels')).result!.structuredContent!.parcels as Record<string, unknown>[];
     expect((await listed())[0]!.peekAi).toEqual({ says: 'by_day', why: 'no_date', sure: 0.85, day: '2026-11-24' });
-    vi.mocked(service.accountShowsPeekAi).mockResolvedValue(false);
+    vi.mocked(service.accountReader).mockResolvedValue({ timeZone: null, showPeekAi: false });
     expect((await listed())[0]).not.toHaveProperty('peekAi');
     expect((await call(connect(['parcels:read']), 'get_parcel', { parcel: parcel.id })).result!.structuredContent).not.toHaveProperty('peekAi');
   });
@@ -806,20 +854,18 @@ describe('the MCP endpoint', () => {
       stored(22, 'in_transit', { expected: '2026-11-19' }),
       stored(23, 'in_transit', { expected: '2026-11-25' }),
     ]);
-    const zone = vi.spyOn(service, 'accountTimeZone').mockResolvedValue(null);
+    const reader = vi.spyOn(service, 'accountReader').mockResolvedValue({ timeZone: null, showPeekAi: true });
     const secret = connect(['parcels:read']);
     const ids = async (args: Record<string, unknown>) => ((await call(secret, 'list_parcels', args)).result!.structuredContent!.parcels as Array<{ id: string }>)
       .map(({ id }) => Number(id.slice(-2)));
 
     expect(await ids({ status: 'today' })).toEqual([21]);
     expect(await ids({ status: 'week' })).toEqual([21, 22]);
-    expect(zone).toHaveBeenCalledWith(userId);
-    zone.mockResolvedValue('Pacific/Auckland');
+    expect(reader).toHaveBeenCalledWith(userId);
+    reader.mockResolvedValue({ timeZone: 'Pacific/Auckland', showPeekAi: true });
     expect(await ids({ status: 'today' })).toEqual([22]);
     expect(await ids({ status: 'week' })).toEqual([22, 23]);
-    zone.mockClear();
     expect(await ids({ status: 'today', timeZone: 'Europe/Zurich' })).toEqual([21]);
-    expect(zone).not.toHaveBeenCalled();
     expect((await call(secret, 'list_parcels', { status: 'today', timeZone: 'Mars/Olympus' })).result).toMatchObject({
       isError: true, content: [{ text: expect.stringContaining('timezone') }],
     });

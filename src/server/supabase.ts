@@ -2575,17 +2575,17 @@ export class SupabaseServiceClient extends SupabaseClient {
     return typeof country === 'string' ? country : null;
   }
 
-  /** The timezone the account chose for its notifications, or null when it chose none. */
-  async accountTimeZone(userId: string): Promise<string | null> {
-    const params = query({ select: 'timezone,timezone_chosen', user_id: `eq.${userId}`, limit: '1' });
+  /**
+   * How an account reads its parcels: the timezone it chose for its notifications, null when it chose none, and whether
+   * it shows Peek AI's estimates, on until switched off.
+   */
+  async accountReader(userId: string): Promise<{ timeZone: string | null; showPeekAi: boolean }> {
+    const params = query({ select: 'timezone,timezone_chosen,show_peek_ai', user_id: `eq.${userId}`, limit: '1' });
     const saved = rows(await this.request(`/rest/v1/notification_preferences?${params}`))[0];
-    return saved?.timezone_chosen !== false && typeof saved?.timezone === 'string' && saved.timezone ? saved.timezone : null;
-  }
-
-  /** Whether the account shows Peek AI's estimates: on until switched off. */
-  async accountShowsPeekAi(userId: string): Promise<boolean> {
-    const params = query({ select: 'show_peek_ai', user_id: `eq.${userId}`, limit: '1' });
-    return rows(await this.request(`/rest/v1/notification_preferences?${params}`))[0]?.show_peek_ai !== false;
+    return {
+      timeZone: saved?.timezone_chosen !== false && typeof saved?.timezone === 'string' && saved.timezone ? saved.timezone : null,
+      showPeekAi: saved?.show_peek_ai !== false,
+    };
   }
 
   /** An account's parcels as its apps read them, archived ones included; `note` as `getOwnedPackage` reads it. */

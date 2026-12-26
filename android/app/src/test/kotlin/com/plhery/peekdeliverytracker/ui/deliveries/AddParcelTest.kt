@@ -551,6 +551,29 @@ class AddParcelTest {
         assertEquals(listOf(FakeDeliveries.AdditionRequest(number, "", CarrierId.GlsCh, null, "8000", null)), source.additions)
     }
 
+    /** Without an account a number's check and its adding take turns, and a slow line holds the check: adding ends it. */
+    @Test
+    fun addingTheParcelEndsTheCheckOfItsNumber() {
+        val number = "12345478901"
+        show {
+            detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.GlsCh, asked = listOf(CarrierId.GlsCh, CarrierId.GlsDe))
+            detecting = CompletableDeferred()
+            adding = CompletableDeferred()
+        }
+        open()
+        type(number)
+        leave()
+        assertEquals(listOf(number), source.detected)
+        assertEquals(emptyList<String>(), source.undetected)
+        node(ADD_SAVE).performClick()
+        settle()
+        assertEquals(listOf(number), source.undetected)
+        source.adding?.complete(Unit)
+        settle()
+        assertEquals(listOf(number), source.additions.map { it.trackingNumber })
+        assertEquals(listOf(number), source.detected)
+    }
+
     /**
      * The country the carriers were asked for, named on the line, picked as TalkBack does, from the line's actions: the
      * carriers are asked again for it, for this number alone, it stays through the window made again with nothing asked

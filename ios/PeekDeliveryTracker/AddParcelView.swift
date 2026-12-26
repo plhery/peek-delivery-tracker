@@ -315,8 +315,9 @@ struct AddParcelView: View {
                     verifiedCarrier = CarrierDetectionResponse(trackingNumber: number, amazonShippingStatus: .unavailable, carrier: .amazonLogistics)
                 }
             }
-            .task(id: recognitionQuestion) {
-                guard let question = recognitionQuestion else { return }
+            // Adding the parcel ends the question: without an account one request waits for the other, and the reader for both.
+            .task(id: saving ? nil : recognitionQuestion) {
+                guard !saving, let question = recognitionQuestion else { return }
                 let number = question.trackingNumber
                 recognition.failedNumber = nil
                 recognition.answer = nil

@@ -320,6 +320,31 @@ import XCTest
         try await wait("The answer was lost") { add.answers == [true] }
     }
 
+    /// Without an account, a number's check and its adding take turns, and a slow line holds the check for half a minute:
+    /// adding the parcel ends the check.
+    func testAGuestsParcelIsAddedWithoutWaitingForItsCheck() async throws {
+        let opened = account()
+        try serve(opened)
+        await opened.session.bootstrap()
+        XCTAssertTrue(opened.session.isGuest)
+        let answers = try XCTUnwrap(ParcelOrderTestURLProtocol.handler)
+        nonisolated(unsafe) var checks = 0
+        ParcelOrderTestURLProtocol.handler = { request in
+            guard request.url?.path == "/api/public/detect" else { return answers(request) }
+            checks += 1
+            return (0, Data())
+        }
+        let add = { arriving in
+            AddParcelView(draft: SharedParcelDraft(label: "Shoes", trackingInput: Self.plain), arriving: arriving, onAdded: { opened.added.append($0) })
+        }
+        window.rootViewController = UIHostingController(rootView: Host(add: add, opened: opened)
+            .environmentObject(opened.session).environmentObject(opened.store).environmentObject(localizer))
+        try await wait("The number isn't checked") { checks == 1 }
+        try await press(localizer.text("app.addParcel"))
+        try await wait("The parcel waits for the check") { opened.added.count == 1 }
+        XCTAssertEqual(checks, 1)
+    }
+
     /// A number that arrives while Add saves waits, then is asked about only where the order still waits for its own.
     func testANumberThatArrivesWhileAddSavesWaits() async throws {
         let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")

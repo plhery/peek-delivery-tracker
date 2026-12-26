@@ -92,6 +92,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.util.UUID
 import kotlin.coroutines.ContinuationInterceptor
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -619,6 +620,9 @@ class FakeDeliveries(
     var detecting: CompletableDeferred<Unit>? = null
     val detected = mutableListOf<String>()
 
+    /** The numbers whose question ended before its answer came. */
+    val undetected = mutableListOf<String>()
+
     /** The number as typed that went beside each one [detected]. */
     val detectedAsTyped = mutableListOf<String?>()
 
@@ -670,7 +674,12 @@ class FakeDeliveries(
         detected += trackingNumber
         detectedAsTyped += typed
         detectedCountries += country
-        detecting?.await()
+        try {
+            detecting?.await()
+        } catch (error: CancellationException) {
+            undetected += trackingNumber
+            throw error
+        }
         return typed?.let(detectionsAsTyped::get) ?: detections[trackingNumber] ?: throw DeliveryApiError.InvalidResponse()
     }
 

@@ -630,7 +630,9 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     // numbers apart. Asked once per number, spelling and country, as the iPhone's `.task(id: recognitionQuestion)`: the
     // same number typed otherwise, or asked for another country, is asked about again, and an earlier answer never
     // lands on it. The country is the one picked for the number, else the phone's, which the answer is kept for.
-    val recognitionQuestion = addition.recognitionQuestion
+    // Adding the parcel ends the question: without an account one request waits for the other, and the reader for both.
+    // Nor is it asked as Add goes down.
+    val recognitionQuestion = addition.recognitionQuestion.takeIf { !saving && state.addition?.id == request.id }
     LaunchedEffect(recognitionQuestion) {
         val question = recognitionQuestion ?: return@LaunchedEffect
         val number = question.trackingNumber

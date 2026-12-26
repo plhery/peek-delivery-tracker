@@ -29,6 +29,7 @@ export const DOOR_STOPS = {
   burst: 'door-limit-minute',
   daily: 'door-limit-day',
   offline: 'door-offline',
+  unanswered: 'door-offline',
   server: 'door-server-error',
   verification: 'door-verification',
 } as const;

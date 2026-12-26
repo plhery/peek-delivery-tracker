@@ -277,6 +277,35 @@ describe('watchDeviceParcels', () => {
     unsubscribe();
   });
 
+  it('speaks of the connection through a line that failed, though the edge announces nothing, and of maintenance once it is one', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() - 60 * MINUTE });
+    const fetch = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockImplementation(async () => Response.json({ planned: false, mode: null, since: null, backAround: null }));
+    vi.stubGlobal('fetch', fetch);
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    const silence = { planned: false, backAround: null, unanswered: true } as const;
+    const unannounced = { planned: false, backAround: null };
+    mocks.read.mockRejectedValueOnce(new ParcelLinkError('server', { down: silence }))
+      .mockRejectedValueOnce(new ParcelLinkError('server', { down: silence }))
+      .mockRejectedValueOnce(new ParcelLinkError('server', { down: unannounced }))
+      .mockRejectedValueOnce(new ParcelLinkError('server', { down: silence }));
+    const stop = watch();
+    onTestFinished(stop);
+    await pass(0);
+    expect(deviceListDown()).toEqual(silence);
+    // The edge could not be asked either: it is with the next round, and answers without the server.
+    await pass(MINUTE);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(deviceListDown()).toEqual(silence);
+    // Something answers in the server's place; a request lost after it changes nothing.
+    await pass(MINUTE);
+    expect(deviceListDown()).toEqual(unannounced);
+    await pass(MINUTE);
+    expect(deviceListDown()).toEqual(unannounced);
+    await pass(MINUTE);
+    expect(deviceListDown()).toBeNull();
+  });
+
   it('keeps asking, every 10 s at most, about a lookup its carrier has not answered yet', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: pendingView(), now: Date.now() });
     mocks.read.mockResolvedValue(pendingView());

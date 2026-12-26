@@ -1,4 +1,4 @@
-import { readMaintenance, type MaintenanceNotice } from '../../lib/maintenance';
+import { nextNotice, noticeFromEdge, readMaintenance, type MaintenanceNotice } from '../../lib/maintenance';
 import { isActiveParcel, nextPriorityParcel } from '../../lib/parcelPriority';
 import { currentEvent, isFinal, namesDayOrReturn } from '../../lib/stages';
 import { turnOffAlert } from '../alerts';
@@ -44,10 +44,14 @@ function setDown(notice: MaintenanceNotice | null) {
 
 /** Keeps an announcement already known; asks the edge once whether this one was announced. */
 function noteDown(notice: MaintenanceNotice) {
-  setDown(notice.planned || !down ? notice : down);
+  setDown(nextNotice(down, notice));
   if (notice.planned || askedEdge) return;
   askedEdge = true;
-  void readMaintenance().then((announced) => { if (announced && down) setDown(announced); });
+  void readMaintenance().then((edge) => {
+    if (edge && down) setDown(noticeFromEdge(down, edge));
+    // Lost on the same line: the next failure asks again.
+    else if (notice.unanswered) askedEdge = false;
+  });
 }
 
 /** The server down for maintenance, as the list last found it, or null. */

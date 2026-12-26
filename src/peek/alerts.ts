@@ -39,7 +39,7 @@ const REFUSED_KINDS: readonly string[] = ['unavailable', 'stopped', 'full', 'bur
 export function alertFailure(error: unknown): AlertsReason {
   if (error instanceof AlertError) return error.kind === 'failed' ? 'subscription' : error.kind;
   if (!(error instanceof ParcelLinkError)) return 'other';
-  if (error.kind === 'offline') return 'offline';
+  if (error.kind === 'offline' || error.down?.unanswered) return 'offline';
   return REFUSED_KINDS.includes(error.kind) ? 'refused' : 'server';
 }
 

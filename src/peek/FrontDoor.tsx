@@ -462,7 +462,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     : found.several.length ? t('door.several.track')
       : found.onDevice ? t('link.open')
         : choosingCarrier && carrier && state.carrier !== 'auto' ? t('door.ambiguous.track', { carrier: carrier.name })
-          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
+          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' || state.trouble?.kind === 'unanswered' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
   // On a phone the button stands at the foot of the screen once there is something to track.
   const idle = !written || busy || found.need === 'number' || found.need === 'order' || found.need === 'code' || found.need === 'account';
   const invalid = found.nothing || Boolean(found.typo) || (state.trouble?.kind === 'validation' && !found.fields.length);

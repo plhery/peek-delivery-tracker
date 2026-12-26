@@ -558,11 +558,17 @@ describe('the API backend', () => {
       json({ error: 'Push notifications are not configured' }, 503),
       new Response('not json', { status: 500 }),
     );
-    // No answer while the device is online: the server is down, not the device.
-    expect(await failure(links.readParcelLink(ID))).toMatchObject({ kind: 'server', down: unannounced });
-    expect(await failure(links.readParcelLink(ID))).toMatchObject({ kind: 'server', down: unannounced });
-    expect(await failure(links.readParcelLink(ID))).toMatchObject({ kind: 'server', down: unannounced });
-    expect(await failure(links.readParcelLink(ID))).toMatchObject({ kind: 'server', down: unannounced });
+    // No answer while the device says it is online is the line's fault: the reader is told to check it.
+    for (const reason of ['no network', 'too slow']) {
+      const lost = await failure(links.readParcelLink(ID));
+      expect(lost, reason).toMatchObject({ kind: 'server', down: { ...unannounced, unanswered: true } });
+      expect(parcelLinkErrorKey(lost), reason).toBe('error.connection');
+    }
+    for (const place of ['Cloudflare', 'the database']) {
+      const down = await failure(links.readParcelLink(ID));
+      expect(down.down, place).toEqual(unannounced);
+      expect(parcelLinkErrorKey(down), place).toBe('maintenance.short');
+    }
     const announced = await failure(links.readParcelLink(ID));
     expect(announced).toMatchObject({ kind: 'server', retryAfterSeconds: 300, down: { planned: true, backAround: '2026-11-17T09:30:00Z' } });
     expect(parcelLinkErrorKey(announced)).toBe('maintenance.short');
@@ -671,7 +677,7 @@ describe('keeping links in an account', () => {
     expect(await failure(claimParcelLinks([{ id: ID }], auth))).toMatchObject({ kind: 'validation', guidance: 'error.nameTooLong' });
     expect(await failure(claimParcelLinks([{ id: ID }], auth))).toMatchObject({ kind: 'burst', retryAfterSeconds: 7 });
     expect((await failure(claimParcelLinks([{ id: ID }], auth))).kind).toBe('server');
-    expect(await failure(claimParcelLinks([{ id: ID }], auth))).toMatchObject({ kind: 'server', down: { planned: false, backAround: null } });
+    expect(await failure(claimParcelLinks([{ id: ID }], auth))).toMatchObject({ kind: 'server', down: { unanswered: true } });
     await expect(claimParcelLinks([{ id: ID }], auth)).rejects.toBeInstanceOf(ApiAuthenticationError);
   });
 });
@@ -724,7 +730,7 @@ describe('sharing a parcel of an account', () => {
     expect((await failure(client.current(parcel.id))).kind).toBe('unavailable');
     expect((await failure(client.current(parcel.id))).kind).toBe('server');
     expect((await failure(client.share(parcel))).kind).toBe('server');
-    expect(await failure(client.share(parcel))).toMatchObject({ kind: 'server', down: { planned: false, backAround: null } });
+    expect(await failure(client.share(parcel))).toMatchObject({ kind: 'server', down: { unanswered: true } });
     expect((await failure(client.stop(parcel.id))).kind).toBe('server');
     await expect(client.current(parcel.id)).rejects.toBeInstanceOf(ApiAuthenticationError);
   });
@@ -749,7 +755,7 @@ describe('saying something of an account’s parcel', () => {
     expect(new Headers(fetch.mock.calls[0][1]!.headers).get('Authorization')).toBe('Bearer token');
     expect(JSON.parse(String(fetch.mock.calls[0][1]!.body))).toEqual(answer);
     expect((await failure(send('package-1', answer))).kind).toBe('unavailable');
-    expect(await failure(send('package-1', answer))).toMatchObject({ kind: 'server', down: { planned: false, backAround: null } });
+    expect(await failure(send('package-1', answer))).toMatchObject({ kind: 'server', down: { unanswered: true } });
     expect((await failure(send('package-1', answer))).kind).toBe('server');
     await expect(send('package-1', answer)).rejects.toBeInstanceOf(ApiAuthenticationError);
   });

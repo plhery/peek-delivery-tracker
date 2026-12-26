@@ -22,7 +22,7 @@ import { catalogCode } from '../lib/catalogCode';
 import { listNeedsCatalog } from '../lib/listCarriers';
 import { withoutFile } from '../lib/parcelNote';
 import { namesDayOrReturn } from '../lib/stages';
-import { quietRetryDelay, readMaintenance, ServerDownError, type MaintenanceNotice } from '../lib/maintenance';
+import { nextNotice, noticeFromEdge, quietRetryDelay, readMaintenance, ServerDownError, type MaintenanceNotice } from '../lib/maintenance';
 import { useI18n } from '../i18n';
 
 // What these screens can't draw without the carrier catalog fetches it.
@@ -171,17 +171,20 @@ export function ParcelsProvider({
     };
   }, []);
 
-  /** The server is down: no error, and a quiet retry, as soon as it asked for and at least once a minute. */
+  /** The server is down, or nothing answers: no error, and a quiet retry, as soon as it asked for and at least once a minute. */
   const noteDown = useCallback((reason: ServerDownError) => {
     setError(null);
     setAuthenticationRequired(false);
-    setDown((current) => reason.maintenance ?? current ?? { planned: false, backAround: null });
+    setDown((current) => reason.maintenance ?? nextNotice(current, reason.notice));
     // The edge's own answer says whether the maintenance was announced; a database's or a proxy's does not.
     if (!reason.maintenance && !askedEdge.current) {
       askedEdge.current = true;
       const outage = outages.current;
-      void readMaintenance().then((notice) => {
-        if (notice && mounted.current && outages.current === outage) setDown(notice);
+      void readMaintenance().then((edge) => {
+        if (!mounted.current || outages.current !== outage) return;
+        if (edge) setDown((current) => current && noticeFromEdge(current, edge));
+        // Lost on the same line: the next failure asks again.
+        else if (reason.unanswered) askedEdge.current = false;
       });
     }
     clearTimeout(downTimer.current);

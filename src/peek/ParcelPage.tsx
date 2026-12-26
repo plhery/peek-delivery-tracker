@@ -567,7 +567,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
     news={!!news}
     banner={frozen ? <p className="peekp-offline" role="status"><Glyph name="info" />{t('link.frozen.banner', { time: momentLabel(parcel.checkedAt ?? parcel.lastSyncedAt ?? seenAt ?? '', wording) })}</p>
       : offline ? <p className="peekp-offline" role="status"><Glyph name="offline" />{t('link.offline', { time: momentLabel(scan ?? seenAt ?? '', wording) })}</p>
-      : down && <MaintenanceStrip notice={down} at={scan ?? seenAt ?? null} kind="parcel" className="peekp-offline peekp-maintenance" />}
+      : down && <MaintenanceStrip notice={down} at={(down.unanswered ? parcel.checkedAt ?? parcel.lastSyncedAt : scan) ?? seenAt ?? null} kind="parcel" className="peekp-offline peekp-maintenance" />}
     controls={present ? undefined : <>
       <button type="button" className="icon-button" aria-label={t('app.trackAnother')} onClick={onHome}><Icon name="search" /></button>
       {!frozen && <button type="button" className="icon-button peekp-header__share" aria-label={t('link.shareAria')} onClick={() => void share()}><Icon name="share" /><span>{t('link.share')}</span></button>}

@@ -157,6 +157,7 @@ describe('turning alerts on', () => {
     expect(['offline', 'server', 'unconfigured', 'full', 'stopped', 'unavailable', 'burst', 'validation']
       .map((kind) => alertFailure(new ParcelLinkError(kind as ParcelLinkError['kind']))))
       .toEqual(['offline', 'server', 'server', 'refused', 'refused', 'refused', 'refused', 'refused']);
+    expect(alertFailure(new ParcelLinkError('server', { down: { planned: false, backAround: null, unanswered: true } }))).toBe('offline');
     expect(alertFailure(new TypeError('secret detail'))).toBe('other');
   });
 

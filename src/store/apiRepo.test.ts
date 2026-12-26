@@ -321,7 +321,7 @@ describe('createApiRepo', () => {
     // Cloudflare's page while the host reboots, the database's 502, the edge's own answer, then none.
     // A 404 the app did not write, such as a route a deploy removed, is an error, not the server down.
     fetch.mockResolvedValueOnce({ ok: false, status: 530, headers: new Headers({ 'Content-Type': 'text/html' }), json: vi.fn().mockRejectedValue(new SyntaxError('Not JSON')) });
-    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError', maintenance: null });
+    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError', maintenance: null, unanswered: false });
     fetch.mockResolvedValueOnce({ ok: false, status: 404, headers: new Headers({ 'Content-Type': 'text/plain' }), json: vi.fn().mockRejectedValue(new SyntaxError('Not JSON')) });
     await expect(repo.list()).rejects.toMatchObject({ name: 'Error', status: 404, message: 'Delivery service failed (404)' });
     fetch.mockResolvedValueOnce(response({ error: 'The delivery database is temporarily unavailable' }, false, 502));
@@ -331,7 +331,7 @@ describe('createApiRepo', () => {
     }, false, 503, new Headers({ 'Retry-After': '120' })));
     await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError', retryAfterMs: 120_000, maintenance: { planned: true, backAround: '2026-11-17T09:30:00Z' } });
     fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError' });
+    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError', unanswered: true });
 
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
@@ -355,7 +355,7 @@ describe('createApiRepo', () => {
     });
     const repo = createApiRepo(30_000, 1_000, window.localStorage, { userId: 'user-1', getAccessToken, onAuthenticationFailure });
 
-    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError' });
+    await expect(repo.list()).rejects.toMatchObject({ name: 'ServerDownError', unanswered: false });
     expect(getAccessToken).toHaveBeenCalledWith(true);
     expect(onAuthenticationFailure).not.toHaveBeenCalled();
   });

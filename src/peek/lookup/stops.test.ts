@@ -47,6 +47,7 @@ describe('what stops the door', () => {
     expect(stops(run([{ type: 'failed', trouble: { kind: 'burst', until: 0 } }], typedUps))).toEqual(['door-limit-minute']);
     expect(stops(run([{ type: 'failed', trouble: { kind: 'daily' } }], typedUps))).toEqual(['door-limit-day']);
     expect(stops(run([{ type: 'failed', trouble: { kind: 'offline' } }], typedUps))).toEqual(['door-offline']);
+    expect(stops(run([{ type: 'failed', trouble: { kind: 'unanswered' } }], typedUps))).toEqual(['door-offline']);
     expect(stops(run([{ type: 'failed', trouble: { kind: 'server' } }], typedUps))).toEqual(['door-server-error']);
     expect(stops(run([{ type: 'failed', trouble: { kind: 'verification' } }], typedUps))).toEqual(['door-verification']);
     expect(stops(run([{ type: 'failed', trouble: { kind: 'validation', message: 'error.trackingNumber' } }], typedUps))).toEqual(['door-refused']);

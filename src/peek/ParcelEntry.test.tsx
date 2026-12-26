@@ -110,6 +110,13 @@ describe('with the card the server sent', () => {
     expect(screen.queryByText('Out for delivery')).toBeNull();
   });
 
+  it('gives way to a word on the connection when no answer came, and asks again by itself', async () => {
+    mocks.read.mockReset().mockRejectedValue(new ParcelLinkError('server', { down: { planned: false, backAround: null, unanswered: true } }));
+    await open();
+    expect(screen.getByRole('status')).toHaveTextContent(/^Check your internet connection and try again\.$/);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('is not shown to a browser that knows more, to a reader none was written for, nor at another parcel’s address', async () => {
     mocks.read.mockReset().mockReturnValue(new Promise(() => undefined));
     for (const mark of [SENT_CARD_WITHHELD, 'other', undefined]) {

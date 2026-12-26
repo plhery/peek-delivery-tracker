@@ -316,6 +316,18 @@ describe('ParcelPage', () => {
     expect(freshness()).toHaveTextContent(/^As of (yesterday, )?\d\d:\d\d$/);
   });
 
+  it('asks to check the connection when no answer came, and says when the parcel was last checked', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: view(journey) });
+    mocks.read.mockRejectedValue(new ParcelLinkError('server', { down: { planned: false, backAround: null, unanswered: true } }));
+    open();
+    // Checked two minutes ago, not at its scan of six hours ago.
+    const checked = new Date(Date.now() - 2 * 60_000).toTimeString().slice(0, 5);
+    const banner = (await screen.findByText(/^Check your internet connection and try again\. Last checked: /)).closest('[role="status"]');
+    expect(banner).toHaveTextContent(new RegExp(`Last checked: (yesterday, )?${checked}$`));
+    expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(screen.queryByText('Couldn’t get the latest update')).toBeNull();
+  });
+
   it('explains why nothing can be shown when the first read fails, and tries again on request', async () => {
     mocks.read.mockRejectedValueOnce(new ParcelLinkError('server')).mockResolvedValue(testView());
     const user = userEvent.setup();
@@ -1575,7 +1587,9 @@ describe('ParcelPage actions', () => {
     asked.link = { ...asked.link, inputNeeded: { carrier: 'dhl', field: 'dpdPostcode' } };
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: asked });
     mocks.read.mockResolvedValue(asked);
-    mocks.addPostcode.mockRejectedValueOnce(new ParcelLinkError('refused')).mockResolvedValueOnce(view(journey));
+    mocks.addPostcode.mockRejectedValueOnce(new ParcelLinkError('refused'))
+      .mockRejectedValueOnce(new ParcelLinkError('server', { down: { planned: false, backAround: null, unanswered: true } }))
+      .mockResolvedValueOnce(view(journey));
     const user = userEvent.setup();
     open();
     const prompt = await screen.findByText('DHL has this parcel. Add the delivery postcode to track it.');
@@ -1586,8 +1600,10 @@ describe('ParcelPage actions', () => {
     expect(await within(sheet).findByRole('alert')).toHaveTextContent('DHL doesn’t have this parcel for that postcode. Check it and try again.');
     expect(mocks.addPostcode).toHaveBeenLastCalledWith(LINK_ID, OWNER_KEY, 'dhl', '99999', undefined);
     await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    await waitFor(() => expect(within(sheet).getByRole('alert')).toHaveTextContent('Check your internet connection and try again.'));
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(mocks.addPostcode).toHaveBeenCalledTimes(2);
+    expect(mocks.addPostcode).toHaveBeenCalledTimes(3);
     expect(screen.queryByText('DHL has this parcel. Add the delivery postcode to track it.')).toBeNull();
     expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
   });

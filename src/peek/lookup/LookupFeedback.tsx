@@ -280,6 +280,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
       <button type="button" className="door-note__action" onClick={mine ? () => mine() : () => onUnlock('daily')}>{t(mine ? 'landing.mine' : 'arrival.signInTitle')}</button>
     </DoorNote>}
     {trouble === 'offline' && <DoorNote icon="offline" title={t('offline.title')} urgent><p>{t('door.offline.body')}</p></DoorNote>}
+    {trouble === 'unanswered' && <DoorNote icon="offline" title={t('door.trouble.title')} urgent><p>{t('error.connection')}</p></DoorNote>}
     {trouble === 'server' && <DoorNote icon="refresh" tone="warm" title={t('door.trouble.title')} urgent><p>{t('door.trouble.body')}</p></DoorNote>}
     {trouble === 'verification' && <DoorNote icon="refresh" tone="warm" title={t('door.verification.title')} urgent>
       <p>{t(checkAdvice(failedCheck))}</p>

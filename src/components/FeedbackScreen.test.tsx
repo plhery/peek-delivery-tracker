@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
@@ -19,17 +19,20 @@ const SCREENS: [MessageKey, MessageKey, MessageKey][] = [
 ];
 
 beforeEach(() => { vi.resetModules(); window.localStorage.clear(); });
-afterEach(() => { vi.restoreAllMocks(); document.cookie = 'sdt.locale=; Path=/; Max-Age=0'; });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); document.cookie = 'sdt.locale=; Path=/; Max-Age=0'; });
 
 it.each(SUPPORTED_LOCALES.filter((locale) => locale !== 'en'))('says all of its words in %s from those the server sends', async (locale) => {
   const messages = messagesFor(locale);
   const { FeedbackScreen } = await import('./FeedbackScreen');
+  // Something answers the health check in the server's place.
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('error code: 1033', { status: 530 })));
   for (const online of [false, true]) {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(online);
     for (const [title, description, button] of SCREENS) {
       const down = online && title === 'offline.title';
       const { container } = render(<FeedbackScreen title={title} description={description} initialLocale={locale} initialWords={words(locale)} />);
       const text = (selector: string) => container.querySelector(selector)?.textContent;
+      if (down) await waitFor(() => expect(text('h1')).toBe(messages['maintenance.title']));
       expect(text('h1')).toBe(messages[down ? 'maintenance.title' : title]);
       expect(text('.auth-card__intro')).toBe(messages[down ? 'maintenance.description' : description]);
       expect(text('.button')).toBe(messages[button]);
@@ -39,6 +42,25 @@ it.each(SUPPORTED_LOCALES.filter((locale) => locale !== 'en'))('says all of its 
       cleanup();
     }
   }
+});
+
+it('stays the offline page on a device that says it is online, unless its server is what is down', async () => {
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+  const { FeedbackScreen } = await import('./FeedbackScreen');
+  const page = async (answer: () => Promise<Response>) => {
+    const request = vi.fn(answer);
+    vi.stubGlobal('fetch', request);
+    render(<FeedbackScreen title="offline.title" description="offline.description" />);
+    await waitFor(() => expect(request).toHaveBeenCalledWith('/health', expect.objectContaining({ cache: 'no-store' })));
+    await act(async () => { await Promise.resolve(); });
+    const words = screen.getByRole('heading', { level: 1 }).textContent;
+    cleanup();
+    return words;
+  };
+  expect(await page(async () => { throw new TypeError('Failed to fetch'); })).toBe(en['offline.title']);
+  // The line is back, and the server was never down.
+  expect(await page(async () => Response.json({ ok: true }))).toBe(en['offline.title']);
+  expect(await page(async () => Response.json({ ok: false }, { status: 503 }))).toBe(en['maintenance.title']);
 });
 
 it('has its English words itself, for a page that failed before any language was there', async () => {

@@ -1,8 +1,9 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { AppearanceProvider } from '../lib/appearance';
 import { ENGLISH_FEEDBACK_WORDS } from '../lib/feedbackWords';
+import { healthSaysDown } from '../lib/maintenance';
 import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
 import { ParcelArt } from './Pip';
 import { PeekLockup } from './PeekMark';
@@ -19,6 +20,18 @@ function onConnectivity(notify: () => void): () => void {
 /** Whether the device says it is online; the server's page says nothing of it. */
 const useOnline = () => useSyncExternalStore(onConnectivity, () => navigator.onLine, () => false);
 
+/** Whether the server is what is down, asked once `asks` holds: a page that didn't load looks the same on a bad line. */
+function useServerDown(asks: boolean): boolean {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    if (!asks) return;
+    let left = false;
+    void healthSaysDown().then((answer) => { if (!left) setDown(answer); });
+    return () => { left = true; };
+  }, [asks]);
+  return asks && down;
+}
+
 type FeedbackProps = { title: MessageKey; description: MessageKey; retry?: () => void };
 /** `initialWords` holds every word the screen can show in the page's language (`FEEDBACK_WORDS`): a message added below goes there too. None means English. */
 export function FeedbackScreen({ initialLocale, initialWords = ENGLISH_FEEDBACK_WORDS, ...props }: FeedbackProps & { initialLocale?: Locale; initialWords?: Partial<Messages> }) {
@@ -26,9 +39,10 @@ export function FeedbackScreen({ initialLocale, initialWords = ENGLISH_FEEDBACK_
 }
 function FeedbackContent({ title, description, retry }: FeedbackProps) {
   const { t } = useI18n();
-  // The offline page on a device that is online: the server is what is down, for maintenance.
+  // The offline page on a device that says it is online: its line failed, or the server is down for maintenance.
   const online = useOnline();
-  const down = title === 'maintenance.title' || (title === 'offline.title' && online);
+  const serverDown = useServerDown(title === 'offline.title' && online);
+  const down = title === 'maintenance.title' || serverDown;
   return <main className="auth-screen"><div className="feedback-language"><LanguageControl /></div>
     <section className="auth-card" aria-labelledby="feedback-title">
       <ParcelArt />

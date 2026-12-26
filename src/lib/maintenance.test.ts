@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { announcedMaintenance, pageServerDown, quietRetryDelay, readMaintenance, serverDown, unanswered } from './maintenance';
+import { announcedMaintenance, healthSaysDown, noAnswerAtAll, pageServerDown, quietRetryDelay, readMaintenance, serverDown, unanswered } from './maintenance';
 
 describe('the server down for maintenance', () => {
   afterEach(() => {
@@ -45,6 +45,23 @@ describe('the server down for maintenance', () => {
     expect(unanswered(Object.assign(new Error('Bad gateway'), { name: 'AuthRetryableFetchError', status: 530 }))).toBe(true);
     expect(unanswered(new DOMException('Stopped', 'AbortError'))).toBe(false);
     expect(unanswered(new Error('Invalid Refresh Token'))).toBe(false);
+  });
+
+  it('is not a silence, which is the reader’s line: only an answer in the sign-in server’s place is the server’s', () => {
+    expect(noAnswerAtAll(new TypeError('Failed to fetch'))).toBe(true);
+    expect(noAnswerAtAll(new DOMException('Timed out', 'TimeoutError'))).toBe(true);
+    // Supabase gives a request that got no answer the status 0.
+    expect(noAnswerAtAll(Object.assign(new Error('Failed to fetch'), { name: 'AuthRetryableFetchError', status: 0 }))).toBe(true);
+    expect(noAnswerAtAll(Object.assign(new Error('Bad gateway'), { name: 'AuthRetryableFetchError', status: 530 }))).toBe(false);
+    expect(noAnswerAtAll(new Error('Invalid Refresh Token'))).toBe(false);
+  });
+
+  it('is what the health check says for a page that could not be loaded, and never a silence', async () => {
+    const says = (answer: Promise<Response>) => healthSaysDown(vi.fn(() => answer));
+    await expect(says(Promise.resolve(new Response('error code: 1033', { status: 530 })))).resolves.toBe(true);
+    await expect(says(Promise.resolve(Response.json({ ok: false }, { status: 503 })))).resolves.toBe(true);
+    await expect(says(Promise.resolve(Response.json({ ok: true })))).resolves.toBe(false);
+    await expect(says(Promise.reject(new TypeError('Failed to fetch')))).resolves.toBe(false);
   });
 
   it('reads what the edge announced, and only an announced maintenance’s end', () => {

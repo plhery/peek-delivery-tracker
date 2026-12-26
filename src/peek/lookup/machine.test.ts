@@ -748,14 +748,16 @@ describe('trouble', () => {
   });
 
   it('loses nothing from the field when offline or when the service fails, and clears with the next edit', () => {
-    for (const kind of ['offline', 'server'] as const) {
+    for (const kind of ['offline', 'unanswered', 'server'] as const) {
       const failed = run([{ type: 'failed', trouble: { kind } }], [], opening);
       expect(failed).toMatchObject({ job: null, text: UPS, trouble: { kind } });
       expect(run([track], [], failed).job).toMatchObject({ type: 'lookup' });
       expect(run([typed(`${UPS} `)], [], failed).trouble).toBeNull();
     }
-    const offline = run([{ type: 'failed', trouble: { kind: 'offline' } }], [], opening);
-    expect(run([{ type: 'online' }], [], offline).trouble).toBeNull();
+    for (const kind of ['offline', 'unanswered'] as const) {
+      const lost = run([{ type: 'failed', trouble: { kind } }], [], opening);
+      expect(run([{ type: 'online' }], [], lost).trouble).toBeNull();
+    }
     expect(run([{ type: 'online' }], [], opening)).toBe(opening);
   });
 

@@ -27,12 +27,12 @@ function troubleOf(error: unknown, now: number): LookupTrouble {
   if (error.kind === 'burst') return { kind: 'burst', until: now + (error.retryAfterSeconds ?? DEFAULT_RETRY_SECONDS) * 1_000 };
   if (error.kind === 'daily' || error.kind === 'offline') return { kind: error.kind };
   if (error.kind === 'validation') return { kind: 'validation', message: parcelLinkErrorKey(error) };
-  return { kind: 'server' };
+  return { kind: error.down?.unanswered ? 'unanswered' : 'server' };
 }
 
 /** A lookup's trouble as `parcel-lookup` names it, in the words of every failed Add ([ANALYTICS.md](../../../docs/ANALYTICS.md)). */
 const WHY: Record<LookupTrouble['kind'], AddFailure> = {
-  burst: 'limit', daily: 'limit', offline: 'offline', server: 'server', verification: 'check', validation: 'refused',
+  burst: 'limit', daily: 'limit', offline: 'offline', unanswered: 'offline', server: 'server', verification: 'check', validation: 'refused',
 };
 
 const still = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;

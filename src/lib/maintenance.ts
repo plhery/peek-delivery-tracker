@@ -9,6 +9,32 @@
 export interface MaintenanceNotice {
   planned: boolean;
   backAround: string | null;
+  /** Nothing answered, neither the server nor anything in its place: the notice speaks of the connection instead. */
+  unanswered?: true;
+}
+
+/** The server is down, and nothing says whether that was announced. */
+export const UNANNOUNCED: MaintenanceNotice = { planned: false, backAround: null };
+/**
+ * No answer came at all while the device says it is online. Peek's server behind Cloudflare is answered for when it is
+ * down, so this is the reader's own line, as far as anyone can tell.
+ */
+export const UNANSWERED: MaintenanceNotice = { planned: false, backAround: null, unanswered: true };
+
+/**
+ * The notice to show once another request failed. A request lost on its way says nothing of a maintenance something
+ * answered about before; an answer in the server's place, or an announcement, replaces what was only a silence.
+ */
+export function nextNotice(current: MaintenanceNotice | null, heard: MaintenanceNotice): MaintenanceNotice {
+  return !current || heard.planned || (current.unanswered && !heard.unanswered) ? heard : current;
+}
+
+/**
+ * The notice once `/maintenance.json` answered. The edge answers it without the server, so on its own "nothing
+ * announced" is no sign that the server is down: a silence stays one.
+ */
+export function noticeFromEdge(current: MaintenanceNotice, edge: MaintenanceNotice): MaintenanceNotice {
+  return edge.planned || !current.unanswered ? edge : current;
 }
 
 /** Statuses a proxy or Cloudflare answers with for a server that does not answer itself. */
@@ -56,7 +82,7 @@ export function pageServerDown(response: Pick<Response, 'status' | 'headers'>): 
   return DOWN_STATUSES.has(response.status) || response.headers.has('X-Maintenance');
 }
 
-/** Whether the device says it is online: a request that got no answer while it is means the server is down. */
+/** Whether the device says it is online. A request that got no answer while it is may still be the line's fault. */
 export function deviceOnline(): boolean {
   return typeof navigator === 'undefined' || navigator.onLine !== false;
 }
@@ -69,15 +95,29 @@ export function unanswered(error: unknown): boolean {
   return !!error && typeof error === 'object' && (error as { name?: unknown }).name === 'AuthRetryableFetchError';
 }
 
-/** The server is down: a failure the list, the parcel page and the apps say calmly, keeping what they show. */
+/** Whether nothing answered at all, rather than something in the sign-in server's place (`unanswered` counts both). */
+export function noAnswerAtAll(error: unknown): boolean {
+  return unanswered(error) && !DOWN_STATUSES.has(Number((error as { status?: unknown }).status));
+}
+
+/** The server is down, or nothing answered: a failure said calmly, keeping what is shown. */
 export class ServerDownError extends Error {
+  /** Nothing answered: the notice speaks of the connection. */
+  readonly unanswered: boolean;
+
   constructor(
     readonly retryAfterMs: number,
     readonly maintenance: MaintenanceNotice | null = null,
-    options?: { cause?: unknown },
+    { unanswered: silent = false, ...options }: { cause?: unknown; unanswered?: boolean } = {},
   ) {
-    super('Peek is down for maintenance', options);
+    super(silent ? 'Peek did not answer' : 'Peek is down for maintenance', options);
     this.name = 'ServerDownError';
+    this.unanswered = silent;
+  }
+
+  /** What the failure says by itself. */
+  get notice(): MaintenanceNotice {
+    return this.maintenance ?? (this.unanswered ? UNANSWERED : UNANNOUNCED);
   }
 }
 
@@ -100,5 +140,17 @@ export async function readMaintenance(signal?: AbortSignal, request: typeof fetc
     return announcedMaintenance(body) ?? ('planned' in body ? notice(body) : null);
   } catch {
     return null;
+  }
+}
+
+/**
+ * Whether the server is what is down, for a page that only knows it could not be loaded: its health check says so, or
+ * something answers it in the server's place. No answer is the reader's line.
+ */
+export async function healthSaysDown(request: typeof fetch = (input, init) => fetch(input, init)): Promise<boolean> {
+  try {
+    return pageServerDown(await request('/health', { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10_000) }));
+  } catch {
+    return false;
   }
 }

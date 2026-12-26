@@ -53,6 +53,8 @@ export type LookupTrouble =
   /** No lookups are left today without an account. */
   | { kind: 'daily' }
   | { kind: 'offline' }
+  /** No answer came, though the device says it is online. */
+  | { kind: 'unanswered' }
   | { kind: 'server' }
   /** The browser check failed; `reason` says why, for usage counts only. */
   | { kind: 'verification'; reason?: VerificationReason }
@@ -480,7 +482,7 @@ export function lookupStep(
     case 'cooled':
       return state.trouble?.kind === 'burst' ? { ...state, trouble: null } : state;
     case 'online':
-      return state.trouble?.kind === 'offline' ? { ...state, trouble: null } : state;
+      return state.trouble?.kind === 'offline' || state.trouble?.kind === 'unanswered' ? { ...state, trouble: null } : state;
     case 'pasteFailed':
       return { ...state, paste: event.reason };
   }

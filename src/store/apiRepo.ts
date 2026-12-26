@@ -5,7 +5,7 @@ import { ApiAuthenticationError, authenticatedFetch, type ApiAuth } from '../lib
 import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
-import { announcedMaintenance, deviceOnline, ServerDownError, serverDown, unanswered } from '../lib/maintenance';
+import { announcedMaintenance, deviceOnline, noAnswerAtAll, ServerDownError, serverDown, unanswered } from '../lib/maintenance';
 import type {
   ApiAddPackageFileResponse,
   ApiCreatePackageResponse,
@@ -436,8 +436,8 @@ async function apiRequest<T>(path: string, auth: ApiAuth | undefined, init?: Req
   try {
     response = await authenticatedFetch(path, auth, named.tag ? { ...init, headers: { 'If-None-Match': named.tag } } : init);
   } catch (error) {
-    // No answer while the device is online, or no new token from a sign-in server that is down: the server is down.
-    if (unanswered(error) && deviceOnline() && !init?.signal?.aborted) throw new ServerDownError(0, null, { cause: error });
+    // No answer while the device is online is the line's fault; no new token from a sign-in server that is down, the server's.
+    if (unanswered(error) && deviceOnline() && !init?.signal?.aborted) throw new ServerDownError(0, null, { cause: error, unanswered: noAnswerAtAll(error) });
     throw error;
   }
   if (response.status === 304 && named.payload !== undefined) return named.payload;

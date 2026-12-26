@@ -22,7 +22,7 @@ import { authenticatedFetch, type ApiAuth } from '../lib/apiClient';
 import { isDemoBuild } from '../lib/buildMode';
 import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { devicePostcodeHeaders } from '../lib/devicePostcode';
-import { announcedMaintenance, deviceOnline, serverDown, unanswered, type MaintenanceNotice } from '../lib/maintenance';
+import { announcedMaintenance, deviceOnline, serverDown, UNANNOUNCED, UNANSWERED, unanswered } from '../lib/maintenance';
 import { catalogCode, catalogReaders } from '../lib/catalogCode';
 import { ENTRY_HINT_ATTRIBUTE } from '../lib/entryHintConfig';
 import { laterCode } from '../lib/laterCode';
@@ -57,12 +57,10 @@ const OWNER_KEY = /^[A-Za-z0-9_-]{43}$/;
 const REQUEST_TIMEOUT_MS = 30_000;
 /** When a refusal names no delay. */
 const DEFAULT_RETRY_SECONDS = 60;
-/** The server is down, and nothing says whether that was announced. */
-const UNANNOUNCED: MaintenanceNotice = { planned: false, backAround: null };
 
-/** A request that got no answer: the device is offline, or, while it is online, the server is down. */
+/** A request that got no answer: the device is offline, or its line failed while it says it is online. */
 function noAnswer(cause: unknown): ParcelLinkError {
-  return deviceOnline() ? new ParcelLinkError('server', { down: UNANNOUNCED, cause }) : new ParcelLinkError('offline', { cause });
+  return deviceOnline() ? new ParcelLinkError('server', { down: UNANSWERED, cause }) : new ParcelLinkError('offline', { cause });
 }
 
 function retryAfterSeconds(response: Response): number | null {

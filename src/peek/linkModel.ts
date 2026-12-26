@@ -171,7 +171,8 @@ export interface ParcelLinkReadOptions {
  * - `validation`: the server refused the input; `guidance` names the advice when the app has some.
  * - `offline`: the request never got an answer, and the device says it is offline.
  * - `server`: the service is in trouble, or answered something unreadable. `down` is set when the server is down for
- *   maintenance rather than failing: no answer while the device is online, or a proxy's or Cloudflare's in its place.
+ *   maintenance rather than failing: a proxy or Cloudflare answers in its place. It is `UNANSWERED` when nothing
+ *   answered while the device says it is online: the words are about the connection.
  */
 export type ParcelLinkErrorKind = 'unavailable' | 'stopped' | 'full' | 'unconfigured' | 'burst' | 'daily' | 'refused' | 'validation' | 'offline' | 'server';
 
@@ -207,7 +208,7 @@ const FALLBACK_MESSAGES: Record<ParcelLinkErrorKind, MessageKey> = {
 
 /** The message to show for a failed link request: the server's guidance when it has one, else the kind's own. */
 export function parcelLinkErrorKey(error: unknown): MessageKey {
-  if (error instanceof ParcelLinkError) return error.down ? 'maintenance.short' : error.guidance ?? FALLBACK_MESSAGES[error.kind];
+  if (error instanceof ParcelLinkError) return error.down ? (error.down.unanswered ? 'error.connection' : 'maintenance.short') : error.guidance ?? FALLBACK_MESSAGES[error.kind];
   return userErrorKey(error) ?? 'error.generic';
 }
 

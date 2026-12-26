@@ -777,7 +777,8 @@ describe('FrontDoor', () => {
   });
 
   it.each([
-    [new ParcelLinkError('server'), 'Peek couldn’t look it up', 'Try again', 'server'],
+    [new ParcelLinkError('server'), 'Peek couldn’t look it upSomething went wrong on Peek’s side.', 'Try again', 'server'],
+    [new ParcelLinkError('server', { down: { planned: false, backAround: null, unanswered: true } }), 'Peek couldn’t look it upCheck your internet connection and try again.', 'Try again', 'offline'],
     [new ParcelLinkError('validation', { guidance: 'error.trackingNumber' }), 'Check the tracking number and selected carrier, then try again.', 'Track', 'refused'],
     [new Error('unexpected'), 'Peek couldn’t look it up', 'Try again', 'server'],
   ])('explains a failed lookup, counts why and loses nothing: %s', async (error, message, button, why) => {

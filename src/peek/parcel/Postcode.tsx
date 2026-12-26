@@ -123,8 +123,8 @@ export function PostcodeSheet({ linkId, ownerKey, request, provider, trackingNum
       const until = new Date(now.getTime() + (reason.retryAfterSeconds ?? 60) * 1_000);
       return t('link.postcode.tries', { time: localizedClockTime(until, languageTag, use24HourTime) });
     }
-    // The service is in trouble: later.
-    if (reason instanceof ParcelLinkError && reason.kind === 'server') return t('link.postcode.unreachable', { carrier: name });
+    // The service is in trouble: later. A line that failed is said as such below.
+    if (reason instanceof ParcelLinkError && reason.kind === 'server' && !reason.down?.unanswered) return t('link.postcode.unreachable', { carrier: name });
     const key: MessageKey = parcelLinkErrorKey(reason);
     return t(key === 'error.trackingNumber' ? 'error.postcode' : key);
   }

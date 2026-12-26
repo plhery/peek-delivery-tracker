@@ -261,20 +261,20 @@ object DeliveryWidgetTimeline {
  */
 object DeliveryWidgetPictures {
     /** Changes whenever the pictures are drawn differently, so that the ones already drawn are drawn again. */
-    const val version = 3
+    const val version = 4
 
     /**
      * How a route is drawn for each size of widget. A route is no bigger than the smallest widget it goes in, which
      * shows it as wide as the card. `ceiling` and `floor` are where the card's top row ends and its words start, which
-     * Pip stays between; `fade` is where the route fades in from under the top row, so that a line from far away does
-     * not cross the mark.
+     * Pip stays between; `fade` is where the route fades in, from right under the mark, so that a line from far away
+     * does not cross the carrier's name.
      */
     data class Frame(val size: Size, val insets: EdgeInsets, val ceiling: Double, val floor: Double, val fade: ClosedFloatingPointRange<Double>)
 
     fun frame(of: DeliveryWidgetPicture): Frame = when (of) {
-        DeliveryWidgetPicture.Half -> Frame(Size(162.0, 76.0), EdgeInsets(top = 30.0, leading = 12.0, bottom = 12.0, trailing = 12.0), 26.0, 70.0, 14.0..32.0)
-        DeliveryWidgetPicture.Wide -> Frame(Size(364.0, 104.0), EdgeInsets(top = 36.0, leading = 16.0, bottom = 22.0, trailing = 16.0), 34.0, 96.0, 18.0..40.0)
-        else -> Frame(Size(170.0, 104.0), EdgeInsets(top = 36.0, leading = 14.0, bottom = 22.0, trailing = 14.0), 34.0, 84.0, 18.0..40.0)
+        DeliveryWidgetPicture.Half -> Frame(Size(162.0, 76.0), EdgeInsets(top = 30.0, leading = 12.0, bottom = 12.0, trailing = 12.0), 26.0, 70.0, 23.0..32.0)
+        DeliveryWidgetPicture.Wide -> Frame(Size(364.0, 104.0), EdgeInsets(top = 36.0, leading = 16.0, bottom = 22.0, trailing = 16.0), 34.0, 96.0, 31.0..40.0)
+        else -> Frame(Size(170.0, 104.0), EdgeInsets(top = 36.0, leading = 14.0, bottom = 22.0, trailing = 14.0), 34.0, 84.0, 31.0..40.0)
     }
 
     /**

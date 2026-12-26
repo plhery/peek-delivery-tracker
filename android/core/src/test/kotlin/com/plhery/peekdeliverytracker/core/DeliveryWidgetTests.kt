@@ -147,6 +147,8 @@ class DeliveryWidgetTests {
             val frame = DeliveryWidgetPictures.frame(shape)
             assertTrue("$shape", frame.ceiling < frame.floor && frame.floor <= frame.size.height)
             assertTrue("$shape", frame.fade.start < frame.ceiling + 8 && frame.fade.endInclusive <= frame.insets.top + 4)
+            // A line from far away ends under the card's mark: its margin, then the mark's height.
+            assertTrue("$shape", frame.fade.start >= if (shape == DeliveryWidgetPicture.Half) 10.0 + 13.0 else 16.0 + 15.0)
         }
         val card = card("named")
         assertEquals("named-half-dark.png", DeliveryWidgetPicture.Half.file(card, dark = true, File("x")).name)

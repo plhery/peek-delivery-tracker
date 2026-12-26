@@ -1072,6 +1072,8 @@ extension ParcelRouteTests {
             let image = try XCTUnwrap(UIImage(contentsOfFile: shape.file(of: card, dark: true, in: folder).path))
             let frame = DeliveryWidgetPictures.frame(of: shape)
             XCTAssertEqual(image.size.width * image.scale, frame.size.width * DeliveryWidgetPictures.scale, accuracy: 1)
+            // A line from far away ends under the card's mark: its margin, then the mark's height.
+            XCTAssertGreaterThanOrEqual(frame.fade.lowerBound, shape == .half ? 10 + 13 : 16 + 15, "\(shape)")
             // The card's words start under Pip.
             if let pipFloor = shape.pipFloor { XCTAssertEqual(frame.size.width * pipFloor, frame.floor, accuracy: 0.001) }
         }

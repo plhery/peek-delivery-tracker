@@ -14,7 +14,7 @@ import AppKit
 @MainActor
 enum DeliveryWidgetPictures {
     /// Changes whenever the pictures are drawn differently, so that the ones already drawn are drawn again.
-    private static let version = 3
+    private static let version = 4
 
     /// How a route is drawn for each size of widget. A route is no bigger than the smallest widget it goes in, which
     /// shows it as wide as the card: an image larger than its widget is not shown.
@@ -24,7 +24,7 @@ enum DeliveryWidgetPictures {
         /// Where the card's top row ends and its words start, which Pip stays between.
         let ceiling: CGFloat
         let floor: CGFloat
-        /// Where the route fades in from under the top row, so that a line from far away does not cross the mark.
+        /// Where the route fades in, from right under the mark, so that a line from far away does not cross the carrier's name.
         let fade: ClosedRange<CGFloat>
     }
 
@@ -32,13 +32,13 @@ enum DeliveryWidgetPictures {
         switch picture {
         case .half:
             Frame(size: CGSize(width: 162, height: 76), insets: EdgeInsets(top: 30, leading: 12, bottom: 12, trailing: 12),
-                  ceiling: 26, floor: 70, fade: 14...32)
+                  ceiling: 26, floor: 70, fade: 23...32)
         case .wide:
             Frame(size: CGSize(width: 364, height: 104), insets: EdgeInsets(top: 36, leading: 16, bottom: 22, trailing: 16),
-                  ceiling: 34, floor: 96, fade: 18...40)
+                  ceiling: 34, floor: 96, fade: 31...40)
         default:
             Frame(size: CGSize(width: 170, height: 104), insets: EdgeInsets(top: 36, leading: 14, bottom: 22, trailing: 14),
-                  ceiling: 34, floor: 84, fade: 18...40)
+                  ceiling: 34, floor: 84, fade: 31...40)
         }
     }
 

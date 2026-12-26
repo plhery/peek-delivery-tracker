@@ -65,10 +65,12 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.LongWaitShown
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.SentBackShown
+import com.plhery.peekdeliverytracker.core.ToPickupPointShown
 import com.plhery.peekdeliverytracker.core.WorldAtlas
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
@@ -867,6 +869,60 @@ class LivePassTest {
         assertEquals(0, source.actions.count { it == "parcel-collect-by-shown" })
         CollectByShown.reset()
     }
+
+    // As src/components/ParcelDetail.toPoint.test.tsx and ParcelDetail.longWait.test.tsx.
+
+    @Test
+    fun aRoundToAPickupPointSaysSoOnItsCardAndItsPageCountedOnce() {
+        ToPickupPointShown.reset()
+        val chocolate = DemoCards.toPickupPoint()
+        show(parcels = DemoCards.parcels().map { if (it.label == chocolate.label) chocolate else it })
+        assertTrue(says(chocolate.label, "On its way to the pickup point"))
+        assertFalse(says(chocolate.label, "Out for delivery"))
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.runOnUiThread { deliveries.navigator.open(chocolate.id) }
+        settle()
+        node(PAGE_STATUS).assertTextEquals("On its way to the pickup point")
+        // The rail's step says so too, for a reader who hears it.
+        val rail = SemanticsMatcher("a journey rail") { it.config.getOrNull(SemanticsProperties.StateDescription).orEmpty().endsWith("On its way to the pickup point") }
+        assertTrue(compose.onAllNodes(rail).fetchSemanticsNodes().isNotEmpty())
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-to-point-shown" })
+        ToPickupPointShown.reset()
+    }
+
+    @Test
+    fun aParcelLongAtItsPickupPointSaysSinceWhenOnItsPageAloneCountedOnce() {
+        LongWaitShown.reset()
+        show(parcels = longWaiting())
+        assertFalse(says("New trainers", "aiting since"))
+        assertEquals(0, source.actions.count { it == "parcel-long-wait-shown" })
+        open("New trainers")
+        node(PAGE_LONG_WAIT).assertTextEquals("Waiting since Fri 2 Oct. It may have gone back to the sender.")
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-long-wait-shown" })
+        LongWaitShown.reset()
+    }
+
+    @Test
+    fun aCopyNoLongerUpdatedDoesNotSaySinceWhenItWaits() {
+        LongWaitShown.reset()
+        val parcels = longWaiting()
+        val trainers = parcels.first { it.label.startsWith("New trainers") }
+        show(session = AuthenticationState.Welcome, parcels = parcels) {
+            isGuest = true
+            frozen = setOf(trainers.id)
+        }
+        compose.runOnUiThread { deliveries.navigator.open(trainers.id) }
+        settle()
+        assertTrue(exists(PAGE_STATUS))
+        assertFalse(exists(PAGE_LONG_WAIT))
+        assertEquals(0, source.actions.count { it == "parcel-long-wait-shown" })
+        LongWaitShown.reset()
+    }
+
+    /** The demo's parcels, the trainers at their pickup point since 2 October. */
+    private fun longWaiting(): List<Parcel> = DemoCards.parcels().map { if (it.label.startsWith("New trainers")) DemoCards.longWaiting() else it }
 
     // A return in progress.
 

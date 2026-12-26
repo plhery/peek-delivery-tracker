@@ -133,6 +133,7 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.earlyGiftWords
 import com.plhery.peekdeliverytracker.core.gift
 import com.plhery.peekdeliverytracker.core.giftDetail
+import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
@@ -1050,6 +1051,8 @@ private fun SharedParcelCard(
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
     CollectByCounted(parcel, named = true, source::action)
+    val longWait = if (gift) null else localizer.parcelLongWait(parcel, now())
+    LongWaitCounted(parcel, named = longWait != null, source::action)
     ReturningCounted(parcel, source::action)
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()
@@ -1179,6 +1182,13 @@ private fun SharedParcelCard(
                             textAlign = textAlign,
                         )
                     }
+                    // At its pickup point for three weeks without a word from its carrier: since when, under the point's name.
+                    longWait?.let {
+                        Text(
+                            it, Modifier.checkSweep(check.sweeping).testTag(LINK_LONG_WAIT),
+                            color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign,
+                        )
+                    }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     if (checkLine != null && check != ParcelCheck.Checking) {
                         Text(
@@ -1273,7 +1283,7 @@ private fun SharedParcelCard(
             }
             JourneyRail(
                 parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage,
-                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack,
+                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack, toPoint = parcel.goesToPickupPoint,
             )
         }
     }
@@ -1771,6 +1781,7 @@ const val LINK_STATUS = "parcelLink.status"
 const val LINK_CHECK = "parcelLink.check"
 const val LINK_FLAG = "parcelLink.flag"
 const val LINK_DETAIL = "parcelLink.detail"
+const val LINK_LONG_WAIT = "parcelLink.longWait"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_CARRIER_SAYS = "parcelLink.carrierSays"

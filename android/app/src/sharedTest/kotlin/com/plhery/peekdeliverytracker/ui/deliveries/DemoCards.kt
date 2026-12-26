@@ -21,6 +21,8 @@ import com.plhery.peekdeliverytracker.core.api.PeekAi
 import com.plhery.peekdeliverytracker.core.api.PeekAiSays
 import com.plhery.peekdeliverytracker.core.api.PeekAiWhy
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
 import com.plhery.peekdeliverytracker.ui.map.MapScenes
@@ -83,6 +85,21 @@ object DemoCards {
      */
     fun doubted(language: AppLanguage = AppLanguage.En): Parcel = parcel("35mm film rolls", language).let { rolls ->
         rolls.copy(peekAi = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Label, sure = 0.62, carrierDay = rolls.expectedDelivery?.take(10)))
+    }
+
+    /** The demo's parcel out for delivery, whose carrier says its round goes to a shop or a locker. */
+    fun toPickupPoint(language: AppLanguage = AppLanguage.En): Parcel =
+        parcels(language).first { it.currentStage == TrackingStage.OutForDelivery && it.archivedAt == null }.copy(roundToPickupPoint = true)
+
+    /** The trainers at their pickup point since 2 October, with no word from their carrier after it. */
+    fun longWaiting(language: AppLanguage = AppLanguage.En): Parcel {
+        val trainers = parcel("New trainers", language)
+        val arrived = trainers.trackingEvents.maxBy { DateParser.date(it.occurredAt)!! }
+        val earlier = Duration.between(Instant.parse("2026-10-02T09:00:00Z"), DateParser.date(arrived.occurredAt)!!)
+        return trainers.copy(
+            waitingScan = arrived.id,
+            trackingEvents = trainers.trackingEvents.map { it.copy(occurredAt = DateParser.isoString(DateParser.date(it.occurredAt)!!.minus(earlier))) },
+        )
     }
 
     /**

@@ -91,6 +91,7 @@ import com.plhery.peekdeliverytracker.core.CarrierTrouble
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
+import com.plhery.peekdeliverytracker.core.TO_PICKUP_POINT_KEY
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -382,7 +383,7 @@ private fun stillAhead(parcel: Parcel, time: Instant): Boolean {
  * route written in advance reaches ([com.plhery.peekdeliverytracker.core.writtenAheadStep]), are dashed in `tint` at
  * 45 %, 4 on and 3 off, never filled: no real scan. TalkBack reads it as one element: "Delivery progress", and the step.
  * Of a parcel on its way back to its sender (`returning`) the rail stops where the parcel was, and says so, or that it was
- * sent back (`sentBack`).
+ * sent back (`sentBack`); of one whose round goes to a pickup point (`toPoint`), it says that.
  */
 @Composable
 fun JourneyRail(
@@ -394,6 +395,7 @@ fun JourneyRail(
     written: TrackingStage? = null,
     returning: Boolean = false,
     sentBack: Boolean = false,
+    toPoint: Boolean = false,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -405,6 +407,7 @@ fun JourneyRail(
     val word = when {
         sentBack -> SENT_BACK_KEY
         returning -> "stage.returning"
+        toPoint -> TO_PICKUP_POINT_KEY
         else -> stage?.localizationKey ?: "status.pending"
     }
     val step = localizer.text("progress.step", mapOf("step" to current + 1, "total" to steps, "stage" to localizer.text(word)))

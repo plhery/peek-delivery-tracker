@@ -765,12 +765,14 @@ class Localizer(
 
     /**
      * The status line, which names the carrier a parcel waits for, and the day of a delivery round that is over with no
-     * scan since ([roundOverDay]): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
+     * scan since ([roundOverDay]): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec", "Left for the pickup point
+     * on Fri 4 Dec".
      */
     fun parcelStatus(parcel: Parcel, now: Instant = AppClock.now()): String {
         val key = parcel.displayStatus.key
-        val roundDay = if (key == TrackingStage.OutForDelivery.localizationKey) parcel.roundOverDay(now) else null
-        if (roundDay != null) return text("status.outForDeliveryOn", mapOf("when" to datePhrase(deliveryDate(roundDay, now))))
+        val over = ROUND_OVER_KEYS[key]
+        val roundDay = if (over != null) parcel.roundOverDay(now) else null
+        if (over != null && roundDay != null) return text(over, mapOf("when" to datePhrase(deliveryDate(roundDay, now))))
         val named = parcel.awaitedCarrier.takeIf { key == "status.waitingFor" } ?: return text(key)
         return text(key, mapOf("carrier" to CarrierCatalog.shared.info(named, language).displayName))
     }
@@ -883,6 +885,16 @@ class Localizer(
             day == today.plusDays(1) -> text("parcel.collectTomorrow")
             else -> text("parcel.collectBy", mapOf("date" to shortDate(day.atStartOfDay(zone).toInstant(), now)))
         }
+    }
+
+    /**
+     * "Waiting since Fri 30 Oct. It may have gone back to the sender.", for a parcel at its pickup point whose carrier has
+     * said nothing more for three weeks ([Parcel.waitingScan]), on its page alone, as the web's `longWaitLine`.
+     */
+    fun parcelLongWait(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        if (parcel.isArchived || parcel.currentStage != TrackingStage.ReadyForPickup) return null
+        val since = parcel.trackingEvents.firstOrNull { it.id == parcel.waitingScan }?.displayDate ?: return null
+        return text("link.waitingSince", mapOf("date" to shortDate(since, now)))
     }
 
     /**

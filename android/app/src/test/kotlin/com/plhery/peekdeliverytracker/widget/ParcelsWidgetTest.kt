@@ -44,6 +44,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetStage
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
+import com.plhery.peekdeliverytracker.core.TO_PICKUP_POINT_KEY
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.listDay
 import com.plhery.peekdeliverytracker.core.listLine
@@ -799,9 +800,9 @@ class ParcelsWidgetTest {
 
     /**
      * At the largest text, in three cells by two and on its side, a parcel's stage fits its row in every language, a
-     * return in progress and a parcel sent back among them, with or without the new-update dot: in the app's words where they fit at the line's least size, else in the widget's
-     * shorter ones. Portuguese's "Pronta para levantamento" takes them at the default size too, and keeps its own where
-     * the row has room.
+     * return in progress, a parcel sent back and a round to a pickup point among them, with or without the new-update dot:
+     * in the app's words where they fit at the line's least size, else in the widget's shorter ones. Portuguese's "Pronta
+     * para levantamento" takes them at the default size too, and keeps its own where the row has room.
      */
     @Test
     fun aStageTooLongForItsRowTakesItsShorterWords() {
@@ -813,7 +814,8 @@ class ParcelsWidgetTest {
             val list = sampleList(language)
             for (size in listOf(LIST_THREE_BY_TWO, LAUNCHER_ON_ITS_SIDE)) {
                 val layout = sections(list, size, type).layout
-                for ((stage, key) in TrackingStage.entries.map { it to it.localizationKey } + listOf("stage.returning", SENT_BACK_KEY).map { TrackingStage.Returned to it }) {
+                val others = listOf(TrackingStage.Returned to "stage.returning", TrackingStage.Returned to SENT_BACK_KEY, TrackingStage.OutForDelivery to TO_PICKUP_POINT_KEY)
+                for ((stage, key) in TrackingStage.entries.map { it to it.localizationKey } + others) {
                     for (newUpdate in listOf(null, true)) {
                         val parcel = staged(list, copy, stage, key).copy(newUpdate = newUpdate)
                         val (line, points, room) = drawnLine(parcel, layout)

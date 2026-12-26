@@ -134,6 +134,38 @@ class ParcelLogicFormattingTests {
         assertNull(localizer.giftDetail(shared, opened = false, now = on("2026-12-22")))
     }
 
+    /** As src/peek/parcel/summary.ts `longWaitLine`: since when a parcel waits at its pickup point, from the scan the server names. */
+    @Test
+    fun aParcelLongAtItsPickupPointSaysSinceWhenItWaits() {
+        val now = Instant.parse("2026-12-26T11:00:00Z")
+        val localizer = Localizer(AppLanguage.En)
+        val id = UUID.randomUUID()
+        val arrived = event(id, TrackingStage.ReadyForPickup, "2026-10-30T11:00:00Z")
+        val waiting = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, "2026-10-29T11:00:00Z"), arrived)).copy(waitingScan = arrived.id)
+        assertEquals("Waiting since Fri 30 Oct. It may have gone back to the sender.", localizer.parcelLongWait(waiting, now))
+        assertEquals(
+            "Wartet seit Fr 30. Okt auf Abholung. Vielleicht ging das Paket schon zurück an den Absender.",
+            Localizer(AppLanguage.De).parcelLongWait(waiting, now),
+        )
+
+        assertNull("The server names no scan", localizer.parcelLongWait(waiting.copy(waitingScan = null), now))
+        assertNull("The scan isn't among its own", localizer.parcelLongWait(waiting.copy(waitingScan = UUID.randomUUID()), now))
+        assertNull(localizer.parcelLongWait(waiting.copy(archivedAt = "2026-12-22T09:00:00Z"), now))
+        val collected = waiting.copy(trackingEvents = waiting.trackingEvents + event(id, TrackingStage.Delivered, "2026-12-22T09:00:00Z"))
+        assertNull(localizer.parcelLongWait(collected, now))
+
+        // Through a link it is a line of its own: the pickup point's stays as it is.
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = waiting.trackingNumber, label = "", carrier = waiting.carrier, createdAt = waiting.createdAt,
+                syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(pickupPoint = "Kiosk"), notificationsMuted = false,
+                trackingEvents = waiting.trackingEvents, waitingScan = arrived.id,
+            ),
+        )
+        assertEquals("Waiting since Fri 30 Oct. It may have gone back to the sender.", localizer.parcelLongWait(shared, now))
+        assertEquals("Kiosk", localizer.sharedParcelDetail(shared, now))
+    }
+
     @Test
     fun completionDatesUseRelativeLabelsForFinalEvents() {
         val localizer = Localizer(AppLanguage.En)

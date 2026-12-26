@@ -2131,7 +2131,8 @@
     "widget.stage.registered": "Label made",
     "widget.stage.returned": "Returned",
     "widget.stage.returning": "Returning",
-    "widget.stage.sent_back": "Sent back"
+    "widget.stage.sent_back": "Sent back",
+    "widget.stage.to_pickup_point": "On its way"
   },
   "de": {
     "account.actionFailed": "Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.",
@@ -4265,7 +4266,8 @@
     "widget.stage.registered": "Angekündigt",
     "widget.stage.returned": "Retoure",
     "widget.stage.returning": "Geht zurück",
-    "widget.stage.sent_back": "Ging zurück"
+    "widget.stage.sent_back": "Ging zurück",
+    "widget.stage.to_pickup_point": "Unterwegs"
   },
   "fr": {
     "account.actionFailed": "Impossible de terminer cette action. Réessaie.",
@@ -6399,7 +6401,8 @@
     "widget.stage.registered": "Étiqueté",
     "widget.stage.returned": "Retourné",
     "widget.stage.returning": "En retour",
-    "widget.stage.sent_back": "Renvoyé"
+    "widget.stage.sent_back": "Renvoyé",
+    "widget.stage.to_pickup_point": "En route"
   },
   "it": {
     "account.actionFailed": "Impossibile completare questa operazione. Riprova.",
@@ -8533,7 +8536,8 @@
     "widget.stage.registered": "Etichettato",
     "widget.stage.returned": "Restituito",
     "widget.stage.returning": "In rientro",
-    "widget.stage.sent_back": "Rispedito"
+    "widget.stage.sent_back": "Rispedito",
+    "widget.stage.to_pickup_point": "In viaggio"
   },
   "es": {
     "account.actionFailed": "No se ha podido completar la acción. Inténtalo de nuevo.",
@@ -10667,7 +10671,8 @@
     "widget.stage.registered": "Etiquetado",
     "widget.stage.returned": "Devuelto",
     "widget.stage.returning": "Volviendo",
-    "widget.stage.sent_back": "De vuelta"
+    "widget.stage.sent_back": "De vuelta",
+    "widget.stage.to_pickup_point": "En camino"
   },
   "pt": {
     "account.actionFailed": "Não foi possível concluir a ação. Tenta novamente.",
@@ -12801,7 +12806,8 @@
     "widget.stage.registered": "Etiquetada",
     "widget.stage.returned": "Devolvida",
     "widget.stage.returning": "A voltar",
-    "widget.stage.sent_back": "De volta"
+    "widget.stage.sent_back": "De volta",
+    "widget.stage.to_pickup_point": "A caminho"
   },
   "pt-br": {
     "account.actionFailed": "Não foi possível concluir esta ação. Tente novamente.",
@@ -14935,7 +14941,8 @@
     "widget.stage.registered": "Etiquetada",
     "widget.stage.returned": "Devolvida",
     "widget.stage.returning": "Voltando",
-    "widget.stage.sent_back": "De volta"
+    "widget.stage.sent_back": "De volta",
+    "widget.stage.to_pickup_point": "A caminho"
   },
   "pl": {
     "account.actionFailed": "Nie udało się wykonać tej czynności. Spróbuj ponownie.",
@@ -17069,7 +17076,8 @@
     "widget.stage.registered": "Utworzona",
     "widget.stage.returned": "Zwrócona",
     "widget.stage.returning": "Wraca",
-    "widget.stage.sent_back": "Odesłana"
+    "widget.stage.sent_back": "Odesłana",
+    "widget.stage.to_pickup_point": "W drodze"
   },
   "ru": {
     "account.actionFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
@@ -19203,7 +19211,8 @@
     "widget.stage.registered": "Оформлена",
     "widget.stage.returned": "Вернулась",
     "widget.stage.returning": "Едет назад",
-    "widget.stage.sent_back": "Ушла назад"
+    "widget.stage.sent_back": "Ушла назад",
+    "widget.stage.to_pickup_point": "В пути"
   },
   "zh": {
     "account.actionFailed": "无法完成此操作，请重试。",
@@ -21337,7 +21346,8 @@
     "widget.stage.registered": "已生成面单",
     "widget.stage.returned": "已退回",
     "widget.stage.returning": "退回中",
-    "widget.stage.sent_back": "已寄回"
+    "widget.stage.sent_back": "已寄回",
+    "widget.stage.to_pickup_point": "运往取件点"
   },
   "uk": {
     "account.actionFailed": "Не вдалося виконати дію. Спробуйте ще раз.",
@@ -23471,6 +23481,7 @@
     "widget.stage.registered": "Оформлена",
     "widget.stage.returned": "Повернута",
     "widget.stage.returning": "Вертається",
-    "widget.stage.sent_back": "Їде назад"
+    "widget.stage.sent_back": "Їде назад",
+    "widget.stage.to_pickup_point": "У дорозі"
   }
 }

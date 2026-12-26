@@ -57,12 +57,14 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.LongWaitShown
 import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.PeekAiDoubtShown
 import com.plhery.peekdeliverytracker.core.ShopShown
+import com.plhery.peekdeliverytracker.core.ToPickupPointShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
@@ -123,6 +125,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FOLLOW
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_GIFT_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_GIFT_NOTE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_LOADING
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_LONG_WAIT
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING_CLOSE
@@ -1320,6 +1323,44 @@ class ParcelLinkSheetTest {
         assertTrue(shows("ollect by Wed 4 Nov"))
         assertEquals(1, links.actions.count { it == "parcel-collect-by-shown" })
         CollectByShown.reset()
+    }
+
+    /** A gift says no more than when it arrives: neither line, and nothing counted. */
+    @Test
+    fun aLinkSaysItsRoundGoesToAPickupPointAndSinceWhenItWaitsEachCountedOnceAndAGiftNeither() {
+        ToPickupPointShown.reset()
+        LongWaitShown.reset()
+        val waitingId = "waiting"
+        fun PublicParcelResponse.at(stage: TrackingStage, occurredAt: String) = copy(
+            parcel = parcel.trackingEvents.first().copy(stage = stage, occurredAt = occurredAt).let { scan ->
+                parcel.copy(
+                    trackingEvents = listOf(scan), roundToPickupPoint = true.takeIf { stage == TrackingStage.OutForDelivery },
+                    waitingScan = scan.id.takeIf { stage == TrackingStage.ReadyForPickup },
+                )
+            },
+        )
+        show(
+            FakeParcelLinks().apply {
+                read = { id, _ ->
+                    when (id) {
+                        giftId -> LinkFixtures.wrappedGift().at(TrackingStage.ReadyForPickup, "2026-10-02T09:00:00Z")
+                        waitingId -> LinkFixtures.viewer().at(TrackingStage.ReadyForPickup, "2026-10-02T09:00:00Z")
+                        else -> LinkFixtures.viewer().at(TrackingStage.OutForDelivery, "2026-10-29T08:00:00Z")
+                    }
+                }
+            },
+        )
+        open()
+        assertTrue(shows("On its way to the pickup point"))
+        assertFalse(exists(LINK_LONG_WAIT))
+        open(waitingId)
+        compose.onNodeWithTag(LINK_LONG_WAIT).assertTextEquals("Waiting since Fri 2 Oct. It may have gone back to the sender.")
+        open(giftId)
+        assertFalse(exists(LINK_LONG_WAIT))
+        assertEquals(1, links.actions.count { it == "parcel-to-point-shown" })
+        assertEquals(1, links.actions.count { it == "parcel-long-wait-shown" })
+        ToPickupPointShown.reset()
+        LongWaitShown.reset()
     }
 
     // As src/peek/ParcelPage.test.tsx: a carrier that wrote the whole timeline ahead, nothing confirmed past the label.

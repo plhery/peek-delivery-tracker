@@ -1049,6 +1049,7 @@
   "widget.stage.returned": "Повернута",
   "widget.stage.returning": "Вертається",
   "widget.stage.sent_back": "Їде назад",
+  "widget.stage.to_pickup_point": "У дорозі",
   "friends.invitationTitle": "{{name}} запрошує вас у друзі",
   "friends.invitationGeneric": "Запрошення для вас",
   "friends.signInToAccept": "Увійдіть, щоб прийняти запрошення",

@@ -142,6 +142,23 @@ class LivePassScreenshotTest {
     @Test
     fun largeText() = pass("pass_light_text2", fontScale = 2f) { DemoCards.parcel("Birthday gift") }
 
+    /** Out on a round to a shop or a locker: the longer words in place of "Out for delivery", at twice the text size too. */
+    @Test
+    fun aRoundToAPickupPoint() = pass("pass_to_point_light") { DemoCards.toPickupPoint() }
+
+    @Test
+    fun largeTextAndARoundToAPickupPoint() = pass("pass_to_point_light_text2", fontScale = 2f) { DemoCards.toPickupPoint() }
+
+    /** Four weeks at its pickup point without a word from its carrier: since when, where "Collect by" stands. */
+    @Test
+    fun aLongWait() = pass("pass_long_wait_light") { DemoCards.longWaiting() }
+
+    @Test
+    fun aLongWaitInDark() = pass("pass_long_wait_dark", dark = true) { DemoCards.longWaiting() }
+
+    @Test
+    fun largeTextAndALongWait() = pass("pass_long_wait_light_text2", fontScale = 2f) { DemoCards.longWaiting() }
+
     /** Cat tree, as its scans stopped a week before the captures: the page's note on why parcels go quiet. */
     @Test
     fun aQuietParcel() {

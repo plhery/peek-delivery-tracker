@@ -100,8 +100,10 @@ import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.LittleWords
+import com.plhery.peekdeliverytracker.core.LongWaitShown
 import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.SentBackShown
+import com.plhery.peekdeliverytracker.core.ToPickupPointShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.shopStoppedBanners
@@ -116,6 +118,7 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.badgeShop
+import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
@@ -1461,13 +1464,33 @@ internal fun CollectByCounted(parcel: Parcel, named: Boolean, action: (String) -
 }
 
 /**
- * Counts a card or a parcel's page saying that its return is in progress ([returnInProgress]), or that it was sent back
- * ([wasSentBack]): once a day for each parcel ([ReturningShown], [SentBackShown]), as the web and the iPhone count theirs.
+ * Counts a parcel's page saying since when it waits at its pickup point ([Localizer.parcelLongWait]) where it is [named]:
+ * once a day for each parcel ([LongWaitShown]), as the web counts its page.
+ */
+@Composable
+internal fun LongWaitCounted(parcel: Parcel, named: Boolean, action: (String) -> Unit) {
+    val localizer = LocalLocalizer.current
+    val now = LocalNow.current
+    val shown = named && localizer.parcelLongWait(parcel, now()) != null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && LongWaitShown.take(parcel.id, now())) action(LongWaitShown.action)
+    }
+}
+
+/**
+ * Counts a card or a parcel's page saying that its return is in progress ([returnInProgress]), that it was sent back
+ * ([wasSentBack]) or that its round goes to a pickup point ([goesToPickupPoint]): once a day for each parcel
+ * ([ReturningShown], [SentBackShown], [ToPickupPointShown]), as the web and the iPhone count theirs.
  */
 @Composable
 internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
     val now = LocalNow.current
-    val shown = if (parcel.wasSentBack) SentBackShown else if (parcel.returnInProgress) ReturningShown else null
+    val shown = when {
+        parcel.wasSentBack -> SentBackShown
+        parcel.returnInProgress -> ReturningShown
+        parcel.goesToPickupPoint -> ToPickupPointShown
+        else -> null
+    }
     LaunchedEffect(parcel.id, shown) {
         if (shown != null && shown.take(parcel.id, now())) action(shown.action)
     }

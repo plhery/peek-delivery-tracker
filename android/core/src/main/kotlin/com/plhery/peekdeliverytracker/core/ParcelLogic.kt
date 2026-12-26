@@ -610,6 +610,21 @@ val Parcel.lookStage: TrackingStage? get() = if (returnInProgress) TrackingStage
 /** The words of a parcel sent back ([Parcel.wasSentBack]), whose stage is on its way back or `returned`. */
 const val SENT_BACK_KEY = "stage.sent_back"
 
+/**
+ * Whether the round the parcel is out on goes to a shop or a locker, as its carrier says ([Parcel.roundToPickupPoint]): the
+ * app says "On its way to the pickup point" in place of "Out for delivery", as on the web. Its stage stays out for delivery.
+ */
+val Parcel.goesToPickupPoint: Boolean
+    get() = roundToPickupPoint == true && currentStage == TrackingStage.OutForDelivery && !returnInProgress
+
+/** The words of a parcel whose round goes to a pickup point ([Parcel.goesToPickupPoint]). */
+const val TO_PICKUP_POINT_KEY = "stage.to_pickup_point"
+
+/** What the status line says of a round once it is over ([Parcel.roundOver]), by what it says while the round lasts: to the door, or to a pickup point. */
+internal val ROUND_OVER_KEYS = mapOf(
+    TrackingStage.OutForDelivery.localizationKey to "status.outForDeliveryOn", TO_PICKUP_POINT_KEY to "status.toPickupPointOn",
+)
+
 val Parcel.displayStatus: ParcelDisplayStatus
     get() {
         if (!hasCarrierUpdate && syncStatus == SyncStatus.Error && numberToCheck) {
@@ -651,6 +666,7 @@ val Parcel.displayStatus: ParcelDisplayStatus
         val currentStage = currentStage ?: return ParcelDisplayStatus("status.unannounced", ParcelTone.Normal, syncing = false)
         if (wasSentBack) return ParcelDisplayStatus(SENT_BACK_KEY, ParcelTone.Warning, syncing = false)
         if (returnInProgress) return ParcelDisplayStatus("stage.returning", ParcelTone.Warning, syncing = false)
+        if (goesToPickupPoint) return ParcelDisplayStatus(TO_PICKUP_POINT_KEY, currentStage.metadata.tone, syncing = false)
         return ParcelDisplayStatus(currentStage.localizationKey, currentStage.metadata.tone, syncing = false)
     }
 
@@ -754,9 +770,11 @@ fun Parcel.roundOverDay(now: Instant = AppClock.now()): Instant? {
     return if (now >= ends) event.displayDate else null
 }
 
-/** Whether the status line names the day of a delivery round that is over ([roundOverDay]): "Out for delivery on Fri 4 Dec". */
-fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean =
-    displayStatus.key == TrackingStage.OutForDelivery.localizationKey && roundOverDay(now) != null
+/**
+ * Whether the status line names the day of a delivery round that is over ([roundOverDay]): "Out for delivery on Fri 4 Dec",
+ * "Left for the pickup point on Fri 4 Dec".
+ */
+fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean = displayStatus.key in ROUND_OVER_KEYS && roundOverDay(now) != null
 
 /**
  * Counts `parcel-round-over-shown` as a card or a parcel's page names the day of a delivery round that is over with no
@@ -783,6 +801,18 @@ object ReturningShown : ShownOnceADay("parcel-returning-shown")
  * for each parcel while the app runs, as the web counts it on a page load.
  */
 object SentBackShown : ShownOnceADay("parcel-sent-back-shown")
+
+/**
+ * Counts `parcel-to-point-shown` as a card or a parcel's page says its round goes to a pickup point
+ * ([Parcel.goesToPickupPoint]): at most once a day for each parcel while the app runs, as the web counts it on a page load.
+ */
+object ToPickupPointShown : ShownOnceADay("parcel-to-point-shown")
+
+/**
+ * Counts `parcel-long-wait-shown` as a parcel's page says since when it waits at its pickup point
+ * ([Localizer.parcelLongWait]): at most once a day for each parcel while the app runs, as the web counts it on a page load.
+ */
+object LongWaitShown : ShownOnceADay("parcel-long-wait-shown")
 
 /**
  * Counts `carrier-refusal-shown` as a card or a parcel's page says its carrier can't be checked, which refuses every
@@ -866,9 +896,11 @@ fun Parcel.isOnDeliveryRound(now: Instant = AppClock.now()): Boolean {
  * it starts ([lookStage]).
  */
 fun Parcel.widgetStage(now: Instant = AppClock.now()): TrackingStage? =
-    if (currentStage == TrackingStage.OutForDelivery && !isOnDeliveryRound(now) &&
-        displayStatus.key == TrackingStage.OutForDelivery.localizationKey
-    ) TrackingStage.InTransit else lookStage
+    if (currentStage == TrackingStage.OutForDelivery && !isOnDeliveryRound(now) && displayStatus.key in ROUND_OVER_KEYS) {
+        TrackingStage.InTransit
+    } else {
+        lookStage
+    }
 
 /** Whether the map has a place to draw: a generated track's are left out. */
 val Parcel.hasMappedPlace: Boolean get() = GeneratedTrack.without(trackingEvents).any { it.place != null }

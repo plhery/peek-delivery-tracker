@@ -1488,6 +1488,75 @@ class ParcelLogicTests {
         assertNull(delivered.roundOverDay(monday))
     }
 
+    /**
+     * As src/lib/parcelStatus.test.ts: a round that goes to a shop or a locker, as its carrier says
+     * (`round_to_pickup_point`), is "On its way to the pickup point", and names its day once it is over. A later stage and
+     * a return take its place, and a widget's small column its shorter words.
+     */
+    @Test
+    fun aRoundToAPickupPointSaysSoAndNamesItsDayOnceOver() {
+        val localizer = Localizer(AppLanguage.En)
+        val zone = ZoneId.systemDefault()
+        val friday = java.time.LocalDate.of(2026, 12, 4)
+        val scan = friday.atTime(8, 42).atZone(zone).toInstant()
+        val id = UUID.randomUUID()
+        val out = event(id, TrackingStage.OutForDelivery, DateParser.isoString(scan))
+        val parcel = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, DateParser.isoString(scan.minusSeconds(10 * 3_600))), out))
+            .copy(roundToPickupPoint = true, deliveryRoundEndsAt = DateParser.isoString(friday.plusDays(1).atStartOfDay(zone).toInstant()))
+
+        val afternoon = friday.atTime(15, 0).atZone(zone).toInstant()
+        assertTrue(parcel.goesToPickupPoint)
+        assertEquals("On its way to the pickup point", localizer.parcelStatus(parcel, afternoon))
+        assertEquals("On its way to the pickup point", localizer.widgetStatus(parcel, afternoon))
+        assertEquals("On its way", localizer.widgetShortStatus(TO_PICKUP_POINT_KEY, localizer.widgetStatus(parcel, afternoon)))
+        assertEquals("Unterwegs zur Abholstelle", Localizer(AppLanguage.De).parcelStatus(parcel, afternoon))
+        // Its look, its place in the list and its widget row stay those of a parcel out for delivery.
+        assertEquals(TrackingStage.OutForDelivery, parcel.lookStage)
+        assertEquals(TrackingStage.OutForDelivery, parcel.widgetStage(afternoon))
+        assertEquals(parcel.copy(roundToPickupPoint = null).displayStatus.tone, parcel.displayStatus.tone)
+        assertFalse(parcel.roundOver(afternoon))
+
+        val saturday = friday.plusDays(1).atTime(9, 0).atZone(zone).toInstant()
+        assertTrue(parcel.roundOver(saturday))
+        assertEquals("Left for the pickup point yesterday", localizer.parcelStatus(parcel, saturday))
+        assertEquals("In transit", localizer.widgetStatus(parcel, saturday))
+        assertEquals("Left for the pickup point on Fri 4 Dec", localizer.parcelStatus(parcel, friday.plusDays(3).atTime(9, 0).atZone(zone).toInstant()))
+
+        // Without the server's word the round goes to the door.
+        for (door in listOf(null, false)) assertEquals("Out for delivery", localizer.parcelStatus(parcel.copy(roundToPickupPoint = door), afternoon))
+        val waiting = parcel.copy(trackingEvents = parcel.trackingEvents + event(id, TrackingStage.ReadyForPickup, DateParser.isoString(saturday)))
+        assertFalse(waiting.goesToPickupPoint)
+        assertEquals("Ready for pickup", localizer.parcelStatus(waiting, saturday))
+        assertEquals("Return in progress", localizer.parcelStatus(parcel.copy(returnScan = out.id), afternoon))
+
+        // A parcel read through a link keeps it.
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = parcel.trackingNumber, label = "", carrier = parcel.carrier, createdAt = parcel.createdAt,
+                roundToPickupPoint = true, syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(), notificationsMuted = false,
+                trackingEvents = parcel.trackingEvents,
+            ),
+        )
+        assertEquals("On its way to the pickup point", localizer.parcelStatus(shared, afternoon))
+    }
+
+    /** A round to a pickup point and a long wait at one each count once a day for each parcel, by names the usage dashboard knows. */
+    @Test
+    fun aRoundToAPickupPointAndALongWaitCountOnceADay() {
+        val zone = ZoneId.of("Europe/Paris")
+        val morning = java.time.LocalDate.of(2026, 12, 27).atTime(9, 0).atZone(zone).toInstant()
+        for (counter in listOf(ToPickupPointShown, LongWaitShown)) {
+            counter.reset()
+            val first = UUID.randomUUID()
+            assertTrue(counter.take(first, morning, zone))
+            assertFalse(counter.take(first, morning.plusSeconds(10 * 3_600), zone))
+            assertTrue(counter.take(UUID.randomUUID(), morning, zone))
+            assertTrue(counter.take(first, morning.plusSeconds(86_400), zone))
+            counter.reset()
+            assertTrue(counter.action in AnalyticsCatalog.bundled!!.actions)
+        }
+    }
+
     /** The round-over status counts once a day for each parcel, on the phone's calendar. */
     @Test
     fun aRoundThatIsOverCountsOnceADay() {

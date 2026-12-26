@@ -1049,6 +1049,7 @@
   "widget.stage.returned": "已退回",
   "widget.stage.returning": "退回中",
   "widget.stage.sent_back": "已寄回",
+  "widget.stage.to_pickup_point": "运往取件点",
   "friends.invitationTitle": "你的好友 {{name}} 给你发来了邀请",
   "friends.invitationGeneric": "给你的邀请",
   "friends.signInToAccept": "登录以接受邀请",

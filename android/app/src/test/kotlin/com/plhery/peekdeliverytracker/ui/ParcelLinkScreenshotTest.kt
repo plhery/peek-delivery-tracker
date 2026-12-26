@@ -229,6 +229,19 @@ class ParcelLinkScreenshotTest {
         compose.screenshot("link_customs_route_phone_dark")
     }
 
+    /** At its pickup point since 2 October with no word from its carrier after it: since when, on the card. */
+    @Test
+    fun aLongWaitAtItsPickupPoint() {
+        show({
+            LinkFixtures.keepable().last(TrackingStage.ReadyForPickup, "Ready for pickup").let { response ->
+                val parcel = response.parcel
+                val scan = parcel.trackingEvents.first().copy(occurredAt = "2026-10-02T09:00:00Z")
+                response.copy(parcel = parcel.copy(expectedDelivery = null, waitingScan = scan.id, trackingEvents = listOf(scan)))
+            }
+        })
+        compose.screenshot("link_long_wait_phone_light")
+    }
+
     /** The parcel with its newest scan at `stage`, in `words`. */
     private fun PublicParcelResponse.last(stage: TrackingStage, words: String): PublicParcelResponse =
         copy(parcel = parcel.copy(trackingEvents = listOf(parcel.trackingEvents.first().copy(stage = stage, description = words)) + parcel.trackingEvents.drop(1)))

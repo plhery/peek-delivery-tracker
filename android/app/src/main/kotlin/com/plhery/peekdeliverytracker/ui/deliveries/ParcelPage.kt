@@ -504,6 +504,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         ParcelCarrierQuestion(state, parcel, pageId)
         RoundOverCounted(state, parcel)
         CollectByCounted(state, parcel)
+        LongWaitCounted(parcel, named = !state.source.isFrozen(parcel), state.source::action)
         ReturningCounted(parcel, state.source::action)
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.

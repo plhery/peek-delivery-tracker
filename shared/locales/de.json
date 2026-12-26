@@ -1049,6 +1049,7 @@
   "widget.stage.returned": "Retoure",
   "widget.stage.returning": "Geht zurück",
   "widget.stage.sent_back": "Ging zurück",
+  "widget.stage.to_pickup_point": "Unterwegs",
   "friends.invitationTitle": "{{name}} hat dir eine Einladung geschickt",
   "friends.invitationGeneric": "Eine Einladung für dich",
   "friends.signInToAccept": "Melde dich an, um die Einladung anzunehmen",

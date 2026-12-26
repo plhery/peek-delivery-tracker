@@ -1049,6 +1049,7 @@
   "widget.stage.returned": "Вернулась",
   "widget.stage.returning": "Едет назад",
   "widget.stage.sent_back": "Ушла назад",
+  "widget.stage.to_pickup_point": "В пути",
   "friends.invitationTitle": "{{name}} приглашает вас в друзья",
   "friends.invitationGeneric": "Приглашение для вас",
   "friends.signInToAccept": "Войдите, чтобы принять приглашение",

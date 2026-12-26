@@ -82,6 +82,7 @@ import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
 import com.plhery.peekdeliverytracker.core.displayedCarrier
+import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.inputNeededPrompt
@@ -565,6 +566,10 @@ internal fun LivePassCard(
                             color = ink, style = type.caption.sfLines(),
                         )
                     }
+                    // Or since when, after three weeks without a word from its carrier.
+                    localizer.parcelLongWait(parcel, now)?.let {
+                        Text(it, Modifier.checkSweep(check.sweeping).testTag(PAGE_LONG_WAIT), color = ink, style = type.caption.sfLines())
+                    }
                 }
             }
             val displayed = identities.displayName(parcel.displayedCarrier, language)
@@ -606,7 +611,7 @@ internal fun LivePassCard(
             }
             JourneyRail(
                 parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage,
-                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack,
+                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack, toPoint = parcel.goesToPickupPoint,
             )
         }
     }

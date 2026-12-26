@@ -344,6 +344,8 @@ struct CarrierDefinition: Codable, Sendable {
     var trackingSearchURL: String? = nil
     /// The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving.
     var helpURL: String? = nil
+    /// The parts of the carrier's links that name the page's language, by language, for a site that has it in several.
+    var pageLanguages: [[String: String]]? = nil
     /// The numbers whose journey in the destination country the carrier's tracking leaves out.
     var hidesDestinationLeg: String? = nil
     let linkRules: [LinkRule]
@@ -353,7 +355,7 @@ struct CarrierDefinition: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case displayName, displayNames, aliases, countries, trackingSiteName, color, selectable, timezone, tracking
-        case linkRules, detectionRules, namedOnlyRules, hidesDestinationLeg
+        case linkRules, detectionRules, namedOnlyRules, hidesDestinationLeg, pageLanguages
         case trackingURLTemplate = "trackingUrlTemplate"
         case postcodeTrackingURLTemplate = "postcodeTrackingUrlTemplate"
         case trackingURLForms = "trackingUrlForms"
@@ -2912,6 +2914,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         )
     }
 
+    /// The carrier's page in the reader's language where its site has it, by the catalog's `pageLanguages`; a language the
+    /// site lacks opens its English page if it has one. The rule of the shared engine's `localizedCarrierUrl`.
     private func localizedURL(_ raw: String, carrier: CarrierID, language: AppLanguage) -> URL? {
         guard var components = URLComponents(string: raw) else { return nil }
         let language = language.catalogLanguage
@@ -2925,6 +2929,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             components.path = components.path.replacingOccurrences(
                 of: "^/[a-z]{2}(?=/|$)", with: "/\(language.rawValue)", options: .regularExpression
             )
+        } else if let pages = definitions[carrier]?.pageLanguages {
+            let link = pages.reduce(raw) { link, parts in
+                guard let wanted = parts[language.rawValue] ?? parts["en"],
+                      let written = parts.values.lazy.compactMap({ link.range(of: $0, options: .literal) }).first else { return link }
+                return link.replacingCharacters(in: written, with: wanted)
+            }
+            return URLComponents(string: link)?.url
         }
         return components.url
     }
@@ -4947,10 +4958,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         for key in contract.unreadable {
             contract.carriers[key] = held[CarrierID(rawValue: key)]
         }
-        // A server older than the forms says nothing of them: each carrier keeps those it has.
+        // A server older than the forms, or than the pages' languages, says nothing of them: each carrier keeps those it has.
         if !contract.carriers.values.contains(where: { $0.trackingURLForms != nil }) {
             for key in contract.carriers.keys {
                 contract.carriers[key]?.trackingURLForms = held[CarrierID(rawValue: key)]?.trackingURLForms
+            }
+        }
+        if !contract.carriers.values.contains(where: { $0.pageLanguages != nil }) {
+            for key in contract.carriers.keys {
+                contract.carriers[key]?.pageLanguages = held[CarrierID(rawValue: key)]?.pageLanguages
             }
         }
         return Answer(
@@ -4973,7 +4989,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func defaultCacheURL(suffix: String = "") -> URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: "delivery-tracker", directoryHint: .isDirectory)
-            .appending(path: "carrier-catalog-v9\(suffix).json")
+            .appending(path: "carrier-catalog-v10\(suffix).json")
     }
 
     static let emptyMatch = TrackingInputMatch(

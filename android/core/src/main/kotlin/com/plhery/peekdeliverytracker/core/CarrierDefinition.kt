@@ -198,6 +198,8 @@ data class CarrierDefinition(
     val trackingSearchUrl: String? = null,
     /** The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving. */
     val helpUrl: String? = null,
+    /** The parts of the carrier's links that name the page's language, by language, for a site that has it in several. */
+    val pageLanguages: List<Map<String, String>>? = null,
     /** The numbers whose journey in the destination country the carrier's tracking leaves out. */
     val hidesDestinationLeg: String? = null,
     val linkRules: List<LinkRule>,

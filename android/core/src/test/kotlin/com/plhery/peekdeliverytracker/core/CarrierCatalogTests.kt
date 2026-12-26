@@ -215,7 +215,7 @@ class CarrierCatalogTests {
         for (number in listOf("JJD0002233564270287", "JD0002123456789012", "8YDR098765432", "00ABC0000001A001")) {
             assertEquals("https://inpost.co.uk/tracking/result?parcel_code=$number", link(number))
         }
-        assertTrue(link("649999999999999999999980").startsWith("https://inpost.pl/sledzenie-przesylek"))
+        assertTrue(link("649999999999999999999980").startsWith("https://inpost.pl/en/find-parcel"))
     }
 
     @Test
@@ -259,7 +259,7 @@ class CarrierCatalogTests {
             link(CarrierId.Orian, "1234567890"),
         )
         assertEquals(
-            "https://www.gofo.com/fr/tracking-results/?id=PK-1234567890123456789-0",
+            "https://www.gofo.com/fr/en/tracking-results/?id=PK-1234567890123456789-0",
             link(CarrierId.GofoFr, "PK12345678901234567890"),
         )
         assertEquals(
@@ -1765,6 +1765,24 @@ class CarrierCatalogTests {
         }
     }
 
+    /** The catalog's `pageLanguages`: the reader's language where the carrier's site has it, else its English page. */
+    @Test
+    fun aCarriersPagesOpenInTheReadersLanguage() {
+        fun page(carrier: CarrierId, language: AppLanguage) =
+            catalog.trackingLinks(parcel("ZZ000000000ZZ", "Parcel", carrier, "2026-09-07T13:00:00Z"), language).first().url
+        val glsDe = "https://gls-group.eu/EU/en/parcel-tracking?match=ZZ000000000ZZ"
+        assertEquals("https://gls-group.eu/DE/de/paketverfolgung?match=ZZ000000000ZZ", page(CarrierId("gls-de"), AppLanguage.De))
+        for (language in listOf(AppLanguage.En, AppLanguage.Fr, AppLanguage.Ru, AppLanguage.Uk)) {
+            assertEquals(glsDe, page(CarrierId("gls-de"), language))
+        }
+        // Written in the site's own language, and read in English by everyone it has no page for.
+        assertEquals("https://www.laposte.fr/outils/suivre-vos-envois?code=ZZ000000000ZZ", page(CarrierId("la-poste"), AppLanguage.Fr))
+        assertEquals("https://www.laposte.fr/outils/track-a-parcel?code=ZZ000000000ZZ", page(CarrierId("la-poste"), AppLanguage.De))
+        // Two parts of one link, and Brazil's reader on the Portuguese page.
+        assertEquals("https://vintedgo.com/es/tracking/ZZ000000000ZZ?country=es&region=europe", page(CarrierId("vinted-go"), AppLanguage.Es))
+        assertEquals("https://vintedgo.com/pt/tracking/ZZ000000000ZZ?country=pt&region=europe", page(CarrierId("vinted-go"), AppLanguage.PtBr))
+    }
+
     @Test
     fun unknownPostalCarrierUsesLocalized17TrackInsteadOfLegacySwissPostLink() {
         var parcel = parcel("RA123456785IR", "Postal shipment", CarrierId.InternationalPost, "2026-09-07T13:00:00Z", syncStatus = SyncStatus.Unsupported)
@@ -2517,6 +2535,18 @@ class CarrierCatalogTests {
         assertTrue(dynamic.trackingLinks(parcel, AppLanguage.En).first().url.endsWith("=TKGTL-0000000000A"))
     }
 
+    /** Nor does one older than `pageLanguages`. */
+    @Test
+    fun aServerWithoutPageLanguagesKeepsTheBundledOnes() = runTest {
+        val contract = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject
+        val carriers = contract.getValue("x-carriers").jsonObject.mapValues { (_, carrier) -> JsonObject(carrier.jsonObject - "pageLanguages") }
+        val older = JsonObject(contract + ("x-carriers" to JsonObject(carriers))).toString().toByteArray()
+        val dynamic = CarrierCatalog(bundledCatalogData, loader = { CarrierCatalog.Response(200, body = older) })
+        assertEquals(CarrierCatalogRefreshResult.Updated, dynamic.refresh("https://delivery.example", force = true))
+        val parcel = parcel("ZZ000000000ZZ", "Example", CarrierId("gls-de"), "2026-09-10T12:00:00Z")
+        assertEquals("https://gls-group.eu/DE/de/paketverfolgung?match=ZZ000000000ZZ", dynamic.trackingLinks(parcel, AppLanguage.De).first().url)
+    }
+
     /** The future catalog as a server answers it, with `guidePages` set to [value], or without it where null. */
     private fun withGuidePages(value: Boolean?): ByteArray {
         val contract = Json.parseToJsonElement(futureCatalogData.decodeToString()).jsonObject
@@ -2796,7 +2826,7 @@ class CarrierCatalogTests {
         val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
         val cacheFile = CarrierCatalog.cacheFile(folder)
         try {
-            assertEquals("carrier-catalog-v10.json", cacheFile.name)
+            assertEquals("carrier-catalog-v11.json", cacheFile.name)
             val catalog = CarrierCatalog(
                 bundledCatalogData,
                 cacheFile = cacheFile,

@@ -125,7 +125,7 @@ final class CarrierCatalogTests: XCTestCase {
         for number in ["JJD0002233564270287", "JD0002123456789012", "8YDR098765432", "00ABC0000001A001"] {
             XCTAssertEqual(try link(number), "https://inpost.co.uk/tracking/result?parcel_code=\(number)")
         }
-        XCTAssertTrue(try link("649999999999999999999980").hasPrefix("https://inpost.pl/sledzenie-przesylek"))
+        XCTAssertTrue(try link("649999999999999999999980").hasPrefix("https://inpost.pl/en/find-parcel"))
     }
 
     func testTrackYourParcelNumbersOpenItsForm() throws {
@@ -168,7 +168,7 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(try link(.orian, "1234567890"),
                        "https://tracking-ecom.orian.com/CargoTracking/public-tracking/search?searchKey=123456789-0")
         XCTAssertEqual(try link(.gofoFr, "PK12345678901234567890"),
-                       "https://www.gofo.com/fr/tracking-results/?id=PK-1234567890123456789-0")
+                       "https://www.gofo.com/fr/en/tracking-results/?id=PK-1234567890123456789-0")
         XCTAssertEqual(try link(.ecoscooting, "ESP28001123400000000001"),
                        "https://ecoscooting.com/tracking/CNESP28001123400000000001")
         for (number, waybill) in [("JDVA99999999901-1-1-", "JDVA99999999901"), ("JDV999999999901212", "JDV999999999901"),
@@ -1974,6 +1974,28 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// The catalog's `pageLanguages`: the reader's language where the carrier's site has it, else its English page.
+    func testACarriersPagesOpenInTheReadersLanguage() throws {
+        func page(_ carrier: String, _ language: AppLanguage) throws -> String {
+            let parcel = Parcel(
+                id: UUID(), trackingNumber: "ZZ000000000ZZ", label: "Parcel",
+                carrier: CarrierID(rawValue: carrier), createdAt: "2026-09-07T13:00:00Z",
+                syncStatus: .unsupported, notificationsMuted: false
+            )
+            return try XCTUnwrap(catalog.trackingLinks(for: parcel, language: language).first).url.absoluteString
+        }
+        XCTAssertEqual(try page("gls-de", .de), "https://gls-group.eu/DE/de/paketverfolgung?match=ZZ000000000ZZ")
+        for language in [AppLanguage.en, .fr, .ru, .uk] {
+            XCTAssertEqual(try page("gls-de", language), "https://gls-group.eu/EU/en/parcel-tracking?match=ZZ000000000ZZ")
+        }
+        // Written in the site's own language, and read in English by everyone it has no page for.
+        XCTAssertEqual(try page("la-poste", .fr), "https://www.laposte.fr/outils/suivre-vos-envois?code=ZZ000000000ZZ")
+        XCTAssertEqual(try page("la-poste", .de), "https://www.laposte.fr/outils/track-a-parcel?code=ZZ000000000ZZ")
+        // Two parts of one link, and Brazil's reader on the Portuguese page.
+        XCTAssertEqual(try page("vinted-go", .es), "https://vintedgo.com/es/tracking/ZZ000000000ZZ?country=es&region=europe")
+        XCTAssertEqual(try page("vinted-go", .ptBR), "https://vintedgo.com/pt/tracking/ZZ000000000ZZ?country=pt&region=europe")
+    }
+
     func testUnknownPostalCarrierUsesLocalized17TrackInsteadOfLegacySwissPostLink() throws {
         var parcel = Parcel(
             id: UUID(), trackingNumber: "RA123456785IR", label: "Postal shipment",
@@ -2716,6 +2738,24 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertTrue(link.url.absoluteString.hasSuffix("=TKGTL-0000000000A"))
     }
 
+    /// Nor does one older than `pageLanguages`.
+    @MainActor
+    func testAServerWithoutPageLanguagesKeepsTheBundledOnes() async throws {
+        var contract = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.bundledCatalogData) as? [String: Any])
+        let carriers = try XCTUnwrap(contract["x-carriers"] as? [String: [String: Any]])
+        contract["x-carriers"] = carriers.mapValues { $0.filter { $0.key != "pageLanguages" } }
+        let older = try JSONSerialization.data(withJSONObject: contract)
+        let catalog = try CarrierCatalog(data: Self.bundledCatalogData, loader: { request in
+            (older, Self.response(for: request, status: 200))
+        })
+        let result = await catalog.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        XCTAssertEqual(result, .updated)
+        let parcel = Parcel(id: UUID(), trackingNumber: "ZZ000000000ZZ", label: "Example", carrier: CarrierID(rawValue: "gls-de"),
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let link = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .de).first)
+        XCTAssertEqual(link.url.absoluteString, "https://gls-group.eu/DE/de/paketverfolgung?match=ZZ000000000ZZ")
+    }
+
     /// Whether the site serves its guides is kept with the cached catalog, and a 304 keeps it; the server's ETag covers
     /// it, so turning it off reaches the app as a new catalog.
     @MainActor
@@ -2765,8 +2805,8 @@ final class CarrierCatalogTests: XCTestCase {
     func testASwitchOfServersReadsThatServersCatalogAndDropsTheLastOnesAnswer() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "catalog-switch-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let peekCache = folder.appending(path: "carrier-catalog-v9.json")
-        let otherCache = folder.appending(path: "carrier-catalog-v9-parcels.example.json")
+        let peekCache = folder.appending(path: "carrier-catalog-v10.json")
+        let otherCache = folder.appending(path: "carrier-catalog-v10-parcels.example.json")
         let site = URL(string: "https://delivery.example")!
         let served = try Self.catalogData(guidePages: true)
         let switching = SwitchingCatalog()

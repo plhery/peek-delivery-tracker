@@ -220,9 +220,12 @@ class CarrierCatalog private constructor(
         for (key in contract.unreadable) {
             held[CarrierId(key)]?.let { carriers[key] = it }
         }
-        // A server older than the forms says nothing of them: each carrier keeps those it has.
+        // A server older than the forms, or than the pages' languages, says nothing of them: each carrier keeps those it has.
         if (carriers.values.none { it.trackingUrlForms != null }) {
             carriers.replaceAll { key, definition -> definition.copy(trackingUrlForms = held[CarrierId(key)]?.trackingUrlForms) }
+        }
+        if (carriers.values.none { it.pageLanguages != null }) {
+            carriers.replaceAll { key, definition -> definition.copy(pageLanguages = held[CarrierId(key)]?.pageLanguages) }
         }
         return Answer(contract, carriers, validatedDefinitions(carriers))
     }
@@ -2042,6 +2045,8 @@ class CarrierCatalog private constructor(
         )
     }
 
+    /** The carrier's page in the reader's language where its site has it, by the catalog's `pageLanguages`; a language the
+     * site lacks opens its English page if it has one. The rule of the shared engine's `localizedCarrierUrl`. */
     private fun localizedUrl(raw: String, carrier: CarrierId, language: AppLanguage): String? {
         val components = UrlComponents.parse(raw) ?: return null
         val catalogLanguage = language.catalogLanguage
@@ -2051,6 +2056,13 @@ class CarrierCatalog private constructor(
                 UrlComponents.QueryItem("lang", siteLanguage.rawValue)
         } else if (components.host == "t.17track.net") {
             components.path = foundationReplacing(components.path, "^/[a-z]{2}(?=/|$)", "/${catalogLanguage.rawValue}")
+        } else {
+            val link = definitions[carrier]?.pageLanguages.orEmpty().fold(raw) { link, parts ->
+                val written = parts.values.firstOrNull { it in link }
+                val wanted = parts[catalogLanguage.rawValue] ?: parts["en"]
+                if (written != null && wanted != null) link.replaceFirst(written, wanted) else link
+            }
+            return UrlComponents.parse(link)?.url
         }
         return components.url
     }
@@ -2248,7 +2260,7 @@ class CarrierCatalog private constructor(
          * the name when one is added. Each server's catalog is its own: `suffix` is its
          * [AppConfiguration.storageSuffix]. */
         fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
-            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v10$suffix.json")
+            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v11$suffix.json")
 
         /** Reads the catalog a refresh cached in `cacheFile`, or the bundled one where it holds none. */
         fun stored(cacheFile: File?): Stored =

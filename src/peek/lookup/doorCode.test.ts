@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DOOR_FIELD_ID } from './doorCode';
+import { DOOR_FIELD_ID } from '../../lib/carrierHandoffConfig';
 
 // The door's code stands in here: what matters is when it is asked for, and what waits for it.
 const fetching: { asked: number; arrive: () => void; fail: (error: Error) => void } = { asked: 0, arrive: () => undefined, fail: () => undefined };

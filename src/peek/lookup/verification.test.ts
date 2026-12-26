@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { catalogCode } from '../../lib/catalogCode';
 import { createApiLinks } from '../links';
-import { forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError, mountLookupVerification } from './verification';
+import { canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError, mountLookupVerification, verifyLookupAhead } from './verification';
 
 let options: Record<string, unknown>;
 let mounted: ReturnType<typeof mountLookupVerification>;
@@ -406,5 +406,47 @@ describe('why a check failed, in one word', () => {
     await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
     await complete();
     await expect(refusedProof).resolves.toBe('proof');
+  });
+});
+
+describe('a check ahead of the landing', () => {
+  const frames = () => document.body.childElementCount;
+  beforeEach(() => mounted.dispose());
+
+  it('leaves its proof in the tab for the landing, and nothing on the page', async () => {
+    verifyLookupAhead('de');
+    await complete();
+    await vi.waitFor(() => expect(saved()).toMatchObject({ proof: 'verified-proof' }));
+    expect(options).toMatchObject({ appearance: 'interaction-only', language: 'de' });
+    await vi.waitFor(() => expect(frames()).toBe(0));
+    expect(window.turnstile?.remove).toHaveBeenCalledExactlyOnceWith('widget');
+    expect(canVerifyLookup()).toBe(false);
+    const page = await reloaded();
+    expect(page.lookupProof()).toBe('verified-proof');
+    // Nor does another start while that proof holds.
+    verifyLookupAhead('de');
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+  });
+
+  it('ends where Cloudflare would show its box, which the landing\'s own check shows', async () => {
+    verifyLookupAhead('en');
+    await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
+    expect(frames()).toBe(1);
+    (options['before-interactive-callback'] as () => void)();
+    await vi.waitFor(() => expect(frames()).toBe(0));
+    expect(window.turnstile?.remove).toHaveBeenCalledExactlyOnceWith('widget');
+    expect(saved()).toBeNull();
+    mounted = mountLookupVerification(document.createElement('div'), 'en');
+    mounted.warm();
+    await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
+    expect(options).not.toHaveProperty('before-interactive-callback');
+  });
+
+  it('contacts Cloudflare for no server that checks no one', async () => {
+    vi.mocked(fetch).mockImplementation(async () => Response.json({ siteKey: null }));
+    verifyLookupAhead('en');
+    await vi.waitFor(() => expect(frames()).toBe(0));
+    expect(window.turnstile?.render).not.toHaveBeenCalled();
+    expect(saved()).toBeNull();
   });
 });

@@ -1,10 +1,8 @@
+import { DOOR_FIELD_ID } from '../../lib/carrierHandoffConfig';
 import { ENTRY_HINT_ATTRIBUTE } from '../../lib/entryHintConfig';
 import { laterCode } from '../../lib/laterCode';
 
 export type DoorWorks = typeof import('./doorWorks');
-
-/** The door's field, as the server draws it. */
-export const DOOR_FIELD_ID = 'door-tracking';
 
 /**
  * What the front door reads the field with, and draws its answers with: the carrier catalog's code. The landing starts

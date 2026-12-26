@@ -1,6 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CARRIER_HANDOFF_BOOTSTRAP } from '../lib/carrierHandoffConfig';
+import { ownScripts } from '../test/ownScripts';
 import { stubPeekEnv } from '../test/peekEnv';
 import de from '../../shared/locales/de.json';
 import fr from '../../shared/locales/fr.json';
@@ -115,6 +117,19 @@ describe('what a guides page tells a search engine', () => {
     const next = [...html.matchAll(/class="guide-card" href="([^"]+)"/g)].map(([, href]) => href);
     expect(next).toHaveLength(Math.min(3, ids.length - 1));
     expect(next).not.toContain(`/guides/${first.slug}`);
+  });
+
+  it('puts above a number checker what keeps a text typed before the page is live, and no script in the other guides', async () => {
+    const checks = (id: string) => guide('en', id).blocks.some(({ type }) => type === 'checker');
+    const page = async (checker: boolean) => {
+      const { slug } = guideLinks('en').find(({ id }) => checks(id) === checker)!;
+      return renderToStaticMarkup(await GuideRoute({ locale: 'en', slug }));
+    };
+    const html = await page(true);
+    // The site's policy lets the browser run it.
+    expect(ownScripts(html)).toEqual([{ code: CARRIER_HANDOFF_BOOTSTRAP, allowed: true }]);
+    expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('<form class="carrier-tracker number-checker"'));
+    expect(ownScripts(await page(false))).toEqual([]);
   });
 
   it('starts a guide’s trail at the landing in the guide’s language', async () => {

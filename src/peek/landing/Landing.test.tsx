@@ -11,6 +11,7 @@ import { I18nProvider, loadMessages, type Locale } from '../../i18n';
 import { holdPromptForTest, resetInstallPrompt } from '../../lib/installPrompt';
 import { servingGuides } from '../../test/guidePages';
 import { scroll, stubIntersections } from '../../test/intersections';
+import '../../test/parcelCode';
 import { PeekSessionProvider } from '../session';
 import { reviewsFor } from './appReviews';
 import { resetShown, SHOWN_AFTER_MS } from './counts';

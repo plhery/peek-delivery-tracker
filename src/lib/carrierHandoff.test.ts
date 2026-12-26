@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CARRIER_HANDOFF_STORAGE_KEY as KEY, takeCarrierHandoff, writeCarrierHandoff } from './carrierHandoff';
+import { readCarrierHandoff, takeCarrierHandoff, writeCarrierHandoff } from './carrierHandoff';
+import { CARRIER_HANDOFF_STORAGE_KEY as KEY } from './carrierHandoffConfig';
 
 afterEach(() => {
   sessionStorage.clear();
@@ -13,6 +14,16 @@ describe('the text a carrier’s page hands to the tracker', () => {
     // The landing opened again later starts empty.
     expect(takeCarrierHandoff(3_000)).toBeNull();
     expect(sessionStorage.getItem(KEY)).toBeNull();
+  });
+
+  it('is known to wait, and still there to take', () => {
+    const handed = { text: 'JJD000390012345678', pick: false };
+    expect(readCarrierHandoff(1_000)).toBeNull();
+    writeCarrierHandoff('JJD000390012345678', 1_000);
+    expect(readCarrierHandoff(2_000)).toEqual(handed);
+    expect(readCarrierHandoff(1_000 + 10 * 60_000)).toBeNull();
+    expect(takeCarrierHandoff(2_000)).toEqual(handed);
+    expect(readCarrierHandoff(2_000)).toBeNull();
   });
 
   it('says when a parcel’s page hands its number over to choose its carrier', () => {

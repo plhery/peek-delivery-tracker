@@ -6,7 +6,7 @@ import en from '../../shared/locales/en.json';
 import es from '../../shared/locales/es.json';
 import fr from '../../shared/locales/fr.json';
 import { CARRIER_LINKS } from '../generated/carriers';
-import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoff';
+import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoffConfig';
 import type { GuideLanguage, Locale } from '../lib/locale';
 import { translateMessage, type Messages, type Translate } from '../lib/messages';
 import { GuidePage } from './GuidePage';
@@ -60,7 +60,7 @@ describe('the number checker in a guide', () => {
     page('en', en);
     expect(ahead).not.toHaveBeenCalled();
     await user.click(screen.getByRole('textbox', { name: 'Which carrier is this number?' }));
-    await waitFor(() => expect(ahead).toHaveBeenCalledExactlyOnceWith('/home'));
+    await waitFor(() => expect(ahead).toHaveBeenCalledExactlyOnceWith('/home', 'en'));
   });
 
   it('names the one carrier a number’s shape proves, leading to its page where the guide’s language has one', async () => {

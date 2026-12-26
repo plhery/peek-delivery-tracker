@@ -3,7 +3,10 @@ import { Suspense, useRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { scroll, stubIntersections, watching } from '../../test/intersections';
+import { parcelCode } from '../parcelCode';
 import { lazyPicture, useLive, useNear, useReducedMotion, useRise, useTabShown } from './useLive';
+
+vi.mock('../parcelCode', () => ({ parcelCode: { load: vi.fn(async () => undefined) }, catalogParts: { load: vi.fn(async () => undefined) } }));
 
 function Probe({ share }: { share?: number }) {
   const target = useRef<HTMLDivElement>(null);
@@ -88,6 +91,19 @@ describe('lazyPicture', () => {
     const Picture = lazyPicture(async () => ({ default: ({ name }: { name: string }) => <p>{name}</p> }));
     render(<Suspense fallback={null}><Picture name="A map" /></Suspense>);
     expect(await screen.findByText('A map')).toBeVisible();
+  });
+
+  it('is fetched after the parcel page’s code, which a lookup’s answer waits for, and also when that code can’t be fetched', async () => {
+    for (const settle of ['resolve', 'reject'] as const) {
+      let page!: { resolve: () => void; reject: () => void };
+      vi.mocked(parcelCode.load).mockReturnValueOnce(new Promise((resolve, reject) => { page = { resolve, reject }; }));
+      const load = vi.fn(async () => ({ default: () => <p>A map, {settle}</p> }));
+      const Picture = lazyPicture(load);
+      await act(async () => render(<Suspense fallback={null}><Picture /></Suspense>));
+      expect(load).not.toHaveBeenCalled();
+      page[settle]();
+      expect(await screen.findByText(`A map, ${settle}`)).toBeVisible();
+    }
   });
 
   it('leaves its place empty when its code cannot be fetched, and the page around it stands', async () => {

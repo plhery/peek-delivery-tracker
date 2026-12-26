@@ -6,7 +6,7 @@ import de from '../../shared/locales/de.json';
 import en from '../../shared/locales/en.json';
 import { CARRIER_LINKS, type CarrierLink } from '../generated/carriers';
 import { parseCarrierText, type CarrierText } from '../guides/markdown';
-import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoff';
+import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoffConfig';
 import type { Locale } from '../lib/locale';
 import { translateMessage, type Messages, type Translate } from '../lib/messages';
 import { CarrierIndex } from './CarrierIndex';
@@ -194,7 +194,7 @@ describe('the tracker on a carrier’s page', () => {
     tracker('it');
     expect(mocks.ahead).not.toHaveBeenCalled();
     await user.click(screen.getByRole('textbox'));
-    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/it');
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/it', 'it');
   });
 
   it('fetches it for someone who was in the field before the page came alive', () => {
@@ -203,7 +203,7 @@ describe('the tracker on a carrier’s page', () => {
     container.innerHTML = renderToString(page);
     container.querySelector('textarea')!.focus();
     render(page, { container, hydrate: true });
-    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/home', 'en');
   });
 
   it('tracks on Enter, and keeps Shift+Enter for a new line in a pasted message', async () => {

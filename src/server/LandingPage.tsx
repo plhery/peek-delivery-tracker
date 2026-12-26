@@ -1,6 +1,7 @@
 import 'server-only';
 import { connection } from 'next/server';
 import { DoorClientApplication } from '../DoorClientApplication';
+import { CARRIER_HANDOFF_SHOWN } from '../lib/carrierHandoffConfig';
 import type { AddressLanguage } from '../lib/locale';
 import { emailConfigured } from './email/config';
 import { appGuideLinks } from './guideLinks';
@@ -29,5 +30,6 @@ export async function LandingPage({ language, landingRoute = false, movedTo }: {
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />
     <DoorClientApplication landingRoute={landingRoute} movedTo={movedTo} deliveryEmails={emailConfigured()} initialLocale={locale} initialGuides={appGuideLinks(locale)} />
+    <script dangerouslySetInnerHTML={{ __html: CARRIER_HANDOFF_SHOWN }} />
   </>;
 }

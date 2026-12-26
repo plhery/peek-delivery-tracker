@@ -7,6 +7,7 @@ import { CarrierPage } from '../carriers/CarrierPage';
 import { carrierPath, hasCarrierPages } from '../carriers/paths';
 import { GuideFrame } from '../guides/GuideFrame';
 import { plainBlocks, questions, statusHeading } from '../guides/markdown';
+import { CARRIER_HANDOFF_BOOTSTRAP } from '../lib/carrierHandoffConfig';
 import { guideLanguage, hrefLanguage, interfaceLanguage, type Locale, type PageLanguage } from '../lib/locale';
 import { carrierAddresses, carrierAlternates, carrierLinkBySlug, carrierLinks, carrierSummaries, carrierText } from './carrierTexts';
 import { guideWords, languageNames, pageMetadata } from './guidePages';
@@ -103,6 +104,7 @@ export async function CarrierRoute({ locale, slug }: { locale: PageLanguage; slu
   return <GuideFrame locale={ui} language={locale} t={t} addresses={carrierAddresses(link.id)} languageNames={languageNames()} screen={`carriers/${locale}/${link.id}`} site={siteSettings()}>
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />
+    <script dangerouslySetInnerHTML={{ __html: CARRIER_HANDOFF_BOOTSTRAP }} />
     <CarrierPage text={text} carrier={link} locale={ui} language={locale} t={t} guides={guideLinks(guideLanguage(ui))}
       others={others.filter((other) => other.link.id !== link.id)} statuses={statusHeading(text, locale === 'en' ? text : carrierText('en', link.id))} />
   </GuideFrame>;

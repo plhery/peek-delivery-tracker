@@ -1,6 +1,7 @@
 import { lazy, useEffect, useState, useSyncExternalStore, type ComponentType, type LazyExoticComponent, type RefObject } from 'react';
 import { useInView } from '../../lib/inView';
 import { afterDoor } from '../lookup/doorCode';
+import { catalogParts, parcelCode } from '../parcelCode';
 
 export { useNear } from '../../lib/inView';
 
@@ -38,12 +39,15 @@ export function useLive(target: RefObject<Element | null>, share = 0): boolean {
 
 /**
  * A picture whose code is fetched when `useNear` says so, after the door's own
- * code. If the code cannot be fetched, as on a connection that drops or a page
- * being left, its place stays empty and the page around it stands.
+ * code and the parcel page's: a map's shapes are the largest file of a visit,
+ * and a lookup's answer waits for that page. If the code cannot be fetched, as
+ * on a connection that drops or a page being left, its place stays empty and
+ * the page around it stands.
  */
 export function lazyPicture<Props>(load: () => Promise<{ default: ComponentType<Props> }>): LazyExoticComponent<ComponentType<Props>> {
   const Nothing: ComponentType<Props> = () => null;
-  return lazy(() => afterDoor(load).catch(() => ({ default: Nothing })));
+  return lazy(() => afterDoor(() => Promise.all([parcelCode.load(), catalogParts.load()])).catch(() => undefined)
+    .then(load).catch(() => ({ default: Nothing })));
 }
 
 /**

@@ -88,12 +88,12 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
     event.currentTarget.form?.requestSubmit();
   }
 
-  return <form className="carrier-tracker number-checker" action={landing} method="get" noValidate onSubmit={track}>
+  return <form className="carrier-tracker number-checker" action={landing} method="get" noValidate onSubmit={track} data-handoff={carrier ?? ''}>
     <label className="field__label" htmlFor="number-checker">{words.label}</label>
     <div className="carrier-tracker__row">
       <textarea ref={field} id="number-checker" className="field__input" rows={1} placeholder={words.placeholder} value={text}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(() => fetchLandingAhead(landing))}
+        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(() => fetchLandingAhead(landing, locale))}
         onKeyDown={onKeyDown} />
       <button className="button button--primary" type="submit">{words.action}</button>
     </div>

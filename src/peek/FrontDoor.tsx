@@ -7,7 +7,8 @@ import { GuestSettings } from '../components/GuestSettings';
 import { PeekLockup } from '../components/PeekMark';
 import { useI18n } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
-import { takeCarrierHandoff } from '../lib/carrierHandoff';
+import { readCarrierHandoff, takeCarrierHandoff } from '../lib/carrierHandoff';
+import { DOOR_FIELD_ID } from '../lib/carrierHandoffConfig';
 import { takeAppShortcut } from '../lib/appShortcutLaunch';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -34,7 +35,7 @@ import { useLive, useReducedMotion } from './landing/useLive';
 import { useSampleLoop } from './landing/useSampleLoop';
 import { isParcelLinkId, sampleStory, startSample, type ParcelLinkView, type ParcelLookup } from './links';
 import { deviceCode } from './lookup/deviceCode';
-import { afterDoor, DOOR_FIELD_ID, doorCode } from './lookup/doorCode';
+import { afterDoor, doorCode } from './lookup/doorCode';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
 import { countdown } from './lookup/resting';
@@ -244,11 +245,19 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // a page over the door names the tab itself.
   useTabTitle(covered ? null : `${t('app.title')} — ${sentences(t('peek.title'), t('preview.landing.tagline'))}`, `${t('app.title')} — ${t('app.tagline')}`);
 
+  // The browser's check is the longest wait of a first lookup: it starts as the page comes alive for someone already in
+  // the field, or whose number a carrier's page hands over, rather than once what reads the field is here.
+  useEffect(() => {
+    if (document.activeElement === field.current || field.current?.value || (account !== 'checking' && !covered && readCarrierHandoff())) {
+      touch();
+    }
+  }, [account, covered, touch]);
+
   // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and tracked if
-  // Enter was pressed.
+  // Enter was pressed. What a carrier's page handed over stands in it too (`CARRIER_HANDOFF_SHOWN`), and is taken below.
   useEffect(() => {
     const typed = field.current?.value;
-    if (!works || !typed) return;
+    if (!works || !typed || typed === readCarrierHandoff()?.text) return;
     touch();
     send({ type: 'edit', text: typed, via: came.current });
     if (submitted.current) send({ type: 'submit' });
@@ -282,7 +291,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   }, [put, still]);
 
   // A number typed into a carrier's page's box arrives here, never in the address: once the page is live it is
-  // put in the field as if pasted, which looks it up. Not while a saved sign-in is still being restored: the
+  // put in the field as if pasted, which looks it up, unless something else was typed there meanwhile. Not while a saved sign-in is still being restored: the
   // landing drawn meanwhile gives way to the account's, which takes it. A parcel's page hands its number back for its
   // carrier to be chosen: once the page has left the door, the number waits in the field with the picker open, or
   // with the carrier the page named chosen and its field ready.
@@ -293,11 +302,12 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     if (!handed.pick) {
       // The page's carrier is asked first about the number, and alone about one no carrier's shape takes.
       if (handed.carrier && works.isCatalogCarrier(handed.carrier)) send({ type: 'hint', carrier: handed.carrier });
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- session storage, which only the live page can read
-      return put(handed.text);
+      if (!field.current?.value || field.current.value === handed.text) put(handed.text);
+      return;
     }
     relinking.current = handed.link && isParcelLinkId(handed.link) ? { id: handed.link, number: works.normalizeTrackingNumber(handed.text) } : null;
     if (field.current) field.current.value = handed.text;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- session storage, which only the live page can read
     touch();
     send({ type: 'edit', text: handed.text, via: 'typing' });
     send({ type: 'pause', text: handed.text });

@@ -6,6 +6,7 @@ import { GuideFrame } from '../guides/GuideFrame';
 import { GuideIndex } from '../guides/GuideIndex';
 import { GuidePage } from '../guides/GuidePage';
 import { frenchSpacing } from '../guides/markdown';
+import { CARRIER_HANDOFF_BOOTSTRAP } from '../lib/carrierHandoffConfig';
 import { hrefLanguage, hrefLanguages, interfaceLanguage, isPageOnlyLanguage, PAGE_ONLY_LANGUAGES, SUPPORTED_LOCALES, type GuideLanguage, type Locale, type PageLanguage } from '../lib/locale';
 import type { Translate } from '../lib/messages';
 import { guide, guideAddresses, guideAlternates, guideLinkBySlug, guideLinks, guideSummaries } from './guides';
@@ -137,6 +138,7 @@ export async function GuideRoute({ locale, slug }: { locale: GuideLanguage; slug
   return <GuideFrame locale={locale} t={t} addresses={guideAddresses(link.id)} languageNames={languageNames()} screen={`guides/${locale}/${link.id}`} site={siteSettings()}>
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />
+    {text.blocks.some((block) => block.type === 'checker') && <script dangerouslySetInnerHTML={{ __html: CARRIER_HANDOFF_BOOTSTRAP }} />}
     <GuidePage guide={text} id={link.id} locale={locale} t={t} links={links} others={next} />
   </GuideFrame>;
 }

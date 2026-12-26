@@ -1,6 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CARRIER_HANDOFF_BOOTSTRAP } from '../lib/carrierHandoffConfig';
+import { ownScripts } from '../test/ownScripts';
 import { stubPeekEnv } from '../test/peekEnv';
 import type { CarrierText, PageSummary } from '../guides/markdown';
 import en from '../../shared/locales/en.json';
@@ -183,6 +185,9 @@ describe('what a carrier’s page tells a search engine', () => {
     expect(html).toContain(`Peek is an independent tracker, not ${first.name}.`);
     // The field has no name: the form sends nothing to the landing's address.
     const form = /<form class="carrier-tracker"[^>]*>[\s\S]*?<\/form>/.exec(html)![0];
+    // Above it stands what keeps a text typed before the page is live, which the site's policy lets the browser run.
+    expect(ownScripts(html)).toEqual([{ code: CARRIER_HANDOFF_BOOTSTRAP, allowed: true }]);
+    expect(html.indexOf('<script>')).toBeLessThan(html.indexOf(form));
     expect(form).toContain('action="/home"');
     expect(form).not.toMatch(/\sname="/);
     expect(html.indexOf('carrier-tracker')).toBeLessThan(html.indexOf('guide-lead'));

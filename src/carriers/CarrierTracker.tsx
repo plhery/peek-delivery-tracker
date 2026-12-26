@@ -14,7 +14,7 @@ import { CarrierSwatch } from './CarrierIndex';
  * first about the number. What is typed never goes into an
  * address: the field has no name, so without a script the form opens the
  * landing alone; with one, the text waits for the landing in this tab's
- * session storage.
+ * session storage, noted by `CARRIER_HANDOFF_BOOTSTRAP` until the page is live.
  */
 export function CarrierTracker({ locale, carrier, color, label, placeholder, action, note }: {
   locale: Locale;
@@ -32,7 +32,7 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
   const landing = carrierHandoffLanding(locale);
 
   // Someone who was in the field before the page came alive is about to track something too.
-  useEffect(() => { if (document.activeElement === field.current) fetchLandingAhead(landing); }, [landing]);
+  useEffect(() => { if (document.activeElement === field.current) fetchLandingAhead(landing, locale); }, [landing, locale]);
 
   function track(event: FormEvent) {
     event.preventDefault();
@@ -55,13 +55,13 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
     event.currentTarget.form?.requestSubmit();
   }
 
-  return <form className="carrier-tracker" action={landing} method="get" noValidate onSubmit={track}>
+  return <form className="carrier-tracker" action={landing} method="get" noValidate onSubmit={track} data-handoff={carrier}>
     <label className="field__label" htmlFor="carrier-tracking"><CarrierSwatch color={color} />{label}</label>
     <div className="carrier-tracker__row">
       {/* A message pasted whole keeps its lines, as in the landing's own field. */}
       <textarea ref={field} id="carrier-tracking" className="field__input" rows={1} placeholder={placeholder}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="carrier-tracking-note" onFocus={() => fetchLandingAhead(landing)} onKeyDown={onKeyDown} />
+        aria-describedby="carrier-tracking-note" onFocus={() => fetchLandingAhead(landing, locale)} onKeyDown={onKeyDown} />
       <button className="button button--primary" type="submit">{action}</button>
     </div>
     <p className="carrier-tracker__note" id="carrier-tracking-note">{note}</p>

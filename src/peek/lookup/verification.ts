@@ -138,9 +138,10 @@ const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || re
  * The widget stays in the form; Cloudflare shows it only when interaction is needed. Once the widget has failed or
  * timed out on this page, the next check is shown from the start, with Cloudflare's box to tick where it asks for one,
  * and counted (`door-verification-shown`). A token that comes after a check gave up, from Cloudflare's own retry or a
- * box ticked late, still gives the tab its proof for the next try.
+ * box ticked late, still gives the tab its proof for the next try. A `quiet` check never shows Cloudflare's box: where one
+ * is asked for, it ends.
  */
-export function mountLookupVerification(container: HTMLElement, language: string) {
+export function mountLookupVerification(container: HTMLElement, language: string, { quiet = false } = {}) {
   let disposed = false;
   let widget: string | null = null;
   let pending: Promise<string | null> | null = null;
@@ -215,6 +216,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
         'error-callback': (code: unknown) => { finish(widgetFailure(code)); return true; },
         'expired-callback': () => finish('timeout'),
         'timeout-callback': () => finish('timeout'),
+        ...(quiet ? { 'before-interactive-callback': () => finish('other') } : {}),
       });
     });
   }
@@ -236,4 +238,19 @@ export function mountLookupVerification(container: HTMLElement, language: string
       if (verify === run) verify = null;
     },
   };
+}
+
+/**
+ * Checks the browser on a page whose field opens the landing, while someone writes in it: the proof waits in this tab's
+ * session storage for the lookup the landing sends. Nothing shows. Where Cloudflare wants its box ticked, or the check
+ * fails or isn't over when the page is left, the landing runs its own, as if there had been none.
+ */
+export function verifyLookupAhead(language: string): void {
+  if (lookupProof()) return;
+  const container = document.createElement('div');
+  // Within the window, as the landing's is: a browser slows down what a frame outside it does.
+  container.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:0';
+  document.body.append(container);
+  const mounted = mountLookupVerification(container, language, { quiet: true });
+  void getLookupProof().catch(() => undefined).then(() => { mounted.dispose(); container.remove(); });
 }

@@ -1788,7 +1788,7 @@ number, which no carrier tracks.
   a flight is late (`latest_notice`): not from Peek's own rows, a status seen without a time, another carrier's copy of a
   scan, nor words its carrier told before at that place. A scan
   the carrier dated by its day alone, or on a wall clock in no zone, is served with that
-  `day`: the apps list it under that day, a dot in the time's place, and the delivery email names that day. The apps show
+  `day`: the apps list it under that day, a dot in the time's place, the Passport counts it there, and the delivery email names that day. The apps show
   every other scan's time on the reader's clock, and a line under the history names that zone as the language names it
   all year (`timeline.timeZone`); a page the server draws leaves the line out until the browser knows the zone. `src/server/eventPlaces.ts` applies this to every parcel and link the API serves; the
   account export keeps every stored row. Scans of one instant read by delivery progress

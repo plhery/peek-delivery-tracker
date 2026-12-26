@@ -37,8 +37,11 @@ export interface PassportDelivery {
   parcelId: string;
   label: string;
   carrier: string;
+  /** The delivery scan's instant, which puts the deliveries in order. */
   deliveredAt: number;
-  /** Its delivery's day on the reader's calendar, YYYY-MM-DD. */
+  /** The moment to write its day from: the scan's, or one within the day the carrier gave without an hour. */
+  shownAt: number;
+  /** Its delivery's day on the reader's calendar, YYYY-MM-DD: as written when the carrier gave no hour. */
   day: string;
   december: boolean;
   pickup: boolean;
@@ -52,8 +55,8 @@ export interface PassportDelivery {
   longWait: boolean;
   /** From its first physical scan to its delivery, when both are known. */
   duration: number | null;
-  /** Each country it was scanned in, with the first instant it was there. */
-  countries: Map<string, number>;
+  /** Each country it was scanned in, with the first instant it was there and the moment to write that day from. */
+  countries: Map<string, { at: number; shownAt: number }>;
 }
 
 /** Match iOS: the clock starts at a physical scan, never when a parcel is added. */
@@ -66,6 +69,17 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
   const deliveredCarriers = new Set<string>();
   const deliveredDays = new Map<string, number>();
   const calendar = new Intl.DateTimeFormat('en-US', { timeZone, calendar: 'gregory', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const dayOf = (at: number) => {
+    const parts = calendar.formatToParts(at);
+    const part = (type: string) => parts.find((value) => value.type === type)?.value ?? '';
+    return `${part('year')}-${part('month')}-${part('day')}`;
+  };
+  // A scan the carrier dated by its day alone counts on that day as written, wherever the reader is: its instant only
+  // puts it in order. UTC's noon is on that day in every zone but the easternmost, where UTC's midnight is.
+  const shownAt = ({ event, date }: { event: TrackingEvent; date: number }) => {
+    const noon = event.day ? Date.parse(`${event.day}T12:00:00Z`) : NaN;
+    return Number.isFinite(noon) ? [noon, noon - DAY / 2].find((at) => dayOf(at) === event.day) ?? date : date;
+  };
   let crossBorderCount = 0, domesticDeliveryCount = 0, longWaitDeliveryCount = 0, pickupDeliveryCount = 0, decemberDeliveryCount = 0;
   for (const parcel of parcels) {
     const meaningful = parcel.events.filter((event) => event.stage !== 'pending');
@@ -86,25 +100,23 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
     let delivery: PassportDelivery | null = null;
     if (datesAreComplete && stage === 'delivered' && completion) {
       // One completion per parcel, even when the carrier repeats its delivery scan.
-      const parts = calendar.formatToParts(completion.date);
-      const part = (type: string) => parts.find((value) => value.type === type)?.value ?? '';
-      const day = `${part('year')}-${part('month')}-${part('day')}`;
+      const day = dayOf(shownAt(completion));
       deliveredDays.set(day, (deliveredDays.get(day) ?? 0) + 1);
-      const month = Number(part('month'));
+      const month = Number(day.split('-')[1]);
       const december = month === 12;
       if (december) decemberDeliveryCount += 1;
       // Collected where it waited: its last movement before the delivery made it ready for pickup, not a trip to the door after.
       const pickup = Boolean(collectedFromPickupPoint(physical.filter(({ date }) => date < completion.date).map(({ event }) => event)));
       if (pickup) pickupDeliveryCount += 1;
-      const located = physical.filter(({ date }) => date <= completion.date).map(({ event, date }) => ({ country: passportCountryOf(event), date }))
-        .filter((scan): scan is { country: string; date: number } => Boolean(scan.country));
+      const located = physical.filter(({ date }) => date <= completion.date).map((scan) => ({ country: passportCountryOf(scan.event), date: scan.date, shownAt: shownAt(scan) }))
+        .filter((scan): scan is { country: string; date: number; shownAt: number } => Boolean(scan.country));
       // Different countries must be observed at different instants; tied scans do not prove travel.
       const travelled = (apart: (a: string, b: string) => boolean) => located.some((scan, index) => located.slice(0, index).some((prior) => prior.date < scan.date && apart(prior.country, scan.country)));
       const crossBorder = travelled((a, b) => a !== b);
       if (crossBorder) crossBorderCount += 1;
-      const visited = new Map<string, number>();
-      for (const scan of located) if (!visited.has(scan.country)) visited.set(scan.country, scan.date);
-      delivery = { parcelId: parcel.id, label: parcel.label, carrier: parcel.carrier, deliveredAt: completion.date, day, december, pickup, crossBorder,
+      const visited: PassportDelivery['countries'] = new Map();
+      for (const scan of located) if (!visited.has(scan.country)) visited.set(scan.country, { at: scan.date, shownAt: scan.shownAt });
+      delivery = { parcelId: parcel.id, label: parcel.label, carrier: parcel.carrier, deliveredAt: completion.date, shownAt: shownAt(completion), day, december, pickup, crossBorder,
         crossContinent: travelled((a, b) => continentOf(a) !== continentOf(b)),
         secondTry: physical.some(({ event, date }) => event.stage === 'failed_attempt' && date < completion.date),
         season: Math.floor((month % 12) / 3), domestic: false, longWait: false, duration: null, countries: visited };
@@ -124,7 +136,7 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
       if (delivery) delivery.longWait = true;
     }
     if (delivery) delivery.duration = completion.date - first.date;
-    records.push({ parcelId: parcel.id, label: parcel.label, duration: completion.date - first.date, deliveredAt: completion.date });
+    records.push({ parcelId: parcel.id, label: parcel.label, duration: completion.date - first.date, deliveredAt: shownAt(completion) });
   }
   records.sort((a, b) => a.duration - b.duration || a.parcelId.localeCompare(b.parcelId));
   deliveries.sort((a, b) => a.deliveredAt - b.deliveredAt || a.parcelId.localeCompare(b.parcelId));
@@ -144,13 +156,13 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
 export interface StampProgress extends StampDefinition {
   count: number;
   earned: boolean;
-  /** When the delivery that crossed its rule arrived; null for an earned stamp whose deliveries are not all dated. */
+  /** When the delivery that crossed its rule arrived, to write its day from; null for an earned stamp whose deliveries are not all dated. */
   earnedAt: number | null;
   parcelId: string | null;
   label: string | null;
 }
 
-/** A country's ink stamp: the first instant a delivered parcel of the reader's was scanned there, and how many went through it. */
+/** A country's ink stamp: when a delivered parcel of the reader's was first scanned there, to write its day from, and how many went through it. */
 export interface CountryStamp {
   code: string;
   /** Its running number in the order the countries were reached, from 1. */
@@ -174,7 +186,7 @@ export function passportBook(parcels: readonly ParcelWithEvents[], timeZone?: st
   const earned = new Map<StampKey, PassportDelivery>();
   const earn = (key: StampKey, delivery: PassportDelivery, when = true) => { if (when && !earned.has(key)) earned.set(key, delivery); };
   const carriers = new Set<string>();
-  const reached = new Map<string, { firstAt: number; delivery: PassportDelivery; count: number }>();
+  const reached = new Map<string, { at: number; shownAt: number; delivery: PassportDelivery; count: number }>();
   const days = new Map<string, number>();
   const byCarrier = new Map<string, number>();
   const seasons = new Set<number>();
@@ -195,12 +207,12 @@ export function passportBook(parcels: readonly ParcelWithEvents[], timeZone?: st
     earn('express', delivery, delivery.duration !== null && delivery.duration <= 2 * DAY);
     earn('acrossBorders', delivery, delivery.crossBorder);
     earn('newHorizons', delivery, delivery.crossContinent);
-    for (const [code, at] of delivery.countries) {
+    for (const [code, first] of delivery.countries) {
       const known = reached.get(code);
-      if (!known) reached.set(code, { firstAt: at, delivery, count: 1 });
+      if (!known) reached.set(code, { ...first, delivery, count: 1 });
       else {
         known.count += 1;
-        if (at < known.firstAt) Object.assign(known, { firstAt: at, delivery });
+        if (first.at < known.at) Object.assign(known, first, { delivery });
       }
     }
     earn('aroundWorld', delivery, reached.size >= 5);
@@ -227,10 +239,10 @@ export function passportBook(parcels: readonly ParcelWithEvents[], timeZone?: st
   const stamps: StampProgress[] = STAMPS.map((stamp) => {
     const count = counts[stamp.key];
     const delivery = count >= stamp.total ? earned.get(stamp.key) : undefined;
-    return { ...stamp, count, earned: count >= stamp.total, earnedAt: delivery?.deliveredAt ?? null, parcelId: delivery?.parcelId ?? null, label: delivery?.label ?? null };
+    return { ...stamp, count, earned: count >= stamp.total, earnedAt: delivery?.shownAt ?? null, parcelId: delivery?.parcelId ?? null, label: delivery?.label ?? null };
   });
-  const countries: CountryStamp[] = [...reached].sort(([a, x], [b, y]) => x.firstAt - y.firstAt || a.localeCompare(b))
-    .map(([code, { firstAt, delivery, count }], index) => ({ code, number: index + 1, firstAt, parcelId: delivery.parcelId, label: delivery.label, count, continent: continentOf(code) }));
+  const countries: CountryStamp[] = [...reached].sort(([a, x], [b, y]) => x.at - y.at || a.localeCompare(b))
+    .map(([code, { shownAt, delivery, count }], index) => ({ code, number: index + 1, firstAt: shownAt, parcelId: delivery.parcelId, label: delivery.label, count, continent: continentOf(code) }));
   return { stats, stamps, countries, numbers: passportNumbers(parcels, timeZone) };
 }
 
@@ -250,7 +262,7 @@ export function yearInParcels(book: PassportBook, year: number) {
   for (const delivery of deliveries) {
     for (const code of delivery.countries.keys()) {
       counts.set(code, (counts.get(code) ?? 0) + 1);
-      firsts.set(code, Math.min(firsts.get(code) ?? Infinity, delivery.deliveredAt));
+      if (!firsts.has(code)) firsts.set(code, delivery.shownAt);
     }
   }
   const countries = book.countries.filter((country) => counts.has(country.code))

@@ -45,16 +45,18 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
     }
 
     /**
-     * What one delivered parcel brings to the passport (the web's `PassportDelivery`): its delivery's instant and day on
-     * the reader's calendar ("2026-03-06"), and what its scans up to the delivery show. [duration] is in seconds, from
-     * its first physical scan, when both are known; [countries] each country it was scanned in, with the first instant
-     * it was there, in the order its scans reached them.
+     * What one delivered parcel brings to the passport (the web's `PassportDelivery`): its delivery's instant, which puts
+     * the deliveries in order, the moment to write its day from ([shownAt]) and its day on the reader's calendar
+     * ("2026-03-06"), as written when the carrier gave no hour, and what its scans up to the delivery show. [duration] is
+     * in seconds, from its first physical scan, when both are known; [countries] each country it was scanned in, with its
+     * first scan there, in the order its scans reached them.
      */
     class Delivery(
         val parcelId: UUID,
         val label: String,
         val carrier: CarrierId,
         val deliveredAt: Instant,
+        val shownAt: Instant,
         val day: String,
         val december: Boolean,
         val pickup: Boolean,
@@ -64,7 +66,7 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
         val secondTry: Boolean,
         /** Its quarter of the year by month: 0 for December to February, 1 for March to May, and so on. */
         val season: Int,
-        val countries: Map<String, Instant>,
+        val countries: Map<String, Moment>,
     ) {
         var domestic: Boolean = false
             internal set
@@ -73,6 +75,9 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
         var duration: Double? = null
             internal set
     }
+
+    /** When a scan happened ([at]), and the moment to write its day from ([shownAt]). */
+    class Moment(val at: Instant, val shownAt: Instant)
 
     val trackedCount: Int
     val deliveredCount: Int
@@ -146,27 +151,28 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
             val completion = physical.firstOrNull { it.event.stage == TrackingStage.Delivered }
             var delivery: Delivery? = null
             if (datesAreComplete && currentStage == TrackingStage.Delivered && completion != null) {
+                val shownAt = shownAt(completion, timeZone)
                 // Count each parcel once, using the device's Gregorian calendar day.
-                val day = FoundationDates.calendarDate(completion.date, timeZone)
+                val day = FoundationDates.calendarDate(shownAt, timeZone)
                 if (day != null) {
                     deliveredDays[day.day] = (deliveredDays[day.day] ?: 0) + 1
                     if (day.month == 12) december += 1
                 }
-                val fields = FoundationDates.dateFields(completion.date, timeZone)
+                val fields = FoundationDates.dateFields(shownAt, timeZone)
                 // Collected where it waited: its last movement before the delivery made it ready for pickup, not a trip to the door after.
                 val pickedUp = physical.lastOrNull { it.date < completion.date && it.event.stage in movements }?.event?.stage == TrackingStage.ReadyForPickup
                 if (pickedUp) pickup += 1
-                val located = physical.filter { it.date <= completion.date }.mapNotNull { scan -> passportCountry(scan.event)?.let { it to scan.date } }
+                val located = physical.filter { it.date <= completion.date }.mapNotNull { scan -> passportCountry(scan.event)?.let { it to scan } }
                 // Different countries must be observed at different instants; tied scans do not prove travel.
-                val crossed = travelled(located)
+                val crossed = travelled(located.map { (country, scan) -> country to scan.date })
                 if (crossed) crossBorder += 1
-                val visited = LinkedHashMap<String, Instant>()
-                for ((country, date) in located) visited.putIfAbsent(country, date)
+                val visited = LinkedHashMap<String, Moment>()
+                for ((country, scan) in located) if (country !in visited) visited[country] = Moment(scan.date, shownAt(scan, timeZone))
                 delivery = Delivery(
                     parcelId = parcel.id, label = parcel.label, carrier = parcel.carrier, deliveredAt = completion.date,
-                    day = "${fields.yearOfEra.toString().padStart(4, '0')}-${twoDigits(fields.month)}-${twoDigits(fields.dayOfMonth)}",
+                    shownAt = shownAt, day = written(fields),
                     december = fields.month == 12, pickup = pickedUp, crossBorder = crossed,
-                    crossContinent = travelled(located.map { (country, date) -> PassportData.continentOf(country).rawValue to date }),
+                    crossContinent = travelled(located.map { (country, scan) -> PassportData.continentOf(country).rawValue to scan.date }),
                     secondTry = physical.any { it.event.stage == TrackingStage.FailedAttempt && it.date < completion.date },
                     season = (fields.month % 12) / 3, countries = visited,
                 )
@@ -197,7 +203,7 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
                 delivery?.longWait = true
             }
             delivery?.duration = duration
-            records += DeliveryRecord(parcelId = parcel.id, label = parcel.label, duration = duration, deliveredAt = completion.date)
+            records += DeliveryRecord(parcelId = parcel.id, label = parcel.label, duration = duration, deliveredAt = shownAt(completion, timeZone))
         }
 
         crossBorderCount = crossBorder
@@ -230,6 +236,21 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
     private companion object {
         /** Carrier ids that stand for "not known yet" rather than a carrier: they never count toward Well connected. */
         private val placeholderCarriers = setOf(CarrierId.Unknown, CarrierId("intl-post"))
+
+        /**
+         * The moment to write a scan's day from. One the carrier dated by its day alone counts on that day as written,
+         * wherever the reader is: its instant only puts it in order. UTC's noon is on that day in every zone but the
+         * easternmost, where UTC's midnight is.
+         */
+        private fun shownAt(scan: DatedEvent, timeZone: ZoneId): Instant {
+            val day = scan.event.day ?: return scan.date
+            val noon = DateParser.date("${day}T12:00:00Z") ?: return scan.date
+            return listOf(noon, noon.minusSeconds(43_200)).firstOrNull { written(FoundationDates.dateFields(it, timeZone)) == day } ?: scan.date
+        }
+
+        /** "2026-03-06". */
+        private fun written(day: FoundationDates.DateFields): String =
+            "${day.yearOfEra.toString().padStart(4, '0')}-${twoDigits(day.month)}-${twoDigits(day.dayOfMonth)}"
 
         /** Where a scan was, as the passport's countries count it: the country its words name, else the one the server placed it in. */
         private fun passportCountry(event: TrackingEvent): String? =

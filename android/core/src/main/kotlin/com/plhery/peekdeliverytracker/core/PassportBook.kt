@@ -91,7 +91,7 @@ object PassportData {
 class StampProgress(
     val definition: StampDefinition,
     val count: Int,
-    /** When the delivery that crossed its rule arrived; null for one not earned. */
+    /** When the delivery that crossed its rule arrived, to write its day from; null for one not earned. */
     val earnedAt: Instant?,
     val parcelId: UUID?,
     val label: String?,
@@ -104,7 +104,7 @@ class StampProgress(
     val seenKey: String get() = "stamp:$key"
 }
 
-/** A country's ink stamp: the first instant a delivered parcel of the reader's was scanned there, and how many went through it. */
+/** A country's ink stamp: when a delivered parcel of the reader's was first scanned there, to write its day from, and how many went through it. */
 class CountryStamp(
     val code: String,
     /** Its running number in the order the countries were reached, from 1. */
@@ -129,7 +129,7 @@ class PassportBook(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.systemDefaul
     val countries: List<CountryStamp>
     val numbers = PassportNumbers(parcels, timeZone)
 
-    private class Reached(var firstAt: Instant, var delivery: PassportStatistics.Delivery, var count: Int)
+    private class Reached(var first: PassportStatistics.Moment, var delivery: PassportStatistics.Delivery, var count: Int)
 
     init {
         val deliveries = stats.deliveries
@@ -163,14 +163,14 @@ class PassportBook(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.systemDefaul
             earn("express", delivery, delivery.duration?.let { it <= 2 * DAY_SECONDS } == true)
             earn("acrossBorders", delivery, delivery.crossBorder)
             earn("newHorizons", delivery, delivery.crossContinent)
-            for ((code, at) in delivery.countries) {
+            for ((code, first) in delivery.countries) {
                 val known = reached[code]
                 if (known == null) {
-                    reached[code] = Reached(at, delivery, 1)
+                    reached[code] = Reached(first, delivery, 1)
                 } else {
                     known.count += 1
-                    if (at < known.firstAt) {
-                        known.firstAt = at
+                    if (first.at < known.first.at) {
+                        known.first = first
                         known.delivery = delivery
                     }
                 }
@@ -204,14 +204,14 @@ class PassportBook(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.systemDefaul
         stamps = PassportData.stamps.map { stamp ->
             val count = counts[stamp.key] ?: 0
             val delivery = if (count >= stamp.total) earned[stamp.key] else null
-            StampProgress(stamp, count, delivery?.deliveredAt, delivery?.parcelId, delivery?.label)
+            StampProgress(stamp, count, delivery?.shownAt, delivery?.parcelId, delivery?.label)
         }
         countries = reached.entries
             .sortedWith { left, right ->
-                if (left.value.firstAt != right.value.firstAt) left.value.firstAt.compareTo(right.value.firstAt) else left.key.compareTo(right.key)
+                if (left.value.first.at != right.value.first.at) left.value.first.at.compareTo(right.value.first.at) else left.key.compareTo(right.key)
             }
             .mapIndexed { index, (code, value) ->
-                CountryStamp(code, index + 1, value.firstAt, value.delivery.parcelId, value.delivery.label, value.count, PassportData.continentOf(code))
+                CountryStamp(code, index + 1, value.first.shownAt, value.delivery.parcelId, value.delivery.label, value.count, PassportData.continentOf(code))
             }
     }
 
@@ -260,8 +260,7 @@ class YearInParcels(book: PassportBook, val year: Int) {
         for (delivery in deliveries) {
             for (code in delivery.countries.keys) {
                 counts[code] = (counts[code] ?: 0) + 1
-                val first = firsts[code]
-                if (first == null || delivery.deliveredAt < first) firsts[code] = delivery.deliveredAt
+                if (code !in firsts) firsts[code] = delivery.shownAt
             }
         }
         val all = book.countries.filter { it.code in counts }.map { Country(it, counts.getValue(it.code), firsts.getValue(it.code)) }

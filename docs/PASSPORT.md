@@ -13,7 +13,8 @@ cases ([`passport-cases.json`](../shared/passport-cases.json)).
   the scan in. Registration and pending scans don't count. Each country keeps the first day
   a parcel reached it and takes the next number in the order they arrived.
 - **Stamps.** Deliveries are replayed in the order they arrived; a stamp's day is the
-  delivery that first made its rule true. Calendar stamps use the device's time zone.
+  delivery that first made its rule true. Calendar stamps use the device's time zone, but a
+  scan the carrier gave a day and no hour counts on that day as written, wherever the reader is.
   Carriers count only real ones, never the `unknown` or `intl-post` placeholders.
 - **Shared data.** [`passport.json`](../shared/passport.json) holds the stamps in page order,
   their glyphs and tones, each country's continent, ink and tilt, and the continent

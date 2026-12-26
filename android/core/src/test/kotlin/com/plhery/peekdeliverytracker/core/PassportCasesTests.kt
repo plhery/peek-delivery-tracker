@@ -20,6 +20,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -57,11 +58,11 @@ class PassportCasesTests {
         val parcel = element.jsonObject
         val id = parcel.getValue("id").jsonPrimitive.content
         val events = parcel.getValue("scans").jsonArray.mapIndexed { index, scan ->
-            val fields = scan.jsonArray.map { it.jsonPrimitive.content }
+            val fields = scan.jsonArray.map { it.jsonPrimitive.contentOrNull }
             val location = fields.getOrNull(2)
             TrackingEvent(
-                id = uuid("$id-$index"), packageId = uuid(id), stage = requireNotNull(TrackingStage.fromRawValue(fields[0])),
-                description = fields[0], location = location, occurredAt = fields[1],
+                id = uuid("$id-$index"), packageId = uuid(id), stage = requireNotNull(fields[0]?.let(TrackingStage::fromRawValue)),
+                description = requireNotNull(fields[0]), location = location, occurredAt = requireNotNull(fields[1]), day = fields.getOrNull(4),
                 place = fields.getOrNull(3)?.let { EventPlace(0.0, 0.0, EventPlacePrecision.City, it, location ?: it) },
             )
         }

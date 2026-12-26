@@ -73,6 +73,7 @@ final class PassportTests: XCTestCase {
                 if scan.count > 3, let placed = scan[3] {
                     event.place = EventPlace(latitude: 0, longitude: 0, precision: .city, country: placed, name: event.location ?? placed)
                 }
+                if scan.count > 4 { event.day = scan[4] }
                 return event
             }
             var made = Self.parcel(id: id, label: parcel.label, carrier: CarrierID(rawValue: parcel.carrier), archivedAt: parcel.archivedAt,

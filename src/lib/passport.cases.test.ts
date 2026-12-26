@@ -5,7 +5,7 @@ import { passportBook, passportNumbers, yearInParcels } from './passport';
 import { withDeliveryMark } from './markedDelivery';
 import type { ParcelWithEvents, Stage } from '../types';
 
-type Scan = [Stage, string, string?, string?];
+type Scan = [Stage, string, string?, (string | null)?, string?];
 interface Case {
   name: string;
   timeZone: string;
@@ -19,7 +19,7 @@ const data = JSON.parse(fs.readFileSync(file, 'utf8')) as { '//': string; cases:
 const parcels = (input: Case['parcels']): ParcelWithEvents[] => input.map(({ id, label, carrier, createdAt, archivedAt, markedDeliveredAt, scans }) => withDeliveryMark({
   id, label, carrier: carrier as ParcelWithEvents['carrier'], syncStatus: 'ok', trackingNumber: `T${id}`, createdAt: createdAt ?? '2026-01-01T00:00:00Z',
   ...(archivedAt ? { archivedAt } : {}),
-  events: scans.map(([stage, occurredAt, location, placed], index) => ({ id: `${id}-${index}`, parcelId: id, stage, occurredAt, location, description: stage,
+  events: scans.map(([stage, occurredAt, location, placed, day], index) => ({ id: `${id}-${index}`, parcelId: id, stage, occurredAt, location, description: stage, ...(day ? { day } : {}),
     ...(placed ? { place: { latitude: 0, longitude: 0, precision: 'city' as const, country: placed, name: location ?? placed } } : {}) })),
 }, markedDeliveredAt));
 

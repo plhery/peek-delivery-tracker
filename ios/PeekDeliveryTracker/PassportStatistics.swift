@@ -23,8 +23,11 @@ struct PassportStatistics {
         let parcelID: UUID
         let label: String
         let carrier: CarrierID
+        /// The delivery scan's instant, which puts the deliveries in order.
         let deliveredAt: Date
-        /// Its delivery's day on the reader's calendar, YYYY-MM-DD.
+        /// The moment to write its day from: the scan's, or one within the day the carrier gave without an hour.
+        let shownAt: Date
+        /// Its delivery's day on the reader's calendar, YYYY-MM-DD: as written when the carrier gave no hour.
         let day: String
         let december: Bool
         let pickup: Bool
@@ -38,8 +41,9 @@ struct PassportStatistics {
         var longWait = false
         /// From its first physical scan to its delivery, when both are known.
         var duration: TimeInterval?
-        /// Each country it was scanned in, in the order it got there, with the first instant it was there.
-        let countries: [(code: String, at: Date)]
+        /// Each country it was scanned in, in the order it got there, with the first instant it was there and the
+        /// moment to write that day from.
+        let countries: [(code: String, at: Date, shownAt: Date)]
 
         static func == (left: Delivery, right: Delivery) -> Bool {
             left.parcelID == right.parcelID && left.deliveredAt == right.deliveredAt && left.day == right.day
@@ -97,6 +101,12 @@ struct PassportStatistics {
         day.calendar = calendar
         day.timeZone = timeZone
         day.dateFormat = "yyyy-MM-dd"
+        // A scan the carrier dated by its day alone counts on that day as written, wherever the reader is: its instant
+        // only puts it in order. UTC's noon is on that day in every zone but the easternmost, where UTC's midnight is.
+        func shownAt(_ scan: DatedEvent) -> Date {
+            guard let written = scan.event.day, let noon = DateParser.date("\(written)T12:00:00Z") else { return scan.date }
+            return [noon, noon.addingTimeInterval(-43_200)].first { day.string(from: $0) == written } ?? scan.date
+        }
 
         for parcel in parcels {
             // Its scans, and the delivery its owner marked, as the web and Android count it.
@@ -122,15 +132,16 @@ struct PassportStatistics {
             var delivery: Delivery?
             if datesAreComplete, currentStage == .delivered, let completion {
                 // Count each parcel once, using the device's Gregorian calendar day.
-                deliveredDays[calendar.startOfDay(for: completion.date), default: 0] += 1
-                let month = calendar.component(.month, from: completion.date)
+                let shown = shownAt(completion)
+                deliveredDays[calendar.startOfDay(for: shown), default: 0] += 1
+                let month = calendar.component(.month, from: shown)
                 if month == 12 { december += 1 }
                 // Collected where it waited: its last movement before the delivery made it ready for pickup, not a trip to the door after.
                 let pickedUp = physical.last(where: { $0.date < completion.date && Self.movements.contains($0.event.stage) })?.event.stage == .readyForPickup
                 if pickedUp { pickup += 1 }
-                let located = physical.filter { $0.date <= completion.date }.compactMap { scan -> (country: String, date: Date)? in
+                let located = physical.filter { $0.date <= completion.date }.compactMap { scan -> (country: String, date: Date, shownAt: Date)? in
                     guard let country = Self.passportCountry(scan.event) else { return nil }
-                    return (country, scan.date)
+                    return (country, scan.date, shownAt(scan))
                 }
                 // Different countries must be observed at different instants; tied scans do not prove travel.
                 func travelled(_ apart: (String, String) -> Bool) -> Bool {
@@ -140,12 +151,12 @@ struct PassportStatistics {
                 }
                 let crossed = travelled { $0 != $1 }
                 if crossed { crossBorder += 1 }
-                var visited: [(code: String, at: Date)] = []
-                for scan in located where !visited.contains(where: { $0.code == scan.country }) { visited.append((scan.country, scan.date)) }
+                var visited: [(code: String, at: Date, shownAt: Date)] = []
+                for scan in located where !visited.contains(where: { $0.code == scan.country }) { visited.append((scan.country, scan.date, scan.shownAt)) }
                 let data = PassportData.shared
                 delivery = Delivery(
                     parcelID: parcel.id, label: parcel.label, carrier: parcel.carrier, deliveredAt: completion.date,
-                    day: day.string(from: completion.date), december: month == 12, pickup: pickedUp, crossBorder: crossed,
+                    shownAt: shown, day: day.string(from: shown), december: month == 12, pickup: pickedUp, crossBorder: crossed,
                     crossContinent: travelled { data.ink($0).continent != data.ink($1).continent },
                     secondTry: physical.contains { $0.event.stage == .failedAttempt && $0.date < completion.date },
                     season: (month % 12) / 3, countries: visited
@@ -176,7 +187,7 @@ struct PassportStatistics {
             delivery?.duration = duration
             records.append(DeliveryRecord(
                 parcelID: parcel.id, label: parcel.label,
-                duration: duration, deliveredAt: completion.date
+                duration: duration, deliveredAt: shownAt(completion)
             ))
         }
 
@@ -247,7 +258,7 @@ struct PassportBook {
     struct StampProgress: Identifiable, Equatable {
         let stamp: PassportData.Stamp
         let count: Int
-        /// When the delivery that crossed its rule arrived; nil for an earned stamp whose deliveries are not all dated.
+        /// When the delivery that crossed its rule arrived, to write its day from; nil for an earned stamp whose deliveries are not all dated.
         let earnedAt: Date?
         let parcelID: UUID?
         let label: String?
@@ -259,8 +270,8 @@ struct PassportBook {
         var seenKey: String { "stamp:\(stamp.key)" }
     }
 
-    /// A country's ink stamp: the first instant a delivered parcel of the reader's was scanned there, and how many went
-    /// through it.
+    /// A country's ink stamp: when a delivered parcel of the reader's was first scanned there, to write its day from, and
+    /// how many went through it.
     struct CountryStamp: Identifiable, Equatable {
         let code: String
         /// Its running number in the order the countries were reached, from 1.
@@ -292,7 +303,7 @@ struct PassportBook {
         }
         var carriers: Set<CarrierID> = []
         var byCarrier: [CarrierID: Int] = [:]
-        var reached: [String: (firstAt: Date, delivery: PassportStatistics.Delivery, count: Int)] = [:]
+        var reached: [String: (at: Date, shownAt: Date, delivery: PassportStatistics.Delivery, count: Int)] = [:]
         var days: [String: Int] = [:]
         var seasons: Set<Int> = []
         let firstDelivery = stats.deliveries.first?.deliveredAt
@@ -312,13 +323,13 @@ struct PassportBook {
             earn("express", delivery, delivery.duration.map { $0 <= 2 * Self.day } ?? false)
             earn("acrossBorders", delivery, delivery.crossBorder)
             earn("newHorizons", delivery, delivery.crossContinent)
-            for (code, at) in delivery.countries {
+            for (code, at, shownAt) in delivery.countries {
                 if var known = reached[code] {
                     known.count += 1
-                    if at < known.firstAt { known.firstAt = at; known.delivery = delivery }
+                    if at < known.at { (known.at, known.shownAt, known.delivery) = (at, shownAt, delivery) }
                     reached[code] = known
                 } else {
-                    reached[code] = (at, delivery, 1)
+                    reached[code] = (at, shownAt, delivery, 1)
                 }
             }
             earn("aroundWorld", delivery, reached.count >= 5)
@@ -349,13 +360,13 @@ struct PassportBook {
         stamps = PassportData.shared.stamps.map { stamp in
             let count = counts[stamp.key] ?? 0
             let delivery = count >= stamp.total ? earned[stamp.key] : nil
-            return StampProgress(stamp: stamp, count: count, earnedAt: delivery?.deliveredAt, parcelID: delivery?.parcelID, label: delivery?.label)
+            return StampProgress(stamp: stamp, count: count, earnedAt: delivery?.shownAt, parcelID: delivery?.parcelID, label: delivery?.label)
         }
         countries = reached.sorted {
-            if $0.value.firstAt != $1.value.firstAt { return $0.value.firstAt < $1.value.firstAt }
+            if $0.value.at != $1.value.at { return $0.value.at < $1.value.at }
             return $0.key < $1.key
         }.enumerated().map { index, entry in
-            CountryStamp(code: entry.key, number: index + 1, firstAt: entry.value.firstAt, parcelID: entry.value.delivery.parcelID,
+            CountryStamp(code: entry.key, number: index + 1, firstAt: entry.value.shownAt, parcelID: entry.value.delivery.parcelID,
                          label: entry.value.delivery.label, count: entry.value.count)
         }
     }
@@ -378,7 +389,7 @@ struct PassportBook {
         for delivery in deliveries {
             for country in delivery.countries {
                 counts[country.code, default: 0] += 1
-                firsts[country.code] = min(firsts[country.code] ?? delivery.deliveredAt, delivery.deliveredAt)
+                if firsts[country.code] == nil { firsts[country.code] = delivery.shownAt }
             }
         }
         let countries = self.countries.compactMap { country in

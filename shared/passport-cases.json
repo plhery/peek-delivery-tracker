@@ -1,5 +1,5 @@
 {
- "//": "The passport's rules, replayed by the web (src/lib/passport.cases.test.ts), the iPhone and Android: each case's parcels as scans [stage, when, location, the country the server placed it in], with when their owner marked them delivered, and what its passport holds. Regenerate the expectations with WRITE_PASSPORT_CASES=1 npx vitest run src/lib/passport.cases.test.ts, then read the diff.",
+ "//": "The passport's rules, replayed by the web (src/lib/passport.cases.test.ts), the iPhone and Android: each case's parcels as scans [stage, when, location, the country the server placed it in, the day a carrier gave without an hour], with when their owner marked them delivered, and what its passport holds. Regenerate the expectations with WRITE_PASSPORT_CASES=1 npx vitest run src/lib/passport.cases.test.ts, then read the diff.",
  "cases": [
   {
    "name": "a year of parcels, transit countries included",
@@ -1666,6 +1666,424 @@
       "acrossBorders"
      ],
      "fastest": 259200000
+    }
+   }
+  },
+  {
+   "name": "a delivery with a day and no hour, read west of the carrier's zone, counts on that day",
+   "timeZone": "America/New_York",
+   "parcels": [
+    {
+     "id": "p1",
+     "label": "Calendar",
+     "carrier": "swiss-post",
+     "scans": [
+      [
+       "accepted",
+       "2025-12-30T09:00:00Z",
+       "Basel, Switzerland"
+      ],
+      [
+       "delivered",
+       "2025-12-31T23:00:00Z",
+       "Bern",
+       "CH",
+       "2026-01-01"
+      ]
+     ],
+     "createdAt": "2025-12-30T09:00:00Z"
+    },
+    {
+     "id": "p2",
+     "label": "Candles",
+     "carrier": "swiss-post",
+     "scans": [
+      [
+       "accepted",
+       "2026-11-27T09:00:00Z",
+       "Lyon, France",
+       null,
+       "2026-11-27"
+      ],
+      [
+       "delivered",
+       "2026-11-30T23:00:00Z",
+       "Bern",
+       "CH",
+       "2026-12-01"
+      ]
+     ],
+     "createdAt": "2026-11-27T09:00:00Z"
+    }
+   ],
+   "expect": {
+    "deliveredCount": 2,
+    "activeCount": 0,
+    "carrierCount": 1,
+    "stamps": {
+     "first": {
+      "count": 2,
+      "earned": true,
+      "earnedAt": "2026-01-01T12:00:00.000Z",
+      "parcel": "p1"
+     },
+     "rightNextDoor": {
+      "count": 1,
+      "earned": true,
+      "earnedAt": "2026-01-01T12:00:00.000Z",
+      "parcel": "p1"
+     },
+     "express": {
+      "count": 1,
+      "earned": true,
+      "earnedAt": "2026-01-01T12:00:00.000Z",
+      "parcel": "p1"
+     },
+     "familiarFace": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "pickedUp": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "acrossBorders": {
+      "count": 1,
+      "earned": true,
+      "earnedAt": "2026-12-01T12:00:00.000Z",
+      "parcel": "p2"
+     },
+     "connected": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "secondTry": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "worthTheWait": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "aroundWorld": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "newHorizons": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "ten": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "fourSeasons": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "theRegular": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "busyDoorstep": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "homeForHolidays": {
+      "count": 1,
+      "earned": true,
+      "earnedAt": "2026-12-01T12:00:00.000Z",
+      "parcel": "p2"
+     },
+     "tenCountries": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "firstAnniversary": {
+      "count": 10,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "fifty": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     }
+    },
+    "countries": [
+     {
+      "code": "CH",
+      "number": 1,
+      "firstAt": "2025-12-30T09:00:00.000Z",
+      "parcel": "p1",
+      "count": 2,
+      "continent": "europe"
+     },
+     {
+      "code": "FR",
+      "number": 2,
+      "firstAt": "2026-11-27T12:00:00.000Z",
+      "parcel": "p2",
+      "count": 1,
+      "continent": "europe"
+     }
+    ],
+    "numbers": {
+     "busiestMonth": null,
+     "carrierCount": 1,
+     "topCarrier": {
+      "carrier": "swiss-post",
+      "count": 2
+     }
+    },
+    "year2026": {
+     "deliveredCount": 2,
+     "countryCount": 2,
+     "countries": [
+      [
+       "CH",
+       2
+      ],
+      [
+       "FR",
+       1
+      ]
+     ],
+     "stamps": [
+      "first",
+      "rightNextDoor",
+      "express",
+      "acrossBorders",
+      "homeForHolidays"
+     ],
+     "fastest": 136800000
+    }
+   }
+  },
+  {
+   "name": "a delivery with a day and no hour, read east of the carrier's zone, counts on that day",
+   "timeZone": "Pacific/Auckland",
+   "parcels": [
+    {
+     "id": "p1",
+     "label": "Slippers",
+     "carrier": "swiss-post",
+     "scans": [
+      [
+       "accepted",
+       "2026-11-28T09:00:00Z",
+       "Basel, Switzerland"
+      ],
+      [
+       "delivered",
+       "2026-11-30T11:30:00Z",
+       "Bern",
+       "CH",
+       "2026-11-30"
+      ]
+     ],
+     "createdAt": "2026-11-28T09:00:00Z"
+    },
+    {
+     "id": "p2",
+     "label": "Sparklers",
+     "carrier": "swiss-post",
+     "scans": [
+      [
+       "accepted",
+       "2026-12-29T09:00:00Z",
+       "Basel, Switzerland"
+      ],
+      [
+       "delivered",
+       "2026-12-31T22:30:00Z",
+       "Bern",
+       "CH",
+       "2026-12-31"
+      ]
+     ],
+     "createdAt": "2026-12-29T09:00:00Z"
+    }
+   ],
+   "expect": {
+    "deliveredCount": 2,
+    "activeCount": 0,
+    "carrierCount": 1,
+    "stamps": {
+     "first": {
+      "count": 2,
+      "earned": true,
+      "earnedAt": "2026-11-30T00:00:00.000Z",
+      "parcel": "p1"
+     },
+     "rightNextDoor": {
+      "count": 2,
+      "earned": true,
+      "earnedAt": "2026-11-30T00:00:00.000Z",
+      "parcel": "p1"
+     },
+     "express": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "familiarFace": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "pickedUp": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "acrossBorders": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "connected": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "secondTry": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "worthTheWait": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "aroundWorld": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "newHorizons": {
+      "count": 0,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "ten": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "fourSeasons": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "theRegular": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "busyDoorstep": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "homeForHolidays": {
+      "count": 1,
+      "earned": true,
+      "earnedAt": "2026-12-31T00:00:00.000Z",
+      "parcel": "p2"
+     },
+     "tenCountries": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "firstAnniversary": {
+      "count": 1,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     },
+     "fifty": {
+      "count": 2,
+      "earned": false,
+      "earnedAt": null,
+      "parcel": null
+     }
+    },
+    "countries": [
+     {
+      "code": "CH",
+      "number": 1,
+      "firstAt": "2026-11-28T09:00:00.000Z",
+      "parcel": "p1",
+      "count": 2,
+      "continent": "europe"
+     }
+    ],
+    "numbers": {
+     "busiestMonth": null,
+     "carrierCount": 1,
+     "topCarrier": {
+      "carrier": "swiss-post",
+      "count": 2
+     }
+    },
+    "year2026": {
+     "deliveredCount": 2,
+     "countryCount": 1,
+     "countries": [
+      [
+       "CH",
+       2
+      ]
+     ],
+     "stamps": [
+      "first",
+      "rightNextDoor",
+      "homeForHolidays"
+     ],
+     "fastest": 181800000
     }
    }
   }

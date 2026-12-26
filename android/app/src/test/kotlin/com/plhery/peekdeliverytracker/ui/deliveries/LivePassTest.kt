@@ -68,6 +68,7 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.LongWaitShown
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
+import com.plhery.peekdeliverytracker.core.ReturnReasonShown
 import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.ToPickupPointShown
@@ -957,6 +958,35 @@ class LivePassTest {
         assertFalse(textExists("Expected: "))
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-returning-shown" })
+        ReturningShown.reset()
+    }
+
+    // As ParcelPage.test.tsx: a parcel that goes back says why under its status, by the scan the server names.
+    @Test
+    fun aParcelThatGoesBackSaysWhyOnItsPageCountedOnce() {
+        ReturnReasonShown.reset()
+        val parcels = DemoCards.parcels().map { parcel ->
+            if (!parcel.label.startsWith("Moon lamp")) return@map parcel
+            val latest = parcel.trackingEvents.maxBy { DateParser.date(it.occurredAt)!! }
+            fun scan(stage: TrackingStage, words: String, seconds: Long) = latest.copy(
+                id = UUID.randomUUID(), stage = stage, description = words,
+                occurredAt = DateParser.isoString(DateParser.date(latest.occurredAt)!!.plusSeconds(seconds)),
+            )
+            val missed = scan(TrackingStage.FailedAttempt, "Nobody was at home", 60)
+            val start = scan(TrackingStage.Exception, "Return to sender", 120)
+            parcel.copy(trackingEvents = parcel.trackingEvents + missed + start, returnScan = start.id, returnReasonScan = missed.id)
+        }
+        show(parcels = parcels)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(0, source.actions.count { it == "parcel-return-reason-shown" })
+        open("Moon lamp")
+        val lamp = parcels.first { it.label.startsWith("Moon lamp") }
+        val line = requireNotNull(Localizer(AppLanguage.En, variant = "android").parcelReturnReason(lamp, CAPTURED))
+        assertTrue(line.endsWith(" · Nobody was at home"))
+        node(PAGE_RETURN_REASON).assertTextEquals(line)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-return-reason-shown" })
+        ReturnReasonShown.reset()
         ReturningShown.reset()
     }
 

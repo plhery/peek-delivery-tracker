@@ -93,6 +93,7 @@ import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
 import com.plhery.peekdeliverytracker.core.TO_PICKUP_POINT_KEY
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.announcedLong
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -494,7 +495,8 @@ fun EstimatesNote(carrier: CarrierId, color: Color, style: TextStyle, textAlign:
  * ([quietNoteKey]); that its carrier leaves out its journey in the destination country where it does
  * (`hidesDestinationLeg`), and where to ask the carrier (`helpLink`) in `tint`, which opens in the browser after
  * `onHelp`. No link where neither the carrier that has it nor the one it is filed under has a help page. A parcel still
- * out for delivery past its round ([quietOnRound]) is told only where to ask, and nothing without a help page.
+ * out for delivery past its round ([quietOnRound]) is told only where to ask, and nothing without a help page. One only
+ * announced for three weeks ([announcedLong]) is told only to ask the seller: the carrier never had it.
  */
 @Composable
 fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: Modifier = Modifier, onHaveIt: (() -> Unit)? = null) {
@@ -504,7 +506,8 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val now = LocalNow.current
-    val help = identities.catalog.helpLink(parcel, language)
+    val announced = parcel.announcedLong(now())
+    val help = if (announced) null else identities.catalog.helpLink(parcel, language)
     val secondary = colors.secondaryText
     val background = colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.08f)
     if (parcel.quietOnRound) {
@@ -527,7 +530,7 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
     }
     val carrier = identities.displayName(parcel.displayedCarrier, language)
     val active = identities.displayName(parcel.activeTrackingCarrier, language)
-    val abroad = if (identities.catalog.hidesDestinationLeg(parcel)) {
+    val abroad = if (!announced && identities.catalog.hidesDestinationLeg(parcel)) {
         " " + localizer.text("link.quietAbroad", mapOf("carrier" to active))
     } else {
         ""

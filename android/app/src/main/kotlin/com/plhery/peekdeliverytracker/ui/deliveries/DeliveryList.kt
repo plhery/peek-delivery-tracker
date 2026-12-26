@@ -97,15 +97,19 @@ import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.CollectByShown
+import com.plhery.peekdeliverytracker.core.NotScannedLine
+import com.plhery.peekdeliverytracker.core.NotScannedShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.LongWaitShown
+import com.plhery.peekdeliverytracker.core.ReturnReasonShown
 import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.ToPickupPointShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
 import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.returnReason
 import com.plhery.peekdeliverytracker.core.shopStoppedBanners
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelArrival
@@ -1494,6 +1498,31 @@ internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
     }
     LaunchedEffect(parcel.id, shown) {
         if (shown != null && shown.take(parcel.id, now())) action(shown.action)
+    }
+}
+
+/**
+ * Counts a parcel's page saying why it goes or went back to its sender ([returnReason]): once a day for each parcel
+ * ([ReturnReasonShown]), as the web and the iPhone count theirs.
+ */
+@Composable
+internal fun ReturnReasonCounted(parcel: Parcel, action: (String) -> Unit) {
+    val now = LocalNow.current
+    val shown = parcel.returnReason != null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && ReturnReasonShown.take(parcel.id, now())) action(ReturnReasonShown.action)
+    }
+}
+
+/**
+ * Counts a parcel's page saying what is known of one no carrier has scanned, or to ask the seller (`shown`), with the line
+ * as the reason: once a day for each parcel and line ([NotScannedShown]), as the web and the iPhone count theirs.
+ */
+@Composable
+internal fun NotScannedCounted(parcelId: UUID, shown: NotScannedLine?, action: (name: String, line: String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcelId, shown) {
+        if (shown != null && NotScannedShown.take(parcelId, now(), line = shown.rawValue)) action(NotScannedShown.action, shown.rawValue)
     }
 }
 

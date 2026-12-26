@@ -74,7 +74,6 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.askingScan
 import com.plhery.peekdeliverytracker.core.attention
-import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.carrierAsk
 import com.plhery.peekdeliverytracker.core.currentEvent
@@ -91,6 +90,7 @@ import com.plhery.peekdeliverytracker.core.isActive
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
+import com.plhery.peekdeliverytracker.core.notScannedLine
 import com.plhery.peekdeliverytracker.core.openDeliveryRequest
 import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.postcodeAsk
@@ -575,6 +575,10 @@ internal fun LivePassCard(
                         Text(it, Modifier.testTag(PAGE_PASSED_ESTIMATE), color = secondary, style = type.caption.sfLines())
                     }
                 }
+                // Why it goes or went back, by the scan that says so.
+                localizer.parcelReturnReason(parcel, now)?.let {
+                    Text(it, Modifier.checkSweep(check.sweeping).testTag(PAGE_RETURN_REASON), color = ink, style = type.caption.sfLines())
+                }
                 // One that waits at a pickup point: until when, where its carrier says.
                 if (!frozen) {
                     localizer.parcelCollectBy(parcel, now)?.let {
@@ -590,11 +594,12 @@ internal fun LivePassCard(
                 }
             }
             val displayed = identities.displayName(parcel.displayedCarrier, language)
-            // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until then; unless
-            // the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-            if (!parcel.isArchived && !frozen && parcel.awaitingHandover(now) && parcel.writtenAheadBy == null) {
+            // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until then, or at a
+            // carrier that gets its parcels after a flight, it was announced there from the first day; unless the carrier wrote
+            // the rest of its timeline ahead, whose line in the history says the rest are predictions.
+            parcel.notScannedLine(now)?.takeIf { !parcel.isArchived && !frozen }?.let { line ->
                 Text(
-                    localizer.text("parcel.awaitingHandover", mapOf("carrier" to displayed)),
+                    localizer.text(line.localizationKey, mapOf("carrier" to displayed)),
                     color = secondary,
                     style = type.caption.sfLines(),
                 )

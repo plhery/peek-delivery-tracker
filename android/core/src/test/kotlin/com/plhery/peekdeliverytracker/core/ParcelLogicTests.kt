@@ -1782,6 +1782,29 @@ class ParcelLogicTests {
         assertEquals(CarrierId.LaPoste, named.copy(trackingEvents = named.trackingEvents + back).returningCarrier)
     }
 
+    /** As src/peek/ParcelPage.test.tsx: a parcel that goes or went back says why, by the scan the server names, with its day. */
+    @Test
+    fun aParcelThatGoesBackSaysWhy() {
+        val localizer = Localizer(AppLanguage.En)
+        val id = UUID.randomUUID()
+        val now = Instant.parse("2026-12-08T12:00:00Z")
+        val missed = event(id, TrackingStage.FailedAttempt, "2026-12-01T10:00:00Z").copy(description = "Nobody was at home")
+        val start = event(id, TrackingStage.Exception, "2026-12-03T10:00:00Z")
+        val moving = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, "2026-11-30T10:00:00Z"), missed, start))
+            .copy(returnReasonScan = missed.id)
+        assertNull("It does not go back", localizer.parcelReturnReason(moving, now))
+        val back = moving.copy(returnScan = start.id)
+        assertEquals(missed.id, back.returnReason?.id)
+        assertEquals("Tue 1 Dec · Nobody was at home", localizer.parcelReturnReason(back, now))
+        assertNull("Its history no longer holds the scan", localizer.parcelReturnReason(back.copy(returnReasonScan = UUID.randomUUID()), now))
+        assertNull(localizer.parcelReturnReason(back.copy(returnReasonScan = null), now))
+
+        // Back at its sender, it still says why.
+        val returned = moving.copy(trackingEvents = moving.trackingEvents + event(id, TrackingStage.Returned, "2026-12-06T10:00:00Z"))
+        assertEquals("Tue 1 Dec · Nobody was at home", localizer.parcelReturnReason(returned, now))
+        assertTrue(ReturnReasonShown.action in AnalyticsCatalog.bundled!!.actions)
+    }
+
     /** As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel. */
     @Test
     fun aReturnInProgressCountsOnceADay() {
@@ -2472,6 +2495,39 @@ class ParcelLogicTests {
         )
         assertFalse(makeParcel(id, events = listOf(event(id, TrackingStage.Pending, "2026-08-05T12:00:00Z"))).awaitingHandover(now))
         assertFalse(makeParcel(id).awaitingHandover(now))
+    }
+
+    // As src/lib/notScanned.test.ts.
+    @Test
+    fun aParcelOnlyAnnouncedSaysWhatIsKnownOfIt() {
+        val now = DateParser.date("2026-06-30T10:00:00Z")!!
+        val id = UUID.randomUUID()
+        fun parcel(vararg scans: Pair<TrackingStage, Double>): Parcel =
+            makeParcel(id, events = scans.map { (stage, days) -> event(id, stage, DateParser.isoString(now.minusSeconds((days * 86_400).toLong()))) })
+        val registered = TrackingStage.Registered
+        assertNull(parcel(registered to .9).notScannedLine(now))
+        assertEquals(NotScannedLine.Sender, parcel(registered to 1.0).notScannedLine(now))
+        assertEquals(NotScannedLine.Sender, parcel(registered to 30.0).notScannedLine(now))
+        for (carrier in listOf(CarrierId.Gofo, CarrierId.CttExpress, CarrierId.PosteItaliane)) {
+            for (days in listOf(.0, 1.0, 12.0)) assertEquals(NotScannedLine.Flight, parcel(registered to days).copy(carrier = carrier).notScannedLine(now))
+            assertNull(parcel(TrackingStage.Pending to 3.0).copy(carrier = carrier).notScannedLine(now))
+        }
+        assertNull(parcel(registered to 3.0, TrackingStage.Accepted to 2.0).notScannedLine(now))
+        assertNull(parcel(registered to 3.0).copy(writtenAheadBy = CarrierId.Gzyl).notScannedLine(now))
+
+        fun quiet(parcel: Parcel) = listOf(parcel.announcedLong(now), parcel.goneQuiet(now))
+        assertEquals(listOf(false, false), quiet(parcel(registered to 20.9)))
+        assertEquals(listOf(true, true), quiet(parcel(TrackingStage.Pending to 21.0, registered to 21.0)))
+        // A word from the carrier since is news.
+        assertEquals(listOf(false, false), quiet(parcel(registered to 30.0, registered to 5.0)))
+        assertEquals(listOf(false, false), quiet(parcel(registered to 30.0).copy(writtenAheadBy = CarrierId.Gzyl)))
+        assertEquals(listOf(false, true), quiet(parcel(registered to 30.0, TrackingStage.InTransit to 25.0)))
+
+        for (language in AppLanguage.entries) for (line in NotScannedLine.entries) {
+            val words = Localizer(language).text(line.localizationKey, mapOf("carrier" to "GOFO"))
+            assertFalse("$language $line", words == line.localizationKey || "{" in words)
+        }
+        assertTrue(NotScannedShown.action in AnalyticsCatalog.bundled!!.actions)
     }
 
     @Test

@@ -60,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryRequestShown
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.LongWaitShown
+import com.plhery.peekdeliverytracker.core.NotScannedShown
 import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
@@ -137,6 +138,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OPEN_EXISTING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OUTAGE_PAGE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REQUEST
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_RETURN_REASON
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SCROLL
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
@@ -980,7 +982,7 @@ class ParcelLinkSheetTest {
     fun aLinkOnItsWayBackSaysWhyAndWhoToAskAndOnceBackOnlyWhoToAsk() {
         val viewer = LinkFixtures.viewer()
         val start = viewer.parcel.trackingEvents.first().copy(stage = TrackingStage.Exception, description = "Refused by the recipient")
-        val returning = viewer.copy(parcel = viewer.parcel.copy(returnScan = start.id, trackingEvents = listOf(start)))
+        val returning = viewer.copy(parcel = viewer.parcel.copy(returnScan = start.id, returnReasonScan = start.id, trackingEvents = listOf(start)))
         val returned = returning.copy(
             link = returning.link.copy(id = giftId),
             parcel = returning.parcel.copy(trackingEvents = listOf(start.copy(stage = TrackingStage.Returned))),
@@ -992,6 +994,7 @@ class ParcelLinkSheetTest {
         assertTrue(exists(LINK_CARRIER_SAYS))
         assertTrue(shows(text("link.carrierSays", dpd)))
         assertTrue(shows("“Refused by the recipient”"))
+        compose.onNodeWithTag(LINK_RETURN_REASON, useUnmergedTree = true).assert(hasText("· Refused by the recipient", substring = true))
         open(giftId)
         assertTrue(shows(text("link.returned", dpd)))
         assertFalse(shows(text("link.returning", dpd)))
@@ -1116,6 +1119,39 @@ class ParcelLinkSheetTest {
         open(labelled)
         check(shows(text("parcel.awaitingHandover", mapOf("carrier" to "")).substringBefore(" to ")))
         assertFalse(shows(quiet))
+    }
+
+    // As src/peek/ParcelPage.test.tsx: a parcel only announced says so in its own words, and after three weeks to ask the seller.
+    @Test
+    fun aLinkToAParcelOnlyAnnouncedSaysWhatIsKnownAndAfterThreeWeeksToAskTheSeller() {
+        NotScannedShown.reset()
+        val flown = "f7Rk2mXc9BtL"
+        fun announced(carrier: CarrierId, days: Long) = LinkFixtures.viewer().let { response ->
+            response.copy(
+                parcel = response.parcel.copy(
+                    carrier = carrier, trackingEvents = response.parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
+                ),
+            )
+        }.earlier(days)
+        val links = FakeParcelLinks().apply {
+            read = { id, _ ->
+                if (id == flown) announced(CarrierId.Gofo, 5).let { it.copy(link = it.link.copy(id = flown)) } else announced(CarrierId.Dpd, 30)
+            }
+        }
+        val quiet = text("link.quietLong")
+        fun name(carrier: CarrierId) = mapOf("carrier" to CarrierCatalog.shared.info(carrier, AppLanguage.En).displayName)
+        fun counted() = links.actions.withIndex().filter { it.value == "parcel-not-scanned-shown" }.map { links.reasons[it.index] }.toSet()
+        show(links)
+        open()
+        assertTrue(shows(text("parcel.awaitingHandover", name(CarrierId.Dpd))))
+        assertTrue(shows(quiet))
+        assertFalse("The carrier never had it", shows(text("link.help", name(CarrierId.Dpd))))
+        assertEquals(setOf("sender", "seller"), counted())
+        open(flown)
+        assertTrue(shows(text("parcel.deliveryAnnounced", name(CarrierId.Gofo))))
+        assertFalse(shows(quiet))
+        assertEquals(setOf("sender", "seller", "flight"), counted())
+        NotScannedShown.reset()
     }
 
     // The question under the history

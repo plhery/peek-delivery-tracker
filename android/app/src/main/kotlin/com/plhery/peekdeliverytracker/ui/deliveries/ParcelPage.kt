@@ -82,6 +82,7 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.DeliveryAddressShown
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.NotScannedLine
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
@@ -92,20 +93,22 @@ import com.plhery.peekdeliverytracker.core.PickupHoursShown
 import com.plhery.peekdeliverytracker.core.ReceivedByShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.announcedLong
 import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.attention
-import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.deliveryAddress
 import com.plhery.peekdeliverytracker.core.displayedCarrier
+import com.plhery.peekdeliverytracker.core.goneQuiet
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
+import com.plhery.peekdeliverytracker.core.notScannedLine
 import com.plhery.peekdeliverytracker.core.paymentLink
 import com.plhery.peekdeliverytracker.core.pickupHoursLine
 import com.plhery.peekdeliverytracker.core.quotedWords
@@ -510,6 +513,10 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         CollectByCounted(state, parcel)
         LongWaitCounted(parcel, named = !state.source.isFrozen(parcel), state.source::action)
         ReturningCounted(parcel, state.source::action)
+        ReturnReasonCounted(parcel, state.source::action)
+        NotScannedCounted(
+            parcel.id, parcel.notScannedLine(LocalNow.current()).takeIf { !parcel.isArchived && !state.source.isFrozen(parcel) },
+        ) { name, line -> state.source.action(name, reason = line) }
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
@@ -662,13 +669,14 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
             ?: LocalCarrierIdentities.current?.displayName(quoted.carrier ?: parcel.activeTrackingCarrier, language)
         if (says != null) CarrierSaysNote(words, says, Modifier.testTag(PAGE_CARRIER_SAYS))
     }
-    // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it. A copy no
-    // longer updated says nothing of going quiet.
+    // A label waiting for its handover has not gone quiet on the way, as the card says, until three weeks have passed. A
+    // copy no longer updated says nothing of going quiet.
     if (parcel.isArchived || state.source.isFrozen(parcel) || parcel.displayedCarrier == CarrierId.Unknown ||
-        parcel.attention(now) != ParcelAttention.Stalled || parcel.awaitingHandover(now)
+        parcel.attention(now) != ParcelAttention.Stalled || !parcel.goneQuiet(now)
     ) {
         return
     }
+    NotScannedCounted(parcel.id, NotScannedLine.Seller.takeIf { parcel.announcedLong(now) }) { name, line -> state.source.action(name, reason = line) }
     val identity = shownCarrierIdentity(parcel, localizer, language) ?: return
     val marks = parcel.marksDelivered(state.source.ownsParcel(parcel))
     if (marks) LaunchedEffect(pageId) { state.source.action("parcel-mark-delivered-quiet-shown") }

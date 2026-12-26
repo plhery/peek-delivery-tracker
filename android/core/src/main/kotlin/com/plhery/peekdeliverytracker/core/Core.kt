@@ -936,6 +936,16 @@ class Localizer(
         return text("link.returningSince", mapOf("date" to deliveryDate(day, now)))
     }
 
+    /**
+     * "Fri 12 Dec · Delivery attempted, recipient absent": why a parcel goes or went back to its sender, by the scan that
+     * says so ([Parcel.returnReason]), in the words of its history.
+     */
+    fun parcelReturnReason(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        val scan = parcel.returnReason ?: return null
+        val words = journalWording(scan)
+        return scan.displayDate?.let { "${deliveryDate(it, now).openingLine(language.locale)} · $words" } ?: words
+    }
+
     fun parcelCompletionDate(parcel: Parcel, now: Instant = AppClock.now()): String? {
         val event = parcel.currentEvent ?: return null
         if (!event.stage.isFinal) return null

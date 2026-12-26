@@ -612,6 +612,11 @@ val Parcel.wasSentBack: Boolean get() = sentBack == true && (returnInProgress ||
 val Parcel.returnStart: TrackingEvent?
     get() = if (returnInProgress) trackingEvents.firstOrNull { it.id == returnScan } else null
 
+/** The scan that says why the parcel goes or went back to its sender ([Parcel.returnReasonScan]), where its history holds it. */
+val Parcel.returnReason: TrackingEvent?
+    get() = returnReasonScan?.takeIf { returnInProgress || currentStage == TrackingStage.Returned }
+        ?.let { scan -> trackingEvents.firstOrNull { it.id == scan } }
+
 /**
  * The carrier that takes the parcel back: the one whose scan tells of its return, which started it while it is in progress
  * and heads the parcel after, where that scan names it ([TrackingEvent.carrier]), else the one the card shows.
@@ -811,6 +816,9 @@ object CollectByShown : ShownOnceADay("parcel-collect-by-shown")
  */
 object ReturningShown : ShownOnceADay("parcel-returning-shown")
 
+/** Counts `parcel-return-reason-shown` as a parcel's page says why it goes or went back to its sender ([returnReason]), as often. */
+object ReturnReasonShown : ShownOnceADay("parcel-return-reason-shown")
+
 /**
  * Counts `parcel-sent-back-shown` as a card or a parcel's page says "Sent back" ([Parcel.wasSentBack]): at most once a day
  * for each parcel while the app runs, as the web counts it on a page load.
@@ -926,17 +934,72 @@ fun Parcel.widgetStage(now: Instant = AppClock.now()): TrackingStage? =
 /** Whether the map has a place to draw: a generated track's are left out. */
 val Parcel.hasMappedPlace: Boolean get() = GeneratedTrack.without(trackingEvents).any { it.place != null }
 
+/** The scans of a parcel its carrier has only ever announced: its label, and nothing else. None for any other, and for one on its way back. */
+private val Parcel.announcements: List<TrackingEvent>
+    get() = trackingEvents.filter { it.stage != TrackingStage.Pending }
+        .takeIf { events -> !returnInProgress && events.all { it.stage == TrackingStage.Registered } }.orEmpty()
+
 /**
  * Whether the carrier has only ever announced the parcel, its first label at least a day ago: the sender made the
  * label and still has the parcel. The carrier has nothing more to say until they hand it over. None on its way back.
  */
 fun Parcel.awaitingHandover(now: Instant = AppClock.now()): Boolean {
-    if (returnInProgress) return false
-    val carrierEvents = trackingEvents.filter { it.stage != TrackingStage.Pending }
-    if (carrierEvents.isEmpty() || !carrierEvents.all { it.stage == TrackingStage.Registered }) return false
-    val first = carrierEvents.mapNotNull { DateParser.date(it.occurredAt) }.minOrNull() ?: return false
+    val first = announcements.mapNotNull { DateParser.date(it.occurredAt) }.minOrNull() ?: return false
     return now.timeIntervalSince(first) >= 86_400
 }
+
+/**
+ * Carriers that get a parcel after a flight another company made, as the web's `RECEIVES_AFTER_FLIGHT`: their label is
+ * made where the parcel starts, and the sender has often handed it over long before their first scan.
+ */
+private val RECEIVES_AFTER_FLIGHT = setOf(
+    CarrierId.Gofo, CarrierId.GofoFr, CarrierId.GofoIt, CarrierId.GofoCa, CarrierId.GofoNl, CarrierId.Ywe,
+    CarrierId.CttExpress, CarrierId.Imile, CarrierId.PosteItaliane, CarrierId.JAndTMiddleEast,
+)
+
+/**
+ * What a parcel's page says of one no carrier has scanned ([notScannedLine]), or that its reader is to ask the seller
+ * ([announcedLong]): its words, and the name it is counted under. The seller's words are the quiet note's ([quietNoteKey]).
+ */
+enum class NotScannedLine(val rawValue: String, val localizationKey: String) {
+    Sender("sender", "parcel.awaitingHandover"),
+    Flight("flight", "parcel.deliveryAnnounced"),
+    Seller("seller", "link.quietLong"),
+}
+
+/**
+ * What the parcel's page says of one its carrier has only announced: that it was announced there, from the first day, to
+ * a carrier that gets it after a flight; else, a day after its label, that the sender still has it. Null where the carrier
+ * writes its timeline ahead, which has its own line. As the web's `notScannedLine`.
+ */
+fun Parcel.notScannedLine(now: Instant = AppClock.now()): NotScannedLine? = when {
+    writtenAheadBy != null || announcements.isEmpty() -> null
+    displayedCarrier in RECEIVES_AFTER_FLIGHT -> NotScannedLine.Flight
+    awaitingHandover(now) -> NotScannedLine.Sender
+    else -> null
+}
+
+/**
+ * Whether the parcel has only ever been announced and got nothing new for three weeks: its reader is told to ask the
+ * seller, as the carrier never had it.
+ */
+fun Parcel.announcedLong(now: Instant = AppClock.now()): Boolean {
+    if (writtenAheadBy != null || !awaitingHandover(now)) return false
+    val latest = carrierEvent?.let { DateParser.date(it.occurredAt) } ?: return false
+    return now.timeIntervalSince(latest) >= LONG_QUIET_SECONDS
+}
+
+/**
+ * Whether a parcel flagged as quiet gets the quiet note too. One only announced waits for its sender, or for a flight,
+ * which its card says, until three weeks have passed ([announcedLong]).
+ */
+fun Parcel.goneQuiet(now: Instant = AppClock.now()): Boolean = !awaitingHandover(now) || announcedLong(now)
+
+/**
+ * Counts `parcel-not-scanned-shown` as a parcel's page says one of the [NotScannedLine]s, with the line as its reason: each
+ * at most once a day for each parcel while the app runs, as the web counts them on a page load.
+ */
+object NotScannedShown : ShownOnceADay("parcel-not-scanned-shown")
 
 /**
  * Carriers whose tracker writes the delivered step on a fixed schedule, with no signature or delivering carrier behind

@@ -98,6 +98,7 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ImportChargesLine
 import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Parcel
+import com.plhery.peekdeliverytracker.core.NotScannedLine
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
@@ -116,6 +117,7 @@ import com.plhery.peekdeliverytracker.core.ShopNames
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.announcedLong
 import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -124,7 +126,6 @@ import com.plhery.peekdeliverytracker.core.api.ParcelNumberHint
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
-import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.collapsingGiftRows
 import com.plhery.peekdeliverytracker.core.collectedPlace
 import com.plhery.peekdeliverytracker.core.currentStage
@@ -135,11 +136,13 @@ import com.plhery.peekdeliverytracker.core.earlyGiftWords
 import com.plhery.peekdeliverytracker.core.gift
 import com.plhery.peekdeliverytracker.core.giftDetail
 import com.plhery.peekdeliverytracker.core.goesToPickupPoint
+import com.plhery.peekdeliverytracker.core.goneQuiet
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.isOver
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.masked
+import com.plhery.peekdeliverytracker.core.notScannedLine
 import com.plhery.peekdeliverytracker.core.paymentLink
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
@@ -710,10 +713,11 @@ private fun LinkShared(
                     source, state, response, keeping,
                     keepable = response.link.canKeep && !wrapped, followable = !wrapped && !parcel.isOver(now()),
                 )
-                // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
+                // A label waiting for its handover has not gone quiet on the way, as the card says, until three weeks have passed.
                 if (!wrapped && parcel.displayedCarrier != CarrierId.Unknown && parcel.attention(now()) == ParcelAttention.Stalled &&
-                    !parcel.awaitingHandover(now())
+                    parcel.goneQuiet(now())
                 ) {
+                    NotScannedCounted(parcel.id, NotScannedLine.Seller.takeIf { parcel.announcedLong(now()) }) { name, line -> source.action(name, line) }
                     ParcelQuietNote(parcel, tint, onHelp = { source.action("parcel-carrier-help") })
                 }
                 // Where it waits, when that point is open and a way there, as on its own page. A wrapped gift tells none.
@@ -1062,6 +1066,8 @@ private fun SharedParcelCard(
     val longWait = if (gift) null else localizer.parcelLongWait(parcel, now())
     LongWaitCounted(parcel, named = longWait != null, source::action)
     ReturningCounted(parcel, source::action)
+    if (!gift) ReturnReasonCounted(parcel) { source.action(it) }
+    NotScannedCounted(parcel.id, parcel.notScannedLine(now()).takeIf { !gift }) { name, line -> source.action(name, line) }
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()
     val doubt = localizer.parcelPeekAiDoubt(parcel, showPeekAi, now())
@@ -1209,6 +1215,10 @@ private fun SharedParcelCard(
                     parcel.sharedFlag(now())?.let {
                         ParcelFlag(localizer.text(it.localizationKey), "exclamationmark.triangle", Modifier.testTag(LINK_FLAG))
                     }
+                    // Why it goes or went back, by the scan that says so.
+                    localizer.parcelReturnReason(parcel, now()).takeIf { !gift }?.let {
+                        Text(it, Modifier.testTag(LINK_RETURN_REASON), color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
+                    }
                     val sender = parcel.carrierData?.senderName?.ifEmpty { null }
                     val pickedUpAt = parcel.collectedPlace
                     if (sender != null || pickedUpAt != null || deliveryLine != null) {
@@ -1219,12 +1229,12 @@ private fun SharedParcelCard(
                             if (deliveryLine != null) Text(deliveryLine, color = secondary, style = caption, textAlign = textAlign)
                         }
                     }
-                    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until then;
-                    // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are
-                    // predictions.
-                    if (!gift && parcel.awaitingHandover(now()) && parcel.writtenAheadBy == null) {
+                    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until then, or
+                    // at a carrier that gets its parcels after a flight, it was announced there from the first day; unless the
+                    // carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
+                    parcel.notScannedLine(now()).takeIf { !gift }?.let { line ->
                         Text(
-                            localizer.text("parcel.awaitingHandover", mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language))),
+                            localizer.text(line.localizationKey, mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language))),
                             color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
                         )
                     }
@@ -1801,6 +1811,7 @@ const val LINK_CHECKS_STOPPED = "parcelLink.checksStopped"
 const val LINK_STATUS = "parcelLink.status"
 const val LINK_CHECK = "parcelLink.check"
 const val LINK_FLAG = "parcelLink.flag"
+const val LINK_RETURN_REASON = "parcelLink.returnReason"
 const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_LONG_WAIT = "parcelLink.longWait"
 const val LINK_REFRESH = "parcelLink.refresh"

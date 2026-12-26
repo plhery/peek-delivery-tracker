@@ -139,7 +139,9 @@ function toldAgain(scans: readonly JsonObject[], times: readonly number[], index
  * notice): the carrier's map leaves its code or wording without a stage, noting that it keeps the stage of the scan
  * before it (Royal Mail's retention seconds after a customs hold). `scanStages` then reads it as a notice, not as
  * news that the parcel moves. A notice dated first takes registered. Oldest first; of two scans at one instant, the
- * one listed after is older, as carriers list theirs newest first. Every scan the map reads so, whoever kept its
+ * one listed after is older, as carriers list theirs newest first. But a notice listed before a scan of its own
+ * instant takes that scan's stage: DPD's message that the round will come, filed the second the parcel is loaded, is
+ * no second failed attempt after yesterday's. Every scan the map reads so, whoever kept its
  * stage, is marked `kept_stage`: in transit too, where no stage of its own tells it from a scan no rule reads, the
  * apps then show it under the scan before it (stageNotices.ts). The stored replay restages stored rows alike. A label
  * told again on the way (`toldAgain`), which the map reads as registered, is marked too, by the check alone. A stage
@@ -165,11 +167,15 @@ export function keptNotices(carrier: string, scans: readonly JsonObject[], insta
   const order = scans.map((_, index) => index).filter((index) => Number.isFinite(times[index]))
     .sort((a, b) => times[a] - times[b] || b - a);
   const kept = [...scans];
+  const stageOf = (index: number) => VALID_STAGES.has(String(scans[index].stage ?? '')) ? String(scans[index].stage) : read[index];
   let previous: string | null = null;
-  for (const index of order) {
-    const declared = String(scans[index].stage ?? '');
-    if (notices[index]) kept[index] = { ...scans[index], stage: previous ?? 'registered', stage_source: 'none', kept_stage: true };
-    previous = notices[index] ? String(kept[index].stage) : VALID_STAGES.has(declared) ? declared : read[index];
+  for (const [place, index] of order.entries()) {
+    if (notices[index]) {
+      const beside = order.slice(place + 1).filter((other) => times[other] === times[index] && !notices[other]).map(stageOf)
+        .filter((stage) => stage !== 'pending').at(-1);
+      kept[index] = { ...scans[index], stage: beside ?? previous ?? 'registered', stage_source: 'none', kept_stage: true };
+    }
+    previous = notices[index] ? String(kept[index].stage) : stageOf(index);
   }
   return kept.map((scan, index) => marked[index] && !notices[index] ? { ...scan, kept_stage: true } : scan);
 }

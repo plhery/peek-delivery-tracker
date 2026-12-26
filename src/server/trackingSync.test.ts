@@ -388,6 +388,13 @@ describe('tracking event normalization', () => {
     ]);
     expect(stages('royal-mail', retention('2026-09-10T06:00:00Z'), scan('2026-09-10T08:00:00Z', 'accepted')).map((row) => row[1]))
       .toEqual(['registered', 'accepted']);
+    // Listed before a scan of its own instant, it takes that scan's stage, not yesterday's failed attempt.
+    const message = { time: '2026-09-11T07:12:34Z', description: 'A notification has been sent to advise you when the delivery will take place' };
+    const [round, missed] = [scan('2026-09-11T07:12:34Z', 'out_for_delivery'), scan('2026-09-10T15:12:34Z', 'failed_attempt')];
+    for (const answer of [[round, message, missed], [message, round, missed]]) {
+      expect(stages('dpd-uk', ...answer).filter(([words]) => words === message.description)).toEqual([[message.description, 'out_for_delivery', 'none']]);
+    }
+    expect(stages('dpd-uk', scan('2026-09-11T07:12:34Z', 'pending'), message, missed)[1]).toEqual([message.description, 'failed_attempt', 'none']);
     // After a delivery it is pending, as any notice.
     expect(stages('royal-mail', retention('2026-09-10T06:12:40Z'), scan('2026-09-10T06:12:00Z', 'delivered')).map((row) => row[1]))
       .toEqual(['pending', 'delivered']);

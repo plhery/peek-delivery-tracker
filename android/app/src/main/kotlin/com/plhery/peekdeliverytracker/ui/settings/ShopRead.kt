@@ -31,6 +31,7 @@ import com.plhery.peekdeliverytracker.core.ShopReaderPackage
 import com.plhery.peekdeliverytracker.core.ShopReaderParcel
 import com.plhery.peekdeliverytracker.core.ShopShared
 import com.plhery.peekdeliverytracker.core.ShopTrackPlan
+import com.plhery.peekdeliverytracker.core.SLOW_PAGE
 import com.plhery.peekdeliverytracker.core.TRACK_PAGE_PACE
 import com.plhery.peekdeliverytracker.core.TRACK_PAGE_SETTLES
 import com.plhery.peekdeliverytracker.core.TrackingInputMatch
@@ -50,6 +51,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
@@ -90,6 +93,7 @@ import com.plhery.peekdeliverytracker.core.trackPlan
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.keepOrder
 import java.io.ByteArrayOutputStream
+import java.net.URI
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -116,11 +120,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * How [read] ended for [account] ([outcome]): kept for its site on this device, and sent to the server, which counts the
- * reads by outcome; one that failed or didn't understand its page brings the census of the last page the reader read.
+ * reads by outcome; one that failed or didn't understand its page brings the census of the last page the reader read, and
+ * why no page came.
  */
 internal fun DeliveriesSource.shopReadEnded(account: UUID, read: ShopRead, outcome: ShopReadResultRequestOutcome) {
     shopConnections.ended(account, read.site.site, outcome)
-    val report = shopReadResult(read.site.site, outcome, read.last, read.rules.version)
+    val report = shopReadResult(read.site.site, outcome, read.last, read.rules.version, read.pageFailure)
     scope.launch {
         try {
             shopImportClient.result(report)
@@ -190,7 +195,8 @@ internal sealed interface ShopSendState {
  * One read of [site], in a page of the reader's web data for it ([profile]) that the read's screen holds out of sight
  * ([attach]): the orders page the rules name and the next ones (at most three), then the Track pages of the newest
  * packages (at most ten) but those added as parcels Peek follows without the phone, each read by the shop reader
- * ([reader], with the shop's rules as served, [served]) once it has loaded, and given up after [PAGE_TIMEOUT]. A read of
+ * ([reader], with the shop's rules as served, [served]) once it has loaded, or as it stands where it is still loading
+ * after [SLOW_PAGE], and given up after [PAGE_TIMEOUT]. A read of
  * Amazon goes by the site's last read on this device: it doesn't open again what that one settled ([trackPlan],
  * [shopOlder]). Where the
  * rules say how, the shop is asked for the share link of a package still to come, shipped or not, that only the phone
@@ -288,6 +294,10 @@ internal class ShopRead(
     var last: ShopReaderAnswer? = null
         private set
 
+    /** Why the page opened last didn't come, or off the site to where it was sent: null where nothing went wrong. */
+    var pageFailure: ShopReadFailure? = null
+        private set
+
     /** Sending Peek the page: null until the reader taps the offer, and again once they close the preview. */
     var send by mutableStateOf<ShopSendState?>(null)
         private set
@@ -306,6 +316,12 @@ internal class ShopRead(
     /** Each load of the page's main frame as it ends: true where it loaded, false where it failed. */
     private val loads = Channel<Boolean>(Channel.UNLIMITED)
     private var errorPage = false
+
+    /** The page asked for last has come, whether it has loaded to its end or not. */
+    private var came = false
+
+    /** The host the main frame is at. */
+    private var host: String? = null
     private val script by lazy { shopReaderScript(reader, served, site.site) }
     private val readyScript by lazy { shopReadyScript(reader, served, site.site) }
     private val sampleScript by lazy { shopReaderScript(reader, served, site.site, sample = true) }
@@ -338,7 +354,17 @@ internal class ShopRead(
 
     override fun at(url: String, error: Boolean) {
         errorPage = error
+        host = runCatching { URI(url).host }.getOrNull()?.lowercase()
         visits++
+    }
+
+    override fun waiting(on: Boolean) {
+        if (!on) came = true
+    }
+
+    // One that came before stays.
+    override fun refused() {
+        if (!came) loads.trySend(false)
     }
 
     override fun progress(percent: Int) = Unit
@@ -351,7 +377,9 @@ internal class ShopRead(
     // A read follows no link.
     override fun elsewhere(url: String) = Unit
 
+    // The page before, read while it was loading, may finish as the next one is asked for.
     override fun finished(url: String) {
+        if (!came) return
         loaded = true
         loads.trySend(true)
     }
@@ -474,9 +502,16 @@ internal class ShopRead(
         // What the site's last read found here: Amazon's reads don't do again what it settles.
         val before = imports.kept(account, site.site)
         val earlier = before?.takeIf { amazon }
-        val page = withTimeoutOrNull(PAGE_TIMEOUT) { page.await() } ?: return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
+        val page = withTimeoutOrNull(PAGE_TIMEOUT) { page.await() } ?: run {
+            pageFailure = ShopReadFailure(ShopReadFailureReason.NoPage)
+            return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
+        }
         val start = rules.ordersUrl(site) ?: return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
-        val first = open(page, start) ?: return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
+        val first = open(page, start) ?: run {
+            // The shop's error may be its sign-in or its check.
+            if (errorPage) last?.let(::stopped)?.let { return it }
+            return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
+        }
         stopped(first)?.let { return it }
         if (first.page != ORDERS || first.understood != true) return end(ShopReadState.Failed, ShopReadResultRequestOutcome.NotUnderstood)
         val orders = first.orders.orEmpty().toMutableList()
@@ -910,39 +945,83 @@ internal class ShopRead(
 
     /**
      * Loads [url] and answers what the shop reader reads there once a page has loaded that it recognises: null where the
-     * load failed, the shop answered with an error, or nothing came in time. An orders or Track page it doesn't
-     * understand is read again until it does, or its time is up.
+     * load failed, the shop answered with an error or sent the page off its site, or nothing came in time ([pageFailure]
+     * says which). An orders or Track page it doesn't understand is read again until it does, or its time is up. A page
+     * that hasn't loaded to its end after [SLOW_PAGE] is read as it stands, as often, and taken once it is a sign-in, a
+     * check or says what it is for ([says]); with its time up, once more, as it is then ([late]).
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun open(page: ShopWebPage, url: String): ShopReaderAnswer? {
         // Some shops build their orders and Track pages once the page has loaded (AliExpress): one the reader doesn't
         // understand yet is read again every [REREAD] until it does, and where it never does in time, the last answer
-        // stands, not understood. A page that loads meanwhile is read at the next turn.
+        // stands, not understood.
         var building: ShopReaderAnswer? = null
-        return withTimeoutOrNull(PAGE_TIMEOUT) {
+        // A page has loaded to its end; and the load is over, with none to read.
+        var whole = false
+        var over = false
+        pageFailure = null
+        val found = withTimeoutOrNull(PAGE_TIMEOUT) {
             while (loads.tryReceive().isSuccess) Unit
             errorPage = false
+            came = false
             page.load(url)
+            var wait = SLOW_PAGE
             while (true) {
-                val loaded = if (building == null) {
-                    loads.receive()
-                } else {
-                    delay(REREAD)
-                    loads.tryReceive().getOrNull() ?: true
+                val ended = select<Boolean?> {
+                    loads.onReceive { it }
+                    onTimeout(wait) { null }
                 }
-                if (!loaded || errorPage) {
-                    building = null
-                    break
-                }
-                val answer = read(page)?.also { last = it } ?: continue
+                if (ended == null) wait = REREAD
+                if (ended == true) whole = true
+                if (ended == false) break
+                if (ended == null && !came) continue
+                val answer = read(page, if (ended == true) script else readyScript)
+                if (answer != null) last = answer
+                // An error page says how it is built too: the census reported is its own.
+                if (errorPage && (ended == true || answer != null)) break
                 when {
-                    answer.page == OTHER -> Unit
-                    answer.understood != true && (answer.page == ORDERS || answer.page == TRACK) -> building = answer
-                    else -> return@withTimeoutOrNull answer
+                    answer == null || answer.page == OTHER -> Unit
+                    answer.understood != true && (answer.page == ORDERS || answer.page == TRACK) -> {
+                        building = answer
+                        wait = REREAD
+                    }
+                    whole || says(answer) -> return@withTimeoutOrNull answer
                 }
             }
+            over = true
             null
-        } ?: building
+        }
+        if (found != null) return found
+        val answer = if (over) null else late(page, building)
+        pageFailure = page.failure ?: if (answer == null && !over && !whole) ShopReadFailure(ShopReadFailureReason.Slow, host = host.takeIf { came }) else null
+        return answer
     }
+
+    /**
+     * What the page reads as with its time up: what the reader understands there, a sign-in or a check, else [building], as
+     * it last read. One the shop hasn't sent whole says only how it is built, or that it is one of those two.
+     */
+    private suspend fun late(page: ShopWebPage, building: ShopReaderAnswer?): ShopReaderAnswer? {
+        if (!came) return building
+        withTimeoutOrNull(LAST_LOOK) { read(page, readyScript) }?.let { answer ->
+            last = answer
+            return if (errorPage) null else answer.takeIf { it.page != OTHER } ?: building
+        }
+        if (building != null) return building
+        val answer = withTimeoutOrNull(LAST_LOOK) { read(page) } ?: return null
+        last = answer
+        return answer.takeIf { !errorPage && stops(it) }
+    }
+
+    /** Whether [answer] is of a page that ends a read: the shop's sign-in or its check. */
+    private fun stops(answer: ShopReaderAnswer): Boolean = answer.page == SIGN_IN || answer.page == CHECK
+
+    /**
+     * Whether a page still loading says what it is for already: it ends the read, or shows orders, or a package's number and
+     * updates. An orders page with none yet may be about to show them.
+     */
+    private fun says(answer: ShopReaderAnswer): Boolean = stops(answer) || answer.understood == true &&
+        (answer.orders.orEmpty().isNotEmpty() || answer.parcel?.let { !it.number.isNullOrBlank() && it.updates.orEmpty().isNotEmpty() } == true)
 
     /**
      * [open], for the Track page of [box] at Amazon, which sends it whole: it is read from [TRACK_PAGE_PACE] on while its
@@ -957,6 +1036,7 @@ internal class ShopRead(
         return withTimeoutOrNull(PAGE_TIMEOUT) {
             while (loads.tryReceive().isSuccess) Unit
             errorPage = false
+            came = false
             page.load(url)
             var wait = TRACK_PAGE_PACE
             // How long the page still has to be understood, once it has loaded.
@@ -1092,6 +1172,7 @@ internal class ShopRead(
     private suspend fun load(page: ShopWebPage, url: String): Boolean = withTimeoutOrNull(PAGE_TIMEOUT) {
         while (loads.tryReceive().isSuccess) Unit
         errorPage = false
+        came = false
         page.load(url)
         loads.receive() && !errorPage
     } == true
@@ -1296,6 +1377,9 @@ internal class ShopRead(
 
         /** How often an orders or Track page the reader doesn't understand yet is read again. */
         const val REREAD = 500L
+
+        /** How long a page whose time is up has to answer the reader. */
+        const val LAST_LOOK = 2_000L
 
         /** How long a masked page has to be drawn. */
         const val PICTURE_TIMEOUT = 5_000L

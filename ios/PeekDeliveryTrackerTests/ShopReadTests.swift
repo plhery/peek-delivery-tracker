@@ -55,6 +55,9 @@ final class ShopReadTests: XCTestCase {
         var samples = 0
         /// Pages that never finish loading their pictures, by a part of their address.
         var unfinished: [String] = []
+        /// Addresses whose page doesn't come, or is an error's, and why.
+        var failures: [URL: ShopReadFailure] = [:]
+        private(set) var failure: ShopReadFailure?
         private var current: URL?
 
         init(_ answers: @escaping (URL) -> String?) { self.answers = answers }
@@ -62,10 +65,17 @@ final class ShopReadTests: XCTestCase {
         func load(_ url: URL) {
             loads.append(url)
             current = url
-            guard answers(url) != nil, !unfinished.contains(where: { url.absoluteString.contains($0) }) else { return }
-            Task { @MainActor [weak self, errors] in
-                self?.owner?.at(url, error: errors.contains(url))
-                self?.owner?.finished(url)
+            failure = failures[url]
+            guard failure != nil || answers(url) != nil else { return }
+            let finishes = !unfinished.contains { url.absoluteString.contains($0) }
+            Task { @MainActor [weak self, errors, failure] in
+                switch failure?.reason {
+                case .offSite: self?.owner?.refused()
+                case .network: self?.owner?.loadFailed()
+                default:
+                    self?.owner?.at(url, error: errors.contains(url) || failure?.reason == .http)
+                    if finishes { self?.owner?.finished(url) }
+                }
             }
         }
 
@@ -114,12 +124,13 @@ final class ShopReadTests: XCTestCase {
     /// An orders page without orders.
     private static let noMore = #"{"schema":1,"page":"orders","understood":true,"orders":[]}"#
 
-    private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), served: String = ShopReadTests.served,
+    private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), slow: Duration = ShopReading.slowPage,
+                      served: String = ShopReadTests.served,
                       imports: ShopImports? = nil, now: @escaping () -> Date = Date.init) -> ShopRead {
         let rules = Self.rules(served)
         let site = rules.sites.first { $0.site == "amazon.fr" }!
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: "(function () { return {}; })",
-                            imports: imports, pageTimeout: timeout, now: now)
+                            imports: imports, pageTimeout: timeout, slowPage: slow, now: now)
         (page as? AnswerPage)?.owner = read
         read.page = page
         return read
@@ -490,6 +501,83 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(neverOutcome, .failed)
         XCTAssertEqual(never.state, .failed)
     }
+
+    /// A page kept loading, by a picture that never comes, is read as it stands once it is slow.
+    func testAPageStillLoadingIsReadAsItStands() async throws {
+        let page = AnswerPage(Self.pages())
+        page.unfinished = ["/your-orders/orders"]
+        page.building = ["/your-orders/orders": [Self.unbuilt("orders")]]
+        let read = read(page, slow: .milliseconds(50))
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(page.loads.filter { $0 == read.start }.count, 1)
+        XCTAssertTrue(try XCTUnwrap(page.scripts.first).contains("document.readyState"))
+        XCTAssertNil(read.pageFailure)
+    }
+
+    /// One that shows no orders yet as it loads may be about to: it is read again, and is without any at the deadline.
+    func testAPageStillLoadingWithoutOrdersWaitsForThem() async {
+        let page = AnswerPage { _ in Self.noMore }
+        page.unfinished = ["/your-orders/orders"]
+        let read = read(page, timeout: .seconds(1), slow: .milliseconds(50))
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .nothing)
+        XCTAssertGreaterThan(page.scripts.count, 1)
+    }
+
+    /// A page still loading at the deadline that the reader doesn't recognise says how it is built and where it was slow;
+    /// one that never came, that it was.
+    func testAPageThatNeverLoadsFailsAsSlow() async {
+        let page = AnswerPage { _ in Self.refusal }
+        page.unfinished = ["/your-orders/orders"]
+        let read = read(page, timeout: .milliseconds(300), slow: .milliseconds(50))
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .failed)
+        XCTAssertEqual(read.report(.failed).failure, ShopReadFailure(reason: .slow, host: "www.amazon.fr"))
+        XCTAssertEqual(read.report(.failed).census?.elements, 43)
+
+        let never = self.read(AnswerPage { _ in nil }, timeout: .milliseconds(100))
+        _ = await never.run(inPeek: [])
+        XCTAssertEqual(never.report(.failed).failure, ShopReadFailure(reason: .slow))
+        XCTAssertNil(never.report(.failed).census)
+        XCTAssertNil(never.report(.read).failure)
+    }
+
+    /// Sent off the shop's site, or without a connection, the read ends at once and says which.
+    func testAPageThatDoesntComeEndsTheReadAtOnce() async throws {
+        for failure in [ShopReadFailure(reason: .offSite, host: "login.example"),
+                        ShopReadFailure(reason: .network, code: NSURLErrorNotConnectedToInternet)] {
+            let page = AnswerPage { _ in nil }
+            let read = read(page, timeout: .seconds(60))
+            page.failures = [try XCTUnwrap(read.start): failure]
+            let outcome = await read.run(inPeek: [])
+            XCTAssertEqual(outcome, .failed)
+            XCTAssertEqual(read.report(.failed).failure, failure)
+        }
+    }
+
+    /// A page the shop answers with an error fails, with its status and how it is built; one that is the shop's check or
+    /// its sign-in stops the read as any does.
+    func testAnErrorPageSaysWhatItIs() async throws {
+        let refused = ShopReadFailure(reason: .http, status: 403)
+        for (answer, expected) in [(Self.refusal, ShopReadResultRequestOutcome.failed),
+                                   (#"{"schema":1,"page":"check","understood":true}"#, .check),
+                                   (#"{"schema":1,"page":"signIn","understood":true}"#, .signedOut)] {
+            let page = AnswerPage { _ in answer }
+            let read = read(page)
+            page.failures = [try XCTUnwrap(read.start): refused]
+            let outcome = await read.run(inPeek: [])
+            XCTAssertEqual(outcome, expected)
+            XCTAssertEqual(read.report(expected).failure, expected == .failed ? refused : nil)
+            XCTAssertEqual(read.report(expected).census?.elements, expected == .failed ? 43 : nil)
+        }
+    }
+
+    /// A page that isn't the orders', such as the shop's error page: how it is built, made up.
+    private static let refusal = #"""
+    {"schema":1,"page":"other","understood":true,"census":{"page":"other","host":"www.amazon.fr","path":"/your-orders/orders",
+     "elements":43,"fingerprint":"9f8e7d6c","selectors":[],"links":[]}}
+    """#
 
     func testATrackPageThatDoesntLoadWaitsForTheNextRead() async throws {
         let read = read(AnswerPage(Self.pages(skipping: "SynthShip02")), timeout: .milliseconds(100))

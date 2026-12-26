@@ -1160,6 +1160,8 @@ Key JSON events:
   the reader counted it (`page`, `host` when off the site, `path` shape, `language`, `width`, `elements`,
   `fingerprint`), the rules whose every selector found nothing (`empty_rules`), the `site`, `platform`,
   `app_build`, `rules_version` and `outcome`; `shop_import_census_failed` when the table didn't take it.
+  `shop_import_read_failed`: why the page of such a read didn't load (`reason`, `status`, `code`, and the `host` the
+  shop sent it to or where it was slow), for an account's read or a guest's (`who`), never whose.
   `shop_import_sample`: a masked page a reader sent, `why`, its `path` and `fingerprint`, its size and
   the `outcome` (`stored`, or `full` past the day's 200). `shop_pages_forgotten` says how many old `census`
   rows and `samples` a maintenance pass deleted, and `shop_pages_maintenance_failed` that it could not run.
@@ -1578,6 +1580,7 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `shop_import_settings_total` (platform, who) | Asks for the shops an account or a guest can import from (`GET /api/account/shop-import`, `GET /api/public/shop-import`), which the apps make as they show Import from shops. `who` on each shop counter: `account` or `guest` |
 | `shop_import_parcels_added_total` (shop, site, follow, platform, who) | Parcels added from a shop's site, by who follows them: `server` (Amazon's or Temu's share link), `phone` (Amazon's own delivery without a link, read by the phone) or `carrier` |
 | `shop_import_reads_total` (shop, site, outcome, platform, who) | How the phone's reads of a shop's site ended: `read`, `nothing`, `not_understood` (the rules didn't match the page), `signed_out`, `check`, `disconnected`, `failed` |
+| `shop_import_read_failures_total` (shop, site, reason, platform, who) | Why the page of a read that ended `failed` or `not_understood` didn't load: `slow` (its 30 seconds were up), `http` (an error page), `network`, `off_site` (the shop sent it off its site), `crashed` or `no_page` (the web view gone or never there). A read whose page loaded and wasn't recognised counts none |
 | `shop_import_readings_total` (shop, site, follow, outcome, who) | Readings for one parcel (`POST /api/packages/{id}/shop-reading`, a guest's `POST /api/public/parcels/{linkId}/shop-reading`): `stored`, `carrier` (its carrier follows it), `paused`, `malformed` (a 400; the log line `shop_reading_refused` says why) or `not_found` |
 | `shop_import_returns_total` (shop, site, step, who) | Returns to a shop its orders page told of, for parcels added from it, each step once: `started`, `back` (the shop has it) or `called_off`. Their readings count in `shop_import_readings_total` too |
 | `shop_import_samples_total` (shop, site, why, platform, outcome) | Masked pages readers sent (`POST /api/account/shop-import/samples`), by why: `failed`, `not_understood` or `missing` (the reader saw something missing from the pick list); `stored`, or `full` past the day's 200 |

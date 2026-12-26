@@ -942,8 +942,8 @@ Key server modules:
   the shops in `shared/shop-import/`. It reaches readers with the app releases that bring it.
   The server never signs in to a shop and keeps nothing of the reader's shop session.
   - A guest's app reads the same rules (`GET /api/public/shop-import`),
-    reports its reads as counts only (`POST /api/public/shop-import/reads`: no census, no
-    pausing), adds a parcel as a lookup with `addedBy: shop` and `shopSite`
+    reports its reads as counts only (`POST /api/public/shop-import/reads`: why a page didn't
+    load, but no census and no pausing), adds a parcel as a lookup with `addedBy: shop` and `shopSite`
     (`POST /api/public/parcels`, under the lookup's allowances and its six a minute) and
     posts a parcel's readings through its link with the owner key
     (`POST /api/public/parcels/{linkId}/shop-reading`, stored as an account's are,
@@ -1058,8 +1058,10 @@ Key server modules:
     but none of a package added as a parcel that Peek follows without the phone (except one
     added by its share link and still to come, below),
     in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
-    the read's sheet), each read by the reader once it has loaded (30 seconds each). A
-    sign-in or check page stops it and opens the sign-in frame on it.
+    the read's sheet), each read by the reader once it has loaded (30 seconds each), or from
+    8 seconds on as it stands, where it shows orders, a parcel's updates, a sign-in or a check
+    while still loading. A sign-in or check page, even one the shop serves as an HTTP error,
+    stops it and opens the sign-in frame on it; a page sent off the shop's site ends it at once.
   - A read of Amazon goes by the site's last read, which the device keeps (`ShopReadKept`), so
     a later one opens only what may have news (`ShopReading.trackPlan`, `trackPlan` on
     Android). The next orders page stays closed once the pages read join the last list and
@@ -1243,6 +1245,10 @@ Key server modules:
     passes it on. The server keeps it without the account (`shop_page_census`, one row a
     day for each site, platform, build, outcome, page, path, fingerprint and rules version,
     with a count of reads, at most 5,000 rows a day, 90 days).
+  - A page that didn't load says why in the same report, an account's or a guest's (`failure`):
+    too slow, an HTTP error with its status, a network error with its code, sent off the shop's
+    site with the host alone, or the web view gone. It is counted
+    (`shop_import_read_failures_total`) and logged without the account.
   - Where the rules allow it (`samples`), the reader can send the page itself, masked, when
     they choose to: the reader run with `{sample: true}` turns every letter of the page's
     text, its labels and its form values into x and every digit into 0 (month and weekday

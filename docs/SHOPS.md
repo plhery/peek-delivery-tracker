@@ -65,7 +65,8 @@ the same rules.
 2. **Get the page to the agent.** An agent with a browser tool reads the page in your
    browser. Otherwise, save it yourself: in the developer tools, right-click `<html>` in
    Elements, Copy outer HTML, and paste it into a file **outside the repository**. Save the
-   page once it has finished loading: the apps read it then, not the HTML first served.
+   page once it has finished loading: the apps read it then, or as it stands after 8 seconds,
+   not the HTML first served.
 3. **Run the reader on it** with the shop's rules, or a draft of them:
 
    ```bash

@@ -352,10 +352,14 @@ protocol ShopWebPage: AnyObject {
     func evaluate(_ script: String) async -> String?
     /// A picture of the page as it shows, once its pending updates are drawn: nil where it isn't laid out on a screen.
     func picture() async -> CGImage?
+    /// Why the page loaded last didn't come, or is an HTTP error's, or where off the site its script tried to go: nil
+    /// where nothing went wrong. A host at most, never an address.
+    var failure: ShopReadFailure? { get }
 }
 
 extension ShopWebPage {
     func picture() async -> CGImage? { nil }
+    var failure: ShopReadFailure? { nil }
 }
 
 /// Where a navigation of the shop's page may go.

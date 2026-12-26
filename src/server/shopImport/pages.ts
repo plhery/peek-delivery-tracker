@@ -9,7 +9,8 @@ import type { JsonObject } from '../types';
 /**
  * What the phones send of a shop's page (shared/shop-import/reader.js): the census of a page their reader didn't
  * understand, in counts and shapes, with the read's outcome; and a page a reader chose to send, masked on the phone
- * (its layout and a picture of it). Both are kept without the account, device or address that sent them.
+ * (its layout and a picture of it). Both are kept without the account, device or address that sent them. A read also says
+ * why a page didn't come, which is counted.
  */
 
 export type ShopPageKind = 'orders' | 'track' | 'other';
@@ -78,6 +79,27 @@ export function shopPageCensus(value: unknown): ShopPageCensus | null {
     selectors,
     links,
   };
+}
+
+const FAILURES = ['slow', 'http', 'network', 'off_site', 'crashed', 'no_page'] as const;
+
+/** Why a shop's page didn't come on the phone (`ShopReadFailure` in the contract): a host at most, never an address. */
+export interface ShopReadFailure {
+  reason: typeof FAILURES[number];
+  status: number | null;
+  code: number | null;
+  host: string | null;
+}
+
+/** Why a read's page didn't come, as an app says it, or null for anything else; a detail that isn't one is left out. */
+export function shopReadFailure(value: unknown): ShopReadFailure | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const failure = value as Record<string, unknown>;
+  const reason = FAILURES.find((known) => known === failure.reason);
+  if (!reason) return null;
+  const status = count(failure.status, 599);
+  const code = typeof failure.code === 'number' && Number.isInteger(failure.code) && Math.abs(failure.code) < 100_000 ? failure.code : null;
+  return { reason, status: status !== null && status >= 400 ? status : null, code, host: text(failure.host, 120, /^[a-z0-9.-]+$/i) };
 }
 
 /** The rules whose every selector found nothing on the page, as a log line names them: `orders.card,orders.links`. */

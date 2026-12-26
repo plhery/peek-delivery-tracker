@@ -15,6 +15,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensusPage
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
@@ -194,13 +196,23 @@ class ShopReadingTests {
         // No answer at all: the rules' version alone.
         val none = shopReadResult("amazon.fr", ShopReadResultRequestOutcome.Failed, null, "2026-12-13.6")
         assertEquals(ShopReadResultRequest("amazon.fr", ShopReadResultRequestOutcome.Failed, rulesVersion = "2026-12-13.6"), none)
+        // And why the page didn't come.
+        val off = ShopReadFailure(ShopReadFailureReason.OffSite, host = "login.example")
+        assertEquals(
+            """{"failure":{"host":"login.example","reason":"off_site"},"outcome":"failed","rulesVersion":"x","site":"amazon.fr"}""",
+            JsonEncoder.deliveryTracker.encode(
+                ShopReadResultRequest.serializer(),
+                shopReadResult("amazon.fr", ShopReadResultRequestOutcome.Failed, null, "x", off),
+            ).decodeToString(),
+        )
     }
 
     @Test
     fun aReadThatEndedOtherwiseReportsItsOutcomeAlone() {
         val last = ShopReaderAnswer.of(notUnderstood)!!
         for (outcome in listOf(ShopReadResultRequestOutcome.Read, ShopReadResultRequestOutcome.Nothing, ShopReadResultRequestOutcome.SignedOut)) {
-            assertEquals(ShopReadResultRequest("amazon.fr", outcome), shopReadResult("amazon.fr", outcome, last, "2026-12-13.7"))
+            val report = shopReadResult("amazon.fr", outcome, last, "2026-12-13.7", ShopReadFailure(ShopReadFailureReason.Slow))
+            assertEquals(ShopReadResultRequest("amazon.fr", outcome), report)
         }
         assertEquals(
             """{"outcome":"read","site":"amazon.fr"}""",

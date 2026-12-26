@@ -27,6 +27,8 @@ import androidx.webkit.ProfileStore
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPage
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
@@ -176,7 +178,12 @@ internal class WebViewShopPage(
 ) : ShopWebPage {
     override val view: View get() = web
 
-    override fun load(url: String) = web.loadUrl(url)
+    override fun load(url: String) {
+        client.failure = null
+        web.loadUrl(url)
+    }
+
+    override val failure: ShopReadFailure? get() = client.failure
 
     override fun reload() {
         if (!client.gone) web.reload()
@@ -247,7 +254,8 @@ internal class WebViewShopPage(
  * down ([ended]). The WebView tells the page that starts as it commits, at its address after any redirect, after the
  * error its answer was, if any, and that the main frame's page has loaded ([ShopWebEvents.finished]). The frame also
  * hears that the main frame waits for a page it asked the site for ([ShopWebEvents.waiting]), and that none comes, as the
- * site sent it off the site or a form was posted off it ([ShopWebEvents.refused]).
+ * site sent it off the site or a form was posted off it ([ShopWebEvents.refused]). Why a page didn't come stays in
+ * [failure].
  */
 // It handles its renderer gone.
 @SuppressLint("MissingOnRenderProcessGone")
@@ -268,11 +276,15 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     /** The page the main frame shows is an error's. */
     private var errorPage = false
 
+    /** Why the main frame's page didn't come or is an error's, or where off the site it tried to go, until another starts. */
+    var failure: ShopReadFailure? = null
+
     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
         if (!request.isForMainFrame) return false
         val url = request.url.toString()
         if (keeps(url)) return false
         val web = request.url.scheme.equals("https", ignoreCase = true) || request.url.scheme.equals("http", ignoreCase = true)
+        if (web) failure = offSite(request)
         if (!ended && web) {
             if (request.isRedirect) events.refused() else if (request.hasGesture()) events.elsewhere(url)
         }
@@ -282,7 +294,10 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest): WebResourceResponse? {
         if (!request.isForMainFrame) return null
         if (!keeps(request.url.toString())) {
-            main.post { if (!ended) events.refused() }
+            main.post {
+                failure = offSite(request)
+                if (!ended) events.refused()
+            }
             return WebResourceResponse("text/plain", "utf-8", NO_CONTENT, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
         main.post { if (!ended) events.waiting(true) }
@@ -292,6 +307,7 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
         errorPage = url != null && url == failedAt
         failedAt = null
+        if (!errorPage) failure = null
         if (!ended) events.waiting(false)
         at(url)
     }
@@ -314,12 +330,15 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     }
 
     override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest, errorResponse: WebResourceResponse?) {
-        if (request.isForMainFrame) failedAt = request.url.toString()
+        if (!request.isForMainFrame) return
+        failedAt = request.url.toString()
+        failure = ShopReadFailure(ShopReadFailureReason.Http, status = errorResponse?.statusCode)
     }
 
     override fun onReceivedError(view: WebView?, request: WebResourceRequest, error: WebResourceError?) {
         if (!request.isForMainFrame) return
         failedAt = request.url.toString()
+        failure = ShopReadFailure(ShopReadFailureReason.Network, code = error?.errorCode)
         fail()
     }
 
@@ -327,11 +346,13 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
         handler.cancel()
         if (!keeps(error.url)) return
         failedAt = error.url
+        failure = ShopReadFailure(ShopReadFailureReason.Network, code = ERROR_FAILED_SSL_HANDSHAKE)
         fail()
     }
 
     override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
         gone = true
+        failure = ShopReadFailure(ShopReadFailureReason.Crashed)
         (view?.parent as? ViewGroup)?.removeView(view)
         fail()
         return true
@@ -340,6 +361,8 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     private fun fail() {
         if (!ended) events.failed()
     }
+
+    private fun offSite(request: WebResourceRequest) = ShopReadFailure(ShopReadFailureReason.OffSite, host = request.url.host?.lowercase())
 
     private companion object {
         const val NO_CONTENT = 204

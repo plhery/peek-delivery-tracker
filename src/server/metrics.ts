@@ -102,6 +102,7 @@ interface PrometheusRuntime {
   shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome' | 'who'>;
   shopImportReturnTotal: Counter<'shop' | 'site' | 'step' | 'who'>;
   shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform' | 'who'>;
+  shopImportReadFailureTotal: Counter<'shop' | 'site' | 'reason' | 'platform' | 'who'>;
   shopImportSampleTotal: Counter<'shop' | 'site' | 'why' | 'platform' | 'outcome'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
   providerInputTotal: Counter<'provider' | 'step'>;
@@ -455,6 +456,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'shop_import_reads_total',
       help: 'Import from shops: how each read of a shop\'s site ended on the phone (POST /api/account/shop-import/reads, POST /api/public/shop-import/reads), by shop, site, outcome, platform and who (account, guest).',
       labelNames: ['shop', 'site', 'outcome', 'platform', 'who'] as const,
+      registers: [registry],
+    }),
+    shopImportReadFailureTotal: new Counter({
+      name: 'shop_import_read_failures_total',
+      help: 'Import from shops: why a page of a read that failed or was not understood did not come on the phone, by shop, site, reason (slow, http, network, off_site, crashed, no_page), platform and who (account, guest).',
+      labelNames: ['shop', 'site', 'reason', 'platform', 'who'] as const,
       registers: [registry],
     }),
     shopImportSampleTotal: new Counter({
@@ -1176,6 +1183,11 @@ export function recordShopImportReturn(shop: string, site: string, step: 'starte
 /** Import from shops: how a read of a shop's site ended on the phone. */
 export function recordShopImportRead(shop: string, site: string, outcome: string, platform: string, who: 'account' | 'guest'): void {
   count(runtime.shopImportReadTotal, 'shop_import_reads_total', { shop, site, outcome, platform, who });
+}
+
+/** Import from shops: why a page of a read didn't come on the phone. */
+export function recordShopImportReadFailure(shop: string, site: string, reason: string, platform: string, who: 'account' | 'guest'): void {
+  count(runtime.shopImportReadFailureTotal, 'shop_import_read_failures_total', { shop, site, reason, platform, who });
 }
 
 /** Import from shops: a masked page a reader sent, kept or refused with the day's samples in. */

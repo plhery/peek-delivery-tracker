@@ -142,6 +142,36 @@ describe('Import from shops', () => {
       expect((await report({ site: 'amazon.fr', outcome: 'failed', census })).status).toBe(200);
     });
 
+    it('counts why the page of a failed read didn\'t come, and logs it without the account', async () => {
+      const log = vi.mocked(console.log);
+      const counted = vi.spyOn(metrics, 'recordShopImportReadFailure');
+      const logged = () => log.mock.calls.map(([line]) => JSON.parse(String(line)) as Record<string, unknown>).filter((line) => line.event === 'shop_import_read_failed');
+      const report = (failure: unknown, outcome = 'failed') =>
+        reportRead(request('/api/account/shop-import/reads', 'POST', { site: 'amazon.fr', outcome, rulesVersion: amazon.version, failure }, iphone), none);
+
+      expect((await report({ reason: 'off_site', host: 'www.shop.example' })).status).toBe(200);
+      expect(logged()).toEqual([expect.objectContaining({ shop: 'amazon', site: 'amazon.fr', platform: 'apple', app_build: '412', who: 'account',
+        outcome: 'failed', rules_version: amazon.version, reason: 'off_site', status: null, code: null, host: 'www.shop.example' })]);
+      expect(JSON.stringify(logged())).not.toContain(userId);
+      expect(counted.mock.calls).toEqual([['amazon', 'amazon.fr', 'off_site', 'apple', 'account']]);
+      log.mockClear();
+      await report({ reason: 'http', status: 503 }, 'not_understood');
+      await report({ reason: 'network', code: -1009 });
+      // An address isn't a host, and a status is an error's.
+      await report({ reason: 'slow', status: 200, host: 'www.shop.example/orders/1234' });
+      expect(logged().map(({ reason, status, code, host }) => ({ reason, status, code, host }))).toEqual([
+        { reason: 'http', status: 503, code: null, host: null }, { reason: 'network', status: null, code: -1009, host: null },
+        { reason: 'slow', status: null, code: null, host: null },
+      ]);
+      log.mockClear();
+      // Only a read that failed or didn't understand its page has one, and one the server doesn't know still counts the read.
+      vi.spyOn(SupabaseServiceClient.prototype, 'pauseShopSite').mockResolvedValue(0);
+      expect((await report({ reason: 'http', status: 503 }, 'read')).status).toBe(200);
+      expect((await report({ reason: 'bored' })).status).toBe(200);
+      expect((await report('slow')).status).toBe(200);
+      expect(logged()).toEqual([]);
+    });
+
     it('takes a masked page a reader sends, with its picture, for a shop whose rules ask for pages', async () => {
       const kept = vi.spyOn(SupabaseServiceClient.prototype, 'recordShopPageSample').mockResolvedValue('stored');
       const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]).toString('base64');

@@ -12913,6 +12913,15 @@ data class ShopReadResultRequest(
     val outcome: ShopReadResultRequestOutcome,
     val rulesVersion: String? = null,
     val census: ShopPageCensus? = null,
+    val failure: ShopReadFailure? = null,
+)
+
+@Serializable
+data class ShopReadFailure(
+    val reason: ShopReadFailureReason,
+    val status: Int? = null,
+    val code: Int? = null,
+    val host: String? = null,
 )
 
 @Serializable
@@ -13505,6 +13514,21 @@ enum class ShopReadResultRequestOutcome(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): ShopReadResultRequestOutcome? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class ShopReadFailureReason(val rawValue: String) {
+    @SerialName("slow") Slow("slow"),
+    @SerialName("http") Http("http"),
+    @SerialName("network") Network("network"),
+    @SerialName("off_site") OffSite("off_site"),
+    @SerialName("crashed") Crashed("crashed"),
+    @SerialName("no_page") NoPage("no_page"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopReadFailureReason? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

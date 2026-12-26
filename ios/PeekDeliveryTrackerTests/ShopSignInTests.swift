@@ -511,8 +511,10 @@ final class ShopSignInTests: XCTestCase {
         _ = await page.evaluate("document.forms[1].submit(); ''")
         try await Task.sleep(for: .milliseconds(500))
         XCTAssertFalse(frame.failed)
+        XCTAssertNil(page.failure)
         _ = await page.evaluate("document.forms[0].submit(); ''")
         try await waitUntil({ frame.failed }, within: webKitTimeout)
+        XCTAssertEqual(page.failure, ShopReadFailure(reason: .offSite, host: "off.example"))
         XCTAssertEqual(opened, [])
         XCTAssertEqual(connected, 0)
         page.web.stopLoading()
@@ -532,6 +534,7 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connected, 0)
         try await waitUntil({ frame.failed || frame.url?.path == "/ap/signin" }, within: webKitTimeout)
         XCTAssertEqual(connected, 0)
+        if frame.failed { XCTAssertEqual(page.failure?.reason, .network) }
         page.web.stopLoading()
     }
 

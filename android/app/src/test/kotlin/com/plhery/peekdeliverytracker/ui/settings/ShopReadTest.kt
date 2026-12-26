@@ -32,6 +32,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
@@ -192,6 +194,11 @@ class ShopReadTest {
         /** What the reader is called with to ask an orders page for a package's share link. */
         const val SHARE_ASKED = """,{"share":{"""
         const val SHARE_URL = "https://www.amazon.fr/progress-tracker/package/share/?shareToken=synth-tea&vt=SHARED_PACKAGE_TRACKING"
+
+        /** A page that isn't the orders', such as the shop's error page: how it is built, made up. */
+        const val OTHER_PAGE =
+            """{"schema":1,"rules":"2026-12-12.1","page":"other","understood":true,"census":{"page":"other","host":"www.amazon.fr",""" +
+                """"path":"/your-orders/orders","elements":43,"fingerprint":"9f8e7d6c","selectors":[],"links":[]}}"""
     }
 
     /** Lines the reader was shown before: none is added by itself, and the list offers them, those on their way ticked. */
@@ -954,6 +961,92 @@ class ShopReadTest {
         // Three reads of the orders, then one of each Track page, and one asking for the share link of the package Amazon
         // delivers itself: the reader answers that it can't, so the read asks no more.
         assertEquals(7, page.scripts.size)
+    }
+
+    /** A page kept loading, by a picture that never comes, is read as it stands after eight seconds. */
+    @Test
+    fun aPageStillLoadingIsReadAsItStands() {
+        read(FakeShop.pages()) { shopPages.unfinished = setOf(ORDERS) }
+        repeat(5) { settle() }
+        assertTrue(exists(SHOP_READ_PICK))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        val page = source.shopPages.made.single()
+        assertEquals(1, page.loads.count { it == ORDERS })
+        assertTrue("document.readyState" in page.scripts.first())
+    }
+
+    /** One that shows no orders yet as it loads may be about to: it is read again, and says what it is once its time is up. */
+    @Test
+    fun aPageStillLoadingWithoutOrdersWaitsForThem() {
+        read(mapOf(ORDERS to FakeShop.NO_ORDERS)) { shopPages.unfinished = setOf(ORDERS) }
+        repeat(5) { settle() }
+        assertTrue(exists(SHOP_READ_READING))
+        waitOutThePage()
+        assertFalse(exists(SHOP_READ_FAILED))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Nothing), source.shopImportFake.results)
+    }
+
+    /** A page still loading with its time up that the reader doesn't recognise says how it is built, and where it was slow. */
+    @Test
+    fun aPageThatNeverLoadsFailsAsSlow() {
+        read(mapOf(ORDERS to OTHER_PAGE)) { shopPages.unfinished = setOf(ORDERS) }
+        waitOutThePage()
+        assertTrue(exists(SHOP_READ_FAILED))
+        val report = source.shopImportFake.reports.single()
+        assertEquals(ShopReadResultRequestOutcome.Failed, report.outcome)
+        assertEquals(ShopReadFailure(ShopReadFailureReason.Slow, host = "www.amazon.fr"), report.failure)
+        assertEquals(43, report.census?.elements)
+    }
+
+    /** A page that never came says so, with nothing of a page. */
+    @Test
+    fun aPageThatNeverComesFailsAsSlow() {
+        read(emptyMap<String, String>())
+        waitOutThePage()
+        val report = source.shopImportFake.reports.single()
+        assertEquals(ShopReadFailure(ShopReadFailureReason.Slow), report.failure)
+        assertNull(report.census)
+    }
+
+    /** Sent off the shop's site, or without a connection, the read ends at once and says which. */
+    @Test
+    fun aPageThatDoesntComeEndsTheReadAtOnce() {
+        listOf(
+            ShopReadFailure(ShopReadFailureReason.OffSite, host = "login.example"),
+            ShopReadFailure(ShopReadFailureReason.Network, code = -2),
+        ).let { failures ->
+            read(emptyMap<String, String>()) { shopPages.failures = mapOf(ORDERS to failures[0]) }
+            assertTrue(exists(SHOP_READ_FAILED))
+            source.shopPages.failures = mapOf(ORDERS to failures[1])
+            press(SHOP_READ_AGAIN)
+            repeat(2) { settle() }
+            assertTrue(exists(SHOP_READ_FAILED))
+            assertEquals(failures, source.shopImportFake.reports.map { it.failure })
+            assertTrue(source.shopImportFake.reports.all { it.outcome == ShopReadResultRequestOutcome.Failed && it.census == null })
+        }
+    }
+
+    /** A page the shop answers with an error fails, with its status and how it is built. */
+    @Test
+    fun anErrorPageSaysHowItIsBuilt() {
+        val refused = ShopReadFailure(ShopReadFailureReason.Http, status = 403)
+        read(mapOf(ORDERS to OTHER_PAGE)) { shopPages.failures = mapOf(ORDERS to refused) }
+        assertTrue(exists(SHOP_READ_FAILED))
+        val report = source.shopImportFake.reports.single()
+        assertEquals(refused, report.failure)
+        assertEquals(43, report.census?.elements)
+    }
+
+    /** An error page that is the shop's check hands over to the sign-in frame, as any check does. */
+    @Test
+    fun anErrorPageThatIsACheckHandsOverToTheSignInFrame() {
+        read({ url -> if (source.shopPages.made.size == 1 && url == ORDERS) FakeShop.CHECK else null }) {
+            shopPages.failures = mapOf(ORDERS to ShopReadFailure(ShopReadFailureReason.Http, status = 403))
+        }
+        val report = source.shopImportFake.reports.single()
+        assertEquals(ShopReadResultRequestOutcome.Check, report.outcome)
+        assertNull(report.failure)
+        assertTrue(exists(SHOP_SIGN_IN))
     }
 
     /**

@@ -178,7 +178,7 @@ extension View {
 /// page has loaded, and that a load failed: the main frame's, a certificate refused, or the web content process gone.
 /// While a page loads, the address the web view shows may be the one it is going to, which isn't the page yet: it is
 /// heard as the page commits. The owner also hears that the main frame waits for a page it asked the site for, and that
-/// none comes, as the site sent it off the site or a form was posted off it.
+/// none comes, as the site sent it off the site or a form was posted off it. Why a page didn't come stays in `failure`.
 @MainActor
 final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDelegate {
     let web: WKWebView
@@ -186,10 +186,13 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
     var views = 0
     private weak var frame: (any ShopPageOwner)?
     /// The main frame's answer was an HTTP error, for the navigation under way, then for the page it committed.
-    private var answeredError = false
+    private var answeredError: Int?
     private var pageIsError = false
+    private(set) var failure: ShopReadFailure?
     /// The main frame asked for a page, whose answer hasn't come.
     private var asking = false
+    /// The page asked for last has come: until then, one that finishes is the page before.
+    private var came = false
     private var watching: [NSKeyValueObservation] = []
 
     /// `asPhone`: the page shows the shop an iPhone's (`ShopWebLook`), as on the Mac; a computer's where the owner's
@@ -227,7 +230,11 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         ]
     }
 
-    func load(_ url: URL) { web.load(URLRequest(url: url)) }
+    func load(_ url: URL) {
+        failure = nil
+        came = false
+        web.load(URLRequest(url: url))
+    }
 
     func reload() {
         if web.url == nil, let start = frame?.start { load(start) } else { web.reload() }
@@ -260,33 +267,38 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         case .block?, nil:
             let web = ["http", "https"].contains(action.request.url?.scheme?.lowercased() ?? "")
             // One meant for a window of its own leaves this page as it is.
-            if web && action.targetFrame != nil && (asking || action.navigationType == .formSubmitted) { frame?.refused() }
+            if web && action.targetFrame != nil {
+                failure = ShopReadFailure(reason: .offSite, host: action.request.url?.host?.lowercased())
+                if asking || action.navigationType == .formSubmitted { frame?.refused() }
+            }
             return .cancel
         }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
         if response.isForMainFrame {
-            answeredError = ((response.response as? HTTPURLResponse)?.statusCode ?? 200) >= 400
+            answeredError = (response.response as? HTTPURLResponse).map(\.statusCode).flatMap { $0 >= 400 ? $0 : nil }
         }
         return response.canShowMIMEType ? .allow : .cancel
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        answeredError = false
+        answeredError = nil
         asking = true
         frame?.waiting(true)
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-        pageIsError = answeredError
+        pageIsError = answeredError != nil
+        failure = answeredError.map { ShopReadFailure(reason: .http, status: $0) }
+        came = true
         stopAsking()
         if let url = webView.url { frame?.at(url, error: pageIsError) }
     }
 
     // Where a script took the address while the page loaded; then the page has loaded.
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        guard let url = webView.url else { return }
+        guard came, let url = webView.url else { return }
         frame?.at(url, error: pageIsError)
         frame?.finished(url)
     }
@@ -301,6 +313,7 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         asking = false
+        failure = ShopReadFailure(reason: .crashed)
         frame?.loadFailed()
     }
 
@@ -313,6 +326,7 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         }
         if error.domain == WKError.errorDomain && error.code == Self.frameLoadInterruptedByPolicyChange { return stopAsking() }
         asking = false
+        failure = ShopReadFailure(reason: .network, code: error.domain == NSURLErrorDomain ? error.code : nil)
         frame?.loadFailed()
     }
 

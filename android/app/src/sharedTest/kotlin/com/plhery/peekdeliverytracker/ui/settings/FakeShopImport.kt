@@ -15,6 +15,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportRulesPaths
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
@@ -113,7 +115,8 @@ object ShopImportFixtures {
  * a local fake shop: a page loads each address at once, and the shop reader answers there what [shop] gives for it
  * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, whether a masked page
  * is still all masked as [masked] says, asked each time in turn, what [sharing] gives where it is asked for a share
- * link, and the shop's answer to it as [shared] gives it. Without [shop], the reader answers [reading] wherever it is
+ * link, and the shop's answer to it as [shared] gives it. An address in [unfinished] comes and never loads to its end, and
+ * one in [failures] fails as they say. Without [shop], the reader answers [reading] wherever it is
  * asked, as on the sign-in frame's page: by default the orders of a reader signed in, so a frame told it is at the
  * orders connects.
  */
@@ -126,10 +129,13 @@ class FakeShopWebPages : ShopWebPages {
     var masked: (Int) -> Boolean = { true }
     var sharing: ((String) -> String?)? = null
     var shared: ((String) -> String?)? = null
+    var unfinished: Set<String> = emptySet()
+    var failures: Map<String, ShopReadFailure> = emptyMap()
 
     override fun page(context: Context, profile: String, computer: Boolean, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared, computer) { reading }.also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared, computer, failures) { reading }
+            .also { it.unfinished = unfinished }.also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -164,6 +170,7 @@ class FakeShopWebPage(
     private val shared: ((String) -> String?)? = null,
     /** Whether the page tells the shop it is a computer's browser, as the shop's rules ask. */
     val computer: Boolean = false,
+    private val failures: Map<String, ShopReadFailure> = emptyMap(),
     private val reading: () -> String? = { null },
 ) : ShopWebPage {
     val loads = mutableListOf<String>()
@@ -179,17 +186,23 @@ class FakeShopWebPage(
 
     /** The addresses whose page is read but never finishes loading, as one whose pictures don't come; the one left by a new load finishes then. */
     var unfinished: Set<String> = emptySet()
+    override var failure: ShopReadFailure? = null
     private val main = Handler(Looper.getMainLooper())
 
     override fun load(url: String) {
         val left = loads.lastOrNull()
         loads += url
+        failure = failures[url]
         if (left in unfinished) events.finished(left!!)
-        if (shop?.invoke(url) == null || url in unfinished) return
+        val fails = failure?.reason
+        if (fails == null && shop?.invoke(url) == null) return
         main.post {
             if (torn > 0) return@post
-            events.at(url, error = false)
-            events.finished(url)
+            if (fails == ShopReadFailureReason.OffSite) return@post events.refused()
+            if (fails == ShopReadFailureReason.Network) return@post events.failed()
+            events.waiting(false)
+            events.at(url, error = fails == ShopReadFailureReason.Http)
+            if (url !in unfinished) events.finished(url)
         }
     }
 

@@ -53,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.ShopPage
 import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.page
@@ -127,6 +128,12 @@ interface ShopWebPage {
      * wide, given to [answer]: null where the page has gone or has no size.
      */
     fun picture(width: Int, answer: (Bitmap?) -> Unit)
+
+    /**
+     * Why the page loaded last didn't come, or is an HTTP error's, or where off the site its script tried to go: null
+     * where nothing went wrong. A host at most, never an address.
+     */
+    val failure: ShopReadFailure? get() = null
 
     /** Stops loading, keeps the cookies and destroys it, once it has left the frame: once. */
     fun tearDown()

@@ -10,6 +10,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
@@ -236,15 +237,23 @@ fun shopPageStillMasked(json: String?): Boolean = json == "\"masked\""
 
 /**
  * What the server is told of a read of [site] that ended in [outcome]: one that failed or didn't understand its page
- * brings the census of the last page the reader answered on ([last]) and the version of the [rules] it read with.
+ * brings the census of the last page the reader answered on ([last]), the version of the [rules] it read with, and why
+ * the page didn't come, or where off the site it was sent ([failure]).
  */
-fun shopReadResult(site: String, outcome: ShopReadResultRequestOutcome, last: ShopReaderAnswer?, rules: String): ShopReadResultRequest {
+fun shopReadResult(
+    site: String,
+    outcome: ShopReadResultRequestOutcome,
+    last: ShopReaderAnswer?,
+    rules: String,
+    failure: ShopReadFailure? = null,
+): ShopReadResultRequest {
     val unread = outcome == ShopReadResultRequestOutcome.Failed || outcome == ShopReadResultRequestOutcome.NotUnderstood
     return ShopReadResultRequest(
         site = site,
         outcome = outcome,
         rulesVersion = if (unread) last?.rules ?: rules else null,
         census = if (unread) last?.pageCensus else null,
+        failure = if (unread) failure else null,
     )
 }
 
@@ -296,6 +305,12 @@ val SHOP_WHOLE_LIST_AGE: Duration = Duration.ofHours(24)
  */
 const val TRACK_PAGE_PACE = 2_000L
 const val TRACK_PAGE_SETTLES = 5_000L
+
+/**
+ * How soon a page that hasn't loaded to its end is read as it stands ([shopReadyScript]), in milliseconds: one picture or
+ * script that never comes would keep it loading, its orders shown long since.
+ */
+const val SLOW_PAGE = 8_000L
 
 /** The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten). */
 const val MOST_ORDERS_PAGES = 3

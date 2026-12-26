@@ -3,11 +3,12 @@ import 'server-only';
 import type { NextRequest } from 'next/server';
 import { holdsAnswer, HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
-import { recordShopImportRead, recordShopImportReading, recordShopImportReturn, recordShopImportSettings } from '../metrics';
+import { recordShopImportRead, recordShopImportReadFailure, recordShopImportReading, recordShopImportReturn, recordShopImportSettings } from '../metrics';
 import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
 import { logOperationalEvent } from '../observability';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopImportWho } from './access';
+import { shopReadFailure } from './pages';
 import { keptShopUpdates, nextShopReturn, onNamedClock, readShopReading, readShopReturn, shopEventRows, storedShopUpdates } from './readings';
 import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
 import { shopFollow, type ShopFollow } from './served';
@@ -76,7 +77,10 @@ const OUTCOMES = new Set(['read', 'nothing', 'not_understood', 'signed_out', 'ch
 
 export type ShopReadOutcome = 'read' | 'nothing' | 'not_understood' | 'signed_out' | 'check' | 'disconnected' | 'failed';
 
-/** A read's report (`{ site, outcome }`), counted; anything malformed is a 400. */
+/**
+ * A read's report (`{ site, outcome }`), counted; anything malformed is a 400. Why a page of a read that failed or didn't
+ * understand its page didn't come (`failure`) is counted too, and logged without the account.
+ */
 export function countedShopRead(request: NextRequest, body: JsonObject, who: ShopImportWho): {
   shop: ShopRules; site: string; outcome: ShopReadOutcome; platform: NativePlatform | 'web';
 } {
@@ -87,6 +91,14 @@ export function countedShopRead(request: NextRequest, body: JsonObject, who: Sho
   if (!OUTCOMES.has(outcome)) throw new HttpError(400, `outcome must be one of ${[...OUTCOMES].join(', ')}`);
   const platform = appPlatform(request) ?? 'web';
   recordShopImportRead(shop.shop, site, outcome, platform, who);
+  const failure = outcome === 'failed' || outcome === 'not_understood' ? shopReadFailure(body.failure) : null;
+  if (failure) {
+    recordShopImportReadFailure(shop.shop, site, failure.reason, platform, who);
+    logOperationalEvent('shop_import_read_failed', {
+      shop: shop.shop, site, platform, app_build: appBuild(request, platform === 'apple' ? 'ios' : platform), who, outcome,
+      rules_version: typeof body.rulesVersion === 'string' && body.rulesVersion.length <= 40 ? body.rulesVersion : null, ...failure,
+    });
+  }
   return { shop, site, outcome: outcome as ShopReadOutcome, platform };
 }
 

@@ -246,6 +246,9 @@ enum ShopReading {
     /// loaded one the reader doesn't understand is given up.
     static let trackPagePace: Duration = .seconds(2)
     static let trackPageSettles: Duration = .seconds(5)
+    /// How soon a page that hasn't loaded to its end is read as it stands (`readyScript`): one picture or script that
+    /// never comes would keep it loading, its orders shown long since.
+    static let slowPage: Duration = .seconds(8)
     /// The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten).
     static let mostOrdersPages = 3
     /// The most share links one read asks the shop for, and how long each is waited for: past the reader's own wait.

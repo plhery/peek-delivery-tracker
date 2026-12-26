@@ -5,11 +5,15 @@ import android.net.Uri
 import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.widget.FrameLayout
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
+import java.io.ByteArrayInputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -209,6 +213,42 @@ class WebViewShopPageTest {
         )
     }
 
+    /** Why a page didn't come: a host at most, and nothing once another starts. */
+    @Test
+    fun thePageSaysWhyItDidntCome() {
+        val page = shopPage(web, "profile", keeps, events, profiles)
+        val client = shadowOf(web).webViewClient as ShopClient
+        val orders = "https://www.shop.example/orders"
+        assertNull(page.failure)
+        client.onReceivedHttpError(web, link("https://images.example/logo.png", mainFrame = false), answer(404))
+        client.onReceivedError(web, link("https://images.example/logo.png", mainFrame = false), null)
+        assertNull(page.failure)
+        client.onReceivedHttpError(web, link(orders, mainFrame = true), answer(403))
+        client.onPageStarted(web, orders, null)
+        assertEquals(ShopReadFailure(ShopReadFailureReason.Http, status = 403), page.failure)
+        client.onPageStarted(web, orders, null)
+        assertNull(page.failure)
+        client.onReceivedError(web, link(orders, mainFrame = true), null)
+        assertEquals(ShopReadFailure(ShopReadFailureReason.Network), page.failure)
+        page.load(orders)
+        assertNull(page.failure)
+        // The site's redirect, its script's and its form's; another scheme is no site.
+        val off = ShopReadFailure(ShopReadFailureReason.OffSite, host = "login.example")
+        client.shouldOverrideUrlLoading(web, link("intent://scan#Intent;end", mainFrame = true, redirect = true))
+        assertNull(page.failure)
+        client.shouldOverrideUrlLoading(web, link("https://Login.example/in?reader=synthetic", mainFrame = true, redirect = true))
+        assertEquals(off, page.failure)
+        page.load(orders)
+        client.shouldOverrideUrlLoading(web, link("https://login.example/in", mainFrame = true))
+        assertEquals(off, page.failure)
+        page.load(orders)
+        client.shouldInterceptRequest(web, link("https://login.example/in", mainFrame = true, method = "POST"))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(off, page.failure)
+        client.onRenderProcessGone(web, null)
+        assertEquals(ShopReadFailure(ShopReadFailureReason.Crashed), page.failure)
+    }
+
     @Test
     fun aRendererGoneTakesThePageOutAndFails() {
         val page = shopPage(web, "profile", keeps, events, profiles)
@@ -221,6 +261,9 @@ class WebViewShopPageTest {
         page.tearDown()
         assertTrue(shadowOf(web).wasDestroyCalled())
     }
+
+    private fun answer(status: Int) =
+        WebResourceResponse("text/html", "utf-8", status, "Refused", emptyMap(), ByteArrayInputStream(ByteArray(0)))
 
     /** A request as the WebView hands its client one. */
     private fun link(

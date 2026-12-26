@@ -558,8 +558,9 @@ page, the shape of its address without the parts that change, its language and
 width, how many elements it has, a short code computed from the names its
 layout uses, how many elements each of Peek's rules for the shop finds, and its
 links grouped by the shape of their address. None of the page's words, numbers
-or links are in it. It is stored without your account, with the site, the app
-and its version, counted per day, and deleted after 90 days.
+or links are in it. When a page doesn't load, the app says why: the error, or
+the site the shop sent it to. It is stored without your account, with the site,
+the app and its version, counted per day, and deleted after 90 days.
 
 When the app couldn't read a page, or you find a parcel missing from what it
 found, it can offer to send the page. Before anything is sent, the app turns

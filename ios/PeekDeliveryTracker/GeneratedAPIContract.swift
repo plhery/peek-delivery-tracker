@@ -13395,6 +13395,14 @@ struct ShopReadResultRequest: Codable, Equatable, Hashable, Sendable {
     var outcome: ShopReadResultRequestOutcome
     var rulesVersion: String? = nil
     var census: ShopPageCensus? = nil
+    var failure: ShopReadFailure? = nil
+}
+
+struct ShopReadFailure: Codable, Equatable, Hashable, Sendable {
+    var reason: ShopReadFailureReason
+    var status: Int? = nil
+    var code: Int? = nil
+    var host: String? = nil
 }
 
 struct ShopReadResultResponse: Codable, Equatable, Hashable, Sendable {
@@ -13891,6 +13899,17 @@ enum ShopReadResultRequestOutcome: String, Codable, CaseIterable, Hashable, Send
     case check
     case disconnected
     case failed
+
+    var id: String { rawValue }
+}
+
+enum ShopReadFailureReason: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case slow
+    case http
+    case network
+    case offSite = "off_site"
+    case crashed
+    case noPage = "no_page"
 
     var id: String { rawValue }
 }

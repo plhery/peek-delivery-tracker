@@ -36,12 +36,12 @@ enum ShopReadState: Equatable {
 /// that an outside carrier has now has its Track page read again, and the server is given the carrier's number it shows.
 /// An orders or Track page the reader doesn't understand
 /// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
-/// after they have loaded. A sign-in or check page stops it. The Track pages of packages delivered already, which are only
+/// after they have loaded. A page still loading after `slowPage` is read as it stands. A sign-in or check page stops it. The Track pages of packages delivered already, which are only
 /// listed for the reader to add, come once the list shows (`rest`). A read that may add (`run(_:with:)`) adds by itself the
 /// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`), but none
 /// the reader deleted from Peek since it was added, which the list offers again (`ShopPick.deleted`). It ends
 /// with the list of what it found, or why there is none (`state`), and what the server is told (`outcome`), with the
-/// census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's site,
+/// census of the page it ended on where it failed or didn't understand it, and why no page came (`report`). The page stays on the shop's site,
 /// and nothing leaves the device during a read but what it moves on in Peek: what it adds, an order kept without a
 /// number takes the first one its packages show, the parcels the phone follows from the site hear what their Track pages
 /// say, and those going back to the shop what the orders page says. What each line added became is kept on this device (`imports`, for `account`), and so is what the read found, which
@@ -89,6 +89,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private(set) var outcome: ShopReadResultRequestOutcome?
     /// The shop reader's last answer, on whatever page: the census a read that failed or wasn't understood reports.
     private(set) var last: ShopReaderAnswer?
+    /// Why the page opened last didn't come, or off the site to where it was sent: nil where nothing went wrong.
+    private(set) var pageFailure: ShopReadFailure?
     /// A page of the read is being masked to send.
     @Published private(set) var sampling = false
     /// Why pages of this read were sent, and kept: each is offered once.
@@ -103,6 +105,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private let reader: String
     private let imports: ShopImports?
     private let pageTimeout: Duration
+    private let slowPage: Duration
     private let now: () -> Date
     /// Whether the read may offer to send Peek a page: an account's (`ParcelStore.sendsShopPages`).
     private let sendsPages: Bool
@@ -110,6 +113,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private(set) var readAt: Date
     /// The page loaded last was the shop's answer of an HTTP error.
     private var errorPage = false
+    /// The host of the page that came for the address loaded last, nil while none has.
+    private var host: String?
     private lazy var script = ShopReading.script(source: reader, rules: served, site: site.site)
     private lazy var readyScript = ShopReading.readyScript(source: reader, rules: served, site: site.site)
     private lazy var sampleScript = ShopReading.sampleScript(source: reader, rules: served, site: site.site)
@@ -123,6 +128,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         case attached(ShopWebPage)
         case finished
         case failed
+        /// The shop sent the page asked for off its site: it doesn't come.
+        case refused
         /// A time `arm` set has come, by its number: a page's deadline, or the moment to read a page again.
         case timer(Int)
         /// `rest` is to stop.
@@ -147,7 +154,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private var halted = false
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
-         imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), sendsPages: Bool = true,
+         imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), slowPage: Duration = ShopReading.slowPage,
+         sendsPages: Bool = true,
          now: @escaping () -> Date = Date.init) {
         self.rules = rules
         self.site = site
@@ -159,6 +167,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         self.reader = reader
         self.imports = imports
         self.pageTimeout = pageTimeout
+        self.slowPage = slowPage
         self.now = now
         readAt = now()
     }
@@ -171,11 +180,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         return going == .browser ? .block : going
     }
 
-    func at(_ url: URL, error: Bool) { errorPage = error }
+    func at(_ url: URL, error: Bool) {
+        errorPage = error
+        host = url.host?.lowercased()
+    }
 
     func loading(_ fraction: Double) {}
 
     func loadFailed() { post(.failed) }
+
+    func refused() { post(.refused) }
 
     func elsewhere(_ url: URL) {}
 
@@ -314,9 +328,17 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         // What the site's last read found here: Amazon's reads don't do again what it settles.
         let before = imports?.kept(account, site: site.site)
         let earlier = amazon ? before : nil
-        guard let page = await attached() else { return cancelled ? nil : end(.failed, .failed) }
+        guard let page = await attached() else {
+            pageFailure = ShopReadFailure(reason: .noPage)
+            return cancelled ? nil : end(.failed, .failed)
+        }
         guard let start else { return end(.failed, .failed) }
-        guard let first = await open(page, start) else { return cancelled ? nil : end(.failed, .failed) }
+        guard let first = await open(page, start) else {
+            if cancelled { return nil }
+            // The shop's error may be its sign-in or its check.
+            if errorPage, let last, let stop = stopped(last) { return stop }
+            return end(.failed, .failed)
+        }
         if let stop = stopped(first) { return stop }
         guard first.page == Self.orders, first.understood == true else { return end(.failed, .notUnderstood) }
         var orders = first.orders ?? []
@@ -772,9 +794,12 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     }
 
     /// Loads `url` and answers what the shop reader reads there once a page has loaded that it recognises: nil where
-    /// the load failed, the shop answered with an error, nothing came in time, or the read was given up. An orders or
-    /// Track page it doesn't understand may still be building itself, as a shop's script fills it in after the load:
-    /// it is read again every `readAgain` until the reader understands it, and answered as it last read at the deadline.
+    /// the load failed, the shop answered with an error or sent the page off its site, nothing came in time, or the read
+    /// was given up (`pageFailure` says which). An orders or Track page it doesn't understand may still be building
+    /// itself, as a shop's script fills it in after the load: it is read again every `readAgain` until the reader
+    /// understands it, and answered as it last read at the deadline. A page that hasn't loaded to its end after
+    /// `slowPage` is read as it stands, as often, and taken once it is a sign-in, a check or says what it is for
+    /// (`says`); at the deadline, once more, as it is then.
     ///
     /// Amazon sends its Track pages whole: the one of `box` is read from `trackPagePace` on while its pictures load, and
     /// taken once it says all it can (`whole`), unless `early` is false; one not understood is given up
@@ -783,17 +808,22 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                       early taken: Bool = true) async -> ShopReaderAnswer? {
         events.removeAll { if case .cancelled = $0 { false } else { true } }
         errorPage = false
+        host = nil
+        pageFailure = nil
+        defer { if pageFailure == nil { pageFailure = page.failure } }
         let deadline = arm(pageTimeout)
         // The page of the package before, which may still finish loading as this one is asked for.
         let left = box?.shipment == nil || last?.parcel?.shipment == nil ? nil : last?.parcel
         var early = taken ? box.map { _ in arm(ShopReading.trackPagePace) } : nil
         var settled: Int?
         var loaded = false
+        // A page has loaded to its end.
+        var ended = false
         // The page it loaded instead, if it did.
         var elsewhere: ShopReaderAnswer?
         // The last answer of an orders or Track page the reader didn't understand, and the time set to read it again.
         var building: ShopReaderAnswer?
-        var again: Int?
+        var again = box == nil ? arm(slowPage) : nil
         page.load(url)
         while true {
             switch await next() {
@@ -804,6 +834,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                     return nil
                 }
                 loaded = true
+                ended = true
             case .timer(let at) where at == early:
                 if let box, !errorPage, let answer = ShopReaderAnswer.of(await page.evaluate(readyScript)),
                    Self.whole(answer, box) {
@@ -814,11 +845,29 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 continue
             case .timer(let at) where at == settled:
                 return building ?? elsewhere
+            case .timer(let at) where at == again && box == nil:
+                // One that has loaded may be followed by another, still loading.
+                if host != nil, let answer = await looked(page, readyScript, within: Self.busyPage) {
+                    last = answer
+                    if errorPage { return nil }
+                    if Self.says(answer) || ended && answer.page != Self.other && !Self.unbuilt(answer) { return answer }
+                    if Self.unbuilt(answer) { building = answer }
+                }
+                again = arm(Self.readAgain)
+                continue
             case .timer(let at) where at == again:
                 // The shop has answered with an error page since: it ends this as it finishes loading.
                 if errorPage { continue }
             case .failed: return nil
-            case .timer(let at) where at == deadline: return building
+            case .refused:
+                // One that came before stays.
+                if host == nil { return nil }
+                continue
+            case .timer(let at) where at == deadline:
+                guard box == nil else { return building }
+                let answer = await late(page, building)
+                if answer == nil, !ended { pageFailure = page.failure ?? ShopReadFailure(reason: .slow, host: host) }
+                return answer
             case .cancelled, .halted: return nil
             case .attached, .timer: continue
             }
@@ -841,6 +890,55 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             }
             if building != nil { again = arm(Self.readAgain) }
         }
+    }
+
+    /// What the page reads as with its time up: what the reader understands there, a sign-in or a check, else `building`,
+    /// as it last read. One the shop hasn't sent whole says only how it is built, or that it is one of those two.
+    private func late(_ page: ShopWebPage, _ building: ShopReaderAnswer?) async -> ShopReaderAnswer? {
+        guard host != nil else { return building }
+        if let answer = await looked(page, readyScript, within: Self.lastLook) {
+            last = answer
+            if errorPage { return nil }
+            return answer.page == Self.other ? building : answer
+        }
+        guard building == nil, let answer = await looked(page, script, within: Self.lastLook) else { return building }
+        last = answer
+        return !errorPage && Self.stops(answer) ? answer : nil
+    }
+
+    /// What `script` answers on the page, waited for `limit` at most: a page busy with its own scripts may never answer.
+    private func looked(_ page: ShopWebPage, _ script: String, within limit: Duration) async -> ShopReaderAnswer? {
+        let first = FirstAnswer()
+        return ShopReaderAnswer.of(await withCheckedContinuation { waiting in
+            first.waiting = waiting
+            Task { first.take(await page.evaluate(script)) }
+            Task {
+                try? await Task.sleep(for: limit)
+                first.take(nil)
+            }
+        })
+    }
+
+    /// Takes the first of two answers.
+    @MainActor
+    private final class FirstAnswer {
+        var waiting: CheckedContinuation<String?, Never>?
+
+        func take(_ answer: String?) {
+            waiting?.resume(returning: answer)
+            waiting = nil
+        }
+    }
+
+    /// Whether `answer` is of a page that ends a read: the shop's sign-in or its check.
+    private static func stops(_ answer: ShopReaderAnswer) -> Bool { answer.page == signIn || answer.page == check }
+
+    /// Whether a page still loading says what it is for already: it ends the read, or shows orders, or a package's number
+    /// and updates. An orders page with none yet may be about to show them.
+    private static func says(_ answer: ShopReaderAnswer) -> Bool {
+        if stops(answer) { return true }
+        guard answer.understood == true else { return false }
+        return answer.orders?.isEmpty == false || answer.parcel?.number?.nonEmpty != nil && answer.parcel?.updates?.isEmpty == false
     }
 
     /// Whether `answer` is all the Track page of `box` can say: its number and its updates, none of which come later.
@@ -870,6 +968,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// How long a page still building waits before it is read again.
     private static let readAgain: Duration = .milliseconds(500)
+    /// How long a page still loading has to answer the reader, and one whose time is up.
+    private static let busyPage: Duration = .seconds(5)
+    private static let lastLook: Duration = .seconds(2)
 
     /// The next event, as it comes.
     private func next() async -> Event {
@@ -1129,11 +1230,12 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private struct Unnumbered: Error {}
 
     /// What the server is told of a read that ended with `outcome`: where it failed or didn't understand its page, the
-    /// census of the last page the shop reader answered on, as it gave it, and the rules' version.
+    /// census of the last page the shop reader answered on, as it gave it, the rules' version, and why the page didn't
+    /// come, or where off the site it was sent.
     func report(_ outcome: ShopReadResultRequestOutcome) -> ShopReadResultRequest {
         guard outcome == .failed || outcome == .notUnderstood else { return ShopReadResultRequest(site: site.site, outcome: outcome) }
         return ShopReadResultRequest(site: site.site, outcome: outcome, rulesVersion: last?.rules ?? rules.version,
-                                     census: last?.census)
+                                     census: last?.census, failure: pageFailure)
     }
 
     // MARK: Sending a page

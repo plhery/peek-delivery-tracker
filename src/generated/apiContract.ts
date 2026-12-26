@@ -166652,6 +166652,14 @@ export interface ApiShopReadResultRequest {
   "outcome": "read" | "nothing" | "not_understood" | "signed_out" | "check" | "disconnected" | "failed";
   "rulesVersion"?: string;
   "census"?: ApiShopPageCensus;
+  "failure"?: ApiShopReadFailure;
+}
+
+export interface ApiShopReadFailure {
+  "reason": "slow" | "http" | "network" | "off_site" | "crashed" | "no_page";
+  "status"?: number;
+  "code"?: number;
+  "host"?: string;
 }
 
 export interface ApiShopReadResultResponse {

@@ -85,13 +85,15 @@ describe('Import from shops for guests', () => {
     expect(counted).toHaveBeenCalledWith('apple', 'guest');
   });
 
-  it('counts a guest\'s reads and keeps nothing else, not even a census', async () => {
+  it('counts a guest\'s reads, and why one failed, and keeps nothing else, not even a census', async () => {
     const counted = vi.spyOn(metrics, 'recordShopImportRead');
+    const failed = vi.spyOn(metrics, 'recordShopImportReadFailure');
     const pause = vi.spyOn(SupabaseServiceClient.prototype, 'pauseShopSite');
     const census = vi.spyOn(SupabaseServiceClient.prototype, 'recordShopPageCensus');
     const report = (body: unknown) => reportRead(request('/api/public/shop-import/reads', 'POST', body, iphone), none);
     expect(await (await report({ site: 'amazon.fr', outcome: 'signed_out' })).json()).toEqual({ parcels: 0 });
-    expect((await report({ site: 'amazon.fr', outcome: 'not_understood', census: { page: 'orders' } })).status).toBe(200);
+    expect((await report({ site: 'amazon.fr', outcome: 'not_understood', census: { page: 'orders' }, failure: { reason: 'slow' } })).status).toBe(200);
+    expect(failed.mock.calls).toEqual([['amazon', 'amazon.fr', 'slow', 'apple', 'guest']]);
     expect(counted.mock.calls).toEqual([['amazon', 'amazon.fr', 'signed_out', 'apple', 'guest'], ['amazon', 'amazon.fr', 'not_understood', 'apple', 'guest']]);
     expect(pause).not.toHaveBeenCalled();
     expect(census).not.toHaveBeenCalled();

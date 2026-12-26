@@ -452,10 +452,14 @@ enum NonTrackingShape: Equatable, Sendable {
     static let shopNames = [
         "amazon": "Amazon", "aliexpress": "AliExpress", "mercadolibre": "Mercado Libre", "shein": "Shein", "shopee": "Shopee",
         "temu": "Temu", "tiktok": "TikTok Shop", "douglas": "Douglas", "pinduoduo": "Pinduoduo", "ikea": "IKEA",
+        "zara": "Zara", "mediamarkt": "MediaMarkt", "elcorteingles": "El Corte Inglés", "cdiscount": "Cdiscount",
+        "leroymerlin": "Leroy Merlin", "lidl": "Lidl", "apple": "Apple",
     ]
 
-    /// The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil.
-    static let localShopNames: [AppLanguage: [String: String]] = [.ptBR: ["mercadolibre": "Mercado Livre"]]
+    /// The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil, MediaMarkt MediaWorld in Italy.
+    static let localShopNames: [AppLanguage: [String: String]] = [
+        .ptBR: ["mercadolibre": "Mercado Livre"], .it: ["mediamarkt": "MediaWorld"],
+    ]
 
     /// A shop by the name the app writes in this language (`shopName` in src/peek/lookup/reading.ts).
     static func shopName(_ shop: String, language: AppLanguage) -> String {

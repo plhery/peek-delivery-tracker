@@ -411,6 +411,44 @@ describe('a looked-up number no carrier answered for', () => {
     ['1628728391', null],
     ['1705728391', null],
     ['16457283910', null],
+    // Zara's 11 digits, in the part of the counter in use.
+    ['54512345678', { kind: 'order', shop: 'zara' }],
+    ['55312345678', { kind: 'order', shop: 'zara' }],
+    ['55412345678', null],
+    ['5451234567', null],
+    // MediaMarkt's and MediaWorld's 9 digits.
+    ['341234567', { kind: 'order', shop: 'mediamarkt' }],
+    ['371234567', null],
+    ['3412345678', null],
+    // El Corte Inglés's: the year, 92 or 93, a day of the year and 6 digits.
+    ['2692345123456', { kind: 'order', shop: 'elcorteingles' }],
+    ['2593001123456', { kind: 'order', shop: 'elcorteingles' }],
+    ['2692367123456', null],
+    ['2692000123456', null],
+    ['2694345123456', null],
+    // Cdiscount's: a date, a time and 5 characters, not all of them digits.
+    ['26120318471A2B3', { kind: 'order', shop: 'cdiscount' }],
+    ['261203184712345', null],
+    ['26130318471A2B3', null],
+    ['26120325471A2B3', null],
+    // Leroy Merlin's: the year, a day of the year, L and 4 or 5 digits, and what its hyphen leaves.
+    ['26331L1234', { kind: 'order', shop: 'leroymerlin' }],
+    ['26331L12345A', { kind: 'order', shop: 'leroymerlin' }],
+    ['26331L123451', { kind: 'order', shop: 'leroymerlin' }],
+    ['26371L12345', null],
+    ['26331M12345', null],
+    // Lidl's 10 digits, but for those with DHL Express's check digit.
+    ['2561234565', { kind: 'order', shop: 'lidl' }],
+    ['2561234561', null],
+    ['2611234567', { kind: 'order', shop: 'lidl' }],
+    ['2571234561', null],
+    // The Apple Store's W and 10 digits.
+    ['W1234567890', { kind: 'order', shop: 'apple' }],
+    ['W123456789', null],
+    // Shopee's with BR typed before it; SPX Express's in Brazil have one character less.
+    ['BR261203ABCD1234', { kind: 'order', shop: 'shopee' }],
+    ['BR263203ABCD1234', null],
+    ['BR261234567890A', null],
     // Taobao's or Douyin's 19 digits name no shop; OCA's four zeros after the fifth digit leave a number alone.
     ['5113812345678906727', { kind: 'orderReference' }],
     ['6949590647158888888', { kind: 'orderReference' }],
@@ -427,7 +465,8 @@ describe('a looked-up number no carrier answered for', () => {
     // Made-up digits, the same on every run.
     let seed = 7;
     const digits = (length: number) => Array.from({ length }, () => (seed = (seed * 48271) % 2147483647) % 10).join('');
-    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['164', 7], ['51', 17], ['69', 17]] as const;
+    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['164', 7], ['51', 17], ['69', 17],
+      ['54', 9], ['34', 7], ['26923', 8], ['26120318471A', 3], ['26331L', 5], ['256', 7], ['261', 7], ['W', 10], ['BR261203A', 7]] as const;
     let noted = 0;
     for (const [start, length] of starts) {
       for (let count = 0; count < 400; count += 1) {
@@ -468,6 +507,8 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingNote({ kind: 'order', shop: 'mercadolibre' }, t, 'pt-br')).toBe('link.notTracking.mercadolibre');
     expect(shopName('mercadolibre', 'pt-br')).toBe('Mercado Livre');
     expect(shopName('mercadolibre', 'pt')).toBe('Mercado Libre');
+    expect(nonTrackingNote({ kind: 'order', shop: 'mediamarkt' }, t, 'it')).toBe('link.notTracking.order:MediaWorld');
+    expect(shopName('mediamarkt', 'es')).toBe('MediaMarkt');
     // TikTok Shop's says where in the TikTok app its buyers find the number.
     expect(nonTrackingNote({ kind: 'order', shop: 'tiktok' }, t)).toBe('link.notTracking.tiktok');
     expect(shopName('tiktok', 'de')).toBe('TikTok Shop');

@@ -370,11 +370,15 @@ sealed interface NonTrackingShape {
         val shopNames = mapOf(
             "amazon" to "Amazon", "aliexpress" to "AliExpress", "mercadolibre" to "Mercado Libre", "shein" to "Shein",
             "shopee" to "Shopee", "temu" to "Temu", "tiktok" to "TikTok Shop", "douglas" to "Douglas",
-            "pinduoduo" to "Pinduoduo", "ikea" to "IKEA",
+            "pinduoduo" to "Pinduoduo", "ikea" to "IKEA", "zara" to "Zara", "mediamarkt" to "MediaMarkt",
+            "elcorteingles" to "El Corte Inglés", "cdiscount" to "Cdiscount", "leroymerlin" to "Leroy Merlin",
+            "lidl" to "Lidl", "apple" to "Apple",
         )
 
-        /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */
-        private val localShopNames = mapOf(AppLanguage.PtBr to mapOf("mercadolibre" to "Mercado Livre"))
+        /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil, MediaMarkt MediaWorld in Italy. */
+        private val localShopNames = mapOf(
+            AppLanguage.PtBr to mapOf("mercadolibre" to "Mercado Livre"), AppLanguage.It to mapOf("mediamarkt" to "MediaWorld"),
+        )
 
         /** A shop by the name the app writes in this language (`shopName` in src/peek/lookup/reading.ts). */
         fun shopName(shop: String, language: AppLanguage): String = localShopNames[language]?.get(shop) ?: shopNames[shop] ?: shop

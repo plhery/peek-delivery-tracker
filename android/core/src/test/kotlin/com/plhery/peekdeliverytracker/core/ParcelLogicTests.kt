@@ -976,6 +976,28 @@ class ParcelLogicTests {
         assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("5113812345678906727"))
         assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("6949590647158888888"))
         assertNull(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        // Zara, MediaMarkt (MediaWorld in Italy), El Corte Inglés, Cdiscount, Leroy Merlin, Lidl, Apple, and Shopee's with BR.
+        val orders = mapOf(
+            "54512345678" to "zara",
+            "341234567" to "mediamarkt",
+            "2692345123456" to "elcorteingles",
+            "26120318471A2B3" to "cdiscount",
+            "26331L12345A" to "leroymerlin",
+            "2561234565" to "lidl",
+            "W1234567890" to "apple",
+            "BR261203ABCD1234" to "shopee",
+        )
+        for ((number, shop) in orders) {
+            assertEquals(number, NonTrackingShape.Order(shop = shop), CarrierCatalog.nonTrackingShape(number))
+        }
+        for (number in listOf(
+            "55412345678", "371234567", "2692367123456", "261203184712345",
+            "26371L12345", "2561234561", "W123456789", "BR261234567890A",
+        )) {
+            assertNull(number, CarrierCatalog.nonTrackingShape(number))
+        }
+        assertEquals("MediaWorld", NonTrackingShape.shopName("mediamarkt", AppLanguage.It))
+        assertEquals("MediaMarkt", NonTrackingShape.shopName("mediamarkt", AppLanguage.Es))
         for ((shop, name) in listOf("ikea" to "IKEA", "pinduoduo" to "Pinduoduo")) {
             assertEquals(
                 localizer.text("link.notTracking.order", mapOf("shop" to name)), NonTrackingShape.orderNote(shop, localizer, AppLanguage.En),

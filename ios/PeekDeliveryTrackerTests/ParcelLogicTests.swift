@@ -1320,6 +1320,26 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("5113812345678906727"), .orderReference)
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("6949590647158888888"), .orderReference)
         XCTAssertNil(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        // Zara, MediaMarkt (MediaWorld in Italy), El Corte Inglés, Cdiscount, Leroy Merlin, Lidl, Apple, and Shopee's with BR.
+        let orders = [
+            "54512345678": "zara",
+            "341234567": "mediamarkt",
+            "2692345123456": "elcorteingles",
+            "26120318471A2B3": "cdiscount",
+            "26331L12345A": "leroymerlin",
+            "2561234565": "lidl",
+            "W1234567890": "apple",
+            "BR261203ABCD1234": "shopee",
+        ]
+        for (number, shop) in orders {
+            XCTAssertEqual(CarrierCatalog.nonTrackingShape(number), .order(shop: shop), number)
+        }
+        for number in ["55412345678", "371234567", "2692367123456", "261203184712345",
+                       "26371L12345", "2561234561", "W123456789", "BR261234567890A"] {
+            XCTAssertNil(CarrierCatalog.nonTrackingShape(number), number)
+        }
+        XCTAssertEqual(NonTrackingShape.shopName("mediamarkt", language: .it), "MediaWorld")
+        XCTAssertEqual(NonTrackingShape.shopName("mediamarkt", language: .es), "MediaMarkt")
         XCTAssertEqual(NonTrackingShape.orderNote("ikea", localizer: localizer),
                        localizer.text("link.notTracking.order", ["shop": "IKEA"]))
         XCTAssertEqual(NonTrackingShape.orderNote("pinduoduo", localizer: localizer),

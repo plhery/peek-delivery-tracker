@@ -91,6 +91,47 @@
       "unlessCheckDigit": "dhl-express"
     },
     {
+      "shop": "zara",
+      "shape": "11 digits that start 540 to 553, as Zara's customers quote them (www.ocu.org/reclamar/lista-reclamaciones-publicas/retraso-en-entrega-de-pedido-y/e2f128f5d669317830).",
+      "pattern": "^5(?:4[0-9]|5[0-3])[0-9]{8}$"
+    },
+    {
+      "shop": "mediamarkt",
+      "shape": "MediaMarkt's and MediaWorld's, one counter for every country: 9 digits that start 33 to 36, the part it is in (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-343341147-sin-entregar-/3a2aa6df88cd127a3e).",
+      "pattern": "^3[3-6][0-9]{7}$"
+    },
+    {
+      "shop": "elcorteingles",
+      "shape": "El Corte Inglés's 13 digits: the year, 92 or 93, the day of the year and 6 digits (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-no-entregado-2692335045/c5d99f7831200c78ad).",
+      "pattern": "^2[5-9]9[23](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])[0-9]{6}$"
+    },
+    {
+      "shop": "cdiscount",
+      "shape": "Cdiscount's 15 characters: the order's date and time (YYMMDDHHMM) and 5 letters or digits, one of them a letter (www.test-achats.be/plainte/plaintes-publiques/en-cours-d-E2-80-99annulation/659d567b0ba910c4af).",
+      "pattern": "^2[5-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])(?:[01][0-9]|2[0-3])[0-5][0-9](?=[0-9]{0,4}[A-Z])[A-Z0-9]{5}$"
+    },
+    {
+      "shop": "leroymerlin",
+      "shape": "Leroy Merlin's year, day of the year, L and 4 or 5 digits, often with A or 1 after a hyphen (www.ocu.org/reclamar/lista-reclamaciones-publicas/problema-con-la-entrega-del-pr/ff3e6a528cd4adf4f7).",
+      "pattern": "^2[5-9](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])L[0-9]{4,5}[A1]?$"
+    },
+    {
+      "shop": "lidl",
+      "shape": "Lidl's online shop: 10 digits that start 256 in Spain (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-no-entregadi/13ae4723cdf06bf9b8) and 261 in France, as readers' unanswered lookups show it. One that passes DHL Express's check digit is left alone, as its waybills have 10 digits too.",
+      "pattern": "^2(?:56|61)[0-9]{7}$",
+      "unlessCheckDigit": "dhl-express"
+    },
+    {
+      "shop": "apple",
+      "shape": "The Apple Store's W and 10 digits (www.altroconsumo.it/reclamare/bacheca-dei-reclami/mancato-rimborso-iphone-17-pro/11fb6e3facba7ec9d8).",
+      "pattern": "^W[0-9]{10}$"
+    },
+    {
+      "shop": "shopee",
+      "shape": "Shopee's date and 8 letters and digits (its 14 characters above) with BR typed before them, as readers in Brazil type it. SPX Express's own numbers there have 15.",
+      "pattern": "^BR2[0-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[A-Z0-9]{8}$"
+    },
+    {
       "shop": null,
       "shape": "19 digits that start 51, as Taobao's orders (tousu.sina.com.cn/complaint/view/17397453637), or 69, as Douyin's (developer.aliyun.com/article/1768033): no shop is named. OCA's have 0000 after the 5th digit.",
       "pattern": "^(?:51|69)(?![0-9]{3}0000)[0-9]{17}$"

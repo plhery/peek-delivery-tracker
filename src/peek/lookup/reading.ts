@@ -238,16 +238,20 @@ const UNANSWERED_ORDERS = rules.unansweredOrders.map(({ shop, pattern, unlessChe
 }));
 
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
-export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok' | 'douglas' | 'pinduoduo' | 'ikea';
+export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok' | 'douglas' | 'pinduoduo' | 'ikea'
+  | 'zara' | 'mediamarkt' | 'elcorteingles' | 'cdiscount' | 'leroymerlin' | 'lidl' | 'apple';
 
 /** Shops by the name a page writes. */
 export const SHOP_NAMES: Record<StoredOrderShop, string> = {
   amazon: 'Amazon', aliexpress: 'AliExpress', mercadolibre: 'Mercado Libre', shein: 'Shein', shopee: 'Shopee', temu: 'Temu',
-  tiktok: 'TikTok Shop', douglas: 'Douglas', pinduoduo: 'Pinduoduo', ikea: 'IKEA',
+  tiktok: 'TikTok Shop', douglas: 'Douglas', pinduoduo: 'Pinduoduo', ikea: 'IKEA', zara: 'Zara', mediamarkt: 'MediaMarkt',
+  elcorteingles: 'El Corte Inglés', cdiscount: 'Cdiscount', leroymerlin: 'Leroy Merlin', lidl: 'Lidl', apple: 'Apple',
 };
 
-/** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */
-const LOCAL_SHOP_NAMES: Partial<Record<string, Partial<Record<StoredOrderShop, string>>>> = { 'pt-br': { mercadolibre: 'Mercado Livre' } };
+/** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil, MediaMarkt MediaWorld in Italy. */
+const LOCAL_SHOP_NAMES: Partial<Record<string, Partial<Record<StoredOrderShop, string>>>> = {
+  'pt-br': { mercadolibre: 'Mercado Livre' }, it: { mediamarkt: 'MediaWorld' },
+};
 
 /** A shop by the name a page in this language writes. */
 export const shopName = (shop: StoredOrderShop, locale?: string) => (locale && LOCAL_SHOP_NAMES[locale]?.[shop]) || SHOP_NAMES[shop];

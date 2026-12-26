@@ -4674,18 +4674,28 @@ extension View {
             .onChange(of: shown) { _, now in CollectByShown.count(parcel.id, now) }
     }
 
-    /// Counts a card or a parcel's page saying that its return is in progress (`Parcel.returnInProgress`), or that it was
-    /// sent back (`Parcel.wasSentBack`): once a day for each parcel (`ReturningShown`, `SentBackShown`), as the web and
-    /// Android count theirs.
+    /// Counts a parcel's page saying since when it waits at its pickup point (`Localizer.parcelLongWait`): once a day for
+    /// each parcel (`LongWaitShown`), as the web and Android count their pages.
+    func countsLongWait(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { LongWaitShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in LongWaitShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page saying that its return is in progress (`Parcel.returnInProgress`), that it was
+    /// sent back (`Parcel.wasSentBack`) or that its round goes to a pickup point (`Parcel.goesToPickupPoint`): once a day
+    /// for each parcel (`ReturningShown`, `SentBackShown`, `ToPickupPointShown`), as the web and Android count theirs.
     func countsReturning(_ parcel: Parcel) -> some View {
         let sentBack = parcel.wasSentBack
         let returning = parcel.returnInProgress && !sentBack
+        let toPoint = parcel.goesToPickupPoint
         return onAppear {
             ReturningShown.count(parcel.id, returning)
             SentBackShown.count(parcel.id, sentBack)
+            ToPickupPointShown.count(parcel.id, toPoint)
         }
         .onChange(of: returning) { _, now in ReturningShown.count(parcel.id, now) }
         .onChange(of: sentBack) { _, now in SentBackShown.count(parcel.id, now) }
+        .onChange(of: toPoint) { _, now in ToPickupPointShown.count(parcel.id, now) }
     }
 
     /// Counts a card or a parcel's page saying that its carrier can't be checked (`Parcel.shownCarrierTrouble`): once a day

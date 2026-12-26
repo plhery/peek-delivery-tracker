@@ -504,6 +504,14 @@ extension Parcel {
     /// sender has it, so neither "Return in progress", which would never end, nor "Returned", as on the web and Android.
     var wasSentBack: Bool { sentBack == true && (returnInProgress || currentStage == .returned) }
 
+    /// The words of a parcel whose round goes to a pickup point (`goesToPickupPoint`).
+    static let toPickupPointKey = "stage.to_pickup_point"
+
+    /// Whether the round the parcel is out on goes to a shop or a locker, as its carrier says (`roundToPickupPoint`): the
+    /// app says "On its way to the pickup point" in place of "Out for delivery", as on the web and Android. Its stage
+    /// stays out for delivery.
+    var goesToPickupPoint: Bool { roundToPickupPoint == true && currentStage == .outForDelivery && !returnInProgress }
+
     /// The scan that started the return the parcel is on, where its history holds it.
     var returnStart: TrackingEvent? {
         returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
@@ -610,6 +618,9 @@ extension Parcel {
         }
         if wasSentBack { return ParcelDisplayStatus(key: Self.sentBackKey, tone: .warning, syncing: false) }
         if returnInProgress { return ParcelDisplayStatus(key: "stage.returning", tone: .warning, syncing: false) }
+        if goesToPickupPoint {
+            return ParcelDisplayStatus(key: Self.toPickupPointKey, tone: currentStage.metadata.tone, syncing: false)
+        }
         return ParcelDisplayStatus(
             key: currentStage.localizationKey,
             tone: currentStage.metadata.tone,
@@ -699,10 +710,17 @@ extension Parcel {
         return event.displayDate
     }
 
+    /// What the status line says of a round once it is over (`roundOverDay`), by what it says while the round lasts: to
+    /// the door, or to a pickup point.
+    static let roundOverKeys = [
+        TrackingStage.outForDelivery.localizationKey: "status.outForDeliveryOn",
+        toPickupPointKey: "status.toPickupPointOn",
+    ]
+
     /// Whether the status line names the day of a delivery round that is over (`roundOverDay`): "Out for delivery on
-    /// Fri 4 Dec".
+    /// Fri 4 Dec", "Left for the pickup point on Fri 4 Dec".
     func roundOver(now: Date = Date()) -> Bool {
-        displayStatus.key == TrackingStage.outForDelivery.localizationKey && roundOverDay(now: now) != nil
+        Self.roundOverKeys[displayStatus.key] != nil && roundOverDay(now: now) != nil
     }
 
     /// Whether the parcel is out for delivery on a round whose day has not ended (`deliveryRoundDayEnd`): the widgets put
@@ -719,7 +737,7 @@ extension Parcel {
     /// the day it starts (`lookStage`).
     func widgetStage(now: Date = Date()) -> TrackingStage? {
         returnInProgress ? lookStage : currentStage == .outForDelivery && !isOnDeliveryRound(now: now)
-            && displayStatus.key == TrackingStage.outForDelivery.localizationKey ? .inTransit : currentStage
+            && Self.roundOverKeys[displayStatus.key] != nil ? .inTransit : currentStage
     }
 
     /// Whether the map has a place to draw: a generated track's are left out.
@@ -1100,6 +1118,16 @@ final class ShownOnceADay {
 /// Counts `parcel-sent-back-shown` as a card or a parcel's page says "Sent back" (`Parcel.wasSentBack`): at most once a
 /// day for each parcel while the app runs, as the web counts it on a page load and Android while it runs.
 @MainActor let SentBackShown = ShownOnceADay("parcel-sent-back-shown")
+
+/// Counts `parcel-to-point-shown` as a card or a parcel's page says its round goes to a pickup point
+/// (`Parcel.goesToPickupPoint`): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load and Android while it runs.
+@MainActor let ToPickupPointShown = ShownOnceADay("parcel-to-point-shown")
+
+/// Counts `parcel-long-wait-shown` as a parcel's page says since when it waits at its pickup point
+/// (`Localizer.parcelLongWait`): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load and Android while it runs.
+@MainActor let LongWaitShown = ShownOnceADay("parcel-long-wait-shown")
 
 /// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a schedule, not real
 /// scans, with no planned step past the scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the

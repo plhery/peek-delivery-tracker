@@ -1226,11 +1226,12 @@ final class Localizer: ObservableObject {
     }
 
     /// The status line, which names the carrier a parcel waits for, and the day of a delivery round that is over with no
-    /// scan since (`Parcel.roundOverDay`): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
+    /// scan since (`Parcel.roundOverDay`): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec", "Left for the
+    /// pickup point on Fri 4 Dec".
     func parcelStatus(_ parcel: Parcel, now: Date = Date()) -> String {
         let key = parcel.displayStatus.key
-        if key == TrackingStage.outForDelivery.localizationKey, let day = parcel.roundOverDay(now: now) {
-            return text("status.outForDeliveryOn", ["when": datePhrase(deliveryDate(day, now: now))])
+        if let over = Parcel.roundOverKeys[key], let day = parcel.roundOverDay(now: now) {
+            return text(over, ["when": datePhrase(deliveryDate(day, now: now))])
         }
         guard key == "status.waitingFor", let named = parcel.awaitedCarrier else { return text(key) }
         return text(key, ["carrier": CarrierCatalog.shared.info(for: named, language: language).displayName])
@@ -1338,6 +1339,14 @@ final class Localizer: ObservableObject {
         if day == today { return text("parcel.collectToday") }
         if day == calendar.date(byAdding: .day, value: 1, to: today) { return text("parcel.collectTomorrow") }
         return text("parcel.collectBy", ["date": shortDate(day, now: now)])
+    }
+
+    /// "Waiting since Fri 30 Oct. It may have gone back to the sender.", for a parcel at its pickup point whose carrier has
+    /// said nothing more for three weeks (`waitingScan`), on its page alone, as the web's `longWaitLine`.
+    func parcelLongWait(_ parcel: Parcel, now: Date = Date()) -> String? {
+        guard !parcel.isArchived, parcel.currentStage == .readyForPickup,
+              let since = parcel.trackingEvents.first(where: { $0.id == parcel.waitingScan })?.displayDate else { return nil }
+        return text("link.waitingSince", ["date": shortDate(since, now: now)])
     }
 
     /// Words that stand on a line of their own, which starts with a capital.

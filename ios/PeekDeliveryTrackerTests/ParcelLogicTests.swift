@@ -3417,6 +3417,130 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(shared.attention(now: DateParser.date("2026-08-06T14:00:00Z")!), .stalled)
     }
 
+    /// As src/peek/parcel/summary.ts `longWaitLine`: since when a parcel waits at its pickup point, once its carrier has said
+    /// nothing more for three weeks.
+    @MainActor
+    func testAParcelThreeWeeksAtItsPickupPointSaysSinceWhenItWaits() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-11-25T12:00:00Z"))
+        let id = UUID()
+        let arrived = event(id, .readyForPickup, "2026-10-30T10:00:00Z")
+        var waiting = makeParcel(id: id, events: [event(id, .inTransit, "2026-10-29T10:00:00Z"), arrived])
+        XCTAssertNil(localizer.parcelLongWait(waiting, now: now), "The server names no scan")
+        waiting.waitingScan = arrived.id
+        XCTAssertEqual(localizer.parcelLongWait(waiting, now: now), "Waiting since Fri 30 Oct. It may have gone back to the sender.")
+        // The page alone says it: neither the status, the list's words nor the widget's.
+        XCTAssertEqual(localizer.parcelStatus(waiting, now: now), "Ready for pickup")
+        XCTAssertEqual(localizer.widgetStatus(waiting, now: now), "Ready for pickup")
+        XCTAssertNil(localizer.sharedParcelDetail(waiting, now: now))
+        localizer.language = .de
+        XCTAssertEqual(localizer.parcelLongWait(waiting, now: now),
+                       "Wartet seit Fr 30. Okt auf Abholung. Vielleicht ging das Paket schon zurück an den Absender.")
+        localizer.language = .en
+
+        var elsewhere = waiting
+        elsewhere.waitingScan = UUID()
+        XCTAssertNil(localizer.parcelLongWait(elsewhere, now: now), "The scan isn't among its own")
+        var collected = waiting
+        collected.trackingEvents.append(event(id, .delivered, "2026-11-25T09:00:00Z"))
+        XCTAssertNil(localizer.parcelLongWait(collected, now: now))
+        var archived = waiting
+        archived.archivedAt = "2026-11-25T09:00:00Z"
+        XCTAssertNil(localizer.parcelLongWait(archived, now: now))
+
+        // A parcel read through a link keeps it.
+        let shared = Parcel(shared: PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-10-28T08:00:00Z",
+            waitingScan: arrived.id, syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
+            trackingEvents: waiting.trackingEvents
+        ))
+        XCTAssertEqual(localizer.parcelLongWait(shared, now: now), "Waiting since Fri 30 Oct. It may have gone back to the sender.")
+
+        XCTAssertEqual(LongWaitShown.action, "parcel-long-wait-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(LongWaitShown.action))
+    }
+
+    /// As src/lib/pickupHours.test.ts: when a pickup point is open, read on its own clock from the days the server lists.
+    /// In doubt it says nothing, or "Closed now" alone, and never "open".
+    @MainActor
+    func testAPickupPointsHoursAreReadOnItsOwnClock() throws {
+        let suite = "PickupHours-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let localizer = Localizer(defaults: defaults, sharedClockDefaults: defaults, systemUses24HourTime: { true })
+        localizer.language = .en
+        func day(_ date: String, _ open: String, usual: Bool? = nil) -> PickupDay {
+            PickupDay(date: date, open: open.split(separator: " ").map { PickupOpening(from: String($0.prefix(5)), to: String($0.suffix(5))) },
+                      usual: usual)
+        }
+        let week = [day("2026-10-09", "09:00-12:00 14:00-19:00"), day("2026-10-10", "09:00-12:00"), day("2026-10-11", ""),
+                    day("2026-10-12", "09:30-19:00")]
+        /// What the card says at a time in UTC, two hours behind the point's clock in Paris.
+        func line(_ at: String, _ days: [PickupDay]? = nil, zone: String = "Europe/Paris") throws -> String? {
+            localizer.pickupHoursLine(PickupHours(timeZone: zone, days: days ?? week), now: try XCTUnwrap(DateParser.date(at)))
+        }
+
+        // Until when it is open, and today's hours when it closes in between or opens later.
+        XCTAssertEqual(try line("2026-10-09T06:00:00Z"), "Open today 09:00–12:00 and 14:00–19:00")
+        XCTAssertEqual(try line("2026-10-09T08:00:00Z"), "Open today 09:00–12:00 and 14:00–19:00")
+        XCTAssertEqual(try line("2026-10-09T10:00:00Z"), "Open today 14:00–19:00")
+        XCTAssertEqual(try line("2026-10-09T12:00:00Z"), "Open today until 19:00")
+        XCTAssertEqual(try line("2026-10-09T16:59:59Z"), "Open today until 19:00")
+
+        // When a closed point opens next, past the days it stays closed, as far as its days are told.
+        XCTAssertEqual(try line("2026-10-09T17:00:00Z"), "Closed now, opens tomorrow at 09:00")
+        XCTAssertEqual(try line("2026-10-10T10:00:00Z")?.replacingOccurrences(of: " 2026", with: ""), "Closed now, opens Mon 12 Oct at 09:30")
+        XCTAssertEqual(try line("2026-10-11T08:00:00Z"), "Closed now, opens tomorrow at 09:30")
+        XCTAssertEqual(try line("2026-10-12T17:00:00Z"), "Closed now")
+
+        // The day and the time are the point's, not the phone's.
+        XCTAssertEqual(try line("2026-10-08T22:30:00Z"), "Open today 09:00–12:00 and 14:00–19:00")
+        XCTAssertEqual(try line("2026-10-09T08:00:00Z", [day("2026-10-09", "00:00-04:30")], zone: "America/Martinique"), "Open today until 04:30")
+        // The night the clocks go back has 25 hours, and the next day is still the next.
+        XCTAssertEqual(try line("2026-10-24T22:30:00Z", [day("2026-10-25", ""), day("2026-10-26", "09:00-12:00")]), "Closed now, opens tomorrow at 09:00")
+
+        // A holiday's ordinary hours are the usual ones: never "open", and never the next opening.
+        let holiday = [day("2026-12-31", "08:30-19:00"), day("2027-01-01", "08:30-19:00", usual: true), day("2027-01-02", "08:30-19:00")]
+        XCTAssertEqual(try line("2026-12-31T18:30:00Z", holiday), "Closed now")
+        XCTAssertEqual(try line("2027-01-01T09:00:00Z", holiday), "Usual hours, may differ today: 08:30–19:00")
+        XCTAssertEqual(try line("2027-01-01T18:30:00Z", holiday), "Closed now, opens tomorrow at 08:30")
+
+        // A point that never closes, but not on a holiday.
+        XCTAssertEqual(try line("2026-10-09T08:00:00Z", [day("2026-10-09", "00:00-24:00")]), "Open day and night")
+        XCTAssertNil(try line("2026-10-09T08:00:00Z", [day("2026-10-09", "00:00-24:00", usual: true)]))
+        XCTAssertEqual(try line("2026-10-09T08:00:00Z", [day("2026-10-09", "06:00-24:00")]), "Open today until 00:00")
+
+        // Nothing without hours, on a day they leave out, or of a time zone the phone doesn't know.
+        XCTAssertNil(localizer.pickupHoursLine(nil))
+        XCTAssertNil(try line("2026-10-13T08:00:00Z"))
+        XCTAssertNil(try line("2026-10-08T08:00:00Z"))
+        XCTAssertNil(try line("2026-10-09T08:00:00Z", zone: "Nowhere/Zone"))
+
+        // The times as the reader reads them.
+        localizer.language = .fr
+        XCTAssertEqual(try line("2026-10-09T06:00:00Z"), "Ouvert aujourd’hui\u{00A0}: 09:00–12:00 et 14:00–19:00")
+        localizer.language = .de
+        XCTAssertEqual(try line("2026-10-09T17:00:00Z"), "Gerade geschlossen, öffnet morgen um 09:00")
+        localizer.language = .en
+        localizer.clock = .twelveHour
+        XCTAssertEqual(try line("2026-10-09T12:00:00Z"), "Open today until 7:00 PM")
+
+        // A parcel read through a link keeps them.
+        let id = UUID()
+        let hours = PickupHours(timeZone: "Europe/Paris", days: week)
+        XCTAssertEqual(Parcel(shared: PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-10-08T08:00:00Z",
+            pickupHours: hours, syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
+            trackingEvents: [event(id, .readyForPickup, "2026-10-09T07:00:00Z")]
+        )).pickupHours, hours)
+
+        XCTAssertEqual(PickupHoursShown.action, "parcel-pickup-hours-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(PickupHoursShown.action))
+    }
+
     /// As src/lib/parcelStatus.test.ts ("a delivery round that is over"): once the round is over with no scan since, the
     /// status names its day, the flag says no delivery was recorded yet, and the page drops the day it was expected.
     @MainActor
@@ -3613,6 +3737,73 @@ final class ParcelLogicTests: XCTestCase {
             trackingEvents: told.trackingEvents
         ))
         XCTAssertEqual(localizer.parcelStatus(shared, now: now), "Sent back")
+    }
+
+    /// As src/lib/stages.ts `goesToPickupPoint`: a round that its carrier says goes to a shop or a locker reads so, and once
+    /// it is over names its day, on a card, a page, a link and in the widget, whose narrow lines have shorter words. The
+    /// stage stays out for delivery.
+    @MainActor
+    func testARoundToAPickupPointSaysSoAndItsDayOnceItIsOver() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        // Out on Friday 4 December at 07:42Z, the round ending at 23:00Z.
+        var out = makeParcel(id: id, events: [event(id, .inTransit, "2026-12-03T18:00:00Z"), event(id, .outForDelivery, "2026-12-04T07:42:00Z")])
+        out.deliveryRoundEndsAt = "2026-12-04T23:00:00Z"
+        let during = try XCTUnwrap(DateParser.date("2026-12-04T20:00:00Z"))
+        let nextMorning = try XCTUnwrap(DateParser.date("2026-12-05T08:00:00Z"))
+        let later = try XCTUnwrap(DateParser.date("2026-12-07T10:00:00Z"))
+        XCTAssertFalse(out.goesToPickupPoint)
+        XCTAssertEqual(localizer.parcelStatus(out, now: during), "Out for delivery", "Its carrier doesn't say where the round goes")
+        out.roundToPickupPoint = true
+        XCTAssertTrue(out.goesToPickupPoint)
+        XCTAssertEqual(localizer.parcelStatus(out, now: during), "On its way to the pickup point")
+        XCTAssertEqual(out.displayStatus.tone, TrackingStage.outForDelivery.metadata.tone)
+        XCTAssertEqual(out.currentStage, .outForDelivery)
+        XCTAssertFalse(out.roundOver(now: during))
+        XCTAssertEqual(localizer.widgetStatus(out, now: during), "On its way to the pickup point")
+        XCTAssertEqual(localizer.widgetShortStatus(out, now: during), "On its way")
+
+        XCTAssertTrue(out.roundOver(now: later))
+        XCTAssertEqual(localizer.parcelStatus(out, now: nextMorning), "Left for the pickup point yesterday")
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "Left for the pickup point on Fri 4 Dec")
+        XCTAssertEqual(out.widgetStage(now: later), .inTransit)
+        XCTAssertEqual(localizer.widgetStatus(out, now: later), "In transit")
+        XCTAssertNil(localizer.widgetShortStatus(out, now: later))
+        localizer.language = .de
+        XCTAssertEqual(localizer.parcelStatus(out, now: during), "Unterwegs zur Abholstelle")
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "Unterwegs zur Abholstelle am Fr 4. Dez")
+        localizer.language = .en
+
+        // The widget, published during the round, goes back to "In transit" by itself.
+        let published = try XCTUnwrap(ParcelStore.nextDeliveries(of: [out], localizer: localizer, now: during).first)
+        XCTAssertEqual([published.stage?.status, published.detail], ["On its way to the pickup point", "On its way to the pickup point"])
+        XCTAssertTrue(published.isOutForDelivery)
+        let over = published.worded(at: later)
+        XCTAssertEqual([over.stage?.status, over.detail], ["In transit", "In transit"])
+
+        // Waiting there or on its way back, its stage and its return speak.
+        var waiting = out
+        waiting.trackingEvents.append(event(id, .readyForPickup, "2026-12-04T14:00:00Z"))
+        XCTAssertEqual(localizer.parcelStatus(waiting, now: during), "Ready for pickup")
+        var back = out
+        back.returnScan = out.trackingEvents[0].id
+        XCTAssertFalse(back.goesToPickupPoint)
+        XCTAssertEqual(localizer.parcelStatus(back, now: during), "Return in progress")
+
+        // A parcel read through a link keeps it.
+        let shared = Parcel(shared: PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
+            roundToPickupPoint: true, deliveryRoundEndsAt: out.deliveryRoundEndsAt, syncStatus: .ok,
+            carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: out.trackingEvents
+        ))
+        XCTAssertEqual(localizer.parcelStatus(shared, now: during), "On its way to the pickup point")
+        XCTAssertEqual(localizer.parcelStatus(shared, now: later), "Left for the pickup point on Fri 4 Dec")
+
+        XCTAssertEqual(ToPickupPointShown.action, "parcel-to-point-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(ToPickupPointShown.action))
     }
 
     /// As src/peek/ParcelPage.test.tsx: a shared parcel's card sends its reader to the sender, on the way back and once back.

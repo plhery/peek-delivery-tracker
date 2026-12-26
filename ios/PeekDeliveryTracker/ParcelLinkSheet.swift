@@ -604,6 +604,14 @@ private struct SharedParcelCard: View {
                             .checkSweep(check?.sweeping == true)
                             .countsPeekAiDoubt(parcel, shown: doubted)
                     }
+                    // At its pickup point for three weeks without a word from its carrier: since when, under the point's name.
+                    if !gift, let longWait = localizer.parcelLongWait(parcel) {
+                        Text(longWait)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(identity.ink)
+                            .checkSweep(check?.sweeping == true)
+                            .accessibilityIdentifier("link.longWait")
+                    }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     // VoiceOver hears it from the status.
                     if let check, check != .checking {
@@ -693,8 +701,10 @@ private struct SharedParcelCard: View {
             }
             ExperimentalJourneyRail(stage: parcel.currentStage, written: gift ? nil : parcel.writtenAheadStep?.stage,
                                     returning: parcel.returnInProgress, sentBack: parcel.wasSentBack,
+                                    toPoint: parcel.goesToPickupPoint,
                                     tint: identity.ink.opacity(0.45), compact: true)
                 .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
+                .countsLongWait(parcel, shown: !gift && localizer.parcelLongWait(parcel) != nil)
                 .countsReturning(parcel)
         }
         .padding(18)

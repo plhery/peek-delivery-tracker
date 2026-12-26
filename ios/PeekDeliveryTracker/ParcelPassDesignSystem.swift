@@ -305,6 +305,8 @@ struct ExperimentalJourneyRail: View {
     var returning = false
     /// Sent back (`Parcel.wasSentBack`): it says that instead.
     var sentBack = false
+    /// On a round to a pickup point (`Parcel.goesToPickupPoint`): it says that instead.
+    var toPoint = false
     let tint: Color
     var compact = false
     /// Nothing has started: every step is empty, as for an order no carrier has yet.
@@ -354,7 +356,8 @@ struct ExperimentalJourneyRail: View {
             localizer.text("progress.step", [
                 "step": current + 1,
                 "total": TrackingStage.core.count,
-                "stage": localizer.text(sentBack ? Parcel.sentBackKey : returning ? "stage.returning" : stage?.localizationKey ?? "status.pending"),
+                "stage": localizer.text(sentBack ? Parcel.sentBackKey : returning ? "stage.returning"
+                                        : toPoint ? Parcel.toPickupPointKey : stage?.localizationKey ?? "status.pending"),
             ])
         )
     }

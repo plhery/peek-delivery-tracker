@@ -720,11 +720,17 @@ struct ParcelDetailView: View {
                             Text(localizer.capitalized(collectBy)).font(.caption).checkSweep(sweeping)
                                 .accessibilityIdentifier("parcel.collectBy")
                         }
+                        // Or since when, after three weeks without a word from its carrier.
+                        if !frozen, let longWait = localizer.parcelLongWait(parcel) {
+                            Text(longWait).font(.caption).checkSweep(sweeping)
+                                .accessibilityIdentifier("parcel.longWait")
+                        }
                     }
                     .foregroundStyle(branding.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
                     .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
+                    .countsLongWait(parcel, shown: !frozen && localizer.parcelLongWait(parcel) != nil)
                     .countsReturning(parcel)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
                     .countsPeekAiDoubt(parcel, shown: doubted)
@@ -773,6 +779,7 @@ struct ParcelDetailView: View {
                     }
                     ExperimentalJourneyRail(stage: parcel.currentStage, written: frozen ? nil : parcel.writtenAheadStep?.stage,
                                             returning: parcel.returnInProgress, sentBack: parcel.wasSentBack,
+                                            toPoint: parcel.goesToPickupPoint,
                                             tint: branding.ink.opacity(0.45), compact: true)
                 })
             }
@@ -822,7 +829,7 @@ struct ParcelDetailView: View {
                 }
 
                 if let waitingAt {
-                    pickupPointCard(waitingAt, identity: branding)
+                    pickupPointCard(waitingAt, of: parcel, identity: branding)
                 }
                 if let request {
                     DeliveryRequestNote(parcel: parcel, request: request, owner: readerLink == nil, tint: branding.ink)
@@ -1069,8 +1076,8 @@ struct ParcelDetailView: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// Where the parcel waits for collection, with a way to get there.
-    private func pickupPointCard(_ point: PickupPoint, identity: CarrierVisualIdentity) -> some View {
+    /// Where the parcel waits for collection and when that point is open, with a way to get there.
+    private func pickupPointCard(_ point: PickupPoint, of parcel: Parcel, identity: CarrierVisualIdentity) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 12) {
                 if !typeSize.isAccessibilitySize {
@@ -1087,6 +1094,7 @@ struct ParcelDetailView: View {
                     if let address = point.address {
                         Text(address).font(.footnote)
                     }
+                    if parcel.pickupHours != nil { PickupHoursText(parcel: parcel) }
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityElement(children: .combine)

@@ -292,7 +292,8 @@ struct MenuBarPanel: View {
         return (next.filter(\.isOutForDelivery) + next.filter { !$0.isOutForDelivery }).prefix(MenuBarExtraSettings.parcelLimit)
     }
 
-    private var outForDelivery: String { localizer.text("stage.out_for_delivery") }
+    /// What the truck of a parcel out for delivery stands for, as the app words it: to the door, or to a pickup point.
+    private func round(_ parcel: DeliveryWidgetParcel) -> String { parcel.stage?.status ?? localizer.text("stage.out_for_delivery") }
 
     /// Someone signed in, the demo, or the parcels this Mac follows without an account.
     private var followsParcels: Bool { session.isAuthenticated || session.isGuest }
@@ -327,8 +328,8 @@ struct MenuBarPanel: View {
                             .foregroundStyle(.secondary)
                             .frame(width: 20)
                             // The truck is the only sign a parcel is out for delivery, unless its line says so.
-                            .accessibilityLabel(outForDelivery)
-                            .accessibilityHidden(!parcel.isOutForDelivery || parcel.detail == outForDelivery)
+                            .accessibilityLabel(round(parcel))
+                            .accessibilityHidden(!parcel.isOutForDelivery || parcel.detail == round(parcel))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(parcel.label).lineLimit(1)
                             Text([parcel.detail.openingLine(in: localizer.language.locale), parcel.carrier].joined(separator: " · "))

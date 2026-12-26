@@ -108,6 +108,9 @@ describe('a timeline its carrier wrote in advance', () => {
     view.unmount();
     render(<ParcelCard parcel={stopped} onOpen={vi.fn()} notice={attentionLabel('stalled', stopped, t, 'en-GB')} />);
     expect(screen.getByText('Yusuda’s schedule, not real scans · Peek stopped checking')).toBeInTheDocument();
+    // With no written step past the scans, neither the page nor the flag says anything of the stop.
+    const unwritten = { ...stopped, events: [{ ...stopped.events[0]!, stage: 'registered' as const }], writtenAheadEvents: [] };
+    expect(attentionLabel('stalled', unwritten, t, 'en-GB')).toBe(CARD);
     // Still checked on its own: no such line.
     resetWrittenAheadShown();
     show();

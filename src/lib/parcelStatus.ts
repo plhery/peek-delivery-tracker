@@ -164,10 +164,12 @@ export function writtenAheadOnly(parcel: ParcelWithEvents): boolean {
 
 /**
  * The card's flag for a carrier that writes its route ahead: "Yusuda posts a schedule, not real scans", or once Peek
- * stopped checking the parcel (`checksStoppedAt`) "Yusuda’s schedule, not real scans · Peek stopped checking".
+ * stopped checking the parcel (`checksStoppedAt`) while a written step reaches past the scans, as the page's second line
+ * says it, "Yusuda’s schedule, not real scans · Peek stopped checking".
  */
 export function writtenAheadFlag(parcel: ParcelWithEvents, t: Translate): string {
-  return t(parcel.checksStoppedAt ? 'attention.writtenAheadStopped' : 'attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+  const stopped = parcel.checksStoppedAt && writtenAheadStep(parcel);
+  return t(stopped ? 'attention.writtenAheadStopped' : 'attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
 }
 
 /**

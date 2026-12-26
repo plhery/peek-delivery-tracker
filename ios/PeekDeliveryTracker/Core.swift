@@ -894,10 +894,10 @@ final class Localizer: ObservableObject {
     }
 
     /// What the card's flag says of a carrier that writes the parcel's route ahead (`Parcel.writtenAheadLine`): "Yusuda
-    /// posts a schedule, not real scans", or once Peek stopped checking the parcel (`Parcel.checksStoppedAt`) "Yusuda’s
+    /// posts a schedule, not real scans", or once Peek stopped checking the parcel (`Parcel.checksStopped`) "Yusuda’s
     /// schedule, not real scans · Peek stopped checking". None for another parcel.
     func writtenAheadFlag(for parcel: Parcel) -> String? {
-        writtenAheadWords(parcel.checksStoppedAt != nil ? "attention.writtenAheadStopped" : "attention.writtenAhead", for: parcel)
+        writtenAheadWords(parcel.checksStopped ? "attention.writtenAheadStopped" : "attention.writtenAhead", for: parcel)
     }
 
     /// What the parcel's page says under the status of a carrier that writes the parcel's route ahead

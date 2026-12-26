@@ -77,33 +77,7 @@ As read on dhlecommerce.nl and dhlecommerce.be on 15 December 2026:
 
 ## Tracking DHL eCommerce parcels with Peek
 
-[Peek](/) names DHL eCommerce Netherlands by shape alone (without waiting on tracking services) for `JVGL` numbers (`JVGL` plus 8 or more letters and digits), for `3S` with three letters and 8 to 10 digits, for `JJD000090` followed by 14 to 16 digits, and for `MDP` codes of the shape in the table above. Other `3S` codes with two or three letters and 7 to 12 digits are asked of DHL eCommerce Netherlands (some two-letter ones also fit PostNL's). A barcode with four letters after `3S` reads as [PostNL](carrier:postnl)'s with 7 to 9 digits and matches no carrier otherwise, and other `JJD` numbers mostly read as [DHL Germany](carrier:dhl): pick DHL eCommerce Netherlands with "Change" — picked by hand, Peek accepts `JVGL` codes of 12 to 34 letters and digits, `JJD` codes of 11 to 33, `3S` codes of 11 to 20, `MDP` codes of the shape above and 20-digit SSCC numbers starting `00`. DHL's tracking links on dhlecommerce.nl, dhlparcel.nl, dhlecommerce.be and dhlparcel.be that end in `/home/tracktrace/` and the number, or open `go-track-trace` with it, work too.
-
-With the delivery postcode, which is optional, Peek also names the ServicePoint where your parcel waits. You see the status, the history, the expected delivery (a time window or moment, when DHL plans one) and the delivery time. DHL gives no place for its scans, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. Above the scans is Peek's own headline, such as "In transit" or "Ready for pickup"; Peek counts `Delivered at DHL ServicePoint` as ready for pickup. A Belgian parcel isn't followed on to bpost. The parcel's page has an "Open the DHL eCommerce Netherlands website" link (DHL's Dutch tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While DHL's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. Dutch time (or, when DHL plans a time window, from half an hour before it opens), those 10-minute checks step up to every 2 minutes; when DHL gives no time window, checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a day without a new scan, and up to every 15 minutes on the out-for-delivery day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If DHL still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to DHL eCommerce Netherlands yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DHL eCommerce Netherlands" link to DHL's Dutch help page for delayed or missing parcels. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about DHL eCommerce Netherlands tracking
-
-### Is DHL eCommerce the same as DHL Parcel?
-
-Yes. DHL Parcel in the Netherlands and Belgium was renamed DHL eCommerce, and DHL says only the name changed.
-
-### Is DHL eCommerce the same as DHL Express?
-
-No. They are separate networks: a DHL Express parcel has a waybill number under its barcode.
-
-### Does DHL eCommerce deliver on weekends?
-
-In the Netherlands DHL delivers Monday to Saturday, so Saturday yes. In Belgium deliveries run Monday to Friday, with Saturday only when the sender chose Saturday delivery.
-
-### How long will DHL hold my parcel at a ServicePoint?
-
-5 days at most in the Netherlands; in Belgium, 14 calendar days at a bpost point and 5 in a locker.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL eCommerce Netherlands.
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – postcode, delivery days, missed delivery to a ServicePoint, My DHL

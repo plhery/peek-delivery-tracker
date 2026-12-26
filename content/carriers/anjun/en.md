@@ -81,33 +81,7 @@ As read on 13 December 2026 on [anjunexpress.com/home](https://anjunexpress.com/
 
 ## Track an Anjun Logistics parcel with Peek
 
-[Peek](/) identifies Anjun Logistics automatically from any 17-character `AJ` tracking number (with a valid `YYMMDD` date), checks 17-character `KW` + 13 digits + `BR` codes with Anjun automatically, and recognises pasted `anjuntrack.com` (`/trackQuery?t=` or `/trajectory?orderNum=`) or `anjunexpress.com/trackPackage?tracking=` links carrying either code. If you ever need to switch carriers manually, tap "Change" while adding or "Change carrier" on the parcel view and select Anjun Logistics.
-
-Peek checks anjuntrack.com first for cross-border history and, if that portal has no scans yet, automatically checks anjunexpress.com as well so domestic Brazilian parcels appear without extra steps. Peek displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), the scan lines, any failed-delivery reason (such as `Cliente ausente`), the town and state in Brazil, the destination country and local wall-clock times (China time in China, Brazil time in Brazil, shown in your device's time zone). Anjun's tracker gives no estimated delivery date, weight or local carrier's number. "Open the Anjun Logistics website" opens your parcel on anjuntrack.com/trackQuery.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Anjun shows `Objeto saiu para entrega ao destinatário`, every 2 minutes from 6 a.m. Brasília time while Anjun's own tracking answers (every 5 minutes after a check that had to open a browser to get past Anjun Express's bot check); otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When Anjun's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to Anjun Logistics yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags that scan's day (such as "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek tracks updates only and cannot clear customs or contact Anjun Express for you.
-
-## Questions about Anjun Logistics tracking
-
-### Why is my Anjun parcel tracking showing both English and Portuguese?
-
-Cross-border shipments start at Anjun's Chinese warehouses and Hong Kong export hubs, which log English scans, and switch to Portuguese once the consignment reaches Brazil for customs clearance and local delivery.
-
-### What does `A entrega falhou: Pacote não pertence à Base` mean?
-
-It means the parcel arrived at the wrong local Anjun delivery base by mistake, not that a driver missed you at home. Anjun reroutes it to the right base, so Peek keeps it in "In transit".
-
-### How do I contact Anjun Express customer service?
-
-Use sac@anjun.com.br, call (11) 5026-7008 (+55 11 5026-7008 from abroad, Mon–Fri 08:00–17:30 excluding holidays), or email atendimento.aduaneiro@anjun.com.br for customs issues (ouvidoria.aduaneira@anjun.com.br for the customs ombudsman).
-
-### Can Anjun hand my parcel over to Correios?
-
-Yes. Some cross-border parcels clear customs and show `Objeto recebido pelos Correios do Brasil`, meaning Correios handles final domestic delivery while Anjun's tracker still reports the handoff.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Anjun Logistics.
 
 :::sources
 - [Anjun Express: Home](https://anjunexpress.com/home) – Brazilian services, network counts, active SAC phone/email, customs and ombudsman emails (read 13 December 2026)

@@ -73,37 +73,7 @@ For online purchases, contact the retailer first for replacements or refunds —
 
 ## Track an APC Postal Logistics parcel with Peek
 
-- **A `P` or `A` tracking number:** Paste your 22-character `P` number (for example `48291P0573648291736054`, invented) or 15–16-character `A` number (for example `48291A057364829`, invented) into [Peek](/). Peek shows "Detected carrier" for APC Postal Logistics right away.
-- **An APC tracking link:** Pasting a `tracking.apc-pli.com/<number>` link selects APC Postal Logistics straight away.
-- **A 16-digit numeric APC code:** Paste the 16 digits, then tap "Change" (or "Change carrier") and choose APC Postal Logistics manually — Peek does not probe APC automatically for bare 16-digit numbers.
-
-Peek queries APC Postal Logistics' tracking API directly and displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered"), the destination country, APC's expected delivery date window while the parcel is still open, and last-mile handoff ("Delivery with …" or "Announced to …, not received yet") when APC reports a destination carrier Peek recognises alongside the local tracking number. Tap "Open the APC Postal Logistics website" to open your parcel directly on `tracking.apc-pli.com`, or "Get help from APC Postal Logistics" to open APC's consumer tracking support page.
-
-While APC has no scans for your number yet, Peek shows "Waiting for APC Postal Logistics" and keeps checking (APC returns the same error message for unknown numbers, unreceived labels and temporary lookup failures, so Peek also checks tracking services). Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while APC's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes, and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to APC Postal Logistics yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek tracks delivery progress only and cannot edit your delivery address or collect customs payments.
-
-## Questions about APC Postal Logistics tracking
-
-### What is APC Postal Logistics?
-
-APC Postal Logistics is a US-based international parcel and mail consolidator founded in 2001. It processes e-commerce orders (`parcelConnect™`) through three US facilities, exports within 24 hours of receipt and delivers to more than 200 countries through destination postal and local courier partners.
-
-### Why is my APC Postal Logistics package in the United States?
-
-When a merchant uses APC Postal Logistics for international shipping, the order first goes to one of APC's three US processing facilities for export labelling, customs data processing and air consolidation before flying to your country.
-
-### Who delivers my APC Postal Logistics parcel locally?
-
-APC hands parcels off to your national postal service or a local delivery courier in the destination country. When APC publishes a final-mile carrier Peek recognises alongside the local tracking number, Peek displays it and tracks the local leg automatically.
-
-### Do I have to pay customs duties or taxes on an APC parcel?
-
-That depends on how the seller shipped it. Under **DDP** (`LandIT!™`), duties and taxes are paid at checkout; under **DDU**, destination customs or your local carrier bills you before release.
-
-### How do I contact APC Postal Logistics about a missing or delayed parcel?
-
-Use the online form at [apc-pli.com/consumer-tracking-support](https://www.apc-pli.com/consumer-tracking-support) and select the matching issue category, and contact the retailer you bought from if you need an address fix, replacement or refund.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick APC Postal Logistics.
 
 :::sources
 - [APC Postal Logistics: Home](https://www.apc-pli.com/) – 20+ years in business and 200+ markets served

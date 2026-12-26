@@ -82,37 +82,7 @@ As read on 13 December 2026, APC has no national phone line, chat or general ema
 
 ## Tracking APC parcels with Peek
 
-Paste the 22-digit number or an apcchoice.apc-overnight.com link with `id=` into [Peek](/); no postcode needed. Since the number's shape is shared, Peek asks APC Overnight and Austrian Post at once and shows "APC Overnight has this parcel." when APC knows it. A 22-digit number without a real date isn't offered to APC and isn't APC's: check it with the shop. The 7-digit consignment number on its own can't be tracked here, and apc.co.uk links aren't read.
-
-APC's times carry no time zone: Peek reads them on UK time and lists APC's own history. It can also show the weight. Rearranging a delivery stays in APC Choice. "Open the APC Overnight website" opens the parcel on APC Choice.
-
-While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UK time on the day it shows "Out for delivery", while APC Choice answers (every 5 minutes while lookups open a browser, or once the newest scan Peek stored is 4 hours old, and back to the regular pace once it is 8 hours old; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-If a parcel is still at "Label created" a day after its label, Peek shows "The sender hasn’t handed it to APC Overnight yet." instead of the four-day quiet note. Four days without a new scan, at "Label created" too, flag the parcel with that scan's day, such as "No tracking update since Mon 12 Oct"; once it has been scanned in ("Received by carrier" or "In transit"), the parcel's page adds "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from APC Overnight" link to APC's contact page. After three weeks with no new scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from APC Overnight" link.
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact APC or the shop for you.
-
-## Questions about APC tracking
-
-### How do I track an APC Overnight parcel with a 7-digit or 22-digit number?
-
-Enter your 7-digit consignment number and delivery postcode on APC Choice, or paste the 22-digit number from your APC Choice link (starting with the booking date) into Peek without needing a postcode.
-
-### What does "Carded" mean on APC tracking, and how long do APC hold parcels?
-
-`Carded` means the driver attempted delivery while nobody was in and left a "Sorry we missed you" card. Rearrange delivery, divert to a Parcelly store (over 2,500 UK locations) or book depot collection in APC Choice (as the service and the sender allow) within three working days, or APC may return the parcel to the sender.
-
-### What time does APC Overnight deliver, and is there a 2-hour window?
-
-Delivery timing depends on the service the sender booked—by 10:30am, by 12 noon (UK time) or standard next working day, with Saturday options in many areas. Once out for delivery, APC Choice and APC's email or text give a 2-hour estimated window.
-
-### How do I contact APC Overnight or report a damaged parcel?
-
-APC has no national recipient phone line: use the Depot Finder with your postcode or submit the Customer Service Enquiry form on apc.co.uk/contact-us, which forwards to your local depot. For damaged or missing items, contact the sender straight away—the sender has three business days after delivery to notify APC (compensation capped at £100 for parcels).
-
-### Is APC Overnight the same as Parcelforce?
-
-No. APC (The Alternative Parcels Company Limited) is an independent network of local UK depots, while Parcelforce is a separate carrier whose numbers end in `GB` or start with `PBAB`.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick The APC.
 
 :::sources
 - [APC: Receiving a Parcel](https://apc.co.uk/receiving-a-parcel/) – next working day, services, APC Choice options, safe place, neighbour, missed delivery, depot collection, three days, phishing advice

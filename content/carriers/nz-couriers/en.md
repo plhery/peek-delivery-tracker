@@ -52,6 +52,7 @@ New Zealand Couriers gives these [delivery times](https://help.nzcouriers.co.nz/
 
 - **Business in a main centre:** the next working day by 9:30 am. Within the same town it can arrive the same day if it was collected before noon.
 - **Home:** the next working day by 5 pm.
+- **Saturday:** only if the sender paid for a [Saturday ticket](https://help.nzcouriers.co.nz/delivery-services-receiving/business-days-definition). Otherwise a parcel sent on Friday is due on Monday.
 - **Rural address:** 4–5 working days in all.
 - **Dangerous goods** (these can't fly): up to 3 working days, above all between the islands.
 
@@ -61,14 +62,14 @@ Couriers don't give a time of day. If the parcel hasn't come by the end of the w
 
 The courier leaves a card, and the branch keeps the parcel for **5 working days** before it goes back to the sender. If the card only gives an address, collect the parcel there. If it has a 20-digit code, enter it in the [redelivery tool](https://nzcouriers.co.nz/tools/organise-a-redelivery/) and choose:
 
-- **Collect it from the branch,** from the next working day. Bring ID. Free.
+- **Collect it from the branch,** from the next working day. Bring ID. Free. [On a Saturday](https://help.nzcouriers.co.nz/missed-delivery-redelivery/saturday-pick-up) it costs NZ$8 if the parcel is due later, such as on Monday.
 - **Collect it from a Delivery Link Partner,** such as a local shop. Free.
 - **Send it to another address.** Free if it's in a business area served by the same branch. Homes and rural addresses cost extra.
 - **Deliver it to the same address again.** The [help centre](https://help.nzcouriers.co.nz/rural-residential/redelivery-options) mentions a small charge, while the redelivery page says there's none: check the amount before you confirm. You also have to agree that the parcel can be left without a signature.
 
 There's no redelivery on Sundays or public holidays, and Saturday costs extra. After two attempts you have to collect the parcel.
 
-**Always out?** Ask for a free [Authority to Leave tag](https://nzcouriers.co.nz/sending/leave-my-delivery/), a small barcode the courier sticks at your safe place. From then on every parcel is left there, even when you're home, and a loss after that is your risk. A few deliveries, such as passports, still need a signature.
+**Always out?** Ask for a free [Authority to Leave tag](https://nzcouriers.co.nz/sending/leave-my-delivery/), a small barcode the courier sticks at your safe place. From then on every parcel is left there, even when you're home, and a loss after that is your risk. A few deliveries, such as passports, still need a signature. The tag can take up to 14 days to be put up. For one parcel only, the link in New Zealand Couriers' email or text about it lets you give permission.
 
 ## Parcels from abroad: GST and duty
 
@@ -84,23 +85,7 @@ There's no redelivery on Sundays or public holidays, and Saturday costs extra. A
 
 ## Tracking New Zealand Couriers with Peek
 
-Paste your number or your `nzcouriers.co.nz` link into [Peek](/). Other carriers use numbers like these too: if Peek names another one, tap "Change" (or "Change carrier" on a parcel you've already added) and pick **New Zealand Couriers**. If the parcel still isn't found, paste the link from the shipping email.
-
-Peek shows the stage, each scan with its place, in your time zone, and the expected delivery day when New Zealand Couriers gives one. If another courier of the group made the last scan, Peek names it. Once the parcel is delivered, "Received by" says who took it, when New Zealand Couriers gives a name; people you share the parcel with don't see it. For the delivery photo, tap "Open the New Zealand Couriers website".
-
-## Questions about New Zealand Couriers tracking
-
-### Does New Zealand Couriers deliver at weekends?
-
-On Saturdays, only if the sender paid for a [Saturday ticket](https://help.nzcouriers.co.nz/delivery-services-receiving/business-days-definition). Otherwise a parcel sent on Friday is due on Monday.
-
-### Can I collect my parcel from a depot on a Saturday?
-
-Yes, and it's usually [free](https://help.nzcouriers.co.nz/missed-delivery-redelivery/saturday-pick-up) if you booked it online or the parcel was due before Saturday. Collecting it before the day it's due, such as a Friday parcel due on Monday, costs NZ$8.
-
-### Can the courier leave this one parcel without a signature?
-
-Yes, if you got an email or text about it from New Zealand Couriers: its link lets you give permission. The Authority to Leave tag won't help this time: it can take up to 14 days to be put up.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick New Zealand Couriers.
 
 :::sources
 - [New Zealand Couriers: Track a parcel](https://nzcouriers.co.nz/tools/track-a-parcel/) – which numbers can be tracked

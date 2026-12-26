@@ -108,39 +108,7 @@ The site is in Chinese only and says nothing about service in English.
 
 ## Track a TSJY parcel with Peek
 
-[Peek](/) names TSJY at once from a TSJY…CN or CFJY…CN number ("Detected carrier"): no other carrier Peek follows uses these shapes. A link to TSJY's result page with a TSJY number after `nos=` works too; with several numbers in it, Peek takes the first. A TSJY link holding the line's number, or any number not of TSJY's shape, isn't filed under TSJY: Peek reads that number on its own, as if you'd pasted it.
-
-For any other number, paste it all the same: Peek follows more than 5,500 carriers. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name the carrier, tap "Change" and pick it under "All carriers", or use "Change carrier" later. If you pick TSJY for another number, Peek says TSJY "doesn’t issue numbers like this one".
-
-Peek reads TSJY's tracker: every line with its place and time, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Under TSJY's number, "Open the TSJY website" opens it on tsjy56.com; while only a tracking service has answered, the link opens that service's site instead. TSJY gives no delivery date or weight. Peek's status follows the newest line it understands.
-
-When TSJY gives a 17FEIA number, or a line's number whose shape points to one carrier Peek knows, Peek asks that carrier. Until that carrier shows a scan at least as recent as TSJY's newest, Peek stays on TSJY's tracking, and the parcel already shows who delivers it ("Delivery with 17FEIA", or "Announced to 17FEIA, not received yet" while 17FEIA has only the announcement of the parcel, with no scan of its own) and that number. Then Peek follows the parcel there and keeps TSJY's history.
-
-As long as TSJY's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day TSJY relays a scan saying the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours once the parcel has shown "Label created" for seven days. Once Peek follows 17FEIA or the delivering company, it follows that carrier's pace and limits instead (for example, USPS at most every 30 minutes and Royal Mail hourly, out for delivery too). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek can't contact TSJY, 17FEIA or the shops for you.
-
-## Questions about TSJY tracking
-
-### What is TSJY (通世集运)?
-
-TSJY (苏州通世供应链有限公司, in Suzhou, with its warehouse in Huaqiao) is a Chinese parcel consolidation service (集运) for Taobao, Tmall, Pinduoduo, JD and Douyin purchases. Its site says it was founded in 2005, stores parcels free for 180 days and ships by express air or economy sea to more than 220 countries and regions.
-
-### What do `TSJY…CN` and `CFJY…CN` tracking numbers look like?
-
-Both are 15-character TSJY shipping order numbers (`TSJY` or `CFJY`, nine digits and `CN`). Paste yours into Peek (which detects TSJY immediately and also accepts tsjy56.com links with `nos=`) or enter it under 订单查询 on [tsjy56.com](https://www.tsjy56.com/).
-
-### What does `订单打包完成，等待出库` mean on TSJY tracking?
-
-It means TSJY's warehouse has finished packing your consolidated order and is waiting to dispatch it ("Received by carrier" in Peek). Once it leaves the warehouse for international transit, tracking updates to `订单已出库，开始国际运输` ("In transit").
-
-### Why does my TSJY parcel switch to a 17FEIA (`FEI…YQ`) number?
-
-[17FEIA](carrier:17feia) is one of the international lines carrying TSJY orders abroad. When TSJY's tracker provides a `FEI…YQ` waybill number, Peek displays "Delivery with 17FEIA" (or "Announced to 17FEIA, not received yet") and follows 17FEIA's tracker once its scans catch up.
-
-### How do I contact TSJY about a delayed, lost or damaged parcel?
-
-Because you usually booked the consolidation yourself, contact TSJY directly via the 客服中心 section on [tsjy56.com](https://www.tsjy56.com/) (phone, email and WeChat QR code, all in Chinese). TSJY's site states it compensates lost or damaged parcels (`丢破必赔`), though no public claim deadline is listed, so report issues immediately.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Tonse Supply Chain.
 
 :::sources
 - [TSJY: 通世集运 (home page)](https://www.tsjy56.com/) – company, services, compensation promise, tracking span, order search and its results page on a phone, ordering, contacts, warehouse

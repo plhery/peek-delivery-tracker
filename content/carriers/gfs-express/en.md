@@ -74,38 +74,7 @@ As read on [www.gfsxpress.com](https://www.gfsxpress.com/) on 13 December 2026 (
 
 ## Tracking GFS Express parcels with Peek
 
-- **`CGD`, `CGG` or `CGX` number (`CGD48291736051` / `CGG48291736051` / `CGX48291736`):** Paste it into [Peek](/) and it selects **GFS Express** automatically (high confidence).
-- **`GE` number (`GE4829173605148`):** Peek doesn't file it under GFS Express by its shape alone — it asks **GFS Express** automatically, or you can pick **GFS Express** straight away under "Fits this number" via "Change".
-- **`track.gfsxpress.com` link:** Pasting `https://track.gfsxpress.com/#/track-order?trackingStr=...` also selects **GFS Express** immediately.
-- **Other GFS Express numbers:** Paste any 6-to-40-character alphanumeric GFS waybill, click "Change" (or "Change carrier" on the parcel page) and pick **GFS Express** (searching "GFS Xpress" also finds it).
-
-Peek queries GFS Express's tracking gateway directly, displaying the current stage ("Label created", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered"), up to 100 scans newest first in your own time zone, and the destination country when returned. Use "Open the GFS Express website" on the parcel page to open your parcel directly on track.gfsxpress.com.
-
-If GFS Express has not yet posted scans for a `GE` number and you add it unconfirmed, the parcel's page asks "Do you know who delivers it?", with GFS Express first; once filed under GFS Express, Peek shows "Waiting for GFS Express" and keeps checking, and after two days with no record it says so and adds that a parcel from abroad can take days to show up. While you have the parcel open or on delivery day with notifications enabled, Peek checks GFS Express directly up to every 10 minutes — and every 2 minutes from 6 a.m. Riyadh time once it is out for delivery. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Otherwise Peek checks hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven quiet days in "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" (parcels in "At customs" don't get that flag). On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without news it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." On "Label created", neither quiet note appears: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to GFS Express yet."
-
-Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot amend your address, schedule a delivery slot or file a TGA complaint for you.
-
-## Questions about GFS Express tracking
-
-### What does `Data Registed` mean on GFS Express tracking?
-
-It is GFS Express's initial pre-advice scan (spelled `Data Registed` in GFS's system), meaning the seller transmitted the shipment details electronically before the parcel reached GFS Express's destination airport facility. Peek displays this stage as "Label created".
-
-### How long does GFS Express delivery take?
-
-GFS Express advertises 2 to 7 working days for global e-commerce delivery on its official website, though cross-border shipments can take longer when flights or destination customs clearance add extra days.
-
-### How do I contact GFS Express in Saudi Arabia or Kuwait?
-
-GFS Express lists +966 8001240177 for Saudi Arabia and +965 22207259 for Kuwait (both Monday to Sunday, 09:00 to 18:00 local time) plus complaints@gfsxpress.com. Additional regional numbers and emails for Qatar, Jordan, Oman, Bahrain, Azerbaijan, Georgia and South Africa are listed on gfsxpress.com.
-
-### How do I escalate an unresolved GFS Express complaint in Saudi Arabia?
-
-According to the Customer Rights document published on gfsxpress.com, submit your complaint to GFS Express within 30 days of receiving the shipment. GFS Express must process it within 5–7 working days; if it remains unresolved after that period, you can escalate it to Saudi Arabia's Transport General Authority (TGA).
-
-### Why does GFS Express tracking show no scans yet?
-
-When GFS Express's gateway does not hold scans for a number yet, it echoes the tracking number back with an empty event list (which Peek treats as waiting for the carrier). Double-check the `CGD`, `CGG`, `CGX` or `GE` number against your merchant's confirmation or ask the seller if the parcel has been handed over.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GFS Express.
 
 :::sources
 - [GFS Express: Official Website](https://www.gfsxpress.com/) – GFS Express Ltd., 2–7 working days global delivery, WhatsApp/SMS/email tracking, COD, GCC road/air/sea freight and regional customer support phone lines, hours and emails

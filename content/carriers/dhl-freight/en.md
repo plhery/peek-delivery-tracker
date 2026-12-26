@@ -66,33 +66,7 @@ Support channels published on the [DHL Freight Help Center](https://www.dhl.com/
 
 ## Track a DHL Freight shipment with Peek
 
-[Peek](/) asks DHL Freight about a `JND` licence plate (`JND48291736405829173`, invented), the only carrier it asks for one, and shows "DHL Freight has this parcel." once ActiveTracing answers for it. For a 10-digit consignment ID (`4829173640`), Peek asks DHL Freight as a last resort, and only when you track from Germany, Sweden, Austria, Poland, the Netherlands, Belgium, France, Italy, Spain or the UK; elsewhere, pick it yourself. Peek also recognises a pasted `activetracing.dhl.com/DatPublic/datSelection.do` link (`a=`, `valuePackageField=` or `valueShipmentOrderField=`). For an order code (`FRA-EC-4829173`), a 9- or 11-digit consignment ID or an SSCC (`00348291736405829177`), tap "Change" while adding or "Change carrier" on the parcel screen and choose DHL Freight (searching "DHL ActiveTracing", "DHL Frachtverfolgung" or "DHL Freight GmbH" finds it too).
-
-Peek reads ActiveTracing's English page directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), ActiveTracing's status sentences with the terminal (such as `KOBLENZ, DE`), the gross weight and the destination country. Peek dates each row on its terminal's time zone and shows it on your device's clock. The consignee's town, the one part of the address ActiveTracing shows, can end your own map's route while the shipment is on its way; shared links don't show it. ActiveTracing gives no estimated delivery date, status codes, sender or recipient name.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day ActiveTracing shows `Out for Delivery`, every 2 minutes (every 5 after a check that opened a browser) from 6 a.m. on the clock of the newest scan's place, while ActiveTracing answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When ActiveTracing doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DHL Freight" link to DHL Freight's Help Center. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot book a delivery appointment, pay freight charges or contact a DHL Freight terminal on your behalf.
-
-## Questions about DHL Freight tracking
-
-### What is the difference between DHL Freight and DHL Parcel or DHL Express?
-
-DHL Freight handles European road and rail freight (pallets, LTL/PTL/FTL, bulky *DHL Home Delivery* and Swedish domestic freight) tracked on [ActiveTracing](https://activetracing.dhl.com/DatPublic/datSelection.do), whereas standard parcels use [DHL](carrier:dhl) and time-definite international air courier shipments use [DHL Express](carrier:dhl-express).
-
-### What tracking numbers work on DHL ActiveTracing?
-
-ActiveTracing accepts DHL Order codes (`FRA-EC-4829173`, invented), 9- to 11-digit Consignment IDs (`4829173640`), 20-character `JND` Package IDs / License Plates (`JND48291736405829173`) and 20-digit GS1 SSCC numbers (`00348291736405829177`).
-
-### Why is my shipment held at `Awaiting delivery appointment`?
-
-The delivery terminal holds the consignment until a delivery day is agreed with the consignee. Ask the shipper, or the terminal named in the latest row.
-
-### How long does DHL ActiveTracing keep shipment history?
-
-[ActiveTracing](https://activetracing.dhl.com/DatPublic/datSelection.do) states that consignment data remains available online for the **last six months**.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL Freight.
 
 :::sources
 - [DHL Freight: ActiveTracing](https://activetracing.dhl.com/DatPublic/datSelection.do) – consignment, order code and package ID/licence plate lookup, 6-month retention, *DHL Freight GmbH*

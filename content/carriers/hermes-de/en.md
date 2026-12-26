@@ -41,13 +41,15 @@ If the first line doesn't change within 2 to 3 days, Hermes says to ask the send
 
 ## Hermes delivery, ParcelShops and missed deliveries
 
-**When it comes.** Monday to Saturday, 8:00 to 20:00. Within Germany, the tracking, app or an email usually shows a non-binding window of up to 4 hours the day before.
+**When it comes.** Monday to Saturday, 8:00 to 20:00. A domestic parcel takes up to 3 working days from dispatch, says Hermes, though its terms promise no fixed date. Within Germany, the tracking, app or an email usually shows a non-binding window of up to 4 hours the day before.
 
 **Changing it.** Hermes PreferredDelivery (WunschZustellung) offers four free options: a safe place, a ParcelShop, a neighbour or another day (up to 6 working days later). Book under "Zustellung ändern" in Hermes's tracking or app with your postcode, no account needed, until shortly before delivery. Greyed out means no date yet, the sender doesn't allow it or logistics rule it out. Safe place and neighbour are at your own risk.
 
 **If you're out.** The courier tries a nearby neighbour or your safe place, then leaves a card or sends an email. Within Germany it tries on three consecutive working days, though Hermes's terms allow a ParcelShop after the first. After three misses Hermes keeps the parcel for ten days; you can ask for a fourth attempt, and if that fails it goes back to the sender.
 
 **ParcelShops** (PaketShop; over 17,000 in Germany) keep a domestic parcel for 7 working days from arrival. Bring an ID card from the EU, EEA or Switzerland, a German residence permit or a passport in English or French; a driving licence won't do. Someone else needs your signed authorisation (Vollmacht) and their own ID, though not every sending shop accepts one.
+
+**Hermes Box.** It keeps a parcel for 72 hours. Request the pickup TAN in Hermes's tracking with the box's postcode and your email.
 
 **Address not found.** Hermes writes by post and holds the parcel at its depot (7 working days, or ten days: its pages differ). Send the right address through the contact form; redelivery is usually the next working day.
 
@@ -75,35 +77,7 @@ Hermes lists no customer-service phone line, hours or chat; the head-office numb
 
 ## Tracking a Hermes parcel with Peek
 
-[Peek](/) names Hermes Germany straight away for `H` and 16 to 19 digits. For 14 digits, Peek asks Hermes Germany among the first carriers when the last digit fits Hermes's check digit (and for a 14-digit number starting `022`, such as `02248291736408` (invented), Hermes Germany wins if several carriers know it); otherwise press "Change" and pick Hermes Germany. For `H` and 15 digits, Peek asks Hermes Germany, and [Evri](carrier:evri) too when the number fits Evri's check digit. For a 14-digit number starting with 0 that is printed with an extra zero in front (`004829173640587`, invented), Peek asks Hermes Germany too when the 14 digits pass Hermes's check digit (alongside [BRT](carrier:brt), then FedEx in a browser if neither knows it).
-
-Typed in the box on this page, a number is asked of Hermes Germany first, even one that fits none of the shapes above, unless Peek recognises it at once as another carrier's number. If Hermes Germany alone knows it, Peek names Hermes Germany; if another carrier knows it too, you choose yours (except on a `022` 14-digit number passing Hermes's check, where Hermes Germany wins). Picked by hand with "Change", Peek accepts 8 to 20 letters and digits (with at least one digit); Hermes's own web form asks for 14 to 20. myhermes.de links can be pasted; no postcode is needed.
-
-Peek shows the status, history, expected day (with Hermes's time window when it gives one), sending shop and delivery time. At a ParcelShop it shows "Ready for pickup" with the shop's name and address, and "Picked up at" once collected. Some scans stay in German, in Hermes's own words. Delivery to a neighbour, or pickup at a ParcelShop, counts as delivered. A parcel in a Hermes Box shows "Ready for pickup" until you take it out with its pickup TAN. Hermes names places only inside its sentences: Peek reads the depot, destination region or country, or the ParcelShop's town from them and shows it on the map.
-
-While Hermes's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Hermes scans the parcel out for delivery, from 6 a.m. German time — or from half an hour before Hermes's time window opens — those 10-minute checks step up to every 2 minutes; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek says "The sender hasn’t handed it to Hermes Germany yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Hermes Germany" (to Hermes's German FAQ page; once Peek follows a delivery partner abroad, the label and link switch to that carrier when it has a help page).
-
-When Hermes links a delivery partner abroad that Peek knows, Peek shows "Delivery with …" and the partner's number, and follows the parcel there once the partner has fresh scans. While the partner has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. Old numbers show as not found once Hermes deletes them after 30 days. Hermes Einrichtungs-Service (furniture) is a separate carrier: depending on the number, Peek asks it too, and if Peek shows another carrier or none, you pick it by hand. Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Hermes tracking
-
-### How long does Hermes take to deliver?
-
-Within Germany, up to 3 working days from dispatch, says Hermes, though its terms promise no fixed date.
-
-### How long does a Hermes ParcelShop keep a parcel?
-
-7 working days from arrival for parcels within Germany, with no extension; then it goes back to the sender. A Hermes Box keeps it 72 hours: request its pickup TAN in Hermes's tracking with the box's postcode and your email.
-
-### Is Hermes now Evri?
-
-Only in the UK: Hermes UK became Evri in March 2022. Hermes Germany is a different carrier; for a UK parcel, see the [Evri page](carrier:evri).
-
-### Can I email or WhatsApp Hermes customer service?
-
-No. Hermes has ended WhatsApp support and lists no customer-service email address: use the contact form; replies come by email.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Hermes Germany.
 
 :::sources
 - [Hermes: Sendungsverfolgung](https://www.myhermes.de/empfangen/sendungsverfolgung/) – form, number

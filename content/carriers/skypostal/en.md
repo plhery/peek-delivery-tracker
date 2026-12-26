@@ -61,33 +61,7 @@ As read on skypostal.com on 14 December 2026, [SkyPostal Tracking & Support](htt
 
 ## Track a SkyPostal parcel with Peek
 
-[Peek](/) names SkyPostal at once ("Detected carrier") when you enter a 17-character `SKAMZUS` number (`SKAMZUS` + 10 digits, such as `SKAMZUS0482917365`, invented). A 15-character `SP...BR` number (`SP` + 11 digits + `BR`, such as `SP04829173605BR`, invented) only suggests SkyPostal: Peek shows "Checking tracking services…" and asks SkyPostal, showing "SkyPostal has this parcel." once SkyPostal's tracker returns history (if SkyPostal has nothing yet, tap "Change" and pick SkyPostal under "Fits this number"). A 13-character `SP...BR` number is a [Correios Brazil](carrier:correios-br) number, which Peek names at once. Peek also recognises pasted `tracking.skypostal.com/?trck_number=` and `tracking.skypostal.com/single-tracking.aspx?trck_number=` links. For other merchant waybills, tap "Change" while adding or "Change carrier" on the parcel screen and select **SkyPostal** (searching "Sky Postal" finds it too).
-
-Peek reads SkyPostal's tracker and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Delivered"), each scan, and the partner's town or else SkyPostal's airport code. SkyPostal gives each scan a clock without an offset: Peek dates it on its place's time zone (New York's for `MIA`, São Paulo's for `GRU`, Bogotá's or Lima's for a scan there), a scan without a place on the zone of the scan beside it, and shows them all in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. A partner's scans can come twice, from feeds hours apart, so an earlier stage listed after a delivery doesn't undo it. While SkyPostal's own tracker answers, the "Open the SkyPostal website" link opens the number on tracking.skypostal.com; through a tracking service alone, the link is that service's. SkyPostal's tracker gives no estimated delivery day, weight or delivery time.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day SkyPostal shows `OFD` (`OUT FOR DELIVERY`), up to every 2 minutes from 6 a.m. on the newest scan's clock while SkyPostal's own tracker answers, or every 5 minutes after a check that had to open SkyPostal's tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. At other times, Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When SkyPostal's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from SkyPostal" link to SkyPostal's support page, and after three weeks with no new scan it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to SkyPostal yet."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot submit tax IDs, clear Latin American customs or contact SkyPostal for you.
-
-## Questions about SkyPostal tracking
-
-### What does a SkyPostal tracking number look like?
-
-Common SkyPostal codes are 17-character `SKAMZUS` numbers (`SKAMZUS0482917365`, invented) for Amazon US exports and 15-character `SP...BR` numbers (`SP04829173605BR`, invented) for Brazil, though SkyPostal also accepts other 8- to 40-character merchant references.
-
-### What does `DTP` (`DELIVERED FROM AIRLINE TO OPERATOR`) mean on SkyPostal?
-
-It does not mean your parcel was delivered to your house. `DTP` means the airline handed the consolidated shipment over to the destination airport's ground handler ahead of customs clearance (`CEN`) and local courier handoff (`TTC`).
-
-### What does `HTI` (`HOLD FOR PROBLEMATIC TAX ID`) mean?
-
-Destination customs flagged a missing or mismatched recipient tax ID (such as CPF in Brazil or RFC in Mexico). Contact your retailer and submit a request on [skypostal.com/support/](https://www.skypostal.com/support/) with your full tracking number.
-
-### How do I contact SkyPostal customer service?
-
-Choose your destination country on [skypostal.com/support/](https://www.skypostal.com/support/) (Peru, Brazil, Mexico, Ecuador, Colombia or Other country) to open the recipient support form, and write in English, Spanish or Portuguese with your tracking number; SkyPostal says its country team replies as soon as possible.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SkyPostal.
 
 :::sources
 - [SkyPostal: Official Website](https://www.skypostal.com/) – US domestic and Latin America cross-border shipping, Miami gateway, Brazil/Colombia/Peru/Ecuador/Costa Rica/Mexico network

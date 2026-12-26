@@ -88,45 +88,7 @@ Posta Shqiptare warns about messages on its services that don't come from it: do
 
 ## Track a Posta Shqiptare parcel with Peek
 
-[Peek](/) recognises a `C`, `E`, `L` or `R`, another letter, nine digits and `AL` (`RR482917367AL`, invented) as Posta Shqiptare when the check digit is right, and shows "Detected carrier"; "Change" picks another. With a wrong check digit, it says "This number’s check digit doesn’t add up.": check the number you were given, or choose "Track it as typed". Tracking links from `eposta.postashqiptare.al` that carry the number work too. Peek drops spaces, dots and hyphens before checking.
-
-For any other valid 13-character postal number ending in `AL` (`UA619402838AL`, invented), Peek shows "Unknown postal carrier" while it checks. It asks Posta Shqiptare, with [Chronopost](carrier:chronopost) when you look the number up from France or with no country; from anywhere else, it asks Chronopost only after the tracking services. A few first letters, such as `GM` and `TH`, also go to a carrier whose own numbers share the shape. When Posta Shqiptare knows the number, Peek shows "Posta Shqiptare has this parcel.", even if another carrier knows it too. Valid numbers starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` and ending in `AL` are Chronopost's: Peek names Chronopost for them at once.
-
-A parcel coming to Albania under another post's number (`RR739402812CN`, invented) is filed under that post, and Peek doesn't ask Posta Shqiptare about it on its own. To follow it on Posta Shqiptare's tracker, open the parcel and choose "Change carrier", then Posta Shqiptare: Peek keeps the history while it checks. Peek can track only a valid 13-character postal number at Posta Shqiptare; for any other number it says "Posta Shqiptare doesn’t issue numbers like this one".
-
-Until Posta Shqiptare lists a first scan on a parcel filed under Posta Shqiptare, Peek shows "Waiting for Posta Shqiptare"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. While Posta Shqiptare's tracker answers, "Open the Posta Shqiptare website" opens the item on `eposta.postashqiptare.al`.
-
-Peek shows a scan abroad with the country's name in English. Peek reads Posta Shqiptare's own lines on Albanian time, works out the clock of the lines from abroad from the place they name or the scans around them, and shows every time in your device's time zone; the history ends with "Times are in your time zone:" and its name.
-
-When you track from another country, Peek also asks your country's post with the same `AL` number: [USPS](carrier:usps), [Royal Mail](carrier:royal-mail) ([Parcelforce](carrier:parcelforce) for a number starting with `E`), [An Post](carrier:an-post), [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post), [NZ Post](carrier:nz-post), [DHL](carrier:dhl) in Germany, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) in Greece and others. It switches to that post once it shows a scan no older than Posta Shqiptare's newest, and keeps Posta Shqiptare's history. From Kosovo, Montenegro or Turkey, it asks no other post.
-
-While Posta Shqiptare's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. Once another post takes over the delivery, Peek follows that post's pace (for example, at most every 30 minutes for USPS, hourly for Royal Mail, and up to every 30 minutes for Poste Italiane, or every 10 minutes out for delivery).
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a new line on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day ("No tracking update since …"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Posta Shqiptare" link to Posta Shqiptare's customer care page (once your post has taken over, the link names that post and opens its help page); after three weeks that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact Posta Shqiptare, your post or the shop for you.
-
-## Questions about Posta Shqiptare tracking
-
-### How do I track a Posta Shqiptare parcel?
-
-Type the 13-character postal barcode (two letters, nine digits and `AL`, or the sending post's country code for inbound mail) into the "Gjurmo objektin" box on postashqiptare.al, the e-Posta app or Peek.
-
-### Why is my Posta Shqiptare tracking not updating?
-
-Small packets sent abroad under Posta Shqiptare's Tracked service require only three scans, and after `Objekti u fut ne thes dhe u dergua jashte` the next lines come from the destination country's post. Check that post's tracking with the same number; if an item is overdue, the sender can file an inquiry form at the posting office.
-
-### Do I pay customs on a Posta Shqiptare parcel from abroad?
-
-In Albania, Posta Shqiptare clears customs in advance on foreign items worth more than €22 for purchases or €44 for gifts (up to €1,000) and sends a written notice to pay duty and the declaration fee at your town's central post office. Parcels sent from Albania into the EU follow EU customs rules, including the €3 customs duty per item on online orders up to €150 and the €2 Union handling fee per item.
-
-### How long does Posta Shqiptare take to deliver?
-
-By its universal service standards: next day between Albanian cities and up to 3 working days on average to villages. Internationally, packets and parcels average 7 to 10 working days to Europe and 10 to 14 to the Americas, Asia and Africa; EMS takes 2 to 5 days.
-
-### What is the Posta Shqiptare contact number and email?
-
-Call +355 682044727 or email asistence@postashqiptare.al. Hours listed under the Tirana head office address on the contact page are Monday to Thursday 08:00 to 16:30 and Friday 08:00 to 14:00 Albanian time.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Posta Shqiptare.
 
 :::sources
 - [Posta Shqiptare: Home](https://www.postashqiptare.al/) – tracking box, number shape, post offices

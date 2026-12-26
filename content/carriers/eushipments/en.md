@@ -44,6 +44,8 @@ euShipments leaves the last mile to local couriers. It moves parcels by line hau
 
 Its home page shows couriers' logos among its "Key eCommerce partnerships", including [Speedy](carrier:speedy), [Sameday](carrier:sameday), [FAN Courier](carrier:fan-courier), Express One, GLS, DPD, [BOX NOW](carrier:box-now), [Pošta Slovenije](carrier:posta-slovenije), [Slovenská pošta](carrier:slovenska-posta), [PPL](carrier:ppl), [ACS](carrier:acs-courier) and [Geniki Taxydromiki](carrier:geniki-taxydromiki), without saying which delivers where. Its company history lists a "strategic partnership with Austrian post" in 2026, without saying what it covers. Which courier brings your parcel depends on your country and on the delivery method you picked at the shop's checkout: the result's "Courier Name:" tells you.
 
+**How long it takes.** From its Sofia and Ruse hubs, euShipments quotes next-day delivery to Bulgaria and Romania and 2 to 4 days to Croatia, Slovenia, Slovakia and Czechia. Go by the shop's estimate for your order.
+
 **Where it can go.** In Bulgaria, euShipments delivers to a home or business address, or out of home: a courier's office, a pickup point (PUDO) or a locker. Its Croatian and Romanian pages list similar options. euShipments counts more than 150,000 out-of-home locations across its network, and says that once your parcel is ready to collect, you get a notification with instructions on how to collect it.
 
 **Attempts, storage and redelivery.** These are the delivering courier's rules: euShipments publishes none. Use the "Tracking Link:" and "Tracking Number:" to check the courier's own page, and contact the courier for a new attempt or a change of address.
@@ -78,33 +80,7 @@ Its FAQ, written for shops, says it offers their customers phone, email and live
 
 ## Track a euShipments parcel with Peek
 
-[Peek](/) can't tell a euShipments number by its shape: it has no number rule for euShipments, and an 8-digit number is a weak match for other carriers. Paste it all the same: Peek follows more than 5,500 carriers. Then press "Change" and pick "euShipments", or "Change carrier" on a parcel you already added.
-
-Peek reads euShipments' tracker. It shows the status, the history, and for warehouse and hub lines the place, with the country for hubs. It keeps euShipments' English status. When the "Tracking Link:" goes to the tracker of a courier Peek can follow, such as [Econt](carrier:econt), Sameday, FAN Courier, [Packeta](carrier:packeta), Slovenská pošta or Geniki Taxydromiki, with the courier's number in the link, Peek shows "Delivery with" that courier, and the courier's number when it differs from yours. While that courier has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. It asks the courier, and follows the parcel there once the courier's tracker shows dated progress at least as recent as euShipments' latest line, keeping euShipments' lines. Otherwise it stays on euShipments' history.
-
-euShipments' result shows no expected delivery date and no proof of delivery, so Peek has neither from euShipments. While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks euShipments directly up to every 10 minutes, or every 2 minutes from 6 a.m. on the latest scan's clock on the day the parcel goes out for delivery, while euShipments' own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly; after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from euShipments" link. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact euShipments, the shop or the courier for you.
-
-## Questions about euShipments tracking
-
-### Is euShipments legit and which countries does it cover?
-
-Yes. Founded in Ruse, Bulgaria in 2012 (as InOut Trade, renamed euShipments.com in 2019), it fulfils orders for online shops — including Temu and eMAG sellers — across 28 countries: all 27 EU member states and the UK, partnering with over 60 local couriers and 150,000+ out-of-home pickup locations.
-
-### Which local courier delivers my euShipments parcel?
-
-A local courier in your country (such as Speedy, Sameday, FAN Courier, Express One, GLS, DPD, BOX NOW, Pošta Slovenije, Slovenská pošta, PPL, ACS or Geniki Taxydromiki). Once handed over (`Picked up`), euShipments' tracker displays "Courier Name:", "Tracking Number:" and "Tracking Link:" below the scan table.
-
-### What do `New`, `Loaded hub` and `On delivery` mean on euShipments?
-
-`New` means the shop placed the order before warehouse/hub scans begin. `Loaded hub` and `Unloaded hub` track line-haul transfers between euShipments' European hubs (with country codes in brackets). `Picked up` marks handover to the local courier, and `On delivery` means it is out for delivery today.
-
-### How long does euShipments take to deliver?
-
-From its Sofia and Ruse hubs, euShipments quotes next-day delivery to Bulgaria and Romania and 2–4 days to Croatia, Slovenia, Slovakia and Czechia (1 business day domestically from Zagreb, Ljubljana or Senec). For your specific order, follow the online shop's checkout estimate.
-
-### How do I contact euShipments or claim a missing parcel?
-
-Start with the online shop — it holds the contract, and under EU rules (Your Europe) must deliver within 30 days unless agreed otherwise and covers transit damage until receipt. For local delivery adjustments, contact the courier listed under "Courier Name:"; euShipments also lists +359 700 70 755 and office@eushipments.com.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick euShipments.
 
 :::sources
 - [euShipments: Track Your Order](https://eushipments.com/tracking) – tracking form and its wording, phone, email

@@ -64,33 +64,7 @@ Official contacts published on [GLS Hungary Contact](https://gls-group.com/HU/hu
 
 ## Track a GLS Hungary parcel with Peek
 
-[Peek](/) recognises a pasted `gls-group.com/HU/...` or `gls-group.eu/HU/...` tracking link (with `match=`, `parcelNumber=` or `matchParcelNumber=`) as GLS Hungary. A 10-digit number starting with 30, 33 or 34, such as `3482917364` (invented), fits other carriers too: in Hungary Peek asks GLS Hungary with them, elsewhere after them; it then shows "GLS Hungary has this parcel." unless the parcel is more than two months old. Other numbers, such as `03482917364` or `94829173640` (invented), are never matched to GLS Hungary. If Peek doesn't name GLS Hungary, tap "Change" while adding or "Change carrier" on the parcel screen and choose GLS Hungary (searching "GLS Magyarország" finds it too).
-
-Peek asks GLS Hungary for the overview its tracking page shows without the postcode, and shows its stage ("Label created", "Received by carrier", "In transit", "Returned to sender", "Delivered") with GLS's wording. The overview holds no scans, places, expected day or Parcel Shop and Locker details: GLS shows those only with the delivery postcode, so open [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) with it for the scans, pickup addresses or a FlexDeliveryService redirection.
-
-Peek checks a GLS Hungary parcel at most once an hour and waits 4 hours after a check that failed (through tracking services alone, hourly and every 3 hours after a quiet day). After seven days at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When GLS Hungary's status hasn't changed for four days and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with the day Peek last saw it change, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Hungary" link to GLS Hungary's contact page. After three weeks with nothing new, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect a parcel via FlexDeliveryService, extend storage or contact GLS Hungary for you.
-
-## Questions about GLS Hungary tracking
-
-### How long does GLS Hungary hold a parcel in a Parcel Shop or Parcel Locker?
-
-GLS Hungary holds parcels for **5 working days** in a GLS Parcel Shop or depot. For a GLS Parcel Locker, GLS's locker page says **7 calendar days** but its FAQ and terms **5 working days**, so don't wait longer than that. A parcel not picked up goes back to the sender.
-
-### How many delivery attempts does GLS Hungary make?
-
-If you are absent on the first attempt (and no neighbour accepts it), GLS leaves a card and arranges a second attempt; a **third attempt** can also be requested within the 5-working-day storage period.
-
-### What is the maximum weight and size for GLS Hungary?
-
-GLS Hungary accepts parcels up to **40 kg**, with maximum dimensions of **200 cm (length) × 80 cm (width) × 60 cm (height)** and maximum length + girth of **300 cm**.
-
-### What is GLS Hungary's customer service phone number?
-
-Recipients can call **`+36 29 886-700`** (senders: `+36 29 88 66 70`), email `info@gls-hungary.com` or use the contact form at [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GLS Hungary.
 
 :::sources
 - [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – `< 24h` domestic delivery, 24–48h / 48–120h EU delivery, nearly 1,000 Parcel Shops, 5-working-day Parcel Shop storage and fraud alerts

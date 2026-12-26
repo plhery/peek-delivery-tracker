@@ -66,33 +66,7 @@ Official contact details published on [PDU Waybill Inquiry](https://www.pduni.co
 
 ## Track a PDU parcel with Peek
 
-When you enter a 12-character `..PD` code (`MX48291736PD` or `CO73918462PD`, invented), [Peek](/) asks PDU and shows "PDU has this parcel." once PDU's tracker knows it. If your PDU tracking number uses a different 6- to 40-character format, tap "Change" while adding or "Change carrier" on the parcel screen and select **PDU** (searching "Parcel Delivery Union" or "友递联" finds it too).
-
-Peek reads PDU's tracker and shows the stage ("Label created", "In transit", "Out for delivery", "Needs attention", "Returned to sender", "Delivered"), each scan with its place and the delivery time. PDU gives each scan's time with its UTC offset, or else on Beijing time, and Peek shows them on your device's clock. PDU's tracker gives no estimated delivery date.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day PDU shows `Salida a Ruta`, every 2 minutes from 6 a.m. on the newest scan's clock, while PDU's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When PDU's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, edit your delivery address or contact PDU for you.
-
-## Questions about PDU tracking
-
-### What is PDU (*Parcel Delivery Union*)?
-
-PDU (*Shanghai Youdilian Technology Co., Ltd.*, *友递联科技*) is a Shanghai-based cross-border logistics company founded in 2022 providing international customs clearance, pickup, last-mile parcel delivery and COD services across 10+ countries.
-
-### What does a PDU tracking number look like?
-
-Many PDU cross-border waybills are 12 characters long: two letters, 8 digits and `PD` (for example `MX48291736PD`, invented), though PDU's portal also tracks other 6- to 40-character alphanumeric waybills.
-
-### Does `Package not found in last mile or customs process.` mean my parcel is stuck in customs?
-
-No. On PDU's tracker, that early scan simply means the parcel's electronic data was created and it has not yet received its first physical scan in the destination last-mile or customs system.
-
-### How do I contact PDU customer service?
-
-Contact your online seller first for refunds or delivery changes. PDU's published Shanghai support contacts on [pduni.com/MV/en/customer-services/help-center](https://www.pduni.com/MV/en/customer-services/help-center) are `021-50837888` and `service@pduni.com`.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick PDU.
 
 :::sources
 - [PDU: Official Website](https://www.pduni.com/) – founded 2022 in Putuo District, Shanghai, 10+ country self-operated clearance & last-mile network, COD

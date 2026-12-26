@@ -50,6 +50,8 @@ If the page says `Your parcel could not be found`, check the number; `Without tr
 
 ## LP Express parcel lockers, post offices and missed deliveries
 
+**How long it takes.** Lietuvos paštas says a locker parcel usually reaches a locker in Lithuania the next working day or on Saturday, if the sender drops it off before the collection time. For post office parcels inside Lithuania, its target is 97% delivered within 4 working days of posting.
+
 **Parcel lockers.** There are about 1,500 LP EXPRESS and Unisend lockers across Lithuania, Latvia and Estonia, open 24/7. At the locker choose "Atsiimti siuntą" (collect parcel) and enter the PIN from your SMS or email. You have 72 hours from the moment the parcel arrives. After that a courier takes it out and you get an SMS with a link: within 4 days you can send it back to the same locker or to another one, once and free. Otherwise it goes back to the sender. A parcel too big for the locker waits 15 days at a Lietuvos paštas service point instead.
 
 **Redirecting.** To send a parcel that's still on its way to a different locker, open the tracking page, enter the number and choose a new one under "To parcel locker" (there is also "To home address"). If it's too late, you'll see `Redirection is not possible` or a message that the redirection term has expired. A redirected parcel may take one more working day.
@@ -68,7 +70,7 @@ Lietuvos paštas asks you to report a lost or late registered or insured item on
 
 For an item posted abroad, Lietuvos paštas says to contact the sender. If you spot damage when a courier delivers, have it noted on the courier's device or the accompanying document while the courier is there; Lietuvos paštas does not accept liability otherwise.
 
-**Sent from Lithuania to another country.** After `The parcel has been sent abroad`, an operator in the destination country delivers it, and in a claim Lietuvos paštas goes by what that operator confirms about delivery or loss. Peek asks the destination's post too (below). The sender still has 6 months from posting to claim, whichever country lost the item, and Lietuvos paštas pays compensation for an international item within 90 calendar days of the claim.
+**Sent from Lithuania to another country.** Tracking comes only with a service "Su sekimu" (with tracking). After `The parcel has been sent abroad`, an operator in the destination country delivers it, and in a claim Lietuvos paštas goes by what that operator confirms about delivery or loss. Peek asks the destination's post too. The sender still has 6 months from posting to claim, whichever country lost the item, and Lietuvos paštas pays compensation for an international item within 90 calendar days of the claim.
 
 If tracking hasn't moved for days, see [tracking that isn't updating](guide:tracking-not-updating).
 
@@ -86,39 +88,7 @@ The channels as post.lt lists them (the contact pages are in Lithuanian):
 
 ## Tracking Lietuvos paštas with Peek
 
-[Peek](/) recognises a 13-character number by its shape when it starts with `C` or `E` and any letter, or with `HC`, then has nine digits and `LT`, and its check digit is valid: it shows Lietuvos paštas with "Detected carrier". Peek also asks Lietuvos paštas about a `CC`, `CH` or `HC` number whose check digit doesn't add up, and shows "Lietuvos paštas has this parcel." when it knows the number. Tracking links from lpexpress.lt and post.lt that carry the number work too.
-
-For any other two letters with nine digits, `LT` and a valid check digit, Peek asks Lietuvos paštas (and DHL eCommerce too for `GM`, Flash Express for `TH`), except for `PZ`, `XR`, `XT`, `XU`, `XW` and `XY`, which go to [Chronopost](carrier:chronopost) by their shape. When you look it up from France, or Peek doesn't know your country, it asks Chronopost at the same time; from anywhere else, only if Lietuvos paštas and the tracking services don't find the number. Lietuvos paštas wins when another carrier asked knows it too. Until a carrier or tracking service finds the number, the line under it says "not found yet · Peek keeps checking". Most other numbers ending `LT` whose check digit doesn't add up get "This number’s check digit doesn’t add up."
-
-An item from abroad with an international-format number is first followed at the sending country's post. When that post says the item is going to Lithuania, or names no country and you're in Lithuania, Peek can also ask Lietuvos paštas; once Lietuvos paštas shows new steps, Peek follows the parcel there and keeps the earlier ones. Otherwise pick "Lietuvos paštas" with "Change". At Lietuvos paštas, Peek can track only two letters, nine digits and `LT`, or another post's number in the same format (two letters, nine digits, two letters) with a valid check digit; for any other number it says "Lietuvos paštas doesn’t issue numbers like this one". A [DHL Paket](carrier:dhl) number that starts with C and ends in DE is never handed to Lietuvos paštas.
-
-Peek does the same for an item posted in Lithuania whose number has a valid check digit: it also asks the destination's post once Lietuvos paštas shows a sorting centre in the recipient's or a transit country or, until then, the post of the country you're in once the item has left Lithuania. For items to Russia, Kazakhstan, China and some other countries, Peek doesn't ask the destination's post.
-
-While Lietuvos paštas's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Lietuvos paštas shows the parcel out for delivery in Lithuania, from 6 a.m. Lithuanian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once another post takes over the delivery abroad, Peek follows that post's pace, which can be slower: Royal Mail's at most hourly, or PostNL's and USPS's at most every 30 minutes, for example.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Lietuvos paštas yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Lietuvos paštas" (to post.lt's contact page, in Lithuanian). Once Peek follows the parcel at the delivering post, the label and link switch to that post when it has a help page.
-
-Peek reads the service behind lpexpress.lt/track in English and can notify you when the status changes. It shows each step on a map with its town, sorting centre or country, customs steps, the time it was delivered and the locker or post office where the parcel waits, with its town. Lietuvos paštas's own steps are read on Vilnius time and a step from abroad on that country's clock, and all are shown in your device's time zone. A return shows "Return in progress", then "Returned to sender" once it's back.
-
-## Questions about Lithuania Post tracking
-
-### What is LP Express?
-
-LP Express is the name Lietuvos paštas uses in Lithuania for its parcel lockers, couriers and self-service sending. In Latvia and Estonia the same service is called Unisend.
-
-### Is there Lithuania Post tracking in English?
-
-Yes, on lpexpress.lt/track: switch the language to English. post.lt itself is written in Lithuanian; the EN switch in its header gives Google's machine translation.
-
-### Can I track an international parcel with Lithuania Post?
-
-Yes, if it was sent with tracking: from Lithuania that means a service "Su sekimu" (with tracking). For an item posted abroad, ask the sender.
-
-### How long does an LP Express parcel take?
-
-Lietuvos paštas says a locker parcel usually reaches a locker in Lithuania the next working day or on Saturday, if the sender drops it off before the collection time. For post office parcels inside Lithuania, the quality target post.lt lists is 97% delivered within 4 working days of posting; for priority letters to other EU countries, 85% within 3 working days and 97% within 5.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Lietuvos paštas.
 
 :::sources
 - [Lietuvos paštas: Siuntų sekimas](https://www.post.lt/lt/siuntu-sekimas) – number shape, receipt, route visibility, late items and 1842, claims, second attempt at a locker, international search, claims abroad go by the destination operator, 6 months whichever country lost it, compensation within 30 days (domestic) or 90 days (international), notices by SMS or email, letter carriers' days and hours, delivery quality targets

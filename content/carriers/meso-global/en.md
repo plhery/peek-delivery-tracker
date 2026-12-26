@@ -66,35 +66,7 @@ As read on mesoglobal.cc on 15 December 2026, Meso-global's Chinese website serv
 
 ## Tracking Meso-global with Peek
 
-Paste a `ZJKJ` + 10-digit number (for example `ZJKJ4829173605`, invented) or a mesoglobal.cc tracking link into [Peek](/), which follows more than 5,500 carriers. Peek recognises both at once as Meso-global without checking tracking services, queries Meso-global's own tracker directly, and shows the current stage, scan history with locations, destination country, canonical tracking number and — when Meso-global provides one Peek recognises — the delivery partner and onward tracking number. Meso-global's tracker gives no expected delivery date. Once Meso-global's own tracker answers, "Open the Meso-global website" under the number opens Meso-global's tracking page for that number (or the link you pasted when it is on that same host); while only a tracking service has answered, the link opens that service's site (such as "Open the 17TRACK website").
-
-While Meso-global doesn't list scans for your number yet, Peek shows "Waiting for Meso-global" and keeps checking; after two days not found, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. As long as Meso-global's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Meso-global says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. to midnight Beijing time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. Once another carrier takes over delivery, Peek follows that carrier's clock, pace and limits instead, and shows "Get help from …" for that carrier if it has a help page (Meso-global itself has no help page in Peek).
-
-After four days without a new scan on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date — such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." (after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."). On "Label created", neither quiet note appears: after 24 hours, Peek says "The sender hasn’t handed it to Meso-global yet."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact Meso-global for you.
-
-## Questions about Meso-global tracking
-
-### What is Meso-global?
-
-Meso-global (**Shenzhen Zhongji Cross-Border Supply Chain Co., Ltd.**, `深圳市中际跨境供应链有限公司`) is a Chinese cross-border logistics company offering small-parcel lines to 100+ countries, US UPS/FedEx DDP express lanes, air freight and ocean freight.
-
-### What does `ZJKJ` mean at the start of my tracking number?
-
-`ZJKJ` stands for Meso-global's Chinese corporate name (`中际跨境` / Zhongji Kuajing), followed by a 10-digit shipment serial. Peek detects `ZJKJ` + 10 digits automatically as Meso-global.
-
-### What does `已交仓 留意官网更新` mean?
-
-Peek translates it as `Handed over to the delivery carrier's depot; watch its website for updates` ("In transit"). Your parcel has reached the destination country and been handed over to the local courier's depot for final-mile sorting.
-
-### Who delivers a Meso-global parcel locally?
-
-Local delivery is handled by destination couriers or postal networks such as [DHL](carrier:dhl), [UPS](carrier:ups) or [FedEx](carrier:fedex). When Meso-global's record includes an onward tracking number Peek recognises, Peek follows that carrying partner automatically; otherwise ask the seller which courier delivers it.
-
-### How do I contact Meso-global about a missing or delayed parcel?
-
-Meso-global's Chinese website serves commercial shippers and gives mobile number 13715014061, a QQ chat link for business enquiries and a quote-request form, but no landline or email. Contact the online seller or marketplace where you placed your order for delivery enquiries, replacements or refunds.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Meso-global.
 
 :::sources
 - [Meso-global (Shenzhen Zhongji Cross-Border Supply Chain): Home](http://www.mesoglobal.cc/) – legal name 深圳市中际跨境供应链有限公司 (粤ICP备2024193083号), cross-border small parcels (100+ countries), US UPS DDP (2–4 days), US FedEx IP/ICP DDP (2–4 days), air freight DDP, ocean FCL/LCL DDP, mobile number 13715014061, QQ business-enquiry link (业务咨询) and quote-request form

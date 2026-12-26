@@ -62,13 +62,13 @@ With the link in BRT's message, or in the myBRT app or on mybrt.it with your BRT
 
 **At a branch**, pick it up in person or send someone with their ID, a copy of yours and BRT's delegation form.
 
-**BRT-fermopoint** shops (newsagents, tobacconists, stationers and others, some open at weekends) message you when the parcel arrives and keep it 10 days.
+**BRT-fermopoint** shops (newsagents, tobacconists, stationers and others, some open at weekends) message you when the parcel arrives and keep it 10 days. Parcels over 20 kg can't go to one. BRT's [fermopoint search](https://www.brt.it/en/brt-fermopoint/) finds the nearest.
 
 **BRT lockers** (in shops, shopping centres and petrol stations; outdoor ones open 24 hours) take single parcels up to 20 kg: scan the QR code from BRT's message or type the 8-digit PIN. For a faulty screen or an empty drawer, use the form at the bottom of BRT's pickup email.
 
 ## BRT parcel late, lost or damaged
 
-BRT calls its delivery times indicative. If tracking stops moving, ask the shop, which holds the contract with BRT, or the branch named in the tracking, or choose "The delivery is delayed" on BRT's [Support](https://services.brt.it/en/support) page; see [tracking that isn't updating](guide:tracking-not-updating).
+BRT calls its delivery times indicative. It gives 24 to 48 hours in Italy, plus 12 to 24 hours for Calabria, Sicily, Sardinia and places over 800 km away, and 48 to 72 hours to most European countries. If tracking stops moving, ask the shop, which holds the contract with BRT, or the branch named in the tracking, or choose "The delivery is delayed" on BRT's [Support](https://services.brt.it/en/support) page; see [tracking that isn't updating](guide:tracking-not-updating).
 
 For loss or damage, if you paid the transport costs, use BRT's damage form with photos; if not, tell the sender. At the door, note visible damage on the waybill specifically (BRT says general remarks count for nothing), and report hidden damage in writing within 8 calendar days of receipt for parcels within Italy.
 
@@ -89,35 +89,7 @@ The Bologna number on BRT's documents is its office, not customer service.
 
 ## Tracking BRT parcels with Peek
 
-[Peek](/) recognises BRT's 12-, 14- and 15-digit numbers, its 12-digit shipment number prefixed with `BRT`, and its customer parcel IDs starting `EOB` (`EOB` and 17 digits). For an `EOB` ID or a `BRT`-prefixed 12-digit number, BRT is the only carrier Peek asks. For most 15-digit numbers, Peek asks BRT straight away (with [Yunda Express](carrier:yunda) alongside in China, or last elsewhere if they start `3` or `4`; `089` numbers favour BRT). For 12 digits, Peek asks BRT straight away when you look it up from Italy or when Peek knows no country, and as a last resort outside Italy. For 14 digits, Peek asks BRT from any country, together with DPD's networks and other carriers that use 14 digits.
-
-Typed in the box on this page, 12- and 14-digit numbers are asked of BRT first too, from any country. If BRT alone knows it, Peek names BRT; if another carrier knows it too, you choose yours (for a 15-digit number starting `089`, BRT wins). Tracking links from vas.brt.it carrying the BRTcode work too; 19-digit BRTcodes and mybrt.it links don't.
-
-Peek puts each scan's place on a map, shows the weight and can notify you when the status changes. It also shows the last day to collect when BRT gives one.
-
-Peek shows the expected day BRT gives for some parcels; without one, for a 14-digit number, it can show the delivery estimate from DPD's tracking, which also reads BRT's numbers, or from Chronopost's if Chronopost brought the parcel to Italy. The estimate disappears once its day has passed, or sooner if BRT delivers or returns the parcel, leaves it at a pickup point, makes a failed delivery attempt or reports a problem. For a single-parcel shipment BRT sends abroad on DPD's network, Peek can also name that DPD network as the delivering carrier and read its onward scans. BRT's scan times carry no time zone: Peek reads them on Italian time, or on a depot's local time abroad, and lists BRT's own history in BRT's order.
-
-While BRT's or DPD's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. local time — or from half an hour before a delivery window opens when DPD's or Chronopost's estimate gives one — those 10-minute checks step up to every 2 minutes (every 5 minutes when DPD's tracking opens a browser); without a delivery window, those 2-minute checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek says "The sender hasn’t handed it to BRT yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from BRT" (to BRT's Italian support page; once Peek follows a DPD network abroad, the label and link switch to that carrier when it has a help page).
-
-## Questions about BRT tracking
-
-### Where is my BRT shipment?
-
-BRT's latest tracking line tells you: `ARRIVED AT DEPOT` names the branch holding it, `FOR DELIVERY` means it's with the courier. Nothing yet? It may not have reached BRT.
-
-### Is BRT the same as DPD?
-
-Not exactly: both are brands of the Geopost group. For a parcel leaving Italy on DPD's network, BRT's tracking detail links to DPD's tracking.
-
-### How long does BRT take to deliver?
-
-Generally 24 to 48 hours in Italy, says BRT, plus 12 to 24 hours for Calabria, Sicily, Sardinia and places over 800 km away; 48 to 72 hours to most European countries.
-
-### Where is the nearest BRT parcel shop?
-
-BRT's [fermopoint search](https://www.brt.it/en/brt-fermopoint/) finds the BRT-fermopoint shops nearest to you. Parcels over 20 kg can't go to one.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick BRT.
 
 :::sources
 - [BRT: FAQ](https://www.brt.it/en/customer-service/faq/) – BRTcode, deliveries, holds, times, damage

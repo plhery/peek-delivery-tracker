@@ -100,33 +100,7 @@ Pitney Bowes ships the parcel for the seller or the marketplace, so ask them fir
 
 ## Track a Pitney Bowes parcel with Peek
 
-[Peek](/) names Pitney Bowes at once from a UPAA, UPBE or PBX number ("Detected carrier") and asks its tracker by that number alone: no postcode or account. A tracking link from trackpb.shipment.co or parceltracking.pb.com works too. If all you have is the seller's first-leg number or the post's number, paste it all the same: Peek follows more than 5,500 carriers. Picking Pitney Bowes with "Change" for another shape doesn't help: Peek says it "doesn’t issue numbers like this one".
-
-Peek shows the status, each line with its place, and the weight in your own units (the tracker gives pounds and ounces). The next carrier's link and number are on Pitney Bowes's page. The tracker gives no expected delivery date or proof of delivery, so Peek shows neither. "Open the Pitney Bowes website", on the parcel's page, opens the number on Pitney Bowes's tracker.
-
-Peek doesn't hand the parcel over to the post: the post's scans reach you through Pitney Bowes's tracker. When that tracker can't be reached or can't read the parcel, Peek asks tracking services and shows their history, in their own words.
-
-The tracker prints each time on the clock of whoever scanned the parcel, with no time zone. Peek reads each line on the clock of its place, or of the leg the parcel was on. Without a place, `In Transit` and `Item processed at Interpost` are on UTC, `Interpost handed item over to postal company` on UTC+2, and `Customs Clearance` on the clock of the country it names. Every time is shown in your device's time zone.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks Pitney Bowes's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the latest scan's clock on the day the parcel goes out for delivery, while the tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Pitney Bowes, the seller or the post for you.
-
-## Questions about Pitney Bowes tracking
-
-### What is a UPAA tracking number?
-
-A Pitney Bowes number: UPAA, one letter and 15 digits. Peek's code reads UPAA numbers as eBay parcels from the US and the UK, UPBE numbers as eBay parcels from the UK, and PBX numbers as Pitney Bowes's other parcels going abroad. Its catalog also lists eBay Global Shipping Program as another name for Pitney Bowes.
-
-### What does "Interpost handed item over to postal company" mean?
-
-It's the hand-over of your parcel by Interpost, which takes parcels on from Pitney Bowes's UK centre, to the destination country's post, which delivers it. Pitney Bowes writes it as the UK centre processes the parcel, so it can come before the parcel has left. The post's scans follow later on Pitney Bowes's tracker.
-
-### Why is my Pitney Bowes tracking stuck on "Customs Clearance"?
-
-It's the import declaration, which can be lodged within hours of the parcel leaving the UK, before it arrives. Wait for the clearance line, `Customs import cleared` in Peek. If nothing comes for long, ask the seller.
-
-### How do I contact Pitney Bowes about my parcel?
-
-Ask the seller or the marketplace first: they booked the delivery. Peek couldn't read Pitney Bowes's website, so this page gives no phone number or email.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Pitney Bowes.
 
 :::sources
 - [Universal Parcel Scraper: Pitney Bowes](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pitney-bowes) – names, the three number shapes and what they cover, tracking links, the tracker, its wordings and their stages, Interpost's lines and clearance code, the post's relayed lines, Poste Italiane on a parcel to Italy, the overall status, clocks, weight, what Peek leaves out

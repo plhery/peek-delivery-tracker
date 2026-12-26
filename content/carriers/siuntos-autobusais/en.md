@@ -28,7 +28,7 @@ Some towns have a parcel branch but send no data to the tracker: Molėtai, Šila
 
 Siuntos autobusais publishes no list of statuses. Its tracker shows where the parcel is now and, the site says, the exact arrival time. The departure and arrival times in its price calculator are only a guide.
 
-Peek can't read the tracker on siuntosautobusais.lt. It shows the history a tracking service holds, if any, in that service's words: see "Track a Siuntos autobusais parcel with Peek" below. For what common status lines mean, see [tracking statuses explained](guide:tracking-statuses).
+Peek can't read the tracker on siuntosautobusais.lt. It shows the history a tracking service holds, if any, in that service's words. For what common status lines mean, see [tracking statuses explained](guide:tracking-statuses).
 
 ## Where to collect a Siuntos autobusais parcel
 
@@ -83,39 +83,7 @@ For a parcel, call the terminal in the town it was sent to or from, and give the
 
 ## Track a Siuntos autobusais parcel with Peek
 
-[Peek](/) can't tell a Siuntos autobusais parcel by its number, because Peek knows no number shape for it. Paste the number all the same: Peek follows more than 5,500 carriers. While you add it, Peek may check tracking services or carriers whose numbers have the same shape ("Checking tracking services…"). That doesn't mean they carry your parcel.
-
-To follow the parcel as a Siuntos autobusais one, press "Change" and type "Siuntos autobusais" in "Search carriers". "Kautra" finds it too. It isn't listed under "Fits this number". On a parcel you've already added, press "Change carrier". A link from siuntosautobusais.lt doesn't help: the tracker there takes the number in a form, so its address holds no number, and Peek reads none from it.
-
-Siuntos autobusais has no tracker Peek can read. So Peek asks Ship24 and 17TRACK in turn and keeps the first one that has the parcel. It shows the status and history that service holds, in its wording. That history can lag behind the tracker on siuntosautobusais.lt, and for many parcels there may be nothing at all. If you left the carrier to Peek and the services name Siuntos autobusais or Kautra, with scans that show the parcel moving, Peek names Siuntos autobusais for you. Peek has no link that opens the Siuntos autobusais tracker with your number: type it on siuntosautobusais.lt. Once a service has the parcel, Peek's link opens that service's page. Peek doesn't pass your IP address or country on to the services.
-
-Until a service knows the number, a parcel filed under Siuntos autobusais shows "Waiting for Siuntos autobusais". A service that didn't know the number is asked again a day later. While a service has the parcel, Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours once the parcel has spent seven days at "Label created". On the day it's out for delivery, Peek checks up to every 15 minutes while you have the parcel open or notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest line is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Siuntos autobusais" link to the terminals page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Siuntos autobusais or the sender for you.
-
-## Questions about Siuntos autobusais tracking
-
-### Where do I find the Siuntos autobusais tracking number?
-
-On the parcel's label, under "Kvito numeris". The sender has it: ask them for it, then type it on siuntosautobusais.lt or paste it into Peek.
-
-### Can I track a Siuntos autobusais parcel sent abroad?
-
-Not on siuntosautobusais.lt: its tracker covers parcels inside Lithuania only. Ask the sender or the terminal that took the parcel.
-
-### Do I need the SMS to collect my parcel?
-
-No. The SMS isn't sent in every town and is for information only. Bring an identity document with a photo, or the recipient's signed written authorisation if you collect for someone else.
-
-### How long does a parcel wait at the terminal?
-
-Two days free of charge, not counting weekends and public holidays, then €0.30 for each further working day. After 20 days, an uncollected parcel goes back to the sender's station.
-
-### Who is behind Siuntos autobusais?
-
-The site's copyright line names UAB Kautra. Its prices apply at the terminals UAB „Kautra“ runs in Vilnius, Kaunas, Alytus, Kėdainiai, Vilkaviškis, Prienai, Druskininkai and Nida. Partner companies run the terminals in other towns.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans that tracking services have, and can notify you when something changes. If it names another carrier, press "Change" and pick Siuntos autobusais.
 
 :::sources
 - [Siuntos autobusais: Siuntos tą pačią dieną (home page)](https://www.siuntosautobusais.lt/) – parcels by bus across Lithuania and to Europe, warning to check a seller's number or label, © UAB Kautra

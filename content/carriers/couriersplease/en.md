@@ -78,37 +78,7 @@ CouriersPlease's channels:
 
 ## Tracking CouriersPlease parcels with Peek
 
-[Peek](/) names CouriersPlease straight away for a number of the `CP` shape above. A link from couriersplease.com.au/tools-track (with `no=` or `trackingCode=`) works too. No account, postcode or phone number needed. A CouriersPlease number that doesn't start with `CP` isn't recognised as CouriersPlease: paste the tracking link, or pick CouriersPlease with "Change" as you add it, or "Change carrier" on a parcel already added. Peek then takes any 8 to 30 letters and digits with at least one digit, which covers item labels, prepaid coupons and the SSCCs some senders print.
-
-Peek reads CouriersPlease's own tracking and shows its scans in CouriersPlease's wording, each with its time and state, and the Delivery ETA once CouriersPlease has scanned the parcel, until it's delivered or returned.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day CouriersPlease scans the parcel `Onboard for delivery`, every 2 minutes from 6 a.m. local time, in the state of CouriersPlease's newest scan, while CouriersPlease's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When CouriersPlease's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from CouriersPlease" link to CouriersPlease's Help Centre. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". For redelivery, a PIN or a claim, go to CouriersPlease or the shop.
-
-## Questions about Couriers Please tracking
-
-### How long does CouriersPlease take to deliver in Australia?
-
-CouriersPlease estimates 1 to 3 business days between metro areas, a few extra days interstate, longer to regional or remote areas, and up to an extra week at peak times such as Christmas.
-
-### Why is my CouriersPlease tracking stuck on Manifested or not updating?
-
-`Manifested` or `Shipment information received` means paperwork exists before CouriersPlease scans the parcel; regional or interstate handovers can also leave multi-day scan gaps. CouriersPlease says most delayed parcels arrive within 24 to 48 business hours of the estimate; if yours is past ETA with no update, contact Support.
-
-### How do CouriersPlease HUBBED collection points and PINs work?
-
-Rather than lockers, CouriersPlease uses over 3,000 HUBBED collection points. Once status reads `Ready for collection` (up to 24 hours after transfer), bring your collection PIN, photo ID and proof of address; parcels are generally held for 7 days (missing PINs can be requested from HUBBED).
-
-### How do I book a CouriersPlease redelivery or depot pickup?
-
-Book one redelivery on couriersplease.com.au/book/redelivery within 6 business days using your consignment or card number (delivery usually follows in 1 to 2 business days), or ask Support for a depot pickup: wait for the message that the parcel is ready, then collect it within 5 business days with photo ID.
-
-### What is the CouriersPlease contact number, and how do I dispute a delivery?
-
-CouriersPlease's contact page no longer gives a phone number for parcel questions. Use the Virtual Assistant on couriersplease.com.au to reach Support (for an interpreter, TIS National on 131 450). Report missing deliveries within 14 business days of the delivery scan, and ask the sender to lodge damaged-parcel claims within 14 business days.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick CouriersPlease.
 
 :::sources
 - [CouriersPlease Help Centre: What do the tracking statuses on my parcel mean?](https://support.couriersplease.com.au/hc/en-au/articles/61769208923673-What-do-the-tracking-statuses-on-my-parcel-mean) – status wordings and meanings, 14-business-day dispute window

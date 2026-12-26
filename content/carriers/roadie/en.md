@@ -85,37 +85,7 @@ Have the tracking number ready. For a refund, a replacement or a new delivery da
 
 ## Track a Roadie delivery with Peek
 
-[Peek](/) names Roadie at once from a number of either shape: `1R` and 14 digits or letters a to f, or `1R` and 26 letters or digits. Links from track.roadie.com work too: `/id/…`, `/track/…` and `/track?tracking_number=…`, also with a partner's name in front.
-
-Peek reads Roadie's own tracker and shows its steps in Roadie's words, as in the table above. It can also show the driver's progress, such as `Driver at pickup` or `Driver approaching delivery`; once the driver is approaching or at your address, the delivery shows as "Out for delivery". Roadie gives no place for a step, so there's no map. Until Roadie knows the number, Peek shows "Waiting for Roadie"; two days after Roadie answers that it can't find it, Peek asks you to check the number. When Roadie's tracker doesn't answer Peek, Peek asks tracking services instead and shows the history of the first one that has the delivery, in that service's words.
-
-For the delivery photo and the rest behind Roadie's ZIP code lock, "Open the Roadie website" on the parcel's page opens Roadie's tracker for your number. If a tracking service filled in, that link goes to the service's page instead, such as "Open the Ship24 website": for the photo, open track.roadie.com yourself.
-
-Peek doesn't get the number of the carrier Roadie hands a delivery to from Roadie's tracker. After `Transferred to Carrier`, unlock that number on Roadie's tracker with your ZIP code and add it to Peek: it names UPS at once for a `1Z` number whose check digit is right.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks Roadie's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. in the time zone of Roadie's latest time stamp on the day the delivery turns "Out for delivery", while Roadie's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the delivery still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the delivery's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Roadie or the shop for you.
-
-## Questions about Roadie tracking
-
-### Is Roadie part of UPS?
-
-Yes. Roadie calls itself a wholly owned subsidiary of UPS, and its tracker introduces it as "Roadie, a UPS company". Its tracking numbers start with `1R`, not UPS's `1Z`.
-
-### Why is my Roadie tracking number not working?
-
-Roadie numbers have 16 or 28 characters and start with `1R`; Roadie's tracker takes no other length. A shop's own tracking number in another format doesn't work there, Roadie says: ask the shop for its tracking.
-
-### Do I need to be home for a Roadie delivery?
-
-No, unless the shop asked for a signature. Without one, the driver leaves it in a safe place at the address and takes a photo. With one, you or anyone at the address signs; if nobody's there, it goes back to the shop.
-
-### Does Roadie deliver at night and on weekends?
-
-It can. Roadie says businesses can deliver with it 24 hours a day, 7 days a week, including after hours and holidays. When yours comes depends on the window the shop chose; Roadie's tracker shows the estimated delivery time.
-
-### Who do I contact if my Roadie delivery is missing?
-
-The shop you ordered from: Roadie says recipients get refunds and replacements from the sender. For the delivery itself, Roadie Support answers by chat and email.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Roadie.
 
 :::sources
 - [Roadie: Last-mile delivery solutions (home page)](https://www.roadie.com/) – independent drivers, reach, delivery windows, airline bags

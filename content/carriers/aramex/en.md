@@ -70,33 +70,7 @@ Aramex routes customer enquiries by country through its online [Help Center](htt
 
 ## Tracking Aramex with Peek
 
-Peek fetches Aramex's tracking page directly and shows the current status, full scan history (up to 100 events) with city and country locations, the weight of a single-item shipment and destination country. Peek shows no expected delivery date because Aramex's tracking page provides none. When a scan says Aramex forwarded the shipment to a carrier Peek knows, Peek shows that carrier and its number. Tap "Open the Aramex website" to view your waybill directly on `aramex.com`.
-
-While Aramex doesn't list scans for your number yet, Peek shows "Waiting for Aramex" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while Aramex's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Aramex yet."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't update your address, schedule delivery or contact Aramex for you.
-
-## Questions about Aramex tracking
-
-### Why didn't Peek auto-detect my 11-digit Aramex number?
-
-Many carriers use 11-digit numbers (including GLS, PostLogistics, Blue Dart and PPL), so Peek doesn't guess Aramex automatically from bare digits alone. Paste an `aramex.com` link containing `?ShipmentNumber=` for instant automatic detection, or paste the 11 digits on this page or select **Aramex** via "Change".
-
-### How long does an Aramex Pickup Point hold my parcel?
-
-According to Aramex's Pickup Points page, once you receive the SMS confirming delivery to an Aramex outlet, locker or partner Pickup Point, you have **7 days** to collect your shipment.
-
-### What is the difference between Aramex, Aramex Australia and Aramex New Zealand?
-
-Global **Aramex** (headquartered in the UAE) operates in 600+ cities across 70 countries and uses 11-digit waybills on `aramex.com`. Domestic courier shipments in Australia and New Zealand run on Aramex's former Fastway networks with different tracking formats — see [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz).
-
-### Is an Aramex email asking for payment or my app activation key real?
-
-Aramex's Fraud Prevention page states that Aramex never asks for personal or payment details via email or traditional mail, and never asks for your mobile app activation key over phone or email. Verify tracking numbers directly on `www.aramex.com` and report scams through **CareHub**.
-
-### How do I contact Aramex customer support?
-
-Visit the [Aramex Help Center](https://www.aramex.com/us/en/support/help-center) and open **Care Hub** to submit and track a support case, or use [Find Aramex Office](https://www.aramex.com/us/en/find-aramex-office) to locate your local Aramex branch.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Aramex.
 
 :::sources
 - [Aramex: Track Shipments](https://www.aramex.com/us/en/track/shipments) – official shipment tracker (space- or comma-separated multi-tracking, Advanced Tracking, Aramex app)

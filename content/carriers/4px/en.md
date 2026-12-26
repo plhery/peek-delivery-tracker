@@ -52,6 +52,8 @@ Attempts, notice cards, rescheduling and how long a parcel is held are that carr
 
 ## 4PX package not updating, lost or returned
 
+**How long it takes.** 4PX's company site tells sellers 3 to 5 working days to the UK on its dedicated lines and 3 to 10 elsewhere, and 3 to 10, 7 to 10 or 15 to 28 on its small-parcel service, depending on the option. Go by the shop's estimate for your order.
+
 **No tracking yet.** 4PX's site says: "There is currently no trace of your package. Please wait patiently or contact the merchant to inquire about the delivery status." `No Data Found` can also mean a mistyped number.
 
 **Stuck for days.** After 15 days without a scan, 4PX files the parcel under `Trajectory stalled` and says it may be lost or delayed, or that a carrier didn't enter its scans. Check the local carrier's own tracking with the "Tracking No." first. More in [why tracking stops updating](guide:tracking-not-updating).
@@ -72,31 +74,7 @@ The tracking site's Contact Us page lists no separate recipient contact for the 
 
 ## Track a 4PX parcel with Peek
 
-[Peek](/) names 4PX at once for `4PX` followed by 13 digits and `CN` when its check digit passes, and also accepts a mistyped `4XP` prefix with those digits and `CN`, fixing it to `4PX`. For `4PX306` followed by 10 digits and `CN` without that check digit, an `LP` number of 13 digits and `CN`, `CN` followed by a 6-digit date and 8 digits, `OLS` and 13 digits, or `FPX`, two letters and 10 digits, Peek asks 4PX first and shows "4PX has this parcel." when 4PX knows it; for `EM` followed by 16 digits and `CA` it asks 4PX and Emile together, and for `311` followed by 9 digits it asks 4PX (alongside matching local carriers where relevant), preferring 4PX when it knows the parcel. If neither 4PX nor tracking services find the number yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it.", and you can still pick 4PX with "Change". Picked by hand, Peek accepts at 4PX any 8 to 40 letters and digits. A result link from track.4px.com is read as 4PX whatever number it holds, so it works for the local "Tracking No." too. Orders of several packages go to tracking services.
-
-It reads 4PX in English and shows the status, the history with the place of each scan on a map, the delivery time, the destination country, the pickup point when a partner's scan names one, and the local carrier with its number when that carrier is in Peek's list (USPS, for example). The parcel can then be followed there once it shows newer progress. 4PX gives no expected delivery date or weight. "Open the 4PX website" opens the parcel's result page on track.4px.com (or the tracking service's site while only a tracking service has answered).
-
-Scan times are read in 4PX's time zones, a scan without one on the clock of its place, and shown in your device's time zone. While 4PX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day 4PX scans the parcel out for delivery, from 6 a.m. in the newest scan's time zone, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek then follows the delivering carrier's pace. It can notify you of every scan, important steps only or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under 4PX, if 4PX still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to 4PX yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from 4PX" link to 4PX's Contact Us page (after handover, both the label and link switch to the delivering carrier when it has a help page). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can't contact 4PX or the shop for you.
-
-## Questions about 4PX tracking
-
-### Where is 4PX based?
-
-In Shenzhen, China: its tracking site gives 4PX Express Co., Ltd. in BaoAn District, ShenZhen. 4PX says it was founded in 2004.
-
-### Is 4PX legit?
-
-Yes, 4PX is an established Chinese logistics company that runs its own global tracking site and, with Cainiao, a logistics park in Dongguan. If its site shows `No Data Found`, 4PX says the number may be wrong or not updated yet: check it, then ask the shop.
-
-### What does "Parcel information received" mean for a 4PX package?
-
-The seller has created the shipment and sent its details, but 4PX hasn't received the parcel. The next step, such as `4px received shipment.`, comes once the parcel reaches 4PX's warehouse.
-
-### How long does 4PX shipping take?
-
-4PX's company site gives times by service for the sellers who ship with it: 3 to 5 working days to the UK on its dedicated lines and 3 to 10 elsewhere, and 3 to 10, 7 to 10 or 15 to 28 working days on its small-parcel service, depending on the option. The estimate to go by is still the one the shop or marketplace shows for your order. If nothing moves for 15 days, 4PX treats the parcel as stalled.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick 4PX.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – number rules, summary labels, translation, Terminal Service Provider box

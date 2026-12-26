@@ -66,39 +66,7 @@ As read on Zecheng's company website (zecwl.com) and tracking portal on 13 Decem
 
 ## Tracking Zecheng International Logistics parcels with Peek
 
-- **16-character `ZCGJ…CN` number (`ZCGJ4829173605CN`):** Paste it into [Peek](/) and Peek queries **Zecheng International Logistics** automatically, showing "Zecheng International Logistics has this parcel." when Zecheng's tracker knows it.
-- **`api.zecwl.com` link:** Pasting `https://api.zecwl.com/index/tracknumber/track?nos=...` selects **Zecheng International Logistics** immediately.
-- **Other Zecheng shipment codes:** Paste any code of 8 to 40 letters and digits (containing at least one digit), click "Change" (or "Change carrier" on the parcel page) and pick **Zecheng International Logistics** (searching 择诚国际物流 or ZHECHENG also finds it).
-
-Peek connects directly to Zecheng's tracking endpoint, displaying the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered"), deduplicated scans newest first converted to your time zone, and the destination country when available. "Open the Zecheng International Logistics website" opens your parcel on Zecheng's tracking page at api.zecwl.com/index/tracknumber/track.
-
-If Zecheng doesn't know a `ZCGJ…CN` number yet, the add sheet says "not found yet · Peek keeps checking"; if you add it all the same, the parcel's page asks "Do you know who delivers it?", with Zecheng International Logistics first, while Peek keeps asking Zecheng, and after a week it asks you to check the number with the sender. A parcel filed under Zecheng International Logistics shows "Waiting for Zecheng International Logistics" instead; after two days with no match, Peek says so and adds that a parcel from abroad can take days to show up. While you have the parcel open or on delivery day with notifications enabled, Peek checks Zecheng directly up to every 10 minutes; otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to Zecheng International Logistics yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags "No tracking update since Mon 12 Oct" and shows "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks without news, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot pay customs charges, amend delivery details or file a carrier claim for you.
-
-## Questions about Zecheng International Logistics tracking
-
-### What carrier uses `ZCGJ…CN` tracking numbers?
-
-Sixteen-character numbers starting with `ZCGJ`, followed by 10 digits and ending in `CN` (for example `ZCGJ4829173605CN`) belong to **Zecheng International Logistics** (`深圳市择诚国际物流有限公司`), a cross-border e-commerce logistics provider based in Shenzhen, China.
-
-### Why does Zecheng's tracker say `查询不到` (`Not Found`)?
-
-Zecheng's tracking portal notes that results only cover parcels within the past **2 months** (up to 20 numbers per lookup). A brand-new shipment can also show `Not Found` until the seller's shipment data reaches Zecheng, or if a digit in the 16-character `ZCGJ…CN` code was mistyped.
-
-### What does `Order information received` mean on Zecheng tracking?
-
-It means Zecheng has received the seller's electronic shipment information, not yet the physical parcel. Peek shows "Label created" until an intake scan confirms Zecheng has received the item.
-
-### Which countries does Zecheng International Logistics deliver to?
-
-Zecheng's company profile reports coverage across 200+ countries and regions worldwide, with dedicated charter-flight lines to the US, UK, Canada, Germany and Australia introduced in 2023.
-
-### How do I contact Zecheng International Logistics?
-
-Contact the online store or marketplace seller where you purchased the item first. For direct inquiries, Zecheng's Shenzhen office lists landline phones 0755-83253009 and 0755-29846435 (+86 755 8325 3009 and +86 755 2984 6435 from abroad).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Zecheng International Logistics.
 
 :::sources
 - [Zecheng International Logistics: Home](http://www.zecwl.com/) – Shenzhen Zecheng International Logistics Co., Ltd. (founded 2021), 200+ countries/regions, Amazon/Wish/Tophatter/VOVA/Shopify services, Shenzhen warehousing, international air/sea freight, phone 0755-83253009 (read 13 December 2026)

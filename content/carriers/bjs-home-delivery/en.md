@@ -64,33 +64,7 @@ Official contacts published on [BJS Help Centre](https://www.bjshomedelivery.com
 
 ## Track a BJS Home Delivery order with Peek
 
-[Peek](/) recognises pasted `track.bjshomedelivery.com` links (`parcel-id=`, `OrderReference=` or `order-number=`) and `bjshomedelivery.com/?parcel-id=` links as BJS Home Delivery automatically. When you paste a `B` + 11-digit reference (`B4829173-6405` or `B48291736405`, digits invented), Peek asks BJS Home Delivery first, or [Colis Privé](carrier:colis-prive) first when you track from France, and shows "BJS Home Delivery has this parcel." once BJS confirms it; you can also tap "Change" while adding or "Change carrier" on the parcel screen (searching "BJS Distribution" or "BJS Two-Man Home Delivery" finds it too).
-
-Peek reads BJS's mini-track service directly. It gives one status for the order, with that status's day when there is one: Peek shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered") and BJS's status wording. BJS gives no time, so Peek also looks for a dated history from tracking services. The 3-hour window, the van's position, the progress rail, the booking options and the personal details stay on BJS's own tracker: open [track.bjshomedelivery.com](https://track.bjshomedelivery.com/) for your slot or the van map.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day BJS shows `En Route`, every 2 minutes from 6 a.m. UK time, while BJS's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When BJS's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When BJS's newest status is four days old and the order is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that status's day, or the day Peek saw it change when BJS gives none, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from BJS Home Delivery" link to BJS's Help Centre. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors delivery status only and cannot reschedule your BJS slot, view live van GPS coordinates or book assembly extras on your behalf.
-
-## Questions about BJS Home Delivery tracking
-
-### What does a BJS Home Delivery tracking number look like?
-
-BJS consignment numbers start with `B`, followed by 7 digits, a hyphen and 4 digits (for example `B4829173-6405`, digits invented), and also work without the hyphen (`B48291736405`).
-
-### What happens if I miss my BJS Home Delivery?
-
-According to [BJS's Help Centre](https://www.bjshomedelivery.com/en-gb/help), BJS's bookings team will contact you to reschedule, or you can call `01922 645 650` (7 days, 8am–6pm) with your consignment number.
-
-### Will BJS crews remove their shoes or assemble furniture?
-
-Under [BJS Terms & Conditions](https://track.bjshomedelivery.com/terms-conditions), crews are forbidden from removing safety footwear, so customers should protect flooring/carpets beforehand. Assembly, room-of-choice placement and packaging removal are carried out where booked by your retailer.
-
-### How do I contact BJS Home Delivery customer service?
-
-Call `01922 645 650` (7 days a week, 8am–6pm), email `customerservice@bjshomedelivery.com` or visit [bjshomedelivery.com/en-gb/help](https://www.bjshomedelivery.com/en-gb/help).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick BJS Home Delivery.
 
 :::sources
 - [BJS Home Delivery: UK Home](https://www.bjshomedelivery.com/en-gb) – family-run two-man home delivery, 3-hour delivery window, room of choice, assembly, packaging/old furniture removal, `01922 645 650` (7 days 8am–6pm) and *BJS Distribution Limited*

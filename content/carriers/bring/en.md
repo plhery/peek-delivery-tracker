@@ -51,6 +51,8 @@ Bring's tracking opens in Norwegian on sporing.posten.no and sporing.bring.no, w
 
 These rules are for Norway; in Sweden and Denmark, check bring.se or bring.dk.
 
+**How long it takes.** Posten says Norgespakke and pickup parcels usually take 2 to 5 business days in Norway. Bring Denmark delivers most parcels within 1 to 2 days.
+
 **Where it waits.** At a post office, a Post i Butikk (post in a shop) or a Pakkeboks parcel locker, as the tracking usually says; terminals aren't pickup points. Lockers take parcels up to 10 kg. You're told by the Posten app, SMS or email, with up to two reminders.
 
 **How long it waits.** Posten's current deadlines:
@@ -91,35 +93,7 @@ As read on bring.no, posten.no, bring.se and bring.dk on 15 December 2026 (local
 
 ## Tracking Bring parcels with Peek
 
-[Peek](/) names Bring by shape alone (without waiting on tracking services) for almost all 13-character postal numbers ending `NO` with a valid check digit — except six two-letter prefixes: `PZ`, `XR`, `XT`, `XU`, `XW` and `XY`, which it asks Bring and [Chronopost](carrier:chronopost) about together. The 18-digit `370`/`373` numbers, the 20-digit barcodes starting `00370` or `00373` and 17-digit numbers starting `70` or `73` are shared with other carriers, so when their GS1 check digit is valid, Peek asks Bring together with [Matkahuolto](carrier:matkahuolto) for `373`, Swiss Post Cargo, PostNord and DSV (plus Matkahuolto on `00373`, and NZ Post when tracking from New Zealand) for `00370` and `00373`, and DHL eCommerce for `70` and `73`, with Colis Privé among them from France and as a last resort from anywhere else. If Bring knows the 17- or 18-digit number, Peek files it under Bring even when another carrier knows it too; for a 20-digit barcode or one of the six postal prefixes above, if several carriers know it, you choose. Peek doesn't ask Bring about barcodes starting `00373402216`, though: those belong to [Early Bird](carrier:early-bird), a Swedish carrier. And an 18-digit number starting `370` or `373` whose 6th to 9th digits are zeros is taken for [Ecoscooting](carrier:ecoscooting) by shape alone, so tap "Change" and search for Bring. Links from sporing.bring.no, sporing.posten.no and tracking.bring.com, .se or .dk name Bring whatever the number, but Peek can track at Bring only 17- or 18-digit numbers, 20-digit ones starting `00`, and postal numbers (two letters, nine digits, two letters) with a valid check digit, from any country. A sendingsnummer for several parcels isn't tracked; use each kollinummer.
-
-Peek shows the status, each scan's town on a map, the sender, weight, dimensions, the expected day when Bring gives one and, while the parcel waits, the pickup point's name. Instead of Bring's sentences, each step gets a short label such as "Handed in", "At terminal" or "Ready for pickup". Under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the Bring website" link (Bring's English tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While Bring's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Bring scans the parcel out for delivery, from 6 a.m. on the clock of the latest scan (Norwegian time in Norway), those 10-minute checks step up to every 2 minutes; they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created" with nothing new. If Bring still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Bring yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", it adds "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Bring" link to Bring's customer service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Bring tracking
-
-### Is Bring the same as Posten?
-
-Not quite: both are brands of Posten Bring, with one shared tracking. Posten serves people in Norway, Bring businesses in the Nordics and private customers outside Norway. Businesses track their shipments in Mybring, Bring's logged-in portal, up to 50 numbers at a time.
-
-### How long does Posten take to deliver?
-
-Posten says Norgespakke and pickup parcels usually take 2 to 5 business days in Norway. Bring Denmark delivers most parcels within 1 to 2 days.
-
-### What time of day do Posten and Bring deliver?
-
-The post comes between 08:00 and 17:00, at a time that varies a little from day to day, with letters every other weekday. Parcels to your door come on weekdays, 17:00 to 21:00 in towns and during the day elsewhere.
-
-### How long does Bring keep a parcel in a locker?
-
-In Norway, 4 days in a Pakkeboks, which you can extend free of charge to 7. Then it goes back to the sender.
-
-### What happens if a Bring parcel goes missing?
-
-Contact the shop: the sender files the claim with Bring, and all claims expire after a year.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Bring.
 
 :::sources
 - [Bring: Tracking](https://www.bring.no/en/services/tracking) – number shapes, where the number comes from, sender reference, out for delivery the same day

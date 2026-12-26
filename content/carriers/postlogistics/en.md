@@ -67,36 +67,7 @@ Swiss Post Cargo **does not have one central hotline**. As read on 28 November 2
 
 ## Track a PostLogistics shipment with Peek
 
-- **A dashed `XXXXXXXX-XXX` number or legacy link:** Paste your number (for example `48291736-051`, invented) or `tracking.postlogistics.ch/public/trackandtrace/…` link into [Peek](/). Peek shows "Detected carrier" for PostLogistics straight away and queries Swiss Post Cargo directly.
-- **A compact 11-digit number (`48291736051`, invented):** Paste it into Peek. Peek shows "Checking tracking services…" and probes PostLogistics (trying both compact and dashed spellings) alongside matching carriers, confirming "PostLogistics has this parcel." once found — or tap "Change" and pick PostLogistics under "Fits this number" (or "Change carrier" later).
-
-Peek queries Swiss Post Cargo directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), full scan history with Swiss cities and explicit timestamps, planned/estimated delivery date and, once delivered, the delivery time, while dropping duplicate `IMG` photo markers and never storing signature images. Tap "Open the PostLogistics website" to open your consignment on `apv.swisspost-cargo.com`, or "Get help from PostLogistics" to open Swiss Post Cargo's help and contact page.
-
-While Swiss Post Cargo has no scans for your number yet, Peek shows "Waiting for PostLogistics" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the consignment open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while Swiss Post Cargo's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the consignment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a consignment on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to PostLogistics yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot reschedule delivery slots or arrange installation options.
-
-## Questions about PostLogistics tracking
-
-### Is PostLogistics the same as Swiss Post Cargo?
-
-Yes — **PostLogistics** now operates under the name **Swiss Post Cargo** (`Swiss Post Cargo CH AG`, part of Swiss Post). Its online tracker moved from `postlogistics.ch` to [tt.swisspost-cargo.com/public/trackandtrace](https://tt.swisspost-cargo.com/public/trackandtrace).
-
-### Which shipments can I track on PostLogistics / Swiss Post Cargo?
-
-Swiss Post Cargo's Track & Trace covers **installation service** (*Aufstellservice*), **small consignments** (*Stückgut*) and **Swiss-Express** (*Innight* and *Day*) deliveries. Regular private letters and parcels are tracked through [Swiss Post](carrier:swiss-post).
-
-### Is an SMS from `CHPostCargo` about a delivery time slot genuine?
-
-Yes — Swiss Post Cargo's FAQ confirms that SMS messages sent by **`CHPostCargo`** come from Swiss Post Cargo when a delivery time slot needs to be confirmed.
-
-### Does Swiss Post Cargo deliver furniture and appliances on Saturdays?
-
-Yes — Swiss Post Cargo's **Installation Service** (*Aufstellservice*) delivers Monday to Saturday across Switzerland and Liechtenstein directly to your room of choice, with driver notification around 30 minutes before arrival.
-
-### How do I contact PostLogistics / Swiss Post Cargo?
-
-Swiss Post Cargo has no single central hotline; contact the relevant desk at [swisspost-cargo.com/ch-en/help-and-contact](https://www.swisspost-cargo.com/ch-en/help-and-contact) — for example Installation Service on `+41 (0) 58 386 74 74` (`aufstellservice@post.ch`), Customs on `+41 (0) 58 341 31 41`, or Swiss Post private customer service on `+41 848 888 888`.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick PostLogistics.
 
 :::sources
 - [Swiss Post Cargo: Home & Track & Trace (EN / DE)](https://www.swisspost-cargo.com/ch-en) – Swiss Post Cargo Holding Ltd / Swiss Post Cargo CH AG (Lagerstrasse 12, CH-5606 Dintikon), `tt.swisspost-cargo.com/public/trackandtrace`

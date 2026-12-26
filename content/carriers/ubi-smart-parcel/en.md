@@ -73,37 +73,7 @@ For retail e-commerce orders, contact the seller first — UBI's shipping contra
 
 ## Track a UBI Smart Parcel shipment with Peek
 
-- **An `AU` 15-character number:** Paste your number (for example `AU4829173605142`, invented) into [Peek](/). Peek shows "Checking tracking services…" and asks UBI Smart Parcel first, confirming "UBI Smart Parcel has this parcel." once UBI responds. If UBI has no scans yet, tap "Change" and pick UBI Smart Parcel under "Fits this number" (or use "Change carrier" later).
-- **A UBI tracking link:** Pasting a `shipper.ubismartparcel.com/#/ubi?trackingNos=…` link selects UBI Smart Parcel straight away.
-- **A local partner tracking number:** Paste it directly — Peek can follow the destination carrier directly, or you can pick UBI Smart Parcel manually if needed.
-
-Peek queries UBI Smart Parcel's tracking API directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), up to 100 scan rows in English, the destination country and handoff details ("Delivery with …" or "Announced to …, not received yet") when UBI's reply links a single destination carrier Peek recognises and one partner tracking number. Peek holds back future booked-flight (`LHL`) scans until their departure time passes and ignores backward partner manifest steps. UBI's tracker gives no expected delivery date. Tap "Open the UBI Smart Parcel website" to open your parcel directly on `shipper.ubismartparcel.com`, or "Get help from UBI Smart Parcel" to open UBI's contact page.
-
-While UBI has no scans for your number yet, Peek shows "Waiting for UBI Smart Parcel" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while UBI's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to UBI Smart Parcel yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect parcels or lodge claims with UBI.
-
-## Questions about UBI Smart Parcel tracking
-
-### What is UBI Smart Parcel?
-
-UBI Smart Parcel (利通智能包裹) is a cross-border e-commerce parcel network created by UBI Logistics and international delivery partners, shipping B2C orders from China to 206 countries and regions.
-
-### Who delivers a UBI Smart Parcel order once it reaches my country?
-
-UBI hands parcels off to domestic postal and courier operators after customs clearance — such as Australia Post or Aramex in Australia and Canada Post in Canada. When UBI publishes a single recognised partner carrier link and one partner tracking number, Peek extracts them automatically.
-
-### How long does UBI Smart Parcel shipping take from China?
-
-UBI's cross-border service page lists **6–8 working days** to Australia and New Zealand, **5–9 working days** to Canada and the UK, **6–9 working days** to Germany and **7–12 working days** to the United States.
-
-### Why did an Australia Post or Canada Post `SHIPPING INFORMATION RECEIVED` scan appear mid-transit?
-
-Destination carriers log an electronic pre-advice when UBI manifests the parcel ahead of arrival. It does not mean your parcel went backwards — Peek keeps the parcel in transit rather than reverting to "Label created".
-
-### How do I contact UBI Smart Parcel?
-
-Call `+86 400-017-6662` (or regional offices: Australia `+61 2 9355 3888`, Canada `+1 905 678 2257`, US `+1 310 961 9060`), or email `ubics-dlc@gotoubi.com` (`service.feedback@ubismartparcel.com` for service complaints). For retail purchases, contact the online seller first.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick UBI Smart Parcel.
 
 :::sources
 - [UBI Smart Parcel: About Us (EN / ZH)](https://en.ubismartparcel.com/about.html) – UBI Logistics cross-border B2C parcel network covering 206 countries and regions, FBU overseas warehouses, LCL ocean and UAF air freight

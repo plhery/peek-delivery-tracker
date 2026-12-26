@@ -63,35 +63,7 @@ For online orders, contact the store you purchased from first — OMGO's Terms d
 
 ## Track an OMGO Express parcel with Peek
 
-Paste your 17-character `OMGO` tracking number (for example `OMGO4829173605142`, invented) into [Peek](/). Peek shows "Detected carrier" for OMGO straight away and queries `omgoexpress.cn` directly.
-
-Peek displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered", etc.), up to 100 scan events in OMGO's newest-first order and the destination country where returned. OMGO provides no expected delivery date. Tap "Open the OMGO website" to open `omgoexpress.cn/track-package/`.
-
-While OMGO has no scans for your number yet, Peek shows "Waiting for OMGO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while OMGO's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A parcel still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to OMGO yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect parcels or resolve seller disputes.
-
-## Questions about OMGO Express tracking
-
-### What is OMGO Express?
-
-OMGO Express (`omgoexpress.cn`) is a cross-border parcel shipping and tracking service from China working with international logistics and postal partners for worldwide e-commerce deliveries.
-
-### What does `Tendered for Delivery` mean on OMGO Express tracking?
-
-On OMGO Express timelines, `Tendered for Delivery` appears after pickup in China and before export departure — it means the parcel was tendered to the export carrier, not that a local driver is delivering to your door today. Peek maps it to "In transit".
-
-### What does `Completed Unloading at Delivery Location` mean?
-
-It means the consolidated shipment was unloaded at a destination facility or delivery hub, not yet handed over to the recipient — Peek keeps it in "In transit" until final delivery is confirmed.
-
-### Why does OMGO Express say `Tracking Code not Found.`?
-
-OMGO Express has no shipment record under that code yet, or one of the 13 digits following `OMGO` was mistyped. Double-check all 17 characters with the seller, or check again later.
-
-### How do I contact OMGO Express?
-
-Email `support@omgoexpress.com` (listed in OMGO Express's Terms of Service and Privacy Policy) or check your parcel at [omgoexpress.cn/track-package/](https://omgoexpress.cn/track-package/). For online retail purchases, contact the merchant first.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick OMGO.
 
 :::sources
 - [OMGO Express: Home & Tracker (EN / ZH)](https://omgoexpress.cn/) – OMGO Express cross-border tracking portal, batch multi-number tracking, partner names (YunExpress, SunYou, Yanwen, SFC, CNE, 4PX, China Post, FedEx, Wanb Express, HuaHan Logistics, USPS, Cainiao)

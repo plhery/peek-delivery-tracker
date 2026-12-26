@@ -44,6 +44,8 @@ Colis Privé's help also names `Colis attendu par Colis Privé` (`Package awaiti
 
 ## Colis Privé delivery hours, missed deliveries and parcel shops
 
+**How long it takes.** Colis Privé advertises 24 to 48 hours across France, Belgium and Luxembourg.
+
 **France.** Colis Privé delivers between 8am and 7pm; its pages don't name the days. The parcel goes in your letterbox if it fits, into your hands if it needs a signature or to a neighbour or caretaker. Otherwise the driver leaves a notice. If the shop allows it, click "Modify my delivery" ("Convenir d'une date de présentation") in the tracking and choose a day at home between noon and 9pm, someone else at an address with the same postcode or a pickup point. If not, the parcel waits at the nearest pickup point. You have 10 working days to reschedule and 8 days to pick it up, then it goes back to the shop.
 
 Colis Privé says it has over 5,500 pickup points in mainland France ([finder](https://client.colisprive-store.com/relais)). Its outdoor lockers open with a code sent by email and text.
@@ -71,31 +73,7 @@ As listed on Colis Privé's pages:
 
 ## Tracking a Colis Privé parcel with Peek
 
-[Peek](/) needs the 12-character number and the delivery postcode. Type the number and choose Colis Privé as the carrier: a field appears for the postcode, five digits in France, four in Belgium, or L and four digits in Luxembourg. Or type the number followed by its postcode: `KL4829173648 75001` (France), `KL4829173648 B1000` (Belgium) or `KL4829173648 L4829` (Luxembourg), all invented. Keep the B or L, and Peek finds Colis Privé by itself. Links from colisprive.com or colisprive.fr can be pasted too.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes. Colis Privé's scans carry a date but no time, so the faster checks of a parcel out for delivery, up to every 2 minutes, run only on the day of the round, from 6 a.m. French time, while Colis Privé's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created" with nothing new. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of every scan, important steps only or delivery day only. It shows the status, the history, the expected delivery and, only to you, the recipient's name (under "Recipient"). Peek can't file a claim or contact Colis Privé for you.
-
-## Questions about Colis Privé tracking
-
-### What is Colis Privé, and is it becoming Paack?
-
-Colis Privé is a French parcel carrier founded in 1993 that has also delivered in Belgium and Luxembourg since 2021. On 16 October 2026 it announced it is joining [Paack](carrier:paack) under the Paack brand, rolled out gradually from January 2027.
-
-### How long does Colis Privé take to deliver, and does it deliver on Saturday?
-
-Colis Privé advertises 24 to 48 hours across France, Belgium and Luxembourg. In Belgium and Luxembourg it delivers Monday to Saturday (noon to 10pm); its French pages list 8am to 7pm without naming days.
-
-### How long does Colis Privé hold a parcel at a pickup point?
-
-8 days in France (Colis Privé says it has over 5,500 pickup points) and 8 calendar days in Belgium and Luxembourg (800 pickup points), after which the parcel returns to the sender. In France you have 10 working days to reschedule a missed home delivery.
-
-### How do I claim for a late, damaged or missing Colis Privé parcel?
-
-Use the "File a claim" button on your parcel's tracking page on colisprive.fr or colisprive.be (in Belgium and Luxembourg, within one month of delivery). For refunds or replacements, contact the online shop that sent the parcel.
-
-### What is the Colis Privé customer service phone number or email?
-
-In France, call 0 806 000 250 (Mon–Fri 9am–7pm, Sat 9am–1pm French time; no email). Belgium and Luxembourg have no incoming phone line: email suividecolis@colisprive.com (or opvolgenvanpakketten@colisprive.com) with your name, postcode and parcel number.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. Colis Privé also needs the delivery postcode. If it names another carrier, press "Change" and pick Colis Privé.
 
 :::sources
 - [Colis Privé: How do I track my package?](https://colisprive.fr/en/aide/how-do-i-track-my-package/) – number, statuses

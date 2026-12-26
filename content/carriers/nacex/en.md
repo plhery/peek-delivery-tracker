@@ -62,6 +62,8 @@ The `Solución de entrega…` lines are arrangements, not endings: the parcel mo
 
 Saturday delivery, 09:00 to 13:00, is an extra-cost service for towns with a NACEX franchise office and up to 15 km around it; the Canaries get documents only. Sundays aren't working days. You can refuse a parcel at the door by telling the courier.
 
+**How long it takes.** With NACEX 19:00 H, the parcel comes before 19:00 on the next working day across mainland Spain, Andorra, Portugal and the Balearics (before 13:00 on the second working day beyond 50 km from the franchise office), in 24 to 48 hours to the Canaries and in 2 to 5 days to the Azores and Madeira.
+
 ## NACEX parcel not arrived, late or damaged
 
 NACEX's claims are for its customer, usually the shop that contracted the shipment; any refund goes through that customer's franchise office.
@@ -86,35 +88,7 @@ As read on nacex.es and nacex.pt on 17 December 2026, NACEX's sites list these, 
 
 ## Tracking NACEX parcels with Peek
 
-[Peek](/) recognises a NACEX number from its shape: exactly four digits, a slash and eight digits. A nacex.es tracking link carrying the number or the whole shipping email works too.
-
-Peek shows the status, history, expected delivery day (the estimated date NACEX's tracking gives before delivery, except while it shows `Contacta con agencia` or `Solucionado sin OK`) and where the parcel was scanned on a map. NACEX's tracking gives a time only for the delivery; for the other steps you see just the day. Peek can't speed a parcel up or contact NACEX for you.
-
-While NACEX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day NACEX scans the parcel out for delivery, from 6 a.m. UTC, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek says "The sender hasn’t handed it to NACEX yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from NACEX" (to the contact page on nacex.es). It can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about NACEX tracking
-
-### What is NACEX?
-
-NACEX is an express courier founded in 1995 and part of the Logista group, delivering across mainland Spain, the Balearic and Canary Islands, Andorra, Portugal and the Netherlands with over 4,000 NACEX.shop points and lockers.
-
-### Is NACEX legit?
-
-Yes: its official tracking runs on nacex.es and nacex.pt, its Spain freephone is 900 100 000 and its customer-service emails end in @nacex.com (atencion.cliente@nacex.com).
-
-### What is NACEX's delivery time?
-
-With NACEX 19:00 H, delivery is before 19:00 on the next working day across mainland Spain, Andorra, Portugal and the Balearics (or before 13:00 on the second working day beyond 50 km from the franchise office), 24 to 48 hours to the Canaries and 2 to 5 days to the Azores and Madeira.
-
-### How long does a NACEX office hold a parcel?
-
-Up to 15 days at a NACEX franchise office before it returns to the sender; notify the office and collect Monday to Friday (someone else needs your signed authorisation and an ID photocopy, or your PIN).
-
-### Can I change the delivery address of a NACEX parcel?
-
-Yes, with the authorisation of the paying sender (usually the shop): free within the same franchise area, or at extra cost elsewhere. If the sender enabled Pre-Alert, its link opens My Preferred Delivery to pick another date, time slot or NACEX.shop point.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick NACEX.
 
 :::sources
 - [NACEX: Tracking and Tracing](https://www.nacex.es/irSeguimiento.do) – number parts, other references

@@ -73,33 +73,7 @@ Contacts published on [haypost.am/en/contact-us](https://www.haypost.am/en/conta
 
 ## Track a HayPost parcel with Peek
 
-For UPU S10 codes ending in `AM` (such as `RR482917367AM` or `CP482917367AM`, digits invented), [Peek](/) follows HayPost automatically as the preferred origin post, and can also track inbound S10 codes sent to Armenia once you pick HayPost. Because HayPost does not have dedicated tracking URL rules in Peek, paste the 13-character S10 number itself; if you need to select HayPost manually, tap "Change" while adding or "Change carrier" on the parcel view and choose HayPost (searching "Armenia Post" or "Հայփոստ" finds it too).
-
-Peek reads HayPost's public JSON tracking API directly in English and shows the mapped stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered"), IPS scan wording (including failure reasons and next-step notes such as `Addressee not available`), office/country location, destination country and delivery time. Armenian scans and `Send item abroad (EDI-received)` rows are dated on Yerevan time, and a foreign post's scans on their place's time zone (France's for Paris, for example); Peek shows them on your device's clock. When HayPost pre-publishes a future-dated `Send item abroad (EDI-received)` plan (often scheduled hours ahead), Peek omits that planned row until its actual time arrives. HayPost's API does not return an estimated delivery date, weight, service name, sender/recipient details or proof-of-delivery photo.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day HayPost shows `Send item out for physical delivery (Inb)`, every 2 minutes from 6 a.m. on the clock of HayPost's newest scan, while HayPost's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When HayPost's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from HayPost" link to HayPost's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can choose alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs or file an inquiry with HayPost on your behalf.
-
-## Questions about HayPost tracking
-
-### What does a HayPost tracking number look like?
-
-HayPost uses standard 13-character UPU S10 postal codes: two letters, nine digits and `AM` at the end for items posted in Armenia (for example `RR482917367AM` or `CP482917367AM`, digits invented). Inbound international mail keeps the sending country's two-letter ending.
-
-### Why did my HayPost parcel say `Return item from customs (Inb)`?
-
-That IPS status means customs cleared the item and released it back to the postal service for onward transport — it does not mean the parcel is being returned to the sender.
-
-### Can HayPost track parcels sent to Armenia from abroad?
-
-Yes. Any tracked international UPU S10 code destined for Armenia can be checked on [haypost.am/en/track-trace](https://www.haypost.am/en/track-trace) or in Peek once electronic dispatch data arrives or HayPost scans it in Armenia.
-
-### How do I contact HayPost customer support?
-
-Call `+374 10 514-514` (or `+374 10 544-444` for corporate services), email `info@haypost.am` or use the contact form on [haypost.am/en/contact-us](https://www.haypost.am/en/contact-us) or the live chat on HayPost's site.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick HayPost.
 
 :::sources
 - [HayPost: Home](https://www.haypost.am/en) – national postal operator portal

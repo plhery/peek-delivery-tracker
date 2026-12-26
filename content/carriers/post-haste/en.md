@@ -63,33 +63,7 @@ Official support and branch directories published on [posthaste.co.nz/about-us/c
 
 ## Track a Post Haste parcel with Peek
 
-The easiest way to add a Post Haste shipment in [Peek](/) is to paste the full tracking link from your dispatch email (`receiver.posthaste.co.nz/?consignmentid=CU..…` or `posthaste.co.nz/track?query=`), which Peek recognises automatically as Post Haste and uses to extract the sender's account when required. If you enter a bare ticket, charge label or consignment number (`PH48291736`, `73918462` or `KLM4829173`, invented), Peek doesn't recognise Post Haste from the number alone (it asks TNT Italy about a ticket such as `PH48291736` and Australia Post about a consignment such as `KLM4829173`), so tap "Change" while adding or "Change carrier" on the parcel screen and select **Post Haste** (searching "Post Haste Couriers" or "Posthaste" finds it too). Peek then offers an optional "Complete tracking link" field for the link in your shipping email, which names the sender's account some parcels need.
-
-Peek reads the Freightways lookup under Post Haste's name and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Delivered"), the scan wording, the suburb and region, the estimated delivery day when Post Haste gives one, and the delivery time. Scan times come as UTC instants, shown on your device's clock. When another Freightways network, such as Castle Parcels, makes the newest scan, the parcel shows "Delivery with" and that network's name.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Post Haste shows `ONBD`, every 2 minutes from 6 a.m. New Zealand time, while Post Haste's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Post Haste's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Post Haste" link to Post Haste's receiving-parcels help. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot book redelivery, grant authority to leave or contact your local Post Haste branch for you.
-
-## Questions about Post Haste tracking
-
-### What tracking numbers work with Post Haste?
-
-Post Haste tracks courier tickets/Express Packs (2–4 letters + 5–8 digits, such as `PH48291736`, invented), 8-digit charge labels (`73918462`, invented), 20-digit SSCC barcodes and customer-printed consignment numbers (`KLM4829173`, invented) — or paste the full `receiver.posthaste.co.nz` link from your shipping email.
-
-### Why won't my Post Haste customer-printed consignment number show up?
-
-Some customer-printed labels (such as Despatch IT consignments) are tied to the sender's account number. Paste the complete `receiver.posthaste.co.nz` link from your shipping notification email so the account code is included in the lookup.
-
-### What if I missed my Post Haste delivery?
-
-Post Haste normally requires someone present unless authority to leave was given. Use the online form at [posthaste.co.nz/tools/redelivery/](https://posthaste.co.nz/tools/redelivery/) with your 16-digit delivery reference, or call your local branch listed at [posthaste.co.nz/about-us/contact/](https://posthaste.co.nz/about-us/contact/).
-
-### Why does Post Haste tracking say `Delivery Handed Over` or `STAT/RZDEL`?
-
-`STAT/RZDEL` indicates a rural or non-urban delivery address, and a handover scan means the parcel has been passed to a rural delivery contractor — typically adding 2–3 business days before final doorstep delivery (`3P/D`).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Post Haste.
 
 :::sources
 - [Post Haste: Official Website](https://posthaste.co.nz/) – New Zealand nationwide courier network (Freightways Group)

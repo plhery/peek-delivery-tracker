@@ -67,23 +67,7 @@ According to [New Zealand Customs](https://www.customs.govt.nz/sending-and-recei
 
 ## Tracking Freightways Global with Peek
 
-Paste your number or your `track.fgmailconnect.co.nz` link into [Peek](/). For an `NZC` number, Peek suggests New Zealand Couriers or [DAI Post](carrier:dai-post): to see the overseas part of the trip and customs too, tap "Change" (or "Change carrier" on a parcel already added) and pick **Freightways Global**. Do the same if a `PHC` number comes up as Post Haste.
-
-Peek shows the stage, the scans and places in your time zone, the weight and, once delivered, who signed (to the parcel's owner only). The tracker gives no expected delivery date. It can show several parcels under one number; Peek follows single-parcel imports only. Tap "Open the Freightways Global website" for the tracker itself.
-
-## Questions about Freightways Global tracking
-
-### Is Freightways Global the same as Post Haste or New Zealand Couriers?
-
-No. Freightways Global handles import clearance within the Freightways Group, then hands parcels to New Zealand Couriers, [Post Haste](carrier:post-haste) or Kiwi Express Oversize.
-
-### Why does Peek suggest another courier for my `NZC` number?
-
-New Zealand Couriers and [DAI Post](carrier:dai-post) use numbers of the same shape for parcels that never went through Freightways Global. If yours came from abroad, paste the `track.fgmailconnect.co.nz` link instead, or pick Freightways Global with "Change carrier".
-
-### Why does `track.fgmailconnect.co.nz` say "No results found"?
-
-The import isn't listed yet, a digit is wrong, or the history is too old and has been removed. Check the number with the seller.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Freightways Global.
 
 :::sources
 - [Freightways Global: Parcel Import](https://freightwaysglobal.co.nz/parcel-import/) – bonded clearance, < 24 h handover, NZ Couriers/Post Haste/Kiwi Express Oversize

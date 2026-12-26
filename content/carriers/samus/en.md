@@ -17,7 +17,7 @@ SAMUS's documentation for business clients shows the number and the barcode on t
 | Number (made up) | What it is |
 | --- | --- |
 | `RD482917367LT` | Two letters, nine digits, LT: the form in SAMUS's documentation. Peek treats the ninth digit as a check digit, as on postal numbers. |
-| `RD482917360LT` | The same shape with a wrong check digit: Peek names no carrier. Check the number, or pick SAMUS yourself (see below). |
+| `RD482917360LT` | The same shape with a wrong check digit: Peek names no carrier. Check the number, or pick SAMUS yourself. |
 
 Spaces, dashes and lower case don't matter when you paste the number into Peek. On samus.lt, the result shows a "Parcel number" and a "Parcel code". If the site says `Your letter with number "…" is not found`, check the number with the sender.
 
@@ -93,41 +93,7 @@ Give the parcel number when you write. For the order itself, a return or a refun
 
 ## Track a SAMUS parcel with Peek
 
-Type the number in the box on this page and [Peek](/) asks SAMUS first. Elsewhere, Peek can't tell a SAMUS item by its number alone: two letters, nine digits and LT is a postal number to Peek. While you add it ("Checking tracking services…"), Peek asks Lietuvos paštas, which knows numbers of that shape, then tracking services. If one of them has the item, the carrier list says so; if a service names SAMUS with scans that show the item moving, Peek picks SAMUS. If none has it yet, the list says "Not found by tracking services yet. Peek will keep checking after you add it."
-
-To follow the item as SAMUS's, press "Change" and type "SAMUS" in "Search carriers". "UAB SAMUS" finds it too. It isn't listed under "Fits this number". On an item you've already added, press "Change carrier".
-
-You can also paste a link from SAMUS's Lithuanian tracker, which ends in `/siuntu-sekimas/?id=` and the number. Peek then reads the number and picks SAMUS ("Detected carrier"). A link from the English tracker, `/en/parcel-tracking/?id=`, doesn't name SAMUS to Peek: Peek reads the number only if it has the postal shape, and then treats it as a postal number. Paste the number or the Lithuanian link instead.
-
-For an item filed under SAMUS, Peek reads SAMUS's own tracker. SAMUS gives no place for its lines and no expected delivery day. When its tracker doesn't answer or doesn't know the number, Peek asks Lietuvos paštas and Chronopost, in the item's first 30 days in Peek; if one shows real progress, Peek moves the item there ("Swapped automatically from SAMUS"). Then it asks tracking services: Ship24 and 17TRACK and, for a number with a correct check digit, the Universal Postal Union's (UPU). Their history can lag behind SAMUS's own. If you left the carrier to Peek and the services name SAMUS, with scans that show the item moving, Peek names SAMUS for you. Peek's link opens SAMUS's tracker with your number, or the service's page while only a service has the item. Peek doesn't pass your IP address or country on to the services.
-
-Until SAMUS or a service knows the number, an item filed under SAMUS shows "Waiting for SAMUS". While the item is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Lithuanian time on the day SAMUS shows it out for delivery, while SAMUS's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the item still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the item has spent seven days at "Label created" with no news. When the item's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest line is four days old and the item is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the item's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from SAMUS" link to SAMUS's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact SAMUS or the sender for you.
-
-## Questions about SAMUS tracking
-
-### Why does Peek ask Lietuvos paštas about my SAMUS number?
-
-Because SAMUS numbers have the shape of Lithuanian postal numbers, and Peek can't tell them apart. Press "Change" and search "SAMUS", or paste the link from SAMUS's Lithuanian tracker.
-
-### Where is the SAMUS pickup point in Vilnius?
-
-At Žalgirio g. 92, LT-09303 Vilnius, in the inner courtyard, under the sign "Siuntų išdavimo vieta". Buses 1G, 53, 10 and 34 stop a few minutes' walk away.
-
-### How long does SAMUS keep a letter I missed?
-
-Letters stay with the courier for 14 working days after the notice, then go back to the sender. Express parcels wait at the terminal 3 days free of charge.
-
-### Can I claim from SAMUS as the recipient?
-
-No. Only the sender, or someone it authorises, can claim, within 6 months of sending. Ask the company that sent the item.
-
-### How do I contact SAMUS?
-
-Call +370 602 33354 or email info@samus.lt (paieska@samus.lt for parcels), Monday to Friday, 8:00 to 17:00 Lithuanian time.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SAMUS.
 
 :::sources
 - [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – letters and parcels, self-service

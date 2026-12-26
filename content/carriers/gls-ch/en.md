@@ -45,6 +45,8 @@ GLS's tracking for Swiss parcels is in English only, and GLS's Swiss pages list 
 
 **Who brings it.** GLS's partner for Switzerland and Liechtenstein is Swiss Post GLS, a Swiss Post unit in Basel. Swiss Post clears incoming GLS parcels through customs and delivers them, and notes that clearing them can differ from its usual process.
 
+**How long it takes.** GLS gives a figure only from Austria: 2 shipping days as standard. From elsewhere, go by the shop's estimate.
+
 **ParcelShops.** No GLS page names a GLS ParcelShop or locker in Switzerland.
 
 **Missed delivery.** GLS's Swiss pages give no rules on attempts, notification cards or Saturday delivery. If Swiss Post leaves a collection note, these are its rules for its own consignments (its collection-note page doesn't mention GLS parcels):
@@ -75,39 +77,7 @@ GLS has no Swiss hotline of its own. Its contact page points to "the website of 
 
 ## Tracking a GLS Switzerland parcel with Peek
 
-[Peek](/) asks the likely carriers about all four shapes (11 digits, 12 digits with a valid GLS check digit, 8 letters and digits with at least one letter, or 6 letters). Peek asks GLS Switzerland, [GLS Germany](carrier:gls-de) and, except for 6 letters, [GLS France](carrier:gls-fr) together, plus PostLogistics on 11 digits; then tracking services, and last other GLS networks and carriers. GLS Germany and GLS Switzerland answer for the same numbers. For an 11- or 12-digit parcel number, Peek goes by your country (your phone's region, or on the web where you connect from): in Switzerland or Liechtenstein you'll usually see "GLS Switzerland has this parcel."; elsewhere, even from the box on this page, Peek names GLS Germany ("GLS has this parcel."), which tracks Swiss parcels just as well with the Swiss postcode. For a Track ID, Peek names GLS Germany wherever you are, since GLS Germany reads Track IDs without a postcode: add the Swiss postcode in its optional "Delivery postcode" field to see the scans. Press "Change" to pick the other one. Picked by hand with "Change", GLS Switzerland accepts an 8-character Track ID of letters and digits with at least one letter, 6 letters, or an 11- to 14-digit parcel number. A pasted gls-group.eu tracking link for Switzerland names GLS Switzerland; a gls-group.eu or gls-group.com link with /EU/ or /GROUP/ tracks through GLS Germany.
-
-GLS shows its scan history only with the delivery postcode, so the "Delivery postcode" field is required: four digits, like 8000. It goes to GLS and, when needed, to tracking services; if it doesn't match the parcel, Peek says so ("GLS Switzerland didn’t find this parcel with postcode …") so you can correct it.
-
-You then see the status, each scan's town and country on a map, the expected delivery day, the weight, the delivery time and, when the parcel waits at a ParcelShop, its name and address. Peek shows a parcel at a ParcelShop as "Ready for pickup". Under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Switzerland website" link (GLS's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While GLS's own tracker answers, Peek checks about once an hour, delivery day included (every 4 hours after a failed check); after seven days without news at "Label created", it checks every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and no more than hourly on the delivery day either. If you picked GLS Switzerland by hand, or added the number from a GLS Switzerland link, and GLS still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GLS Switzerland yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." (once Peek follows the parcel on Swiss Post's tracking, as below, it adds a "Get help from Swiss Post" link to Swiss Post's help page). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-When GLS names Swiss Post as the deliverer, the parcel page says "Delivery with Swiss Post" (or "Announced to Swiss Post, not received yet" while Swiss Post has only the announcement of the parcel, with no scan of its own), and Peek can follow the parcel on Swiss Post's tracking with the same number once Swiss Post shows a scan at least as recent as GLS's latest.
-
-## Questions about GLS Switzerland tracking
-
-### How does Swiss Post GLS tracking work in Switzerland?
-
-Enter your parcel number and four-digit Swiss delivery postcode on [GLS's tracking page](https://gls-group.com/EU/en/parcel-tracking), or paste the number in the box above. Swiss Post GLS clears customs and delivers incoming GLS parcels in Switzerland and Liechtenstein; when GLS names Swiss Post as the deliverer, Peek can follow the parcel on Swiss Post's tracking with the same number once Swiss Post shows a scan at least as recent as GLS's latest.
-
-### What is GLS Schweiz (GLS Switzerland) and who delivers?
-
-GLS is General Logistics Systems, headquartered in Amsterdam and part of International Distributions Services, formerly Royal Mail Group. It has no Swiss company of its own: its partner, Swiss Post GLS in Basel, handles its parcels in Switzerland and Liechtenstein.
-
-### How long does GLS take to deliver to Switzerland?
-
-GLS gives a figure only from Austria: 2 shipping days as standard. From elsewhere, go by the shop's estimate.
-
-### Why is GLS tracking not working?
-
-Check the postcode first: GLS shows no scan history until you enter the delivery postcode. Also check for a wrong or missing digit; old gls-group.com/CH/ addresses lead to an error page.
-
-### Is GLS legit?
-
-Yes, but fake messages use its name: see the warning above.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. GLS also needs the delivery postcode. If it names another carrier, press "Change" and pick GLS Switzerland.
 
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – numbers, postcode, English only

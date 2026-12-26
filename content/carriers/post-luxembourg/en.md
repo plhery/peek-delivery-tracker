@@ -88,39 +88,7 @@ POST's channels for post and parcels, from its contact page:
 
 ## Tracking POST Luxembourg parcels with Peek
 
-For a number ending `LU` with a valid check digit, [Peek](/) asks POST Luxembourg and shows "POST Luxembourg has this parcel." when POST knows the number, or "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit POST isn't asked, and its lookup refuses the number even if you pick POST with "Change": check the number. A post.lu Track and Trace link or a trackandtrace.lu link with the number always names POST Luxembourg.
-
-A parcel from abroad stays with its foreign post, but POST's lookup takes it: pick "POST Luxembourg" with "Change", or paste a post.lu link. Peek also asks POST by itself when the post abroad names POST or, for a postal number with a valid check digit, reports Luxembourg as the destination, or reports none or doesn't answer while Peek places you in Luxembourg. It switches to POST, keeping the history from abroad, once POST shows a dated scan at least as recent as the foreign post's latest.
-
-POST's scans carry a day but no time: Peek lists POST's own history, each scan under its day, in POST's order. There's no expected delivery day, no pickup point and no weight.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Luxembourg time on the day POST shows `Item out for delivery`, while POST's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from POST Luxembourg" link to POST's postal services help page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about POST Luxembourg tracking
-
-### How long does POST Luxembourg take to deliver?
-
-Within Luxembourg, parcels generally take two or three days. For international items POST guarantees no times, except express items sent with DHL.
-
-### Is the POST Luxembourg helpline open 24 hours?
-
-POST's pages disagree. Its contact page gives the post and parcels line Monday to Friday, 8:00 to 17:00 Luxembourg time, and round-the-clock hours to telecom only; some of its parcel help pages show the same numbers as open 24/7.
-
-### Can I track an ordinary letter with POST Luxembourg?
-
-No. Only registered mail, parcels and items with a FollowMe label have a tracking number.
-
-### Can I track an international parcel with POST Luxembourg?
-
-Yes, if it has a tracking number. For an item you sent abroad, POST's tracking also shows steps the destination post reports, such as `Arrival at inward office of exchange`.
-
-### How long does POST Luxembourg hold a parcel at a PackUp station or post office?
-
-POST keeps a parcel or registered letter for 15 days at a sales outlet (seven days for legal documents). A PackUp Point keeps a parcel up to 15 days, and a PackUp 24/24 parcel station seven days.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick POST Luxembourg.
 
 :::sources
 - [POST Luxembourg: Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) – tracking page

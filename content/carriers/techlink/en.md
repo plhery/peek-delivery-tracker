@@ -79,35 +79,7 @@ For anything about your order, the seller is the one to ask. For a delivery prob
 
 ## Track a Techlink parcel with Peek
 
-[Peek](/) names Techlink straight away for a ZHPHD number: no other carrier in its catalog uses that shape. There's no Techlink link to paste, as its tracking page doesn't put the number in its address.
-
-Peek reads Techlink's own tracker, the same one its tracking page uses, and shows the status, each scan with its country, and the destination country. Techlink's own scans, in China, and any scan abroad that opens with a centre's name in brackets (`【…】`) are read on China's clock; J&T Express Australia's scans of a parcel to Australia on Sydney's, whichever state the depot is in; any other scan on the clock of its country. Peek shows each in your device's time zone. Techlink gives no expected delivery date, weight or service name, so Peek shows none.
-
-When Techlink's record holds the delivering carrier's number, Peek looks at its shape. An international postal number (two letters, nine digits, two letters) points to the post of the destination country; a number only one carrier in Peek's catalog uses points to that carrier. When Peek reads that carrier's own tracking, it asks it and switches to it once it shows progress as recent as Techlink's. The parcel keeps its ZHPHD number and shows the other one with it. Otherwise Peek stays on Techlink's tracker, whose lines seen so far end at `Arrive at the destination airport` or a few steps later, in the destination country: expect its history to end there.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it goes out for delivery while Techlink's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. For notifications, choose "Every scan", "Important steps" or "Delivery only". It can't contact Techlink or the seller for you.
-
-## Questions about Techlink tracking
-
-### What is Techlink?
-
-Techlink is 智禾国际物流(深圳)有限公司, Zhihe International Logistics (Shenzhen), a company that ships parcels from China for online sellers, with small-parcel lines to Europe and America. Its site is www.techlinksz.cn.
-
-### What is a ZHPHD tracking number?
-
-A Techlink waybill: ZHPHD, six digits that read as a date, six more digits and ML. Track it on Techlink's tracking page or in Peek, which recognises it at once.
-
-### Who delivers Techlink parcels?
-
-A carrier in your country that Techlink doesn't name; in Italy, its tracking has passed on iMile's scans, in the United States YWE's, and in Australia J&T Express Australia's, which takes parcels over after the flight. Its tracker can hold that carrier's number without the name, so ask the seller which carrier it is, or let Peek follow the number when its shape gives the carrier away.
-
-### Why has my Techlink tracking stopped?
-
-The scans seen on Techlink's tracker so far end when the flight lands in your country (`Arrive at the destination airport`) or a few steps later, at a hub or sorting centre there or on the way between two facilities (`In transit, it is currently in transit to the next facility`); for some parcels Techlink also passes on the delivering carrier's scans, up to `Parcel is out for delivery.`, the delivery or a failed delivery. What happens after the handover shows on the local carrier's tracking, so ask the seller for that carrier and its number, and contact the seller if the parcel is late.
-
-### How do I contact Techlink about a missing or delayed parcel?
-
-Contact the seller or marketplace you bought from, or the local delivery carrier once you know which one has the parcel. Techlink's site lists no phone number, email address, chat or office address, and publishes no claim process for recipients.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Techlink.
 
 :::sources
 - [Techlink: 智禾官网 (home)](http://www.techlinksz.cn/) – company name, small-parcel lines to Europe and America, Amazon, Walmart, TK and independent shops, DDU and DDP door-to-door, customs clearance abroad and the 2023 company, delivery accounts at destination, contact link with no target

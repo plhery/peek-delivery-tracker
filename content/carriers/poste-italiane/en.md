@@ -63,6 +63,8 @@ The notice or SMS gives the last day; Poste's pages give between 3 working days 
 
 ## Poste Italiane lost, late or damaged parcel
 
+**How long it takes.** Poste lists about 4 working days for shop parcels sent via Crono, 1 to 2 for Crono Express and 1 to 4 after posting for Poste Delivery Express. Saturdays don't count: Saturday delivery is a paid option on Poste Delivery Business Express.
+
 Poste's pages say nothing about tracking that stops moving. Start with the shop, which holds the contract with Poste; see [tracking that isn't updating](guide:tracking-not-updating).
 
 Sender and recipient may both complain, but compensation goes to the sender unless it formally waives it to you, so for an online order the shop is the quicker route. For a parcel from abroad, Poste advises the sender to contact the post of the country it left from. Point out damage at delivery: accept the parcel with a "consegna cautelare" form, or refuse it.
@@ -82,41 +84,7 @@ As read on poste.it on 17 December 2026, Poste Italiane's channels are:
 
 ## Tracking Poste Italiane parcels with Peek
 
-[Peek](/) names Poste Italiane straight away for `RA`, `JF`, `EF`, `EG`, `GF`, `JG` or `LF` and 11 digits; `1UW`, `3UW` or `8UW` and 10 letters or digits; `2IMA` and 10 digits; `2IVC`, 4 digits, a letter or digit and 5 digits; `5P` and 11 letters or digits; `1P`, 2 digits, a letter and 8 digits; `JJITA` and 13 letters or digits; `F`, 3 digits, `D` and 8 digits; and 13-character postal numbers ending in `IT` that start with `C`, `E`, `L` or `R` (with a valid check digit) or `ZA`/`ZC`. A digits-only `5P` code that passes [La Poste](carrier:la-poste)'s check digit is asked of both carriers at once: Peek names the one that knows it, and if both do, you choose yours. Other valid `IT` postal numbers and `X`-prefix `IT` numbers (outside Chronopost's `XR`/`XT`/`XU`/`XW`/`XY` prefixes) are asked of Poste Italiane, which Peek names when it knows them. Codes of 6 digits, a letter and 6 digits (SDA-style, such as `482917A365428`) and `D` + 5 digits + a letter + 6 digits are asked of Poste Italiane alone; other SDA-style codes are asked of Poste Italiane together with AliExpress / Cainiao or [Sengi Express](carrier:sengi-express).
-
-Twelve-digit codes passing Poste Italiane's check digit are asked of Poste Italiane and the other carriers that use the shape, [BRT](carrier:brt) among them when you look it up from Italy; if Poste Italiane alone knows it, Peek names it, and if another carrier knows it too, you choose yours. Typing a shared shape in the box on this page asks Poste Italiane straight away too, or you can choose Poste Italiane with "Change" or "Change carrier". Tracking links from poste.it and sda.it that carry the code work too.
-
-Peek reads Poste Italiane directly (and falls back to a browser when needed), showing the status, the newest 20 scans with their post office or town on a map, the expected delivery day when Poste gives one, and import charges when Poste lists them. Exact times are shown in your own time zone; the history ends with "Times are in your time zone: …".
-
-When Poste gives a recipient address, its town ends the route on the map for the parcel's owner (hidden on shared links); "Recipient" shows only when signed in to a Peek account, never on shared links or without an account. An unknown code and one too old to track both show as not found. When Poste's scans show a valid 13-character postal number ending in `IT` (such as `RR…IT`, `CW…IT` or `ZC…IT`) going abroad, Peek also checks it with the carrier delivering it there, such as Royal Mail, USPS or DHL, and switches to that carrier when it has newer scans.
-
-While Poste Italiane's own tracker answers, Peek checks hourly, and up to every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on; those checks step up to every 10 minutes from 6 a.m. Italian time on the day it is out for delivery. After a failed check it waits an hour. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a carrier abroad takes over, its pace applies.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Poste Italiane yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Poste Italiane" (to Poste Italiane's Italian help centre; once Peek follows a delivering carrier abroad, the label and link switch to that carrier when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Poste Italiane for you.
-
-## Questions about Poste Italiane tracking
-
-### Where is my Poste Italiane package and what do the Italian statuses mean?
-
-Check the newest scan in Cerca Spedizioni (or above in Peek): `In transito` means moving between Poste's centres, `In consegna` means handed to the courier for delivery, and `disponibile per il ritiro dal giorno lavorativo successivo alla data indicata` means it is ready at a post office or Punto Poste from the next working day.
-
-### How long does Poste Italiane take to deliver?
-
-Poste Italiane lists about 4 working days for shop parcels sent via Crono, 1 to 2 working days for Crono Express, and 1 to 4 working days after posting for Poste Delivery Express.
-
-### Why is my Poste Italiane parcel stuck in customs (`In attesa di sdoganamento`)?
-
-`In attesa di sdoganamento` means Italian customs is checking an item from outside the EU and may ask for documents. Poste Italiane also warns that technical problems are currently slowing customs clearance for non-EU shipments, with no fixed clearance estimate yet.
-
-### Does Poste Italiane deliver on Saturday or use parcel lockers?
-
-Standard delivery times exclude Saturdays (Saturday delivery is a paid option on Poste Delivery Business Express). For collection, you can choose a Punto Poste shop or touchscreen locker at checkout and pick up using the PIN Poste sends by SMS or email.
-
-### How do I call or contact Poste Italiane from abroad in English?
-
-From abroad or a mobile phone, call +39 06 4526 3160 (Monday to Saturday, 8am to 8pm, excluding holidays; operator rates apply). You can also email assistenza.spedizioni@posteitaliane.it or use the English [Contact us](https://www.poste.it/assistenza/scrivici-en) form.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Poste Italiane.
 
 :::sources
 - [Poste Italiane: FAQ Spedizioni e consegne](https://www.poste.it/assistenza/faq-spedizioni-e-consegne/) – code, notice, delegation, appointment, parcels from abroad

@@ -78,35 +78,7 @@ DPD Ireland's contact pages list no central customer-service phone number or ema
 
 ## Tracking DPD Ireland parcels with Peek
 
-[Peek](/) reads DPD Ireland's own tracker, with no account or postcode. It shows each scan in DPD's words with the depot that made it, under a headline in its own words ("Out for delivery", "Delivered"). Once the parcel is on the van, DPD's delivery window becomes the expected delivery, and a delivered parcel shows the time of DPD's delivery scan. Scans from DPD networks abroad have no time zone: Peek reads them on the clock of the scan's place and lists them with the rest of DPD Ireland's history; under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the DPD Ireland website" link (DPD Ireland's tracking page for that consignment number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While DPD Ireland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans it out for delivery, those 10-minute checks step up to every 2 minutes from 6 a.m. Irish time, or from half an hour before DPD's delivery window opens if that is later; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, and every 3 hours after a quiet day; on the day the parcel is out for delivery, up to every 15 minutes while you have it open in Peek or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If DPD Ireland still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to DPD Ireland yet." instead of a quiet-parcel note. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day. At "Received by carrier" or "In transit" it adds the note "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from DPD Ireland" link to DPD Ireland's parcel tracking support page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-A 9- or 10-digit number fits DPD Ireland, and other carriers too. When you track from Ireland, Peek asks DPD Ireland about it: on 10 digits together with [Packeta](carrier:packeta), and with [DHL Express](carrier:dhl-express) too when DHL's check digit fits (DHL Express is then named if both know the number). If they all miss, Peek asks tracking services, then [Jadlog](carrier:jadlog) on 9 digits or [Cargus](carrier:cargus) on 10 digits starting `1` as a last resort. Outside Ireland, Peek doesn't ask DPD Ireland by the number's shape alone; it does when you type the number in the box on this page or when a tracking service names DPD Ireland. Otherwise press "Change" and pick "DPD Ireland" (searching Interlink Ireland finds it too), or paste a DPD Ireland tracking link from dpd.ie holding the consignment number, which names DPD Ireland straight away. Typed anywhere but this page's box, a 14-digit DPD parcel number goes to DPD's other networks rather than DPD Ireland (some of them hand the parcel to DPD Ireland once it reaches Ireland), though picking DPD Ireland by hand accepts 9- or 10-digit consignment numbers and 14-digit DPD parcel numbers alike.
-
-## Questions about DPD Ireland tracking
-
-### Why is my DPD Ireland tracking number not working?
-
-Enter only the 9 or 10 digits with no spaces—14-digit numbers belong to DPD UK or another DPD network. If tracking returns `We couldn't locate the consignment number.`, the parcel may not have reached a sorting hub yet or the number is over six months old.
-
-### How long does DPD Ireland take to deliver, and what is Predict?
-
-DPD Ireland offers next-day delivery across Ireland and next-day or two-day services to the UK. On delivery day, Predict sends a one-hour time slot by email or text with live van tracking and stop count.
-
-### How do DPD Ireland customs charges (€3 duty and €2 fee) work?
-
-For non-EU parcels (including Great Britain, excluding Northern Ireland), Revenue applies €3 customs duty per kind of product up to €150 (since 1 July 2026) and a €2 Union handling fee per kind of product (since 1 November 2026). If unpaid at checkout, DPD emails or texts a request from dpd.ie naming the sender and returns the parcel if unpaid after 5 working days.
-
-### What if my DPD Ireland parcel is late, missing or damaged?
-
-Under Ireland's CCPC rules, the shop is responsible for delivery (within 30 days if no date was agreed) and must claim from DPD—DPD Ireland's terms require the sender to notify loss or damage within 7 days and submit a claim within 21 days.
-
-### Does DPD Ireland have a customer service phone number?
-
-dpd.ie lists no central phone line: use the "Ask Our Team a Question" form or chatbot (Mon–Fri 8am–6pm, Sat 8am–10:30am Irish time), or look up the local depot's direct phone number in the Depot Finder.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DPD Ireland.
 
 :::sources
 - [DPD Ireland: Track Parcels in Realtime](https://www.dpd.ie/track-my-parcel/) – parcel number, notifications, one-hour window, deliver anyway, address change, reschedule, Pickup points, chatbot

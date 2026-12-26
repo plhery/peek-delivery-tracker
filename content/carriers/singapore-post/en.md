@@ -15,7 +15,7 @@ A SingPost number has 13 characters in the [international postal format](guide:t
 | Shape (invented) | What it is |
 | --- | --- |
 | `RA482917367SG` | Two letters, nine digits and `SG`: an item SingPost numbered. SingPost's own examples start with RA or SM; `SG` at the end is what counts. |
-| `CNSGS4829173640` | `CNSGS` and ten digits: a shape Peek links to Singapore Post, though not by its shape alone (more below). |
+| `CNSGS4829173640` | `CNSGS` and ten digits: a shape Peek links to Singapore Post, though not by its shape alone. |
 
 A number ending in other letters, such as `DE`, comes from another country's post. Ordinary mail has no number. Can't find yours? See [how to find a tracking number](guide:find-tracking-number).
 
@@ -68,6 +68,8 @@ Outside the EU, your own country's rules apply. More in [parcels held at customs
 
 ## Singapore Post tracking not updating, lost or returned
 
+**How long it takes.** SingPost's estimates from Singapore to major cities: 2 to 9 working days for Speedpost Express International, 3 to 14 for Speedpost Priority International, 3 to 11 for Speedpost Saver International and 3 to 15 weeks for Speedpost Economy International.
+
 **Quiet after it left Singapore.** After `Despatched to overseas`, follow the destination post's tracking with the same number, and allow time for customs. More in [why tracking stops updating](guide:tracking-not-updating).
 
 **Lost or damaged.** Claim through SingPost's online enquiry form within 30 days from the date of sending, with the tracking number, the sender's and recipient's details, and a description and value of the item. SingPost pays up to the declared value, capped at S$150 for Speedpost International and S$68 for Speedpost Saver International. For an online order, tell the shop too: see [lost parcels](guide:lost-parcel).
@@ -87,43 +89,7 @@ As read on 18 December 2026, SingPost's published channels are:
 
 ## Track a Singapore Post parcel with Peek
 
-[Peek](/) recognises two letters, nine digits and `SG` as Singapore Post straight away when the check digit is right (except numbers starting `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`, which Chronopost uses too: Peek asks Chronopost and tracking services about those), and shows it with "Detected carrier"; "Change" (or "Change carrier" once added) picks another carrier. With a wrong check digit, Peek says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed". Tracking links from singpost.com that carry the number work too. Peek can track only numbers of 8 to 30 letters and digits at Singapore Post; for any other number it says "Singapore Post doesn’t issue numbers like this one".
-
-A `CNSGS` + 10-digit number (`CNSGS4829173640`, invented) isn't named Singapore Post by its shape alone: Peek checks tracking services ("Checking tracking services…") and confirms "Singapore Post has this parcel." when a tracking service finds it with Singapore Post. While none has it, the line under the number says "not found yet · Peek keeps checking"; choose Singapore Post with "Change" to have Peek ask SingPost itself.
-
-Filed under Singapore Post before its first scan, a parcel shows "Waiting for Singapore Post". If SingPost still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Singapore Post yet."
-
-Peek shows each scan in SingPost's English wording, with its place, filing the wordings in the table above under its own stages, such as "In transit" or "At customs". While Singapore Post's own tracker answers, "Open the Singapore Post website" opens the parcel on singpost.com. Speedpost scans come without a time zone, so Peek dates each on the clock of the place it names, or of the scans around it (the destination's once a scan says the item has arrived), else on Singapore time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
-
-When SingPost names the destination country, or names none and you track from outside Singapore, Peek also asks that country's post with the same `SG` number: [DHL](carrier:dhl) in Germany, [La Poste](carrier:la-poste) in France, [Poste Italiane](carrier:poste-italiane) in Italy, [Correos](carrier:correos-spain) in Spain, [PostNL](carrier:postnl) (only with your delivery postcode), [bpost](carrier:bpost), [Austrian Post](carrier:austrian-post), [Swiss Post](carrier:swiss-post), [Poczta Polska](carrier:poczta-polska), [CTT](carrier:ctt) in Portugal, [PostNord](carrier:postnord) in Sweden and Denmark, [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post), [USPS](carrier:usps), [Canada Post](carrier:canada-post) and [Australia Post](carrier:australia-post). It switches to that post once it shows fresh scans, and keeps SingPost's history. The other way round, Singapore as a parcel's destination isn't enough for Peek to ask Singapore Post: it does when the carrier bringing the parcel names SingPost as the one delivering it, as Janio can.
-
-While Singapore Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Singapore Post shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Once your post takes over, its own cap applies (Royal Mail is checked hourly, PostNL and USPS up to every 30 minutes, Austrian Post hourly and up to every 20 out for delivery, Poste Italiane up to every 30 minutes and up to every 10 out for delivery — including through tracking services).
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on (subject to any longer cap on a delivering post). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Singapore Post" link to SingPost's support page; once Peek has switched to your post, the link names that post. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact SingPost, your post or the shop for you.
-
-## Questions about Singapore Post tracking
-
-### Who delivers Singapore Post (SingPost) parcels overseas?
-
-SingPost is Singapore Post Limited's short name, and its numbers end in `SG`. After `Despatched to overseas`, the destination country's national post takes over delivery — track the same `SG` number on that post's website (such as Royal Mail, USPS, DHL in Germany, La Poste or Poste Italiane).
-
-### Why is my Singapore Post tracking not updating?
-
-Once the latest scan says `Despatched to overseas`, the parcel has left Singapore and the next scans come from the destination post, which may not update in real time while the item is in transit or at customs. A newly posted item may also show no details until SingPost processes it; ordinary mail has no tracking number.
-
-### What does "Held by Custom" mean on SingPost tracking?
-
-Customs is holding the item. For parcels arriving in Singapore, SingPost holds items awaiting GST or duty payment and sends a notice with 14 days to pay (plus a S$10.90 handling fee). For parcels sent from Singapore abroad, your own country's customs is inspecting or assessing the shipment: see [parcels held at customs](guide:customs).
-
-### How long does Singapore Post take to deliver internationally?
-
-SingPost's published estimates from Singapore to major cities are 2 to 9 working days for Speedpost Express International, 3 to 14 working days for Speedpost Priority International, 3 to 11 working days for Speedpost Saver International, and 3 to 15 weeks for Speedpost Economy International.
-
-### How do I contact Singapore Post (SingPost) customer service?
-
-Call 1605 in Singapore or +65 6845 4545 from abroad (Monday to Friday 8:30am to 6pm, Saturday 8:30am to 1pm Singapore time), or submit the [Make an Enquiry](https://www.singpost.com/support/make-enquiry) form with your tracking number. Claims for lost or damaged items must be submitted within 30 days of sending.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Singapore Post.
 
 :::sources
 - [Singapore Post: Track Your Item](https://www.singpost.com/track-items) – tracker, scan order, reasons, no-result message

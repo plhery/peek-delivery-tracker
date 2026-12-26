@@ -47,17 +47,7 @@ Because PasarEX clears cross-border imports directly as a customs broker before 
 
 ## Tracking PasarEX with Peek
 
-Paste an `AMZPSR` + 9-digit number (for example `AMZPSR482917360`, invented) or a tracking.pasarex.com link (`/` or `/tracking` with `awb=`) into [Peek](/), which follows more than 5,500 carriers. Peek recognises both at once as PasarEX from the number's shape or the link alone — without checking tracking services — and queries PasarEX directly. For any other PasarEX guide number (6 to 30 letters and digits with at least one digit), Peek can't tell PasarEX from the shape: it may still find it through a tracking service, but to be sure, tap "Change" (or "Change carrier") and pick PasarEX yourself.
-
-PasarEX's tracker requires an interactive verification step on each lookup, which Peek handles automatically. Peek reads every scan's wording, city and time and lists them newest first rather than by PasarEX's headings. PasarEX gives local times without an offset: Peek dates each on its city's zone (New York time for Miami, Bogotá time for Bogotá, Medellín and Cali, and Santiago, Panama or Barbados time for those places), a scan without a city on its neighbour's, else on Bogotá time, and shows every scan on your device's clock. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. PasarEX's tracker does not publish an estimated delivery date, weight, or proof of delivery. Once PasarEX's own tracker answers, "Open the PasarEX website" under the number opens the tracking.pasarex.com link you added the parcel from when there is one, or tracking.pasarex.com/?awb=… otherwise; while only a tracking service has answered, the link opens that service's site (such as "Open the 17TRACK website").
-
-Peek maps PasarEX's scan sentences into clear progress stages: "Label created" for manifest receipt before physical arrival, "In transit" from consolidated import reception through customs release, warehouse intake and domestic transit (PasarEX's wording jumps straight from manifest receipt to consolidated import arrival rather than posting a separate "Received by carrier" scan), "At customs" while inside customs processing, "Out for delivery" when the parcel leaves on the local route, "Delivery attempted" when no one was at home, and "Delivered" upon final delivery.
-
-While PasarEX has no record yet, Peek shows "Waiting for PasarEX" and keeps checking; after two days not found, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. Peek checks PasarEX at most once an hour, after a failed check too, whether or not you have the parcel open and on the out-for-delivery day as well. After seven days without news at "Label created", it checks every 6 hours. When PasarEX's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, and every 3 hours after a quiet day. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a new scan on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date — for example "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." (after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."). On "Label created", neither quiet note appears: after 24 hours, Peek says "The sender hasn’t handed it to PasarEX yet." PasarEX has no help page linked in Peek.
-
-Choose "Every scan", "Important steps" or "Delivery only" in Peek's alert settings to control which updates notify you. Peek monitors tracking status only and can't contact PasarEX or the seller for you.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick PasarEX.
 
 ## Contacting PasarEX
 
@@ -68,28 +58,6 @@ As read on pasarex.com on 15 December 2026, PasarEX publishes phone lines and em
 - **Panama ([pasarex.com/pa](https://pasarex.com/pa/)):** +507 836 0399; email pagestionpe@pasar.net and pqr@pasar.net
 - **Barbados:** +1 246 4370277, +1 305 7042435
 - **Company overview:** [PasarEX Colombia](https://pasarex.com/co/) and [Nosotros](https://pasarex.com/co/nosotros/)
-
-## Frequently asked questions about PasarEX tracking
-
-### What is an `AMZPSR` tracking number?
-
-`AMZPSR` followed by 9 digits (15 characters, such as `AMZPSR482917360`, invented) is an Amazon tracking number looked up on PasarEX's tracker. No other carrier in Peek shares this shape, so Peek recognises it as PasarEX at once without checking tracking services (other PasarEX guide numbers need manual selection or a tracking.pasarex.com link).
-
-### Why does my PasarEX parcel say `Orden de pedido recibida - paquete no arribado`?
-
-It means PasarEX has received the electronic manifest before the physical package reaches its destination import hub (such as Bogotá). Tracking updates again once `Carga consolidada para importación recibida` / `Reception of consolidated cargo in import.` posts.
-
-### Why does Peek refresh PasarEX hourly instead of every few minutes?
-
-PasarEX's tracker asks for a reCAPTCHA check at every lookup, so Peek asks it at most once an hour, even on the delivery day.
-
-### How long do I have to file a damage or PQR claim with PasarEX in Colombia?
-
-Under CRC Resolution 5050/2016 and Law 1369/2009 published on [pasarex.com/co/soporte](https://pasarex.com/co/soporte/), recipients have **5 business days** after delivery to file spoliation or damage claims, while senders have 10 calendar days (domestic) or 6 months (international) for loss or damage. PasarEX normally resolves PQRs within 15 business days.
-
-### How do I contact PasarEX customer service?
-
-In Colombia, call +57 601 384 7000, +57 601 390 6000 (Bogotá PQR line) or +57 601 291 6500, or email sac@pasar.net (pqr@pasar.net for PQRs). In Chile call +56 2 2571 7500 (clgestionpe@pasar.net), in Panama +507 836 0399 (pagestionpe@pasar.net), and in Barbados +1 246 4370277 or +1 305 7042435.
 
 :::sources
 - [PasarEX Colombia](https://pasarex.com/co/) – services, countries served, Miami logistics centre, multimodal routes from China

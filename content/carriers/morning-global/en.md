@@ -97,35 +97,7 @@ Morning Global gives no opening hours. Its tracker asks you to give your trackin
 
 ## Track a Morning Global parcel with Peek
 
-[Peek](/) doesn't name Morning Global from a BR…MG or BS…MG number alone. Paste it all the same: Peek follows more than 5,500 carriers. It checks the number ("Checking tracking services…") and says "Morning Global has this parcel." when Morning Global's tracker knows it. A www.morninglobal.com tracking link with `tracking_number=` or `ydh=` files the parcel under Morning Global at once ("Detected carrier"). If Peek doesn't find it, tap "Change" and pick Morning Global under "Fits this number" or "All carriers", or use "Change carrier" on a parcel you've already added.
-
-Peek reads Morning Global's own tracker by the number alone, with no postcode. It shows the status, each line with its place, the destination country and the delivery time. It reads a line's time on the UTC offset given beside the country, a line without one on the clock of its place, a neighbouring line's or Hong Kong's, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. When the result comes from Morning Global's own site, "Open the Morning Global website" opens the parcel on morninglobal.com (or on the Morning Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
-
-As Morning Global names no delivering partner, Peek follows the parcel on Morning Global's tracker to the end, even when a `BR…MG` number also passes the check digit postal numbers carry: it doesn't ask your country's post about it.
-
-Peek checks at most once an hour, out for delivery too, and waits 2 hours after a failed check. After seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only": "Important steps" covers `Customs Clearance Begins`, `Out for Delivery` and `Delivered`. It can't contact Morning Global or the shop for you.
-
-## Questions about Morning Global tracking
-
-### Is Morning Global a legitimate courier?
-
-Yes. Morning Global, founded in 1987, is the international division of Morning Express Group, a Hong Kong courier group, with its global headquarters in Hong Kong and its own operations in 14 countries, it says. It ships for brands, retailers and marketplaces.
-
-### How do I track a Morning Global (BR…MG) parcel?
-
-Paste the tracking number the shop gave you in the box above, or type it on Morning Global's Trace & Track page (which takes up to 20 numbers at once, separated by commas). If Peek doesn't recognise a different format automatically, tap "Change" and choose Morning Global.
-
-### What does "Handed Over for Delivery" mean on Morning Global?
-
-Morning Global has handed the parcel to the partner that delivers it in your country, after customs. It isn't on a delivery van yet: `Out for Delivery` follows, sometimes after lines from the partner's sorting centre.
-
-### Who delivers Morning Global parcels in the US, UK, Canada or Australia?
-
-Morning Global lists the UK and the US among its self-operated locations (with regional headquarters in London and Los Angeles), Canada among its key locations and Australia in its partner network, though its website and tracker do not name the individual delivery partner. Ask the shop or Morning Global's support for that partner's number.
-
-### How do I contact Morning Global customer service?
-
-Email cs.mgus@morninglobal.com (+1 888 981 8688) in the US, cs.mgeu@morninglobal.com (+44 20 7019 9035) in the UK, cs.mghk@morninglobal.com (+852 3669 6360) in Hong Kong and Macao, or cs.mgworldwide@morninglobal.com (WhatsApp +1 (479) 777 3307) elsewhere, with your tracking number. About your order, ask the shop first.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Morning Global.
 
 :::sources
 - [Morning Global: Trace & Track](https://www.morninglobal.com/trace-track/) – tracker, up to 20 numbers, Shipment Journey, Estimated Delivery, Reference, Signed By, not-found message, support with the tracking number

@@ -45,7 +45,7 @@ DPD's tracker answers in Romanian or English; its Romanian scans come in an olde
 
 ## DPD delivery in Romania: Smart Control, offices and lockers
 
-**When.** DPD Standard delivers anywhere in Romania within 1 to 2 working days. You pay any cash-on-delivery amount to the courier, in cash or, in urban areas, by card.
+**When.** DPD Standard delivers anywhere in Romania within 1 to 2 working days. DPD's terms allow up to 7 calendar days for places with fixed visit days. You pay any cash-on-delivery amount to the courier, in cash or, in urban areas, by card.
 
 **Smart Control.** Before delivery, DPD sends an SMS with the delivery date and a Smart Control link. It's free, and from it you can confirm or change the address, see where your parcel is, send it to a DPD warehouse, office, locker or DPD Shop, or postpone delivery to the next working day. Redirection is free within the same city. Delivery is contactless: the electronic signature is no longer required. DPD may check who you are with your ID and a PIN sent by SMS or email.
 
@@ -88,31 +88,7 @@ DPD doesn't say whether its staff speak English.
 
 ## Tracking a DPD Romania parcel with Peek
 
-Paste the 11-digit waybill in [Peek](/). Other carriers share that shape, so Peek asks the likely ones, by your country (your phone's region, or on the web where you connect from). It asks the other carriers and tracking services first, then DPD Romania, and you'll see "DPD Romania has this parcel." when DPD knows the number. If you see "not found yet · Peek keeps checking", press "Change" and pick DPD Romania, or use "Change carrier" on a parcel already added. Paste it all the same: Peek follows more than 5,500 carriers. Links from tracking.dpd.ro or services.dpd.ro/tracking with `shipmentNumber=`, and from dpd.com/ro/ or dpdgroup.com/ro/ with `parcelNumber=`, work too.
-
-Peek asks DPD for its English tracking and shows the status, the history in DPD's words with each scan's town (and country), the expected delivery date while the parcel is on its way, with the time window when DPD's Predict message gives one, and the delivery time. DPD gives no weight or sender.
-
-When DPD hands a parcel to [ACS Courier](carrier:acs-courier) for the last leg, to Cyprus for example, it names ACS and the ACS number. If that number has ten digits, as ACS's vouchers do, Peek asks ACS with it and follows ACS once it has a scan as recent as DPD's latest. Until then, or for a number of another shape, Peek follows DPD, and the parcel's card already names ACS and shows its number.
-
-While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes, and every 2 minutes (every 5 when a check opens a browser) on the day DPD scans it out for delivery: from 6 a.m. Romanian time or, when DPD's Predict message gives a window, from half an hour before it opens, whichever is later, while DPD Romania's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). It notifies you as you choose: "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day and a "Get help from DPD Romania" link. To change the delivery, use Smart Control.
-
-## Questions about DPD tracking in Romania
-
-### How long does DPD take to deliver in Romania?
-
-1 to 2 working days with DPD Standard. DPD's terms allow up to 7 calendar days for places with fixed visit days.
-
-### How long does DPD keep a parcel at an office or locker?
-
-7 calendar days at an office, 5 at a Parcel Shop, 3 in a locker, and 5 at a DPD point after two missed deliveries. Then it goes back to the sender.
-
-### Can I track a DPD Romania parcel in English?
-
-Yes. DPD's tracker has an English version, and Peek shows DPD's English wordings.
-
-### What is the DPD Romania phone number?
-
-031 824 90 90 for parcels within Romania and 031 824 90 32 for international ones, Monday to Friday, 8:30 am to 4:30 pm Romanian time.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DPD Romania.
 
 :::sources
 - [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – waybill number, tracker

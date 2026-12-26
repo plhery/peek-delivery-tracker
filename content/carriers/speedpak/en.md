@@ -90,39 +90,7 @@ eBay prints the same email and hours, in China Standard Time, on a page for sell
 
 ## Track a SpeedPAK parcel with Peek
 
-[Peek](/) recognises a SpeedPAK number (`ES`, `EE` or `EX`, then 13 digits, then 13 letters or digits) straight away and names SpeedPAK. Links from orangeconnex.com or orangeconnex.cn with the number inside can be pasted too. It shows the status, the history with the town and country of each scan, the destination country, the delivery time and the delivering carrier with its number; the `LM Carrier` line itself shows without the number.
-
-When SpeedPAK names the delivering carrier, Peek can ask that carrier and switch to it once it shows newer progress. The parcel keeps the number you added, its page says "Delivery with" that carrier, and lists the carrier's own number with a link to its tracking. While that carrier has only the announcement of the parcel, with no scan of its own, the page says "Announced to …, not received yet" instead. This depends on what SpeedPAK publishes, so not every parcel gets it.
-
-While SpeedPAK's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day SpeedPAK shows the parcel out for delivery, from 6 a.m. UTC (local time instead in a country with one time zone, such as the UK, when SpeedPAK gives the delivering carrier's scan in local time), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
-
-Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-**No new scan for days.** After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to SpeedPAK yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from SpeedPAK" (to eBay's English help page for an item that hasn't arrived). Once Peek follows the parcel at the delivering carrier, the label and link switch to that carrier when it has a help page. After three weeks with no new scan, the note says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek puts each scan on a map. For notifications, choose "Every scan", "Important steps" or "Delivery only". It can't contact SpeedPAK or the seller, or open a claim for you.
-
-## Questions about SpeedPAK tracking
-
-### What does LM Carrier mean on SpeedPAK tracking?
-
-LM means last mile: the line `LM Carrier: [carrier] , LM tracking No.: [number]` names the carrier that will deliver your parcel in your country, with that carrier's own tracking number. It is dated days before the hand-over, so that carrier may not know the parcel yet.
-
-### What is eBay SpeedPAK?
-
-It is eBay's cross-border shipping service run with Orange Connex, for parcels from China and other countries such as the UAE, Singapore, India and Germany. From a seller in Germany it goes to the US, UK and Australia: you pay any import fees at checkout, and to return an item you arrange the postage back to Germany yourself.
-
-### Is SpeedPAK legit?
-
-Yes: eBay operates SpeedPAK with Orange Connex. If tracking shows no movement for more than five days or the parcel does not arrive, contact the seller and report it through eBay (within 30 calendar days of the estimated delivery date on eBay UK).
-
-### Is SpeedPAK delivered by Royal Mail?
-
-Check the `LM Carrier` line in your tracking history: it names the carrier that delivers your parcel in the UK and gives its tracking number. If there is none yet, ask the seller.
-
-### Why does my SpeedPAK tracking show Chinese?
-
-Orange Connex's tracker shows English or Chinese. A link with your number in it can open in Chinese, depending on your browser's language and your last visit; orangeconnex.com/tracking opened on its own starts in English. Switch the page language to English; occasional Chinese lines like `货物运输中` ("goods in transit") may still appear.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SpeedPAK.
 
 :::sources
 - [Orange Connex: Tracking For SpeedPAK](https://www.orangeconnex.com/tracking) – where to track, English or Chinese

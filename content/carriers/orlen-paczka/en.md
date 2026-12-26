@@ -77,37 +77,7 @@ ORLEN Paczka doesn't send links by SMS and doesn't ask for extra payment for a p
 
 ## Tracking ORLEN Paczka parcels with Peek
 
-[Peek](/) recognises 13-digit numbers starting `210` (and `23`) with a valid check digit. Other carriers share those shapes, so Peek asks ORLEN Paczka together with those whose rules also fit the number: [Ukrposhta](carrier:ukrposhta) when the number also passes Ukrposhta's own check digit, and a carrier of the country you track from, such as [FAN Courier](carrier:fan-courier) from Romania, [Delhivery](carrier:delhivery) from India or [Paquetexpress](carrier:paquetexpress) from Mexico. Outside their own countries, Econt and Ozon come only as a last resort. It says "ORLEN Paczka has this parcel." when only ORLEN Paczka knows it. For other 13-character numbers starting with `2` or `3`, pick ORLEN Paczka with "Change" ("Change carrier" on a parcel you've already added) or paste the orlenpaczka.pl tracking link that carries the 13-character number (for a 13-digit `210` number, Peek still requires a valid check digit). The 7- and 10-digit sending codes can't be tracked in Peek, and `AD` numbers aren't ORLEN Paczka's.
-
-It shows each scan, the sorting-centre town on a map where named, and the delivery time, with times read on Warsaw time and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. ORLEN Paczka's tracking gives no pickup point, expected delivery, weight or sender. A Vinted parcel handed to another country's carrier isn't followed and stays in transit. Parcels already picked up drop out of ORLEN Paczka's tracking after some months. The parcel's page has an "Open the ORLEN Paczka website" link (ORLEN Paczka's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While ORLEN Paczka's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek, and hourly otherwise. ORLEN Paczka gives no delivery day and doesn't scan parcels out for delivery, so Peek never switches to its delivery-day pace or its 2-minute checks; through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on a day a tracking service shows it out for delivery, while you have it open or its notifications on. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". For a `210` number added without picking a carrier, which ORLEN Paczka doesn't list yet, the parcel's page asks "Do you know who delivers it?", with ORLEN Paczka first; after a week, it adds "Still not found after a week: check the number with the sender." On a parcel filed under ORLEN Paczka (you picked it or pasted its orlenpaczka.pl link), if ORLEN Paczka still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to ORLEN Paczka yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from ORLEN Paczka" link to ORLEN Paczka's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about ORLEN Paczka tracking
-
-### What is ORLEN Paczka and what does its tracking number look like?
-
-ORLEN Paczka is a Polish locker and pickup-point network launched in 2021 (formerly Paczka w RUCHu, with RUCH as logistics partner). Its parcel number has **13 digits starting with `210`** (the 10-digit code is the sender's drop-off code, not a tracking number, and Allegro Delivery `AD` numbers are tracked in the Allegro app or on allegro.pl).
-
-### Can I track ORLEN Paczka in English?
-
-ORLEN Paczka's own tracker and scan feed write every step in Polish (`Twoja paczka czeka na odbiór w punkcie`, etc.); the status table above translates each Polish message into English.
-
-### How long does ORLEN Paczka hold a parcel and can I pick up on Sunday?
-
-You have **3 working days** from the first SMS or email with the 5- or 6-digit pickup code (including Allegro Delivery parcels at ORLEN Paczka points) before the parcel returns to the sender or drop-off point. Lockers and selected ORLEN stations allow Sunday pickup.
-
-### Does ORLEN Paczka deliver abroad (e.g. Vinted international orders)?
-
-ORLEN Paczka itself delivers only within Poland (1–3 working days for shop parcels; 1–4 working days for private/Vinted parcels). Cross-border Vinted parcels show `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) and continue in the Vinted app.
-
-### How do I contact ORLEN Paczka or file a complaint?
-
-Call the Polish helpline 22 33 33 999 (Mon–Fri 7:00–22:00, Sat 9:00–19:00, Sun 10:00–16:00 Warsaw time) or use the [contact form](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [complaint form](https://www.orlenpaczka.pl/reklamacje/) (a complaint within 12 months of posting, 7 days for hidden damage). For Allegro Delivery parcels, contact Allegro.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick ORLEN Paczka.
 
 :::sources
 - [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – pickup code (5 or 6 digits, SMS, email, QR, app), collection by someone else, no code, wrong phone number, 3 working days from the first SMS or email and return to the sender or the drop-off point, Sunday pickup, no cash on delivery, delivery times (1–3 working days for shop parcels, 1–4 from private senders and Vinted), refund after 4 working days, lost parcels, liability up to 500 zł (private customers) and 5,000 zł (businesses), deliveries in Poland only, helpline and hours, no links in SMS or payment requests by link

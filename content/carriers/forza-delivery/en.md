@@ -17,7 +17,7 @@ Forza calls the tracking number a guía (número de guía). It is on the parcel'
 | `FD4829173` | FD and seven digits. R+L Carriers numbers can look the same: Peek asks Forza and R+L Carriers at once. |
 | `FD482917` | FD and six digits. GLS Switzerland, GLS France, GLS Germany, GLS Netherlands and Loggi numbers can look the same. |
 | `FD48291736` | FD and eight digits. TNT Italy numbers can look the same, and DHL eCommerce Iberia's when the last digit is 0. |
-| `FD482917364` | FD and nine digits. Forza's tracker takes it, but Peek offers GLS Italy for this shape: choose Forza yourself (see below). |
+| `FD482917364` | FD and nine digits. Forza's tracker takes it, but Peek offers GLS Italy for this shape: choose Forza yourself. |
 
 Lower case, spaces and dashes don't matter in Peek. Forza's tracker also takes a reference instead of the guía (its field says `Número de guía o referencia`), but Peek needs the FD guía. No number at all? See [how to find your tracking number](guide:find-tracking-number).
 
@@ -58,7 +58,7 @@ When Forza adds a description, Peek shows the status, a colon, then the descript
 
 For a refund or a new parcel, talk to the shop first: it chose Forza, not you.
 
-**Not found.** Check the guía with the shop, letter by letter: FD and six to nine digits. If it is right, Peek keeps asking Forza once the parcel is filed under Forza (see below).
+**Not found.** Check the guía with the shop, letter by letter: FD and six to nine digits. If it is right, Peek keeps asking Forza once the parcel is filed under Forza.
 
 **Stuck at `Generado` or `Solicitado`.** The shop has made the guía, but Forza doesn't have the parcel yet. Ask the shop when it will hand it over.
 
@@ -82,37 +82,7 @@ Forza's site header shows Monday to Saturday, 7:00 to 19:00, Central America tim
 
 ## Track a Forza Delivery parcel with Peek
 
-[Peek](/) can't tell Forza by the FD guía alone. Paste it all the same: Peek follows more than 5,500 carriers. For FD with six to eight digits, Peek asks Forza ("Checking tracking services…") and says "Forza Delivery Express has this parcel." when Forza's tracker knows the guía. A rastreo.forzadelivery.com link with the guía in it is filed under Forza at once ("Detected carrier").
-
-If Peek doesn't find it, press "Change" and pick Forza Delivery Express under "Fits this number", or under "All carriers" for a guía with nine digits (typing "Forza" finds it). On a parcel you've already added, use "Change carrier". If you pick Forza for a number that isn't FD and six to nine digits, Peek says Forza "doesn’t issue numbers like this one": check the number.
-
-Peek asks Forza's tracker with the guía alone: no phone number or postcode. It shows the status and each line with its time. Forza's lines name no place.
-
-Forza's times name no time zone: Peek reads them on Guatemala's clock and shows them in your device's. Guatemala, El Salvador and Honduras share that clock (UTC−6, with no summer time), so a scan in any of the three shows at the right time.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks Forza up to every 10 minutes, and every 2 minutes (every 5 when it has to open Forza's tracker in a browser) from 6 a.m. local time (UTC−6) on the day of an `En ruta` scan, while Forza's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only": "Delivery only" covers `En ruta` and `Entregado`. Peek can't contact Forza or the shop for you, and it can't pay a COD amount.
-
-## Questions about Forza Delivery tracking
-
-### How do I track a Forza Delivery parcel?
-
-Paste your guía (FD and six to nine digits) in the box above, or type it on Forza's tracker at rastreo.forzadelivery.com.
-
-### How long does Forza Delivery take?
-
-Usually 24 to 48 hours within Guatemala, El Salvador or Honduras with the standard service, Forza says. Its terms say these times aren't binding.
-
-### What does "En ruta" mean on Forza Delivery?
-
-The parcel is on the courier's delivery round. Delivery is the next step, so make sure someone is at the address to receive it.
-
-### What happens if I'm not home when Forza delivers?
-
-The standard service includes two delivery attempts, and Forza may offer another day or pickup at a Forza point. Call Forza. If it can't deliver, the parcel goes back to the shop.
-
-### How do I contact Forza Delivery?
-
-Call 1753 in Guatemala, +503 2535-1818 in El Salvador or +504 2276-1818 in Honduras, with your guía. For a refund or a new parcel, ask the shop.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Forza Delivery Express.
 
 :::sources
 - [Forza Delivery Express: Rastreo](https://rastreo.forzadelivery.com/) – tracker, guía or reference, FD and six to nine digits

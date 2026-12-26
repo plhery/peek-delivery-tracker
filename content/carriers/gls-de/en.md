@@ -77,37 +77,7 @@ For a parcel from a shop, the shop is your first contact. To reach GLS Germany i
 
 ## Tracking a GLS Germany parcel with Peek
 
-[Peek](/) asks the likely carriers about the shapes above: 11 digits, 12 digits with a valid GLS check digit (or 12 digits starting with `0` with a GS1 check digit, which Peek asks [Purolator](carrier:purolator) about too), 8 letters and digits with at least one letter, or 6 letters. GLS answers for German and Swiss parcels alike: in Germany or elsewhere outside Switzerland and Liechtenstein, Peek asks GLS Germany together with [GLS Switzerland](carrier:gls-ch) and, except for 6 letters, [GLS France](carrier:gls-fr), and names GLS Germany ("GLS has this parcel."), or GLS France if it knows the parcel. In Switzerland or Liechtenstein (by your phone's region or web connection), Peek names GLS Switzerland for a parcel number, with a 4-digit postcode field: for a parcel to Germany, press "Change" and pick GLS Germany. A Track-ID that GLS knows is named GLS Germany there too, since it needs no postcode. Picked by hand with "Change", GLS Germany accepts an 8-character Track-ID of letters and digits with at least one letter, 6 letters, or an 11- to 14-digit parcel number. Pasted tracking links from gls-pakete.de, gls-group.eu or gls-group.com (Germany's, the EU's and the group's tracking pages, and those of a few other GLS countries such as Belgium and the Netherlands when the number isn't plainly another carrier's) or go.mygls.be also work.
-
-GLS needs the delivery postcode for the detailed history, so for a parcel number the "Delivery postcode" field is required, and if GLS doesn't find the parcel with the one you gave, Peek says so and lets you change it. For a Track-ID the field is "Optional", with "GLS shows its scans only with the delivery postcode." under it: without a postcode, GLS gives Peek the parcel's status but no scans, and Peek takes the scans from a tracking service when one has them. Any country's format works. It goes to GLS and, when needed, to tracking services.
-
-You then see the status, each scan's town and country on a map, the expected day, the weight, the delivery time and, at a ParcelShop, its name and address. Peek shows GLS's ParcelShop step as "Ready for pickup". Times are read as German time and shown in your device's time zone; under the timeline Peek shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS website" link (GLS's EU tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While GLS's own tracker answers, Peek checks about once an hour, delivery day included (every 4 hours after a failed check); after seven days without news at "Label created", it checks every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and no more than hourly on the delivery day either. If you picked GLS Germany, or added the parcel from a GLS link, and GLS still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. Only a parcel GLS hands to Swiss Post is followed to another carrier. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GLS yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS" link to GLS Germany's contact page (or "Get help from Swiss Post" once Swiss Post has the parcel). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about GLS tracking in Germany
-
-### How do I track an international GLS parcel to or from Germany?
-
-Enter your 11- or 12-digit GLS parcel number and the delivery postcode on GLS's group tracking page (gls-group.com/EU/en/parcel-tracking) or in Peek: the same number tracks across European borders, and GLS's group says a parcel across Europe usually arrives in 24 to 96 hours. Parcels sent with FlexDeliveryService let you choose delivery options in advance.
-
-### Where is my GLS package?
-
-Enter your GLS parcel number and recipient postcode to see the latest depot or ParcelShop scan: `The parcel is in delivery.` means it is on today's van (Monday to Friday, no Saturday delivery).
-
-### What is the GLS Track-ID?
-
-The six-letter code on GLS's notification card, which works in place of the 11- or 12-digit parcel number in GLS's tracking.
-
-### How long does GLS take to deliver in Germany and Europe?
-
-GLS's group states parcels within one country usually arrive in under 24 hours, and parcels across Europe in 24 to 96 hours (estimated, not guaranteed unless sent with Guaranteed24Service within mainland Germany).
-
-### How long does GLS keep a parcel at a ParcelShop?
-
-The ParcelShop or depot keeps it eight working days from the day after it arrives, Saturday and Sunday not counted, and a Parcelstation only three working days. Then it goes back to the sender.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. GLS also needs the delivery postcode. If it names another carrier, press "Change" and pick GLS.
 
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – GLS's group tracking page, Track-ID on the notification card

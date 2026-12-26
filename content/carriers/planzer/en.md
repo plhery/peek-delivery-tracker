@@ -47,7 +47,7 @@ In Peek's catalog, numbers starting 99990 are shared shipments, read on trackand
 
 ## Planzer delivery, parcel shops and missed deliveries
 
-**When it comes.** Usually the next working day, Monday to Friday, though Planzer's terms guarantee nothing. Your delivery day is in the notification and the portal.
+**When it comes.** Usually the next working day, Monday to Friday, though Planzer's terms guarantee nothing. Saturday delivery is a service the sender can book. Your delivery day is in the notification and the portal.
 
 **Where it's left.** As standard, the driver leaves it without a signature and takes a GPS-tagged photo as proof. If the sender allows it, pick a safe place (letterbox, inside the building or sheltered by your door) or a new day under "Manage the delivery" behind the message's link; greyed out means the sender doesn't. Planzer doesn't deliver to PO boxes, My Post 24 or PickPost.
 
@@ -82,29 +82,7 @@ As listed on Planzer Paket's and Quickpac's pages:
 
 ## Tracking a Planzer parcel with Peek
 
-[Peek](/) recognises a 20-digit number starting 91346097, or a tracking.app.planzer.ch link with `deliveryNumber=`, and shows the status, history, expected delivery, delivery time and destination country, the total weight when every parcel states one and the dimensions for a single parcel. When Planzer names the recipient, you also see that name under "Recipient" and, while the parcel is on its way, the destination town on the map; someone you share the parcel with sees neither. `Shipped` appears as delivered. Peek asks Planzer about other numbers of 20 to 22 digits starting 91 too: at once in Switzerland, elsewhere only when no other carrier knows them.
-
-For a 13-digit number starting 99990, it asks for the complete shared link (trackandtrace.planzergroup.com/shared/…, including its accessKey), then reads the steps reached so far with their times and an expected date.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Planzer scans it out for delivery, from 6 a.m. Swiss time, every 2 minutes while Planzer's own tracking answers. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When only tracking services answer, Peek checks hourly, every 3 hours once a day passes without a new scan, and, on the out-for-delivery day, up to every 15 minutes while the parcel is open in Peek or has notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Planzer" link to Planzer Paket's contact page (in German). After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". Planzer's tracking gives no scan places, so no scan lands on the map. Peek can't contact Planzer for you.
-
-## Questions about Planzer tracking
-
-### What is Planzer Paket?
-
-It's the parcel branch of Planzer Transport AG in Dietikon, part of the Swiss Planzer group. Its parcels travel overnight by freight train to their region, and Quickpac has been part of it since 2024.
-
-### What time does Planzer deliver?
-
-Planzer publishes no delivery hours. It tells senders that parcels without a booked time arrive by the evening of the next working day at the latest, but its terms give no guarantee. Senders can pay for delivery by 8 am, 10 am or noon Swiss time where the postcode allows.
-
-### Does Planzer deliver on Saturday?
-
-Not as a rule: Planzer's terms describe delivery Monday to Friday. Saturday delivery appears only among the services a sender can book, so ask the sender.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. Planzer needs its complete tracking link. If it names another carrier, press "Change" and pick Planzer.
 
 :::sources
 - [Planzer Paket: Contact](https://www.planzer-paket.ch/en/contact/) – number, card, portal, problems, phone

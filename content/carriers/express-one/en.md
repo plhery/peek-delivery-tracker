@@ -80,33 +80,7 @@ Express One's Parcel Tracking page also lists +36 1 8 777 444 and a chatbot.
 
 ## Tracking Express One parcels with Peek
 
-Typed anywhere but the box on this page, a 13-digit number doesn't lead [Peek](/) to Express One by its shape alone: Peek asks other carriers whose rules fit and the tracking services, and asks Express One only if a tracking service names it. For a 24-digit number from Hungary (unless its start alone names another carrier, such as Pannon XP's `35814`), Peek asks Express One together with [Austrian Post](carrier:austrian-post) and [InPost](carrier:inpost); outside Hungary, Peek asks Austrian Post and InPost (and any other matching carriers where you are) first, then tracking services, and asks Express One only as a last resort if none of them knows the parcel. Typed in the box on this page, both 13- and 24-digit numbers are asked of Express One straight away, together with any other carriers that fit, unless the number's shape alone names another carrier (such as [Planzer](carrier:planzer)'s `99990` for 13 digits or Pannon XP's `35814` for 24 digits). If Express One alone knows it, Peek names Express One; if another carrier knows it too, you choose yours. When none knows it, Peek shows "not found yet · Peek keeps checking", and you can still pick Express One with "Change". Picked by hand, Peek accepts only 13- or 24-digit package IDs (not a shipper reference or document number). Pasting a tracking.expressone.hu parcel link names Express One at once. "Open the Express One website" opens the parcel's page on tracking.expressone.hu, or the Express One link you added it from (the tracking service's site while only a tracking service has answered).
-
-Express One's scans carry a time without a time zone: Peek reads them on the clock of the scan's place, Hungarian time for scans in Hungary, and shows them in your device's time zone. From Express One it reads the status and, for hub scans, the town and country. A scan Peek doesn't recognise keeps Express One's wording without a stage. A return leg counts as returned.
-
-While Express One's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Express One scans the parcel out for delivery, from 6 a.m. Hungarian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Express One, if Express One still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek says "The sender hasn’t handed it to Express One yet."; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Express One" (to Express One's contact page, in Hungarian). You can be notified when the status changes.
-
-## Questions about Express One tracking
-
-### What does "shipment not yet handed over to EXOHU" mean?
-
-EXOHU is Express One Hungary. That line means the sender created the shipment details electronically, but Express One hasn't physically received the parcel yet—ask the shop if it stays there for days.
-
-### What delivery window does Express One give, and can I redirect my parcel?
-
-The pre-notice gives a 4-hour interval and the morning message gives an indicative 2-hour window plus live stop count. On the first delivery day, you can use the Modification button once, up to an hour before arrival, to change the date or address or send the parcel to a parcel point.
-
-### How long does Express One hold a parcel at an Exopoint or after a missed delivery?
-
-After a missed attempt, Express One retries once for free and holds the parcel until the 5th working day at most. At Exopoint parcel points and lockers, Express One's parcel-point page states up to a week, while its blog posts cite 2 days at Alzabox, 3 days (72 hours) at EXOBOX and up to 7 days at Packeta points.
-
-### How do I contact Express One Hungary customer service?
-
-Call +36 1 8 777 400 (ugyfelszolgalat@expressone.hu) for domestic parcels, +36 1 8 777 410 (intcs@expressone.hu) for international inquiries, or +36 1 8 777 470 (karugy@expressone.hu) for damage claims, Monday to Friday 8 am to 5 pm Hungarian time.
-
-### Is Express One in Slovakia or Slovenia the same company?
-
-No—while those companies also belong to Austrian Post, they operate separately. This page and Peek's "Express One" carrier cover Express One Hungary.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Express One.
 
 :::sources
 - [Express One: Parcel Tracking](https://expressone.hu/en/csomagkovetes) – courier's stops, call centre, chatbot

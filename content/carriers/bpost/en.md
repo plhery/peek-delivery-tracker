@@ -55,6 +55,8 @@ If you're out and set no preferences, the postman will generally try a neighbour
 
 **Lockers.** Bbox lockers are open 24/7 and need no account. Scan the QR code from the My bpost app or email; screenless lockers open only through the app over Bluetooth.
 
+**Weekends.** Only when the sender has a weekend agreement with bpost: to a Pick-up point or Bbox locker on Saturday between 8:00 and 17:00, or to your home on Sunday between 9:00 and 19:00.
+
 **Changing the delivery.** In MyPreferences or the My bpost app you can choose a safe place, a neighbour, a Pick-up point or a Parcel Locker. While the parcel is on its way you can send it to another nearby address or postpone it once by one working day. Neighbour and safe place can be changed until 5 minutes before delivery, a Pick-up point or locker until midnight the evening before.
 
 ## bpost parcel delayed, lost or not delivered
@@ -86,35 +88,7 @@ Have the barcode ready. bpost's contact page lists no email address.
 
 ## Tracking bpost parcels with Peek
 
-[Peek](/) names bpost at once for a valid 13-character international postal number ending in BE—except one starting with `U`, which bpost doesn't track, or with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`—for `JJBE` followed by a letter and 18 or 22 digits, and for a registered letter's 30 digits starting `010541288500452621`. For `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` ending in BE, Peek asks Chronopost and bpost together, and if both know the number you choose yours. A `U` barcode ending in BE isn't named bpost; Peek checks Landmark Global (and Chronopost when needed). A 24-digit number starting 3232 or 3299 is asked of bpost, Austrian Post and InPost together (with Express One as a last resort after tracking services); an 18-digit one starting 3232 is asked of bpost, and of Ecoscooting too when its 6th to 9th digits are zeros. Because bpost is preferred on those 3232 and 3299 shapes, Peek picks bpost when it knows the number; only when Ecoscooting knows such an 18-digit one too do you choose yours. Typed in the box on this page, other 18-, 24- or 30-digit numbers are asked of bpost too (if another carrier also knows one, you choose yours), unless their shape names another carrier at once, as Swiss Post's 18 digits starting 98 or 99 do; typed elsewhere in Peek, pick bpost with "Change". Picked by hand, Peek accepts at bpost only an 18-, 24- or 30-digit number, `JJBE` followed by a letter and 18 or 22 digits, or a valid 13-character international postal number. A bpost.be or older Track & Trace search link that holds the barcode after "itemCodes=" is read as bpost; from any other bpost link, copy the barcode itself.
-
-Peek asks bpost directly, without a postcode. You see bpost's own scans, with the place, weight and dimensions; scans in Belgium are read on Belgian time and shown in your device's time zone. While the parcel waits at a Pick-up point or locker, Peek shows that point's name and address, and still does after you've collected it there. For a parcel delivered in Belgium you see the time of delivery, and a parcel delivered back to the sender shows as returned. "Open the bpost website" opens bpost's Track & Trace search page (or the tracking service's site while only a tracking service has answered).
-
-While bpost's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day bpost scans the parcel out for delivery, from 6 a.m. Belgian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under bpost, if bpost still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to bpost yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from bpost" link to bpost's stuck-parcel FAQ, in Dutch. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-## Questions about bpost tracking
-
-### How do I track a bpost parcel with Track & Trace?
-
-Enter your parcel's barcode on bpost's Track & Trace page, in the My bpost app, or in the box above. Track & Trace starts updating once the sender hands the parcel over to bpost.
-
-### Why can't I track my bpost parcel or U barcode?
-
-Usually the sender hasn't handed the parcel to bpost yet. A barcode starting with U is used only for customs and has no Track & Trace at all; bpost says it arrives within 5 working days of customs clearance.
-
-### How long do bpost Pick-up points and Bbox lockers keep a parcel?
-
-A bpost Pick-up point holds a parcel for 14 calendar days, and a Bbox parcel locker holds it for 5 calendar days with no extension. Uncollected parcels go back to the sender.
-
-### Does bpost deliver on Saturday and Sunday?
-
-Yes, for parcels when the sender has a weekend agreement with bpost: to a Pick-up point or Bbox locker on Saturday between 8:00 and 17:00, or to your home on Sunday between 9:00 and 19:00. Letters and registered mail come only on weekdays.
-
-### How do I contact bpost customer service or live chat?
-
-Call 02 278 51 26 (English and Dutch) or 02 278 51 27 (French and German) Monday to Friday 08:00 to 12:30 and 13:00 to 18:00, or Saturday 09:00 to 13:00 (Belgian time), with your barcode ready. bpost also offers live chat for services including Track & Trace, and its contact page lists no email address.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick bpost.
 
 :::sources
 - [bpost: What does a barcode look like and where can I find it?](https://www.bpost.be/en/faq/what-does-barcode-look-and-where-can-i-find-it) – barcode shapes, where to find it, U barcodes

@@ -73,37 +73,7 @@ As read on 28 November 2026, PTT's [Contact](https://www.ptt.gov.tr/iletisim-bil
 
 ## Track a PTT parcel with Peek
 
-- **A `KP` barcode:** Paste your 13-character code (for example `KP48291736051`, invented) into [Peek](/). Peek shows "Detected carrier" for PTT straight away and queries PTT directly.
-- **A `TR` S10 code:** Paste your code (for example `RR482917367TR` or `CP482917367TR`, both invented). Peek recognises the international postal format and queries PTT first, confirming "PTT has this parcel." once PTT lists scans.
-- **A 13-digit numeric PTT barcode or foreign inbound S10 code:** Paste it into Peek; for a 13-digit numeric barcode, tap "Change" (or "Change carrier") and choose **PTT** (searching `PTT Kargo` or `Turkish Post` also finds it).
-
-Peek queries PTT's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Needs attention", "Returned to sender", "Delivered"), the full scan history with PTT office/country and local wall clocks, parcel weight (kg) and the holding PTT office when awaiting pickup. PTT provides no expected delivery date. Tap "Open the PTT website" to open `ptt.gov.tr`, or "Contact PTT support" in the ••• menu to open PTT's contact page.
-
-While PTT has no scans for your barcode yet, Peek shows "Waiting for PTT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while PTT's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A parcel still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to PTT yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot resend Kargomat PINs, pay customs charges or file postal inquiries for you.
-
-## Questions about PTT tracking
-
-### What do `KP` and `TR` PTT tracking numbers mean?
-
-`KP` followed by 11 digits is PTT Kargo's domestic parcel barcode (detected immediately by Peek), while 13-character codes ending in `TR` (such as `RR…TR` or `CP…TR`) are international UPU S10 codes for items posted in Turkey. PTT also uses plain 13-digit domestic numeric barcodes.
-
-### What does `PTT İŞYERİNDE` or `KARGOMATA BIRAKILDI` mean?
-
-`PTT İŞYERİNDE` means your parcel is waiting for pickup with valid ID at the named PTT branch after a missed delivery. `KARGOMATA BIRAKILDI` means it was placed in a 24/7 Kargomat parcel locker — collect it within **3 days** using your SMS PIN (or tap `"Şifremi Unuttum"` on the locker screen if you lost the PIN), otherwise it is returned to the sender.
-
-### How does Turkish customs work for international PTT parcels?
-
-According to PTT's FAQ, every inbound shipment containing goods is submitted to customs inspection regardless of value (except personal books/printed publications up to €150). Taxes and fees are collected upon delivery if cleared, and if customs requires documents PTT notifies you by e-Telgraf.
-
-### What are the claim deadlines for international PTT shipments?
-
-Inquiry and claim deadlines counted from the day after posting are **6 months** for international `Posta Kolisi`, **4 months** for `APG` (EMS), and **30 days** for `Turpex` loss or damage claims.
-
-### How do I contact PTT customer service?
-
-Call PTT's 24/7 Call Centre on `444 1 788` (which also sends an SMS link for WhatsApp support), email `info@ptt.gov.tr`, message `@PTT_DestekEkibi` on X, or use Live Chat and the online request form at [ptt.gov.tr/iletisim-bilgileri](https://www.ptt.gov.tr/iletisim-bilgileri).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick PTT.
 
 :::sources
 - [PTT: Home & About Us (TR / EN)](https://www.ptt.gov.tr/) – T.C. Posta ve Telgraf Teşkilatı (founded 1840), Ulus/Ankara HQ, `444 1 788`, online tracking and fee/time calculators

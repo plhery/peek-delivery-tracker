@@ -59,33 +59,7 @@ Official contact channels published on [GO! Express Contact (English)](https://w
 
 ## Track a GO! Express parcel with Peek
 
-Paste a `general-overnight.com/...?reference=` tracking link into [Peek](/) and Peek recognises GO! Express. Peek never asks GO! Express from a bare 12-digit number (`348291736054` or `068473918462`, invented), as 12 digits fit other carriers: it asks those instead. Enter your waybill number and tap "Change" while adding or "Change carrier" on the parcel screen to pick **GO! Express** (searching "GO! Express & Logistics", "GO Express" or "General Overnight" finds it too); Peek then checks the number with GO! and shows "GO! Express has this parcel." once confirmed.
-
-Peek reads GO!'s tracker in English, as Germany's English page shows it (every GO! country's page reads the same shipments), and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), the English scan wording and the station or hub of each scan. GO! gives each scan a clock without an offset: Peek dates it on its place's time zone (Berlin's for a scan in Frankfurt, Vienna's for one in Wien), a scan without a place on the zone of the scan beside it, or else on Berlin's, and shows them all on your device's clock. A scan listed twice with the same time, wording and place is kept once. GO!'s tracker gives no estimated delivery date, weight, service name or sender or recipient names.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day GO! shows `Loading delivery trip`, every 2 minutes from 6 a.m. on the newest scan's clock, while GO!'s tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When GO!'s tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GO! Express" link to GO!'s contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot reschedule deliveries, redirect parcels or contact your local GO! station for you.
-
-## Questions about GO! Express tracking
-
-### What does a GO! Express tracking number look like?
-
-GO! Express waybill numbers (*Frachtbriefnummern*) are 12 numeric digits with no letters — for example `348291736054` or `068473918462` (invented; keep any leading zeros).
-
-### What do `Loading hub line` and `Unloading hub line` mean?
-
-GO! moves overnight shipments between its stations and hubs on overnight hub lines. `Loading hub line` means your parcel boarded the overnight trunk vehicle, and `Unloading hub line` means it arrived at a central hub or your local delivering station.
-
-### Which countries does GO! Express operate in?
-
-GO! Express & Logistics operates networks in Germany, Austria, the Czech Republic, Denmark, Luxembourg, the Netherlands, Poland, Slovakia, Switzerland and Liechtenstein, plus international **GO! Worldwide** shipping.
-
-### How do I contact GO! Express customer service?
-
-Call Germany's toll-free hotline `0800 / 859 99 99`, find your local depot with the Station Finder on [general-overnight.com/deu_en](https://www.general-overnight.com/deu_en), or submit the postcode-routed contact form at [general-overnight.com/deu_en/online-services/contact.html](https://www.general-overnight.com/deu_en/online-services/contact.html).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GO! Express.
 
 :::sources
 - [GO! Express & Logistics: Official Website (English)](https://www.general-overnight.com/deu_en) – GO! Overnight, Worldwide, Courier, Solutions, European country networks, Station Finder and `0800 / 859 99 99`

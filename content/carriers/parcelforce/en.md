@@ -68,39 +68,7 @@ For a claim or a complaint, go through Parcelforce's own website.
 
 ## Tracking Parcelforce parcels with Peek
 
-[Peek](/) names Parcelforce Worldwide straight away for `EA482917367GB`-style numbers with a valid check digit and for `PBTR4829173654`-style numbers (`PB`, two letters and ten digits). A consignment number on its own isn't tracked. A parcelforce.com tracking link with `trackNumber`, and a royalmail.com tracking link with `trackNumber` or `#/tracking-results/` carrying a Parcelforce number, work too.
-
-Peek reads Parcelforce on Royal Mail's tracking site by opening it in a real browser on its server, so a check takes longer and can fail when the site blocks automated visits. Peek then tries universal tracking services, which hold little for Parcelforce.
-
-Peek shows the status, each scan with its place, the expected delivery day (and time window when Royal Mail gives one), the delivery time and the destination country, and puts each scan on a map. A scan from abroad that comes without a time zone is dated on its place's local clock. For an export with an `EA482917367GB`-style number, Peek can also ask the national post of the destination Parcelforce reports (if it reports none, that of the country Peek places you in, other than the UK) and follow it once it shows a scan no older than Parcelforce's newest.
-
-While Parcelforce's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Parcelforce scans the parcel out for delivery, from 6 a.m. UK time (or from half an hour before a delivery time window Royal Mail gives opens), those 10-minute checks step up to every 5 minutes (and, where no time window is given, return to the regular pace once Peek has stored no new scan for 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a destination post abroad takes over, that post's pace applies.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Parcelforce Worldwide yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Parcelforce Worldwide" (to Parcelforce's contact page; once Peek follows a destination post abroad, the label and link switch to that post when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Parcelforce or Royal Mail for you.
-
-## Questions about Parcelforce tracking
-
-### Is Parcelforce part of Royal Mail?
-
-Yes. GOV.UK counts Parcelforce in Royal Mail Group, and its parcels are tracked on Royal Mail's Track your item page.
-
-### Why is my Parcelforce tracking number not recognised?
-
-The parcel may not have reached Parcelforce yet (`Sender has despatched item`), or the number may be mistyped. A consignment number on its own isn't tracked: ask the sender for the 14-character `PB` number of each parcel, and try later.
-
-### How long does Parcelforce hold a parcel with customs charges?
-
-About 3 weeks. Parcelforce contacts you with the bill for any VAT, duty or fee; if it isn't paid by then, the parcel goes back to the sender.
-
-### Can I reschedule a Parcelforce delivery or choose a safe place?
-
-Yes, in the Royal Mail app or through Royal Mail Customer Services. You can choose another delivery date, a neighbour, a safe place or extra delivery needs.
-
-### What is the customer service phone number for Parcelforce?
-
-For delivery options and safe places, call Royal Mail Customer Services on 03457 740 740 (Mon–Fri 8am–6.30pm, Sat 8am–3pm, Sun 9am–2pm UK time; Relay UK: 18001 then 0345 266 0075). Forward scam texts asking for payment to 7726.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Parcelforce Worldwide.
 
 :::sources
 - [GOV.UK: Check when you can account for import VAT on your VAT Return](https://www.gov.uk/guidance/check-when-you-can-account-for-import-vat-on-your-vat-return) – Parcelforce part of Royal Mail Group

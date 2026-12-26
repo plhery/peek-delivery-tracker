@@ -85,33 +85,7 @@ As listed on cacesa.com. CACESA has no Portuguese site or Portugal office; the s
 
 ## Tracking CACESA parcels with Peek
 
-[Peek](/) names CACESA from none of the shapes above. Add the number and pick CACESA with "Change", or paste a cacesa.com tracking link (`/en/tracking` or `/es/seguimiento` with `busqueda=`), which names CACESA for any number. A `CNESP` or `CNPRT` number names Ecoscooting at once, and Peek asks CACESA too while Ecoscooting has no scans for it. In Spain and Portugal, Peek also asks CACESA about a SHEIN parcel number starting with `C`.
-
-Peek shows CACESA's English wordings as written, with the history's times read on Madrid time and shown in your device's time zone. A delivered line shows as delivered. `Start Custom clearance Process` shows as a customs step and the green-channel release as moving on, but you can't pay the duty in Peek. CACESA gives no places, so there's nothing to pin on the map, and no expected delivery, weight, sender or recipient.
-
-CACESA doesn't name the delivery company, and the parcel goes on under the same number. Peek can follow it only when that number is clearly another carrier's: Ecoscooting for `CNESP` and `CNPRT`, for a postal number, the post of the country Peek places you in (your phone's region, or on the web where you connect from), such as [Correos](carrier:correos-spain) in Spain or [CTT](carrier:ctt) in Portugal, or [CTT Express](carrier:ctt-express) for its own numbers. `CNES` and `LP` numbers aren't followed. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes (otherwise hourly), and it can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-## Questions about CACESA tracking
-
-### How do I pay customs charges or send documents to CACESA?
-
-If CACESA emails or texts that your parcel is waiting for customs clearance, send the invoice or an order screenshot and proof of payment to atc@cacesa.com. If duties and VAT are due, pay them under "Tax payment" on cacesa.com by card, PayPal or Bizum.
-
-### What is CACESA Postal?
-
-CACESA (Cacesa Postal / CACESA Logistics) is the Madrid customs agent that clears e-commerce parcels from China into Spain and Portugal. Iberia founded it in 1987, and Portugal's CTT bought it in 2025.
-
-### Who delivers a CACESA parcel?
-
-The transport company chosen by your seller — not CACESA. Once tracking says `Parcel is going out from Cacesa facilities`, check the shop's shipping email or order page for the delivering carrier.
-
-### Does CACESA handle AliExpress customs?
-
-CACESA names no individual marketplace on its site; it receives consolidated e-commerce shipments from China and clears them through customs with no direct contact with the shop you bought from.
-
-### How long does a CACESA parcel take after customs?
-
-For a parcel that was held, CACESA hands it to the delivery carrier 3 to 4 days after release, plus local transit time to your postcode; it publishes no timeframe for unheld parcels.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick CACESA.
 
 :::sources
 - [CACESA: Shipment tracking](https://www.cacesa.com/en/tracking) – tracker, shipment number, delivery company, Tax payment

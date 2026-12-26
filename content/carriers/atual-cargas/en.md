@@ -44,35 +44,7 @@ Remember that Atual Cargas's SAC handles corporate shippers only — if you boug
 
 ## Track an Atual Cargas shipment with Peek
 
-Because Atual Cargas uses generic waybill/AWB numbering without a unique prefix, paste your shipment number into [Peek](/), tap "Change" (or "Change carrier" on the parcel screen) and choose **Atual Cargas**.
-
-Peek tracks Atual Cargas through universal tracking providers and maps returned milestones to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Tap "Get help from Atual Cargas" to open Atual Cargas's contact page, or check directly on [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento).
-
-While no scans have been published yet, Peek shows "Waiting for Atual Cargas" and keeps checking; after two days not found, Peek shows "Check the tracking number". Because Atual Cargas runs through universal tracking providers, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today while you have the parcel open or notifications are on; without an account, unopened for an hour and without alerts, daily once the newest scan is over 14 days old; every 6 hours after seven days without news at "Label created"). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Atual Cargas yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot arrange weekday redeliveries, branch pickup letters or address changes.
-
-## Questions about Atual Cargas tracking
-
-### What is Atual Cargas?
-
-Founded in 1998 in Palmas (Tocantins), Atual Cargas is a nationwide Brazilian road-freight carrier operating 1,500 own-fleet vehicles and more than 100 branches across all Brazilian states, completing around 1 million deliveries a year.
-
-### How can I track an Atual Cargas shipment?
-
-Check your shipment at [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento), message Atual Cargas's 24-hour WhatsApp centre on `(11) 3908-0600`, contact your local branch, or paste your tracking number into Peek and select Atual Cargas.
-
-### Can I reschedule an Atual Cargas delivery for a Saturday?
-
-No — Atual Cargas's FAQ states that rescheduled redeliveries are performed **Monday to Friday only**.
-
-### What do I need to pick up a shipment at an Atual Cargas branch?
-
-If branch pickup isn't already authorised on the *Nota Fiscal*, the **sender** must provide a letterhead Authorisation Letter (*Carta de Autorização de Retirada*) stamped with their CNPJ and naming the specific collector along with their RG and CPF numbers.
-
-### Why won't Atual Cargas SAC change my online order's delivery address?
-
-Atual Cargas's SAC serves corporate shipping accounts exclusively. End consumers must contact the **online store** where they placed their purchase for address changes, data corrections or delivery issues.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans that tracking services have, and can notify you when something changes. If it names another carrier, press "Change" and pick Atual Cargas.
 
 :::sources
 - [Atual Cargas: Home](https://www.atualcargas.com.br/) – founded in 1998 in Palmas (TO), 1,000+ employees, 1M annual deliveries, 1,500 own-fleet vehicles, 138 units, 24h WhatsApp tracking `(11) 3908-0600`

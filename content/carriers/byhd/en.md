@@ -60,37 +60,7 @@ BYHD lists no customer service line. Its site, in Chinese only, gives a mobile n
 
 ## Track a BYHD parcel with Peek
 
-Paste a BYHD number into [Peek](/) and it goes straight to BYHD: no other carrier in Peek's catalog uses that layout. There's no BYHD tracking link to paste, as its tracker takes a form. A seller's reference has no shape to go by, but Peek follows more than 5,500 carriers: add it anyway, press "Change" and pick BYHD (typing 博益弘达 or Boyi Hongda finds it too), or use "Change carrier" on a parcel you already added. Peek drops dashes, though, so look up a reference with dashes in BYHD's own box.
-
-Peek reads BYHD's own tracker and shows each line in BYHD's words with its place when there is one, and the destination country when BYHD's record gives it. `The electronic cargo information has been received` shows as "Label created", `到达收货点` as "Received by carrier" and `Goods leaving the operation center` as "In transit". Times are read on Beijing's clock and shown in your device's time zone. A line dated after the moment Peek checks waits until then, and a line BYHD's record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line, is held back as a forecast, not a scan. Peek then notes "BYHD’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists those lines greyed under "Show them", each with "Written in advance for" and its day. BYHD gives no expected delivery date.
-
-**The delivering company's number.** For an order BYHD hasn't scanned yet, Peek reads that number from BYHD's tracking page and asks one company whether it has the parcel: the post of the country the parcel is going to, such as [USPS](carrier:usps) or [Royal Mail](carrier:royal-mail), when it's an international postal number (two letters, nine digits and two letters); otherwise the one carrier whose layout the number fits, if Peek tracks that carrier directly. Once that company shows a scan at least as recent as BYHD's latest line, Peek follows the parcel there and keeps BYHD's lines in the history.
-
-Once BYHD lists scans of its own, Peek stays with BYHD and asks no other company. A second number in BYHD's record, which may be the delivering company's, shows in the parcel's details under "BYHD tracks this as": add it as a parcel of its own to follow the delivery.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks BYHD up to every 10 minutes; otherwise, and once BYHD goes quiet, hourly: after 12 hours with nothing past the first line or first scan, or two days with nothing new later on, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If BYHD's record still holds only its first line two days on, Peek also asks tracking services, and shows their history if it goes further. BYHD's known lines are all early steps, so only "Every scan" alerts you to them; "Important steps" (delivery, pickup, customs, missed attempts and returns) and "Delivery only" wait for later steps.
-
-## Questions about BYHD tracking
-
-### What is BYHD (博益弘达) shipping?
-
-BYHD is 深圳市博益弘达物流有限公司, a Shenzhen logistics firm in Longhua District (byhd56.com) offering cross-border air and sea shipping, Amazon FBA first-leg transport and dropshipping for online sellers to Europe, America, Southeast Asia and the Middle East. Its waybills are `BYHD` plus nine digits.
-
-### Why does BYHD's tracker show a different tracking number?
-
-BYHD's tracker looks up your order by the `BYHD` waybill but displays the local delivering company's number under 跟踪号码 (tracking number) and the seller's code under 参考号 (reference). Track that second number directly with the delivering carrier, or add it in Peek as its own parcel.
-
-### Why is my BYHD tracking stuck on "Goods leaving the operation center"?
-
-`Goods leaving the operation center` is the last line BYHD's tracker normally records. Silence after it does not mean the parcel stopped: switch to the local delivering company's tracking number shown on BYHD's tracker (or ask the seller for it).
-
-### Who delivers BYHD parcels and how long does delivery take?
-
-BYHD does not name its destination partners or publish delivery times. Identify the delivering carrier from the shape of the second number under 跟踪号码 (or ask the seller), and go by the shop's delivery estimate.
-
-### Who do I contact about a missing BYHD parcel?
-
-Contact the seller or marketplace you bought from. BYHD works for shippers, publishes no claims process or email address, and lists only a contact person's mobile number and a Shenzhen address in Chinese.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick BYHD.
 
 :::sources
 - [BYHD: 深圳市博益弘达物流有限公司 (home)](http://www.byhd56.com/) – company name, the 快递查询 box and the tracker it opens, login, sign-up and price lookup for shippers, address in the footer

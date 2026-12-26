@@ -80,33 +80,7 @@ As read on taxydromiki.com on 15 December 2026:
 
 ## Tracking a Geniki Taxydromiki parcel with Peek
 
-[Peek](/) can't tell a Geniki Taxydromiki voucher from its 10 digits alone. For a number typed elsewhere in Peek by a reader in Greece, Cyprus, Bulgaria or Romania, when the last digit passes the check Geniki shares with [ACS Courier](carrier:acs-courier) and [DHL Express](carrier:dhl-express), Peek asks Geniki Taxydromiki together with DHL Express, [Packeta](carrier:packeta) (when the number doesn't start with 0) and other local carriers whose rules fit (ACS Courier in Greece and Cyprus, and [BOX NOW](carrier:box-now) in Greece, Cyprus and Bulgaria); for a reader outside those four countries, Peek doesn't ask Geniki Taxydromiki on the number's shape alone: it asks DHL Express, Packeta and any local carriers whose rules fit, then tracking services, and asks Geniki Taxydromiki once a tracking service names it. Typed in the box on this page, any 10-digit number goes to Geniki Taxydromiki at once, together with the other carriers whose rules fit, wherever you are. If Geniki alone knows it, Peek names Geniki Taxydromiki; if another carrier knows it too, even DHL Express, you choose yours. When none knows it, Peek shows "not found yet · Peek keeps checking", and you can still pick Geniki Taxydromiki with "Change" (searching Bulgaria, Cyprus or Romania finds it too, as does its Bulgarian name, Геники Тахидромики). Picked by hand, Peek accepts any 10-digit number. Or paste a tracking link from taxydromiki.com for one voucher (in Greek, English, Bulgarian or Romanian), which names Geniki Taxydromiki at once; a link holding several vouchers joined by `-` isn't tracked, so paste each voucher alone. "Open the Geniki Taxydromiki website" opens the voucher's page on taxydromiki.com (in Greek), or the taxydromiki.com link you added it from (the tracking service's site while only a tracking service has answered).
-
-Geniki's tracker gives times without a time zone: Peek reads them on Greek time, which Cyprus, Bulgaria and Romania share, and shows them in your device's time zone. A scan the table doesn't list keeps Geniki's wording without a stage of its own. A scan Geniki cancelled is hidden together with its cancellation. Geniki gives no expected delivery day, no pickup point and no weight, so Peek can't show them. Peek recognises a voucher as Geniki's only if it had a scan in the last 60 days (30 days once delivered or returned); for an older one, pick Geniki Taxydromiki with "Change".
-
-While Geniki Taxydromiki's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Geniki scans the parcel out for delivery, from 6 a.m. Greek time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Geniki Taxydromiki, if Geniki still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek says "The sender hasn’t handed it to Geniki Taxydromiki yet."; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Geniki Taxydromiki" (to Geniki's contact page, in Greek). Peek can notify you of every scan, important steps only, or on delivery day only.
-
-## Questions about Geniki Taxydromiki tracking
-
-### What is Geniki Taxydromiki?
-
-A Greek courier company, in business since 1994 and licensed by Greece's postal regulator EETT. It delivers across Greece, Cyprus, Bulgaria and Romania and sends parcels further through partners.
-
-### How long does Geniki Taxydromiki take to deliver in Greece and Cyprus?
-
-Geniki's charter gives 1 to 2 business days on the Greek mainland, 2 to the islands and up to 3 to remote areas; its FAQ says the next business day within Cyprus, and its Cyprus services page 1 to 2 between Greece and Cyprus. These times are indicative, not guaranteed.
-
-### Can I track a Geniki Taxydromiki parcel in Cyprus?
-
-Yes, with the same 10-digit voucher on taxydromiki.com: Cyprus is part of Geniki's own network. Geniki's Cyprus office is in Nicosia (tel. +357 22002146 or 77770727).
-
-### Does Geniki Taxydromiki deliver to BOX NOW lockers or Geniki stores?
-
-Yes. With Door 2 Service Point (D2SP) chosen at booking, parcels go to a Geniki store (or Geniki office in Cyprus). In Greece, Geniki also delivers to [BOX NOW](carrier:box-now) lockers; its locker finder covers Greece and Cyprus.
-
-### How do I contact Geniki Taxydromiki by phone or email?
-
-Call +30 210 4851100 in Greece (Mon–Fri 08:00–20:00, Sat 09:00–14:00 Greek time), email info@taxydromiki.gr, or use the contact and Complaint Submission forms on taxydromiki.com. Treat any email not ending @taxydromiki.gr as fake.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Geniki Taxydromiki.
 
 :::sources
 - [Geniki Taxydromiki: Home Page](https://taxydromiki.com/en/home/) – network countries, D2SP, BOX NOW lockers, up to 10 tracking numbers

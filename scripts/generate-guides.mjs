@@ -286,13 +286,17 @@ export function untranslatedScans(source) {
  */
 export function readCarriers(directory = carriersRoot, guides = JSON.parse(readFileSync(path.join(contentRoot, 'index.json'), 'utf8'))) {
   const index = readCarrierIndex(directory);
+  // Carriers whose English page is on trial with its two closing sections, Peek's and the questions, cut to two lines
+  // against as many pages left as they were: it asks no questions, and its translations keep theirs.
+  const trial = path.join(root, 'content', 'carriers-short.json');
+  const short = new Set(existsSync(trial) ? JSON.parse(readFileSync(trial, 'utf8')) : []);
   const carriers = index.map((carrier) => {
     const pages = Object.fromEntries(carrier.languages.map((locale) => {
       const where = `content/carriers/${carrier.id}/${locale}.md`;
       const page = pageAt(path.join(directory, carrier.id, `${locale}.md`), where, 'carrier page', locale);
       checkPictures(page, where, carrier.id);
       const asked = questions(page.blocks);
-      const [fewest, most] = LIMITS.questions;
+      const [fewest, most] = locale === 'en' && short.has(carrier.id) ? [0, 0] : LIMITS.questions;
       if (asked.length < fewest || asked.length > most) {
         throw new Error(`${where}: its last section asks ${asked.length} questions, each a "### " heading; ask ${fewest} to ${most}`);
       }
@@ -314,7 +318,7 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
     if (words < LIMITS.words) throw new Error(`content/carriers/${carrier.id}/en.md has ${words} words; a page worth finding has at least ${LIMITS.words}`);
     const named = NAMES_UNTRANSLATED.has(carrier.id) ? undefined : untranslatedScans(readFileSync(path.join(directory, carrier.id, 'en.md'), 'utf8'));
     if (named) throw new Error(`content/carriers/${carrier.id}/en.md says which scans Peek leaves in the carrier's words, which scraper releases change: leave the sentence out, in every language ("${named}")`);
-    for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page', LEANER_ENGLISH.has(carrier.id));
+    for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page', LEANER_ENGLISH.has(carrier.id) || short.has(carrier.id));
     // The claim page is one the carrier's page cites, so a source replaced on the page leads the list to change it too.
     if (carrier.claim && !carrier.languages.some((locale) => citedSources(pages[locale]).includes(carrier.claim))) {
       throw new Error(`content/carriers/index.json: ${carrier.id}'s claim ${carrier.claim} is cited in none of its pages' sources`);

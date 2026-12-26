@@ -69,41 +69,7 @@ Look for DHL eCommerce's contact details on DHL's website for the country the pa
 
 ## Tracking DHL eCommerce Iberia parcels with Peek
 
-[Peek](/) names DHL eCommerce Iberia straight away for a `JJD` plate starting `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` or `JJD000368` plus 14 digits. For two letters, 7 digits and `0` (except `AD…` and `QR…` numbers, which Peek names as [Allegro One](carrier:allegro-one)'s and Qwintry's straight away), Peek asks DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it), plus other carriers for some letter pairs; if DHL eCommerce Iberia alone knows it, Peek names it, and if another carrier knows it too, you choose yours, though [DHL eCommerce](carrier:dhl-ecommerce) wins a `GM` number it knows.
-
-For 10 digits, Peek asks [DHL Express](carrier:dhl-express) when its check digit passes (DHL Express wins over DHL eCommerce Iberia if it knows the number), [Packeta](carrier:packeta) when the number doesn't start with `0`, and local carriers with 10-digit numbers when you look it up from their countries, such as Greece or the UK. When you look it up from Spain or Portugal, Peek asks DHL eCommerce Iberia as a last resort if those carriers and tracking services miss it (alongside DHL Freight from Spain). Outside Spain and Portugal, or when no country is known, Peek does not ask DHL eCommerce Iberia on a bare 10-digit number unless a tracking service names it or you type it in the box on this page.
-
-Choosing "DHL eCommerce Iberia" with "Change" or "Change carrier" lets Peek track DHL eCommerce Iberia's other formats too (12 or 22 digits, other `JJD` plates, 13-character postal numbers). Shipment links from clientesparcel.dhl.es (in Spanish, Portuguese or English) name DHL eCommerce Iberia straight away, whatever the number's shape; any postcode at the end is left out, as none is needed.
-
-DHL's scans carry no time zone: Peek reads them on the clock of the scan's place and lists DHL's own history. It shows the parcel's weight when DHL gives it, and the ServicePoint shop while ready for collection (and "Picked up at" once collected). When DHL's answer carries a CTT Express number, Peek also asks [CTT Express](carrier:ctt-express) and follows the parcel there once CTT Express shows a scan no older than DHL's newest.
-
-While DHL eCommerce Iberia's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. on the scan's local clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once CTT Express takes over, CTT Express's pace applies.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL eCommerce Iberia yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DHL eCommerce Iberia" (to DHL eCommerce's Spanish contact page; once Peek follows CTT Express, the label and link switch to CTT Express). Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact DHL or the shop for you.
-
-## Questions about DHL eCommerce tracking
-
-### Is DHL eCommerce Iberia the same as DHL Express?
-
-No. DHL Express waybills have their own MyDHL+ tracker, and Peek treats the two as separate carriers. Because 10-digit numbers can fit either, Peek asks DHL Express first when its check digit passes, and DHL Express wins if it knows the shipment.
-
-### Does CTT Express deliver DHL eCommerce parcels in Spain and Portugal?
-
-Some of them. Under the joint venture signed on 12 May 2026, CTT Express handles deliveries to consumers in Spain, while DHL keeps business deliveries, and DHL eCommerce's Portugal business moves to CTT Expresso. If tracking provides a CTT Express number, follow it under [CTT Express](carrier:ctt-express).
-
-### What do "Delivered, POD pending" and "Shipment with incidence" mean?
-
-`Delivered, POD pending` means the parcel is marked delivered before proof of delivery is uploaded — it can appear early, and another delivery round or failed attempt may still follow. `Shipment with incidence` flags a problem, and DHL's own scan instructs recipients to contact the sender.
-
-### Why does my DHL eCommerce Iberia parcel have no tracking?
-
-Confirm both the number and carrier with the shop, as 10-digit numbers are shared across DHL Express, Mondial Relay, GLS Spain and others. Older shipments can also age out of DHL's tracker.
-
-### Who do I contact if a DHL eCommerce Iberia parcel is lost or damaged?
-
-Contact the shop first: DHL's own incidence scan directs recipients to the sender, and in the EU, Your Europe says the shop is responsible for damage until you receive the goods and, without an agreed date, must deliver within 30 days. For local delivery queries, check DHL eCommerce's website for Spain or Portugal.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL eCommerce Iberia.
 
 :::sources
 - [CTT: CTT e DHL Ecommerce selam parceria estratégica](https://www.ctt.pt/grupo-ctt/media/noticias/ctt-e-dhl-ecommerce-selam-parceria-estrategica-para-criar-rede-de-distribuicao-de-encomendas-mais-completa-da-peninsula-iberica) – joint venture signed 12 May 2026, DHL eCommerce Portugal to CTT Expresso, CTT Express for consumers in Spain, DHL for business deliveries

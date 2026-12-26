@@ -76,41 +76,7 @@ If Chronopost leaves a written, dated and signed complaint unanswered for at lea
 
 ## Tracking Chronopost parcels with Peek
 
-[Peek](/) names Chronopost straight away for 13-character numbers starting `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` with a valid check digit (ending `FR`, `DE`, `IT`, `NL`, `US` and most other country codes), or ending `JB`, `JF` or `TS`. For valid ones ending `GB`, `CH`, `ES`, `BE`, `PT`, `AT` and some other countries' codes (such as `SE`, `IE`, `CN` or `JP`), it asks Chronopost and, for some of them, that country's post (such as [bpost](carrier:bpost) for `BE` or [Austrian Post](carrier:austrian-post) for `AT`, and [Royal Mail](carrier:royal-mail) for `GB` if Chronopost doesn't know it). It asks Chronopost alone about those prefixes when the check digit fails, about numbers ending `RV` or `VF`, about `XN` + 12 digits (with or without a check character), and about `XM`, `XR`, `XU`, `XW` or `PC` + 12 digits + a check character. Valid numbers ending `FR` with other prefixes go to [La Poste](carrier:la-poste) (if the check digit fails on `GC`, `GL`, `MK` or `NT`…`FR`, Peek asks Chronopost).
-
-For 14 digits and a valid check character, Peek asks Chronopost, [DPD Switzerland](carrier:dpd-ch) and [DPD Germany](carrier:dpd-de), plus [DPD UK](carrier:dpd-uk), [DPD Portugal](carrier:dpd-pt) or [DPD Austria](carrier:dpd-at) when you look it up from that country; if Chronopost alone knows it, Peek names Chronopost, and if another carrier knows it too, you choose yours. For plain 14 digits that don't start with `10` or `870`, Peek asks Chronopost alongside DPD and other carriers when you look it up from France or with no country known (outside France, only as a last resort unless a tracking service names it, or unless you type it in the box on this page). You can also press "Change" and pick Chronopost under "Fits this number". Chronopost and chronoshop2shop.fr tracking links work too. No postcode is needed.
-
-Some scans stay in French. Peek maps each scan's office and shows the destination country, delivery time, the partner's number in Germany or Portugal and, while the parcel waits, the relay or locker's name and address.
-
-While the parcel is on its way, Peek shows the delivery day Chronopost's tracking page estimates, with its time slot when it gives one; a booked redelivery day or delivery slot takes its place, as does the coming Monday when Chronopost writes `Livraison prévue lundi prochain` between Friday and Sunday. A parcel to Germany or Portugal with a partner number can be followed to that country's DPD. After a return starts, delivery counts as returned to sender. A scan Chronopost gives without a time zone is read on the clock of its place.
-
-While Chronopost's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Chronopost scans the parcel out for delivery, from 6 a.m. French time (or from 30 minutes before a delivery slot Chronopost gives opens), those 10-minute checks step up to every 2 minutes, or every 5 minutes after a check that had to open a browser, as reading Chronopost's estimated delivery day usually does; where no delivery slot is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. A parcel out for delivery since an earlier day is checked hourly until Chronopost scans it again.
-
-Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Chronopost yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Chronopost" (to Chronopost's French contact page; once Peek follows a delivering partner such as DPD Germany or DPD Portugal, the label and link switch to that carrier when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Chronopost for you.
-
-## Questions about Chronopost tracking
-
-### Is Chronopost part of La Poste or DPD?
-
-Yes: Chronopost belongs to Geopost, the parcel holding of La Poste Groupe alongside DPD. Some Chronopost parcels share DPD's 15-character number shape (14 digits + check character), and parcels to Germany or Portugal can hand over to local DPD.
-
-### What does "Livraison reportée de 24h" mean on Chronopost tracking?
-
-It means delivery was postponed by 24 hours at the depot (for example after a missort, address check or closed business) and resumes automatically — it does not mean the parcel is lost.
-
-### How long does Chronopost hold a parcel at a Pickup relay or locker?
-
-Pickup says the collection deadline is never more than **8 days** at a Pickup relay and **5 days** in a Pickup locker (the exact date is in your SMS or email), after which the parcel returns to the sender automatically.
-
-### Can someone else pick up my Chronopost parcel at a Pickup point?
-
-Yes: with your Pickup Pass (QR code) or email/SMS codes at a relay or locker, or at a Pickup relay with the originals of both their ID and yours (Pickup does not accept written proxies).
-
-### How do I contact Chronopost or report a missing or damaged parcel?
-
-For an online order, contact the shop first — in France, the seller answers for delivery by the carrier it chose. You can reach Chronopost on 09 69 39 13 91 or via its chatbot Léonard on chronopost.fr (forward scam emails to abuse@chronopost.fr and scam SMS to 33700).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Chronopost.
 
 :::sources
 - [Chronopost: Nous contacter (particulier)](https://www.chronopost.fr/fr/particulier/nous-contacter) – Léonard chatbot, phone 09 69 391 391 (non-surcharged call), hours, X `@Chronopost SAV`, Shop2Shop (help page linked from Peek)

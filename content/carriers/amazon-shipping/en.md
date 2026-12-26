@@ -60,31 +60,7 @@ If your parcel hasn't arrived or arrived damaged, your contact is the shop that 
 
 ## Tracking Amazon Shipping parcels with Peek
 
-Paste the number or a tracking link from track.amazon.co.uk, track.amazon.fr, track.amazon.it, track.amazon.es or track.amazon.com into [Peek](/). Peek asks Amazon's public tracker whether it knows the number. If Amazon answers, you see "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." If not, it counts as an Amazon Logistics delivery, usually tracked in Your Orders on Amazon. If the check can't run, try again. Amazon Shipping isn't in the "Change" list: this check is the only way in. No postcode needed.
-
-Peek shows the status, the history with the town, region and country of each scan, the expected delivery day (except for `TBR` numbers) and the delivery time, draws each scan on a map and can notify you of changes. "Open the Amazon Shipping website" opens the parcel's tracking page on the matching track.amazon site (track.amazon.co.uk for `UK`, track.amazon.it for `IT`, track.amazon.es for `ES`, track.amazon.com for `TB` numbers and track.amazon.fr for other European prefixes).
-
-While Amazon's public tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Amazon scans the parcel out for delivery, from 6 a.m. in the time zone of the country its number starts with (UTC for `TB` numbers), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Amazon Shipping yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Amazon Shipping" link to Amazon Shipping's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek shows short English labels for Amazon's scan codes (including where a parcel was left, such as "Delivered to the letterbox" or "Delivered to a neighbour") rather than Amazon's longer sentences. Amazon is the only source, with no tracking-service fallback: when Amazon stops giving the history, Peek says so and stops checking. It doesn't follow the parcel to another carrier.
-
-## Questions about Amazon Shipping tracking
-
-### What is the difference between Amazon Shipping and Amazon Logistics?
-
-Amazon Shipping delivers parcels for other businesses—whether you bought on Amazon.co.uk or another website—and offers public tracking on track.amazon.co.uk. Amazon Logistics delivers Amazon's own orders, which are tracked inside Your Orders.
-
-### Is Amazon Shipping legit, and how do I spot a fake text?
-
-Yes, Amazon Shipping is Amazon's official delivery service for third-party businesses. If you get an unexpected message about a purchase, Amazon advises not to reply, click links or call numbers in texts or emails, and notes it never asks for payment by phone or email or for gift cards.
-
-### Who do I contact if my Amazon Shipping parcel is missing or damaged?
-
-Contact the shop or seller that sent the order first. In England, Citizens Advice advises starting with the seller for a refund, redelivery or damaged-goods return rather than complaining to the carrier first.
-
-### How long does Amazon Shipping take to deliver?
-
-When Amazon's public tracker publishes an expected delivery day for your parcel, Peek shows it (except for `TBR` numbers).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes.
 
 :::sources
 - [Amazon Shipping: Track a Package](https://track.amazon.co.uk/) – order placed on Amazon.co.uk or any other website, the seller creates the shipment, delivery services for businesses

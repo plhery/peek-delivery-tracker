@@ -57,6 +57,8 @@ eMonitoring opens in Polish; the English version shows these wordings, with the 
 
 **Pocztex courier parcels.** The courier hands the parcel to you, an adult in your household or someone you authorised. If you're out, you're told by SMS, email or app when the sender gave your contact details, otherwise by a notice in the letterbox, with a second message two days later. The parcel waits at the post office 7 days from the day after the notice, then goes back to the sender. You can also phone the courier to have it left right by your address (not for cash-on-delivery, declared-value, recipient-paid or "do rąk własnych" parcels), at your own risk.
 
+Poczta Polska guarantees Pocztex Kurier delivery by the fifth working day after posting, or the seventh for 2XL and non-standard parcels. You can't redirect a parcel yourself: its terms leave address changes to the sender.
+
 **Pickup points and lockers.** At a Pocztex point (PUNKT) chosen by the sender, the parcel waits 7 days at a post office or 3 days at a partner shop such as Żabka, ABC or Lewiatan. Lockers (AUTOMAT), at post offices, fuel stations and shops such as Biedronka, keep it 72 hours, with reminders after 24 and 48. Open one with your phone number and the code, or the Pocztex Mobile app. The deadline can't be extended and the parcel can't move to another point, but anyone with the code can pick it up.
 
 **Registered letters and postal parcels.** A notice (awizo) goes in the letterbox, or arrives electronically if asked for. A second notice follows after 7 days, and the item goes back if not collected within 14 days of the first. For a fee, you can ask at the office or on poczta-polska.pl for up to 14 more days.
@@ -92,45 +94,7 @@ As read on Poczta Polska's English and Polish pages on 18 December 2026:
 
 ## Tracking Poczta Polska parcels with Peek
 
-[Peek](/) recognises `PX` numbers with 10 digits and a valid check digit (`PX4829105734`) straight away, as well as 20-digit barcodes starting `00` with `5900773` after the first three digits and a valid check digit (`00159007734829173604`), and 18-digit barcodes with `5900773` after the first digit and a valid check digit (`159007734829173604`, prepending `00` for Poczta Polska's tracker).
-
-For a `PX` number with 10 digits whose check digit doesn't check out (`PX4829105735`), Peek still asks Poczta Polska (together with [Colis Privé](carrier:colis-prive) when you look it up from France, Belgium or Luxembourg, [Aramex Australia](carrier:aramex-au) from Australia or [Aramex New Zealand](carrier:aramex-nz) from New Zealand; outside those countries, the others are asked only as last resorts). If none knows it yet, the parcel's page asks "Do you know who delivers it?", with Poczta Polska first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-For a 19-digit number starting `00` (`0015900773482917360`), Peek asks Poczta Polska alone (adding the check digit as Poczta Polska's site does). If it's not found yet, the parcel's page asks "Do you know who delivers it?", with Poczta Polska first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." A valid 13-character postal number ending in `PL` that starts with `R`, `E`, `L` or `C` (`CV` aside), such as `RR`, `EE` or `CP`, goes straight to Poczta Polska; one starting `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` goes to Chronopost; another valid one, such as a `VV` or `CV` number, shows as "Unknown postal carrier" while Peek asks Poczta Polska (together with [Chronopost](carrier:chronopost) when you look it up from France; outside France, Chronopost is asked only as a last resort; DHL eCommerce too for a `GM` number, Flash Express for a `TH` one), and Poczta Polska wins when it knows it.
-
-Pasting an eMonitoring link that carries the number works too; no postcode is needed. Peek can track 18 to 20 digits, `PX` and 10 digits, or any valid 13-character postal number at Poczta Polska; for any other number it says "Poczta Polska doesn’t issue numbers like this one".
-
-Peek shows the English wordings as written (Poczta Polska's Polish ones if you use Peek in Polish), each post office on a map, the weight, the destination country and the office holding a parcel for pickup. Scans relayed from abroad carry no time zone: Peek dates them on the clock of the country they come from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Pallets, grouped consignments and unregistered mail can't be tracked. While Poczta Polska's own tracker answers, "Open the Poczta Polska website" opens the item on eMonitoring.
-
-Filed under Poczta Polska, a parcel not yet listed shows "Waiting for Poczta Polska" while Peek keeps checking; if Poczta Polska still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Poczta Polska yet."
-
-When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Poczta Polska" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-While Poczta Polska's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Poczta Polska scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". A parcel posted abroad to Poland can be followed to Poczta Polska.
-
-## Questions about Poczta Polska tracking
-
-### How do I track Poland Post (Poczta Polska) in English?
-
-Use Poczta Polska's eMonitoring page in English ([emonitoring.poczta-polska.pl/?lang=en](https://emonitoring.poczta-polska.pl/?lang=en)) or paste your tracking number in the box above. The English eMonitoring interface covers both postal shipments and Pocztex courier parcels.
-
-### What is the difference between Poczta Polska and Pocztex?
-
-Poczta Polska is Poland's state-owned postal company, while Pocztex is its courier service with its own site, pocztex.pl, and the Pocztex Mobile app. Both use the same eMonitoring tracking system.
-
-### How long does Poczta Polska or Pocztex hold a parcel for pickup?
-
-A missed Pocztex courier parcel waits 7 days at the post office; Pocztex PUNKT parcels wait 7 days at a post office or 3 days at a partner shop, and AUTOMAT lockers hold them for 72 hours. Registered letters and postal parcels are held for 14 days from the first notice (awizo).
-
-### How long does Pocztex take to deliver, and can I redirect it?
-
-Poczta Polska guarantees Pocztex Kurier delivery by the fifth working day after posting, or the seventh for 2XL and non-standard parcels (Monday to Friday, excluding public holidays). Recipients can't redirect a parcel: Poczta Polska's terms leave address changes to the sender, and Pocztex point or locker parcels can't be moved to another location.
-
-### How do I contact Poczta Polska or Pocztex about a parcel?
-
-Call the Poczta Polska hotline on +48 438 420 600 (Monday to Friday 8:00 to 20:00) or email kontakt@poczta-polska.pl for tracking questions. For Pocztex, call 804 104 104 from Polish landlines or +48 43 842 0 842 from mobiles and abroad.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Poczta Polska.
 
 :::sources
 - [Poczta Polska: Track your shipment](https://www.poczta-polska.pl/en/sledzenie-przesylek/) – number format, scope, collection points, foreign operators

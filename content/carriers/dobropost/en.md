@@ -64,33 +64,7 @@ DobroPost's site has a "Напишите в поддержку" (write to suppor
 
 ## Track a DobroPost parcel with Peek
 
-[Peek](/) detects DobroPost automatically as the sole candidate when you enter a `DBRPST` number (`DBRPST6482917304` or `DBRPST73918462051`, invented) and names it at once, with "Detected carrier"; Peek also recognises pasted `tracking.dobropost.com/?trackNumber=` links. If you ever need to choose DobroPost manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "ДоброПост" or "Dobropost" finds it too).
-
-Peek reads DobroPost's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Ready for pickup", "Needs attention", "Returned to sender", "Delivered"), the Russian wording of DobroPost and of the partners it relays (CDEK, Boxberry and Russian Post), and the delivery time once delivered. The town CDEK names in brackets at the end of a scan is that scan's place. DobroPost gives every scan with Moscow's UTC offset, China warehouse scans included, and Peek shows them on your device's clock. DobroPost's tracker gives no estimated delivery date, weight, signer's name or last-mile tracking number.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while DobroPost's tracker answers. Otherwise Peek checks hourly. DobroPost's tracker shows no out-for-delivery step, so Peek never switches to its 2-minute delivery-day checks. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When DobroPost's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot pay shipping invoices, submit customs passport data or contact DobroPost or its domestic partners for you.
-
-## Questions about DobroPost tracking
-
-### What does a DobroPost tracking number look like?
-
-DobroPost international tracking numbers start with `DBRPST` followed by 10 or 11 digits (for example `DBRPST6482917304` or `DBRPST73918462051`, invented).
-
-### How long does DobroPost delivery from China take?
-
-Published delivery estimates on [dobropost.com/tariffs](https://dobropost.com/tariffs) range from **6–9 days** to Vladivostok and **9–13 days** (Express) or **19–25 days** (Economy) to Moscow, and **11–15 days** (Express) or **22–29 days** (Economy) to Minsk, counted from dispatch out of DobroPost's China warehouse.
-
-### Which domestic carriers deliver DobroPost parcels in Russia and Belarus?
-
-DobroPost delivers to its own PVZ pickup points in Russia and Minsk and, by its tariffs, through [CDEK](carrier:cdek), DPD and [Russian Post](carrier:russian-post) (CDEK alone for Minsk). Its tracker relays the scans of CDEK, Boxberry and Russian Post.
-
-### Why is my DobroPost parcel stuck on `AWAITING_PAYMENT` or customs?
-
-`AWAITING_PAYMENT` means your parcel has been packed and weighed at DobroPost's China warehouse and is waiting for shipping payment in your client account. If tracking pauses at customs, DobroPost's [Knowledge Base](https://dobropost.com/baza_main) explains customs clearance, and its support can tell you where the parcel stands.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DobroPost.
 
 :::sources
 - [DobroPost: Official Website](https://dobropost.com/) – China-to-Russia/Belarus marketplace parcel forwarding, the Jixi warehouse, support and the CEO line, Moscow and Armenia legal entities (*OOO "Dobropost Logistika"*, INN 9722023780)

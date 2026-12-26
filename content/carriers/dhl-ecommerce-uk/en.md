@@ -77,35 +77,7 @@ As read on track.dhlecommerce.co.uk on 15 December 2026:
 
 ## Tracking DHL eCommerce UK parcels with Peek
 
-[Peek](/) recognises a 14-digit number but the shape is shared, so it asks the likely carriers at once. A number starting `6012` goes to DHL eCommerce UK first everywhere. For a 14-digit number starting `31`, `41`, `55` or another `60` prefix, Peek asks DHL eCommerce UK together with DPD networks, such as [DPD UK](carrier:dpd-uk) when you track from the UK. Typed in the box on this page, any 14-digit number or 9-digit return number goes to DHL eCommerce UK first, wherever you are. If a DPD network also knows a number that doesn't start with `6012`, Peek says how many carriers know it and you choose yours. A tracking link from track.dhlecommerce.co.uk or track.dhlparcel.co.uk holding the consignment number can be pasted too. Pasted elsewhere in Peek, a 9-digit return number starting with `9` (or any other 14-digit shipment number) is tracked once you pick DHL eCommerce UK with "Change"; 7-digit calling-card numbers and sender references aren't accepted, because they need a postcode.
-
-Peek shows the status, the history, the expected delivery day (until the parcel goes out for delivery) and the delivery time, with DHL's English messages as DHL writes them. Times are read on UK time and shown in your device's time zone, with "Times are in your time zone:" and the zone's name under the timeline. DHL gives no place for its scans, so nothing appears on the map. Shipments drop out of DHL's tracking some time after delivery, and Peek doesn't follow a parcel to another carrier. The parcel's page has an "Open the DHL eCommerce UK website" link (DHL's UK tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
-
-While DHL's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. UK time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a day without a new scan, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If DHL still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", adds "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from DHL eCommerce UK" link to DHL's UK contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about DHL eCommerce UK tracking
-
-### Is DHL eCommerce UK the same as DHL Parcel UK or Evri Premium?
-
-Yes: DHL eCommerce UK was formerly DHL Parcel UK (and UK Mail). Evri announced in September 2025 that it would rebrand in 2026 as Evri Premium (a separate network of DHL), while its tracker and contact page still use the DHL eCommerce UK name.
-
-### Can DHL eCommerce UK track or help with a DHL Express parcel?
-
-No. DHL eCommerce UK is a separate UK domestic network and explicitly states it cannot track or help with [DHL Express](carrier:dhl-express) shipments — contact DHL Express instead.
-
-### How do I rearrange a missed DHL eCommerce UK delivery or collect from a depot?
-
-Use your shipment number or 7-digit calling-card number with your postcode on track.dhlecommerce.co.uk to choose a new delivery day, send the parcel to a local DHL ServicePoint or rearrange to a depot (ready for collection one working day later).
-
-### What is the DHL eCommerce UK customer service phone number?
-
-Call 02476 937770 (Monday–Friday 7am–8pm, Saturday 8am–6pm) or use the "Send us a message" form on the [contact page](https://track.dhlecommerce.co.uk/contact-us?nav=1) (next-working-day reply outside opening hours). For lost or damaged orders, contact the retailer first.
-
-### Is a DHL eCommerce UK text asking for a payment fee real?
-
-Citizens Advice warns that messages asking you to pay to receive or reschedule a parcel are usually scams. Never tap the link — check your number directly on track.dhlecommerce.co.uk or Peek and forward scam texts free to 7726.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL eCommerce UK.
 
 :::sources
 - [DHL eCommerce UK: Track & Trace](https://track.dhlecommerce.co.uk/) – tracker fields, calling card, rearranging to a day or a ServicePoint, depot collection one working day later, contact your sender, ServicePoint and Depot Finder, live service updates

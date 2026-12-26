@@ -22,7 +22,7 @@ If you sent the parcel, tnt.it says the waybill is in your shipment confirmation
 
 ## TNT Italy tracking statuses: what the Italian words mean
 
-tnt.it shows its scans in Italian. Many mention FedEx: TNT Italy is part of FedEx Express Italy, so it doesn't mean your parcel changed carrier.
+tnt.it shows its scans in Italian. Many mention FedEx: TNT Italy is part of FedEx Express Italy, so it doesn't mean your parcel changed carrier. The exception is `La tua spedizione sarà consegnata da FedEx`: FedEx delivers that shipment, and tnt.it links you to fedex.com to follow it. See [FedEx tracking](carrier:fedex).
 
 | TNT's words | What it means for you |
 | --- | --- |
@@ -77,27 +77,7 @@ TNT Italy's published channels:
 
 ## Tracking a TNT Italy parcel with Peek
 
-Paste the waybill as two letters and eight digits (`NA48291736`), or with its dash and the digit after it (`NA48291736-3`). [Peek](/) asks TNT Italy and [GLS Italy](carrier:gls-it) about either shape, plus [DHL eCommerce Iberia](carrier:dhl-ecommerce-es) for eight digits ending in 0, then shows "TNT Italy has this parcel." when TNT Italy knows the number. If TNT Italy doesn't come up, pick it with "Change", or "Change carrier" on the parcel. A tnt.it tracking link with `consigNos=` names TNT Italy straight away.
-
-Peek reads tnt.it's tracking. It shows the status, the history with the depot tnt.it names for a scan, and the delivery time. While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks TNT Italy up to every 10 minutes, and up to every 2 minutes from 6 a.m. Italian time on the day TNT scans the parcel out for delivery, while TNT's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from TNT Italy" link; after three weeks that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". The expected delivery date, the origin, the number of parcels and the sender's reference stay on tnt.it. Peek can't follow a shipment tnt.it hands over to FedEx's site, and it doesn't switch to a replacement waybill: add the new one. It can't contact TNT or the sender for you.
-
-## Questions about TNT Italy tracking
-
-### Does TNT deliver on Saturday?
-
-Not for missed parcels: TNT's tracking FAQ says they're redelivered Monday to Friday only, and none of TNT Italy's pages on its national services mentions Saturday delivery. Saturday morning works for collection instead: the main depots hand out held parcels, and FedEx Location shops do so in their own opening hours, which tnt.it says often include Saturday and Sunday.
-
-### Is TNT Italy part of FedEx?
-
-Yes. tnt.it says TNT's and FedEx's Italian companies became one on 1 December 2022: FedEx Express Italy S.r.l., based in Peschiera Borromeo, near Milan. TNT-branded services still run alongside FedEx's, which is why tnt.it carries the FedEx name and its statuses mention FedEx.
-
-### Why does tnt.it send me to FedEx's website?
-
-Because FedEx delivers that shipment. tnt.it then shows `La tua spedizione sarà consegnata da FedEx` and links you to fedex.com to follow it there. More in [FedEx tracking](carrier:fedex).
-
-### Why can't tnt.it find my waybill?
-
-tnt.it says that once a shipment is handed over, it can take a few hours before it shows on tracking. Check that you typed the two letters and eight digits, without the dash and the last digit.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick TNT Italy.
 
 :::sources
 - [TNT Italy: Tracking spedizione](https://www.tnt.it/tracking/Tracking.do) – where to track, waybill example, several numbers, shared waybills, FedEx handover

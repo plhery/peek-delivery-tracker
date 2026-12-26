@@ -52,6 +52,8 @@ A parcel from outside the UK, or from outside the EU for Ireland, may owe import
 - **UK**: GOV.UK says the courier contacts you with a bill for any VAT, duty or delivery charges, and normally holds the parcel for about 3 weeks. Unpaid, it goes back to the sender.
 - **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product, and since 1 November 2026 online orders from outside the EU also owe a €2 Union handling fee per kind of product, whatever their value. The €3 duty applies until 1 July 2028. If the shop didn't collect them at checkout, Revenue says the courier will ask you for both before delivering, and couriers charge their own administration fee on top.
 
+**A text asking you to pay to get your parcel** is usually a scam, says Citizens Advice: delivery companies don't ask for payment through a link in a text or email. Check the number on `fedex.com` instead of tapping the link. See [delivery scam texts](guide:delivery-scam-texts).
+
 More in [parcels held at customs](guide:customs).
 
 ## FedEx parcel late, lost or marked delivered
@@ -67,47 +69,7 @@ Marked `Delivered` but not there? Check who signed on `fedex.com`, ask your hous
 
 ## Tracking FedEx parcels with Peek
 
-[Peek](/) asks FedEx about 12- and 15-digit numbers whose check digit is right, though other carriers share those shapes. Peek first asks any carrier whose own rules fit the number, such as [BRT](carrier:brt) for 15 digits, then FedEx before tracking services. A number that fails the check, or a 15-digit one starting `8880`, `8881`, `30000`, `31000` or `36000`, isn't offered to FedEx: pick the carrier with "Change".
-
-Ground Economy's 20-digit numbers (`6129` or `7489`) with a valid check digit, and non-`420` 34-digit FedEx label barcodes, are named FedEx straight away. For 22-digit `96…` barcodes (a shape [Austrian Post](carrier:austrian-post), [USPS](carrier:usps) and [Estafeta](carrier:estafeta) share) and `420…` 34-digit label barcodes, FedEx is preferred: once FedEx has been asked without finding them yet, the parcel's page asks "Do you know who delivers it?", with FedEx first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-Pasting a `fedex.com` tracking link names FedEx straight away. Peek can track 12-, 15- or 20-digit numbers, or a checksum-valid 22- or 34-digit FedEx label barcode, at FedEx; for any other number it says "FedEx doesn’t issue numbers like this one". FedEx's 13-digit domestic numbers from Poland are followed as [FedEx Poland](carrier:fedex-pl). Once FedEx has answered for a parcel, tap "Open the FedEx website" to view the shipment on `fedex.com`.
-
-Peek reads `fedex.com`'s tracking page in a browser; when FedEx refuses or asks for recipient verification, tracking services fill in. Filed under FedEx, a parcel not yet listed shows "Waiting for FedEx" while Peek keeps checking; if FedEx still doesn't know the number two days after you added it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to FedEx yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from FedEx" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek shows the status, each scan with its place and the time FedEx gives it (in your device's time zone, with the history ending in "Times are in your time zone:" and its name), the route through those places on a map, the expected delivery day or delivery window, the delivered time and, while the parcel waits, the FedEx location's name and address when FedEx gives them.
-
-When FedEx returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when FedEx gives a delivery address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links). On a shared link, the delivered scan reads just "Delivered".
-
-While FedEx's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day FedEx scans the parcel out for delivery, from 6 a.m. local time (with a delivery window FedEx gives, from 30 minutes before it opens), Peek checks up to every 5 minutes, as each check opens `fedex.com` in a browser; without a delivery window, it returns to the regular pace once Peek has stored no new scan for 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
-
-Most Ground Economy parcels are delivered by FedEx itself. When FedEx says the [US Postal Service](carrier:usps) has one, Peek follows it there ("Delivery with USPS").
-
-## Questions about FedEx tracking
-
-### How many digits is a FedEx tracking number, and does it start with 1Z?
-
-FedEx tracking numbers are digits only, ending in a check digit: 12 or 15 digits, 20 digits starting `6129` or `7489` for US FedEx Ground Economy, or a checksum-valid 22-digit (`96…`) or 34-digit label barcode. A number starting `1Z` is [UPS](carrier:ups), not FedEx.
-
-### Why does my FedEx tracking only say Shipment information sent to FedEx?
-
-That first scan only means the sender has sent FedEx the shipment's details. The tracking moves on once FedEx has the parcel: `Picked up` or `Tendered at FedEx location`. If it was handed in after the day's cutoff, the scan reads `Package received after FedEx cutoff` and the parcel leaves on the next business day.
-
-### What does Delivery exception mean on FedEx tracking?
-
-It means the delivery could not be completed. Follow-up lines often say why, such as `Customer not available or business closed` or `Local delivery restriction - Delivery not attempted`; Peek groups `Delivery exception` under "Delivery attempted".
-
-### How long does FedEx hold a parcel at customs, and what if my order is late?
-
-In the UK, GOV.UK says the delivery company normally holds a parcel with unpaid VAT or duty for about 3 weeks before returning it. For online orders in England, Scotland, Wales (Citizens Advice) and Ireland (CCPC) with no agreed delivery date, the seller must deliver within 30 days of purchase.
-
-### Is a FedEx delivery text asking for payment a scam?
-
-It can be. Citizens Advice says a message asking you to pay to get a parcel or to reschedule its delivery is usually a scam, and delivery companies won't ask you to pay through a link in a text or email. Don't tap the link: check the tracking number on `fedex.com` or in Peek instead. In the UK, GOV.UK advises forwarding suspicious texts to 7726 for free. In the US, the FTC says to contact the shipping company through a website or phone number you know is real. More in [delivery scam texts](guide:delivery-scam-texts).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick FedEx.
 
 :::sources
 - [Citizens Advice: If something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – seller's responsibility, 30 days, agreed place, scam messages (same advice for England, Scotland and Wales)

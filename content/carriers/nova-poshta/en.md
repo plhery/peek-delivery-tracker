@@ -84,37 +84,7 @@ As read on novaposhta.ua and novapost.com on 15 December 2026:
 
 ## Tracking Nova Poshta parcels with Peek
 
-Other carriers share the 14-digit shapes, and [Peek](/) never names Nova Poshta from the number alone. Instead it asks Nova Poshta together with other carriers that use them, mostly DPD's networks. For an SH or TN international number (except SHOC, SHOP or SHOR), Peek asks Nova Poshta; for one starting with RS it can also ask Saudi Post. If Nova Poshta knows it, Peek shows "Nova Poshta (Ukraine) has this parcel." If not, press "Change" and pick "Nova Poshta (Ukraine)" (which also tracks 14-digit numbers starting with 1). A tracking link from novaposhta.ua (for a 14-digit number) or novapost.com works too. It covers Ukrainian waybills, including those booked at Nova Post branches abroad, and Nova Post's international SH and TN numbers, not Nova Poshta Global references.
-
-It shows Nova Poshta's English wordings, each scan's town on a map, the expected arrival, weight, dimensions, the branch or locker holding it and the delivery time. Nova Poshta dates every scan in Kyiv time, abroad too; Peek shows every time in your own time zone and names it under the timeline ("Times are in your time zone: …"). The parcel's page has an "Open the Nova Poshta (Ukraine) website" link (Nova Poshta's English tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead). When an export names its partner abroad, [UPS](carrier:ups) or [GOFO Express](carrier:gofo), Peek can follow the parcel there.
-
-While Nova Poshta's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Nova Poshta scans the parcel out for delivery, from 6 a.m. Kyiv time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery. When another carrier takes over the delivery, Peek follows that carrier's own pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If Nova Poshta still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Nova Poshta (Ukraine) yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Nova Poshta (Ukraine)" link to Nova Poshta's FAQ page; once UPS or GOFO Express has the parcel, the link is "Get help from UPS" or "Get help from GOFO Express" and opens that carrier's help page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Nova Poshta tracking
-
-### How do I track a Nova Post international parcel in Europe?
-
-Enter your 14-digit express waybill (EW) or international Nova Post number (starting `SH` or `TN`, a two-letter country code and 10 digits, such as invented `SHPL4829173648`) on [novaposhta.ua](https://novaposhta.ua/en/tracking/) or in the box above. When an export names its partner abroad, UPS or GOFO Express, Peek can follow the parcel there too.
-
-### Is Nova Poshta legit?
-
-Yes. Nova Poshta was founded in Ukraine in 2001, heads the NOVA group and says it delivers about 1.5 million parcels and freight shipments a day.
-
-### Can I track Nova Poshta in English?
-
-Yes: novaposhta.ua's English version shows each status in English.
-
-### Is a Nova Post delivery email a scam?
-
-It can be. Nova Poshta says genuine emails come only from its official domains; don't open links from unknown senders.
-
-### How long does Nova Poshta keep a parcel at a branch?
-
-In Ukraine, 5 days free from the day after arrival, then a daily fee; after 30 days the parcel counts as unclaimed.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Nova Poshta.
 
 :::sources
 - [Nova Post: Track your parcel](https://novaposhta.ua/en/tracking/) – status labels, not-found message, claim button

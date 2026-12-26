@@ -99,33 +99,7 @@ For the order itself, the shop is quicker. It booked iMile and can open a case w
 
 ## Track an iMile parcel with Peek
 
-[Peek](/) recognises `IM0601…` numbers as iMile straight away. For other IM numbers with 14 digits, for 14-digit numbers starting with 49 and for 13-digit numbers starting with 6 or 3, which other carriers use too, the shape alone isn't enough: paste it all the same, Peek follows more than 5,500 carriers. When you add one, Peek asks the carriers whose numbers look like this, including iMile for numbers starting with 49 and date-shaped numbers starting with 6, and shows "iMile has this parcel." when iMile knows it. If none answers yet or the wrong carrier comes up, pick iMile with "Change". Links from imile.com's tracking page (`/track?waybillNo=`) are read as iMile.
-
-Peek reads iMile's tracker in English. It shows the status, the history with the centre or town of each scan on a map, and the destination country, with scan times read on that country's clock and shown in your device's time zone. For a parcel Cainiao carries out of China for iMile, Peek adds Cainiao's earlier scans (pickup, sorting, export, flight, import) in front of iMile's history.
-
-Peek shows the day booked by the newest `Shipment is scheduled to` line as the expected delivery, until a failed attempt, a problem, arrival at a pickup point, the delivery, a return or a scan dated after that day. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day iMile scans the parcel out for delivery (slowing to every 5 minutes 4 hours after Peek stored the newest scan, and back to the regular pace after 8 hours), while iMile's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only", and "Contact iMile support" links to iMile Chat. It can't contact iMile or the shop for you.
-
-## Questions about iMile tracking
-
-### Where is my iMile package?
-
-The latest scan gives its stage, and the centre or airport in 【】 brackets says where. `Our delivery associate is out for delivery.` means it should come today; a driver's reason after it means the attempt failed.
-
-### Who delivers iMile parcels in the US or the UK?
-
-iMile's pages don't say. It lists no office or contact in the US, and its UK site gives only a company address. Ask the shop which carrier delivers, and watch iMile's tracking for the delivery scans.
-
-### What does Order Submited mean on iMile?
-
-The seller has created the delivery order, but iMile doesn't have the parcel yet. The misspelling is iMile's. `Your order has been picked up.` follows once iMile collects it.
-
-### How do I reschedule an iMile delivery or change my address?
-
-iMile's FAQ says its customer hotline handles rescheduling requests, and that address changes are possible once the courier has picked up the parcel, by contacting customer support before the final delivery stage or using the iMile Online Bot. In Australia you can reach iMile on +61 272 557 988, WhatsApp +61 423796724 or customerservice-aus@imile.me; elsewhere, start with iMile Chat or the shop.
-
-### Is iMile legit?
-
-Yes. iMile is an e-commerce delivery company founded in Dubai in 2017 that says it operates in 30 countries, with its own tracking page, registered companies in Australia, the UK and Italy, and local customer service listed across Europe, the Middle East, Latin America and Australia.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick iMile.
 
 :::sources
 - [iMile: Home page](https://www.imile.com/en) – founded in Dubai in 2017, operating in 30 countries, cross-border delivery and customs, PUDOs

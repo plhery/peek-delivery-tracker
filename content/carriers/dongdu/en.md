@@ -65,37 +65,7 @@ As read on [www.ddgyl.vip](https://www.ddgyl.vip/) on 29 November 2026:
 
 ## Tracking Dongdu Logistics parcels with Peek
 
-- **15-character `DDGYL…YQ` number (`DDGYL48291736YQ`):** Paste it into [Peek](/) and Peek queries **Dongdu Logistics** automatically, showing "Dongdu Logistics has this parcel." when Dongdu's tracker knows it.
-- **`ddgyl.vip` link:** Pasting `https://www.ddgyl.vip/index/tracknumber/track?nos=...` selects **Dongdu Logistics** immediately.
-- **Other Dongdu shipment codes:** Paste any 8-to-40-character alphanumeric code, click "Change" (or "Change carrier" on the parcel page) and pick **Dongdu Logistics** (searching `DDGYL` or `东渡物流` also finds it).
-
-Peek connects directly to Dongdu's tracking endpoint (`ddgyl.vip/index/tracknumber/getTrackingByNos`), displaying the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered"), deduplicated scans newest first converted to your time zone, and the destination country when returned. Use "Open the Dongdu Logistics website" on the parcel page to check Dongdu's web tracker directly.
-
-If Dongdu doesn't know a `DDGYL…YQ` number yet, the add sheet says "not found yet · Peek keeps checking"; if you add it all the same, the parcel's page asks "Do you know who delivers it?", with Dongdu Logistics first, while Peek keeps asking Dongdu, and after a week it asks you to check the number with the sender. A parcel filed under Dongdu Logistics shows "Waiting for Dongdu Logistics" instead; after two days with no match, Peek says so and adds that a parcel from abroad can take days to show up. While you have the parcel open or on delivery day with notifications enabled, Peek checks Dongdu directly up to every 10 minutes (every 2 minutes from 6 a.m. China time once out for delivery). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly (every 6 hours after 7 quiet days in "Label created"). Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Dongdu Logistics yet."
-
-Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, change a delivery address or submit a lost-parcel claim for you.
-
-## Questions about Dongdu Logistics tracking
-
-### What does a `DDGYL…YQ` tracking number belong to?
-
-A 15-character code starting with `DDGYL`, followed by 8 digits and ending in `YQ` (for example `DDGYL48291736YQ`) belongs to **Dongdu Logistics** (`深圳东渡供应链国际物流有限公司`), a Shenzhen-based cross-border carrier specialising in China-to-Latin-America shipping.
-
-### Why can't Dongdu's tracker find an older parcel?
-
-Dongdu's tracking page at `ddgyl.vip/index/tracknumber/track` notes that query results only cover parcels within the past **2 months** (and up to 20 numbers at once). Newer shipments can also show `查询不到` (`Not Found`) until the seller's shipment data reaches Dongdu.
-
-### What does `Order information received` mean on Dongdu tracking?
-
-It means the merchant transmitted electronic shipment data to Dongdu Logistics, not that Dongdu has physically received the parcel yet. Peek shows "Label created" until a scan such as `Arrive at the cross border receiving point` confirms intake in China.
-
-### Which marketplaces use Dongdu Logistics?
-
-Dongdu's website states it operates dedicated Latin America routes and serves as a partner carrier for **Mercado Libre**, **Linio** and **B2W**, alongside Latin America FBA air delivery and DDU/DDP services.
-
-### How do I contact Dongdu Logistics?
-
-Email `service@ddgyl.vip` with your `DDGYL` tracking number, and contact your marketplace seller as well since the shipper holds the transport contract with Dongdu.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Dongdu Logistics.
 
 :::sources
 - [Dongdu Logistics: Home](https://www.ddgyl.vip/) – Shenzhen Dongdu Supply Chain International Logistics Co., Ltd. (founded 2022, Nanshan District, Shenzhen), Latin America small packets, overseas warehouses, Mercado Libre/Linio/B2W partnerships, FBA air freight, DDU/DDP, email `service@ddgyl.vip`, Shenzhen headquarters address

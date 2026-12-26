@@ -68,33 +68,7 @@ Contacts published on [Paquetexpress Contact](https://www.paquetexpress.com.mx/e
 
 ## Track a Paquetexpress parcel with Peek
 
-Because 11- to 13-digit tracking codes are shared across many international carriers, [Peek](/) uses your region to decide when to query Paquetexpress. In Mexico, Peek asks Paquetexpress in the first round for matching *guías* (`MEX48WW2917364`, invented) and 12- or 13-digit codes (`482917364058`) and displays "Paquetexpress has this parcel." when Paquetexpress confirms it. Outside Mexico, a *guía* still goes to Paquetexpress alone; type an 11- to 13-digit code in the box above, where Peek asks Paquetexpress first. Paste a `paquetexpress.com.mx/rastreo/...` (or `/en/rastreo/...`) link to pick Paquetexpress directly anywhere, or tap "Change" while adding / "Change carrier" on the parcel screen (searching "Paquete Express" also finds it).
-
-Peek queries Paquetexpress's history service directly (for tracking codes and *guías*, not shipper references) and shows the mapped stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivered"), each scan, branch/city locations, estimated delivery date when active, delivery timestamp and local Mexican branch time-zone offsets (accounting for Pacific, Mountain, Central and Quintana Roo shifts, displayed in your device's time zone). For multi-parcel *guías*, Peek keeps the shipment open while any parcel on the *guía* is still moving even if another has already been delivered, and automatically marks `Recibida En Sucursal destino` as "Ready for pickup" on *Ocurre* shipments (`ENT_OCU`). While a parcel waits at its branch, Peek shows the branch's name and address.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Paquetexpress shows `En Ruta De Entrega A Domicilio`, every 2 minutes from 6 a.m. on the clock of Paquetexpress's newest scan, while Paquetexpress's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Paquetexpress's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Paquetexpress" link to Paquetexpress's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can choose alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot switch a parcel between *Ocurre* and home delivery or submit a claim to Paquetexpress for you.
-
-## Questions about Paquetexpress tracking
-
-### How many delivery attempts does Paquetexpress make?
-
-Under Clause 5 of its [Service Terms](https://www.paquetexpress.com.mx/clausulado-solicitud-servicios/), Paquetexpress attempts home delivery up to **2 times**. If nobody can receive the parcel, the driver leaves a visit notice (*aviso de visita*) and the shipment is held at the local branch.
-
-### How long does Paquetexpress hold an Ocurre or missed-delivery parcel?
-
-You have **5 calendar days** free of charge after arrival at the branch (or after the visit notice). Beyond 5 calendar days, Paquetexpress may move the parcel to its unclaimed warehouse with a **2% daily storage fee**, and after 90 calendar days it may be auctioned or destroyed.
-
-### Can I switch from Ocurre pickup to home delivery or change my address?
-
-Yes. Paquetexpress's [FAQ](https://www.paquetexpress.com.mx/preguntas-frecuentes/) says you can call `(+52) 800 821 0208` to switch between *Ocurre* and home delivery or to correct the delivery address even after the shipment has left the branch.
-
-### How long do I have to file a damage or loss claim with Paquetexpress?
-
-Note any visible damage on the delivery receipt (*acuse de recibo*) upon delivery, then submit a formal claim within **15 business days** at a branch, by email to `reclamaciones@paquetexpress.com.mx` or via the [online claim form](https://www.paquetexpress.com.mx/contacto/solicitud-de-reclamacion/). Paquetexpress replies within 15 business days.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Paquetexpress.
 
 :::sources
 - [Paquetexpress: Home](https://www.paquetexpress.com.mx/) – tracking entry, WhatsApp `+52 668 195 0169`, toll-free `+52 800 821 0208`

@@ -81,29 +81,7 @@ Its privacy page lists an email for personal data requests only.
 
 ## Tracking a Colisweb delivery with Peek
 
-An 8-digit number fits Colisweb, Mondial Relay and Heppner, some also TForce Freight in North America, and none of them can be asked whether it knows the number, so [Peek](/) doesn't name a carrier on its own: press "Change" and pick Colisweb. Do the same with a longer number. Or paste a tracking link from colisweb.com that carries the number: Peek reads it as Colisweb whatever the length. Peek asks no postcode for Colisweb. In France, as in the other countries Mondial Relay serves, Peek may show "Mondial Relay may have this parcel. Add the delivery postcode to track it." for an 8-digit number nobody answers for: if your SMS or email comes from Colisweb, don't add a postcode, pick Colisweb.
-
-Colisweb sends only step codes, so Peek shows every step in its own words in your language. It shows the status, three milestones (delivery confirmed, collected by the crew, delivered) with their times but without places, the retailer's name and the delivery time. While the delivery is booked, collected or out for delivery and not being rescheduled, it shows your slot: a day and hours, in Paris time. A cancelled delivery shows as returned to the sender.
-
-While the delivery is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes. Once Peek shows it "Out for delivery" that day, it checks every 2 minutes, from 6 a.m. Paris time or from half an hour before your slot opens, whichever is later, while Colisweb's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. Notifications can follow "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the delivery still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created", except on your slot's day. When the delivery's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the delivery goes four days without a new line at "Label created" or "In transit", Peek shows "No tracking update since …" with that line's day, even when your slot is still ahead: a delivery booked for a later day can stay at "Label created" until the crew collects it. A number Colisweb doesn't know isn't reported as not found, so check the digits against your SMS. Peek can't change your slot or address, use Colisweb's chat or contact the shop for you.
-
-## Questions about Colisweb tracking
-
-### Does Colisweb have a phone number?
-
-No. Colisweb lists no phone number for recipients; use the chat on its tracking page after entering your postcode, or contact the shop.
-
-### Which shops deliver with Colisweb?
-
-Retailers such as IKEA, Leroy Merlin, Castorama, Darty, Boulanger, Decathlon and Auchan appear on Colisweb's homepage as clients. The logos don't say which orders go through Colisweb: if yours does, Colisweb's SMS or email announces the date and slot.
-
-### Why does Colisweb ask for my postcode?
-
-Its tracking page shows the status from the number alone, but asks the delivery address's postcode before showing details, the driver's progress, the chat and the slot change.
-
-### Who owns Colisweb?
-
-Colisweb is part of the ID Logistics group, which it joined in January 2022. It was founded in Lille.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Colisweb.
 
 :::sources
 - [Colisweb: Suivi de votre livraison](https://www.colisweb.com/suivi-livraison) – number, statuses, postcode, slot changes, signature, chat hours

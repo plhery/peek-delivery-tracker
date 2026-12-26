@@ -82,41 +82,7 @@ As read on 18 December 2026 on Raben's sites:
 
 ## Track a Raben shipment with Peek
 
-Raben's 15-digit shapes (`27`, `94` or `61` followed by 13 digits) are shared with [BRT](carrier:brt), Yunda and Ozon (and, for `61`, Danniao), so Peek can't tell Raben by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek shows "Checking tracking services…" and asks Raben and BRT together (Yunda too from China, and Ozon from Russia for some numbers; otherwise Ozon comes last, after tracking services), showing "Raben has this parcel." when Raben's tracker knows the number; if several know it, you choose.
-
-Typing another 4- to 40-character number with at least one digit in the box on this page also asks Raben first when it doesn't belong to another carrier by its shape. If none lists it yet, the parcel reads "No tracking history yet" while Peek keeps checking. To set the carrier yourself, tap "Change" and pick Raben (under "Fits this number" for a 15-digit shape) or search for it (`Raben Group`, `Raben Logistics` or `Raben Sittam` find it too); on a parcel already added, use "Change carrier".
-
-Tracking links from myraben.com or oftc.myraben.com that carry the shipment number file the parcel under Raben straight away ("Detected carrier"). Peek can track 4 to 40 letters and digits containing at least one digit at Raben; for any other number it says "Raben doesn’t issue numbers like this one". Filed under Raben before its first scan, a shipment shows "Waiting for Raben"; if Raben still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Raben yet."
-
-Peek reads Raben's tracker in English: the status, each step in Raben's wording with its town and country, the planned delivery day (a date, without a time) or, once the driver's place on the round sets one, the delivery slot with its times, the weight and the delivery time. While Raben's own tracker answers, "Open the Raben website" opens the shipment on myRaben. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Steps that only change a date or data leave the status as it was.
-
-While Raben's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Raben scans the shipment out for delivery, from 6 a.m. on the clock of the country of its latest scan (with a delivery window, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly; after seven days without news at "Label created", every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery while you have it open or its notifications on. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a scan on a shipment at "Label created", "Received by carrier" or "In transit", Peek flags it with its latest scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without a new scan "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Raben or the shop for you, book unloading or file a claim.
-
-## Questions about Raben tracking
-
-### How do I track a Raben shipment?
-
-Paste your shipment number or a `myraben.com` / `oftc.myraben.com` link in the box above, or enter the number in the "Shipment tracking" box on raben-group.com and click "Search". If you do not have the number, ask the shop or business that booked the transport.
-
-### What is Raben Group?
-
-Raben Group is a family-owned European logistics group founded in 1931 in Winterswijk, the Netherlands, and headquartered in Robakowo near Poznań, Poland. It operates a road network for pallets and part loads across 17 European countries, normally booked by the seller or shipper.
-
-### Will the Raben driver unload my pallet or bulky order?
-
-Under Raben Poland's pallet FAQ, unloading is the recipient's responsibility unless the business that ordered transport booked manual unloading (`HUN`) or unloading at the delivery place (`UNLO`). On tracking, `delivered D&D` means the driver delivered and unloaded the shipment.
-
-### How long does Raben take to deliver?
-
-Within Poland, standard pallet delivery takes one or two working days depending on the service booked; international transit depends on the destination country. Raben's tracker displays the expected delivery date (and a time slot once the driver's route sets one).
-
-### Who do I contact about a damaged or missing Raben delivery?
-
-Contact the shop first — under EU rules (Your Europe), the seller is responsible for the goods until you receive them. Note visible damage on the delivery note at handover and report hidden damage in writing within 7 days of delivery (in Poland, via Raben Logistics Polska's myClaim form, post, fax or email; in Germany, to the handling Raben branch).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Raben.
 
 :::sources
 - [Raben Group: home page](https://www.raben-group.com/) – tracking box, "Search", new tab, 17 countries

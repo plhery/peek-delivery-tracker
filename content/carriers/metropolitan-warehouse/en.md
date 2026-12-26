@@ -84,37 +84,7 @@ The contact page's "Info About My Order" route is for clients, the businesses th
 
 ## Track an MWD order with Peek
 
-[Peek](/) doesn't name MWD from the number alone: a 12-digit number starting with `00` only suggests MWD alongside other carriers ([why lengths overlap](guide:tracking-number-formats)). Paste it all the same: Peek follows more than 5,500 carriers. For a 12-digit number starting with `00`, Peek asks matching carriers whether they know it — MWD among them for lookups from the US, and only as a last resort elsewhere — and shows "Metropolitan Warehouse & Delivery has this parcel." when MWD does. For a 12-digit number that doesn't start with `00`, Peek doesn't ask MWD by itself. Type it in the box on this page, which asks MWD first for any 12-digit number wherever you are, or pick Metropolitan Warehouse & Delivery with "Change" as you add the parcel, or "Change carrier" on a parcel already added (searching "MWD" finds it too). Spaces are fine. Paste the number itself: Peek has no rule for MWD's links.
-
-Peek reads MWD's own tracker: the status, the history in MWD's words, each line's town and state on a map, and the weight. It shows each time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek doesn't follow a partner carrier. Peek has no link that opens your order on MWD's site, so there is no "Open the Metropolitan Warehouse & Delivery website" button; while only a tracking service has answered, Peek shows that service's button instead, such as "Open the 17TRACK website".
-
-As long as MWD's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek, or on its delivery day with notifications on, and hourly otherwise. On the day MWD shows `Departed Delivery Hub` or `Arrived at Delivery Location`, those checks come up to every 2 minutes from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Metropolitan Warehouse & Delivery" link to MWD's contact page; after three weeks with no new scan, the note says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." instead, with the same link. An order still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to Metropolitan Warehouse & Delivery yet."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only", which with MWD starts at `Departed Delivery Hub`. Peek can't book or change the appointment, file a claim, or contact MWD or the shop for you.
-
-## Questions about Metropolitan Warehouse tracking
-
-### What is Metropolitan Warehouse & Delivery?
-
-A family-owned furniture carrier and warehouse company based in Perth Amboy, New Jersey, since 1989. Shops, furniture brands and designers hire it to deliver into homes; you don't book it yourself.
-
-### What does "Delivery Scheduled for WEEK OF" mean?
-
-MWD has planned your delivery for the week of that date. It's still to come: the exact day and window come with your appointment. `Delivery Rescheduled for WEEK OF` means it moved to another week.
-
-### Does Metropolitan Warehouse assemble furniture?
-
-Only with Full White Glove, which includes light assembly and debris removal. The other levels, White Glove (No Assembly) included, don't assemble. MWD's order page shows your level under "Service Type".
-
-### How do I reschedule my Metropolitan Warehouse delivery?
-
-MWD's pages describe booking the window through self-service scheduling but not changing it. Call MWD's support line, (800) 300-7417, Monday to Friday, or ask the shop.
-
-### How long do I have to report damage to MWD?
-
-MWD's terms of carriage set 30 days after delivery for a written claim for loss or damage. The shop is MWD's client, so tell it right away too.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Metropolitan Warehouse & Delivery.
 
 :::sources
 - [Metropolitan Warehouse & Delivery: Home](https://www.gomwd.com/) – since 1989, who it delivers for, support line, address

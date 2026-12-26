@@ -19,7 +19,7 @@ Correos publishes no official format, but its numbers usually look like this (ex
 | `PR482917365428193C` | PR, 15 digits and C. |
 | `RR482917367ES` | 2 letters, 9 digits, ES: an international postal number from Spain. |
 
-Correos sends the code by email, text message or both and prints it on the arrival notice (aviso de llegada); shops put it in the shipping email. A Citypaq PIN only opens the locker: it isn't a tracking number.
+Correos sends the code by email, text message or both and prints it on the arrival notice (aviso de llegada); shops put it in the shipping email. A Citypaq PIN only opens the locker: it isn't a tracking number. No number? Once you sign in with a Correos ID, the Correos app's Activity section shows the shipments that belong to you.
 
 All-digit numbers of 16 or 23 digits are never Correos's: they may be Correos Express's. Lost the number? See [how to find a tracking number](guide:find-tracking-number).
 
@@ -75,31 +75,7 @@ As read on correos.es on 23 December 2026, Correos's channels are the same for E
 
 ## Tracking Correos parcels with Peek
 
-[Peek](/) names Correos straight away for `PR` numbers, 23-character parcel codes with a valid check letter, 16-character shipment codes starting `P` or `D` and a letter with a valid check letter, and 13-character postal numbers ending `ES` with a valid check digit. Postal numbers starting `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` are the exception: Chronopost uses that shape too, so Peek doesn't name Correos for them straight away. A code whose check character fails names no carrier: check it for a typo, or pick Correos with "Change". Typed in the box above, a postal number whose check digit fails first gets "This number’s check digit doesn’t add up.", with "Track it as typed". For a shipment code with one parcel, Peek follows that parcel; with several, track each parcel's 23-character code. Links from Correos's online tracker on correos.es work too.
-
-Peek shows the latest 20 scans (without places), weight and dimensions, the delivered time and, while the parcel waits, the post office's name and address. Your name, when Correos gives it, shows under "Recipient" only when signed in to a Peek account, never without an account or on a shared link. Correos gives no expected delivery date. Peek reads times on Madrid's clock, except a Canary Islands delivery office's on Canary time and the origin post's scans on an item from abroad on that country's clock. A 13-character postal number from abroad bound for Spain can be followed to Correos once Correos shows progress.
-
-While Correos's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Correos scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Correos yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Correos" (to Correos's Spanish queries and complaints page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't pay customs or change a delivery.
-
-## Questions about Correos tracking
-
-### How long does Correos take to deliver?
-
-Paquete Estándar takes 48 to 72 hours, says Correos, plus 5 days to or from the Canary Islands and 6 for Ceuta and Melilla, customs not counted. After Correos's home delivery SMS, allow 24 to 72 hours.
-
-### Why is my Correos tracking number not working?
-
-Check you have the parcel's code, not a Citypaq PIN, and confirm it with the sender. An all-digit number of 16 or 23 digits may be Correos Express's. Type it without mistakes: a wrong check letter at the end makes the code invalid.
-
-### What is Correos Aduanas?
-
-Correos's customs service for imports: at correosaduanas.es or in the app you send documents and pay VAT, duties and Correos's fee.
-
-### Can I track Correos without a tracking number?
-
-Yes, with the Correos app: its Activity section shows the shipments that belong to you automatically, once you sign in with a Correos ID. Otherwise ask the sender for the code.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Correos.
 
 :::sources
 - [Correos: Correos delivery tracker](https://www.correos.es/es/en/tools/tracker/items) – tracker, English and Spanish wordings

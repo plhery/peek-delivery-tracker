@@ -16,7 +16,7 @@ Peek's code knows Aras Kargo's tracking numbers as 13 digits. The ones it links 
 | --- | --- |
 | `6048291736542` | 13 digits starting with 60: the shape Peek links to Aras Kargo. [Delhivery](carrier:delhivery), Correos Chile, Yunda and Korea Post have numbers of this shape too. |
 | `6548291736542` | 13 digits starting with 65: the same. |
-| `1482917365482` | 13 digits starting with other digits: Peek doesn't link them to Aras. If the shop says Aras Kargo, pick Aras Kargo yourself (see below). |
+| `1482917365482` | 13 digits starting with other digits: Peek doesn't link them to Aras. If the shop says Aras Kargo, pick Aras Kargo yourself. |
 | `604829173654` | Only 12 digits. If you choose Aras Kargo for it, Peek says it "doesn’t issue numbers like this one". Check for a missing digit. |
 
 Spaces don't matter when you paste a number into Peek. A link to Aras's tracker with the number in it (kargotakip.araskargo.com.tr/mainpage.aspx, with `code=` and the number) works too.
@@ -93,41 +93,7 @@ For an order from a shop, ask the shop first: it booked the delivery. On Peek, t
 
 ## Track an Aras Kargo parcel with Peek
 
-[Peek](/) can't be sure of an Aras Kargo number by its shape alone: other carriers use 13 digits too. Paste it all the same: Peek follows more than 5,500 carriers.
-
-- **13 digits starting with 60 or 65.** Peek asks Aras Kargo at once with the other carriers it can ask about the number (Ukrposhta for some numbers starting with 60, FedEx Poland for some starting with 65). While it asks, you see "Checking tracking services…". If only Aras has it, Peek says "Aras Kargo has this parcel." and files it there; if several have it, Peek asks you to choose one.
-- **Other 13 digits, or no carrier has it yet.** Press "Change" and pick Aras Kargo (type Aras). Peek then asks Aras's tracker for that number. On a parcel you've already added, use "Change carrier".
-- **A link to Aras's tracker.** Peek takes the number from it and names Aras Kargo at once ("Detected carrier").
-
-Added without a carrier, a parcel shows "No tracking history yet" while Peek keeps asking carriers and tracking services. If a tracking service names Aras Kargo as the parcel's only carrier, with dated steps, Peek files it under Aras.
-
-**What Peek shows.** The current status, each movement with its time and place (the branch or transfer centre and its province), the days a delivery was not made, redirections, the planned delivery day, and the delivery time with the branch. It shows the recipient's name, masked as Aras gives it. Peek reads Aras's times as Turkish time. The link on the parcel's page, "Open the Aras Kargo website", opens the number on Aras's tracker.
-
-When Aras's tracker can't be reached, Peek asks tracking services instead and shows the history they hold, in their own words.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks Aras up to every 10 minutes while Aras's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Aras Kargo or the shop for you.
-
-## Questions about Aras Kargo tracking
-
-### What does TESLİMAT ŞUBESİNDE mean on Aras Kargo tracking?
-
-It means "at the delivery branch": the local Aras Kargo branch responsible for delivering to your address has the parcel ("In transit" in Peek). Because the status stays `TESLİMAT ŞUBESİNDE` even after a failed attempt, check for a `Teslim Edilememe Nedeni` line (shown as "Delivery attempted" in Peek).
-
-### What do YOLDA, ÇIKIŞ ŞUBESİNDE and TESLİM EDİLDİ mean?
-
-`ÇIKIŞ ŞUBESİNDE` means received at the origin branch ("Received by carrier"), `YOLDA` means on the way between Aras transfer centres ("In transit"), and `TESLİM EDİLDİ` means delivered ("Delivered", with date and time).
-
-### What does an Aras Kargo tracking number look like?
-
-Aras Kargo uses 13-digit numbers in Peek's code. Peek automatically checks Aras Kargo for 13-digit numbers starting with `60` or `65` (such as `6048291736542`), or when you paste a `kargotakip.araskargo.com.tr` link; for other 13-digit numbers, tap "Change" and choose Aras Kargo.
-
-### Why does Aras Kargo say "Girdiğiniz bilgiler için bir sonuç bulunamamıştır"?
-
-That Turkish message means no result was found for the number entered — usually because the shop hasn't handed the parcel to Aras Kargo yet or a digit is wrong. Double-check all 13 digits, wait a day and confirm dispatch with the seller.
-
-### Who do I contact if an Aras Kargo parcel is delayed, missing or outside the delivery area?
-
-Contact the shop or sender first (they booked the delivery), and quote the branch name shown on Peek's latest scan. If you see `ALICI ADRESİ DAĞITIM ALANI DIŞINDA`, the branch doesn't serve your address — ask the seller what happens next. Aras Kargo's call centre answers on 444 25 52, Monday to Saturday, 8.30 a.m. to 6 p.m. Turkish time.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Aras Kargo.
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – names, the 13-digit number and the 60 and 65 shape, the tracker and its link, its sections and Turkish wordings with their stages, the not-found message, planned delivery day, times on Turkish time, what Peek leaves out

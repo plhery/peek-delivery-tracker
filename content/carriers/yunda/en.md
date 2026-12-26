@@ -57,35 +57,7 @@ As read on yundaex.com on 17 December 2026, Yunda publishes these contact detail
 
 ## Track a Yunda Express parcel with Peek
 
-Typed anywhere but the box on this page, a 13-digit number (`3148291736054`, invented) doesn't lead [Peek](/) to Yunda Express by its shape alone: Peek asks other carriers whose rules fit (such as [iMile](carrier:imile) or [Econt](carrier:econt), depending on the starting digits and country) and the tracking services, and asks Yunda Express only if a tracking service names it. For most 15-digit numbers not starting `76` or `77` (`437391846205819`, invented), Peek asks Yunda Express straight away alongside [BRT](carrier:brt) in China, and elsewhere as a last resort if they start `3` or `4` (or a tracking service names it).
-
-Typed in the box on this page, a 13- or 15-digit domestic number (not starting `76` or `77`) is asked of Yunda Express straight away, beside the carriers Peek asks anyway (a number in the form of another carrier's own, such as DPD France's 15-digit numbers starting `250`, goes to that carrier at once); the box doesn't make Peek favour Yunda Express when several carriers know the number. If Yunda Express alone knows it, Peek names Yunda Express; if another carrier knows it too, you choose yours. Picked by hand with "Change" ("Change carrier" on a parcel already added; searching "Yunda" or "uda International" finds it too), Peek can track only 13- or 15-digit numbers not starting `76` or `77` at Yunda Express; for any other number it says "Yunda Express doesn’t issue numbers like this one". A web.yundaex.com tracking link carrying the waybill number names Yunda Express straight away.
-
-Peek reads Yunda's tracker and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Returned to sender", "Delivered"), the scan's wording in English, the city or district named at the start of the scan text, and the delivery time. Yunda gives its scans on Beijing time, and Peek shows them on your device's clock. On a return, the scans say they are on the way back to the sender. While the parcel is on its way, your own map (with or without a Peek account) can end its route at the recipient's town; shared links don't show it. Yunda's tracker gives no estimated delivery day.
-
-While Yunda's tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Yunda scans the parcel out for delivery (`派送中`), from 6 a.m. Beijing time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Received by carrier"), Peek checks hourly. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan while the parcel still shows "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", the note "Parcels often go quiet on long flights, at customs or over a weekend.", and a "Get help from Yunda Express" link (to Yunda's Chinese contact page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot request redelivery, retrieve locker pickup codes or contact Yunda Express for you.
-
-## Questions about Yunda Express tracking
-
-### What does a Yunda Express tracking number look like?
-
-Domestic Yunda Express waybills are 13 or 15 numeric digits not starting with `76` or `77` (for example `3148291736054` or `437391846205819`, invented).
-
-### What do `已揽件`, `派送中`, `待取件` and `已签收` mean?
-
-`已揽件` means picked up, `派送中` means out for delivery, `待取件` means ready for pickup at a parcel station or locker, and `已签收` means delivered (unless preceded by a return scan back to the sender).
-
-### Why does my Yunda parcel say "Delivered" while I am outside China?
-
-If you ordered through a Chinese forwarding agent or consolidation warehouse, Yunda Express delivers only the domestic China leg to that warehouse. Wait for your forwarder to log the parcel in and issue an international tracking number.
-
-### How do I contact Yunda Express customer service?
-
-Call Yunda's national China hotline at **`95546`** or use the official contact and complaints page at [yundaex.com/cn/about_contact.php](https://www.yundaex.com/cn/about_contact.php).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Yunda Express.
 
 :::sources
 - [Yunda Express: Official Website](https://www.yundaex.com/cn/index.php) – *Shanghai Yunda Freight Co., Ltd.* (*上海韵达货运有限公司*) domestic express, freight, cold-chain and warehousing services

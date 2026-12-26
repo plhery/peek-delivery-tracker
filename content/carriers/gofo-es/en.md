@@ -62,33 +62,7 @@ Official contacts published on [GOFO Spain Customer Support](https://www.gofo.co
 
 ## Track a GOFO Spain parcel with Peek
 
-[Peek](/) automatically recognises `GFES` + 13 or 14 digits (`GFES26482917364052`, digits invented — passing the GOFO Europe check digit) and `CIES` + 13 or 14 digits (`CIES4829173640582`) as GOFO Spain with high confidence, and also recognises pasted `gofo.com/es/...?id=` tracking links. If you ever need to choose GOFO Spain manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "GOFO ES" finds it too).
-
-Peek reads GOFO Spain's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), each scan with its place, the delivery time and the estimated delivery day when GOFO gives one. The operation codes set the stage; Peek doesn't show them. Scans are dated on their place's time zone in Spain and shown on your device's clock. For delivery photos, open [gofo.com/es/](https://www.gofo.com/es/).
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day GOFO Spain shows `El paquete está en reparto`, every 2 minutes from 6 a.m. on the clock of GOFO Spain's newest scan, while GOFO Spain's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When GOFO Spain's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GOFO Spain" link to GOFO Spain's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A parcel showing only `Pedido recibido` gets neither note: Peek says "The sender hasn’t handed it to GOFO Spain yet."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot view POD photos inside the app, reschedule delivery or file a claim with GOFO Spain on your behalf.
-
-## Questions about GOFO Spain tracking
-
-### How many delivery attempts does GOFO Spain make?
-
-GOFO Spain makes **three delivery attempts**. After three failed attempts, the parcel returns to its distribution centre and is stored securely for **two weeks**.
-
-### What does `Devuelto al centro de clasificación` mean?
-
-Code `204` (`Devuelto al centro de clasificación`) means the courier brought the parcel back to GOFO's sorting centre after an unsuccessful delivery attempt — it has **not** been returned to the original seller yet (that shows as `Devuelto`, codes `257`/`264`).
-
-### Where can I see my GOFO Spain Proof of Delivery photo?
-
-Enter your `GFES` or `CIES` number on [gofo.com/es/](https://www.gofo.com/es/) or [gofo.com/es/tracking-results/](https://www.gofo.com/es/tracking-results/) to check the POD photo and location notes directly.
-
-### How do I contact GOFO Spain customer service?
-
-Email `cs@es.gofo.com`; the phone line for recipients is still listed as coming soon. For confirmed lost parcels or missing items inside intact packaging, contact the online seller directly.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GOFO Spain.
 
 :::sources
 - [GOFO Spain: English Home](https://www.gofo.com/es/en/) – U.S.-founded last-mile logistics provider, three failed delivery attempts and two-week distribution-centre storage

@@ -89,37 +89,7 @@ About your order, ask the seller or forwarder that booked the shipment first: th
 
 ## Track a 17FEIA parcel with Peek
 
-[Peek](/) names 17FEIA at once from a FEI…YQ number ("Detected carrier"): no other carrier Peek follows uses this shape. A link to 17FEIA's tracking page with the number after `orderNumber=` works too. No postcode or account is needed.
-
-For any other number, such as the delivering carrier's, paste it all the same: Peek follows more than 5,500 carriers. When the shape fits several carriers, none of them for sure, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks it up once you add it. To set the carrier yourself, tap "Change" and search for 17FEIA, Feia or 一起飞, or use "Change carrier" on a parcel you've already added. Peek asks 17FEIA only about numbers made of FEI, two letters, ten digits and two letters: for another one, the line says 17FEIA "doesn’t issue numbers like this one".
-
-Peek shows the status, each line in 17FEIA's English with its place where it gives one, and the destination country. It reads the warehouse steps on Beijing time and the delivering carrier's scans on their place's local time, and shows times in your device's time zone. The flight and customs lines name no place, so Peek takes the clock of the lines around them: Beijing time until a line says the flight arrived, then the delivering carrier's clock if 17FEIA passes on its scans, else your country's. Those times can be a few hours off. 17FEIA gives no expected delivery date, service name, sender or recipient details, or proof of delivery. "Open the 17FEIA website" opens 17FEIA's tracking page with the number filled in.
-
-When 17FEIA names DPD Germany, DHL or FedEx with a number of that carrier's shape, the parcel card says so ("Delivery with DPD Germany", for example) and lists that number after 17FEIA's. While that carrier has only the announcement of the parcel, with no scan of its own, the card says "Announced to …, not received yet" instead. Once that carrier shows a scan at least as recent as 17FEIA's newest, Peek follows the parcel there and keeps 17FEIA's history. When 17FEIA's tracker can't be reached, Peek asks tracking services instead and shows their history, in their words.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day the parcel goes out for delivery, while 17FEIA's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have the parcel open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only"; "Important steps" includes customs at the clearance port, not the export declaration in China. Peek can't contact 17FEIA, the seller or your forwarder for you.
-
-## Questions about 17FEIA tracking
-
-### What is 17FEIA (一起飞)?
-
-17FEIA (Shanghai Hongshan International Logistics Co., Ltd. / 上海宏杉国际物流有限公司, founded in 2005 in Shanghai) is a Chinese cross-border logistics company that receives parcels at its Shenzhen or Shanghai warehouses, sends them abroad by air, truck or sea, and hands them to a local carrier after import customs. Its waybills are 17 characters: `FEI`, two letters, ten digits and `YQ`.
-
-### Where can I track an FEI…YQ number?
-
-Paste the full 17-character `FEI…YQ` number (or a `17feia.com` link containing `orderNumber=`) into the box above in Peek, which detects 17FEIA immediately, or look it up directly on www.17feia.com.
-
-### What does "Arrived at delivery hub，Awaiting carrie scan." mean on 17FEIA tracking?
-
-Import customs are finished and 17FEIA has dropped the parcel at the local delivery carrier's depot ("carrie" is 17FEIA's spelling), waiting for that carrier's first scan. Once the local carrier scans it, its tracker may update ahead of 17FEIA's.
-
-### Who delivers 17FEIA parcels after customs?
-
-The local carrier 17FEIA hands the parcel to after import clearance. Peek's code recognises handovers to DPD Germany (`DPD-DE`), DHL in Germany (`DE-DHL`) and FedEx (`FEDEX-GROUND`) when 17FEIA's record includes that carrier and number; otherwise, ask the seller or forwarder.
-
-### Who do I contact if my 17FEIA parcel is stuck or missing?
-
-Contact the seller or forwarder that booked the shipment first: they are 17FEIA's customers. For delivery, contact the local carrier once it has scanned the parcel. `17feia.com` lists enquiry phone `400-880-9976`, email `info@17feia.com` and its Shanghai office address.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick 17FEIA.
 
 :::sources
 - [17FEIA: 首页 (home)](https://www.17feia.com/) – Shanghai Hongshan International Logistics Co., Ltd. (founded 2005), EU/UK/Americas air, road and sea freight, 100+ dedicated lines, 400+ last-mile partners, reference transit times, enquiry phone `400-880-9976`, email `info@17feia.com` and Shanghai office address (read 23 December 2026)

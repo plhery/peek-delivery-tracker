@@ -55,17 +55,7 @@ A few points help when the tracking looks wrong:
 
 ## Tracking Spee-Dee with Peek
 
-Paste any 18-character (`SP` + 16 digits) or 20-character (`SP` + 18 digits) Spee-Dee barcode, or a `speedeedelivery.com` link, into Peek, and Peek recognizes Spee-Dee at once. If you ever need to change the carrier, use **Change** while adding the parcel or **Change carrier** on the tracking screen.
-
-Peek reads Spee-Dee's package progress page directly through the open-source [universal-parcel-scraper Spee-Dee adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/spee-dee), and through a remote network when Spee-Dee's host refuses a direct connection. For a **reused barcode**, it keeps only the rows since the previous delivery a day or more before. It records each scan's city or terminal and time. Spee-Dee gives local times without an offset: Peek dates each on its place's zone (Chicago time for St. Cloud, Fargo, Milwaukee or Sioux Falls, Detroit time for Detroit), a scan without a place on its neighbour's, else on New York time, and shows every scan on your device's clock. Spee-Dee's tracker does not provide an estimated delivery date or parcel weight.
-
-Peek maps `ARRIVAL SCAN` to **In transit**, `OUT FOR DELIVERY` to **Out for delivery** and `Delivered` to **Delivered**, and reads any other activity through its shared status rules.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Spee-Dee shows `OUT FOR DELIVERY`, every 2 minutes from 6 a.m. on the newest scan's clock, while Spee-Dee's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Spee-Dee doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Spee-Dee" link to Spee-Dee's Customer Service page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-In Peek's notification preferences, pick **Every scan**, **Important steps**, or **Delivery only** to control your alerts.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Spee-Dee.
 
 ## Contacting Spee-Dee Delivery
 
@@ -78,24 +68,6 @@ Spee-Dee notes on its [Customer Service page](https://speedeedelivery.com/custom
 - **Physical address:** Spee-Dee Delivery Service Inc., 4101 Clearwater Road, St. Cloud, MN 56301
 - **Mailing address:** P.O. Box 1417, St. Cloud, MN 56302
 - **Company overview & tracking:** [About Spee-Dee](https://speedeedelivery.com/about-us/) and [Track a Shipment](https://speedeedelivery.com/track-a-shipment/)
-
-## Frequently asked questions
-
-### Why does my Spee-Dee tracking page show a delivery from months ago?
-
-Spee-Dee reuses 16-digit `SP` barcodes over time, so its raw webpage can list an older completed shipment beneath your current parcel's scans. Peek automatically detects that boundary and hides rows belonging to previous deliveries.
-
-### Which US states does Spee-Dee Delivery serve?
-
-Spee-Dee covers all of Illinois, Iowa, Minnesota, North Dakota, South Dakota, and Wisconsin, plus select cities and ZIP Codes in Kansas, Michigan, Missouri, and Nebraska.
-
-### Does Spee-Dee Delivery show an estimated delivery date on its tracking page?
-
-No. Spee-Dee's tracking page shows terminal arrival scans, `OUT FOR DELIVERY`, and final delivery details, without an estimated delivery date. You can look up typical ground transit days by ZIP Code on [Spee-Dee's Service Area Maps](https://speedeedelivery.com/services/service-area-maps/).
-
-### What should I include when contacting Spee-Dee about a package?
-
-Have your full 18- or 20-character `SP` tracking number and the full delivery address ready — Spee-Dee's customer service form explicitly asks for the full delivery address on tracking inquiries.
 
 :::sources
 - [Spee-Dee Delivery](https://speedeedelivery.com/)

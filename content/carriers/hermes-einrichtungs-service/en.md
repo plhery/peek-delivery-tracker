@@ -47,7 +47,7 @@ Two lines show in the delivery-date box. `Liefertermin wird in Kürze bekanntgeg
 
 ## Delivery appointment, missed deliveries and changing the day
 
-**When it comes.** The shop's product description gives the expected delivery time. HES agrees the day with you in one of three time windows (evening optional), announced by phone, SMS, email or letter, and the crew calls about an hour ahead. Once the round starts, live tracking on myhes.de narrows the window to 10 minutes.
+**When it comes.** The shop's product description gives the expected delivery time. HES agrees the day with you in one of three time windows (evening optional), announced by phone, SMS, email or letter, and the crew calls about an hour ahead. Once the round starts, live tracking on myhes.de narrows the window to 10 minutes. Saturday, evening and 48-hour ("Speed on") delivery are options shops can book, so ask the shop.
 
 **What the crew does.** They carry the goods to your floor and put them where you want them. Assembly, connecting appliances, taking away the packaging or your old appliance depend on what the shop booked, so ask the shop. Tell HES about narrow passages or steep stairs, and reserve a parking space, or the appointment may move. Old appliances must be ready: a washing machine drained, a fridge defrosted. There are no pickup points or lockers.
 
@@ -82,33 +82,7 @@ Hermes Germany sends no SMS, but HES does, so a text from HES can be genuine.
 
 ## Tracking Hermes Einrichtungs-Service with Peek
 
-For a 19-digit delivery-note number with a day of the year (001 to 366) in places 2 to 4 and `0000` in places 11 to 14, [Peek](/) asks HES alone, or HES and [Poczta Polska](carrier:poczta-polska) together when it starts with `00`. A 17-digit number on that pattern can be [DHL eCommerce](carrier:dhl-ecommerce)'s too, and a 21-digit one [SEUR](carrier:seur)'s, so Peek asks both (one with `000` in places 13 to 15 that passes [Australia Post](carrier:australia-post)'s check goes straight to Australia Post); if HES alone knows it, Peek names HES, and if another carrier knows it too, you choose yours. Peek doesn't ask HES about a 20-digit piece number (Kollinummer) by its shape alone, but it does when a tracking service names HES or you type it in the box on this page, unless Peek names another carrier for it straight away. If Peek shows another carrier or none, tap "Change" ("Change carrier" on a parcel already added) and choose Hermes Einrichtungs-Service, and the number is looked up on myhes.de, with no postcode needed (a piece number only when it's 20 digits starting `00` with a valid check digit). Paste the number, not a myhes.de link.
-
-Peek shows the status and history in HES's German wording, the planned delivery day with its time window when myhes.de gives one, the shop or dealer that sold the goods and the time of delivery. A cancelled or returned order shows as a problem. Times are read as German time.
-
-While HES's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day HES shows the van on its round, from 6 a.m. German time (or, when HES gives a time window starting after 6:30, from half an hour before it opens), those 10-minute checks step up to every 2 minutes; where no time window is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Hermes Einrichtungs-Service yet." After four days without a new scan while the order still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." (changing after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.") with "Get help from Hermes Einrichtungs-Service" (to HES's German FAQ on myhes.de). Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Hermes Einrichtungs-Service tracking
-
-### What is Hermes Einrichtungs-Service?
-
-It's the Otto Group's two-person delivery service, based in Löhne, which shops use when goods are too big or heavy for a normal parcel service. You can't book it yourself: its customers are shops, platforms and manufacturers.
-
-### Is Hermes Einrichtungs-Service the same as Hermes?
-
-No. It's an independent sister company of Hermes Germany, which delivers parcels up to 31.5 kg. Each has its own tracking site: myhes.de for HES, myhermes.de for parcels.
-
-### Why is the live tracking not working?
-
-It starts only once the delivery round has begun, and myhes.de needs your postcode for it. Too many wrong postcodes block the details.
-
-### Does Hermes deliver furniture on Saturdays?
-
-Only if the shop's contract with HES includes it: Saturday and evening delivery, and "Speed on" delivery within 48 hours, are options shops can book. Ask the shop.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Hermes Einrichtungs Service.
 
 :::sources
 - [HES: Services for recipients](https://www.hes.de/en/services-for-recipients/) – who HES is, two-man handling, appointment, live tracking

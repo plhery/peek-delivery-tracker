@@ -87,35 +87,7 @@ This page doesn't list EURODIS's exact wordings: Peek's code knows them only fro
 
 ## Track a EURODIS shipment with Peek
 
-**EURODIS's tracker.** Peek gets a EURODIS shipment's steps from EURODIS's tracking page on eurodis.com. If that page doesn't answer, Peek asks tracking services for the number instead. If none has it, the parcel reads "Waiting for EURODIS", and from Peek's second check on, its page says "EURODIS couldn’t be reached yet. Peek keeps trying." Peek keeps asking EURODIS and the tracking services on its own, but it can't contact EURODIS, its partners or the sender for you.
-
-**The partner's number.** If the partner in your country gave you its own tracking number, add that to Peek as a parcel of its own: Peek follows more than 5,500 carriers, Austrian Post and Express One (Hungary) among them. If Peek doesn't name the partner, press "Change" and pick it. A trans-o-flex tracking link (trans-o-flex.com/sendungsverfolgung/tracking with `ref=` and the number) files the parcel under trans-o-flex, and Peek asks tracking services about it.
-
-**A EURODIS number.** Peek can't tell a EURODIS number by its shape: no shape is EURODIS's alone. When you type the number in the box above, Peek asks EURODIS first. Elsewhere, it first asks other carriers with 13- or 24-digit numbers and tracking services ("Checking tracking services…"), and EURODIS last, only for 24 digits starting `158` or `563`. If none knows it, the parcel reads "No tracking history yet". To file it under EURODIS, press "Change", search for EURODIS and pick it. On a parcel you've already added, use "Change carrier". A link to EURODIS's tracker on eurodis.com files the parcel under EURODIS at once, as the "Detected carrier". For EURODIS, Peek takes 13 digits, or 24 letters and digits with at least one digit. For anything else it says EURODIS "doesn’t issue numbers like this one".
-
-**Hand-over, pace and alerts.** When EURODIS names Express One or Austrian Post for the delivery, Peek shows that member and its number, switches to its tracking once it shows a scan no older than EURODIS's newest, and then follows its pace; it doesn't follow the other members. While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the latest scan's clock on the day the parcel is out for delivery, while EURODIS's tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from EURODIS" link. Notifications can follow "Every scan", "Important steps" or "Delivery only".
-
-## Questions about EURODIS tracking
-
-### How do I track a EURODIS parcel or pallet?
-
-Use EURODIS's [Track & Trace page](https://eurodis.com/track-trace/) with the 24-character barcode, the 13-digit EURODIS shipment number, the shipper's reference plus destination country and postcode, or the dispatch partner's number with the dispatch country. In Peek, paste a 13- or 24-character number and choose EURODIS via "Change" (or paste a `eurodis.com/track-trace` link).
-
-### Who delivers EURODIS shipments in Germany?
-
-**trans-o-flex** (based in Weinheim) is EURODIS's German member. Regular deliveries run Monday to Friday 8:00–17:00 and Saturdays 7:00–14:00 (German time), and recipients can track via *trans-o-flex insight* or call Recipient Customer Service on +49 6201 988 222 (Mon–Fri 7:00–17:00).
-
-### Who delivers EURODIS shipments in Austria and other European countries?
-
-Österreichische Post ([Austrian Post](carrier:austrian-post)) delivers EURODIS shipments in Austria; other members across the 38-country network include Express One (Hungary, Slovakia, Slovenia, Bulgaria, Bosnia, Montenegro), [PostNL](carrier:postnl) (Netherlands), SDA / [Poste Italiane](carrier:poste-italiane) (Italy), Redur (Spain, Portugal, Andorra) and Bonafide (Switzerland, Liechtenstein).
-
-### How do I contact EURODIS about a shipment?
-
-Use the "Shipment request" form on EURODIS's [contact page](https://eurodis.com/contact/) by choosing your dispatch and delivery countries to get the right local contact. For business or general enquiries, email contact@eurodis.com.
-
-### Who handles damage, loss or address changes on EURODIS deliveries?
-
-Contact the sender or online shop first: trans-o-flex says only the shipper can claim for damage or loss in transport or ask for a new address, and in Germany a second attempt for a shipment that isn't refrigerated also goes through the sender. Under EU consumer rules (Your Europe), the seller must deliver within 30 days unless agreed otherwise and remains responsible for transit damage until you receive the goods.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick EURODIS.
 
 :::sources
 - [EURODIS: home page](https://eurodis.com/) – network of 38 countries, tracking by 24-digit barcode

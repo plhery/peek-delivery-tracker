@@ -72,37 +72,7 @@ Contact GOFO about the delivery itself: proof of delivery, a new attempt, the ad
 
 ## Tracking a GOFO France parcel with Peek
 
-[Peek](/) recognises `GFFR` (13 digits, or 14 digits passing its check digit) and `CIFR` (13 or 14 digits) numbers straight away. You can also paste a tracking link from GOFO's French tracking page on `gofo.com` or `gofoexpress.fr`. A `PK` reference works too: Peek asks GOFO France about it and names GOFO France once GOFO finds it; while GOFO doesn't know it yet, the parcel's page asks "Do you know who delivers it?", with GOFO first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-Peek can track `GFFR` or `CIFR` with 13 or 14 digits, or `PK` with 20 digits, at GOFO France; for any other number it says "GOFO France doesn’t issue numbers like this one". While GOFO France's own tracker answers, "Open the GOFO France website" opens the parcel on `gofo.com`.
-
-While GOFO France's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GOFO scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-Peek shows the status, history with the place GOFO names for each scan, delivery time and those places on a map, and you can choose alerts for "Every scan", "Important steps" or "Delivery only". Where GOFO gives only a depot code or the country, the scan shows no place. GOFO gives each scan's local time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
-
-Until GOFO lists a first scan on a parcel filed under GOFO France, Peek shows "Waiting for GOFO France" and keeps asking rather than calling the number unknown at once. If GOFO still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-
-If GOFO lists the shipment but hasn't scanned it yet, it knows the number: Peek keeps checking and shows "Waiting for GOFO France", with no request to check the number. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point. It can't contact GOFO or the shop for you.
-
-## Questions about GOFO tracking
-
-### What does "Expédition en transit vers GOFO" mean?
-
-The parcel is on its way to GOFO, which hasn't received it yet. GOFO's own first scan comes next: `Arrivé au site de prise en charge` or `Votre colis a été pris en charge au centre de tri`. Until then, Peek shows the parcel as "Label created".
-
-### Is GOFO legit?
-
-Yes. GOFO FRANCE is a French SAS listed in INSEE's Sirene register under Siren 978 559 839, active since May 2023, with its head office in Marly-la-Ville (Val-d'Oise).
-
-### Is GOFO the same as CIRRO Parcel?
-
-In France, for tracking purposes, yes: Peek's carrier list gives GOFO France the other name CIRRO Parcel France. A tracker that says only "Cirro" may mean GOFO's French, Italian or Dutch network, or Cirro's own cross-border line, which hands parcels to national posts under their numbers.
-
-### What can I do if my GOFO parcel is lost?
-
-Contact the shop. Under EU rules it answers for the delivery until the parcel reaches you, so if it can't prove delivery, it must send the item again or refund you. More in [lost parcels](guide:lost-parcel).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GOFO France.
 
 :::sources
 - [GOFO France: Service client](https://www.gofo.com/fr/contact-us/) – phone (+33 9 70 70 90 65), email (cs@fr.gofo.com), hours (Mon–Fri 9:00–18:00 excl. public holidays); FAQ (in French): delivery times, "En cours de livraison", no exact time, customs clearance, tracking not moving, 3 attempts, 14-day warehouse hold, letterbox or neighbour, no pickup point, date change or return, address form and expired link, proof of delivery, photos for investigation

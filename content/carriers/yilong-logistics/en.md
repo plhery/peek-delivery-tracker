@@ -69,27 +69,7 @@ There's no email address, no street address and nothing addressed to recipients:
 
 ## Track a Yilong Logistics parcel with Peek
 
-Paste a YIL…WL number into [Peek](/) and it goes straight to Yilong Logistics: no other carrier Peek knows issues that layout. Peek follows more than 5,500 carriers, but a seller's order reference has no shape to go by. Add it anyway, press "Change" and choose Yilong Logistics (searching 一龙物流 or YXHL finds it too), or pick "Change carrier" on a parcel already in your list. If Yilong's tracker knows the reference, Peek also shows the order's YIL number. Peek drops dashes, though, so look up a reference with dashes in Yilong's own box.
-
-Peek reads Yilong's tracker directly. It shows each line, the place on the two warehouse lines, and the destination country when the record holds it. The warehouse receipt counts as received by the carrier; the lines from the departure to the delivering company's warehouse, `Shipping Label Created` included (dated after the warehouse scan), count as in transit, `Out for Delivery` as out for delivery and `Delivery failed` as a delivery attempt. Yilong's Beijing times appear in your device's time zone. Yilong gives no expected delivery date.
-
-A line dated later than the moment Peek checks, on Beijing time, is held back until that time. Peek also holds back a line the record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line: a forecast, not a scan. Until the parcel is delivered or returned, Peek says above its history "Yilong Logistics’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists those lines greyed with their day; once a delivery written ahead has come and no scan says the parcel arrived, it adds under the status "Yilong Logistics shows estimates rather than real scans. If you have any questions, contact the seller." Since Yilong's record names no delivery company, Peek follows the parcel only as far as Yilong's history goes. When the seller gives you the delivering company's number, add it as a separate parcel.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks Yilong up to every 10 minutes, and up to every 2 minutes from 6 a.m. Beijing time on the day it goes out for delivery, while Yilong's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days with nothing new (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Yilong's own lines, import customs included, are steps on the way, so only the setting that alerts you to every scan reports them: the important-steps and delivery-day settings start with the delivering company's `Out for Delivery`. Peek can't chase Yilong or the seller for you.
-
-## Questions about Yilong Logistics tracking
-
-### What is Yilong Logistics (一龙物流)?
-
-It is 莆田市城厢区一龙物流有限公司, a freight forwarder in Chengxiang district of Putian, Fujian, whose site, yxhlexpress.com, describes its business as international exports, mainly on a dedicated US line (主打美国专线). Its waybills are YIL, nine digits and WL.
-
-### Why has my Yilong tracking stopped at "Package handed over to airline"?
-
-Because the flight comes next, and Yilong's next line, `Package in transit to destination country`, comes with it. The arrival in your country, import customs and the delivering company's own lines follow. Yilong's record doesn't name that company; the seller can tell you which one it is, and give you its number.
-
-### How long does Yilong Logistics take to deliver?
-
-Yilong publishes no delivery times. The list under its tracking box, one masked number repeated with 5天 (5 days) and a date in 2022, says nothing about your parcel. Rely on the delivery estimate from the shop instead.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Yilong Logistics.
 
 :::sources
 - [Yilong Logistics: 莆田市城厢区一龙物流有限公司 (home)](http://www.yxhlexpress.com/) – company name and Fujian ICP filing (footer), freight forwarding with a main US line (page description), account login, sign-up and rate calculator, the 包裹追踪 box and its wording, the list under the box, WeChat QR code, side-panel mobile number

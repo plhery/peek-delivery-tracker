@@ -69,36 +69,7 @@ For online orders, contact the merchant who shipped your parcel first — cross-
 
 ## Track a StarinTlship parcel with Peek
 
-- **A `DHHL…CN` tracking number:** Paste your 14-character code (for example `DHHL48291736CN`, invented) into [Peek](/). Peek names StarinTlship straight away with "Detected carrier" and follows it through universal tracking services.
-- **A StarinTlship tracking link:** Paste a `starintlship.top/waybill-tracking/?action=track&tracknumbers=…` link (for example `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN`, invented) into Peek. Peek selects StarinTlship straight away and extracts the tracking number.
-
-Peek tracks StarinTlship through universal tracking services and maps returned milestones to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender").
-
-While no scans have been published yet, Peek shows "Waiting for StarinTlship" and keeps checking. Because StarinTlship runs through universal tracking services, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today while you have the parcel open or notifications are on; without an account, unopened for an hour and without alerts, daily once the newest scan is over 14 days old; every 6 hours after seven days without news at "Label created"). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to StarinTlship yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan shows "No tracking update since Mon 12 Oct", and "Parcels often go quiet on long flights, at customs or over a weekend."; after three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot speed up customs clearance, redirect parcels or issue refunds.
-
-## Questions about StarinTlship tracking
-
-### What is StarinTlship?
-
-StarinTlship (`starintlship.top`) is a cross-border e-commerce shipping service moving small packets, postal parcels and international express orders from China to over 200 countries and regions.
-
-### Why is my `DHHL…CN` tracking number not showing any updates yet?
-
-StarinTlship's FAQ notes that tracking data typically appears **24–48 hours after dispatch**. Make sure all eight digits between `DHHL` and `CN` are entered accurately, and contact the seller if nothing appears after several days.
-
-### Who delivers a StarinTlship parcel in my country?
-
-After international air transit and customs clearance, domestic carriers handle last-mile delivery — such as USPS in the US, Royal Mail in the UK, DHL in Germany and Australia Post in Australia.
-
-### How long does StarinTlship delivery take from China?
-
-Published reference times vary by line and destination: **5–9 working days** for dedicated Germany and France lines (5–7 working days express to France), **10–15 days** for the Canada line, **5–10 days** for international EMS and **7–10 working days** on main postal small-packet routes.
-
-### How do I contact StarinTlship?
-
-Email `support@starintlship.top`. Its site also has a [contact form](https://starintlship.top/contact/) (listed hours Mon–Sat 8 am–5 pm, closed Sunday), but the site didn't open on 23 December 2026. If you bought an item from an online store, contact that seller first for missing, delayed or damaged parcels.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans that tracking services have, and can notify you when something changes. If it names another carrier, press "Change" and pick StarinTlship.
 
 :::sources
 - [StarinTlship: About](https://starintlship.top/about/) – cross-border e-commerce shipping to 200+ countries/regions, 2 kg standard small-parcel limit (up to 3 kg on some lines), 24–48h initial tracking window, Mon–Sat 8 am–5 pm hours

@@ -67,38 +67,7 @@ As read on Rincos's [Tracking](https://www.rincos.co.kr/tracking/tracking?lang=e
 
 ## Tracking Rincos parcels with Peek
 
-- **Bare 14-digit number (`81482917360514`):** Because 14-digit numbers match many other couriers, paste the number into [Peek](/), click "Change" (or "Change carrier" on the parcel page) and pick **Rincos**.
-- **`rincos.asia` tracking link:** Pasting a `rincos.asia/out/TraceInfo_en.do` (or `_kr`, `_jp`, `_cn`) URL with `P_VAL=` selects **Rincos** immediately.
-
-Peek connects directly to Rincos's tracking portal (`rincos.asia/out/TraceInfo_kr.do`), showing the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), up to 100 scans newest first across both origin and destination panels, and the destination country when Rincos lists a nation code. Use "Open the Rincos website" on the parcel page to view the original portal record.
-
-**Automatic local-carrier handoffs.** When Rincos's `Local Courier` and 12-digit `Local Tracking No.` identify **Sagawa Express AIR** in Japan or **FedEx** (including `FedEx MallTail`), Peek automatically continues tracking the final delivery with Sagawa or [FedEx](carrier:fedex) — showing "Delivery with FedEx" (or "Delivery with Sagawa Express") while keeping Rincos's export leg under "Earlier journey".
-
-If Rincos has not yet published history for the number, Peek shows "Waiting for Rincos" and keeps checking; after two days with no record, it prompts "Check the tracking number". While you view the parcel or on delivery day with notifications enabled, Peek checks Rincos directly up to every 10 minutes (every 2 minutes from 6 a.m. local time once it is out for delivery). Otherwise it checks hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan while in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Rincos yet."
-
-Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot pay customs charges, change delivery addresses or resolve `"Alert"` holds on your behalf.
-
-## Questions about Rincos tracking
-
-### Why didn't Peek recognise my 14-digit Rincos number automatically?
-
-Fourteen-digit numbers are shared by many couriers worldwide, so Rincos does not have an exclusive number pattern. Paste the number, click "Change" and choose **Rincos**, or paste a full `rincos.asia` tracking link so Peek identifies Rincos straight away.
-
-### What does `On Its Way to Rincos Sorting Center` mean?
-
-It means the shipper has created the label and dispatched the item toward Rincos, not that Rincos has physically received it yet. Peek shows "Label created" until a scan such as `Shipment Picked up` confirms Rincos has the parcel.
-
-### Who delivers Rincos parcels in my country?
-
-Rincos hands shipments off to local delivery partners in the destination country. When Rincos lists a 12-digit local tracking number for **FedEx** (including `FedEx MallTail`) or **Sagawa Express AIR** (Japan), Peek follows the local carrier automatically alongside your Rincos history.
-
-### What should I do if Rincos tracking shows Alert?
-
-Rincos's official tracking page instructs recipients who see an `"Alert"` status to contact `cs@rincos.co.kr` or call `1644-3832` (South Korea) with the 14-digit tracking number, and you should also notify the marketplace seller.
-
-### How can I check multiple Rincos tracking numbers at once?
-
-On [rincos.co.kr/tracking/tracking?lang=en](https://www.rincos.co.kr/tracking/tracking?lang=en), you can enter up to 10 tracking numbers at once, one per line, or add each shipment to Peek to follow them together with automatic status notifications.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Rincos.
 
 :::sources
 - [Rincos: Tracking & Customer Support](https://www.rincos.co.kr/tracking/tracking?lang=en) – up to 10 numbers per search, `"Alert"` contact instruction, `1644-3832`, fax `02-6932-3832`, `cs@rincos.co.kr`, Incheon headquarters address

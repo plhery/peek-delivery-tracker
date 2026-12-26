@@ -93,37 +93,7 @@ DSV's help pages give no phone number for tracking.
 
 ## Track a DSV shipment with Peek
 
-Paste a 14-character number like `DEKLM482917365` and Peek asks DSV while you add it ("Checking tracking services…"), then shows "DSV has this parcel." when DSV knows it. If DSV doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with DSV first, while Peek keeps asking; after a week, it asks you to check the number with the sender. Peek also asks DSV about 20-digit barcodes starting `00` with a valid check digit (except barcodes Peek names another carrier for at once, such as [DHL Paket](carrier:dhl)'s own `0034043…` ones), alongside [Swiss Post Cargo](carrier:swiss-post-cargo) and, on their ranges, carriers such as [Bring](carrier:bring), [PostNord](carrier:postnord), [Posti](carrier:posti), [DAO](carrier:dao) or [Matkahuolto](carrier:matkahuolto). If DSV alone knows it, Peek names DSV; if the carrier that owns the barcode's range knows it, such as Bring for `00370…`, that carrier wins; if others know it too, you choose yours.
-
-Peek also asks DSV about myDSV numbers made of `DSV` and seven digits, like `DSV4829173`. For other numbers, such as `KLM4829173` or other myDSV booking numbers, Peek doesn't ask DSV by the shape alone: it asks DSV when a tracking service names it, or straight away when you type the number in the box on this page, unless the shape already names another carrier. To set DSV yourself, press "Change" and search for DSV; "Schenker" finds it too ("Also called DB Schenker"). On a parcel you've already added, use "Change carrier". A link to a shipment on myDSV's tracker (mydsv.com) or on the Schenker tracker (dsv.com or mydsv.dsv.com), as dsv.com's tracking box opens them, files the parcel under DSV straight away.
-
-Peek asks myDSV first. A former DB Schenker road number or package barcode that myDSV doesn't know goes to the Schenker tracker, which Peek reads for road shipments only: for an air or sea shipment found only there, use "Track Schenker shipment" on dsv.com.
-
-Peek shows the status, each step in DSV's wording with its town and country, and the expected delivery day. DSV gives each scan's local time without a time zone; Peek works out the zone from the scan's place (a town, a port, an airport code) or the scans around it, else Copenhagen time, so now and then it can be wrong. The recipient's name, when DSV gives it, shows under "Recipient" only when signed in to a Peek account (never without an account or on shared links), and the delivery address's town can end your own map's route while the shipment is on its way (hidden on shared links).
-
-If Early Bird, a Swedish delivery company, hands your parcel over to DSV or DB Schenker, Peek names DSV as the carrier delivering it and follows DSV once DSV shows fresh scans.
-
-While DSV's own tracker answers, Peek checks up to every 10 minutes while the shipment is open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DSV scans it out for delivery, from 6 a.m. local time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DSV yet." After four days without a new scan while the shipment still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DSV" (to DSV's English help and contact page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact DSV or the sender for you, book a delivery or file a claim.
-
-## Questions about DSV tracking
-
-### Is DSV the same company as DB Schenker?
-
-Yes. DSV, founded in 1976, completed its purchase of Schenker from Deutsche Bahn on 30 April 2025, and dbschenker.com has been merged into dsv.com. Schenker shipments keep their own tracker for now.
-
-### How do I track a DB Schenker shipment now?
-
-Type the number under "Track Schenker shipment" in dsv.com's "Track your shipment" box, or type it in the box above, which asks DSV about it straight away. Peek asks myDSV, then the Schenker tracker for a road shipment.
-
-### What does handover of cargo mean on DSV tracking?
-
-DSV has handed the goods over at the end of its service, and the shipment is complete; Peek shows "Delivered". If nothing has reached you, ask the sender where DSV handed them over, and see [delivered but not received](guide:delivered-not-received).
-
-### Does DSV have a customer service phone number?
-
-Its help pages give none for tracking. Use the contact form or find your local DSV office on dsv.com. The number in DSV A/S's legal notice, +45 43 20 30 40 in Denmark, isn't a tracking line.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DSV.
 
 :::sources
 - [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – tracking without an account, the two tracking fields, dbschenker.com merged into dsv.com, notifications

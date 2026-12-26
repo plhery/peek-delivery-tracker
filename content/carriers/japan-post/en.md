@@ -64,6 +64,8 @@ After `Dispatch from outward office of exchange`, your country's post takes over
 
 ## Japan Post tracking not updating, lost or returned
 
+**How long it takes.** About 5 to 21 days for an International Air Packet, Japan Post says. For EMS, its fastest service, and the others, the rates and delivery days tool on post.japanpost.jp gives the time for each destination.
+
 **Quiet after it left Japan.** Scans then come from your country's post. Japan Post warns that information from abroad can be partly missing or late, and that lines can appear out of order because of time differences. Check your post's tracking with the same number: see [why tracking stops updating](guide:tracking-not-updating).
 
 **No tracking at all.** Small Packets have none, and since 31 December 2025 Japan Post no longer takes small packets of goods as registered mail. A small packet with tracking travels as an International Air Packet. Surface mail is tracked only as an international parcel.
@@ -84,39 +86,7 @@ From outside Japan, ask the sender or the shop, who can file a search at the pos
 
 ## Track a Japan Post parcel with Peek
 
-[Peek](/) recognises two letters, nine digits and `JP` as Japan Post straight away when the check digit is right, unless it starts `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`, which Chronopost uses too, and shows "Detected carrier"; "Change" (or "Change carrier" once added) picks another. With a wrong check digit, Peek says "This number’s check digit doesn’t add up.": check your shipping message, or choose "Track it as typed". Tracking links from trackings.post.japanpost.jp that carry the number work too. A number starting with `U` isn't recognised as Japan Post's, and Peek doesn't look it up there: Japan Post doesn't track `U` numbers.
-
-A 12-digit domestic number (`482917364823`, invented) isn't Japan Post's by shape alone. Paste it all the same: Peek follows more than 5,500 carriers. While checking, Peek shows "Checking tracking services…" and asks Japan Post together with other 12-digit carriers (such as Yamato Transport when you look it up from Japan, and GLS networks), showing "Japan Post has this parcel." when Japan Post knows it. For an 11-digit number (`48291736485`, invented), typing it in the box on this page asks Japan Post first when it doesn't belong to another carrier by its shape; on Peek's main page, pick Japan Post with "Change". Peek can track only 11 to 13 digits, or a 13-character postal number not starting with `U` whose check digit adds up, at Japan Post; for any other number it says "Japan Post doesn’t issue numbers like this one".
-
-Filed under Japan Post before its first scan, a parcel shows "Waiting for Japan Post". If Japan Post still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-
-Peek shows each scan with the office and place, filing the wordings in the table above under its own stages, such as "In transit" or "At customs". While Japan Post's own tracker answers, "Open the Japan Post website" opens the parcel on trackings.post.japanpost.jp. Peek dates each scan on the local clock of the place it names, or of the scans around it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. For a domestic item with a delivery day the sender chose, Peek shows that day and time slot as the expected delivery until it's delivered or the day has passed.
-
-When you look up a `JP` number from many countries, Peek also asks your national post with the same number: USPS when you look it up from the US, [Royal Mail](carrier:royal-mail) from the UK ([Parcelforce Worldwide](carrier:parcelforce), which Japan Post names for EMS, for a number starting with `E`), An Post from Ireland, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) from Germany, [La Poste](carrier:la-poste) from France and every other EU country's post except the Netherlands'. It switches to that post once it has fresh scans and keeps Japan Post's history. From Korea, China, Hong Kong or Singapore it asks no other post. The other way round, when another post's tracking names Japan as the destination, or names none and you track from Japan, Peek asks Japan Post with that post's number, unless it starts with `U`.
-
-While Japan Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Japan Post shows the parcel out for delivery, from 6 a.m. on the last scan's clock (with a delivery window the sender chose, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours, unless the sender chose a delivery window. Once your post takes over, Peek follows that post's own pace and cap (including through tracking services).
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on (less often if your post sets a longer limit). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a new scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Japan Post" link (your post's, once it has taken over); after three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact Japan Post, your post or the shop for you.
-
-## Questions about Japan Post tracking
-
-### What is EMS from Japan Post?
-
-Japan Post's fastest international service, for documents and goods up to 30 kg to over 120 countries and territories, with tracking. Its numbers end in `JP`.
-
-### Why is my Japan Post tracking not updating?
-
-If the last line is `Dispatch from outward office of exchange`, the parcel has left Japan: check your own post's tracking with the same number, and allow time for the flight and customs.
-
-### Can I track a Japan Post small packet?
-
-Only if it went as an International Air Packet. A Small Packet has no tracking, and a barcode starting with U on it isn't a tracking number. Ask the sender which service they used.
-
-### How long does Japan Post take to deliver?
-
-About 5 to 21 days for an International Air Packet, Japan Post says. EMS is its fastest service; the rates and delivery days tool on post.japanpost.jp gives the time for each destination.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Japan Post.
 
 :::sources
 - [Japan Post: Track & Trace Service](https://trackings.post.japanpost.jp/services/srv/search/input?locale=en) – tracker, number examples

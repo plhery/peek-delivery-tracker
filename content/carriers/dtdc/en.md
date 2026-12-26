@@ -67,33 +67,7 @@ Contacts published on [DTDC Customer Care](https://www.dtdc.com/customer-care/) 
 
 ## Track a DTDC parcel with Peek
 
-[Peek](/) automatically recognises `N` + 8 digits (`N48291736`, invented) and `7D` / `7X` + 9 digits (`7D482917364`, `7X482917364`) as DTDC with high confidence, and also recognises pasted `dtdc.com` links carrying `trackingId=` or `awb=` parameters. For low-confidence 9- or 11-character alphanumeric codes starting with other letters, tap "Change" while adding or "Change carrier" on the parcel screen and pick DTDC.
-
-Peek checks DTDC through a two-step direct lookup — querying the MyDTDC anonymous feed first and falling back to the `dtdc.com` tracking page if needed. Peek shows the mapped stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), DTDC's scan wording, hub or branch location and India Standard Time (`Asia/Kolkata`) timestamps converted to your device's time zone. Importantly, when DTDC marks an `RTO` leg `Delivered`, Peek maps it to "Returned to sender" rather than "Delivered". Peek shows an expected delivery date only when it had to read the `dtdc.com` page and that page gives one. DTDC's tracker has no pickup-point details.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day DTDC shows `Out For Delivery`, every 2 minutes from 6 a.m. India time, while DTDC's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When DTDC's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DTDC" link to DTDC's Customer Care page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot reschedule a DTDC delivery, change an address or file a dispute for you.
-
-## Questions about DTDC tracking
-
-### What does a DTDC tracking (AWB) number look like?
-
-Common DTDC consignment numbers have 9 characters starting with `N` (`N48291736`, invented) or 11 characters starting with `7D` or `7X` (`7D482917364`, `7X482917364`), though DTDC also uses other single-letter 9- and 11-character prefixes.
-
-### What does `RTO Booked` or `Return Initiated` mean on DTDC tracking?
-
-`RTO` stands for Return To Origin. It means the parcel could not be delivered (or return approval was requested) and is being routed back to the sender. Contact the seller right away if you still want the order.
-
-### How long does DTDC international shipping take?
-
-On [dtdc.com/international-shipping/](https://www.dtdc.com/international-shipping/), DTDC lists *WorldWyde Express Premium* at 4–5 days, *Express Standard* at 7–8 days, *Imports Standard* at 10–12 days and *B2C Standard* at 15–20 days, subject to customs clearance.
-
-### How do I contact DTDC customer support?
-
-Call `+91-9606 911 811`, email `customersupport@dtdc.com` or use the query form and DIVA assistant on [dtdc.com/customer-care/](https://www.dtdc.com/customer-care/).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DTDC.
 
 :::sources
 - [DTDC: Home](https://www.dtdc.com/in/) – official website notice (`www.dtdc.com` only), DIVA support and service overview

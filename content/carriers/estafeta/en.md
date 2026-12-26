@@ -63,33 +63,7 @@ Official channels published on [Estafeta Contact](https://www.estafeta.com/conta
 
 ## Track an Estafeta parcel with Peek
 
-[Peek](/) automatically recognises 22-character lettered Estafeta guides (`482917364058E704829173` and `4829173640580D48291736`, invented) with high confidence, and also recognises pasted `cs.estafeta.com` links carrying `wayBill=`. For a 10-digit tracking code (`4829173640`) or a 22-digit all-numeric guide (`4829173640582917364058`), Peek asks Estafeta when you track from Mexico; it shows "Estafeta has this parcel." when Estafeta confirms it. You can also tap "Change" while adding or "Change carrier" on the parcel screen to pick Estafeta yourself.
-
-Peek reads Estafeta's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered") and each scan with its city or hub. Estafeta gives each scan's time without a zone: Peek dates it on its city's time zone and shows it on your device's clock. When you entered a 10-digit code, Peek shows the full 22-character guide under "Estafeta tracks this as"; a guide with only its label shows Estafeta's registration notice until the first scan.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Estafeta shows `En proceso de entrega a domicilio`, every 2 minutes from 6 a.m. on the clock of the newest scan's city, while Estafeta's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Estafeta's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Estafeta" link to Estafeta's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot reschedule an Estafeta delivery or file a 24-hour claim on your behalf.
-
-## Questions about Estafeta tracking
-
-### What is the difference between Estafeta's 10-digit code and 22-character guide?
-
-The 10-digit number is the short tracking code (*código de rastreo*) and the 22-character string (often containing a letter in the 13th or 14th position, such as `482917364058E704829173`, invented) is the full waybill (*número de guía*). Both track the same shipment on Estafeta and in Peek.
-
-### How many delivery attempts does Estafeta make?
-
-Under Clause 7 of Estafeta's [Service Contract](https://www.estafeta.com/contrato-de-servicios), Estafeta makes **two delivery attempts**. After a second unsuccessful attempt, it holds the parcel at the nearest *punto de venta* for **up to 10 calendar days** before returning it to the sender.
-
-### What are Estafeta's delivery hours?
-
-Estafeta's [FAQ](https://www.estafeta.com/preguntas-frecuentes) states that *Terrestre* (ground) deliveries operate on an open schedule from **09:00 to 18:00**, while *Garantía 12:30* delivers the next day by 12:30.
-
-### How do I contact Estafeta or file a claim?
-
-Call `800 3782338`, use the form on [estafeta.com/contacto](https://www.estafeta.com/contacto) or chat with Beatriz (24/7) on [estafeta.com](https://www.estafeta.com/). Written claims for damage or loss must be filed within **24 working hours** of receipt or confirmed loss.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Estafeta.
 
 :::sources
 - [Estafeta: Home](https://www.estafeta.com/) – national and 220+ country coverage, Beatriz 24/7 assistant, road delay notices and official anti-fraud alert

@@ -62,36 +62,7 @@ As read on 18 December 2026, Deppon's [homepage](https://www.deppon.com/) and [O
 
 ## Track a Deppon parcel with Peek
 
-- **A `DPK` waybill:** Paste your 15-character code (for example `DPK482917360514`, invented) into [Peek](/). Peek shows "Detected carrier" for Deppon straight away and queries Deppon directly.
-- **Another 8–20 character Deppon waybill:** Paste it into Peek, tap "Change" (or "Change carrier" once added) and choose **Deppon** (searching `德邦` or `Deppon Express` also finds it). Peek can track 8 to 20 letters and digits at Deppon; for any other number it says "Deppon doesn’t issue numbers like this one". A link from any site that carries a `DPK` number fills that number in; a link to any other Deppon waybill doesn't, so paste that number alone.
-
-Peek queries Deppon directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), newest-first scan events, and the expected delivery date when Deppon gives a forecast. While Deppon's own tracker answers, the parcel's page offers "Open the Deppon website" under the number; Peek has no "Get help from Deppon" link.
-
-While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon". If Deppon still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Deppon yet."
-
-While Deppon's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Deppon shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend.", and after more than three weeks without updates "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot arrange upstairs delivery, change addresses or file damage claims.
-
-## Questions about Deppon tracking
-
-### What does a `DPK` tracking number mean?
-
-`DPK` followed by 12 digits (15 characters total) is **Deppon Express (`德邦快递`)**'s standard parcel and heavy-freight waybill format. Peek detects `DPK` numbers automatically.
-
-### What services does Deppon Express offer for heavy vs small parcels?
-
-Deppon specialises in heavy parcels (`大件快递` over 3 kg and `大件标快` / `大件特快` for 15 kg+ freight, the latter with options like upstairs delivery and airport pickup) alongside standard small-parcel express including `特快当日` (6–12 hours), `特快次日` (next-day inter-provincial) and `特快专递` (48-hour air express).
-
-### What does `库存中` or `代收点签收` mean on Deppon tracking?
-
-`库存中` means your parcel is being held in stock at a Deppon branch between legs or before delivery ("In transit"). `代收点签收` means a local pickup point or parcel station signed for the parcel on your behalf ("Delivered").
-
-### How do I contact Deppon Express customer service?
-
-Call Deppon's national China hotline on `95353`, check your parcel at [deppon.com/orderTrack](https://www.deppon.com/orderTrack), or contact Deppon through its WeChat or Alipay mini-program.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Deppon.
 
 :::sources
 - [Deppon Express: Home](https://www.deppon.com/) – `德邦物流股份有限公司`, `95353` hotline, Shanghai Qingpu HQ (`上海市青浦区徐泾镇徐祥路316号1幢`), 15 kg+ heavy-parcel focus, WeChat & Alipay mini-programs

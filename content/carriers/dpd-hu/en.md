@@ -17,7 +17,7 @@ DPD Hungary parcel numbers are **14 digits** long; as noted on [dpd.com/hu/en/co
 | `16384829173605` | 14-digit Hungarian-origin DPD parcel number starting with `1638`. |
 | `16407391846205` | 14-digit Hungarian-origin DPD parcel number starting with `1640`. |
 
-Other DPD companies use 14-digit parcel numbers too, so a bare number can belong to any of them (see below). See [tracking number formats](guide:tracking-number-formats).
+Other DPD companies use 14-digit parcel numbers too, so a bare number can belong to any of them. See [tracking number formats](guide:tracking-number-formats).
 
 ## What DPD Hungary tracking statuses mean
 
@@ -57,33 +57,7 @@ Official contact details published on [DPD Hungary Contact (English)](https://ww
 
 ## Track a DPD Hungary parcel with Peek
 
-A 14-digit number (`16384829173605` or `16407391846205`, invented) fits several DPD companies and other carriers. [Peek](/) asks DPD Hungary together with other DPD companies and BRT, wherever you are. It shows "DPD Hungary has this parcel." once DPD Hungary confirms it. Peek also recognises pasted `dpdgroup.com/hu/...?parcelNumber=` and `dpd.com/hu/...?parcelNumber=` links as DPD Hungary's. To choose DPD Hungary yourself, tap "Change" while adding or "Change carrier" on the parcel screen.
-
-Peek reads DPD Hungary's guest tracking, which needs no postcode, and shows the stage ("In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", or another stage when DPD reports one), the estimated delivery day when DPD gives one, the delivery time, and the parcelshop's name while the parcel waits there. Without a postcode, DPD gives each step once, with its newest date and no place, so the scans between steps are missing. DPD's times carry an offset or a time zone, else Peek dates them on Budapest time, and Peek shows them on your device's clock. When DPD places the parcel at a delivery depot, or out for delivery, in a country whose DPD company Peek follows (such as [DPD Germany](carrier:dpd-de), [DPD Austria](carrier:dpd-at), [DPD Poland](carrier:dpd-pl), SEUR in Spain or BRT in Italy), Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek doesn't show DPD's status codes.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day DPD shows `Parcel out for delivery`, every 2 minutes from 6 a.m. on the newest scan's clock, while DPD Hungary's tracking answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When DPD Hungary's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DPD Hungary" link to DPD Hungary's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot redirect parcels to a ParcelShop or FOXPOST locker or contact DPD Hungary for you.
-
-## Questions about DPD Hungary tracking
-
-### What does a DPD Hungary parcel number look like?
-
-DPD Hungary parcel numbers are 14 digits long — parcels dispatched in Hungary typically start with `1638` or `1640` (for example `16384829173605`, invented).
-
-### Who handles DPD Hungary parcels delivered to a FOXPOST locker?
-
-Per [dpd.com/hu/hu/](https://www.dpd.com/hu/hu/), FOXPOST manages customer support and tracking assistance for DPD parcels sent to FOXPOST parcel lockers (phone `+36 1 999 0 369`, Mon/Tue/Wed/Fri 08:00–18:00, Thu 08:00–20:00).
-
-### What are DPD Hungary's customer service phone hours?
-
-DPD Hungary's phone line `+36 1 501 6200` operates **Monday 07:00–19:00** and **Tuesday to Friday 08:00–16:30**.
-
-### Does Peek need my postcode to track a DPD Hungary parcel?
-
-No. Peek reads DPD Hungary's guest tracking with your 14-digit parcel number alone. Without a postcode, DPD gives each step once and without its place.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DPD Hungary.
 
 :::sources
 - [DPD Hungary: Official Website (Hungarian)](https://www.dpd.com/hu/hu/) – 14-digit `1638`/`1640` parcel numbers, FOXPOST parcel-locker partnership (`06-1-999-0-369`), DPD PickApp and web-form transition

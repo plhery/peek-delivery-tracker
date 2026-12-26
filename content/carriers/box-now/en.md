@@ -44,6 +44,8 @@ While the parcel waits, the tracking page shows a "Last pick up time" and two bu
 
 ## Picking up from a BOX NOW locker
 
+**How long it takes.** Once BOX NOW has the parcel, 1 business day on the Greek mainland, 2 to the islands and 1 in Cyprus. Its FAQ in Bulgaria says the next day. Its pages for Croatia range from 48 hours to 5 working days, those for Slovenia from 24 hours to 3 working days.
+
 **Delivery days.** In Greece and Cyprus BOX NOW delivers Monday to Saturday, not on Sundays or official holidays. Between Greece and Cyprus it takes 3 working days.
 
 **Opening the locker.** When the parcel reaches your locker, BOX NOW texts you a PIN: type it on the keypad and the door opens. The link in the SMS and email gives directions. In Croatia, with the BOX NOW app installed, the messages come by email and in the app instead. Lost the PIN? "Resend Pin" on the tracking page asks for the phone number on the shipment.
@@ -88,25 +90,7 @@ BOX NOW Cyprus's user agreement says calls to its number are free; the other sit
 
 ## Tracking a BOX NOW parcel with Peek
 
-[Peek](/) can't tell a BOX NOW parcel from its 10 digits alone. From Greece, Bulgaria, Croatia, Cyprus or Slovenia, it asks BOX NOW together with other carriers that fit the number and your country, such as Packeta, [DHL Express](carrier:dhl-express) or [ACS Courier](carrier:acs-courier); from another country, pick it yourself. If BOX NOW alone knows it, Peek names BOX NOW; if others know it too, you choose, except that DHL Express wins when it knows the number and neither ACS nor Geniki Taxydromiki does. Otherwise pick "BOX NOW" with "Change". A link to BOX NOW's tracking page (`/track?track=…`, with or without a language in the path, such as `/en/track`) on boxnow.gr, boxnow.cy, boxnow.bg, boxnow.hr or boxnow.si names BOX NOW at once.
-
-Peek then shows the status, the history with the place each scan names, the expected delivery day while the parcel is on its way, the destination country, the delivery time, and the locker's name and address once the parcel waits there or was collected, with the last day to collect while it waits.
-
-Peek's wordings may differ from BOX NOW's site: ready for pickup reads `Parcel has reached its final destination, waiting for pickup`, delivered `Parcel has been delivered`. `Expired`, `Delivery has expired`, `Lost`, `Parcel search - We will update you shortly` and the sender's cancellations show under "Needs attention". While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes while BOX NOW's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day and a "Get help from BOX NOW" link. Notifications can follow "Every scan", "Important steps" or "Delivery only". It can't extend the pickup time or resend your PIN.
-
-## Questions about BOX NOW tracking
-
-### How long does BOX NOW take to deliver?
-
-In Greece, 1 business day on the mainland and 2 to the islands once BOX NOW has the parcel; in Cyprus 1 working day. BOX NOW Bulgaria's FAQ says the next day after the shop has processed your order (its English version also says within 24 hours). In Croatia the terms give 3 working days from the shop to your locker (5 from locker to locker); the FAQ says 5 working days in English, 5 days in Croatian, and the home page 48 hours after the shop has processed your order. In Slovenia the FAQ says 24 hours on working days once the shop hands the parcel over, the terms 2 to 3 working days.
-
-### How does BOX NOW work?
-
-You choose a BOX NOW locker at the shop's checkout. When the parcel arrives, BOX NOW texts you a PIN, and you type it on the locker's keypad to open your compartment.
-
-### Do I need the BOX NOW app?
-
-No: the PIN comes by text message and the tracking page works without the app. BOX NOW's FAQs in Greece, Cyprus and Bulgaria send you to the app (iOS and Android) to change your locker; Bulgaria's terms also allow one change requested from BOX NOW.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick BOX NOW.
 
 :::sources
 - [BOX NOW Greece: FAQ](https://www.boxnow.gr/en/faq) – 10-digit ID, PIN, holding time, delivery days and times, "Change Locker", full locker, cash on delivery, returns, dema@

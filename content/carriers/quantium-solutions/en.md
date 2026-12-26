@@ -96,39 +96,7 @@ For an online order, ask the shop first: it booked the delivery and is Quantium'
 
 ## Track a Quantium Solutions parcel with Peek
 
-[Peek](/) can't tell a Quantium number from its shape alone. Paste it all the same: Peek follows more than 5,500 carriers. For ten digits, Peek asks the carriers whose numbers look like it, then tracking services ("Checking tracking services…"). For a number in the postal layout ending in SG or TH, with a valid check digit, it names Singapore Post or Thailand Post ("Detected carrier"). To follow Quantium's own lines, tap "Change" and pick Quantium Solutions; on a parcel you've already added, use "Change carrier". Pick Quantium for a number of another shape and Peek says it "doesn’t issue numbers like this one".
-
-A link to Quantium's tracker with `trackno=` works too: Peek takes the number from it and names Quantium Solutions straight away.
-
-Peek shows Quantium's status, each line in Quantium's words as in the table above, and the destination country. Quantium gives no place for each line, no expected delivery date, weight or proof of delivery, so Peek shows none. "Open the Quantium Solutions website" opens the number on Quantium's tracker.
-
-Quantium's times carry no time zone, so Peek reads them on the destination's clock for a parcel to Singapore, Malaysia, Thailand or Australia (Sydney time for Australia); for another country, on Singapore time up to the arrival line (`Shipment arrived at destination port: Arrive Destination`), then on the destination country's time (one zone per country, New York's for the United States). It shows every time in your device's time zone, so a line scanned on another country's clock can be a few hours off.
-
-When the number has the postal shape with a valid check digit and Quantium names the destination country, Peek also asks that country's post with the same number, such as [Australia Post](carrier:australia-post), [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post), [Canada Post](carrier:canada-post) or [NZ Post](carrier:nz-post). It follows the parcel there once that post shows fresh scans, and keeps Quantium's history. Not for every country: not for parcels to Singapore, Malaysia, Thailand, Hong Kong or Vietnam, for example, and never for ten-digit numbers.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks Quantium directly up to every 10 minutes, and up to every 2 minutes from 6 a.m. Singapore time on the day Quantium scans the parcel out for delivery, while Quantium's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days at "Label created" with nothing new. Once another post takes over the delivery, Peek follows that post's pace (for example, at most every 30 minutes for USPS, hourly for Royal Mail). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Quantium or the shop for you: use the contacts above.
-
-## Questions about Quantium Solutions tracking
-
-### Is Quantium Solutions the same as Quantium Worldwide?
-
-Yes: its tracker and support mailboxes are on quantiumworldwide.com, and Peek also knows it as Quantium or Quantium Solutions International.
-
-### Why does Peek say Singapore Post or Thailand Post for my Quantium number?
-
-Your number has the international postal layout, which names a post: SG for Singapore Post, TH for Thailand Post. To see Quantium's own lines, tap "Change" and pick Quantium Solutions.
-
-### What does Customs Clearance Begins mean?
-
-Customs in your country has started clearing the parcel, and Peek shows "At customs". When customs lets it through, the line reads `Shipment released from customs/ government check point: Customs Cleared`. On a DDU service, any duties and taxes are yours to pay: see [parcels held at customs](guide:customs).
-
-### How long does Quantium Solutions take to deliver?
-
-Quantium gives 2 to 5 days for Q-Sure and up to 17 for Q-Simple (table above). Within Asia, its Regular delivery takes 2 to 4 days.
-
-### Can I track a Q-Simple parcel?
-
-Not along the way. Quantium sells Q-Simple as its untracked economical service, so don't count on scans. Ask the shop when it was sent.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Quantium Solutions.
 
 :::sources
 - [Quantium Solutions: Track Your Shipments](https://track.quantiumworldwide.com/) – the tracker, its "Tracking No." column, "No record!"

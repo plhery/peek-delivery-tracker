@@ -70,37 +70,7 @@ Have the airbill number ready. LSO's holidays page lists 866.215.8009 for accoun
 
 ## Tracking LSO parcels with Peek
 
-[Peek](/) names LSO straight away for a number of the `ZY0` shape. A tracking link from lso.com/tracking or app.lso.com/tracking works too. No account, postcode or phone number needed.
-
-Peek can't read LSO's own tracking. It follows LSO parcels through tracking services instead and shows the status and history those services hold, in their wording. That history is often hours behind LSO's page, and for some parcels there's nothing yet. Peek shows LSO's own expected delivery day only when a tracking service passes it on.
-
-Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open or with notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to LSO yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from LSO" (to LSO's contact page). After three weeks with no new scan, the note says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". For the signature, a claim or a delivery problem, go to LSO or the shop.
-
-## Questions about LSO tracking
-
-### Who delivers LSO packages, and how long does LSO take?
-
-LSO delivers directly across Texas, Oklahoma and major metro areas of Louisiana, Arkansas, Kansas and Missouri, and works with partner carriers outside that footprint. LSO Ground takes 1 to 3 business days, while next-day services deliver by 8:30 am, 10:30 am (later in some rural areas) or 3:00 pm depending on the service.
-
-### Does LSO deliver on Saturdays or require a signature?
-
-Saturday delivery isn't available for LSO Ground, Early Overnight or Economy Next Day. LSO doesn't collect a signature on 8:30 am Early Overnight deliveries, while senders can add an adult signature option on LSO Ground.
-
-### What should I do if my LSO package is delayed or stuck on Label created?
-
-`Label created` means the shipper created paperwork before LSO collected the parcel—ask the shop if nothing changes after a few days. If it is late once LSO has it, use the recipient form linked from lso.com/contact-us.
-
-### How do I file a claim for a lost or damaged LSO package?
-
-Only an LSO account holder can file a claim, so online shoppers must reach out to the vendor or shop. LSO requires damaged-package claims within 15 days (keep all packaging for inspection) and lost or late claims within 30 days.
-
-### How do I contact LSO customer service?
-
-Use the recipient form linked from lso.com/contact-us. Have your airbill number ready.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans that tracking services have, and can notify you when something changes. If it names another carrier, press "Change" and pick LSO.
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – who LSO is, coverage, partner carriers, services

@@ -54,15 +54,7 @@ For parcels carried inside Russia by the national post or another courier, compa
 
 ## Tracking 5Post with Peek
 
-Paste your `P` number, shop order number or `fivepost.ru/tracking?id=...` link into Peek. For a `P` number Peek asks 5Post and says "5Post has this parcel." once 5Post answers. For a 14-digit order number it never names 5Post: tap "Change" while adding the parcel, or "Change carrier" on its page, and pick 5Post. A 5Post link files the parcel under 5Post straight away.
-
-Peek reads 5Post's guest tracking through the open-source [universal-parcel-scraper 5Post adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/5post), and tries again after a network error. It shows each scan, the sorting centre or hub a warehouse scan names (`РЦ ...`, `ХАБ ...`), the pickup point's name and address once the order waits at a pickup point or locker, and the time you collected it. Some scans stay in Russian, in 5Post's own words. 5Post dates every scan with its UTC offset, and Peek shows it on your device's clock. The storage deadline, payment details, the point's opening hours, the sender's name and the number of parcels stay on 5Post's site and app.
-
-Peek maps 5Post's codes accurately so `DELIVERED` never triggers a false doorstep-delivered notice: **Label created** (`INFORMATION_RECEIVED`), **Received by carrier** (`PROCESS_WITHDRAWN`), **In transit** (warehouse processing, departure, air legs, and post-customs transfer), **At customs** (broker data requests, clearance, and duty payment), **Out for delivery** (`RECEIVED_BY_COURIER`), **Delivery attempted** (`RETURNING_BY_COURIER`), **Ready for pickup** (`DELIVERED` — `Доставлен в пункт выдачи`), **Delivered** (`DONE` — `Получен`), **Returned to sender** (`RETURNED_TO_...` and the `UNCLAIMED_...` codes, except `UNCLAIMED_READY_FOR_REPICKUP`, which stays In transit), and **Needs attention** (`LOST`, `CANCELLED`, `CUSTOMS_CLEARANCE_REJECTED`, and registration errors).
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from 5Post" link to 5Post's FAQ. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day 5Post shows `Передан курьеру`, every 2 minutes from 6 a.m. on the newest scan's clock, while 5Post's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When 5Post's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only".
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick 5Post.
 
 ## Contacting 5Post
 
@@ -72,24 +64,6 @@ While you have the parcel open in Peek, or on its delivery day with notification
 - **Russian regions:** `8-800-100-05-05`
 - **Online FAQ & support ticket form:** [5Post FAQ](https://fivepost.ru/faq/) and [5Post Contacts](https://fivepost.ru/contacts/) (supports recipient inquiries with or without login and file attachments up to 40 MB)
 - **Legal address:** 109029, Moscow, ul. Srednyaya Kalitnikovskaya, 28 bldg. 4 (INN `7722461620`, OGRN `1187746567568`)
-
-## Frequently asked questions
-
-### Why does 5Post's internal status say `DELIVERED` before I picked up my parcel?
-
-In 5Post's tracking system, `DELIVERED` (`Доставлен в пункт выдачи`) means the parcel has been delivered to the Pyaterochka/Perekrestok pickup desk or locker and is waiting for you. Peek maps it to **Ready for pickup** and waits for `DONE` (`Получен`) before marking **Delivered**.
-
-### Where do I pick up a 5Post order?
-
-You collect it at the 5Post parcel locker (*постамат*) or supermarket checkout counter inside the Pyaterochka («Пятёрочка») or Perekrestok («Перекрёсток») store you selected at checkout, using the code from 5Post's SMS.
-
-### Why did 5Post ask for customs data on my AliExpress order?
-
-An order from abroad is cleared through customs by a customs representative, who may need your data (`CUSTOMS_DATA_REQUIRED`). 5Post's FAQ says which orders go through customs clearance, why the data is needed and how to contact the customs representative. Once customs has released the order, 5Post shows `Таможенное оформление завершено` (`CUSTOMS_CLEARANCE_COMPLETED`).
-
-### How do I contact 5Post if a locker door does not open or the parcel is missing?
-
-Call `8-495-935-88-00` (Moscow & region) or `8-800-100-05-05` (regions), or submit a recipient ticket (with photos up to 40 MB) via [fivepost.ru/contacts](https://fivepost.ru/contacts/) or your 5Post account.
 
 :::sources
 - [5Post (fivepost.ru)](https://fivepost.ru/)

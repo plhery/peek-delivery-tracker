@@ -50,17 +50,7 @@ If your Australian order is travelling with another domestic carrier, compare tr
 
 ## Tracking TNT Australia with Peek
 
-Paste your 3-letter + 9-digit domestic consignment number, or a `tntexpress.com.au` tracking link, into Peek. If Peek files it under another carrier, use **Change** when adding the parcel or **Change carrier** on the parcel screen.
-
-Peek fetches TNT Australia's domestic tracking detail page directly through the open-source [universal-parcel-scraper TNT Australia adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/tnt-au), with an automatic retry on network timeouts. It reads every scan wording, depot and time, and the `Estimated Delivery by:` date until the consignment is delivered. TNT Australia gives depot times without an offset: Peek dates each on its depot's zone (Sydney time for Sydney, Perth time for Perth, and so on), a scan without a depot on its neighbour's, else on Sydney time, and shows every scan on your device's clock. TNT Australia's domestic detail table does not expose parcel weight, service name, or status codes.
-
-Peek maps TNT Australia's wordings into clear stages: **Label created** (`Your shipment data is lodged`), **Received by carrier** (`We've collected your shipment`), **In transit** (`We're processing your shipment`), **Out for delivery** (`Your shipment's with a driver`), **Needs attention** (`New delivery address required`), and **Delivered** (`We've delivered your shipment` or `Your shipment was collected`). Booking notices (`Book-In Delivery Requested` and `Book-In Delivery Arranged`) stay in the timeline without reverting a completed delivery or changing the current stage.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day TNT Australia shows `Your shipment's with a driver`, every 2 minutes from 6 a.m. on the newest scan's clock, while TNT Australia's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When TNT Australia doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from TNT Australia" link to TNT Australia's Help Center. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Pick **Every scan**, **Important steps**, or **Delivery only** in Peek's notification settings to choose when Peek alerts you.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick TNT Australia.
 
 ## Contacting TNT Australia
 
@@ -70,24 +60,6 @@ Pick **Every scan**, **Important steps**, or **Delivery only** in Peek's notific
 - **TNT Australia website & international tracking link:** [tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html) and [Track & Trace overview](https://www.tnt.com/express/en_au/site/shipping-tools/tracking.html)
 
 Have your 12-character domestic consignment number and delivery address ready when calling `13 11 50` or arranging a weekday redelivery.
-
-## Frequently asked questions
-
-### What is the difference between `We've collected your shipment` and `Your shipment was collected`?
-
-`We've collected your shipment` happens at the start of the journey when TNT Australia picks the parcel up from the sender. `Your shipment was collected` happens at the end of the journey when the recipient picks a held parcel up from the TNT depot, so Peek marks it **Delivered**.
-
-### Why did `Book-In Delivery Arranged` appear after my parcel was already delivered?
-
-`Book-In Delivery Arranged` is TNT Australia's confirmation of a booked delivery, a notice rather than a scan, and it can post after the delivery itself. Peek keeps the parcel at **Delivered** rather than moving it backwards.
-
-### Does TNT Australia deliver or redeliver on weekends?
-
-TNT Australia's [Help Center](https://www.tnt.com/express/en_au/site/support.html) states that rearranged deliveries can only be redelivered between **Monday and Friday**.
-
-### My TNT number is 9 digits with no letters — why doesn't it track as TNT Australia in Peek?
-
-Peek's TNT Australia tracker takes 3 letters followed by 9 digits, the domestic consignments it reads on `tntexpress.com.au`. TNT's Help Center calls a 9-digit number on the invoice the shipment (consignment) number; try [TNT Australia Track & Trace](https://www.tnt.com/express/en_au/site/shipping-tools/tracking.html) with it, or call `13 11 50`.
 
 :::sources
 - [TNT Australia](https://www.tnt.com/express/en_au/site/home.html)

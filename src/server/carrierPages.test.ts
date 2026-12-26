@@ -154,6 +154,10 @@ describe('what a carrier’s page tells a search engine', () => {
   });
 
   it('writes the page with what it is, where it sits and the questions it answers, as plain words', async () => {
+    // A page on trial without its questions says nothing about them.
+    const quiet = carrierLinks('en').find(({ id }) => !questions(carrierText('en', id).blocks).length);
+    if (quiet) expect(graph(renderToStaticMarkup(await CarrierRoute({ locale: 'en', slug: quiet.slug })))).toHaveLength(2);
+    const first = carrierLinks('en').find(({ id }) => questions(carrierText('en', id).blocks).length)!;
     const html = renderToStaticMarkup(await CarrierRoute({ locale: 'en', slug: first.slug }));
     const [article, crumbs, faq] = graph(html);
     const url = `https://peek.example/carriers/${first.slug}`;

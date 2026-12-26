@@ -105,39 +105,7 @@ Speedaf's Help Center adds a hotline for the other countries on its list: Kazakh
 
 ## Track a Speedaf parcel with Peek
 
-[Peek](/) recognises a Speedaf number by its shape when it starts with NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV or TR, then 9 digits and R or E, or with one of those codes, CH, CV, GP or IE, then 12 digits and a T. With 12 digits and no T, the shape isn't enough on its own: Peek asks Speedaf, and you'll see "Checking tracking services…", then "Speedaf has this parcel." if Speedaf knows the number. Peek knows no number shape for Albania, Montenegro or Serbia: for those, and any number that fits neither shape, pick "Speedaf" with "Change". A speedaf.com tracking link carrying the number is read as Speedaf whatever number it holds. Peek sends the number in capitals, so lower case is fine.
-
-Peek reads Speedaf's own tracking: the status, the history, the destination country and the delivery time. Each scan carries its site's clock, China's in the warehouses, then your country's, and Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Speedaf names its sites only inside the lines, so there's no map. When Speedaf moves a delivery to another day, the new day is in that scan's line.
-
-If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; for a 12-digit number that isn't filed under Speedaf, the parcel's page asks "Do you know who delivers it?" until a carrier knows it. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-
-The name of whoever signed for the parcel stays in the delivery scan for you; a shared link hides it and shows that scan as `Delivered`. Peek follows only the number you added, not a waybill's other boxes. Speedaf delivers itself, so there's no second carrier.
-
-While Speedaf's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Speedaf scans the parcel out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek says "The sender hasn’t handed it to Speedaf yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Speedaf" (to Speedaf's Customer Support page). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't pay duty, rebook a delivery or contact Speedaf or the shop for you.
-
-## Questions about Speedaf tracking
-
-### Is Speedaf Express legit?
-
-Yes. Speedaf is a logistics company founded in 2019, with ZTO among its original shareholders, operating its own tracking at speedaf.com and last-mile couriers across Africa, the Middle East, Pakistan and selected European markets.
-
-### Which countries does Speedaf deliver to, and how long does it take?
-
-Speedaf lists Egypt, South Africa, Morocco, the UAE, Ghana, Nigeria, Kenya, Uganda, Saudi Arabia, Pakistan, Kazakhstan, Mauritius, the Maldives, Switzerland, Montenegro, Albania, Ireland, Serbia and Zambia besides China. Its eParcel service quotes a 5–10 working day reference transit time from China (not guaranteed).
-
-### What does "pending Tax" mean on Speedaf tracking?
-
-Duty or tax is due before customs in your country releases the parcel (for South Africa, speedaf.com adds an "I want to pay taxes" link). Once paid, `Customs clearance tax paid` and `Customs Clearance Completed` follow.
-
-### How many delivery attempts does Speedaf make?
-
-In the UAE Speedaf's terms state 3 free delivery attempts, and in Kenya, Uganda and Pakistan a parcel returns to the sender if a third attempt fails or you refuse delivery or charges.
-
-### How do I contact Speedaf customer service in Nigeria, Kenya, Ghana, Pakistan or the UAE?
-
-Use your country's local hotline or email from the table above — e.g. Nigeria `+234 800 070 7070`, Kenya `+254 741 000 666`, Ghana `+233 30 824 9100`, Pakistan `+92 311 118 7654` or UAE `+971 800 178`. Claims are settled only with the shipper, so also contact the shop quickly.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Speedaf.
 
 :::sources
 - [Speedaf: Enterprise Introduction](https://www.speedaf.com/ng-en/business/about-us) – founded 2019, ZTO

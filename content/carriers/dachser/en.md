@@ -91,31 +91,7 @@ Dachser lists no customer line for recipients. As read on 18 December 2026 on it
 
 ## Tracking a Dachser delivery with Peek
 
-[Peek](/) can look up the 20-digit number on a Dachser label (an SSCC, starting with `00`) by itself. It can't tell Dachser's other numbers from their digits or look one up without the access link, so paste the complete link from your message: Peek recognises it as Dachser's ("Detected carrier") and keeps it. If you typed the number, tap "Change" (or "Change carrier" once added), pick Dachser and paste the link in the "Complete tracking link" field. A link with another address, a missing key, an unknown parameter or a different number is refused; without a link, Peek shows "Use the complete tracking link from your shipping email."
-
-Filed under Dachser before its first scan, a shipment shows "Waiting for Dachser". If Dachser still doesn't know the shipment two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Dachser yet."
-
-With the label number, Peek reads Dachser's shipmentpointer, which covers Dachser's European network but shows only the latest status, with its depot. With the link, it reads the Customer Iberia page, which covers deliveries in Spain and Portugal, and shows the status, the history and the expected delivery day until the parcel is out for delivery. Each step appears in Peek's own words, such as "Shipment registered by Dachser", "Shipment accepted by Dachser", "Shipment arrived at a Dachser facility", "Out for delivery", "Delivery appointment updated" or "Delivered". Times are read in the time zone Dachser gives, else as Madrid time, and shown in your device's time zone; the history ends with "Times are in your time zone:" and its name. The Customer Iberia page gives no places, so there's little to pin on the map.
-
-While Dachser's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Dachser shows the shipment out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery, while you have it open or its notifications on. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a new scan on a shipment at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Dachser" link; after three weeks without a new scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only". An unknown shipment or a broken link may show as not found or as a failed check.
-
-## Questions about Dachser tracking
-
-### Where is Dachser based?
-
-In Kempten, Germany: DACHSER SE is a family-owned group founded by Thomas Dachser in 1930. DACHSER Spain, S.A.'s registered office is in Zubieta (Guipúzcoa), and DACHSER Portugal is in Vila do Conde.
-
-### Does Dachser deliver to homes?
-
-Yes, when the shop books it: targo on-site delivers to private customers by appointment, at the kerb, in the morning or afternoon. Delivery to where you'll use the goods is targo on-site plus, which the shop chooses.
-
-### Can I change a Dachser delivery date?
-
-Sometimes. If the Customer Iberia page shows the "Arrange date." button, pick a day and a time range there; otherwise answer Dachser's call or ask the shop.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. Peek can look up the 20-digit number on a Dachser label; for any other Dachser number, paste the complete tracking link. If it names another carrier, press "Change" and pick Dachser.
 
 :::sources
 - [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/es/aviso-legal/terminos-y-condiciones-generales) – phone appointments, Sundays, Saturdays, indicative times, missed delivery costs, extras, claims

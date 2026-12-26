@@ -61,33 +61,7 @@ Official contacts published on [Sengi Express About](https://portal.sengiexpress
 
 ## Track a Sengi Express parcel with Peek
 
-When you enter a 13-character `...C...F` code (`482C73918462F`, invented), [Peek](/) asks [Poste Italiane](carrier:poste-italiane) first, then AliExpress and Sengi Express (Sengi before AliExpress in Italy; in China AliExpress first, then Sengi), and shows "Sengi Express has this parcel." when Sengi holds it. For an `...MT` code (`SENGI482917360MT`, invented), Peek asks [MaltaPost](carrier:maltapost), whose numbers end in `MT` too: for that code or another partner waybill, tap "Change" while adding or "Change carrier" on the parcel screen and select **Sengi Express** (searching "Sengi" finds it too).
-
-Peek reads Sengi's tracker and shows the stage ("Label created", "In transit", "At customs", or another stage when a scan's wording says so), Sengi's English wording (its Chinese wording when there is no English) and the place. Sengi states an offset for its scan times; a scan without one is dated on its place's time zone (Italy's for `MXP`, Beijing's for Guangzhou), or else on the zone of the scan beside it, and Peek shows them all on your device's clock. On Sengi's Poste Italiane line, Peek checks that Poste Italiane has the parcel: the parcel then shows "Delivery with" and Poste Italiane's name, and lists the new number when Sengi relabels the parcel.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Sengi shows an out-for-delivery scan, which it hasn't so far, every 2 minutes from 6 a.m. on the newest scan's clock, while Sengi's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Sengi's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. Once Poste Italiane takes over the delivery, Poste Italiane's pace applies: up to every 30 minutes, up to every 10 minutes when out for delivery today, and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Sengi Express" link to Sengi's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, edit delivery addresses or contact Sengi Express or Poste Italiane for you.
-
-## Questions about Sengi Express tracking
-
-### What is Sengi Express?
-
-Sengi Express (*Guangzhou Sengi Logistics Co., Ltd.*) is a China-to-Italy and China-to-Europe cross-border e-commerce logistics carrier controlled by **Poste Italiane**, handling origin consolidation, European customs clearance (MXP, AMS, LGG, CDG) and Poste Italiane Crono last-mile injection.
-
-### Why does my Poste Italiane `...C...F` code show up on Sengi Express first?
-
-Sengi gives a parcel for Italy its SDA / [Poste Italiane](carrier:poste-italiane) waybill (`482C73918462F`, invented) before SDA knows it. Sengi's tracker shows the flight and customs scans, while Poste Italiane's may not find the number at first.
-
-### What does `supposed as undervaluation, waiting for customs check(VM)` mean?
-
-European customs flagged the parcel for a declared-value inspection (`VM`). The customs broker or seller handles the clearance paperwork; contact your seller if it stays there.
-
-### How do I contact Sengi Express customer service?
-
-Contact your online store or marketplace first for refunds or customs documents. Sengi Express lists `service@sengiexpress.com` and an online contact form at [portal.sengiexpress.com/contact/](https://portal.sengiexpress.com/contact/).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Sengi Express.
 
 :::sources
 - [Sengi Express: Tracking Portal](https://portal.sengiexpress.com/home) – public waybill tracker and *Guangzhou Sengi Logistics Co., Ltd.* imprint

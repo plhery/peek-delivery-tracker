@@ -69,33 +69,7 @@ Jadlog's [Atendimento page](https://www.jadlog.com.br/jadlog/atendimento) gives 
 
 ## Track a Jadlog parcel with Peek
 
-Because 14-digit numbers are shared across Geopost/DPD carriers worldwide, [Peek](/) uses your location to choose who to ask first. In Brazil, Peek queries Jadlog first among 14-digit candidates (ahead of European DPD units, Chronopost, SEUR and BRT) and shows "Jadlog has this parcel." once Jadlog confirms it. Outside Brazil, Peek treats Jadlog as a fallback — asking the European Geopost carriers first and checking Jadlog if none holds the number. Pasting a `jadlog.com.br/jadlog/captcha?cte=` link names Jadlog directly anywhere; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select Jadlog (searching "DPD Brazil" also finds it).
-
-Peek queries Geopost's guest tracking API directly for Jadlog without needing your postcode or CPF. It shows the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), summary scan history and the delivery timestamp.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day the parcel goes out for delivery, every 2 minutes from 6 a.m. local time, while Jadlog's tracking answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Jadlog's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can choose alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot book a redelivery or contact a Jadlog franchise for you.
-
-## Questions about Jadlog tracking
-
-### What does a Jadlog tracking number look like?
-
-A Jadlog parcel number is 14 digits long (for example `48291736405821`, digits invented). You can track it with that 14-digit code in Peek or on [Jadlog's homepage](https://www.jadlog.com.br/jadlog/home).
-
-### What is Jadlog Predict?
-
-[Jadlog Predict](https://www.jadlog.com.br/jadlog/jadlogPredict) is an automatic SMS notification service offered in metropolitan and high-volume areas that tells recipients the expected 1-hour delivery window for their parcel.
-
-### How does Jadlog Pickup work?
-
-[Jadlog Pickup](https://www.jadlog.com.br/jadlog/pickup) uses over 4,000 partner commercial shops across Brazil where recipients can collect parcels or drop off reverse returns. Jadlog sends SMS and email notices so you can follow the parcel.
-
-### Why is Jadlog connected to DPD and Geopost?
-
-Jadlog is part of the European Geopost group alongside DPD, Chronopost, SEUR, BRT and Speedy. That is why Jadlog uses 14-digit Geopost parcel numbers and connects to Geopost's international network across 154 countries.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Jadlog.
 
 :::sources
 - [Jadlog: Home](https://www.jadlog.com.br/jadlog/home) – `RASTREIE SUA ENCOMENDA` tracker and Brazilian network overview

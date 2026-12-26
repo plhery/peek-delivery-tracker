@@ -65,36 +65,7 @@ As read on 28 November 2026, Direct Freight Express's [Support](https://www.dire
 
 ## Track a Direct Freight Express consignment with Peek
 
-- **A Direct Freight Express tracking link:** Paste a `directfreight.com.au/ConsignmentStatus.aspx?consignment_no=…` link into [Peek](/). Peek selects Direct Freight Express straight away and extracts the 13-digit consignment number.
-- **A bare 13-digit number:** Paste your consignment number (for example `4829173605142`, invented). Because 13-digit numbers also fit other carriers, Peek shows "Checking tracking services…" rather than assigning Direct Freight Express automatically — tap "Change" (or "Change carrier" on the parcel screen) and select Direct Freight Express.
-
-Peek reads Direct Freight Express's consignment page directly over HTTP (falling back to a browser session if blocked) and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Delivered"), up to 100 scan rows with depot locations and local wall-clock times, and the delivery estimate (`Scheduled For Delivery By` or `Today by …`). For multi-item consignments, Peek checks the item count on a `Delivered` scan so partial deliveries stay "In transit" until every item arrives. Tap "Open the Direct Freight Express website" to open your consignment directly on `directfreight.com.au`, or "Get help from Direct Freight Express" to open Direct Freight Express's support page.
-
-While Direct Freight Express has no scans for your consignment yet, Peek shows "Waiting for Direct Freight Express" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock on direct HTTP, or every 5 minutes while its lookups open a browser, while Direct Freight Express's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Direct Freight Express yet."
-
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot lodge an ATL, redirect your consignment or book a depot pickup.
-
-## Questions about Direct Freight Express tracking
-
-### What are Direct Freight Express's delivery hours and do drivers call ahead?
-
-Standard operating hours for deliveries are **08:30 to 17:00**. Direct Freight Express delivers to residential addresses (not PO Boxes or Parcel Lockers), and drivers do **not** call before delivery.
-
-### What does `On Board` mean on Direct Freight Express tracking?
-
-`On Board` means your consignment has been loaded onto the delivery vehicle at the local depot and is out for delivery today (Peek shows "Out for delivery").
-
-### Can I add an Authority to Leave (ATL), redirect or collect from a depot?
-
-Yes — if the sender provided your contact details, go to [directfreight.com.au/delivery/](https://www.directfreight.com.au/delivery/) before delivery to request an Authority to Leave (ATL), redirection or depot collection.
-
-### Why does Direct Freight Express show `Delivered` with no POD yet?
-
-Direct Freight Express's FAQ notes that regional or remote deliveries finalised on a paper consignment note can take a few days for the signed paper POD to be returned, scanned and uploaded. If you have not received the goods, contact the sender immediately.
-
-### How do I contact Direct Freight Express?
-
-Call `1300 347 397` (Monday–Friday, 08:30–18:00 AEST, Sydney HQ support team) with your 13-digit consignment number, or check [directfreight.com.au/support.aspx](https://www.directfreight.com.au/support.aspx). For missing, damaged or return shipments, contact the sender first.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Direct Freight Express.
 
 :::sources
 - [Direct Freight Express: Home](https://www.directfreight.com.au/) – founded in 1993, family-owned Australian express road transport for parcels and pallets, Book In Freight, DirectGuard zero-excess warranty, phone `1300 347 397`

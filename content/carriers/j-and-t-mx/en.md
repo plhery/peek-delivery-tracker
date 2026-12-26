@@ -68,35 +68,7 @@ As read on J&T Express Mexico's [Terms & Conditions](https://www.jtexpress.mx/in
 
 ## Track a J&T Express Mexico parcel with Peek
 
-[Peek](/) recognises any `JMX` + 12-digit waybill (`JMX482917364058`, digits invented) as J&T Express Mexico automatically with high confidence, and also recognises pasted `jtexpress.mx/trajectoryQuery?waybillNo=` links. If you ever need to choose J&T Express Mexico manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "J&T Express México" or "JT Express Mexico" finds it too).
-
-Peek shows an optional "Last 4 digits of the phone number" field for J&T Express Mexico, with the line "J&T Express Mexico shows its scans only with the last 4 digits of the recipient’s or sender’s phone. They’re kept with this parcel and sent only to J&T Express Mexico." J&T refuses digits that aren't the parcel's. Without them, Peek follows the parcel through tracking services, and once it has checked, the parcel's page says "J&T Express Mexico shows its scans with the last 4 digits of the recipient’s or sender’s phone." with "Add the digits".
-
-When J&T Express Mexico answers, Peek asks for its scans in English or Chinese when that is your app's language, and in Spanish otherwise. It shows J&T's label followed by its sentence, which can name the courier, their phone or who took the parcel, with the hub or city of each scan and its time on your device's clock. It also keeps the destination town and who signed for the parcel. J&T's tracker gives no expected delivery date or weight. Use "Open the J&T Express Mexico website" on the parcel page to open your waybill on jtexpress.mx.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes — and on the day J&T Express Mexico shows the parcel out for delivery, every 2 minutes from 6 a.m. Mexico City time while J&T Express Mexico's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When J&T Express Mexico's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct" (parcels in "At customs" don't get that flag). On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." On "Label created", neither quiet note appears: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to J&T Express Mexico yet."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot update your delivery address or file a claim with J&T Express Mexico on your behalf.
-
-## Questions about J&T Express Mexico tracking
-
-### Why does J&T Express Mexico ask for the last 4 digits of my phone number?
-
-J&T Express Mexico protects parcel scan histories by requiring the last 4 digits of either the recipient's or the sender's phone number registered on the `JMX` waybill. Enter those 4 digits on [jtexpress.mx/trajectoryQuery](https://www.jtexpress.mx/trajectoryQuery) or in Peek to pull J&T's direct scan history.
-
-### What does a J&T Express Mexico tracking number look like?
-
-A J&T Express Mexico waybill is 15 characters long: `JMX` followed by 12 digits (for example `JMX482917364058`, digits invented).
-
-### What are J&T Express Mexico's weight and size limits?
-
-Under its [Domestic Terms & Conditions](https://www.jtexpress.mx/information/termsAndAgreement), J&T Express Mexico accepts parcels up to 30 kg, with no side exceeding 1.0 m and the sum of length, width and height up to 1.6 m, and a maximum value of MXN $30,000.
-
-### How do I file a claim or contact J&T Express Mexico?
-
-Call +52 55 7100 1047 (55 7100 1047 within Mexico) or email serviciocliente@jtexpress.mx. Written claims for loss, damage or delay must be submitted within 30 calendar days after proof of delivery with supporting receipts or invoices.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick J&T Express Mexico.
 
 :::sources
 - [J&T Express Mexico: Home](https://www.jtexpress.mx/) – 365-day hub operation, Mexico City headquarters

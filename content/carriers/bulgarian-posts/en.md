@@ -85,37 +85,7 @@ As read on bgpost.bg on 14 December 2026 ([Contacts](https://www.bgpost.bg/en/co
 
 ## Track a Bulgarian Posts parcel with Peek
 
-[Peek](/) names Bulgarian Posts at once ("Detected carrier") for `PS` codes with 11 digits (`PS48291736405`, digits invented) and for valid international UPU S10 codes starting with C, E, L or R and ending in `BG` (such as `RR482917367BG` or `CP482917367BG`). A `PS` code with nine digits and another country's letters, such as `KZ` or `CN`, belongs to that country's post. For valid `BG` S10 codes starting with another letter, Peek asks Bulgarian Posts and [Chronopost](carrier:chronopost), Bulgarian Posts first, and says "Bulgarian Posts has this parcel." when Bulgarian Posts knows it; codes starting with PZ, XR, XT, XU, XW or XY are named as Chronopost at once. Peek also recognises pasted `bgpost.bg/postal-services/track-package?itemid=` (including `/en/`) and legacy `IPSWeb_item_events.asp?itemid=` links. You can also select Bulgarian Posts for inbound S10 codes from abroad by tapping "Change" while adding or "Change carrier" on the parcel screen (searching "Български пощи", "Bulgaria Post" or "BG Post" finds it too). Note that if a code belongs to Bulpost (`EMS/Bulpost`), Bulgarian Posts redirects it to Bulpost's separate page.
-
-Peek reads Bulgarian Posts' public tracker directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered"), English IPS lines (plus Bulgarian domestic lines and customs status notes), office/country locations and delivery timestamps for Bulgarian offices. Scans at Bulgarian offices are dated on Sofia time, and a foreign post's scans on their place's time zone (Germany's for Frankfurt, for example); Peek shows them in your device's time zone, and on peektracker.com and in the iPhone and Android apps the history ends with "Times are in your time zone:" and its name. The "Open the Bulgarian Posts website" link opens the item on bgpost.bg. Bulgarian Posts' tracker does not provide an estimated delivery date, weight, service name, sender/recipient name or proof-of-delivery photo.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes (otherwise hourly); on the day Bulgarian Posts shows `Handover item to delivery agent`, up to every 2 minutes from 6 a.m. Bulgarian time (or on the newest scan's clock abroad), while Bulgarian Posts' own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When Bulgarian Posts' tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When another post takes over an outbound parcel abroad, Peek follows that post's pace and limits instead, and the "Get help from" link names that post. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Bulgarian Posts" link to Bulgarian Posts' contacts page, and after three weeks with no new scan it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to Bulgarian Posts yet."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot submit customs declarations or file claims with Bulgarian Posts for you.
-
-## Questions about Bulgarian Posts tracking
-
-### How long does Bulgarian Posts hold a parcel at the post office?
-
-Standard parcels and registered items wait **20 calendar days** from arrival at your delivery post office (with a second notice at 10 days and a storage fee on parcels after 9 days). Customs-cleared non-EU items are always collected at the designated post office and held for **45 calendar days**.
-
-### What does "Второ посещение" mean in Bulgarian Posts tracking?
-
-It means Bulgarian Posts issued the second written pickup notice after 10 calendar days without collection — it is not a failed home delivery. Your parcel is still waiting at the post office ("Ready for pickup" in Peek).
-
-### What does "Return item from customs (Inb)" mean?
-
-It means Bulgarian customs cleared your parcel and returned it to Bulgarian Posts' network for onward transport to your post office — not that it is being returned to the sender.
-
-### How much are Bulgarian Posts customs fees and the €3 / €2 EU charges?
-
-Effective 2 November 2026, Bulgarian Posts' VAT-included representation fee is €2.70 (IOSS orders up to €150 or C2C gifts up to €45), €3.80 (non-IOSS up to €150 or gifts €45–€1,000), €12.00 (€150–€1,000) and €20.00 (+ €5.00 per extra item type) over €1,000, on top of VAT, the €3 EU flat duty (B2C up to €150) and, on online purchases, the €2 EU Union Handling Fee.
-
-### How do I contact Bulgarian Posts or file a claim for a lost parcel?
-
-Call \*7678 (within Bulgaria) or +359 2 962 50 50 (working days 08:00–17:30) or email info@bgpost.bg (customs: customerservice@bgpost.bg). Before delivery, only the sender (or the recipient with the sender's written consent) can file a claim within 6 months of posting, at a post office or through the RQMS portal.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Bulgarian Posts.
 
 :::sources
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – national postal operator overview

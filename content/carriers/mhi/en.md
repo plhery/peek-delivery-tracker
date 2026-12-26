@@ -84,35 +84,7 @@ MHI's advice to shoppers: check Trackmail, or contact the seller or marketplace.
 
 ## Track an MHI parcel with Peek
 
-[Peek](/) recognises an MHI number by its shape, in all four series above, with or without the dashes. Older labels with only two digits after MHI, or eight digits at the end, aren't looked up: check those on Trackmail. You can also paste a Trackmail link with the number in it; Peek reads it as MHI when the number has MHI's shape.
-
-Peek reads Trackmail and shows the status and the history, with each scan's place on a map. Trackmail gives no expected delivery date, weight or proof of delivery, so Peek gets none of them from MHI.
-
-When Trackmail's link points to a courier Peek knows, the parcel's page says "Delivery with" that courier and shows its number. While that courier has only the announcement of the parcel, with no scan of its own, the page says "Announced to …, not received yet" instead. If Peek reads that courier's tracking itself, it asks it with that number and switches to it once it shows newer progress. A courier Peek doesn't know isn't named: use "View carrier tracking" on Trackmail. For an untracked item with a local poster number, Peek may try that number with a national post, usually the one of the country you add the parcel from, and switch the same way. Not with every post, though: an RR… number ending in AU added from Australia isn't passed to Australia Post, so check it on Australia Post's own tracking.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while Trackmail (or the tracking of the courier that takes over) answers; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." MHI has no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering courier, and only if that courier has one. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact MHI, the courier or the shop for you.
-
-## Questions about MHI tracking
-
-### Where is my MHI parcel?
-
-The newest line on Trackmail gives its stage, and the courier's scans give a town. Before `Handed Over to Delivery Partner`, MHI has it or it's on its way to your country; after that, the delivering courier has it, and on a tracked item its number is on Trackmail after "Tracking number:".
-
-### What does "processed at the UK export facility" mean?
-
-MHI has the parcel at its export facility in the UK and has sent it on towards you. It's MHI's own scan, and on an untracked service it's often the only one.
-
-### Is trackmail.co.uk legit?
-
-Yes. Trackmail is MHI's tracking site: the "Track my Parcel" link on MHI's own site leads there. Companies House lists Mail Handling International Limited as an active company, incorporated in 1996, at the Bristol address MHI gives.
-
-### Does MHI have a customer service number?
-
-It lists +44 (0) 117 977 6655, but for tracking it asks you to email tracking@mhi.co or contact the shop. For the delivery itself, the courier named on Trackmail is the one to ask.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick MHI.
 
 :::sources
 - [MHI: Home](https://www.mhi.co/) – Track my Parcel link to Trackmail, parcel queries to the seller, general enquiries form not for tracking, 100+ carriers, 252 countries and territories, tracked, untracked and express, DDP, address, phone

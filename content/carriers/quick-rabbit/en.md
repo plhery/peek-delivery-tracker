@@ -78,37 +78,7 @@ As read on 18 December 2026 on Quick Rabbit's contact and customer-service pages
 
 ## Track a Quick Rabbit parcel with Peek
 
-[Peek](/) names Quick Rabbit straight away ("Detected carrier") for its `PKG` formats (`PKG`, three digits, an eight-digit date and nine digits, or `PKG`, five digits, a month and day as four digits, `ES`, 13 digits and a letter), in capitals or not, spaces allowed. For a `WT` reference of 16 digits (`WT4829173640582917`, invented), Peek shows "Checking tracking services…" and asks Quick Rabbit alone, showing "Quick Rabbit has this parcel." when Quick Rabbit knows it; while Quick Rabbit doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with Quick Rabbit first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-For a reference of another shape, typing it in the box on this page asks Quick Rabbit first when it doesn't belong to another carrier by its shape; on Peek's main page, paste it all the same (Peek follows more than 5,500 carriers), tap "Change" (or "Change carrier" once added) and pick Quick Rabbit. Peek can track 6 to 40 letters and digits at Quick Rabbit; for any other number it says "Quick Rabbit doesn’t issue numbers like this one". For a reference, Peek shows the `PKG` code under "Quick Rabbit tracks this as". Tracking links from web.quickrabbit.es or quickrabbit.es that carry the number name Quick Rabbit straight away ("Detected carrier").
-
-Filed under Quick Rabbit before its first scan, a parcel shows "Waiting for Quick Rabbit". If Quick Rabbit still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Quick Rabbit yet."
-
-Peek reads Quick Rabbit's own tracker: the status, the history in the English lines above and the delivery time. While Quick Rabbit's own tracker answers, "Open the Quick Rabbit website" opens the parcel on Quick Rabbit's tracker. Times are read on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Quick Rabbit's steps name no places, so there's no map. Peek doesn't hand the parcel on to Citibox: the locker steps are Quick Rabbit's own lines.
-
-While Quick Rabbit's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Quick Rabbit scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Quick Rabbit" link. After three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't change the delivery, open a claim, or contact Quick Rabbit or the shop for you.
-
-## Questions about Quick Rabbit tracking
-
-### Is Quick Rabbit legit?
-
-Yes. It's a Spanish logistics company that says it has more than 5 years of experience delivering for online shops and retailers across Spain, and it names AliExpress, Amazon, [Cainiao](carrier:cainiao), DHL, [Paack](carrier:paack), [CTT Express](carrier:ctt-express), [MRW](carrier:mrw) and Celeritas among its partners.
-
-### How do I change my Quick Rabbit delivery address?
-
-Press `Actualizar datos de entrega` on the tracking page and enter your email. The link changes the address within the same city, the phone or the date. Once more than 5 days have passed since the parcel was received, as Quick Rabbit puts it, no more changes can be made and it goes back to the sender.
-
-### What does "Potencialmente perdido" mean?
-
-"Potentially lost": Quick Rabbit is investigating where the parcel is, and says it may still be in transit or out for delivery. Peek shows `Under investigation`. If `Paquete perdido` ("Lost Package") follows, ask the shop for a refund or a new parcel.
-
-### How do I contact Quick Rabbit?
-
-Email info@quickrabbit.es (with "URGENT" in the subject for an urgent incident) or call +34 686 343 261 Monday to Friday, 9:00 to 18:00 Madrid time. For a problem with a parcel, follow the claim process on the tracking page.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Quick Rabbit.
 
 :::sources
 - [Quick Rabbit: Seguimiento de Paquetes](https://web.quickrabbit.es/es/tracking) – tracking code and where to find it, not-found message, reference, statuses, updating a delivery, claims, urgent support

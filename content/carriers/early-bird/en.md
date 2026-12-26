@@ -84,38 +84,7 @@ Early Bird's [Contact us page](https://earlybird.se/en/contact-us) lists no phon
 
 ## Track an Early Bird parcel with Peek
 
-- **A 20-digit Early Bird number.** Paste it in [Peek](/). Because PostNord numbers look alike, Peek shows "Checking tracking services…" and asks Early Bird together with PostNord and other carriers the number fits. When Early Bird knows it, Peek says "Early Bird has this parcel." If no carrier knows it yet, the parcel's page asks "Do you know who delivers it?", with Early Bird first, and Peek keeps asking. To file it under Early Bird, press "Change" before tracking and pick Early Bird under "Fits this number", or use "Change carrier" later.
-- **A link to Early Bird's tracking.** An earlybird.se link to `spara-och-hjalp`, `en/track-and-help` or `tracking` with `id=`, or a track.earlybird.se link with `a=`, names Early Bird at once, whatever the number.
-- **Another reference.** Paste it all the same: Peek follows more than 5,500 carriers. To track it at Early Bird, press "Change" and search for Early Bird, or use "Change carrier" later. For Early Bird, Peek takes 8 to 30 letters and digits, and a 20-digit number starting `00` needs a valid check digit. Otherwise it says Early Bird "doesn’t issue numbers like this one".
-- **Not listed yet.** A parcel filed under Early Bird shows "Waiting for Early Bird" until Early Bird lists it, and Peek keeps asking. If Early Bird says the number is wrong, Peek shows "Check the tracking number".
-
-**What Peek shows.** Each step with its time, the place each terminal scan names and the delivery time. The booking shows as "Label created", the receipt as "Received by carrier", terminals and the way to a locker as "In transit", failed deliveries as "Delivery attempted", the locker as "Ready for pickup", and delivery or collection as "Delivered". A new attempt keeps the step before it. The planned day is in the link in Early Bird's SMS or email; the locker is in its message and the iBoxen app.
-
-**When another carrier takes over.** Early Bird's tracking then links to that carrier's. Peek's code knows three: PostNord, DSV and DB Schenker, which Peek files under [DSV](carrier:dsv). The card says "Delivery with PostNord" or "Delivery with DSV", and Peek follows that carrier under the same number once it shows fresh scans. While that carrier has only the announcement of the parcel, with no scan of its own, the card says "Announced to PostNord, not received yet" or "Announced to DSV, not received yet" instead.
-
-While the parcel is open in Peek, Peek checks it up to every 10 minutes while Early Bird's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day); otherwise hourly, and it can notify you of "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day and a "Get help from Early Bird" link.
-
-## Questions about Early Bird tracking
-
-### What time does Early Bird deliver?
-
-Usually between 01:00 and 07:00 Swedish time, up to six days a week depending on the area. You don't need to be home or awake.
-
-### Why does my Early Bird tracking only say the delivery is booked?
-
-The shop booked the delivery, but Early Bird hasn't received the parcel yet. Tracking updates, with a planned delivery day, once it has. Until then, ask the shop.
-
-### How long does Early Bird keep a parcel in the locker?
-
-Five days, normally with no extension. Then it goes back to the shop.
-
-### Is Early Bird legit?
-
-Yes. It's a Swedish parcel company owned by Sweden's leading media companies, and its parcels travel with newspaper carriers. It doesn't ask for an extra fee to release a parcel.
-
-### How do I contact Early Bird customer service?
-
-Through the forms on its Contact us page, with your tracking number. It lists no phone number or email.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Early Bird.
 
 :::sources
 - [Early Bird: Track packages & get help](https://earlybird.se/en/track-and-help) – tracking page, where the number is

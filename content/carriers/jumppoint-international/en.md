@@ -61,33 +61,7 @@ Official contact channels published on [Jumppoint Contact Us (English)](https://
 
 ## Track a Jumppoint International parcel with Peek
 
-[Peek](/) detects Jumppoint International Express automatically as the sole candidate when you enter a 14-character `JP` number (`JPHK4829173605` or `JPUS7391846208`, invented) and shows "Jumppoint International Express has this parcel." once Jumppoint returns tracking history; Peek also recognises pasted `int-tracking.jumppoint.io/?q=` tracking links. If you ever need to choose it manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "Jumppoint International" or "Jumppoint國際快遞" finds it too).
-
-Peek reads Jumppoint's international tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered", or another stage when a scan's wording says so) and the English scan labels. Jumppoint gives each scan with its UTC offset, and Peek shows them on your device's clock. Jumppoint's international tracker gives no place for its scans, and no estimated delivery date, weight, signer's name or local carrier's tracking number.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Jumppoint shows `Out For Last Mile Delivery`, every 5 minutes from 6 a.m. on the newest scan's clock, while Jumppoint's own tracker answers (each check opens a browser). Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Jumppoint's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Jumppoint International Express" link to Jumppoint's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, edit your address or contact Jumppoint or its local delivery partner for you.
-
-## Questions about Jumppoint International tracking
-
-### What does a Jumppoint International tracking number look like?
-
-Jumppoint International Express tracking numbers are 14 characters long: `JP` followed by two uppercase letters and 10 digits (for example `JPHK4829173605` or `JPUS7391846208`, invented).
-
-### How long does Jumppoint International Express take from Hong Kong?
-
-Published transit estimates on [jumppoint.io/en/international-express](https://www.jumppoint.io/en/international-express) are **3–5 working days** to Singapore, Malaysia and Thailand, **3–7 working days** to Taiwan, **7–11 working days** to the European Union and **7–13 working days** to the United States.
-
-### Why won't my `JP` code work on Jumppoint's local Hong Kong tracker?
-
-Jumppoint runs two separate portals: local Hong Kong express orders (`JP` + 12 digits) use `tracking.jumppoint.io`, while international cross-border shipments (`JP` + 2 letters + 10 digits) use [int-tracking.jumppoint.io](https://int-tracking.jumppoint.io/).
-
-### How do I contact Jumppoint International customer service?
-
-Reach Jumppoint Customer Service via WhatsApp at `+852 6058 8546`, email `info@jumppoint.io` or submit the online form at [jumppoint.io/en/contact-us](https://www.jumppoint.io/en/contact-us).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Jumppoint International Express.
 
 :::sources
 - [Jumppoint: Official Website](https://www.jumppoint.io/en/home) – Hong Kong e-commerce logistics platform and domestic vs. international tracking portals

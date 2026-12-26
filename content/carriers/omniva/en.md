@@ -46,6 +46,8 @@ Two catch people out: `Delivery attempt made` means the attempt failed, and `Shi
 
 ## Omniva parcel machines, couriers and missed deliveries
 
+**How long it takes.** Omniva estimates 1 to 2 working days within one Baltic country and 2 to 3 between them, from hand-over.
+
 **Notices.** Omniva tells you by SMS, email or app notification. In the Omniva app, SMS notices are off by default; turn them on under Profile, Notification preferences.
 
 **At the parcel machine.** Type the six-digit door code at the machine named in the message. Anyone with the code can pick up for you. No ID is needed unless the sender added identity checks.
@@ -60,7 +62,7 @@ Two catch people out: `Delivery attempt made` means the attempt failed, and `Shi
 
 ## Omniva parcel delayed, damaged or held in customs
 
-**Not delivered or no update.** First check that Omniva's delivery time (below) has passed. If it has, Omniva asks the recipient to contact the sender, who files the "Request parcel delivery status" form. See [why tracking stops updating](guide:tracking-not-updating).
+**Not delivered or no update.** First check that Omniva's delivery time (above) has passed. If it has, Omniva asks the recipient to contact the sender, who files the "Request parcel delivery status" form. See [why tracking stops updating](guide:tracking-not-updating).
 
 **Empty locker or wrong place.** Contact Omniva's private customer support in your country.
 
@@ -84,43 +86,7 @@ Each site also has forms for a delivery status request, a damaged or lost parcel
 
 ## Omniva tracking with Peek
 
-[Peek](/) names a `JJEE` code of either shape above as Omniva's straight away. Tracking links from minu.omniva.ee, mana.omniva.lv, mano.omniva.lt, omniva.ee and omniva.lt work for any code. No postcode needed.
-
-A 13-character postal code ending `EE` that starts with C (except `CR` and `CV`), R (except `RO`), E or L and has a valid check digit is Omniva's by its shape, so Peek names Omniva straight away. A code starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` with a valid check digit goes to [Chronopost](carrier:chronopost) straight away. For any other valid 13-character postal code ending `EE` (including `CR`, `CV` and `RO`), Peek asks Omniva together with [DHL eCommerce](carrier:dhl-ecommerce) on `GM`, Flash Express on `TH`, and Chronopost alongside in France or when Peek knows no country (or as a last resort when you look it up from outside France). If Omniva knows the code, Omniva wins; if only another carrier knows it, Peek names that carrier. If nobody knows it yet, Peek shows "not found yet · Peek keeps checking" under the number.
-
-A code Peek names as Omniva's that Omniva doesn't list yet shows "Waiting for Omniva"; if Omniva still doesn't know it two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. A 13-character postal code with a wrong check digit is refused by Omniva even when picked by hand (check it for a typo; `PZ`, `XR`, `XT`, `XU`, `XW`, `XY`, `GM` and `TH` with a wrong check digit still fit Chronopost, DHL eCommerce or Flash Express).
-
-Picked by hand with "Change", Peek also accepts `ZA` followed by 8 digits and foreign 13-character postal codes. When the sending post says a foreign parcel is going to Estonia, or names no country and you look it up from Estonia, Peek also asks Omniva and follows the parcel there once Omniva shows a scan no older than the sending post's newest; for Latvia or Lithuania it asks [Latvijas Pasts](carrier:latvijas-pasts) or [Lietuvos paštas](carrier:lietuvos-pastas) instead. An `EE` postal number Omniva sends abroad can be followed to the destination's post the same way.
-
-Peek shows Omniva's English statuses, the Omniva site of each scan on a map, the destination country, the delivery time, and the parcel machine or post office while the parcel waits there and as "Picked up at" once collected. Old parcels may keep only the delivery.
-
-While Omniva's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Omniva scans the parcel out for delivery, from 6 a.m. Estonian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing new, Peek says "The sender hasn’t handed it to Omniva yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Omniva" (to Omniva's Estonian contact page; once Peek follows a destination post abroad, the label and link switch to that post when it has a help page). After three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Omniva tracking
-
-### How do I track an Omniva (Estonian Post) parcel?
-
-Enter your shipment tracking code (such as a `JJEE` code or a 13-character postal-format number ending `EE`) on minu.omniva.ee, in the Omniva app or in the box above. Omniva tracks by shipment code rather than phone number, though an e-service account at minu.omniva.ee lists your incoming parcels.
-
-### How long does Omniva take to deliver in Estonia, Latvia and Lithuania?
-
-Omniva estimates 1 to 2 working days within one Baltic country and 2 to 3 working days between them from hand-over. Its Estonian and Lithuanian pages say couriers deliver the next day and no later than 3 days after hand-over; its Latvian page gives only the 3 days.
-
-### How long does an Omniva parcel machine keep a parcel, and can I extend it?
-
-Omniva parcel machines hold parcels for 4 days in Estonia, Latvia and Lithuania. In the e-service you can extend storage by up to 4 days at a time for a fee, adding at most 12 extra days in total, before the parcel returns to the sender.
-
-### What does "Delivery attempt made" mean on Omniva tracking?
-
-It means the courier attempted delivery and failed—not that the parcel was delivered. Parcels up to size L then go to a nearby parcel machine for 4 days.
-
-### How do I contact Omniva customer service?
-
-Call +372 661 6616 in Estonia (info@omniva.ee), +371 27042424 in Latvia (info@omniva.lv) or +370 700 55077 in Lithuania (info@omniva.lt). Lines run Monday to Friday (8:00 to 19:00 in Estonia, 8:00 to 18:00 in Latvia and Lithuania) and Saturday 9:00 to 15:00.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Omniva.
 
 :::sources
 - [Omniva Estonia: Track and receive parcels](https://www.omniva.ee/en/track-and-receive-parcels/) – shipment code, door code, receiving options, courier SMS and call

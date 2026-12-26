@@ -50,17 +50,7 @@ If you miss a pickup window or need help locating a parcel, see the [parcel lock
 
 ## Tracking One by Allegro CZ with Peek
 
-Paste your 11-character One by Allegro CZ code, or an `onedelivery.cz` or `trace.wedo.cz` link, into Peek, and Peek recognizes **One by Allegro CZ** at once. If you ever need to change the carrier, use **Change** while adding the parcel or **Change carrier** on the tracking screen.
-
-Peek queries One by Allegro CZ's public tracking endpoint (`edge.onedelivery.cz`) directly through the open-source [universal-parcel-scraper One by Allegro CZ adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wedo), with an automatic retry on network timeouts. It records exact timezone-offset timestamps and the delivery instant (`delivered_at`). The public guest API does not include an estimated delivery date, depot city, or parcel weight.
-
-Peek maps these wordings into stages: **Label created** (`Parcel has been prepared by the sender`), **Received by carrier** (`Parcel has been picked up by the courier`), **In transit** (dispatched, sorting center, and branch scans), **Out for delivery** (`Parcel has been released for delivery`), **Ready for pickup** (`Parcel is awaiting pick-up`), and **Delivered** (`Parcel has been delivered`). It reads Allegro One's other wordings too, such as `Parcel has been returned to the sender`.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day One by Allegro CZ shows `Parcel has been released for delivery`, every 2 minutes from 6 a.m. Czech time, while One by Allegro CZ's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When One by Allegro CZ doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from One by Allegro CZ" link to One by Allegro CZ's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-In Peek's alert settings, choose **Every scan**, **Important steps**, or **Delivery only** to receive the notifications you want.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick One by Allegro CZ.
 
 ## Contacting One by Allegro CZ
 
@@ -68,24 +58,6 @@ In Peek's alert settings, choose **Every scan**, **Important steps**, or **Deliv
 - **Official tracking page:** [onedelivery.cz/sledovani-zasilky](https://onedelivery.cz/sledovani-zasilky)
 - **Service information:** [One Box](https://onedelivery.cz/one-box), [One Point](https://onedelivery.cz/one-point), and [One Courier](https://onedelivery.cz/one-courier)
 - **Main website:** [onedelivery.cz](https://onedelivery.cz/)
-
-## Frequently asked questions
-
-### Are WE|DO, IN TIME, and One by Allegro CZ the same carrier?
-
-Peek treats them as one: its carrier search finds One by Allegro CZ as WE|DO, IN TIME or Uloženka, and `trace.wedo.cz` and `trace.intime.cz` links and 11-character tracking numbers all track under One by Allegro CZ. The `onedelivery.cz` site doesn't tell the brands' history.
-
-### How long does a parcel wait in One Box or at a One Point?
-
-In **One Box** (including AlzaBox and OX Box), parcels wait **48 hours** from delivery to the box. At **One Point** pickup shops, standard storage is **5 business days** (extendable free by up to 3 business days via customer service), shortened to **3 days** during the pre-Christmas peak season.
-
-### Can I pay cash on delivery (dobírka) by card?
-
-Yes. One Courier drivers accept cash (exact amount requested) or card with no fee for the recipient; One Box accepts card payment via the notification payment link or locker terminal; and One Point accepts cash or card where the shop has a payment terminal.
-
-### What if I lost my One Box or One Point pickup code?
-
-Pickup codes are sent by SMS, email, and in the One by Allegro and Allegro apps. If you cannot find the code anywhere, contact customer service through the shipment inquiry form on [onedelivery.cz/kontakt](https://onedelivery.cz/kontakt).
 
 :::sources
 - [One by Allegro CZ (onedelivery.cz)](https://onedelivery.cz/)

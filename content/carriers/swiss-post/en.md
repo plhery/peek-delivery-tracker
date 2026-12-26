@@ -78,31 +78,7 @@ As listed on post.ch on 11 October 2026:
 
 ## Tracking Swiss Post parcels with Peek
 
-[Peek](/) recognises both shapes at once, with dots or spaces. Links work too: a service.post.ch link ending in `/entry/search/` or `/external/view/` and the number, or a www.post.ch or mys.post.ch link to `/swisspost-tracking` or `/my-consignments/deeplink-search` with the number in `formattedParcelCodes`; other post.ch links only when one of those numbers is inside. No postcode needed. On the parcel's page, "Open the Swiss Post website" opens the number on Swiss Post's tracking page, www.post.ch/swisspost-tracking, part of "My consignments".
-
-Peek reads Swiss Post's English texts, or its German, French or Italian ones if you use Peek in one of those. It shows the status, each scan's facility on a map, the expected delivery day (with a time window when Swiss Post gives one) or range of days, the weight, size, delivery time and destination country.
-
-`Delivered` shows as Peek's own "Delivered". `Registered for collection` and `Deposited in the MyPost24 machine` show as ready for pickup.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 on the day the parcel goes out for delivery, from 6 am Swiss time and, when Swiss Post gives a time window, no earlier than half an hour before it opens, while Swiss Post's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps only or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. [GLS Switzerland](carrier:gls-ch) parcels and foreign postal numbers heading to Switzerland can be followed to Swiss Post; a `CH` number going abroad, to the destination's national post when Peek knows it (Germany, France or Italy, for example) once it shows newer progress.
-
-## Questions about Swiss Post tracking
-
-### Does Swiss Post deliver on Saturdays?
-
-Yes, if you book it in "My consignments": CHF 3.80 chosen in advance, or CHF 7 as a second delivery after a missed one.
-
-### What does "delivery date unknown" mean at Swiss Post?
-
-Swiss Post doesn't know the delivery date yet, because the parcel comes from abroad, goes abroad or hasn't been handed over as announced.
-
-### What is a Swiss Post delivery authorisation?
-
-There are two: a free deposit order telling Swiss Post where to leave parcels safely, and a free one-off authorisation letting someone else pick up a specific parcel. Both need a "My consignments" login.
-
-### Where is my nearest Swiss Post parcel locker?
-
-Swiss Post's lockers are My Post 24 terminals, over 320 of them, open around the clock. Find them with swisspost.ch/locations.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Swiss Post.
 
 :::sources
 - [Swiss Post: Track consignments](https://www.post.ch/en/receiving-mail/track-consignments) – search field, notifications, time slot, abroad not guaranteed

@@ -42,6 +42,8 @@ Track & Trace comes in Czech and English. These are its English wordings; place 
 
 ## Missed delivery, Balíkovna and post office pickup
 
+**How long it takes.** Balíkovna says most parcels are ready for pickup the next working day after sending, and address deliveries typically arrive as early as the next day.
+
 **Post office.** If you're out, the item is stored at the post office and you get a notice, on paper, by SMS or by email. Czech Post keeps it the usual 15 days, unless the sender shortened that to 10 days. With "Change Delivery Online" on postaonline.cz or the post office's number on the notice, you can, free unless noted (the first two also in the Pošta Online app):
 
 - ask for redelivery on a business day between 8 a.m. and 4 p.m. (Prague time), at least three business days ahead;
@@ -72,27 +74,7 @@ Czech Post's channels, as listed on its sites:
 
 ## Tracking Česká pošta parcels with Peek
 
-[Peek](/) recognises Czech Post's domestic numbers starting with `B` or `D`, or with `NB`, `NP` or `NR`, straight away. Other letters in that shape name no carrier: pick "Česká pošta" with "Change". Peek names Czech Post at once for valid international numbers ending `CZ` that start with C, E, L or R; for most others it asks Czech Post and shows "Česká pošta has this parcel." when it knows the number. A number from another country's post stays with that post and is handed to Czech Post once the post abroad gives Czechia as the destination (or gives none and you're in Czechia) and Czech Post shows a dated scan no older than that post's newest; otherwise use "Change". Links from postaonline.cz with `/trackandtrace/-/zasilka/` and the number can be pasted too.
-
-Czech Post dates each step by its day, with no time. Peek lists Czech Post's own steps the same way, each under its day, and asks [universal tracking services](guide:universal-tracker) only when Czech Post can't answer, or still has just the sender's data after two days. Peek can show the post office or Balíkovna point where the parcel waits (by name, not address), the last day to collect it and the weight. Czech Post gives no expected delivery day. Peek can notify you when the status changes.
-
-## Questions about Czech Post tracking
-
-### How do I track a Czech Post (Česká pošta) or Balíkovna parcel?
-
-Enter the domestic number (such as the invented `DR4829173654E`) or international `CZ` number (`RR482917367CZ`) on [postaonline.cz](https://www.postaonline.cz/en/trackandtrace) or in the box above. The six-character pickup code in Czech Post's SMS or email is for collection, not tracking.
-
-### What is Česká pošta?
-
-It's the Czech national post, Czech Post in English. Balíkovna is its parcel brand.
-
-### Can I track Czech Post in English?
-
-Yes. Track & Trace on postaonline.cz has an English version, and it takes up to 20 numbers at once, separated by commas or semicolons. Place names stay in Czech.
-
-### How long does Czech Post take?
-
-Balíkovna says most parcels are ready for pickup the next working day after sending, and address deliveries typically arrive as early as the next day.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Česká pošta.
 
 :::sources
 - [Česká pošta: Track & Trace](https://www.postaonline.cz/en/trackandtrace) – example number, 20 numbers, English and Czech

@@ -56,6 +56,8 @@ Before delivery, DHL lets you postpone it by up to six working days for free (Li
 
 ## DHL parcel not arrived, delayed or damaged
 
+DHL says a parcel within Germany usually arrives 1 to 2 working days after it is sent, and can take longer, for example before Christmas.
+
 If tracking hasn't changed for under 5 working days, DHL asks you to keep watching. After that a tracing request (Nachforschung) can be filed, but talk to the sender first: the shop can usually sort it out faster. DHL's customer service sees the same tracking as you and can't speed a parcel up. See [tracking not updating](guide:tracking-not-updating).
 
 Marked delivered but nothing at the door? Check the "Delivered to" field for the neighbour or letterbox. If an unknown neighbour hasn't come forward after two days, contact customer service. Also look for `Rücksendung eingeleitet`: the parcel may have gone back to the sender, and a return can't be stopped once it has started. More in [delivered but not received](guide:delivered-not-received).
@@ -76,39 +78,7 @@ DHL warns about fake SMS with shortened links or odd country codes, and fake car
 
 ## Tracking DHL Paket with Peek
 
-[Peek](/) names DHL straight away from most `JJD` label numbers (exceptions include `JJD0146…` with 18 digits after `JJD` for [DHL Express](carrier:dhl-express), `JJD000090…` with 20 to 22 digits after `JJD` for [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl), `JJD000061…`, `JJD000064…`, `JJD000268…`, `JJD000269…` and `JJD000368…` with 20 digits after `JJD` for [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), and `JJD` with 16 digits, which Peek asks [InPost](carrier:inpost) about), most valid 20-digit barcodes starting `00340433`, `00340434` or `00340435`, or the same without the leading `00`, a valid `A0` 20-character franked-mail ID, or a valid 13-character postal number ending `DE` starting `C`, `L`, `R` or `U` (except `UU`).
-
-For a 12-digit Identcode passing the check digit, Peek asks DHL alongside other matching carriers; if DHL alone knows it, Peek names it, and if another carrier knows it too, you choose yours. A 10-digit number fits several carriers too (when DHL Express's check digit passes, Peek asks DHL Express with the others): paste it all the same, as Peek follows more than 5,500 carriers. If the parcel isn't filed under DHL, pick "DHL" with "Change carrier", which also fixes a parcel filed under the wrong DHL network. Tracking links from dhl.de and deutschepost.de that carry the number file straight under DHL; dhl.com tracking links that carry it read the number and file it under the DHL service it belongs to when Peek can tell from the number alone, and under DHL otherwise.
-
-Peek reads dhl.de's tracking in English (in German if your Peek is set to German), falling back to a browser on its server when DHL refuses. When several shipments share a 12-digit number, DHL asks for the delivery postcode: the parcel then asks you for it with "Add postcode", and tracking services fill in until you add it. While DHL waits for the postcode, or turns down the one you gave, and nothing has answered for a day, Peek checks once a day; adding or changing the postcode checks the parcel at once. Tracking services also fill in when DHL says the number belongs to another DHL service.
-
-It shows the status, each scan with its place at DHL's exact time, the route through those places on a map, the expected delivery day (with DHL's time window when it gives one) and the destination country, with DHL's wordings as written. A branch or Packstation that DHL names in a scan stays as DHL writes it. When a scan abroad links a local post's tracking (Swiss Post, for example), Peek can follow the parcel there.
-
-While DHL's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. local time (or, when DHL gives a delivery window, from half an hour before it opens), those 10-minute checks step up to every 2 minutes (every 5 minutes when Peek has to open dhl.de in a browser); where no delivery window is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
-
-Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a local post abroad takes over, its pace applies.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DHL" (to DHL Paket's German tracking help page; once Peek follows a delivering post abroad, the label and link switch to that post when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't redirect a parcel or book a Liefertag.
-
-## Questions about DHL Paket tracking
-
-### How long does it take for DHL tracking to show up?
-
-Up to 24 hours. Until then DHL may say it expects the shipment data shortly, or only that the sender has sent the label data.
-
-### Is DHL Paket German?
-
-Yes. DHL Paket is the German parcel service of DHL Group, and its national terms are issued by DHL Paket GmbH.
-
-### How long does DHL Paket take within Germany?
-
-DHL says a parcel usually arrives 1 to 2 working days after it is sent, and can take longer, for example before Christmas.
-
-### Can I track a DHL Päckchen?
-
-No. DHL Päckchen and DHL Päckchen International have no tracking; only parcels (Pakete) do.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL.
 
 :::sources
 - [DHL: What does my shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – English status wordings, 24 hours, repeated scans, storage periods

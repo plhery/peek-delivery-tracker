@@ -67,33 +67,7 @@ Intel-Valley's website (`qhzhigu.com`) lists these offices:
 
 ## Tracking Intel-Valley with Peek
 
-Peek queries Intel-Valley's tracking service directly (`oms.qhzhigu.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country and — when Intel-Valley provides one Peek recognises — the onward partner tracking number. Peek filters out future booked-flight notices. Intel-Valley's tracker gives no expected delivery date, weight or service tier.
-
-While Intel-Valley doesn't list scans for your number yet, Peek shows "Waiting for Intel-Valley" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Intel-Valley yet."
-
-You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact Intel-Valley for you.
-
-## Questions about Intel-Valley tracking
-
-### What is Intel-Valley?
-
-Intel-Valley (**Intel-Valley Supply Chain (Shenzhen) Co., Ltd.**, `智谷供应链（深圳）有限公司`) is a Chinese cross-border logistics company focused on China-to-Europe e-commerce shipping by road, ocean, express rail and air, with a UK branch in Birmingham.
-
-### How can I recognise an Intel-Valley tracking number?
-
-Intel-Valley tracking numbers are 14 characters long: `IV` followed by twelve digits (for example `IV482917360514`). Peek automatically checks Intel-Valley for any `IV` + 12-digit code.
-
-### Who delivers an Intel-Valley parcel in Europe or the UK?
-
-After arrival and import customs clearance, Intel-Valley transfers parcels to a local courier. Whenever Intel-Valley's tracking record returns an onward tracking number Peek recognises, Peek follows that carrying partner automatically; otherwise ask the seller which local carrier handles delivery.
-
-### How long does Intel-Valley road shipping to Europe take?
-
-Intel-Valley's website lists 18–25 days to pickup on its north-line road trucking channel to Europe for general e-commerce goods, and 28–35 days via its third channel for pure-battery cargo (air, rail and ocean timelines vary by service).
-
-### How do I contact Intel-Valley?
-
-Intel-Valley's Shenzhen headquarters lists landlines `0755-23073327` and `0755-23008049` (and `0592-5630580` in Xiamen), plus a UK branch in Birmingham. For online shopping refunds, replacements or delivery investigations, contact the merchant or marketplace where you bought the order.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Intel-Valley.
 
 :::sources
 - [Intel-Valley Supply Chain (Shenzhen): Home](http://www.qhzhigu.com/) – legal name `智谷供应链（深圳）有限公司`, Europe road trucking (18–25 days general / 28–35 days pure battery), ocean FCL DDU/DDP, 160 km/h express rail, air/FBA freight, Shenzhen HQ landlines `0755-23073327` / `0755-23008049`, Xiamen `0592-5630580` and Birmingham UK branch

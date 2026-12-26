@@ -96,35 +96,7 @@ J&T can text you a proof-of-delivery link after a delivery, so a text about a J&
 
 ## Tracking J&T Express Australia parcels with Peek
 
-[Peek](/) names J&T Express Australia at once from a `JTAU` number ("Detected carrier"), typed with or without spaces, in capitals or not, and asks J&T's own tracker with the number alone: no postcode or account. A www.jtexpress.au/tracking link with `?q=` and the number works too; with another kind of number in it, Peek reads that number as if you had pasted it alone. If what you have isn't a `JTAU` number, paste it all the same: Peek follows more than 5,500 carriers. A `JT` number with 13 digits fits J&T's networks in South-East Asia and in China: Peek asks J&T Express China and tracking services ("Checking tracking services…"). Picking J&T Express Australia with "Change" for another shape doesn't help: Peek says it "doesn’t issue numbers like this one".
-
-Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans come in J&T's English. J&T gives no place, expected delivery day or weight, so Peek shows no map. For the delivery photo, open the link in J&T's text. On a very long history it keeps the newest 100 scans. "Open the J&T Express Australia website", on the parcel's page, opens your number on J&T's tracker.
-
-When J&T's tracker can't be reached or has no record yet, Peek asks tracking services and shows their history in their own words.
-
-While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the carrier's clock on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two quiet days (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. If a tracking service shows only "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to J&T Express Australia yet." instead of the quiet notes and help link, while keeping the four-day flag. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
-
-## Questions about J&T Express Australia tracking
-
-### Is J&T Express Australia legit?
-
-Yes. The Australian Business Register lists J&T EXPRESS AUSTRALIA PTY LTD as an Australian private company with an ABN (18 698 743 609) active since 4 June 2026 and its main business location in New South Wales; its privacy notice gives a registered office in Villawood NSW. It's part of J&T Express, a parcel group listed in Hong Kong (01519.HK) that started in Indonesia in 2015. Its tracking numbers start with `JTAU`, and every sentence in the status table above was read on live J&T Express Australia parcels.
-
-### What does "picked up from customs clearance" mean on J&T tracking?
-
-Customs is done. The parcel came from overseas, cleared customs, and J&T collected it from the customs broker to deliver it. It's J&T's first scan of an imported parcel, and Peek shows it as "Received by carrier", not as a customs hold.
-
-### Why is my J&T tracking number not found?
-
-Check that it starts with `JTAU` and has 12 digits after it: numbers from J&T's other networks, such as `JTUK` in the UK, aren't Australian. If the number is right, J&T may not have the parcel yet: its tracker says `No tracking records yet`, and Peek shows "Waiting for J&T Express Australia". If J&T still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. If J&T still has no record after several days, ask the shop.
-
-### How do I contact J&T Express Australia?
-
-Call 13 18 18 (working hours 08:00 to 20:00) or email service@jtexpress.au, as listed on its contact page. For an online order, tell the shop too: it booked the delivery.
-
-### Does J&T Express Australia take a photo on delivery?
-
-Yes. Its privacy notice says drivers photograph the parcel and where they left it, and you get the proof of delivery as a link by SMS or another electronic notification.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick J&T Express Australia.
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, tracking or waybill number, `No tracking records yet`

@@ -100,35 +100,7 @@ Sorting and delivery units take no calls.
 
 ## Track a Correios parcel with Peek
 
-[Peek](/) names Correios Brazil at once for two letters, nine digits and `BR` when the check digit is right, except codes starting `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`, which it checks with [Chronopost](carrier:chronopost), then with tracking services when Chronopost doesn't know the parcel; if none finds it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Correios Brazil with "Change". With a wrong check digit, Peek names no carrier, and if you pick Correios Brazil with "Change" it says Correios Brazil "doesn’t issue numbers like this one": check the code. Picked by hand, Peek accepts any code of two letters, nine digits and two letters whose check digit is right, whichever post issued it. Pasting a Correios tracking link from correios.com.br that carries the code works too. "Open the Correios Brazil website" opens the parcel's page on rastreamento.correios.com.br (in Portuguese), or the Correios link you added it from (the tracking service's site while only a tracking service has answered).
-
-Peek fetches Correios' history and shows the status, each scan with its town and state, and Correios' expected delivery date while the parcel is in transit and not late. Scan times are read on the zone Correios gives each scan in Brazil (on its town's own clock when none is given, such as Manaus time for a scan in Manaus), and on the main clock of the country that issued the code for the sending post's scans abroad, and shown in your device's time zone.
-
-Correios doesn't tell Peek where a parcel is going, so outside Brazil Peek also asks your national post (USPS, Royal Mail, Canada Post, An Post or Australia Post, for example) with the same code and switches once it shows a scan no older than Correios' newest, keeping Correios' history. A parcel coming into Brazil under another post's code is followed on that post; Peek also asks Correios once that post names Brazil as the destination (or, if it names none, when you're in Brazil).
-
-While Correios Brazil's own tracker answers, Peek checks at most hourly, and up to every 30 minutes on the day Correios scans the parcel out for delivery while you have it open in Peek or its notifications on. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 30 minutes on the day it is out for delivery while you have it open or its notifications on. After seven days without news at "Label created", it checks every 6 hours. For a parcel filed under Correios Brazil, if Correios still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek says "The sender hasn’t handed it to Correios Brazil yet."; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Correios Brazil" (to Correios' Central de Atendimento, in Portuguese; once Peek follows the parcel at the delivering post, the label and link switch to that post when it has a help page). It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact Correios, pay taxes or file a claim for you.
-
-## Questions about Correios Brazil tracking
-
-### What does "Objeto em transferência - por favor aguarde" mean?
-
-"Item in transfer, please wait": your parcel is travelling between two Correios sorting or delivery units inside Brazil, and no action is needed yet.
-
-### Why does my Correios parcel say "Aguardando pagamento"?
-
-Import taxes or Correios' Despacho Postal fee are due. Pay by boleto or Pix inside [Minhas Importações](https://portalimportador.correios.com.br) or the Correios app within 20 calendar days, or the parcel is returned abroad.
-
-### How do Remessa Conforme taxes and Minhas Importações work?
-
-For a parcel to a private person from a site certified in Remessa Conforme (PRC), taxes are paid at checkout: 0% duty up to US$50, or 60% minus US$30 above US$50 for declarations since 12 May 2026, plus 17–20% state ICMS; if the checkout shows none, they are charged on arrival without the reduction. Otherwise Receita Federal's 60% import duty plus ICMS applies, and Correios' Despacho Postal fee may come on top. Taxes due on arrival are paid in Minhas Importações, where you link your CPF and can request a "Revisão de Tributos" before generating payment.
-
-### How long does Correios take to deliver?
-
-Transit time depends on the service and destination postcode (CEP), with a delivery forecast shown in Correios' tracker; for inbound international parcels, domestic timing starts from `Saída do Centro Internacional` after customs clearance.
-
-### Can I track a Correios parcel outside Brazil and how do I contact SAC?
-
-Yes — use the same 13-character code on Correios' tracker and then on your destination post's tracker once it arrives. Correios SAC is 4003 8210 (capitals/mobiles), 0800 881 8210 (other landlines), WhatsApp (11) 4003-8210 and [Fale Conosco](https://faleconosco.correios.com.br/inicio); outside Brazil, ask the sender to claim.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Correios Brazil.
 
 :::sources
 - [Correios: Rastreamento](https://rastreamento.correios.com.br/app/index.php) – tracker, 20 codes or a CPF or CNPJ

@@ -82,29 +82,7 @@ As read on sps-sro.sk on 15 December 2026:
 
 ## Tracking an SPS parcel with Peek
 
-[Peek](/) knows SPS's 14-digit `703` shape, though it's shared with DPD, SEUR, BRT, [Hermes Germany](carrier:hermes-de) and others. In Slovakia (or typed in the box on this page), Peek asks Slovak Parcel Service first together with matching DPD networks; elsewhere Peek asks it a moment later, if the DPD networks and other carriers it asks first don't know the number. For an `SK` label code (`SK`, five letters or digits excluding `I` and `O`, two digits, then nine more letters or digits excluding `I` and `O`), Peek asks Slovak Parcel Service alone. If another carrier claims the number, or none does yet, use "Change" and pick "Slovak Parcel Service" (searching "SPS" finds it). Picked by hand, Peek accepts at Slovak Parcel Service a 14-digit `703` number, its 16-digit label barcode (`703`, 11 digits, a digit from `0` to `4` and one more digit), the 11-character local reference, which is the number without its `703` (a letter or digit, then 10 digits), or an `SK` label code. A tracking link from sps-sro.sk carrying the shipment number names Slovak Parcel Service; a mysps.sk link doesn't.
-
-SPS's scan times carry no time zone: Peek reads them on Slovak time and lists SPS's own history. From SPS it can show the status, each scan with its depot and the weight; `Doručenie` counts as delivered. There's no expected delivery date; a Balíkovo box deposit (`Uložený v balíkomate`) shows with whatever place SPS gives the scan. In your Peek account, the parcel's page also shows the recipient's name under "Recipient" (not on shared links or without an account), and your own map route can end at the destination town (never on shared links). "Open the Slovak Parcel Service website" opens the parcel's page on sps-sro.sk (or the tracking service's site while only a tracking service has answered).
-
-While Slovak Parcel Service's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day SPS scans the parcel out for delivery (`Doručovací hárok`), from 6 a.m. Slovak time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Slovak Parcel Service, if SPS still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Slovak Parcel Service yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Slovak Parcel Service" link to SPS's customer service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't extend storage or resend your PIN.
-
-## Questions about Slovak Parcel Service tracking
-
-### What is the Slovak Parcel Service phone number?
-
-Dial your local area code followed by 16877, such as 02/16877 in Bratislava, or +421 2 168 77 from abroad. Lines are open working days from 8:00 to 16:30 Slovak time.
-
-### How long does SPS keep a parcel in a Balíkovo box?
-
-48 hours from when it's placed in the box, with a reminder 24 hours before the end. A Balíkovo partner shop keeps it up to 7 of its working days.
-
-### Does Slovak Parcel Service have an app?
-
-SPS's pages point you to mySPS at mysps.sk, a web portal where you can track a parcel, change the delivery, get your PIN again and pay cash on delivery.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Slovak Parcel Service.
 
 :::sources
 - [SPS: Track & Trace](https://www.sps-sro.sk/en/moja-zasielka/) – scan wordings, columns, not-found text, Balíkovo

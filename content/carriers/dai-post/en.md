@@ -89,34 +89,7 @@ Neither page lists a phone number or opening hours: a notice on both asks you to
 
 ## Track a DAI Post parcel with Peek
 
-[Peek](/) follows a DAI Post parcel with the number alone: no account or postcode.
-
-- **An `NZC` number (`NZC482910375`, invented).** If Peek names New Zealand Couriers instead, tap "Change" and pick DAI Post. Until DAI Post lists a first scan on a parcel filed under DAI Post, Peek shows "Waiting for DAI Post"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
-- **A 20-digit number starting `0039358094` with a valid check digit (`00393580944829103754`, invented).** Peek asks DAI Post together with [Swiss Post Cargo](carrier:swiss-post-cargo) and [DSV](carrier:dsv) (and [NZ Post](carrier:nz-post) when you look it up from New Zealand). If DAI Post has it, Peek names DAI Post (winning automatically if another carrier answers too). While none lists it yet, the parcel's page asks "Do you know who delivers it?", with DAI Post first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-- **Any other number (`KPR48291037561`, invented).** Typed in the box on this page, Peek asks DAI Post first, unless the number has another carrier's own format, which Peek names at once; anywhere else on Peek, Peek doesn't ask DAI Post automatically on a bare number unless a tracking service names it. To file it under DAI Post yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added (searching `DAI Post` or `Parcel Right` finds it too).
-- **A link.** Paste a tracking link from `daipost.com`, `parcelright.com.au` or `parcelrig.ht` that carries the number: Peek takes the number and names DAI Post straight away.
-
-Peek can track only 8- to 40-character numbers of letters and digits (with at least one digit) at DAI Post; for any other number it says "DAI Post doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
-
-Peek shows the status, each line in DAI Post's words, the town and country of each scan, the expected delivery date when DAI Post gives one, and the delivery time. While DAI Post's tracker answers, "Open the DAI Post website" opens the number on `daipost.com`, or the DAI Post link you added it from. In Peek's code, some [Asendia](carrier:asendia) parcels, and some [ePost Global](carrier:epost-global) parcels to New Zealand, reach DAI Post: their tracking shows its scans.
-
-While DAI Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DAI Post shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. Notifications can follow "Every scan", "Important steps" or "Delivery only". Peek can't contact DAI Post or the shop for you.
-
-## Questions about DAI Post tracking
-
-### Is Parcel Right the same as DAI Post?
-
-Parcel Right is DAI Post's own final-mile delivery. In Peek, search either name.
-
-### What does "Parcel unsafe to leave at address" mean?
-
-The driver found nobody, and the place wasn't safe. The parcel goes to the nearest pick up location: collect it within 7 days, or it goes back to the shop.
-
-### How long does DAI Post take to deliver?
-
-DAI Post's terms say standard delivery times are estimates, not guarantees. Its tracker can show an expected delivery date, and Peek shows it too.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DAI Post.
 
 :::sources
 - [DAI Post: Home](https://daipost.com/) – Melbourne, 2000, parcels from the US, UK, Europe and Asia into Australia, New Zealand and Singapore, Parcel Right

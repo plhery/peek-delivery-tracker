@@ -16,7 +16,7 @@ Numbers that Peek recognises as Quick Fort's start with `QFT` followed by twelve
 | --- | --- |
 | `QFT482917360514` | `QFT` and twelve digits: Quick Fort's standard waybill layout. Peek names Quick Fort straight away. |
 | `QFT48291736051` | Only eleven digits after `QFT`: too short for the `QFT` layout. Check for a missing digit. |
-| Other shipper reference | Six to 40 letters and digits: accepted by Quick Fort's tracker if you pick Quick Fort manually (see below). |
+| Other shipper reference | Six to 40 letters and digits: accepted by Quick Fort's tracker if you pick Quick Fort manually. |
 
 Spaces, dashes and lower case don't matter when you paste the number into Peek. On Quick Fort's own tracking page, you can query several numbers at once separated by a semicolon (`;`).
 
@@ -81,39 +81,7 @@ Quick Fort's website serves commercial shippers and e-commerce sellers rather th
 
 ## Track a Quick Fort parcel with Peek
 
-- **A `QFT` number:** Paste your 15-character number (for example `QFT482917360514`, invented) into [Peek](/). Peek picks Quick Fort straight away and marks it "Detected carrier".
-- **A Quick Fort tracking link:** Pasting a `quick-fort.com/search_kuai_di/search/orderid/…` URL selects Quick Fort straight away, whatever format the reference uses.
-- **Another reference:** Paste it all the same — Peek follows more than 5,500 carriers. To track another reference of 6 to 40 letters and digits under Quick Fort by hand, tap "Change" when adding the parcel (or "Change carrier" later) and search for Quick Fort (`QuickFort` or `速丰捷运` also finds it).
-
-Peek reads Quick Fort's tracking page directly in Hong Kong time (UTC+8), converts timestamps to your device's time zone, and maps both English and French rows to Peek's stages ("Label created", "Received by carrier", "In transit", "At customs"). Peek shows up to 100 events and doesn't hand the parcel over to a local courier automatically because Quick Fort's tracker gives no local tracking number.
-
-Steps Quick Fort writes in advance stay folded at the top of the history, behind "Show them", under "Quick Fort’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." They change neither the status nor your alerts.
-
-"Open the Quick Fort website" opens your parcel on Quick Fort's tracker.
-
-Peek monitors tracking status only and can't contact Quick Fort or the seller for you.
-
-## Questions about Quick Fort tracking
-
-### What is Quick Fort (速丰捷运)?
-
-Quick Fort (速丰捷运国际物流有限公司, QuickFort) is an international logistics forwarder stating founding in 2000, with South China (Shenzhen and Hong Kong) and East China (Shanghai and Ningbo) hubs handling international express, air and ocean freight, Mainland–Hong Kong lines and e-commerce logistics.
-
-### Why is my Quick Fort `QFT` tracking number not found?
-
-Quick Fort's site shows `未查询到对应订单` ("No matching order found") when a number isn't in its system yet or has a typo. Check there are exactly twelve digits after `QFT`, wait a couple of days after ordering for warehouse intake, and ask the seller to confirm the waybill number if nothing appears.
-
-### Why are my Quick Fort tracking updates in French or English?
-
-Quick Fort's tracker shows some parcels' scans in French and others' in English, as the network carrying the parcel writes them. Peek reads both languages and maps every step to the same standard stages.
-
-### Who delivers Quick Fort parcels in my country?
-
-Quick Fort uses overseas partner agents for destination customs clearance and last-mile delivery, without naming a local courier or local tracking number on its tracker. Ask the seller which local company delivers your parcel.
-
-### How do I contact Quick Fort?
-
-For an online order, contact the seller or marketplace first. Quick Fort's contact page lists hotline `（852）43836906` (`+852 4383 6906`, Mon–Sat 09:00–18:00) and business email `quick-fort@126.com`.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Quick Fort.
 
 :::sources
 - [Quick Fort: 首页 (home page)](https://www.quick-fort.com/) – company name (速丰捷运国际物流有限公司), six service areas, reference transit times and tracking box

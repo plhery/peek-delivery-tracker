@@ -74,6 +74,7 @@ export async function CarrierRoute({ locale, slug }: { locale: PageLanguage; slu
   const site = await siteOrigin();
   const url = carrierAlternates(site, link.id)[locale];
   const peek = peekOrganization(site);
+  const asked = questions(text.blocks);
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -90,13 +91,13 @@ export async function CarrierRoute({ locale, slug }: { locale: PageLanguage; slu
           { '@type': 'ListItem', position: 3, name: text.title, item: url },
         ],
       },
-      // The questions the page's last section answers, each answer as plain words.
-      {
+      // The questions the page's last section answers, each answer as plain words. A page on trial has none.
+      ...(asked.length ? [{
         '@type': 'FAQPage', inLanguage: hrefLanguage(locale), url,
-        mainEntity: questions(text.blocks).map(({ question, answer }) => ({
+        mainEntity: asked.map(({ question, answer }) => ({
           '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: plainBlocks(answer) },
         })),
-      },
+      }] : []),
     ],
   };
   const own = await described(locale);

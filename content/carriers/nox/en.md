@@ -84,39 +84,7 @@ To follow all its shipments, a business needs an account on nox's customer porta
 
 ## Track a nox shipment with Peek
 
-Peek can't tell nox by the number alone: its 22000 barcodes share their length with Ciblex, InPost, bpost and Austrian Post, and Peek doesn't match its other barcodes to nox by shape. Paste it all the same: Peek follows more than 5,500 carriers. While you add a 22000 barcode, Peek asks nox, Austrian Post and InPost, the one from your country first ("Checking tracking services…"), and shows "nox has this parcel." when nox's tracker knows it. If several know it, you choose.
-
-If none does yet, the parcel reads "No tracking history yet" while Peek keeps checking, or "Waiting for nox" once you've picked nox. To pick it yourself, press "Change" and choose nox: it is under "Fits this number" for a 22000 barcode; for an SWR, RA or C barcode, search for it (NOX Nachtexpress, Innight Express and TNT Innight find it too). On a parcel you've already added, use "Change carrier". If you pick nox for a number of another shape, Peek says it "doesn’t issue numbers like this one" and doesn't ask nox: once added, unless a tracking service has the parcel, it shows "Check the tracking number". A link from nox's tracker, at trackandtrace.app.nox.express or tcs.app.nox.express, files the shipment under nox straight away.
-
-Peek reads the status, each scan with its time (as German time) and the delivery time. It asks for no postcode, so it doesn't show what the tracker shows after the postcode check.
-
-Day and night, while you have the shipment open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6:00 German time on the day nox scans a shipment out for delivery, while nox's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the shipment has shown "Label created" for seven days. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the shipment is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the shipment's page also says "Parcels often go quiet on long flights, at customs or over a weekend." nox has no help page in Peek, so the note offers no help link. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't set your drop-off place or file a complaint for you.
-
-## Questions about nox tracking
-
-### What is nox NachtExpress?
-
-The night express service of nox Germany GmbH, from Langenfeld. Goods collected by the early evening reach the recipient before work starts on the next working day. Its core trades are the motor industry, commercial vehicles, construction machinery and agriculture, and it has special solutions for healthcare.
-
-### When does nox deliver?
-
-During the night, as a rule by 8:00 German time, Tuesday to Saturday, public holidays included. The sender can book delivery before 7:00 or 6:00.
-
-### Where does nox leave my shipment?
-
-At the drop-off place agreed for your address, which you set in nox's ready2nox tool. Without one, nox can leave it at your address.
-
-### Does nox need a signature?
-
-Usually not: nox delivers without a receipt, often while nobody is there, and then photographs the package where it was left. At a gatekeeper, the driver hands it over in person.
-
-### How do I report a damaged nox delivery?
-
-For a NachtExpress delivery, by 12:00 German time on the delivery day, in writing, through nox's tracker or contact form. Keep the goods and the original packaging. If the delivery day is a weekend or public holiday, you have until 12:00 on the next working day.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick nox.
 
 :::sources
 - [nox: Sendungsverfolgung/Reklamation erfassen](https://www.nox.eu/de/de/kundenbereich/sendungsverfolgung/) – the barcode form that opens nox's tracker, customer portal for all shipments

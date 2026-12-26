@@ -75,37 +75,7 @@ The 关于我们 (about us) and 服务网点 (branches) pages hold nothing but a
 
 ## Track a Huaya Express parcel with Peek
 
-Paste an HYYT…GZ number, or a link to Huaya's tracker with it after `documentCode=`, and [Peek](/) files it under Huaya Express straight away: in Peek's catalog that layout belongs to Huaya alone. A shop's order reference looks like nothing in particular, but Peek follows more than 5,500 carriers: enter the reference, then pick Huaya Express under "Change" (华亚运通 or GZHY bring it up too). For a parcel you've added already, use "Change carrier". Peek then also shows the number Huaya tracks the order under. Peek drops dashes, though, so look up a reference with dashes on Huaya's own tracker.
-
-Peek gets its updates from Huaya's own tracker: each line in Huaya's own words with its place when it has one, plus the destination country. The label line and `Shipment not yet received or processed` show as "Label created", the warehouse scan as "Received by carrier", the later lines above as "In transit", and the US carrier's `Out for Delivery` and `Delivered` as "Out for delivery" and "Delivered". Times are converted from Beijing to your device's time zone (DHL's copied scans and the US carrier's scans at a US town from the time where the parcel was scanned, J&T Express's copied scans from Mexico City time); on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. If Huaya's tracker shows a line whose time hasn't come yet in Beijing, Peek leaves it out of the scans until then. Peek also holds back a line the record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line: a forecast, not a scan. The history then opens with "Huaya Express’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." until the parcel is delivered or returned, and "Show them" lists these lines, greyed, each with "Predicted for" and its day while that day is ahead, "Written in advance for" once it has passed; they never count as a scan, change the status or send an alert. If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "Huaya Express shows estimates rather than real scans. If you have any questions, contact the seller or Huaya Express." Huaya gives no delivery date, so Peek shows none.
-
-Huaya's record gives Peek no delivering company or number to follow, so Peek stays with Huaya's tracker, whose history ends at the hand-over line or with a US carrier's scans after it, at times up to the delivery; only on a line through DHL in Germany or a line into Mexico does it go on, with the DHL or J&T Express scans Huaya copies. To follow the rest, add the local carrier's number from the seller as a second parcel.
-
-Peek counts both customs lines as in transit, since they report clearance, not a hold, but the Chinese `航班落地，清关中` (landed, clearance under way) as "At customs". So of Huaya's own lines, "Important steps" (delivery, pickup, customs, missed attempts and returns) alerts you only to that one, and "Delivery only" stays quiet. DHL's and J&T Express's copied scans and the US carrier's alert you like any carrier's: the delivery round and the delivery under "Delivery only" too.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel shows "Out for delivery" (slowing to every 5 minutes once 4 hours pass without Peek storing a new scan, and back to the regular pace after 8 hours), while Huaya's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose "Every scan", "Important steps" or "Delivery only", and "Contact Huaya Express support" links to Huaya's contact page. Peek can't contact Huaya Express or the shop for you.
-
-## Questions about Huaya Express tracking
-
-### What is Huaya Express (华亚运通)?
-
-It is 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), a Guangzhou forwarder founded in 2004 that ships for Shopify stores, Vova, DHgate and Facebook sellers. Its site says it mainly uses China Post, its own duties-included lines to the US and Europe, lines for sensitive goods and the big four express companies.
-
-### What does a Huaya Express tracking number look like?
-
-Huaya publishes no number format; the waybills Peek knows are 18 characters: `HYYT`, twelve digits and `GZ`. Paste it into the box above in Peek (which detects Huaya Express straight away) or open Huaya's tracker via the top-menu 物流跟踪 link on hyytgz.com.
-
-### Why does my Huaya Express tracking say "Shipping Label Created" for days?
-
-`Shipping Label Created` and `Shipment not yet received or processed` come from the destination carrier's order data before the parcel reaches Huaya's warehouse in Guangzhou. Wait for `Package received & scanned at warehouse` (`到达收货点`), and ask the seller if several days pass with no warehouse scan.
-
-### Why has my Huaya tracking stopped at "It has been handed over to the service provider."?
-
-Huaya's leg ends once a local carrier in your country collects the parcel after import customs. Huaya names neither that carrier nor its number, even when it passes on a US carrier's scans (at times up to `Delivered`); only a line through DHL in Germany and a line into Mexico, whose DHL and J&T Express scans it copies, and a Swedish line that names Early Bird say who delivers. Ask the seller for the carrier and its number.
-
-### Who do I contact about a missing or delayed Huaya Express parcel?
-
-Contact the shop or marketplace you bought from: Huaya's claim terms are written for shippers, and hyytgz.com lists only Chinese mobile numbers (`18039073131`, `19927659392` and, on its contact page, `15659593733`), a QQ Mail address (`2065332407@qq.com`) and a complaints form, all in Chinese, and no page written for recipients.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Huaya Express.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – company name, founded in 2004, shops it serves, main services, the 物流跟踪 links (tracker in Chinese and English, 17TRACK), hotline `18039073131`, contact phone `19927659392`, company email, full Baiyun street address

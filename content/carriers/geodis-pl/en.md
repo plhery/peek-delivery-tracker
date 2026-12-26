@@ -9,7 +9,7 @@ updated: 2026-12-26
 GEODIS Poland (GEODIS Road Network, based in Błonie, formerly PEKAES until GEODIS bought it in 2021) is the Polish pallet and parcel network of SNCF-owned GEODIS, which quotes 24 to 48 hours within Poland as standard (pallets to private addresses arrive Monday to Friday, 8:00 to 16:00). What to do depends on what the sender gave you:
 
 - **A number of PL and 16 digits, or a link to Strefa Klienta:** a GEODIS Poland shipment, parcel or pallet. Paste either in the box above, or search the number on GEODIS Poland's tracker, [Strefa Klienta](https://strefaklienta.pekaes.geodis.pl/en/).
-- **Another GEODIS number:** Peek reads one other GEODIS tracker, GEODIS France's, whose numbers start with 1G (below). GEODIS's search on geodis.com finds its air, sea and last-mile shipments, and points road shipments to Strefa Klienta.
+- **Another GEODIS number:** Peek reads one other GEODIS tracker, GEODIS France's, whose numbers start with 1G. GEODIS's search on geodis.com finds its air, sea and last-mile shipments, and points road shipments to Strefa Klienta.
 - **No number:** the shop or sender gives it, most often in the order confirmation or shipping email.
 
 ## GEODIS Poland tracking number: format and where to find it
@@ -52,7 +52,7 @@ GEODIS's general terms, in force since 4 November 2024, set how deliveries work.
 
 - **Missed delivery.** If you're out, the driver leaves word of the attempt. After a second failed attempt the shipment goes back to the sender; it also goes back if you refuse it or the sender gave a wrong address. See [missed delivery](guide:missed-delivery) and [returned to sender](guide:returned-to-sender).
 - **Pallets to a private address.** GEODIS delivers these on working days only, Monday to Friday, 8:00 to 16:00. The client has to give your mobile number: GEODIS sends delivery updates to it and arranges the delivery beforehand by phone, text or email, calling at the latest on the day it can deliver. If it can't reach you within two working days, it contacts the client and sends the shipment back to the sender.
-- **Unloading.** The driver unloads a pallet shipment for a private address at ground level, or at the nearest safe, paved spot if the truck can't safely stop there. Carry-in ("wniesienie"), a set hour and delivery by 10:00 or 12:00 (some postcodes only) are separate services the client can order.
+- **Unloading.** The driver unloads a pallet shipment for a private address at ground level, or at the nearest safe, paved spot if the truck can't safely stop there. Carry-in ("wniesienie", up to 300 kg and the second storey without a lift), a set hour and delivery by 10:00 or 12:00 (some postcodes only) are separate services the client can order.
 - **Terminal pickup.** When the client asks for you to collect it from a GEODIS terminal, the shipment waits 48 hours, counted in working days from that instruction. You collect it Monday to Friday, 11:00 to 16:00; after that it goes back to the sender.
 - **Cash on delivery.** You can pay cash, or by card, BLIK or another cashless method GEODIS accepts, up to 10,000 PLN.
 - **Signing.** You sign on the driver's device or the delivery documents. GEODIS's terms say you can't check the contents before you sign, so look the packaging over and note any damage or shortage on the documents then.
@@ -78,33 +78,7 @@ GEODIS's channels in Poland, as read on 13 December 2026:
 
 ## Tracking a GEODIS Poland parcel with Peek
 
-PL and 16 digits isn't a shape GEODIS owns (PL stands for Poland), so Peek can't tell GEODIS Poland by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. It asks GEODIS Poland whether it knows the number and shows "GEODIS Poland has this parcel." when it does. If GEODIS doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with GEODIS Poland first, while Peek keeps asking; if GEODIS still doesn't list it after a week, Peek suggests checking the number with the sender. To set the carrier yourself, press "Change" on the carrier line and pick "GEODIS Poland" under "Fits this number", or search for it; typing Pekaes finds it too. "GEODIS" alone is GEODIS France. On a parcel you've already added, use "Change carrier". A link to Strefa Klienta that holds the number needs none of this: Peek takes it as GEODIS Poland's.
-
-Peek reads Strefa Klienta in English and shows the status, each scan with the terminal's place, the delivery time and the destination country. Scans at Polish terminals are read on Warsaw time; a terminal abroad keeps its own clock. Peek shows each in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. When a `Pseudoscan` row cancels earlier scans, Peek drops them too, and `Claim Received` leaves the status as it was. GEODIS's tracker gives no expected delivery date, weight, service name, recipient name or proof of delivery. While the shipment is on its way, Peek can end your map's route at the delivery town; shared links don't show it.
-
-While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day GEODIS scans the shipment out for delivery, while GEODIS's own tracker answers (slowing to every 5 minutes once the newest scan Peek stored is 4 hours old, and back to every 10 minutes from 8 hours; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a shipment stays on "Label created" for a day without a scan, Peek notes "The sender hasn’t handed it to GEODIS Poland yet." Four days without a new scan at "Label created", "Received by carrier" or "In transit" adds "No tracking update since …". Once GEODIS has scanned it in, Peek also notes "Parcels often go quiet on long flights, at customs or over a weekend." It switches after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Under the number, "Open the GEODIS Poland website" opens Strefa Klienta. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't set a delivery date, arrange a pickup or file a claim: call GEODIS or ask the shop.
-
-## Questions about GEODIS Poland tracking
-
-### Is GEODIS Poland the same as PEKAES?
-
-Yes. GEODIS bought PEKAES in 2021, and the network is now run by GEODIS Road Network. Its tracker still lives at strefaklienta.pekaes.geodis.pl.
-
-### How long does GEODIS take to deliver parcels and pallets in Poland?
-
-GEODIS quotes 24 to 48 hours within Poland as standard, or next day before noon by express. Its terms give parcels up to 30 kg 48 hours from pickup (excluding weekends and public holidays) and pallets 2 working days, both "as a rule".
-
-### Does GEODIS deliver on Saturdays in Poland, and will the driver carry my order inside?
-
-GEODIS's terms don't mention Saturday deliveries: private-address pallets deliver Monday to Friday, 8:00 to 16:00 at ground level. Carry-in ("wniesienie") is offered only for pallet shipments when ordered by the sender (up to 300 kg, 150 m from unloading, up to the second storey without a lift).
-
-### How many delivery attempts does GEODIS Poland make, and how long does terminal pickup wait?
-
-After a second failed attempt the shipment returns to the sender. When the sender requests terminal pickup, the shipment waits 48 hours (in working days) and can be collected Monday to Friday, 11:00 to 16:00.
-
-### What is the GEODIS Poland customer service phone number and how do I report damage?
-
-Call Dział Obsługi Klienta on +48 22 460 26 26. For visible damage, sign a damage report ("protokół szkody") with the driver; report hidden damage within 7 days of receipt, and contact the shop for online orders (the client files written claims within 14 days of receipt for damage, or 21 days from the planned delivery day for delay or loss).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick GEODIS Poland.
 
 :::sources
 - [GEODIS Poland: Strefa Klienta, shipment tracking](https://strefaklienta.pekaes.geodis.pl/en/) – search field and button, footer phone and address (read 13 December 2026), not-found reply, claim and damage report forms

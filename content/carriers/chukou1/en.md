@@ -64,33 +64,7 @@ Official contacts published on [Chukou1 Contact Us](https://www.chukou1.com/Abou
 
 ## Track a Chukou1 parcel with Peek
 
-[Peek](/) checks Chukou1 automatically as the sole candidate when you enter a Chukou1 processing number (`CZN261015ABCD482917` or `CUE261015KLM4829173`, invented) and shows "Chukou1 has this parcel." when EC-FirstClass confirms it; Peek also recognises pasted `ec.chukou1.com/track?track_number=` and `chukou1.com/LogistictsTrack.aspx?trackNo=` links for Chukou1 numbers. If you ever need to select Chukou1 manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "出口易" or "CK1" finds it too).
-
-Peek reads Chukou1's EC-FirstClass tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), Chukou1's scans and the destination carrier's relayed ones, their place and the destination country. EC-FirstClass gives scan times without a zone: Peek dates each scan on its place's time zone and shows it on your device's clock. When EC-FirstClass names the delivery carrier and its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. EC-FirstClass gives no estimated delivery date, weight, service name or delivery time of its own.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Chukou1 shows an out-for-delivery scan, every 2 minutes from 6 a.m. on the clock of the newest scan's place, while EC-FirstClass answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When EC-FirstClass doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Chukou1" link to Chukou1's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, view embedded POD PDFs or contact Chukou1 or your local delivery partner for you.
-
-## Questions about Chukou1 tracking
-
-### What is Chukou1 (CK1 / EC-FirstClass)?
-
-Chukou1 (*出口易*, operated by *Guangzhou Beifayi Information Technology Co., Ltd.*) is a Chinese cross-border e-commerce logistics and overseas warehouse operator whose tracking portal is called **EC-FirstClass** ([ec.chukou1.com](https://ec.chukou1.com/)).
-
-### What does a Chukou1 tracking number look like?
-
-Chukou1 processing numbers have 3 prefix letters, a 6-digit `YYMMDD` date, a 3- or 4-character merchant code and a 6- or 7-digit serial (for example `CZN261015ABCD482917`, invented).
-
-### What does `Last mile Ascan` mean on Chukou1 tracking?
-
-`Last mile Ascan` means your country's local postal or courier partner has performed its first acceptance scan after receiving the parcel from Chukou1's cross-border linehaul.
-
-### How do I contact Chukou1 customer service?
-
-Contact your online retailer first for refunds or address changes. Chukou1's published China hotline is `4006 908 223` (complaints Mon–Fri `13360562736`, Guangzhou HQ `020-23380666`) on [chukou1.com/About/Contact.aspx](https://www.chukou1.com/About/Contact.aspx).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Chukou1.
 
 :::sources
 - [Chukou1: Official Website](https://www.chukou1.com/) – cross-border small-parcel lines, overseas warehouses (US, UK, DE, FR, PL, CA, AU, PE, AR), FBA first-mile and Guangzhou HQ (*广州市贝法易信息科技有限公司*)

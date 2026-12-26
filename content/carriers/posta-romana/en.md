@@ -75,35 +75,7 @@ Poșta Română doesn't ask customers for bank details, card numbers or PINs, or
 
 ## Track a Poșta Română parcel with Peek
 
-Every post uses the same 13-character shape, so [Peek](/) doesn't name Poșta Română from an `RO` number alone. Paste it all the same: Peek follows more than 5,500 carriers. It shows "Checking tracking services…" while it asks the carriers that track such numbers, Poșta Română first, and shows "Poșta Română has this parcel." if Poșta Română knows it. If not yet, Peek files it as an unknown postal carrier and asks tracking services, and also the post of the destination country when one of them names it; in the parcel's first 30 days it asks Poșta Română again, and moves the parcel there once Poșta Română shows it moving. You can also pick Poșta Română with "Change". With a wrong check digit, Peek says "This number’s check digit doesn’t add up.": check the number, or choose "Track it as typed". A link to Poșta Română's tracker works too: Peek takes the number from it. Filed under Poșta Română, a parcel shows "Waiting for Poșta Română" until its first scan.
-
-Peek reads Poșta Română's own tracking. It shows each step with the place it names, and the post office where your parcel waits as the "Pickup point", or as "Picked up at" once you've collected it. Peek reads every scan on Romanian time, as the tracker shows only scans in Romania. A `Programat pentru predare incepand cu aceasta data` line dated ahead, such as the next day, shows in Peek once that time comes. The tracker gives no expected delivery date, weight or names, so Peek shows none. "Open the Poșta Română website" on the parcel's page opens the number on Poșta Română's tracker. Pick Poșta Română for a number it can't look up, and Peek shows "doesn’t issue numbers like this one".
-
-When you track an `RO` number from outside Romania, Peek also asks your country's post with the same number: USPS from the US, Royal Mail from the UK ([Parcelforce](carrier:parcelforce) for a number starting with E), An Post from Ireland, Canada Post, Australia Post, [NZ Post](carrier:nz-post), [DHL](carrier:dhl) from Germany, [La Poste](carrier:la-poste) from France, Israel Post from Israel, the post of every other EU country (PostNL from the Netherlands, only with your delivery postcode), Switzerland, Norway and Moldova, and more, from Japan to Brazil. It switches to that post once it shows a scan no older than Poșta Română's newest, and keeps Poșta Română's history. From Romania, Peek asks no other post, as Poșta Română's tracking doesn't name the destination, so follow the destination post yourself; from a country whose post Peek doesn't know, such as Turkey or the UAE, it asks none. The other way round, when another post's tracking names Romania as the destination, or names none and you track from Romania, Peek asks Poșta Română with that post's number.
-
-While the parcel is open in Peek, or on its delivery day with notifications on, Peek asks Poșta Română up to every 10 minutes, and every 2 minutes from 6 a.m. Romanian time on the day Poșta Română hands the parcel to the postman (`Predat la factor`), while its tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. Once another post takes over the delivery, Peek follows that post's pace (for example, at most every 30 minutes for USPS or PostNL, hourly for Royal Mail). After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new line on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Poșta Română" link; after three weeks that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact Poșta Română, your post or the shop for you.
-
-## Questions about Poșta Română tracking
-
-### How do I track a Poșta Română parcel?
-
-Enter the 13-character code on Poșta Română's Track & Trace page, or paste it into Peek. For a parcel from abroad, use the number the sender or shop gave you: Poșta Română shows it once it's in Romania.
-
-### Why is my Poșta Română tracking not updating?
-
-If the last step is `Expediat din Romania`, the item has left Romania, and Poșta Română's tracker follows items only inside the country: track it on the destination country's post with the same number. A parcel from outside the EU can also wait at customs.
-
-### How long does Poșta Română keep a parcel at the post office?
-
-At least 5 calendar days from the day it notifies you. Collect it at the office the tracker names.
-
-### Do I pay customs on a parcel from outside the EU?
-
-For online orders, yes. Orders up to €150 carry a €3 customs duty per item, and every online order the €2 Union handling fee per item, whatever its value. Poșta Română also collects 21% VAT unless the seller collected it through IOSS, and charges a customs presentation fee.
-
-### What is the Poșta Română customer service number?
-
-021 9393, Monday to Friday, 8am to 8pm Romanian time, or email suportclienti@ro.post. Poșta Română doesn't take complaints by phone.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Poșta Română.
 
 :::sources
 - [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – 13-character code, tracking in Romania only, destination post's tracker, complaint forms, contact

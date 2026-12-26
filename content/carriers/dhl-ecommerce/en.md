@@ -83,41 +83,7 @@ Webtrack's "Contact Support" form says someone should be in touch "within 24-72 
 
 ## Tracking a DHL eCommerce parcel with Peek
 
-[Peek](/) names DHL eCommerce straight away ("Detected carrier") for `GM` and 16 to 18 digits (`GM4829103756182947`, invented). For a shorter `GM` number of 8 to 15 digits (`GM4829103756`, invented), Peek shows "Checking tracking services…" and asks DHL eCommerce together with the carriers that use numbers of the same length: [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it) for 8 digits, GLS Italy for 9, [La Poste](carrier:la-poste) for 11, [Colis Privé](carrier:colis-prive) for 10 or 15 digits when you look it up from France, and [Aramex Australia](carrier:aramex-au) or [Aramex New Zealand](carrier:aramex-nz) for 10 digits when you look it up from Australia or New Zealand (when Peek can't tell your country, Colis Privé and both Aramex networks are asked too; elsewhere, only as last resorts), and DHL eCommerce wins automatically if more than one answers. While none lists it yet, the parcel's page asks "Do you know who delivers it?", with DHL first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-For `0031` and 27 digits (`0031482910375618294712365084912`, invented), Peek asks DHL eCommerce alone; while DHL eCommerce doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with DHL first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender." For shared shapes, Peek asks the likely carriers at the same time — [TNT](carrier:tnt) and DHL eCommerce for 16 digits (plus [Canada Post](carrier:canada-post) and [Correos Express](carrier:correos-express) when the last digit checks out; a number starting 17 or 18 goes to [Vinted Go](carrier:vinted-go) too when its last digit checks out, and to TNT only as a last resort), [Colis Privé](carrier:colis-prive) and DHL eCommerce for 17 digits when you look it up from France or Peek can't tell your country, and [Austrian Post](carrier:austrian-post) and DHL eCommerce for a 22-digit `9261` or `9361` number, then [USPS](carrier:usps) if neither knows it.
-
-When only DHL eCommerce knows the number, Peek shows "DHL eCommerce has this parcel." If several carriers know it, Peek lists each marked "Knows this number" and you choose. Typing another 10- to 40-character number with at least one digit in the box on this page asks DHL eCommerce first when the number doesn't belong to another carrier by its shape. To pick DHL eCommerce yourself, tap "Change" (or "Change carrier" once added): Peek can track 10 to 40 letters and digits containing at least one digit at DHL eCommerce; for any other number it says "DHL eCommerce doesn’t issue numbers like this one". Tracking links from webtrack.dhlglobalmail.com and ecommerceportal.dhl.com that carry the number work too, as do dhl.com tracking links when the number has a DHL eCommerce shape.
-
-Filed under DHL eCommerce before its first scan, a parcel shows "Waiting for DHL eCommerce". If DHL eCommerce still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL eCommerce yet."
-
-Webtrack is asked first. When it doesn't list the parcel, Peek opens DHL's global tracking page on dhl.com, which takes longer and can fail when DHL blocks automated visits. You see the status, each scan with its town and country on a map, the expected delivery day when DHL gives one, the sender and the delivery time; from Webtrack, also the weight and the delivering carrier. While DHL eCommerce's own tracker answers, "Open the DHL eCommerce website" opens the parcel on dhl.com, or on the DHL eCommerce link you added it from. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
-
-When Webtrack names USPS, the parcel moves to USPS with its number once USPS shows a scan no older than DHL eCommerce's newest, and its page says "Delivery with USPS". While USPS has only the announcement of the parcel, with no scan of its own, it says "Announced to USPS, not received yet" instead. Peek does the same with other final carriers Webtrack names, such as [La Poste](carrier:la-poste), [Austrian Post](carrier:austrian-post), [Poczta Polska](carrier:poczta-polska), [Correos](carrier:correos-spain) or [Poste Italiane](carrier:poste-italiane). Parcels answered by DHL's global page aren't followed to a local post.
-
-While DHL eCommerce's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL eCommerce shows the parcel out for delivery, from 6 a.m. UTC, those 10-minute checks speed up to every 2 minutes (every 5 minutes after a check that had to open DHL's page in a browser), slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and after seven days without news at "Label created", every 6 hours.
-
-Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes (through tracking services too), and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from DHL eCommerce" link (from USPS or the other final carrier once the parcel has moved to it); after three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications can follow "Every scan", "Important steps" or "Delivery only". Peek can't contact DHL eCommerce or the shop for you.
-
-## Questions about DHL eCommerce tracking
-
-### Is DHL eCommerce the same as DHL Express?
-
-No. DHL eCommerce is DHL's parcel division for online shops and usually leaves the final delivery to a local post or carrier. DHL Express has its own tracking, and Peek tracks the two as separate carriers.
-
-### Is DHL eCommerce delivered by USPS?
-
-Within the US, yes: DHL's Webtrack FAQ says USPS makes the final delivery. Abroad, the local post or another delivery company does.
-
-### Why is there no DHL eCommerce tracking information yet?
-
-Webtrack's FAQ says tracking events typically appear within 24 to 48 hours. If there are still none after 48 hours, contact the shop that sent the parcel.
-
-### Is DHL eCommerce legit?
-
-Yes. It's DHL's parcel division for online shops, formerly known as DHL Global Mail.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DHL eCommerce.
 
 :::sources
 - [DHL eCommerce: Webtrack tracking](https://webtrack.dhlecs.com/) – tracking site, status labels, details box, 10 numbers, no-result advice, contact form, email updates

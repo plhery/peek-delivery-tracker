@@ -85,27 +85,7 @@ In the UK, the complaints charter linked from tnt.com's Help Centre says to comp
 
 ## Tracking a TNT parcel with Peek
 
-Paste the 9-digit number. When its check digit is right, [Peek](/) asks TNT, and TForce Freight and XPO too when the number also fits their check, then shows "TNT has this parcel." when TNT knows it. If the check digit doesn't fit, paste it all the same: Peek follows more than 5,500 carriers. If TNT doesn't come up, pick it with "Change", or "Change carrier" on the parcel. A number of GE, 9 digits and WW is named as TNT straight away when its check digit is right. You can also paste a tnt.com tracking link (one ending in `tracking.html?cons=` and the number): Peek reads the number in it.
-
-Peek reads tnt.com's tracking in English. It shows the status, the history with the city and country of each scan, the destination country and the expected delivery date while TNT gives one. Since numbers get reused, Peek follows the shipment with the newest scan: check that its route is yours. Peek also follows TNT France's 16-digit national numbers, on TNT France's own tracking and in French; many carriers share that length, so you may have to pick TNT. It follows TNT Australia's domestic consignments, three letters and 9 digits, as a carrier of its own, TNT Australia, on TNT Australia's tracker: the status, each scan with its depot and the estimated delivery date. Other carriers' numbers share that shape, so Peek doesn't name TNT Australia from it alone: it asks TNT Australia along with those carriers, and shows "TNT Australia has this parcel." when TNT Australia knows the number. Otherwise pick TNT Australia with "Change", or "Change carrier" on the parcel. A link from TNT Australia's tracker, with `con=` and the number in it, is named as TNT Australia straight away. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6 a.m. local time on the day TNT scans the parcel out for delivery, while TNT's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact TNT or the sender for you.
-
-## Questions about TNT tracking
-
-### Is TNT part of FedEx?
-
-tnt.com presents FedEx Express and TNT as coming together, and its US and Canadian pages say TNT is operating as [FedEx](carrier:fedex) there. Elsewhere, TNT consignments are still tracked on tnt.com.
-
-### Why does my TNT number show someone else's shipment?
-
-TNT reuses its 8- and 9-digit numbers every three or four weeks. Pick your shipment by date, origin and destination.
-
-### Can I pick up my TNT parcel from the depot?
-
-Yes, after a missed delivery: ask for it in TNT's contact form on fedex.com, under "Tracking a shipment", then "Manage a shipment". TNT's customer service reviews the request.
-
-### Does TNT deliver on Saturday?
-
-Redeliveries happen Monday to Friday only. Saturday delivery, where TNT offers it, costs a special handling fee in countries where Saturday isn't a business day.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick TNT.
 
 :::sources
 - [TNT: Our Company](https://www.tnt.com/express/en_gb/site/company.html) – parcels, documents and freight, road network across Europe

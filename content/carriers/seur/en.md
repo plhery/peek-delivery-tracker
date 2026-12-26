@@ -75,35 +75,7 @@ For SEUR's customer service, go to the support area of miSEUR, on seur.com.
 
 ## Tracking SEUR parcels with Peek
 
-[Peek](/) asks SEUR alone about 21-digit numbers (`739204815620374815264`, invented) — except one with `000` in places 13 to 15 passing [Australia Post](carrier:australia-post)'s check digit, which goes to Australia Post unless you pick SEUR via "Change". For `REC` + 12 digits (`REC482917360514`, invented), Peek also asks SEUR alone; while SEUR doesn't list it yet, the parcel's page asks "Do you know who delivers it?", with SEUR first. Peek keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the page adds "Still not found after a week: check the number with the sender."
-
-For 14 digits (`48291736051924`, invented), Peek asks SEUR together with DPD networks such as [DPD Belgium](carrier:dpd-be) and [DPD Netherlands](carrier:dpd-nl) ([DPD Germany](carrier:dpd-de) from Spain, [DPD Portugal](carrier:dpd-pt) from Portugal) when you look it up from Spain or Portugal; from any other country SEUR is asked only as a last resort, unless typed in this page's box (which asks SEUR first). You see "Checking tracking services…" and "SEUR has this parcel." when only SEUR knows it; otherwise choose SEUR yourself (or with "Change carrier" once the parcel is added). SEUR reuses 7-digit codes, so Peek never asks SEUR about one by itself: choose SEUR yourself.
-
-Peek can track 7, 12, 14, 21 or 22 digits, `REC` + 12 digits, or a 29-digit El Corte Inglés order number (`00100909`, 7 digits and a 14-digit timestamp) at SEUR; for any other number it says "SEUR doesn’t issue numbers like this one". Tracking links from seur.com carrying the number go straight to SEUR ("Detected carrier"), with no postcode needed.
-
-Filed under SEUR before its first scan, a parcel shows "Waiting for SEUR". If SEUR still doesn't know it two days later and nothing else answers, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to SEUR yet."
-
-Peek shows the status, history and weight; while SEUR's tracker answers, "Open the SEUR website" opens the parcel on seur.com. SEUR gives no scan places, so nothing shows on the map. Scan times are dated on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Multi-parcel shipments run only through tracking services.
-
-While SEUR's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day SEUR scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
-
-After two days without news (12 hours at "Label created" or "Received by carrier"), 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-After four days without a new scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from SEUR" link; after three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications can follow "Every scan", "Important steps" or "Delivery only". Peek can't contact SEUR or the shop for you.
-
-## Questions about SEUR tracking
-
-### Why is SEUR tracking not working?
-
-The shipment may be too new: SEUR gives the same "not found" answer for a recent shipment as for a number it doesn't know. If it lasts, ask the sender whether the parcel was handed over.
-
-### What does SEUR's delay message mean?
-
-SEUR has flagged a delay, and delivery may come later than planned; it gives no reason or length. Peek keeps the parcel at the stage it had before the message. Wait for the next scan and, if the expected day passes, contact SEUR or the shop.
-
-### Is SEUR the same as DPD?
-
-Not quite: SEUR is one of the Geopost group's delivery brands, alongside DPD.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SEUR.
 
 :::sources
 - [Geopost: Who we are](https://www.geopost.com/en/about-us/who-we-are/) – SEUR among the group's delivery brands, with DPD

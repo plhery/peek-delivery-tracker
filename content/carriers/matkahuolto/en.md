@@ -83,35 +83,7 @@ As listed on Matkahuolto's English pages:
 
 ## Tracking a Matkahuolto parcel with Peek
 
-[Peek](/) asks Matkahuolto and Posti about an `MH…FI` number and says "Matkahuolto has this parcel." when only Matkahuolto knows it; if Posti knows it too, you choose. An `MA` number goes to Matkahuolto alone. For an 18 or 20-digit barcode with Finland's `64` or Sweden's `73` after its first digit (after `00` and one digit in the 20-digit form), Peek asks Matkahuolto too, along with the other carriers it fits, and names Matkahuolto when only Matkahuolto knows it. If [Posti](carrier:posti) knows a `64` code too, or [Bring](carrier:bring) a `73` code, Peek names that carrier: pick Matkahuolto with "Change". If another carrier, such as [PostNord](carrier:postnord), knows it too, you choose. Other barcodes aren't offered to Matkahuolto, so pick it with "Change". A matkahuolto.fi tracking link with `parcelNumber=` files any number under Matkahuolto, but Peek can ask Matkahuolto only about its own `MH…FI` and `MA` codes and about postal numbers and SSCC barcodes with a valid check digit: any other number fails.
-
-Matkahuolto's scans carry no time zone: Peek reads each on the clock of its town (Finnish time in Finland; a row with no place on a neighbouring row's, else Finnish time) and lists Matkahuolto's own history. Peek can show the pickup point or locker with its town and street, and can notify you of "Every scan", "Important steps" or "Delivery only".
-
-Peek gets no expected arrival day or weight from Matkahuolto. The last pickup day is in the status line and your arrival notice. For an `MH…FI` number tracked from a country other than Finland, Peek also asks that country's post where it knows one (not for Åland; PostNL only with your delivery postcode) and follows the parcel there once it shows a dated scan no older than Matkahuolto's newest, at that post's pace, keeping Matkahuolto's steps; for `MA` numbers and barcodes, Peek doesn't follow the parcel to another carrier.
-
-While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the latest scan's clock (Finnish time in Finland) on the day it goes out for delivery, while Matkahuolto's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Matkahuolto" link.
-
-## Questions about Matkahuolto tracking
-
-### Is Matkahuolto legit?
-
-Yes. Matkahuolto is an established Finnish parcel carrier with parcel points and lockers across Finland. Treat any message asking you to pay online in its name as a scam: Matkahuolto says it never relays payments, and its only payment link goes to senders for return costs.
-
-### Can I track a Matkahuolto parcel in English?
-
-Yes. Matkahuolto's tracker has an English version at matkahuolto.fi/tracking, and you can switch the Paketit app's language in its settings.
-
-### How long does Matkahuolto hold a parcel at a pickup point?
-
-Five days before returning it to the sender, or 14 days when the arrival notice goes out on paper because the sender gave no phone number or email. You can buy 1 to 16 extra days in the Paketit app or, if registered, on matkahuolto.fi unless the sender blocked extensions; GLS's page gives its parcels 10 days, so go by the last pickup day in your notice.
-
-### Can I track a Matkahuolto parcel without the shipment ID?
-
-Yes, if you're registered with Matkahuolto or use the Paketit app and the sender included your phone number or email: the parcel appears automatically. Otherwise ask the shop for the shipment ID.
-
-### How long does a Matkahuolto parcel take to arrive?
-
-Usually 1 to 2 working days to lockers and parcel points, and within three days once Matkahuolto has the parcel (three working days in its Finnish Q&A). Parcels sent from abroad can take a little over a week to reach Matkahuolto.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Matkahuolto.
 
 :::sources
 - [Matkahuolto: How to receive a parcel?](https://www.matkahuolto.fi/customer-service/parcels/how-to-receive-a-parcel) – pick-up code, ID, notices, point changes, home parcels, damage, phone numbers

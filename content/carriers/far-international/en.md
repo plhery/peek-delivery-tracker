@@ -64,6 +64,8 @@ FAR publishes no rules for delivery attempts, notice cards or pickup points: tho
 
 ## FAR International parcel not updating, lost or returned
 
+**How long it takes.** FAR gives its customers 3 to 5 working days for Express, 6 to 9 for Standard and 10 to 30 for Economy, which may vary with the destination's postcode. Go by the shop's estimate for your order.
+
 FAR works for the shops and marketplaces that book it, and its FAQ sends them to their FAR account manager. So for a late, lost, damaged or returned parcel, contact the seller first.
 
 **Nothing yet.** If FAR's tracker has nothing for the number, Peek shows "Waiting for FAR International" and keeps checking. If nothing changes after a few days, check the number with the seller.
@@ -88,37 +90,7 @@ About your order, ask the seller first: it booked FAR, not you.
 
 ## Track a FAR International parcel with Peek
 
-[Peek](/) names FAR International straight away from a `FAR…YQ` number. Pasting a far800.com tracking result link carrying a FAR number works too. For any other number, such as the last-mile one, paste it all the same: Peek follows more than 5,500 carriers and names the carrier when the number's shape is its own. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If several carriers know the number, Peek asks you to choose yours; if it names none, tap "Change" and pick it under "All carriers", or use "Change carrier" on a parcel you've already added. Picked by hand, Peek accepts only numbers of the shape above (FAR, two letters, 10 digits, YQ) for FAR International.
-
-Peek reads FAR's own tracking: the status, each line with its place and time, the delivery time and the last-mile number. Where FAR gives a line's time zone, Peek reads the time in that zone and shows it in your device's time zone. When FAR's delivery line names who signed, the name stays in that line for you; a shared link shows that line as "Delivered" instead. Peek gets no expected delivery date or weight from FAR's tracker.
-
-When FAR gives a last-mile number, Peek asks the carrier it belongs to: the post of the country you're looking it up from for a 13-character postal tracking number (two letters, nine digits ending in a check digit, two letters), such as [Correos](carrier:correos-spain) in Spain, or the one carrier the number's shape points to. Once that carrier shows a scan at least as recent as FAR's newest, Peek follows the parcel there and keeps FAR's history, and the parcel shows who delivers it ("Delivery with Correos", for example). Without such a carrier, Peek stays on FAR's tracking.
-
-While FAR's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. on the newest scan's clock (the time zone FAR gives for it, else its place's, else China time), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours (once another carrier takes over, its pace applies). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Once FAR has shown nothing but "Label created" for 24 hours, Peek says "The sender hasn’t handed it to FAR International yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it (FAR International has no help link in Peek; once a delivering carrier with a help page takes over, Peek shows its help link). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact FAR or the seller for you.
-
-## Questions about FAR International tracking
-
-### Is FAR International (泛远国际) a legitimate carrier?
-
-Yes. FAR International Logistics was set up in Hangzhou in 2004. Its parent, FAR International Holdings Group, was founded in November 2022, and FAR's news says it listed on the Hong Kong stock exchange in December 2023. FAR says it became a service contractor for UPS China in 2005, launched a cross-border logistics project with Temu in 2023, and began strategic cooperation with TikTok and SHEIN in 2024.
-
-### How long does FAR International take to deliver?
-
-FAR gives its customers these times: Express 3 to 5 working days, Standard 6 to 9 and Economy 10 to 30. They may vary with the destination's postcode. The shop's estimate for your order is the one to go by.
-
-### Who delivers FAR International parcels in my country?
-
-FAR uses local delivery partners for the last mile and does not list them by country on its site. Look for a last-mile number (尾程单号) on FAR's result page. When FAR gives one, Peek asks the carrier it belongs to (for a postal number, the post of the country you look it up from) and follows the parcel there once that carrier shows a scan at least as recent as FAR's newest.
-
-### What does "Await Release from Sender" mean on FAR tracking?
-
-FAR's warehouse in China has your parcel and holds it until the seller confirms it. If it stays there, ask the shop.
-
-### How do I contact FAR International customer service?
-
-Call FAR's global hotline `400-128-5656` or email `csc@far800.com`. For late, damaged or missing online orders, ask the seller first: FAR's FAQ states that a missing-parcel claim investigation must start within 14 days of signing and is opened by the seller.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick FAR International.
 
 :::sources
 - [FAR International: Home](https://www.far800.com/en) – company, 泛远国际, 2004 and 2022, Hong Kong listing news of 22 December 2023, tracker form, global hotline, email, address

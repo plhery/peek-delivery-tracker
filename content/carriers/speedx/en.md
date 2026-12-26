@@ -87,29 +87,7 @@ As read on SpeedX's [support page](https://speedx.io/customer-service-and-suppor
 
 ## Tracking SpeedX packages with Peek
 
-[Peek](/) names SpeedX at once from an SPX number of either shape (and shows "Detected carrier"), or from a tracking.speedx.io link with the number in it.
-
-Peek reads SpeedX's own tracking page and shows the status and each scan with its town on a map and its time in your device's time zone (on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name), plus the delivery time and, when SpeedX's page gives one, the estimated delivery day. The delivery photo is on SpeedX's page. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. When SpeedX adds a note on where the parcel was left, the delivery line keeps it as written; on a shared link it shows only "Delivered". When the result comes from SpeedX's own site, "Open the SpeedX website" opens the parcel on tracking.speedx.io (or on the SpeedX link you added it from); while only a tracking service has answered, the link opens that service's site instead. There's no handoff to another carrier to follow.
-
-As long as SpeedX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day SpeedX scans the parcel out for delivery, those checks come up to every 2 minutes from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days with no new scan while the parcel shows "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks, it says to ask the seller instead) and adds a "Get help from SpeedX" link to SpeedX's support page. A parcel still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to SpeedX yet." You can choose alerts for "Every scan", "Important steps" or "Delivery only". If SpeedX's page doesn't answer, other tracking sources rarely hold SpeedX parcels, so there may be nothing new until it does.
-
-## Questions about SpeedX tracking
-
-### Is SpeedX tracking legit?
-
-Yes. SpeedX is the brand of Speed Xpress Inc., a delivery company founded in 2022 in New York that delivers for online shops across the US.
-
-### Can I pick up my SpeedX package?
-
-Not from SpeedX: it doesn't allow pickups from its facilities, so it has to deliver the parcel. If the tracking shows `Waiting for collection from Parcelshop`, though, the parcel was left at a parcelshop after a round, and you collect it there.
-
-### How long does SpeedX take to deliver?
-
-SpeedX publishes no delivery time for recipients. It sells next-day and second-day delivery to shippers, and any estimated date comes from the shop, which SpeedX says may not be the actual date.
-
-### Why is my SpeedX tracking number not working?
-
-SpeedX's tracking page says the sender may not have sent it the parcel data yet, or the number is wrong. SpeedX suggests checking the number with the merchant, as the parcel may be with another delivery company.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SpeedX.
 
 :::sources
 - [SpeedX: Customer Service and Support](https://speedx.io/customer-service-and-support/) – SPX prefix, glossary, SMS, weekends, signature, photos, instructions, address changes, no pickup, delays, parcels marked delivered early, claims, returns, phone 1-948-218-8088, email speedxsupport@speedx.io, chatbot hours

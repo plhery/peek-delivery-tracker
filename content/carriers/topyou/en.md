@@ -110,35 +110,7 @@ Neither its website nor its tracker names a support desk for recipients: TopYou'
 
 ## Track a TopYou parcel with Peek
 
-[Peek](/) recognises a TopYou number by its shape: TYZR, a letter, ten digits and YQ, which no other carrier in its catalog uses. With another letter in place of the R, the shape is only a weak match: Peek shows "Checking tracking services…" and asks TopYou's tracker whether it knows the number. Peek asks TopYou's tracker about numbers of these two shapes only. If all you have is the delivering carrier's number, paste that instead: Peek follows more than 5,500 carriers.
-
-Peek reads TopYou's own tracker and shows the status, each scan in the words of TopYou or of the carrier it relays, the destination country and the weight on TopYou's record. A place that is only a country is left off TopYou's own scans, so the airport scan in China doesn't look like it's in your country. When TopYou's record marks the parcel delivered or returned, Peek shows "Delivered" or "Returned to sender", even if the last scan's words don't. TopYou's own scans are on Beijing time. For the delivering carrier's scans it relays, TopYou's tracker doesn't always give the right time zone, so Peek works out their time; it shows them all in your device's time zone. There's no expected delivery date: TopYou gives none. "Open the TopYou website" opens TopYou's tracker.
-
-When TopYou's record holds the delivering carrier's number, Peek tries it with your country's post if it is a valid international postal number (two letters, nine digits with a correct check digit, two letters), or else with the one carrier its layout surely belongs to, as long as Peek reads that carrier's own tracker. Once that carrier shows a scan at least as recent as TopYou's latest, Peek follows the parcel there and shows both numbers, with TopYou's scans kept in the history. A number Peek can't pin to one carrier, such as 20 digits alone, which USPS and others use, isn't tried: Peek stays with TopYou's tracker, which can show the delivering carrier's scans too.
-
-Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on (otherwise hourly), and hourly once TopYou has gone quiet: after 12 hours without a new scan while the parcel is still "Label created" or "Received by carrier", or after two days at any other step, and every 6 hours after seven days without news at "Label created". Once the parcel is out for delivery, it checks up to every 2 minutes: on that day, from 6 a.m. Beijing time (the clock Peek reads TopYou's tracker on), while TopYou's own tracker answers — slowing to every 5 minutes once 4 hours have passed since Peek stored the newest scan, and back to every 10 minutes after 8 hours. Through tracking services, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day while you have the parcel open or notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Four days without a new line from TopYou, its own `Parcel in transit` notice included, add "No tracking update since …", even before TopYou has the parcel. Once TopYou has scanned it in ("Received by carrier" or "In transit"), Peek also says "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" (delivery, pickup, customs, missed attempts and returns) alerts you to your country's customs (`Shipment started the customs clearance process at destination`), to GOFO's `The driver is out for delivery` and iMile's `Delivery, Our delivery associate is out for delivery.`, and to the delivery, not to the export clearance in China, the flight, the customs release or `Shipment is out for delivery`. Peek can't contact TopYou or the seller for you.
-
-## Questions about TopYou tracking
-
-### What is TopYou (通邮 / SZTY56)?
-
-It is 深圳市通邮物流科技（集团）股份有限公司, also called 通邮集团, Tongyou or SZTY56, a cross-border forwarder in Shenzhen, China. It says it was founded in 2016, has branches and sorting centres in Shenzhen, Guangzhou, Shanghai and other Chinese cities, and handles more than 800,000 orders a day.
-
-### What does a TopYou tracking number look like, and why isn't it found?
-
-TopYou waybills are 17 characters: `TYZR` (or `TYZ` and another letter), one letter, ten digits and `YQ`. TopYou's tracker at track.szty56.com is case-sensitive and answers 查询不到 when unknown or 暂无轨迹信息 before the first scan.
-
-### Why does TopYou show my country before my parcel leaves China?
-
-Because TopYou's tracker writes the destination country next to its own scans, even at the departure airport. Go by the wording: `Arrived at airport of the original country` means the parcel is still waiting for its flight.
-
-### Who delivers TopYou parcels in the US, Europe and elsewhere?
-
-In the United States, USPS takes over after the flight. In France and Italy, it can be GOFO, in Germany iMile and in Austria DPD. Elsewhere TopYou's record may show a second tracking number without naming the carrier: ask the seller which company delivers.
-
-### How do I contact TopYou about a late or missing parcel?
-
-Ask the seller or marketplace first, as the shop booked the shipment with TopYou. TopYou's website szty56.com lists a Shenzhen landline (`+86 755 8181 9898`, working days 9:00–18:00), an enquiry hotline (`+86 180 2584 4454`) and an email address (`2543370662@qq.com`), but no support desk for recipients.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick TopYou.
 
 :::sources
 - [TopYou: 通邮集团 (home page)](https://www.szty56.com/) – landline `0755-81819898`, enquiry hotline `18025844454`, email/QQ `2543370662@qq.com`, Shenzhen address, hours and seller platforms (read 13 December 2026)

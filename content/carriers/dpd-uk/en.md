@@ -48,6 +48,8 @@ DPD UK's tracking is in English only. These are the lines most parcels show, in 
 
 ## DPD delivery options, Pickup shops and missed deliveries
 
+**When it comes.** It depends on the service the shop chose. DPD Next Day aims for the next working day; the Channel Islands, Isle of Man and Scilly take two days as standard.
+
 **Predict.** DPD sends a one-hour delivery window by SMS and email. It arrives on the day once the driver has loaded the van, usually by 12 noon. A live map then narrows it to a 15-minute slot. You can't change the slot itself.
 
 **Changing the delivery.** The night before and on the day, the SMS, email or DPD app lets you pick another day, a neighbour, a safe place or a DPD Pickup Shop, or upgrade to delivery before 10:30 or before 12, in the afternoon, or on a Saturday or Sunday. If the sender asked for a signature, some of these options aren't offered. To send it to [a different address](guide:change-delivery-address), contact the shop.
@@ -79,35 +81,7 @@ As read on dpd.co.uk on 14 December 2026:
 
 ## Tracking DPD UK parcels with Peek
 
-[Peek](/) knows DPD UK's 14-digit and 10-digit shapes, though both are shared with other carriers, so Peek asks the matching carriers whether they know the number: DPD UK first when a 14-digit number starts `1550` or `1597`, and otherwise only for UK lookups. When DPD UK knows it, the carrier line says DPD UK "has this parcel" and Peek follows it there. If the line says "not found yet · Peek keeps checking" or names another carrier, press "Change" and pick "DPD UK". A track.dpd.co.uk or tracking.dpd.co.uk link with `reference=` or `parcelNumber=`, or a track.dpdlocal.co.uk link with `reference=`, names DPD UK straight away. Order and collection references that need a postcode aren't tracked.
-
-DPD UK's own scans carry no time zone: Peek reads them on UK time (and scans from a DPD network abroad on that country's clock), shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. A cancelled delivery shows as "Needs attention". The "Open the DPD UK website" link opens the parcel on DPD's tracking page, or on the DPD or DPD Local link you added it from.
-
-DPD gives no place for its scans. Peek picks up a new delivery day you requested (`As requested, your parcel will now be delivered on …`). Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time (UK time for DPD UK's own scans) on the day DPD says the parcel is out for delivery while DPD UK's own tracker answers, or every 5 minutes after a check that had to open DPD UK's tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. At other times, it checks hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't change the delivery for you: use DPD's tracking page or app.
-
-## Questions about DPD UK tracking
-
-### How long does DPD UK take to deliver?
-
-It depends on the service the shop chose. DPD Next Day aims for the next working day; the Channel Islands, Isle of Man and Scilly take two days as standard.
-
-### How do I track my DPD UK driver live?
-
-On delivery day, DPD's Predict SMS or email sends your one-hour window, the driver's name, your place in their queue and a live map that narrows the estimate to a 15-minute slot.
-
-### How long does DPD hold a parcel at a Pickup shop or depot?
-
-DPD UK doesn't publish a fixed Pickup shop holding period: the tracking page shows the date by which you must collect the parcel. If DPD can't deliver a parcel, it may return it to the sender after at least 5 calendar days.
-
-### What is the DPD UK customer service phone number?
-
-Call 0121 275 0500 in the UK (+44 121 275 0500 from abroad), Monday to Friday 8am to 6.30pm, Saturday 8am to 4pm, Sunday 9am to 3pm, excluding bank holidays. You can also use the 24/7 chat on DPD's contact page with your reference number and postcode, or call from the DPD app to go to the front of the queue.
-
-### Is DPD part of Royal Mail?
-
-No. DPD UK is run by DPDgroup UK Ltd and belongs to Geopost, which is part of the French [La Poste](carrier:la-poste) group.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick DPD UK.
 
 :::sources
 - [DPD UK: Help](https://www.dpd.co.uk/content/how-can-we-help/index.jsp) – parcel number, calling card, one-hour window, neighbour, safe place, Pickup shops, ID, missed delivery, where the driver left the card, address change, company

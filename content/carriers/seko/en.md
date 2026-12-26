@@ -56,17 +56,7 @@ If your cross-border order uses a separate major courier for another part of the
 
 ## Tracking SEKO Logistics with Peek
 
-Because SEKO's shipment codes overlap with other carriers and carry no universal prefix, paste your full `sekologistics.com/en/track/?trackingNumbers=...` or `track.omniparcel.com/...` link when you have one. If you paste a bare tracking number — whether `WFY4829173`, `482917360`, or an OmniParcel `GX...` code — choose SEKO Logistics manually via **Change** when adding the parcel or **Change carrier** on the tracking screen.
-
-Peek queries both portals directly through the open-source [universal-parcel-scraper SEKO adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): `GX` + 17–18 digit numbers automatically route to OmniParcel (requested in UTC, reading scan locations, service name, weight in kilograms, and destination country), while SEKO shipment numbers route to SEKO's tracking page (reading expected arrival date or delivery window, service name, destination country, and deduplicated milestones, while filtering out `POD Image Attached` / `POD IMAGED` bookkeeping rows).
-
-Peek maps SEKO and OmniParcel milestones into standard stages: **Label created** for data received, created, and driver-at-pickup notices, **Received by carrier** for pickup and origin warehouse intake, **In transit** for hub, flight, transfer, delivery-terminal, warehouse-arrival, customs-cleared, and last-mile handover scans, **At customs** for destination customs inspection, **Out for delivery** for out-for-delivery and driver-on-site scans, **Ready for pickup** for collection-point or locker holds, **Delivery attempted** for failed attempts, **Needs attention** for origin or destination holds, **Delivered** for delivery and safe-drop scans, and **Sent back** for returns.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day SEKO's page shows `Shipment is Out for Delivery`, `Out for Delivery` or `Driver on site Delivery Location`, or OmniParcel shows `Out for delivery` or `The order is on the way to the recipient.`, every 2 minutes from 6 a.m. on the newest scan's clock, while SEKO's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When SEKO doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-In Peek's alert settings, choose **Every scan**, **Important steps**, or **Delivery only** to tailor your notifications.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick SEKO Logistics.
 
 ## Contacting SEKO Logistics
 
@@ -79,24 +69,6 @@ SEKO publishes regional customer service hotlines directly on its [tracking page
 - **Company overview:** [About SEKO Logistics](https://www.sekologistics.com/en/about/) and [sekologistics.com](https://www.sekologistics.com/en/)
 
 Keep your SEKO tracking number at hand when you call or fill in the Track My Shipment form.
-
-## Frequently asked questions
-
-### Why does my `GX` tracking number not work on `sekologistics.com/en/track/`?
-
-Numbers starting with `GX` followed by 17 or 18 digits belong to SEKO's OmniParcel platform and only resolve on [track.omniparcel.com](https://track.omniparcel.com/). In Peek, selecting SEKO Logistics automatically sends `GX` numbers to OmniParcel and standard SEKO numbers to SEKO's main tracker.
-
-### Does "Delivered To Warehouse" mean my order was delivered to the wrong address?
-
-No. On SEKO Logistics tracking, `Delivered To Warehouse` means the shipment arrived at SEKO's destination warehouse prior to final delivery. Wait for `Out for delivery` and `Shipment Delivered` to confirm doorstep delivery.
-
-### Why did Peek ask me to pick a carrier for my SEKO tracking number?
-
-SEKO's numbers (such as 3 letters + 7 digits or 9 digits) fit other carriers too, and Peek never recognises SEKO from a bare number, `GX` numbers included. Selecting SEKO Logistics via **Change** or pasting the official SEKO or OmniParcel tracking link tells Peek exactly where to look.
-
-### How do I schedule a SEKO Logistics home delivery appointment?
-
-Call the US Home Delivery Hotline at `(866) 268-5263` or UK Customer Service at `+44 1784 417120`, or use the Track My Shipment form on [sekologistics.com/en/contact-us](https://www.sekologistics.com/en/contact-us/).
 
 :::sources
 - [SEKO Logistics](https://www.sekologistics.com/en/)

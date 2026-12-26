@@ -80,39 +80,7 @@ Landmark's general contact page is for business enquiries: tracking questions se
 
 ## Tracking a Landmark Global parcel with Peek
 
-[Peek](/) names Landmark Global at once for an LTN (`LTN` plus 8 or 9 digits, with or without `N1`). A code starting `U` plus a second letter, 9 digits and `BE` with a valid check digit only suggests Landmark Global: Peek asks Landmark Global first, and [Chronopost](carrier:chronopost) only if Landmark Global doesn't know it (in France, both at once), and files the parcel with the one that does. A link from track.landmarkglobal.com or landmarkglobal.com (with `search=` or `trck=`) names Landmark Global too, even with a shop reference inside. For a shop's order or package reference typed alone, choose Landmark Global with "Change" (searching aliases such as "IMX France", "IMX Postal" or "FDM" finds it too).
-
-It reads Landmark's English page; partners' scans keep their own words. It shows the status, the place of each step, the destination country and the delivery partner with its number (and, for a parcel added with `N1`, a shop reference or a partner number, the LTN Landmark tracks it by, without `N1`, listed last as "Landmark Global tracks this as"), but no expected delivery date. When the result comes from Landmark Global's own tracker, "Open the Landmark Global website" opens the parcel on track.landmarkglobal.com (or on the Landmark Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
-
-Landmark's tracking page writes scan times in US Central time with their offset, except for `Departure from office of exchange`, whose Central-time label doesn't match its clock, so Peek reads it on the clock of the place it names (or of the scans around it). Peek lists Landmark's own history and shows each timed scan in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name.
-
-As long as Landmark Global's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Landmark Global says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. on the clock of the place the newest scan names (or US Central time if that place isn't recognised). That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have the parcel open or notifications are on. After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the partner is one Peek tracks directly, such as Evri, UPS, bpost or Apple Express, the parcel can be followed there; its page then says "Delivery with" that carrier and lists the partner's number with a link. Once another carrier takes over delivery, Peek follows that carrier's pace instead (and "Get help from …" switches to that carrier's help page if it has one). That doesn't happen for every parcel.
-
-After 24 hours at "Label created", Peek notes: "The sender hasn’t handed it to Landmark Global yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." (or after three weeks without a scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.") with a "Get help from Landmark Global" link to Landmark Global's customer support page. Each scan goes on a map, and Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about Landmark Global tracking
-
-### What is an LTN tracking number?
-
-LTN stands for Landmark Tracking Number — Landmark Global's identifier (`LTN` plus 8 or 9 digits, sometimes ending `N1`) sent by the shop in your order or shipping confirmation. Once a local carrier takes over, Landmark's tracking page also shows that Delivery Partner's own number.
-
-### Who delivers Landmark Global parcels in my country?
-
-In most countries, Landmark Global hands final delivery to local partners: bpost in Belgium, sister company Apple Express in Canada, DHL eCommerce and UPS in the US, and "multiple logistics partners" in the UK (Evri, on parcels Peek has looked up). Check "Delivery Partner" on Landmark's tracker or in Peek for the carrier handling your parcel.
-
-### Is Landmark Global a courier?
-
-It is a cross-border e-commerce shipping company reaching more than 220 destinations through postal and local delivery partners. For US/Canada delivery help, Landmark lists 1-888-205-2251 (Mon–Fri 8am–8pm EST).
-
-### Is Landmark Global part of Canada Post?
-
-No. Landmark Global has been part of Bnode (bpost's group) since 2016; in Canada it hands parcels to its Bnode sister company Apple Express.
-
-### How long does Landmark Global take to deliver?
-
-Delivery times depend on the service the shop chose and the destination; check the shop's shipping estimate and watch your LTN tracking for local partner handover.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Landmark Global.
 
 :::sources
 - [Landmark Global: Customer Support](https://landmarkglobal.com/eu/en/customer-support/) – LTN, shop first, missed delivery, address change, lost or damaged, insurance, delivery times, email, addresses

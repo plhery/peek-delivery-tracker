@@ -93,39 +93,7 @@ As read on 13 December 2026, ECMS's Contact Us page lists these contacts for Eng
 
 ## Track an ECMS Express parcel with Peek
 
-[Peek](/) recognises an ECMS number by its shape and asks ECMS's tracker by it. No account, postcode or phone number is needed.
-
-ECMS's picture check is a one-digit addition or subtraction. Peek reads it itself and, if that fails, tries once more with a new picture. When ECMS still won't answer, Peek asks tracking services in the meantime and shows the history they hold, in their own words.
-
-Peek shows the status, each scan with its town, region and country, and the destination country, newest first, with all times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. "Open the ECMS Express website" opens ECMS's tracking page, and "Contact ECMS Express support" opens its Contact Us page.
-
-When ECMS's record names a local carrier Peek knows, Peek shows "Delivery with" that carrier, with its number when ECMS's scans give one. While that carrier has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. If Peek reads that carrier's own tracker, it asks it too, and once that carrier shows a scan at least as recent as ECMS's latest, Peek follows the parcel there and keeps ECMS's scans. Otherwise, add the "LM Tracking No." as a parcel of its own: Peek follows more than 5,500 carriers.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day the parcel goes out for delivery, while ECMS's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once Peek follows the parcel with the local carrier, it follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to ECMS Express yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes and help link. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags "No tracking update since …" and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from ECMS Express" linking to ECMS's Contact Us page. After three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same help link. Once Peek follows the parcel with a local carrier that has a help page, such as SpeedX, these links and the ••• menu's support link go to that carrier instead. It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" covers ECMS's customs step, `Return to origin`, the delivery run, `Available for pickup` and the delivery, not its flights or warehouse scans. Peek can't contact ECMS or the seller for you.
-
-## Questions about ECMS Express tracking
-
-### What is ECMS Express (易客满)?
-
-An international express and logistics company, founded in 2013, with its own branches in mainland China, Hong Kong, Singapore, the US, the UK, Europe, South Korea and Japan. Its Chinese site gives its company name as 天津易客满国际物流有限公司.
-
-### Where can I track an ECMS Express parcel?
-
-In the box above, or on ECMS's "Track Your Shipment" page at ecmsglobal.com, once you pass its picture check.
-
-### Who delivers ECMS Express parcels in my country?
-
-A local carrier that ECMS works with, which ECMS's tracker can name under "LM Provider". In the histories Peek's code holds, it's SpeedX in the US; for other countries, check that box or ask the seller.
-
-### What does "Shipment is tendering to third party carrier for final delivery" mean?
-
-ECMS is handing your parcel to the local carrier that delivers it, whose number can then show under "LM Tracking No." on ECMS's tracker. Peek shows "In transit".
-
-### Who do I contact about a missing ECMS Express parcel?
-
-The seller first: ECMS's FAQ sends recipients to the retailer for refunds and replacements, and only the shipper can claim from ECMS. For the delivery itself, ask the local carrier; ECMS lists phone numbers in the US, the UK and Australia.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick ECMS Express.
 
 :::sources
 - [ECMS Express: Home](https://www.ecmsglobal.com/en-us/home.html) – express for online shops

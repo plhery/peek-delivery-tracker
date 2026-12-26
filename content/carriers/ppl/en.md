@@ -76,41 +76,7 @@ PPL's English customer-service and contact-form pages list no recipient phone li
 
 ## Tracking PPL parcels with Peek
 
-[Peek](/) can't tell a PPL number from its 11 digits alone. Typed anywhere but the box on this page, an 11-digit number doesn't lead Peek to PPL by its shape alone when you look it up from outside Czechia (or when Peek knows no country): Peek asks other carriers whose rules fit and the tracking services, and asks PPL only if a tracking service names it.
-
-When you look up an 11-digit number starting with 2 to 9 from Czechia — or for any 11-digit number typed in the box on this page — Peek asks PPL straight away, together with any other carriers that fit (such as [GLS France](carrier:gls-fr) and PostLogistics; [GLS Germany](carrier:gls-de) and [GLS Switzerland](carrier:gls-ch) need a postcode, while [GLS Poland](carrier:gls-pl) and [GLS Austria](carrier:gls-at) come last). One exception: an 11-digit number from 072, 777, 778 or 780 that passes Old Dominion's check digit goes straight to Old Dominion, a US carrier; pick PPL with "Change" for it. If PPL alone knows it, Peek names PPL; if another carrier knows it too, you choose yours (the box doesn't make Peek favour PPL when several carriers know the number). Picked by hand with "Change" ("Change carrier" on a parcel already added), Peek accepts any 11 digits, or you can paste a ppl.cz tracking link carrying the shipment number, which Peek reads as PPL's. A dhl.com link with a PPL number won't work.
-
-Peek reads PPL's English statuses as written, with each scan's time shown in your device's time zone. It shows the expected delivery day while PPL gives one, the weight, the delivery time, and the Parcelshop or Parcelbox name and address while the parcel waits there and as "Picked up at" once collected. PPL gives no places for its scans. When PPL's reply links a partner abroad's tracker with the partner's number, Peek names that partner as the one delivering. It doesn't take SmartPIN codes.
-
-While PPL's own tracking answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day PPL scans it out for delivery, from 6 a.m. Czech time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
-
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to PPL yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also offers "Get help from PPL" (to PPL's Czech customer-service page; once Peek follows a partner abroad, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, the note with that link says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
-
-## Questions about PPL tracking
-
-### Can I track a PPL CZ parcel in English?
-
-Yes. Both [ppl.cz/en/track-a-shipment](https://www.ppl.cz/en) and PPL's help pages have English versions with English statuses, and Peek reads PPL's English history directly.
-
-### How long does PPL hold a parcel at a Parcelshop or Parcelbox?
-
-PPL holds parcels for 7 opening days at a Parcelshop (days the shop is closed don't count), up to 72 hours in a PPL Parcelbox (extendable in mojePPL by 2, 4 or 6 days up to 30 extra calendar days) and 48 hours in a third-party box or AlzaBox. Between 1 October and 31 January, PPL's terms allow shorter storage without extension, so check the deadline in your SMS or email.
-
-### What is the difference between a PPL Parcelshop and a Parcelbox?
-
-A Parcelshop is a staffed shop open during its store hours (and may lack a card terminal for cash on delivery). A Parcelbox is a 24/7 self-service locker that accepts card payments only and opens with your PIN.
-
-### Is there a PPL tracking app?
-
-Yes: mojePPL (Android and iOS) lists parcels linked to your email, redirects deliveries to a pickup point, sets a favourite pickup point, extends Parcelbox storage, pays cash on delivery online and shows your pickup PIN.
-
-### Is PPL the same as DHL, and how do I contact PPL?
-
-PPL CZ is a Czech carrier in DHL Group since 2006 with its own 11-digit tracker. Its English customer-service and contact-form pages list no recipient phone line: use the 24/7 chatbot on ppl.cz or the [Contact form](https://www.ppl.cz/en/contact-form) (including within 7 calendar days of delivery for damaged contents in an intact box).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick PPL.
 
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – 11-digit number, emails, change to a pickup point, missed delivery, holding times, cash on delivery, damage, complaints, fraud, chatbot

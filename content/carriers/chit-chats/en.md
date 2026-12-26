@@ -58,33 +58,7 @@ Official support channels published on [Chit Chats Contact Us](https://chitchats
 
 ## Track a Chit Chats parcel with Peek
 
-[Peek](/) checks Chit Chats automatically as the sole candidate when you enter a 10-character Chit Chats shipment ID (`K4N8V3T6R2` or `P7M3X9D5Q8`, invented) and shows "Chit Chats has this parcel." once Chit Chats confirms it; Peek also recognises pasted `chitchats.com/tracking/<10-char>` tracking links directly. If you ever need to choose Chit Chats manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "ChitChats" or "Chit Chats Express" finds it too).
-
-Peek reads Chit Chats' tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered"), the wording of Chit Chats' and the partner's scans, and each scan's town. It also shows the estimated delivery day, the weight in kilograms and the dimensions. The recipient's name shows under "Recipient" on your own parcel page, and the destination town can end your own map's route while the parcel is on its way; shared links show neither. When Chit Chats names a partner Peek knows, such as USPS or Canada Post, with the partner's tracking number (a USPS number without its ZIP routing prefix), Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Chit Chats' own scans come with an exact time. A partner's scan comes with a clock that Chit Chats labels as Pacific time but can be hours off it, so Peek dates it on its place's time zone (New York's for `NEW YORK, NY`, Toronto's for `TORONTO, ON`), a scan without a place on the zone of the scan beside it, or else on Vancouver's, and shows them all on your device's clock.
-
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day the tracker shows `Out for Delivery` or `Item out for delivery`, every 2 minutes from 6 a.m. on the newest scan's clock, while Chit Chats' tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Chit Chats' tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Chit Chats" link to Chit Chats' contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
-
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot file claims, edit addresses or contact Chit Chats or its partner carriers for you.
-
-## Questions about Chit Chats tracking
-
-### What does a Chit Chats tracking number look like?
-
-Chit Chats shipment IDs are 10 uppercase letters and digits (for example `K4N8V3T6R2` or `P7M3X9D5Q8`, invented). Once handed off, the parcel also gets a partner carrier code (such as USPS or Canada Post).
-
-### Who delivers a Chit Chats parcel to my door?
-
-A partner carrier delivers it, such as [USPS](carrier:usps) in the United States or [Canada Post](carrier:canada-post) in Canada. Chit Chats' tracker names the partner and gives its tracking number.
-
-### Why did my Chit Chats parcel pause after `Departed from Chit Chats facility`?
-
-Chit Chats' tracker doesn't give a reason. Its `In transit` is the hand-over to the partner carrier, and the partner's scans follow once it has scanned the parcel. If the estimated delivery time has passed, contact the seller.
-
-### Who should I contact if my Chit Chats parcel is missing?
-
-Contact the seller who sent the parcel. Per [chitchats.com/contact](https://chitchats.com/contact), Chit Chats' team can only advise the shipper, on account-related matters. Its toll-free line `1-844-842-8777` is for billing, branch inquiries and French support.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Chit Chats.
 
 :::sources
 - [Chit Chats: Official Website](https://chitchats.com/) – Canadian e-commerce shipping consolidator for US, Canadian and international postage

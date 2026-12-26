@@ -64,43 +64,7 @@ As read on 18 December 2026, Liccardi publishes these contact details on [liccar
 
 ## Track a Liccardi Express Courier parcel with Peek
 
-When you enter a 13-digit `660` barcode (`6604829173605`, invented), [Peek](/) shows "Checking tracking services…" and asks Liccardi Express Courier, together with [FedEx Poland](carrier:fedex-pl) or [Ukrposhta](carrier:ukrposhta) when the number passes their check digit; from India, South Korea, Bulgaria, Mexico or Russia, a carrier there whose numbers look the same may be asked too. Peek shows "Liccardi Express Courier has this parcel." once Liccardi's tracker confirms it. Tracking links from my.liccarditrasporti.com that carry the number name Liccardi Express Courier straight away ("Detected carrier").
-
-A 7- or 8-digit LDV (`48291736`, invented) points to no carrier on Peek's main page. Type it in the box on this page, which asks Liccardi Express Courier first, paste the tracking link, or tap "Change" while adding the parcel or "Change carrier" on its page and pick **Liccardi Express Courier** (searching `Liccardi Trasporti`, `Liccardi Express` or `F.lli Liccardi` finds it too). Peek can track only 7 or 8 digits, or 13 digits starting with `66`, at Liccardi Express Courier; for any other number it says "Liccardi Express Courier doesn’t issue numbers like this one".
-
-Filed under Liccardi Express Courier before its first scan, a parcel shows "Waiting for Liccardi Express Courier". If Liccardi still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Liccardi Express Courier yet."
-
-Peek reads Liccardi's tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), each scan and the branch. While Liccardi Express Courier's own tracker answers, "Open the Liccardi Express Courier website" opens the parcel on my.liccarditrasporti.com. Peek dates the scans on Italian time and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. It also shows the estimated delivery day when Liccardi gives one, the delivery time once delivered, and the summary status before the first parcel scan.
-
-When Liccardi gives another courier's waybill and Peek recognises that courier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the courier's name, and lists both numbers. For a shipment of several parcels, Peek merges repeated branch scans within a minute and keeps the shipment open until every parcel is delivered.
-
-While Liccardi Express Courier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Liccardi shows `CARICO VETTURA` (`51`), `CARICO VETTURA CONFERMATO` (`95`) or `IN CONSEGNA` (`52`), from 6 a.m. Italian time, those 10-minute checks speed up to every 2 minutes while Liccardi Express Courier answers without Peek opening its website in a browser, and to every 5 minutes after a check that had to open it. Once Peek has stored no new scan for 4 hours, the 2-minute checks slow to every 5 minutes, and all return to the regular pace after 8 hours.
-
-After 12 hours with only "Label created" or "Received by carrier", or two days without news, those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
-
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Liccardi Express Courier" link to Liccardi's recipient assistance and claims page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot release a *giacenza* hold, change a delivery address or contact Liccardi Express Courier for you.
-
-## Questions about Liccardi Express Courier tracking
-
-### What does a Liccardi tracking number look like?
-
-Liccardi identifies shipments with either a 13-digit label barcode starting with `66` (typically `660`, such as `6604829173605`, invented) or a 7- to 8-digit shipment number (*lettera di vettura* / LDV, such as `48291736`, invented). Both point to the same shipment.
-
-### What does `IN GIACENZA` mean on Liccardi tracking?
-
-`IN GIACENZA` (code `35`) means the parcel is held at a Liccardi branch after a missed delivery or address issue and requires release instructions (*svincolo giacenza*) from the sender. Contact your online shop first and submit updated delivery details or request branch pickup through [Assistenza / Reclami Destinatari](https://www.liccarditrasporti.com/assistenza-reclami-destinatari/).
-
-### Why does Liccardi show delivered when my parcel is in a locker?
-
-Liccardi's own progress bar treats locker drop-off (`SPEDIZIONE DEPOSITATA NEL LOCKER`, code `11`) as delivered before pickup. Peek maps locker, PUDO and *fermo deposito* scans to **"Ready for pickup"** until collection is scanned (`SPEDIZIONE RITIRATA DA LOCKER DAL DESTINATARIO`, code `12`).
-
-### How long does Liccardi Express Courier take to deliver in Italy?
-
-Liccardi advertises **24–48 hour** national delivery after pickup (statistically within **72 hours** across its full Italian network), with longer transit possible for remote areas (*località disagiate*) and seasonal peaks.
-
-### How do I contact Liccardi Express Courier customer service?
-
-Call the Italian toll-free *Numero Verde* `800 029 764` or `+39 081 5053642`, email `assistenzaclienti@liccarditrasporti.com`, or submit a recipient support request or dispute (*Contestazione Esito*) at [liccarditrasporti.com/assistenza-reclami-destinatari/](https://www.liccarditrasporti.com/assistenza-reclami-destinatari/).
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Liccardi Express Courier.
 
 :::sources
 - [Liccardi Express Courier: Official Website](https://www.liccarditrasporti.com/) – *F.lli Liccardi S.r.l.*, 20+ branches, 5.9M+ annual shipments, Casandrino (NA) HQ and contacts

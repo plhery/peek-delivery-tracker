@@ -65,7 +65,8 @@ The answer, its first sentence answering the question.
 - The page draws its title, its date and a box to track a parcel above the text, and the
   other carriers' pages below it: the text builds none of these.
 - Its last `## ` section is its questions: 3 to 5 `### ` headings, each ending with `?` (`;` in Greek, `？` in Chinese),
-  each answered below it. Search engines are told them as the page's questions and answers.
+  each answered below it. Search engines are told them as the page's questions and answers. The English pages on
+  trial in [`content/carriers-short.json`](../carriers-short.json) ask none.
 - It links another carrier's page by id as `[Planzer](carrier:planzer)`, which leads to
   that page in the page's language. The carrier must have a page in that language; a
   guide can link a carrier's page the same way. A page in a language with pages alone may

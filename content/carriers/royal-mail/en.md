@@ -91,35 +91,7 @@ As read on help.royalmail.com, internationaldistributionservices.com and the POS
 
 ## Tracking Royal Mail parcels with Peek
 
-[Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number (other than Parcelforce's `E…`, `CP` and `GI` prefixes, and the shared `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` codes) and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` or `#/tracking-results/` names Royal Mail at once with any of these numbers.
-
-Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window; after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Tracking services hold little of its history, so it can stay on its last status for hours.
-
-You see the status, each scan on a map with its place, the expected delivery day (with Royal Mail's time window when it gives one), the delivery time and the destination country. UK scans carry exact times, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Delivered lines read "Delivered". Other statuses keep Royal Mail's wording. When the result comes from Royal Mail's own site, "Open the Royal Mail website" opens the item on royalmail.com (or on the Royal Mail link you added it from); while only a tracking service has answered, the link opens that service's site instead. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
-
-A parcel from abroad with a postal number can be followed on Royal Mail once Royal Mail shows progress; an EMS item, whose number starts with `E`, is Parcelforce's to deliver, so Peek looks for it there. An item sent abroad keeps its `GB` number to the door: once Royal Mail names the destination country, Peek also asks that country's post, in more than 60 countries, and switches to it when it shows newer scans. When another carrier takes over the delivery, Peek follows that carrier's pace and limits instead. Redelivery, claims and paying a customs bill stay on Royal Mail's site.
-
-## Questions about Royal Mail tracking
-
-### How long does Royal Mail tracking take to update?
-
-There is no fixed interval: tracking updates only when the item receives its next scan, and Signed For 1st and 2nd Class items are scanned only on acceptance and delivery. Peek checks a Royal Mail parcel automatically about once an hour at most, including on delivery day.
-
-### What time does Royal Mail deliver parcels?
-
-Royal Mail aims to deliver by 4:30pm Monday to Saturday (except remote areas like the Highlands and Islands of Scotland), makes some scheduled parcel deliveries later in the evening and on Sundays (with geographical exceptions), and doesn't usually deliver on bank, public and local holidays.
-
-### What does "Due for Redelivery the Next Working Day" mean?
-
-Royal Mail attempted delivery while nobody was in and will bring the parcel again on its next round, which shows as a separate out-for-delivery scan. If it cannot be delivered, it waits at a Customer Service Point with the status `Available for Redelivery or Collection` for 18 calendar days, and a red 'Something for you' card tells you how to collect it or arrange a free redelivery.
-
-### Why does Royal Mail tracking show "Customs charges raised"?
-
-Import VAT or customs duty is due on an item from abroad, and Royal Mail adds its £8 handling fee. Royal Mail sends a 'Fee to pay' card and holds the parcel for 21 days from the card's date (pay within 19 days if paying online); if unpaid by then, it returns to the sender.
-
-### Why is my Royal Mail tracking number not found or showing "Sender preparing item"?
-
-Royal Mail may not recognise a new number before its first scan, and `Sender preparing item` or `We're expecting it` means the sender has announced the parcel without handing it over yet. If nothing appears after a day, ask the sender to confirm the number and dispatch.
+Paste the number in the box at the top of this page: [Peek](/) shows the status and the scans, and can notify you when something changes. If it names another carrier, press "Change" and pick Royal Mail.
 
 :::sources
 - [Royal Mail Help & Support: Contact us (Complaints & claims)](https://help.royalmail.com/s/contactsupport/complaintsclaims) – Customer Services phone 03457 740 740, opening times, Relay UK 18001 0345 266 0075, complaint webform 3-day response aim, Freepost address

@@ -194,13 +194,14 @@ enum DeliveryWidgetPicture: String, CaseIterable, Sendable {
 
     static let routes: [DeliveryWidgetPicture] = [.small, .half, .wide]
 
-    /// How far down a card Pip may stand on its route, as a share of the card's width: the card's words start under him.
-    /// None on a whole medium widget's, whose words stand beside him.
+    /// How far down a card Pip may stand on its route, as a share of the card's width: the card's words start under him,
+    /// but on a whole medium widget's, where they stand beside him.
     var pipFloor: Double? {
         switch self {
         case .small: 84.0 / 170
         case .half: 70.0 / 162
-        case .mark, .wide: nil
+        case .wide: 96.0 / 364
+        case .mark: nil
         }
     }
 

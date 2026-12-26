@@ -205,21 +205,12 @@ private struct ParcelCards: View {
         }
     }
 
-    /// The parcel fills the widget. A large one shows the card across its top, as tall as the route over the words, and
-    /// the parcel's last steps under it.
+    /// The parcel fills the widget. A large one shows the card across its top, and the parcel's last steps under it.
     private func one(_ only: Shown, route: DeliveryWidgetPicture) -> some View {
         Group {
             if size == .large {
-                GeometryReader { proxy in
-                    // The wide route is drawn 364 by 104 and fills the widget's width; the words start under it.
-                    let width = proxy.size.width + margins.leading + margins.trailing
-                    VStack(alignment: .leading, spacing: 12) {
-                        DeliveryWidgetCardView(parcel: only.parcel, card: only.card, art: only.art, shape: .wide,
-                                               marked: only.parcel.newUpdate == true)
-                            .frame(height: max(width * 104 / 364 + 40 - margins.top, 0))
-                        ParcelListSteps(steps: only.parcel.steps ?? [], card: only.card, now: now)
-                    }
-                }
+                DeliveryWidgetCardOverSteps(parcel: only.parcel, card: only.card, art: only.art, marked: only.parcel.newUpdate == true,
+                                            margins: margins, now: now)
             } else {
                 DeliveryWidgetCardView(parcel: only.parcel, card: only.card, art: only.art, shape: route,
                                        marked: only.parcel.newUpdate == true)
@@ -322,58 +313,6 @@ private struct ParcelListCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(listAccessibilityLabel(parcel, peekAiCopy))
         .widgetNewUpdateSaidFirst(parcel.newUpdate == true)
-    }
-}
-
-/// A parcel's last steps, the latest first, joined by a thread: each step's words, its time, and its place.
-private struct ParcelListSteps: View {
-    let steps: [DeliveryWidgetStep]
-    let card: DeliveryWidgetCard
-    let now: Date
-
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        let ink = DeliveryWidgetCardColors.color(card.ink, scheme)
-        let shown = Array(steps.prefix(DeliveryWidgetSelection.steps))
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(shown.enumerated()), id: \.offset) { index, step in
-                HStack(alignment: .top, spacing: 10) {
-                    // The thread: a dot for each step, the latest filled in.
-                    VStack(spacing: 2) {
-                        Circle()
-                            .fill(index == 0 ? ink : ink.opacity(0.35))
-                            .frame(width: 7, height: 7)
-                            .padding(.top, 5)
-                        if index < shown.count - 1 {
-                            Capsule().fill(ink.opacity(0.22)).frame(width: 1.5).frame(maxHeight: .infinity)
-                        }
-                    }
-                    .frame(width: 7)
-                    VStack(alignment: .leading, spacing: 1) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(step.text)
-                                .font(.footnote.weight(index == 0 ? .semibold : .regular))
-                                .foregroundStyle(Color.primary)
-                                .lineLimit(1)
-                            Spacer(minLength: 4)
-                            Text(step.time(now: now, locale: locale))
-                                .font(.caption)
-                                .foregroundStyle(ink)
-                                .lineLimit(1)
-                                .fixedSize()
-                        }
-                        if let place = step.place {
-                            Text(place).font(.caption2).foregroundStyle(.widgetSecondary).lineLimit(1)
-                        }
-                    }
-                    .padding(.bottom, index < shown.count - 1 ? 9 : 0)
-                }
-                .accessibilityElement(children: .combine)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 

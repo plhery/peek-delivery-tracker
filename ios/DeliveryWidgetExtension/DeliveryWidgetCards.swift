@@ -113,6 +113,9 @@ struct DeliveryWidgetCardView: View {
     let shape: DeliveryWidgetPicture
     /// The status line starts with the dot for new updates, which the Parcels widget shows.
     var marked = false
+    /// The one face of a card over the parcel's steps, `width` wide inside its margins and as tall as its words under Pip
+    /// take. A card has none that fills its frame.
+    var overSteps: (face: Face, width: CGFloat)? = nil
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.peekAiCopy) private var peekAiCopy
@@ -132,16 +135,19 @@ struct DeliveryWidgetCardView: View {
 
     static func markHeight(_ shape: DeliveryWidgetPicture) -> CGFloat { shape == .half ? 13 : 15 }
 
+    /// How far under its mark the words of a card start where nothing keeps them lower.
+    private static let leastRoute: CGFloat = 4
+
     /// How far under its mark the words of a card `width` wide inside its margins start, for the parcel's name to keep off
     /// Pip: its line has a little room of its own over the letters.
     static func route(_ shape: DeliveryWidgetPicture, width: CGFloat) -> CGFloat {
-        guard let floor = shape.pipFloor else { return 4 }
+        guard let floor = shape.pipFloor else { return leastRoute }
         let margin: CGFloat = shape == .half ? 10 : 16
-        return max(4, (width + 2 * margin) * floor - margin - markHeight(shape) - 3)
+        return max(leastRoute, (width + 2 * margin) * floor - margin - markHeight(shape) - 3)
     }
 
     /// What a face of the card leaves out.
-    private struct Face {
+    struct Face: Hashable {
         var nameLines = 1
         var showsPeekAi = false
         var showsStatus = true
@@ -153,24 +159,35 @@ struct DeliveryWidgetCardView: View {
     /// for it (`dayAlone`) beside Peek AI's words, then those; the others' lines are shorter, then smaller. The day always
     /// shows, over the route if it must.
     var body: some View {
-        GeometryReader { proxy in
-            let dayStands = parcel.dayAlone == true && day != nil
-            let route = art.look(scheme).route == nil ? 4 : Self.route(shape, width: proxy.size.width)
-            ViewThatFits(in: .vertical) {
-                face(Face(nameLines: 2, showsPeekAi: true), under: route)
-                face(Face(showsPeekAi: true), under: route)
-                if dayStands, peekAi != nil { face(Face(showsPeekAi: true, showsStatus: false), under: route) }
-                face(Face(nameLines: 2), under: route)
-                face(Face(), under: route)
-                if dayStands { face(Face(showsStatus: false), under: route) }
-                face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: route)
-                face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: 4)
+        Group {
+            if let overSteps {
+                face(overSteps.face, under: route(width: overSteps.width))
+            } else {
+                GeometryReader { proxy in fitted(under: shape == .wide ? Self.leastRoute : route(width: proxy.size.width)) }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
         .widgetNewUpdateSaidFirst(marked)
+    }
+
+    private func route(width: CGFloat) -> CGFloat {
+        art.look(scheme).route == nil ? Self.leastRoute : Self.route(shape, width: width)
+    }
+
+    private func fitted(under route: CGFloat) -> some View {
+        let dayStands = parcel.dayAlone == true && day != nil
+        return ViewThatFits(in: .vertical) {
+            face(Face(nameLines: 2, showsPeekAi: true), under: route)
+            face(Face(showsPeekAi: true), under: route)
+            if dayStands, peekAi != nil { face(Face(showsPeekAi: true, showsStatus: false), under: route) }
+            face(Face(nameLines: 2), under: route)
+            face(Face(), under: route)
+            if dayStands { face(Face(showsStatus: false), under: route) }
+            face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: route)
+            face(Face(showsStatus: !dayStands, wrapsSmaller: true), under: Self.leastRoute)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     /// The mark, then the words at least `route` under it.
@@ -245,6 +262,100 @@ struct DeliveryWidgetCardView: View {
             NewUpdateDot(shown: marked).onFirstLine()
             line
         }
+    }
+}
+
+/// A parcel alone in a large widget: its card across the top, as tall as the route over a line of its name and one of its
+/// status, and taller where the name would stand on Pip; under it as many of the parcel's last steps as fit, the latest
+/// always.
+struct DeliveryWidgetCardOverSteps: View {
+    let parcel: DeliveryWidgetParcel
+    let card: DeliveryWidgetCard
+    let art: DeliveryWidgetCardArt
+    var marked = false
+    /// The widget's own, which the route is drawn under.
+    let margins: EdgeInsets
+    let now: Date
+
+    private struct Look: Hashable {
+        let face: DeliveryWidgetCardView.Face
+        let steps: Int
+    }
+
+    /// The name keeps its second line as long as the latest step shows.
+    private var looks: [Look] {
+        let steps = min(parcel.steps?.count ?? 0, DeliveryWidgetSelection.steps), least = min(steps, 1)
+        return (least...steps).reversed().map { Look(face: .init(nameLines: 2), steps: $0) }
+            + [Look(face: .init(), steps: least), Look(face: .init(wrapsSmaller: true), steps: least)]
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            // The wide route is drawn 364 by 104 and fills the widget's width.
+            let width = proxy.size.width + margins.leading + margins.trailing
+            ViewThatFits(in: .vertical) {
+                ForEach(looks, id: \.self) { look in
+                    VStack(alignment: .leading, spacing: 12) {
+                        DeliveryWidgetCardView(parcel: parcel, card: card, art: art, shape: .wide, marked: marked,
+                                               overSteps: (look.face, proxy.size.width))
+                            .frame(minHeight: max(width * 104 / 364 + 40 - margins.top, 0))
+                            .fixedSize(horizontal: false, vertical: true)
+                        DeliveryWidgetSteps(steps: Array((parcel.steps ?? []).prefix(look.steps)), card: card, now: now)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// A parcel's last steps, the latest first, joined by a thread: each step's words, its time, and its place.
+private struct DeliveryWidgetSteps: View {
+    let steps: [DeliveryWidgetStep]
+    let card: DeliveryWidgetCard
+    let now: Date
+
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let ink = DeliveryWidgetCardColors.color(card.ink, scheme)
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                HStack(alignment: .top, spacing: 10) {
+                    // The thread: a dot for each step, the latest filled in.
+                    VStack(spacing: 2) {
+                        Circle()
+                            .fill(index == 0 ? ink : ink.opacity(0.35))
+                            .frame(width: 7, height: 7)
+                            .padding(.top, 5)
+                        if index < steps.count - 1 {
+                            Capsule().fill(ink.opacity(0.22)).frame(width: 1.5).frame(maxHeight: .infinity)
+                        }
+                    }
+                    .frame(width: 7)
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(step.text)
+                                .font(.footnote.weight(index == 0 ? .semibold : .regular))
+                                .foregroundStyle(Color.primary)
+                                .lineLimit(1)
+                            Spacer(minLength: 4)
+                            Text(step.time(now: now, locale: locale))
+                                .font(.caption)
+                                .foregroundStyle(ink)
+                                .lineLimit(1)
+                                .fixedSize()
+                        }
+                        if let place = step.place {
+                            Text(place).font(.caption2).foregroundStyle(.widgetSecondary).lineLimit(1)
+                        }
+                    }
+                    .padding(.bottom, index < steps.count - 1 ? 9 : 0)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 

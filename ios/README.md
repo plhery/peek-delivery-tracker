@@ -241,10 +241,10 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   server wrote it.
 - **The widget**, Parcels, lists the parcels on their way and those delivered in the last day, its design chosen by
   how many there are (`DeliveryWidgetList.design`): up to one, two or three for a small, medium or large widget as
-  their cards from the app's list, the list's Next up first (a large one with a single parcel adds its last four
-  steps); up to twice that as passes in the carriers' colours; more as rows under the list's sections, each marked
-  with its carrier's truck, a parcel needing the reader in the warning colour. The rows are as many as fit, in
-  smaller type before one is left out (`DeliveryWidgetList.layouts`); a last line, after the last row shown, counts
+  their cards from the app's list, the list's Next up first (a large one with a single parcel adds as many of
+  its last four steps as fit); up to twice that as passes in the carriers' colours; more as rows under the list's
+  sections, each marked with its carrier's truck, a parcel needing the reader in the warning colour. The rows are
+  as many as fit, in smaller type before one is left out (`DeliveryWidgetList.layouts`); a last line, after the last row shown, counts
   the others. Passes show only where every one fits; where two cannot stand one above the other, at larger text or
   in a shorter widget, the parcels are rows, in a medium widget down one column without headings before one is left
   out (`DeliveryWidgetList.fits`). The small widget, unless it shows a single parcel, and that line open the list
@@ -272,9 +272,9 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   puts it on lines of its own, in smaller type if it must; a row, and a card without that room, keeps the day only
   for a parcel the carrier has that needs nothing of the reader (`dayAlone`): "At customs" stays. A row's day goes
   without its hours before it takes two lines or three, and a stage takes its shorter words (`widget.stage.*`). A card's
-  words start under Pip, who never stands lower than `DeliveryWidgetPicture.pipFloor`. A parcel
-  out for delivery leads the widgets and Siri's answer until its round ends, at midnight on the carrier's clock, then
-  waits among the others, its row saying "In transit" until a scan comes. The widget's timeline has an entry at those midnights, at the end of each round, and at
+  words start under Pip, who never stands lower than `DeliveryWidgetPicture.pipFloor`; on a wide card with no steps
+  under it they stand beside him. A parcel out for delivery leads the widgets and Siri's answer until its round ends, at
+  midnight on the carrier's clock, then waits among the others, its row saying "In transit" until a scan comes. The widget's timeline has an entry at those midnights, at the end of each round, and at
   the midnight after each step, whose time then names its weekday. When the time zone changes, the app words the
   days again for the new zone's midnights and reloads the widgets.
 - **The delivery email** belongs to the account, not the device. Settings › Notifications

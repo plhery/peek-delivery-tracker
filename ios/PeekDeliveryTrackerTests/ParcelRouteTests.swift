@@ -1210,4 +1210,70 @@ extension ParcelRouteTests {
             }
         }
     }
+
+    /// A parcel alone in a large widget: whatever its name and the text's size, the name starts under Pip, who stands on
+    /// the route down to its `floor`, and the latest step shows whole under the card.
+    @MainActor func testTheNameOverTheStepsStartsUnderPip() throws {
+        let folder = try XCTUnwrap(Bundle.main.builtInPlugInsURL?.appending(path: "DeliveryWidgetExtension.appex/\(DeliveryWidgetSample.folderName)"))
+        let sample = try XCTUnwrap(DeliveryWidgetSample.snapshot(languageCode: "en", in: folder)?.parcels.first)
+        let card = try XCTUnwrap(sample.card)
+        let art = try XCTUnwrap(DeliveryWidgetCardArt(card, route: .wide, in: folder))
+        let frame = DeliveryWidgetPictures.frame(of: .wide)
+        let now = try XCTUnwrap(Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date()))
+        let margin: CGFloat = 16, scale: CGFloat = 2, below: CGFloat = 300
+        let sizes = [CGSize(width: 292, height: 311), CGSize(width: 338, height: 354), CGSize(width: 364, height: 382)]
+        let names = ["Belgian chocolate 🍫", "Handmade Belgian chocolates for Grandma's birthday party 🍫", "شوكولاتة بلجيكية مصنوعة يدويا لعيد ميلاد الجدة 🍫"]
+
+        /// The widget's words as rows of pixels, with room under it for those that would run out of it.
+        func rows(_ name: String, latest: String, place: String, peekAi: String?, size: CGSize, type: DynamicTypeSize) throws -> [Data] {
+            var parcel = DeliveryWidgetParcel(id: sample.id, label: name, carrier: sample.carrier, trackingNumber: sample.trackingNumber,
+                                              detail: "expected tomorrow – Wed 30 Dec", isOutForDelivery: false, card: card, stage: sample.stage, dayAlone: true)
+            parcel.day = "expected by Wed 30 Dec"
+            parcel.peekAi = peekAi
+            parcel.steps = [DeliveryWidgetStep(at: now, text: latest, place: place)] + (1...3).map {
+                DeliveryWidgetStep(at: now.addingTimeInterval(Double($0) * -86_400), text: "Arrived at a sorting centre", place: "Basel, Switzerland")
+            }
+            let insets = EdgeInsets(top: margin, leading: margin, bottom: margin, trailing: margin)
+            let view = DeliveryWidgetCardOverSteps(parcel: parcel, card: card, art: art, margins: insets, now: now)
+                .padding(insets)
+                .frame(width: size.width, height: size.height)
+                .padding(.bottom, below)
+                .background(Color.white)
+                .environment(\.locale, Locale(identifier: "en"))
+                .environment(\.colorScheme, .light)
+                .environment(\.dynamicTypeSize, type)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = scale
+            let image = try XCTUnwrap(renderer.cgImage)
+            var pixels = Data(count: image.width * image.height * 4)
+            try pixels.withUnsafeMutableBytes { bytes in
+                let context = try XCTUnwrap(CGContext(
+                    data: bytes.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
+                    space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            }
+            return (0..<image.height).map { pixels.subdata(in: $0 * image.width * 4..<($0 + 1) * image.width * 4) }
+        }
+
+        for size in sizes {
+            for type in [DynamicTypeSize.large, .xxxLarge, .accessibility5] {
+                for peekAi in [nil, "by 16:00"] {
+                    // A name written smaller to fit has half a point less room over its letters.
+                    let floor = Int(((size.width * frame.floor / frame.size.width - 1) * scale).rounded(.down))
+                    let short = try rows("Mug", latest: "Out for delivery", place: "Zürich", peekAi: peekAi, size: size, type: type)
+                    for name in names {
+                        let place = "\(name), \(size.width) by \(size.height), \(type), Peek AI \(peekAi ?? "none")"
+                        let shown = try rows(name, latest: "Out for delivery", place: "Zürich", peekAi: peekAi, size: size, type: type)
+                        XCTAssertNil(zip(shown.prefix(floor), short).enumerated().first { $1.0 != $1.1 }.map { "\(CGFloat($0.offset) / scale) pt" },
+                                     "The name stands on the route: \(place)")
+                        // The latest step's place, its last line, is there and inside the widget.
+                        let moved = try rows(name, latest: "Out for delivery", place: "Bern", peekAi: peekAi, size: size, type: type)
+                        let changed = zip(shown, moved).enumerated().filter { $1.0 != $1.1 }.map(\.offset)
+                        XCTAssertGreaterThan(changed.first ?? 0, floor, "No latest step: \(place)")
+                        XCTAssertLessThanOrEqual(CGFloat(changed.last ?? .max) / scale, size.height, "The latest step runs out of the widget: \(place)")
+                    }
+                }
+            }
+        }
+    }
 }

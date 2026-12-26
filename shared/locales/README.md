@@ -14,7 +14,9 @@ all web and iOS copy.
   a key without them, unless only an iPhone or an iPad shows it.
 - The Android app reads a `<key>.android` variant instead, which names "this device" and
   Android's settings on every phone, foldable and tablet. The Android tests refuse a key the
-  app shows that names the iPhone, an Apple app or the iPhone's Home Screen without one.
+  app shows that names the iPhone, an Apple app or the iPhone's Home Screen without one. A thing of the
+  system's own is called as each system calls it: a passkey is *chave-passe*, *chave-senha*, ключ входа and
+  ключ допуску on Apple's, and *chave de acesso*, ключ доступа and ключ доступу on Android.
 
 **Tone.** Informal and concise. Spanish and `pt` are the European variants; Portuguese
 pages and emails declare `pt-PT`. Passport collectibles are postage stamps (sellos, selos, znaczki,
@@ -71,7 +73,7 @@ pages and emails declare `pt-PT`. Passport collectibles are postage stamps (sell
   отметка, a carrier a служба доставки (the курьер is the person), its depot a местный склад, a carrier's
   steps written ahead its плановый график, записано заранее, and Pip is Пип. Peek проверяет an order and
   читает only a page or a letter. The shops a reader buys from are магазины, as ваши магазины are shops one
-  runs. An estimate is вероятно, its likeliest hour вероятнее всего. Passkeys are ключи входа for Apple.
+  runs. An estimate is вероятно, its likeliest hour вероятнее всего.
 - **Chinese** is Simplified, says 你 and uses full-width punctuation, with a space between
   Chinese and Latin words or digits but none beside a placeholder that becomes Chinese. A 包裹
   has a 运单号 and waits at a 取件点 or in a 快递柜; a carrier is a 快递公司 (not 承运商), its depot a

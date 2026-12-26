@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Cada pocas horas mientras un pedido espera su número de seguimiento, una vez al día para pedidos nuevos.",
   "shopImport.bg.found": "Toca para elegir cuáles sigue Peek.",
   "shopImport.frameLine": "Peek nunca ve tu contraseña. Las llaves de acceso no funcionan aquí.",
+  "shopImport.frameLine.android": "Peek nunca ve tu contraseña. Las llaves de acceso no funcionan aquí.",
   "shopImport.checkLine": "Solo tú puedes responder a la verificación de {{shop}}.",
   "shopImport.loadFailed": "La página de {{shop}} no se ha cargado.",
   "shopImport.reload": "Recargar",

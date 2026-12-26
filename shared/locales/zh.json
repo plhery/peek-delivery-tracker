@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "有订单在等待运单号时每隔几小时一次，其余时候每天一次以查找新订单。",
   "shopImport.bg.found": "轻点以选择要在 Peek 中跟踪的包裹。",
   "shopImport.frameLine": "Peek 永远看不到你的密码。通行密钥在这里无法使用。",
+  "shopImport.frameLine.android": "Peek 永远看不到你的密码。通行密钥在这里无法使用。",
   "shopImport.checkLine": "只有你能完成 {{shop}} 的验证。",
   "shopImport.loadFailed": "{{shop}} 的页面没有加载出来。",
   "shopImport.reload": "重新加载",

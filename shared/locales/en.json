@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Every few hours while an order waits for its tracking number, once a day for new orders.",
   "shopImport.bg.found": "Tap to choose which ones Peek follows.",
   "shopImport.frameLine": "Peek never sees your password. Passkeys won’t work here.",
+  "shopImport.frameLine.android": "Peek never sees your password. Passkeys won’t work here.",
   "shopImport.checkLine": "Only you can answer {{shop}}’s check.",
   "shopImport.loadFailed": "{{shop}}’s page didn’t load.",
   "shopImport.reload": "Reload",

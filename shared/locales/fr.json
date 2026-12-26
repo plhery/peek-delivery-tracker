@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Plusieurs fois par jour tant qu’une commande attend son numéro de suivi, une fois par jour pour les nouvelles commandes.",
   "shopImport.bg.found": "Touche pour choisir ceux que Peek suit.",
   "shopImport.frameLine": "Peek ne voit jamais ton mot de passe. Les clés d’accès ne marchent pas ici.",
+  "shopImport.frameLine.android": "Peek ne voit jamais ton mot de passe. Les clés d’accès ne marchent pas ici.",
   "shopImport.checkLine": "Il n’y a que toi qui peux répondre à la vérification {{shop}}.",
   "shopImport.loadFailed": "La page {{shop}} ne s’est pas chargée.",
   "shopImport.reload": "Recharger",

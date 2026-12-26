@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Раз в несколько часов, пока заказ ждёт трек-номер, и раз в день, чтобы найти новые заказы.",
   "shopImport.bg.found": "Нажмите, чтобы выбрать, какие отслеживать в Peek.",
   "shopImport.frameLine": "Peek никогда не видит ваш пароль. Ключи входа здесь не работают.",
+  "shopImport.frameLine.android": "Peek никогда не видит ваш пароль. Ключи доступа здесь не работают.",
   "shopImport.checkLine": "Только вы можете пройти проверку {{shop}}.",
   "shopImport.loadFailed": "Страница {{shop}} не загрузилась.",
   "shopImport.reload": "Обновить",

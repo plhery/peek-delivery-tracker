@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Co kilka godzin, dopóki zamówienie czeka na numer śledzenia, raz dziennie w poszukiwaniu nowych zamówień.",
   "shopImport.bg.found": "Stuknij, aby wybrać, które Peek ma śledzić.",
   "shopImport.frameLine": "Peek nigdy nie widzi twojego hasła. Klucze dostępu tu nie działają.",
+  "shopImport.frameLine.android": "Peek nigdy nie widzi twojego hasła. Klucze dostępu tu nie działają.",
   "shopImport.checkLine": "Tylko ty możesz odpowiedzieć na weryfikację serwisu {{shop}}.",
   "shopImport.loadFailed": "Strona {{shop}} się nie wczytała.",
   "shopImport.reload": "Wczytaj ponownie",

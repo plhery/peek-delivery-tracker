@@ -1792,6 +1792,7 @@
   "shopImport.bg.detail": "Alle paar Stunden, solange eine Bestellung auf ihre Sendungsnummer wartet, einmal am Tag für neue Bestellungen.",
   "shopImport.bg.found": "Tippe, um auszuwählen, welche Peek verfolgen soll.",
   "shopImport.frameLine": "Peek sieht dein Passwort nie. Passkeys gehen hier nicht.",
+  "shopImport.frameLine.android": "Peek sieht dein Passwort nie. Passkeys gehen hier nicht.",
   "shopImport.checkLine": "Nur du kannst die Prüfung von {{shop}} beantworten.",
   "shopImport.loadFailed": "Die Seite von {{shop}} hat nicht geladen.",
   "shopImport.reload": "Neu laden",

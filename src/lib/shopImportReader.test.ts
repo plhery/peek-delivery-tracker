@@ -1000,7 +1000,7 @@ describe('the shop reader on eBay', () => {
         packages: [{
           order: '12-00000-00002', shipment: null, item: null, index: null,
           track: 'https://order.ebay.fr/ord/show?orderId=12-00000-00002&purchaseOrderId=0000000002&transactionId=0',
-          items: ['Lot de 3 bandes dessinées'], status: 'Livré',
+          items: ['Lot de 3 bandes dessinées'], status: 'Livré', stage: 'delivered',
         }],
       },
     ]);
@@ -1008,9 +1008,9 @@ describe('the shop reader on eBay', () => {
 
   it('reads the page a computer gets, which eBay also sends some phones: a card per order, with every item in its one package', () => {
     const answer = readEbay(ebayPage('orders-computer.html'), purchases);
-    const order = (number: string, track: string, items: string[], status: string) => ({
+    const order = (number: string, track: string, items: string[], status: string, more = {}) => ({
       order: number, nothing: false, items,
-      packages: [{ order: number, shipment: null, item: null, index: null, track, items, status }],
+      packages: [{ order: number, shipment: null, item: null, index: null, track, items, status, ...more }],
     });
 
     expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
@@ -1022,10 +1022,43 @@ describe('the shop reader on eBay', () => {
         placed: '2026-12-20',
       },
       {
-        ...order('12-00000-00004', 'https://order.ebay.fr/ord/show?orderId=12-00000-00004&purchaseOrderId=0000000004', ['Atlas routier'], 'Livré'),
+        ...order('12-00000-00004', 'https://order.ebay.fr/ord/show?orderId=12-00000-00004&purchaseOrderId=0000000004', ['Atlas routier'], 'Livré',
+          { stage: 'delivered' }),
         placed: '2026-12-03',
       },
     ]);
+  });
+
+  it('takes a package as delivered in the words its purchases page has for it, and no other status', () => {
+    const stage = (status: string) => (readEbay(ebayPage('orders-mobile.html').replace('>Livré<', `>${status}<`), purchases)
+      .orders as { packages: { stage?: string }[] }[])[1].packages[0].stage;
+
+    for (const status of ['Delivered', 'Combined shipping: Delivered.', 'Delivered on Wed, Dec 9', 'Zugestellt', 'Consegnato', 'Entregado', 'Dostarczono'])
+      expect(stage(status), status).toBe('delivered');
+    for (const status of ['Zugestellt am Mi, 9. Dez', 'Consegnato il 9 dic', 'Entregado el 9 dic', 'Livré le 9 déc.']) expect(stage(status), status).toBe('delivered');
+    // Brought to someone on its way (an authenticator, eBay's own hub), or a day still to come.
+    for (const status of ['Tracking available', 'Refunded', 'Delivery by Fri, Dec 18', 'Delivered to authenticator', 'Delivered by Fri, Dec 18',
+      'Livré d’ici le 18 déc.', 'Zugestellt bis Fr, 18. Dez']) expect(stage(status), status).toBeUndefined();
+  });
+
+  it('takes an order of several items as delivered once each of their boxes says so, as they share one Track page', () => {
+    const orders = (first: string, second: string) => {
+      const page = ebayPage('orders-mobile.html');
+      const from = page.indexOf('<div class="m-mweb-item-container">', page.indexOf('orderId=12-00000-00001'));
+      const box = page.slice(from, page.indexOf('</a>', from)).concat('</a>\n  </div>\n');
+      const two = [first, second].map((status, index) => box.replace('>Livré<', `>${status}<`)
+        .replace('transactionId=0', `transactionId=${index}`).replace('Lot de 3 bandes dessinées', `Item ${index}`)).join('');
+      return (readEbay(page.slice(0, from) + two + page.slice(from + box.length), purchases)
+        .orders as { order: string; items: string[]; packages: { items: string[]; stage?: string }[] }[])
+        .map(({ order, items, packages }) => ({ order, items, packages: packages.map((one) => ({ items: one.items, stage: one.stage })) }));
+    };
+    const both = ['Item 0', 'Item 1'];
+    const other = { order: '12-00000-00001', items: ['Objectif 50 mm f/1.8, d\'occasion'], packages: [{ items: ['Objectif 50 mm f/1.8, d\'occasion'], stage: undefined }] };
+
+    // The second item's card is no other order, one not shipped yet.
+    expect(orders('Livré', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: 'delivered' }] }]);
+    expect(orders('Livré', 'En cours de livraison')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
+    expect(orders('En cours de livraison', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
   });
 
   it('reads a computer\'s page without an order as an empty list, once what stands under the list is there', () => {

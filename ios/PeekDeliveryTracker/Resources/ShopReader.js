@@ -578,6 +578,8 @@
     var linkless = {};
     var seen = {};
     var boxes = {};
+    var holders = {};
+    var repeated = [];
     var count = 0;
     all(doc, rule.links).forEach(function (link) {
       if (count >= MOST_PACKAGES) return;
@@ -591,18 +593,22 @@
       var index = param(target, params.index);
       var key = [order, shipment || item || '', index || ''].join('/');
       var box = closest(link, rule.box);
+      var card = closest(link, rule.card);
+      var at = card ? cards.indexOf(card) : -1;
       var arrived = target !== named && ((rule.overview || {}).stage === 'delivered');
       // A package with a link in each of its items' boxes (a tile per item): one package, with every item.
       if (seen[key]) {
         if (arrived && !stageOfUpdate(seen[key].status)) seen[key].stage = 'delivered';
+        // One Track page for the whole order (eBay): it isn't all delivered while another item's box says anything else.
+        var line = !shipment && !index && box && boxes[key].indexOf(box) < 0 ? first(box, rule.status, 120) : null;
+        if (line && stageOfUpdate(line) !== 'delivered' && (!card || cardStage(card) !== 'delivered')) delete seen[key].stage;
+        if (at >= 0 && holders[key] && holders[key] !== orders[at] && (!orders[at].order || orders[at].order === order)) repeated.push(orders[at]);
         if (box && boxes[key].indexOf(box) < 0) boxes[key].push(box);
         itemsOf(box || link, MOST_PACKAGE_ITEMS).forEach(function (name) {
           if (seen[key].items.indexOf(name) < 0 && seen[key].items.length < MOST_PACKAGE_ITEMS) seen[key].items.push(name);
         });
         return;
       }
-      var card = closest(link, rule.card);
-      var at = card ? cards.indexOf(card) : -1;
       if (at >= 0 && orders[at].stage === 'cancelled') return;
       count += 1;
       var entry = at >= 0 ? orders[at] : linkless[order];
@@ -621,6 +627,7 @@
         status: first(box || card || link, rule.status, 120),
       };
       boxes[key] = box ? [box] : [];
+      holders[key] = at >= 0 ? entry : null;
       // Delivered, by its link, in the words the rules know a Track page's updates by or as its order's card says: the
       // apps go by it where the Track page says no stage, and open Amazon's last, if at all.
       var told = stageOfUpdate(seen[key].status) || (entry.stage === 'delivered' ? 'delivered' : null);
@@ -656,6 +663,8 @@
       var ended = done && index < cards.length && all(cards[index], rule.links).length === 0;
       entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order) || ended);
     });
+    // A card for another item of an order (eBay's phone page) is that order, not one that isn't shipped yet.
+    orders = orders.filter(function (entry) { return entry.packages.length > 0 || repeated.indexOf(entry) < 0; });
     var next = null;
     all(doc, rule.next).some(function (link) {
       var target = onSite(link.getAttribute('href'));

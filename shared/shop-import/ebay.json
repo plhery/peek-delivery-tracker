@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-24.1",
+  "version": "2026-12-27.1",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -263,7 +263,38 @@
       "number": [
         ".tracking-info-details"
       ],
-      "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$"
+      "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$",
+      "updateStages": {
+        "in_transit": [
+          "Delivered to",
+          "Delivered by",
+          "Combined shipping: Delivered to",
+          "Combined shipping: Delivered by",
+          "Livré à",
+          "Livré au",
+          "Livré d'ici",
+          "Livré entre",
+          "Livré avant",
+          "Zugestellt an",
+          "Zugestellt bis",
+          "Consegnato a",
+          "Consegnato al",
+          "Consegnato entro",
+          "Entregado a",
+          "Entregado al",
+          "Entregado en",
+          "Dostarczono do"
+        ],
+        "delivered": [
+          "Delivered",
+          "Combined shipping: Delivered",
+          "Livré",
+          "Zugestellt",
+          "Consegnato",
+          "Entregado",
+          "Dostarczono"
+        ]
+      }
     }
   }
 }

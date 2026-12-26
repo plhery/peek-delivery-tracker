@@ -209,6 +209,22 @@ describe('a scan as a viewer reads it', () => {
     expect(located('99999 Example Town', 'DE')).toBe('99999 Example Town');
   });
 
+  it('leaves the postcode of the recipient\'s street out of a scan\'s words too', () => {
+    const read = (words: string, country?: string) => viewerScan({ ...scan('out_for_delivery', words),
+      ...(country ? { place: { latitude: 1, longitude: 1, precision: 'city', country, name: 'Example Town' } } : {}) })?.description;
+    expect(read('Out for delivery in Example Town,ZZ9 9ZZ ALL,UNITED KINGDOM')).toBe('Out for delivery in Example Town, ALL,UNITED KINGDOM');
+    expect(read('Sorted at the depot in Example Town, X9X 9X9.')).toBe('Sorted at the depot in Example Town.');
+    expect(read('出门投递【Example Post Office X9X9X9】')).toBe('出门投递【Example Post Office】');
+    expect(read('In delivery (ZZ9 9ZZ)')).toBe('In delivery');
+    // A ZIP Code keeps the five digits of its town, whether the scan has a place or not.
+    expect(read('Out for delivery, EXAMPLE TOWN,99999-9999 NY,USA')).toBe('Out for delivery, EXAMPLE TOWN,99999 NY,USA');
+    expect(read('In zustellung 9999 ZZ', 'NL')).toBe('In zustellung');
+    expect(viewerStatusText('Out for delivery in Example Town, ZZ9 9ZZ', 'out_for_delivery')).toBe('Out for delivery in Example Town');
+    // Another country's shape, a year before a word, and a town's own postcode.
+    for (const [words, country] of [['Example Town 9999 ZH', 'CH'], ['Gepland voor 2 december 2026 om 10:00', 'NL'], ['Example Town 99999 ', 'DE'],
+      ['Handed to DHL 00340000000000000000'], ['Flight XX9999 landed at T1, 2 pieces']] as const) expect(read(words, country)).toBe(words);
+  });
+
   it('gives an alert the place alone, as a viewer reads it', () => {
     expect(viewerLocation('Example Town, ZZ9 9ZZ')).toBe('Example Town');
     expect(viewerLocation('Example Town')).toBe('Example Town');

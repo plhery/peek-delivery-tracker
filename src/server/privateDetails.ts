@@ -243,10 +243,14 @@ function withoutContacts(text: string): string {
   return withoutPhones(withoutPersonalEmails(text));
 }
 
-/** A carrier's words as a viewer reads them: without a phone number or a person's e-mail address, which alone are no reason to lose them, and none (`''`) when they name the recipient or such a detail. */
-function viewerWords(text: string, values: readonly string[]): string {
+/**
+ * A carrier's words as a viewer reads them: without a phone number, a person's e-mail address or the postcode of the
+ * recipient's street, which alone are no reason to lose them, and none (`''`) when they name the recipient or such a
+ * detail. `country` is that of the scan's place.
+ */
+function viewerWords(text: string, values: readonly string[], country = ''): string {
   const words = withoutContacts(text);
-  return hasPrivateDeliveryDetails(text) || namesRecipient(words, values) ? '' : words;
+  return hasPrivateDeliveryDetails(text) || namesRecipient(words, values) ? '' : wordsWithoutStreetPostcode(words, country);
 }
 
 /** What the words of a parcel's handover read as on their own: the general rules know nothing of some a carrier's own map stages. */
@@ -274,7 +278,25 @@ const STREET_POSTCODES: Record<string, RegExp> = {
   US: /(?<=(?<!\d)\d{5})-\d{4}(?!\d)/g,
 };
 
+/**
+ * A scan's words without the postcode that leads to the recipient's street, as a place loses it
+ * (`withoutStreetPostcode`): some carriers write the town it goes to, with its postcode, into the sentence. The last
+ * digits of a ZIP Code are read anywhere, since a scan that names its place so often has none of its own, and a shape
+ * another country shares in capitals alone: a year before a word has the Netherlands'.
+ */
+function wordsWithoutStreetPostcode(text: string, country: string): string {
+  const shared = country === 'US' ? undefined : STREET_POSTCODES[country];
+  const cut = [STREET_POSTCODE, STREET_POSTCODES.US!, ...(shared ? [new RegExp(shared.source, 'g')] : [])]
+    .reduce((words, postcode) => words.replace(postcode, ''), text);
+  return cut === text ? text : cut.replace(/\s*[([【（][\s,]*[)\]】）]/g, '').replace(/[\s,]+(?=\s*[,.)\]】）])/g, '').replace(/ {2,}/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+}
+
 interface ViewerPlace { location: string | null; place: unknown }
+
+/** The country a scan's place is in, as its code; none (`''`) without one. */
+function countryOf(place: unknown): string {
+  return isRecord(place) && typeof place.country === 'string' ? place.country : '';
+}
 
 /**
  * A scan's place without the postcode that leads to the recipient's street: the rest of its words with its point,
@@ -284,7 +306,7 @@ function withoutStreetPostcode(location: string, place: unknown): ViewerPlace {
   const shared = Object.values(STREET_POSTCODES).some((postcode) => location.search(postcode) >= 0);
   if (!shared && location.search(STREET_POSTCODE) < 0) return { location, place };
   const point = isRecord(place) ? place : locatePlace(location);
-  const country = typeof point?.country === 'string' ? point.country : '';
+  const country = countryOf(point);
   const cut = [STREET_POSTCODE, STREET_POSTCODES[country]].reduce((text, postcode) => postcode ? text.replace(postcode, '') : text, location);
   if (cut === location) return { location, place };
   const rest = cut.replace(/[([【]\s*[)\]】]/g, '').split(',').map((part) => part.replace(/\s+/g, ' ').trim()).filter(Boolean).join(', ');
@@ -321,13 +343,14 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
  * to its sender (`tellsReturnHandover`), or whose words were a phone number alone, keeps its moment and stage and loses
  * its words (`''`): the apps name it by its stage, as a scan its carrier gave no words for. The common scan the replaced
  * words were (`template`) goes with them. One that gives a phone number beside other words, as a courier's, loses the
- * number, and a person's e-mail address reads "…" (`withoutContacts`). A place that names such a detail goes, with the point it was found at, and any other loses
+ * number, and a person's e-mail address reads "…" (`withoutContacts`); the postcode of the recipient's street goes
+ * too (`wordsWithoutStreetPostcode`). A place that names such a detail goes, with the point it was found at, and any other loses
  * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The owner reads every
  * scan as the carrier wrote it.
  */
 export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = []): T {
   const description = scan.stage === 'delivered' ? VIEWER_DELIVERY_DESCRIPTION
-    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values);
+    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values, countryOf(scan.place));
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   if (description === scan.description && !moved) return scan;
@@ -361,7 +384,7 @@ export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (
   });
 }
 
-/** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number or a person's e-mail address. */
+/** A carrier's status line as a viewer reads it: none for a parcel handed to its recipient or back to its sender, or one that names the recipient; without a phone number, a person's e-mail address or the postcode of a street. */
 export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = []): string | null {
   return text === null || stage === 'delivered' || tellsReturnHandover(text, stage) ? null : viewerWords(text, values) || null;
 }

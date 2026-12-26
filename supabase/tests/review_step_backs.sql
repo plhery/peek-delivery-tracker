@@ -57,6 +57,22 @@ from (values
   ('scheduled', 'la-poste', '2025-12-31T10:20:00Z', 'in_transit', '{"la-poste": "success"}')
 ) as checks (trigger, carrier, started_at, previous_stage, lookups);
 
+-- The earlier leg first, filed under its carrier, then the later one added automatic, whose first check asked that carrier
+-- too: the check is the later leg's, and the earlier one did not step back.
+insert into public.packages (id, user_id, tracking_number, carrier, current_stage, carrier_data)
+values ('39000000-0000-0000-0000-000000000209', '19000000-0000-0000-0000-000000000002', 'EXAMPLESTEP0209', 'la-poste',
+  'in_transit', '{"original_carrier": "colissimo", "original_package_id": "39000000-0000-0000-0000-000000000296"}');
+
+insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, started_at, previous_stage, outcome, completed_at, lookups)
+select '39000000-0000-0000-0000-000000000209', trigger, carrier, started_at::timestamptz, previous_stage, 'updated',
+  started_at::timestamptz + interval '1 minute', lookups::jsonb
+from (values
+  ('scheduled', 'colissimo', '2025-12-31T10:00:00Z', 'in_transit', '{"la-poste": "success"}'),
+  ('opened', 'colissimo', '2025-12-31T10:10:00Z', 'in_transit', '{"la-poste": "success"}'),
+  ('added', 'unknown', '2025-12-31T10:11:00Z', 'pending', '{"colissimo": "not_found", "la-poste": "success"}'),
+  ('scheduled', 'la-poste', '2025-12-31T10:30:00Z', 'in_transit', '{"la-poste": "success"}')
+) as checks (trigger, carrier, started_at, previous_stage, lookups);
+
 -- The same parcel added a second time, whose first check found it pending, then merged into the first (package_merges):
 -- the merge moved that check to the kept parcel. Each parcel's checks are read apart, the moved one's last ending at
 -- the stage its parcel had at the merge, and neither stepped back.

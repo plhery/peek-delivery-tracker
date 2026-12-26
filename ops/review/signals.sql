@@ -128,16 +128,19 @@ order by a.started_at desc;
 -- The stage a check saved is the next check's previous_stage, or the parcel's stage after its latest check. A check
 -- the fence refused (superseded) saved nothing and loaded a stage that may be stale: it is no step.
 -- A linked parcel holds the checks of the parcel merged into it (original_package_id), filed under its
--- original_carrier, or under no carrier while it asked that one (added automatic, its carrier found later): each
--- leg's checks are read apart, as the two parcels saved their own stages, and the merged leg's last check has no next
--- one. A handover in place records the parcel's own carrier as its original_carrier: one leg. A parcel that took in
--- the same parcel added twice (package_merges) holds the checks of the one it absorbed, read apart as well: their last
--- one saved the stage that parcel had at the merge.
+-- original_carrier, or under no carrier while it asked that one (added automatic, its carrier found later, so before
+-- any check filed under it: a later one is the other leg's, added automatic itself): each leg's checks are read apart,
+-- as the two parcels saved their own stages, and the merged leg's last check has no next one. A handover in place
+-- records the parcel's own carrier as its original_carrier: one leg. A parcel that took in the same parcel added twice
+-- (package_merges) holds the checks of the one it absorbed, read apart as well: their last one saved the stage that
+-- parcel had at the merge.
 with legs as (
   select a.*, p.current_stage, p.carrier as parcel_carrier,
          p.carrier_data ? 'original_package_id'
            and (a.configured_carrier is not distinct from p.carrier_data->>'original_carrier'
-             or (a.configured_carrier = 'unknown' and coalesce(a.lookups ? (p.carrier_data->>'original_carrier'), false)))
+             or (a.configured_carrier = 'unknown' and coalesce(a.lookups ? (p.carrier_data->>'original_carrier'), false)
+               and not exists (select from public.tracking_sync_attempts as filed where filed.package_id = a.package_id
+                 and filed.configured_carrier = p.carrier_data->>'original_carrier' and filed.started_at < a.started_at)))
            as merged_leg,
          absorbed.id as absorbed_id, absorbed.stage as absorbed_stage
   from public.tracking_sync_attempts as a
@@ -195,7 +198,9 @@ left join lateral (
   where b.package_id = back.package_id and (b.started_at, b.id) < (back.started_at, back.id) and b.outcome <> 'superseded'
     and (p.carrier_data ? 'original_package_id'
       and (b.configured_carrier is not distinct from p.carrier_data->>'original_carrier'
-        or (b.configured_carrier = 'unknown' and coalesce(b.lookups ? (p.carrier_data->>'original_carrier'), false))))
+        or (b.configured_carrier = 'unknown' and coalesce(b.lookups ? (p.carrier_data->>'original_carrier'), false)
+          and not exists (select from public.tracking_sync_attempts as filed where filed.package_id = b.package_id
+            and filed.configured_carrier = p.carrier_data->>'original_carrier' and filed.started_at < b.started_at))))
       = back.merged_leg
     and (select m.absorbed_id from private.package_merges as m
       where m.kept_id = b.package_id and m.snapshot->'attempts' ? b.id::text) is not distinct from back.absorbed_id

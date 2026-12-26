@@ -33,10 +33,10 @@ insert into public.notification_preferences (user_id, timezone, timezone_chosen,
 insert into public.tracking_events (package_id, provider_event_id, stage, description, location, occurred_at) values
   ('43200000-0000-4000-8000-000000000011', 'reminder:1', 'ready_for_pickup', 'Ready', 'Bern', now() - interval '3 days'),
   ('43200000-0000-4000-8000-000000000011', 'reminder:2', 'ready_for_pickup', 'Ready', 'Basel', now() - interval '2 days');
-insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, outcome, current_step, selected_stage, started_at, completed_at, anomaly_codes) values
-  ('43200000-0000-4000-8000-000000000011', 'scheduled', 'dhl', 'unchanged', 'complete', 'ready_for_pickup', now() - interval '20 minutes', now() - interval '19 minutes', '{}'),
-  ('43200000-0000-4000-8000-000000000011', 'reminder', 'dhl', 'waiting', 'complete', null, now() - interval '5 minutes', now() - interval '4 minutes', '{}'),
-  ('43200000-0000-4000-8000-000000000012', 'scheduled', 'dhl', 'unchanged', 'complete', 'ready_for_pickup', now() - interval '20 minutes', now() - interval '19 minutes', '{fallback_without_progress}');
+insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, source_carrier, outcome, current_step, selected_stage, started_at, completed_at, anomaly_codes) values
+  ('43200000-0000-4000-8000-000000000011', 'scheduled', 'dhl', 'dhl', 'unchanged', 'complete', 'ready_for_pickup', now() - interval '20 minutes', now() - interval '19 minutes', '{}'),
+  ('43200000-0000-4000-8000-000000000011', 'reminder', 'dhl', 'dhl', 'waiting', 'complete', null, now() - interval '5 minutes', now() - interval '4 minutes', '{}'),
+  ('43200000-0000-4000-8000-000000000012', 'scheduled', 'dhl', 'dhl', 'unchanged', 'complete', 'ready_for_pickup', now() - interval '20 minutes', now() - interval '19 minutes', '{fallback_without_progress}');
 
 insert into public.parcel_links (id, package_id, owner_key_hash, shared, gift) values
   ('reminderhnkA', '43200000-0000-4000-8000-000000000014', repeat('a', 64), true, false);
@@ -96,11 +96,35 @@ begin
   if reader.timezone is not null or reader.answered_at is not null then
     raise exception 'A zone never chosen, or an answer without the carrier''s progress, was taken: %', reader;
   end if;
-  update public.packages set carrier_data = carrier_data || '{"tracking_provider": "Example"}' where id = trainers;
-  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) is not null then
+  -- An answer counts by who gave it, whoever's data is saved: a universal provider's only once the carrier, which said
+  -- that the parcel waits, has given none for three hours.
+  insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, source_carrier, outcome, current_step, selected_stage, started_at, completed_at) values
+    (trainers, 'reminder', 'dhl', 'unknown', 'unchanged', 'complete', 'ready_for_pickup', now() - interval '3 minutes', now() - interval '2 minutes');
+  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) > now() - interval '18 minutes' then
     raise exception 'A provider''s answer was taken for the carrier''s';
   end if;
+  update public.packages set carrier_data = carrier_data || '{"tracking_provider": "Example"}' where id = trainers;
+  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) is distinct from now() - interval '19 minutes' then
+    raise exception 'The carrier''s answer was lost to a provider''s saved data';
+  end if;
   update public.packages set carrier_data = carrier_data - 'tracking_provider' where id = trainers;
+  -- An answer of the carrier with another stage is an answer too.
+  update public.tracking_sync_attempts set started_at = now() - interval '2 days', completed_at = now() - interval '2 days'
+    where package_id = trainers and source_carrier = 'dhl' and outcome = 'unchanged';
+  insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, source_carrier, outcome, current_step, selected_stage, started_at, completed_at) values
+    (trainers, 'scheduled', 'dhl', 'dhl', 'updated', 'complete', 'in_transit', now() - interval '61 minutes', now() - interval '1 hour');
+  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) is not null then
+    raise exception 'A provider''s answer counted within three hours of the carrier''s';
+  end if;
+  update public.tracking_sync_attempts set started_at = now() - interval '4 hours', completed_at = now() - interval '4 hours'
+    where package_id = trainers and selected_stage = 'in_transit';
+  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) is distinct from now() - interval '2 minutes' then
+    raise exception 'A carrier that stopped answering silenced the reminder';
+  end if;
+  update public.tracking_sync_attempts set selected_stage = 'in_transit' where package_id = trainers and source_carrier = 'dhl' and outcome = 'unchanged';
+  if (select r.answered_at from public.pickup_reminder_readers(true) r where r.package_id = trainers) is not null then
+    raise exception 'A provider''s answer counted for a carrier that never said that the parcel waits';
+  end if;
 
   -- By notification, once per parcel, to each browser and phone; the email that is on as well is not sent.
   if public.queue_pickup_reminder(trainers, null, tomorrow + 1, later, true) is not null then

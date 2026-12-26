@@ -2187,9 +2187,11 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
     its own: an account that gets the parcel's pickup as a notification gets a notification, else
     an email when its delivery email is on, never both. A parcel link's alert gets a notification,
     but for a gift's.
-  - The parcel's carrier is asked again half an hour before. Only its own answer, not a universal
-    provider's, that the parcel still waits sends the reminder; without one Peek asks again every
-    half hour until 20:00, then sends none.
+  - The parcel's carrier is asked again half an hour before. Its answer, or that of the partner
+    that delivers for it, that the parcel still waits sends the reminder; without one Peek asks
+    again every half hour until 20:00, then sends none. A universal provider's copy can be hours
+    behind: it counts only once the carrier, which said before that the parcel waits, has given no
+    answer for three hours.
   - A parcel its carrier gave a day or less to collect gets none, nor one added once the reminder
     was due. `pickup_reminders` keeps who was reminded: a last day that changes later brings no second one.
   - A reminder held by quiet hours, or by a phone that is off, is dropped when the last day begins.

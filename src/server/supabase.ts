@@ -460,7 +460,7 @@ export interface PickupReminderReader {
   joinedAt: number | null;
   /** When the parcel reached its pickup point. */
   readyAt: number | null;
-  /** When the carrier was last asked, in the last day, and last answered itself that the parcel waits. */
+  /** When a source was last asked, in the last day, and when an answer that counts last said that the parcel waits (`pickup_reminder_readers`). */
   askedAt: number | null;
   answeredAt: number | null;
 }

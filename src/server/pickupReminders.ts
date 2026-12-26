@@ -49,10 +49,11 @@ export function reminderTimes(reader: Pick<PickupReminderReader, 'lastDay' | 'jo
  * else an email when it asked for the emails about its parcels; a parcel link's alert gets a notification
  * (`pickup_reminder_channel`, `link_alert_reminds`).
  *
- * The parcel's carrier is asked again just before, and only its own answer that the parcel still waits, less than 45
- * minutes old, sends the reminder: a parcel collected since, or whose carrier does not answer, gives none. One that
- * answers again by 20:00 still does. The database keeps who was reminded, so nobody is told twice, whatever the last
- * day becomes.
+ * The parcel's carrier is asked again just before, and only an answer that the parcel still waits, less than 45 minutes
+ * old, sends the reminder: a parcel collected since gives none, and one nobody answered for is asked about until 20:00.
+ * A universal provider's copy may be hours behind, so its answer counts only once the carrier, which said before that the
+ * parcel waits, has given none for three hours (`pickup_reminder_readers`). The database keeps who was reminded, so
+ * nobody is told twice, whatever the last day becomes.
  */
 export class PickupReminderService extends QueuedPushService {
   /** The emails about parcels, or null for a server that sends none. */

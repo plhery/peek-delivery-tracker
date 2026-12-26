@@ -1,8 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents } from '../types';
-import { resetReturningShown } from '../lib/returningShown';
-import { resetRoundOverShown } from '../lib/roundOverShown';
+import { resetShownToday } from '../lib/shownToday';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
 
@@ -22,7 +21,7 @@ const shown = (name = 'parcel-to-point-shown') => tracked.mock.calls.filter(([ac
 const page = (values: Partial<ParcelWithEvents> = {}) => <ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
   onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />;
 
-beforeEach(() => { resetReturningShown(); resetRoundOverShown(); tracked.mockClear(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
 
 describe('a round its carrier says goes to a pickup point', () => {
   it('is said on the page, its steps included, and on the card, in place of "Out for delivery"', () => {

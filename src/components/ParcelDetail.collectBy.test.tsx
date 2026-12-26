@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetCollectByShown } from '../lib/collectByShown';
+import { resetShownToday } from '../lib/shownToday';
 import { isoDay, localizedCalendarDate } from '../lib/format';
 import type { ParcelWithEvents } from '../types';
 import { ParcelCard } from './ParcelCard';
@@ -23,8 +23,8 @@ const page = (values: Partial<ParcelWithEvents> = {}) => (
     onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />
 );
 
-beforeEach(() => { resetCollectByShown(); tracked.mockClear(); });
-afterEach(() => { resetCollectByShown(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
+afterEach(() => { resetShownToday(); });
 
 describe('the last day to collect a parcel waiting at its pickup point', () => {
   it('stands under the status on its page', () => {

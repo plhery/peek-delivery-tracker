@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetReturningShown } from '../lib/returningShown';
+import { resetShownToday } from '../lib/shownToday';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
@@ -22,8 +22,8 @@ const page = (values: Partial<ParcelWithEvents> = {}) => (
     onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />
 );
 
-beforeEach(() => { resetReturningShown(); tracked.mockClear(); });
-afterEach(() => { resetReturningShown(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
+afterEach(() => { resetShownToday(); });
 
 describe('a parcel on its way back to its sender', () => {
   it('says so on its page in place of its stage, since when, why and what to do', () => {

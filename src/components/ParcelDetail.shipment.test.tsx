@@ -8,7 +8,7 @@ import { carrierPages } from '../lib/carrierPages';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo, localizedCarrierUrl, parcelTrackingLinks } from '../lib/carriers';
 import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
-import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
+import { resetShownToday } from '../lib/shownToday';
 import { localizedCalendarDateTime } from '../lib/format';
 import { withoutPages } from '../test/carrierHelp';
 import type { ParcelWithEvents } from '../types';
@@ -305,7 +305,7 @@ describe('shipment details', () => {
   });
 
   it('says who can give the carrier the right address, and quotes the scan that asks', async () => {
-    resetDeliveryRequestShown();
+    resetShownToday();
     const counted = vi.spyOn(analytics, 'trackAction');
     onTestFinished(() => counted.mockRestore());
     const counts = (name: string) => counted.mock.calls.filter(([action]) => action === name);

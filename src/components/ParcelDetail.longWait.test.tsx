@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents } from '../types';
-import { resetReturningShown } from '../lib/returningShown';
+import { resetShownToday } from '../lib/shownToday';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
 
@@ -18,7 +18,7 @@ const shown = () => tracked.mock.calls.filter(([action]) => action === 'parcel-l
 const page = (values: Partial<ParcelWithEvents> = {}) => <ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
   onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />;
 
-beforeEach(() => { resetReturningShown(); tracked.mockClear(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
 
 it('says on the page since when the parcel waits and that it may have gone back, and counts it once', () => {
   const view = render(page());

@@ -4,7 +4,7 @@ import en from '../../shared/locales/en.json';
 import type { ParcelWithEvents } from '../types';
 import { translateMessage } from '../lib/messages';
 import { attentionLabel } from '../lib/parcelStatus';
-import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
+import { resetShownToday } from '../lib/shownToday';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
 
@@ -37,8 +37,8 @@ function show(values: Partial<ParcelWithEvents> = {}) {
     onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />);
 }
 
-beforeEach(() => { resetWrittenAheadShown(); tracked.mockClear(); });
-afterEach(() => { resetWrittenAheadShown(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
+afterEach(() => { resetShownToday(); });
 
 describe('a timeline its carrier wrote in advance', () => {
   it('stays at the label on the page, says the carrier posts a schedule, and shows the carrier’s steps open, greyed, in the history alone', () => {
@@ -112,7 +112,7 @@ describe('a timeline its carrier wrote in advance', () => {
     const unwritten = { ...stopped, events: [{ ...stopped.events[0]!, stage: 'registered' as const }], writtenAheadEvents: [] };
     expect(attentionLabel('stalled', unwritten, t, 'en-GB')).toBe(CARD);
     // Still checked on its own: no such line.
-    resetWrittenAheadShown();
+    resetShownToday();
     show();
     expect(screen.queryByText(STOPPED)).toBeNull();
   });

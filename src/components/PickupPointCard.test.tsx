@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { ApiPickupHours } from '../generated/apiContract';
-import { resetReturningShown } from '../lib/returningShown';
+import { resetShownToday } from '../lib/shownToday';
 import { PickupPointCard } from './PickupPointCard';
 
 const tracked = vi.hoisted(() => vi.fn());
@@ -13,7 +13,7 @@ const hours: ApiPickupHours = { time_zone: 'Europe/Paris', days: [
 ] };
 const counts = () => tracked.mock.calls.filter(([action]) => action === 'parcel-pickup-hours-shown').length;
 
-beforeEach(() => { resetReturningShown(); tracked.mockClear(); vi.useFakeTimers({ now: Date.parse('2026-10-09T16:58:30Z') }); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); vi.useFakeTimers({ now: Date.parse('2026-10-09T16:58:30Z') }); });
 afterEach(() => vi.useRealTimers());
 
 it('says when the point is open, keeps it true while the page is open, and counts it once', () => {

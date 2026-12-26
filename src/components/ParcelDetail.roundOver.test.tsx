@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents } from '../types';
-import { resetRoundOverShown } from '../lib/roundOverShown';
+import { resetShownToday } from '../lib/shownToday';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
 
@@ -26,8 +26,8 @@ function show(values: Partial<ParcelWithEvents> = {}) {
     onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />);
 }
 
-beforeEach(() => { resetRoundOverShown(); tracked.mockClear(); });
-afterEach(() => { resetRoundOverShown(); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
+afterEach(() => { resetShownToday(); });
 
 describe('a delivery round that is over with no delivery recorded', () => {
   it('names its day on the page and says no delivery was recorded, in place of the day it was expected', () => {

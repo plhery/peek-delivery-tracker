@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents, PeekAi } from '../types';
 import { SHOW_PEEK_AI_STORAGE_KEY } from '../lib/peekAi';
-import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
+import { resetShownToday } from '../lib/shownToday';
 import { ParcelDetail } from './ParcelDetail';
 
 const tracked = vi.hoisted(() => vi.fn());
@@ -24,8 +24,8 @@ function page(values: Partial<ParcelWithEvents> = {}) {
 }
 const arrival = () => document.querySelector<HTMLElement>('.detail__arrival')!;
 
-beforeEach(() => { resetPeekAiDoubtShown(); tracked.mockClear(); });
-afterEach(() => { resetPeekAiDoubtShown(); localStorage.removeItem(SHOW_PEEK_AI_STORAGE_KEY); });
+beforeEach(() => { resetShownToday(); tracked.mockClear(); });
+afterEach(() => { resetShownToday(); localStorage.removeItem(SHOW_PEEK_AI_STORAGE_KEY); });
 
 describe('the carrier’s day while the parcel has only its label', () => {
   it('is given as any other day, with no word on whose estimate it is', () => {

@@ -26,9 +26,7 @@ import { noteLink } from './deviceNotes';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
-import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
-import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
-import { resetDeliveryRequestShown } from '../lib/deliveryRequestShown';
+import { resetShownToday } from '../lib/shownToday';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
 // one with no page to type a number in, whatever the catalog gives them.
@@ -66,8 +64,7 @@ const freshness = () => document.querySelector<HTMLElement>('.peekp-fresh')!;
 const clipboard = (writeText: (text: string) => Promise<void>) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
 
 beforeEach(() => {
-  resetWrittenAheadShown();
-  resetPeekAiDoubtShown();
+  resetShownToday();
   mocks.read.mockReset();
   mocks.forget.mockReset().mockResolvedValue(undefined);
   mocks.addPostcode.mockReset();
@@ -835,7 +832,7 @@ describe('ParcelPage stages and troubles', () => {
     // A fresh visit, with no copy of the page kept from the first.
     cleanup();
     forgetAllRecents();
-    resetPeekAiDoubtShown();
+    resetShownToday();
     await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05', peekAi: { says: 'later', why: 'label', carrier_day: '2099-01-05', sure: 0.62 } }));
     expect(within(within(card()).getByText(/^Expected: /)).getByRole('img', { name: 'Peek AI: maybe later' })).toHaveTextContent('?');
     expect(screen.getByText('DHL hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.')).toBeVisible();
@@ -879,7 +876,7 @@ describe('ParcelPage stages and troubles', () => {
   });
 
   it('says who can give the carrier the right address, under what the carrier says, and counts it once a day', async () => {
-    resetDeliveryRequestShown();
+    resetShownToday();
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());
     const counts = (name: string) => counted.mock.calls.filter(([action]) => action === name);
@@ -1263,7 +1260,7 @@ describe('ParcelPage stages and troubles', () => {
   });
 
   it('links La Poste\'s page to pay the import charges while they are owed, wherever the number shows', async () => {
-    resetDeliveryRequestShown();
+    resetShownToday();
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());
     const shownCount = () => counted.mock.calls.filter(([action]) => action === 'parcel-import-charges-shown').length;

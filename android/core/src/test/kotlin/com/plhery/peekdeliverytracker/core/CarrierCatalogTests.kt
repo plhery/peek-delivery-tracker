@@ -3570,6 +3570,14 @@ class CarrierCatalogTests {
         assertEquals("C00HHA9999990001", CarrierCatalog.normalize("C0OHHA9999990001"))
         assertEquals("COOHHB9999990001", CarrierCatalog.normalize("COOHHB9999990001"))
         assertEquals("COOHHA999999000", CarrierCatalog.normalize("COOHHA999999000"))
+        // Evri's barcodes: an O among the digits is a zero, and the 1 of 1AA the letter I, only when the check digit asks for it.
+        assertEquals("H00RVA0538924343", CarrierCatalog.normalize("ho0rva0538924343"))
+        assertEquals("HO0RVA0538924344", CarrierCatalog.normalize("HO0RVA0538924344"))
+        assertEquals("H00ROA0538924343", CarrierCatalog.normalize("H00ROA0538924343"))
+        assertEquals("H00IAA2837885851", CarrierCatalog.normalize("h001 aa28 3788 5851"))
+        assertEquals("H001AA2837885852", CarrierCatalog.normalize("H001AA2837885852"))
+        assertEquals("H001AA2837885858", CarrierCatalog.normalize("H001AA2837885858"))
+        assertEquals("H001HA2837885851", CarrierCatalog.normalize("H001HA2837885851"))
         // A letter O typed after CAA in a JiaYou reference is its zero; anywhere else it stays as typed.
         assertEquals("JY99CAA0D999990001", CarrierCatalog.normalize("jy99 caaod 999990001"))
         assertEquals("GV99CAA0U999990001", CarrierCatalog.normalize("GV99CAAOU999990001"))

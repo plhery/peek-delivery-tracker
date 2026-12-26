@@ -2587,6 +2587,16 @@ class CarrierCatalog private constructor(
             }
             // A letter O typed after the C of an Evri UK barcode (C00HHA and ten digits) is one of its zeros.
             if (matches(compact, "^C[0O]{2}HHA[0-9]{10}$") && 'O' in compact.substring(1, 3)) return "C00" + compact.substring(3)
+            // Evri's H and T barcodes: a letter O in the second place or among the last ten digits is a zero, and the 1 of 1AA the
+            // letter I of the service code IAA, when the check digit fails as typed and holds with the other character.
+            if (matches(compact, "^[HT][0-9O][0-9A-Z]{4}[0-9O]{10}$") && !isValidEvriParcelNumber(compact)) {
+                val zero = compact.substring(0, 2).replace('O', '0') + compact.substring(2, 6) + compact.substring(6).replace('O', '0')
+                if (isValidEvriParcelNumber(zero)) return zero
+                if (matches(compact, "^[HT][0-9]{2}1AA[0-9]{10}$")) {
+                    val lettered = compact.substring(0, 3) + "I" + compact.substring(4)
+                    if (isValidEvriParcelNumber(lettered)) return lettered
+                }
+            }
             // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
             if (matches(compact, "^(?:JY|GV)[0-9]{2}CAAO[A-Z][0-9]{9}$")) return compact.substring(0, 7) + "0" + compact.substring(8)
             if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)

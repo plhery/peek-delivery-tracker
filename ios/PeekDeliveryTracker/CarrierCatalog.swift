@@ -3050,6 +3050,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         // A letter O typed after the C of an Evri UK barcode (C00HHA and ten digits) is one of its zeros.
         if matches(compact, pattern: "^C[0O]{2}HHA[0-9]{10}$"), compact.dropFirst().prefix(2).contains("O") { return "C00" + compact.dropFirst(3) }
+        // Evri's H and T barcodes: a letter O in the second place or among the last ten digits is a zero, and the 1 of 1AA the
+        // letter I of the service code IAA, when the check digit fails as typed and holds with the other character.
+        if matches(compact, pattern: "^[HT][0-9O][0-9A-Z]{4}[0-9O]{10}$"), !isValidEvriParcelNumber(compact) {
+            let zero = compact.prefix(2).replacingOccurrences(of: "O", with: "0") + compact.dropFirst(2).prefix(4)
+                + compact.suffix(10).replacingOccurrences(of: "O", with: "0")
+            if isValidEvriParcelNumber(zero) { return zero }
+            if matches(compact, pattern: "^[HT][0-9]{2}1AA[0-9]{10}$") {
+                let lettered = String(compact.prefix(3)) + "I" + compact.dropFirst(4)
+                if isValidEvriParcelNumber(lettered) { return lettered }
+            }
+        }
         // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
         if matches(compact, pattern: "^(?:JY|GV)[0-9]{2}CAAO[A-Z][0-9]{9}$") { return String(compact.prefix(7)) + "0" + compact.dropFirst(8) }
         if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }

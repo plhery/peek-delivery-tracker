@@ -669,7 +669,8 @@ enum ShopReading {
     /// added as a parcel whose page wasn't read is in Peek; another whose page wasn't read this time (past
     /// `mostTrackPages`, or it didn't answer) is left for the next read, and so is an order left with none. A package the
     /// shop gave a share link for (`shares`, by key) is on its way, with or without a number. One that goes back to the
-    /// shop, by its box or its Track page, is as one delivered: nothing of it is still to come.
+    /// shop, by its box or its Track page, is as one delivered: nothing of it is still to come. A Track page that says no
+    /// stage leaves the word to the orders page.
     ///
     /// A line deleted from Peek (`gone`, by key, which `added` is without) can be picked again but isn't ticked
     /// (`ShopPick.deleted`). Another package of its order, never in Peek itself, is new as any other while a package of
@@ -703,7 +704,8 @@ enum ShopReading {
                                         stage: box.goesBack ? .delivered : nil, items: items, reading: nil)
                     }
                     let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
-                    let over = box.goesBack || ended.contains(reading.trackingStage)
+                    let stage = reading.trackingStage ?? box.trackingStage
+                    let over = box.goesBack || ended.contains(stage)
                     let share = shares[box.key]
                     let kind: ShopPick.Kind
                     if let number, inPeek.contains(number) || added[box.key]?.parcel != nil {
@@ -720,7 +722,7 @@ enum ShopReading {
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
                         status: words ?? reading.text ?? box.status, stage: over ? .delivered : reading.trackingStage,
                         items: items, reading: read, share: share,
-                        arrived: kind == .delivered && (reading.trackingStage ?? box.trackingStage) == .delivered
+                        arrived: kind == .delivered && stage == .delivered
                     )
                 }
             }

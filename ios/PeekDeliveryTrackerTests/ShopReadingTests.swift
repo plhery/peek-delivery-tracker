@@ -271,6 +271,19 @@ final class ShopReadingTests: XCTestCase {
             stage: "returned", text: "Retourné", number: "1Z999AA10123456784", carrier: "UPS")], inPeek: [], shop: "Amazon")
         XCTAssertEqual(said.delivered.flatMap(\.picks).map(\.kind), [.delivered])
         XCTAssertEqual(said.delivered.flatMap(\.picks).map(\.arrived), [false])
+        // The orders page alone may say that one arrived: it is listed with its number, as delivered, and none without one
+        // is still to come. A Track page that says another stage is believed over it.
+        var over = self.box(5)
+        (over.stage, over.status) = ("delivered", "Completed")
+        func listed(_ stage: String?, number: String? = "RB000000001CN") -> ShopPickList {
+            ShopReading.pickList(listing([over]), readings: [over.key: ShopReaderParcel(
+                stage: stage, text: "Arrived at destination", number: number, carrier: "Swiss Post")], inPeek: [], shop: "AliExpress")
+        }
+        XCTAssertEqual(listed(nil).delivered.flatMap(\.picks).map(\.kind), [.delivered])
+        XCTAssertEqual(listed(nil).delivered.flatMap(\.picks).map(\.arrived), [true])
+        XCTAssertEqual(ShopReading.automatic(listed(nil), seen: []).count, 0)
+        XCTAssertEqual(listed(nil, number: nil).delivered.flatMap(\.picks).map(\.kind), [.nothing])
+        XCTAssertEqual(listed("in_transit").onTheWay.flatMap(\.picks).map(\.kind), [.onTheWay])
         // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
         var refunded = self.box(4)
         (refunded.returned, refunded.returnText) = ("refunded", "Remboursement effectué")

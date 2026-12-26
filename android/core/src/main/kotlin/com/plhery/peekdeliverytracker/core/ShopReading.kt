@@ -840,7 +840,7 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * wasn't read is in Peek; another whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is
  * left for the next read, and so is an order left with none. A package the shop gave a share link for ([shares], by
  * key) is on its way, with or without a number. One that goes back to the shop, by its box or its Track page, is as one
- * delivered: nothing of it is still to come.
+ * delivered: nothing of it is still to come. A Track page that says no stage leaves the word to the orders page.
  *
  * A line deleted from Peek ([gone], by key, which [added] is without) can be picked again but isn't ticked
  * ([ShopPick.deleted]). Another package of its order, never in Peek itself, is new as any other while a package of the
@@ -878,7 +878,8 @@ fun shopPickList(
                     )
                 }
                 val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
-                val over = box.goesBack || reading.trackingStage in ENDED
+                val stage = reading.trackingStage ?: box.trackingStage
+                val over = box.goesBack || stage in ENDED
                 val share = shares[box.key]
                 val kind = when {
                     number != null && (number in inPeek || added[box.key]?.parcel != null) -> ShopPick.Kind.InPeek
@@ -900,7 +901,7 @@ fun shopPickList(
                     items = items,
                     reading = read,
                     share = share,
-                    arrived = kind == ShopPick.Kind.Delivered && (reading.trackingStage ?: box.trackingStage) == TrackingStage.Delivered,
+                    arrived = kind == ShopPick.Kind.Delivered && stage == TrackingStage.Delivered,
                 )
             }
         }

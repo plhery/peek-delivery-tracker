@@ -1024,6 +1024,10 @@ Key server modules:
     nothing to add. Its Track page has no state of the shop's, so its stage comes from the
     words of its promise line (`read.track.updateStages`), matched as the line's first
     words.
+    A package is delivered too where the orders page says so, in the `delivered` words of its
+    order's status (`read.orders.stages`: a completed order on AliExpress) or in those of its
+    own line (`read.track.updateStages`: eBay): where the Track page says no stage, the apps
+    go by it, so a package that arrived long ago isn't added as one on its way.
   - The reader reads by page structure, link paths and the page's state, not by one
     language's words, so it reads any site in any display language. Days, months, the order
     of a date in numbers, the words after a number (年 月 日) and before or after noon come

@@ -861,6 +861,15 @@ class ShopReadingTests {
             listOf(ShopPick.Kind.Delivered to false),
             shopPickList(listing(third), mapOf(third.key to said), emptySet(), "Amazon").delivered.flatMap { it.picks }.map { it.kind to it.arrived },
         )
+        // The orders page alone may say that one arrived: it is listed with its number, as delivered, and none without one is
+        // still to come. A Track page that says another stage is believed over it.
+        val over = box(5).copy(stage = "delivered", status = "Completed")
+        fun listed(reading: ShopReaderParcel) = shopPickList(listing(over), mapOf(over.key to reading), emptySet(), "AliExpress")
+        val quiet = ShopReaderParcel(text = "Arrived at destination", number = "RB000000001CN", carrier = "Swiss Post")
+        assertEquals(listOf(ShopPick.Kind.Delivered to true), listed(quiet).delivered.flatMap { it.picks }.map { it.kind to it.arrived })
+        assertTrue(shopAutomatic(listed(quiet), emptySet()).isEmpty())
+        assertEquals(listOf(ShopPick.Kind.Nothing), listed(quiet.copy(number = null)).delivered.flatMap { it.picks }.map { it.kind })
+        assertEquals(listOf(ShopPick.Kind.OnTheWay), listed(quiet.copy(stage = "in_transit")).onTheWay.flatMap { it.picks }.map { it.kind })
         // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
         val refunded = box(4).copy(returned = "refunded", returnText = "Remboursement effectué")
         assertEquals(listOf("S4"), trackPlan(listing(refunded), now = now).open.shipments())

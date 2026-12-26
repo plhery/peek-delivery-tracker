@@ -3,7 +3,7 @@ title: Śledzenie Mainfreight: numery listów i statusy
 description: Śledź przesyłkę Mainfreight w Nowej Zelandii, Australii, USA lub Europie: formaty numerów, statusy po polsku, cło, reklamacje i Peek.
 slug: sledzenie-mainfreight
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight przewozi ładunki drogą lądową, lotniczą i morską. Katalog Peek przypisuje go do Nowej Zelandii (jego kraju macierzystego), Australii i Stanów Zjednoczonych; jego własny system śledzi też transport drogowy w Europie oraz ruch kontenerów. Aby śledzić przesyłkę lub duży towar wysłany przez Mainfreight, wklej numer listu od zlecającego w pole powyżej. Własna wyszukiwarka Mainfreight działa na www.mainfreight.com.
@@ -106,7 +106,7 @@ Skontaktuj się najpierw ze zlecającym przewóz: ze sklepem lub dostawcą przy 
 
 ## Śledzenie przesyłki Mainfreight w Peek
 
-Z Nowej Zelandii, Australii lub USA Peek przy 11 cyfrach pyta Mainfreight już w trakcie dodawania, równocześnie z GLS France, GLS Germany, GLS Switzerland i PostLogistics („Sprawdzanie usług śledzenia…”) i wskazuje Mainfreight, gdy tylko Mainfreight zna przesyłkę; jeśli zna ją kilku przewoźników, Peek prosi o wybór. Z innych krajów nie pyta Mainfreight automatycznie przy dodawaniu — wybierz go ręcznie.
+Z Nowej Zelandii, Australii lub USA Peek przy 11 cyfrach pyta Mainfreight już w trakcie dodawania, równocześnie z GLS France, GLS Germany, GLS Switzerland i PostLogistics („Sprawdzanie usług śledzenia…”) i wskazuje Mainfreight, gdy tylko Mainfreight zna przesyłkę; jeśli zna ją kilku przewoźników, Peek prosi o wybór. Z innych krajów pyta Mainfreight tylko wtedy, gdy wpiszesz numer w polu na tej stronie; w innych miejscach wybierz go ręcznie.
 
 Żaden inny format nie wskazuje Peek automatycznie na Mainfreight. Mimo to wklej numer: Peek obsługuje ponad 5500 przewoźników. Zmień przewoźnika i wybierz Mainfreight (przy 11 cyfrach pojawi się wśród pasujących, w pozostałych przypadkach wyszukaj po nazwie). Link do śledzenia Mainfreight (mainfreight.com/tracking z `trackingnumber=` lub mainfreight.com/track/…) z numerem od razu rozpoznaje Mainfreight („Wykryty przewoźnik”).
 

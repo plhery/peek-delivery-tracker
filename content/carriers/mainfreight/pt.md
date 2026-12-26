@@ -3,7 +3,7 @@ title: Rastreio Mainfreight: números de carga e estados
 description: Rastreia um envio Mainfreight na Nova Zelândia, Austrália, Estados Unidos ou Europa: números, estados em português, alfândega e Peek.
 slug: rastreio-mainfreight
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 A Mainfreight transporta carga por estrada, ar e mar. O catálogo do Peek lista-a para a Nova Zelândia (o seu país de origem), Austrália e Estados Unidos; o seu rastreio cobre ainda transporte rodoviário na Europa e movimentos de contentores. Para acompanhar carga ou um artigo volumoso enviado pela Mainfreight, cola na caixa acima o número fornecido por quem reservou o transporte. O rastreio oficial da Mainfreight fica em www.mainfreight.com.
@@ -106,7 +106,7 @@ Contacta primeiro quem reservou a carga: a loja ou fornecedor numa compra, ou a 
 
 ## Seguir um envio Mainfreight com o Peek
 
-A partir da Nova Zelândia, Austrália ou Estados Unidos, o Peek consulta a Mainfreight em números de 11 dígitos ao adicioná-los, ao mesmo tempo que a GLS France, a GLS Germany, a GLS Switzerland e a PostLogistics («A verificar serviços de seguimento…») e aponta a Mainfreight se só ela encontrar o envio; se várias o conhecerem, o Peek pede-te que escolhas. Noutros países não consulta a Mainfreight automaticamente ao adicionar: escolhe-a manualmente.
+A partir da Nova Zelândia, Austrália ou Estados Unidos, o Peek consulta a Mainfreight em números de 11 dígitos ao adicioná-los, ao mesmo tempo que a GLS France, a GLS Germany, a GLS Switzerland e a PostLogistics («A verificar serviços de seguimento…») e aponta a Mainfreight se só ela encontrar o envio; se várias o conhecerem, o Peek pede-te que escolhas. Noutros países, só consulta a Mainfreight se escreveres o número na caixa desta página; no resto do Peek, escolhe-a manualmente.
 
 Nenhum outro número indica Mainfreight automaticamente ao Peek. Cola-o na mesma: o Peek acompanha mais de 5500 transportadoras. Muda de transportadora e escolhe Mainfreight (em 11 dígitos surge entre as compatíveis; caso contrário pesquisa pelo nome). Uma ligação para o rastreio da Mainfreight (mainfreight.com/tracking com `trackingnumber=` ou mainfreight.com/track/…) com o número identifica logo a Mainfreight («Transportadora detetada»).
 

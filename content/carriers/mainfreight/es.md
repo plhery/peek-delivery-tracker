@@ -3,7 +3,7 @@ title: Seguimiento Mainfreight: números de carga y estados
 description: Sigue un envío Mainfreight en Nueva Zelanda, Australia, Estados Unidos o Europa: números, estados en español, aduanas, reclamaciones y Peek.
 slug: seguimiento-mainfreight
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight transporta carga por carretera, aire y mar. El catálogo de Peek lo lista para Nueva Zelanda (su país de origen), Australia y Estados Unidos; su rastreador cubre además carga terrestre en Europa y movimientos de contenedores. Para seguir un envío o artículo voluminoso con Mainfreight, pega el número de expedición facilitado por quien reservó el transporte en el campo de arriba. El rastreador oficial de Mainfreight está en www.mainfreight.com.
@@ -106,7 +106,7 @@ Contacta primero con quien contrató el transporte: la tienda o proveedor en un 
 
 ## Seguir un envío Mainfreight con Peek
 
-Desde Nueva Zelanda, Australia o Estados Unidos, Peek pregunta a Mainfreight sobre códigos de 11 dígitos al añadirlos, a la vez que a GLS France, GLS Germany, GLS Switzerland y PostLogistics («Comprobando servicios de seguimiento…») y muestra Mainfreight si solo su rastreador tiene el envío; si varios lo conocen, Peek te pide que elijas. Desde otros países no pregunta automáticamente a Mainfreight al añadirlo: elígelo manualmente.
+Desde Nueva Zelanda, Australia o Estados Unidos, Peek pregunta a Mainfreight sobre códigos de 11 dígitos al añadirlos, a la vez que a GLS France, GLS Germany, GLS Switzerland y PostLogistics («Comprobando servicios de seguimiento…») y muestra Mainfreight si solo su rastreador tiene el envío; si varios lo conocen, Peek te pide que elijas. Desde otros países solo pregunta a Mainfreight si escribes el número en el cuadro de esta página; en el resto de Peek, elígelo manualmente.
 
 Ningún otro formato indica Mainfreight automáticamente a Peek. Pégalo igualmente: Peek sigue más de 5.500 transportistas. Cambia de transportista y selecciona Mainfreight (con 11 dígitos aparece entre los compatibles; si no, búscalo por nombre). Un enlace al rastreador de Mainfreight (mainfreight.com/tracking con `trackingnumber=` o mainfreight.com/track/…) con el número señala Mainfreight al instante («Transportista detectado»).
 

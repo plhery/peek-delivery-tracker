@@ -3,7 +3,7 @@ title: Suivi Mainfreight : numéros de fret et statuts
 description: Suis un envoi Mainfreight en Nouvelle-Zélande, en Australie, aux États-Unis ou en Europe : numéros, statuts en français, douane et suivi dans Peek.
 slug: suivi-mainfreight
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight achemine du fret par route, air et mer. Le catalogue de Peek le répertorie pour la Nouvelle-Zélande (son pays d’origine), l’Australie et les États-Unis ; son outil de suivi couvre aussi le fret routier en Europe et les mouvements de conteneurs. Pour suivre un envoi ou un colis volumineux expédié par Mainfreight, colle le numéro d’expédition fourni par l’expéditeur dans le champ ci-dessus. Le suivi officiel de Mainfreight se trouve sur www.mainfreight.com.
@@ -106,7 +106,7 @@ Adresse-toi d’abord à celui qui a réservé le transport : la boutique ou le 
 
 ## Suivre un envoi Mainfreight avec Peek
 
-Depuis la Nouvelle-Zélande, l’Australie ou les États-Unis, Peek interroge Mainfreight sur un numéro à 11 chiffres lors de l’ajout, en même temps que GLS France, GLS Germany, GLS Switzerland et PostLogistics (« Vérification des services de suivi… ») et nomme Mainfreight si lui seul reconnaît l’envoi ; si plusieurs le connaissent, Peek te demande de choisir. Depuis les autres pays, Peek n’interroge pas Mainfreight automatiquement à l’ajout : sélectionne-le manuellement.
+Depuis la Nouvelle-Zélande, l’Australie ou les États-Unis, Peek interroge Mainfreight sur un numéro à 11 chiffres lors de l’ajout, en même temps que GLS France, GLS Germany, GLS Switzerland et PostLogistics (« Vérification des services de suivi… ») et nomme Mainfreight si lui seul reconnaît l’envoi ; si plusieurs le connaissent, Peek te demande de choisir. Depuis les autres pays, Peek n’interroge Mainfreight que si tu saisis le numéro dans le champ de cette page ; ailleurs dans Peek, sélectionne-le manuellement.
 
 Aucun autre format n’indique automatiquement Mainfreight à Peek. Colle tout de même la référence : Peek suit plus de 5 500 transporteurs. Change ensuite de transporteur et choisis Mainfreight (pour 11 chiffres il apparaît parmi les formats compatibles ; sinon recherche-le par son nom). Un lien vers le suivi Mainfreight (mainfreight.com/tracking avec `trackingnumber=` ou mainfreight.com/track/…) contenant le numéro identifie aussitôt Mainfreight (« Transporteur détecté »).
 

@@ -3,7 +3,7 @@ title: Tracciamento Mainfreight: codici merce e stati
 description: Traccia una spedizione Mainfreight in Nuova Zelanda, Australia, Stati Uniti o Europa: numeri, stati in italiano, dogana, reclami e Peek.
 slug: tracciamento-mainfreight
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight trasporta merci via strada, aria e mare. Il catalogo di Peek lo elenca per Nuova Zelanda (il suo paese d’origine), Australia e Stati Uniti; il suo tracker copre inoltre il trasporto stradale europeo e i movimenti container. Per tracciare merce o un collo voluminoso affidato a Mainfreight, incolla nel riquadro in alto il numero fornito da chi ha prenotato il trasporto. Il tracker ufficiale di Mainfreight è su www.mainfreight.com.
@@ -106,7 +106,7 @@ Rivolgiti prima a chi ha prenotato il trasporto: il negozio o fornitore per un o
 
 ## Tracciare una spedizione Mainfreight con Peek
 
-Da Nuova Zelanda, Australia o Stati Uniti, Peek interroga Mainfreight su codici di 11 cifre durante l’aggiunta, insieme a GLS France, GLS Germany, GLS Switzerland e PostLogistics («Verifica dei servizi di tracciamento…») e indica Mainfreight se solo Mainfreight trova la spedizione; se più corrieri la conoscono, Peek ti chiede di scegliere. Da altri paesi non interroga Mainfreight automaticamente all’aggiunta: selezionalo manualmente.
+Da Nuova Zelanda, Australia o Stati Uniti, Peek interroga Mainfreight su codici di 11 cifre durante l’aggiunta, insieme a GLS France, GLS Germany, GLS Switzerland e PostLogistics («Verifica dei servizi di tracciamento…») e indica Mainfreight se solo Mainfreight trova la spedizione; se più corrieri la conoscono, Peek ti chiede di scegliere. Da altri paesi interroga Mainfreight solo se scrivi il numero nel campo di questa pagina; nel resto di Peek, selezionalo manualmente.
 
 Nessun altro codice indica automaticamente Mainfreight a Peek. Incollalo comunque: Peek segue oltre 5.500 corrieri. Cambia poi corriere e seleziona Mainfreight (per 11 cifre appare tra i compatibili, altrimenti cercalo per nome). Un link al tracker di Mainfreight (mainfreight.com/tracking con `trackingnumber=` o mainfreight.com/track/…) con il numero individua subito Mainfreight («Corriere rilevato»).
 

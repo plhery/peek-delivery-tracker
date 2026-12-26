@@ -3,7 +3,7 @@ title: Suivi Hermes Einrichtungs-Service : meubles et RDV
 description: Suis une livraison Hermes Einrichtungs-Service (HES) : numéro, statuts allemands traduits, créneau de rendez-vous et contact du dépôt.
 slug: suivi-hermes-einrichtungs-service
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Hermes Einrichtungs-Service (HES) est la société du groupe Otto qui livre meubles, gros électroménager et articles volumineux en Allemagne avec un équipage de deux personnes qui les porte jusque chez toi sur rendez-vous. Tu suis ta commande sur myhes.de avec le numéro reçu par e-mail ou SMS de HES, ou dans l’e-mail d’expédition de la boutique. Tu peux aussi le coller dans le champ ci-dessus.
@@ -82,7 +82,7 @@ Contrairement à Hermes Germany qui n’envoie pas de SMS, HES en envoie bien : 
 
 ## Suivre une livraison Hermes Einrichtungs-Service avec Peek
 
-[Peek](/) reconnaît directement un numéro de bon de livraison HES de 19 chiffres au bon schéma (jour de l’année, 001 à 366, en positions 2–4, et `0000` en positions 11–14) et teste aussi HES sur un numéro correspondant de 21 chiffres (avec SEUR) ou de 17 chiffres (avec DHL eCommerce) ; en revanche, il n’interroge pas HES sur un *Kollinummer* de 20 chiffres. Si Peek affiche un autre transporteur ou aucun, utilise « Changer » (ou « Changer de transporteur » sur un colis déjà ajouté) et choisis Hermes Einrichtungs-Service pour interroger myhes.de sans code postal. Colle le numéro, pas un lien myhes.de.
+[Peek](/) reconnaît directement un numéro de bon de livraison HES de 19 chiffres au bon schéma (jour de l’année, 001 à 366, en positions 2–4, et `0000` en positions 11–14) et teste aussi HES sur un numéro correspondant de 21 chiffres (avec SEUR) ou de 17 chiffres (avec DHL eCommerce) ; en revanche, il n’interroge HES sur un *Kollinummer* de 20 chiffres que si tu le saisis dans le champ de cette page ou si un service de suivi désigne HES. Si Peek affiche un autre transporteur ou aucun, utilise « Changer » (ou « Changer de transporteur » sur un colis déjà ajouté) et choisis Hermes Einrichtungs-Service pour interroger myhes.de sans code postal. Colle le numéro, pas un lien myhes.de.
 
 Peek affiche le statut et l’historique en allemand tels que myhes.de les publie, le jour de livraison prévu avec son créneau horaire lorsqu’il est indiqué, la boutique ou le vendeur et l’heure de livraison. HES ne communiquant aucun lieu, rien n’apparaît sur la carte. Une commande annulée ou retournée s’affiche comme problème. Les horaires sont lus à l’heure allemande.
 

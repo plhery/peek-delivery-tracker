@@ -3,7 +3,7 @@ title: Rastreamento Slovak Parcel Service (SPS): status e Balíkovo
 description: Rastreie encomendas SPS na Eslováquia: códigos 703, status em eslovaco, armários Balíkovo, entregas não realizadas, pedidos de indenização e telefone da SPS.
 slug: slovak-parcel-service-tracking
 published: 2026-11-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 A Slovak Parcel Service (SPS) é uma transportadora eslovaca pertencente à [Austrian Post](carrier:austrian-post) desde 2002, que entrega encomendas de lojas em toda a Eslováquia na sua porta, em um armário Balíkovo ou em lojas parceiras. Seu número de rastreamento está no e-mail de envio da loja ou no SMS/e-mail da SPS: digite-o em sps-sro.sk ou cole na caixa acima.
@@ -82,7 +82,7 @@ Segundo sps-sro.sk:
 
 ## Rastreando uma encomenda SPS com o Peek
 
-O [Peek](/) conhece o formato da SPS — 14 dígitos começando por `703` — mas ele é compartilhado com DPD, SEUR, BRT, [Hermes Germany](carrier:hermes-de) e outras. Na Eslováquia, o Peek pergunta primeiro à SPS. Em outros países a SPS fica perto do fim da lista de compatíveis, então o Peek não a consulta ao adicionar nem na primeira verificação, podendo alcançá-la em checagens posteriores no primeiro mês. Se outra transportadora reivindicar o número ou nenhuma aparecer, toque em "Trocar" e selecione "Slovak Parcel Service" (buscar "SPS" encontra). Digite os 14 dígitos: o código de 16 dígitos da etiqueta não identifica a SPS. Um link sps-sro.sk com `shipment_id=` identifica a SPS independentemente do número; links mysps.sk não.
+O [Peek](/) conhece o formato da SPS — 14 dígitos começando por `703` — mas ele é compartilhado com DPD, SEUR, BRT, [Hermes Germany](carrier:hermes-de) e outras. Na Eslováquia ou na caixa desta página, o Peek pergunta primeiro à SPS. Em outros países, ele a consulta um pouco depois, se as redes DPD e as outras transportadoras consultadas antes não conhecerem o número. Se outra transportadora reivindicar o número ou nenhuma aparecer, toque em "Trocar" e selecione "Slovak Parcel Service" (buscar "SPS" encontra). Digite os 14 dígitos: o código de 16 dígitos da etiqueta não identifica a SPS. Um link sps-sro.sk com `shipment_id=` identifica a SPS independentemente do número; links mysps.sk não.
 
 Os horários da SPS não incluem fuso horário: o Peek interpreta no horário da Eslováquia e lista o histórico da própria SPS. Exibe status, depósito de cada leitura e peso; `Doručenie` conta como entregue. Não há data prevista de entrega; depósito em armário Balíkovo (`Uložený v balíkomate`) aparece com o local informado pela SPS.
 

@@ -3,7 +3,7 @@ title: Rastreamento Mainfreight: códigos de remessa e status
 description: Rastreie uma remessa Mainfreight na Nova Zelândia, Austrália ou EUA: formato dos códigos, significado dos status rodoviários, aéreos e marítimos e atrasos.
 slug: mainfreight-tracking
 published: 2026-11-27
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 A Mainfreight transporta cargas por rodovia, via aérea e marítima. O catálogo do Peek a lista para Nova Zelândia (seu país de origem), Austrália e Estados Unidos; o rastreador da empresa também cobre carga rodoviária na Europa e movimentação de contêineres. Para acompanhar um frete ou item grande vindo pela Mainfreight, cole na caixa acima o número de remessa (consignment number) fornecido por quem contratou o transporte. O rastreador da Mainfreight fica em www.mainfreight.com.
@@ -106,7 +106,7 @@ Procure primeiro quem contratou o frete: a loja ou fornecedor em um pedido, ou a
 
 ## Como rastrear uma remessa Mainfreight no Peek
 
-A partir da Nova Zelândia, Austrália ou Estados Unidos, ao colar 11 dígitos o Peek consulta a Mainfreight ao mesmo tempo que GLS France, GLS Germany, GLS Switzerland e PostLogistics ("Consultando serviços de rastreamento…"), escolhendo Mainfreight quando só o rastreador dela encontra a remessa; se mais de uma responder, você escolhe. De outros países, o Peek não consulta a Mainfreight ao adicionar o código: selecione-a como abaixo.
+A partir da Nova Zelândia, Austrália ou Estados Unidos, ao colar 11 dígitos o Peek consulta a Mainfreight ao mesmo tempo que GLS France, GLS Germany, GLS Switzerland e PostLogistics ("Consultando serviços de rastreamento…"), escolhendo Mainfreight quando só o rastreador dela encontra a remessa; se mais de uma responder, você escolhe. De outros países, o Peek só consulta a Mainfreight se você digitar o código na caixa desta página; no resto do Peek, selecione-a como abaixo.
 
 Qualquer outro formato não indica Mainfreight ao Peek. Cole mesmo assim — o Peek acompanha mais de 5.500 transportadoras — toque em "Trocar" e selecione Mainfreight (para 11 dígitos, ela aparece em "Compatível com este código"; nos demais casos, pesquise pelo nome). Em uma remessa já adicionada, use "Trocar transportadora". Um link do rastreador da Mainfreight (mainfreight.com/tracking com `trackingnumber=` ou mainfreight.com/track/…) identifica Mainfreight imediatamente ("Transportadora detectada").
 

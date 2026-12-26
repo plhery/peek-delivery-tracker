@@ -3,7 +3,7 @@ title: Hermes Einrichtungs-Service 追踪：家具大件派送与改期
 description: 追踪 Hermes Einrichtungs-Service（HES）德国大件家具与家电派送：单号查找、德语状态中文含义、预约改期及派送点联系。
 slug: hermes-einrichtungs-service-tracking
 published: 2026-11-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Hermes Einrichtungs-Service（HES）是 Otto 集团旗下在德国专门负责家具、大型家电及其他大件重货配送的公司，由两名派送员在约定日期将货物搬运进户。你可以使用 HES 邮件或短信中附带的单号，或商家发货邮件中的单号，在 myhes.de 查询配送进度，也可以将单号直接粘贴到上方输入框中。
@@ -80,7 +80,7 @@ Hermes Germany 不发送短信，但 HES 会发送短信，因此来自 HES 的�
 
 ## 使用 Peek 追踪 Hermes Einrichtungs-Service
 
-对于第 2 至 4 位为一年中某一天（001 至 366）、第 11 至 14 位为 `0000` 的 19 位送货单号，[Peek](/) 会直接只向 HES 查询。采用同样格式的 17 位单号也可能属于 DHL eCommerce，21 位单号也可能属于 SEUR，因此 Peek 会同时询问两边。Peek 不会向 HES 查询 20 位单件编号（Kollinummer）。如果 Peek 显示了其他承运商或未匹配到，请点“更换”（已添加的包裹点“更换快递公司”）并选择 Hermes Einrichtungs-Service，系统随即会直接在 myhes.de 查询且无需提供邮编。请粘贴单号本身，而不是 myhes.de 网页链接。
+对于第 2 至 4 位为一年中某一天（001 至 366）、第 11 至 14 位为 `0000` 的 19 位送货单号，[Peek](/) 会直接只向 HES 查询。采用同样格式的 17 位单号也可能属于 DHL eCommerce，21 位单号也可能属于 SEUR，因此 Peek 会同时询问两边。对于 20 位单件编号（Kollinummer），只有在本页输入框输入，或有追踪服务指出是 HES 时，Peek 才会向 HES 查询。如果 Peek 显示了其他承运商或未匹配到，请点“更换”（已添加的包裹点“更换快递公司”）并选择 Hermes Einrichtungs-Service，系统随即会直接在 myhes.de 查询且无需提供邮编。请粘贴单号本身，而不是 myhes.de 网页链接。
 
 Peek 会保留 HES 原始德语表述显示当前状态与历史记录，在 myhes.de 提供预约信息时显示计划派送日期及时间窗口，并显示售出商品的商家或经销商名称以及签收时间。由于 HES 不返回地点信息，地图上不会显示轨迹。已取消或已退回的订单会标记为异常状态。所有时间均按德国时间解析。
 

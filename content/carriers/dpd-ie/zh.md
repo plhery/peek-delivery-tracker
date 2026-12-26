@@ -3,7 +3,7 @@ title: DPD Ireland 快递追踪：状态含义、Pickup 自提点与客服
 description: 追踪爱尔兰 DPD Ireland 包裹：9 位追踪单号查找、英文状态含义、修改派送、Pickup 自提点、欧盟关税与客服联系方式。
 slug: dpd-ireland-tracking
 published: 2026-11-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 DPD Ireland 通过遍布爱尔兰全岛（含爱尔兰共和国与北爱尔兰）的 38 座分拨网点及位于阿斯隆（Athlone）的总部提供包裹派送服务。你可在 [DPD Ireland 追踪页面](https://www.dpd.ie/tracking/)输入单号查询包裹进度。单号位于 DPD 揽收包裹后发送给你的电子邮件中，通常也附在商家的发货通知邮件里。
@@ -82,7 +82,7 @@ DPD Ireland 联系页面未公布统一的客服电话或客服邮箱。
 
 来自境外 DPD 网络的扫描不附带时区，Peek 会按扫描所在地的当地时间解析，并与 DPD Ireland 的其余记录合并呈现。
 
-9 位或 10 位数字既符合 DPD Ireland，也符合其他承运商。在爱尔兰使用时，Peek 会自动询问 DPD Ireland，以及 TNT、Packeta 等其他承运商；在其他国家，只有在本页输入框中输入单号时才会询问。如果只有 DPD Ireland 认得这个单号，Peek 会直接标出 DPD Ireland。否则点击“更换”，在“符合这个单号”下选择“DPD Ireland”（搜索“Interlink Ireland”也能找到），或直接粘贴来自 www.dpd.ie/tracking/、track-my-parcel 页面或 tracking.dpd.ie 且带有 `consignmentNumber=` 的追踪链接，Peek 会立刻识别为 DPD Ireland。Peek 不会将 14 位 DPD 单号发送给 DPD Ireland 查询。
+9 位或 10 位数字既符合 DPD Ireland，也符合其他承运商。在爱尔兰使用时，Peek 会自动询问 DPD Ireland，以及 TNT、Packeta 等其他承运商；在其他国家，只有在本页输入框中输入单号时才会询问。如果只有 DPD Ireland 认得这个单号，Peek 会直接标出 DPD Ireland。否则点击“更换”，在“符合这个单号”下选择“DPD Ireland”（搜索“Interlink Ireland”也能找到），或直接粘贴来自 www.dpd.ie/tracking/、track-my-parcel 页面或 tracking.dpd.ie 且带有 `consignmentNumber=` 的追踪链接，Peek 会立刻识别为 DPD Ireland。14 位 DPD 单号只有在本页输入框中输入时，Peek 才会向 DPD Ireland 查询。
 
 ## 关于 DPD Ireland 物流查询的问题
 

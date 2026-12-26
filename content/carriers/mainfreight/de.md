@@ -3,7 +3,7 @@ title: Mainfreight Sendungsverfolgung: Nummern und Status
 description: Mainfreight Fracht in Neuseeland, Australien, den USA oder Europa verfolgen: Nummernformate, Status auf Deutsch, Zoll, Reklamation und Peek.
 slug: mainfreight-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight befördert Fracht per Lkw, Luft- und Seefracht. Peeks Katalog führt den Dienst für Neuseeland (seinen Heimatmarkt), Australien und die Vereinigten Staaten; sein Tracking deckt außerdem europäischen Straßengüterverkehr und Containerbewegungen ab. Um eine Fracht- oder Großsendung über Mainfreight zu verfolgen, füge die Sendungsnummer des Auftraggebers oben ein. Das eigene Tracking von Mainfreight liegt unter www.mainfreight.com.
@@ -106,7 +106,7 @@ Wende dich zuerst an den Auftraggeber der Fracht — bei einer Bestellung an Sho
 
 ## Mainfreight Sendung mit Peek verfolgen
 
-Aus Neuseeland, Australien oder den USA fragt Peek bei 11 Ziffern schon beim Hinzufügen bei Mainfreight an, gleichzeitig mit GLS France, GLS Germany, GLS Switzerland und PostLogistics („Tracking-Dienste werden geprüft…“) und nennt Mainfreight, wenn nur Mainfreight die Sendung kennt; kennen sie mehrere, lässt Peek dich wählen. Aus anderen Ländern fragt Peek Mainfreight beim Hinzufügen nicht automatisch ab: Wähle Mainfreight selbst aus.
+Aus Neuseeland, Australien oder den USA fragt Peek bei 11 Ziffern schon beim Hinzufügen bei Mainfreight an, gleichzeitig mit GLS France, GLS Germany, GLS Switzerland und PostLogistics („Tracking-Dienste werden geprüft…“) und nennt Mainfreight, wenn nur Mainfreight die Sendung kennt; kennen sie mehrere, lässt Peek dich wählen. Aus anderen Ländern fragt Peek Mainfreight nur, wenn du die Nummer im Feld auf dieser Seite eingibst; sonst wähle Mainfreight selbst aus.
 
 Andere Nummern verraten Peek nicht automatisch, dass sie zu Mainfreight gehören. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Wechsle dann den Paketdienst und wähle Mainfreight (bei 11 Ziffern steht es unter den passenden Diensten, sonst per Namenssuche). Ein Link zum Mainfreight-Tracking (mainfreight.com/tracking mit `trackingnumber=` oder mainfreight.com/track/…) mit der Nummer erkennt Mainfreight sofort („Erkannter Paketdienst“).
 

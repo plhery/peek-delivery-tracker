@@ -3,7 +3,7 @@ title: Ecoscooting Sendungsverfolgung: Status, Paketshops & Kontakt
 description: Ecoscooting-Paket in Spanien oder Portugal verfolgen: CNESP-, CNPRT- und 18-stellige Nummern, Statusmeldungen, Abholpunkte, Zustellversuche und Kontakt.
 slug: ecoscooting-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Ecoscooting ist ein spanischer Zustelldienst für Online-Bestellungen von grenzüberschreitenden Plattformen (wie [AliExpress](guide:aliexpress-orders) oder [SHEIN](guide:shein-orders)) und lokalen Händlern in **Spanien und Portugal**. In Deutschland, Österreich oder der Schweiz stellt Ecoscooting nicht zu – du triffst auf den Dienst, wenn du an eine Adresse auf der Iberischen Halbinsel oder auf den spanischen Inseln bestellst: Ecoscooting übernimmt dort ausschließlich die letzte Meile bis zur Haustür oder in einen Paketshop. Verfolge deine Sendung auf [ecoscooting.com](https://www.ecoscooting.com/) mit der Nummer aus den E-Mails von Ecoscooting oder füge sie direkt oben ein.
@@ -82,7 +82,7 @@ Im Impressum (*Aviso legal*) steht für Rückfragen und Beschwerden zusätzlich 
 
 ## Ecoscooting-Pakete mit Peek verfolgen
 
-[Peek](/) ordnet `CNESP`- und `CNPRT`-Nummern mit 20 Ziffern sofort Ecoscooting zu (und ergänzt ein weggelassenes `CN`, wenn das vollständige Muster dahintersteht) – ebenso die meisten 18-stelligen spanischen Etikettennummern aus Postleitzahl (`01`–`52`), `0000` und 9 Ziffern. Ausgenommen sind `3232…`-Nummern, bei denen Peek [bpost](carrier:bpost) und Ecoscooting zusammen abfragt, sowie `44…`-Nummern, die zu [Quickpac](carrier:quickpac) gehören. Bei einer SHEIN-Paketnummer (`C` oder `E`, sechsstelliges Datum und 8 Ziffern) fragt Peek bei Ecoscooting an und führt unter „Passt zu dieser Nummer“ auch [Paack](carrier:paack) auf. Andere 18-stellige Nummern fragt Peek nicht bei Ecoscooting ab (sie können zu [bpost](carrier:bpost), GLS Spain oder der [Schweizerischen Post](carrier:swiss-post) gehören): Tippe dann auf „Ändern“ und wähle Ecoscooting oder füge den Tracking-Link von `ecoscooting.com` ein.
+[Peek](/) ordnet `CNESP`- und `CNPRT`-Nummern mit 20 Ziffern sofort Ecoscooting zu (und ergänzt ein weggelassenes `CN`, wenn das vollständige Muster dahintersteht) – ebenso die meisten 18-stelligen spanischen Etikettennummern aus Postleitzahl (`01`–`52`), `0000` und 9 Ziffern. Ausgenommen sind `3232…`-Nummern, bei denen Peek [bpost](carrier:bpost) und Ecoscooting zusammen abfragt, sowie `44…`-Nummern, die zu [Quickpac](carrier:quickpac) gehören. Bei einer SHEIN-Paketnummer (`C` oder `E`, sechsstelliges Datum und 8 Ziffern) fragt Peek bei Ecoscooting an und führt unter „Passt zu dieser Nummer“ auch [Paack](carrier:paack) auf. Andere 18-stellige Nummern fragt Peek bei Ecoscooting nur ab, wenn du sie im Feld auf dieser Seite eingibst (sie können zu [bpost](carrier:bpost), GLS Spain oder der [Schweizerischen Post](carrier:swiss-post) gehören): Tippe sonst auf „Ändern“ und wähle Ecoscooting oder füge den Tracking-Link von `ecoscooting.com` ein.
 
 Meldet [Cainiao](carrier:cainiao) oder CACESA eine `CNESP`-/`CNPRT`-Nummer oder ein 18-stelliges Etikett, das Peek als Ecoscooting-Muster erkennt, verfolgt Peek die Sendung automatisch bei Ecoscooting weiter; sonstige 18-stellige Nummern nur, wenn Cainiao oder CACESA Ecoscooting als Zusteller nennt.
 

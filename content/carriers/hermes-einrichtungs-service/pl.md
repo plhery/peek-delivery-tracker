@@ -3,7 +3,7 @@ title: Śledzenie Hermes Einrichtungs-Service: meble i termin
 description: Śledź dostawę Hermes Einrichtungs-Service (HES): numer, niemieckie statusy po polsku, umawianie terminu, zmiana daty i kontakt do magazynu.
 slug: sledzenie-hermes-einrichtungs-service
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Hermes Einrichtungs-Service (HES) to spółka z grupy Otto, która dostarcza w Niemczech meble, duże AGD i inne gabaryty z dwuosobową ekipą wnoszącą towar do mieszkania w umówionym dniu. Dostawę sprawdzisz na myhes.de po numerze z e-maila lub SMS-a od HES albo z e-maila sklepu o wysyłce. Możesz też wkleić go w pole powyżej.
@@ -82,7 +82,7 @@ Hermes Germany nie wysyła SMS-ów, ale HES tak, więc wiadomość SMS od HES mo
 
 ## Śledzenie Hermes Einrichtungs-Service w Peek
 
-[Peek](/) rozpoznaje od razu 19-cyfrowy numer listu przewozowego HES zgodny ze wzorem (dzień roku, 001–366, na pozycjach 2–4, i `0000` na pozycjach 11–14) i sprawdza HES również dla pasującego numeru 21-cyfrowego (obok SEUR) lub 17-cyfrowego (obok DHL eCommerce); nie odpytuje natomiast HES o 20-cyfrowy *Kollinummer*. Jeśli Peek wskaże innego przewoźnika albo żadnego, użyj „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) i wybierz Hermes Einrichtungs-Service, a sprawdzi numer na myhes.de bez kodu pocztowego. Wklej sam numer, nie link myhes.de.
+[Peek](/) rozpoznaje od razu 19-cyfrowy numer listu przewozowego HES zgodny ze wzorem (dzień roku, 001–366, na pozycjach 2–4, i `0000` na pozycjach 11–14) i sprawdza HES również dla pasującego numeru 21-cyfrowego (obok SEUR) lub 17-cyfrowego (obok DHL eCommerce); o 20-cyfrowy *Kollinummer* pyta natomiast HES tylko wtedy, gdy wpiszesz go w polu na tej stronie lub gdy usługa śledzenia wskaże HES. Jeśli Peek wskaże innego przewoźnika albo żadnego, użyj „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) i wybierz Hermes Einrichtungs-Service, a sprawdzi numer na myhes.de bez kodu pocztowego. Wklej sam numer, nie link myhes.de.
 
 Peek pokazuje status i historię w niemieckim brzmieniu z myhes.de, planowany dzień dostawy z przedziałem godzinowym (gdy strona go podaje), nazwę sklepu oraz godzinę dostawy. HES nie przekazuje lokalizacji, więc na mapie nic się nie wyświetla i nie widać pozycji auta na żywo. Anulowane lub zwrócone zamówienie widnieje jako problem. Godziny są odczytywane w czasie niemieckim.
 

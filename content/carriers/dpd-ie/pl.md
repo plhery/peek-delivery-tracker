@@ -3,7 +3,7 @@ title: Śledzenie DPD Ireland: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD Ireland: 9-cyfrowy numer, znaczenie statusów, zmiana doręczenia, punkty Pickup, cło i kontakt z obsługą DPD Ireland.
 slug: sledzenie-dpd-ireland
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 DPD Ireland doręcza paczki na całej wyspie Irlandii, na Północy i Południu, z 38 oddziałów oraz centrali w Athlone. Aby sprawdzić przesyłkę, wpisz numer na [stronie śledzenia DPD Ireland](https://www.dpd.ie/tracking/). Numer znajduje się w e-mailu od DPD po odbiorze paczki oraz zazwyczaj w wiadomości z potwierdzeniem wysyłki ze sklepu.
@@ -82,7 +82,7 @@ Strony kontaktowe DPD Ireland nie publikują ogólnego numeru telefonu ani adres
 
 Skany z zagranicznych sieci DPD nie mają strefy czasowej: Peek odczytuje je według zegara miejsca skanu i łączy z resztą historii DPD Ireland.
 
-Numer 9- lub 10-cyfrowy pasuje do DPD Ireland, ale też do innych przewoźników. Z Irlandii Peek sam pyta DPD Ireland, razem z innymi, np. TNT lub Packetą; z innego kraju tylko wtedy, gdy wpiszesz numer w polu na tej stronie. Jeśli numer zna tylko DPD Ireland, Peek go wskaże. W przeciwnym razie naciśnij „Zmień” i wybierz DPD Ireland w „Pasują do numeru” (znajdzie go też wyszukiwanie Interlink Ireland) albo wklej link śledzenia z dpd.ie zawierający `consignmentNumber=` (z www.dpd.ie/tracking/, track-my-parcel lub tracking.dpd.ie), który od razu wskazuje DPD Ireland. O 14-cyfrowy numer DPD Peek nie pyta DPD Ireland.
+Numer 9- lub 10-cyfrowy pasuje do DPD Ireland, ale też do innych przewoźników. Z Irlandii Peek sam pyta DPD Ireland, razem z innymi, np. TNT lub Packetą; z innego kraju tylko wtedy, gdy wpiszesz numer w polu na tej stronie. Jeśli numer zna tylko DPD Ireland, Peek go wskaże. W przeciwnym razie naciśnij „Zmień” i wybierz DPD Ireland w „Pasują do numeru” (znajdzie go też wyszukiwanie Interlink Ireland) albo wklej link śledzenia z dpd.ie zawierający `consignmentNumber=` (z www.dpd.ie/tracking/, track-my-parcel lub tracking.dpd.ie), który od razu wskazuje DPD Ireland. O 14-cyfrowy numer DPD Peek pyta DPD Ireland tylko wtedy, gdy wpiszesz go w polu na tej stronie.
 
 ## Pytania o śledzenie DPD Ireland
 

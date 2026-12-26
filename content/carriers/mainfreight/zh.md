@@ -3,7 +3,7 @@ title: Mainfreight 物流查询：运单号与货运状态详解
 description: 查询新西兰、澳大利亚及美国 Mainfreight 陆运、空运与海运货物：11 位运单号及参考号、物流状态含义、海关规则与理赔说明。
 slug: mainfreight-tracking
 published: 2026-11-27
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Mainfreight 是一家经营公路、航空和海运货运的物流集团。Peek 的快递目录将其归类于新西兰（总部所在地）、澳大利亚和美国；其查询系统还涵盖欧洲公路货运与集装箱动态。如需追踪由 Mainfreight 承运的货运或大件物品，请将订舱方提供的托运单号粘贴到上方输入框。Mainfreight 自己的查询页在 www.mainfreight.com 上。
@@ -106,7 +106,7 @@ Peek 代码不会把 Mainfreight 货件交接给其他快递公司。Mainfreight
 
 ## 使用 Peek 追踪 Mainfreight 货件
 
-在新西兰、澳大利亚或美国添加 11 位数字时，Peek 会同步向 Mainfreight 以及 GLS France、GLS Germany、GLS Switzerland 和 PostLogistics 查询（显示“正在查询物流服务…”）；若只有 Mainfreight 查到该货件便直接显示其名称，若多家均有记录则请你选择。在其他国家添加 11 位数字时，Peek 不会询问 Mainfreight，请按下方方式选定。
+在新西兰、澳大利亚或美国添加 11 位数字时，Peek 会同步向 Mainfreight 以及 GLS France、GLS Germany、GLS Switzerland 和 PostLogistics 查询（显示“正在查询物流服务…”）；若只有 Mainfreight 查到该货件便直接显示其名称，若多家均有记录则请你选择。在其他国家，只有在本页输入框输入 11 位数字时，Peek 才会询问 Mainfreight；在 Peek 其他位置，请按下方方式选定。
 
 其他格式单号无法让 Peek 识别为 Mainfreight。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。随后点“更换”选择 Mainfreight（11 位数字可在“符合这个单号”下找到，其余格式请按名称搜索）；对已添加货件请用“更换快递公司”。粘贴带单号的 Mainfreight 查询链接（含 `trackingnumber=` 的 mainfreight.com/tracking 或 mainfreight.com/track/…）则会立即识别为 Mainfreight（“识别出的快递公司”）。
 

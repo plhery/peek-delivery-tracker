@@ -3,7 +3,7 @@ title: DPD Ireland Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Ireland-Paket verfolgen: 9-stellige Nummer, Bedeutung der Status, Zustellung ändern, Pickup-Shops, Zoll und Kontakt zu DPD Ireland.
 slug: dpd-ireland-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 DPD Ireland liefert Pakete auf der gesamten irischen Insel, im Norden wie im Süden, von 38 Depots und der Zentrale in Athlone aus. Um ein Paket zu verfolgen, gibst du die Sendungsnummer auf [der Tracking-Seite von DPD Ireland](https://www.dpd.ie/tracking/) ein. Die Nummer steht in der E-Mail, die DPD bei der Abholung deines Pakets schickt, und meistens auch in der Versandbestätigung des Shops.
@@ -82,7 +82,7 @@ Eine zentrale Kundenservice-Telefonnummer oder E-Mail-Adresse veröffentlicht DP
 
 Scans aus DPD-Netzen im Ausland enthalten keine Zeitzone: Peek liest sie in der Ortszeit des Scan-Orts und reiht sie in den übrigen DPD-Ireland-Verlauf ein.
 
-Eine 9- oder 10-stellige Nummer passt zu DPD Ireland, aber auch zu anderen Paketdiensten. Aus Irland fragt Peek DPD Ireland von selbst, zusammen mit anderen wie TNT oder Packeta; aus einem anderen Land nur, wenn du die Nummer im Feld auf dieser Seite eingibst. Kennt nur DPD Ireland die Nummer, nennt Peek DPD Ireland. Sonst tippe auf „Ändern“ und wähle DPD Ireland unter „Passt zu dieser Nummer“ (auch die Suche nach „Interlink Ireland“ findet es), oder füge einen dpd.ie-Tracking-Link mit `consignmentNumber=` ein (von www.dpd.ie/tracking/, der Seite track-my-parcel oder tracking.dpd.ie), der DPD Ireland sofort erkennt. Zu einer 14-stelligen DPD-Nummer fragt Peek DPD Ireland nicht.
+Eine 9- oder 10-stellige Nummer passt zu DPD Ireland, aber auch zu anderen Paketdiensten. Aus Irland fragt Peek DPD Ireland von selbst, zusammen mit anderen wie TNT oder Packeta; aus einem anderen Land nur, wenn du die Nummer im Feld auf dieser Seite eingibst. Kennt nur DPD Ireland die Nummer, nennt Peek DPD Ireland. Sonst tippe auf „Ändern“ und wähle DPD Ireland unter „Passt zu dieser Nummer“ (auch die Suche nach „Interlink Ireland“ findet es), oder füge einen dpd.ie-Tracking-Link mit `consignmentNumber=` ein (von www.dpd.ie/tracking/, der Seite track-my-parcel oder tracking.dpd.ie), der DPD Ireland sofort erkennt. Zu einer 14-stelligen DPD-Nummer fragt Peek DPD Ireland nur, wenn du sie im Feld auf dieser Seite eingibst.
 
 ## Fragen zur DPD-Ireland-Sendungsverfolgung
 

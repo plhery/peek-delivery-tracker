@@ -206,12 +206,16 @@ extension Parcel {
     /// a shop's order number, an order reference or a shipping container's, one carrier's with a character
     /// missing or one too many, or is shorter than tracking numbers are: its owner is told where the tracking
     /// number is, or that it may be mistyped, and may choose the carrier. So is the owner of a shop's order
-    /// number filed under the shop itself, which is a carrier too: AliExpress's.
+    /// number filed under the shop itself, which is a carrier too: AliExpress's. While the first check of a number under
+    /// no carrier runs, only the shapes no carrier uses are told: the others fit some carriers' numbers too
+    /// (`unansweredParcelShape` in src/peek/lookup/reading.ts).
     var nonTrackingShape: NonTrackingShape? {
         guard inputNeededPrompt == nil, inputSuggestedPrompt == nil, carrierData?.routing?.likelyCarrier == nil,
               carrierData?.routing?.carrierQuestion == nil, carrier == .unknown || carrier == .aliexpress,
               !isArchived, !hasCarrierUpdate, syncError != "carrier:placeholder_number" else { return nil }
-        let shape = CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+        let number = CarrierCatalog.normalize(trackingNumber)
+        let shape = lastSyncedAt != nil || carrier != .unknown
+            ? CarrierCatalog.unansweredShape(number) : CarrierCatalog.nonTrackingShape(number)
         return carrier == .unknown || shape == .order(shop: carrier.rawValue) ? shape : nil
     }
 

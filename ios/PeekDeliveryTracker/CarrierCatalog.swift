@@ -420,7 +420,7 @@ enum OrderShop: String, Decodable, Sendable {
 /// What a looked-up number no carrier answered for looks like instead of a tracking number: a shop's
 /// order number, Shein's package number, an order reference no shop is named for, a shipping container's, one
 /// carrier's with a character missing or one too many, a post's with a digit, or one shorter than tracking numbers
-/// are (`nonTrackingShape` in src/peek/lookup/reading.ts).
+/// are (`nonTrackingShape` and `unansweredShape` in src/peek/lookup/reading.ts).
 enum NonTrackingShape: Equatable, Sendable {
     /// A character missing from a number, or one too many.
     enum Change: String, Sendable {
@@ -3536,7 +3536,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// The order number or reference `unansweredOrders` in `shared/reading.json` finds in a normalized number no carrier
-    /// answered for (`unansweredShape` in src/peek/lookup/reading.ts).
+    /// answered for.
     private static func unansweredOrder(_ normalized: String) -> NonTrackingShape? {
         readingRules?.unansweredOrders?.first { rule in
             matches(normalized, pattern: rule.pattern)
@@ -3926,13 +3926,19 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if let pattern = sheinPackagePattern, matches(normalized, pattern: pattern) { return .sheinPackage }
         if isOrderReference(normalized) { return .orderReference }
-        if let order = unansweredOrder(normalized) { return order }
         if isContainerNumber(normalized) { return .container }
         if let mistyped = catalog.mistypedNumber(normalized) {
             return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal,
                              suggestion: mistyped.suggestion)
         }
         return normalized.count < 8 ? .short : nil
+    }
+
+    /// What a parcel's own note says of a number no carrier answered for: `nonTrackingShape`'s, or a shop's order number
+    /// by a shape that keeps no text's number from being looked up, as some carriers' numbers fit it too
+    /// (`unansweredShape` in src/peek/lookup/reading.ts).
+    static func unansweredShape(_ normalized: String, catalog: CarrierCatalog = .shared) -> NonTrackingShape? {
+        unansweredOrder(normalized) ?? nonTrackingShape(normalized, catalog: catalog)
     }
 
     /// A character, digit or class of a detection rule, taken once or a set number of times.

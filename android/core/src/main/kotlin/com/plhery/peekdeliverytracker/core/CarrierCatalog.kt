@@ -2977,7 +2977,7 @@ class CarrierCatalog private constructor(
         }
 
         /** The order number or reference `unansweredOrders` in `shared/reading.json` finds in a normalized number no
-         * carrier answered for (`unansweredShape` in src/peek/lookup/reading.ts). */
+         * carrier answered for. */
         private fun unansweredOrder(normalized: String): NonTrackingShape? {
             val rule = readingRules?.unansweredOrders?.firstOrNull {
                 matches(normalized, it.pattern) && !(it.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized)) &&
@@ -3365,11 +3365,16 @@ class CarrierCatalog private constructor(
             if (shop != null) return NonTrackingShape.Order(shop)
             if (sheinPackagePattern?.let { matches(normalized, it) } == true) return NonTrackingShape.SheinPackage
             if (isOrderReference(normalized)) return NonTrackingShape.OrderReference
-            unansweredOrder(normalized)?.let { return it }
             if (isContainerNumber(normalized)) return NonTrackingShape.Container
             catalog.mistypedNumber(normalized)?.let { return it }
             return if (normalized.characterCount < 8) NonTrackingShape.Short else null
         }
+
+        /** What a parcel's own note says of a number no carrier answered for: `nonTrackingShape`'s, or a shop's order
+         * number by a shape that keeps no text's number from being looked up, as some carriers' numbers fit it too
+         * (`unansweredShape` in src/peek/lookup/reading.ts). */
+        fun unansweredShape(normalized: String, catalog: CarrierCatalog = shared): NonTrackingShape? =
+            unansweredOrder(normalized) ?: nonTrackingShape(normalized, catalog)
 
         /** A character, digit or class of a detection rule, taken once or a set number of times. */
         private const val RULE_PART = """(?:\\d|\[[^\]\\]+\]|[A-Z0-9])(?:\{\d+\})?"""

@@ -777,6 +777,47 @@
       "why": "A link that holds a printed number is that parcel, and names its carrier."
     },
     {
+      "text": "Tracking numbers: 54512345678, 54512345679",
+      "numbers": [
+        {
+          "number": "54512345678",
+          "carrier": "unknown"
+        },
+        {
+          "number": "54512345679",
+          "carrier": "unknown"
+        }
+      ],
+      "why": "GLS's numbers have this shape of Zara's orders too."
+    },
+    {
+      "text": "54512345678\n1ZDEMO202600000001",
+      "numbers": [],
+      "add": [
+        {
+          "number": "54512345678",
+          "carrier": "unknown"
+        },
+        {
+          "number": "1ZDEMO202600000001",
+          "carrier": "ups"
+        }
+      ]
+    },
+    {
+      "text": "https://gls-group.eu/track/54512345678\n1ZDEMO202600000001",
+      "numbers": [
+        {
+          "number": "54512345678",
+          "carrier": "gls-de"
+        },
+        {
+          "number": "1ZDEMO202600000001",
+          "carrier": "ups"
+        }
+      ]
+    },
+    {
       "text": "0961123456\n1ZDEMO202600000001",
       "country": "PY",
       "numbers": [],

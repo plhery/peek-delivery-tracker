@@ -960,22 +960,22 @@ class ParcelLogicTests {
         // Shapes only a parcel's own note reads (src/peek/lookup/reading.test.ts has the same numbers): AliExpress's 82
         // without Canada Post's check digit, TikTok Shop's in Brazil, Pinduoduo's date and 15 digits, IKEA and its order
         // number, and the 19 digits of Taobao or Douyin, which name no shop.
-        assertEquals(NonTrackingShape.Order(shop = "aliexpress"), CarrierCatalog.nonTrackingShape("8214567890123456"))
-        assertNull(CarrierCatalog.nonTrackingShape("8214567890123457"))
-        assertEquals(NonTrackingShape.Order(shop = "tiktok"), CarrierCatalog.nonTrackingShape("586075287702374196"))
-        assertNull(CarrierCatalog.nonTrackingShape("596075287702374196"))
-        assertEquals(NonTrackingShape.Order(shop = "pinduoduo"), CarrierCatalog.nonTrackingShape("200425485232476830887"))
-        assertNull(CarrierCatalog.nonTrackingShape("201325485232476830887"))
-        assertNull(CarrierCatalog.nonTrackingShape("200425485232000830887"))
-        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.nonTrackingShape("IKEA1592863459"))
-        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.nonTrackingShape("IKEA15928634590010"))
-        assertNull(CarrierCatalog.nonTrackingShape("IKEA159286345900"))
-        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.nonTrackingShape("1645728391"))
-        assertNull(CarrierCatalog.nonTrackingShape("1645728394"))
-        assertNull(CarrierCatalog.nonTrackingShape("1592863459"))
-        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("5113812345678906727"))
-        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("6949590647158888888"))
-        assertNull(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        assertEquals(NonTrackingShape.Order(shop = "aliexpress"), CarrierCatalog.unansweredShape("8214567890123456"))
+        assertNull(CarrierCatalog.unansweredShape("8214567890123457"))
+        assertEquals(NonTrackingShape.Order(shop = "tiktok"), CarrierCatalog.unansweredShape("586075287702374196"))
+        assertNull(CarrierCatalog.unansweredShape("596075287702374196"))
+        assertEquals(NonTrackingShape.Order(shop = "pinduoduo"), CarrierCatalog.unansweredShape("200425485232476830887"))
+        assertNull(CarrierCatalog.unansweredShape("201325485232476830887"))
+        assertNull(CarrierCatalog.unansweredShape("200425485232000830887"))
+        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.unansweredShape("IKEA1592863459"))
+        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.unansweredShape("IKEA15928634590010"))
+        assertNull(CarrierCatalog.unansweredShape("IKEA159286345900"))
+        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.unansweredShape("1645728391"))
+        assertNull(CarrierCatalog.unansweredShape("1645728394"))
+        assertNull(CarrierCatalog.unansweredShape("1592863459"))
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.unansweredShape("5113812345678906727"))
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.unansweredShape("6949590647158888888"))
+        assertNull(CarrierCatalog.unansweredShape("6949500007158888888"))
         // Zara, MediaMarkt (MediaWorld in Italy), El Corte Inglés, Cdiscount, Leroy Merlin, Lidl, Apple, and Shopee's with BR.
         val orders = mapOf(
             "54512345678" to "zara",
@@ -990,13 +990,14 @@ class ParcelLogicTests {
             "BR261203ABCD1234" to "shopee",
         )
         for ((number, shop) in orders) {
-            assertEquals(number, NonTrackingShape.Order(shop = shop), CarrierCatalog.nonTrackingShape(number))
+            assertEquals(number, NonTrackingShape.Order(shop = shop), CarrierCatalog.unansweredShape(number))
+            assertNull(number, CarrierCatalog.nonTrackingShape(number))
         }
         for (number in listOf(
             "55612345678", "321234567", "2692367123456", "2633112345677", "26331L123451", "261203184712345",
             "26371L12345", "2561234561", "W123456789", "BR261234567890A",
         )) {
-            assertNull(number, CarrierCatalog.nonTrackingShape(number))
+            assertNull(number, CarrierCatalog.unansweredShape(number))
         }
         assertEquals("MediaWorld", NonTrackingShape.shopName("mediamarkt", AppLanguage.It))
         assertEquals("MediaMarkt", NonTrackingShape.shopName("mediamarkt", AppLanguage.Es))
@@ -1070,6 +1071,10 @@ class ParcelLogicTests {
         """.trimIndent()
         val parcel = ApiJson.decodeFromString(PackageListResponse.serializer(), json).packages.first()
         assertEquals(NonTrackingShape.Order(shop = "amazon"), parcel.nonTrackingShape)
+        // A shape some carriers' numbers fit too is told only once the first check found no carrier.
+        val zara = parcel.copy(trackingNumber = "54512345678")
+        assertNull(zara.nonTrackingShape)
+        assertEquals(NonTrackingShape.Order(shop = "zara"), zara.copy(lastSyncedAt = "2026-08-01T10:01:00Z").nonTrackingShape)
         // Filed under a carrier, or with a carrier its own format points to: nothing said.
         val filed = parcel.copy(carrier = CarrierId.Ups)
         assertNull(filed.nonTrackingShape)

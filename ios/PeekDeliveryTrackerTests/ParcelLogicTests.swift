@@ -1304,22 +1304,22 @@ final class ParcelLogicTests: XCTestCase {
         // Shapes only a parcel's own note reads (src/peek/lookup/reading.test.ts has the same numbers): AliExpress's 82
         // without Canada Post's check digit, TikTok Shop's in Brazil, Pinduoduo's date and 15 digits, IKEA and its order
         // number, and the 19 digits of Taobao or Douyin, which name no shop.
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("8214567890123456"), .order(shop: "aliexpress"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("8214567890123457"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("586075287702374196"), .order(shop: "tiktok"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("596075287702374196"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("200425485232476830887"), .order(shop: "pinduoduo"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("201325485232476830887"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("200425485232000830887"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("IKEA1592863459"), .order(shop: "ikea"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("IKEA15928634590010"), .order(shop: "ikea"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("IKEA159286345900"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("1645728391"), .order(shop: "ikea"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("1645728394"))
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("1592863459"))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("5113812345678906727"), .orderReference)
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("6949590647158888888"), .orderReference)
-        XCTAssertNil(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("8214567890123456"), .order(shop: "aliexpress"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("8214567890123457"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("586075287702374196"), .order(shop: "tiktok"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("596075287702374196"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("200425485232476830887"), .order(shop: "pinduoduo"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("201325485232476830887"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("200425485232000830887"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("IKEA1592863459"), .order(shop: "ikea"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("IKEA15928634590010"), .order(shop: "ikea"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("IKEA159286345900"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("1645728391"), .order(shop: "ikea"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("1645728394"))
+        XCTAssertNil(CarrierCatalog.unansweredShape("1592863459"))
+        XCTAssertEqual(CarrierCatalog.unansweredShape("5113812345678906727"), .orderReference)
+        XCTAssertEqual(CarrierCatalog.unansweredShape("6949590647158888888"), .orderReference)
+        XCTAssertNil(CarrierCatalog.unansweredShape("6949500007158888888"))
         // Zara, MediaMarkt (MediaWorld in Italy), El Corte Inglés, Cdiscount, Leroy Merlin, Lidl, Apple, and Shopee's with BR.
         let orders = [
             "54512345678": "zara",
@@ -1334,11 +1334,12 @@ final class ParcelLogicTests: XCTestCase {
             "BR261203ABCD1234": "shopee",
         ]
         for (number, shop) in orders {
-            XCTAssertEqual(CarrierCatalog.nonTrackingShape(number), .order(shop: shop), number)
+            XCTAssertEqual(CarrierCatalog.unansweredShape(number), .order(shop: shop), number)
+            XCTAssertNil(CarrierCatalog.nonTrackingShape(number), number)
         }
         for number in ["55612345678", "321234567", "2692367123456", "2633112345677", "26331L123451", "261203184712345",
                        "26371L12345", "2561234561", "W123456789", "BR261234567890A"] {
-            XCTAssertNil(CarrierCatalog.nonTrackingShape(number), number)
+            XCTAssertNil(CarrierCatalog.unansweredShape(number), number)
         }
         XCTAssertEqual(NonTrackingShape.shopName("mediamarkt", language: .it), "MediaWorld")
         XCTAssertEqual(NonTrackingShape.shopName("mediamarkt", language: .es), "MediaMarkt")
@@ -1407,6 +1408,12 @@ final class ParcelLogicTests: XCTestCase {
         """
         let parcel = try XCTUnwrap(JSONDecoder.deliveryTracker.decode(PackageListResponse.self, from: Data(json.utf8)).packages.first)
         XCTAssertEqual(parcel.nonTrackingShape, .order(shop: "amazon"))
+        // A shape some carriers' numbers fit too is told only once the first check found no carrier.
+        var zara = parcel
+        zara.trackingNumber = "54512345678"
+        XCTAssertNil(zara.nonTrackingShape)
+        zara.lastSyncedAt = "2026-08-01T10:01:00Z"
+        XCTAssertEqual(zara.nonTrackingShape, .order(shop: "zara"))
         // A synthetic order reference no shop is named for, as the parcel stores it: an order number too.
         var reference = parcel
         reference.trackingNumber = "92830571946203817468"

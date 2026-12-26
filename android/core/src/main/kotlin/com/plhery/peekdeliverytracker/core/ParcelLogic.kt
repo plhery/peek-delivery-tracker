@@ -251,6 +251,8 @@ fun Parcel.unfoundForAWeek(now: Instant = AppClock.now()): Boolean {
  * number or a shipping container's, one carrier's with a character missing or one too many, or is shorter than
  * tracking numbers are: its owner is told where the tracking number is, or that it may be mistyped, and may choose
  * the carrier. So is the owner of a shop's order number filed under the shop itself, which is a carrier too: AliExpress's.
+ * While the first check of a number under no carrier runs, only the shapes no carrier uses are told: the others fit
+ * some carriers' numbers too (`unansweredParcelShape` in src/peek/lookup/reading.ts).
  */
 val Parcel.nonTrackingShape: NonTrackingShape?
     get() {
@@ -259,7 +261,8 @@ val Parcel.nonTrackingShape: NonTrackingShape?
         ) return null
         if (carrier != CarrierId.Unknown && carrier != CarrierId.Aliexpress) return null
         if (isArchived || hasCarrierUpdate || syncError == "carrier:placeholder_number") return null
-        val shape = CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
+        val number = CarrierCatalog.normalize(trackingNumber)
+        val shape = if (lastSyncedAt != null || carrier != CarrierId.Unknown) CarrierCatalog.unansweredShape(number) else CarrierCatalog.nonTrackingShape(number)
         return shape.takeIf { carrier == CarrierId.Unknown || it == NonTrackingShape.Order(shop = carrier.rawValue) }
     }
 

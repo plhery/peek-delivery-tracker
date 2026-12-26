@@ -3,6 +3,9 @@ import SwiftUI
 extension EnvironmentValues {
     /// Whether cards show Peek AI's estimates, as Settings has it.
     @Entry var showsPeekAi = true
+    /// The moment the list's cards are drawn for, where it isn't the present: the tests' pictures of dated cards come
+    /// out the same whatever day they run.
+    @Entry var cardMoment: Date?
 }
 
 extension Localizer {
@@ -122,11 +125,16 @@ struct PeekAiClock<Content: View>: View {
     let parcel: Parcel
     let shown: Bool
     @ViewBuilder let content: (Date) -> Content
+    @Environment(\.cardMoment) private var moment
 
     var body: some View {
-        let now = Date()
-        TimelineView(.explicit([now] + (shown ? parcel.peekAiChanges(after: now) : []))) { context in
-            content(context.date)
+        if let moment {
+            content(moment)
+        } else {
+            let now = Date()
+            TimelineView(.explicit([now] + (shown ? parcel.peekAiChanges(after: now) : []))) { context in
+                content(context.date)
+            }
         }
     }
 }

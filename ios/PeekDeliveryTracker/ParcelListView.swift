@@ -2670,7 +2670,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     let check = self.check
                     let heard = localizer.checkHeard(check, carrier: catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName)
                     let status = Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace,
-                                       localizer.parcelExpectedDay(parcel) ?? (arrived ? localizer.parcelCompletionDate(parcel) : nil)]
+                                       localizer.parcelExpectedDay(parcel, now: now) ?? (arrived ? localizer.parcelCompletionDate(parcel, now: now) : nil)]
                         .compactMap { $0 }.joined(separator: " · "))
                         + checkedAgo(check, now: now)
                     // Peek AI's own estimate beside the status, or under it where the line has no room; its doubt on the
@@ -2796,9 +2796,10 @@ private struct ExperimentalParcelPassCard: View {
     /// the status; once its carrier didn't answer, the status says how old the parcel's last answer is, in its ink at 70 %.
     private var check: ParcelCheck? { decorative || frozen ? nil : checks[parcel.id] }
     /// A copy no longer updated of a parcel still on its way says so in place of its estimate; one that arrived needs no mark.
-    private var date: String? {
+    private func date(at now: Date) -> String? {
         if frozen, parcel.currentStage?.isFinal != true { return localizer.text("link.frozen.label") }
-        return localizer.parcelExpectedDay(parcel) ?? localizer.parcelCompletionDate(parcel) ?? localizer.parcelCollectBy(parcel)
+        return localizer.parcelExpectedDay(parcel, now: now) ?? localizer.parcelCompletionDate(parcel, now: now)
+            ?? localizer.parcelCollectBy(parcel, now: now)
     }
     /// Peek AI's own estimate, under the carrier's date or in its place; none on a copy no longer updated.
     private func peekAi(at now: Date) -> String? { frozen ? nil : localizer.parcelPeekAiWords(parcel, shown: showsPeekAi, now: now) }
@@ -2889,7 +2890,7 @@ private struct ExperimentalParcelPassCard: View {
 
     private func card(at now: Date) -> some View {
         // Read once a body: the top row is laid out twice, and each estimate takes several parses.
-        let date = self.date
+        let date = self.date(at: now)
         let fullDate = date == nil ? nil : localizer.parcelCompletionFullDate(parcel)
         let peekAi = self.peekAi(at: now)
         let doubt = self.doubt(at: now)

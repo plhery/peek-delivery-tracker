@@ -5,6 +5,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ScanTemplate
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.LocalDate
@@ -12,6 +13,7 @@ import java.time.ZoneId
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -275,6 +277,52 @@ class ParcelDetailViewTests {
         assertEquals("Sent back", localizer.journalWording(back, sentBack = true))
         assertEquals("Sorted at Zu\u0308rich", localizer.journalWording(scan, sentBack = true))
         assertEquals(listOf("Sent back"), localizer.relayedWordings(JournalEntry(scan, listOf(back)), sentBack = true))
+    }
+
+    private val chinese = "\u793a\u4f8b\u5feb\u4ef6\u5df2\u5230\u8fbe\u793a\u4f8b\u4ed3\u5e93"
+
+    /** A scan at `stage` in Chinese words the server names the language of, or in `words` in `language`. */
+    private fun foreign(stage: TrackingStage, words: String = chinese, language: String? = "zh", template: ScanTemplate? = null): TrackingEvent =
+        event(id, stage, at(LocalDate.of(2026, 10, 20), 9)).copy(description = words, wordingLanguage = language, template = template)
+
+    /** What [stepsAbove] names over each of the scans of one day, in their order. */
+    private fun Localizer.steps(vararg events: TrackingEvent, sentBack: Boolean = false): List<String?> =
+        stepsAbove(events.toList(), sentBack).let { steps -> events.map { steps[it.id] } }
+
+    // As src/lib/scanWording.test.ts.
+    @Test
+    fun aScansWordsAreForeignOnlyWhileTheyShowAsTheCarrierWroteThem() {
+        val french = Localizer(AppLanguage.Fr)
+        assertEquals("zh", french.foreignWording(foreign(TrackingStage.InTransit)))
+        assertNull(Localizer(AppLanguage.Zh).foreignWording(foreign(TrackingStage.InTransit)))
+        assertNull(Localizer(AppLanguage.PtBr).foreignWording(foreign(TrackingStage.InTransit, "Pacote na sua cidade", "pt")))
+        assertNull(french.foreignWording(foreign(TrackingStage.InTransit, "Los Angeles", null)))
+        assertNull(french.foreignWording(foreign(TrackingStage.InTransit, "Item has been collected", null, ScanTemplate("picked_up", "en"))))
+        assertNull(french.foreignWording(foreign(TrackingStage.Pending, "Tracking added", "en")))
+        assertNull(french.foreignWording(foreign(TrackingStage.InTransit, "", "en")))
+        assertNull(french.foreignWording(foreign(TrackingStage.Delivered, "Delivered", "en").copy(id = Parcel.markedStepId(id))))
+    }
+
+    @Test
+    fun aStepIsNamedOnceOverScansOfOneStageInAnotherLanguage() {
+        val french = Localizer(AppLanguage.Fr)
+        val moving = { foreign(TrackingStage.InTransit) }
+        assertEquals(
+            listOf("En livraison", "En transit", null, "\u00c0 la douane", "En transit"),
+            french.steps(foreign(TrackingStage.OutForDelivery), moving(), moving(), foreign(TrackingStage.Customs), moving()),
+        )
+        assertEquals(listOf(null, null), Localizer(AppLanguage.Zh).steps(foreign(TrackingStage.OutForDelivery), moving()))
+        // Said again under a line of another kind, and not under one that says it.
+        val readable = foreign(TrackingStage.InTransit, "Item has been collected", null, ScanTemplate("picked_up", "en"))
+        assertEquals(listOf("En transit", null, "En transit"), french.steps(moving(), readable, moving()))
+        assertEquals(listOf(null, null), french.steps(foreign(TrackingStage.InTransit, "", null), moving()))
+        assertEquals(listOf(null, null), french.steps(foreign(TrackingStage.InTransit, "EN TRANSIT", "es"), moving()))
+        // A return is named as the page names it, and a notice in no stage has no step.
+        val german = Localizer(AppLanguage.De)
+        assertEquals(listOf(german.text("stage.returned")), german.steps(foreign(TrackingStage.Returned)))
+        assertEquals(listOf(german.text("stage.sent_back")), german.steps(foreign(TrackingStage.Returned), sentBack = true))
+        assertEquals(listOf(null), german.steps(foreign(TrackingStage.Pending)))
+        assertTrue(StepNameShown.action in AnalyticsCatalog.bundled!!.actions)
     }
 
     @Test

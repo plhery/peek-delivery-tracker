@@ -11289,6 +11289,7 @@ struct TrackingEvent: Codable, Equatable, Hashable, Sendable, Identifiable {
     var tieOrder: Int? = nil
     var timedPosition: Bool? = nil
     var template: ScanTemplate? = nil
+    var wordingLanguage: String? = nil
     var writtenPlace: WrittenPlace? = nil
 
     private enum CodingKeys: String, CodingKey {
@@ -11308,6 +11309,7 @@ struct TrackingEvent: Codable, Equatable, Hashable, Sendable, Identifiable {
         case tieOrder
         case timedPosition
         case template
+        case wordingLanguage
         case writtenPlace
     }
 }

@@ -28,9 +28,10 @@ object JournalFixtures {
         place: EventPlace? = null,
         day: String? = null,
         relayOf: UUID? = null,
+        wordingLanguage: String? = null,
     ): TrackingEvent = TrackingEvent(
         id = id(number), packageId = parcelId, stage = stage, description = description, location = location,
-        occurredAt = occurredAt, day = day, place = place, relayOf = relayOf,
+        occurredAt = occurredAt, day = day, place = place, relayOf = relayOf, wordingLanguage = wordingLanguage,
     )
 
     fun id(number: Int): UUID = UUID.fromString("00000000-0000-4000-8000-%012d".format(number))
@@ -54,6 +55,20 @@ object JournalFixtures {
             scan(4, "2026-10-28T20:15:00Z", "Sorted at the parcel centre", location = "Härkingen, CH", place = harkingen),
             scan(5, "2026-10-28T20:40:00Z", "Sorted at the parcel centre", location = "Härkingen, CH", place = harkingen, relayOf = id(4)),
             scan(6, "2026-10-29T04:40:00Z", "With the courier for delivery today", TrackingStage.OutForDelivery, "Your neighbourhood"),
+        ),
+    )
+
+    /**
+     * A journey told in two languages: with the courier this morning in English, the current scan; three scans of last
+     * night in Chinese, two of them on the way and one taken over; and one of the day before.
+     */
+    fun foreignJourney(): Parcel = parcel(
+        listOf(
+            scan(1, "2026-10-27T09:12:00Z", "\u793a\u4f8b\u5feb\u4ef6\u5df2\u53d1\u5f80\u793a\u4f8b\u4ed3\u5e93", wordingLanguage = "zh"),
+            scan(2, "2026-10-28T17:40:00Z", "\u793a\u4f8b\u7f51\u70b9\u5df2\u6536\u53d6\u5feb\u4ef6", TrackingStage.Accepted, wordingLanguage = "zh"),
+            scan(3, "2026-10-28T19:05:00Z", "\u793a\u4f8b\u5feb\u4ef6\u5df2\u5230\u8fbe\u793a\u4f8b\u4ed3\u5e93", location = "H\u00e4rkingen, CH", place = harkingen, wordingLanguage = "zh"),
+            scan(4, "2026-10-28T20:15:00Z", "\u793a\u4f8b\u5feb\u4ef6\u5df2\u79bb\u5f00\u793a\u4f8b\u4ed3\u5e93", location = "H\u00e4rkingen, CH", place = harkingen, wordingLanguage = "zh"),
+            scan(5, "2026-10-29T04:40:00Z", "Loaded on the sample courier's round", TrackingStage.OutForDelivery, wordingLanguage = "en"),
         ),
     )
 }

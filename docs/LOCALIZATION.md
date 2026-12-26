@@ -31,6 +31,13 @@ translating the rest.
   A scan stored before is served in those words too, and its row keeps its own (`plainlyWorded` in
   [`eventPlaces.ts`](../src/server/eventPlaces.ts)). The [multilingual classifier](https://github.com/plhery/universal-parcel-scraper/blob/main/core/status/language.ts)
   reads wording to pick a stage. It doesn't translate.
+- Above such a description in another language than the reader's, the history names the scan's step in theirs ("In
+  transit"). The server says which language the carrier's words are in (`wording_language`, from
+  [`wordingLanguage.ts`](../src/server/wordingLanguage.ts)): by the script, or by the small words that only one language
+  has. It says none for words it can't tell, such as a place, a code or a line in two languages, and those stand alone.
+  A step that the line above already says isn't said again, and a shared link that replaces a scan's words drops their
+  language with them (`stepsAbove` in [`scanWording.ts`](../src/lib/scanWording.ts), `ParcelDetailView.swift` and
+  `ParcelDetailView.kt`).
 - Scan locations keep the carrier's text, except for a country it wrote out: a flag leads
   the place and the country's name in the reader's language closes it, so "Zürich, CH"
   reads "🇨🇭 Zürich, Switzerland". The server reads the words with the scraper's

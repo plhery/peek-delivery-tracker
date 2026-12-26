@@ -171703,6 +171703,10 @@
             "$ref": "#/components/schemas/ScanTemplate",
             "description": "Set on a common scan whose carrier's status record names a template of the scraper's data/scan-templates.json, which the apps bundle: its id, and the language of the carrier's wording it stands for. Apps show the template's text in the reader's language when that language is another than the wording's, and the description otherwise."
           },
+          "wording_language": {
+            "type": "string",
+            "description": "The language a carrier's description is plainly in, as the apps name languages, such as en or zh. Set on a scan without a template, and absent when the words don't show one language: a place or a name alone, a code, a line in two languages. When it is another than the reader's and the apps show the description as it is, they name the scan's stage in the reader's language above it, once for scans of one stage that follow each other in a day."
+          },
           "written_place": {
             "$ref": "#/components/schemas/WrittenPlace",
             "description": "Set on a scan with a location: how its words read. Apps show the location so, unless they name it by the town it was placed in (a script the reader may not read), and stamp the passport with its passport_country; a row without it they read themselves."

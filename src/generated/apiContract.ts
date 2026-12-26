@@ -166115,6 +166115,7 @@ export interface ApiTrackingEventRow {
   "tie_order"?: number;
   "timed_position"?: boolean;
   "template"?: ApiScanTemplate;
+  "wording_language"?: string;
   "written_place"?: ApiWrittenPlace;
 }
 

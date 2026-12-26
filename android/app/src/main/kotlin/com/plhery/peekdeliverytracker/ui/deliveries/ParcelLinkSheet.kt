@@ -725,7 +725,7 @@ private fun LinkShared(
                         // timeline, its steps show at first.
                         ParcelJournal(
                             parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadLine != null,
-                            checkingWith = checkedCarrier.takeIf { check.sweeping },
+                            checkingWith = checkedCarrier.takeIf { check.sweeping }, action = { source.action(it) },
                         )
                     }
                     // The question waits while the check runs, then simply appears.

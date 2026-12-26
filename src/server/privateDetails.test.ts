@@ -175,6 +175,15 @@ describe('a scan as a viewer reads it', () => {
     expect(redactedScans([{ ...scan('ready_for_pickup', 'Bereit, Abholcode 123456'), template }], () => 'Ready')[0]).not.toHaveProperty('template');
   });
 
+  it('replaces a scan\'s words with the language they were in, and leaves the rest theirs', () => {
+    const chinese = (stage: string, description: string) => ({ ...scan(stage, description), wording_language: 'zh' });
+    expect(viewerScan(chinese('delivered', '快件已签收，签收人：示例'))).toStrictEqual(scan('delivered', VIEWER_DELIVERY_DESCRIPTION));
+    expect(viewerScan({ ...scan('failed_attempt', 'ANN EXAMPLE not at home'), wording_language: 'en' }, values)).toStrictEqual(scan('failed_attempt', ''));
+    expect(viewerScan(chinese('out_for_delivery', '快件派送中，电话 5500000000'))).toMatchObject({ wording_language: 'zh' });
+    const sorted = chinese('in_transit', '快件到达分拨中心');
+    expect(viewerScan(sorted)).toBe(sorted);
+  });
+
   it('leaves out a place that names a door or the recipient\'s address, with its point', () => {
     expect(viewerScan(scan('in_transit', 'Sorted', 'House number 4, Example Street')))
       .toEqual({ stage: 'in_transit', description: 'Sorted', location: null, place: null });

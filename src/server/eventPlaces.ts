@@ -44,6 +44,7 @@ import { remembered } from './remembered';
 import { withShopReading } from './shopImport/served';
 import { wordedAsPromise } from './orderPromise';
 import { isRecord, type JsonObject } from './types';
+import { wordingLanguage } from './wordingLanguage';
 
 let reported = false;
 
@@ -1333,7 +1334,9 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
       later.get(step ?? String(event.id)) ?? step, starts.get(String(event.id)), { ...words, stage: staged(line).stage });
     if (top && asking.has(String(event.id))) delete row.template;
     const teller = tellers.get(sourceOf(words));
-    return teller ? { ...row, carrier: teller } : row;
+    // The language of a carrier's words that no template turns into the reader's, for the apps to name the step above them.
+    const language = row.template || isOwnRow(event) ? null : wordingLanguage(row.description);
+    return { ...row, ...language ? { wording_language: language } : {}, ...teller ? { carrier: teller } : {} };
   };
   // A map is a nice extra: the parcel still loads without one.
   if (!places) {

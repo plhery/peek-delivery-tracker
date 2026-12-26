@@ -57,12 +57,15 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.JournalDay
 import com.plhery.peekdeliverytracker.core.JournalEntry
+import com.plhery.peekdeliverytracker.core.StepNameShown
 import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.WrittenPlace
@@ -85,6 +88,7 @@ import com.plhery.peekdeliverytracker.core.predictedStepLabel
 import com.plhery.peekdeliverytracker.core.relayedWordings
 import com.plhery.peekdeliverytracker.core.sameSince
 import com.plhery.peekdeliverytracker.core.showsTime
+import com.plhery.peekdeliverytracker.core.stepsAbove
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -123,9 +127,19 @@ import kotlinx.coroutines.delay
  *
  * While its carrier is being checked on opening (`checkingWith`, the carrier's name), a row first under today's
  * heading holds the news's place ([CheckingRow]), under a heading of its own when no scan is from today.
+ *
+ * A scan in another language than the reader's has its step's name over its words ([stepsAbove]), which `action` counts
+ * ([StepNameShown]).
  */
 @Composable
-internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Modifier, planOpen: Boolean = false, checkingWith: String? = null) {
+internal fun ParcelJournal(
+    parcel: Parcel,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    planOpen: Boolean = false,
+    checkingWith: String? = null,
+    action: (String) -> Unit = {},
+) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -172,6 +186,13 @@ internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Mod
     }
     val syncing = parcel.displayStatus.syncing
     var full by rememberSaveable { mutableStateOf(true) }
+    val steps = remember(localizer, language, days, parcel.wasSentBack) {
+        days.flatMap { day -> localizer.stepsAbove(day.entries.map { it.event }, parcel.wasSentBack).entries }.associate { it.toPair() }
+    }
+    val namesSteps = full && steps.isNotEmpty()
+    LaunchedEffect(parcel.id, namesSteps) {
+        if (namesSteps && StepNameShown.take(parcel.id, now())) action(StepNameShown.action)
+    }
     Column(modifier.padding(horizontal = 2.dp)) {
         JournalHeader(entries.size, full, reduceMotion) { full = !full }
         AnimatedVisibility(
@@ -208,7 +229,7 @@ internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Mod
                     } else {
                         JournalHeading(day.label, bottom = 13.dp, Modifier.testTag(JOURNAL_DAY))
                     }
-                    JournalDayRows(day, tint, currentId, syncing, parcel.wasSentBack, checkingWith?.takeIf { index == 0 && todayFirst })
+                    JournalDayRows(day, steps, tint, currentId, syncing, parcel.wasSentBack, checkingWith?.takeIf { index == 0 && todayFirst })
                 }
                 // The times are the phone's, wherever the carrier scanned: one quiet line under the history says so.
                 if (entries.any { it.event.showsTime } || predicted.any { it.showsTime }) {
@@ -492,10 +513,18 @@ private fun JournalHeader(count: Int, full: Boolean, reduceMotion: Boolean, onTo
 
 /** A day's rows (`JournalEventRow`), 18 apart. */
 @Composable
-private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, syncing: Boolean, sentBack: Boolean, checkingWith: String? = null) {
+private fun JournalDayRows(
+    day: JournalDay,
+    steps: Map<UUID, String>,
+    tint: Color,
+    currentId: UUID?,
+    syncing: Boolean,
+    sentBack: Boolean,
+    checkingWith: String? = null,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (checkingWith != null) CheckingRow(checkingWith)
-        for (entry in day.entries) JournalEventRow(entry, tint, current = entry.id == currentId, syncing = syncing, sentBack = sentBack)
+        for (entry in day.entries) JournalEventRow(entry, steps[entry.id], tint, current = entry.id == currentId, syncing = syncing, sentBack = sentBack)
     }
 }
 
@@ -529,14 +558,15 @@ private fun CheckingRow(carrier: String) {
  * `JournalEventRow` (B-S15): the scan's time in caption2 with figures of one width, in `tint` for the `current` row and
  * the opaque secondary grey otherwise, 2 lower than the words and in a column 38 wide at the Large text size, 64 on a
  * 12-hour clock, that grows with caption2; then, 12 on, the words in footnote, which say the carrier is being asked for
- * the current pending scan while the parcel syncs, and under them, 4 apart, where the scan was ([EventLocation]), its
+ * the current pending scan while the parcel syncs, 4 over them, in semibold, the `step` of words in another language
+ * than the reader's ([stepsAbove]), and under them, 4 apart, where the scan was ([EventLocation]), its
  * copies' words in caption2 secondary and, under a carrier's run of the very same update, since when ([sameSince]). At the accessibility sizes the time goes 2 over the words, as wide as it is. A
  * scan without a time, such as one dated by its day alone, has a dot in the column instead, 5 across beside the words'
  * first line and grown with them, in the time's colour; at the accessibility sizes it has nothing over its words.
  * TalkBack reads the row as one.
  */
 @Composable
-private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, syncing: Boolean, sentBack: Boolean) {
+private fun JournalEventRow(entry: JournalEntry, step: String?, tint: Color, current: Boolean, syncing: Boolean, sentBack: Boolean) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -558,10 +588,12 @@ private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, 
     }
     val details = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (step != null) Text(step, color = colors.label, style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines())
             Text(
                 if (syncing && current && event.stage == TrackingStage.Pending) localizer.text("timeline.syncing") else localizer.journalWording(event, sentBack),
                 color = colors.label,
-                style = type.footnote.sfLines(),
+                // A carrier's Hebrew or Arabic runs its own way, its brackets and figures in place, from the left like the rest.
+                style = type.footnote.sfLines().copy(textAlign = TextAlign.Left, textDirection = TextDirection.ContentOrLtr),
             )
             event.journalLocation?.let { EventLocation(it, event.place, event.writtenPlace) }
             // A copy's words stay in sight, in case it was a scan of its own.

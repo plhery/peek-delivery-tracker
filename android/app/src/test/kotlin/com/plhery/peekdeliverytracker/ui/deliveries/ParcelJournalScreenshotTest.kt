@@ -24,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
  * The parcel page's journal on the page's paper, on the iPhone the captures were taken on, at the captures' moment
  * ([JournalFixtures.journey]): three days, the current scan's time in Swiss Post's ink, a place with its flag, a copy's
  * words under its scan and the carrier's repeat folded into its own; light and dark, collapsed, and at the first
- * accessibility size, the times over the words. And the demo's vinyl, the line its carrier's predicted steps are folded
+ * accessibility size, the times over the words. A French reader's scans in other languages, their steps named. And the demo's vinyl, the line its carrier's predicted steps are folded
  * behind over its scans: closed in light, opened in dark.
  */
 @RunWith(AndroidJUnit4::class)
@@ -44,11 +44,12 @@ class ParcelJournalScreenshotTest {
         collapsed: Boolean = false,
         predictedOpen: Boolean = false,
         parcel: Parcel = JournalFixtures.journey(),
+        language: AppLanguage = AppLanguage.En,
     ) {
         compose.setContent {
-            CardHost(dark = dark, fontScale = fontScale) {
+            CardHost(language = language, dark = dark, fontScale = fontScale) {
                 Box(Modifier.background(PeekTheme.colors.paper).padding(18.dp)) {
-                    val ink = PeekTheme.colors.resolve(DemoCards.identities.of(parcel.carrier, AppLanguage.En).ink)
+                    val ink = PeekTheme.colors.resolve(DemoCards.identities.of(parcel.carrier, language).ink)
                     ParcelJournal(parcel, ink)
                 }
             }
@@ -71,6 +72,11 @@ class ParcelJournalScreenshotTest {
     /** At the first accessibility size: each time over its scan's words. */
     @Test
     fun atAnAccessibilitySize() = shot("journal_accessibility_light", fontScale = 1.5f)
+
+    /** For a French reader, scans in Chinese and in English, each with its step's name over its words but where the line above names it. */
+    @Test
+    fun withTheStepsOfScansInAnotherLanguage() =
+        shot("journal_steps_named_light", parcel = JournalFixtures.foreignJourney(), language = AppLanguage.Fr)
 
     /** The steps the carrier planned, folded behind one line above the scans that says they're only predictions. */
     @Test

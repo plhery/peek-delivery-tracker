@@ -2545,6 +2545,11 @@ struct ParcelJournal: View {
             parcel.writtenAheadBy.map { ["carrier": catalog.info(for: $0, language: localizer.language).displayName] } ?? [:])
         // The times are the device's, wherever the carrier scanned: one quiet line under the history says so.
         let timed = entries.contains { $0.event.showsTime } || predictedSteps.contains { $0.showsTime }
+        // Over the scans in another language than the reader's, day by day as the history lists them.
+        let steps = groups.reduce(into: [UUID: String]()) { steps, group in
+            steps.merge(localizer.stepsAbove(group.entries.map(\.event), sentBack: parcel.wasSentBack)) { step, _ in step }
+        }
+        let namesSteps = showingFullJourney && !steps.isEmpty
         return VStack(alignment: .leading, spacing: 0) {
             Button {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showingFullJourney.toggle() }
@@ -2614,7 +2619,7 @@ struct ParcelJournal: View {
                             JournalCheckingRow(carrier: checkingWith)
                         }
                         ForEach(group.entries) { entry in
-                            JournalEventRow(event: entry.event, relays: entry.relays, runStart: entry.runStart, tint: tint,
+                            JournalEventRow(event: entry.event, step: steps[entry.id], relays: entry.relays, runStart: entry.runStart, tint: tint,
                                 isCurrent: entry.id == currentEventID,
                                 syncing: syncing, sentBack: parcel.wasSentBack)
                         }
@@ -2629,6 +2634,8 @@ struct ParcelJournal: View {
             }
         }
         .padding(.horizontal, 2)
+        .onAppear { StepNameShown.count(parcel.id, namesSteps) }
+        .onChange(of: namesSteps) { _, now in StepNameShown.count(parcel.id, now) }
         // A planned step whose time passes while the journal is open goes then, not at the next refresh.
         .task(id: nextPlannedEnd) {
             guard let nextPlannedEnd else { return }
@@ -2775,6 +2782,8 @@ private struct JournalCheckingRow: View {
 
 private struct JournalEventRow: View {
     let event: TrackingEvent
+    /// The scan's step in the reader's language, over words in another (`Localizer.stepsAbove`).
+    var step: String?
     var relays: [TrackingEvent] = []
     var runStart: TrackingEvent?
     let tint: Color
@@ -2812,6 +2821,11 @@ private struct JournalEventRow: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 4) {
+                if let step {
+                    Text(step)
+                        .font(.footnote).fontWeight(.semibold)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Text(syncing && isCurrent && event.stage == .pending
                      ? localizer.text("timeline.syncing")
                      : localizer.journalWording(event, sentBack: sentBack))
@@ -2850,6 +2864,34 @@ extension Localizer {
     /// A scan's words in the journal. The delivery its owner marked reads as theirs, not as a carrier's words.
     func journalWording(_ event: TrackingEvent, sentBack: Bool = false) -> String {
         event.isMarked ? text("parcel.markedByYou") : eventWording(event, sentBack: sentBack)
+    }
+
+    /// The language a scan's words are in when they show as the carrier wrote them, in another than the reader's.
+    func foreignWording(_ event: TrackingEvent) -> String? {
+        let base = { (language: String) in language.split(separator: "-").first.map(String.init) ?? language }
+        guard !event.isMarked, let words = event.description.nonEmpty,
+              let written = event.template?.language ?? event.wordingLanguage, base(written) != base(language.rawValue),
+              eventDescription(words, template: event.template) == words else { return nil }
+        return written
+    }
+
+    /// The step to name over a scan's words in another language than the reader's, by the scan's id, for one day's scans
+    /// as the history lists them. A step the line right above already says, or is itself under, isn't said again, and a
+    /// notice in no stage has none.
+    func stepsAbove(_ events: [TrackingEvent], sentBack: Bool = false) -> [UUID: String] {
+        let said = { (words: String) in words.lowercased(with: self.language.locale) }
+        var steps: [UUID: String] = [:]
+        var above: [String] = []
+        for event in events {
+            let words = journalWording(event, sentBack: sentBack)
+            var step: String?
+            if event.stage != .pending, foreignWording(event) != nil {
+                step = text(sentBack && event.stage == .returned ? Parcel.sentBackKey : event.stage.localizationKey)
+            }
+            if let step, said(step) != said(words), !above.contains(said(step)) { steps[event.id] = step }
+            above = [words, step].compactMap { $0 }.map(said)
+        }
+        return steps
     }
 
     /// The words of the rows under a scan, once each, when they differ from the scan's. One told on another day than the

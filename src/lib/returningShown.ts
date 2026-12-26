@@ -24,6 +24,11 @@ export function usePickupHoursShown(parcelId: string, shown: boolean): void {
   useShownToday('parcel-pickup-hours-shown', parcelId, shown);
 }
 
+/** Counts `parcel-step-name-shown` when a parcel's history names a step above words in another language than the reader's (`stepsAbove`). */
+export function useStepNameShown(parcelId: string, shown: boolean): void {
+  useShownToday('parcel-step-name-shown', parcelId, shown);
+}
+
 /** Counts `carrier-refusal-shown` when a card or a parcel's page says its carrier can't be checked (`carrierTrouble`). */
 export function useRefusalShown(parcelId: string, shown: boolean): void {
   useShownToday('carrier-refusal-shown', parcelId, shown);

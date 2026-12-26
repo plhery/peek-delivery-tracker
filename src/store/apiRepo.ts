@@ -161,6 +161,7 @@ export function toEvent(row: ApiTrackingEventRow): TrackingEvent {
     tieOrder: row.tie_order ?? undefined,
     ...(row.timed_position ? { timedPosition: true } : {}),
     ...(row.template ? { template: row.template } : {}),
+    ...(row.wording_language ? { wordingLanguage: row.wording_language } : {}),
   };
 }
 

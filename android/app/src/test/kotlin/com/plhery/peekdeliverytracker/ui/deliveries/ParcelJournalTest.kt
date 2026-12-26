@@ -29,6 +29,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.StepNameShown
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
@@ -39,6 +40,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.deliveries.JournalFixtures.foreignJourney
 import com.plhery.peekdeliverytracker.ui.deliveries.JournalFixtures.harkingen
 import com.plhery.peekdeliverytracker.ui.deliveries.JournalFixtures.id
 import com.plhery.peekdeliverytracker.ui.deliveries.JournalFixtures.journey
@@ -86,12 +88,15 @@ class ParcelJournalTest {
     /** Whether the page says the carrier posts a pre-written timeline, which a test may change once it shows. */
     private var planOpen by mutableStateOf(false)
 
+    /** What the journal counted. */
+    private val counted = mutableListOf<String>()
+
     /** The journal of [shown] on the page's paper, tinted with [tint]. */
     private fun content(reduceMotion: Boolean, fontScale: Float = 1f): @Composable () -> Unit = {
         CardHost(reduceMotion = reduceMotion, fontScale = fontScale) {
             secondary = PeekTheme.colors.secondaryText
             Box(Modifier.background(PeekTheme.colors.paper).padding(18.dp)) {
-                ParcelJournal(shown, tint, Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen)
+                ParcelJournal(shown, tint, Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen, action = { counted += it })
             }
         }
     }
@@ -155,6 +160,31 @@ class ParcelJournalTest {
         compose.waitForIdle()
         assertEquals(4, rows().size)
         assertEquals("Show less", state())
+    }
+
+    @Test
+    fun aStepIsNamedOverTheWordsOfAnotherLanguageAndCountedOnceADay() {
+        StepNameShown.reset()
+        show()
+        assertEquals(emptyList<String>(), counted)
+        show(foreignJourney())
+        val (loaded, left, reached, collected, sent) = foreignJourney().trackingEvents.map { it.description }.reversed()
+        assertEquals(
+            listOf(
+                listOf("05:40", loaded),
+                listOf("21:15", "In transit", left, "H\u00e4rkingen, Switzerland"),
+                listOf("20:05", reached, "H\u00e4rkingen, Switzerland"),
+                listOf("18:40", "Received by carrier", collected),
+                listOf("10:12", "In transit", sent),
+            ),
+            rows(),
+        )
+        assertEquals(listOf("parcel-step-name-shown"), counted)
+        // Not again as its days hide and show.
+        repeat(2) { compose.onNodeWithTag(JOURNAL_TOGGLE).performClick() }
+        compose.waitForIdle()
+        assertEquals(listOf("parcel-step-name-shown"), counted)
+        StepNameShown.reset()
     }
 
     @Test

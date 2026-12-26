@@ -334,10 +334,14 @@ export function viewerLocation(location: string, values: readonly string[] = [])
   return viewerPlace(location, null, values).location;
 }
 
-/** A scan whose words are replaced, without the common scan the carrier's words were: its words would be read instead. */
-export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
+/**
+ * A scan whose words are replaced, without the common scan the carrier's words were, whose words would be read instead,
+ * and without the language they were in, which would name the step above Peek's own.
+ */
+export function withoutTemplate<T extends { template?: unknown; wording_language?: unknown }>(scan: T): T {
   const kept = { ...scan };
   delete kept.template;
+  delete kept.wording_language;
   return kept;
 }
 
@@ -347,7 +351,7 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
  * code it took. Any other scan that names the recipient or such a detail (`viewerWords`), that hands the parcel back
  * to its sender (`tellsReturnHandover`), or whose words were a phone number alone, keeps its moment and stage and loses
  * its words (`''`): the apps name it by its stage, as a scan its carrier gave no words for. The common scan the replaced
- * words were (`template`) goes with them. One that gives a phone number beside other words, as a courier's, loses the
+ * words were (`template`) and their language (`wording_language`) go with them. One that gives a phone number beside other words, as a courier's, loses the
  * number, and a person's e-mail address reads "…" (`withoutContacts`); the postcode of the recipient's street goes
  * too (`wordsWithoutStreetPostcode`). A place that names such a detail goes, with the point it was found at, and any other loses
  * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The words of a scan

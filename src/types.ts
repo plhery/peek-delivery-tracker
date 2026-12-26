@@ -341,6 +341,8 @@ export interface TrackingEvent {
   timedPosition?: true;
   /** The common scan this one is, which the reader of another language than its words' reads in theirs. */
   template?: ApiScanTemplate;
+  /** The language the carrier's own words are plainly in, on a scan without a template: its step is named above them to a reader of another. */
+  wordingLanguage?: string;
   /** No scan: the delivered step its owner's mark makes (`markedDeliveredAt`), worded "Marked as delivered by you". */
   marked?: boolean;
 }

@@ -6,9 +6,14 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n';
 import de from '../../shared/locales/de.json';
+import fr from '../../shared/locales/fr.json';
+import { trackAction } from '../lib/analytics';
 import { timeZoneName } from '../lib/format';
+import { resetShownToday } from '../lib/shownToday';
 import { TrackingJournal, plannedAhead } from './TrackingJournal';
 import type { TrackingEvent } from '../types';
+
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
 
 it('keeps a day-only plan until the end of a 25-hour carrier day', () => {
   expect(plannedAhead({ day: '2026-10-25', occurredAt: '2026-10-24T22:00:00Z', expiresAt: '2026-10-25T23:00:00Z' },
@@ -375,5 +380,36 @@ describe('TrackingJournal', () => {
     rerender(<TrackingJournal events={events} />);
     expect(container.querySelector('.tracking-journal__day')).toBeNull();
     expect(screen.getByText('Scan 3.0')).toBeVisible();
+  });
+});
+
+describe('a scan in another language than its reader\'s', () => {
+  const shown = () => vi.mocked(trackAction).mock.calls.filter(([action]) => action === 'parcel-step-name-shown').length;
+  const journal = (events: TrackingEvent[], fold = false) => render(<I18nProvider initialLocale="fr" initialMessages={fr}><TrackingJournal events={events} fold={fold} /></I18nProvider>);
+  const lines = (container: HTMLElement) => [...container.querySelectorAll('.tracking-journal__events > li > div')].map((row) => [...row.querySelectorAll('p')].map((line) => line.textContent));
+  const chinese = (id: string, occurredAt: string, more: Partial<TrackingEvent> = {}): TrackingEvent => ({ ...event(id, occurredAt, `示例快件${id}`), wordingLanguage: 'zh', ...more });
+  afterEach(() => { resetShownToday(); vi.mocked(trackAction).mockClear(); });
+
+  it('has its step above it once a day for scans in one stage, and tells screen readers the words\' language', () => {
+    const { container } = journal([
+      chinese('4', '2026-09-08T22:15:00', { stage: 'out_for_delivery' }), chinese('3', '2026-09-08T06:20:00'), chinese('2', '2026-09-08T04:20:00'), chinese('1', '2026-09-07T10:00:00'),
+    ]);
+    expect(lines(container)).toEqual([['En livraison', '示例快件4'], ['En transit', '示例快件3'], ['示例快件2'], ['En transit', '示例快件1']]);
+    expect(screen.getByText('示例快件2')).toHaveAttribute('lang', 'zh');
+    expect(screen.getAllByText('En transit')[0]).not.toHaveAttribute('lang');
+    expect(shown()).toBe(1);
+  });
+
+  it('leaves a history its reader reads as it is, and counts nothing', () => {
+    const { container } = journal([event('2', '2026-09-08T06:20:00', 'Los Angeles'), { ...event('1', '2026-09-07T10:00:00', 'Colis trié'), wordingLanguage: 'fr' }]);
+    expect(lines(container)).toEqual([['Los Angeles'], ['Colis trié']]);
+    expect(container.querySelector('[lang]')).toBeNull();
+    expect(shown()).toBe(0);
+  });
+
+  it('counts none for a step behind a fold', () => {
+    const days = Array.from({ length: 14 }, (_, index) => event(`day-${index}`, `2026-09-${20 - index}T10:00:00`, 'Colis trié'));
+    journal([...days.slice(0, -1), chinese('old', '2026-09-01T10:00:00')], true);
+    expect(shown()).toBe(0);
   });
 });

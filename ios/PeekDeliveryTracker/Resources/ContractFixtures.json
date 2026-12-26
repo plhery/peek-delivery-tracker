@@ -210,7 +210,8 @@
             "precision": "city",
             "country": "CH",
             "name": "Zürich"
-          }
+          },
+          "wording_language": "en"
         },
         {
           "id": "44000000-0000-0000-0000-000000000062",

@@ -1073,7 +1073,9 @@ describe('a gift on its way', () => {
     const times = answer.package.tracking_events.map((event) => Date.parse(event.occurred_at));
     expect(times).toEqual([...times].sort((a, b) => b - a));
     for (const event of answer.package.tracking_events) {
-      expect(Object.keys(event).sort()).toEqual(['description', 'id', 'location', 'occurred_at', 'package_id', 'place', 'stage']);
+      // The language of the carrier's words goes with them, so a scan at its origin has none.
+      const kept = Object.keys(event).filter((key) => key !== 'wording_language' || event.description === GIFT_ORIGIN_DESCRIPTION);
+      expect(kept.sort()).toEqual(['description', 'id', 'location', 'occurred_at', 'package_id', 'place', 'stage']);
       if (event.description === GIFT_ORIGIN_DESCRIPTION) {
         // Nothing more precise than the country: no town, no facility, not the carrier's point.
         expect(!event.place || (event.place.precision === 'country' && !('site' in event.place))).toBe(true);
@@ -1170,6 +1172,21 @@ describe('a gift on its way', () => {
     expect(read('in_transit', [facility])).toEqual(['Hat den Absender verlassen']);
     // Whoever follows a link reads that the parcel was delivered, not where it was left. Its other scans keep their words.
     expect(read('delivered', [mailbox, facility], { gift: false })).toEqual(['Zugestellt', 'In einem Paketzentrum angekommen']);
+  });
+
+  it('names the language of a carrier\'s own words while they stay, and not beside words it replaced', () => {
+    const read = (link: JsonObject) => {
+      const scans = [
+        { stage: 'delivered', description: '快件已签收，签收人：示例', location: 'Berlin, DE', occurred_at: '2026-10-04T08:00:00Z' },
+        { stage: 'in_transit', description: '示例快件已到达示例仓库', location: 'Berlin, DE', occurred_at: '2026-10-03T08:00:00Z' },
+        { stage: 'accepted', description: '示例快件已揽收', location: 'Shenzhen, CN', occurred_at: '2026-10-02T08:00:00Z' },
+      ].map((event, index) => ({ id: `scan-${index}`, package_id: 'parcel', provider_event_id: `usps:${index}`, point: null, ...event }));
+      const found = stored(scans, { carrier: 'usps', current_stage: 'in_transit', carrier_data: { destination_country: 'DE' } });
+      return publicParcelResponse({ ...found, link: { ...found.link, ...link } }, alerts).package.tracking_events.map((event) => [event.description, event.wording_language]);
+    };
+    expect(read({ gift: false, owner: true })).toEqual([['快件已签收，签收人：示例', 'zh'], ['示例快件已到达示例仓库', 'zh'], ['示例快件已揽收', 'zh']]);
+    expect(read({ gift: false })).toEqual([['Delivered', undefined], ['示例快件已到达示例仓库', 'zh'], ['示例快件已揽收', 'zh']]);
+    expect(read({})).toEqual([['Delivered', undefined], ['示例快件已到达示例仓库', 'zh'], [GIFT_ORIGIN_DESCRIPTION, undefined]]);
   });
 
   it('blurs with the description the clients translate', () => {

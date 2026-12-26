@@ -1650,6 +1650,50 @@ final class ParcelLogicTests: XCTestCase {
                                "Duties paid · \(day("2024-09-04"))", "Papers checked"])
     }
 
+    // As src/lib/scanWording.test.ts.
+    @MainActor func testAStepIsNamedOnceOverScansOfOneStageInAnotherLanguage() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        let packageID = UUID()
+        func scan(_ stage: TrackingStage, _ words: String = "示例快件已到达示例仓库", language: String? = "zh",
+                  template: ScanTemplate? = nil) -> TrackingEvent {
+            TrackingEvent(id: UUID(), packageID: packageID, stage: stage, description: words, occurredAt: "2026-10-02T08:00:00Z",
+                          template: template, wordingLanguage: language)
+        }
+        func steps(_ language: AppLanguage, _ events: [TrackingEvent], sentBack: Bool = false) -> [String?] {
+            localizer.language = language
+            let steps = localizer.stepsAbove(events, sentBack: sentBack)
+            return events.map { steps[$0.id] }
+        }
+        XCTAssertEqual(steps(.fr, [scan(.outForDelivery), scan(.inTransit), scan(.inTransit), scan(.customs), scan(.inTransit)]),
+                       ["En livraison", "En transit", nil, "À la douane", "En transit"])
+        XCTAssertEqual(steps(.zh, [scan(.outForDelivery), scan(.inTransit)]), [nil, nil])
+        // Said again under a line of another kind, and not under one that says it.
+        let readable = scan(.inTransit, "Item has been collected", language: nil, template: ScanTemplate(id: "picked_up", language: "en"))
+        XCTAssertEqual(steps(.fr, [scan(.inTransit), readable, scan(.inTransit)]), ["En transit", nil, "En transit"])
+        XCTAssertEqual(steps(.fr, [scan(.inTransit, "", language: nil), scan(.inTransit)]), [nil, nil])
+        XCTAssertEqual(steps(.fr, [scan(.inTransit, "EN TRANSIT", language: "es"), scan(.inTransit)]), [nil, nil])
+        // A return is named as the page names it, and a notice in no stage has no step.
+        XCTAssertEqual(steps(.de, [scan(.returned)]), [localizer.text("stage.returned")])
+        XCTAssertEqual(steps(.de, [scan(.returned)], sentBack: true), [localizer.text("stage.sent_back")])
+        XCTAssertEqual(steps(.de, [scan(.pending)]), [nil])
+
+        // Words are foreign only while they show as the carrier wrote them.
+        localizer.language = .ptBR
+        XCTAssertNil(localizer.foreignWording(scan(.inTransit, "Pacote na sua cidade", language: "pt")))
+        localizer.language = .fr
+        XCTAssertEqual(localizer.foreignWording(scan(.inTransit)), "zh")
+        XCTAssertNil(localizer.foreignWording(scan(.inTransit, "Los Angeles", language: nil)))
+        XCTAssertNil(localizer.foreignWording(scan(.pending, "Tracking added", language: "en")))
+        let marked = TrackingEvent(id: TrackingEvent.markedID(for: packageID), packageID: packageID, stage: .delivered,
+                                   description: "Delivered", occurredAt: "2026-10-02T08:00:00Z", wordingLanguage: "en")
+        XCTAssertNil(localizer.foreignWording(marked))
+
+        XCTAssertEqual(StepNameShown.action, "parcel-step-name-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(StepNameShown.action))
+    }
+
     func testCurrentEventIsTheScanTheJournalShowsNotTheLineUnderIt() throws {
         let packageID = UUID()
         let scan = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!

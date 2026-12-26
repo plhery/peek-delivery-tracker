@@ -11316,6 +11316,7 @@ data class TrackingEvent(
     @SerialName("tie_order") val tieOrder: Int? = null,
     @SerialName("timed_position") val timedPosition: Boolean? = null,
     val template: ScanTemplate? = null,
+    @SerialName("wording_language") val wordingLanguage: String? = null,
     @SerialName("written_place") val writtenPlace: WrittenPlace? = null,
 )
 

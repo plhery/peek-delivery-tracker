@@ -678,6 +678,7 @@ describe('reading a parcel link', () => {
         // The parcel was handed over to Swiss Post: its scan says it is Planzer's.
         carrier: 'planzer',
         written_place: { name: 'Zürich' },
+        wording_language: 'en',
       }],
     });
   });

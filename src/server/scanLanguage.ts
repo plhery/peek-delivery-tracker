@@ -67,6 +67,11 @@ function scriptOf(text: string): string | null {
   return /\p{Script=Latin}/u.test(text) ? 'latin' : null;
 }
 
+/** The listed language that alone uses a word, in small letters, or undefined. */
+export function latinWordLanguage(word: string): string | undefined {
+  return LANGUAGE_OF.get(word);
+}
+
 /** The one language a text in Latin letters shows by its words and letters, or null. */
 function latinLanguage(text: string): string | null {
   const lower = text.toLocaleLowerCase('en-US');

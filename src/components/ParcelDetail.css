@@ -156,13 +156,17 @@
 .tracking-journal[open] > summary svg { transform: rotate(180deg); }
 .tracking-journal ol { list-style: none; margin: 0; padding: 0; }
 .tracking-journal h3 { color: var(--ink-soft); text-transform: uppercase; font-size: 10px; font-weight: 400; letter-spacing: 1px; margin: 22px 0 14px; }
-.tracking-journal__events > li { display: grid; grid-template-columns: var(--journal-clock-width, 40px) minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
+.tracking-journal__events > li { display: grid; grid-template-columns: minmax(var(--journal-clock-width, 40px), max-content) minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
 .tracking-journal--am-pm { --journal-clock-width: 64px; }
 .tracking-journal time { color: var(--ink-soft); font-size: 11px; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .tracking-journal__current time { color: var(--tone); }
 /* A step without a time keeps the column with a dot, where a predicted one has its dashed circle. */
 .tracking-journal__events > li > time:empty::before { content: ''; display: block; width: 5px; height: 5px; margin-top: 6px; border-radius: 50%; background: currentColor; }
 .tracking-journal p { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+/* A carrier's Hebrew or Arabic runs its own way, its brackets, commas and flight numbers in place, and still starts at the left. */
+.tracking-journal p[lang] { text-align: left; unicode-bidi: plaintext; }
+/* The scan's step in the reader's language, above words of the carrier's in another. */
+.tracking-journal .tracking-journal__step { font-weight: 600; }
 .tracking-journal__location { display: flex; align-items: baseline; gap: 4px; margin-top: 3px; font-size: 11px; color: var(--ink-soft); overflow-wrap: anywhere; }
 /* The nudge lines the flag up with the scan text above it. */
 .tracking-journal__flag { flex: none; margin-left: -1px; font-size: 12px; line-height: 1; }

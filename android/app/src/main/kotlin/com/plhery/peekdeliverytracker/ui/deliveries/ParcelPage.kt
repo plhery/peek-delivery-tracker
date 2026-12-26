@@ -790,21 +790,25 @@ private fun PageHistory(state: DeliveriesState, parcel: Parcel, pageId: UUID, hi
     Column(modifier, verticalArrangement = Arrangement.spacedBy(STACK_SPACING)) {
         // While the page names how far the carrier's pre-written route goes, or says it posts a pre-written timeline, its
         // steps show at first.
-        if (history) Journal(parcel, planOpen = parcel.writtenAheadLine != null && !state.source.isFrozen(parcel), state.source.parcelCheck(parcel).sweeping)
+        if (history) {
+            Journal(parcel, planOpen = parcel.writtenAheadLine != null && !state.source.isFrozen(parcel), state.source.parcelCheck(parcel).sweeping) {
+                state.source.action(it)
+            }
+        }
         SyncStatus(state, parcel, pageId)
     }
 }
 
 /**
  * The tracking history ([ParcelJournal]) in its carrier's ink, its predicted steps shown at first with `planOpen`, and a
- * row for the news while its carrier is `checking` on opening.
+ * row for the news while its carrier is `checking` on opening. `action` counts what it shows.
  */
 @Composable
-private fun Journal(parcel: Parcel, planOpen: Boolean, checking: Boolean) {
+private fun Journal(parcel: Parcel, planOpen: Boolean, checking: Boolean, action: (String) -> Unit) {
     val language = LocalLanguage.current
     val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, language) ?: return
     val carrier = if (checking) CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName else null
-    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen, checkingWith = carrier)
+    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL), planOpen, carrier, action)
 }
 
 /**

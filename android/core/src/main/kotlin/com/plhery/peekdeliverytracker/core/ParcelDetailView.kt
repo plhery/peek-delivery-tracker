@@ -9,6 +9,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.time.ZoneId
+import java.util.UUID
 
 // From ParcelDetailView.swift, what isn't the view. Copying to the clipboard is the app's.
 
@@ -221,6 +222,36 @@ fun Localizer.journalWording(event: TrackingEvent, sentBack: Boolean = false): S
         val stage = if (sentBack && event.stage == TrackingStage.Returned) SENT_BACK_KEY else event.stage.localizationKey
         eventDescription(event.description.nonEmpty ?: text(stage), event.template)
     }
+
+/** The language a scan's words are in when they show as the carrier wrote them, in another than the reader's (`foreignWording`). */
+fun Localizer.foreignWording(event: TrackingEvent): String? {
+    val written = event.template?.language ?: event.wordingLanguage ?: return null
+    val words = event.description.nonEmpty
+    return written.takeIf {
+        !event.isMarked && words != null && it.substringBefore('-') != language.rawValue.substringBefore('-') &&
+            eventDescription(words, event.template) == words
+    }
+}
+
+/**
+ * The step to name over a scan's words in another language than the reader's (`stepsAbove`), by the scan's id, for one
+ * day's scans as the history lists them. A step the line right above already says, or is itself under, isn't said again,
+ * and a notice in no stage has none.
+ */
+fun Localizer.stepsAbove(events: List<TrackingEvent>, sentBack: Boolean = false): Map<UUID, String> {
+    fun said(words: String) = words.nfc().lowercase(language.locale)
+    val steps = mutableMapOf<UUID, String>()
+    var above = emptyList<String>()
+    for (event in events) {
+        val words = said(journalWording(event, sentBack))
+        val step = if (event.stage == TrackingStage.Pending || foreignWording(event) == null) null else {
+            text(if (sentBack && event.stage == TrackingStage.Returned) SENT_BACK_KEY else event.stage.localizationKey)
+        }
+        if (step != null && said(step) != words && said(step) !in above) steps[event.id] = step
+        above = listOfNotNull(words, step?.let(::said))
+    }
+    return steps
+}
 
 /**
  * The words of the rows under a scan (`relayedWordings`), once each, and only those that differ from the scan's. One told on

@@ -739,6 +739,7 @@ export function publicParcelResponse(
     ...(tieOrder(event.tie_order) >= 0 ? { tie_order: tieOrder(event.tie_order) } : {}),
     ...(event.timed_position === true ? { timed_position: true } : {}),
     ...template(event),
+    ...(typeof event.wording_language === 'string' ? { wording_language: event.wording_language } : {}),
   }));
   const step = (stored: JsonObject): ApiPlannedTrackingEvent => ({
     description: told(String(stored.description ?? '')), stage: String(stored.stage ?? 'in_transit') as ApiTrackingEventRow['stage'],

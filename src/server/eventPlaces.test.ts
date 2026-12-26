@@ -390,6 +390,15 @@ describe('withEventPlaces', () => {
     expect(served.every((event) => !('provider_code' in event) && !('provider_event_id' in event))).toBe(true);
   });
 
+  it('names the language of a carrier\'s own words on a scan without a template alone, and never of Peek\'s row', () => {
+    const scan = (id: string, source: string, description: string) => ({ ...event(id, null, `2026-01-0${id}T09:00:00+00:00`), provider_event_id: `${source}:${id}`, description });
+    const languages = (...events: ReturnType<typeof scan>[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'js-express', tracking_events: events }) as {
+      tracking_events: { id: string; wording_language?: string; template?: object }[] }).tracking_events.map((row) => [row.id, [row.wording_language, Boolean(row.template)]]));
+    expect(languages(scan('1', 'js-express', 'Item has been collected'), scan('2', 'js-express', '示例快件已到达示例仓库'), scan('3', 'js-express', 'The sample parcel waits for its fixture'),
+      scan('4', 'js-express', 'Los Angeles'))).toEqual({ 1: [undefined, true], 2: ['zh', false], 3: ['en', false], 4: [undefined, false] });
+    expect(languages(scan('1', 'app', 'Tracking added'))).toEqual({ 1: [undefined, false] });
+  });
+
   it("serves a scan's place among those its source dated alike, and nothing else in its stead", () => {
     const at = '2026-01-05T11:47:00+00:00';
     const row = {

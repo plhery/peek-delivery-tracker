@@ -122,6 +122,9 @@ are virtual names, never real URLs.
   The pickup point's card with its opening hours ("Open today until 19:00", "Closed now, opens tomorrow at 09:00") counts
   `parcel-pickup-hours-shown` the same way. The dashboard's "Opening hours of the pickup point" table counts, per platform, the
   sessions that then opened the way there, copied the address or told Peek that something is wrong.
+  A history that names a scan's step above words in another language ("In transit" above a line in Chinese) counts
+  `parcel-step-name-shown` the same way. The dashboard's "Step's name above a scan in another language" table counts, per
+  platform, the sessions that then opened the carrier's page or told Peek that something is wrong.
   A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way, and one its
   carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. The dashboard's "Return
   in progress and Sent back" table counts, for each, the sessions and parcels it showed for, and the sessions that then

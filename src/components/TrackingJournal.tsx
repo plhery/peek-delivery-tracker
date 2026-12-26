@@ -3,8 +3,9 @@ import { useDateTitle } from '../lib/dateTitle';
 import { dayAndTime, localizedCalendarDate, localizedClockTime, scanDate, timeZoneName } from '../lib/format';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import { stageLabel, useI18n } from '../i18n';
+import { useStepNameShown } from '../lib/returningShown';
 import { scanPlace } from '../lib/scanPlace';
-import { localizedScanWording } from '../lib/scanWording';
+import { foreignWording, localizedScanWording, scanStep, stepsAbove } from '../lib/scanWording';
 import { currentEvent, sortEventsDesc, withRelays } from '../lib/stages';
 import type { EventPlace as EventPlaceData, PlannedEvent, TrackingEvent, WrittenPlace } from '../types';
 
@@ -40,7 +41,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
   const [oldestShown, setOldestShown] = useState(false);
   const { listed: events, relays } = withRelays(allEvents);
   const current = currentEvent(events, returnHeld);
-  const wording = (event: TrackingEvent) => localizedScanWording(event, t, locale) || (sentBack && event.stage === 'returned' ? t('stage.sent_back') : stageLabel(t, event.stage));
+  const wording = (event: TrackingEvent) => localizedScanWording(event, t, locale) || scanStep(event, t, sentBack);
   const groups = new Map<string, { date: Date | null; events: TrackingEvent[] }>();
   for (const event of sortEventsDesc(events)) {
     const date = scanDate(event)?.date ?? null;
@@ -90,6 +91,10 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
     <div><p className="check-sweep">{t('check.with', { carrier: checkingWith })}</p></div>
   </li>;
 
+  // A reader of another language than a carrier's words reads the scan's step above them.
+  const steps = new Map(days.flatMap(([, group]) => [...stepsAbove(group.events, t, locale, sentBack)]));
+  useStepNameShown(events[0]?.parcelId ?? '', (folded ? days.slice(0, OPEN_DAYS) : days).some(([, group]) => group.events.some(({ id }) => steps.has(id))));
+
   const scans = (group: { events: TrackingEvent[] }, top?: ReactNode) => <ol className="tracking-journal__events">
     {top}
     {group.events.map(event => {
@@ -108,7 +113,9 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
         {/* A scan dated by its day alone has no time to show: the empty element draws a dot in its place (ParcelDetail.css). */}
         {when && !when.timed ? <time dateTime={event.day} />
           : <time dateTime={when ? event.occurredAt : undefined} title={dateTitle(when)}>{when ? localizedClockTime(when.date, languageTag, use24HourTime) : '—'}</time>}
-        <div><p>{syncing && isCurrent && event.stage === 'pending' ? t('timeline.syncing') : wording(event)}</p>
+        <div>
+          {steps.has(event.id) && <p className="tracking-journal__step">{steps.get(event.id)}</p>}
+          <p lang={foreignWording(event, t, locale)}>{syncing && isCurrent && event.stage === 'pending' ? t('timeline.syncing') : wording(event)}</p>
           {event.location?.trim() && <EventPlace location={event.location} placed={event.place} written={event.writtenPlace} />}
           {relayed.map(row => <p key={row.id} className="tracking-journal__relay">{relayLine(row, event)}</p>)}
           {since && <p className="tracking-journal__relay">{since}</p>}

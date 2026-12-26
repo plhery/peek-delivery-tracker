@@ -830,6 +830,12 @@ object ToPickupPointShown : ShownOnceADay("parcel-to-point-shown")
 object LongWaitShown : ShownOnceADay("parcel-long-wait-shown")
 
 /**
+ * Counts `parcel-step-name-shown` as a parcel's history names the step over a scan in another language than the reader's
+ * ([Localizer.stepsAbove]): at most once a day for each parcel while the app runs, as the web counts it on a page load.
+ */
+object StepNameShown : ShownOnceADay("parcel-step-name-shown")
+
+/**
  * Counts `carrier-refusal-shown` as a card or a parcel's page says its carrier can't be checked, which refuses every
  * check ([shownCarrierTrouble]): at most once a day for each parcel while the app runs, as the web counts it on a page
  * load.

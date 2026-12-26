@@ -1325,6 +1325,8 @@ final class ParcelLogicTests: XCTestCase {
             "54512345678": "zara",
             "341234567": "mediamarkt",
             "2692345123456": "elcorteingles",
+            "2633112345678": "elcorteingles",
+            "IKC123456789": "ikea",
             "26120318471A2B3": "cdiscount",
             "26331L12345A": "leroymerlin",
             "2561234565": "lidl",
@@ -1334,7 +1336,7 @@ final class ParcelLogicTests: XCTestCase {
         for (number, shop) in orders {
             XCTAssertEqual(CarrierCatalog.nonTrackingShape(number), .order(shop: shop), number)
         }
-        for number in ["55412345678", "371234567", "2692367123456", "261203184712345",
+        for number in ["55612345678", "321234567", "2692367123456", "2633112345677", "26331L123451", "261203184712345",
                        "26371L12345", "2561234561", "W123456789", "BR261234567890A"] {
             XCTAssertNil(CarrierCatalog.nonTrackingShape(number), number)
         }

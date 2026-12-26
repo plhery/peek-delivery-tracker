@@ -404,6 +404,9 @@ describe('a looked-up number no carrier answered for', () => {
     ['IKEA15928634590010', { kind: 'order', shop: 'ikea' }],
     ['IKEA159286345900', null],
     ['IKEA0592863459', null],
+    ['IKEA123456789', { kind: 'order', shop: 'ikea' }],
+    ['IKC123456789', { kind: 'order', shop: 'ikea' }],
+    ['IKB123456789', null],
     // Its order number alone, in the part of the counter in use: not with DHL Express's check digit, nor from another part.
     ['1645728391', { kind: 'order', shop: 'ikea' }],
     ['1645728394', null],
@@ -413,12 +416,14 @@ describe('a looked-up number no carrier answered for', () => {
     ['16457283910', null],
     // Zara's 11 digits, in the part of the counter in use.
     ['54512345678', { kind: 'order', shop: 'zara' }],
-    ['55312345678', { kind: 'order', shop: 'zara' }],
-    ['55412345678', null],
+    ['55512345678', { kind: 'order', shop: 'zara' }],
+    ['54212345678', null],
+    ['55612345678', null],
     ['5451234567', null],
     // MediaMarkt's and MediaWorld's 9 digits.
     ['341234567', { kind: 'order', shop: 'mediamarkt' }],
-    ['371234567', null],
+    ['391234567', { kind: 'order', shop: 'mediamarkt' }],
+    ['321234567', null],
     ['3412345678', null],
     // El Corte Inglés's: the year, 92 or 93, a day of the year and 6 digits.
     ['2692345123456', { kind: 'order', shop: 'elcorteingles' }],
@@ -426,15 +431,21 @@ describe('a looked-up number no carrier answered for', () => {
     ['2692367123456', null],
     ['2692000123456', null],
     ['2694345123456', null],
+    // Its other 13 digits: the year, a day of the year and 8 digits, but for PTT's with the GS1 check digit.
+    ['2633112345678', { kind: 'order', shop: 'elcorteingles' }],
+    ['2700112345678', { kind: 'order', shop: 'elcorteingles' }],
+    ['2633112345677', null],
+    ['2636712345678', null],
     // Cdiscount's: a date, a time and 5 characters, not all of them digits.
     ['26120318471A2B3', { kind: 'order', shop: 'cdiscount' }],
     ['261203184712345', null],
     ['26130318471A2B3', null],
     ['26120325471A2B3', null],
-    // Leroy Merlin's: the year, a day of the year, L and 4 or 5 digits, and what its hyphen leaves.
+    // Leroy Merlin's: the year, a day of the year, L and 4 or 5 digits, and the letter after its hyphen. Six digits are MRW's.
     ['26331L1234', { kind: 'order', shop: 'leroymerlin' }],
     ['26331L12345A', { kind: 'order', shop: 'leroymerlin' }],
-    ['26331L123451', { kind: 'order', shop: 'leroymerlin' }],
+    ['26331L12345B', { kind: 'order', shop: 'leroymerlin' }],
+    ['26331L123451', null],
     ['26371L12345', null],
     ['26331M12345', null],
     // Lidl's 10 digits, but for those with DHL Express's check digit.
@@ -445,7 +456,7 @@ describe('a looked-up number no carrier answered for', () => {
     // The Apple Store's W and 10 digits.
     ['W1234567890', { kind: 'order', shop: 'apple' }],
     ['W123456789', null],
-    // Shopee's with BR typed before it; SPX Express's in Brazil have one character less.
+    // Shopee's with BR typed before it; SPX Express's in Brazil are digits, one fewer.
     ['BR261203ABCD1234', { kind: 'order', shop: 'shopee' }],
     ['BR263203ABCD1234', null],
     ['BR261234567890A', null],
@@ -461,12 +472,16 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingShape(number)).toBeNull();
   });
 
+  it('takes BR and digits alone for one of SPX Express’s with a digit too many, not for Shopee’s order', () => {
+    expect(unansweredShape('BR26120312345678')).toEqual({ kind: 'mistyped', carrier: 'spx-br', change: 'extra' });
+  });
+
   it('gives an order number’s note to no number a carrier’s own rule or check digit claims', () => {
     // Made-up digits, the same on every run.
     let seed = 7;
     const digits = (length: number) => Array.from({ length }, () => (seed = (seed * 48271) % 2147483647) % 10).join('');
-    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['164', 7], ['51', 17], ['69', 17],
-      ['54', 9], ['34', 7], ['26923', 8], ['26120318471A', 3], ['26331L', 5], ['256', 7], ['261', 7], ['W', 10], ['BR261203A', 7]] as const;
+    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['IKC', 9], ['164', 7], ['51', 17], ['69', 17],
+      ['54', 9], ['34', 7], ['26923', 8], ['26331', 8], ['26120318471A', 3], ['26331L', 5], ['256', 7], ['261', 7], ['W', 10], ['BR261203A', 7]] as const;
     let noted = 0;
     for (const [start, length] of starts) {
       for (let count = 0; count < 400; count += 1) {

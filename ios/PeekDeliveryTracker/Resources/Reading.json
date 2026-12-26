@@ -86,24 +86,35 @@
     },
     {
       "shop": "ikea",
+      "shape": "IKEA or IKC and 9 digits, as readers who came from IKEA's page type them.",
+      "pattern": "^IK(?:EA|C)[0-9]{9}$"
+    },
+    {
+      "shop": "ikea",
       "shape": "IKEA's order number alone: 10 digits that start 163 to 169, which its counter reached a few months after the public number above. One that passes DHL Express's check digit is left alone, as its waybills have 10 digits too.",
       "pattern": "^16[3-9][0-9]{7}$",
       "unlessCheckDigit": "dhl-express"
     },
     {
       "shop": "zara",
-      "shape": "11 digits that start 540 to 553, as Zara's customers quote them (www.ocu.org/reclamar/lista-reclamaciones-publicas/retraso-en-entrega-de-pedido-y/e2f128f5d669317830).",
-      "pattern": "^5(?:4[0-9]|5[0-3])[0-9]{8}$"
+      "shape": "11 digits that start 543 to 555, one more about every two months, as Zara's customers quote them (www.ocu.org/reclamar/lista-reclamaciones-publicas/retraso-en-entrega-de-pedido-y/e2f128f5d669317830).",
+      "pattern": "^5(?:4[3-9]|5[0-5])[0-9]{8}$"
     },
     {
       "shop": "mediamarkt",
-      "shape": "MediaMarkt's and MediaWorld's, one counter for every country: 9 digits that start 33 to 36, the part it is in (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-343341147-sin-entregar-/3a2aa6df88cd127a3e).",
-      "pattern": "^3[3-6][0-9]{7}$"
+      "shape": "MediaMarkt's and MediaWorld's, one counter for every country: 9 digits that start 33 to 39, where it is for about a year (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-343341147-sin-entregar-/3a2aa6df88cd127a3e).",
+      "pattern": "^3[3-9][0-9]{7}$"
     },
     {
       "shop": "elcorteingles",
       "shape": "El Corte Inglés's 13 digits: the year, 92 or 93, the day of the year and 6 digits (www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-no-entregado-2692335045/c5d99f7831200c78ad).",
       "pattern": "^2[5-9]9[23](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])[0-9]{6}$"
+    },
+    {
+      "shop": "elcorteingles",
+      "shape": "El Corte Inglés's other 13 digits: the year, the day of the year and 8 digits, as readers who came from its page type them. One with the GS1 check digit is left alone, as PTT's domestic numbers have it.",
+      "pattern": "^2[5-9](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])[0-9]{8}$",
+      "unlessCheckDigit": "gs1"
     },
     {
       "shop": "cdiscount",
@@ -112,8 +123,8 @@
     },
     {
       "shop": "leroymerlin",
-      "shape": "Leroy Merlin's year, day of the year, L and 4 or 5 digits, often with A or 1 after a hyphen (www.ocu.org/reclamar/lista-reclamaciones-publicas/problema-con-la-entrega-del-pr/ff3e6a528cd4adf4f7).",
-      "pattern": "^2[5-9](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])L[0-9]{4,5}[A1]?$"
+      "shape": "Leroy Merlin's year, day of the year, L and 4 or 5 digits, often with a letter after a hyphen (www.ocu.org/reclamar/lista-reclamaciones-publicas/problema-con-la-entrega-del-pr/ff3e6a528cd4adf4f7).",
+      "pattern": "^2[5-9](?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-6])L[0-9]{4,5}[A-Z]?$"
     },
     {
       "shop": "lidl",
@@ -128,8 +139,8 @@
     },
     {
       "shop": "shopee",
-      "shape": "Shopee's date and 8 letters and digits (its 14 characters above) with BR typed before them, as readers in Brazil type it. SPX Express's own numbers there have 15.",
-      "pattern": "^BR2[0-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[A-Z0-9]{8}$"
+      "shape": "Shopee's date and 8 letters and digits (its 14 characters above), not all of them digits, with BR typed before them, as readers in Brazil type it. SPX Express's own numbers there have 15.",
+      "pattern": "^BR2[0-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])(?=[0-9]{0,7}[A-Z])[A-Z0-9]{8}$"
     },
     {
       "shop": null,

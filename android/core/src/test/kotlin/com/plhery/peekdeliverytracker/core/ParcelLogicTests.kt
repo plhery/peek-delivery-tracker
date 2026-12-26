@@ -981,6 +981,8 @@ class ParcelLogicTests {
             "54512345678" to "zara",
             "341234567" to "mediamarkt",
             "2692345123456" to "elcorteingles",
+            "2633112345678" to "elcorteingles",
+            "IKC123456789" to "ikea",
             "26120318471A2B3" to "cdiscount",
             "26331L12345A" to "leroymerlin",
             "2561234565" to "lidl",
@@ -991,7 +993,7 @@ class ParcelLogicTests {
             assertEquals(number, NonTrackingShape.Order(shop = shop), CarrierCatalog.nonTrackingShape(number))
         }
         for (number in listOf(
-            "55412345678", "371234567", "2692367123456", "261203184712345",
+            "55612345678", "321234567", "2692367123456", "2633112345677", "26331L123451", "261203184712345",
             "26371L12345", "2561234561", "W123456789", "BR261234567890A",
         )) {
             assertNull(number, CarrierCatalog.nonTrackingShape(number))

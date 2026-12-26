@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/node';
 import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics, type LabelValues } from '@prometheus-io/client';
 import { CarrierError, NoHistoryError } from 'universal-parcel-scraper';
 import { METRICS, type LookupRecord, type StepOutcome, type StepRecord, type StepRecorder } from 'universal-parcel-scraper/node';
+import type { EarlyOutcome } from './earlyAnswer';
 import type { EmailStage } from './email/types';
 import { initObservability } from './observability';
 import { HANDED_OFF_REASONS, PHONE_REASON, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, summaryOnlyAnswer } from './trackingFailure';
@@ -44,7 +45,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 32;
+const RUNTIME_VERSION = 33;
 
 interface PrometheusRuntime {
   version: number;
@@ -73,6 +74,8 @@ interface PrometheusRuntime {
   restDeferredTotal: Counter<'carrier'>;
   rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
   firstRefusalTotal: Counter<'carrier' | 'reason' | 'outcome'>;
+  earlyAnswerTotal: Counter<'outcome' | 'shown'>;
+  earlyAnswerLead: Histogram;
   handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
@@ -290,6 +293,18 @@ function createRuntime(): PrometheusRuntime {
       name: 'first_check_refusals_total',
       help: 'Parcels whose own carrier refused their first check for its rate limit (rate_limit) or failed in passing (no_answer) and are asked again soon after (due), and what the check that settled each gave (scans, no_scans, refused, failed, or sooner when someone asked for it first), by carrier.',
       labelNames: ['carrier', 'reason', 'outcome'] as const,
+      registers: [registry],
+    }),
+    earlyAnswerTotal: new Counter({
+      name: 'early_answers_total',
+      help: 'First checks of lookups without an account that kept their carrier\'s answer for the page while they asked others, by whether a page showed it (yes, no) and what the check\'s end made of it (same, more scans, newer status, changed status, lost).',
+      labelNames: ['outcome', 'shown'] as const,
+      registers: [registry],
+    }),
+    earlyAnswerLead: new Histogram({
+      name: 'early_answer_lead_seconds',
+      help: 'How long before the check\'s end a page could show the carrier\'s answer, for the answers a page showed.',
+      buckets: [1, 2, 5, 10, 20, 30, 45, 60, 90],
       registers: [registry],
     }),
     handoverOriginFinalTotal: new Counter({
@@ -915,6 +930,15 @@ export function recordRateLimitAwaited(carrier: string, scheduled: boolean): voi
 export function recordFirstRefusal(carrier: string, reason: 'rate_limit' | 'no_answer',
   outcome: 'due' | 'scans' | 'no_scans' | 'refused' | 'failed' | 'sooner'): void {
   count(runtime.firstRefusalTotal, 'first_check_refusals_total', { carrier, reason, outcome });
+}
+
+/**
+ * A lookup's first check ended after its carrier's answer was kept for the page (earlyAnswer.ts): what the end made of
+ * it, whether a page in sight showed it, and how long before the end.
+ */
+export function recordEarlyAnswer(outcome: EarlyOutcome, shown: boolean, seconds: number): void {
+  count(runtime.earlyAnswerTotal, 'early_answers_total', { outcome, shown: shown ? 'yes' : 'no' });
+  if (shown) runtime.earlyAnswerLead.observe(seconds);
 }
 
 /**

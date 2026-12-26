@@ -4306,6 +4306,22 @@ describe('persistent tracking routing', () => {
       expect(value.result).not.toHaveProperty('tracking_provider');
     });
 
+    it('tells of the carrier\'s own answer before it asks a provider for the rest, and of no complete answer', async () => {
+      fixedPlan('Ship24');
+      const goesOn = vi.fn();
+      const partly = setup(time, { goesOn });
+      partly.direct.mockResolvedValue(preview());
+      partly.universal.mockImplementation(async () => { expect(goesOn).toHaveBeenCalledOnce(); return full(); });
+      await partly.router.fetch(input({ current_stage: 'pending' }), false);
+      expect(partly.universal).toHaveBeenCalledOnce();
+      expect(goesOn).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ events: preview().result.events }), 'china-post');
+      goesOn.mockClear();
+      const whole = setup(time, { goesOn });
+      whole.direct.mockResolvedValue({ ...directValue('china-post'), result: full() });
+      await whole.router.fetch(input({ current_stage: 'pending' }), false);
+      expect(goesOn).not.toHaveBeenCalled();
+    });
+
     describe('once the stored rows hold the part the preview leaves out', () => {
       const moved = (): RoutedResult => {
         const value = preview();

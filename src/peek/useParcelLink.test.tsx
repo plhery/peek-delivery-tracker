@@ -296,6 +296,8 @@ describe('useParcelLink', () => {
     expect(newScan(null, testView())).toBeNull();
     expect(newScan(pendingView(), testView())).toBeNull();
     expect(newScan(testView(), testView())).toBeNull();
+    // Nor one after its carrier's answer showed early, while that check still ran.
+    expect(newScan(testView({ stages: ['registered', 'in_transit'], parcel: { syncStatus: 'syncing', lastSyncedAt: undefined } }), testView({ stages: ['registered', 'in_transit', 'delivered'] }))).toBeNull();
     expect(newScan(testView({ stages: ['registered', 'in_transit', 'delivered'] }), testView())).toBeNull();
     expect(newScan(testView(), testView({ stages: ['registered', 'in_transit', 'delivered'] }))).toMatchObject({ stage: 'delivered' });
   });

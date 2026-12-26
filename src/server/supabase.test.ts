@@ -130,6 +130,31 @@ describe('guarded tracking writes', () => {
     await expect(client.applyTrackingSync({ id: 'package-1' }, {})).rejects.toThrow('generation');
   });
 
+  it('keeps, reads and ends a first check\'s early answer through what only the server can call', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request');
+    const parcel = { id: 'package-1', tracking_generation: 'generation-1' };
+    const answer = { stage: 'in_transit', text: null, events: [] };
+    request.mockResolvedValueOnce(true);
+    expect(await client.keepEarlyAnswer(parcel, answer)).toBe(true);
+    expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/keep_early_answer', { method: 'POST',
+      body: { p_package_id: 'package-1', p_tracking_generation: 'generation-1', p_answer: answer } });
+    request.mockResolvedValueOnce(false);
+    expect(await client.keepEarlyAnswer(parcel, answer)).toBe(false);
+    request.mockResolvedValueOnce(answer);
+    expect(await client.earlyAnswer('package-1', true)).toEqual(answer);
+    expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/read_early_answer', { method: 'POST', body: { p_package_id: 'package-1', p_shown: true } });
+    request.mockResolvedValueOnce(null);
+    expect(await client.earlyAnswer('package-1', false)).toBeNull();
+    for (const [ended, shown] of [[[{ shown_at: '2026-10-02T10:35:00Z' }], true], [[{ shown_at: null }], false], [[], null]] as const) {
+      request.mockResolvedValueOnce(ended);
+      expect(await client.endEarlyAnswer(parcel)).toBe(shown);
+    }
+    expect(request).toHaveBeenLastCalledWith(
+      '/rest/v1/package_early_answers?package_id=eq.package-1&tracking_generation=eq.generation-1&select=shown_at',
+      { method: 'DELETE', prefer: 'return=representation' });
+  });
+
   it('marks stored scans through the function only the server can call', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const request = vi.spyOn(client, 'request').mockResolvedValue(2);

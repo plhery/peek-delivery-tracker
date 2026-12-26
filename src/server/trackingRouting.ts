@@ -929,7 +929,7 @@ function finished(result: CarrierResult): boolean {
  * leg included, ended three months before the parcel was added, and it never reached a
  * delivery or return. An answer without a date is no older parcel.
  */
-function oldLabel(addedAt: unknown, ...results: (CarrierResult | undefined)[]): boolean {
+export function oldLabel(addedAt: unknown, ...results: (CarrierResult | undefined)[]): boolean {
   const newest = newestScan(results);
   return newest > 0 && newest < millis(addedAt) - OLD_LABEL_GAP
     && !results.some((result) => result && finished(result));
@@ -1070,7 +1070,7 @@ export function deliveredElsewhere(result: CarrierResult, addedAt: unknown, numb
   return country !== null && endedElsewhere(oldDeliveryCountries(result, addedAt, number), country);
 }
 /** A row Peek writes itself (`app:` source), such as "Tracking added". */
-const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWith('app:');
+export const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWith('app:');
 /** The stored rows of a parcel, all but Peek's own, read as one answer: null when they were not loaded, when there is none, or for a handoff. */
 function storedAnswer(parcel: JsonObject): { ids: string[]; answer: CarrierResult } | null {
   const stored = parcel[STORED_EVENT_IDENTITIES];
@@ -1246,6 +1246,8 @@ export class TrackingRouter {
     handoff?: (parcel: JsonObject, carrier: string, origin: CarrierResult) => Promise<RoutedResult>;
     /** Whether a `direct` lookup failed at the carrier the parcel was handed to, not at the one it names. */
     failedAtPartner?: (error: unknown) => boolean;
+    /** Told of the answer that moved the parcel at its own carrier, when the check asks others next (earlyAnswer.ts). */
+    goesOn?: (answer: CarrierResult, carrier: string) => void;
     // postcode is the parcel's stored delivery postcode, if the user supplied
     // one, for a provider that submits it with its lookup (17TRACK).
     // timezone is the parcel carrier's catalog zone; when that is UTC, the zone
@@ -2440,6 +2442,9 @@ export class TrackingRouter {
     // One evidence-based correction, not a fan-out to every matching number shape: the carrier
     // detection names, one confirmed or a provider named, or the one the filed carrier's failure
     // says holds the record.
+    if (partial && partial.carrier === declared && partial.value.sourceCarrierId === declared && hasRoutingProgress(partial.value.result)) {
+      this.options.goesOn?.(partial.value.result, declared);
+    }
     const detected = detectCarrierMatch(number);
     const candidates = [...new Set([
       detected.confidence === 'high' ? detected.carrier : undefined,

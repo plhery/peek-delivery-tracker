@@ -3615,6 +3615,29 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Keeps what a lookup's own carrier answered while its first check asks others (earlyAnswer.ts), for its page. False
+   * when the parcel is no longer in that check, or holds something of its own to show.
+   */
+  async keepEarlyAnswer(parcel: JsonObject, answer: JsonObject): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/keep_early_answer', { method: 'POST', body: {
+      p_package_id: parcel.id, p_tracking_generation: parcel.tracking_generation, p_answer: answer,
+    } }) === true;
+  }
+
+  /** The early answer of a parcel still in its first check, or null. `shown`: its page is in sight, which counts it. */
+  async earlyAnswer(packageId: string, shown: boolean): Promise<JsonObject | null> {
+    const answer = await this.request('/rest/v1/rpc/read_early_answer', { method: 'POST', body: { p_package_id: packageId, p_shown: shown } });
+    return isRecord(answer) ? answer : null;
+  }
+
+  /** Deletes a parcel's early answer once its check has ended, and says whether its page showed it; null when none was kept. */
+  async endEarlyAnswer(parcel: JsonObject): Promise<boolean | null> {
+    const query = new URLSearchParams({ package_id: `eq.${String(parcel.id)}`, tracking_generation: `eq.${String(parcel.tracking_generation)}`, select: 'shown_at' });
+    const [ended] = rows(await this.request(`/rest/v1/package_early_answers?${query}`, { method: 'DELETE', prefer: 'return=representation' }));
+    return ended ? ended.shown_at != null : null;
+  }
+
+  /**
    * Changes what a lookup's link shows, or stops and resumes its sharing, for
    * the holder of its owner key. Null for an unknown link and for a wrong key
    * alike. `transition` says whether the sharing stopped or resumed.

@@ -912,6 +912,39 @@ describe('reading a parcel link', () => {
     expect(await answer.json()).not.toHaveProperty('checkQueued');
   });
 
+  it('shows a lookup\'s owner what its carrier answered while the first check asks others', async () => {
+    const early = { stage: 'in_transit', text: 'Left the depot', events: [{ id: '51000000-0000-4000-a000-0000000000ee', stage: 'in_transit',
+      description: 'Left the depot', location: null, occurred_at: '2026-10-01T10:00:00+00:00', provider_event_id: 'planzer:early' }] };
+    const kept = vi.spyOn(SupabaseServiceClient.prototype, 'earlyAnswer').mockResolvedValue(early);
+    const waiting = { lookup: true, last_synced_at: null, sync_status: 'syncing', current_stage: 'pending', last_status_text: null,
+      tracking_events: [{ id: '51000000-0000-4000-a000-0000000000ad', package_id: packageId, stage: 'pending', description: 'Tracking added', location: null,
+        occurred_at: '2026-10-02T10:34:58+00:00', provider_event_id: 'app:pending' }] };
+    find({ owner: true }, waiting);
+    const shown = (await (await open(linkId, ownerKey)).json()).package;
+    expect(kept).toHaveBeenLastCalledWith(packageId, true);
+    expect(shown).toMatchObject({ last_status_text: 'Left the depot', sync_status: 'syncing', last_synced_at: null });
+    expect(shown.tracking_events).toMatchObject([{ id: early.events[0]!.id, stage: 'in_transit', description: 'Left the depot' }]);
+    // A read out of sight says so, as nobody sees it.
+    await read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}?hidden=true`, {
+      headers: { 'x-real-ip': nextIp(), 'x-parcel-key': ownerKey } }), route(linkId));
+    expect(kept).toHaveBeenLastCalledWith(packageId, false);
+    // None kept, or none to be read: the page waits.
+    kept.mockResolvedValueOnce(null).mockRejectedValueOnce(new SupabaseError('unavailable', 503));
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const answer = await open(linkId, ownerKey);
+      expect(answer.status).toBe(200);
+      expect((await answer.json()).package).toMatchObject({ last_status_text: null, tracking_events: [{ description: 'Tracking added' }] });
+    }
+    // Not to someone the link was sent to, nor for an account's parcel, nor before or after that check.
+    kept.mockClear();
+    for (const [link, parcel] of [[{}, waiting], [{ owner: true }, { ...waiting, lookup: false }], [{ owner: true }, { ...waiting, sync_status: 'pending' }],
+      [{ owner: true }, { ...waiting, last_synced_at: '2026-10-02T10:35:00+00:00' }]] as const) {
+      find(link, parcel);
+      expect((await open(linkId, 'owner' in link ? ownerKey : undefined)).status).toBe(200);
+    }
+    expect(kept).not.toHaveBeenCalled();
+  });
+
   it('marks the parcel being checked while the check an opening queued is queued or running, on reads out of sight too', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-02T10:35:00Z') });
     const job = { id: 'job', reason: 'opened', state: 'queued', requested_at: '2026-10-02T10:34:58+00:00' };

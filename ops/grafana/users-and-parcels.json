@@ -12198,13 +12198,218 @@
       ]
     },
     {
+      "type": "timeseries",
+      "id": 1930,
+      "title": "Carrier's answer shown before the first check ended, per day",
+      "description": "Lookups without an account whose page showed what their carrier had answered while the first check still asked others, each UTC day, by what the check's end made of it (early_answers_total, shown=\"yes\"): same, more scans under the same status, newer (a later scan brought another status), changed (another status without a later scan) or lost (nothing of it left). The parcel itself is stored as the check's end writes it, so the panels above don't count an early answer. The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 791,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (outcome) (increase(early_answers_total{shown=\"yes\"}[1d]))",
+          "legendFormat": "{{outcome}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "noValue": "None",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 1931,
+      "title": "Early answers whose status changed again, share over two days",
+      "description": "Of the answers a page showed before the first check ended (early_answers_total, shown=\"yes\"), over the two days before each point: the share whose status changed at the check's end, whatever the reason (newer, changed, lost), and the share taken back, without a later scan to explain it (changed, lost). SHOWS_EARLY_ANSWER in src/server/earlyAnswer.ts switches them off.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 791,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(early_answers_total{shown=\"yes\", outcome=~\"newer|changed|lost\"}[2d])) / sum(increase(early_answers_total{shown=\"yes\"}[2d]))",
+          "legendFormat": "Status changed again",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(early_answers_total{shown=\"yes\", outcome=~\"changed|lost\"}[2d])) / sum(increase(early_answers_total{shown=\"yes\"}[2d]))",
+          "legendFormat": "Taken back",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 1,
+          "min": 0,
+          "noValue": "None",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1h"
+    },
+    {
+      "type": "timeseries",
+      "id": 1932,
+      "title": "How long before the first check's end the early answer showed",
+      "description": "For the answers a page showed before the first check ended, over the day before each point: how many seconds before the check's end they could be read (early_answer_lead_seconds). Half waited less than the median, one in ten longer than the upper line.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 791,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "histogram_quantile(0.5, sum by (le) (increase(early_answer_lead_seconds_bucket[1d])))",
+          "legendFormat": "Median",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "histogram_quantile(0.9, sum by (le) (increase(early_answer_lead_seconds_bucket[1d])))",
+          "legendFormat": "One in ten, longer than",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "min": 0,
+          "noValue": "None",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1h"
+    },
+    {
       "type": "row",
       "id": 186,
       "title": "Automated browsers and personal agents",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 791,
+        "y": 800,
         "w": 24,
         "h": 1
       },
@@ -12221,7 +12426,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 792,
+        "y": 801,
         "w": 12,
         "h": 9
       },
@@ -12285,7 +12490,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 792,
+        "y": 801,
         "w": 12,
         "h": 9
       },
@@ -12379,7 +12584,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 801,
+        "y": 810,
         "w": 24,
         "h": 9
       },
@@ -12443,7 +12648,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 810,
+        "y": 819,
         "w": 24,
         "h": 9
       },
@@ -12508,7 +12713,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 819,
+        "y": 828,
         "w": 24,
         "h": 8
       },
@@ -12598,7 +12803,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 827,
+        "y": 836,
         "w": 24,
         "h": 8
       },
@@ -12688,7 +12893,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 835,
+        "y": 844,
         "w": 24,
         "h": 8
       },
@@ -12790,7 +12995,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 843,
+        "y": 852,
         "w": 24,
         "h": 1
       },

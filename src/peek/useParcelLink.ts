@@ -44,9 +44,12 @@ function story({ parcel }: ParcelLinkView): string {
     parcel.expectedDeliveryFrom, parcel.events.map((event) => event.id)]);
 }
 
-/** The scan an answer brings that the answer before it did not have. A first check landing is not news. */
+/**
+ * The scan an answer brings that the answer before it did not have. A first check landing is not news, nor is it after
+ * its carrier's answer showed early (the server's earlyAnswer.ts).
+ */
 export function newScan(before: ParcelLinkView | null, after: ParcelLinkView): TrackingEvent | null {
-  if (!before || !parcelHasCarrierUpdate(before.parcel) || !parcelHasCarrierUpdate(after.parcel)) return null;
+  if (!before || (before.parcel.syncStatus === 'syncing' && !before.parcel.lastSyncedAt) || !parcelHasCarrierUpdate(before.parcel) || !parcelHasCarrierUpdate(after.parcel)) return null;
   const was = currentEvent(before.parcel.events, before.parcel.returnHeld)!;
   const now = currentEvent(after.parcel.events, after.parcel.returnHeld)!;
   return now.id !== was.id && Date.parse(now.occurredAt) >= Date.parse(was.occurredAt) ? now : null;

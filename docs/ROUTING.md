@@ -640,6 +640,23 @@ place in the run's share of lookups or among their account's five. A parcel Corr
 for, whose wait isn't over, is not left: its check asks the providers alone. A check someone asked
 for and a release's re-check read the carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
 
+## The first answer, early
+
+A first check often has the parcel's own carrier's answer long before it ends: it goes on to the carrier that delivers
+the parcel, or to a provider for the history the answer leaves out. The page of a lookup without an account shows that
+answer meanwhile, marked "Live" as long as the check runs ([`earlyAnswer.ts`](../src/server/earlyAnswer.ts)).
+
+It is shown and never stored with the parcel. `earlyAnswer` in `trackingSync.ts` reads the stage, the status and the scans
+as the check's end would, and `package_early_answers` keeps them until that end has saved the parcel, as if there had been
+no early answer: the same scans, messages and counts. The link's read (`GET /api/public/parcels/{linkId}`) puts them in the
+parcel for its owner alone, still without a time of last check, so no device takes the first check's end for news, and the
+page asks "Is this right?" and offers alerts only then.
+
+None is shown for an account's parcel, one with an earlier check or a scan, an answer of a provider or of another carrier
+than the one filed, or one that reads delivered or returned, which only the whole check tells. The check's end can still
+change the status shown: `early_answers_total` counts what it made of each ([OBSERVABILITY.md](OBSERVABILITY.md)).
+`SHOWS_EARLY_ANSWER` in `earlyAnswer.ts` switches the whole of it off.
+
 ## Refresh cadence
 
 The cadence is the same around the clock, but for a round sorted overnight (below): carriers

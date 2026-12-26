@@ -19,6 +19,7 @@ import {
 } from '../../../../../src/server/publicParcels';
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
+import { SHOWS_EARLY_ANSWER, withEarlyAnswer } from '../../../../../src/server/earlyAnswer';
 import { checkingFields, readerCheck, SupabaseError, type SupabaseServiceClient, type UnderWay } from '../../../../../src/server/supabase';
 import { isOpenedParcelSyncDue, refreshHold } from '../../../../../src/server/trackingSync';
 import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
@@ -68,7 +69,8 @@ async function refreshable(service: SupabaseServiceClient, parcel: JsonObject, n
  * runs, for up to 10 minutes, the parcel carries `checking_since`,
  * `checking_reason` and, until the check starts, `checking_queued`, on reads
  * out of sight too, and the page shows it being checked. Not before the
- * parcel's first check, which the page shows its own way.
+ * parcel's first check, which the page shows its own way: while that check asks
+ * others, a lookup's owner reads what its carrier answered (earlyAnswer.ts).
  */
 export const GET = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -121,9 +123,20 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   }
   recordPublicParcelRead('ok');
   const notice = servedAppNotice(app, context.request);
+  // Its owner reads what the parcel's carrier answered while the first check still asks others.
+  let shown = found;
+  if (SHOWS_EARLY_ANSWER && found.link.owner === true && found.package.lookup === true
+    && found.package.sync_status === 'syncing' && !rechecked) {
+    try {
+      shown = withEarlyAnswer(found, await service.earlyAnswer(String(found.package.id), !hidden));
+    } catch (error) {
+      // The page keeps waiting for the check's end.
+      if (!(error instanceof SupabaseError)) throw error;
+    }
+  }
   return json({
     ...publicParcelResponse(checking
-      ? { ...found, package: { ...found.package, ...checkingFields(checking) } } : found,
+      ? { ...shown, package: { ...shown.package, ...checkingFields(checking) } } : shown,
       parcelAlerts(service), { inputs: clientInputs(context.request) }),
     ...(checkQueued ? { checkQueued } : {}),
     ...(notice ? { notice } : {}),

@@ -9,7 +9,7 @@ import { isLocale } from '../lib/locale';
 import { carrierAdapter } from './carriers';
 import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, type InstantScan } from '../lib/stages';
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { DateTime } from 'luxon';
 import { STAGES } from '../generated/apiContract';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
@@ -39,7 +39,8 @@ import { parcelLink } from './carrierLink';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordAccountPostcodeGiven, recordChecksStopped, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordAccountPostcodeGiven, recordChecksStopped, recordEarlyAnswer, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { SHOWS_EARLY_ANSWER, earlyOutcome, type EarlyAnswer } from './earlyAnswer';
 import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
 import {
@@ -72,7 +73,7 @@ import {
 import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
-import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
+import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, oldLabel, ownRow, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
 import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
@@ -456,6 +457,7 @@ interface HandoffKeep {
   handoffPostcode?: (mark: HandoffPostcodeMark) => void;
   askedAt?: (carrier: string, number: string) => number;
   partnerFailed?: (error: unknown) => void;
+  goesOn?: (origin: CarrierResult, carrier: string) => void;
 }
 
 /** Further than any clock read a zone away (UTC−12 to UTC+14) can put one scan from another. */
@@ -1955,6 +1957,93 @@ function statusDay(result: CarrierResult, zone: string, checked: Date): string |
   if (result.summary_only !== true || (result.events ?? []).length) return null;
   const day = scanDay({ time: result.last_update, local_time: result.last_update_local });
   return day && day <= (DateTime.fromJSDate(checked, { zone }).toISODate() ?? '') ? day : null;
+}
+
+/**
+ * What an answer's own scans and summary make of a parcel: its stage, the words of the scan that tells it over the
+ * summary, when the answer is from, and a return or a delivery its later scans leave standing. The parcel's stored rows
+ * and an earlier carrier's scans are weighed after it.
+ */
+function answerStage(result: CarrierResult, carrierId: string, normalizedEvents: readonly JsonObject[], storedAhead: ReadonlySet<string>, now: Date) {
+  const normalizedReportedStage = resultStage(result);
+  const newestEvents = normalizedEvents.filter((event) => !datedAfterCheck(event.occurred_at, 'UTC', now)
+    && !storedAhead.has(scanKey(event))).sort(newestScanFirst);
+  // A scan no rule reads yet is pending; it does not undo the progress
+  // of the scans before it.
+  const progressEvent = newestEvents.find((event) => event.stage !== 'pending');
+  const latestEventStage = newestEvents[0] ? String(newestEvents[0].stage) : null;
+  // A summary in the stage of one of the newest scans in a stage read that instant in the
+  // carrier's order, which the apps follow only within a stage: the parcel reads it by delivery
+  // progress, as the apps do.
+  const summaryOfTie = progressEvent !== undefined && newestEvents.some((event) => event.occurred_at === progressEvent.occurred_at
+    && event.stage === normalizedReportedStage);
+  const summaryText = String(result.last_status_text ?? '').trim();
+  // A summary naming the newest scan, placed by its words as a delivery that did not happen or a problem.
+  const summaryOfWordedScan = progressEvent !== undefined
+    && summaryNamesWordedSetback(summaryText, normalizedReportedStage, progressEvent);
+  // A provider's explicit non-pending summary can be newer than its last
+  // timestamped milestone. Timed progress remains authoritative only
+  // while the provider's summary is still pending.
+  const normalizedSelectedStage = normalizedReportedStage && result.status !== 'pending'
+    ? summaryOfTie || summaryOfWordedScan ? String(progressEvent.stage) : normalizedReportedStage
+    : (progressEvent ? String(progressEvent.stage) : null) ?? normalizedReportedStage ?? latestEventStage;
+  // The scan that sets the stage over a pending summary tells it too: Royal Mail's "Pending"
+  // summary beside its customs scans would say otherwise.
+  // So does it over a summary naming another scan of its instant in another stage, which the apps
+  // list after it (GLS Spain's "At delivery agency" written beside its "Out for delivery" of that minute).
+  const tiedScanNamed = progressEvent !== undefined && summaryOfTie && normalizedSelectedStage === progressEvent.stage
+    && newestEvents.some((event) => event.occurred_at === progressEvent.occurred_at && event.stage !== progressEvent.stage
+      && String(event.description ?? '').trim() === summaryText);
+  // So does it over a summary left behind it (`summaryBehindScan`).
+  const scanText = progressEvent && normalizedSelectedStage === progressEvent.stage && (tiedScanNamed
+    || (result.status === 'pending' && normalizedSelectedStage !== normalizedReportedStage)
+    || summaryBehindScan(summaryText, progressEvent))
+    ? String(progressEvent.description ?? '').trim() || null : null;
+  const summaryAt = Date.parse(eventTimestamp(result.last_update, resultTimezone(carrierId, result)) ?? '');
+  const answeredAt = Math.max(...[Date.parse(String(newestEvents[0]?.occurred_at ?? '')), summaryAt].filter(Number.isFinite));
+  // A return holds while the scans after it only carry the parcel back, as the apps read it
+  // (`currentScan`): a summary in transit, at customs or of a problem then brings no delivery.
+  const current = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) || MOVING_STAGES.has(String(normalizedSelectedStage))
+    ? currentScan(newestEvents.filter((event) => event.stage !== 'pending')) : undefined;
+  const returned = current?.stage === 'returned' && RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) ? current : undefined;
+  // So does a delivery the carrier's own answer brings with the scan on the way it logs within the hour after it,
+  // as a parcel already saved delivered stays (`movedAfterDelivery`). A provider's answer could never take the
+  // delivery back, and a parcel ready for pickup within the hour still waits for its reader, unless the summary
+  // is older than the delivery, the newest scan: the reader has collected it.
+  const deliveredAt = current?.stage === 'delivered' ? Date.parse(String(current.occurred_at)) : NaN;
+  const closed = typeof result.tracking_provider !== 'string' && answeredAt - deliveredAt < MOVED_AFTER_DELIVERY_MS
+    && (normalizedSelectedStage !== 'ready_for_pickup' || (answeredAt === deliveredAt && summaryAt < deliveredAt)) ? current : undefined;
+  return { reportedStage: normalizedReportedStage, selectedStage: normalizedSelectedStage, scanText, newestEvents, answeredAt, returned, closed };
+}
+
+/**
+ * What a carrier's answer alone would make of a parcel nothing is stored for, as its check's end would, for the parcel's
+ * page while that check still asks others (earlyAnswer.ts). Null when it shows no scan or stage yet, when it is a reused
+ * number's earlier parcel, and with a delivery or a return, which the check's end alone tells.
+ */
+export function earlyAnswer(parcel: JsonObject, given: CarrierResult, carrierId: string, now: Date): EarlyAnswer | null {
+  if (typeof given.tracking_provider === 'string' || oldLabel(parcel.created_at, given)) return null;
+  const result = withoutFutureSummary(hasUnresolvedDirectCurrent(carrierId, given, now)
+    ? { ...given, direct_local_fallback: true } : given, carrierId, now);
+  const built = buildEvents(parcel, result, carrierId, now);
+  const answer = answerStage(result, carrierId, built, new Set(), now);
+  const selected = answer.returned ?? answer.closed;
+  const selectedStage = selected ? String(selected.stage) : answer.selectedStage;
+  const rows = built.filter((row) => !datedAfterCheck(row.occurred_at, 'UTC', now));
+  if (!rows.length || !selectedStage || rows.some((row) => row.stage === 'delivered' || row.stage === 'returned')) return null;
+  const summary = (selected ? String(selected.description ?? '').trim() : answer.scanText) || result.last_status_text || null;
+  const stage = newestScanStage(stageShown(selectedStage, rows, now, []), parcel, { text: summary,
+    lastUpdate: eventTimestamp(result.last_update, resultTimezone(carrierId, result)), earlier: undefined }, rows, now, []);
+  if (['pending', 'delivered', 'returned'].includes(stage)) return null;
+  const text = (stage !== selectedStage ? shownScanText(summary, stage, rows, now, []) : null) ?? summary;
+  return { stage, text, events: rows.map(({ raw_data: data, ...row }) => {
+    const raw = isRecord(data) ? data : {};
+    // As a link reads a stored row (parcel_link_view), without the instant it was stored.
+    return { id: randomUUID(), ...row, point: raw.point, time: raw.time, local_time: raw.local_time,
+      observed: raw.observed_without_provider_timestamp, recipient_action: raw.recipient_action, return_state: raw.return_state,
+      tie_order: raw.tie_order, stage_source: raw.stage_source, kept_stage: raw.kept_stage, retimed_from: raw.retimed_from,
+      provider_code: raw.provider_code, written_at: raw.written_at };
+  }) };
 }
 
 /**
@@ -3671,6 +3760,18 @@ export class TrackingSyncService {
     }
   }
 
+  /** Counts what the check's end, now saved, made of the answer the parcel's page showed meanwhile, and deletes that answer. */
+  private async endEarlyAnswer(parcel: JsonObject, early: { answer: EarlyAnswer; at: number; kept: Promise<boolean> } | null,
+    saved: JsonObject, rows: readonly JsonObject[]): Promise<void> {
+    if (!early || !await early.kept) return;
+    try {
+      const shown = await this.client.endEarlyAnswer(parcel);
+      if (shown !== null) recordEarlyAnswer(earlyOutcome(early.answer, saved.current_stage, rows), shown, (performance.now() - early.at) / 1_000);
+    } catch (error) {
+      captureOperationalError(error, { component: 'tracking', operation: 'end_early_answer' });
+    }
+  }
+
   /**
    * Gives an account's parcel its owner's postcode, or a guest's lookup the one their device keeps, once
    * its check filed it under a carrier that shows more with one, or left a carrier asking for it (`asked`,
@@ -3749,6 +3850,8 @@ export class TrackingSyncService {
     const outage: { earlier?: EarlierInOutage } = {};
     // The people's details the check's answers gave, those of an answer or a carrier the parcel doesn't keep among them.
     const detailsGiven: LastingDetail[] = [];
+    // The carrier's answer the parcel's page shows while the check asks others (`goesOn`).
+    let early: { answer: EarlyAnswer; at: number; kept: Promise<boolean> } | null = null;
 
     const persist = async (
       values: JsonObject,
@@ -3798,7 +3901,10 @@ export class TrackingSyncService {
         throw new SupersededTrackingSync('Tracking configuration changed during the check');
       }
       // Its opening "syncing" mark stores nothing a dispatch could send.
-      if (values.sync_status !== 'syncing') stored?.();
+      if (values.sync_status !== 'syncing') {
+        stored?.();
+        await this.endEarlyAnswer(parcel, early, { ...parcel, ...values }, newEvents);
+      }
       if (typeof values.carrier === 'string') filed.carrier = values.carrier;
       const saved = { ...parcel, ...values };
       const routing = routingState(saved);
@@ -3808,6 +3914,22 @@ export class TrackingSyncService {
       if (consumeAddition) {
         parcel.carrier_data = values.carrier_data;
         consumeAddition = false;
+      }
+    };
+    // The first check of a lookup without an account goes on to others once its carrier has answered: its page shows that
+    // answer meanwhile. What the check stores and sends stays the same, and a failure here changes nothing of it.
+    const showsEarly = SHOWS_EARLY_ANSWER && unownedLookup(parcel) && parcel.last_synced_at == null
+      && previousStage === 'pending' && storedEventIdentities(parcel).every(ownRow);
+    const goesOn = (origin: CarrierResult, carrier: string) => {
+      if (!showsEarly || early || carrier !== carrierId) return;
+      try {
+        const answer = earlyAnswer(parcel, origin, carrier, this.now());
+        if (answer) early = { answer, at: performance.now(), kept: this.client.keepEarlyAnswer(parcel, answer).catch((error: unknown) => {
+          captureOperationalError(error, { component: 'tracking', operation: 'keep_early_answer', carrier });
+          return false;
+        }) };
+      } catch (error) {
+        captureOperationalError(error, { component: 'tracking', operation: 'read_early_answer', carrier });
       }
     };
     const superseded = async (error: SupersededTrackingSync): Promise<SyncOutcome> => {
@@ -3906,7 +4028,7 @@ export class TrackingSyncService {
         earlier: (earlier: EarlierInOutage) => { outage.earlier = earlier; },
         handoffPostcode: (mark: HandoffPostcodeMark) => { lookupHandoffPostcode = mark; },
         askedAt: (carrier: string, asked: string) => Math.max(routerAsked(carrier, asked), probeAsked(carrier, asked)),
-        partnerFailed: (error: unknown) => { partnerErrors.add(error); } };
+        partnerFailed: (error: unknown) => { partnerErrors.add(error); }, goesOn };
       // A check nobody asked for of a number nobody has answered, an account's for a day or a lookup's
       // that left the schedule, contacts one provider at most.
       const sparse = !askedFor(context)
@@ -3927,6 +4049,7 @@ export class TrackingSyncService {
             handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context),
               lookupCountry, keep, origin),
             failedAtPartner: (error) => partnerErrors.has(error),
+            goesOn,
             universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
               () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
             ...(checks ? { reusedUniversal: (source: UniversalSource, number: string, postcode: string | null, timezone: string | null, carrier: string | null) =>
@@ -4124,42 +4247,10 @@ export class TrackingSyncService {
           && result!.events?.some((event) => scanDay(event as JsonObject) !== null)
           ? buildEvents(parcel, fetched.earlierResult, fetched.earlierCarrierId) : [];
         const normalizedEvents = buildEvents(parcel, result!, sourceCarrierId!, now, earlierBeside);
-        const normalizedReportedStage = resultStage(result!);
         // A scan dated hours after the check that returned it sets no stage, then or later (`storedAhead`).
         const storedAhead = storedAheadOfCheck(storedEventIdentities(parcel));
-        const newestEvents = normalizedEvents.filter((event) => !datedAfterCheck(event.occurred_at, 'UTC', now)
-          && !storedAhead.has(scanKey(event))).sort(newestScanFirst);
-        // A scan no rule reads yet is pending; it does not undo the progress
-        // of the scans before it.
-        const progressEvent = newestEvents.find((event) => event.stage !== 'pending');
-        const latestEventStage = newestEvents[0] ? String(newestEvents[0].stage) : null;
-        // A summary in the stage of one of the newest scans in a stage read that instant in the
-        // carrier's order, which the apps follow only within a stage: the parcel reads it by delivery
-        // progress, as the apps do.
-        const summaryOfTie = progressEvent !== undefined && newestEvents.some((event) => event.occurred_at === progressEvent.occurred_at
-          && event.stage === normalizedReportedStage);
-        const summaryText = String(result!.last_status_text ?? '').trim();
-        // A summary naming the newest scan, placed by its words as a delivery that did not happen or a problem.
-        const summaryOfWordedScan = progressEvent !== undefined
-          && summaryNamesWordedSetback(summaryText, normalizedReportedStage, progressEvent);
-        // A provider's explicit non-pending summary can be newer than its last
-        // timestamped milestone. Timed progress remains authoritative only
-        // while the provider's summary is still pending.
-        const normalizedSelectedStage = normalizedReportedStage && result!.status !== 'pending'
-          ? summaryOfTie || summaryOfWordedScan ? String(progressEvent.stage) : normalizedReportedStage
-          : (progressEvent ? String(progressEvent.stage) : null) ?? normalizedReportedStage ?? latestEventStage;
-        // The scan that sets the stage over a pending summary tells it too: Royal Mail's "Pending"
-        // summary beside its customs scans would say otherwise.
-        // So does it over a summary naming another scan of its instant in another stage, which the apps
-        // list after it (GLS Spain's "At delivery agency" written beside its "Out for delivery" of that minute).
-        const tiedScanNamed = progressEvent !== undefined && summaryOfTie && normalizedSelectedStage === progressEvent.stage
-          && newestEvents.some((event) => event.occurred_at === progressEvent.occurred_at && event.stage !== progressEvent.stage
-            && String(event.description ?? '').trim() === summaryText);
-        // So does it over a summary left behind it (`summaryBehindScan`).
-        const scanText = progressEvent && normalizedSelectedStage === progressEvent.stage && (tiedScanNamed
-          || (result!.status === 'pending' && normalizedSelectedStage !== normalizedReportedStage)
-          || summaryBehindScan(summaryText, progressEvent))
-          ? String(progressEvent.description ?? '').trim() || null : null;
+        const { reportedStage: normalizedReportedStage, selectedStage: normalizedSelectedStage, scanText, newestEvents, answeredAt: partnerAt,
+          returned, closed } = answerStage(result!, sourceCarrierId!, normalizedEvents, storedAhead, now);
         // The delivery carrier answers for the parcel's stage: the earlier
         // carrier's stage, seen without a time of its own, dates no row. Its
         // copies of the scans the delivery carrier lists too are left out
@@ -4173,8 +4264,6 @@ export class TrackingSyncService {
             ...storedTwins(earlierBuilt, storedEventIdentities(parcel), currentCarrier(parcel))]) : new Set<string>();
         const earlierEvents = earlierBuilt.filter((event) => !copies.has(String(event.provider_event_id)));
         // Unless the earlier carrier, asked again, has followed the parcel far past everything the partner shows.
-        const summaryAt = Date.parse(eventTimestamp(result!.last_update, resultTimezone(sourceCarrierId!, result!)) ?? '');
-        const partnerAt = Math.max(...[Date.parse(String(newestEvents[0]?.occurred_at ?? '')), summaryAt].filter(Number.isFinite));
         // Between its follow-ups, the earlier carrier's stored scans past the watermark lead too: those a follow-up made
         // while the partner's lookup failed gave, which that failed check stored without moving the stage (`besideFailure`).
         const watermark = Date.parse(String(routingState(parcel).last_event_at ?? ''));
@@ -4186,18 +4275,6 @@ export class TrackingSyncService {
         const partnerNewest = newestEvents[0];
         const partnerKnown = !!partnerNewest && knownInstant(partnerNewest) && Date.parse(String(partnerNewest.occurred_at ?? '')) === partnerAt;
         const lead = earlierLead(fetched.earlierFollowUp ? earlierEvents : storedEarlier, partnerAt, normalizedSelectedStage, now, storedAhead, partnerKnown);
-        // A return holds while the scans after it only carry the parcel back, as the apps read it
-        // (`currentScan`): a summary in transit, at customs or of a problem then brings no delivery.
-        const current = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) || MOVING_STAGES.has(String(normalizedSelectedStage))
-          ? currentScan(newestEvents.filter((event) => event.stage !== 'pending')) : undefined;
-        const returned = current?.stage === 'returned' && RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) ? current : undefined;
-        // So does a delivery the carrier's own answer brings with the scan on the way it logs within the hour after it,
-        // as a parcel already saved delivered stays (`movedAfterDelivery`). A provider's answer could never take the
-        // delivery back, and a parcel ready for pickup within the hour still waits for its reader, unless the summary
-        // is older than the delivery, the newest scan: the reader has collected it.
-        const deliveredAt = current?.stage === 'delivered' ? Date.parse(String(current.occurred_at)) : NaN;
-        const closed = typeof result!.tracking_provider !== 'string' && partnerAt - deliveredAt < MOVED_AFTER_DELIVERY_MS
-          && (normalizedSelectedStage !== 'ready_for_pickup' || (partnerAt === deliveredAt && summaryAt < deliveredAt)) ? current : undefined;
         // An answer's delivery that another source's later scan on the way tells was a hand-over (`siblingLead`).
         const sibling = lead || (normalizedSelectedStage !== 'delivered' && !closed) ? null
           : siblingLead(normalizedEvents, storedEventIdentities(parcel), earlierId, now, storedAhead);
@@ -5342,6 +5419,7 @@ export class TrackingSyncService {
         const probe: DeliveryProbe = { at: this.now().toISOString(), origin_update: originUpdate, carrier: candidate.carrier, number: candidate.number,
           misses: previousProbe && (withheld || originUpdate === previousProbe.origin_update) ? misses + 1 : 1 };
         origin.delivery_probe = probe;
+        if (!originError && !providerOrigin) keep.goesOn?.(origin, carrierId);
         try {
           const delivery = datedByDelivery(normalizeCarrierResult(await confirmationLookup(() => this.fetchHandoff(checks, parcel, carrierId,
             candidate.carrier, candidate.number, language, metadata, keep))));

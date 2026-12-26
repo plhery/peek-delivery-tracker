@@ -984,6 +984,11 @@ class ParcelShareTest {
             assertTrue(config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == title })
             assertTrue(SemanticsActions.OnClick in config)
         }
+        // With the number's, what it tells anyone who has it.
+        assertTrue(
+            node(PARCEL_SHARE_NUMBER).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty()
+                .any { it.text == "With it, people may find the recipient’s name or address." },
+        )
         node(PARCEL_SHARE_NUMBER).performSemanticsAction(SemanticsActions.OnClick)
         settle()
         assertEquals(ToggleableState.On, state(PARCEL_SHARE_NUMBER))

@@ -64,11 +64,11 @@ describe('the share sheet of a looked-up parcel', () => {
     expect(previewNumber()).toHaveTextContent(/^••• 99$/);
     expect(preview().queryByText('New sneakers')).toBeNull();
     expect(sheet.querySelector('.peeks-preview svg.parcel-illustration')).toHaveAttribute('aria-hidden', 'true');
-    // The card says what the switches change: none of them carries a sentence, and no promise follows them.
+    // The card says what the switches change. The number's alone carries a sentence, on what it opens to anyone, and no promise follows them.
     expect(screen.getAllByRole('switch').map((option) => document.getElementById(option.getAttribute('aria-labelledby')!)!.textContent))
       .toEqual(['Show the full number', 'Show its name', 'Wrap as a gift']);
     expect(toggle('Show the full number')).not.toBeChecked();
-    expect(toggle('Show the full number')).not.toHaveAccessibleDescription();
+    expect(toggle('Show the full number')).toHaveAccessibleDescription('With it, people may find the recipient’s name or address.');
     expect(toggle('Show its name')).toHaveAccessibleDescription('New sneakers');
     expect(toggle('Wrap as a gift')).not.toHaveAccessibleDescription();
     expect(sheet.querySelector('.peeks__promise')).toBeNull();

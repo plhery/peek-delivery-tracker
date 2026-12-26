@@ -819,6 +819,7 @@
   "share.preview.title": "Cosa mostra il link",
   "share.preview.wrapped": "Cosa mostra il link fino alla consegna",
   "share.number.title": "Mostra il numero completo",
+  "share.number.hint": "A volte permette di vedere il nome o l’indirizzo del destinatario.",
   "share.name.title": "Mostra il suo nome",
   "share.shop.title": "Mostra il negozio",
   "share.gift.title": "Incarta come regalo",

@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 26 December 2026
+Effective: 27 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -477,7 +477,8 @@ numbers, and the postcode and phone digits you gave. The other scans keep the
 carrier's own words, which can give the delivery town and its postcode, or a
 detail Peek didn't recognise. Viewers see the sender only where the carrier
 names companies alone, and the name you gave the parcel, the shop it came from
-and its full tracking number only if you choose to show each.
+and its full tracking number only if you choose to show each. With the full
+number, anyone can look up what its carrier gives for it.
 An app that previews the link, a chat app for instance, gets the parcel's
 status, carrier and estimate, never the number, a name or a place.
 

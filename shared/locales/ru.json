@@ -819,6 +819,7 @@
   "share.preview.title": "Что увидят по ссылке",
   "share.preview.wrapped": "Что увидят до доставки",
   "share.number.title": "Показывать весь номер",
+  "share.number.hint": "По нему иногда можно узнать имя или адрес получателя.",
   "share.name.title": "Показывать название",
   "share.shop.title": "Показывать магазин",
   "share.gift.title": "Упаковать как подарок",

@@ -819,6 +819,7 @@
   "share.preview.title": "对方会看到",
   "share.preview.wrapped": "送达前对方会看到",
   "share.number.title": "显示完整单号",
+  "share.number.hint": "凭单号有时可以查到收件人的姓名或地址。",
   "share.name.title": "显示包裹名称",
   "share.shop.title": "显示商店",
   "share.gift.title": "包装成礼物",

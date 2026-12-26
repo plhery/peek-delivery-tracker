@@ -819,6 +819,7 @@
   "share.preview.title": "What they’ll see",
   "share.preview.wrapped": "What they’ll see until it’s delivered",
   "share.number.title": "Show the full number",
+  "share.number.hint": "With it, people may find the recipient’s name or address.",
   "share.name.title": "Show its name",
   "share.shop.title": "Show the shop",
   "share.gift.title": "Wrap as a gift",

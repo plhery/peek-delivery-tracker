@@ -176,11 +176,12 @@ struct ParcelShareSheet: View {
         }
     }
 
-    /// What the link shows beyond the journey: one line each, in one card. The card above them
-    /// shows what they change. A parcel without a name has no name to show, nor one without a shop a shop.
+    /// What the link shows beyond the journey: one row each, in one card. The card above them
+    /// shows what they change; the number's row says what the number tells anyone who has it. A parcel without a name has no name to show, nor one without a shop a shop.
     private var options: some View {
         VStack(spacing: 0) {
-            switchRow(symbol: "receipt", title: localizer.text("share.number.title"), isOn: binding(.showNumber))
+            switchRow(symbol: "receipt", title: localizer.text("share.number.title"), hint: localizer.text("share.number.hint"),
+                      isOn: binding(.showNumber))
             if let name = model.name {
                 hairline
                 switchRow(symbol: "pencil", title: localizer.text("share.name.title"), value: name,
@@ -268,7 +269,8 @@ struct ParcelShareSheet: View {
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Brand.sheetLine(0.6)))
     }
 
-    private func switchRow(symbol: String, title: String, value: String? = nil, isOn: Binding<Bool>) -> some View {
+    /// `hint` stands under the title, `value` beside it.
+    private func switchRow(symbol: String, title: String, hint: String? = nil, value: String? = nil, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
             // At the largest text sizes the title has the row to itself, and the value goes under it.
             if typeSize.isAccessibilitySize {
@@ -276,6 +278,7 @@ struct ParcelShareSheet: View {
                     Text(title)
                         .font(.subheadline.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
+                    if let hint { switchHint(hint) }
                     if let value {
                         Text(value)
                             .font(.caption)
@@ -291,10 +294,13 @@ struct ParcelShareSheet: View {
                         .frame(width: 22)
                         .padding(.trailing, 12)
                         .accessibilityHidden(true)
-                    Text(title)
-                        .font(.subheadline.weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .layoutPriority(1)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.subheadline.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let hint { switchHint(hint) }
+                    }
+                    .layoutPriority(1)
                     if let value {
                         Spacer(minLength: 10)
                         Text(value)
@@ -312,6 +318,13 @@ struct ParcelShareSheet: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 9)
         .frame(minHeight: 50)
+    }
+
+    private func switchHint(_ words: String) -> some View {
+        Text(words)
+            .font(.caption)
+            .foregroundStyle(Brand.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     /// A gift's note and who it is from. Peek keeps them and shows them once it is delivered, or from the start when its

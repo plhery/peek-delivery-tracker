@@ -173,7 +173,7 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
       <SharePreview parcel={parcel} name={carried.name} shop={carried.shop} showNumber={shown.showNumber} gift={shown.gift}
         early={shown.gift && words.early ? { note: cleanLinkText(note, MAX_GIFT_NOTE_LENGTH), from: cleanLinkText(from, MAX_GIFT_FROM_LENGTH) } : undefined} />
       <div className="peeks-switches peeks-switches--joined">
-        <SwitchRow icon={<Glyph name="receipt" />} title={t('share.number.title')}
+        <SwitchRow icon={<Glyph name="receipt" />} title={t('share.number.title')} hint={t('share.number.hint')}
           checked={shown.showNumber} disabled={loading || working} busy={'showNumber' in saving} onChange={(value) => void change('showNumber', value)} />
         {name && <SwitchRow icon={<Glyph name="pencil" />} title={t('share.name.title')} value={name}
           checked={words.name} disabled={loading} onChange={(value) => onWords({ ...words, name: value })} />}

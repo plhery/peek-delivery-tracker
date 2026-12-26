@@ -541,7 +541,8 @@ private fun ShareHeader(name: String?, working: Boolean, close: () -> Unit) {
 /**
  * `options`: showing the number, the parcel's name (with the name itself) where it has one, its shop (with the shop's
  * name) where it came from one, and the gift, in one card raised with 14-point continuous corners, a hairline of the
- * sheet's line at half strength between them. The switches wait while the link is read. A parcel without a name has no
+ * sheet's line at half strength between them. The number's row says what the number tells anyone who has it. The switches
+ * wait while the link is read. A parcel without a name has no
  * name to show, nor one without a shop a shop.
  */
 @Composable
@@ -550,7 +551,10 @@ private fun ShareOptions(work: ParcelShareSheetWork, shown: ParcelShareModel.Set
     val colors = PeekTheme.colors
     val name = work.model.name
     Column(Modifier.fillMaxWidth().background(colors.raised, ContinuousRoundedShape(14.dp))) {
-        ShareSwitch(PARCEL_SHARE_NUMBER, "receipt", localizer.text("share.number.title"), null, shown.showNumber, enabled = !loading) {
+        ShareSwitch(
+            PARCEL_SHARE_NUMBER, "receipt", localizer.text("share.number.title"), null, shown.showNumber, enabled = !loading,
+            hint = localizer.text("share.number.hint"),
+        ) {
             work.set(ParcelShareModel.Field.ShowNumber, it)
         }
         if (name != null) {
@@ -580,7 +584,7 @@ private fun Hairline() {
  * `switchRow`: the symbol, 16 in the secondary grey 22 wide and 12 before the title in subheadline semibold (or
  * `titleWeight`), and what it names (the parcel's name) in caption secondary on one line at the trailing end, at least
  * 10 from the title, which keeps its room first; at the accessibility sizes the title alone on its line, the value under
- * it on two at most. The switch at the trailing end, in the delivered green while on; 14 and 9 in, 50 tall at least. A
+ * it on two at most. A `hint` stands under the title in caption secondary, 2 below it. The switch at the trailing end, in the delivered green while on; 14 and 9 in, 50 tall at least. A
  * tap on the switch flips it (`flip`); TalkBack reads the row as one switch, its words and its state, as iOS's `Toggle`
  * with its label. A row without a symbol starts with its title.
  */
@@ -593,6 +597,7 @@ private fun ShareSwitch(
     on: Boolean,
     enabled: Boolean,
     titleWeight: FontWeight = FontWeight.SemiBold,
+    hint: String? = null,
     flip: (Boolean) -> Unit,
 ) {
     val colors = PeekTheme.colors
@@ -618,6 +623,7 @@ private fun ShareSwitch(
         if (PeekTheme.dynamicTypeSize.isAccessibilitySize) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, color = colors.label, style = titleStyle)
+                if (hint != null) Text(hint, color = colors.secondaryText, style = type.caption.sfLines())
                 if (value != null) {
                     Text(value, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
@@ -630,7 +636,14 @@ private fun ShareSwitch(
                 Spacer(Modifier.width(12.dp))
             }
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, color = colors.label, style = titleStyle)
+                if (hint != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(title, color = colors.label, style = titleStyle)
+                        Text(hint, color = colors.secondaryText, style = type.caption.sfLines())
+                    }
+                } else {
+                    Text(title, color = colors.label, style = titleStyle)
+                }
                 if (value != null) {
                     Spacer(Modifier.weight(1f))
                     Text(

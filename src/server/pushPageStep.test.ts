@@ -74,7 +74,7 @@ describe('a step behind the one the page is at', () => {
 
   it('stays news when it is the same step, a further one or a problem', async () => {
     const early = scan('round', 'out_for_delivery', '5T10:20', '5T10:25');
-    expect(await told([leg, early, scan('van', 'out_for_delivery', '5T10:00', '5T10:40', 'evri-uk')], 'van')).toEqual(['van: Out for delivery']);
+    expect(await told([leg, attempt, scan('missed', 'failed_attempt', '5T09:50', '5T10:40', 'evri-uk')], 'missed')).toEqual(['missed: Delivery missed']);
     expect(await told([leg, scan('sorted', 'in_transit', '5T10:20', '5T10:25'), scan('van', 'out_for_delivery', '5T10:00', '5T10:40', 'evri-uk')], 'van'))
       .toEqual(['van: Out for delivery']);
     expect(await told([leg, early, scan('held', 'exception', '5T10:00', '5T10:40', 'evri-uk')], 'held')).toEqual(['held: Needs attention']);

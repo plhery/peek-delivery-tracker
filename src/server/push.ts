@@ -25,6 +25,7 @@ import { capitalized } from '../peek/parcel/summary';
 import { PRIVATE_CARRIER_DATA, privateValues, viewerLocation } from './privateDetails';
 import { FCMAuthError, FcmClient, FCMError, fcmTokenGone } from './fcm';
 import { parcelNumberMask } from './hiddenNumbers';
+import { EVENING_HOUR } from './deliveryRound';
 import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from './publicAddress';
 import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
 import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
@@ -1015,7 +1016,10 @@ interface ParcelTimes {
   wayBackOf: ReturnType<typeof wayBackWords>;
   /** The last day to collect each parcel that waits at its pickup point, where its carrier says (`toldScan`). */
   collectBy: ReadonlyMap<string, string>;
+  /** When each parcel that is out for delivery had its estimate changed last (`roundTold`). */
+  estimated: ReadonlyMap<string, string>;
   archived: ReadonlySet<string>;
+  now: number;
 }
 
 /** A lookup that fails leaves its answer empty, and its rule then announces every batch as before. */
@@ -1244,6 +1248,33 @@ function behindPage(told: JsonObject, { steps, index }: { steps: readonly Recent
   return isFinal(current.stage) || stepRank(told.stage) <= stepRank(current.stage) && !copyTellsProblem(told, { stage: current.stage });
 }
 
+/**
+ * Whether a scan out for delivery is of a round its reader was told of: UPS scans a parcel as it is loaded and again as
+ * the van leaves, a second carrier tells the round too. The step beside it on the page is out for delivery on the same
+ * round (`EVENING_HOUR`), on the clock a delivery's time is told on, and neither waits in the same batch nor was there when
+ * the parcel was added. The round is news again with hours for today that the carrier gave after that scan.
+ */
+function roundTold(
+  scan: JsonObject, { steps, index }: { steps: readonly RecentScan[]; index: number }, waiting: ReadonlySet<string>,
+  { estimated, joined, now }: Pick<ParcelTimes, 'estimated' | 'joined' | 'now'>,
+): boolean {
+  if (scan.stage !== 'out_for_delivery' || index < 0) return false;
+  const packageId = stringField(scan, 'package_id');
+  const clock = deliveryClock(scan);
+  const round = (at: string) => DateTime.fromISO(at, { zone: clock }).plus({ hours: 24 - EVENING_HOUR }).toISODate();
+  const day = round(steps[index]!.occurredAt);
+  const added = Date.parse(joined.get(packageId) ?? '') + ADD_CHECK_MS;
+  const toldOn = (others: readonly RecentScan[]) => {
+    const end = others.findIndex(({ stage, occurredAt }) => stage !== 'out_for_delivery' || round(occurredAt) !== day);
+    return others.slice(0, end < 0 ? undefined : end).filter(({ id, storedAt }) => !waiting.has(id) && !(Date.parse(storedAt ?? '') < added));
+  };
+  const told = [...toldOn(steps.slice(0, index).reverse()), ...toldOn(steps.slice(index + 1))];
+  if (!told.length) return false;
+  if (!(Date.parse(estimated.get(packageId) ?? '') > Math.max(...told.map(({ storedAt }) => Date.parse(storedAt ?? ''))))) return true;
+  return !expectedDelivery(scan.expected_delivery, scan.expected_delivery_from, 'out_for_delivery', 'en', stringField(scan, 'timezone') || 'Europe/Zurich',
+    now, scan.timezone_chosen === false || clock !== scan.timezone, true, scanOffset(scan));
+}
+
 async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObject[][], now: number) {
   const moving = new Set(batchParcels(batches.filter((events) => events.some((event) => stringField(event, 'stage') === 'in_transit'))));
   const [relayed, copied, recent] = await Promise.all([
@@ -1306,15 +1337,17 @@ async function parcelTimes(
   const all = [...batches];
   const ids = batchParcels(all);
   const archivable = archivedAmong ? batchParcels(archivedAmong) : ids;
-  const ready = batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === 'ready_for_pickup')));
-  const [latest, joined, { known, recent, aside, stepsOf, returnStep, wayBackOf }, collectBy, archived] = await Promise.all([
+  const at = (stage: string) => batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === stage)));
+  const [ready, out] = [at('ready_for_pickup'), at('out_for_delivery')];
+  const [latest, joined, { known, recent, aside, stepsOf, returnStep, wayBackOf }, collectBy, estimated, archived] = await Promise.all([
     orNone(() => client.latestScanTimes(ids), new Map<string, string>()),
     orNone(() => client.packageJoinTimes(ids), new Map<string, string>()),
     scanNews(client, all, now),
     ready.length ? orNone(() => client.lastDaysToCollect(ready), new Map<string, string>()) : new Map<string, string>(),
+    out.length ? orNone(() => client.estimateTimes(out), new Map<string, string>()) : new Map<string, string>(),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, aside, now), joined, known, recent, stepsOf, returnStep, wayBackOf, collectBy, archived };
+  return { latest: newestNews(latest, recent, aside, now), joined, known, recent, stepsOf, returnStep, wayBackOf, collectBy, estimated, archived, now };
 }
 
 /**
@@ -1326,7 +1359,8 @@ async function parcelTimes(
  * hour after the parcel's delivery is no news either, as its page keeps it
  * delivered (`currentScan`): the batch then announces the delivery it holds,
  * or nothing once that was told. Of a parcel the server keeps at its end over
- * late paperwork (`keptEnd`), only that end is news, as `ended`. Nor is a step behind the one the page is at (`behindPage`), or a delivery with
+ * late paperwork (`keptEnd`), only that end is news, as `ended`. Nor is a step behind the one the page is at (`behindPage`), a second
+ * scan out for delivery on one round (`roundTold`), or a delivery with
  * nothing between it and another an earlier check stored. A batch that is the first to tell its reader
  * of the return its parcel is on (`returnStep`) announces it, as `returning`,
  * whatever else it holds, but to a viewer of a gift still wrapped; a later
@@ -1335,9 +1369,10 @@ async function parcelTimes(
  * sent back, by a carrier that is not known to say when it is there (`wayBackWords`).
  */
 function announcedScan(
-  events: readonly JsonObject[], { known, stepsOf, returnStep: stepOf, wayBackOf }: Pick<ParcelTimes, 'known' | 'stepsOf' | 'returnStep' | 'wayBackOf'>,
+  events: readonly JsonObject[], times: Pick<ParcelTimes, 'known' | 'stepsOf' | 'returnStep' | 'wayBackOf' | 'estimated' | 'joined' | 'now'>,
   batch: readonly JsonObject[] = events,
 ): JsonObject | undefined {
+  const { known, stepsOf, returnStep: stepOf, wayBackOf } = times;
   const told = known(batch);
   const unheard = events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents);
   const fresh = new Set(unheard.map((event) => stepOf(event)?.id));
@@ -1366,7 +1401,7 @@ function announcedScan(
     const told = news.find((event) => { const { steps, index } = stepsOf(event); return steps[index]?.id === end.id; });
     return told && !had(told, page.steps[page.steps.indexOf(end) + 1]) ? { ...told, ended: true } : undefined;
   }
-  if (behindPage(newest, page)) return undefined;
+  if (behindPage(newest, page) || roundTold(newest, page, waiting, times)) return undefined;
   if (newest.stage === 'delivered') return had(newest, page.steps[page.index - 1]) || had(newest, until[1]) ? undefined : newest;
   if (!CLOSING_STAGES.has(newest.stage) || currentScan(until)?.stage !== 'delivered') return newest;
   const at = Date.parse(stringField(newest, 'occurred_at'));

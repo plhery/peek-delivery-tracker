@@ -825,13 +825,13 @@ it.each(['web', 'native'] as const)('records a scan its carrier published after 
   vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
   // Synthetic UPS rows: out for delivery told at 06:51, then the depot scan before it, published 40 min late, another
-  // source's scan of the round, and a failed attempt the carrier also publishes late; a forecast stored ahead of its time is no news it had.
-  type Row = { id: string; stage: 'in_transit' | 'out_for_delivery' | 'failed_attempt'; occurredAt: string; created: string; source?: string };
+  // source's scan at a pickup point, and a failed attempt the carrier also publishes late; a forecast stored ahead of its time is no news it had.
+  type Row = { id: string; stage: 'in_transit' | 'out_for_delivery' | 'ready_for_pickup' | 'failed_attempt'; occurredAt: string; created: string; source?: string };
   const scans: Row[] = [
     { id: 'forecast', stage: 'in_transit', occurredAt: '2026-11-05T09:00:00Z', created: '2026-11-05T06:00:00Z' },
     { id: 'out', stage: 'out_for_delivery', occurredAt: '2026-11-05T06:40:00Z', created: '2026-11-05T06:50:00Z' },
     { id: 'depot', stage: 'in_transit', occurredAt: '2026-11-05T06:00:00Z', created: '2026-11-05T07:20:00Z' },
-    { id: 'relayed', stage: 'out_for_delivery', occurredAt: '2026-11-05T06:10:00Z', created: '2026-11-05T07:25:00Z', source: 'unknown/17TRACK' },
+    { id: 'relayed', stage: 'ready_for_pickup', occurredAt: '2026-11-05T06:10:00Z', created: '2026-11-05T07:25:00Z', source: 'unknown/17TRACK' },
     { id: 'attempt', stage: 'failed_attempt', occurredAt: '2026-11-05T06:30:00Z', created: '2026-11-05T07:30:00Z' },
   ];
   let stored: readonly string[] = [];

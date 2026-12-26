@@ -1487,6 +1487,18 @@ describe('notification reads', () => {
     expect(pages[0]!.get('select')).toBe('id,created_at,owned_since');
   });
 
+  it('reads when the estimates of parcels changed last, a page of ids at a time', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const ids = Array.from({ length: 101 }, (_, index) => `package-${index}`);
+    const request = vi.spyOn(client, 'request')
+      .mockResolvedValueOnce([{ id: 'package-1', expected_delivery_changed_at: '2026-10-01T08:00:00Z' }, { id: 7 }]).mockResolvedValueOnce([]);
+    await expect(client.estimateTimes([...ids, 'package-0'])).resolves.toEqual(new Map([['package-1', '2026-10-01T08:00:00Z']]));
+    const pages = request.mock.calls.map(([path]) => new URL(`https://database.example${String(path)}`).searchParams);
+    expect(pages.map((page) => page.get('id')!.slice(4, -1).split(',').length)).toEqual([100, 1]);
+    expect(pages[0]!.get('expected_delivery_changed_at')).toBe('not.is.null');
+    expect(pages[0]!.get('select')).toBe('id,expected_delivery_changed_at');
+  });
+
   it('reads which parcels are archived, a page of ids at a time', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const ids = Array.from({ length: 101 }, (_, index) => `package-${index}`);

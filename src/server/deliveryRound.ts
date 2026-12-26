@@ -20,7 +20,7 @@ const RELAYED_ROUND_DAYS: Readonly<Partial<Record<string, number>>> = { 'china-p
  * The hour from which a scan out for delivery is the next day's round: a depot loads its vans the evening before, and
  * hardly any parcel scanned that late is delivered before midnight.
  */
-const EVENING_HOUR = 19;
+export const EVENING_HOUR = 19;
 
 /**
  * When the round a parcel went out on is over (`delivery_round_ends_at`): the end of the day of its newest scan, out

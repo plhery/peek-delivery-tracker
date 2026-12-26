@@ -1151,6 +1151,19 @@ export class SupabaseClient {
     return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && typeof row.last_day === 'string' ? [[row.id, row.last_day]] : []));
   }
 
+  /** When the estimate of each of these packages last changed, for those that had one before or since. */
+  async estimateTimes(packageIds: string[]): Promise<Map<string, string>> {
+    const ids = [...new Set(packageIds)];
+    const pages = Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
+    const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
+      ['id', `in.(${page.join(',')})`],
+      ['expected_delivery_changed_at', 'not.is.null'],
+      ['select', 'id,expected_delivery_changed_at'],
+    ])}`))));
+    return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && typeof row.expected_delivery_changed_at === 'string'
+      ? [[row.id, row.expected_delivery_changed_at]] : []));
+  }
+
   /** The packages among these that their account archived. */
   async archivedPackageIds(packageIds: string[]): Promise<Set<string>> {
     const ids = [...new Set(packageIds)];

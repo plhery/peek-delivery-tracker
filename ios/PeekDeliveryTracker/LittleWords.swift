@@ -22,17 +22,24 @@ enum LittleWords {
     /// French drops the e of "de" and "que" before a vowel: "En attente d’Amazon", "qu’UPS"; a y before a vowel is a
     /// consonant ("de Yodel"), and an h is left alone, as most names keep it aspirated. Italian writes "ad" before an a
     /// ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об 11:05"). One o'clock is singular: "a la 1:10",
-    /// "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10".
+    /// "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10". A calendar day takes its article, and "hier" or
+    /// "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic".
     private static let rules: [String: [Rule]] = {
         let portuguese = [Rule("(?<!\\p{L})([àa]|da)s ", before: "^0?1:", written: " ")]
         return [
-            "fr": [Rule("(?<!\\p{L})([dD]|[qQ]u)e ",
-                        before: "^(?i:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))", written: "’")],
+            "fr": [
+                Rule("(?<!\\p{L})([dD]|[qQ]u)e ",
+                     before: "^(?i:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))", written: "’"),
+                Rule("(?<!\\p{L})([dD]epuis|[pP]our) ", before: "^(?:lun|mar|mer|jeu|ven|sam|dim) [0-9]", written: " le "),
+            ],
             "it": [
                 Rule("(?<![\\p{L}’])([aA]) ", before: "^(?i:[aàáâäå])", written: "d "),
                 Rule("(?<!\\p{L})((?:al|dal|del)?l)e ", before: "^1:", written: "’"),
             ],
-            "es": [Rule("(?<!\\p{L})(la)s ", before: "^0?1:", written: " ")],
+            "es": [
+                Rule("(?<!\\p{L})(la)s ", before: "^0?1:", written: " "),
+                Rule("(?<!\\p{L})([pP]ara) ", before: "^(?:lun|mar|mié|jue|vie|sáb|dom) [0-9]", written: " el "),
+            ],
             "pt": portuguese,
             "pt-br": portuguese,
             "uk": [Rule("(?<!\\p{L})([оО]) ", before: "^11(?![0-9])", written: "б ")],

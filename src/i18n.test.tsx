@@ -542,6 +542,15 @@ describe('the little words before a value', () => {
     expect(written('it', 'Consegnato alle {{time}}', { time: '01:10' })).toBe('Consegnato alle 01:10');
   });
 
+  it('gives a calendar day its article, and a relative one none', () => {
+    expect(written('fr', 'Aucune mise à jour depuis {{date}}', { date: 'lun 21 déc' })).toBe('Aucune mise à jour depuis le lun 21 déc');
+    expect(written('fr', 'Aucune mise à jour depuis {{date}}', { date: 'hier' })).toBe('Aucune mise à jour depuis hier');
+    expect(written('fr', 'Prévu pour {{when}}', { when: 'mar 1er déc, 09:00' })).toBe('Prévu pour le mar 1er déc, 09:00');
+    expect(written('fr', 'Importer depuis {{shop}}', { shop: 'Dimanche' })).toBe('Importer depuis Dimanche');
+    expect(written('es', 'Escrito por adelantado para {{when}}', { when: 'mié 4 ene' })).toBe('Escrito por adelantado para el mié 4 ene');
+    expect(written('es', 'Escrito por adelantado para {{when}}', { when: 'mañana, 9:00' })).toBe('Escrito por adelantado para mañana, 9:00');
+  });
+
   it('spaces a Chinese sentence by what stands in it', () => {
     expect(written('zh', '预计{{date}}送达', { date: '今天 07:00' })).toBe('预计今天 07:00 送达');
     expect(written('zh', '预计{{date}}送达', { date: '12月27日周日' })).toBe('预计12月27日周日送达');

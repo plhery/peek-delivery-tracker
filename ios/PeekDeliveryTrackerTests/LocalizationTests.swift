@@ -56,6 +56,13 @@ final class LocalizationTests: XCTestCase {
             ("it", "Consegnato alle {{value}}", "1:10 PM", "Consegnato all’1:10 PM"),
             ("it", "entro le {{value}}, dalle {{value}}", "1:10 PM", "entro l’1:10 PM, dall’1:10 PM"),
             ("it", "Consegnato alle {{value}}", "01:10", "Consegnato alle 01:10"),
+            // A calendar day takes its article, a relative one none.
+            ("fr", "Aucune mise à jour depuis {{value}}", "lun 21 déc", "Aucune mise à jour depuis le lun 21 déc"),
+            ("fr", "Aucune mise à jour depuis {{value}}", "hier", "Aucune mise à jour depuis hier"),
+            ("fr", "Prévu pour {{value}}", "mar 1er déc, 09:00", "Prévu pour le mar 1er déc, 09:00"),
+            ("fr", "Importer depuis {{value}}", "Dimanche", "Importer depuis Dimanche"),
+            ("es", "Escrito por adelantado para {{value}}", "mié 4 ene", "Escrito por adelantado para el mié 4 ene"),
+            ("es", "Escrito por adelantado para {{value}}", "mañana, 9:00", "Escrito por adelantado para mañana, 9:00"),
             // Chinese spaces a sentence by what stands in it.
             ("zh", "预计{{value}}送达", "今天 07:00", "预计今天 07:00 送达"),
             ("zh", "预计{{value}}送达", "12月27日周日", "预计12月27日周日送达"),

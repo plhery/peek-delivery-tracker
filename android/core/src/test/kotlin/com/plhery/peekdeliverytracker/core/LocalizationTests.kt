@@ -77,6 +77,13 @@ class LocalizationTests {
         assertEquals("Consegnato all’1:10 PM", written("it", "Consegnato alle {{value}}", "1:10 PM"))
         assertEquals("entro l’1:10 PM, dall’1:10 PM", written("it", "entro le {{value}}, dalle {{value}}", "1:10 PM"))
         assertEquals("Consegnato alle 01:10", written("it", "Consegnato alle {{value}}", "01:10"))
+        // A calendar day takes its article, a relative one none.
+        assertEquals("Aucune mise à jour depuis le lun 21 déc", written("fr", "Aucune mise à jour depuis {{value}}", "lun 21 déc"))
+        assertEquals("Aucune mise à jour depuis hier", written("fr", "Aucune mise à jour depuis {{value}}", "hier"))
+        assertEquals("Prévu pour le mar 1er déc, 09:00", written("fr", "Prévu pour {{value}}", "mar 1er déc, 09:00"))
+        assertEquals("Importer depuis Dimanche", written("fr", "Importer depuis {{value}}", "Dimanche"))
+        assertEquals("Escrito por adelantado para el mié 4 ene", written("es", "Escrito por adelantado para {{value}}", "mié 4 ene"))
+        assertEquals("Escrito por adelantado para mañana, 9:00", written("es", "Escrito por adelantado para {{value}}", "mañana, 9:00"))
         // Chinese spaces a sentence by what stands in it.
         assertEquals("预计今天 07:00 送达", written("zh", "预计{{value}}送达", "今天 07:00"))
         assertEquals("预计12月27日周日送达", written("zh", "预计{{value}}送达", "12月27日周日"))

@@ -32,15 +32,22 @@ const countRules: Partial<Record<Locale, Intl.PluralRules>> = {
  * The little words a language writes otherwise before some values. French drops the e of "de" and "que" before a vowel:
  * "En attente d’Amazon", "qu’UPS"; a y before a vowel is a consonant ("de Yodel"), and an h is left alone, as most names
  * keep it aspirated. Italian writes "ad" before an a ("Annunciato ad Amazon"), and Ukrainian "об" before eleven ("об
- * 11:05"). One o'clock is singular: "a la 1:10", "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10".
+ * 11:05"). One o'clock is singular: "a la 1:10", "à 1:10", and Italian's "all’1:10", which keeps "alle 01:10". A calendar
+ * day takes its article, and "hier" or "mañana" none: "depuis le lun 21 déc", "para el lun 21 dic".
  */
 const LITTLE_WORDS: Partial<Record<Locale, readonly { word: RegExp; before: RegExp; written: string }[]>> = {
-  fr: [{ word: /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu, before: /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu, written: '’' }],
+  fr: [
+    { word: /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu, before: /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu, written: '’' },
+    { word: /(?<!\p{L})([dD]epuis|[pP]our) \{\{(\w+)\}\}/gu, before: /^(?:lun|mar|mer|jeu|ven|sam|dim) \d/u, written: ' le ' },
+  ],
   it: [
     { word: /(?<![\p{L}’])([aA]) \{\{(\w+)\}\}/gu, before: /^[aàáâäå]/iu, written: 'd ' },
     { word: /(?<!\p{L})((?:al|dal|del)?l)e \{\{(\w+)\}\}/gu, before: /^1:/u, written: '’' },
   ],
-  es: [{ word: /(?<!\p{L})(la)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
+  es: [
+    { word: /(?<!\p{L})(la)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' },
+    { word: /(?<!\p{L})([pP]ara) \{\{(\w+)\}\}/gu, before: /^(?:lun|mar|mié|jue|vie|sáb|dom) \d/u, written: ' el ' },
+  ],
   pt: [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
   'pt-br': [{ word: /(?<!\p{L})([àa]|da)s \{\{(\w+)\}\}/gu, before: /^0?1:/u, written: ' ' }],
   uk: [{ word: /(?<!\p{L})([оО]) \{\{(\w+)\}\}/gu, before: /^11(?!\d)/u, written: 'б ' }],

@@ -990,7 +990,7 @@
   "timeline.syncing": "Buscando novedades…",
   "timeline.timeZone": "Horas en tu zona horaria: {{zone}}.",
   "timeline.writtenAhead.note": "Calendario previsto de {{carrier}}, no escaneos reales.",
-  "timeline.writtenAhead.when": "Escrito por adelantado: {{when}}",
+  "timeline.writtenAhead.when": "Escrito por adelantado para {{when}}",
   "view.allCarriers": "Todos los transportistas",
   "view.carrier": "Transportista",
   "view.clear": "Borrar filtros",

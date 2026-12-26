@@ -2993,7 +2993,7 @@ final class ParcelLogicTests: XCTestCase {
         let newYear = DateParser.date("2026-01-04T12:00:00Z")!
         XCTAssertEqual(ParcelAttention.stalled.text(for: lastYear, localizer, now: newYear), "No tracking update since Mon 29 Dec")
         localizer.language = .fr
-        XCTAssertEqual(ParcelAttention.stalled.text(for: parcel, localizer, now: now), "Aucune mise à jour depuis lun 12 oct")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: parcel, localizer, now: now), "Aucune mise à jour depuis le lun 12 oct")
         // Other flags keep their words; so does a quiet one with no scan to date it.
         localizer.language = .en
         XCTAssertEqual(ParcelAttention.customs.text(for: parcel, localizer, now: now), localizer.text("attention.customs"))

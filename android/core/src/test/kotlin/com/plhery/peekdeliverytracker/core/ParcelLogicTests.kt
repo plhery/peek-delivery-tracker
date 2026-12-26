@@ -2050,7 +2050,7 @@ class ParcelLogicTests {
         val stalled = makeParcel(id, events = listOf(event(id, TrackingStage.Accepted, at(2026, 10, 5)), event(id, TrackingStage.InTransit, at(2026, 10, 12))))
         assertEquals(ParcelAttention.Stalled, stalled.attention(now))
         assertEquals("No tracking update since Mon 12 Oct", ParcelAttention.Stalled.label(stalled, english, now))
-        assertEquals("Aucune mise à jour depuis lun 12 oct", ParcelAttention.Stalled.label(stalled, Localizer(AppLanguage.Fr), now))
+        assertEquals("Aucune mise à jour depuis le lun 12 oct", ParcelAttention.Stalled.label(stalled, Localizer(AppLanguage.Fr), now))
         val lastYear = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, at(2025, 12, 29))))
         assertEquals("No tracking update since Mon 29 Dec 2025", ParcelAttention.Stalled.label(lastYear, english, now))
         // A scan its carrier dated by its day alone names that day.

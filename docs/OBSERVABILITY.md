@@ -1761,6 +1761,11 @@ panel shows how many it sets apart. They are only counted apart: what is refused
   the last 1, 7 and 30 days by platform, and guests by the week they were first seen.
 - `metrics.carrier_page_reads`: readings of carriers' pages each day by page, language and
   part read ([ANALYTICS.md](ANALYTICS.md)), shown as the share of openings that reach each part.
+- `metrics.opening_times`: how long pages take to open for their readers, by day, kind of page,
+  device, first visit or not, moment and range of time, counted while the privacy notice says so
+  ([ANALYTICS.md](ANALYTICS.md)). The row "How long pages take to open" gives the share within 3 and
+  5 seconds twice, without the readers who left before and with them as too late: the true share lies
+  between the two.
 - `metrics.parcels_added_weeks`: parcels added to accounts each week by how they came in
   (`packages.added_by`, [its migration](../supabase/migrations/20261206050000_parcel_added_by.sql)):
   typed or pasted in Add, scanned by an app's camera (the app sends `addedBy`), an email to

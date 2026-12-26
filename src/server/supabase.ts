@@ -12,6 +12,7 @@ import type { AssistantClient } from './assistants/clients';
 import { assistantFamily, type AssistantFamily } from './assistants/family';
 import { COLLECT_BY } from './collectBy';
 import { recordProviderHourlyLimit, type SyncQueue } from './metrics';
+import type { OpeningTimes } from './openingTimes';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
 import { scanAction } from './scanAction';
@@ -4064,6 +4065,14 @@ export class SupabaseServiceClient extends SupabaseClient {
     await this.request('/rest/v1/rpc/record_carrier_page_reads', {
       method: 'POST',
       body: { p_page: page, p_language: language, p_sections: sections },
+    });
+  }
+
+  /** Counts one opening of a page in each of its three ranges of time, today (`metrics.opening_times`). */
+  async recordOpeningTimes({ page, device, visit, answered, shown, works }: OpeningTimes): Promise<void> {
+    await this.request('/rest/v1/rpc/record_opening_times', {
+      method: 'POST',
+      body: { p_page: page, p_device: device, p_visit: visit, p_answered: answered, p_shown: shown, p_works: works },
     });
   }
 

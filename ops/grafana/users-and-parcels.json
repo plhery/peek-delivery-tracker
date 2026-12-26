@@ -12404,12 +12404,200 @@
     },
     {
       "type": "row",
+      "id": 1933,
+      "title": "How long pages take to open",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 800,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 1934,
+      "title": "Pages open in time: status within 3 s, buttons within 5 s",
+      "description": "Openings measured in the time range (metrics.opening_times: one in ten, and every one of the signed-in list), by kind of page and device. Each share is given twice: of the readers who were still there when the moment came, and of all, with those who left before counted as too late. The true share lies between the two. Loading work ends once three phone openings in four are in time on both. Empty until openings are measured, and measured only while the privacy notice says so (OPENING_WINDOW, src/lib/openingTimesConfig.ts).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 801,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select case page when 'parcel' then 'Parcel''s link' when 'front' then 'Front door' when 'carrier' then 'Carrier''s page' else 'Signed-in list' end as \"Page\", device as \"Device\",\n  sum(openings) filter (where moment = 'answered') as \"Openings\",\n  round(100.0 * sum(openings) filter (where moment = 'answered' and range <= 1) / nullif(sum(openings) filter (where moment = 'answered'), 0), 1) as \"Server answered within 0.5 s\",\n  round(100.0 * sum(openings) filter (where moment = 'shown' and range <= 4) / nullif(sum(openings) filter (where moment = 'shown' and range < 9), 0), 1) as \"Status shown within 3 s, of those who stayed\",\n  round(100.0 * sum(openings) filter (where moment = 'shown' and range <= 4) / nullif(sum(openings) filter (where moment = 'shown'), 0), 1) as \"Status shown within 3 s, of all\",\n  round(100.0 * sum(openings) filter (where moment = 'works' and range <= 6) / nullif(sum(openings) filter (where moment = 'works' and range < 9), 0), 1) as \"Works within 5 s, of those who stayed\",\n  round(100.0 * sum(openings) filter (where moment = 'works' and range <= 6) / nullif(sum(openings) filter (where moment = 'works'), 0), 1) as \"Works within 5 s, of all\"\nfrom metrics.opening_times\nwhere $__timeFilter(day)\ngroup by page, device\norder by device = 'phone' desc, 3 desc nulls last"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "percent",
+          "noValue": "-"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Openings"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1935,
+      "title": "Phones: buttons work within 5 s, share per day",
+      "description": "Of the phone openings whose reader was still there, each UTC day by kind of page (metrics.opening_times). A page has some 80 to 150 of them a day, so a single day moves by ten points on its own: a slower release shows as a drop that stays. Empty until openings are measured, and measured only while the privacy notice says so (OPENING_WINDOW, src/lib/openingTimesConfig.ts).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 801,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select day::timestamp at time zone 'UTC' as \"time\", case page when 'parcel' then 'Parcel''s link' when 'front' then 'Front door' when 'carrier' then 'Carrier''s page' else 'Signed-in list' end as metric,\n  round(100.0 * sum(openings) filter (where moment = 'works' and range <= 6) / nullif(sum(openings) filter (where moment = 'works' and range < 9), 0), 1) as value\nfrom metrics.opening_times\nwhere $__timeFilter(day) and device = 'phone'\ngroup by day, page\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "min": 0,
+          "max": 100,
+          "noValue": "None",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "table",
+      "id": 1936,
+      "title": "How long pages took, share of openings in each range",
+      "description": "Every measured opening in the time range by kind of page, device, first visit or not (whether the browser fetched all of the page's code) and moment: the server's first byte, the status or the text on the page, and its buttons working. Empty until openings are measured, and measured only while the privacy notice says so (OPENING_WINDOW, src/lib/openingTimesConfig.ts).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 810,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select case page when 'parcel' then 'Parcel''s link' when 'front' then 'Front door' when 'carrier' then 'Carrier''s page' else 'Signed-in list' end as \"Page\", device as \"Device\", case visit when 'first' then 'First' else 'Again' end as \"Visit\",\n  case moment when 'answered' then '1 server answered' when 'shown' then '2 status shown' else '3 works' end as \"Moment\",\n  sum(openings) as \"Openings\",\n  round(100.0 * sum(openings) filter (where range = 0) / sum(openings), 1) as \"< 0.2 s\",\n  round(100.0 * sum(openings) filter (where range = 1) / sum(openings), 1) as \"0.2-0.5 s\",\n  round(100.0 * sum(openings) filter (where range = 2) / sum(openings), 1) as \"0.5-1 s\",\n  round(100.0 * sum(openings) filter (where range = 3) / sum(openings), 1) as \"1-2 s\",\n  round(100.0 * sum(openings) filter (where range = 4) / sum(openings), 1) as \"2-3 s\",\n  round(100.0 * sum(openings) filter (where range = 5) / sum(openings), 1) as \"3-4 s\",\n  round(100.0 * sum(openings) filter (where range = 6) / sum(openings), 1) as \"4-5 s\",\n  round(100.0 * sum(openings) filter (where range = 7) / sum(openings), 1) as \"5-10 s\",\n  round(100.0 * sum(openings) filter (where range = 8) / sum(openings), 1) as \"> 10 s\",\n  round(100.0 * sum(openings) filter (where range = 9) / sum(openings), 1) as \"Left before\"\nfrom metrics.opening_times\nwhere $__timeFilter(day)\ngroup by page, device, visit, moment\norder by device = 'phone' desc, page, visit = 'first' desc, 4"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "percent",
+          "noValue": "-"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Openings"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "type": "row",
       "id": 186,
       "title": "Automated browsers and personal agents",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 800,
+        "y": 820,
         "w": 24,
         "h": 1
       },
@@ -12426,7 +12614,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 801,
+        "y": 821,
         "w": 12,
         "h": 9
       },
@@ -12490,7 +12678,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 801,
+        "y": 821,
         "w": 12,
         "h": 9
       },
@@ -12584,7 +12772,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 810,
+        "y": 830,
         "w": 24,
         "h": 9
       },
@@ -12648,7 +12836,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 819,
+        "y": 839,
         "w": 24,
         "h": 9
       },
@@ -12713,7 +12901,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 828,
+        "y": 848,
         "w": 24,
         "h": 8
       },
@@ -12803,7 +12991,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 836,
+        "y": 856,
         "w": 24,
         "h": 8
       },
@@ -12893,7 +13081,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 844,
+        "y": 864,
         "w": 24,
         "h": 8
       },
@@ -12995,7 +13183,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 852,
+        "y": 872,
         "w": 24,
         "h": 1
       },

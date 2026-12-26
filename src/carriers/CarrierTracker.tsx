@@ -5,6 +5,7 @@ import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
 import { fetchLandingAhead } from '../lib/landingAhead';
 import type { Locale } from '../lib/locale';
+import { openingWorks } from '../lib/openingTimes';
 import { CarrierSwatch } from './CarrierIndex';
 
 /**
@@ -33,6 +34,9 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
 
   // Someone who was in the field before the page came alive is about to track something too.
   useEffect(() => { if (document.activeElement === field.current) fetchLandingAhead(landing, locale); }, [landing, locale]);
+
+  // How long the page took to work is measured for some openings.
+  useEffect(() => openingWorks('carrier'), []);
 
   function track(event: FormEvent) {
     event.preventDefault();

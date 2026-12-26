@@ -6,6 +6,7 @@ import { servingGuides } from '../test/guidePages';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { CARRIER_HANDOFF_SHOWN } from '../lib/carrierHandoffConfig';
+import type { Opening } from '../lib/openingTimesConfig';
 import { FrontDoor } from './FrontDoor';
 import type { ParcelLookup } from './links';
 import { forgetAllRecents } from './recents';
@@ -96,6 +97,7 @@ describe('FrontDoor before what reads its field is here', () => {
     // The clipboard the Paste button reads exists from here on, as it does in a browser.
     userEvent.setup();
     const drawn = renderToString(servingGuides({ children: door() }));
+    const opening = window.peekOpening = { page: 'front', sent: true, end: vi.fn() } as Opening;
     render(door(), { wrapper: servingGuides });
     const field = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Tracking number or link' });
     const feedback = document.querySelector('.door-feedback')!;
@@ -114,9 +116,11 @@ describe('FrontDoor before what reads its field is here', () => {
     expect(field).toHaveValue(UPS);
     expect(feedback.outerHTML).toBe(nothing);
     expect(mocks.lookup).not.toHaveBeenCalled();
+    expect(opening.works).toBeUndefined();
 
     await act(async () => { fetching.arrive(); await fetching.arrived; });
     await waitFor(() => expect(onTracked).toHaveBeenCalledWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'dhl', response: lookup.view }));
+    expect(opening.works).toEqual(expect.any(Number));
     expect(mocks.lookup).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: UPS, carrier: 'ups' }), expect.any(AbortSignal));
   });
 

@@ -7,6 +7,7 @@ import { CARD_CARRIERS } from '../generated/cardCarriers';
 import { activeTrackingCarrierId, CatalogNeeded, displayedCarrierId, fetchCatalogWith } from '../lib/carrierAnswers';
 import { useCarrierPages } from '../lib/carrierPagesCode';
 import { catalogCode } from '../lib/catalogCode';
+import { openingShown, openingWorks } from '../lib/openingTimes';
 import { currentEvent } from '../lib/stages';
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { parcelLinkErrorKey, type ParcelLinkView } from './links';
@@ -91,6 +92,13 @@ function Page({ linkId, entrance = 'direct', initial }: {
   const signedIn = session.account === 'signed-in';
   const sample = linkId === SAMPLE_LINK_ID;
   useEffect(() => { trackScreen('parcel-link', sample ? 'demo' : signedIn ? 'account' : 'anonymous'); }, [sample, signedIn]);
+
+  // How long this took is measured for some openings: until the parcel's card stood, or word that there is none, and the page worked.
+  const none = state.status === 'unavailable' || state.status === 'stopped';
+  const early = !!sent?.reader;
+  const answered = early || none || !!state.view;
+  useEffect(() => { if (answered) openingShown('parcel', early); }, [answered, early]);
+  useEffect(() => { if (entered || none) openingWorks('parcel'); }, [entered, none]);
 
   // Someone signed in goes back to their deliveries; a visitor to the front door.
   const openDeliveries = session.openDeliveries;

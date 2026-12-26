@@ -515,6 +515,31 @@ it, under the same opt-outs as Umami and never from a browser a program drives. 
 no reader, and the server keeps only `metrics.carrier_page_reads`: readings each UTC day by page,
 language and part, which Grafana reads.
 
+## How long pages take to open
+
+While `OPENING_WINDOW` ([`src/lib/openingTimesConfig.ts`](../src/lib/openingTimesConfig.ts)) is set and lasts, one
+opening in ten of a parcel's link, the front door and a carrier's page is measured, drawn by chance
+each time, and every opening of a signed-in reader's deliveries, which open less often. The page
+sends one line to `POST /api/public/opening-times`: its kind, phone or computer, whether the browser
+fetched all of its code or had some of it already, and three moments, each as one of ten ranges.
+
+- **Answered**: the server's first byte.
+- **Shown**: the parcel's status or the deliveries stand. For the front door, a carrier's page and a
+  card the server sent with the page, it is the first paint.
+- **Works**: the parcel's whole page is there, the door's or the carrier page's field takes a number,
+  or a card of the list opens at once.
+
+A reader who leaves or hides the page earlier sends "left before" in place of the moments that had
+not come. The page's first script draws and sends, so this holds for a page whose code never came;
+the code says when the two later moments come ([`openingTimes.ts`](../src/lib/openingTimes.ts)). Only a page's
+own load counts, not a screen opened inside the app, and neither does a page opened in the
+background. The opt-outs are Umami's, and nothing is kept on the device. The request names no
+reader, and the server keeps only `metrics.opening_times`: openings each UTC day by page, device,
+visit, moment and range.
+
+The window and what the privacy notice says of the measure come and go in one commit: a test fails
+when one is there without the other. The apps are not measured.
+
 ## Delivery email links followed
 
 A delivery email's link to its parcel ends with `from=email`, or `from=email-last-day` in the

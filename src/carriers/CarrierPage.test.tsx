@@ -9,6 +9,7 @@ import { parseCarrierText, type CarrierText } from '../guides/markdown';
 import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoffConfig';
 import type { Locale } from '../lib/locale';
 import { translateMessage, type Messages, type Translate } from '../lib/messages';
+import type { Opening } from '../lib/openingTimesConfig';
 import { CarrierIndex } from './CarrierIndex';
 import { CarrierPage } from './CarrierPage';
 import { CarrierTracker } from './CarrierTracker';
@@ -46,7 +47,11 @@ afterEach(() => {
 
 describe('a carrier’s page', () => {
   it('shows its title, when it was updated, the tracker, then its text with the list of its sections', () => {
+    const opening = window.peekOpening = { page: 'carrier', sent: true, end: vi.fn() } as Opening;
     render(<CarrierPage text={text} carrier={carrier} locale="en" t={t('en', en)} guides={guides} others={[]} />);
+    // A measured opening ends as the page comes alive.
+    expect(opening.works).toEqual(expect.any(Number));
+    expect(window.peekOpening).toBeUndefined();
     expect(screen.getByRole('heading', { level: 1, name: carrier.title })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Carriers' })).toHaveAttribute('href', '/carriers');
     expect(screen.getByText('Updated 9 November 2026')).toHaveAttribute('datetime', '2026-11-09');

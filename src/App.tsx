@@ -58,6 +58,7 @@ import { linkNames, takeTrackLink, type TrackLink } from './peek/trackAddress';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
+import { openingShown, openingWorks } from './lib/openingTimes';
 import { listedSource, usePageTools } from './lib/pageTools';
 import { currentStage, isDelivered } from './lib/stages';
 import { shopPageUrl } from './lib/shopWaitsApi';
@@ -431,6 +432,9 @@ export default function App({
   // What opens over the deliveries comes once they are drawn, or at once when it is asked for first; until it is here,
   // what was asked for waits, and opens when it comes.
   const screens = accountScreensCode.useCode(!loading || adding || Boolean(openParcelId) || tab !== 'deliveries' || Boolean(cardPage));
+  // How long the deliveries took is measured for some openings: until they stood, and until a card opens at once.
+  useEffect(() => { if (mode === 'api' && !loading) openingShown('list'); }, [mode, loading]);
+  useEffect(() => { if (mode === 'api' && !loading && screens) openingWorks('list'); }, [mode, loading, screens]);
   // Opening a parcel clears its mark for new updates, whether or not the mark is shown.
   useSeenWhileOpen(openParcel, markParcelSeen);
 

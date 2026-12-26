@@ -17,6 +17,7 @@ import { pasteClipboard } from '../lib/clipboard';
 import { sentences } from '../lib/format';
 import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
+import { openingWorks } from '../lib/openingTimes';
 import { useTabTitle } from '../lib/tabTitle';
 import { runsInstalled } from '../lib/webStore';
 import { useSite } from '../SiteContext';
@@ -221,6 +222,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   useEffect(() => {
     if (account !== 'checking' && !covered) trackScreen('front-door', account === 'signed-in' ? 'account' : 'anonymous');
   }, [account, covered]);
+  // How long the field took to work is measured for some openings.
+  useEffect(() => { if (works && account !== 'checking' && !covered) openingWorks('front'); }, [works, account, covered]);
   // The installed app's first screen is counted once a page load, as it shows (`app-door-view`).
   useEffect(() => {
     if (poster && account !== 'checking' && !covered) countShown('app-door', () => trackAction('app-door-view'));

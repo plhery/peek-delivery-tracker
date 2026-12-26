@@ -6,6 +6,7 @@ import { CARD_CARRIERS } from '../generated/cardCarriers';
 import { I18nProvider, loadMessages } from '../i18n';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { translateMessage } from '../lib/messages';
+import type { Opening } from '../lib/openingTimesConfig';
 import { LINK_ID, testView } from '../test/parcelLinks';
 import { renderOnPeek } from '../test/site';
 import type { CarrierId } from '../types';
@@ -38,8 +39,12 @@ afterEach(() => {
 it('hands a parcel over to its whole page, which keeps the focus and then stays whatever carrier comes', async () => {
   const unlisted = Object.keys(CARRIERS).find((id) => id !== 'unknown' && !Object.hasOwn(CARD_CARRIERS, id)) as CarrierId;
   mocks.read.mockResolvedValueOnce({ ...testView(), checkQueued: true }).mockResolvedValue(testView({ parcel: { carrier: unlisted } }));
+  // A measured opening: the card is the answer it waits for, and the whole page what works.
+  const opening = window.peekOpening = { page: 'parcel', end: vi.fn() } as Opening;
   renderOnPeek(<ParcelEntry linkId={LINK_ID} />);
+  expect(opening.shown).toBeUndefined();
   await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+  expect([opening.shown, opening.works]).toEqual([expect.any(Number), undefined]);
   // The first part: the card, without what the whole page has around it.
   expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   expect(share()).toBeNull();
@@ -49,6 +54,7 @@ it('hands a parcel over to its whole page, which keeps the focus and then stays 
   await act(async () => { parcelCode.provide({ ParcelPage, ...screens }); });
   expect(share()).toBeInTheDocument();
   expect(home()).toHaveFocus();
+  expect(opening.works).toEqual(expect.any(Number));
 
   const button = share();
   await act(async () => { await vi.advanceTimersByTimeAsync(2_000); });
@@ -75,7 +81,10 @@ describe('with the card the server sent', () => {
   it('shows the status while the parcel is read, then draws the parcel at the same place', async () => {
     let answer!: (view: unknown) => void;
     mocks.read.mockReset().mockReturnValueOnce(new Promise((resolve) => { answer = resolve; })).mockResolvedValue(view);
+    const opening = window.peekOpening = { page: 'parcel', end: vi.fn() } as Opening;
     const { container } = await open();
+    expect([opening.sent, opening.shown]).toEqual([true, undefined]);
+    delete window.peekOpening;
     expect(status()).toBe('Out for delivery');
     expect(container.querySelector('.peekp-sent')).not.toBeNull();
     await act(async () => { answer({ ...view, parcel: { ...view.parcel, events: view.parcel.events.slice(0, 2) } }); await vi.advanceTimersByTimeAsync(0); });
@@ -86,7 +95,9 @@ describe('with the card the server sent', () => {
 
   it.each([['unavailable', 'This parcel has been forgotten'], ['stopped', 'This parcel isn’t shared any more']] as const)('gives way to the page of a link that is %s by then', async (gone, title) => {
     mocks.read.mockReset().mockImplementation(async () => { if (gone === 'stopped') throw new ParcelLinkError(gone); return gone; });
+    const opening = window.peekOpening = { page: 'parcel', end: vi.fn() } as Opening;
     await open();
+    expect([opening.sent, opening.works]).toEqual([true, expect.any(Number)]);
     expect(status()).toBe(title);
     expect(screen.queryByText('Out for delivery')).toBeNull();
   });

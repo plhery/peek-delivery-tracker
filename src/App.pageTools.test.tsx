@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import './test/accountScreens';
+import type { Opening } from './lib/openingTimesConfig';
 import { createDemoRepo } from './store/demoRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
 import { fakeModelContext } from './test/modelContext';
@@ -48,8 +49,11 @@ beforeEach(() => {
 
 describe('the deliveries for an assistant in the browser', () => {
   it('lists an account\'s parcels without their notes, and opens one\'s page', async () => {
+    const opening = window.peekOpening = { page: 'list', end: vi.fn() } as Opening;
     const { call } = await renderApp(accountRepo());
     await screen.findByRole('button', { name: /Running shoes/ });
+    // A measured opening: the deliveries stood, and a card opens.
+    await waitFor(() => expect([opening.shown, opening.works]).toEqual([expect.any(Number), expect.any(Number)]));
     const listed = await call('list_parcels', {});
     expect(listed).toMatchObject({ total: 1, parcels: [{ id: SHOES, name: 'Running shoes', statusText: 'Departed facility' }] });
     expect(JSON.stringify(listed)).not.toContain('Anneliese');

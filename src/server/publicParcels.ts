@@ -811,6 +811,8 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.delivery_round_over_at === 'string' ? { delivery_round_over_at: row.delivery_round_over_at } : {}),
       // Nor where that round goes.
       ...(!wrapped && row.round_to_pickup_point === true ? { round_to_pickup_point: true } : {}),
+      // Nor how far it is.
+      ...(!wrapped && row.past_borders === true ? { past_borders: true } : {}),
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
       ...(!wrapped && typeof row.waiting_scan === 'string' ? { waiting_scan: row.waiting_scan } : {}),

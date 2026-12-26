@@ -76,8 +76,8 @@
 .peekp-notes { display: grid; gap: 12px; }
 .peekp-note--paper { border: 1px solid var(--line); background: var(--paper); }
 /* A note that is only a link: its icon on the link's line, the link's own height its padding. */
-.peekp-note--link { align-items: center; padding-block: 6px; }
-.peekp-note--link .peekp-note__icon { padding-top: 0; display: flex; }
+.peekp-note--link { padding-block: 6px; }
+.peekp-note--link .peekp-note__icon { padding-top: 0; min-height: 36px; display: flex; align-items: center; }
 .peekp-note--link .peekp-note__link { margin-top: 0; min-height: 36px; }
 .peekp-note--stopped .peekp-note__icon { color: var(--orange-text); }
 .peekp-note blockquote { quotes: '“' '”'; }

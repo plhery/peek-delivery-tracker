@@ -31,6 +31,7 @@ import { returnScan } from './returnInProgress';
 import { roundToPoint } from './roundToPoint';
 import { neededDetail, postcodeFindsNothing } from './neededDetail';
 import { returnReason } from './returnReason';
+import { pastBorders } from './pastBorders';
 import { servedSentBack } from './sentBack';
 import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
 import { RETURN_STATE } from './returnState';
@@ -863,7 +864,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * site is down says so (`carrier_outage`, carrierOutages.ts, without the link it was given where `storedLink` is false), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts) and whether its carrier says it goes to a shop or a
- * locker (`round_to_pickup_point`, roundToPoint.ts), one waiting at a pickup point names the last
+ * locker (`round_to_pickup_point`, roundToPoint.ts), one with no flight or customs ahead says so (`past_borders`,
+ * pastBorders.ts), one waiting at a pickup point names the last
  * day to collect it where its carrier states one (`pickup_deadline`, collectBy.ts) or, after three weeks without a word, the scan since which it
  * waits (`waiting_scan`, longWait.ts), and when that point is open (`pickup_hours`, pickupHours.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
@@ -916,6 +918,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const waiting = marked || back || sentBack ? null : waitingScan(row, served, lastDay);
   const hours = marked || back || sentBack ? null : servedPickupHours(row, served);
   const request = marked || back || sentBack ? null : deliveryRequest(row, served, shown);
+  const past = !marked && !back && !sentBack && pastBorders(row, served, shown);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
@@ -924,13 +927,13 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   if (line === true && !marked && !back && !sentBack) countPointAhead(served, answered.current_stage);
   // Last: a round's clock and an estimate read where the carrier's own words put a scan.
   const drawn = line && !back && !sentBack ? withCountryLine(row, served, shown, line !== 'uncounted') : served;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return drawn;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !past && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return drawn;
   return { ...drawn, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
     ...pickupAsk ? { pickup_postcode_asked: true } : {}, ...refusedPostcode,
-    ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
+    ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {}, ...past ? { past_borders: true } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {}, ...why ? { return_reason_scan: why } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }

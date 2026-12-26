@@ -1160,6 +1160,28 @@ describe('ParcelPage stages and troubles', () => {
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
 
+  it('speaks of no flight and no customs to the reader of a quiet parcel that has none ahead', async () => {
+    const quiet = [scan('accepted', 140), scan('in_transit', 120)];
+    await shown(view(quiet, { pastBorders: true }));
+    expect(within(card()).getByText(/^No tracking update since /)).toBeVisible();
+    const note = screen.getByRole('note');
+    expect(note.querySelector('p')).toBeNull();
+    expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', DHL_HELP);
+    expect(within(note).getByRole('button', { name: 'Already have it? Mark as delivered' })).toBeVisible();
+    cleanup();
+    // YunExpress has no help page: its owner can still say they have it, and a visitor has nothing to do.
+    const other = { carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', pastBorders: true } as const;
+    await shown(view(quiet, other));
+    expect(screen.getByRole('note')).toHaveTextContent(/^Already have it\? Mark as delivered$/);
+    cleanup();
+    await shown(view(quiet, other, false));
+    expect(screen.queryByRole('note')).toBeNull();
+    cleanup();
+    // Three weeks on, it is told to ask the seller all the same.
+    await shown(view([scan('accepted', 40 * 24)], { pastBorders: true }));
+    expect(screen.getByRole('note').querySelector('p')).toHaveTextContent(/^Nothing new for over three weeks\./);
+  });
+
   it('points a parcel out for delivery on a day that has ended on its clock to its carrier\'s support, and shows no note without it', async () => {
     const out = [scan('in_transit', 40), scan('out_for_delivery', 30)];
     // The round is not over yet on the parcel's clock: still out for delivery, no note.

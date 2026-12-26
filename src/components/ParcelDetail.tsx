@@ -241,12 +241,10 @@ export function ParcelDetail({
   // and Pip's "It has arrived".
   const canMark = !!onMarkDelivered && markable(parcel);
   const [marking, setMarking] = useState(false);
-  const quietNoted = stalled ? quietNote(parcel, displayedCarrier, t, locale) : null;
-  const quietMark = !!quietNoted && canMark && !parcel.markedDeliveredAt;
+  const quiet = stalled ? quietNote(parcel, displayedCarrier, t, locale, canMark && !parcel.markedDeliveredAt
+    ? { label: t('link.quietHaveIt'), busy: marking, run: () => void markDelivered(true, 'parcel-mark-delivered-quiet') } : undefined) : null;
+  const quietMark = !!quiet?.action;
   useEffect(() => { if (quietMark) trackAction('parcel-mark-delivered-quiet-shown'); }, [quietMark, parcel.id]);
-  const quiet = quietNoted && quietMark
-    ? { ...quietNoted, action: { label: t('link.quietHaveIt'), busy: marking, run: () => void markDelivered(true, 'parcel-mark-delivered-quiet') } }
-    : quietNoted;
   // The ••• menu's way to the carrier's support: its help page, as the quiet note links it, and none without one.
   const help = displayedCarrier.id === 'unknown' ? null : carrierHelp(parcel, displayedCarrier, locale);
   const pickupFact = waitingAt ? undefined : parcel.pickupPoint?.trim();
@@ -271,7 +269,7 @@ export function ParcelDetail({
     : scheduledDelivery(parcel, current?.stage) ? <EstimatesNote carrier={displayedCarrier.id} />
       : !parcel.archivedAt && heldReturn(parcel, current?.stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayedCarrier, locale).name }) : null;
   useNotScannedShown(parcel.id, waiting?.reason ?? null);
-  useNotScannedShown(parcel.id, quietNoted && announcedLong(parcel) ? 'seller' : null);
+  useNotScannedShown(parcel.id, quiet && announcedLong(parcel) ? 'seller' : null);
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const [mapOpen, setMapOpen] = useState(false);
   // Recognition found the carrier, but it needs the postcode before it can track. Or the parcel's own carrier

@@ -166760,6 +166760,7 @@ export interface ApiPackageRow {
   "return_reason_scan"?: string;
   "sent_back"?: boolean;
   "round_to_pickup_point"?: boolean;
+  "past_borders"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -167375,6 +167376,7 @@ export interface ApiPublicPackage {
   "return_reason_scan"?: string;
   "sent_back"?: boolean;
   "round_to_pickup_point"?: boolean;
+  "past_borders"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;

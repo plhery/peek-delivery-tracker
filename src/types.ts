@@ -142,6 +142,11 @@ export interface Parcel {
    */
   roundToPickupPoint?: boolean;
   /**
+   * The parcel has no flight and no customs ahead (`past_borders`, pastBorders.ts): the note of one that went quiet doesn't
+   * speak of them (`quietNote`).
+   */
+  pastBorders?: boolean;
+  /**
    * What its carrier needs from the parcel's owner before the parcel can show a first scan (served `needs_detail`,
    * neededDetail.ts): the apps say so as its status.
    */

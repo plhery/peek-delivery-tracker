@@ -172893,6 +172893,11 @@
             "const": true,
             "description": "Present, as true, while the newest scan is out for delivery and the carrier's own words or answer say that the round goes to a pickup point, shop or locker, not to the recipient's door. The apps say \"On its way to the pickup point\" in place of the stage's name."
           },
+          "past_borders": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the parcel is accepted or in transit with no flight and no customs ahead: its newest scan with a place was made in the country it goes to, and none since is at an airport, at customs or on the way across. The apps leave long flights and customs out of the note on a parcel that went quiet."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -175807,6 +175812,11 @@
             "type": "boolean",
             "const": true,
             "description": "Present, as true, while the newest scan is out for delivery and the carrier's own words or answer say that the round goes to a pickup point, shop or locker, not to the recipient's door. The apps say \"On its way to the pickup point\" in place of the stage's name. Not on a wrapped gift."
+          },
+          "past_borders": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the parcel is accepted or in transit with no flight and no customs ahead: its newest scan with a place was made in the country it goes to, and none since is at an airport, at customs or on the way across. The apps leave long flights and customs out of the note on a parcel that went quiet. Not on a wrapped gift."
           },
           "delivery_round_ends_at": {
             "type": "string",

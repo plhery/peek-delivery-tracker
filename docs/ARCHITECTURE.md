@@ -2099,6 +2099,10 @@ number, which no carrier tracks.
   pickup point" in place of "Out for delivery"; its stage, its place among the parcels and how often it is checked stay the same. A
   carrier that takes every parcel to a shop without saying so, or words that leave the way open, say "Out for delivery", as
   does the next day's round until it says so itself ([`roundToPoint.ts`](../src/server/roundToPoint.ts)).
+- **No flight or customs ahead**: a parcel on its way whose newest placed scan is in the country it goes to, with nothing
+  at an airport or at customs since, is served with `past_borders`. The note of a parcel gone quiet then leaves out that
+  parcels often go quiet on long flights and at customs, and keeps the way to its carrier's support
+  ([`pastBorders.ts`](../src/server/pastBorders.ts)).
 - **Why a parcel goes back**: a parcel on its way back, sent back or returned is served with the scan of the last problem
   before the return began (`return_reason_scan`): a failed delivery, a refusal, a wrong address, a pickup nobody made in
   time, a return somebody asked for; by its stage, its common scan or the carrier's own sentence. Its page writes that

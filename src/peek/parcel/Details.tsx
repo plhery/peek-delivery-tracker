@@ -160,26 +160,30 @@ export function carrierHelp(parcel: ParcelWithEvents, carrier: CardCarrier, loca
 }
 
 /**
- * Why a parcel that stopped moving may still be on its way, or, three weeks on, to ask the seller;
- * that its carrier doesn't show its journey in the destination country when it doesn't; and where
- * to ask the carrier (`carrierHelp`). No page, no link. A parcel out for delivery on a round that
- * has ended is told only where to ask, and nothing without a page to ask on; one only announced for
- * three weeks (`announcedLong`) only to ask the seller, as the carrier never had it.
+ * Why a parcel that stopped moving may still be on its way, unless no flight or customs is ahead (`pastBorders`), or,
+ * three weeks on, to ask the seller; that its carrier doesn't show its journey in the destination country when it doesn't;
+ * where to ask the carrier (`carrierHelp`); and what the reader can do here (`action`). A parcel out for delivery on a
+ * round that has ended is told only where to ask, and nothing without a page to ask on; one only announced for three
+ * weeks (`announcedLong`) only to ask the seller, as the carrier never had it. None with nothing to say.
  */
-export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Translate, locale: Locale, now = Date.now()): Note | null {
+export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Translate, locale: Locale, action?: Note['action'], now = Date.now()): Note | null {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const help = carrierHelp(parcel, carrier, locale);
   const scan = currentEvent(parcel.events, parcel.returnHeld);
   if (scan?.stage === 'out_for_delivery') {
     return help && { id: 'quiet', icon: <Glyph name="info" />, body: '',
-      link: { label: t('link.quietRound', { carrier: help.name }), href: help.href } };
+      link: { label: t('link.quietRound', { carrier: help.name }), href: help.href }, action };
   }
-  if (announcedLong(parcel, now)) return { id: 'quiet', icon: <Icon name="hourglass" />, body: t('link.quietLong') };
+  if (announcedLong(parcel, now)) return { id: 'quiet', icon: <Icon name="hourglass" />, body: t('link.quietLong'), action };
   const number = parcel.activeTrackingNumber ?? parcel.trackingNumber;
-  const abroad = number && hidesDestinationLeg(active.id, number) ? ` ${t('link.quietAbroad', { carrier: active.name })}` : '';
   const long = now - Date.parse(scan?.occurredAt ?? '') >= LONG_QUIET_MS;
+  const body = [
+    long ? t('link.quietLong') : parcel.pastBorders ? '' : t('link.quiet'),
+    number && hidesDestinationLeg(active.id, number) ? t('link.quietAbroad', { carrier: active.name }) : '',
+  ].filter(Boolean).join(' ');
+  if (!body && !help && !action) return null;
   return {
-    id: 'quiet', icon: <Icon name="hourglass" />, body: `${t(long ? 'link.quietLong' : 'link.quiet', { carrier: carrier.name })}${abroad}`,
+    id: 'quiet', icon: body ? <Icon name="hourglass" /> : <Glyph name="info" />, body, action,
     link: help ? { label: t('link.help', { carrier: help.name }), href: help.href } : undefined,
   };
 }
@@ -198,7 +202,7 @@ export function requestNote(request: ApiDeliveryRequest, owner: boolean, t: Tran
 }
 
 export function NoteCard({ note }: { note: Note }) {
-  const linkOnly = note.link && !note.title && !note.body;
+  const linkOnly = !note.title && !note.body;
   return <div className={`peekp-note${note.paper ? ' peekp-note--paper' : ''}${linkOnly ? ' peekp-note--link' : ''}`} role="note">
     <span className="peekp-note__icon" aria-hidden="true">{note.icon}</span>
     <div>
@@ -241,7 +245,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
   // A label waiting for its handover has not gone quiet on the way, as the card says, until three weeks have passed.
   const quietShown = flag === 'stalled' && goneQuiet(parcel);
   useNotScannedShown(parcel.id, quietShown && announcedLong(parcel) ? 'seller' : null);
-  const markShown = quietShown && !!onMarkDelivered;
+  const quiet = quietShown ? quietNote(parcel, carrier, t, locale, onMarkDelivered && { label: t('link.quietHaveIt'), run: onMarkDelivered }) : null;
+  const markShown = !!quiet?.action;
   useEffect(() => { if (markShown) trackAction('parcel-mark-delivered-quiet-shown'); }, [markShown, parcel.id]);
   const active = carrierInfo(activeTrackingCarrierId(parcel));
   const expired = active.id === 'amazon-shipping' && parcel.syncError === AMAZON_HISTORY_EXPIRED;
@@ -275,8 +280,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
         : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel))),
       ...onUpdateDetails ? { action: { label: t('detail.updateTrackingDetails'), run: onUpdateDetails } } : {} });
   }
-  const quiet = quietShown ? quietNote(parcel, carrier, t, locale) : null;
-  if (quiet) notes.push(onMarkDelivered ? { ...quiet, action: { label: t('link.quietHaveIt'), run: onMarkDelivered } } : quiet);
+  if (quiet) notes.push(quiet);
   if (flag === 'generated') notes.push({ id: 'generated', icon: <Glyph name="warning" />, body: t('link.generated', { carrier: carrier.name }), paper: true });
   // On a return, the words that started it say why.
   const returning = returnInProgress(parcel);

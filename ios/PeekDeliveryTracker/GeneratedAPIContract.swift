@@ -11501,6 +11501,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         returnReasonScan: UUID? = nil,
         sentBack: Bool? = nil,
         roundToPickupPoint: Bool? = nil,
+        pastBorders: Bool? = nil,
         deliveryRoundEndsAt: String? = nil,
         deliveryRoundOverAt: String? = nil,
         peekAi: PeekAi? = nil,
@@ -11560,6 +11561,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             returnReasonScan: returnReasonScan,
             sentBack: sentBack,
             roundToPickupPoint: roundToPickupPoint,
+            pastBorders: pastBorders,
             deliveryRoundEndsAt: deliveryRoundEndsAt,
             deliveryRoundOverAt: deliveryRoundOverAt,
             peekAi: peekAi,
@@ -11694,6 +11696,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var roundToPickupPoint: Bool? {
         get { box.fields.roundToPickupPoint }
         set { change { $0.roundToPickupPoint = newValue } }
+    }
+    var pastBorders: Bool? {
+        get { box.fields.pastBorders }
+        set { change { $0.pastBorders = newValue } }
     }
     var deliveryRoundEndsAt: String? {
         get { box.fields.deliveryRoundEndsAt }
@@ -11863,6 +11869,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var returnReasonScan: UUID? = nil
     var sentBack: Bool? = nil
     var roundToPickupPoint: Bool? = nil
+    var pastBorders: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
     var peekAi: PeekAi? = nil
@@ -11922,6 +11929,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case returnReasonScan
         case sentBack
         case roundToPickupPoint
+        case pastBorders
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
         case peekAi
@@ -12714,6 +12722,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var returnReasonScan: UUID? = nil
     var sentBack: Bool? = nil
     var roundToPickupPoint: Bool? = nil
+    var pastBorders: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
     var peekAi: PeekAi? = nil
@@ -12761,6 +12770,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case returnReasonScan
         case sentBack
         case roundToPickupPoint
+        case pastBorders
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
         case peekAi
@@ -14126,6 +14136,7 @@ extension ParcelFields {
         returnReasonScan = try values.decodeIfPresent(UUID.self, forKey: .returnReasonScan)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         roundToPickupPoint = try values.decodeIfPresent(Bool.self, forKey: .roundToPickupPoint)
+        pastBorders = try values.decodeIfPresent(Bool.self, forKey: .pastBorders)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)
@@ -14237,6 +14248,7 @@ extension PublicPackage {
         returnReasonScan = try values.decodeIfPresent(UUID.self, forKey: .returnReasonScan)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         roundToPickupPoint = try values.decodeIfPresent(Bool.self, forKey: .roundToPickupPoint)
+        pastBorders = try values.decodeIfPresent(Bool.self, forKey: .pastBorders)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)

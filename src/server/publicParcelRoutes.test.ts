@@ -644,6 +644,8 @@ describe('reading a parcel link', () => {
       checked_at: '2026-10-02T09:00:00+00:00',
       sync_status: 'ok',
       sync_error: null,
+      // Last scanned in the country it goes to.
+      past_borders: true,
       tracking_url: null,
       dpd_postcode: null,
       carrier_data: {

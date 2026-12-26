@@ -377,6 +377,19 @@ describe('shipment details', () => {
     expect(within(document.querySelector<HTMLElement>('.detail__quiet')!).queryByRole('link')).toBeNull();
   });
 
+  it('speaks of no flight and no customs to the reader of a quiet parcel that has none ahead', () => {
+    const quiet = [{ id: 'moving', parcelId: 'parcel', stage: 'in_transit', description: 'Sorted', occurredAt: new Date(Date.now() - 5 * 86_400_000).toISOString() }] as const;
+    const view = show({ carrier: 'dhl', events: [...quiet], pastBorders: true });
+    const note = document.querySelector<HTMLElement>('.detail__quiet')!;
+    expect(note).toHaveTextContent(/^Get help from DHL$/);
+    expect(within(note).getByRole('link')).toHaveAttribute('href', DHL_HELP);
+    view.unmount();
+
+    // YunExpress has no help page: nothing is left to say.
+    show({ carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', events: [...quiet], pastBorders: true });
+    expect(document.querySelector('.detail__quiet')).toBeNull();
+  });
+
   it('points a parcel out for delivery past its round to its carrier\'s support, and shows no note without that page', () => {
     const out = [{ id: 'van', parcelId: 'parcel', stage: 'out_for_delivery', description: 'On the van', occurredAt: new Date(Date.now() - 30 * 3_600_000).toISOString() }] as const;
     const ended = new Date(Date.now() - 3_600_000).toISOString();

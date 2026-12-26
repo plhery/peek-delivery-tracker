@@ -1020,13 +1020,13 @@ describe('the MCP endpoint', () => {
         event(4, 'la-poste', 'Votre colis est en cours d\'acheminement', at(2, 20), 'Example Hub'),
         event(5, 'yanwen', 'Parcel departed the facility', at(2, 41), null),
         event(6, 'la-poste', 'Votre colis est en cours de traitement', at(3, 10), 'Example Hub'),
-        event(7, 'yanwen', 'In transit', at(3, 30), null),
+        event(7, 'yanwen', 'Import scan', at(3, 30), null),
       ] };
     vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id) => (id === handed.id ? handed : null));
     const read = await call(connect(['parcels:read']), 'get_parcel', { parcel: handed.id });
     expect(read.result!.structuredContent!.history).toEqual([
       { time: at(2, 20), status: 'in_transit', description: 'Votre colis est en cours d\'acheminement', location: 'Example Hub' },
-      { time: at(3, 10), status: 'in_transit', description: 'Votre colis est en cours de traitement', location: 'Example Hub', also: ['In transit'] },
+      { time: at(3, 10), status: 'in_transit', description: 'Votre colis est en cours de traitement', location: 'Example Hub', also: ['Import scan'] },
       { time: at(5, 5), status: 'in_transit', description: 'Votre colis est arrivé sur notre site', location: 'Example Hub' },
       { time: ACCEPTED, status: 'accepted', description: 'Parcel received', location: 'Example Depot' },
     ]);

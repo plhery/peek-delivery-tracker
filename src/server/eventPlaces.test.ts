@@ -1210,7 +1210,8 @@ describe('withEventPlaces', () => {
         // On top, as it alone names the place, it is served in the carrier's words too.
         scan('left', 'gofo-it', '2026-10-30T16:25:17+00:00', null, 'Il pacco ha lasciato il centro di smistamento'),
         scan('left-copy', 'topyou', '2026-10-30T16:25:17+00:00', 'Milano', 'Shipment is out for delivery'),
-        // Words in the copy's stage, or in the scan's, keep their own; the hand-over's row in transit is on top, and the
+        // Words in the copy's stage, or in the scan's, keep their own ("Customs clearance" below), unless they say only
+        // that the parcel is on its way; the hand-over's row in transit is on top, and the
         // acceptance under it, in another language a stage before, is served in its words: the step shows once.
         scan('sorted', 'gofo-it', '2026-10-31T06:49:14+00:00', 'Milano', 'Registrato presso il centro di smistamento'),
         scan('sorted-copy', 'topyou', '2026-10-31T06:49:00+00:00', null, 'In transit'),
@@ -1230,7 +1231,7 @@ describe('withEventPlaces', () => {
       ['left', 'left-copy', 'Il pacco ha lasciato il centro di smistamento'],
       ['left-copy', undefined, 'Il pacco ha lasciato il centro di smistamento'],
       ['sorted', undefined, 'Registrato presso il centro di smistamento'],
-      ['sorted-copy', 'sorted', 'In transit'],
+      ['sorted-copy', 'sorted', 'Registrato presso il centro di smistamento'],
       ['handed', 'handed-copy', 'Parcel handed to GOFO'],
       ['handed-copy', undefined, 'Parcel handed to GOFO'],
       ['cleared', undefined, 'Arrivato al centro'],
@@ -1276,6 +1277,42 @@ describe('withEventPlaces', () => {
       ['absent-copy', 'absent', 'Consegna fallita, tipo: Altro', undefined],
       ['chinese', undefined, form, undefined],
       ['chinese-copy', 'chinese', form, undefined],
+    ]);
+  });
+
+  it('serves a copy that says only "in transit" in its scan\'s words, and leaves one that alone says how near the parcel is its own', () => {
+    const scan = (id: string, source: string, occurredAt: string, description: string, stage = 'in_transit') => ({
+      ...event(id, null, occurredAt), stage, description, provider_event_id: `${source}:${id}`,
+    });
+    const arrived = 'The shipment arrived in the region of recipient and will be transported to the delivery base in the next step.';
+    const sorted = 'Die Sendung wurde im Briefzentrum bearbeitet.';
+    const row = {
+      id: 'parcel', carrier: 'huahan', carrier_data: { original_carrier: 'huahan', active_tracking_carrier: 'dhl' },
+      tracking_events: [
+        // Nothing but that it moves, in the scan's language and at a minute's first second.
+        scan('depot', 'dhl', '2026-12-10T08:00:00+00:00', 'Shipment has arrived at the depot in Example Town'),
+        scan('depot-copy', 'huahan', '2026-12-10T08:00:00+00:00', 'In Transit'),
+        // A number or a place in its words is more than that.
+        scan('road', 'dhl', '2026-12-11T08:00:00+00:00', 'Shipment is on the road'),
+        scan('road-copy', 'huahan', '2026-12-11T08:00:00+00:00', 'Shipment in transit, 197 km to go'),
+        // DHL says it sorted the parcel, the copy at its second that this was in the recipient's region.
+        scan('sorted', 'dhl', '2026-12-12T09:14:27+00:00', sorted),
+        scan('sorted-copy', 'huahan', '2026-12-12T09:14:27+00:00', arrived),
+        // Beside a scan that tells an arrival too, the copy is that scan again.
+        scan('near', 'dhl', '2026-12-13T09:14:27+00:00', 'Die Sendung ist in der Region des Empfängers angekommen'),
+        scan('near-copy', 'huahan', '2026-12-13T09:14:27+00:00', arrived),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(served.map(({ id, relay_of, description }) => [id, relay_of, description])).toEqual([
+      ['depot', undefined, 'Shipment has arrived at the depot in Example Town'],
+      ['depot-copy', 'depot', 'Shipment has arrived at the depot in Example Town'],
+      ['road', undefined, 'Shipment is on the road'],
+      ['road-copy', 'road', 'Shipment in transit, 197 km to go'],
+      ['sorted', undefined, sorted],
+      ['sorted-copy', 'sorted', arrived],
+      ['near', undefined, 'Die Sendung ist in der Region des Empfängers angekommen'],
+      ['near-copy', 'near', 'Die Sendung ist in der Region des Empfängers angekommen'],
     ]);
   });
 

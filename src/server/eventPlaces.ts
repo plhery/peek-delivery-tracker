@@ -518,6 +518,25 @@ function toldAgain(copy: JsonObject, scan: JsonObject): boolean {
   return !shared || (copyWords.every((word) => told.includes(word)) && !sameWords(copy, scan));
 }
 
+/** Common scans that tell a step and not how near its recipient the parcel is. */
+const BARE_STEPS: ReadonlySet<string | undefined> = new Set(['on_the_way', 'processed_sorting_center', 'processing_at_facility']);
+/** Common scans that tell the parcel has come to its recipient's country, region or depot. */
+const NEARER_STEPS: ReadonlySet<string | undefined> = new Set(['arrived_destination_country', 'arrived_delivery_region', 'arrived_delivery_depot']);
+/** Words too short to say more than their common scan, without a number or a place in brackets. */
+const BARE_WORDS = /^[^\d【】]{1,60}$/u;
+
+/**
+ * Whether a copy is served in its scan's words, as far as the common scans the two tell (`copyStep`, `scanStep`) settle
+ * it. It is when it says nothing but that the parcel is on its way, in the scan's stage and within its minute: a
+ * provider's "In transit" beside DPD's scan at a depot. It isn't when it alone tells how near the parcel has come: YDH tells DHL's "Die
+ * Sendung wurde im Briefzentrum bearbeitet" as an arrival in the recipient's region. Null otherwise.
+ */
+function stepTold(copy: JsonObject, scan: JsonObject, copyStep: string | undefined, scanStep: string | undefined): boolean | null {
+  const minute = Math.abs(Date.parse(String(copy.occurred_at)) - Date.parse(String(scan.occurred_at))) <= 60_000;
+  if (copyStep === 'on_the_way' && minute && copy.stage === scan.stage && BARE_WORDS.test(String(copy.description)) && longWords(scan).length > 0) return true;
+  return NEARER_STEPS.has(copyStep) && BARE_STEPS.has(scanStep) ? false : null;
+}
+
 /** Words that send the recipient to a message their carrier wrote to them: GOFO e-mails a form for the right address. */
 const NAMES_MESSAGE = /\be-?mails?\b/iu;
 
@@ -1228,9 +1247,10 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
   // A scan stored in Chinese and in English (`languageTwins`) is served in the English words on both rows. A copy that
   // alone names a message to the recipient (`namesMessage`) keeps its words.
   const asking = new Set([...pairs].filter(([copy, scan]) => namesMessage(byId.get(copy)!, byId.get(scan)!)).map(([copy]) => copy));
+  const stepOf = (event: JsonObject) => servedTemplate(event, stored.carrier)?.id;
   const retold = new Map([...pairs].map(([copy, scan]) => [byId.get(copy)!, byId.get(scan)!] as const)
     .filter(([copy]) => !asking.has(String(copy.id))).filter(([copy, scan]) => translated.has(String(copy.id)) || copyMisleads(copy, scan)
-      || (toldAgain(copy, scan) && !copyTellsProblem(copy, scan)) || handOver(copy, scan, current))
+      || (stepTold(copy, scan, stepOf(copy), stepOf(scan)) ?? (toldAgain(copy, scan) && !copyTellsProblem(copy, scan))) || handOver(copy, scan, current))
     .map(([copy, scan]) => [String(copy.id), scan]));
   // A step told in Chinese and in English is served in the English words, whichever row is on top: more readers read them.
   const english = new Map([...retold].flatMap(([copy, scan]) => scanLanguage(scan.description) === 'zh'

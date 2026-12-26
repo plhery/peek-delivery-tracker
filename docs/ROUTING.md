@@ -1659,7 +1659,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   means as in transit, and GOFO France's French scans in English; 4PX tells iMile's scans cut short to
   the centre's name and "arrived"; DHL tells La Poste's scans in English to the minute; YunExpress
   tells J&T Germany's English scans in German at their second), unless the
-  copy alone tells a problem: those words keep it on top. A copy in the scan's language that shares a
+  copy alone tells a problem: those words keep it on top. By the common scans the two tell
+  ([LOCALIZATION.md](LOCALIZATION.md)), a copy that says only that the parcel is on its way, in the
+  scan's stage and within a minute of it, is served in the scan's words whatever their language, and one that alone says the
+  parcel reached the recipient's country, region or depot keeps its own (YDH tells DHL's "Die Sendung
+  wurde im Briefzentrum bearbeitet" as an arrival in the recipient's region; `stepTold`). A copy in the scan's language that shares a
   word and adds one keeps its line: it may say more. So does one a second or more away whose words do
   not plainly show another language: it may be a scan of its own. One from a place apart is. An
   earlier carrier's copy in transit of the new carrier's

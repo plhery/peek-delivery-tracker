@@ -34,7 +34,6 @@ import com.plhery.peekdeliverytracker.ui.deliveries.ACCOUNT_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FIRST_OPEN
 import com.plhery.peekdeliverytracker.ui.deliveries.FIRST_OPEN_SIGN_IN
-import com.plhery.peekdeliverytracker.ui.deliveries.FIRST_OPEN_SIGN_IN_PILL
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
@@ -66,14 +65,13 @@ import org.junit.runner.RunWith
  * (ParcelDetailView's `.frame(width: 26, height: 26).contentShape(Circle())`): a finger in a corner of either's square,
  * outside the circle, does nothing, though Compose still widens a small button's touch to 48 outside its square. A
  * SwiftUI `Button` takes a finger on its label alone where its frame, padding and background are laid outside it: in a
- * link's sheet, "link.signInToAdd" under following (`.frame(maxWidth: .infinity, minHeight: 44)`) and, on the first
- * open, the masthead's Sign in on its pill of paper (`.padding(.horizontal, 14).frame(minHeight: 44).background(…)`); a
- * finger beside the words, in the row or on the pill, does nothing, one on the words acts once. A sheet's carrier link
- * reads as its words alone, its arrow hidden from TalkBack (`.accessibilityHidden(true)`). The touches are the screen's
- * own, sent through UiAutomation ([ScreenTouches]) at points worked out from the bounds of what each test finds by its
- * tag, so that a small phone, a foldable folded or open and a tablet each place them. Signed in as the synthetic
- * reader@example.com, or signed out, on fake deliveries and links whose stores answer every read in memory. Shots in
- * touchareas/<moment>.png.
+ * link's sheet, "link.signInToAdd" under following (`.frame(maxWidth: .infinity, minHeight: 44)`); a finger beside the
+ * words, in the row, does nothing, one on the words acts once. Laid inside it they take the finger too: on the first
+ * open, the masthead's Sign in acts anywhere on its pill of paper. A sheet's carrier link reads as its words alone, its
+ * arrow hidden from TalkBack (`.accessibilityHidden(true)`). The touches are the screen's own, sent through
+ * UiAutomation ([ScreenTouches]) at points worked out from the bounds of what each test finds by its tag, so that a
+ * small phone, a foldable folded or open and a tablet each place them. Signed in as the synthetic reader@example.com,
+ * or signed out, on fake deliveries and links whose stores answer every read in memory. Shots in touchareas/<moment>.png.
  */
 @RunWith(AndroidJUnit4::class)
 class TouchAreasDeviceTest {
@@ -284,31 +282,21 @@ class TouchAreasDeviceTest {
     }
 
     /**
-     * On the first open, the masthead's Sign in takes a finger on its words alone, as a SwiftUI `Button` with its
-     * padding, frame and paper laid outside it: a tap on the pill beside the words signs nothing in and opens nothing
-     * under it (the pill's paper takes the touch, as the iPhone's background does over the picture), the first open
-     * still up; a tap on the words asks to sign in once.
+     * On the first open, the masthead's Sign in takes a finger anywhere on its pill, its padding and paper laid inside
+     * the button: a tap at the pill's edge, beside the words, asks to sign in once and opens nothing under it.
      */
     @Test
-    fun onTheFirstOpenSignInTakesAFingerOnItsWordsAlone() {
+    fun onTheFirstOpenSignInTakesAFingerAnywhereOnItsPill() {
         walk.show(emptyList(), session = AuthenticationState.Welcome, until = { walk.exists(FIRST_OPEN) }) { isGuest = true }
-        compose.waitUntil(LONG_MILLIS) { compose.onAllNodes(tagged(FIRST_OPEN_SIGN_IN_PILL), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-        val pill = revealClear(FIRST_OPEN_SIGN_IN_PILL)
-        val words = drawn(FIRST_OPEN_SIGN_IN)
+        compose.waitUntil(LONG_MILLIS) { compose.onAllNodes(tagged(FIRST_OPEN_SIGN_IN), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        val pill = revealClear(FIRST_OPEN_SIGN_IN)
         val pages = walk.count(PARCEL_PAGE)
-        assertTrue("The words $words on their pill $pill", within(words, pill))
-
-        val beside = besideTheWords(pill, words)
-        touches.tap(beside)
-        walk.settle()
-        assertEquals("A tap at $beside, on the pill at $pill beside the words at $words, signs nothing in", 0, walk.onUi { walk.source.signIns })
-        assertTrue("The first open still up", walk.exists(FIRST_OPEN))
-        assertEquals("No sample opened under the pill", pages, walk.count(PARCEL_PAGE))
         walk.shot("first-open-sign-in", alsoDark = false)
 
-        touches.tap(words.center)
+        touches.tap(Offset(pill.left + px(5.dp), pill.center.y))
         compose.waitUntil(LONG_MILLIS) { walk.onUi { walk.source.signIns } > 0 }
         walk.settle()
+        assertEquals("No sample opened under the pill", pages, walk.count(PARCEL_PAGE))
         assertEquals("Asked to sign in once", 1, walk.onUi { walk.source.signIns })
     }
 

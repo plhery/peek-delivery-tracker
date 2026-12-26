@@ -131,6 +131,8 @@ import com.plhery.peekdeliverytracker.ui.map.rememberWorldAtlas
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowLevelHinge
+import com.plhery.peekdeliverytracker.ui.theme.CappedDynamicTypeSize
+import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.FontDesign
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
@@ -841,37 +843,33 @@ internal val LocalFirstOpenPing = staticCompositionLocalOf<((TextLayoutResult) -
 /**
  * `masthead`: the lockup (`PeekLockup`), and at the other end the gear (`settingsButton`) and Sign in, 8 apart. Sign in
  * is in subheadline medium in the ink, at least 44 tall, 14 in from its ends, on the paper at 55 % with corners of 12,
- * fading under the finger as a system button's title does. It opens the sign-in screen. Its words alone press it, as
- * the iPhone's `Button` does with its padding, frame and paper laid outside it; a finger on the pill round them does
- * nothing, the paper taking it as a view over the picture does ([takesTaps]).
+ * the whole pill fading under the finger. It opens the sign-in screen. Its words keep to one line, as large as a
+ * navigation bar's button gets (`.dynamicTypeSize(...DynamicTypeSize.xxxLarge)`): more would leave a narrow phone no
+ * room for the app's name. The lockup takes the room the two buttons leave.
  */
 @Composable
 private fun FirstOpenMasthead(scene: FirstOpenScene, modifier: Modifier = Modifier) {
     val colors = PeekTheme.colors
-    val type = PeekTheme.type
     val source = scene.state.source
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        PeekLockup(Modifier.takesTaps())
-        Spacer(Modifier.weight(1f).widthIn(min = 8.dp))
+        Box(Modifier.weight(1f).padding(end = 8.dp)) { PeekLockup(Modifier.takesTaps()) }
         FirstOpenSettings(scene)
         Spacer(Modifier.width(8.dp))
-        Box(
-            Modifier
-                .heightIn(min = 44.dp)
-                .background(colors.paper.copy(alpha = colors.paper.alpha * 0.55f), ContinuousRoundedShape(Radii.mastheadButton))
-                .takesTaps()
-                .testTag(FIRST_OPEN_SIGN_IN_PILL)
-                .padding(horizontal = 14.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                localized("arrival.signInTitle"),
+        CappedDynamicTypeSize(DynamicTypeSize.XXXLarge) {
+            Box(
                 Modifier
+                    .heightIn(min = 44.dp)
                     .testTag(FIRST_OPEN_SIGN_IN)
-                    .button(interactionSource = null, indication = SystemPress, role = Role.Button) { source.showSignIn() },
-                color = colors.ink,
-                style = type.style(IosTextStyle.Subheadline, FontWeight.Medium),
-            )
+                    .button(interactionSource = null, indication = SystemPress, role = Role.Button) { source.showSignIn() }
+                    .background(colors.paper.copy(alpha = colors.paper.alpha * 0.55f), ContinuousRoundedShape(Radii.mastheadButton))
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    localized("arrival.signInTitle"), color = colors.ink, maxLines = 1, softWrap = false,
+                    style = PeekTheme.type.style(IosTextStyle.Subheadline, FontWeight.Medium).oneLine(),
+                )
+            }
         }
     }
 }
@@ -1430,4 +1428,3 @@ const val FIRST_OPEN_PASTE = "welcome.paste"
 const val FIRST_OPEN_DEMO = "welcome.demo"
 const val FIRST_OPEN_SIGN_IN = "welcome.signIn"
 const val FIRST_OPEN_SETTINGS = "welcome.settings"
-const val FIRST_OPEN_SIGN_IN_PILL = "firstOpen.signInPill"

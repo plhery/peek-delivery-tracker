@@ -130,7 +130,7 @@ class ParcelAlertsDeviceShots {
         openAlerts()
         assertTrue(walk.onUi { walk.deliveries.modal })
         assertTrue(walk.shows(PARCEL_ALERTS_TITLE, "Notifications for Birthday gift"))
-        assertTrue(walk.shows(PARCEL_ALERTS_NOTIFICATIONS, "Delivery only, as in Settings"))
+        assertTrue(walk.shows(PARCEL_ALERTS_NOTIFICATIONS, "Delivery day only, as in Settings"))
         assertTrue(walk.shows(PARCEL_ALERTS_EMAIL, "To reader@example.com"))
         assertEquals(ToggleableState.On, walk.toggle(PARCEL_ALERTS_NOTIFICATIONS))
         assertEquals(ToggleableState.On, walk.toggle(PARCEL_ALERTS_EMAIL))
@@ -347,7 +347,7 @@ class ParcelAlertsDeviceShots {
         walk.fontScale = 2f
         show { signedInWithEmail(true, stages = NotificationPreset.DeliveryDay.stages) }
         openAlerts()
-        assertTrue(walk.shows(PARCEL_ALERTS_NOTIFICATIONS, "Delivery only, as in Settings"))
+        assertTrue(walk.shows(PARCEL_ALERTS_NOTIFICATIONS, "Delivery day only, as in Settings"))
         assertTrue(walk.shows(PARCEL_ALERTS_EMAIL, "To reader@example.com"))
         walk.shot("B-S66-alerts")
     }

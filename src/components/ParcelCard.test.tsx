@@ -46,9 +46,9 @@ describe('a card’s day', () => {
     const card = screen.getByRole('button', { name: /Winter coat/ });
     const day = card.querySelector('.parcel-card__top > .parcel-card__eta');
     expect(day).toHaveTextContent(/^expected today\?$/);
-    expect(day?.querySelector('.peek-ai-doubt')).toHaveAccessibleName('Peek AI: maybe later');
+    expect(day?.querySelector('.peek-ai-doubt')).toHaveAccessibleName('Peek AI: maybe after that day');
     expect(card.querySelector('.peek-ai-phrase')).toBeNull();
-    expect(card).toHaveAccessibleName(/expected: today\. Peek AI: maybe later/);
+    expect(card).toHaveAccessibleName(/expected: today\. Peek AI: maybe after that day/);
     expect(trackAction).toHaveBeenCalledWith('peek-ai-doubt-shown');
   });
 

@@ -38,7 +38,7 @@ async function open(preferences: Partial<NotificationPreferences> = {}, email: s
   const user = userEvent.setup();
   renderOnPeek(<NotificationControl apiAuth={apiAuth} email={email ?? undefined} />);
   await user.click(await screen.findByRole('button', { name: 'Notifications enabled' }));
-  await screen.findByRole('radio', { name: /delivery only/i });
+  await screen.findByRole('radio', { name: /delivery day only/i });
   return { user, apiAuth };
 }
 const section = () => screen.getByRole('region', { name: /^By email/ });

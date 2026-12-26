@@ -404,7 +404,7 @@ class ShopOpeningReadsTest {
         assertEquals(listOf<String?>("amazon"), counted("shop-import-added-open"))
         assertTrue(counted("shop-import-found-review").isEmpty())
         assertTrue(exists(SHOP_READ_PICK))
-        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows("3 Amazon parcels added"))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
@@ -427,7 +427,7 @@ class ShopOpeningReadsTest {
     }
 
     /**
-     * A read that couldn't add what it would have tells of the packages waiting, as before: "3 new Amazon packages",
+     * A read that couldn't add what it would have tells of the packages waiting, as before: "3 new Amazon parcels",
      * whose Review opens the list with the lines ticked and why they couldn't go in.
      */
     @Test
@@ -437,7 +437,7 @@ class ShopOpeningReadsTest {
             parcelOrdersClient.keepFailure = IOException("Offline")
         }
         assertTrue(source.additions.isEmpty())
-        assertEquals("3 new Amazon packages, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals("3 new Amazon parcels, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-found-shown"))
         assertTrue(counted("shop-import-added-shown").isEmpty())
 
@@ -469,7 +469,7 @@ class ShopOpeningReadsTest {
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-open"))
         assertEquals(1, source.shopPages.made.size)
         assertTrue(exists(SHOP_READ_PICK))
-        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows("3 Amazon parcels added"))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
     }
 

@@ -135,7 +135,7 @@ class ParcelAlertsTest {
         openAlerts()
         assertTrue(exists(PARCEL_ALERTS))
         compose.onNode(hasTestTag(PARCEL_ALERTS_TITLE) and hasText("Notifications for Birthday gift", substring = true)).assertExists()
-        compose.onNode(hasTestTag(PARCEL_ALERTS_NOTIFICATIONS) and hasText("Delivery only, as in Settings")).assertExists()
+        compose.onNode(hasTestTag(PARCEL_ALERTS_NOTIFICATIONS) and hasText("Delivery day only, as in Settings")).assertExists()
         compose.onNode(hasTestTag(PARCEL_ALERTS_EMAIL) and hasText("To reader@example.com")).assertExists()
         compose.onNode(hasText("Switching one off here only mutes this parcel.", substring = true)).assertExists()
         assertEquals(ToggleableState.On, state(PARCEL_ALERTS_NOTIFICATIONS))

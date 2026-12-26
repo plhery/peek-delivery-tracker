@@ -118,7 +118,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
 
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
     expect(within(bubble()).getByRole('status')).toHaveTextContent(
-      'UPS says it was delivered. Check with your neighbours, your mailbox or reception. Still nothing? Contact UPS and ask the seller.');
+      'UPS says it was delivered. Check with your neighbours, your letterbox or reception. Still nothing? Contact UPS and ask the seller.');
     const help = within(bubble()).getByRole('link', { name: 'Get help from UPS' });
     expect(help).toHaveAttribute('href', 'https://ups.example/help');
     expect(help).toHaveAttribute('target', '_blank');

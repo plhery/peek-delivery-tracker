@@ -344,7 +344,7 @@ class TalkBackScreensTest {
                 "WHICH UPDATES? [heading]",
                 "Every scan, Every new tracking event, including routine carrier scans. [button]",
                 "Important steps, Delivery, pickup, customs, missed attempts and returns. [button, selected]",
-                "Delivery only, When your parcel goes out for delivery and when it arrives. [button]",
+                "Delivery day only, When your parcel goes out for delivery and when it arrives. [button]",
                 "The parcels you track here get these notifications too. Mute one, and it stays quiet.",
                 "Save preferences [button]",
                 "BY EMAIL [heading]",

@@ -868,7 +868,7 @@
   "alerts.presets": "О чём сообщать",
   "alerts.preset.all": "Каждая отметка",
   "alerts.preset.important": "Важные этапы",
-  "alerts.preset.delivery": "Только доставка",
+  "alerts.preset.delivery": "В день доставки",
   "alerts.turnOn": "Включить",
   "alerts.turnOff": "Выключить",
   "alerts.all.title": "Для каждой посылки в этом браузере",

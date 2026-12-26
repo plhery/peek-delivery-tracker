@@ -436,7 +436,7 @@ right, as [the migration that adds it](../supabase/migrations/20261206000000_pee
 defines them, and of those known the ones whose window has closed, an hour past the estimate's end
 ([migration](../supabase/migrations/20261214010000_peek_ai_estimate_closed_windows.sql)); the carrier
 dashboard draws the share right among closed windows, as a call whose parcel comes early is known
-before one whose parcel is late. A doubt on the carrier's day ("maybe later") is right when the parcel
+before one whose parcel is late. A doubt on the carrier's day ("maybe after that day") is right when the parcel
 had not arrived by the end of that day
 ([migration](../supabase/migrations/20261216200000_peek_ai_later_scored.sql)). `peek_ai_served_total` counts more than the rows: it skips a repeat
 only until a deploy restarts the server. `metrics.peek_ai_likely_weeks` counts

@@ -1497,7 +1497,7 @@ class ParcelLinkSheetTest {
         assertFalse(exists(PEEK_AI_CARD))
     }
 
-    /** As the web's: a day Peek AI doubts takes its "?", read "Peek AI: maybe later", counted shown once a day. */
+    /** As the web's: a day Peek AI doubts takes its "?", read "Peek AI: maybe after that day", counted shown once a day. */
     @Test
     fun aDayPeekAiDoubtsTakesItsMarkCountedShownOnce() {
         PeekAiDoubtShown.reset()
@@ -1506,7 +1506,7 @@ class ParcelLinkSheetTest {
         open()
         assertTrue(exists(PEEK_AI_DOUBT))
         val detail = compose.onNodeWithTag(LINK_DETAIL).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
-        assertTrue(detail.orEmpty(), detail.orEmpty().endsWith(", Peek AI: maybe later"))
+        assertTrue(detail.orEmpty(), detail.orEmpty().endsWith(", Peek AI: maybe after that day"))
         assertEquals(1, links.actions.count { it == "peek-ai-doubt-shown" })
         compose.onNodeWithTag(LINK_CLOSE).performClick()
         settle()

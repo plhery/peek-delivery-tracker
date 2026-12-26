@@ -315,17 +315,17 @@ class LocalizationTests {
     @Test
     fun notificationPresetsAreNamedAsOnTheWebsite() {
         val website = mapOf(
-            AppLanguage.En to listOf("Every scan", "Important steps", "Delivery only"),
-            AppLanguage.De to listOf("Jeden Scan", "Wichtige Schritte", "Nur die Zustellung"),
-            AppLanguage.Fr to listOf("Chaque scan", "Étapes importantes", "Livraison seulement"),
-            AppLanguage.It to listOf("Ogni scansione", "Passaggi importanti", "Solo la consegna"),
-            AppLanguage.Es to listOf("Cada escaneo", "Pasos importantes", "Solo la entrega"),
-            AppLanguage.Pt to listOf("Todos os registos", "Passos importantes", "Só a entrega"),
-            AppLanguage.PtBr to listOf("Cada movimentação", "Etapas importantes", "Só a entrega"),
-            AppLanguage.Pl to listOf("Każdy skan", "Ważne etapy", "Tylko doręczenie"),
-            AppLanguage.Ru to listOf("Каждая отметка", "Важные этапы", "Только доставка"),
+            AppLanguage.En to listOf("Every scan", "Important steps", "Delivery day only"),
+            AppLanguage.De to listOf("Jeden Scan", "Wichtige Schritte", "Nur am Zustelltag"),
+            AppLanguage.Fr to listOf("Chaque scan", "Étapes importantes", "Le jour de livraison"),
+            AppLanguage.It to listOf("Ogni scansione", "Passaggi importanti", "Il giorno di consegna"),
+            AppLanguage.Es to listOf("Cada escaneo", "Pasos importantes", "El día de la entrega"),
+            AppLanguage.Pt to listOf("Todos os registos", "Passos importantes", "Só no dia da entrega"),
+            AppLanguage.PtBr to listOf("Cada movimentação", "Etapas importantes", "Só no dia da entrega"),
+            AppLanguage.Pl to listOf("Każdy skan", "Ważne etapy", "W dniu doręczenia"),
+            AppLanguage.Ru to listOf("Каждая отметка", "Важные этапы", "В день доставки"),
             AppLanguage.Zh to listOf("每次扫描", "重要环节", "仅派送当天"),
-            AppLanguage.Uk to listOf("Кожна відмітка", "Важливі етапи", "Лише доставка"),
+            AppLanguage.Uk to listOf("Кожна відмітка", "Важливі етапи", "У день доставки"),
         )
         assertEquals(AppLanguage.entries.toSet(), website.keys)
         val localizer = Localizer(AppLanguage.En)

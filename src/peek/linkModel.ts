@@ -25,7 +25,7 @@ export type CarrierAnswer = ApiCarrierDetectionResponse & { checkFailed?: true }
 export type ParcelClaimResult = ApiClaimParcelResult;
 /** Whether the server sends browser notifications, and the key a browser subscribes with. */
 export type ParcelAlerts = ApiParcelAlerts;
-/** What an alert announces: every scan, the important steps, or the delivery only. */
+/** What an alert announces: every scan, the important steps, or the delivery day only. */
 export type ParcelAlertPreset = ApiParcelAlertPreset;
 export const PARCEL_ALERT_PRESETS: readonly ParcelAlertPreset[] = ['all', 'important', 'delivery'];
 /** The link a signed-in person shares one of their parcels through. */

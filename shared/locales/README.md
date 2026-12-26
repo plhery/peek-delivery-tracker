@@ -22,6 +22,10 @@ all web and iOS copy.
 pages and emails declare `pt-PT`. Passport collectibles are postage stamps (sellos, selos, znaczki,
 марки, 邮票).
 
+**Shops** are the ones the reader buys from ("the shops you buy from", *die Shops, in denen du einkaufst*):
+"your shops" reads as a merchant's own. **The third alert setting** stands beside "Notifications" on one row,
+so its name is no longer than "Important steps" is in the same language, give or take a letter.
+
 - **German** says *du*, lowercase, and *ihr* only to two friends together; the spelling is Germany's (ß).
   A *Paket* has a *Sendungsnummer* and is collected at an *Abholstelle* (not *Abholort*) or from a
   *Paketstation*; a scan is a *Scan*, a carrier a *Paketdienst*, the local one an *örtlicher Zustelldienst*

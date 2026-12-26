@@ -80,7 +80,7 @@ describe('Landing', () => {
     expect(screen.getByRole('region', { name: 'Following more than one?' })).not.toHaveTextContent(/e-?mail/i);
     unmount();
     renderOnPeek(<PeekSessionProvider value={{ account: 'visitor', signIn: vi.fn(), deliveryEmails: true }}><Landing onSignIn={onSignIn} /></PeekSessionProvider>);
-    expect(benefits()).toEqual(['One list, the next one on its map', 'Notifications for the steps you choose', 'An email when it arrives', 'A passport of deliveries']);
+    expect(benefits()).toEqual(['One list, the next parcel on its map', 'Notifications for the steps you choose', 'An email when it arrives', 'A passport of deliveries']);
     expect(screen.getByText('A short email when a parcel is ready for pickup, before its last day to collect, and when it’s delivered, to the address you sign in with. Only if you turn it on.')).toBeVisible();
   });
 
@@ -89,7 +89,7 @@ describe('Landing', () => {
     vi.useFakeTimers({ now: new Date(2026, 2, 10, 9), toFake: ['Date'] });
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({}) });
     const estimate = screen.getByRole('region', { name: 'When will it really arrive?' });
-    expect(estimate).toHaveTextContent('Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that it won’t be today.');
+    expect(estimate).toHaveTextContent('Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or “not today”.');
     expect(within(estimate).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Right at least 7 times in 10', 'Learned from the parcels Peek has followed']);
     expect(within(estimate).getByRole('link', { name: 'About Peek AI' })).toHaveAttribute('href', expect.stringMatching(/^\/guides\/[a-z-]+$/));
     // An hour, a day sooner than the carrier's, and a day that will not happen: the words above say what they show.
@@ -154,10 +154,10 @@ describe('Landing', () => {
     const auto = () => screen.getByRole('region', { name: 'Do I have to paste every number?' });
     const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
     const all = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, emailImport: true, shopImport: ['amazon', 'temu', 'shein'] }) });
-    expect(auto()).toHaveTextContent('No: forward the shipping email, leave it to your assistant, or connect your shops in the Peek app.');
+    expect(auto()).toHaveTextContent('No: forward the shipping email, leave it to your assistant, or connect the shops you buy from in the Peek app.');
     // Three cards side by side, Import from shops last.
     expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent))
-      .toEqual(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
+      .toEqual(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from the shops you buy from']);
     expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '3');
     const shops = auto().querySelector<HTMLElement>('.landing-auto__card[data-part=auto-shops]')!;
     expect(shops.parentElement?.lastElementChild).toBe(shops);
@@ -187,23 +187,23 @@ describe('Landing', () => {
 
     // A site with no app offers no shop, and one whose apps import from none neither.
     const noApp = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStore: null, android: null, assistants: true, emailImport: true, shopImport: ['amazon'] }) });
-    expect(within(auto()).queryByRole('heading', { name: 'Import from your shops' })).not.toBeInTheDocument();
+    expect(within(auto()).queryByRole('heading', { name: 'Import from the shops you buy from' })).not.toBeInTheDocument();
     expect(auto()).toHaveTextContent('Not with an account: forward the shipping email, or leave it to your assistant.');
     noApp.unmount();
     // The shops alone, or with one other way, in words of their own.
     const alone = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ shopImport: ['amazon'] }) });
-    expect(auto()).toHaveTextContent('No: connect your shops in the Peek app, and it adds your parcels by itself.');
-    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Import from your shops']);
+    expect(auto()).toHaveTextContent('No: connect the shops you buy from in the Peek app, and it adds your parcels by itself.');
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Import from the shops you buy from']);
     expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '1');
     // One shop has nothing more to connect.
     expect(auto().querySelectorAll('.landing-shops__list li')).toHaveLength(1);
     alone.unmount();
     const withEmail = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImport: true, shopImport: ['amazon'] }) });
-    expect(auto()).toHaveTextContent('No: forward the shipping email, or connect your shops in the Peek app.');
+    expect(auto()).toHaveTextContent('No: forward the shipping email, or connect the shops you buy from in the Peek app.');
     expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '2');
     withEmail.unmount();
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, shopImport: ['amazon'] }) });
-    expect(auto()).toHaveTextContent('No: leave it to your assistant, or connect your shops in the Peek app.');
+    expect(auto()).toHaveTextContent('No: leave it to your assistant, or connect the shops you buy from in the Peek app.');
   });
 
   it('says how parcels reach the list without pasting each number, where the server offers it: a forwarded email, an assistant', () => {

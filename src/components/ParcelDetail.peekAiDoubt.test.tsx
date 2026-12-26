@@ -31,16 +31,16 @@ describe('the carrier’s day while the parcel has only its label', () => {
   it('is given as any other day, with no word on whose estimate it is', () => {
     render(page());
     expect(arrival()).toHaveTextContent(/^Expected: Mon 5 Jan/);
-    expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
+    expect(screen.queryByRole('img', { name: 'Peek AI: maybe after that day' })).toBeNull();
     expect(screen.queryByText(/estimate:/)).toBeNull();
     expect(shown()).toBe(0);
   });
 
   it('takes Peek AI’s “?” when it doubts the day, and its card says how often such a day was missed', () => {
     const view = render(page({ peekAi: doubt }));
-    expect(within(arrival()).getByRole('img', { name: 'Peek AI: maybe later' })).toHaveTextContent('?');
+    expect(within(arrival()).getByRole('img', { name: 'Peek AI: maybe after that day' })).toHaveTextContent('?');
     const card = screen.getByRole('note');
-    expect(card).toHaveTextContent('Peek AImaybe later');
+    expect(card).toHaveTextContent('Peek AImaybe after that day');
     expect(card).toHaveTextContent('Swiss Post hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.');
     // Counted shown once a day for each parcel, however often it is drawn.
     view.rerender(page({ peekAi: doubt, label: 'Boots' }));
@@ -52,12 +52,12 @@ describe('the carrier’s day while the parcel has only its label', () => {
   it('has no “?” with Peek AI switched off, nor once the parcel has arrived', () => {
     localStorage.setItem(SHOW_PEEK_AI_STORAGE_KEY, 'off');
     const view = render(page({ peekAi: doubt }));
-    expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
+    expect(screen.queryByRole('img', { name: 'Peek AI: maybe after that day' })).toBeNull();
     expect(screen.queryByRole('note')).toBeNull();
     view.unmount();
     localStorage.removeItem(SHOW_PEEK_AI_STORAGE_KEY);
     render(page({ peekAi: doubt, events: [...parcel.events, { id: 'done', parcelId: 'parcel-label', stage: 'delivered', description: 'Delivered', occurredAt: new Date().toISOString() }] }));
-    expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
+    expect(screen.queryByRole('img', { name: 'Peek AI: maybe after that day' })).toBeNull();
     expect(shown()).toBe(0);
   });
 });

@@ -14,7 +14,7 @@ enum ShopReadState: Equatable {
     case picking(ShopPickList)
     /// No package to offer: "No orders on their way".
     case nothing
-    /// The packages found, all in Peek: the list, greyed, under "3 Amazon packages added" where the read added some by
+    /// The packages found, all in Peek: the list, greyed, under "3 Amazon parcels added" where the read added some by
     /// itself, else "All in Peek already".
     case allInPeek(ShopPickList)
     /// The shop asked the reader to sign in again: the sign-in frame takes over.
@@ -1441,7 +1441,7 @@ final class ShopFinds: ObservableObject {
     /// The parcel list's line of `found`, if any: the packages their reads added by themselves across their sites, named
     /// after the first find that added some ("Peek added 3 parcels from Amazon", `shop-import-added-shown`,
     /// `shop-import-added-open`, its × `shop-import-added-close`); else those they couldn't add, named after the first
-    /// find ("1 new Amazon package", `shop-import-found-shown`, `shop-import-found-review`). It opens that find's list.
+    /// find ("1 new Amazon parcel", `shop-import-found-shown`, `shop-import-found-review`). It opens that find's list.
     static func line(_ found: [ShopFind]) -> ShopFindsLine? {
         if let find = found.first(where: { $0.added > 0 }) {
             return ShopFindsLine(key: "shopImport.addedLine.many", count: found.reduce(0) { $0 + $1.added }, find: find,

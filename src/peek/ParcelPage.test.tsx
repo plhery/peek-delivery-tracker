@@ -867,14 +867,14 @@ describe('ParcelPage stages and troubles', () => {
     const doubts = () => counted.mock.calls.filter(([name]) => name === 'peek-ai-doubt-shown');
     await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05' }));
     expect(within(card()).getByText(/^Expected: /)).toBeVisible();
-    expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
+    expect(screen.queryByRole('img', { name: 'Peek AI: maybe after that day' })).toBeNull();
     expect(doubts()).toHaveLength(0);
     // A fresh visit, with no copy of the page kept from the first.
     cleanup();
     forgetAllRecents();
     resetShownToday();
     await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05', peekAi: { says: 'later', why: 'label', carrier_day: '2099-01-05', sure: 0.62 } }));
-    expect(within(within(card()).getByText(/^Expected: /)).getByRole('img', { name: 'Peek AI: maybe later' })).toHaveTextContent('?');
+    expect(within(within(card()).getByText(/^Expected: /)).getByRole('img', { name: 'Peek AI: maybe after that day' })).toHaveTextContent('?');
     expect(screen.getByText('DHL hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.')).toBeVisible();
     expect(doubts()).toHaveLength(1);
   });

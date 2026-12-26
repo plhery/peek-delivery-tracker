@@ -351,7 +351,7 @@ class ParcelPageScreenshotTest {
         compose.screenshot("page_peek_ai_doubt_light")
     }
 
-    /** Its sheet: "Maybe later" over An Post's word, why such a day is doubted, and how sure; no days. */
+    /** Its sheet: "Maybe after that day" over An Post's word, why such a day is doubted, and how sure; no days. */
     @Test
     fun peekAisSheetOnADayItDoubts() {
         show(parcels = doubted())

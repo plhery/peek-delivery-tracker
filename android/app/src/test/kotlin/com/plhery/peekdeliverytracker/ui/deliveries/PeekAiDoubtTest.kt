@@ -38,7 +38,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Peek AI's doubt on the carrier's day, as src/components/ParcelCard.test.tsx and ParcelDetail.peekAiDoubt.test.tsx:
  * the film rolls have only their label and An Post's day, which a card and the page give as any other day. While Peek
- * AI doubts it, the day takes Peek AI's "?" and the card says "Peek AI: maybe later" in place of a phrase; the page's
+ * AI doubts it, the day takes Peek AI's "?" and the card says "Peek AI: maybe after that day" in place of a phrase; the page's
  * Peek AI card says how often such a day was missed, and its sheet why. Counted shown once a day for each parcel.
  */
 @RunWith(AndroidJUnit4::class)
@@ -140,7 +140,7 @@ class PeekAiDoubtTest {
         compose.onNodeWithTag(PEEK_AI_INFO).performClick()
         settle()
         assertTrue(exists(PEEK_AI_SHEET))
-        assertTrue(shows("Maybe later"))
+        assertTrue(shows("Maybe after that day"))
         assertTrue(shows(copy.peekAiReason(DOUBT, carrier, CAPTURED)))
         assertTrue(shows(copy.text("peekAi.sure.later", mapOf("n" to "6"))))
         assertFalse(exists(PEEK_AI_STRIP))
@@ -162,6 +162,6 @@ class PeekAiDoubtTest {
     private val DOUBT: PeekAi get() = requireNotNull(DemoCards.doubted().peekAi)
 
     private companion object {
-        const val SAYS = "Peek AI: maybe later"
+        const val SAYS = "Peek AI: maybe after that day"
     }
 }

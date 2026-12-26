@@ -22,7 +22,7 @@ export function PeekAiPhrase({ words, className = '' }: { words: string; classNa
 
 /**
  * Peek AI's doubt on the carrier's date, after it: its sparkle and a "?" in its pill. `label` says it in words
- * ("Peek AI: maybe later") to a screen reader and on hovering it.
+ * ("Peek AI: maybe after that day") to a screen reader and on hovering it.
  */
 export function PeekAiDoubt({ label }: { label: string }) {
   return <span className="peek-ai-sig peek-ai-doubt" role="img" aria-label={label} title={label}><PeekAiSparkle />?</span>;

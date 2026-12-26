@@ -75,7 +75,7 @@ extension PeekAi {
     }
 
     /// When the estimate stops holding, for a screen or a widget that shows it unseen: the moment the server gives, else
-    /// the hour it named, the start of the carrier's day for "maybe sooner", the midnight after it for "maybe later", or
+    /// the hour it named, the start of the carrier's day for "maybe sooner", the midnight after it for "maybe after that day", or
     /// the midnight after its day on this device's clock. None for one that holds until the parcel moves on.
     func end(after now: Date = Date()) -> Date? {
         if let end = serverEnd { return end }
@@ -252,7 +252,7 @@ extension Localizer {
             && shownEstimate(parcel, now: now) != nil
     }
 
-    /// What VoiceOver reads for Peek AI's "?": "Peek AI: maybe later".
+    /// What VoiceOver reads for Peek AI's "?": "Peek AI: maybe after that day".
     var peekAiDoubtSaid: String { text("peekAi.says", ["words": text("peekAi.card.later")]) }
 
     /// Whether a card of the parcel adds Peek AI's likeliest day to its words, as `parcelPeekAiWords` gives them.

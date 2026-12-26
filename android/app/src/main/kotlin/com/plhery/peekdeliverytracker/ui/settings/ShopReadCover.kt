@@ -390,7 +390,7 @@ private fun ReadBar(name: String, enabled: Boolean, close: () -> Unit, modifier:
  * ([ShopRead.partial]: those the orders pages give, each updated as its Track page is read), each sliding in as it comes,
  * and a card waiting for the next (three before the first).
  *
- * Once it ends: "3 Amazon packages added" where the read added lines by itself ([ShopRead.automatic]), else "All in
+ * Once it ends: "3 Amazon parcels added" where the read added lines by itself ([ShopRead.automatic]), else "All in
  * Peek already" and why, or "Pick what to follow"; Select all while a line shown can still be added; the packages on
  * their way, in Peek or not, then the orders not shipped yet ([shopPickSections]), a card for each as the parcel list
  * draws a parcel's; the delivered ones not in Peek folded into one row ("12 delivered orders · not added") that shows

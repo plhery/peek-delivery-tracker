@@ -64,7 +64,7 @@ export function useParcelPeekAi(parcel: ParcelWithEvents): PeekAi | null {
 
 /**
  * Peek AI's doubt on the carrier's date where a card or a page shows that date (`dated`): the "?" to put after it, and
- * its words for a screen reader ("Peek AI: maybe later"). None for its other estimates, which are words after its
+ * its words for a screen reader ("Peek AI: maybe after that day"). None for its other estimates, which are words after its
  * name. Counted as shown.
  */
 export function usePeekAiDoubt(parcelId: string, ai: PeekAi | null, dated: boolean): { mark: ReactNode; said: string | null } {

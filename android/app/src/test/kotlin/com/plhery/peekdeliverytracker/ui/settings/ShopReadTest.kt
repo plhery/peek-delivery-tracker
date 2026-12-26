@@ -230,8 +230,8 @@ class ShopReadTest {
         assertFalse(exists(giftCard))
         // Each a card as the main screen draws a parcel's: its carrier, the day it was ordered, its first item for its name,
         // the shop, which package of the order it is, and the shop's words for where it is.
-        assertEquals("La Poste / Colissimo, Ordered Thu 10 Dec, $KETTLE_NAME, From Amazon, Package 1 of 2, Arriving Tuesday", heard(kettle))
-        assertEquals("Amazon, Ordered Thu 10 Dec, $TEA, From Amazon, Package 2 of 2, Out for delivery", heard(tea))
+        assertEquals("La Poste / Colissimo, Ordered Thu 10 Dec, $KETTLE_NAME, From Amazon, Parcel 1 of 2, Arriving Tuesday", heard(kettle))
+        assertEquals("Amazon, Ordered Thu 10 Dec, $TEA, From Amazon, Parcel 2 of 2, Out for delivery", heard(tea))
         assertEquals(
             "Amazon, Ordered Wed 9 Dec, Paperback notebook, From Amazon, ${localizer.text("shopImport.pick.notShippedLine")}, " +
                 localizer.text("shopImport.pick.notShipped"),
@@ -269,7 +269,7 @@ class ShopReadTest {
 
     /**
      * Lines the reader was never shown: the read adds by itself those on their way and keeps the order not shipped yet,
-     * each counted, then stops on its list under "3 Amazon packages added", the lines added in Peek, and Done; the
+     * each counted, then stops on its list under "3 Amazon parcels added", the lines added in Peek, and Done; the
      * delivered lamp waits to be ticked, which brings back Not now and Add. The server hears the read found lines to add,
      * and the next read adds nothing more.
      */
@@ -286,7 +286,7 @@ class ShopReadTest {
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
 
         assertTrue(exists(SHOP_READ_PICK))
-        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows("3 Amazon parcels added"))
         assertFalse(shows(localizer.text("shopImport.pick.title")))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         for (line in listOf(kettle, tea, notebook)) {
@@ -322,7 +322,7 @@ class ShopReadTest {
 
     /**
      * A read whose lines all went in by themselves stops on its list, where one whose lines were all in Peek already
-     * hands over to the shop's next site at once: "3 Amazon packages added" and Done, which goes on to the next site.
+     * hands over to the shop's next site at once: "3 Amazon parcels added" and Done, which goes on to the next site.
      */
     @Test
     fun aReadThatAddedEverythingStopsOnItsListAndDoneGoesOn() {
@@ -334,7 +334,7 @@ class ShopReadTest {
             parcels.value = parcels.value + DemoCards.parcels().first().copy(id = UUID(0, 99), trackingNumber = LAMP_NUMBER)
         }
         assertTrue(exists(SHOP_READ_ALL_IN_PEEK))
-        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows("3 Amazon parcels added"))
         assertFalse(shows(localizer.text("shopImport.allInPeek.title")))
         assertFalse(exists(SHOP_READ_ALL))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
@@ -724,7 +724,7 @@ class ShopReadTest {
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
         assertTrue(exists(SHOP_READ_ERROR))
-        assertTrue(shows("2 Amazon packages added"))
+        assertTrue(shows("2 Amazon parcels added"))
         assertEquals(ToggleableState.On, tick(notebook))
         assertNull(tick(kettle))
         assertEquals("Add 1 parcel", words(SHOP_READ_ADD))

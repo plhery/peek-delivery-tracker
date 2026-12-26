@@ -55,8 +55,8 @@ import kotlinx.coroutines.sync.withLock
 // Import from shops reads the sites connected on this device as Peek comes to the front (TECH.md, "Refresh"): out of
 // sight, under the parcel list, at most every 30 minutes a site. A read fills in the orders kept without a number, moves
 // on the parcels the phone follows and adds by itself the new packages on their way the reader wasn't shown; what it
-// added shows in one line on the list, "3 Amazon packages added", whose Review opens the read's list, and so do those it
-// couldn't add, "2 new Amazon packages". Nothing opens by itself.
+// added shows in one line on the list, "3 Amazon parcels added", whose Review opens the read's list, and so do those it
+// couldn't add, "2 new Amazon parcels". Nothing opens by itself.
 
 /** The day of an order's [day]: "2026-12-14", or an instant's day; null where it reads as neither. */
 private fun orderDay(day: String): LocalDate? = try {

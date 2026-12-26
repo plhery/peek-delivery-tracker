@@ -190,7 +190,7 @@ internal class PassBell(
  * `onShopShown` the pill naming the parcel's shop by its carrier, by shop ([reason]), and `onShopStageShown` the line with
  * the shop's word, by shop ([shopPageReason]), and `onHouseNumberShown` the house number asked for.
  *
- * `peekAiDoubt`, Peek AI's doubt on the carrier's date as TalkBack hears it ("Peek AI: maybe later",
+ * `peekAiDoubt`, Peek AI's doubt on the carrier's date as TalkBack hears it ("Peek AI: maybe after that day",
  * `parcelPeekAiDoubt`): its "?" after the date the pass gives, while the reader shows Peek AI.
  *
  * `check`, the check its opening brought forward: while it runs the status and its date shimmer ([checkSweep]), and

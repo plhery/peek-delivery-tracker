@@ -266,11 +266,11 @@ test('alerts: turned on only when asked, changed and turned off, and gone once t
 
   // Opening the sheet asked the browser nothing: only "Turn on" does.
   expect(await page.evaluate(() => Notification.permission)).toBe('default');
-  await sheet.getByRole('button', { name: 'Delivery only' }).click();
+  await sheet.getByRole('button', { name: 'Delivery day only' }).click();
   await sheet.getByRole('button', { name: 'Turn on' }).click();
   await expect(sheet.getByText('Notifications are on in this browser')).toBeVisible();
   expect(await page.evaluate(() => Notification.permission)).toBe('granted');
-  await expect(sheet.getByRole('button', { name: 'Delivery only' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sheet.getByRole('button', { name: 'Delivery day only' })).toHaveAttribute('aria-pressed', 'true');
   await sheet.getByRole('button', { name: 'Every scan' }).click();
   await expect(sheet.getByText('Preferences saved')).toBeVisible();
   await page.keyboard.press('Escape');

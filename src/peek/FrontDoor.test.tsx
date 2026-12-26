@@ -1983,7 +1983,7 @@ describe('FrontDoor: Add’s other ways for a guest', () => {
     const { user } = door({ ...site, shopImport: ['amazon'] });
     expect(await screen.findByText('or let Peek add them')).toBeVisible();
     await user.click(screen.getByRole('button', { name: /Shops/ }));
-    expect(screen.getByText('Import from your shops in the Peek app')).toBeVisible();
+    expect(screen.getByText('In the Peek app, import from the shops you buy from')).toBeVisible();
     expect(screen.getByRole('link', { name: 'iPhone app' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Android app' })).toBeVisible();
   });

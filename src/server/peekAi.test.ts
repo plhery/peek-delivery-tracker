@@ -963,7 +963,7 @@ describe('a model trained on the hour', () => {
     const doubting = (F?: readonly number[], doubt: PeekAiHourly['doubt'] = { label: { sure: 0.62, parcels: 20 }, behind: { ahead: 1, steps: [[0.8, 0.58], [0.9, 0.66]], parcels: 80 } }) =>
       hourly(F, { doubt });
 
-    it('says maybe later of a day the carrier names while the parcel has only its label, with how often such parcels came after it', () => {
+    it('says maybe after that day of a day the carrier names while the parcel has only its label, with how often such parcels came after it', () => {
       // Friday afternoon: the carrier says Saturday. Twenty parcels are too few to name as dozens.
       expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, doubting())).toEqual({
         says: 'later', why: 'label', carrier_day: '2026-11-21', sure: 0.62, ends_at: '2026-11-22T00:00:00+01:00',
@@ -991,7 +991,7 @@ describe('a model trained on the hour', () => {
       expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, blob())).toBeNull();
     });
 
-    it("says maybe later of the next delivery day when the model finds the parcel behind, from the chance it was measured at", () => {
+    it("says maybe after that day of the next delivery day when the model finds the parcel behind, from the chance it was measured at", () => {
       // Saturday is the next day Swiss Post delivers: 85 in 100 that it comes after it.
       const behind = ai(row({ expected_delivery: '2026-11-21' }), at, doubting([0.02, 0.15, 0.6, 0.99]))!;
       expect(behind).toMatchObject({

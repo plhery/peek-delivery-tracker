@@ -30,7 +30,7 @@ enum class NotificationPreset(val rawValue: String) {
             DeliveryDay -> listOf(NotificationStage.OutForDelivery, NotificationStage.Delivered)
         }
 
-    /** The website's names for the presets: "Every scan", "Important steps", "Delivery only". */
+    /** The website's names for the presets: "Every scan", "Important steps", "Delivery day only". */
     val titleKey: String
         get() = when (this) {
             All -> "alerts.preset.all"

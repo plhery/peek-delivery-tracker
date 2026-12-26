@@ -149,7 +149,7 @@ are virtual names, never real URLs.
   "Peek AI's likeliest day" table counts, per platform, the sessions that went on to open what Peek AI expects
   (`peek-ai-open`).
   A card, a parcel's page or a link's page that puts Peek AI's "?" after the carrier's date (Peek AI doubts it:
-  "maybe later") counts `peek-ai-doubt-shown` once per parcel and day, on the web and in both apps. The "Peek AI's
+  "maybe after that day") counts `peek-ai-doubt-shown` once per parcel and day, on the web and in both apps. The "Peek AI's
   doubt on the carrier's date" table counts, per platform, the sessions that went on to open what Peek AI expects
   and those that answered "is this right?".
 - **Orders**: an order kept without a tracking number, renamed, archived, restored or deleted, and its number added

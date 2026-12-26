@@ -161,7 +161,7 @@ internal sealed interface ShopReadState {
     data object Nothing : ShopReadState
 
     /**
-     * The packages found, all in Peek: the list, greyed, under "3 Amazon packages added" where the read added some by
+     * The packages found, all in Peek: the list, greyed, under "3 Amazon parcels added" where the read added some by
      * itself, else "All in Peek already".
      */
     data class AllInPeek(val list: ShopPickList) : ShopReadState

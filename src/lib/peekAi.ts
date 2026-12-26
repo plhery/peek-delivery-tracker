@@ -75,7 +75,7 @@ export function parcelPeekAi(parcel: Pick<ParcelWithEvents, 'peekAi' | 'events' 
 }
 
 /**
- * Whether Peek AI doubts the carrier's date ("maybe later"). The date stays where it is, with Peek AI's "?" after it
+ * Whether Peek AI doubts the carrier's date ("maybe after that day"). The date stays where it is, with Peek AI's "?" after it
  * (`PeekAiDoubt`), where its other estimates are words after its name; the parcel's page says how often such a date
  * was missed.
  */

@@ -53,13 +53,13 @@ describe('the Notify me sheet', () => {
     expect(within(sheet).getByText('Today, 13:00–17:00 · as a calendar file')).toBeVisible();
     const group = screen.getByRole('group', { name: 'Tell me about' });
     expect(within(group).getAllByRole('button').map((button) => [button.textContent, button.getAttribute('aria-pressed')]))
-      .toEqual([['Every scan', 'false'], ['Important steps', 'true'], ['Delivery only', 'false']]);
+      .toEqual([['Every scan', 'false'], ['Important steps', 'true'], ['Delivery day only', 'false']]);
     // Opening the sheet asked nothing of the browser.
     expect(requestPermission).not.toHaveBeenCalled();
     expect(pushManager.subscribe).not.toHaveBeenCalled();
 
-    await user.click(preset('Delivery only'));
-    expect(preset('Delivery only')).toHaveAttribute('aria-pressed', 'true');
+    await user.click(preset('Delivery day only'));
+    expect(preset('Delivery day only')).toHaveAttribute('aria-pressed', 'true');
     expect(mocks.set).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Turn on' }));
     expect(requestPermission).toHaveBeenCalledTimes(1);
@@ -88,7 +88,7 @@ describe('the Notify me sheet', () => {
     expect(mocks.track).not.toHaveBeenCalledWith('parcel-link-alerts', 'success');
 
     mocks.set.mockRejectedValueOnce(new ParcelLinkError('offline'));
-    await user.click(preset('Delivery only'));
+    await user.click(preset('Delivery day only'));
     expect(await screen.findByRole('alert')).toHaveTextContent(/connection/i);
     expect(preset('Every scan')).toHaveAttribute('aria-pressed', 'true');
 
@@ -110,7 +110,7 @@ describe('the Notify me sheet', () => {
     expect(every).toHaveAttribute('aria-checked', 'true');
     expect(alertsForAll()).toBe('important');
     // What this parcel announces is what every parcel does.
-    await user.click(preset('Delivery only'));
+    await user.click(preset('Delivery day only'));
     await waitFor(() => expect(alertsForAll()).toBe('delivery'));
 
     await user.click(screen.getByRole('button', { name: 'Turn off' }));

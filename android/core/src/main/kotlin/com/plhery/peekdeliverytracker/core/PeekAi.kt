@@ -79,7 +79,7 @@ fun currentPeekAi(ai: PeekAi?, now: Instant = AppClock.now()): PeekAi? {
 /**
  * When [currentPeekAi] stops holding, for a widget drawn while the app is closed and a screen left open: the moment the
  * server gives, else the hour it named, the start of the carrier's day for "maybe sooner", the end of the carrier's day
- * for "maybe later", or the end of its own day. None while it holds all along.
+ * for "maybe after that day", or the end of its own day. None while it holds all along.
  */
 fun peekAiUntil(ai: PeekAi, zone: ZoneId = ZoneId.systemDefault()): Instant? {
     ai.endsAtMoment?.let { return it }
@@ -122,7 +122,7 @@ fun parcelPeekAi(parcel: Parcel, now: Instant = AppClock.now()): PeekAi? {
 }
 
 /**
- * Whether Peek AI doubts the carrier's date ("maybe later"). The date stays where it is, with Peek AI's "?" after it,
+ * Whether Peek AI doubts the carrier's date ("maybe after that day"). The date stays where it is, with Peek AI's "?" after it,
  * where its other estimates are words after its name; the parcel's page says how often such a date was missed.
  */
 val PeekAi?.doubts: Boolean get() = this?.says == PeekAiSays.Later
@@ -226,7 +226,7 @@ fun Localizer.parcelPeekAiLikelyShown(parcel: Parcel, show: Boolean, now: Instan
 
 /**
  * Peek AI's doubt on the carrier's date where a card, a row or the parcel's page shows that date, while `show` is on and
- * the call holds: what a screen reader hears in the mark's place ("Peek AI: maybe later"), counted as
+ * the call holds: what a screen reader hears in the mark's place ("Peek AI: maybe after that day"), counted as
  * `peek-ai-doubt-shown`. None where the place shows no carrier's date, nor once the parcel has arrived.
  */
 fun Localizer.parcelPeekAiDoubt(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? {

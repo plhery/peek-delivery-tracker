@@ -1136,7 +1136,7 @@ Key server modules:
     (`shopLinesLeft`, `ShopReading.linesLeft`): a list that didn't load deletes nothing. Added
     again by hand, it is a line like any other.
     The list shows what the read found, drawn as the parcel list's cards, under "3 Amazon
-    packages added" where it added some, on their way first, then not shipped yet: a package
+    parcels added" where it added some, on their way first, then not shipped yet: a package
     in Peek, added now or before, as its parcel's own card, its name in Peek over the items as
     the shop names them; and one the read couldn't add ticked, with why, for Add to try again.
     Delivered ones not in Peek fold into one row ("12 delivered orders · not added") that

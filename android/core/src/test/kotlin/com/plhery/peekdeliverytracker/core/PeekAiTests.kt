@@ -291,9 +291,9 @@ class PeekAiTests {
     @Test
     fun doubtsTheCarriersDateWithHowOftenSuchADateWasMissedRoundedDown() {
         assertEquals(listOf(true, true, false, false), listOf(label.doubts, behind.doubts, sooner.doubts, null.doubts))
-        assertEquals("maybe later", english.peekAiCardWords(label, "2026-11-26", now))
-        assertEquals("maybe later", english.peekAiClaim(label, now))
-        assertEquals("Maybe later", english.peekAiHeading(behind, now))
+        assertEquals("maybe after that day", english.peekAiCardWords(label, "2026-11-26", now))
+        assertEquals("maybe after that day", english.peekAiClaim(label, now))
+        assertEquals("Maybe after that day", english.peekAiHeading(behind, now))
         assertNull(english.peekAiCardLikely(behind, now))
         // The carrier's word under the heading is the date the page gives, or the day doubted on a copy kept without one.
         assertEquals("Quickpac says Thu 26 Nov", english.peekAiCarrierWord(label, "Quickpac", null))
@@ -339,7 +339,7 @@ class PeekAiTests {
     fun aCardMarksTheCarriersDateItDoubtsWithAQuestionMarkInPlaceOfItsWords() {
         val doubted = parcel(TrackingStage.Registered, label, expectedDelivery = "2026-11-26")
         assertNull(english.parcelPeekAiWords(doubted, show = true, now))
-        assertEquals("Peek AI: maybe later", english.parcelPeekAiDoubt(doubted, show = true, now))
+        assertEquals("Peek AI: maybe after that day", english.parcelPeekAiDoubt(doubted, show = true, now))
         assertNull(english.parcelPeekAiDoubt(doubted, show = false, now))
         assertNull("No date to follow", english.parcelPeekAiDoubt(parcel(TrackingStage.Registered, label), show = true, now))
         assertNull(english.parcelPeekAiDoubt(parcel(TrackingStage.Delivered, label, expectedDelivery = "2026-11-26"), show = true, now))

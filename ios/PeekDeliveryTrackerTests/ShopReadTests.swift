@@ -1502,7 +1502,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual([failed.shown, failed.opened], ["shop-import-found-shown", "shop-import-found-review"])
         XCTAssertNil(failed.closed, "Reviewed, not put away")
         XCTAssertFalse(failed.added)
-        XCTAssertEqual(localizer.text(failed.key, ["count": failed.count, "shop": "Amazon"]), "2 new Amazon packages")
+        XCTAssertEqual(localizer.text(failed.key, ["count": failed.count, "shop": "Amazon"]), "2 new Amazon parcels")
         XCTAssertNil(ShopFinds.line([]))
     }
 

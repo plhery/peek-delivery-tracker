@@ -14,7 +14,7 @@ extension Localizer {
 }
 
 /// Peek AI's doubt on the carrier's date, after it: its sparkle and a "?" in its pill, in the date's own colour.
-/// VoiceOver reads it as `said`, "Peek AI: maybe later".
+/// VoiceOver reads it as `said`, "Peek AI: maybe after that day".
 struct PeekAiDoubt: View {
     let said: String
     @ScaledMetric(relativeTo: .caption2) private var sparkle: CGFloat = 9

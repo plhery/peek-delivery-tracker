@@ -129,7 +129,7 @@ struct ShopReadSheet: View {
 /// (`ShopRead.partial`: those the orders pages give, each updated as its Track page is read), each sliding in as it
 /// comes, a card waiting for the next (three before the first), and Cancel.
 ///
-/// Once it ends: "3 Amazon packages added" where the read added lines by itself, else "All in Peek already" and why, or
+/// Once it ends: "3 Amazon parcels added" where the read added lines by itself, else "All in Peek already" and why, or
 /// "Pick what to follow"; Select all while a line shown can still be added; the packages on their way, in Peek or not,
 /// then the orders not shipped yet, each a card as the parcel list draws it; the delivered ones not in Peek folded into
 /// one row ("12 delivered orders · not added") that shows them, unticked, for Add
@@ -276,7 +276,7 @@ private struct ShopReadListView: View {
         }
     }
 
-    /// "3 Amazon packages added" where the read added lines by itself, else "All in Peek already" or "Pick what to
+    /// "3 Amazon parcels added" where the read added lines by itself, else "All in Peek already" or "Pick what to
     /// follow".
     private var title: String {
         if !read.automatic.isEmpty {
@@ -504,7 +504,7 @@ private struct ShopPickRow: View {
         order.placed.map { localizer.text("shopImport.pick.ordered", ["date": localizer.shortDate($0)]) }
     }
 
-    /// "Package 1 of 2" where the order has several, and what Add does with a line not shipped yet.
+    /// "Parcel 1 of 2" where the order has several, and what Add does with a line not shipped yet.
     private func lines(inPeek: Bool) -> [String] {
         var lines: [String] = []
         if pick.of > 1 { lines.append(localizer.text("shopImport.pick.package", ["i": pick.index, "n": pick.of])) }

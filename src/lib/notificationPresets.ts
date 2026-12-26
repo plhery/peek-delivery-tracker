@@ -33,7 +33,7 @@ export const DELIVERY_DAY_NOTIFICATION_STAGES: ApiNotificationStage[] = [
   'delivered',
 ];
 
-/** What an alert on a parcel link announces: every scan, the important steps, or the delivery only. */
+/** What an alert on a parcel link announces: every scan, the important steps, or the delivery day only. */
 export const ALERT_PRESET_STAGES: Record<ApiParcelAlertPreset, readonly ApiNotificationStage[]> = {
   all: ALL_NOTIFICATION_STAGES,
   important: IMPORTANT_NOTIFICATION_STAGES,

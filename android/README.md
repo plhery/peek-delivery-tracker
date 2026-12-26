@@ -200,9 +200,9 @@ Peek AI's words on a parcel's card in the app show in the widget too, as "✦ Pe
 list cards, and after the day on passes and rows where the room left holds them, so that no size gives a parcel up for
 them. They go when they stop holding (`DeliveryWidgetParcel.peekAiUntil`) or Peek AI is switched off in Settings, and TalkBack
 reads them last.
-Where Peek AI doubts the carrier's day ("maybe later"), the widget writes the day with a question mark
+Where Peek AI doubts the carrier's day ("maybe after that day"), the widget writes the day with a question mark
 ("expected tomorrow?", `peekAi.doubted`) and no words; in the app, the day on a card, Next up, the parcel's page and a
-link's sheet is followed by Peek AI's sparkle and a "?" in its pill, which TalkBack reads "Peek AI: maybe later".
+link's sheet is followed by Peek AI's sparkle and a "?" in its pill, which TalkBack reads "Peek AI: maybe after that day".
 Notifications and shared texts keep the plain day.
 
 Its gallery picture shows invented parcels in the phone's language (`DeliveryWidgetListSample`), never the reader's.

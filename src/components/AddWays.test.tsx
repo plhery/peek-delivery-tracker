@@ -54,7 +54,7 @@ describe('Add’s other ways', () => {
     expect(chip(/Shops/)).toHaveAttribute('aria-expanded', 'false');
     await user.click(chip(/Shops/));
     expect(chip(/Shops/)).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('Import from your shops in the Peek app')).toBeVisible();
+    expect(screen.getByText('In the Peek app, import from the shops you buy from')).toBeVisible();
     const links = screen.getAllByRole('link');
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       'https://apps.apple.com/app/apple-store/id6761234567?pt=128000000&ct=web-add-ways&mt=8',
@@ -64,7 +64,7 @@ describe('Add’s other ways', () => {
     for (const link of links) link.addEventListener('click', (event) => event.preventDefault());
     await user.click(links[2]);
     await user.click(chip(/Shops/));
-    expect(screen.queryByText('Import from your shops in the Peek app')).not.toBeInTheDocument();
+    expect(screen.queryByText('In the Peek app, import from the shops you buy from')).not.toBeInTheDocument();
     expect(onOpen).not.toHaveBeenCalled();
     expect(events()).toEqual([
       ['add-ways-shown', undefined, undefined, undefined],

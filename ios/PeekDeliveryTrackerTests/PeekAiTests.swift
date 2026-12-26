@@ -311,13 +311,13 @@ final class PeekAiTests: XCTestCase {
     }
 
     /// On a card it is no words after Peek AI's name but a "?" after the carrier's date, which VoiceOver reads as
-    /// "Peek AI: maybe later", where Settings shows Peek AI and the parcel is on its way with a date of the carrier's.
+    /// "Peek AI: maybe after that day", where Settings shows Peek AI and the parcel is on its way with a date of the carrier's.
     func testADoubtIsAMarkAfterTheCarriersDateOnACardNotAPhrase() {
         var parcel = doubted()
         XCTAssertNil(english.parcelPeekAiWords(parcel, shown: true, now: now))
         XCTAssertFalse(english.parcelPeekAiLikelyShown(parcel, shown: true, now: now))
         XCTAssertTrue(english.parcelPeekAiDoubts(parcel, shown: true, now: now))
-        XCTAssertEqual(english.peekAiDoubtSaid, "Peek AI: maybe later")
+        XCTAssertEqual(english.peekAiDoubtSaid, "Peek AI: maybe after that day")
         XCTAssertEqual(english.parcelExpectedDay(parcel, now: now), "expected tomorrow")
         XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: false, now: now))
         XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: at(2026, 11, 26, 9)))
@@ -329,13 +329,13 @@ final class PeekAiTests: XCTestCase {
         parcel = doubted()
         parcel.expectedDelivery = nil
         XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: now), "Where no carrier's date shows, nothing")
-        XCTAssertEqual(english.peekAiCardWords(label, estimate: "2026-11-25", now: now), "maybe later")
+        XCTAssertEqual(english.peekAiCardWords(label, estimate: "2026-11-25", now: now), "maybe after that day")
     }
 
-    /// The page's card says "maybe later" and, as its why, how often such a date was missed.
+    /// The page's card says "maybe after that day" and, as its why, how often such a date was missed.
     func testADoubtSaysOnThePageHowOftenSuchADateWasMissed() {
-        XCTAssertEqual(english.peekAiClaim(label, now: now), "maybe later")
-        XCTAssertEqual(english.peekAiHeading(label, now: now), "Maybe later")
+        XCTAssertEqual(english.peekAiClaim(label, now: now), "maybe after that day")
+        XCTAssertEqual(english.peekAiHeading(label, now: now), "Maybe after that day")
         XCTAssertEqual(english.peekAiWhy(label, carrier: "UPS", now: now),
                        "UPS hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.")
         XCTAssertEqual(english.peekAiWhy(behind, carrier: "DPD", now: now),

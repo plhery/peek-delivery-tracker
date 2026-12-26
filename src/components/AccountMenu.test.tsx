@@ -278,7 +278,7 @@ describe('AccountMenu', () => {
     const rows = within(screen.getByRole('region', { name: 'Deliveries' })).getAllByRole('button');
     expect(rows.map((row) => row.textContent)).toEqual(['Add parcels by email›', 'Assistants›', 'Import from shopsApp']);
     await user.click(rows[2]);
-    expect(screen.getByText('Import from your shops in the Peek app')).toBeVisible();
+    expect(screen.getByText('In the Peek app, import from the shops you buy from')).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
   });
 

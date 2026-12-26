@@ -32,8 +32,8 @@ page of its own: the journey on a map, every scan, the day it should arrive. No 
 needed.
 
 **Will I know when it moves?**<br>
-Yes. Choose every scan, the important steps or delivery only, on your phone or in
-your browser. Quiet hours keep the night quiet, and an email can tell you it arrived.
+Yes. Choose every scan, the important steps or the delivery day only, on your phone or
+in your browser. Quiet hours keep the night quiet, and an email can tell you it arrived.
 
 **When will it really arrive?**<br>
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an
@@ -45,8 +45,8 @@ No. With an account,
 [forward the shipping email](https://peektracker.com/guides/add-parcels-by-email) to your own
 Peek address and Peek adds the parcel, or
 [connect Claude, ChatGPT or Gemini](https://peektracker.com/assistants) and leave it to your
-assistant. With or without one, connect your shops in the iPhone, Android or Mac app: it finds
-the parcels in your orders and adds each new one by itself.
+assistant. With or without one, connect the shops you buy from in the iPhone, Android or Mac
+app: it finds the parcels in your orders and adds each new one by itself.
 
 **Following more than one?**<br>
 Sign in and they share one list, on the web and in the apps. Every delivery counts in your

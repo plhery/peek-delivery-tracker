@@ -163,9 +163,9 @@ describe('Peek AI’s words', () => {
 
   it('doubts the carrier’s date with how often such a date was missed, rounded down', () => {
     expect([peekAiDoubts(LABEL), peekAiDoubts(BEHIND), peekAiDoubts(SOONER), peekAiDoubts(null)]).toEqual([true, true, false, false]);
-    expect(peekAiCardWords(LABEL, '2026-11-26', words())).toBe('maybe later');
-    expect(peekAiClaim(LABEL, words())).toBe('maybe later');
-    expect(peekAiHeading(BEHIND, words())).toBe('Maybe later');
+    expect(peekAiCardWords(LABEL, '2026-11-26', words())).toBe('maybe after that day');
+    expect(peekAiClaim(LABEL, words())).toBe('maybe after that day');
+    expect(peekAiHeading(BEHIND, words())).toBe('Maybe after that day');
     expect(peekAiCardLikely(BEHIND, words())).toBeNull();
     // The carrier's word under the heading is the date the page gives, or the day doubted on a copy kept without one.
     expect(peekAiCarrierWord(LABEL, 'Quickpac', null, words())).toBe('Quickpac says Thu 26 Nov');

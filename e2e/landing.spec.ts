@@ -120,7 +120,7 @@ test('asks its questions in order, with the field first and the name, the code a
 
   // The ways a parcel reaches the list by itself, side by side, with their pictures where there is room for them.
   const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
-  await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
+  await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from the shops you buy from']);
   const shops = auto.locator('.landing-auto__card[data-part=auto-shops]');
   await expect(shops.getByRole('link')).toHaveText(['iPhone app', 'Android app', 'Mac app']);
   await expect(shops.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', /[?&]ct=web-auto-shops&mt=8$/);

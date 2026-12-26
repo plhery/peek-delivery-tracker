@@ -449,7 +449,7 @@ class ParcelShareModel(
 
     /** Copying or sharing itself failed. */
     fun handOutFailed() {
-        failureKey = "link.shareFailed"
+        failureKey = "share.copyFailed"
     }
 
     private suspend fun create(): Boolean {

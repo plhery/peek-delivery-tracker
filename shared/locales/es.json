@@ -836,6 +836,7 @@
   "share.stopped.account": "Ya no se comparte. Al compartir de nuevo se crea otro enlace.",
   "share.again": "Compartir de nuevo",
   "share.pending": "El enlace se crea cuando lo compartes o lo copias.",
+  "share.copyFailed": "No se ha podido copiar el enlace. Inténtalo de nuevo.",
   "share.failed": "No se ha podido guardar. Comprueba tu conexión e inténtalo de nuevo.",
   "share.withYou": "Compartido contigo · sin cuenta",
   "share.withYouUntil": "Compartido contigo · el enlace funciona hasta el {{date}}",

@@ -836,6 +836,7 @@
   "share.stopped.account": "Udostępnianie zakończone. Ponowne udostępnienie utworzy nowy link.",
   "share.again": "Udostępnij ponownie",
   "share.pending": "Link powstanie, gdy go udostępnisz lub skopiujesz.",
+  "share.copyFailed": "Nie udało się skopiować linku. Spróbuj ponownie.",
   "share.failed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.",
   "share.withYou": "Udostępniono ci · bez konta",
   "share.withYouUntil": "Udostępniono ci · link działa do {{date}}",

@@ -335,7 +335,7 @@ final class ParcelShareModel: ObservableObject {
 
     /// Copying or sharing itself failed.
     func handOutFailed() {
-        failureKey = "link.shareFailed"
+        failureKey = "share.copyFailed"
     }
 
     private func create() async -> Bool {

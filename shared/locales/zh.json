@@ -836,6 +836,7 @@
   "share.stopped.account": "已停止分享。再次分享会生成新链接。",
   "share.again": "再次分享",
   "share.pending": "分享或复制时才会生成链接。",
+  "share.copyFailed": "无法复制链接，请重试。",
   "share.failed": "无法保存。请检查网络连接后重试。",
   "share.withYou": "与你分享 · 无需账号",
   "share.withYouUntil": "与你分享 · 链接有效期至{{date}}",

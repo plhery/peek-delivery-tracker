@@ -836,6 +836,7 @@
   "share.stopped.account": "Sharing is stopped. Sharing again makes a new link.",
   "share.again": "Share again",
   "share.pending": "The link is made when you share or copy it.",
+  "share.copyFailed": "Couldn’t copy the link. Try again.",
   "share.failed": "Couldn’t save that. Check your connection and try again.",
   "share.withYou": "Shared with you · no account needed",
   "share.withYouUntil": "Shared with you · the link works until {{date}}",

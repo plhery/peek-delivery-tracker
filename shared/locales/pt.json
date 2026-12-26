@@ -836,6 +836,7 @@
   "share.stopped.account": "A partilha parou. Partilhar de novo cria uma nova ligação.",
   "share.again": "Partilhar de novo",
   "share.pending": "A ligação é criada quando a partilhas ou copias.",
+  "share.copyFailed": "Não foi possível copiar a ligação. Tenta novamente.",
   "share.failed": "Não foi possível guardar. Verifica a ligação à Internet e tenta de novo.",
   "share.withYou": "Partilhada contigo · sem conta",
   "share.withYouUntil": "Partilhada contigo · a ligação funciona até {{date}}",

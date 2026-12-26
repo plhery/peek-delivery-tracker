@@ -836,6 +836,7 @@
   "share.stopped.account": "Das Teilen ist beendet. Beim nächsten Teilen entsteht ein neuer Link.",
   "share.again": "Wieder teilen",
   "share.pending": "Der Link entsteht, sobald du teilst oder kopierst.",
+  "share.copyFailed": "Der Link konnte nicht kopiert werden. Versuche es erneut.",
   "share.failed": "Das ließ sich nicht speichern. Prüfe deine Verbindung und versuche es erneut.",
   "share.withYou": "Mit dir geteilt · kein Konto nötig",
   "share.withYouUntil": "Mit dir geteilt · der Link funktioniert bis {{date}}",

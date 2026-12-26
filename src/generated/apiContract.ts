@@ -167317,6 +167317,7 @@ export interface ApiPublicPackage {
   "tracking_provider"?: string;
   "carrier_answered"?: boolean;
   "carrier_unanswered"?: boolean;
+  "carrier_listed"?: boolean;
   "auto_changed_from"?: ApiCarrierId;
   "auto_changed_to"?: ApiCarrierId;
   "auto_changed_at"?: string;

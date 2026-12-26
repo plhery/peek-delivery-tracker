@@ -113,7 +113,7 @@ export function parcelHasCarrierUpdate(parcel: ParcelWithEvents): boolean {
 }
 
 /** How long a number may go without a carrier before its reader is asked to check it: nine in ten found later are by then. */
-const UNFOUND_WEEK_MS = 7 * 24 * 60 * 60_000;
+export const UNFOUND_WEEK_MS = 7 * 24 * 60 * 60_000;
 
 /** Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number. */
 export function unfoundForAWeek(parcel: ParcelWithEvents, now = Date.now()): boolean {

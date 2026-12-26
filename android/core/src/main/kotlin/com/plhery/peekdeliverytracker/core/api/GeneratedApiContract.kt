@@ -13392,6 +13392,7 @@ data class PublicPackageCarrierData(
     @SerialName("tracking_provider") val trackingProvider: String? = null,
     @SerialName("carrier_answered") val carrierAnswered: Boolean? = null,
     @SerialName("carrier_unanswered") val carrierUnanswered: Boolean? = null,
+    @SerialName("carrier_listed") val carrierListed: Boolean? = null,
     @SerialName("auto_changed_from") val autoChangedFrom: CarrierId? = null,
     @SerialName("auto_changed_to") val autoChangedTo: CarrierId? = null,
     @SerialName("auto_changed_at") val autoChangedAt: String? = null,

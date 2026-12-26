@@ -391,7 +391,7 @@ describe('what a link shows', () => {
       'signed_by_recipient'].includes(key) ? true
       : key === 'weight_kg' ? 2 : key === 'import_charges' ? { currency: 'EUR', customs: 23.41 }
         : key === 'routing' ? { confirmed_postcode: '9999', likely_carrier: { carrier: 'brt', since: '2026-10-02T08:00:00Z', at: 1 },
-          configured_carrier: 'brt', failures: { brt: { kind: 'verification', at: '2026-10-02T08:00:00Z', message: 'Challenge 9999' } } }
+          configured_carrier: 'brt', failures: { brt: { kind: 'verification', listed: true, at: '2026-10-02T08:00:00Z', message: 'Challenge 9999' } } }
           : `stored ${key}`]));
     const delivery = { id: 'end', package_id: 'parcel', stage: 'delivered', description: 'Delivered', location: null,
       occurred_at: '2026-10-05T08:00:00+00:00', provider_event_id: 'unknown:end', point: null };
@@ -920,6 +920,20 @@ describe('what a link shows', () => {
       expect(unanswered({ configured_carrier: carrier, failures: { Ship24: { kind: 'not_found' }, '17TRACK': { kind: 'no_history' } } }), carrier).toBe(true);
     }
     expect(unanswered({ configured_carrier: 'unknown', failures: { Ship24: { kind: 'not_found' } } })).toBeUndefined();
+  });
+
+  it('says the parcel\'s own carrier has the order without a scan only when its newest answer said so', () => {
+    const listed = (routing: unknown) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', owner: false, created_at: '2026-10-02T08:00:00Z' },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'jcex', sync_status: 'waiting',
+        created_at: '2026-10-02T08:00:00Z', tracking_events: null, carrier_data: { routing } },
+    }, alerts).package.carrier_data.carrier_listed;
+    const failed = (failure: Record<string, unknown>, carrier = 'jcex') => ({ configured_carrier: 'jcex', failures: { [carrier]: failure } });
+    expect(listed(failed({ kind: 'no_history', listed: true }))).toBe(true);
+    expect(listed(failed({ kind: 'no_history' }))).toBeUndefined();
+    expect(listed(failed({ kind: 'not_found' }))).toBeUndefined();
+    expect(listed(failed({ kind: 'no_history', listed: true }, 'ship24'))).toBeUndefined();
+    expect(listed(undefined)).toBeUndefined();
   });
 
   it('drops a stored value of the wrong type instead of publishing it', () => {

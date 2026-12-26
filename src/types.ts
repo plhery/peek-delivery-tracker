@@ -242,6 +242,8 @@ export interface Parcel {
   carrierAnswered?: boolean;
   /** The parcel's own carrier gave no answer to Peek's newest lookup (a bot check, a refusal, a lost connection), or Peek can't ask it itself: nothing is known of the number yet. */
   carrierUnanswered?: boolean;
+  /** The parcel's own carrier has the order and no scan yet, on its newest answer: the sender hasn't handed the parcel over. */
+  carrierListed?: boolean;
   activeTrackingNumber?: string;
   /** Who delivers, before that carrier is followed: the carrier the followed one names, else the one Peek's hand-off check found holding the parcel, and its number. */
   deliveryCarrier?: CarrierId;

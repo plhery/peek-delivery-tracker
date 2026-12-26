@@ -22,9 +22,11 @@ import {
   carrierTrackingHintKey, hidesDestinationLeg, localizedCarrierUrl, parcelTrackingLinks, parcelTrackingNumbers, trackingSiteName,
 } from '../../lib/parcelAnswers';
 import type { ParcelAttention } from '../../lib/parcelPriority';
+import { announcedLong, goneQuiet, LONG_QUIET_MS } from '../../lib/notScanned';
+import { useNotScannedShown } from '../../lib/notScannedShown';
 import { awaitedCarrier } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnStart, returnTold } from '../../lib/stages';
+import { currentEvent, heldReturn, isFinal, returnInProgress, returnStart, returnTold } from '../../lib/stages';
 import { trackingLinkNote, trackingLinksByNumber, type CarrierPageLink } from '../../lib/trackingRows';
 import type { ApiDeliveryRequest } from '../../generated/apiContract';
 import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
@@ -149,9 +151,6 @@ export interface Note {
   action?: { label: string; run: () => void; busy?: boolean };
 }
 
-/** A parcel this long without a scan may be lost: its note says to ask the seller. */
-const LONG_QUIET_MS = 21 * 24 * 60 * 60 * 1000;
-
 /**
  * Where to ask the carrier about the parcel: the help page of the carrier that has it, else of the
  * one it is filed under (`carrier`), in the reader's language. No page, nothing.
@@ -166,7 +165,8 @@ export function carrierHelp(parcel: ParcelWithEvents, carrier: CardCarrier, loca
  * Why a parcel that stopped moving may still be on its way, or, three weeks on, to ask the seller;
  * that its carrier doesn't show its journey in the destination country when it doesn't; and where
  * to ask the carrier (`carrierHelp`). No page, no link. A parcel out for delivery on a round that
- * has ended is told only where to ask, and nothing without a page to ask on.
+ * has ended is told only where to ask, and nothing without a page to ask on; one only announced for
+ * three weeks (`announcedLong`) only to ask the seller, as the carrier never had it.
  */
 export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Translate, locale: Locale, now = Date.now()): Note | null {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
@@ -176,6 +176,7 @@ export function quietNote(parcel: ParcelWithEvents, carrier: CardCarrier, t: Tra
     return help && { id: 'quiet', icon: <Glyph name="info" />, body: '',
       link: { label: t('link.quietRound', { carrier: help.name }), href: help.href } };
   }
+  if (announcedLong(parcel, now)) return { id: 'quiet', icon: <Icon name="hourglass" />, body: t('link.quietLong') };
   const number = parcel.activeTrackingNumber ?? parcel.trackingNumber;
   const abroad = number && hidesDestinationLeg(active.id, number) ? ` ${t('link.quietAbroad', { carrier: active.name })}` : '';
   const long = now - Date.parse(scan?.occurredAt ?? '') >= LONG_QUIET_MS;
@@ -239,8 +240,9 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, prompted, o
 }) {
   const { t, locale } = useI18n();
   const { parcel } = view;
-  // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
-  const quietShown = flag === 'stalled' && !awaitingHandover(parcel.events);
+  // A label waiting for its handover has not gone quiet on the way, as the card says, until three weeks have passed.
+  const quietShown = flag === 'stalled' && goneQuiet(parcel);
+  useNotScannedShown(parcel.id, quietShown && announcedLong(parcel) ? 'seller' : null);
   const markShown = quietShown && !!onMarkDelivered;
   useEffect(() => { if (markShown) trackAction('parcel-mark-delivered-quiet-shown'); }, [markShown, parcel.id]);
   const active = carrierInfo(activeTrackingCarrierId(parcel));

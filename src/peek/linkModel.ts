@@ -285,13 +285,14 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
         ...(link.alerts?.app === true ? { app: true, appOrigin: typeof link.alerts.appOrigin === 'string' ? link.alerts.appOrigin : null } : {}),
       },
     },
-    // A link shows two things of its routing state among the carrier details: its likely carrier, and whether the
-    // parcel's own carrier gave no answer to the newest lookup.
+    // A link shows three things of its routing state among the carrier details: its likely carrier, and whether the
+    // parcel's own carrier gave no answer to the newest lookup, or has the order without a scan.
     parcel: {
       ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined,
       // Who delivers it is the owner's to say.
       carrierQuestion: link.role === 'owner' && Array.isArray(link.carrierQuestion?.choices) ? link.carrierQuestion : undefined,
       ...(row.carrier_data?.carrier_unanswered ? { carrierUnanswered: true } : {}),
+      ...(row.carrier_data?.carrier_listed ? { carrierListed: true } : {}),
       ...postcode ? {
         dpdPostcode: postcode.postcode,
         ...typeof postcode.country === 'string' ? { dpdPostcodeCountry: postcode.country } : {},

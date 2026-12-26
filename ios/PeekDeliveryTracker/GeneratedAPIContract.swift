@@ -13830,6 +13830,7 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var trackingProvider: String? = nil
     var carrierAnswered: Bool? = nil
     var carrierUnanswered: Bool? = nil
+    var carrierListed: Bool? = nil
     var autoChangedFrom: CarrierID? = nil
     var autoChangedTo: CarrierID? = nil
     var autoChangedAt: String? = nil

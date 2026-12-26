@@ -303,15 +303,20 @@ export function carriesBack(stage: unknown): boolean {
 /** How long a label may wait before the page explains that the sender still has the parcel. */
 export const HANDOVER_WAIT_MS = 24 * 3_600_000;
 
+/** Whether the carrier has only ever announced the parcel: its label, and no scan. */
+export function announcedOnly(events: readonly Pick<TrackingEvent, 'stage'>[]): boolean {
+  const carrier = events.filter((event) => event.stage !== 'pending');
+  return carrier.length > 0 && carrier.every((event) => event.stage === 'registered');
+}
+
 /**
  * Whether the carrier has only ever announced the parcel, its first label at
  * least a day ago: the sender made the label and still has the parcel. The
  * carrier has nothing more to say until they hand it over.
  */
 export function awaitingHandover(events: readonly Pick<TrackingEvent, 'stage' | 'occurredAt'>[], now = Date.now()): boolean {
-  const carrier = events.filter((event) => event.stage !== 'pending');
-  if (!carrier.length || carrier.some((event) => event.stage !== 'registered')) return false;
-  const first = Math.min(...carrier.map((event) => Date.parse(event.occurredAt) || now));
+  if (!announcedOnly(events)) return false;
+  const first = Math.min(...events.filter((event) => event.stage !== 'pending').map((event) => Date.parse(event.occurredAt) || now));
   return now - first >= HANDOVER_WAIT_MS;
 }
 

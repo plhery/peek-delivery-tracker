@@ -175835,6 +175835,10 @@
                 "type": "boolean",
                 "description": "The parcel's own carrier gave no answer to the newest lookup: a bot check, a refusal to serve, an unreadable page or a lost connection; or Peek has no way to ask that carrier itself. It said nothing about the number."
               },
+              "carrier_listed": {
+                "type": "boolean",
+                "description": "The parcel's own carrier lists the order on its newest answer, and has no scan of the parcel yet: the sender still has to hand it over."
+              },
               "auto_changed_from": {
                 "$ref": "#/components/schemas/CarrierId"
               },

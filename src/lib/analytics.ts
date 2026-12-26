@@ -72,12 +72,17 @@ export type CarrierLinkReason = 'refusal';
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type DeliveryRequestReason = 'recipient' | 'sender' | 'contact';
+/**
+ * What a parcel's page says of one no carrier has scanned, sent with `parcel-not-scanned-shown`
+ * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type NotScannedReason = 'new' | 'flight' | 'sender' | 'not-found' | 'week' | 'seller';
 /** Why a Paste button pasted nothing: the browser kept the clipboard, or it held no text. */
 export type PasteReason = 'blocked' | 'empty';
 /** Why adding a number failed, sent with `parcel-add`, `parcel-lookup` and `order-number` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AddFailure = 'duplicate' | 'limit' | 'refused' | 'check' | 'signed-out' | 'offline' | 'server';
 export type AnalyticsReason = AddFailure | AddSeveralReason | PasteReason | CarrierLinkReason | TrackLinkReason | CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
-  | AppFunctionFailure | CheckReason | DeliveryRequestReason;
+  | AppFunctionFailure | CheckReason | DeliveryRequestReason | NotScannedReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

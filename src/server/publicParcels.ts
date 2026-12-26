@@ -355,6 +355,7 @@ const SHOWN_CARRIER_DATA: Record<string, (value: unknown) => boolean> = {
   tracking_provider: text,
   carrier_answered: flag,
   carrier_unanswered: flag,
+  carrier_listed: flag,
   auto_changed_from: text,
   auto_changed_to: text,
   auto_changed_at: text,
@@ -401,7 +402,7 @@ const SHOWN_TO_OWNER_ONCE_DELIVERED: Record<string, (value: unknown) => boolean>
  * until it is listed here.
  */
 const SHOWN_IN_GIFT = new Set([
-  'active_tracking_carrier', 'original_carrier', 'delivery_carrier', 'delivery_announced', 'delivery_unlisted', 'tracking_provider', 'carrier_answered', 'carrier_unanswered', 'auto_changed_from',
+  'active_tracking_carrier', 'original_carrier', 'delivery_carrier', 'delivery_announced', 'delivery_unlisted', 'tracking_provider', 'carrier_answered', 'carrier_unanswered', 'carrier_listed', 'auto_changed_from',
   'auto_changed_to', 'auto_changed_at', 'swiss_post_ready', 'expected_delivery_from', 'import_charges', 'destination_country',
   'likely_carrier', 'return_held', 'return_followed_until', 'unconfirmed_delivery_until',
 ]);
@@ -466,6 +467,16 @@ function recipientDetails(served: JsonObject, owner: boolean): Record<string, (v
   return parcelStage(shown) === 'delivered' ? { ...SHOWN_TO_OWNER, ...SHOWN_TO_OWNER_ONCE_DELIVERED } : SHOWN_TO_OWNER;
 }
 
+/**
+ * Whether the parcel's own carrier has its order and no scan (`listed`), out of the same routing state: it lists the
+ * number, so nobody needs to check it, and the sender still has the parcel.
+ */
+function shownCarrierListed(routing: unknown): true | undefined {
+  if (!isRecord(routing) || !text(routing.configured_carrier) || !isRecord(routing.failures)) return undefined;
+  const failure = routing.failures[routing.configured_carrier];
+  return isRecord(failure) && failure.listed === true ? true : undefined;
+}
+
 /** The carrier details written in words, which can name a number, and those of the recipient this reader is shown (`recipient`). */
 function publicCarrierData(
   value: unknown, numberShown: boolean, senderShown: boolean, wrapped: boolean, told: (text: string) => string,
@@ -474,7 +485,7 @@ function publicCarrierData(
   // A member of the import charges a later scraper release adds stays on the server too.
   const stored: Record<string, unknown> = isRecord(value)
     ? { ...value, import_charges: shownImportCharges(value.import_charges, numberShown), likely_carrier: shownLikelyCarrier(value.routing),
-      carrier_unanswered: shownCarrierUnanswered(value.routing) } : {};
+      carrier_unanswered: shownCarrierUnanswered(value.routing), carrier_listed: shownCarrierListed(value.routing) } : {};
   const shown = { ...SHOWN_CARRIER_DATA, ...numberShown ? SHOWN_WITH_NUMBER : {}, ...recipient };
   return Object.fromEntries(Object.entries(shown)
     .filter(([key, valid]) => valid(stored[key]) && (!wrapped || SHOWN_IN_GIFT.has(key)) && (senderShown || key !== 'sender_name'))

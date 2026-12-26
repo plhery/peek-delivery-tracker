@@ -137,6 +137,10 @@ are virtual names, never real URLs.
   schedule, not real scans", on the web and in both apps: `parcel-written-ahead-step-shown` when a planned step past the
   scans has come due, `parcel-written-ahead-shown` when none has and nothing is confirmed past the order's registration;
   the "Written in advance" table splits them by line and adds the "is this right?" answers to what the session did next.
+  A parcel no carrier has scanned counts `parcel-not-scanned-shown` the same way as its page says what is known of it, on
+  the web, with which line as `reason`: a first scan is due within a day or two (`new`), it was announced to a carrier that
+  gets it after a flight (`flight`), the sender still has it (`sender`), the carrier hasn't found it (`not-found`), or not
+  after a week (`week`); and `seller` as the page of one announced three weeks ago says to ask the seller.
   A delivered parcel's page counts `parcel-received-by-shown` as it names who took the parcel ("Received by") and
   `parcel-delivery-address-shown` as it says where it was addressed to ("Delivery address"), each once per parcel and
   day, on the web and in both apps, for an account's parcel and a guest's own. The usage dashboard's "Received by and

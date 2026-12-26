@@ -481,6 +481,51 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/go quiet on long flights/)).toBeNull();
   });
 
+  it('no longer promises a first scan within a day or two once two days have passed, and after a week asks to check the number', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const waiting = (hours: number, more: Partial<ParcelWithEvents> = {}) =>
+      view([scan('pending', hours, 'Tracking added')], { syncStatus: 'waiting', createdAt: ago(hours), ...more });
+    // A page opened again shows this device's last copy until its answer comes.
+    const says = (words: string) => waitFor(() => expect(card().querySelector('.peekp-card__note')?.textContent).toBe(words));
+    await shown(waiting(40));
+    await says('DHL hasn’t scanned the parcel yet. That usually happens within a day or two.');
+    cleanup();
+    await shown(waiting(50));
+    await says('The carrier hasn’t found this shipment yet. Check the tracking details or try again later.');
+    cleanup();
+    await shown(waiting(170));
+    await says('Still not found after a week: check the number with the sender.');
+    cleanup();
+    // The carrier has the order: nobody needs to check the number.
+    await shown(waiting(170, { carrierListed: true }));
+    await says('The sender hasn’t handed it to DHL yet.');
+    cleanup();
+    // Not told what a check in progress may answer, nor what a carrier that gave no answer never said.
+    await shown(waiting(170, { carrierUnanswered: true }));
+    await says('Peek hasn’t been able to read DHL’s tracking yet.');
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-not-scanned-shown').map((call) => call[3])).toEqual(['new', 'not-found', 'week', 'sender']);
+  });
+
+  it('says a parcel was announced to a carrier that gets it after a flight, not that its sender still has it', async () => {
+    for (const hours of [5, 140]) {
+      await shown(view([scan('registered', hours)], { carrier: 'gofo' }));
+      expect(within(card()).getByText('Announced to GOFO Express, not received yet')).toHaveClass('peekp-card__note');
+      expect(screen.queryByText(/hasn’t handed it|hasn’t scanned|go quiet on long flights/)).toBeNull();
+      cleanup();
+    }
+  });
+
+  it('tells the reader of a parcel announced three weeks ago to ask the seller, not its carrier', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    await shown(view([scan('registered', 22 * 24)], { carrier: 'dhl' }));
+    expect(within(card()).getByText('The sender hasn’t handed it to DHL yet.')).toBeVisible();
+    const note = screen.getByRole('note');
+    expect(note.querySelector('p')).toHaveTextContent(/^Nothing new for over three weeks\. If it still hasn’t arrived, ask the seller\.$/);
+    expect(within(note).queryByRole('link')).toBeNull();
+    expect(within(note).getByRole('button', { name: 'Already have it? Mark as delivered' })).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-not-scanned-shown').map((call) => call[3]).sort()).toEqual(['seller', 'sender']);
+  });
+
   it('says once on the card that the carrier posts a schedule, for a label whose carrier wrote the rest ahead, and says so in the history', async () => {
     await shown(view([scan('registered', 140)], { carrier: 'gzyl', writtenAheadBy: 'gzyl' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();

@@ -9,6 +9,8 @@ import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { deliveryFacts, useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
+import { announcedLong, goneQuiet, notScannedLine } from '../lib/notScanned';
+import { useNotScannedShown } from '../lib/notScannedShown';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
 import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
@@ -71,7 +73,7 @@ import {
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
-import { awaitingHandover, currentEvent, goesToPickupPoint, heldReturn, isFinal, lookStage, returnInProgress, returnStart, returnTold, wasSentBack } from '../lib/stages';
+import { currentEvent, goesToPickupPoint, heldReturn, isFinal, lookStage, returnInProgress, returnStart, returnTold, wasSentBack } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -228,9 +230,8 @@ export function ParcelDetail({
   const quoted = parcel.archivedAt ? null : returning ? returnStart(parcel) : (request && askingScan(parcel, request)) ?? carrierWaits;
   const carrierSays = quoted?.description.trim();
   // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting for its
-  // handover has not gone quiet on the way: its stage note says the sender still has it.
-  const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
-    && !awaitingHandover(parcel.events);
+  // handover has not gone quiet on the way, as its stage note says, until three weeks have passed.
+  const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled' && goneQuiet(parcel);
   // The reader may say the parcel arrived when its carrier never did (markedDelivery.ts), from the ••• menu, the quiet note
   // and Pip's "It has arrived".
   const canMark = !!onMarkDelivered && markable(parcel);
@@ -244,7 +245,8 @@ export function ParcelDetail({
   // The ••• menu's way to the carrier's support: its help page, as the quiet note links it, and none without one.
   const help = displayedCarrier.id === 'unknown' ? null : carrierHelp(parcel, displayedCarrier, locale);
   const pickupFact = waitingAt ? undefined : parcel.pickupPoint?.trim();
-  // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
+  // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over,
+  // or at a carrier that gets its parcels after a flight, it was announced there from the first day (`notScannedLine`);
   // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
   // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and the
   // seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps
@@ -254,14 +256,17 @@ export function ParcelDetail({
   const writtenOnly = writtenAheadOnly(parcel);
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
+  const unscanned = parcel.archivedAt ? null : notScannedLine(parcel);
+  const waiting = unscanned?.reason === 'sender' || unscanned?.reason === 'flight' ? unscanned : null;
   const stageNote = returning ? (parcel.archivedAt || returnShop(parcel) !== null ? null : t('link.returning', { carrier: scanCarrier(returnTold(parcel), displayedCarrier, locale).name }))
     : writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
     : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
-    : !parcel.archivedAt && awaitingHandover(parcel.events)
-    ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayedCarrier.name }))
+    : waiting ? t(waiting.key, { carrier: displayedCarrier.name })
     : scheduledDelivery(parcel, current?.stage) ? <EstimatesNote carrier={displayedCarrier.id} />
       : !parcel.archivedAt && heldReturn(parcel, current?.stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayedCarrier, locale).name }) : null;
+  useNotScannedShown(parcel.id, waiting?.reason ?? null);
+  useNotScannedShown(parcel.id, quietNoted && announcedLong(parcel) ? 'seller' : null);
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const [mapOpen, setMapOpen] = useState(false);
   // Recognition found the carrier, but it needs the postcode before it can track. Or the parcel's own carrier

@@ -19,6 +19,8 @@ import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { notScannedLine } from '../lib/notScanned';
+import { useNotScannedShown } from '../lib/notScannedShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from '../lib/carrierAnswers';
@@ -209,11 +211,14 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
   const choosing = (!!shape && canChooseCarrier) || chooseAnother;
   const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);
-  const notes = cardNotes(view, card, {
+  const cardLines = cardNotes(view, card, {
     checking, previousEstimate, orderNote: carrierKnown && reading && shape ? reading.nonTrackingNote(shape, t, locale) : null,
     unknownNote: () => reading && shape ? reading.nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
       : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber'),
-  }, wording).map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
+  }, wording);
+  const unscanned = notScannedLine(parcel, now);
+  useNotScannedShown(parcel.id, unscanned && cardLines.includes(t(unscanned.key, { carrier: displayed.name })) ? unscanned.reason : null);
+  const notes = cardLines.map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
 
   // The reveal's last beat: the parcel's own link, offered once the card has settled.
   const [word, setWord] = useState<Word | null>(null);

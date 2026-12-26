@@ -196,6 +196,16 @@ describe('shipment details', () => {
     expect(screen.queryByText(note)).not.toBeInTheDocument();
   });
 
+  it('says from the first day that a parcel was announced to a carrier that gets it after a flight', () => {
+    const label = (hoursAgo: number) => [{ id: 'label', parcelId: 'parcel', stage: 'registered' as const, description: 'Label created', occurredAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() }];
+    for (const hours of [2, 200]) {
+      const view = show({ carrier: 'gofo', events: label(hours) });
+      expect(screen.getByText('Announced to GOFO Express, not received yet')).toHaveClass('detail__handover');
+      expect(screen.queryByText(/hasn’t handed it/)).toBeNull();
+      view.unmount();
+    }
+  });
+
   it('says a held return is still scanned on its way back, not a plain or archived one', () => {
     const scan = (id: string, stage: 'in_transit' | 'returned', hoursAgo: number) => ({ id, parcelId: 'parcel', stage, description: `Scan at ${stage}`,
       occurredAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
@@ -399,6 +409,14 @@ describe('shipment details', () => {
     expect(screen.getByText('The sender hasn’t handed it to DHL yet.')).toBeVisible();
     expect(document.querySelector('.detail__quiet')).toBeNull();
     view.unmount();
+
+    // Three weeks on, to ask the seller: the carrier never had it.
+    const long = show({ carrier: 'dhl', events: [{ ...label[0], occurredAt: new Date(Date.now() - 22 * 86_400_000).toISOString() }] });
+    expect(screen.getByText('The sender hasn’t handed it to DHL yet.')).toBeVisible();
+    const note = document.querySelector<HTMLElement>('.detail__quiet')!;
+    expect(note).toHaveTextContent('Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.');
+    expect(within(note).queryByRole('link')).toBeNull();
+    long.unmount();
 
     // A carrier that wrote the rest of its timeline ahead: its line in the history says it is a schedule.
     show({ carrier: 'gzyl', writtenAheadBy: 'gzyl', events: [...label] });

@@ -5,11 +5,12 @@ import { openDeliveryRequest } from '../../lib/deliveryRequest';
 import { localizedCalendarDate } from '../../lib/format';
 import { hasPlace } from '../../lib/generatedTrack';
 import { numberToCheck, trackingFailureMessage, type Translate } from '../../lib/messages';
+import { notScannedLine } from '../../lib/notScanned';
 import type { ParcelCheck } from '../../lib/parcelCheck';
 import {
   awaitedDetail, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep,
 } from '../../lib/parcelStatus';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
+import { currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
 import type { CarrierId } from '../../types';
 import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../linkModel';
 import type { ParcelLinkState } from '../useParcelLink';
@@ -140,11 +141,12 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
   if (present) return deliveryNote ? [deliveryNote] : [];
   if (placeholder) return [trackingFailureMessage(parcel.syncError, t)];
   if (!carrierKnown) return [unknownNote()];
+  // No scan yet: when the first one comes, or that the sender still has it, that it was announced or not found. A
+  // carrier that wrote the rest of its timeline ahead has a line in the history that says the rest are predictions.
+  const unscanned = notScannedLine(parcel, now);
   return [
     previousEstimateLine(previousEstimate, parcel, wording),
     deliveryNote,
-    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
-    // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
@@ -156,13 +158,12 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
       : writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? { estimates: parcel.writtenAheadBy!, askOnly: true } : null)
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? { estimates: parcel.writtenAheadBy! }
-      : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
       : orderNote ? orderNote
       // Its carrier waits for a postcode or phone digits, as the headline says: no scan comes until it has them.
       : awaitedDetail(parcel) ? null
       // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
       : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
-      : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
+      : unscanned ? t(unscanned.key, { carrier: displayed.name })
         : scheduledDelivery(parcel, stage) ? { estimates: displayed.id }
           : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayed, locale).name }) : null,
   ].filter((note) => !!note) as (string | EstimatesLine)[];

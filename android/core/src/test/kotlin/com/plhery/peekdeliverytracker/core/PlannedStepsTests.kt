@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
+import com.plhery.peekdeliverytracker.core.api.ScanTemplate
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Duration
@@ -191,6 +192,10 @@ class PlannedStepsTests {
         // The stage speaks for a step without words, and a carrier's wording reads as a scan's.
         assertEquals(localizer.text("stage.out_for_delivery"), localizer.plannedWording(steps[1]))
         assertEquals(localizer.eventDescription("Delivered"), localizer.plannedWording(steps[2]))
+        // One in a common scan's words reads in the reader's language, as the scan would.
+        val chinese = steps[2].copy(description = "派送中", template = ScanTemplate(id = "out_for_delivery", language = "zh"))
+        assertEquals("In Zustellung", Localizer(AppLanguage.De).plannedWording(chinese))
+        assertEquals("派送中", Localizer(AppLanguage.Zh).plannedWording(chinese))
         // No "not confirmed" before the words: the line the steps are folded behind says they're only predictions.
         assertEquals(
             "${localizer.text("stage.out_for_delivery")}, Predicted for tomorrow, 07:54, Zürich, Switzerland",

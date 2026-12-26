@@ -291,7 +291,7 @@ val PlannedTrackingEvent.aheadUntil: Instant?
 
 /** A planned step's words, as a scan's ([journalWording]): the carrier's, else its stage's, in the app language. */
 fun Localizer.plannedWording(step: PlannedTrackingEvent): String =
-    eventDescription(step.description.nonEmpty ?: text(step.stage.localizationKey))
+    eventDescription(step.description.nonEmpty ?: text(step.stage.localizationKey), step.template)
 
 /** Where the journal says a planned step will be: its location trimmed, and none when nothing is left. */
 val PlannedTrackingEvent.journalLocation: String?

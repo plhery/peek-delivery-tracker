@@ -341,6 +341,7 @@ export function toPlannedEvent(row: ApiPlannedTrackingEvent): PlannedEvent {
     day: row.day ?? undefined,
     place: row.place ?? undefined,
     ...(row.written_place ? { writtenPlace: row.written_place } : {}),
+    ...(row.template ? { template: row.template } : {}),
   };
 }
 

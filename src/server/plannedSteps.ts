@@ -3,6 +3,7 @@ import { CARRIER_DEFINITIONS, carrierTimezone, type CarrierId } from 'universal-
 import { eventTimestamp } from 'universal-parcel-scraper/app';
 import { EVENT_STAGE_ORDER } from '../lib/stages';
 import { clockDay, scanDay } from './eventIdentity';
+import { servedTemplate } from './scanTemplates';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -113,11 +114,15 @@ function stepTime(step: PlannedStep, zone: string): { instant: number; until: nu
   return { instant, until: day ? DateTime.fromISO(day, { zone }).plus({ days: 1 }).startOf('day').toMillis() : instant, day };
 }
 
-/** A step as the API serves it (`PlannedTrackingEvent`): one the carrier gave no stage is in transit. */
-function servedStep(step: PlannedStep, time: { instant: number; day: string | null }): JsonObject {
+/**
+ * A step as the API serves it (`PlannedTrackingEvent`): one the carrier gave no stage is in transit, and one its
+ * `carrier` tells in the words of a common scan names that scan's template, as the scan itself would.
+ */
+function servedStep(step: PlannedStep, time: { instant: number; day: string | null }, carrier: string): JsonObject {
   const stage = step.stage && EVENT_STAGE_ORDER.includes(step.stage) ? step.stage : 'in_transit';
+  const template = servedTemplate({ description: step.description, stage, provider_event_id: `${carrier}:` });
   return { description: step.description, stage, location: step.location ?? null,
-    occurred_at: new Date(time.instant).toISOString(), ...(time.day ? { day: time.day } : {}) };
+    occurred_at: new Date(time.instant).toISOString(), ...(time.day ? { day: time.day } : {}), ...(template ? { template } : {}) };
 }
 
 const oldestFirst = (a: JsonObject, b: JsonObject) => String(a.occurred_at).localeCompare(String(b.occurred_at));
@@ -154,7 +159,7 @@ export function servedPlannedSteps(row: JsonObject, events: readonly JsonObject[
       return sameTime && words(scan.description) === words(step.description)
         && (!scan.location || !step.location || words(scan.location) === words(step.location));
     })) return [];
-    const served = servedStep(step, time);
+    const served = servedStep(step, time, carrier);
     if (time.day) served.expires_at = new Date(time.until).toISOString();
     const progress = PROGRESS.indexOf(String(served.stage));
     return progress >= 0 && progress < reached ? [] : [served];
@@ -225,7 +230,7 @@ function writtenSteps(row: JsonObject, events: readonly JsonObject[], now: numbe
     const said = words(step.description);
     const told = shown.some((scan) => Math.abs(scan.at - time.instant) < MINUTE_MS
       || (scan.words === said && scan.at > time.instant - DAY_MS && scan.at < time.until + DAY_MS));
-    return told ? [] : [servedStep(step, time)];
+    return told ? [] : [servedStep(step, time, carrier)];
   }).sort(oldestFirst);
 }
 

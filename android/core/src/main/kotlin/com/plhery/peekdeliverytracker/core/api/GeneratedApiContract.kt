@@ -11329,6 +11329,7 @@ data class PlannedTrackingEvent(
     @SerialName("occurred_at") val occurredAt: String,
     @SerialName("expires_at") val expiresAt: String? = null,
     val day: String? = null,
+    val template: ScanTemplate? = null,
     val place: EventPlace? = null,
     @SerialName("written_place") val writtenPlace: WrittenPlace? = null,
 )

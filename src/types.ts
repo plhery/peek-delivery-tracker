@@ -346,6 +346,8 @@ export interface PlannedEvent {
   place?: EventPlace;
   /** How the server read the location's words, as a scan's. */
   writtenPlace?: WrittenPlace;
+  /** The common scan it tells, as a scan's. */
+  template?: ApiScanTemplate;
 }
 
 export interface ParcelWithEvents extends Parcel {

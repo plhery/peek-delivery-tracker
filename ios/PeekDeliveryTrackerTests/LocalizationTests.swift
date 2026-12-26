@@ -395,6 +395,13 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.eventDescription("Item has been collected", template: pickedUp), "Coletada pela transportadora")
         localizer.language = .en
         XCTAssertEqual(localizer.eventDescription("Item has been collected", template: pickedUp), "Item has been collected")
+        // A step the carrier planned reads as its scan would.
+        let planned = PlannedTrackingEvent(description: "派送中", stage: .outForDelivery, occurredAt: "2026-12-02T07:00:00Z",
+                                           template: ScanTemplate(id: "out_for_delivery", language: "zh"))
+        localizer.language = .de
+        XCTAssertEqual(localizer.plannedWording(planned), "In Zustellung")
+        localizer.language = .zh
+        XCTAssertEqual(localizer.plannedWording(planned), "派送中")
     }
 
     func testServerErrorsAndAppEventsFollowTheSelectedLanguage() {

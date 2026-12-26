@@ -888,6 +888,11 @@ final class Localizer: ObservableObject {
         return eventDescription(event.description.nonEmpty ?? text(stage), template: event.template)
     }
 
+    /// A planned step's words, as a scan's, else its stage's.
+    func plannedWording(_ step: PlannedTrackingEvent) -> String {
+        eventDescription(step.description.nonEmpty ?? text(step.stage.localizationKey), template: step.template)
+    }
+
     /// "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it (`Parcel.writtenAheadOnly`).
     func writtenAheadLine(_ carrier: CarrierID) -> String {
         text("attention.writtenAhead", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])

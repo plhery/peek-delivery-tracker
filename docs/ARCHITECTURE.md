@@ -1789,7 +1789,7 @@ number, which no carrier tracks.
   day alone, once that day has), and every step goes
   once the parcel is delivered or returned. The apps fold them behind one line at the top of the
   history, saying other sites may show more steps but they're only predictions; opened, they
-  list greyed, each with the day it was predicted for, and one whose time passes while it is
+  list greyed, in a common scan's words in the reader's language (`template`, as a scan's), each with the day it was predicted for, and one whose time passes while it is
   shown goes. They are never scans: they set no stage, status, estimate, alert, email, count,
   map or drawing, and a wrapped gift's link shows none.
 - **A timeline written ahead**: when a carrier's answers for the number held rows back as

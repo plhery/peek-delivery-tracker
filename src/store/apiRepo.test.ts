@@ -135,11 +135,12 @@ describe('createApiRepo', () => {
   });
 
   it('keeps the steps a carrier wrote in advance apart from its scans and its planned steps', async () => {
-    const written = { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-07-14T07:00:00.000Z', place: null };
+    const written = { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-07-14T07:00:00.000Z', place: null,
+      template: { id: 'delivered', language: 'en' } };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ packages: [{ ...packageRow, written_ahead_by: 'gzyl', written_ahead_events: [written] }] })));
     const [parcel] = await createApiRepo().list();
     expect(parcel).toMatchObject({ writtenAheadBy: 'gzyl',
-      writtenAheadEvents: [{ description: 'Delivered', stage: 'delivered', occurredAt: '2026-07-14T07:00:00.000Z' }] });
+      writtenAheadEvents: [{ description: 'Delivered', stage: 'delivered', occurredAt: '2026-07-14T07:00:00.000Z', template: written.template }] });
     expect(parcel).not.toHaveProperty('plannedEvents');
     expect(parcel.events.map((event) => event.description)).not.toContain('Delivered');
   });

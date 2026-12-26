@@ -448,7 +448,9 @@ describe('what a link shows', () => {
       package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'swiss-post', sync_status: 'ok', current_stage: 'delivered',
         created_at: '2026-10-02T08:00:00Z', carrier_data: { receiver_name: 'Ann Example', receiver_address: '7 Sample Road' }, tracking_events: events,
         last_status_text: 'Delivered, signed by A. Example',
-        planned_events: [{ stage: 'out_for_delivery', description: 'Collect with code de retrait 0815', occurred_at: '2026-10-03T08:00:00Z' }] },
+        planned_events: [{ stage: 'out_for_delivery', description: 'Collect with code de retrait 0815', occurred_at: '2026-10-03T08:00:00Z',
+          template: { id: 'out_for_delivery', language: 'fr' } },
+        { stage: 'in_transit', description: 'Departed', occurred_at: '2026-10-03T07:00:00Z', template: { id: 'departed_facility', language: 'en' } }] },
     }, alerts).package;
     const viewer = shown({});
     expect(viewer.tracking_events.map(({ id, description, location }) => [id, description, location])).toEqual([
@@ -462,7 +464,9 @@ describe('what a link shows', () => {
     ]);
     expect(viewer.tracking_events.find(({ id }) => id === 'dddd')?.place).toBeNull();
     expect(viewer.last_status_text).toBeNull();
-    expect(viewer.planned_events?.map(({ stage, description }) => [stage, description])).toEqual([['out_for_delivery', '']]);
+    // A step that loses its words loses the common text that would tell them too.
+    expect(viewer.planned_events?.map(({ stage, description, template }) => [stage, description, template?.id]))
+      .toEqual([['out_for_delivery', '', undefined], ['in_transit', 'Departed', 'departed_facility']]);
     for (const secret of ['4711', 'A. Example', 'Door number', '0815', 'Ann Example', 'Sample Road', 'RECEPTION']) {
       expect(JSON.stringify(viewer)).not.toContain(secret);
     }
@@ -470,7 +474,7 @@ describe('what a link shows', () => {
     const owner = shown({ owner: true });
     expect(owner.tracking_events.map(({ description }) => description)).toEqual(events.map(({ description }) => description));
     expect(owner.last_status_text).toBe('Delivered, signed by A. Example');
-    expect(owner.planned_events).toHaveLength(1);
+    expect(owner.planned_events?.map(({ template }) => template?.id)).toEqual(['out_for_delivery', 'departed_facility']);
   });
 
   it('names the town the parcel is addressed to to its owner alone', () => {

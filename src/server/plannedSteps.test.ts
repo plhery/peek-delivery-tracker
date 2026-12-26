@@ -48,12 +48,14 @@ describe('plannedStepsOf', () => {
 });
 
 describe('servedPlannedSteps', () => {
-  it('serves the carrier\'s plan still ahead of its scans, oldest first, as no scan', () => {
+  it('serves the carrier\'s plan still ahead of its scans, oldest first, as no scan, a step in common words with their template', () => {
     expect(servedPlannedSteps(row(), [pickedUp])).toEqual([
       { description: 'Departed the origin facility', stage: 'in_transit', location: 'Shenzhen', occurred_at: '2026-10-20T01:00:00.000Z' },
-      { description: 'Arrived in the destination country', stage: 'in_transit', location: null, occurred_at: '2026-10-24T10:00:00.000Z' },
-      { description: 'Out for delivery', stage: 'out_for_delivery', location: null, occurred_at: '2026-11-03T00:00:00.000Z' },
-      { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-04T07:00:00.000Z' },
+      { description: 'Arrived in the destination country', stage: 'in_transit', location: null, occurred_at: '2026-10-24T10:00:00.000Z',
+        template: { id: 'arrived_destination_country', language: 'en' } },
+      { description: 'Out for delivery', stage: 'out_for_delivery', location: null, occurred_at: '2026-11-03T00:00:00.000Z',
+        template: { id: 'out_for_delivery', language: 'en' } },
+      { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-04T07:00:00.000Z', template: { id: 'delivered', language: 'en' } },
     ]);
   });
 
@@ -162,9 +164,11 @@ describe('servedWrittenSteps', () => {
   it('serves the steps the carrier wrote in advance whose time has passed, oldest first, a delivery among them, and plans the rest', () => {
     expect(servedWrittenSteps(scripted(), [ordered], READ)).toEqual([
       { description: 'Departed the origin facility', stage: 'in_transit', location: 'Guangzhou', occurred_at: '2026-10-12T01:00:00.000Z' },
-      { description: 'Arrived in the destination country', stage: 'in_transit', location: null, occurred_at: '2026-10-20T10:00:00.000Z' },
-      { description: 'Out for delivery', stage: 'out_for_delivery', location: null, occurred_at: '2026-11-05T16:00:00.000Z', day: '2026-11-06' },
-      { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-07T07:00:00.000Z' },
+      { description: 'Arrived in the destination country', stage: 'in_transit', location: null, occurred_at: '2026-10-20T10:00:00.000Z',
+        template: { id: 'arrived_destination_country', language: 'en' } },
+      { description: 'Out for delivery', stage: 'out_for_delivery', location: null, occurred_at: '2026-11-05T16:00:00.000Z', day: '2026-11-06',
+        template: { id: 'out_for_delivery', language: 'en' } },
+      { description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-07T07:00:00.000Z', template: { id: 'delivered', language: 'en' } },
     ]);
     // The step still ahead is planned, and no step is both.
     expect(servedPlannedSteps(scripted(), [ordered], READ).map((step) => step.description)).toEqual(['Proof of delivery filed']);

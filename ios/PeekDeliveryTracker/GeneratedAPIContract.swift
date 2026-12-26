@@ -11320,6 +11320,7 @@ struct PlannedTrackingEvent: Codable, Equatable, Hashable, Sendable {
     var occurredAt: String
     var expiresAt: String? = nil
     var day: String? = nil
+    var template: ScanTemplate? = nil
     var place: EventPlace? = nil
     var writtenPlace: WrittenPlace? = nil
 }

@@ -165393,6 +165393,7 @@ export interface ApiPlannedTrackingEvent {
   "occurred_at": string;
   "expires_at"?: string;
   "day"?: string;
+  "template"?: ApiScanTemplate;
   "place"?: ApiEventPlace | null;
   "written_place"?: ApiWrittenPlace;
 }

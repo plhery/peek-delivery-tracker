@@ -1079,7 +1079,11 @@ function placedSteps(row: JsonObject, steps: JsonObject[]): JsonObject[] {
     const locations = steps.map((step) => typeof step.location === 'string' ? step.location : null);
     const places = placesForEvents(locations, { destinationCountry: destination, carriers });
     const written = writtenPlaces(locations, places.map((place) => place?.country), parcelCountries(destination, carriers));
-    return steps.map((step, index) => ({ ...step, place: places[index] ?? null, ...written[index] ? { written_place: written[index] } : {} }));
+    return steps.map((step, index) => {
+      const template = step.template as { id: string } | undefined;
+      return { ...step, ...template ? { template: templateInCountry(template, places[index]?.country, destination) } : {},
+        place: places[index] ?? null, ...written[index] ? { written_place: written[index] } : {} };
+    });
   } catch (error) {
     if (!reported) captureOperationalError(error, { component: 'api', operation: 'locate_event_places' });
     reported = true;

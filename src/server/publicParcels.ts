@@ -683,6 +683,8 @@ export function publicParcelResponse(
   const told = numberShown ? (value: string) => value
     : parcelNumberMask(found.package, [...storedEvents, ...storedPlanned, ...storedWritten]);
   const toldText = (value: unknown): string | null => typeof value === 'string' ? told(value) : null;
+  const template = ({ template: named }: JsonObject) => isRecord(named) && typeof named.id === 'string' && typeof named.language === 'string'
+    ? { template: { id: named.id, language: named.language } } : {};
   const events = storedEvents.map((event): ApiTrackingEventRow => ({
     id: String(event.id),
     package_id: String(event.package_id),
@@ -704,14 +706,14 @@ export function publicParcelResponse(
     ...(typeof event.recipient_action === 'string' ? { recipient_action: event.recipient_action as ApiTrackingEventRow['recipient_action'] } : {}),
     ...(tieOrder(event.tie_order) >= 0 ? { tie_order: tieOrder(event.tie_order) } : {}),
     ...(event.timed_position === true ? { timed_position: true } : {}),
-    ...(isRecord(event.template) && typeof event.template.id === 'string' && typeof event.template.language === 'string'
-      ? { template: { id: event.template.id, language: event.template.language } } : {}),
+    ...template(event),
   }));
   const step = (stored: JsonObject): ApiPlannedTrackingEvent => ({
     description: told(String(stored.description ?? '')), stage: String(stored.stage ?? 'in_transit') as ApiTrackingEventRow['stage'],
     location: toldText(stored.location), occurred_at: String(stored.occurred_at ?? ''),
     ...(typeof stored.day === 'string' ? { day: stored.day } : {}),
     ...(typeof stored.expires_at === 'string' ? { expires_at: stored.expires_at } : {}),
+    ...template(stored),
     place: (isRecord(stored.place) ? stored.place : null) as ApiPlannedTrackingEvent['place'],
   });
   const recipient = parcelPrivateValues(carrierData, found.package.tracking_events, told);

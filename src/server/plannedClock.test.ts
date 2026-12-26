@@ -56,6 +56,7 @@ describe('a step on a wall clock in no zone', () => {
     const elevenAm = Date.parse('2026-11-06T03:00:00Z');
     expect(servedPlannedSteps(scripted([step], ['2026-11-06T10:00:00']), [ordered], elevenAm)).toEqual([]);
     expect(servedWrittenSteps(scripted([step], ['2026-11-06T10:00:00']), [ordered], elevenAm))
-      .toEqual([{ description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-06T02:00:00.000Z' }]);
+      .toEqual([{ description: 'Delivered', stage: 'delivered', location: null, occurred_at: '2026-11-06T02:00:00.000Z',
+        template: { id: 'delivered', language: 'en' } }]);
   });
 });

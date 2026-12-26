@@ -2902,7 +2902,7 @@ private struct PredictedStepRow: View {
         let large = typeSize.isAccessibilitySize
         let scale = mark / 12
         let column = localizer.use24HourTime ? timeWidth : timeWidthWithPeriod
-        let wording = localizer.eventDescription(step.description.nonEmpty ?? localizer.text(step.stage.localizationKey))
+        let wording = localizer.plannedWording(step)
         let when = localizer.predictedDate(step)
         let location = step.location?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
         HStack(alignment: .top, spacing: large ? 10 : 12) {

@@ -4,6 +4,8 @@ import { act } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { I18nProvider } from '../i18n';
+import de from '../../shared/locales/de.json';
 import { timeZoneName } from '../lib/format';
 import { TrackingJournal, plannedAhead } from './TrackingJournal';
 import type { TrackingEvent } from '../types';
@@ -91,6 +93,15 @@ describe('TrackingJournal', () => {
     expect(predicted.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(history).getByText('Picked up')).toBeInTheDocument();
     expect(within(history).queryByText(/Departed|Delivered/)).not.toBeInTheDocument();
+  });
+
+  it('reads a planned step in a common scan\'s words in the reader\'s language, as the scan itself, and the rest as written', () => {
+    beforeTheJourneys();
+    const { container } = render(<I18nProvider initialLocale="de" initialMessages={de}><TrackingJournal events={[]} planned={[
+      { stage: 'in_transit', description: '国内清关中', occurredAt: '2024-09-12T09:00:00' },
+      { stage: 'out_for_delivery', description: '派送中', occurredAt: '2024-09-15T09:00:00', template: { id: 'out_for_delivery', language: 'zh' } },
+    ]} /></I18nProvider>);
+    expect([...container.querySelectorAll('.tracking-journal__predicted li p')].map(step => step.textContent)).toEqual(['In Zustellung', '国内清关中']);
   });
 
   it('keeps a planned step only while its time is ahead, one dated by its day alone through that day', () => {

@@ -14,7 +14,8 @@ translating the rest.
   which holds its text in every app language ([CORPUS.md](https://github.com/plhery/universal-parcel-scraper/blob/main/CORPUS.md)).
   The server names it on each served scan (`template`: the id and the language of the
   carrier's wording, from `scanTemplate()` by provider code, then wording, for the stage the scan
-  is served in; `servedTemplate` in [`scanTemplates.ts`](../src/server/scanTemplates.ts)); a relay row served in its scan's words names
+  is served in; `servedTemplate` in [`scanTemplates.ts`](../src/server/scanTemplates.ts)), and on each
+  step the carrier planned; a relay row served in its scan's words names
   the scan's template, so the apps show the step once. A row stored under no carrier (before the
   parcel's was known, or a provider's row of a third one) is read by its words as the parcel's
   carrier's. A reader of another language sees

@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useDateTitle } from '../lib/dateTitle';
 import { dayAndTime, localizedCalendarDate, localizedClockTime, scanDate, timeZoneName } from '../lib/format';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
-import { localizedEventDescription, stageLabel, useI18n } from '../i18n';
+import { stageLabel, useI18n } from '../i18n';
 import { scanPlace } from '../lib/scanPlace';
 import { localizedScanWording } from '../lib/scanWording';
 import { currentEvent, sortEventsDesc, withRelays } from '../lib/stages';
@@ -179,7 +179,7 @@ export function plannedAhead(step: Pick<PlannedEvent, 'occurredAt' | 'day' | 'ex
  * `open` shows them at first.
  */
 function PredictedSteps({ steps, note, open }: { steps: PlannedEvent[]; note: string; open: boolean }) {
-  const { languageTag, t, use24HourTime } = useI18n();
+  const { languageTag, locale, t, use24HourTime } = useI18n();
   const dateTitle = useDateTitle();
   const now = new Date();
   const offset = (days: number) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + days).toDateString();
@@ -201,7 +201,7 @@ function PredictedSteps({ steps, note, open }: { steps: PlannedEvent[]; note: st
       {newestFirst.map((step, index) => <li key={`${step.occurredAt}-${index}`}>
         <svg className="tracking-journal__predicted-mark" aria-hidden="true" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" /></svg>
         <div>
-          <p>{localizedEventDescription(step.description, t) || stageLabel(t, step.stage)}</p>
+          <p>{localizedScanWording(step, t, locale) || stageLabel(t, step.stage)}</p>
           <time className="tracking-journal__predicted-when" dateTime={step.day ?? step.occurredAt} title={dateTitle(scanDate(step))}>{when(step)}</time>
           {step.location?.trim() && <EventPlace location={step.location} placed={step.place} written={step.writtenPlace} />}
         </div>

@@ -171021,6 +171021,10 @@
             "format": "date",
             "description": "Set when the carrier dated the step by its day alone: apps show no time for it."
           },
+          "template": {
+            "$ref": "#/components/schemas/ScanTemplate",
+            "description": "Set on a step told in the words of a common scan, as on a scan: apps show the template's text in the reader's language when that language is another than the wording's, and the description otherwise."
+          },
           "place": {
             "anyOf": [
               {

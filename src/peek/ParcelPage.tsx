@@ -601,7 +601,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
         {postcodeMore && <PostcodeMore parcel={parcel} onAdd={() => { setAddingPostcode(true); void catalogParts.insist(); }} />}
         {moreDigitsField !== null && <PhoneDigitsMore parcel={parcel} onAdd={() => { setEditingDigits(true); void catalogParts.insist(); }} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
-        {parts && question && <parts.CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
+        {parts && question && <parts.CarrierQuestion question={question} early={!parcel.lastSyncedAt} parcelId={linkId} trackingNumber={parcel.trackingNumber}
           inputFor={suggestedInput?.carrier} onAsk={askCarrier} onInput={giveInput} />}
         {/* Opening the page asks the carriers again, and an alert keeps Peek asking. After a week, its words ask to check
             the number instead; no carrier will answer for an order number, or one of a kind Peek does not know. */}

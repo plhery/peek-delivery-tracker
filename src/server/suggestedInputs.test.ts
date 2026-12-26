@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { clientInputs, detectionWithInputs, suggestedPhoneDigits, withSuggestedInputs } from './suggestedInputs';
+import { clientInputs, detectionWithInputs, suggestedPhoneDigits, withEarlySuggestion, withSuggestedInputs } from './suggestedInputs';
+import type { JsonObject } from './types';
 
 // J&T China shows its JT numbers only with the last 4 digits of the recipient's or sender's phone.
 const JT = 'JT0805136742918';
@@ -74,6 +75,34 @@ describe('suggestedPhoneDigits', () => {
     expect(served.carrier_data).toEqual({ lookup_country_hint: 'FR', routing: { input_suggested: { carrier: 'j-and-t-cn', field: 'phoneDigits' } } });
     expect(checked.carrier_data).toEqual({ lookup_country_hint: 'FR' });
     expect(withSuggestedInputs(checked, { phoneDigits: false })).toBe(checked);
+  });
+});
+
+describe('withEarlySuggestion', () => {
+  const added = '2026-11-23T08:00:00Z';
+  // Mondial Relay's eight digits, asked for only with the postcode.
+  const checking = { ...checked, tracking_number: '48210937', last_synced_at: null, sync_status: 'syncing', created_at: added };
+  const suggested = (row: JsonObject, seconds: number) => {
+    const routing = (withEarlySuggestion(row, Date.parse(added) + seconds * 1_000).carrier_data as { routing?: JsonObject }).routing;
+    return routing?.input_suggested;
+  };
+
+  it('names the carrier that needs a postcode once a first check has run ten seconds, as that check will as it ends', () => {
+    expect(suggested(checking, 10)).toEqual({ carrier: 'mondial-relay', field: 'dpdPostcode' });
+    expect(suggested(checking, 9)).toBeUndefined();
+    expect(suggested({ ...checking, last_synced_at: added }, 10)).toBeUndefined();
+    expect(suggested({ ...checking, carrier: 'mondial-relay' }, 10)).toBeUndefined();
+    expect(suggested({ ...checking, tracking_number: JT }, 10)).toBeUndefined();
+  });
+
+  it('gives an account the question during a first check, that carrier first', () => {
+    const row = { ...checking, created_at: new Date(Date.now() - 11_000).toISOString() };
+    const served = withSuggestedInputs(row, { phoneDigits: true, carrierQuestion: true });
+    expect(served.carrier_data).toMatchObject({ lookup_country_hint: 'FR', routing: { input_suggested: { carrier: 'mondial-relay' } } });
+    expect((served.carrier_data as { routing: { carrier_question: { choices: unknown[] } } }).routing.carrier_question.choices[0])
+      .toEqual({ carriers: ['mondial-relay'] });
+    const fresh = { ...row, created_at: new Date().toISOString() };
+    expect(withSuggestedInputs(fresh, { phoneDigits: true, carrierQuestion: true })).toBe(fresh);
   });
 });
 

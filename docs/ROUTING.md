@@ -1266,7 +1266,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   App versions that don't ask that question say "Probably <carrier>" and "Waiting for <carrier>'s
   first scan".
   "Do you know who delivers it?" is asked of the owner of a parcel filed under no carrier, once a
-  check has run and nobody answered ([`carrierQuestion.ts`](../src/server/carrierQuestion.ts)):
+  check has run and nobody answered, or ten seconds into the first check while Peek still looks
+  (`mayAskReader` in [`carrierQuestion.ts`](../src/server/carrierQuestion.ts)):
   up to three names to tap, likeliest first (a carrier that said it knows the number, without a scan
   or a label that would file the parcel under it, the one the number points to, one that needs a
   postcode or phone digits for it, those detection prefers, those recognition asks, then the

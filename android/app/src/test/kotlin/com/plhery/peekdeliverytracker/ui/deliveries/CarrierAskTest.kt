@@ -72,7 +72,7 @@ class CarrierAskTest {
 
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 10), email = "reader@example.com"))
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
-    private val lamp: Parcel get() = DemoCards.unfound()
+    private val lamp: Parcel get() = asking(DemoCards.threeCarriers)
 
     /** The page of `parcel`, the reader's own unless `session` or `prepare` says otherwise. */
     private fun show(
@@ -147,7 +147,9 @@ class CarrierAskTest {
         ),
     )
 
-    private fun asking(question: CarrierQuestion): Parcel = DemoCards.unfound(question = question)
+    /** The parcel once its first check has ended with no carrier found. */
+    private fun asking(question: CarrierQuestion): Parcel =
+        DemoCards.unfound(question = question).copy(lastSyncedAt = DateParser.isoString(CAPTURED.minus(Duration.ofHours(1))))
 
     @Test
     fun theCarriersItsNumberFitsAreOfferedThenAnotherWithoutAWordOnWhichItIs() {
@@ -341,6 +343,14 @@ class CarrierAskTest {
     }
 
     @Test
+    fun aQuestionAskedWhileTheFirstCheckRunsIsCountedApart() {
+        show(lamp.copy(lastSyncedAt = null))
+        tap(CarrierAskSpot.Other)
+        assertEquals(listOf("early-several"), counted("parcel-carrier-ask-shown"))
+        assertEquals(listOf("early-several other"), counted("parcel-carrier-ask-pick"))
+    }
+
+    @Test
     fun whetherTheCarrierTappedHadTheParcelIsCountedOnceItsScansAreHere() {
         show()
         tap(CarrierAskSpot.First)
@@ -428,9 +438,9 @@ class CarrierAskTest {
     fun whatAWindowKeepsOfTheListReadsBack() {
         val page = UUID(0, 5)
         listOf(
-            CarrierPickRequest(page, CarrierQuestionKind.None, CarrierAskPicking(CarrierAskSpot.Other)),
-            CarrierPickRequest(page, CarrierQuestionKind.Guess, CarrierAskPicking(CarrierAskSpot.Second, "DHL", listOf(CarrierId.Dhl, CarrierId.DhlExpress))),
+            CarrierPickRequest(page, "none", CarrierAskPicking(CarrierAskSpot.Other)),
+            CarrierPickRequest(page, "early-guess", CarrierAskPicking(CarrierAskSpot.Second, "DHL", listOf(CarrierId.Dhl, CarrierId.DhlExpress))),
         ).forEach { assertEquals(it, CarrierPickRequest.from(it.saved)) }
-        assertNull(CarrierPickRequest.from("$page\nmany\nother\n"))
+        assertNull(CarrierPickRequest.from("$page\nnone\nfourth\n"))
     }
 }

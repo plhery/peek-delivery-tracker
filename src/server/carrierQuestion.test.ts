@@ -73,6 +73,19 @@ describe('carrierQuestion', () => {
     ]) expect(carrierQuestion(row)).toBeUndefined();
   });
 
+  it('asks during a first check that has run ten seconds, whoever is still being asked', () => {
+    const added = '2026-11-23T08:00:00Z';
+    const at = (seconds: number, values: JsonObject = {}) => carrierQuestion(
+      checked(DPD_CH, { last_synced_at: null, sync_status: 'syncing', created_at: added, ...values }), undefined, Date.parse(added) + seconds * 1_000);
+    expect(at(9.9)).toBeUndefined();
+    expect(at(10)).toEqual(carrierQuestion(checked(DPD_CH)));
+    // One still waiting its turn too, but not a check that failed before it asked anyone.
+    expect(at(10, { sync_status: 'pending' })).toEqual(at(10));
+    expect(at(10, { sync_status: 'error' })).toBeUndefined();
+    expect(at(10, { created_at: null })).toBeUndefined();
+    expect(at(10, { carrier: 'dpd' })).toBeUndefined();
+  });
+
   it('leaves a number that is no tracking number to its own note', () => {
     // An Amazon order number without its hyphens, a number too short, one a page shows as an example, and IKEA's order
     // number and Taobao's, which only an unanswered parcel's note tells from tracking numbers.

@@ -1226,27 +1226,27 @@ final class ParcelLogicTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         var now = Date(timeIntervalSince1970: 1_796_000_000)
         var counted: [String] = []
-        let picks = CarrierPicks(defaults: defaults, now: { now }) { counted.append("\($0.rawValue) \($1.rawValue) \($2.rawValue)") }
+        let picks = CarrierPicks(defaults: defaults, now: { now }) { counted.append("\($0.rawValue) \($1.rawValue) \($2)") }
 
         picks.settle("12345678", answered: .packeta)
         XCTAssertEqual(counted, [], "Nothing was tapped")
-        picks.note("1234 5678", .packeta, spot: .second, reason: .several)
-        picks.note("87654321", .dhl, spot: .other, reason: .none)
+        picks.note("1234 5678", .packeta, spot: .second, reason: "early-several")
+        picks.note("87654321", .dhl, spot: .other, reason: "none")
         XCTAssertFalse(String(decoding: try XCTUnwrap(defaults.data(forKey: CarrierPicks.key)), as: UTF8.self).contains("5678"), "Kept by its digest")
         picks.settle("12345678", answered: .packeta)
         picks.settle("12345678", answered: .packeta)
-        XCTAssertEqual(counted, ["success second several"])
+        XCTAssertEqual(counted, ["success second early-several"])
         picks.settle("87654321", answered: .glsDe)
-        XCTAssertEqual(counted, ["success second several", "error other none"])
+        XCTAssertEqual(counted, ["success second early-several", "error other none"])
         XCTAssertNil(defaults.data(forKey: CarrierPicks.key))
 
         // The last tap counts, for a month.
-        picks.note("12345678", .packeta, spot: .first, reason: .guess)
-        picks.note("12345678", .dhl, spot: .third, reason: .guess)
+        picks.note("12345678", .packeta, spot: .first, reason: "guess")
+        picks.note("12345678", .dhl, spot: .third, reason: "guess")
         now += CarrierPicks.kept - 1
         picks.settle("12345678", answered: .dhl)
         XCTAssertEqual(counted.last, "success third guess")
-        picks.note("12345678", .dhl, spot: .first, reason: .guess)
+        picks.note("12345678", .dhl, spot: .first, reason: "guess")
         now += CarrierPicks.kept
         picks.settle("12345678", answered: .dhl)
         XCTAssertEqual(counted.count, 3)

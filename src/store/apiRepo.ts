@@ -1,6 +1,6 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { withDeliveryMark } from '../lib/markedDelivery';
-import { CHECK_GIVE_UP_MS, CHECK_QUEUED_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
+import { ASKED_WHILE_CHECKING_MS, CHECK_GIVE_UP_MS, CHECK_QUEUED_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
 import { ApiAuthenticationError, authenticatedFetch, type ApiAuth } from '../lib/apiClient';
 import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
@@ -597,6 +597,16 @@ export function createApiRepo(
   }
 
   /**
+   * Reads the list once while the first check of a parcel without a carrier still runs: the server then asks its reader
+   * "Do you know who delivers it?" (`ASKED_WHILE_CHECKING_MS`).
+   */
+  function readWhileChecking(jobIds: string[]) {
+    void wait(ASKED_WHILE_CHECKING_MS + 500, lifecycle.signal).then(() => {
+      if (jobIds.some((jobId) => monitoredJobIds.has(jobId))) notifySubscriber?.();
+    }, () => undefined);
+  }
+
+  /**
    * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for as long as
    * their marks show (`running`, or `queued` until each starts), and reads the list again as soon as some have ended, so
    * their parcels settle within about two seconds rather than at the next poll. A refresh's checks are followed for
@@ -760,6 +770,7 @@ export function createApiRepo(
         : post('/api/packages'));
       const parcel = rememberParcel(toParcel(payload.package));
       monitorJobs(payload.jobIds);
+      if (parcel.carrier === 'unknown') readWhileChecking(payload.jobIds);
       if (input.orderId) announceOrders();
       return parcel;
     },

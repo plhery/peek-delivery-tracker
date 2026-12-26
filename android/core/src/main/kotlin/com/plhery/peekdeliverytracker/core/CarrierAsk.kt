@@ -2,7 +2,6 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
-import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import java.security.MessageDigest
 import java.time.Instant
 import kotlinx.serialization.SerialName
@@ -45,14 +44,14 @@ data class CarrierAskPicking(val spot: CarrierAskSpot, val name: String? = null,
 class CarrierPicks(
     private val defaults: UserDefaults,
     private val now: () -> Instant = AppClock::now,
-    private val report: (DeliveryAnalytics.Outcome, CarrierAskSpot, CarrierQuestionKind) -> Unit,
+    private val report: (DeliveryAnalytics.Outcome, CarrierAskSpot, String) -> Unit,
 ) {
     /** `at` is Swift's `Date` in JSON: seconds since 2001. */
     @Serializable
-    private data class Pick(val carrier: CarrierId, val spot: CarrierAskSpot, val reason: CarrierQuestionKind, val at: Double)
+    private data class Pick(val carrier: CarrierId, val spot: CarrierAskSpot, val reason: String, val at: Double)
 
-    /** Notes the carrier a parcel's reader tapped, or chose in the list behind the tap. */
-    fun note(trackingNumber: String, carrier: CarrierId, spot: CarrierAskSpot, reason: CarrierQuestionKind) {
+    /** Notes the carrier a parcel's reader tapped, or chose in the list behind the tap; `reason` as [carrierAskReason] gives it. */
+    fun note(trackingNumber: String, carrier: CarrierId, spot: CarrierAskSpot, reason: String) {
         write(read() + (digest(trackingNumber) to Pick(carrier, spot, reason, now().timeIntervalSinceReferenceDate)))
     }
 

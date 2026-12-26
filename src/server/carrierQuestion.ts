@@ -2,10 +2,17 @@ import 'server-only';
 import { CARRIER_DEFINITIONS, isPlaceholderNumber, recognitionCandidates } from 'universal-parcel-scraper';
 import type { ApiCarrierId, ApiCarrierQuestion } from '../generated/apiContract';
 import { detectCarrierMatch, normalizeTrackingNumber, selectableCarriers } from '../lib/carriers';
+import { ASKED_WHILE_CHECKING_MS } from '../lib/parcelCheckTimes';
 import { unansweredShape } from '../peek/lookup/reading';
 import { guessedCarrier } from './likelyCarrier';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isRecord, type JsonObject } from './types';
+
+/** Whether its reader can be asked about a parcel nobody answered for: a check has ended, or its first has run for a while. */
+export function mayAskReader(row: JsonObject, now = Date.now()): boolean {
+  return row.last_synced_at != null || ((row.sync_status === 'pending' || row.sync_status === 'syncing')
+    && now - Date.parse(String(row.created_at)) >= ASKED_WHILE_CHECKING_MS);
+}
 
 /** The most names the question offers: the right one is among the first three for most numbers, and a fourth rarely helps. */
 const MOST_CHOICES = 3;
@@ -77,17 +84,18 @@ function choicesOf(carriers: readonly string[], country: string | null, input: u
 }
 
 /**
- * "Do you know who delivers it?", for a parcel filed under no carrier that a check found nobody to answer for: up to
- * three names to tap, likeliest first, or none when no carrier's numbers look like this one. One that said it knows the
+ * "Do you know who delivers it?", for a parcel filed under no carrier that a check found nobody to answer for, or whose
+ * first check still runs after ASKED_WHILE_CHECKING_MS: up to three names to tap, likeliest first, or none when no
+ * carrier's numbers look like this one. Until that check ends the names come from the number alone, so they don't move. One that said it knows the
  * number, without a scan or a label that would file the parcel under it, comes first. Nothing says any of them has the
  * parcel. Not asked while a carrier that has it asks for a postcode, nor when the number is of `suggested`'s alone, the
  * carrier that shows it only with phone digits (JD Logistics): those are asked for instead. Nor about a number that is no
  * tracking number, whose note says what to look for. It reads the stored row: the served one no longer tells Peek's own rows apart.
  */
-export function carrierQuestion(row: JsonObject, suggested?: string): ApiCarrierQuestion | undefined {
+export function carrierQuestion(row: JsonObject, suggested?: string, now = Date.now()): ApiCarrierQuestion | undefined {
   const metadata = isRecord(row.carrier_data) ? row.carrier_data : {};
   const routing = isRecord(metadata.routing) ? metadata.routing : {};
-  if (row.carrier !== 'unknown' || row.last_synced_at == null || ['delivered', 'returned'].includes(String(row.current_stage))
+  if (row.carrier !== 'unknown' || !mayAskReader(row, now) || ['delivered', 'returned'].includes(String(row.current_stage))
     || carrierRows(row) || metadata.original_carrier
     || routing.last_event_at || routing.confirmed_carrier || routing.discovered_carrier || routing.input_needed) return undefined;
   const number = String(row.tracking_number ?? '');

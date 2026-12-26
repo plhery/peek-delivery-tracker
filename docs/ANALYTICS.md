@@ -103,8 +103,9 @@ are virtual names, never real URLs.
   carrier"). Once a carrier's scans are on the page, `parcel-carrier-ask-answered` counts once per parcel whether they
   come from the carrier tapped (outcome `success`) or another (`error`); the device remembers the tap for a month. All
   three carry what the number told as their `reason`: one carrier (`guess`), several (`several`) or none (`none`),
-  never a carrier or the number. The usage dashboard's "Do you know who delivers it?" table counts them per platform,
-  page (a link's or the account's), reason and week.
+  never a carrier or the number. Asked while the parcel's first check still runs, the reason starts with `early-`.
+  The usage dashboard's "Do you know who delivers it?" table counts them per platform, page (a link's or the
+  account's), moment, reason and week.
   A parcel out for delivery on a round that is over ("Out for delivery yesterday", "No delivery
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per

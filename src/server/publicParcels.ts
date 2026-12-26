@@ -42,7 +42,7 @@ import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from '.
 import { isRecord, type JsonObject } from './types';
 import { loadCarrierOutages } from './carrierOutages';
 import { carrierQuestion } from './carrierQuestion';
-import { suggestedPhoneDigits, type ClientInputs } from './suggestedInputs';
+import { suggestedPhoneDigits, withEarlySuggestion, type ClientInputs } from './suggestedInputs';
 
 export { numberHint } from './hiddenNumbers';
 
@@ -560,20 +560,23 @@ function isoTime(value: unknown): string | null {
  * number only with the last 4 digits of a phone (suggestedInputs.ts, from the
  * stored row). The
  * carrier's name and the input, nothing it told about the parcel. Beside a suggestion or without one, an app that can
- * ask it is given "Do you know who delivers it?" (carrierQuestion.ts).
+ * ask it is given "Do you know who delivers it?" (carrierQuestion.ts). Both come once a first check has run for a while,
+ * whether or not it has ended.
  */
-function inputAsked(row: JsonObject, stored: JsonObject, inputs: ClientInputs): Pick<ApiParcelLink, 'inputNeeded' | 'inputSuggested' | 'carrierQuestion'> {
-  const routing = isRecord(row.carrier_data) && isRecord(row.carrier_data.routing) ? row.carrier_data.routing : {};
+function inputAsked(row: JsonObject, found: JsonObject, inputs: ClientInputs): Pick<ApiParcelLink, 'inputNeeded' | 'inputSuggested' | 'carrierQuestion'> {
+  const routingOf = ({ carrier_data: data }: JsonObject) => isRecord(data) && isRecord(data.routing) ? data.routing : {};
+  const routing = routingOf(row);
   if (row.one_off !== true || row.current_stage === 'delivered' || row.current_stage === 'returned') return {};
   const needed = routing.input_needed;
   if (isRecord(needed) && needed.field === 'dpdPostcode' && typeof needed.carrier === 'string'
     && (needed.carrier !== row.carrier || !String(row.dpd_postcode ?? '').trim())) {
     return { inputNeeded: { carrier: needed.carrier as ApiCarrierId, field: 'dpdPostcode' } };
   }
+  const stored = withEarlySuggestion(found);
   const digits = inputs.phoneDigits ? suggestedPhoneDigits(stored) : undefined;
   const question = inputs.carrierQuestion ? carrierQuestion(stored, digits?.carrier) : undefined;
   const asked = question ? { carrierQuestion: question } : {};
-  const suggested = routing.input_suggested;
+  const suggested = (stored === found ? routing : routingOf(stored)).input_suggested;
   if (row.carrier === 'unknown' && !isRecord(needed) && isRecord(suggested) && suggested.field === 'dpdPostcode'
     && typeof suggested.carrier === 'string') return { inputSuggested: { carrier: suggested.carrier as ApiCarrierId, field: 'dpdPostcode' }, ...asked };
   return { ...(digits ? { inputSuggested: digits } : {}), ...asked };

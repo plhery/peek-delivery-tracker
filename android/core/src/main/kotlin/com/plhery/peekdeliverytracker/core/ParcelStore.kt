@@ -1157,6 +1157,7 @@ class ParcelStore(
             parcel = response.parcel
             session.checkGeneration(generation)
             monitorJobs(response.jobIds)
+            if (parcel.carrier == CarrierId.Unknown) readWhileChecking(response.jobIds)
         }
         session.checkGeneration(generation)
         upsert(parcel)
@@ -3059,6 +3060,18 @@ class ParcelStore(
             if (!stillCurrent(generation)) return@launch
             jobMonitoringTask = null
             if (pendingJobIds.isNotEmpty()) monitorJobs(emptyList())
+        }
+    }
+
+    /**
+     * Reads the list once while the first check of a parcel without a carrier still runs: 10 seconds into it the server
+     * asks who delivers it. As the web's `readWhileChecking`.
+     */
+    private fun readWhileChecking(jobIds: List<UUID>) {
+        val generation = session.generation
+        scope.launch {
+            delay(10_500.milliseconds)
+            if (stillCurrent(generation) && jobIds.any { it in pendingJobIds }) load(showSpinner = false)
         }
     }
 

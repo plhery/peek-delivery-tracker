@@ -18,3 +18,8 @@ export const CHECK_QUEUED_MS = 3 * 60_000;
 export const REFRESH_HOLD_MS = CHECK_SLOW_AFTER_MS;
 /** How long the list follows a refresh's checks, reading it again as each starts and ends. */
 export const REFRESH_FOLLOW_MS = 120_000;
+/**
+ * How long the first check of a parcel without a carrier runs before its reader is asked who delivers it: most carriers
+ * that know the number have answered by then.
+ */
+export const ASKED_WHILE_CHECKING_MS = 10_000;

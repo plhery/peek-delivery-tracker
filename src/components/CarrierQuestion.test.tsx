@@ -41,6 +41,17 @@ describe('CarrierQuestion', () => {
     expect(mocks.track).toHaveBeenLastCalledWith('parcel-carrier-ask-answered', 'success', 'first', 'several');
   });
 
+  it('counts apart what it asks while the first check still runs, and again once that found nobody', async () => {
+    const { rerender } = ask(several, { early: true });
+    await userEvent.click(button('BRT'));
+    settleCarrierPick('p1', 'brt');
+    rerender(<CarrierQuestion question={several} parcelId="p1" trackingNumber="12345678" onAsk={vi.fn()} onInput={vi.fn()} />);
+    expect(mocks.track.mock.calls).toEqual([
+      ['parcel-carrier-ask-shown', undefined, undefined, 'early-several'], ['parcel-carrier-ask-pick', undefined, 'first', 'early-several'],
+      ['parcel-carrier-ask-answered', 'success', 'first', 'early-several'], ['parcel-carrier-ask-shown', undefined, undefined, 'several'],
+    ]);
+  });
+
   it('lists the companies of a name they share, and asks the one chosen', async () => {
     const { onAsk } = ask();
     await userEvent.click(button('DPD'));

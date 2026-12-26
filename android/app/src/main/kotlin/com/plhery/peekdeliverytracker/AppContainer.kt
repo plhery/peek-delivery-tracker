@@ -324,7 +324,7 @@ class AppContainer(
 
     /** The carriers this phone's reader said deliver a parcel; how often the one tapped has it is counted (`CarrierPicks`). */
     val carrierPicks = CarrierPicks(defaults) { outcome, spot, reason ->
-        analytics.action("parcel-carrier-ask-answered", outcome, spot = spot.rawValue, reason = reason.rawValue)
+        analytics.action("parcel-carrier-ask-answered", outcome, spot = spot.rawValue, reason = reason)
     }
 
     /** The guest's invitation to an account under their parcels, for every window the process makes. */

@@ -37,25 +37,26 @@ struct CarrierPicks {
     private struct Pick: Codable {
         var carrier: CarrierID
         var spot: CarrierAskSpot
-        var reason: CarrierQuestionKind
+        var reason: String
         var at: Date
     }
 
     private let defaults: UserDefaults
     private let now: () -> Date
-    private let report: @MainActor (DeliveryAnalytics.Outcome, CarrierAskSpot, CarrierQuestionKind) -> Void
+    private let report: @MainActor (DeliveryAnalytics.Outcome, CarrierAskSpot, String) -> Void
 
     init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init,
-         report: @escaping @MainActor (DeliveryAnalytics.Outcome, CarrierAskSpot, CarrierQuestionKind) -> Void = {
-             DeliveryAnalytics.shared.action("parcel-carrier-ask-answered", $0, spot: $1.rawValue, reason: $2.rawValue)
+         report: @escaping @MainActor (DeliveryAnalytics.Outcome, CarrierAskSpot, String) -> Void = {
+             DeliveryAnalytics.shared.action("parcel-carrier-ask-answered", $0, spot: $1.rawValue, reason: $2)
          }) {
         self.defaults = defaults
         self.now = now
         self.report = report
     }
 
-    /// Notes the carrier a parcel's reader tapped, or chose in the list behind the tap.
-    func note(_ trackingNumber: String, _ carrier: CarrierID, spot: CarrierAskSpot, reason: CarrierQuestionKind) {
+    /// Notes the carrier a parcel's reader tapped, or chose in the list behind the tap; `reason` as
+    /// `Parcel.carrierAskReason` gives it.
+    func note(_ trackingNumber: String, _ carrier: CarrierID, spot: CarrierAskSpot, reason: String) {
         var picks = read()
         picks[Self.digest(trackingNumber)] = Pick(carrier: carrier, spot: spot, reason: reason, at: now())
         write(picks)
@@ -90,6 +91,8 @@ struct CarrierPicks {
 /// share opens the list of them first. As the web's `CarrierQuestion`.
 struct CarrierQuestionView: View {
     let question: CarrierQuestion
+    /// What the question had to offer, and when, as it is counted.
+    let reason: String
     /// What to do about the number, above the question.
     let note: String?
     let parcelID: UUID
@@ -144,8 +147,8 @@ struct CarrierQuestionView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("parcel.carrierQuestion")
-        .task(id: "\(parcelID) \(question.kind.rawValue)") {
-            DeliveryAnalytics.shared.action("parcel-carrier-ask-shown", reason: question.kind.rawValue)
+        .task(id: "\(parcelID) \(reason)") {
+            DeliveryAnalytics.shared.action("parcel-carrier-ask-shown", reason: reason)
         }
         // A carrier found meanwhile takes the question away, and its list with it.
         .onDisappear { picking = nil }
@@ -218,7 +221,7 @@ struct CarrierQuestionView: View {
     }
 
     private func tap(_ spot: CarrierAskSpot, _ carriers: [CarrierID] = [], _ name: String? = nil) {
-        DeliveryAnalytics.shared.action("parcel-carrier-ask-pick", spot: spot.rawValue, reason: question.kind.rawValue)
+        DeliveryAnalytics.shared.action("parcel-carrier-ask-pick", spot: spot.rawValue, reason: reason)
         if carriers.count == 1, let carrier = carriers.first {
             ask(carrier, spot)
         } else {

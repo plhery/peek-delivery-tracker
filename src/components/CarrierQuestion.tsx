@@ -21,8 +21,10 @@ function needsInput(carrier: CarrierId, number: string): boolean {
  * without a word on which one it is, then any other. The one tapped is asked at once; one that needs a postcode opens
  * its field instead. A name several companies share opens the list of them first.
  */
-export function CarrierQuestion({ question, note, parcelId, trackingNumber, used = [], inputFor, onAsk, onInput }: {
+export function CarrierQuestion({ question, early = false, note, parcelId, trackingNumber, used = [], inputFor, onAsk, onInput }: {
   question: Question;
+  /** The parcel's first check still runs: it may find the carrier, which takes the question away. */
+  early?: boolean;
   /** What to do about the number, above the question, where the page doesn't say it already. */
   note?: string;
   /** The parcel's own id, or its link's, which the tap is noted under. */
@@ -40,6 +42,7 @@ export function CarrierQuestion({ question, note, parcelId, trackingNumber, used
   const { t, locale } = useI18n();
   const title = useId();
   const { kind, choices } = question;
+  const told = early ? `early-${kind}` as const : kind;
   const [picking, setPicking] = useState<{ spot: CarrierAskSpot; name?: string; carriers: readonly CarrierId[] } | null>(null);
   const [asking, setAsking] = useState<{ carrier: CarrierId; spot: CarrierAskSpot } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -48,10 +51,10 @@ export function CarrierQuestion({ question, note, parcelId, trackingNumber, used
     live.current = true;
     return () => { live.current = false; };
   }, []);
-  useEffect(() => { trackAction('parcel-carrier-ask-shown', undefined, undefined, kind); }, [kind, parcelId]);
+  useEffect(() => { trackAction('parcel-carrier-ask-shown', undefined, undefined, told); }, [told, parcelId]);
 
   async function ask(carrier: CarrierId, spot: CarrierAskSpot) {
-    noteCarrierPick(parcelId, [carrier], spot, kind);
+    noteCarrierPick(parcelId, [carrier], spot, told);
     if (carrier === inputFor || needsInput(carrier, trackingNumber)) return onInput(carrier);
     setError(null);
     setAsking({ carrier, spot });
@@ -65,7 +68,7 @@ export function CarrierQuestion({ question, note, parcelId, trackingNumber, used
   }
 
   function tap(spot: CarrierAskSpot, carriers: readonly CarrierId[], name?: string) {
-    trackAction('parcel-carrier-ask-pick', undefined, spot, kind);
+    trackAction('parcel-carrier-ask-pick', undefined, spot, told);
     if (carriers.length === 1) void ask(carriers[0]!, spot);
     else setPicking({ spot, carriers, ...(name ? { name } : {}) });
   }

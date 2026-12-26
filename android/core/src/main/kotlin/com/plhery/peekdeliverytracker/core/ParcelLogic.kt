@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.NeededDetail
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -234,6 +235,9 @@ val Parcel.carrierAsk: CarrierQuestion?
         if (carrier != CarrierId.Unknown || isArchived || hasCarrierUpdate) return null
         return carrierData?.routing?.carrierQuestion
     }
+
+/** Why the question is shown, as it is counted: what it had to offer, `early-` before it while the first check runs. */
+fun Parcel.carrierAskReason(kind: CarrierQuestionKind): String = if (lastSyncedAt == null) "early-${kind.rawValue}" else kind.rawValue
 
 /** Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number. */
 fun Parcel.unfoundForAWeek(now: Instant = AppClock.now()): Boolean {

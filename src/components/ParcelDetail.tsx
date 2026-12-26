@@ -976,7 +976,7 @@ export function ParcelDetail({
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
         <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} sentBack={wasSentBack(parcel)} toPoint={goesToPickupPoint(parcel)} /></div>
       </section>
-      {question && <div className="detail__quiet"><CarrierQuestion question={question} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
+      {question && <div className="detail__quiet"><CarrierQuestion question={question} early={!parcel.lastSyncedAt} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
         note={question.kind === 'none' ? t('link.unknown.noFit') : unfoundForAWeek(parcel) ? t('link.unknown.week') : undefined}
         used={usedCarriers} inputFor={parcel.inputSuggested?.carrier} onAsk={askCarrier}
         onInput={(id) => { setCarrierSheetInitial(id); setEditingCarrier(true); }} /></div>}

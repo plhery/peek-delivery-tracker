@@ -1110,6 +1110,12 @@ describe('the postcode another carrier asks for', () => {
       find({ owner: true }, parcel);
       expect((await opened('carrierQuestion', ownerKey)).link).not.toHaveProperty('carrierQuestion');
     }
+    // But once that check has run ten seconds, with the carrier that needs a postcode named to any app.
+    const checking = { ...unknown, last_synced_at: null, sync_status: 'syncing', created_at: new Date(Date.now() - 11_000).toISOString() };
+    find({ owner: true }, checking);
+    expect((await opened('carrierQuestion', ownerKey)).link).toMatchObject({ carrierQuestion: { kind: 'several' } });
+    find({ owner: true }, { ...checking, tracking_number: '48210937', carrier_data: { lookup_country_hint: 'FR' } });
+    expect((await opened('phoneDigits', ownerKey)).link.inputSuggested).toEqual({ carrier: 'mondial-relay', field: 'dpdPostcode' });
     find({}, unknown);
     expect(JSON.stringify(await opened('phoneDigits, carrierQuestion'))).not.toContain('arrierQuestion');
   });

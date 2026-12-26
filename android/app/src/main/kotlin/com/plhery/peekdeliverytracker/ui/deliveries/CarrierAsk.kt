@@ -39,6 +39,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.carrierAsk
+import com.plhery.peekdeliverytracker.core.carrierAskReason
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.unfoundForAWeek
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -80,14 +81,15 @@ internal fun ParcelCarrierQuestion(state: DeliveriesState, parcel: Parcel, pageI
         if (answered != null) source.carrierPicks.settle(parcel.trackingNumber, answered)
     }
     val question = parcel.carrierAsk?.takeIf { !sample && source.viewerLink(parcel) == null && !source.isFrozen(parcel) } ?: return
-    ShownOnce(parcel.id, question.kind.rawValue) { source.action("parcel-carrier-ask-shown", reason = it) }
+    val reason = parcel.carrierAskReason(question.kind)
+    ShownOnce(parcel.id, reason) { source.action("parcel-carrier-ask-shown", reason = it) }
     val note = when {
         question.kind == CarrierQuestionKind.None -> "link.unknown.noFit"
         parcel.unfoundForAWeek(LocalNow.current()) -> "link.unknown.week"
         else -> null
     }
     CarrierQuestionView(question, note, source.pageWork.asking(pageId), disabled = state.pageWorking(pageId)) { spot, choice, focus ->
-        state.tapCarrierAnswer(pageId, parcel, question.kind, spot, choice, focus)
+        state.tapCarrierAnswer(pageId, parcel, reason, spot, choice, focus)
     }
 }
 

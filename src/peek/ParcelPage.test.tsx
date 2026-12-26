@@ -581,6 +581,19 @@ describe('ParcelPage stages and troubles', () => {
       expect(answered).toEqual([['parcel-carrier-ask-answered', 'success', 'first', 'guess']]);
     });
 
+    it('is asked while the first check still runs, under "Checking for updates"', async () => {
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      onTestFinished(() => counted.mockRestore());
+      mocks.changeCarrier.mockResolvedValue({ view: view(journey, { carrier: 'brt' }) });
+      await openAsked(asked({ syncStatus: 'syncing', lastSyncedAt: undefined, likelyCarrier: undefined }));
+      expect(await pageStatus('Checking for updates')).toBeVisible();
+      expect(within(question()!).getAllByRole('button').map((button) => button.textContent)).toEqual(['BRT', 'DPD', 'Another carrier']);
+      expect(counted).toHaveBeenCalledWith('parcel-carrier-ask-shown', undefined, undefined, 'early-guess');
+      await userEvent.click(within(question()!).getByRole('button', { name: 'BRT' }));
+      expect(await pageStatus('In transit')).toBeVisible();
+      expect(question()).toBeNull();
+    });
+
     it('says how the page learns of it: by opening it again, or from the alert this device has', async () => {
       await openAsked(asked());
       expect(screen.getByText('Open this page tomorrow and Peek will ask the carriers again.')).toBeVisible();

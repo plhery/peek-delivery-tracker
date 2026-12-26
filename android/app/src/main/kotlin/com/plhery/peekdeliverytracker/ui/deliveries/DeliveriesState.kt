@@ -67,7 +67,6 @@ import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
-import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -2521,10 +2520,10 @@ internal class DeliveriesState(
      * offer. TalkBack goes back to `focus`, the answer tapped, once what it opened has closed.
      */
     fun tapCarrierAnswer(
-        pageId: UUID, parcel: Parcel, reason: CarrierQuestionKind, spot: CarrierAskSpot, choice: CarrierQuestionChoicesItem?, focus: AccessibilityFocus,
+        pageId: UUID, parcel: Parcel, reason: String, spot: CarrierAskSpot, choice: CarrierQuestionChoicesItem?, focus: AccessibilityFocus,
     ) {
         if (modal || pageWorking(pageId)) return
-        source.action("parcel-carrier-ask-pick", reason = reason.rawValue, spot = spot.rawValue)
+        source.action("parcel-carrier-ask-pick", reason = reason, spot = spot.rawValue)
         val carriers = choice?.carriers.orEmpty()
         returnFocus = focus
         carriers.singleOrNull()?.let { return askCarrier(pageId, parcel, it, spot, reason) }
@@ -2560,7 +2559,7 @@ internal class DeliveriesState(
      * one that needs a postcode, a house number, phone digits or a link, or finds the number only with them, has its
      * fields opened instead. This phone notes it, to count whether that carrier turns out to have the parcel ([CarrierPicks]).
      */
-    private fun askCarrier(pageId: UUID, parcel: Parcel, carrier: CarrierId, spot: CarrierAskSpot, reason: CarrierQuestionKind) {
+    private fun askCarrier(pageId: UUID, parcel: Parcel, carrier: CarrierId, spot: CarrierAskSpot, reason: String) {
         source.carrierPicks.note(parcel.trackingNumber, carrier, spot, reason)
         val catalog = CarrierCatalog.shared
         val needs = catalog.requirements(carrier, parcel.trackingNumber).any { !it.isOptional } ||
@@ -3411,20 +3410,20 @@ internal data class CarrierEditorRequest(val id: UUID, val parcelId: UUID, val p
 }
 
 /**
- * The list opened from "Do you know who delivers it?" on the page with `pageId`, a question with what `reason` says to
- * offer, for the answer tapped ([picking]).
+ * The list opened from "Do you know who delivers it?" on the page with `pageId`, counted under `reason`
+ * ([carrierAskReason]), for the answer tapped ([picking]).
  */
 @Immutable
-internal data class CarrierPickRequest(val pageId: UUID, val reason: CarrierQuestionKind, val picking: CarrierAskPicking) {
+internal data class CarrierPickRequest(val pageId: UUID, val reason: String, val picking: CarrierAskPicking) {
     /** As a window keeps it, a line each: the page, the reason, the answer's place, its name if it has one, then its carriers. */
     val saved: String
-        get() = (listOf(pageId, reason.rawValue, picking.spot.rawValue, picking.name.orEmpty()) + picking.carriers.map { it.rawValue }).joinToString("\n")
+        get() = (listOf(pageId, reason, picking.spot.rawValue, picking.name.orEmpty()) + picking.carriers.map { it.rawValue }).joinToString("\n")
 
     companion object {
         fun from(saved: String): CarrierPickRequest? {
             val lines = saved.split("\n")
             return CarrierPickRequest(
-                UUID.fromString(lines[0]), CarrierQuestionKind.fromRawValue(lines[1]) ?: return null,
+                UUID.fromString(lines[0]), lines[1],
                 CarrierAskPicking(
                     CarrierAskSpot.entries.firstOrNull { it.rawValue == lines[2] } ?: return null, lines[3].ifEmpty { null }, lines.drop(4).map(::CarrierId),
                 ),

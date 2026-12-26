@@ -275,7 +275,7 @@ class FakeDeliveries(
 
     /** The carriers the reader named for a parcel, in memory, empty for each new source; how each turned out is counted among the [actions]. */
     override val carrierPicks = CarrierPicks(MemoryDefaults(), { now }) { outcome, spot, reason ->
-        action("parcel-carrier-ask-answered", outcome, reason.rawValue, spot.rawValue)
+        action("parcel-carrier-ask-answered", outcome, reason, spot.rawValue)
     }
 
     /** The parcels the list last showed on their way ([onTheWayDefaults]); its clock is the list's, which the tests set. */

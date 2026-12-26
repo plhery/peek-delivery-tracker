@@ -851,6 +851,30 @@ describe('createApiRepo', () => {
     unsubscribe?.();
   });
 
+  it('reads the list once ten seconds into the first check of a parcel without a carrier, for the question about it', async () => {
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    const added = async (carrier: string) => {
+      const fetch = vi.fn(async (path: string) => path.startsWith('/api/sync/jobs')
+        ? response({ jobs: [{ ...contractFixture.job, status: 'running' }] })
+        : response({ package: { ...packageRow, carrier, last_synced_at: null, sync_status: 'pending', tracking_events: [] }, jobIds: [contractFixture.job.id] }));
+      vi.stubGlobal('fetch', fetch);
+      const repo = createApiRepo(30_000, 1_000);
+      const onChange = vi.fn();
+      const unsubscribe = repo.subscribe?.(onChange);
+      await repo.add({ trackingNumber: packageRow.tracking_number, label: 'Coffee' });
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(onChange).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1_000);
+      const reads = onChange.mock.calls.length;
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(onChange).toHaveBeenCalledTimes(reads);
+      unsubscribe?.();
+      return reads;
+    };
+    expect(await added('unknown')).toBe(1);
+    expect(await added('dhl')).toBe(0);
+  });
+
   it('follows five slow jobs past the refresh\'s wait without exhausting the real read-rate budget', async () => {
     const start = Date.now();
     const limiter = new RateLimiter(4_096, () => Date.now() / 1_000);

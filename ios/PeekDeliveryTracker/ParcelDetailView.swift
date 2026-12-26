@@ -801,11 +801,11 @@ struct ParcelDetailView: View {
             // No carrier was found for it yet: its owner may say who delivers it, and that carrier is asked at once.
             if editable, let question = parcel.carrierAsk {
                 AnyView(CarrierQuestionView(
-                    question: question,
+                    question: question, reason: parcel.carrierAskReason(question.kind),
                     note: question.kind == .none ? "link.unknown.noFit" : parcel.unfoundForAWeek() ? "link.unknown.week" : nil,
                     parcelID: parcel.id, used: CarrierPickerSearch.usedCarriers(store.parcels, catalog: catalog),
                     asking: askingCarrier, disabled: working, picking: $pickingCarrier
-                ) { askCarrier($0, spot: $1, reason: question.kind, of: parcel) })
+                ) { askCarrier($0, spot: $1, reason: parcel.carrierAskReason(question.kind), of: parcel) })
             }
 
             AnyView(Group {
@@ -1434,7 +1434,7 @@ struct ParcelDetailView: View {
 
     /// The carrier the reader says delivers the parcel files it, and is asked at once; one that needs a postcode, a house
     /// number, phone digits or a link, or finds the number only with them, has its fields opened instead.
-    private func askCarrier(_ carrier: CarrierID, spot: CarrierAskSpot, reason: CarrierQuestionKind, of parcel: Parcel) {
+    private func askCarrier(_ carrier: CarrierID, spot: CarrierAskSpot, reason: String, of parcel: Parcel) {
         CarrierPicks().note(parcel.trackingNumber, carrier, spot: spot, reason: reason)
         let needs = catalog.requirements(for: carrier, trackingNumber: parcel.trackingNumber).contains { !$0.isOptional }
             || catalog.addressForm(for: carrier, trackingNumber: parcel.trackingNumber, link: nil) != nil

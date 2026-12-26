@@ -1281,6 +1281,7 @@ final class ParcelStore: ObservableObject {
             parcel = response.package
             try session.checkGeneration(generation)
             monitorJobs(response.jobIDs)
+            if parcel.carrier == .unknown { readWhileChecking(response.jobIDs) }
             if let orderID {
                 orders.removeAll { $0.id == orderID }
                 Task { await loadOrders() }
@@ -3419,6 +3420,18 @@ final class ParcelStore: ObservableObject {
             guard (try? self.session.checkGeneration(generation)) != nil else { return }
             self.jobMonitoringTask = nil
             if !self.pendingJobIDs.isEmpty { self.monitorJobs([]) }
+        }
+    }
+
+    /// Reads the list once while the first check of a parcel without a carrier still runs: 10 seconds into it the server
+    /// asks who delivers it. As the web's `readWhileChecking`.
+    private func readWhileChecking(_ jobIDs: [UUID]) {
+        let generation = session.generation
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(10_500))
+            guard let self, (try? self.session.checkGeneration(generation)) != nil,
+                  !self.pendingJobIDs.isDisjoint(with: jobIDs) else { return }
+            await self.load(showSpinner: false)
         }
     }
 

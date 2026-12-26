@@ -51,10 +51,11 @@ export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unv
 /** Why a reader waits for a parcel's check, sent with the `parcel-checking-*` events: the apps or a link opened, or a refresh. */
 export type CheckReason = 'opened' | 'refresh';
 /**
- * What a parcel's number told when "Do you know who delivers it?" showed: one carrier (`guess`), several or none, sent
- * with the `parcel-carrier-ask-*` events ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ * What a parcel's number told when "Do you know who delivers it?" showed: one carrier (`guess`), several or none, with
+ * `early-` before it while the parcel's first check still ran. Sent with the `parcel-carrier-ask-*` events
+ * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
-export type CarrierAskReason = 'guess' | 'several' | 'none';
+export type CarrierAskReason = `${'' | 'early-'}${'guess' | 'several' | 'none'}`;
 /** Which of the question's buttons was tapped: a carrier by its place, or "Another carrier". */
 export type CarrierAskSpot = 'first' | 'second' | 'third' | 'other';
 /**

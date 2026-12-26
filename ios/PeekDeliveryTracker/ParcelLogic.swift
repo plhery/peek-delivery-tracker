@@ -191,6 +191,11 @@ extension Parcel {
         return carrierData?.routing?.carrierQuestion
     }
 
+    /// Why the question is shown, as it is counted: what it had to offer, `early-` before it while the first check runs.
+    func carrierAskReason(_ kind: CarrierQuestionKind) -> String {
+        lastSyncedAt == nil ? "early-\(kind.rawValue)" : kind.rawValue
+    }
+
     /// Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number.
     func unfoundForAWeek(now: Date = .now) -> Bool {
         guard carrier == .unknown, !hasCarrierUpdate, let created = DateParser.date(createdAt) else { return false }

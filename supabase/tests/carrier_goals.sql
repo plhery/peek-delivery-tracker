@@ -571,6 +571,74 @@ begin
 end;
 $$;
 
+-- A parcel is stale when its schedule goes 24 h without an answer: each account's parcel below, last answered 30 h ago,
+-- adds (parcels, followed, stale). Beside each one Peek leaves alone on purpose stands the same parcel it should answer.
+do $$
+declare
+  today constant date := (now() at time zone 'UTC')::date;
+  item record;
+  before metrics.goals_daily;
+  after metrics.goals_daily;
+begin
+  for item in
+    select * from (values
+      (1, 'its carrier had only written steps in advance, taken back since: it has no scan',
+        'pending', null::interval, null::jsonb, 'waiting', 'pending', 'scheduled', array[0, 0, 0]),
+      (2, 'the same silent carrier, but its scans stand',
+        'in_transit', null, null, 'waiting', 'in_transit', 'scheduled', array[1, 1, 1]),
+      (3, 'a failed check that stored nothing leaves its scans standing',
+        'in_transit', null, null, 'error', 'in_transit', 'scheduled', array[1, 1, 1]),
+      (4, 'its reader marked it delivered',
+        'in_transit', interval '2 days', null, null, null, null, array[1, 0, 0]),
+      (5, 'marked delivered, but its reader asked again today and the carrier failed',
+        'in_transit', interval '2 days', null, 'error', 'in_transit', 'opened', array[1, 1, 1]),
+      (6, 'its delivery was written in advance for 40 days ago, without a scan since: Peek stopped checking it',
+        'in_transit', null, '{"planned": 40, "scan": 45}', null, null, null, array[1, 0, 0]),
+      (7, 'written for 20 days ago: still on its schedule',
+        'in_transit', null, '{"planned": 20, "scan": 45}', null, null, null, array[1, 1, 1]),
+      (8, 'written for 40 days ago, but a real scan came since',
+        'in_transit', null, '{"planned": 40, "scan": 35}', null, null, null, array[1, 1, 1])
+    ) as listed(n, told, stage, marked, days, outcome, previous, trigger, adds)
+  loop
+    perform metrics.record_goals(today);
+    select * into before from metrics.goals_daily where day = today;
+    insert into public.packages (id, user_id, one_off, tracking_number, carrier, current_stage, sync_status, created_at,
+      last_synced_at, marked_delivered_at, carrier_data)
+    values (('f4000000-0000-4000-8000-00000000020' || item.n)::uuid, 'f4000000-0000-4000-8000-000000000001', false,
+      'GOALS004' || item.n, 'xinghe-freight', item.stage, 'ok', now() - interval '60 days', now() - interval '30 hours',
+      now() - item.marked,
+      case when item.days is null then '{}'::jsonb else jsonb_build_object('routing', jsonb_build_object(
+        'last_event_at', now() - make_interval(days => (item.days->>'scan')::int),
+        'written_ahead', jsonb_build_object('number', 'GOALS004' || item.n),
+        'planned', jsonb_build_object('carriers', jsonb_build_object('xinghe-freight', jsonb_build_array(
+          jsonb_build_object('description', 'In transit', 'stage', 'in_transit', 'time', now() - interval '50 days'),
+          jsonb_build_object('description', 'Delivered', 'stage', 'delivered',
+            'time', now() - make_interval(days => (item.days->>'planned')::int))))))) end);
+    -- The insert dates it from now.
+    update public.packages set owned_since = now() - interval '60 days'
+      where id = ('f4000000-0000-4000-8000-00000000020' || item.n)::uuid;
+    insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, source_carrier, outcome,
+      selected_stage, started_at, completed_at)
+    values (('f4000000-0000-4000-8000-00000000020' || item.n)::uuid, 'scheduled', 'xinghe-freight', 'xinghe-freight',
+      'updated', 'in_transit', now() - interval '30 hours', now() - interval '30 hours');
+    if item.outcome is not null then
+      insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, outcome, previous_stage,
+        started_at, completed_at)
+      values (('f4000000-0000-4000-8000-00000000020' || item.n)::uuid, item.trigger, 'xinghe-freight', item.outcome,
+        item.previous, now() - interval '9 minutes', now() - interval '9 minutes');
+    end if;
+    perform metrics.record_goals(today);
+    select * into after from metrics.goals_daily where day = today;
+    if array[after.parcels - before.parcels, after.followed_parcels - before.followed_parcels,
+        after.stale_parcels - before.stale_parcels] is distinct from item.adds then
+      raise exception 'Miscounted among (parcels, followed, stale), %: % in place of %', item.told,
+        array[after.parcels - before.parcels, after.followed_parcels - before.followed_parcels,
+          after.stale_parcels - before.stale_parcels], item.adds;
+    end if;
+  end loop;
+end;
+$$;
+
 -- Grafana's role reads the counts, not the parcels behind them.
 set local role metrics_reader;
 select day, parcels, stale_parcels from metrics.goals_daily order by day desc limit 1;

@@ -219,7 +219,7 @@
       "type": "stat",
       "id": 37,
       "title": "Stale parcels",
-      "description": "Share of the followed parcels being tracked with a scan that had no answered check in the 24 h before. Followed: parcels of accounts, and parcels without one that had a check in those 24 h. The figure is the latest count; the line shows each UTC day's end.",
+      "description": "Share of the followed parcels being tracked with a scan that had no answered check in the 24 h before. Followed: parcels of accounts that Peek checks on schedule, and any other that had a check in those 24 h. The figure is the latest count; the line shows each UTC day's end.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 4, "y": 1, "w": 4, "h": 5},
       "targets": [

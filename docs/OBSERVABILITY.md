@@ -766,8 +766,11 @@ an hour and yesterday's once more as of its end.
 - **Failed checks**: checks that ended `error` or `abandoned`.
 - **Stale parcels**: followed parcels without an answered check for 24 h. A parcel is followed
   when it belongs to an account or had a check in the last 24 h other than a scraper
-  release's, which nobody asked for; the others are not checked.
-  A parcel without a scan waits for its carrier and is never stale.
+  release's, which nobody asked for; the others are not checked. Nor are, unless someone asks, an
+  account's parcels off the schedule: marked delivered by their reader, or 30 days past a delivery
+  their carrier wrote in advance ([ROUTING.md](ROUTING.md)).
+  A parcel without a scan waits for its carrier and is never stale, one whose steps written in
+  advance were taken back included.
 - **Readers who say it's right**: right answers among the last 7 days' answers, with their count. Answers that the parcel hasn't come are counted apart ("Not received") and left out of the share.
 - **Answers not good, and Peek's to fix**: weekly, the share of parcels whose answer was
   wrong or found elsewhere, and of those closed as `ours` (see reader answers above).

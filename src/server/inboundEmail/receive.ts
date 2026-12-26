@@ -214,8 +214,8 @@ export interface MailReading {
   /**
    * The carriers whose own email it is: its numbers are theirs, and its parcels take the name of the shop it says it
    * carries for, or none. The carrier's mailbox name ("Info", "noreply") says nothing of the parcel. An email from
-   * another domain is theirs when it goes by their name and every number it holds is theirs, as a carrier's mailing
-   * tool sends it.
+   * another domain is theirs when it goes by their name and every number it holds is or may be theirs, as a carrier's
+   * mailing tool sends it.
    */
   carriers: readonly CarrierId[];
   /** It says its parcel was delivered: too late for following it to help, it names one already followed, if any. */
@@ -284,7 +284,10 @@ function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly Ca
   if (!named.length) return [];
   const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
   if (!numbers.length) return [];
-  if (numbers.every(({ match }) => named.includes(match.carrier as CarrierId))) return named;
+  // A number that proves no carrier is theirs too when it has the shape of one of theirs.
+  const theirs = ({ match }: (typeof numbers)[number]) => named.includes(match.carrier as CarrierId)
+    || (match.confidence !== 'high' && match.candidates.some((candidate) => named.includes(candidate)));
+  if (numbers.every(theirs)) return named;
   const brands = new Set(named.map((carrier) => carrierBrand(carrier)).filter(Boolean));
   const units = [...new Set(numbers.map(({ match }) => match.carrier as CarrierId))];
   return brands.size && units.every((unit) => brands.has(carrierBrand(unit))) ? units : [];

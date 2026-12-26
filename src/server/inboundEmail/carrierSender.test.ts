@@ -35,6 +35,8 @@ describe('the carriers a sender goes by the name of', () => {
       'Content-Type: text/plain; charset=utf-8', 'From: Chronopost Pickup <noreply@pickup.example>',
       'Subject: Votre colis est en chemin', '', `Numéro de colis : ${number}`, 'Expéditeur : EXAMPLE SHOP'].join('\r\n'))));
     expect(await reading('XW729461833JF')).toMatchObject({ carriers: ['chronopost'], label: 'Example Shop' });
+    // The shape of Chronopost's numbers, whose check digit is wrong: no carrier alone, and Chronopost's in its own email.
+    expect(await reading('XW729461835FR')).toMatchObject({ carriers: ['chronopost'], label: 'Example Shop' });
     expect(await reading('1Z999AA10123456784')).toMatchObject({ carriers: [], label: 'Chronopost Pickup' });
   });
 });

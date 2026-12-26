@@ -29,11 +29,11 @@ Cole um código de rastreamento. O Peek descobre a transportadora, desenha o tra
 ```text
 Cadê minha encomenda?
 
-Cole um código de rastreamento e o Peek mostra: qual das mais de 5.500 transportadoras está com a encomenda, onde ela está no mapa, cada movimentação e o dia em que deve chegar. Também funciona com um link da transportadora, um e-mail de envio inteiro ou o código de barras da etiqueta.
+Cole um código de rastreamento e o Peek mostra qual das mais de 5.500 transportadoras está com a encomenda, onde ela está no mapa, cada movimentação e o dia em que deve chegar. Também funciona com um link da transportadora, um e-mail de envio inteiro ou o código de barras da etiqueta.
 
 Não precisa de conta. Sem anúncios.
 
-VOU SABER QUANDO ELA SE MEXER?
+VOU SABER QUANDO ELA SE MOVER?
 Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
 
 QUANDO CHEGA DE VERDADE?
@@ -43,7 +43,7 @@ TENHO QUE COLAR CADA CÓDIGO?
 Não. Conecte Amazon, Temu, AliExpress, eBay ou Shein uma só vez, e seus pedidos entram na lista sozinhos. Você faz login na página da própria loja, e o Peek nunca vê sua senha. Com uma conta, você também pode encaminhar o e-mail de envio para o seu endereço Peek ou deixar isso com o Claude, o ChatGPT ou o Gemini.
 
 RASTREANDO MAIS DE UMA?
-Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu iPhone e na web, em peektracker.com.
+Todas ficam numa só lista, com a próxima no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu iPhone e na web, em peektracker.com.
 
 MAIS ALGUÉM ESPERANDO POR ELA?
 Compartilhe a página da encomenda com um link. Quem abrir não precisa de app nem de conta. Embrulhe para presente, e o que tem dentro fica em segredo até ela chegar.

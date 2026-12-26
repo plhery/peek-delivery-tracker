@@ -27,7 +27,7 @@ Rastreie qualquer encomenda ou pedido: cole um código de rastreamento e o Peek 
 
 Não precisa de conta. Sem anúncios.
 
-VOU SABER QUANDO ELA SE MEXER?
+VOU SABER QUANDO ELA SE MOVER?
 Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
 
 QUANDO CHEGA DE VERDADE?
@@ -37,7 +37,7 @@ TENHO QUE COLAR CADA CÓDIGO?
 Não. Conecte Amazon, Temu, AliExpress, eBay ou Shein uma só vez, e seus pedidos entram na lista sozinhos. Você faz login na página da própria loja, e o Peek nunca vê sua senha. Com uma conta, você também pode encaminhar o e-mail de envio para o seu endereço Peek ou deixar isso com o Claude, o ChatGPT ou o Gemini.
 
 RASTREANDO MAIS DE UMA?
-Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu celular e na web, em peektracker.com.
+Todas ficam numa só lista, com a próxima no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu celular e na web, em peektracker.com.
 
 MAIS ALGUÉM ESPERANDO POR ELA?
 Compartilhe a página da encomenda com um link. Quem abrir não precisa de app nem de conta. Embrulhe para presente, e o que tem dentro fica em segredo até ela chegar.
@@ -57,4 +57,4 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então ne
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
-(2585 characters)
+(2576 characters)

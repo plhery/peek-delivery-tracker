@@ -257,7 +257,7 @@ export interface Parcel {
    * delivery round, a problem or a new label ends the hold.
    */
   returnHeld?: boolean;
-  /** Until when a returned parcel is still checked hourly, and its link can still take an alert (`return_followed_until`). */
+  /** Until when a returned parcel is still checked, and its link can still take an alert (`return_followed_until`). */
   returnFollowedUntil?: string;
   /**
    * Until when a parcel delivered by a tracking service's word alone is still checked daily, in case its carrier

@@ -373,7 +373,7 @@ export function lookStage(parcel: ParcelWithEvents): Stage | null {
 }
 
 /**
- * Whether a parcel shown as returned is still followed (`returnFollowedUntil`): the server checks it hourly for three
+ * Whether a parcel shown as returned is still followed (`returnFollowedUntil`): the server checks it for three
  * days after the return was first read, and its link can still take an alert.
  */
 export function followedReturn(parcel: Pick<Parcel, 'returnFollowedUntil'>, stage: Stage | null | undefined, now: number): boolean {

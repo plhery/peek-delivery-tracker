@@ -6555,13 +6555,14 @@ describe('TrackingSyncService', () => {
     if (!checked) await expect(service.syncPackage({ ...parcel, id: 'owned', user_id: 'a' })).resolves.toMatchObject({ checked: 1 });
   });
 
-  // Nobody waiting for an account's parcel slows none of the cadences that come before: a return read lately hourly, a
-  // number nobody has seen hourly for 6 hours after it was added, a parcel waiting for its postcode daily, one at its
-  // label for a week every 6 hours. Opening the account's apps, or turning its notifications on, puts it back on its
-  // cadence at the next run.
+  // Nobody waiting for an account's parcel slows none of the cadences that come before: a number nobody has seen hourly
+  // for 6 hours after it was added, a parcel waiting for its postcode daily, one at its label for a week every 6 hours.
+  // Opening the account's apps, or turning its notifications on, puts it back on its cadence at the next run. A return,
+  // read lately or held, is checked every 6 hours, whoever waits for it.
   it.each([
-    { name: 'returned lately', patch: { current_stage: 'returned', carrier_data: { return_followed_until: '2026-09-11T10:00:00Z' } },
-      time: '11:00:00', checked: 1 },
+    ...[['returned lately', { return_followed_until: '2026-09-11T10:00:00Z' }], ['held on its way back', { return_held: true }]].flatMap(([name, carrier_data]) =>
+      ([[undefined, '15:00:00', 0], [undefined, '16:00:00', 1], ['alert', '15:00:00', 0], ['on_screen', '15:00:00', 0], ['on_screen', '16:00:00', 1]] as const)
+        .map(([waiting, time, checked]) => ({ name: name as string, patch: { current_stage: 'returned', carrier_data } as JsonObject, waiting, time, checked }))),
     { name: 'its number unseen, added 2 hours ago', patch: { carrier: 'unknown', current_stage: 'pending', sync_status: 'waiting', created_at: '2026-09-09T09:00:00Z',
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } }, time: '11:00:00', checked: 1 },
     { name: 'waiting for its postcode', patch: { carrier: 'unknown', created_at: '2026-09-05T10:00:00Z', carrier_data: { routing: {

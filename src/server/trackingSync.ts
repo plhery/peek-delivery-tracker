@@ -307,6 +307,9 @@ const STILL_AFTER_MS = 14 * 24 * 60 * 60 * 1_000;
 const STILL_HOURS = 6;
 const STILL_STAGES: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'customs', 'out_for_delivery']);
 
+/** A parcel on its way back, whether returned lately (`followedReturn`) or held (`returnHeld`), is checked this often. */
+const RETURN_HOURS = 6;
+
 /**
  * An unsuccessful partner confirmation must not double every refresh's cost.
  * Recheck when origin history advances, the partner/reference changes, or the gap
@@ -1442,8 +1445,8 @@ function cadenceDue(
   if (archived || unconfirmedDelivery(parcel, now) || followedDelivery(parcel, now)) {
     return lastChecked < hourStart - 23 * HOUR_MS;
   }
-  // Returned lately: hourly, whoever waits for it, until `return_followed_until`.
-  if (followedReturn(parcel, now)) return lastChecked < hourStart;
+  // Returned lately: every 6 hours, whoever waits for it, until `return_followed_until`. Opening a link checks it hourly.
+  if (followedReturn(parcel, now)) return lastChecked < hourStart - (opened ? 0 : RETURN_HOURS - 1) * HOUR_MS;
   // A carrier waits for the parcel's delivery postcode, which the parcel asks the owner for, or its
   // own refuses the one stored, and nothing has answered for the parcel for a day: the providers are
   // asked daily. Adding or changing the postcode checks it at once.
@@ -1481,6 +1484,8 @@ function cadenceDue(
   if (!opened && standsStill(parcel, now) && !expectedToday(parcel, now)) {
     return lastChecked < hourStart - (STILL_HOURS - 1) * HOUR_MS;
   }
+  // Held on its way back: every 6 hours too, whoever waits for it. Opening a link checks it at its own cadence.
+  if (!opened && returnHeld(parcel)) return lastChecked < hourStart - (RETURN_HOURS - 1) * HOUR_MS;
   // An account's parcel nobody waits for: no notification or delivery email reaches anyone for it, and neither the
   // account's apps nor one of its links were opened in the last hour: every 6 hours, out for delivery too. Opening
   // the apps puts it back on its cadence at the next run.
@@ -1616,7 +1621,7 @@ function returnHeld(parcel: JsonObject): boolean {
 }
 
 /**
- * A parcel returned lately, checked hourly until `return_followed_until` (RETURN_FOLLOWED_MS): the carrier's next
+ * A parcel returned lately, still checked until `return_followed_until` (RETURN_FOLLOWED_MS): the carrier's next
  * answer may call the return off, or a scraper fix read it as another stage.
  */
 function followedReturn(parcel: JsonObject, now: Date): boolean {
@@ -4864,7 +4869,7 @@ export class TrackingSyncService {
           && directCarrier(owner) && !result.original_carrier && !showsDelivery(answerOf(owner))) carrierData.unconfirmed_delivery_until = followed;
         // A return the scans after it only carry back keeps the parcel checked (`returnHeld`).
         if (heldReturn && (values.current_stage ?? previousStage) === 'returned') carrierData.return_held = true;
-        // Any return keeps it checked hourly for a while, counted from the check that first read it (`followedReturn`).
+        // Any return keeps it checked for a while, counted from the check that first read it (`followedReturn`).
         const returnFollowed = previousStage === 'returned' ? previousData.return_followed_until
           : new Date(now.getTime() + RETURN_FOLLOWED_MS).toISOString();
         if ((values.current_stage ?? previousStage) === 'returned' && typeof returnFollowed === 'string') {

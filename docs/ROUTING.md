@@ -678,6 +678,7 @@ today (below): carriers and providers scan parcels across every time zone.
 | No new event for 48 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | Pending or registered, no new event for 7 days (from when it was added), or after 12 failed checks in a row (`consecutive_failures`), whether a source answered for it before or not, not expected today | every 6 h, whoever waits for it; opening a link checks it hourly; manual refresh still allowed |
 | Accepted, in transit, in customs or out for delivery, no new event for 14 days (from when it was added; a day without a time counts too), not expected today | every 6 h, whoever waits for it; opening a link checks it at its own cadence; manual refresh still allowed |
+| Returned lately (`return_followed_until`, below), or held on its way back (`return_held`) | every 6 h, whoever waits for it; opening a link checks it hourly, a held one at its own cadence; manual refresh still allowed |
 | Nobody waiting for it (below) | every 6 h around the clock, out for delivery too; opening the apps or a link checks it at its own cadence again; manual refresh still allowed |
 | Followed without an account, no link opened for an hour and no alert on | every 6 h; opening a link queues a check at once |
 | Without an account, filed under no carrier or one with no adapter of its own, added in the last 30 days, no link opened for a day and no alert on, once a carrier or provider answered for its number | every 6 h |
@@ -792,9 +793,8 @@ browser or phone notifications or the delivery email on and the parcel is not mu
 them, or one of the parcel's links has an alert on.
 So is someone who looked lately: for an hour after the account's apps read its parcels
 (recorded at most every five minutes) or one of the parcel's links was opened. Any other
-open parcel, a held return among them, is checked every 6 hours until it is delivered, out for
-delivery too, but for a number nobody has seen, a postcode awaited, a label without a scan for
-7 days, which keep their own cadence (table above), and a return followed for 3 days (below):
+open parcel is checked every 6 hours until it is delivered, out for delivery too, but for a number
+nobody has seen and a postcode awaited, which keep their own cadence (table above):
 nobody would hear of a new scan before they look, and a look checks it. Opening the
 apps or a link puts it back on its cadence at the next run, and so does turning its
 notifications on; turned off, it waits 6 hours from its last check. A run reads the parcels someone
@@ -902,7 +902,7 @@ checks tell their owner nothing ([ARCHITECTURE.md](ARCHITECTURE.md)). One shared
 someone who turned its link's alerts on keeps its regular cadence, as does one brought back
 to the list. Archived or not, a delivered or returned parcel is not checked, but for a
 delivery only a provider reported that the parcel's carrier did not show, checked daily for
-3 days in case the carrier disputes it (Scenarios, below), and a return, checked hourly
+3 days in case the carrier disputes it (Scenarios, below), and a return, checked every 6 hours
 (daily once archived) for 3 days after the check, or the replay of stored scans, that first
 read it (`return_followed_until`): a return read in error, or one its carrier calls off, would
 otherwise end the checks of a parcel someone waits for. A guest can turn a link's alert on

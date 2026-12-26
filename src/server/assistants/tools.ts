@@ -117,10 +117,16 @@ function scanTime(event: TrackingEvent, timeZone: string): string {
   return event.observed && DateTime.fromISO(event.occurredAt, { zone: timeZone }).toISODate() || event.occurredAt;
 }
 
+/** `now` and the parcels' estimates as the account's clock has them, for what the website reads on its device's calendar. */
+function accountClock(timeZone: string, now: number): { now: number; seen: (parcel: ParcelWithEvents) => ParcelWithEvents } {
+  const clock = readerClock(now, DateTime.fromMillis(now, { zone: timeZone }).offset);
+  return { now: clock.now, seen: (parcel) => ({ ...parcel, expectedDelivery: clock.seen(parcel.expectedDelivery) }) };
+}
+
 /** The day (YYYY-MM-DD) of the estimate the page still goes by (`liveEstimateDay`), on the account's calendar. */
 function expectedDay(parcel: ParcelWithEvents, timeZone: string, now: number): string | null {
-  const clock = readerClock(now, DateTime.fromMillis(now, { zone: timeZone }).offset);
-  return liveEstimateDay({ ...parcel, expectedDelivery: clock.seen(parcel.expectedDelivery) }, clock.now);
+  const clock = accountClock(timeZone, now);
+  return liveEstimateDay(clock.seen(parcel), clock.now);
 }
 
 /**
@@ -271,6 +277,13 @@ function deliveredTime(parcel: ParcelWithEvents): string | null {
   return latest?.stage === 'delivered' ? latest.occurredAt : null;
 }
 
+/** Parcels by the day each is expected on the account's calendar, as the website's list sorts them on its reader's. */
+function byExpectedDay(timeZone: string, now: number): (first: ParcelWithEvents, second: ParcelWithEvents) => number {
+  const clock = accountClock(timeZone, now);
+  const compare = parcelComparator('eta', clock.now);
+  return (first, second) => compare(clock.seen(first), clock.seen(second));
+}
+
 const BY_UPDATE = parcelComparator('updated');
 const ORDERS: Record<Exclude<ParcelSort, 'expected'>, (first: ParcelWithEvents, second: ParcelWithEvents) => number> = {
   // The latest delivery first; parcels not delivered follow, latest scan first.
@@ -317,7 +330,7 @@ export async function listParcels(
     .filter((parcel) => !words || parcelMatchesSearch(parcel, words)
       || [parcel.senderName, parcel.fromShop?.name].some((name) => (name ?? '').toLocaleLowerCase().includes(words))
       || noteMatches(notes.get(parcel.id), words))
-    .sort(sort === 'expected' ? parcelComparator('eta', now) : ORDERS[sort]);
+    .sort(sort === 'expected' ? byExpectedDay(reader.timeZone, now) : ORDERS[sort]);
   return {
     total: parcels.length,
     status,

@@ -117,6 +117,28 @@ class ParcelSortTests {
         }
     }
 
+    /** So do the order and Next up: ten in the evening here is tomorrow on a clock far to the east. */
+    @Test
+    fun theDayAParcelSortsByIsTheReaders() {
+        val saved = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Zurich"))
+        try {
+            val now = Instant.parse("2026-08-05T10:00:00Z")
+            // 22:00 on the 5th in Zurich, and 02:00 on the 6th.
+            val tonight = parcel("tonight", TrackingStage.InTransit, moved = "2026-08-04T07:00:00Z").copy(expectedDelivery = "2026-08-06T10:00:00+14:00")
+            val early = parcel("early", TrackingStage.InTransit, moved = "2026-08-04T09:00:00Z").copy(expectedDelivery = "2026-08-05T12:00:00-12:00")
+            assertEquals(listOf("tonight", "early"), names(ParcelOrganizer.sorted(listOf(early, tonight), ParcelSort.Eta, now)))
+            assertEquals(tonight.id, ParcelOrganizer.nextDelivery(listOf(early, tonight), now)?.id)
+            // Days without an hour are the same day everywhere.
+            val tomorrow = early.copy(expectedDelivery = "2026-08-06")
+            val today = tonight.copy(expectedDelivery = "2026-08-05")
+            assertEquals(listOf("tonight", "early"), names(ParcelOrganizer.sorted(listOf(tomorrow, today), ParcelSort.Eta, now)))
+            assertEquals(today.id, ParcelOrganizer.nextDelivery(listOf(tomorrow, today), now)?.id)
+        } finally {
+            TimeZone.setDefault(saved)
+        }
+    }
+
     @Test
     fun aParcelWithoutAScanMovedWhenItWasAdded() {
         // The web's `currentEvent(...)?.occurredAt ?? createdAt`.

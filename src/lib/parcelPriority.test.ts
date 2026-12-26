@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { expectedDeliveryDay, nextPriorityParcel, parcelAttention, parcelOnDeliveryRound, prioritizeActiveParcels } from './parcelPriority';
+import { compareParcelPriority, expectedDeliveryDay, nextPriorityParcel, parcelAttention, parcelOnDeliveryRound, prioritizeActiveParcels } from './parcelPriority';
 import type { ParcelWithEvents, Stage } from '../types';
 
 const NOW = new Date(2026, 7, 5, 12).getTime();
@@ -87,6 +87,19 @@ describe('parcel priority', () => {
     const tomorrow = { ...parcel('tomorrow'), expectedDelivery: '2026-08-06' };
     expect(nextPriorityParcel([late, tomorrow], NOW)?.id).toBe('tomorrow');
     expect(prioritizeActiveParcels([late, tomorrow], NOW).onTheWay.map((item) => item.id)).toEqual(['tomorrow', 'late']);
+  });
+
+  it('takes the day an estimate falls on for its reader, whichever day its carrier wrote', () => {
+    // Late this evening here, which is tomorrow already on the clock its carrier wrote it with.
+    const tonight = { ...parcel('tonight', 'in_transit', '2026-08-05T07:00:00Z'), expectedDelivery: `${new Date(new Date(2026, 7, 5, 22).getTime() + 14 * 3_600_000).toISOString().slice(0, 19)}+14:00` };
+    // Early tomorrow here, which is still today on the clock its carrier wrote it with.
+    const early = { ...parcel('early', 'in_transit', '2026-08-05T09:00:00Z'), expectedDelivery: `${new Date(new Date(2026, 7, 6, 2).getTime() - 12 * 3_600_000).toISOString().slice(0, 19)}-12:00` };
+    expect([tonight, early].map((item) => expectedDeliveryDay(item.expectedDelivery))).toEqual(['2026-08-06', '2026-08-05']);
+    expect(nextPriorityParcel([early, tonight], NOW)?.id).toBe('tonight');
+    expect([early, tonight].sort((first, second) => compareParcelPriority(first, second, NOW)).map(({ id }) => id)).toEqual(['tonight', 'early']);
+    // Days without an hour are the same day everywhere.
+    const today = { ...tonight, id: 'today', expectedDelivery: '2026-08-05' };
+    expect(nextPriorityParcel([{ ...early, expectedDelivery: '2026-08-06' }, today], NOW)?.id).toBe('today');
   });
 
   it('prefers a parcel whose route can be drawn when two are due the same day', () => {

@@ -864,6 +864,7 @@ extension Parcel {
 
     private static let expectedDayPattern = try? NSRegularExpression(pattern: "^(\\d{4}-\\d{2}-\\d{2})(?:$|[ T])")
 
+    /// The day a carrier's estimate names, as it wrote it. The reader's own comes from `liveEstimate`.
     var expectedDayKey: String? {
         guard let expectedDelivery = expectedDelivery?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
         let range = NSRange(expectedDelivery.startIndex..., in: expectedDelivery)
@@ -1355,16 +1356,19 @@ enum ParcelOrganizer {
         return sorted(matching, by: sort, now: now, catalog: catalog)
     }
 
-    /// Whether a parcel comes today: the day its card expects it (`Parcel.liveEstimate`) is today, or it is on today's
-    /// round, whichever day its estimate named.
+    /// The day a parcel's card expects it (`Parcel.liveEstimate`), where the reader is. Nil once that day has passed.
+    private static func expectedDay(_ parcel: Parcel, now: Date) -> String? {
+        parcel.liveEstimate(now: now).map { dayKey($0.date) }
+    }
+
+    /// Whether a parcel comes today: its card expects it today, or it is on today's round, whichever day its estimate named.
     private static func comesToday(_ parcel: Parcel, now: Date) -> Bool {
-        parcel.liveEstimate(now: now).map { Calendar.current.isDate($0.date, inSameDayAs: now) } == true || parcel.isOnDeliveryRound(now: now)
+        expectedDay(parcel, now: now) == dayKey(now) || parcel.isOnDeliveryRound(now: now)
     }
 
     /// Reads each parcel's sort fields once, instead of twice per comparison.
     static func sorted(_ parcels: [Parcel], by sort: ParcelSort, now: Date = Date(), catalog: CarrierCatalog = .shared) -> [Parcel] {
-        let today = dayKey(now)
-        return parcels.map { SortKey($0, sort: sort, today: today, catalog: catalog) }
+        parcels.map { SortKey($0, sort: sort, now: now, catalog: catalog) }
             .sorted { $0.precedes($1) }
             .map(\.parcel)
     }
@@ -1380,11 +1384,11 @@ enum ParcelOrganizer {
         }
         func urgency(_ parcel: Parcel) -> Int {
             if parcel.currentStage == .readyForPickup { return 0 }
-            return parcel.currentStage == .outForDelivery || parcel.expectedDayKey == today ? 1 : 2
+            return parcel.currentStage == .outForDelivery || expectedDay(parcel, now: now) == today ? 1 : 2
         }
         let next = candidates
             .map { (urgency: urgency($0), placed: $0.trackingEvents.contains { $0.place != nil },
-                    key: SortKey($0, sort: .standard, today: today, catalog: .shared)) }
+                    key: SortKey($0, sort: .standard, now: now, catalog: .shared)) }
             .min { left, right in
                 if left.urgency != right.urgency { return left.urgency < right.urgency }
                 // Next up draws the parcel's route: of two due the same day, the one with places to draw goes first.
@@ -1415,15 +1419,15 @@ enum ParcelOrganizer {
     private struct SortKey {
         let parcel: Parcel
         let sort: ParcelSort
-        /// The day the parcel is expected. None comes last, and so does one before `today`, which the card no longer shows.
+        /// The day the parcel is expected (`expectedDay`). None comes last, and so does one that has passed.
         let expected: String
         let updated: String
         let carrierName: String
 
-        init(_ parcel: Parcel, sort: ParcelSort, today: String, catalog: CarrierCatalog) {
+        init(_ parcel: Parcel, sort: ParcelSort, now: Date, catalog: CarrierCatalog) {
             self.parcel = parcel
             self.sort = sort
-            expected = sort == .eta ? parcel.expectedDayKey.flatMap { $0 < today ? nil : $0 } ?? "9999-99-99" : ""
+            expected = sort == .eta ? expectedDay(parcel, now: now) ?? "9999-99-99" : ""
             updated = sort == .eta || sort == .updated
                 ? parcel.currentEvent?.occurredAt ?? parcel.createdAt
                 : ""

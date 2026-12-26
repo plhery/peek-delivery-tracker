@@ -147,7 +147,7 @@ describe('parcel view', () => {
     scanned.expectedDelivery = '2026-08-08';
     const unscanned = { ...parcel('unscanned', 'in_transit'), createdAt: '2026-08-04T09:00:00Z', events: [], expectedDelivery: '2026-08-08' };
 
-    expect([scanned, unscanned].sort(parcelComparator('eta')).map((item) => item.id)).toEqual(['unscanned', 'scanned']);
+    expect([scanned, unscanned].sort(parcelComparator('eta', NOW)).map((item) => item.id)).toEqual(['unscanned', 'scanned']);
   });
 
   it('falls back to the name for the same day and the same move', () => {
@@ -158,7 +158,7 @@ describe('parcel view', () => {
       item.expectedDelivery = '2026-08-08';
     }
 
-    expect([bravo, alpha].sort(parcelComparator('eta')).map((item) => item.id)).toEqual(['alpha', 'bravo']);
+    expect([bravo, alpha].sort(parcelComparator('eta', NOW)).map((item) => item.id)).toEqual(['alpha', 'bravo']);
   });
 
   it('orders archived parcels by their latest completion, newest first', () => {

@@ -100,10 +100,10 @@ export function sortPastParcels(
   });
 }
 
-/** With `now`, an expected day that had passed by then sorts as none (`compareParcelPriority`). */
+/** By expected day, the order is the one at `now` (`compareParcelPriority`). */
 export function parcelComparator(
   sort: ParcelSort,
-  now?: number,
+  now = Date.now(),
 ): (first: ParcelWithEvents, second: ParcelWithEvents) => number {
   return (first, second) => {
     let compared = 0;

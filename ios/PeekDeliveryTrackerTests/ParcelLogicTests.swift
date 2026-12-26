@@ -3085,6 +3085,28 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(listed.map(\.label), ["due", "undated", "passed"])
     }
 
+    /// An estimate given as an hour sorts, and is Next up, by the day it falls on here, whichever day its carrier wrote.
+    func testTheDayAParcelSortsByIsTheReaders() throws {
+        let now = ISO8601DateFormatter().date(from: "2026-08-05T12:00:00Z")!
+        let today = Calendar.current.startOfDay(for: now)
+        func written(_ hours: Double, east: Int) throws -> String {
+            let formatter = ISO8601DateFormatter()
+            formatter.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: east * 3_600))
+            return formatter.string(from: today.addingTimeInterval(hours * 3_600))
+        }
+        // Ten this evening is tomorrow on a clock far to the east, and two tomorrow morning still today far to the west.
+        let tonight = sortParcel("tonight", moved: "2026-08-04T07:00:00Z", expected: try written(22, east: 14))
+        let early = sortParcel("early", moved: "2026-08-04T09:00:00Z", expected: try written(26, east: -12))
+        XCTAssertEqual([tonight, early].map(\.expectedDayKey), [ParcelOrganizer.dayKey(today.addingTimeInterval(36 * 3_600)), ParcelOrganizer.dayKey(now)])
+        XCTAssertEqual(ParcelOrganizer.sorted([early, tonight], by: .eta, now: now).map(\.label), ["tonight", "early"])
+        XCTAssertEqual(ParcelOrganizer.nextDelivery(from: [early, tonight], now: now)?.label, "tonight")
+        // Days without an hour are the same day everywhere.
+        let dated = [sortParcel("tomorrow", moved: "2026-08-04T09:00:00Z", expected: ParcelOrganizer.dayKey(today.addingTimeInterval(36 * 3_600))),
+                     sortParcel("today", moved: "2026-08-04T07:00:00Z", expected: ParcelOrganizer.dayKey(now))]
+        XCTAssertEqual(ParcelOrganizer.sorted(dated, by: .eta, now: now).map(\.label), ["today", "tomorrow"])
+        XCTAssertEqual(ParcelOrganizer.nextDelivery(from: dated, now: now)?.label, "today")
+    }
+
     func testArrivingTodayAsAFilterKeepsWhatIsOnTodaysRound() throws {
         let now = ISO8601DateFormatter().date(from: "2026-08-05T12:00:00Z")!
         var out = sortParcel("out", moved: "2026-08-05T06:00:00Z", expected: "2026-08-07")

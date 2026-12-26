@@ -31,6 +31,7 @@ function dateKey(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** The day a carrier's estimate names, as it wrote it. The reader's own is `liveEstimateDay`. */
 export function expectedDeliveryDay(value: string | undefined): string | null {
   const match = /^(\d{4}-\d{2}-\d{2})(?:$|[ T])/.exec(value?.trim() ?? '');
   return match?.[1] ?? null;
@@ -86,19 +87,18 @@ export function parcelAttention(
 }
 
 /**
- * The expected day a parcel sorts by, soonest first. No day comes last, and so does one that had passed at `now`: a
- * carrier may still name it, and the reader is no longer shown it.
+ * The day a parcel sorts by, soonest first: the one its page expects it (`liveEstimateDay`), on this device's calendar,
+ * as `parcelArrivesToday` reads it. No day comes last, and so does one that had passed at `now`: a carrier may still name
+ * it, and the reader is no longer shown it.
  */
-function sortDay(parcel: ParcelWithEvents, now?: number): string {
-  const day = expectedDeliveryDay(parcel.expectedDelivery);
-  return day && (now === undefined || day >= dateKey(new Date(now))) ? day : '9999-99-99';
+function sortDay(parcel: ParcelWithEvents, now: number): string {
+  return liveEstimateDay(parcel, now) ?? '9999-99-99';
 }
 
-/** Without `now`, a passed day counts as any other. */
 export function compareParcelPriority(
   first: ParcelWithEvents,
   second: ParcelWithEvents,
-  now?: number,
+  now: number,
 ): number {
   const firstDay = sortDay(first, now);
   const secondDay = sortDay(second, now);
@@ -168,7 +168,7 @@ export function nextPriorityParcel(parcels: ParcelWithEvents[], now = Date.now()
   const urgency = (parcel: ParcelWithEvents) => {
     if (currentStage(parcel.events, parcel.returnHeld) === 'ready_for_pickup') return 0;
     return currentStage(parcel.events, parcel.returnHeld) === 'out_for_delivery'
-      || expectedDeliveryDay(parcel.expectedDelivery) === today ? 1 : 2;
+      || liveEstimateDay(parcel, now) === today ? 1 : 2;
   };
   // Next up draws the parcel's route: of two due the same day, the one with places to draw goes first.
   const unplaced = (parcel: ParcelWithEvents) => parcel.events.some((event) => event.place) ? 0 : 1;

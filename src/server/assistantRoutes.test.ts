@@ -902,6 +902,12 @@ describe('the MCP endpoint', () => {
     expect(await ids({ status: 'today' })).toEqual([22]);
     expect(await ids({ status: 'week' })).toEqual([22, 23]);
     expect(await ids({ status: 'today', timeZone: 'Europe/Zurich' })).toEqual([21]);
+    // They are sorted by the same days: 07:00 on the 19th in Tokyo is 23:00 on the 18th in Zurich.
+    vi.mocked(service.listAccountPackages).mockResolvedValue([
+      stored(24, 'in_transit', { expected: '2026-11-19' }), stored(25, 'in_transit', { expected: '2026-11-19T07:00:00+09:00', latest: ago(9) }),
+    ]);
+    expect(await ids({ timeZone: 'Europe/Zurich' })).toEqual([25, 24]);
+    expect(await ids({ timeZone: 'Pacific/Auckland' })).toEqual([24, 25]);
     expect((await call(secret, 'list_parcels', { status: 'today', timeZone: 'Mars/Olympus' })).result).toMatchObject({
       isError: true, content: [{ text: expect.stringContaining('timezone') }],
     });

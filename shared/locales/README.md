@@ -17,11 +17,8 @@ all web and iOS copy.
   app shows that names the iPhone, an Apple app or the iPhone's Home Screen without one.
 
 **Tone.** Informal and concise. Spanish and `pt` are the European variants; Portuguese
-pages and emails declare `pt-PT`. In Portuguese the tracked parcel is always *encomenda*
-(feminine, so its adjectives and pronouns agree); *envio* only means sending, as in *e-mail
-de envio*. It is *pronta para levantamento* at a *ponto de levantamento* and *levantada* by
-the recipient, while a carrier *recolhe* it from the sender; Peek sends *notificações*.
-Passport collectibles are postage stamps (sellos, selos, znaczki, марки, 邮票).
+pages and emails declare `pt-PT`. Passport collectibles are postage stamps (sellos, selos, znaczki,
+марки, 邮票).
 
 - **German** says *du*, lowercase, and *ihr* only to two friends together; the spelling is Germany's (ß).
   A *Paket* has a *Sendungsnummer* and is collected at an *Abholstelle* (not *Abholort*) or from a
@@ -47,6 +44,13 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   ahead its *tabella di marcia*. A parcel sent back is *restituito*; *reso* is what goes back to a shop.
   Peek *avvisa*, sends *notifiche* and does a *controllo* (*verifica* only proves something). The reader
   *accede* to an *account*.
+- **European Portuguese** (`pt`) says *tu*. The tracked parcel is always *encomenda* (feminine, so its
+  adjectives and pronouns agree); *envio* only means sending, as in *e-mail de envio*, and an order is a
+  *pedido*. It has a *número de seguimento*, is *pronta para levantamento* at a *ponto de levantamento* or in a
+  *cacifo*, and *levantada* by the reader, while a carrier *recolhe* it from the sender. A scan is a *registo*,
+  the company a *transportadora* (the *estafeta* is the person), a parcel on its round *em distribuição*, a
+  carrier's steps written ahead its *calendário previsto*. Shops are *as lojas onde compras*, as *as tuas lojas*
+  are ones you run. Peek sends *notificações*.
 - **Brazilian Portuguese** (`pt-br`) says *você*. The parcel is an *encomenda* with a *código
   de rastreamento* (not *número*), ready for *retirada* at a *ponto de retirada* or in a *locker*; a scan is
   a *movimentação*, a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*),

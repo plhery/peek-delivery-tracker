@@ -18,7 +18,7 @@ import { localizedDeliveryWindow, stageLabel, useI18n, type MessageKey } from '.
 import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
 import { notScannedLine } from '../lib/notScanned';
 import { useNotScannedShown } from '../lib/notScannedShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
@@ -62,6 +62,7 @@ import { Leave, Shell } from './parcel/Frame';
 import { AccountRow, AddToDeliveries, KeepSheet, PassportTeaser } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
 import { cardCheck, cardNotes, mayBeShopOrder, parcelCard } from './parcel/parcelCard';
+import { returnReasonLine } from './parcel/returnReasonLine';
 import { PhoneDigitsMore, PostcodeMore } from './parcel/ShowsMore';
 import { postcodeRequest, type PostcodeRequest } from './parcel/postcodeRequest';
 import { RouteMap } from './parcel/RouteMap';
@@ -218,7 +219,9 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   }, wording);
   const unscanned = notScannedLine(parcel, now);
   useNotScannedShown(parcel.id, unscanned && cardLines.includes(t(unscanned.key, { carrier: displayed.name })) ? unscanned.reason : null);
-  const notes = cardLines.map((note) => typeof note === 'string' ? note : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
+  useReturnReasonShown(parcel.id, cardLines.some((note) => typeof note === 'object' && 'reason' in note));
+  const notes = cardLines.map((note) => typeof note === 'string' ? note : 'reason' in note ? returnReasonLine(note.reason, { t, locale, languageTag, now })
+    : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);
 
   // The reveal's last beat: the parcel's own link, offered once the card has settled.
   const [word, setWord] = useState<Word | null>(null);

@@ -29,6 +29,11 @@ export function useStepNameShown(parcelId: string, shown: boolean): void {
   useShownToday('parcel-step-name-shown', parcelId, shown);
 }
 
+/** Counts `parcel-return-reason-shown` when a parcel's page says why it goes or went back to its sender (`returnReason`). */
+export function useReturnReasonShown(parcelId: string, shown: boolean): void {
+  useShownToday('parcel-return-reason-shown', parcelId, shown);
+}
+
 /** Counts `carrier-refusal-shown` when a card or a parcel's page says its carrier can't be checked (`carrierTrouble`). */
 export function useRefusalShown(parcelId: string, shown: boolean): void {
   useShownToday('carrier-refusal-shown', parcelId, shown);

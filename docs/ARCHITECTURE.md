@@ -2072,6 +2072,13 @@ number, which no carrier tracks.
   pickup point" in place of "Out for delivery"; its stage, its place among the parcels and how often it is checked stay the same. A
   carrier that takes every parcel to a shop without saying so, or words that leave the way open, say "Out for delivery", as
   does the next day's round until it says so itself ([`roundToPoint.ts`](../src/server/roundToPoint.ts)).
+- **Why a parcel goes back**: a parcel on its way back, sent back or returned is served with the scan of the last problem
+  before the return began (`return_reason_scan`): a failed delivery, a refusal, a wrong address, a pickup nobody made in
+  time, a return somebody asked for; by its stage, its common scan or the carrier's own sentence. Its page writes that
+  scan's day and words under the status. A failed delivery gives way to a refusal before it on the same visit, and one
+  without a cause to any cause named there. Nothing is guessed: none where it only announces another attempt, none after a later delivery round or wait at a pickup point,
+  whose end the carrier doesn't tell, nor where the newest scan or the return's own, quoted on the page, says it
+  ([`returnReason.ts`](../src/server/returnReason.ts)).
 - **A detail its carrier needs**: a parcel without a scan whose carrier shows nothing before its owner gives the delivery
   postcode (`routing.input_needed`) or the last digits of a phone (the catalog's `phoneDigits`) is served with `needs_detail`:
   the web, the apps and the assistants say "Delivery postcode needed" or "Phone digits needed" as its status, in place of

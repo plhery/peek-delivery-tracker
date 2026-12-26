@@ -1057,6 +1057,24 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 
+  it('says why it goes back under its status, by the last problem before the return, to a link’s viewer too', async () => {
+    const missed = scan('failed_attempt', 72, 'Zustellversuch: Empfänger nicht angetroffen', { template: { id: 'recipient_absent', language: 'de' } });
+    const back = scan('exception', 60, 'Wird zurückgesendet');
+    const events = [scan('registered', 90), missed, back, scan('in_transit', 2, 'Arrived at the terminal')];
+    const reason = () => [...card().querySelectorAll('.peekp-card__note')].map((note) => note.textContent);
+    for (const owner of [true, false]) {
+      await shown(view(events, { returnScan: back.id, returnReasonScan: missed.id }, owner));
+      expect(reason()).toEqual([expect.stringMatching(/^\S.*\d.* · Delivery attempted, recipient absent$/)]);
+      expect(card().querySelector('.peekp-card__detail')!.compareDocumentPosition(card().querySelector('.peekp-card__note')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      cleanup();
+    }
+    await shown(view([...events, scan('returned', 1)], { returnReasonScan: missed.id }));
+    expect(reason()).toEqual([expect.stringMatching(/ · Delivery attempted, recipient absent$/)]);
+    cleanup();
+    await shown(view(events, { returnScan: back.id }));
+    expect(reason()).toEqual([]);
+  });
+
   it('names the carrier that takes it back by the scan that tells of the return, under way, over and held', async () => {
     const refused = scan('exception', 30, 'Refused by the recipient', { carrier: 'la-poste' });
     await shown(view([...journey.slice(0, 2), refused, scan('in_transit', 2, 'Arrived at the terminal')], { returnScan: refused.id }));

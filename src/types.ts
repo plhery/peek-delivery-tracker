@@ -134,6 +134,8 @@ export interface Parcel {
    * sentBack.ts): the apps say "Sent back" (`wasSentBack`, stages.ts).
    */
   sentBack?: boolean;
+  /** The scan that says why the parcel goes or went back to its sender, where its pages don't say it already (`return_reason_scan`, returnReason.ts). */
+  returnReasonScan?: string;
   /**
    * The round the parcel is out on goes to a shop or a locker, as its carrier says (`round_to_pickup_point`,
    * roundToPoint.ts): the apps say "On its way to the pickup point" (`goesToPickupPoint`, stages.ts).

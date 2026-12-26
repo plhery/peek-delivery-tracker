@@ -30,6 +30,7 @@ import { waitingScan } from './longWait';
 import { returnScan } from './returnInProgress';
 import { roundToPoint } from './roundToPoint';
 import { neededDetail, postcodeFindsNothing } from './neededDetail';
+import { returnReason } from './returnReason';
 import { servedSentBack } from './sentBack';
 import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
 import { RETURN_STATE } from './returnState';
@@ -856,7 +857,7 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * waits (`waiting_scan`, longWait.ts), and when that point is open (`pickup_hours`, pickupHours.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
  * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
- * (`sent_back`, sentBack.ts), one whose carrier waits for the right address says so, with who can give
+ * (`sent_back`, sentBack.ts), either of them or one returned names the scan that says why (`return_reason_scan`, returnReason.ts), one whose carrier waits for the right address says so, with who can give
  * it (`delivery_request`, deliveryRequest.ts), one that shows nothing before its owner gives a detail its carrier needs
  * names it (`needs_detail`, neededDetail.ts), its import charges link the page to pay them only on the carrier's own
  * site while they are owed (`withPaymentPage`),
@@ -889,6 +890,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const refusal = marked || outage ? null : servedCarrierRefusal(row, shown, { storedLink });
   const back = marked ? null : returnScan(served, shown);
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
+  const why = back || sentBack || answered.current_stage === 'returned' ? returnReason(served, shown, back) : null;
   const needed = marked ? null : neededDetail(row, answered.current_stage);
   const pickupAsk = !marked && !back && !sentBack && servedPickupAsk(answered);
   const refusedPostcode = !marked && postcodeFindsNothing(row, answered.current_stage) ? withRefusedPostcode(served) : null;
@@ -907,14 +909,14 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
     ...pickupAsk ? { pickup_postcode_asked: true } : {}, ...refusedPostcode,
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
-    ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
+    ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {}, ...why ? { return_reason_scan: why } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }
 

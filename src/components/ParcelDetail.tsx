@@ -12,8 +12,9 @@ import { useHouseNumberShown } from '../lib/houseNumberAsk';
 import { announcedLong, goneQuiet, notScannedLine } from '../lib/notScanned';
 import { useNotScannedShown } from '../lib/notScannedShown';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
-import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
 import { usePostcodeRefusedShown } from '../lib/postcodeRefusedShown';
+import { returnReason } from '../lib/returnReason';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -121,6 +122,7 @@ import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
 import { capitalized, estimateLine, longWaitLine, returningSince } from '../peek/parcel/summary';
+import { returnReasonLine } from '../peek/parcel/returnReasonLine';
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
@@ -342,6 +344,8 @@ export function ParcelDetail({
   useLongWaitShown(parcel.id, longWait !== null);
   useReturningShown(parcel);
   useRefusalShown(parcel.id, outage?.refused === true);
+  const reason = returnReason(parcel);
+  useReturnReasonShown(parcel.id, reason !== null);
   const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
@@ -999,6 +1003,7 @@ export function ParcelDetail({
               : <>{estimateLine(parcel, estimate!, { t, languageTag, use24HourTime }, true)}{doubt.mark}</>}
           </p>
         )}
+        {reason && <p className="detail__arrival">{returnReasonLine(reason, { t, locale, languageTag })}</p>}
         {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
         {longWait && <p className="detail__arrival">{longWait}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}

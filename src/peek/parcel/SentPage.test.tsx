@@ -28,7 +28,9 @@ const sent = (view: ParcelLinkView, locale: Locale = 'en', doubted = false) => s
   t: (key, variables) => translateMessage(locale, key, variables, messages[locale]), locale, languageTag: languageTags[locale], now: Date.now(), doubted: () => doubted,
 });
 
-const CASES = Object.entries(JOURNEYS).flatMap(([journeyName, stages], row) => Object.entries(PARCELS).map(([parcelName, parcel], column) => {
+/** Why a parcel goes back is in a scan's words, which only the whole page has: its start leaves it (`EarlyParcel`). */
+const WITH_WHY = { ...PARCELS, 'on its way back, with why': { returnScan: 'event-1', returnReasonScan: 'event-0' } };
+const CASES = Object.entries(JOURNEYS).flatMap(([journeyName, stages], row) => Object.entries(WITH_WHY).map(([parcelName, parcel], column) => {
   const turn = row + column;
   const view = testView({ owner: false, parcel: { checkedAt: ago(.1), lastSyncedAt: ago(.1), createdAt: ago(200), ...parcel, fromShop: undefined } });
   view.parcel.events = journey(stages, turn % 2 === 0, turn % 5 === 0);
@@ -140,6 +142,16 @@ describe('the card the server sends with a parcel’s page', () => {
     const view = testView({ owner: false, parcel: { checkedAt: ago(.1), lastSyncedAt: ago(.1), expectedDelivery: day(3) } });
     expect(sent(view)!.faces[0].detail).toMatch(/^Expected: /);
     for (const { detail } of sent(view, 'en', true)!.faces) expect(detail).toEqual({ shape: 'nnnnnnnn: nnn 00 nnn' });
+  });
+
+  it('leaves room for why a parcel goes back, without its scan’s words', () => {
+    const view = testView({ owner: false, stages: ['registered', 'failed_attempt', 'exception'], parcel: { checkedAt: ago(.1), lastSyncedAt: ago(.1) } });
+    const [, missed, back] = view.parcel.events;
+    Object.assign(missed!, { description: 'Not delivered: nobody home' });
+    Object.assign(view.parcel, { returnScan: back!.id, returnReasonScan: missed!.id });
+    const card = sent(view)!;
+    expect(card.faces[0]!.notes).toEqual([{ shape: expect.stringMatching(/ · nnn nnnnnnnnn: nnnnnn nnnn$/) }]);
+    expect(JSON.stringify(card)).not.toContain('nobody');
   });
 
   it('is written for no one where the page says more than a stranger’s card', () => {

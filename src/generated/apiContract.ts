@@ -166675,6 +166675,7 @@ export interface ApiPackageRow {
   "return_scan"?: string;
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;
+  "return_reason_scan"?: string;
   "sent_back"?: boolean;
   "round_to_pickup_point"?: boolean;
   "delivery_round_ends_at"?: string;
@@ -167289,6 +167290,7 @@ export interface ApiPublicPackage {
   "return_scan"?: string;
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;
+  "return_reason_scan"?: string;
   "sent_back"?: boolean;
   "round_to_pickup_point"?: boolean;
   "delivery_round_ends_at"?: string;

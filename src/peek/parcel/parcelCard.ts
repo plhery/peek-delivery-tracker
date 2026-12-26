@@ -11,7 +11,8 @@ import {
   awaitedDetail, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep,
 } from '../../lib/parcelStatus';
 import { currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
-import type { CarrierId } from '../../types';
+import type { CarrierId, TrackingEvent } from '../../types';
+import { returnReason } from '../../lib/returnReason';
 import { isWrappedGift, maskedNumber, type ParcelLinkView } from '../linkModel';
 import type { ParcelLinkState } from '../useParcelLink';
 import { forgetDate, giftArrival, giftDelivered, journeyEndedBefore, longWaitLine, parcelDetail, parcelFlag, parcelHeadline, parcelStage, previousEstimateLine, type Wording } from './summary';
@@ -125,6 +126,12 @@ export function mayBeShopOrder(parcel: ParcelLinkView['parcel']): boolean {
   return parcel.carrier === 'aliexpress' && parcelIsUnannounced(parcel) && /^[0-9]{16}$/.test(parcel.trackingNumber);
 }
 
+/** The line that says why a parcel goes back: its scan, whose words in the reader's language the page's start doesn't have
+ * (`returnReasonLine`). */
+export interface ReasonLine {
+  reason: TrackingEvent;
+}
+
 /**
  * The lines under the card's status. `unknownNote` is the one for a number no carrier was found for yet, and `orderNote`
  * the one for a shop's order number filed under the shop itself, which no scan will come for.
@@ -134,7 +141,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
   previousEstimate: string | null;
   unknownNote: () => string;
   orderNote?: string | null;
-}, wording: PageWording): (string | EstimatesLine)[] {
+}, wording: PageWording): (string | EstimatesLine | ReasonLine)[] {
   const { parcel } = view;
   const { t, locale, now } = wording;
   const { stage, wrapped, present, displayed, carrierKnown, placeholder, writtenOnly, writtenStep, flagSaysWritten, deliveryNote } = card;
@@ -144,7 +151,9 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
   // No scan yet: when the first one comes, or that the sender still has it, that it was announced or not found. A
   // carrier that wrote the rest of its timeline ahead has a line in the history that says the rest are predictions.
   const unscanned = notScannedLine(parcel, now);
+  const reason = returnReason(parcel);
   return [
+    reason && { reason },
     previousEstimateLine(previousEstimate, parcel, wording),
     deliveryNote,
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
@@ -166,18 +175,21 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
       : unscanned ? t(unscanned.key, { carrier: displayed.name })
         : scheduledDelivery(parcel, stage) ? { estimates: displayed.id }
           : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: scanCarrier(returnTold(parcel), displayed, locale).name }) : null,
-  ].filter((note) => !!note) as (string | EstimatesLine)[];
+  ].filter((note) => !!note) as (string | EstimatesLine | ReasonLine)[];
 }
 
 /**
  * The card where all its lines are text, for whoever draws it with less than the whole page: the page's first part
  * (`EarlyParcel`), and the server (`sentCard`). Null for one that needs more: a gift, a number without a carrier or that
- * may be a shop's order number, and a line with a carrier's help page in it.
+ * may be a shop's order number, a line with a carrier's help page in it, and why a parcel goes back where the caller has
+ * no words for its scan (`reasonLine`).
  */
-export function plainCard(page: Parameters<typeof parcelCard>[0], { checking, previousEstimate }: Pick<ParcelLinkState, 'checking' | 'previousEstimate'>, wording: PageWording) {
+export function plainCard(page: Parameters<typeof parcelCard>[0], { checking, previousEstimate }: Pick<ParcelLinkState, 'checking' | 'previousEstimate'>, wording: PageWording,
+  reasonLine?: (scan: TrackingEvent) => string) {
   const card = parcelCard(page, wording);
   if (card.present || !card.carrierKnown || mayBeShopOrder(page.view.parcel)) return null;
-  const notes = cardNotes(page.view, card, { checking, previousEstimate, unknownNote: () => '' }, wording);
+  const notes = cardNotes(page.view, card, { checking, previousEstimate, unknownNote: () => '' }, wording)
+    .map((note) => typeof note === 'object' && 'reason' in note && reasonLine ? reasonLine(note.reason) : note);
   const lines = notes.filter((note) => typeof note === 'string');
   return lines.length === notes.length ? { ...card, notes: lines } : null;
 }

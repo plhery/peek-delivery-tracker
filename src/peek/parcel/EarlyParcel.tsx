@@ -24,8 +24,8 @@ interface EarlyPage {
 
 /**
  * The card as the whole page will draw it, or null for a page that needs more than its start holds: a carrier Peek has
- * no page for, a number without a carrier, a gift, the sample, a line with a carrier's help page in it, Peek AI's "?",
- * and whatever a read that failed changes.
+ * no page for, a number without a carrier, a gift, the sample, a line with a carrier's help page in it, one in a scan's
+ * words (`ReasonLine`), Peek AI's "?", and whatever a read that failed changes.
  */
 function earlyCard({ linkId, state, view }: Pick<EarlyPage, 'linkId' | 'state' | 'view'>, screen: { offline: boolean; wide: boolean }, wording: PageWording) {
   const { parcel } = view;

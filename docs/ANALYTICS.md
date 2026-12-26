@@ -126,9 +126,10 @@ are virtual names, never real URLs.
   `parcel-step-name-shown` the same way. The dashboard's "Step's name above a scan in another language" table counts, per
   platform, the sessions that then opened the carrier's page or told Peek that something is wrong.
   A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way, and one its
-  carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. The dashboard's "Return
-  in progress and Sent back" table counts, for each, the sessions and parcels it showed for, and the sessions that then
-  opened the carrier's link or help page.
+  carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. A page that says why it
+  goes or went back, with the scan of the problem before the return ("Fri 12 Dec · Delivery attempted, recipient
+  absent"), counts `parcel-return-reason-shown`. The dashboard's "Return in progress, Sent back and why" table counts, for
+  each, the sessions and parcels it showed for, and the sessions that then opened the carrier's link or help page.
   A parcel whose carrier refuses every check, or that parcel's ("Can't check Speedy right now"), counts
   `carrier-refusal-shown` the same way, and the link to the carrier's page counts `parcel-carrier-link` with `refusal` as
   `reason`. The dashboard's "Can't check the carrier right now" table counts the sessions and parcels it showed for, and

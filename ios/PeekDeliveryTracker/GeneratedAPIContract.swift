@@ -11496,6 +11496,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         returnScan: UUID? = nil,
         latestNotice: UUID? = nil,
         needsDetail: NeededDetail? = nil,
+        returnReasonScan: UUID? = nil,
         sentBack: Bool? = nil,
         roundToPickupPoint: Bool? = nil,
         deliveryRoundEndsAt: String? = nil,
@@ -11554,6 +11555,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
             returnScan: returnScan,
             latestNotice: latestNotice,
             needsDetail: needsDetail,
+            returnReasonScan: returnReasonScan,
             sentBack: sentBack,
             roundToPickupPoint: roundToPickupPoint,
             deliveryRoundEndsAt: deliveryRoundEndsAt,
@@ -11678,6 +11680,10 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var needsDetail: NeededDetail? {
         get { box.fields.needsDetail }
         set { change { $0.needsDetail = newValue } }
+    }
+    var returnReasonScan: UUID? {
+        get { box.fields.returnReasonScan }
+        set { change { $0.returnReasonScan = newValue } }
     }
     var sentBack: Bool? {
         get { box.fields.sentBack }
@@ -11852,6 +11858,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var needsDetail: NeededDetail? = nil
+    var returnReasonScan: UUID? = nil
     var sentBack: Bool? = nil
     var roundToPickupPoint: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
@@ -11910,6 +11917,7 @@ private struct ParcelFields: Codable, Equatable, Hashable, Sendable {
         case returnScan
         case latestNotice
         case needsDetail
+        case returnReasonScan
         case sentBack
         case roundToPickupPoint
         case deliveryRoundEndsAt
@@ -12701,6 +12709,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var returnScan: UUID? = nil
     var latestNotice: UUID? = nil
     var needsDetail: NeededDetail? = nil
+    var returnReasonScan: UUID? = nil
     var sentBack: Bool? = nil
     var roundToPickupPoint: Bool? = nil
     var deliveryRoundEndsAt: String? = nil
@@ -12747,6 +12756,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case returnScan
         case latestNotice
         case needsDetail
+        case returnReasonScan
         case sentBack
         case roundToPickupPoint
         case deliveryRoundEndsAt
@@ -14111,6 +14121,7 @@ extension ParcelFields {
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         needsDetail = try? values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)
+        returnReasonScan = try values.decodeIfPresent(UUID.self, forKey: .returnReasonScan)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         roundToPickupPoint = try values.decodeIfPresent(Bool.self, forKey: .roundToPickupPoint)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
@@ -14221,6 +14232,7 @@ extension PublicPackage {
         returnScan = try values.decodeIfPresent(UUID.self, forKey: .returnScan)
         latestNotice = try values.decodeIfPresent(UUID.self, forKey: .latestNotice)
         needsDetail = try? values.decodeIfPresent(NeededDetail.self, forKey: .needsDetail)
+        returnReasonScan = try values.decodeIfPresent(UUID.self, forKey: .returnReasonScan)
         sentBack = try values.decodeIfPresent(Bool.self, forKey: .sentBack)
         roundToPickupPoint = try values.decodeIfPresent(Bool.self, forKey: .roundToPickupPoint)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)

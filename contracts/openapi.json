@@ -172796,6 +172796,11 @@
             "$ref": "#/components/schemas/NeededDetail",
             "description": "What a carrier waits for from the parcel's owner before the parcel can show a first scan: the delivery `postcode`, or the last 4 digits of a phone (`phone_digits`). The apps say so in place of waiting for the carrier or of a failed update. Absent once it is given, and with a first scan."
           },
+          "return_reason_scan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the scan that says why the parcel goes or went back to its sender, while it has a `return_scan` or is at `returned`: the last failed delivery, refusal, address problem, pickup nobody made in time or return somebody asked for, before the return began; for a failed delivery without a cause, the cause named before it on the same visit. Absent where its carrier gives none, where the last failed delivery only announces another attempt, where a later delivery round or wait at a pickup point ended in a way its carrier doesn't tell, and where the newest scan or the `return_scan` says it. The parcel's page writes it under the status, with its day."
+          },
           "sent_back": {
             "type": "boolean",
             "const": true,
@@ -175705,6 +175710,11 @@
           "needs_detail": {
             "$ref": "#/components/schemas/NeededDetail",
             "description": "What a carrier waits for from the parcel's owner before the parcel can show a first scan: the delivery `postcode`, or the last 4 digits of a phone (`phone_digits`). The apps say so in place of waiting for the carrier or of a failed update. Absent once it is given, and with a first scan. For the owner of a lookup alone."
+          },
+          "return_reason_scan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the scan that says why the parcel goes or went back to its sender, while it has a `return_scan` or is at `returned`: the last failed delivery, refusal, address problem, pickup nobody made in time or return somebody asked for, before the return began; for a failed delivery without a cause, the cause named before it on the same visit. Absent where its carrier gives none, where the last failed delivery only announces another attempt, where a later delivery round or wait at a pickup point ended in a way its carrier doesn't tell, and where the newest scan or the `return_scan` says it. The parcel's page writes it under the status, with its day. Not on a wrapped gift."
           },
           "sent_back": {
             "type": "boolean",

@@ -40,6 +40,7 @@ const LEFT: Record<string, { parcel?: Partial<ParcelWithEvents>; stages?: Stage[
   'a gift': { view: { gift: true, role: 'viewer' } },
   'a copy no longer updated': { state: { frozen: true } },
   'the sample': { link: 'sample' },
+  'why a parcel goes back, in a scan’s words': { stages: ['failed_attempt', 'exception'], parcel: { returnScan: 'event-1', returnReasonScan: 'event-0' } },
 };
 
 interface Case { title: string; view: ParcelLinkView; state: ParcelLinkState; wide: boolean }

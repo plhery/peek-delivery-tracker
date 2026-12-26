@@ -78,19 +78,26 @@ export function returnStart(scans: readonly ReturnScan[]): string | null {
  * (sentBack.ts).
  */
 export function returnScan(served: JsonObject, shown: readonly JsonObject[]): string | null {
-  const said = new Map(shown.flatMap((scan) => {
-    const state = returnState(scan);
-    return state ? [[String(scan.id), state] as const] : [];
-  }));
-  if (!said.size || !Array.isArray(served.tracking_events)) return null;
-  const events = served.tracking_events.filter(isRecord).map((scan): ReturnScan & TrackingEvent => {
+  if (!shown.some((scan) => returnState(scan))) return null;
+  const { scans, stage } = listedScans(served, shown);
+  return stage === null || isFinal(stage) ? null : startOf(scans);
+}
+
+/**
+ * The scans the apps list, newest first, each with what its stored rows say of a return, and the stage of the one that
+ * heads the parcel.
+ */
+export function listedScans(served: JsonObject, shown: readonly JsonObject[]): { scans: (TrackingEvent & ReturnScan)[]; stage: Stage | null } {
+  const said = new Map(shown.map((scan) => [String(scan.id), returnState(scan) ?? undefined]));
+  const events = (Array.isArray(served.tracking_events) ? served.tracking_events : []).filter(isRecord).map((scan): TrackingEvent & ReturnScan => {
     const event = toEvent(scan as unknown as ApiTrackingEventRow);
     return { ...event, returnState: said.get(event.id) };
   });
-  const current = currentEvent(events, isRecord(served.carrier_data) && served.carrier_data.return_held === true);
-  if (!current || isFinal(current.stage)) return null;
   const { listed, relays } = withRelays(events);
-  return returnStart(withRelayStates(listed, relays));
+  return {
+    scans: newestFirst(withRelayStates(listed, relays)),
+    stage: currentEvent(events, isRecord(served.carrier_data) && served.carrier_data.return_held === true)?.stage ?? null,
+  };
 }
 
 /**

@@ -8,6 +8,7 @@ import type { Stage } from '../../types';
 import { sentCardReader } from '../earlyRead';
 import { firstCheckLanded, type ParcelLinkView } from '../linkModel';
 import { plainCard, type PageWording, type ParcelCard } from './parcelCard';
+import { returnReasonLine } from './returnReasonLine';
 
 /** A line of the card: its words, or the shape of words only the reader's browser can write (`shapeOf`), whose room it keeps. */
 export type SentLine = string | { shape: string };
@@ -83,8 +84,10 @@ function faceAt(view: ParcelLinkView, minutes: number, wording: SentWording): Om
   const clock = readerClock(wording.now, minutes);
   const { now } = clock;
   const seen = clock.seen(view);
+  let why: string | undefined;
   const card = plainCard({ view: seen, trouble: null, name: null, shop: null, offline: false, wide: false }, { checking: !firstCheckLanded(view), previousEstimate: null },
-    { t, locale, languageTag, now, get use24HourTime() { return wording.use24HourTime; } });
+    { t, locale, languageTag, now, get use24HourTime() { return wording.use24HourTime; } },
+    (scan) => why = returnReasonLine(scan, { t, locale, languageTag, now }));
   if (!card) return null;
   const layoutOn = (wide: boolean): Layout => { const { figure, beside } = card.layoutOn(wide); return { figure, beside }; };
   const { parcel } = view;
@@ -92,7 +95,8 @@ function faceAt(view: ParcelLinkView, minutes: number, wording: SentWording): Om
     carrier: only(card.displayed), delivery: card.delivering && only(card.delivering),
     stage: card.stage, written: card.writtenStep?.stage ?? null, returning: returnInProgress(parcel), sentBack: wasSentBack(parcel), toPoint: goesToPickupPoint(parcel),
     headline: card.headline, detail: card.detail && wording.doubted() ? { shape: shapeOf(card.detail) } : card.detail, detailMuted: !!card.passedDay,
-    notes: card.notes, changed: autoChangeLine(parcel, t, locale, wording.now),
+    // Why a parcel goes back is in a scan's words, and none is in the page's data.
+    notes: card.notes.map((note) => note === why ? { shape: shapeOf(note) } : note), changed: autoChangeLine(parcel, t, locale, wording.now),
     flag: card.outageFlag || !card.flag ? null : { reason: card.flag, words: attentionLabel(card.flag, seen.parcel, t, languageTag, now) }, outage: card.outageFlag,
     shared: card.worksUntil ? t('share.withYouUntil', { date: card.worksUntil }) : t('share.withYou'),
     phone: layoutOn(false), wide: layoutOn(true),

@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetShownToday } from '../lib/shownToday';
+import { I18nProvider, loadMessages } from '../i18n';
+import { SUPPORTED_LOCALES, type Locale } from '../lib/locale';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
@@ -43,6 +45,50 @@ describe('a parcel on its way back to its sender', () => {
     render(page({ events }));
     expect(document.querySelector('.detail__carrier-says')).toHaveTextContent('What DPD France says');
     expect(screen.getByText('DPD France is taking it back to the sender. Contact the sender about a refund or a new delivery.')).toBeInTheDocument();
+  });
+
+  describe('why it goes back', () => {
+    const missed: TrackingEvent = { ...scan('missed', 'failed_attempt', 'Zustellversuch: Empfänger nicht angetroffen', 72), template: { id: 'recipient_absent', language: 'de' } };
+    const events = [parcel.events[0]!, missed, ...parcel.events.slice(1)];
+    /** French puts no-break spaces before its colons. */
+    const plain = (words: string | null) => words!.replaceAll(/\s/g, ' ');
+    const lines = () => [...document.querySelectorAll('.detail__arrival')].map((line) => line.textContent);
+
+    it.each<[Locale, string]>([
+      ['de', 'Zustellversuch: Empfänger nicht angetroffen'], ['en', 'Delivery attempted, recipient absent'], ['es', 'Intento de entrega: destinatario ausente'],
+      ['fr', 'Tentative de livraison : destinataire absent'], ['it', 'Tentativo di consegna: destinatario assente'], ['pl', 'Próba doręczenia: adresat nieobecny'],
+      ['pt', 'Tentativa de entrega: destinatário ausente'], ['pt-br', 'Tentativa de entrega: destinatário ausente'], ['ru', 'Попытка доставки: получателя не было на месте'],
+      ['uk', 'Спроба доставки: отримувача не було на місці'], ['zh', '派送未成功：收件人不在'],
+    ])('is a line under the status, with its day and the words of its history, in %s', async (locale, words) => {
+      const messages = await loadMessages(locale);
+      render(<I18nProvider initialLocale={locale} initialMessages={messages}>{page({ events, returnReasonScan: 'missed' })}</I18nProvider>);
+      const [, reason, ...more] = lines().map(plain);
+      expect(more).toEqual([]);
+      expect(reason).toMatch(/^\S.*\d.* · /);
+      expect(reason!.split(' · ')[1]).toBe(words);
+      expect([...document.querySelectorAll('.tracking-journal *')].some((row) => plain(row.textContent) === words)).toBe(true);
+    });
+
+    it('covers every language', () => { expect(SUPPORTED_LOCALES).toHaveLength(11); });
+
+    it('stays once the parcel is back, and is not there where its server names no scan or no return is shown', () => {
+      const { rerender } = render(page({ events: [...events, scan('end', 'returned', 'Returned', 1)], returnReasonScan: 'missed' }));
+      expect(lines().at(-1)).toMatch(/ · Delivery attempted, recipient absent$/);
+      rerender(page({ events }));
+      expect(lines()).toEqual([expect.stringMatching(/^On its way back since /)]);
+      rerender(page({ events: events.slice(0, 2), returnScan: undefined, returnReasonScan: 'missed' }));
+      expect(lines()).toEqual([]);
+    });
+
+    it('is counted shown once a day for each parcel, on its page alone', () => {
+      const reason = () => shown('parcel-return-reason-shown');
+      render(<ParcelCard parcel={{ ...parcel, events, returnReasonScan: 'missed' }} onOpen={vi.fn()} />);
+      render(page({ events }));
+      expect(reason()).toBe(0);
+      const view = render(page({ events, returnReasonScan: 'missed' }));
+      view.rerender(page({ events, returnReasonScan: 'missed', label: 'Boots' }));
+      expect(reason()).toBe(1);
+    });
   });
 
   it('names the shop the reader sends it back to, and says neither who takes it back nor since when', () => {

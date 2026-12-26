@@ -26,6 +26,7 @@ import { laterAtOneInstant, tieOrder } from '../lib/stages';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
+import { AUTOMATIC_CARRIER_IDS, carrierAdapter } from './carriers';
 import { emailConfigured } from './email/config';
 import { visibleNewsAt, withEventPlaces } from './eventPlaces';
 import { numberHint, parcelNumberMask, WORDED_CARRIER_DATA } from './hiddenNumbers';
@@ -428,11 +429,14 @@ const UNANSWERED_KINDS = new Set(['verification', 'rate_limited', 'schema', 'tra
 
 /**
  * Whether the parcel's own carrier gave no answer to its newest lookup, out of the routing state that otherwise stays on
- * the server. A carrier that said it does not know the number, or asked for an input, answered.
+ * the server. A carrier that said it does not know the number, or asked for an input, answered. One only universal
+ * providers track is never asked itself: when they have nothing, it said nothing.
  */
 function shownCarrierUnanswered(routing: unknown): true | undefined {
   if (!isRecord(routing) || !text(routing.configured_carrier) || !isRecord(routing.failures)) return undefined;
-  const failure = routing.failures[routing.configured_carrier];
+  const own = routing.configured_carrier;
+  if (own !== 'unknown' && !(AUTOMATIC_CARRIER_IDS.has(own) && carrierAdapter(own) !== 'universal')) return true;
+  const failure = routing.failures[own];
   return isRecord(failure) && UNANSWERED_KINDS.has(String(failure.kind)) ? true : undefined;
 }
 

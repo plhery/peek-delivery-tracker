@@ -808,6 +808,11 @@ describe('what a link shows', () => {
     expect(unanswered(failed('verification', 'ship24'))).toBeUndefined();
     expect(unanswered({ failures: { 'amazon-order': { kind: 'verification' } } })).toBeUndefined();
     expect(unanswered(undefined)).toBeUndefined();
+    // Neither Hipobuy nor GHTK has an adapter: only universal providers were asked, and their "not found" is not the carrier's.
+    for (const carrier of ['hipobuy', 'ghtk']) {
+      expect(unanswered({ configured_carrier: carrier, failures: { Ship24: { kind: 'not_found' }, '17TRACK': { kind: 'no_history' } } }), carrier).toBe(true);
+    }
+    expect(unanswered({ configured_carrier: 'unknown', failures: { Ship24: { kind: 'not_found' } } })).toBeUndefined();
   });
 
   it('drops a stored value of the wrong type instead of publishing it', () => {

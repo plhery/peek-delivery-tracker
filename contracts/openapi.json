@@ -174454,7 +174454,7 @@
               },
               "carrier_unanswered": {
                 "type": "boolean",
-                "description": "The parcel's own carrier gave no answer to the newest lookup: a bot check, a refusal to serve, an unreadable page or a lost connection. It said nothing about the number."
+                "description": "The parcel's own carrier gave no answer to the newest lookup: a bot check, a refusal to serve, an unreadable page or a lost connection; or Peek has no way to ask that carrier itself. It said nothing about the number."
               },
               "auto_changed_from": {
                 "$ref": "#/components/schemas/CarrierId"

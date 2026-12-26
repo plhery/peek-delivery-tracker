@@ -175843,7 +175843,11 @@
               "string",
               "null"
             ],
-            "description": "Where to collect it, when it waits at a pickup point."
+            "description": "The pickup point it waits at, or goes to when its carrier says so before. Null once the parcel is delivered (see collectedFrom)."
+          },
+          "collectedFrom": {
+            "type": "string",
+            "description": "Only when a delivered parcel was collected at a pickup point its carrier names: that point."
           },
           "lastDayToCollect": {
             "type": "string",

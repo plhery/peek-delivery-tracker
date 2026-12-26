@@ -229,6 +229,41 @@ describe('the page\'s assistant functions', () => {
     expect(tracked).toHaveBeenCalledWith('app-function', 'success', 'get-parcel');
   });
 
+  it('lists a scan once, as the journal does, with the other words told under it', async () => {
+    const told = parcel(SOON, {}, [
+      ['accepted', '2026-12-08T08:00:00.000Z'], ['in_transit', '2026-12-08T10:00:00.000Z', 'Basel'], ['in_transit', '2026-12-08T10:02:00.000Z', 'Basel'],
+      ['in_transit', '2026-12-08T10:03:00.000Z'], ['in_transit', '2026-12-10T09:00:00.000Z'],
+    ]);
+    const scan = `${SOON}-1`;
+    // Another carrier's copy in the same words, one in other words, and a notice of two days later.
+    const texts = ['Scan 1', 'At the hub', 'At the hub', 'Arrived at the partner', 'Kept at the hub'];
+    const { call } = await registered(source({ parcels: () => [{
+      ...told, events: told.events.map((event, at) => ({ ...event, description: texts[at]!, ...at > 1 ? { relayOf: scan } : {} })),
+    }] }));
+    expect(await call('get_parcel', { parcelId: SOON })).toMatchObject({ scans: [
+      { time: '2026-12-08T10:00:00.000Z', description: 'At the hub', location: 'Basel', also: ['Arrived at the partner', 'Kept at the hub (2026-12-10)'] },
+      { description: 'Scan 1' },
+    ] });
+    const { scans } = await call('get_parcel', { parcelId: SOON }) as { scans: object[] };
+    expect(scans).toHaveLength(2);
+    expect(scans[1]).not.toHaveProperty('also');
+  });
+
+  it('lists as expected today only a parcel it gives today\'s expected day for, or one on today\'s round', async () => {
+    const list = [
+      parcel(SOON, { expectedDelivery: '2026-12-11' }, [['in_transit', '2026-12-10T08:00:00.000Z']]),
+      parcel(TODAY, { expectedDelivery: '2026-12-11' }, [['failed_attempt', '2026-12-11T08:00:00.000Z']]),
+      parcel(PICKUP, { expectedDelivery: '2026-12-11' }, [['ready_for_pickup', '2026-12-11T08:00:00.000Z']]),
+      parcel(DELIVERED, { expectedDelivery: '2026-12-10' }, [['out_for_delivery', '2026-12-11T07:00:00.000Z']]),
+      // Midnight in Bern is the evening before in UTC, this reader's clock.
+      parcel(ARCHIVED, { expectedDelivery: '2026-12-12T00:30:00+01:00' }, [['in_transit', '2026-12-09T08:00:00.000Z']]),
+    ];
+    const { call } = await registered(source({ parcels: () => list }));
+    const { parcels: given, total } = await call('list_parcels', { status: 'today' }) as { parcels: { id: string }[]; total: number };
+    expect(given.map(({ id }) => id).sort()).toEqual([SOON, DELIVERED, ARCHIVED].sort());
+    expect(total).toBe(3);
+  });
+
   it('says who marked a parcel as delivered, and the stage of a step without words, never the carrier\'s older line', async () => {
     const marked = withDeliveryMark(parcel(SOON, { lastStatusText: 'Scan 1' }, [['in_transit', '2026-12-10T08:00:00.000Z']]), '2026-12-11T09:00:00.000Z');
     const base = parcel(TODAY, { lastStatusText: 'Scan 1' }, [['accepted', '2026-12-10T08:00:00.000Z'], ['out_for_delivery', '2026-12-11T07:00:00.000Z']]);

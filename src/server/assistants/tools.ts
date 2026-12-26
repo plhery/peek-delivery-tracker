@@ -18,14 +18,14 @@ import { translateMessage, type Translate } from '../../lib/messages';
 import {
   carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, normalizeTrackingNumber, selectableCarriers,
 } from '../../lib/carriers';
-import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
+import { isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
-import { liveEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { liveEstimateDay, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
 import { readerClock } from '../../lib/readerClock';
 import { scanPlace } from '../../lib/scanPlace';
-import { currentEvent, currentStage, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
+import { currentEvent, currentStage, relayWords, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
 import { cleanParcelName } from '../../peek/parcelName';
 import { toParcel } from '../../store/apiRepo';
 import type { CarrierId, ParcelWithEvents, TrackingEvent } from '../../types';
@@ -117,10 +117,10 @@ function scanTime(event: TrackingEvent, timeZone: string): string {
   return event.observed && DateTime.fromISO(event.occurredAt, { zone: timeZone }).toISODate() || event.occurredAt;
 }
 
-/** The estimate the page still goes by (`liveEstimate`), on the account's calendar. */
-function expectedDelivery(parcel: ParcelWithEvents, timeZone: string, now: number): string | null {
+/** The day (YYYY-MM-DD) of the estimate the page still goes by (`liveEstimateDay`), on the account's calendar. */
+function expectedDay(parcel: ParcelWithEvents, timeZone: string, now: number): string | null {
   const clock = readerClock(now, DateTime.fromMillis(now, { zone: timeZone }).offset);
-  return liveEstimate({ ...parcel, expectedDelivery: clock.seen(parcel.expectedDelivery) }, clock.now) ? parcel.expectedDelivery! : null;
+  return liveEstimateDay({ ...parcel, expectedDelivery: clock.seen(parcel.expectedDelivery) }, clock.now);
 }
 
 /**
@@ -130,7 +130,9 @@ function expectedDelivery(parcel: ParcelWithEvents, timeZone: string, now: numbe
 function parcelSummary(parcel: ParcelWithEvents, { timeZone, showPeekAi }: AccountReader, now = Date.now(), noted?: AssistantNote): ApiTokenParcel {
   const latest = currentEvent(parcel.events, parcel.returnHeld);
   const time = latest && scanTime(latest, timeZone);
-  const expected = expectedDelivery(parcel, timeZone, now);
+  const expected = expectedDay(parcel, timeZone, now) && parcel.expectedDelivery || null;
+  // The point a delivered parcel waited at is where it was collected, as its page says.
+  const delivered = latest?.stage === 'delivered';
   const ask = postcodeAsk(parcel);
   return {
     id: parcel.id,
@@ -150,9 +152,10 @@ function parcelSummary(parcel: ParcelWithEvents, { timeZone, showPeekAi }: Accou
     expectedDelivery: expected,
     ...(expected && parcel.expectedDeliveryFrom ? { expectedDeliveryFrom: parcel.expectedDeliveryFrom } : {}),
     ...(parcel.peekAi && showPeekAi ? { peekAi: tokenPeekAi(parcel.peekAi) } : {}),
-    deliveredAt: latest?.stage === 'delivered' ? time : null,
+    deliveredAt: delivered ? time : null,
     lastUpdate: latest && time ? { time, description: stepWords(latest), location: locationWords(latest) } : null,
-    pickupPoint: parcel.pickupPoint ?? null,
+    pickupPoint: !delivered && parcel.pickupPoint || null,
+    ...(delivered && parcel.pickupPoint ? { collectedFrom: parcel.pickupPoint } : {}),
     ...(parcel.pickupDeadline ? { lastDayToCollect: parcel.pickupDeadline } : {}),
     sender: parcel.senderName ?? null,
     ...(parcel.fromShop ? { shop: parcel.fromShop.name } : {}),
@@ -235,24 +238,31 @@ export function knownTimeZone(value: string): boolean {
 }
 
 /** The days "today" and "week" cover, as YYYY-MM-DD: today and the six days after it, in a timezone. */
-function daysAhead(now: number, timeZone: string): { today: string; last: string } {
+interface DaysAhead {
+  timeZone: string;
+  today: string;
+  last: string;
+}
+
+function daysAhead(now: number, timeZone: string): DaysAhead {
   const today = DateTime.fromMillis(now, { zone: timeZone });
-  return { today: today.toISODate()!, last: today.plus({ days: 6 }).toISODate()! };
+  return { timeZone, today: today.toISODate()!, last: today.plus({ days: 6 }).toISODate()! };
 }
 
 /**
  * Whether a parcel has a status. Unlike the app's Delivered list, `delivered` holds archived parcels too; `today` and
- * `week` read the expected day against `days`, the user's own, and hold what is out for delivery today.
+ * `week` read the expected day the parcel is given with against `days`, the user's own, and hold what is out for
+ * delivery today.
  */
-function hasStatus(parcel: ParcelWithEvents, status: ParcelStatus, now: number, days: { today: string; last: string }): boolean {
+function hasStatus(parcel: ParcelWithEvents, status: ParcelStatus, now: number, days: DaysAhead): boolean {
   if (status === 'delivered') return currentStage(parcel.events, parcel.returnHeld) === 'delivered';
   if (status === 'attention') return isActiveParcel(parcel) && tokenAttention(parcel, now) !== null;
   if (status !== 'today' && status !== 'week') return parcelMatchesStatus(parcel, status, now);
   if (!isActiveParcel(parcel)) return false;
   // On today's delivery round it comes today, whichever day its carrier expected.
   if (parcelOnDeliveryRound(parcel, now)) return true;
-  const day = expectedDeliveryDay(parcel.expectedDelivery);
-  return day !== null && day >= days.today && day <= (status === 'today' ? days.today : days.last);
+  const day = expectedDay(parcel, days.timeZone, now);
+  return day !== null && day <= (status === 'today' ? days.today : days.last);
 }
 
 /** When a parcel was delivered, for the `delivered` order; null for one not delivered. */
@@ -862,7 +872,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.12.0' },
+    { name: serverName(title), title, version: '1.13.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -2071,20 +2081,12 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const merged = parcel.mergedParcel;
     const { note, files, emailNote } = assistantNote(row);
     // Each scan once, as the journal lists it: another carrier's copy of a scan, its repeat or its notice is that scan,
-    // and its words come as `also` when they are other words, with the day they were told when that is another one: the
-    // newest notice under a scan can be days younger.
+    // and its words come as `also` when they are other words.
     const { listed, relays } = withRelays(parcel.events);
     const timeOf = (row: TrackingEvent) => scanTime(row, reader.timeZone);
     const dayOf = (row: TrackingEvent) => timeOf(row).slice(0, 10);
     const history = sortEventsDesc(listed).slice(0, MOST_EVENTS).map((event) => {
-      const words = (row: { description: string }) => row.description.normalize('NFC').trim();
-      const seen = new Set(['', words(event)]);
-      const also = (relays.get(event.id) ?? []).flatMap((row) => {
-        const told = words(row);
-        if (seen.has(told)) return [];
-        seen.add(told);
-        return [dayOf(row) === dayOf(event) ? told : `${told} (${dayOf(row)})`];
-      });
+      const also = relayWords(event, relays.get(event.id), dayOf);
       return {
         time: timeOf(event),
         status: event.stage,

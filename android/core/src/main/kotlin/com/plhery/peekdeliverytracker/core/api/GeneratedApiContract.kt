@@ -12610,6 +12610,7 @@ data class TokenParcel(
     val deliveredAt: String? = null,
     val lastUpdate: TokenParcelUpdate? = null,
     val pickupPoint: String? = null,
+    val collectedFrom: String? = null,
     val lastDayToCollect: String? = null,
     val sender: String? = null,
     val shop: String? = null,

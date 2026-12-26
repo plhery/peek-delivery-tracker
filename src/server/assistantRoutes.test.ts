@@ -352,7 +352,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.12.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.13.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -724,6 +724,42 @@ describe('the MCP endpoint', () => {
     const none = [null, undefined];
     expect(shown).toEqual({
       1: ['2026-11-18', '2026-11-16'], 2: none, 3: none, 4: none, 5: none, 6: ['2026-11-18', '2026-11-16'], 7: ['2026-11-18T20:00:00-05:00', '2026-11-16'],
+    });
+  });
+
+  it('lists as due today or this week only a parcel it gives that expected day for, or one on today\'s round', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-18T12:00:00Z'));
+    onTestFinished(() => { vi.useRealTimers(); });
+    vi.mocked(service.accountReader).mockResolvedValue({ timeZone: 'Europe/Paris', showPeekAi: true });
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([
+      stored(31, 'in_transit', { expected: '2026-11-18' }), stored(32, 'failed_attempt', { expected: '2026-11-18' }),
+      stored(33, 'ready_for_pickup', { expected: '2026-11-20' }), stored(34, 'exception', { expected: '2026-11-20' }),
+      stored(35, 'in_transit', { expected: '2026-11-20' }), stored(36, 'out_for_delivery', { expected: '2026-11-17', latest: '2026-11-18T07:00:00Z' }),
+      // The evening of the 18th in New York is the 19th in Paris, whose reader the page tells so.
+      stored(37, 'in_transit', { expected: '2026-11-18T20:00:00-05:00' }),
+    ]);
+    const secret = connect(['parcels:read']);
+    const due = async (status: string) => ((await call(secret, 'list_parcels', { status })).result!.structuredContent!.parcels as {
+      id: string; expectedDelivery: string | null; status: string;
+    }[]).sort((one, other) => one.id.localeCompare(other.id));
+    const [today, week] = [await due('today'), await due('week')];
+    expect(today.map(({ id }) => Number(id.slice(-2)))).toEqual([31, 36]);
+    expect(week.map(({ id }) => Number(id.slice(-2)))).toEqual([31, 35, 36, 37]);
+    expect(week.filter(({ expectedDelivery }) => !expectedDelivery).map(({ status }) => status)).toEqual(['out_for_delivery']);
+  });
+
+  it('gives the point a parcel waits at, and once it is delivered the point it was collected from', async () => {
+    const at = (index: number, stage: string) => {
+      const parcel = stored(index, stage);
+      return { ...parcel, carrier_data: { ...parcel.carrier_data, pickup_point: 'Kiosk Example' } };
+    };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([at(1, 'in_transit'), at(2, 'ready_for_pickup'), at(3, 'delivered'), stored(4, 'delivered')]);
+    const { parcels } = (await call(connect(['parcels:read']), 'list_parcels', { status: 'all' })).result!.structuredContent as {
+      parcels: { id: string; pickupPoint: string | null; collectedFrom?: string }[];
+    };
+    expect(Object.fromEntries(parcels.map((parcel) => [Number(parcel.id.slice(-2)), [parcel.pickupPoint, parcel.collectedFrom]]))).toEqual({
+      1: ['Kiosk Example', undefined], 2: ['Kiosk Example', undefined], 3: [null, 'Kiosk Example'], 4: [null, undefined],
     });
   });
 

@@ -13069,6 +13069,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var deliveredAt: String? = nil
     var lastUpdate: TokenParcelUpdate? = nil
     var pickupPoint: String? = nil
+    var collectedFrom: String? = nil
     var lastDayToCollect: String? = nil
     var sender: String? = nil
     var shop: String? = nil

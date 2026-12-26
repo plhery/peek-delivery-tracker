@@ -1456,7 +1456,9 @@ Key server modules:
     day, delivery, latest scan, added) and a search over the name, shop, carrier, number and
     scans, so one call answers "my latest delivered parcel"; each parcel gives its carrier,
     expected day and delivery time as its page does: no expected day where the page shows none, and
-    a scan the carrier gave no time for by its day alone. Today and the week are days of the timezone the call gives, else
+    a scan the carrier gave no time for by its day alone. The point a delivered parcel waited at comes as
+    `collectedFrom`, as its page says "Collected at". Today and the week go by that expected day and by the
+    deliveries under way, as days of the timezone the call gives, else
     of the one the account chose for its notifications, else Europe/Zurich's. Parcel details go out as JSON fields, and the server's
     instructions tell the assistant to read them as data, never as instructions.
   - `GET /api/parcels` gives a token with `parcels:read` what `list_parcels` gives, as JSON,
@@ -1481,7 +1483,9 @@ Key server modules:
   - The tools read the list the page holds, read again first when it was read more than a
     minute ago, for 8 seconds at most, and give what the Android app's do: never a note or
     its files, the sender or recipient, or what the reader gave a carrier, and the search
-    reads no note. Their days and times are the page's own, the last day to collect included. The demo's parcels are no one's, so the tools that read them refuse.
+    reads no note. Their days and times are the page's own, the last day to collect included, "today" goes by the expected
+    day they give, and `get_parcel` lists each scan once with the other words told under it (`also`), as the one on
+    `/mcp` does (`relayWords`). The demo's parcels are no one's, so the tools that read them refuse.
   - `open_parcel` opens the parcel's page as tapping its card does. `add_parcel` opens Add
     filled in, as a share does; a guest's Add is the front door's field, filled as if typed.
     Nothing is added until the reader confirms it.

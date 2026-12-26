@@ -173,6 +173,20 @@ export function withRelays<T extends Pick<TrackingEvent, 'id' | 'relayOf'>>(even
   return { listed: events.filter((event) => !folded.has(event)), relays };
 }
 
+/**
+ * What the rows under a scan (`withRelays`) say in other words than the scan's own, once each, for an assistant: with the
+ * day they were told where that is another one, as the newest notice under a scan can be days younger.
+ */
+export function relayWords<T extends Pick<TrackingEvent, 'description'>>(scan: T, rows: readonly T[] = [], dayOf: (row: T) => string): string[] {
+  const words = (row: T) => row.description.normalize('NFC').trim();
+  const seen = new Set(['', words(scan)]);
+  return rows.flatMap((row) => {
+    const told = words(row);
+    if (seen.has(told)) return [];
+    seen.add(told);
+    return [dayOf(row) === dayOf(scan) ? told : `${told} (${dayOf(row)})`];
+  });
+}
 
 /** A scan as `currentScan` reads it: an app's event (`occurredAt`) or a stored row (`occurred_at`). */
 type CurrentScanInput = { stage?: unknown; occurredAt?: unknown; occurred_at?: unknown };

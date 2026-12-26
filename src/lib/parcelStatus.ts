@@ -23,6 +23,12 @@ export function liveEstimate(parcel: ParcelWithEvents, now: number): { value: st
   return day && day >= today ? { value, day, today } : null;
 }
 
+/** The day (YYYY-MM-DD) of the estimate the page still goes by (`liveEstimate`), on this device's calendar. */
+export function liveEstimateDay(parcel: ParcelWithEvents, now: number): string | null {
+  const live = liveEstimate(parcel, now);
+  return live && isoDay(live.day);
+}
+
 /**
  * The carrier's estimate while it still explains what happens next: the parcel is on its way and its last day has not
  * passed. Out for delivery already says the parcel comes today, so only the hours a carrier gives for today are kept,

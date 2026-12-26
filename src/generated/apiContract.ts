@@ -166419,6 +166419,7 @@ export interface ApiTokenParcel {
   "deliveredAt": string | null;
   "lastUpdate": ApiTokenParcelUpdate | null;
   "pickupPoint": string | null;
+  "collectedFrom"?: string;
   "lastDayToCollect"?: string;
   "sender": string | null;
   "shop"?: string;

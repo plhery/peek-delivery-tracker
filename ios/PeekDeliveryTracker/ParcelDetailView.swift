@@ -661,7 +661,7 @@ struct ParcelDetailView: View {
                         ShopStoppedNotice(parcel: parcel, pause: stopped, site: site, tint: branding.ink)
                     }
                     if frozen {
-                        ParcelFlag(text: parcel.lastSyncedAt.flatMap(DateParser.date).map {
+                        ParcelFlag(text: parcel.answeredAt.flatMap(DateParser.date).map {
                             localizer.text("link.frozen.banner", ["time": localizer.abbreviatedDateTime($0)])
                         } ?? localizer.text("link.frozen.label"), symbol: "info.circle", calm: true)
                     }
@@ -1242,7 +1242,7 @@ struct ParcelDetailView: View {
         // A copy no longer updated is never checked again.
         let frozen = store.isFrozen(parcel)
         return HStack(spacing: 7) {
-            // When the carrier was last asked and last said something, as the web says them.
+            // When the carrier last answered and last said something, as the web says them.
             VStack(alignment: .leading, spacing: 3) {
                 // The carrier didn't answer the check its opening brought forward: said first, in the warning's orange.
                 if check(parcel) == .failed {
@@ -1254,8 +1254,8 @@ struct ParcelDetailView: View {
                     Text(localizer.text("detail.nextCheckAfter", ["date": localizer.abbreviatedDateTime(next)]))
                         .font(.caption)
                 }
-                if let lastSyncedAt = parcel.lastSyncedAt {
-                    Text(localizer.text("detail.lastChecked", ["date": localizer.relativeTime(from: lastSyncedAt)]))
+                if let checked = localizer.lastChecked(parcel) {
+                    Text(checked)
                 }
                 // The carrier's latest scan: a delivery its owner marked is none.
                 if let current = parcel.currentScan, current.stage != .pending {

@@ -172,6 +172,22 @@ final class ParcelChecksTests: XCTestCase {
         XCTAssertEqual(counted.reasons, [nil, nil])
     }
 
+    func testTheAgeAParcelSaysIsItsLastAnswersNotAFailedChecks() throws {
+        let suite = "parcel-checks-tests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let english = Localizer(defaults: defaults, systemUses24HourTime: { true })
+        let language = english.language
+        defer { english.language = language }
+        english.language = .en
+        let unanswered = parcel(checkedAt: "2026-12-12T04:00:00Z", lastSyncedAt: "2026-12-12T09:00:05Z")
+        XCTAssertEqual(english.lastChecked(unanswered, now: at(10_000)), "Last checked: 5 h ago")
+        XCTAssertEqual(english.updated(unanswered, now: at(10_000)), "Updated: 5 h ago")
+        // Without the moment of an answer, the last check's; before the first, nothing.
+        XCTAssertEqual(english.lastChecked(parcel(checkedAt: nil, lastSyncedAt: "2026-12-12T09:00:05Z"), now: at(10_000)), "Last checked: just now")
+        XCTAssertNil(english.lastChecked(parcel(checkedAt: nil, lastSyncedAt: nil)))
+    }
+
     func testForgettingClearsEveryMark() {
         _ = checks.observe([parcel(since)], now: at(0))
         checks.forget()

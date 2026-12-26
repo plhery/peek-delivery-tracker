@@ -203,8 +203,8 @@ struct ParcelCheckClock: Sendable {
 }
 
 extension Parcel {
-    /// When a source last answered for the parcel, else when it was last checked: the age a check its carrier didn't
-    /// answer says (`check.checkedAgo`).
+    /// When a source last answered for the parcel, else when it was last checked: the age its page, its link and a check
+    /// its carrier didn't answer say (`lastChecked`, `updated`, `checkedAgo`).
     var answeredAt: String? { checkedAt ?? lastSyncedAt }
 
     /// The parcel without the check under way as it was read, nor what started it: a saved list shows none

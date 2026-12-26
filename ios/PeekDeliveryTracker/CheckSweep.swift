@@ -79,6 +79,17 @@ extension Localizer {
         return text("check.checkedAgo", ["age": relativeTime(from: answered, now: now)])
     }
 
+    /// When a source last answered for the parcel, under its history: "Last checked: 5 h ago". A check nobody
+    /// answered moves it no more than on the site.
+    func lastChecked(_ parcel: Parcel, now: Date = Date()) -> String? {
+        parcel.answeredAt.map { text("detail.lastChecked", ["date": relativeTime(from: $0, now: now)]) }
+    }
+
+    /// The same moment on a link's refresh button: "Updated: 5 h ago".
+    func updated(_ parcel: Parcel, now: Date = Date()) -> String? {
+        parcel.answeredAt.map { text("parcel.updated", ["date": relativeTime(from: $0, now: now)]) }
+    }
+
     /// What a card's status says to VoiceOver while its check runs: "checking with DHL".
     func checkHeard(_ check: ParcelCheck?, carrier: String) -> String? {
         check?.sweeping == true ? text("check.aria", ["carrier": carrier]) : nil

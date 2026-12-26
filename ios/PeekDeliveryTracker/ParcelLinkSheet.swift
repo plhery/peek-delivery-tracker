@@ -786,7 +786,7 @@ extension Localizer {
     }
 }
 
-/// When the carrier was last asked; a tap reads the link again. In a narrow card or at large
+/// When the carrier last answered; a tap reads the link again. In a narrow card or at large
 /// type, the arrow alone stays.
 private struct LinkRefreshButton: View {
     let parcel: Parcel
@@ -806,10 +806,10 @@ private struct LinkRefreshButton: View {
     private func button(dated: Bool) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if dated, let checked = parcel.lastSyncedAt {
+                if dated, parcel.answeredAt != nil {
                     // The age is written out, so it is kept current while the sheet stays open.
                     TimelineView(.periodic(from: .now, by: 60)) { context in
-                        Text(localizer.text("parcel.updated", ["date": localizer.relativeTime(from: checked, now: context.date)]))
+                        Text(localizer.updated(parcel, now: context.date) ?? "")
                     }
                 }
                 Group {
@@ -832,12 +832,10 @@ private struct LinkRefreshButton: View {
         .accessibilityLabel(localizer.text("detail.checkNow"))
         // Voice Control answers to the age the button shows, as well as to its name.
         .accessibilityInputLabels([
-            dated ? parcel.lastSyncedAt.map { localizer.text("parcel.updated", ["date": localizer.relativeTime(from: $0)]) } : nil,
+            dated ? localizer.updated(parcel) : nil,
             localizer.text("detail.checkNow"),
         ].compactMap { $0 })
-        .accessibilityValue(parcel.lastSyncedAt.map {
-            localizer.text("parcel.updated", ["date": localizer.relativeTime(from: $0)])
-        } ?? "")
+        .accessibilityValue(localizer.updated(parcel) ?? "")
     }
 }
 

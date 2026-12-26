@@ -284,8 +284,8 @@ export interface RoutingState extends JsonObject {
   /** The scraper release and catalog rules that last routed the parcel (`catalogRules`). */
   rules?: string;
   /**
-   * For a parcel filed under no carrier, the carriers recognition could ask about its number
-   * under those rules (`recognizers`): a release that adds one checks it again (redetection.ts).
+   * For a parcel filed under no carrier, the carriers recognition could ask about its number, looked up from its
+   * country, under those rules (`recognizers`): a release that adds one checks it again (redetection.ts).
    * From CANDIDATE_PROBE_WINDOW on it keeps those of the last check that could ask one.
    */
   recognizers?: string[];
@@ -402,9 +402,12 @@ export function recognitionAsk(number: string, filed: string, named: string | un
   return createHash('sha256').update([number, filed, named ?? '', country ?? ''].join('\n')).digest('base64url').slice(0, 12);
 }
 
-/** The carriers recognition can ask about a number, over HTTP or in a browser. */
-export function recognizers(number: string): string[] {
-  return [...new Set([...recognitionCandidates(number), ...recognitionCandidates(number, { phase: 'browser' })]
+/**
+ * The carriers recognition can ask about a number, over HTTP or in a browser. A rule can keep its carrier to lookups from
+ * the countries it serves (Mondial Relay's ten digits), so a parcel's are read with the country it was looked up from.
+ */
+export function recognizers(number: string, countryHint?: string | null): string[] {
+  return [...new Set([...recognitionCandidates(number, { countryHint }), ...recognitionCandidates(number, { countryHint, phase: 'browser' })]
     .map(({ carrier }) => carrier))];
 }
 
@@ -1364,7 +1367,8 @@ export class TrackingRouter {
     }
     const young = !pastRecognition(parcel, now().getTime());
     if (declared === 'unknown' || declared === 'intl-post') {
-      if (young) state.recognizers = recognizers(number);
+      if (young) state.recognizers = recognizers(number, normalizedLookupCountry(isRecord(parcel.carrier_data)
+        ? parcel.carrier_data.lookup_country_hint : undefined));
       const named = detectCarrierMatch(number);
       state.detected = named.confidence === 'high' ? named.carrier : null;
     } else {

@@ -303,6 +303,27 @@ it('points a parcel filed under no carrier to a carrier the release taught to re
   expect(await lead(unfiled({}))).toEqual({ carrier: 'dhl-express', rank: 2 });
 });
 
+it('points a parcel filed under no carrier to a carrier the release taught to recognize its number when looked up from its country', async () => {
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  // Nine digits starting with 188 are iMile's only when they are looked up from Brazil.
+  const number = '188123456';
+  const here = recognizers(number, 'BR');
+  const elsewhere = recognizers(number);
+  const [local] = here.filter((carrier) => !elsewhere.includes(carrier));
+  expect(local).toBeDefined();
+  const unfiled = (country: string | undefined, routing: JsonObject) => parcel({ tracking_number: number, current_stage: 'pending' },
+    { tracking_provider: undefined, ...(country ? { lookup_country_hint: country } : {}), routing });
+  const lead = (item: JsonObject) => rerouteAskable(item, 'newer', now, async () => false);
+  const probed = { count: 1, retry_at: '2026-09-10T11:00:00Z' };
+  const before = here.filter((carrier) => carrier !== local);
+  expect(await lead(unfiled('BR', { recognizers: before }))).toEqual({ carrier: local, rank: 1 });
+  // Looked up from elsewhere, or once a check noted it, it is no news.
+  expect(await lead(unfiled(undefined, { recognizers: before }))).not.toMatchObject({ rank: 1 });
+  expect(await lead(unfiled('BR', { recognizers: here }))).not.toMatchObject({ rank: 1 });
+  // Nor when the parcel asked it already: an older check noted its carriers without the country.
+  expect(await lead(unfiled('BR', { recognizers: before, candidate_probes: { [String(local)]: probed } }))).not.toMatchObject({ rank: 1 });
+});
+
 it('asks a parcel filed under no carrier once more for a carrier the release\'s detection now names, asked before or not', async () => {
   const now = Date.parse('2026-09-10T12:00:00Z');
   const asked = { ups: { kind: 'not_found', count: 1, retry_at: '2026-09-10T11:00:00Z' } };

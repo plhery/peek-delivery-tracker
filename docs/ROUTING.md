@@ -1350,7 +1350,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   check: the release may date its scans. A parcel
   filed under no carrier is also queued for a carrier that recognizes its number under the
   new catalog and did not under the one that last routed it: each of its checks notes the
-  carriers recognition can ask about the number (`routing.recognizers`). So is one for the
+  carriers recognition can ask about the number, looked up from the parcel's country, as a rule
+  can keep its carrier to lookups from there (`routing.recognizers`). So is one for the
   carrier the new catalog's detection names with high confidence when the one that last routed it
   named none or another (`routing.detected`), asked before or not. A carrier only universal
   providers track counts as asked once the detection its last check noted named it: that check

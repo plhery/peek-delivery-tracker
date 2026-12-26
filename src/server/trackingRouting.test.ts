@@ -4897,6 +4897,10 @@ describe('persistent tracking routing', () => {
     expect(recognizers('1234567891')).toContain('dhl-express');
     const unfiled = await setup().router.fetch(parcel({ tracking_number: '1234567891' }), true);
     expect(unfiled.result.routing).toMatchObject({ recognizers: recognizers('1234567891'), detected: null });
+    // A rule can keep its carrier to lookups from the countries it serves: iMile's nine digits, to Brazil.
+    expect(recognizers('188123456', 'BR')).not.toEqual(recognizers('188123456'));
+    const brazilian = await setup().router.fetch(parcel({ tracking_number: '188123456', carrier_data: { lookup_country_hint: 'BR' } }), true);
+    expect(brazilian.result.routing).toMatchObject({ recognizers: recognizers('188123456', 'BR') });
     // A parcel filed under a carrier keeps none.
     const filed = await setup().router.fetch(parcel({ carrier: 'yamato', tracking_number: '123456789012',
       carrier_data: { routing: state({ configured_carrier: 'yamato', recognizers: ['dhl-express'], detected: null }) } }), true);

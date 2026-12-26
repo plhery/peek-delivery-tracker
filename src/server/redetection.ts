@@ -154,10 +154,14 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
   if (leads(named) && (named !== routing.discovered_carrier || refusedBefore(named))) return lead(named);
   if (unfiled) {
     // A carrier that recognizes the number under this release and did not under the one
-    // that last routed it: the release taught it the number's shape.
-    const taught = recognizers(number).find((carrier) => routing.recognizers?.includes(carrier) === false && !refused.has(carrier));
+    // that last routed it: the release taught it the number's shape. One that only a lookup from the parcel's
+    // country asks counts only while the parcel never asked it: older checks noted their carriers without the country.
+    const country = normalizedLookupCountry(data.lookup_country_hint);
+    const anywhere = recognizers(number);
+    const taught = recognizers(number, country).find((carrier) => routing.recognizers?.includes(carrier) === false && !refused.has(carrier)
+      && (anywhere.includes(carrier) || !asked(carrier)));
     if (taught) return lead(taught, 1);
-    const [first] = recognitionCandidates(number, { hint: routing.discovered_carrier,
+    const [first] = recognitionCandidates(number, { hint: routing.discovered_carrier, countryHint: country,
       skip: (carrier) => waiting(carrier) || refused.has(carrier) });
     if (first) return lead(first.carrier, 2);
   }

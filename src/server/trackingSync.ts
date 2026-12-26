@@ -298,6 +298,14 @@ const STALE_LABEL_HOURS = 6;
  * for it before or not: its carrier's inconclusive answer or failure each time, every provider's miss.
  */
 const LABEL_FAILED_CHECKS = 12;
+/**
+ * A parcel on its way, from its collection to a delivery round, is checked every STILL_HOURS once this long has passed
+ * since its newest scan, or since it was added: one that stood still for two weeks rarely moves within the hour. One
+ * held, missed or at a pickup point keeps its cadence.
+ */
+const STILL_AFTER_MS = 14 * 24 * 60 * 60 * 1_000;
+const STILL_HOURS = 6;
+const STILL_STAGES: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'customs', 'out_for_delivery']);
 
 /**
  * An unsuccessful partner confirmation must not double every refresh's cost.
@@ -1468,6 +1476,11 @@ function cadenceDue(
   if (!opened && stuckAtLabel(parcel, now) && !expectedToday(parcel, now)) {
     return lastChecked < hourStart - (STALE_LABEL_HOURS - 1) * HOUR_MS;
   }
+  // On its way without a scan for two weeks: every 6 hours too, whoever waits for it, unless it is expected today.
+  // Opening a link checks it at its own cadence.
+  if (!opened && standsStill(parcel, now) && !expectedToday(parcel, now)) {
+    return lastChecked < hourStart - (STILL_HOURS - 1) * HOUR_MS;
+  }
   // An account's parcel nobody waits for: no notification or delivery email reaches anyone for it, and neither the
   // account's apps nor one of its links were opened in the last hour: every 6 hours, out for delivery too. Opening
   // the apps puts it back on its cadence at the next run.
@@ -1544,6 +1557,17 @@ function stuckAtLabel(parcel: JsonObject, now: Date): boolean {
   const activity = lastActivity(parcel);
   if (activity !== null && now.getTime() - activity >= STALE_LABEL_AFTER_MS) return true;
   return storedRouting(parcel).consecutive_failures >= LABEL_FAILED_CHECKS;
+}
+
+/**
+ * Whether a parcel on its way (STILL_STAGES) has had no scan for STILL_AFTER_MS and was not added since. A scan whose
+ * carrier gives its day or local clock alone is on no instant, so its day counts beside the others'.
+ */
+function standsStill(parcel: JsonObject, now: Date): boolean {
+  if (!STILL_STAGES.has(String(parcel.current_stage))) return false;
+  const activity = lastActivity(parcel);
+  const local = isRecord(parcel.carrier_data) ? String(parcel.carrier_data.last_update_local ?? '').slice(0, 10) : '';
+  return activity !== null && now.getTime() - Math.max(activity, Date.parse(local) || 0) >= STILL_AFTER_MS;
 }
 
 /**

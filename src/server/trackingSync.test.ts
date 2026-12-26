@@ -6488,7 +6488,7 @@ describe('TrackingSyncService', () => {
       last_synced_at: '2026-12-17T09:00:15Z', sync_status: 'error', ...extra,
       carrier_data: { routing: { version: 1, configured_carrier: 'seur', confirmed_carrier: 'seur', confirmed_number: ON_THE_HOUR,
         failures: { seur: { kind: 'no_history', count: 20, retry_at: '2026-12-17T10:00:00Z' } },
-        last_success_at: '2026-11-30T17:00:00Z', last_event_at: '2026-11-30T16:49:00Z', ...routing } } });
+        last_success_at: '2026-12-08T17:00:00Z', last_event_at: '2026-12-08T16:49:00Z', ...routing } } });
     const check = async (at: string, parcels: JsonObject[]) => {
       const client = fakeClient(parcels);
       const now = new Date(at);
@@ -6659,8 +6659,9 @@ describe('TrackingSyncService', () => {
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'tracking', operation: 'list_waiting_packages' });
   });
 
-  // Whoever waits for it: a parcel at its label for a week, or after 12 failed checks in a row, every 6 hours; one out
-  // for delivery on an earlier day, hourly, until the carrier scans it again.
+  // Whoever waits for it: a parcel at its label for a week, or after 12 failed checks in a row, every 6 hours; one on
+  // its way without a scan for two weeks, every 6 hours too; one out for delivery on an earlier day, hourly, until the
+  // carrier scans it again.
   it.each([
     { name: 'registered a week after it was added', stage: 'registered', time: '15:00:00', checked: 0 },
     { name: 'registered a week after it was added', stage: 'registered', time: '16:00:00', checked: 1 },
@@ -6679,14 +6680,25 @@ describe('TrackingSyncService', () => {
     { name: 'registered, then 12 failed checks', stage: 'registered', created: '2026-09-07T08:00:00Z', lastEvent: '2026-09-07T08:00:00Z', answered: true, failures: 12, time: '16:00:00', checked: 1 },
     { name: 'registered, then 11 failed checks', stage: 'registered', created: '2026-09-07T08:00:00Z', lastEvent: '2026-09-07T08:00:00Z', answered: true, failures: 11, time: '11:00:00', checked: 1 },
     { name: 'in transit after 12 failed checks', stage: 'in_transit', created: '2026-09-07T08:00:00Z', lastEvent: '2026-09-07T08:00:00Z', answered: true, failures: 12, time: '11:00:00', checked: 1 },
+    ...['accepted', 'in_transit', 'customs', 'out_for_delivery'].flatMap((stage) => ([['15:00:00', 0], ['16:00:00', 1]] as const)
+      .map(([time, checked]) => ({ name: `${stage}, no scan for two weeks`, stage, created: '2026-08-15T08:00:00Z', time, checked }))),
+    ...['ready_for_pickup', 'failed_attempt', 'exception'].map((stage) => ({ name: `${stage}, no scan for two weeks`,
+      stage, created: '2026-08-15T08:00:00Z', time: '11:00:00', checked: 1 })),
+    { name: 'in transit, its newest scan 13 days old', stage: 'in_transit', created: '2026-08-15T08:00:00Z', lastEvent: '2026-08-27T12:00:00Z', time: '11:00:00', checked: 1 },
+    { name: 'in transit, its newest scan 13 days old by the carrier\'s day alone', stage: 'in_transit', created: '2026-08-15T08:00:00Z', localDay: '2026-08-27', time: '11:00:00', checked: 1 },
+    { name: 'in transit, no scan for two weeks, expected today', stage: 'in_transit', created: '2026-08-15T08:00:00Z', expected: '2026-09-09', time: '11:00:00', checked: 1 },
+    { name: 'in transit, no scan for two weeks, its link opened', stage: 'in_transit', created: '2026-08-15T08:00:00Z', opened: true, time: '11:00:00', checked: 1 },
     { name: 'out for delivery on an earlier day', stage: 'out_for_delivery', lastEvent: '2026-09-08T09:00:00Z', time: '10:10:00', checked: 0 },
     { name: 'out for delivery on an earlier day', stage: 'out_for_delivery', lastEvent: '2026-09-08T09:00:00Z', time: '11:00:00', checked: 1 },
     { name: 'out for delivery on an earlier day, expected today', stage: 'out_for_delivery', lastEvent: '2026-09-08T09:00:00Z', expected: '2026-09-09', time: '10:10:00', checked: 1 },
     { name: 'out for delivery on an earlier day, its link opened', stage: 'out_for_delivery', lastEvent: '2026-09-08T09:00:00Z', opened: true, time: '10:10:00', checked: 1 },
-  ])('checks a parcel on screen $name at $time: $checked checks', async ({ stage, created = '2026-09-01T08:00:00Z', lastEvent = '2026-08-20T08:00:00Z', failures = 0, answered = false, expected, opened = false, time, checked }) => {
+  ])('checks a parcel on screen $name at $time: $checked checks', async ({ stage, created = '2026-09-01T08:00:00Z', lastEvent = '2026-08-20T08:00:00Z', failures = 0, answered = false, expected, localDay, opened = false, time, checked }: {
+    stage: string; created?: string; lastEvent?: string | null; failures?: number; answered?: boolean; expected?: string;
+    localDay?: string; opened?: boolean; time: string; checked: number;
+  }) => {
     const parcel = { id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR,
       created_at: created, expected_delivery: expected, last_synced_at: '2026-09-09T10:00:15Z', sync_status: failures ? 'error' : 'ok',
-      carrier_data: { routing: { version: 1, configured_carrier: 'swiss-post', consecutive_failures: failures,
+      carrier_data: { ...(localDay ? { last_update_local: `${localDay} 11:20` } : {}), routing: { version: 1, configured_carrier: 'swiss-post', consecutive_failures: failures,
         ...(lastEvent ? { last_event_at: lastEvent } : {}), ...(answered ? { last_success_at: '2026-09-08T09:00:00Z' } : {}) } } };
     const now = new Date(`2026-09-09T${time}Z`);
     if (opened) {

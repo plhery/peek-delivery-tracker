@@ -677,6 +677,7 @@ today (below): carriers and providers scan parcels across every time zone.
 | Registered or accepted, no new event for 12 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | No new event for 48 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | Pending or registered, no new event for 7 days (from when it was added), or after 12 failed checks in a row (`consecutive_failures`), whether a source answered for it before or not, not expected today | every 6 h, whoever waits for it; opening a link checks it hourly; manual refresh still allowed |
+| Accepted, in transit, in customs or out for delivery, no new event for 14 days (from when it was added; a day without a time counts too), not expected today | every 6 h, whoever waits for it; opening a link checks it at its own cadence; manual refresh still allowed |
 | Nobody waiting for it (below) | every 6 h around the clock, out for delivery too; opening the apps or a link checks it at its own cadence again; manual refresh still allowed |
 | Followed without an account, no link opened for an hour and no alert on | every 6 h; opening a link queues a check at once |
 | Without an account, filed under no carrier or one with no adapter of its own, added in the last 30 days, no link opened for a day and no alert on, once a carrier or provider answered for its number | every 6 h |

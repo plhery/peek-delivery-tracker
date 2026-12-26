@@ -41,6 +41,12 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   (not *depósito*), and a parcel *sale a reparto*. Peek *avisa* and sends *notificaciones*. What has just
   happened takes the perfect (*Peek ha añadido*, not *añadió*), and *comprobar* its object (*Peek lo
   comprueba*). Settings are *Ajustes*; *Configuración* is Outlook's.
+- **Italian** says *tu*. A *pacco* has a *numero di tracciamento* and is collected at a *punto di ritiro* or
+  from a *locker*; *spedizione* is the sending. A scan is a *scansione*, a carrier a *corriere*, always the
+  company (the person is the *autista*), a delivery round a *giro di consegna*, a carrier's steps written
+  ahead its *tabella di marcia*. A parcel sent back is *restituito*; *reso* is what goes back to a shop.
+  Peek *avvisa*, sends *notifiche* and does a *controllo* (*verifica* only proves something). The reader
+  *accede* to an *account*.
 - **Brazilian Portuguese** (`pt-br`) says *você*. The parcel is an *encomenda* with a *código
   de rastreamento* (not *número*), ready for *retirada* at a *ponto de retirada* or in a *locker*; a scan is
   a *movimentação*, a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*),

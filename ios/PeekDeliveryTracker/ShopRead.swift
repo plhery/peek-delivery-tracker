@@ -242,6 +242,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private struct Told {
         let holding: Holding
         let shop: String
+        let began: Date
         /// The site's last read here, for Amazon's.
         let last: ShopReadKept?
         let orders: [ShopReaderOrder]
@@ -264,7 +265,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         /// The list as far as the read has come.
         var list: ShopPickList {
             ShopReading.pickList(orders, readings: shown, inPeek: holding.inPeek, shop: shop, added: holding.added,
-                                 shares: shares, gone: holding.gone)
+                                 shares: shares, gone: holding.gone, at: began)
         }
 
         /// What this device keeps of the read, `amazon`'s with what its next one goes by.
@@ -387,7 +388,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 .subtracting(pageReads.keys))
         }
         let tracks = plan.open
-        var told = Told(holding: holding, shop: rules.name, last: earlier, orders: orders, wholeAt: wholeAt, plan: plan,
+        var told = Told(holding: holding, shop: rules.name, began: began, last: earlier, orders: orders, wholeAt: wholeAt, plan: plan,
                         readings: plan.known, later: plan.later)
         var asks = 0
         var asked = 0
@@ -560,7 +561,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         gone = Set(holding.gone.keys)
         progress = 1
         state = listed(ShopReading.pickList(kept.orders, readings: kept.readings, inPeek: holding.inPeek, shop: rules.name,
-                                            added: holding.added, shares: kept.shares, gone: holding.gone))
+                                            added: holding.added, shares: kept.shares, gone: holding.gone, at: kept.readAt))
     }
 
     /// Keeps, as if added from the list, each line of `list` found in Peek by its number alone, the parcel having come by

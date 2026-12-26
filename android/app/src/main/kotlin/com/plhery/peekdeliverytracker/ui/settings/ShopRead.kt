@@ -96,6 +96,8 @@ import java.io.ByteArrayOutputStream
 import java.net.URI
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
@@ -258,6 +260,9 @@ internal class ShopRead(
     var readAt: Instant = now()
         private set
 
+    /** The day of the read on this device, which an order's age goes by ([ShopPick.old]). */
+    private fun readDay(): LocalDate = readAt.atZone(ZoneId.systemDefault()).toLocalDate()
+
     /** What the site's lines became in Peek, by key: those added from earlier lists and still there, then from this one. */
     val became = mutableStateMapOf<String, ShopImport>()
 
@@ -412,7 +417,7 @@ internal class ShopRead(
         val later = plan.later.toMutableList()
 
         /** The list as far as the read has come. */
-        fun list(): ShopPickList = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares.toMap(), gone)
+        fun list(): ShopPickList = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares.toMap(), gone, on = readDay())
 
         /** Keeps the read on this device: Amazon's with what its next one goes by. */
         fun keep() = imports.keep(
@@ -721,7 +726,7 @@ internal class ShopRead(
         this.gone = gone.keys
         progress = 1f
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
-        state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares, gone))
+        state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares, gone, on = readDay()))
     }
 
     /**

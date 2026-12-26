@@ -23,6 +23,7 @@ import java.text.Normalizer
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import java.util.Base64
 import java.util.Locale
 import java.util.UUID
@@ -314,6 +315,9 @@ const val SLOW_PAGE = 8_000L
 
 /** The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten). */
 const val MOST_ORDERS_PAGES = 3
+
+/** How many days after its order a package whose stage the shop doesn't say is still added by itself ([ShopPick.old]). */
+const val MOST_ORDER_DAYS = 60
 
 /** The most share links one read asks the shop for, and how long each is waited for, past the reader's own wait. */
 const val MOST_SHARES = 5
@@ -785,6 +789,11 @@ data class ShopPick(
     val deleted: Boolean = false,
     /** The shop says it was delivered, not that it goes back alone: one the reader adds is saved as delivered. */
     val arrived: Boolean = false,
+    /**
+     * Of an order placed more than [MOST_ORDER_DAYS] before the read, of which the shop doesn't say where it is: it may
+     * have arrived long ago, so only the reader adds it.
+     */
+    val old: Boolean = false,
 ) {
     enum class Kind {
         /** On its way: ticked. */
@@ -807,7 +816,7 @@ data class ShopPick(
     val pickable: Boolean get() = kind == Kind.OnTheWay || kind == Kind.Delivered || kind == Kind.NotShipped
 
     /** Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it ([shopAutomatic]). */
-    val ticked: Boolean get() = !deleted && (kind == Kind.OnTheWay || kind == Kind.NotShipped)
+    val ticked: Boolean get() = !deleted && !old && (kind == Kind.OnTheWay || kind == Kind.NotShipped)
 }
 
 /** An order of the pick list: its day, items and its packages' lines. */
@@ -847,6 +856,9 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * order is in Peek, archived or not, or once the shop says that each one deleted was delivered: many delete a parcel
  * because it arrived. Else it isn't ticked either: a parcel was deleted on its way, the order before it had a number, or
  * the shop no longer lists the deleted line, whose key it may have changed as the package shipped.
+ *
+ * Nor is a package ticked of which neither page says how far it is, where the order was placed more than
+ * [MOST_ORDER_DAYS] before the read's day ([on]; null goes by no order's age).
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
@@ -856,10 +868,13 @@ fun shopPickList(
     added: Map<String, ShopImport> = emptyMap(),
     shares: Map<String, String> = emptyMap(),
     gone: Map<String, ShopImport> = emptyMap(),
+    on: LocalDate? = null,
 ): ShopPickList {
     val made = orders.map { order ->
         val packages = order.packages.orEmpty()
         val orderKey = shopOrderKey(order.order)
+        val placed = order.placed?.let(::day)
+        val old = order.orderStage == null && placed != null && on != null && ChronoUnit.DAYS.between(placed, on) > MOST_ORDER_DAYS
         val waiting = { key: String -> if (added[key] != null || added[orderKey]?.order != null) ShopPick.Kind.InPeek else ShopPick.Kind.NotShipped }
         val picks = if (packages.isEmpty()) {
             val kind = if (order.nothing == true) ShopPick.Kind.Nothing else waiting(orderKey)
@@ -902,6 +917,7 @@ fun shopPickList(
                     reading = read,
                     share = share,
                     arrived = kind == ShopPick.Kind.Delivered && stage == TrackingStage.Delivered,
+                    old = old && !over && stage == null,
                 )
             }
         }
@@ -919,7 +935,7 @@ fun shopPickList(
             }
         }
         val marked = picks.map { if (it.pickable && (whole || it.key in gone)) it.copy(deleted = true) else it }
-        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), marked, order.orderStage)
+        ShopPickOrder(order.order, placed, order.items.orEmpty(), marked, order.orderStage)
     }.filter { it.picks.isNotEmpty() }
     return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
 }

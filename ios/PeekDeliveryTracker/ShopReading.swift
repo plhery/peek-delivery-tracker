@@ -172,6 +172,9 @@ struct ShopPick: Equatable, Identifiable {
     var deleted = false
     /// The shop says it was delivered, not that it goes back alone: one the reader adds is saved as delivered.
     var arrived = false
+    /// Of an order placed more than `ShopReading.mostOrderDays` before the read, of which the shop doesn't say where it
+    /// is: it may have arrived long ago, so only the reader adds it.
+    var old = false
 
     var id: String { key }
 
@@ -180,7 +183,7 @@ struct ShopPick: Equatable, Identifiable {
 
     /// Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it
     /// (`ShopReading.automatic`).
-    var ticked: Bool { !deleted && (kind == .onTheWay || kind == .notShipped) }
+    var ticked: Bool { !deleted && !old && (kind == .onTheWay || kind == .notShipped) }
 }
 
 /// An order of the pick list: its day, items and its packages' lines.
@@ -253,6 +256,8 @@ enum ShopReading {
     static let slowPage: Duration = .seconds(8)
     /// The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten).
     static let mostOrdersPages = 3
+    /// How many days after its order a package whose stage the shop doesn't say is still added by itself (`ShopPick.old`).
+    static let mostOrderDays = 60
     /// The most share links one read asks the shop for, and how long each is waited for: past the reader's own wait.
     static let mostShares = 5
     static let shareTimeout: Duration = .seconds(10)
@@ -677,12 +682,18 @@ enum ShopReading {
     /// the order is in Peek, archived or not, or once the shop says that each one deleted was delivered: many delete a
     /// parcel because it arrived. Else it isn't ticked either: a parcel was deleted on its way, the order before it had
     /// a number, or the shop no longer lists the deleted line, whose key it may have changed as the package shipped.
+    ///
+    /// Nor is a package ticked of which neither page says how far it is, where the order was placed more than
+    /// `mostOrderDays` before the read (`at`; nil goes by no order's age).
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
                          shop: String, added: [String: ShopImport] = [:], shares: [String: String] = [:],
-                         gone: [String: ShopImport] = [:]) -> ShopPickList {
+                         gone: [String: ShopImport] = [:], at: Date? = nil) -> ShopPickList {
         let made = orders.map { order -> ShopPickOrder in
             let packages = order.packages ?? []
             let own = orderKey(order.order)
+            let placed = order.placed.flatMap(day)
+            let orderStage = order.stage.flatMap(OrderStage.init(rawValue:))
+            let old = orderStage == nil && placed.flatMap { placed in at.map { days(from: placed, to: $0) > mostOrderDays } } == true
             let waiting = { (key: String) -> ShopPick.Kind in
                 added[key] != nil || added[own]?.order != nil ? .inPeek : .notShipped
             }
@@ -722,7 +733,7 @@ enum ShopReading {
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
                         status: words ?? reading.text ?? box.status, stage: over ? .delivered : reading.trackingStage,
                         items: items, reading: read, share: share,
-                        arrived: kind == .delivered && stage == .delivered
+                        arrived: kind == .delivered && stage == .delivered, old: old && !over && stage == nil
                     )
                 }
             }
@@ -744,8 +755,7 @@ enum ShopReading {
             for index in picks.indices where picks[index].pickable && (whole || gone[picks[index].key] != nil) {
                 picks[index].deleted = true
             }
-            return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks,
-                                 stage: order.stage.flatMap(OrderStage.init(rawValue:)))
+            return ShopPickOrder(order: order.order, placed: placed, items: order.items ?? [], picks: picks, stage: orderStage)
         }.filter { !$0.picks.isEmpty }
         return ShopPickList(onTheWay: made.filter { !$0.delivered }, delivered: made.filter(\.delivered))
     }
@@ -1022,6 +1032,12 @@ enum ShopReading {
         guard let date = calendar.date(from: components),
               calendar.component(.day, from: date) == parts[2] else { return nil }
         return date
+    }
+
+    /// How many days on this device's calendar `end` is after `start`.
+    private static func days(from start: Date, to end: Date) -> Int {
+        let calendar = Localizer.dateCalendar
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: start), to: calendar.startOfDay(for: end)).day ?? 0
     }
 
     /// Lowercase, without accents or what isn't a letter or digit: how names are compared.

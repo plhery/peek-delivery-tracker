@@ -1130,7 +1130,9 @@ Key server modules:
     orders not shipped yet that this device never showed the reader, nor their order's own
     line (`ShopReading.automatic`), counted one by one (`shop-import-auto-add`, by site). A
     line the reader was shown and left out, as before this rule, is never added by a read,
-    nor is a delivered package: those wait in the list for the reader. A read in Settings
+    nor is a delivered package, nor one of an order placed more than 60 days before whose
+    stage neither the orders page nor its Track page says (`ShopPick.old`), as it may have
+    arrived long ago: those wait in the list, unticked, for the reader. A read in Settings
     fills its list in as it reads each Track page, saying how many parcels it found so far.
   - A line whose parcel was deleted from Peek can be ticked again, and no read adds it by
     itself. Another package of its order, one shipped later included, is added as any other

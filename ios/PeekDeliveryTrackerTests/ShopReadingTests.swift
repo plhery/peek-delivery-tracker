@@ -549,6 +549,38 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(ShopReading.pickList([], readings: [:], inPeek: [], shop: "Amazon").isEmpty)
     }
 
+    func testAnOldOrderWhosePackageTheShopSaysNothingOfIsOnlyTheReadersToAdd() throws {
+        let day = { (value: String) in try XCTUnwrap(ISO8601DateFormatter().date(from: "\(value)T12:00:00Z")) }
+        let quiet = ShopReaderParcel(text: "Arrived at destination", number: "RB000000001CN", carrier: "Swiss Post")
+        // Placed on 1 October: 60 days before 30 November.
+        func pick(_ at: Date?, stage: String? = nil, box said: String? = nil, order: String? = nil, number: String? = "RB000000001CN",
+                  placed: String? = "2026-10-01") throws -> ShopPick {
+            var (box, reading) = (self.box(1), quiet)
+            (box.stage, reading.stage, reading.number) = (said, stage, number)
+            let made = ShopReaderOrder(order: box.order, placed: placed, packages: [box], stage: order)
+            return try XCTUnwrap(ShopReading.pickList([made], readings: [box.key: reading], inPeek: [], shop: "AliExpress", at: at).picks.first)
+        }
+        let (still, late) = (try day("2026-11-30"), try day("2026-12-01"))
+
+        XCTAssertTrue(try pick(still).ticked)
+        let old = try pick(late)
+        XCTAssertEqual(old.kind, .onTheWay)
+        XCTAssertTrue(old.pickable)
+        XCTAssertFalse(old.ticked)
+        XCTAssertFalse(try pick(late, number: nil).ticked, "Nor is it kept as an order that waits for its number")
+        // The shop says where it is, on any of its pages, or gives no day: it is added as any other.
+        XCTAssertTrue(try pick(late, stage: "in_transit").ticked)
+        XCTAssertTrue(try pick(late, box: "in_transit").ticked)
+        XCTAssertTrue(try pick(late, order: "shipped").ticked)
+        XCTAssertTrue(try pick(late, placed: nil).ticked)
+        XCTAssertTrue(try pick(nil).ticked)
+        XCTAssertFalse(try pick(late, stage: "delivered").old)
+
+        // An order without a package isn't shipped yet, however old (one placed before its item is out).
+        let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-08-13", items: ["Tapis de yoga"], packages: [], nothing: false)
+        XCTAssertEqual(ShopReading.automatic(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon", at: late), seen: []).count, 1)
+    }
+
     func testAnOrderWithNoTrackLinkYetIsNotShipped() throws {
         let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
         let pick = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first?.picks.first)

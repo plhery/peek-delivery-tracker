@@ -1352,6 +1352,44 @@ class ShopReadingTests {
     }
 
     @Test
+    fun anOldOrderWhosePackageTheShopSaysNothingOfIsOnlyTheReadersToAdd() {
+        // Placed on 1 October: 60 days before 30 November.
+        fun pick(
+            on: LocalDate?,
+            stage: String? = null,
+            said: String? = null,
+            order: String? = null,
+            number: String? = "RB000000001CN",
+            placed: String? = "2026-10-01",
+        ): ShopPick {
+            val box = box(1).copy(stage = said)
+            val reading = ShopReaderParcel(text = "Arrived at destination", number = number, carrier = "Swiss Post", stage = stage)
+            val made = ShopReaderOrder(order = box.order, placed = placed, packages = listOf(box), stage = order)
+            return shopPickList(listOf(made), mapOf(box.key to reading), emptySet(), "AliExpress", on = on).picks.single()
+        }
+        val still = LocalDate.parse("2026-11-30")
+        val late = LocalDate.parse("2026-12-01")
+
+        assertTrue(pick(still).ticked)
+        val old = pick(late)
+        assertEquals(ShopPick.Kind.OnTheWay, old.kind)
+        assertTrue(old.pickable)
+        assertFalse(old.ticked)
+        assertFalse("Nor is it kept as an order that waits for its number", pick(late, number = null).ticked)
+        // The shop says where it is, on any of its pages, or gives no day: it is added as any other.
+        assertTrue(pick(late, stage = "in_transit").ticked)
+        assertTrue(pick(late, said = "in_transit").ticked)
+        assertTrue(pick(late, order = "shipped").ticked)
+        assertTrue(pick(late, placed = null).ticked)
+        assertTrue(pick(null).ticked)
+        assertFalse(pick(late, stage = "delivered").old)
+
+        // An order without a package isn't shipped yet, however old (one placed before its item is out).
+        val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-08-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
+        assertEquals(1, shopAutomatic(shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon", on = late), emptySet()).size)
+    }
+
+    @Test
     fun anOrderWithNoTrackLinkYetIsNotShipped() {
         val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-12-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
         val pick = shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon").onTheWay.single().picks.single()

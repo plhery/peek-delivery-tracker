@@ -1614,11 +1614,11 @@ final class ShopReadTests: XCTestCase {
     private let bell = Parcel(id: UUID(), trackingNumber: "SY000000004FR", label: "Bell", carrier: .laPoste,
                               createdAt: "2026-12-13T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
 
-    /// Reads temu.com at `now` by its own rules: its orders page shows `orders`, and answers `links` in turn when asked
-    /// for a share link. Answers the page, for what it was asked.
+    /// Reads temu.com at `now`, days after its orders were placed, by its own rules: its orders page shows `orders`, and
+    /// answers `links` in turn when asked for a share link. Answers the page, for what it was asked.
     @discardableResult
     private func readTemu(_ orders: [String], links: [String?], _ holding: ShopRead.Holding, _ added: Added,
-                          _ imports: ShopImports, at now: Date = Date()) async throws -> AnswerPage {
+                          _ imports: ShopImports, at now: Date = Date(timeIntervalSince1970: 1_797_800_000)) async throws -> AnswerPage {
         let served = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().appendingPathComponent("shared/shop-import/temu.json"), encoding: .utf8)
         let rules = Self.rules(served)

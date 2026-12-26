@@ -162,6 +162,11 @@ export interface RoutingState extends JsonObject {
   served_elsewhere?: { picked: string; carrier: string };
   discovered_carrier?: string;
   last_success_at?: string;
+  /**
+   * When a carrier last answered that it holds the number without a scan yet (`Failure.listed`). No success, as the
+   * parcel gains nothing, but the carrier was heard: `checked_at` counts it.
+   */
+  listed_at?: string;
   consecutive_failures: number;
   last_event_at?: string;
   next_check_at?: string;
@@ -1620,6 +1625,7 @@ export class TrackingRouter {
       const holder = universalSource ? undefined
         : RECORD_HOLDERS[carrierErrorReason(error) ?? ''] ?? sisterHolder(provider, number, error);
       const listed = !universalSource && kind === 'no_history' && KNOWN_REASONS.has(carrierErrorReason(error) ?? '');
+      if (listed) state.listed_at = now().toISOString();
       // A lost connection, a rate limit or a bot check since says nothing that changes it.
       const phoneAsked = !universalSource && (carrierErrorReason(error) === PHONE_REASON
         || (previous?.phone_asked === true && ['transport', 'rate_limited', 'verification', 'schema'].includes(kind)));

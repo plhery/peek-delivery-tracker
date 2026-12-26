@@ -15,6 +15,15 @@ describe('when Peek last heard from the carrier', () => {
     expect(checkedAt({ last_synced_at: '2026-11-20T14:00:00Z', ...routed('not a time') })).toBe('2026-11-20T14:00:00Z');
   });
 
+  it('is the last answer that only lists the parcel, when it came after the last one with scans', () => {
+    const row = (listedAt: unknown, lastSuccessAt?: string) => ({ last_synced_at: '2026-11-20T14:00:00Z',
+      carrier_data: { routing: { listed_at: listedAt, last_success_at: lastSuccessAt } } });
+    expect(checkedAt(row('2026-11-20T11:00:00Z', '2026-11-12T08:00:00Z'))).toBe('2026-11-20T11:00:00Z');
+    expect(checkedAt(row('2026-11-12T08:00:00Z', '2026-11-20T11:00:00Z'))).toBe('2026-11-20T11:00:00Z');
+    expect(checkedAt(row('2026-11-20T11:00:00Z'))).toBe('2026-11-20T11:00:00Z');
+    expect(checkedAt(row('not a time', '2026-11-12T08:00:00Z'))).toBe('2026-11-12T08:00:00Z');
+  });
+
   it('is never later than the last check, and none while the parcel waits for one', () => {
     expect(checkedAt({ last_synced_at: '2026-11-20T14:00:00Z', ...routed('2026-11-20T14:00:00.250Z') })).toBe('2026-11-20T14:00:00Z');
     expect(checkedAt({ last_synced_at: null, ...routed('2026-11-20T08:00:00Z') })).toBeNull();

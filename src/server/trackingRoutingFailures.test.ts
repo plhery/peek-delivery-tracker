@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChallengeError, InvalidInputError, NotFoundError, RateLimitedError, SchemaError, TransportError } from 'universal-parcel-scraper';
+import { ChallengeError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
 import { askedProviders } from './providerPolicy';
@@ -44,6 +44,18 @@ beforeEach(() => {
     const planned = plan(options);
     return { ...planned, sources: planned.sources.filter((source) => ['Ordertracker', '17TRACK', 'Ship24', 'Track123', 'Postal Ninja'].includes(source)) };
   });
+});
+
+it('notes when the carrier last answered by listing the parcel without a scan, and keeps that through a failed check', async () => {
+  const run = setup();
+  run.direct.mockRejectedValue(new NoHistoryError('La Poste', 'La Poste lists the parcel without a scan', { reason: 'listed' }));
+  const listed = await missed(run.router(), parcel());
+  expect(listed.routing).toMatchObject({ last_success_at: success, listed_at: '2026-09-10T11:00:00.000Z' });
+  run.advance(HOUR);
+  run.direct.mockRejectedValue(new TransportError('La Poste'));
+  const failed = await missed(run.router(), parcel(listed.routing));
+  expect(failed.routing).toMatchObject({ last_success_at: success, listed_at: '2026-09-10T11:00:00.000Z' });
+  expect((await missed(setup().router(), parcel())).routing).not.toHaveProperty('listed_at');
 });
 
 it('keeps an hourly parcel clear after one missed check, shows the chip after two, and clears on recovery', async () => {

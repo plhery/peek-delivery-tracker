@@ -290,6 +290,12 @@ sealed class DeliveryApiError(message: String) : Exception(message) {
  * `unanswered`: no answer came at all. A bad line looks the same as the server down, so no words say it is maintenance.
  */
 data class MaintenanceNotice(val planned: Boolean, val backAround: Instant? = null, val unanswered: Boolean = false) {
+    /**
+     * This notice once `/maintenance.json` answered. The edge answers it without the server, so on its own "nothing
+     * announced" is no sign that the server is down: a silence stays one.
+     */
+    fun hearing(edge: MaintenanceNotice): MaintenanceNotice = if (edge.planned || !unanswered) edge else this
+
     companion object {
         val Unannounced = MaintenanceNotice(planned = false)
         val Unanswered = MaintenanceNotice(planned = false, unanswered = true)

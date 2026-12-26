@@ -2107,7 +2107,7 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   connection, and the apps say that Peek can't be reached, both with when the deliveries were last checked; an
   action that fails speaks of the connection. It is maintenance once something answers in the server's place, or
   `/maintenance.json` announces one: the edge answers that file without the server, so "nothing announced" alone
-  is no sign on the website.
+  is no sign.
 - **What stays**: the deliveries, the device's parcels and an open parcel page keep what
   they last read, under a soft yellow strip that says Peek is down for a few minutes of
   maintenance and how old what is shown is; the browser and the apps keep when the list was

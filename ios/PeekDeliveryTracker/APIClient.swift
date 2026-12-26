@@ -162,6 +162,10 @@ struct MaintenanceNotice: Equatable, Sendable {
 
     static let unannounced = MaintenanceNotice(planned: false, backAround: nil)
     static let unanswered = MaintenanceNotice(planned: false, backAround: nil, unanswered: true)
+
+    /// This notice once `/maintenance.json` answered. The edge answers it without the server, so on its own "nothing
+    /// announced" is no sign that the server is down: a silence stays one.
+    func hearing(edge: MaintenanceNotice) -> MaintenanceNotice { edge.planned || !unanswered ? edge : self }
 }
 
 /// The server is down for a few minutes of maintenance: the machine restarting, or its database being upgraded.

@@ -2909,10 +2909,11 @@ class ParcelStore(
 
     /**
      * The server is down: no error, and a quiet retry, as soon as it asked for and at least once a minute. The edge is
-     * asked once whether the maintenance was announced, and until when. A request that got no answer is asked again a
-     * second later before the notice shows, and others failing meanwhile wait for that one: the first requests after
-     * the app comes back can go out on a connection closed while it was away. `askedAgain`: the request was already
-     * sent again (`askingAgainIfUnanswered`), so the notice shows at once.
+     * asked once whether the maintenance was announced, and until when, and again where the question was lost on the
+     * same line. A request that got no answer is asked again a second later before the notice shows, and others failing
+     * meanwhile wait for that one: the first requests after the app comes back can go out on a connection closed while
+     * it was away. `askedAgain`: the request was already sent again (`askingAgainIfUnanswered`), so the notice shows at
+     * once.
      */
     private fun noteDown(down: ServerDown, askedAgain: Boolean = false) {
         if (errorMessage != null) errorMessage = null
@@ -2935,8 +2936,10 @@ class ParcelStore(
             askedEdge = true
             val generation = session.generation
             scope.launch {
-                val announced = api.maintenance() ?: return@launch
-                if (session.generation == generation && serverDown != null) serverDown = announced
+                val edge = api.maintenance()
+                val notice = serverDown
+                if (session.generation != generation || notice == null) return@launch
+                if (edge != null) serverDown = notice.hearing(edge) else if (down.unanswered) askedEdge = false
             }
         }
         askAgain(Maintenance.retryDelay(downRetries, down.retryAfter))

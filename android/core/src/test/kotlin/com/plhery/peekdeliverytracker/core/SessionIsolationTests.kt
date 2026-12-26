@@ -768,6 +768,53 @@ class SessionIsolationTests {
     }
 
     /**
+     * The edge answers `/maintenance.json` without the server: "nothing announced" after a lost request leaves the
+     * notice speaking of the line, and an announced maintenance takes its place. A question lost on the same line is
+     * asked again with the next failure.
+     */
+    @Test
+    fun nothingAnnouncedAfterALostRequestIsNoMaintenance() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        var edge: String? = """{"planned":false,"mode":null,"since":null,"backAround":null}"""
+        val lost: suspend (HttpRequest) -> HttpResponse = { request ->
+            edge?.takeIf { request.path == "/maintenance.json" }?.let { jsonResponse(200, it) } ?: throw IOException("Connection refused")
+        }
+        fun questions() = transport.requests.count { it.path == "/maintenance.json" }
+        val shown = mutableListOf<MaintenanceNotice?>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { store.serverDownFlow.collect { shown += it } }
+
+        transport.handler = lost
+        store.load()
+        advanceTimeBy(1_001)
+        runCurrent()
+        store.load()
+        runCurrent()
+        assertEquals(1, questions())
+        assertEquals(MaintenanceNotice.Unanswered, store.serverDown)
+        assertEquals("A lost request was called a maintenance", listOf(null, MaintenanceNotice.Unanswered), shown)
+
+        transport.respond(packageList(parcel()))
+        store.load()
+        assertNull(store.serverDown)
+
+        edge = null
+        transport.handler = lost
+        store.load()
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(2, questions())
+        assertEquals(MaintenanceNotice.Unanswered, store.serverDown)
+        edge = """{"planned":true,"mode":"soft","since":null,"backAround":"2026-11-17T15:00:00Z"}"""
+        store.load()
+        runCurrent()
+        assertEquals(MaintenanceNotice(planned = true, backAround = DateParser.date("2026-11-17T15:00:00Z")), store.serverDown)
+        assertEquals(3, questions())
+    }
+
+    /**
      * A pull to refresh as the app comes back: the check asked for gets no answer and is asked for again a second later,
      * without saying Peek is down. One asked for again that still gets none says so at once, as the pull does. One that
      * waited in vain on a slow line isn't sent again behind the reader's back: the arrow would turn as long again.

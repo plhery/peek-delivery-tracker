@@ -6675,6 +6675,60 @@ extension SessionIsolationTests {
         XCTAssertEqual(store.serverDown, .unannounced)
     }
 
+    /// The edge answers `/maintenance.json` without the server: "nothing announced" after a lost request leaves the
+    /// notice speaking of the line, and an announced maintenance takes its place. A question lost on the same line is
+    /// asked again with the next failure.
+    @MainActor func testNothingAnnouncedAfterALostRequestIsNoMaintenance() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        nonisolated(unsafe) var questions = 0
+        nonisolated(unsafe) var edge: String?
+        nonisolated(unsafe) var list: Data?
+        SessionTestURLProtocol.handler = { request, complete in
+            if request.url?.path == "/maintenance.json" {
+                questions += 1
+                if let edge { return complete(.success((200, Data(edge.utf8)))) }
+            } else if let list {
+                return complete(.success((200, list)))
+            }
+            complete(.failure(URLError(.cannotConnectToHost)))
+        }
+        var shown: [MaintenanceNotice?] = []
+        let watching = store.$serverDown.sink { shown.append($0) }
+        defer { watching.cancel() }
+
+        edge = #"{"planned":false,"mode":null,"since":null,"backAround":null}"#
+        await store.load()
+        await waitUntil { questions == 1 }
+        XCTAssertEqual(questions, 1)
+        // The edge's answer is read by the time two more reads failed.
+        await store.load()
+        await store.load()
+        XCTAssertEqual(store.serverDown, .unanswered)
+        XCTAssertEqual(shown.compactMap { $0 }.filter { !$0.unanswered }, [], "A lost request was called a maintenance")
+        XCTAssertEqual(questions, 1)
+
+        list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [parcel()]))
+        await store.load()
+        XCTAssertNil(store.serverDown)
+
+        list = nil
+        edge = nil
+        await store.load()
+        await waitUntil { questions == 2 }
+        XCTAssertEqual(questions, 2)
+        XCTAssertEqual(store.serverDown, .unanswered)
+        edge = #"{"planned":true,"mode":"soft","since":null,"backAround":"2026-11-17T15:00:00Z"}"#
+        await store.load()
+        await waitUntil { store.serverDown?.planned == true }
+        XCTAssertEqual(store.serverDown, MaintenanceNotice(planned: true, backAround: DateParser.date("2026-11-17T15:00:00Z")))
+        XCTAssertEqual(questions, 3)
+    }
+
     /// A pull to refresh as the app comes back: the check asked for goes out on a closed connection and gets no answer.
     /// It is asked for again a second later, and the refresh goes on without saying Peek is down.
     @MainActor func testARefreshLostOnAClosedConnectionIsAskedForAgainWithoutSayingPeekIsDown() async throws {

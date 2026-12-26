@@ -3248,9 +3248,10 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The server is down: no error, and a quiet retry, as soon as it asked for and at least once a minute. The edge
-    /// is asked once whether the maintenance was announced, and until when. A request that got no answer is asked
-    /// again a second later before the notice shows, and others failing meanwhile wait for that one: the first
-    /// requests after the app comes back can go out on a connection iOS closed while the app was suspended.
+    /// is asked once whether the maintenance was announced, and until when, and again where the question was lost on
+    /// the same line. A request that got no answer is asked again a second later before the notice shows, and others
+    /// failing meanwhile wait for that one: the first requests after the app comes back can go out on a connection iOS
+    /// closed while the app was suspended.
     /// `askedAgain`: the request was already sent again (`askingAgainIfUnanswered`), so the notice shows at once.
     private func noteDown(_ down: ServerDown, askedAgain: Bool = false) {
         if errorMessage != nil { errorMessage = nil }
@@ -3270,9 +3271,14 @@ final class ParcelStore: ObservableObject {
             askedEdge = true
             let generation = session.generation
             Task { [weak self, configuration = self.configuration, transport = self.transport] in
-                guard let announced = await Maintenance.read(configuration: configuration, transport: transport),
-                      let self, self.session.generation == generation, self.serverDown != nil else { return }
-                self.serverDown = announced
+                let edge = await Maintenance.read(configuration: configuration, transport: transport)
+                guard let self, self.session.generation == generation, let notice = self.serverDown else { return }
+                if let edge {
+                    let heard = notice.hearing(edge: edge)
+                    if heard != notice { self.serverDown = heard }
+                } else if down.unanswered {
+                    self.askedEdge = false
+                }
             }
         }
         askAgain(after: Maintenance.retryDelay(attempt: downRetries, retryAfter: down.retryAfter))

@@ -20,6 +20,7 @@ extension Parcel {
             returnScan: package.returnScan,
             latestNotice: package.latestNotice,
             needsDetail: package.needsDetail,
+            returnReasonScan: package.returnReasonScan,
             sentBack: package.sentBack,
             roundToPickupPoint: package.roundToPickupPoint,
             deliveryRoundEndsAt: package.deliveryRoundEndsAt,

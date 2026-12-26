@@ -1314,6 +1314,14 @@ final class Localizer: ObservableObject {
         return text("link.returningSince", ["date": deliveryDate(day, now: now)])
     }
 
+    /// "Fri 12 Dec · Delivery attempted, recipient absent": why a parcel goes or went back to its sender, by the scan that
+    /// says so (`Parcel.returnReason`), in the words of its history.
+    func parcelReturnReason(_ parcel: Parcel, now: Date = Date()) -> String? {
+        guard let scan = parcel.returnReason else { return nil }
+        let words = eventWording(scan, sentBack: false)
+        return scan.displayDate.map { "\(capitalized(deliveryDate($0, now: now))) · \(words)" } ?? words
+    }
+
     /// The date under the status on a parcel's page: the day it ended or its return started, else the window still to come, which says it is
     /// expected ("Expected: Wed 23 Dec"), as a bare day would read as the day the parcel came, else, quieter (`passed`),
     /// when it was expected. A copy no longer updated (`frozen`) has no estimate left to give, nor a day it was expected.

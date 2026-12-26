@@ -535,6 +535,12 @@ extension Parcel {
         returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
     }
 
+    /// The scan that says why the parcel goes or went back to its sender (`returnReasonScan`), where its history holds it.
+    var returnReason: TrackingEvent? {
+        guard let returnReasonScan, returnInProgress || currentStage == .returned else { return nil }
+        return trackingEvents.first { $0.id == returnReasonScan }
+    }
+
     /// What the parcel's carrier waits for before it can deliver it (`deliveryRequest`), as it stands at `now`: past the last
     /// moment the carrier takes the recipient's answer, the carrier or the shop is who to ask. None for a parcel archived,
     /// delivered, marked as delivered or on its way back, as on the web.
@@ -761,15 +767,45 @@ extension Parcel {
     /// Whether the map has a place to draw: a generated track's are left out.
     var hasMappedPlace: Bool { GeneratedTrack.without(trackingEvents).contains { $0.place != nil } }
 
+    /// The scans of a parcel its carrier has only ever announced: its label, and nothing else. Nil for any other, and for
+    /// one on its way back.
+    private var announcements: [TrackingEvent]? {
+        let carrierEvents = trackingEvents.filter { $0.stage != .pending }
+        return !returnInProgress && !carrierEvents.isEmpty && carrierEvents.allSatisfy { $0.stage == .registered } ? carrierEvents : nil
+    }
+
     /// Whether the carrier has only ever announced the parcel, its first label at least a day ago: the sender made the
     /// label and still has the parcel. The carrier has nothing more to say until they hand it over. None on its way back.
     func awaitingHandover(now: Date = Date()) -> Bool {
-        guard !returnInProgress else { return false }
-        let carrierEvents = trackingEvents.filter { $0.stage != .pending }
-        guard !carrierEvents.isEmpty, carrierEvents.allSatisfy({ $0.stage == .registered }),
-              let first = carrierEvents.compactMap({ DateParser.date($0.occurredAt) }).min() else { return false }
+        guard let first = announcements?.compactMap({ DateParser.date($0.occurredAt) }).min() else { return false }
         return now.timeIntervalSince(first) >= 86_400
     }
+
+    /// Carriers that get a parcel after a flight another company made, as the web's `RECEIVES_AFTER_FLIGHT`: their label is
+    /// made where the parcel starts, and the sender has often handed it over long before their first scan.
+    private static let receivesAfterFlight: Set<CarrierID> = [
+        .gofo, .gofoFr, .gofoIt, .gofoCa, .gofoNl, .ywe, .cttExpress, .imile, .posteItaliane, .jAndTMiddleEast,
+    ]
+
+    /// What the parcel's page says of one its carrier has only announced: that it was announced there, from the first day,
+    /// to a carrier that gets it after a flight; else, a day after its label, that the sender still has it. None where the
+    /// carrier writes its timeline ahead, which has its own line. As the web's `notScannedLine`.
+    func notScannedLine(now: Date = Date()) -> NotScannedLine? {
+        guard writtenAheadBy == nil, announcements != nil else { return nil }
+        return Self.receivesAfterFlight.contains(displayedCarrier) ? .flight : awaitingHandover(now: now) ? .sender : nil
+    }
+
+    /// Whether the parcel has only ever been announced and got nothing new for three weeks: its reader is told to ask the
+    /// seller, as the carrier never had it.
+    func announcedLong(now: Date = Date()) -> Bool {
+        guard writtenAheadBy == nil, awaitingHandover(now: now),
+              let latest = currentScan.flatMap({ DateParser.date($0.occurredAt) }) else { return false }
+        return now.timeIntervalSince(latest) >= Self.longQuiet
+    }
+
+    /// Whether a parcel flagged as quiet gets the quiet note too. One only announced waits for its sender, or for a flight,
+    /// which its card says, until three weeks have passed (`announcedLong`).
+    func goneQuiet(now: Date = Date()) -> Bool { !awaitingHandover(now: now) || announcedLong(now: now) }
 
     /// Carriers whose tracker writes the delivered step on a fixed schedule, with no signature or delivering carrier
     /// behind it: GZYL, and Xinghe Freight, whose parcels GZYL's tracker writes in its own words.
@@ -1132,6 +1168,31 @@ final class ShownOnceADay {
 /// (`Parcel.returnInProgress`): at most once a day for each parcel while the app runs, as the web counts it on a page
 /// load and Android while it runs.
 @MainActor let ReturningShown = ShownOnceADay("parcel-returning-shown")
+
+/// Counts `parcel-return-reason-shown` as a parcel's page says why it goes or went back to its sender
+/// (`Parcel.returnReason`): as often.
+@MainActor let ReturnReasonShown = ShownOnceADay("parcel-return-reason-shown")
+
+/// What a parcel's page says of one no carrier has scanned (`Parcel.notScannedLine`), or that its reader is to ask the
+/// seller (`Parcel.announcedLong`), by the name it is counted under.
+enum NotScannedLine: String, CaseIterable {
+    case sender, flight, seller
+
+    /// The line's words. The seller's are the quiet note's (`Parcel.quietNoteKey`).
+    var localizationKey: String {
+        switch self {
+        case .sender: "parcel.awaitingHandover"
+        case .flight: "parcel.deliveryAnnounced"
+        case .seller: "link.quietLong"
+        }
+    }
+}
+
+/// Counts `parcel-not-scanned-shown` as a parcel's page says one of these lines, with the line as its reason: each at most
+/// once a day for each parcel while the app runs, as the web counts them on a page load.
+@MainActor let NotScannedShown = Dictionary(uniqueKeysWithValues: NotScannedLine.allCases.map {
+    ($0, ShownOnceADay("parcel-not-scanned-shown", reason: $0.rawValue))
+})
 
 /// Counts `parcel-sent-back-shown` as a card or a parcel's page says "Sent back" (`Parcel.wasSentBack`): at most once a
 /// day for each parcel while the app runs, as the web counts it on a page load and Android while it runs.

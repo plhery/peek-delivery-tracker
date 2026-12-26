@@ -184,8 +184,8 @@ struct ParcelLinkSheet: View {
                 // A gift cannot be kept before it is delivered: that would show its number. Following tells of what comes
                 // next: once the journey is over nothing does, as on the web.
                 keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped && !DeviceParcels.over(parcel))
-                // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
-                if !wrapped, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
+                // A label waiting for its handover has not gone quiet on the way, as the card says, until three weeks have passed.
+                if !wrapped, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, parcel.goneQuiet() {
                     ParcelQuietNote(parcel: parcel, tint: tint)
                 }
                 // Where it waits, when that point is open and a way there, as on its own page. A wrapped gift tells none.
@@ -631,6 +631,13 @@ private struct SharedParcelCard: View {
                     if let flag = parcel.sharedFlag() {
                         ParcelFlag(text: localizer.text(flag.localizationKey), symbol: "exclamationmark.triangle")
                     }
+                    // Why it goes or went back, by the scan that says so.
+                    if !gift, let reason = localizer.parcelReturnReason(parcel) {
+                        Text(reason)
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .accessibilityIdentifier("link.returnReason")
+                            .countsReturnReason(parcel)
+                    }
                     // A carrier that wrote its route ahead: that it posts a schedule. The card shows no flag that would
                     // say it already.
                     if !gift, let line = localizer.writtenAheadLine(for: parcel) {
@@ -656,12 +663,14 @@ private struct SharedParcelCard: View {
                         .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they
-                    // hand it over; unless the carrier wrote the rest of its timeline ahead, whose line in the history says the
-                    // rest are predictions.
-                    if !gift, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {
-                        Text(localizer.text("parcel.awaitingHandover",
+                    // hand it over, or at a carrier that gets its parcels after a flight, it was announced there from the first
+                    // day (`notScannedLine`); unless the carrier wrote the rest of its timeline ahead, whose line in the history
+                    // says the rest are predictions.
+                    if !gift, let line = parcel.notScannedLine() {
+                        Text(localizer.text(line.localizationKey,
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .countsNotScanned(parcel, shown: line)
                     }
                     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are
                     // estimates, and the seller or the carrier is who to ask.

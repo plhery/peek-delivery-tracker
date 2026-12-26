@@ -725,6 +725,11 @@ struct ParcelDetailView: View {
                                     .checkSweep(sweeping)
                             }
                         }
+                        // Why it goes or went back, by the scan that says so.
+                        if let reason = localizer.parcelReturnReason(parcel) {
+                            Text(reason).font(.caption).checkSweep(sweeping)
+                                .accessibilityIdentifier("parcel.returnReason")
+                        }
                         if !frozen, let collectBy = localizer.parcelCollectBy(parcel) {
                             Text(localizer.capitalized(collectBy)).font(.caption).checkSweep(sweeping)
                                 .accessibilityIdentifier("parcel.collectBy")
@@ -741,15 +746,18 @@ struct ParcelDetailView: View {
                     .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
                     .countsLongWait(parcel, shown: !frozen && localizer.parcelLongWait(parcel) != nil)
                     .countsReturning(parcel)
+                    .countsReturnReason(parcel)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
                     .countsPeekAiDoubt(parcel, shown: doubted)
-                    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
+                    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over,
+                    // or at a carrier that gets its parcels after a flight, it was announced there from the first day (`notScannedLine`);
                     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-                    if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {
-                        Text(localizer.text("parcel.awaitingHandover",
+                    if !parcel.isArchived, !frozen, let line = parcel.notScannedLine() {
+                        Text(localizer.text(line.localizationKey,
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
+                            .countsNotScanned(parcel, shown: line)
                     }
                     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are
                     // estimates, and the seller or the carrier is who to ask.
@@ -848,8 +856,8 @@ struct ParcelDetailView: View {
                     CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? says : says)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
-                // for its handover has not gone quiet on the way: the card says the sender still has it.
-                if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
+                // for its handover has not gone quiet on the way, as the card says, until three weeks have passed.
+                if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, parcel.goneQuiet() {
                     // Under it, on a parcel the menu would mark, "Already have it?" marks it.
                     let marks = sample == nil && store.markDeliveredItem(parcel) == .markDelivered
                     ParcelQuietNote(parcel: parcel, tint: branding.ink,
@@ -3286,7 +3294,9 @@ struct ParcelQuietNote: View {
     @ObservedObject private var catalog = CarrierCatalog.shared
 
     var body: some View {
-        let help = catalog.helpLink(for: parcel, language: localizer.language)
+        // One only announced for three weeks is told only to ask the seller: the carrier never had it.
+        let announced = parcel.announcedLong()
+        let help = announced ? nil : catalog.helpLink(for: parcel, language: localizer.language)
         // On the van past its round: only the way to the carrier's support, and the line that marks it delivered, and
         // nothing without either.
         if parcel.quietOnRound {
@@ -3309,7 +3319,7 @@ struct ParcelQuietNote: View {
         } else {
             let carrier = catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName
             let active = catalog.info(for: parcel.activeTrackingCarrier, language: localizer.language).displayName
-            let abroad = catalog.hidesDestinationLeg(parcel) ? " " + localizer.text("link.quietAbroad", ["carrier": active]) : ""
+            let abroad = !announced && catalog.hidesDestinationLeg(parcel) ? " " + localizer.text("link.quietAbroad", ["carrier": active]) : ""
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "hourglass")
                     .font(.system(size: 17))
@@ -3331,6 +3341,7 @@ struct ParcelQuietNote: View {
             .padding(.bottom, help == nil && markDelivered == nil ? 14 : 4)
             .padding(.horizontal, 16)
             .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+            .countsNotScanned(parcel, shown: announced ? .seller : nil)
         }
     }
 

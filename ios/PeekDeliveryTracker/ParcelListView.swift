@@ -4701,6 +4701,21 @@ extension View {
         .onChange(of: toPoint) { _, now in ToPickupPointShown.count(parcel.id, now) }
     }
 
+    /// Counts a parcel's page saying why it goes or went back to its sender (`Parcel.returnReason`): once a day for each
+    /// parcel (`ReturnReasonShown`), as the web and Android count theirs.
+    func countsReturnReason(_ parcel: Parcel) -> some View {
+        let shown = parcel.returnReason != nil
+        return onAppear { ReturnReasonShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in ReturnReasonShown.count(parcel.id, now) }
+    }
+
+    /// Counts a parcel's page saying what is known of one no carrier has scanned (`NotScannedShown`): once a day for each
+    /// parcel and line, as the web and Android count theirs.
+    func countsNotScanned(_ parcel: Parcel, shown: NotScannedLine?) -> some View {
+        onAppear { shown.flatMap { NotScannedShown[$0] }?.count(parcel.id, true) }
+            .onChange(of: shown) { _, now in now.flatMap { NotScannedShown[$0] }?.count(parcel.id, true) }
+    }
+
     /// Counts a card or a parcel's page saying that its carrier can't be checked (`Parcel.shownCarrierTrouble`): once a day
     /// for each parcel (`CarrierRefusalShown`), as the web counts its cards and pages.
     func countsRefusal(_ parcel: Parcel, shown: Bool) -> some View {

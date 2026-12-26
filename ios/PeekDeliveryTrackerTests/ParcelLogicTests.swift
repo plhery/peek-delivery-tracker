@@ -2662,6 +2662,54 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(makeParcel(id: id).awaitingHandover(now: now))
     }
 
+    /// As src/lib/notScanned.test.ts: what a parcel its carrier has only announced says, and when its reader is told to ask
+    /// the seller.
+    @MainActor func testAParcelOnlyAnnouncedSaysWhatIsKnownOfIt() throws {
+        let now = DateParser.date("2026-06-30T10:00:00Z")!
+        let id = UUID()
+        func parcel(_ scans: [(TrackingStage, Double)], _ change: (inout Parcel) -> Void = { _ in }) -> Parcel {
+            var parcel = makeParcel(id: id, events: scans.map {
+                event(id, $0.0, ISO8601DateFormatter().string(from: now.addingTimeInterval(-$0.1 * 86_400)))
+            })
+            change(&parcel)
+            return parcel
+        }
+        XCTAssertNil(parcel([(.registered, 0.9)]).notScannedLine(now: now))
+        XCTAssertEqual(parcel([(.registered, 1)]).notScannedLine(now: now), .sender)
+        XCTAssertEqual(parcel([(.registered, 30)]).notScannedLine(now: now), .sender)
+        for carrier in [CarrierID.gofo, .cttExpress, .posteItaliane] {
+            for days in [0, 1, 12] as [Double] {
+                XCTAssertEqual(parcel([(.registered, days)]) { $0.carrier = carrier }.notScannedLine(now: now), .flight)
+            }
+            XCTAssertNil(parcel([(.pending, 3)]) { $0.carrier = carrier }.notScannedLine(now: now))
+        }
+        XCTAssertNil(parcel([(.registered, 3), (.accepted, 2)]).notScannedLine(now: now))
+        XCTAssertNil(parcel([(.registered, 3)]) { $0.writtenAheadBy = .gzyl }.notScannedLine(now: now))
+
+        func quiet(_ parcel: Parcel) -> [Bool] { [parcel.announcedLong(now: now), parcel.goneQuiet(now: now)] }
+        XCTAssertEqual(quiet(parcel([(.registered, 20.9)])), [false, false])
+        XCTAssertEqual(quiet(parcel([(.pending, 21), (.registered, 21)])), [true, true])
+        XCTAssertEqual(quiet(parcel([(.registered, 30), (.registered, 5)])), [false, false], "A word from the carrier since is news")
+        XCTAssertEqual(quiet(parcel([(.registered, 30)]) { $0.writtenAheadBy = .gzyl }), [false, false])
+        XCTAssertEqual(quiet(parcel([(.registered, 30), (.inTransit, 25)])), [false, true])
+
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for line in NotScannedLine.allCases {
+                let words = localizer.text(line.localizationKey, ["carrier": "GOFO"])
+                XCTAssertNotEqual(words, line.localizationKey, language.rawValue)
+                XCTAssertFalse(words.contains("{"), language.rawValue)
+            }
+        }
+        let actions = try XCTUnwrap(AnalyticsCatalog.bundled).actions
+        XCTAssertEqual(Set(NotScannedShown.values.map(\.action)), ["parcel-not-scanned-shown"])
+        XCTAssertEqual(NotScannedShown.mapValues(\.reason), [.sender: "sender", .flight: "flight", .seller: "seller"])
+        XCTAssertTrue(actions.contains("parcel-not-scanned-shown"))
+    }
+
     @MainActor func testClockPreferencePersistsAndFormatsDeliveryWindows() throws {
         let suite = "clock-preference-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -3939,6 +3987,37 @@ final class ParcelLogicTests: XCTestCase {
         back.carrier = .laPoste
         parcel.trackingEvents.append(back)
         XCTAssertEqual(parcel.returningCarrier, .laPoste)
+    }
+
+    /// As src/peek/ParcelPage.test.tsx: a parcel that goes or went back says why, by the scan the server names, with its day.
+    @MainActor
+    func testAParcelThatGoesBackSaysWhy() throws {
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        let now = try XCTUnwrap(DateParser.date("2026-12-08T12:00:00Z"))
+        var missed = event(id, .failedAttempt, "2026-12-01T10:00:00Z")
+        missed.description = "Nobody was at home"
+        let start = event(id, .exception, "2026-12-03T10:00:00Z")
+        var parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-11-30T10:00:00Z"), missed, start])
+        parcel.returnReasonScan = missed.id
+        XCTAssertNil(localizer.parcelReturnReason(parcel, now: now), "It does not go back")
+        parcel.returnScan = start.id
+        XCTAssertEqual(parcel.returnReason?.id, missed.id)
+        XCTAssertEqual(localizer.parcelReturnReason(parcel, now: now), "Tue 1 Dec · Nobody was at home")
+        parcel.returnReasonScan = UUID()
+        XCTAssertNil(localizer.parcelReturnReason(parcel, now: now), "Its history no longer holds the scan")
+        parcel.returnReasonScan = nil
+        XCTAssertNil(localizer.parcelReturnReason(parcel, now: now))
+
+        // Back at its sender, it still says why.
+        parcel.returnScan = nil
+        parcel.returnReasonScan = missed.id
+        parcel.trackingEvents.append(event(id, .returned, "2026-12-06T10:00:00Z"))
+        XCTAssertEqual(localizer.parcelReturnReason(parcel, now: now), "Tue 1 Dec · Nobody was at home")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(ReturnReasonShown.action))
     }
 
     /// As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel.

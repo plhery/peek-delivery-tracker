@@ -1,9 +1,10 @@
 import 'server-only';
 import type { StepRecord } from 'universal-parcel-scraper/node';
-import { carrierRequirements, isCatalogCarrier, normalizeTrackingNumber } from '../lib/carriers';
+import { carrierInfo, carrierRequirements, isCatalogCarrier, normalizeTrackingNumber, pickupPostcodeField, requirementSatisfied } from '../lib/carriers';
 import { givenPostcodeCountry, namedPostcodeGoesTo, readsPostcodeCountry, storedPostcodeCountry } from '../lib/postcodeCountry';
 import { stepOutcome } from './metrics';
 import { withPostcodeCountry } from './postcodeCountry';
+import type { CarrierId } from '../types';
 import { isRecord, type JsonObject } from './types';
 import { packageCarrierValues } from './validation';
 
@@ -30,6 +31,11 @@ import { packageCarrierValues } from './validation';
  * link, while that link is the parcel's only one: never an account's, nor another lookup's. Its check asks with it as
  * with one the guest typed, and the guest's page shows it and whether the carrier refused it; a viewer of the link never
  * sees it.
+ *
+ * DHL names the branch or Packstation where a parcel waits only to a reader who gives the postcode, and shows nothing
+ * more with it before. Its parcel is given one the same way once it waits there without a name, from the carrier's own
+ * country alone. An account's that DHL refuses is taken back, as the parcel can be addressed to the Packstation: nobody
+ * typed it for this parcel, so its page asks for the right one and does not say that this one was refused.
  */
 
 /** carrier_data's mark of a parcel given its owner's postcode. */
@@ -38,6 +44,13 @@ export const ACCOUNT_POSTCODE = 'account_postcode';
 function showsMorePostcode(carrier: string, number: string): boolean {
   return isCatalogCarrier(carrier) && carrierRequirements(carrier, number)
     .some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore === true);
+}
+
+/** Whether the parcel waits at a place `carrier` has not named, and names with the delivery postcode (DHL). */
+export function waitsForPickupPostcode(parcel: JsonObject, carrier: string): boolean {
+  const point = isRecord(parcel.carrier_data) ? parcel.carrier_data.pickup_point : null;
+  return parcel.current_stage === 'ready_for_pickup' && !(typeof point === 'string' && point.trim())
+    && isCatalogCarrier(carrier) && pickupPostcodeField(carrier, String(parcel.tracking_number ?? '')) !== undefined;
 }
 
 /**
@@ -64,7 +77,8 @@ function openWithoutPostcode(parcel: JsonObject): boolean {
 
 /** Whether the parcel, filed under `carrier` once checked, is to be given its owner's postcode. */
 export function wantsAccountPostcode(parcel: JsonObject, carrier: string): boolean {
-  return openWithoutPostcode(parcel) && showsMorePostcode(carrier, String(parcel.tracking_number ?? ''));
+  return openWithoutPostcode(parcel)
+    && (showsMorePostcode(carrier, String(parcel.tracking_number ?? '')) || waitsForPickupPostcode(parcel, carrier));
 }
 
 /** The carrier the parcel's check asked its owner the postcode for, when it is to be given the account's for that carrier. */
@@ -150,8 +164,44 @@ export function settingsPostcodeChosen(carrier: string, number: string, given: r
 export function accountPostcodeWrite(parcel: JsonObject, given: readonly JsonObject[]): JsonObject | null {
   const carrier = String(parcel.carrier);
   if (!wantsAccountPostcode(parcel, carrier)) return null;
-  const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''), given);
+  const number = String(parcel.tracking_number ?? '');
+  const chosen = accountPostcodeFor(carrier, number, showsMorePostcode(carrier, number) ? given : pickupPostcodes(carrier, number, given));
   return chosen ? givenPostcodeWrite(parcel, carrier, chosen) : null;
+}
+
+/** Those of `given` that may name the place where a parcel waits: written as the carrier's own country writes them, and from there. */
+function pickupPostcodes(carrier: string, number: string, given: readonly JsonObject[]): JsonObject[] {
+  const field = isCatalogCarrier(carrier) ? pickupPostcodeField(carrier, number) : undefined;
+  if (!field) return [];
+  const { countries } = carrierInfo(carrier as CarrierId);
+  return given.filter((row) => {
+    const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
+    if (!requirementSatisfied(field, postcode)) return false;
+    const from = String(row.carrier);
+    const country = savedInSettings(row) ? row.postcode_country
+      : isCatalogCarrier(from) ? givenPostcodeCountry(from, storedPostcodeCountry({ postcode_country: row.postcode_country }, postcode)) : null;
+    return from === carrier || (typeof country === 'string' && countries.includes(country));
+  });
+}
+
+/**
+ * The write that takes back the postcode an account's parcel was given for the place where it waits, once `carrier`
+ * refused it, or null when there is none to take back. The database then marks it as one the owner cleared, so none is
+ * given again.
+ */
+export function refusedPostcodeWrite(parcel: JsonObject): JsonObject | null {
+  const carrier = String(parcel.carrier), number = String(parcel.tracking_number ?? '');
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  if (postcodeGiver(parcel) !== 'account' || data[ACCOUNT_POSTCODE] !== true || data.dpd_postcode_verified !== false
+    || !String(parcel.dpd_postcode ?? '').trim() || showsMorePostcode(carrier, number) || !waitsForPickupPostcode(parcel, carrier)) return null;
+  const next = withPostcodeCountry(data, null, null);
+  delete next.dpd_postcode_verified;
+  if (isRecord(next.routing)) {
+    const routing = { ...next.routing };
+    delete routing.confirmed_postcode;
+    next.routing = routing;
+  }
+  return { dpd_postcode: null, carrier_data: next };
 }
 
 /** What a carrier change takes from carrier_data (change_owned_package_carrier). */

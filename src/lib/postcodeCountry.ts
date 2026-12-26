@@ -1,6 +1,6 @@
 import { activeRequirements, carrierDefinition, carrierInfo, normalizeTrackingNumber } from 'universal-parcel-scraper';
 import postcodes from '../../shared/postcode-examples.json';
-import { carrierRequirements, type FormRequirement } from './carriers';
+import { carrierRequirements, pickupPostcodeField, type CarrierInputRequirement, type FormRequirement } from './carriers';
 import type { CarrierId } from '../types';
 
 /**
@@ -29,6 +29,16 @@ const MAX_POSTCODE_LENGTH = 12;
 /** The shape any country's postcode takes, as the server's check reads it. */
 export const ANY_POSTCODE = '^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$';
 
+/**
+ * The postcode field for a carrier that asked for the postcode itself: the one its catalog entry lists for the number,
+ * else the one it reads all the same (`pickupPostcodeField`), taking any country's as DHL then does.
+ */
+export function askedPostcodeField(carrierId: CarrierId, trackingNumber: string): CarrierInputRequirement | undefined {
+  const listed = carrierRequirements(carrierId, trackingNumber).find(({ field }) => field === 'dpdPostcode');
+  const pickup = listed ? undefined : pickupPostcodeField(carrierId, trackingNumber);
+  return listed ?? (pickup && { ...pickup, pattern: ANY_POSTCODE, maxLength: MAX_POSTCODE_LENGTH, inputMode: 'text', placeholder: '' });
+}
+
 /** The country a postcode given for the carrier is from unless the reader names another. */
 export function homePostcodeCountry(carrierId: CarrierId): string | null {
   return carrierInfo(carrierId).countries[0] ?? null;
@@ -54,7 +64,8 @@ export function mayReadPostcodeCountry(carrierId: CarrierId): boolean {
 export function givenPostcodeCountry(carrierId: CarrierId, country: string | null | undefined, homeUnrecorded = true): string | null {
   if (country) return country;
   if (mayReadPostcodeCountry(carrierId)) return homeUnrecorded ? homePostcodeCountry(carrierId) : null;
-  const anyCountry = (carrierDefinition(carrierId).tracking.requirements ?? [])
+  const { requirements = [], pickupInput } = carrierDefinition(carrierId).tracking;
+  const anyCountry = [...requirements, ...pickupInput ? [pickupInput] : []]
     .some(({ field, validator }) => field === 'postcode' && validator === 'internationalPostcode');
   return anyCountry ? null : homePostcodeCountry(carrierId);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARRIERS, SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
+import { activeRequirements, CARRIERS, SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
 import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import {
   addressForm,
@@ -21,6 +21,8 @@ import {
   parcelTrackingLinks,
   parcelTrackingNumbers,
   parseTrackingInput,
+  pickupPostcodeField,
+  postcodeInputs,
   addableTrackingNumber,
   readTrackingInput,
   unrecognizedTrackingNumber,
@@ -2487,5 +2489,25 @@ describe('addressForm', () => {
     expect(carrierRequirements('trans-o-flex', REF).map(({ field }) => field)).toEqual(['trackingUrl']);
     expect(houseNumberCandidate(['trans-o-flex', 'ciblex', 'inpost'], BARCODE)).toBe('trans-o-flex');
     expect(houseNumberCandidate(['ciblex', 'inpost'], BARCODE)).toBeUndefined();
+  });
+
+  it('keeps apart the postcode that only names where a DHL parcel waits, for forms to ask once it does', () => {
+    const number = '00340434161094000001';
+    expect(carrierRequirements('dhl', number)).toEqual([]);
+    const field = pickupPostcodeField('dhl', '0034 0434 1610 9400 0001')!;
+    expect(field).toMatchObject({ field: 'dpdPostcode', optional: true });
+    expect(requirementSatisfied(field, '10115')).toBe(true);
+    for (const other of ['8001', '1011 AB', '101155']) expect(requirementSatisfied(field, other), other).toBe(false);
+    expect(requirementHelpKey('dhl', { ...field, pickup: true })).toBe('detail.postcodeNamesPickup');
+    expect(pickupPostcodeField('dpd', '06080000000001')).toBeUndefined();
+    expect(pickupPostcodeField('unknown', number)).toBeUndefined();
+  });
+
+  it('finds the postcode a carrier reads, whether its catalog entry asks for it or not', () => {
+    expect(postcodeInputs('dhl', '00340434161094000001')).toEqual([expect.objectContaining({ field: 'postcode' })]);
+    expect(postcodeInputs('dhl', '123456789016')).toHaveLength(1);
+    expect(postcodeInputs('gls-de', '12345678901')).toEqual(activeRequirements('gls-de', '12345678901'));
+    expect(postcodeInputs('yunexpress', 'YT2412345678901234')).toEqual([]);
+    expect(postcodeInputs('unknown', '123456789016')).toEqual([]);
   });
 });

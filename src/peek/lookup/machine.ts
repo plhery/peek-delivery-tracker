@@ -20,7 +20,7 @@ import {
   type FormRequirement,
   type TrackingInputMatch,
 } from '../../lib/carriers';
-import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
+import { askedPostcodeField, countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
 import { linkedPostcode, rememberedPostcode, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
 import type { CarrierFrom, CarrierId } from '../../types';
 import type { CarrierAnswer, ParcelLookupInput } from '../linkModel';
@@ -288,8 +288,8 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
     { postcode: typed?.dpdPostcode, houseNumber: typed?.houseNumber }) : null;
   const carrierFields: FormRequirement[] = !match || onDevice ? []
     : address ? address.given ? [] : address.requirements
-    : postcodeSuggested ? carrierRequirements(postcodeSuggested, match.trackingNumber)
-      .filter((requirement) => requirement.field === 'dpdPostcode').map((requirement) => ({ ...requirement, optional: true }))
+    : postcodeSuggested ? [askedPostcodeField(postcodeSuggested, match.trackingNumber)]
+      .flatMap((requirement) => requirement ? [{ ...requirement, optional: true }] : [])
       : suggested ? carrierRequirements(suggested, match.trackingNumber)
         : carrier !== 'unknown' ? carrierRequirements(carrier, match.trackingNumber, pastedUrl) : [];
   const chosenCountry = state.countries[inputCarrier];
@@ -354,7 +354,7 @@ function lookupInput(found: Survey): ParcelLookupInput {
   const wanted = (field: CarrierInputField) =>
     carrierRequirements(carrier, found.match!.trackingNumber, pastedUrl).some((requirement) => requirement.field === field);
   const trackingUrl = found.address ? found.address.trackingUrl : wanted('trackingUrl') ? found.input('trackingUrl').trim() : pastedUrl;
-  const dpdPostcode = wanted('dpdPostcode') ? found.input('dpdPostcode').trim() : undefined;
+  const dpdPostcode = wanted('dpdPostcode') || (suggested && found.fields.some(({ field }) => field === 'dpdPostcode')) ? found.input('dpdPostcode').trim() : undefined;
   const dpdPostcodeCountry = dpdPostcode ? sentPostcodeCountry(carrier, found.postcodeCountry) : undefined;
   const phoneDigits = wanted('phoneDigits') ? found.input('phoneDigits').trim() : undefined;
   return {

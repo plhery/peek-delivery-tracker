@@ -1250,6 +1250,7 @@
   "detail.postcodeRefused": "{{carrier}} 用邮编 {{postcode}} 没有找到这个包裹。",
   "detail.editPostcode": "编辑邮编",
   "detail.postcodeShowsMore": "填写收件邮编后，{{carrier}} 会显示更多信息。",
+  "detail.postcodeNamesPickup": "{{carrier}} 仅在填写收件邮编后才显示取件点。",
   "detail.phoneDigitsShowsMore": "填写收件人或寄件人手机号后 4 位后，{{carrier}} 会显示扫描记录。",
   "detail.phoneDigitsAction": "填写号码后 4 位",
   "detail.phoneDigitsRefused": "{{carrier}} 用手机号后 4 位 {{digits}} 没有找到这个包裹。",

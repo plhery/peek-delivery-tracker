@@ -2069,6 +2069,44 @@ describe('TrackingSyncService', () => {
     expect(client.giveLinkDeliveryPostcode).not.toHaveBeenCalled();
   });
 
+  it('gives a DHL parcel its owner\'s German postcode once it waits at a place DHL has not named, and takes it back if DHL refuses it', async () => {
+    const parcel: JsonObject = { id: 'waits', user_id: 'owner', carrier: 'dhl', tracking_number: '00340434161094000001', current_stage: 'in_transit',
+      dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
+    const client = { ...fakeClient([parcel]), accountPostcodes: vi.fn().mockResolvedValue([{ settings: true, dpd_postcode: '10115', postcode_country: 'DE' }]),
+      giveAccountPostcode: vi.fn().mockResolvedValue(true), updatePackageAtGeneration: vi.fn().mockResolvedValue(true),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ row: {}, queued: true }) };
+    const given = vi.spyOn(metrics, 'recordAccountPostcodeGiven');
+    given.mockClear();
+    const answer = (stage: 'in_transit' | 'ready_for_pickup', more: Partial<CarrierResult> = {}): CarrierResult => ({ status: 'in_transit', current_stage: stage,
+      last_status_text: stage, last_update: '2026-10-20T07:00:00Z', events: [{ time: '2026-10-20T07:00:00Z', description: stage, stage }], ...more });
+    const check = async (row: JsonObject, result: CarrierResult) => {
+      client.updatePackage.mockClear();
+      client.getPackage.mockImplementation(async () => ({ ...row, ...client.updatePackage.mock.calls.at(-1)?.[1] }));
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(result) },
+        null, () => new Date('2026-10-20T08:00:00Z')).syncPackage(row);
+    };
+    // On its way, DHL shows nothing more with one.
+    await check(parcel, answer('in_transit'));
+    expect(client.accountPostcodes).not.toHaveBeenCalled();
+    // The check that finds it waiting gives it at once.
+    await check(parcel, answer('ready_for_pickup'));
+    expect(client.giveAccountPostcode).toHaveBeenCalledExactlyOnceWith('waits', 'generation',
+      expect.objectContaining({ dpd_postcode: '10115', last_synced_at: null }));
+    expect(given).toHaveBeenCalledExactlyOnceWith('settings', 'pickup');
+    expect(client.enqueueSyncJob).toHaveBeenCalledExactlyOnceWith({ userId: 'owner', packageId: 'waits', reason: 'changed' });
+    // One that names the place needs none.
+    client.giveAccountPostcode.mockClear();
+    await check(parcel, answer('ready_for_pickup', { pickup_point: 'Packstation 101\nBeispielstr. 1\n10115 Berlin' }));
+    expect(client.giveAccountPostcode).not.toHaveBeenCalled();
+    // Refused: taken back, and no check asked for.
+    client.enqueueSyncJob.mockClear();
+    const held = { ...parcel, current_stage: 'ready_for_pickup', dpd_postcode: '10115', carrier_data: { account_postcode: true } };
+    await check(held, answer('ready_for_pickup', { dpd_postcode_verified: false }));
+    expect(client.updatePackageAtGeneration).toHaveBeenCalledExactlyOnceWith('waits', 'generation', { dpd_postcode: null, carrier_data: expect.anything() });
+    expect(client.updatePackageAtGeneration.mock.calls[0]![2].carrier_data).not.toHaveProperty('dpd_postcode_verified');
+    expect(client.enqueueSyncJob).not.toHaveBeenCalled();
+  });
+
   it('files an account parcel GLS asks the postcode for under GLS, with the postcode the account gave GLS', async () => {
     lookupPostcode(true, 'gls-de');
     const parcel: JsonObject = { id: 'asked', user_id: 'owner', carrier: 'unknown', tracking_number: '123459999981',

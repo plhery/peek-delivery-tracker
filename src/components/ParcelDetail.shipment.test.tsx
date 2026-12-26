@@ -552,6 +552,26 @@ describe('shipment details', () => {
     expect(screen.queryByText(/shows more with the delivery postcode/)).not.toBeInTheDocument();
   });
 
+  it('asks for the postcode that names the place where a DHL parcel waits', async () => {
+    const words = /DHL shows the pickup point only with the delivery postcode\./;
+    const waiting = { carrier: 'dhl', trackingNumber: '00340434161094000001', lastSyncedAt: '2026-10-20T08:00:00Z',
+      events: [{ id: 'waits', parcelId: 'parcel', stage: 'ready_for_pickup', description: 'Ready for pickup', occurredAt: '2026-10-20T07:00:00Z' }] } as const;
+    const view = show({ ...waiting, events: [...waiting.events] });
+    expect(screen.getByText(words)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Add postcode' }));
+    const sheet = screen.getByRole('dialog');
+    expect(within(sheet).getByRole('textbox', { name: /^Delivery postcode/ })).toHaveValue('');
+    expect(sheet).toHaveTextContent(words);
+    view.unmount();
+    // Not once it is named or given, nor while the parcel is on its way.
+    for (const values of [{ pickupPoint: 'Packstation 101' }, { dpdPostcode: '10115' },
+      { events: [{ ...waiting.events[0], stage: 'in_transit' as const }] }]) {
+      const again = show({ ...waiting, events: [...waiting.events], ...values });
+      expect(screen.queryByText(words)).not.toBeInTheDocument();
+      again.unmount();
+    }
+  });
+
   it('dates “Last checked” by when the carrier last answered, not by a later check no source answered', () => {
     const minutesAgo = (count: number) => new Date(Date.now() - count * 60_000).toISOString();
     const view = show({ lastSyncedAt: minutesAgo(2), checkedAt: minutesAgo(180) });

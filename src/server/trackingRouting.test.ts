@@ -2248,7 +2248,7 @@ describe('persistent tracking routing', () => {
       expect(result).toMatchObject({ correction: { carrier: 'gls-de', postcode: null } });
       expect(result.result.routing).not.toHaveProperty('input_needed');
     });
-    it('offers a carrier whose lookup finds the parcel behind the postcode it lists as optional', async () => {
+    it('offers a carrier whose lookup finds the parcel behind a postcode it reads without needing it', async () => {
       // DHL asks for a twelve-digit number's postcode only when several shipments share the number.
       const number = '123456789016';
       const held = () => new InputRequiredError('DHL', 'a postcode or shipping date', 'DHL requires additional verification', { reason: 'parcel_found' });

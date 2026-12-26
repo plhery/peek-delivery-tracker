@@ -1231,6 +1231,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   the database when the postcode is emptied under the same carrier and number). The next check
   asks the carrier with it as with one the owner typed. With none to
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
+  DHL shows more with it only while a parcel waits: the name and address of its branch or Packstation (the catalog's
+  `pickupInput`). Such a parcel, waiting without a pickup point, is given one the same way, of those from Germany, and
+  its page asks for one when there is none ([`pickupPostcode.ts`](../src/lib/pickupPostcode.ts)). DHL is asked in a
+  browser of the server's (`DHL_DEVTOOLS_WS_ENDPOINT`), once for each parcel's wait. A postcode an account's parcel was
+  given that DHL refuses is taken back, and its page asks for the right one.
   A parcel a carrier knows but shows only with the postcode, which its check asks the owner for
   (`routing.input_needed`: PostNL's for a 3S barcode), filed under no carrier or under that one and saved
   without a postcode, link or phone digits, is filed under that carrier with the delivery postcode

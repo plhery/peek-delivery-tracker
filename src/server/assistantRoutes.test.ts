@@ -2504,6 +2504,14 @@ describe('the MCP endpoint', () => {
     // A carrier that takes no postcode is given none.
     await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'hermes-de' });
     expect(change).toHaveBeenLastCalledWith(userId, parcel.id, 'hermes-de', null, null, null);
+    // DHL reads one it doesn't ask for: its own parcel keeps it, and another's isn't given to it.
+    const dhl = { ...parcel, carrier: 'dhl', tracking_number: '00340434161094000001', tracking_url: 'https://www.dhl.de/1' };
+    ownParcel(dhl);
+    await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'dhl', trackingLink: '' });
+    expect(change).toHaveBeenLastCalledWith(userId, parcel.id, 'dhl', null, '10115', null);
+    ownParcel({ ...dhl, carrier: 'dpd-de' });
+    await call(secret, 'change_carrier', { parcel: parcel.id, carrier: 'dhl' });
+    expect(change).toHaveBeenLastCalledWith(userId, parcel.id, 'dhl', null, null, null);
     expect(enqueue).not.toHaveBeenCalled();
   });
 

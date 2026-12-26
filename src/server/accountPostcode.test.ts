@@ -3,7 +3,7 @@ import { IndeterminateError, TransportError } from 'universal-parcel-scraper';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import {
   accountPostcodeFor, accountPostcodeWrite, askedPostcodeCarrier, askedPostcodeWrite, devicePostcodes, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
-  postcodeCleared, postcodeGiver, settingsPostcodeChosen, typedHandoffPostcode, wantsAccountPostcode,
+  postcodeCleared, postcodeGiver, refusedPostcodeWrite, settingsPostcodeChosen, typedHandoffPostcode, waitsForPickupPostcode, wantsAccountPostcode,
   wantsHandoffPostcode,
 } from './accountPostcode';
 import { carrierRequirements } from '../lib/carriers';
@@ -198,6 +198,64 @@ describe('account postcode', () => {
       { settings: true, dpd_postcode: '8001', postcode_country: 'CH' },
       { carrier: 'gls-de', dpd_postcode: '10115' },
     ])).toMatchObject({ dpd_postcode: '8001' });
+  });
+});
+
+describe('postcode that names where a parcel waits', () => {
+  /** DHL's parcel at a branch or Packstation it has not named. */
+  const waiting = (values: JsonObject = {}): JsonObject => parcel({ carrier: 'dhl', tracking_number: '00340434161094000001',
+    current_stage: 'ready_for_pickup', ...values });
+
+  it('is wanted only while the parcel waits at a place its carrier has not named', () => {
+    expect(waitsForPickupPostcode(waiting(), 'dhl')).toBe(true);
+    expect(wantsAccountPostcode(waiting(), 'dhl')).toBe(true);
+    // A twelve-digit number too, which DHL can ask the postcode of for another reason.
+    expect(wantsAccountPostcode(waiting({ tracking_number: '000000000012' }), 'dhl')).toBe(true);
+    for (const current_stage of ['pending', 'in_transit', 'out_for_delivery', 'delivered', 'returned']) {
+      expect(wantsAccountPostcode(waiting({ current_stage }), 'dhl'), current_stage).toBe(false);
+    }
+    expect(wantsAccountPostcode(waiting({ carrier_data: { pickup_point: 'Packstation 101\nBeispielstr. 1\n10115 Berlin' } }), 'dhl')).toBe(false);
+    expect(wantsAccountPostcode(waiting({ carrier_data: { pickup_point: ' ' } }), 'dhl')).toBe(true);
+    // Given or cleared before, or a parcel that waits at a carrier which names no place with it.
+    expect(wantsAccountPostcode(waiting({ dpd_postcode: '10115' }), 'dhl')).toBe(false);
+    expect(wantsAccountPostcode(waiting({ carrier_data: { account_postcode: false } }), 'dhl')).toBe(false);
+    expect(waitsForPickupPostcode(waiting({ carrier: 'ups' }), 'ups')).toBe(false);
+    expect(waitsForPickupPostcode(waiting(), 'unknown')).toBe(false);
+  });
+
+  it('comes from the carrier\'s own country, or was given that carrier before', () => {
+    const chosen = (given: JsonObject[], values: JsonObject = {}) => accountPostcodeWrite(waiting(values), given)?.dpd_postcode;
+    expect(accountPostcodeWrite(waiting(), [{ settings: true, dpd_postcode: '10115', postcode_country: 'DE' }])).toEqual({
+      dpd_postcode: '10115', last_synced_at: null, sync_status: 'pending', sync_error: null, carrier_data: { account_postcode: true } });
+    expect(chosen([{ carrier: 'dpd-de', dpd_postcode: '20095' }])).toBe('20095');
+    expect(chosen([{ carrier: 'dhl', dpd_postcode: '50667' }])).toBe('50667');
+    // Five digits from France, a Swiss postcode, one whose country nobody knows, and one DHL refused.
+    expect(chosen([{ settings: true, dpd_postcode: '75001', postcode_country: 'FR' }])).toBeUndefined();
+    expect(chosen([{ carrier: 'colis-prive', dpd_postcode: '75001' }])).toBeUndefined();
+    expect(chosen([{ settings: true, dpd_postcode: '8001', postcode_country: 'CH' }])).toBeUndefined();
+    expect(chosen([{ carrier: 'unknown', dpd_postcode: '10115' }])).toBeUndefined();
+    expect(chosen([{ carrier: 'dhl', dpd_postcode: '10115', dpd_postcode_verified: false }])).toBeUndefined();
+    // The German one behind another.
+    expect(chosen([{ settings: true, dpd_postcode: '8001', postcode_country: 'CH' }, { carrier: 'dpd-de', dpd_postcode: '20095' }])).toBe('20095');
+    // Its device's, for a guest's lookup.
+    expect(chosen(devicePostcodes({ postcode: '10115', country: 'DE' }), { user_id: null, one_off: true })).toBe('10115');
+    expect(chosen(devicePostcodes({ postcode: '75001', country: 'FR' }), { user_id: null, one_off: true })).toBeUndefined();
+  });
+
+  it('is taken back once refused, when nobody typed it for this parcel', () => {
+    const refused = (values: JsonObject = {}, data: JsonObject = {}): JsonObject => waiting({ dpd_postcode: '10115',
+      carrier_data: { account_postcode: true, dpd_postcode_verified: false, current: 'kept',
+        routing: { confirmed_carrier: 'dhl', confirmed_postcode: '10115' }, ...data }, ...values });
+    expect(refusedPostcodeWrite(refused())).toEqual({ dpd_postcode: null,
+      carrier_data: { account_postcode: true, current: 'kept', routing: { confirmed_carrier: 'dhl' } } });
+    // Accepted, not checked yet, typed by the owner, or a guest's own, which their page shows and lets them correct.
+    expect(refusedPostcodeWrite(refused({}, { dpd_postcode_verified: true }))).toBeNull();
+    expect(refusedPostcodeWrite(refused({}, { dpd_postcode_verified: null }))).toBeNull();
+    expect(refusedPostcodeWrite(refused({}, { account_postcode: null }))).toBeNull();
+    expect(refusedPostcodeWrite(refused({ user_id: null, one_off: true }))).toBeNull();
+    // DPD's stays: its page says that it was refused.
+    expect(refusedPostcodeWrite(refused({ carrier: 'dpd', tracking_number: '06080000000001' }))).toBeNull();
+    expect(refusedPostcodeWrite(waiting())).toBeNull();
   });
 });
 

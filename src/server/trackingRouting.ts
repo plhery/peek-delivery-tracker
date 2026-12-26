@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, sharedQuotaRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
-import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
+import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, postcodeInputs, unrecognizedTrackingNumber } from '../lib/carriers';
 import { EVENT_STAGE_ORDER } from '../lib/stages';
 import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, parcelPhoneDigits, requiredRequirements } from './carriers';
 import { checksumRejections, fillPartialAnswer, inferStage, isPartialAnswer, normalizeCarrierResult, resultStage, STAGES, type CarrierResult } from 'universal-parcel-scraper';
@@ -688,7 +688,7 @@ export function answeredWithoutHistory(error: unknown, carrier = false): boolean
 export function plausibleInputRequest(number: string, carriers: readonly (string | undefined)[] = []): boolean {
   const detected = detectCarrierMatch(number);
   return detected.carrier !== 'unknown' || detected.candidates.length > 0 || carriers.some((carrier) => carrier !== undefined
-    && carrier in CARRIER_DEFINITIONS && activeRequirements(carrier, number).some((rule) => rule.field === 'postcode'));
+    && carrier in CARRIER_DEFINITIONS && postcodeInputs(carrier, number).length > 0);
 }
 /**
  * Countries a carrier's parcels reach beside those its catalog entry lists: Mondial Relay's for Italy, which InPost
@@ -1613,7 +1613,7 @@ export class TrackingRouter {
       // A carrier asking for what no reader can give for the number (no field its catalog lists)
       // answers the same until it scans the parcel: 6 h, then daily.
       const unanswerable = !universalSource && kind === 'input_required' && AUTOMATIC_CARRIER_IDS.has(provider)
-        && activeRequirements(provider, number).length === 0;
+        && activeRequirements(provider, number).length === 0 && postcodeInputs(provider, number).length === 0;
       // So does one that holds the number but withholds its scans (ORLEN Paczka's error 1004): 6 h, then daily.
       const withheld = !universalSource && kind === 'no_history' && carrierErrorReason(error) === WITHHELD_REASON;
       // A carrier's bot check comes and goes, as a lost connection does: its own adapter is asked again
@@ -1685,7 +1685,7 @@ export class TrackingRouter {
       // The filed carrier asks for the delivery postcode it lists for the number (PostNL's for a 3S
       // parcel sent within the Netherlands): its owner is offered it while other sources track the parcel.
       if (filedAnswered && kind === 'input_required' && !parcel.dpd_postcode
-        && activeRequirements(provider, number).some(({ field }) => field === 'postcode') && !needsUnaskedInput(provider, number)) {
+        && postcodeInputs(provider, number).length > 0 && !needsUnaskedInput(provider, number)) {
         if (state.input_needed?.carrier !== provider) report('carrier_input_needed', provider);
         state.input_needed = { carrier: provider, field: 'dpdPostcode' };
       }
@@ -1693,8 +1693,7 @@ export class TrackingRouter {
       // with it while the parcel is moving (PostNL's domestic tracker answers a wrong postcode as an unknown
       // barcode). A carrier that finds the parcel by its number alone and only shows more with the postcode
       // (DPD) has lost the number, not refused the postcode. The owner is told, as DPD's own flag tells them.
-      const postcodeAsked = filedAnswered && postcode
-        ? activeRequirements(provider, number).filter(({ field }) => field === 'postcode') : [];
+      const postcodeAsked = filedAnswered && postcode ? postcodeInputs(provider, number) : [];
       if (postcodeAsked.length > 0 && !passing
         && (kind === 'input_required' || kind === 'invalid_input'
           || ((kind === 'not_found' || kind === 'no_history') && !postcodeAsked.some((rule) => 'showsMore' in rule && rule.showsMore === true)
@@ -2730,12 +2729,13 @@ export class TrackingRouter {
       }
       // A carrier that knows the number but needs the user's input (GLS's
       // postcode) is offered to the user instead, as is one whose lookup found
-      // the parcel behind an input it lists as optional (DHL's postcode, when
+      // the parcel behind an input it reads without needing it (DHL's postcode, when
       // several shipments share the number, and GLS Austria's). Not one that wants phone digits (J&T Express
       // Mexico's and China's): the apps read a postcode or a link here, and its owner gives them with that carrier.
       // Nor one that also needs an input the apps don't ask yet (trans-o-flex's house number): part of an address finds nothing.
       const asking = outcomes.map((outcome) => ({ ...outcome, needsInput: outcome.needsInput
-        ?? (heldDirect.has(outcome.carrier) ? activeRequirements(outcome.carrier, number)[0]?.field ?? null : null) }))
+        ?? (heldDirect.has(outcome.carrier)
+          ? (activeRequirements(outcome.carrier, number)[0] ?? postcodeInputs(outcome.carrier, number)[0])?.field ?? null : null) }))
         .filter((outcome) => outcome.needsInput && outcome.needsInput !== 'phoneDigits' && appAsksInput(outcome.needsInput)
           && !needsUnaskedInput(outcome.carrier, number));
       const needing = settledFor(parcel.created_at, asking, now()).carrier;

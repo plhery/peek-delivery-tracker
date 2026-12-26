@@ -26,7 +26,7 @@ import {
 } from '../lib/carriers';
 import { countryName } from 'universal-parcel-scraper/app';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample, timeZoneRegion } from '../lib/postcodeExample';
-import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
+import { askedPostcodeField, countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
 import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { canAskCarrier, carrierCheck, carrierChoiceSections, carrierChoiceTags, carrierNameList, shapeCarrier } from '../lib/carrierPicker';
 import {
@@ -421,8 +421,7 @@ export function AddParcelSheet({
     { postcode: carrierPostcodes[inputsKey], houseNumber: houseNumbers[inputsKey] }) : null;
   const chosenCountry = carrier ? postcodeCountryChoices[inputCarrier] : undefined;
   const carrierFields = !carrier ? [] : suggested
-    ? carrierRequirements(suggested, trackingNumber).filter(({ field }) => field === 'dpdPostcode')
-      .map((requirement) => ({ ...requirement, optional: true }))
+    ? [askedPostcodeField(suggested, trackingNumber)].flatMap((field) => field ? [{ ...field, optional: true }] : [])
     : address ? address.given ? [] : address.requirements : carrierRequirements(inputCarrier, trackingNumber, parsedCarrierTrackingUrl);
   const postcodeField = carrierFields.find(({ field }) => field === 'dpdPostcode');
   // The postcode the pasted link holds fills the field until one is typed in it. Otherwise a required postcode starts

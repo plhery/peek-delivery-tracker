@@ -1132,7 +1132,7 @@ export function recordShopLink(platform: string, via: string, outcome: string): 
  * A postcode given to a parcel saved without one: an account's from Settings or its earlier parcels, a guest's lookup the
  * one their device keeps (`device`), and why.
  */
-export function recordAccountPostcodeGiven(source: 'settings' | 'parcels' | 'device', reason: 'shows_more' | 'asked'): void {
+export function recordAccountPostcodeGiven(source: 'settings' | 'parcels' | 'device', reason: 'shows_more' | 'asked' | 'pickup'): void {
   count(runtime.accountPostcodeGivenTotal, 'account_postcode_given_total', { source, reason });
 }
 

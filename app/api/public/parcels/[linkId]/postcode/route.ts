@@ -8,7 +8,7 @@ import {
 } from '../../../../../../src/server/api';
 import { wakeSyncWorker } from '../../../../../../src/server/background';
 import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
-import { carrierRequirements } from '../../../../../../src/lib/carriers';
+import { askedPostcodeField } from '../../../../../../src/lib/postcodeCountry';
 import type { CarrierId } from '../../../../../../src/types';
 import { keepDevicePostcode } from '../../../../../../src/server/devicePostcode';
 import { checkLinkPostcode, LINK_POSTCODE_TRIES, type PostcodeCheck } from '../../../../../../src/server/linkPostcodes';
@@ -55,7 +55,7 @@ function secondsUntil(time: number): string {
 /** Whether `carrier` takes a delivery postcode for `number`. */
 function takesPostcode(carrier: string, number: string): boolean {
   try {
-    return carrierRequirements(carrier as CarrierId, number).some(({ field }) => field === 'dpdPostcode');
+    return askedPostcodeField(carrier as CarrierId, number) !== undefined;
   } catch {
     return false;
   }

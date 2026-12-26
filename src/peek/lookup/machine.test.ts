@@ -449,6 +449,14 @@ describe('a carrier that may have the number', () => {
     expect(filled.job).toEqual({ type: 'lookup', carrier: 'paack', input: { trackingNumber: SHEIN, carrier: 'paack', dpdPostcode: '1201', carrierFrom: 'recognized' } });
   });
 
+  it('offers the postcode DHL asked for, any country\'s, though its catalog entry lists none', () => {
+    const number = '00340434161094000001';
+    const pasting = run([pasted(number), { type: 'answer', answer: { trackingNumber: number, carrier: 'unknown', inputSuggested: { carrier: 'dhl', field: 'dpdPostcode' } } }]);
+    expect(survey(pasting)).toMatchObject({ suggested: 'dhl', fields: [{ field: 'dpdPostcode', optional: true }], missing: null });
+    const filled = run([{ type: 'fill', carrier: 'dhl', field: 'dpdPostcode', value: '1011 AB' }, track], [], pasting);
+    expect(filled.job).toMatchObject({ type: 'lookup', carrier: 'dhl', input: { trackingNumber: number, carrier: 'dhl', dpdPostcode: '1011 AB' } });
+  });
+
   it('gives way to a carrier chosen by hand, and offers nothing without a suggestion', () => {
     const pasting = run([pasted(SHEIN), answer]);
     expect(survey(run([{ type: 'choose', carrier: 'gls-es' }], [], pasting))).toMatchObject({ suggested: null, carrier: 'gls-es' });

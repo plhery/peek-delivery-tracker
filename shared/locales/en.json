@@ -1250,6 +1250,7 @@
   "detail.postcodeRefused": "{{carrier}} didn’t find this parcel with postcode {{postcode}}.",
   "detail.editPostcode": "Edit postcode",
   "detail.postcodeShowsMore": "{{carrier}} shows more with the delivery postcode.",
+  "detail.postcodeNamesPickup": "{{carrier}} shows the pickup point only with the delivery postcode.",
   "detail.phoneDigitsShowsMore": "{{carrier}} shows its scans with the last 4 digits of the recipient’s or sender’s phone.",
   "detail.phoneDigitsAction": "Add the digits",
   "detail.phoneDigitsRefused": "{{carrier}} didn’t find this parcel with the phone digits {{digits}}.",

@@ -26,6 +26,7 @@ import { paymentPage } from '../lib/importCharges';
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { laterAtOneInstant, parcelStage, tieOrder } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
+import { waitsForPickupPostcode } from './accountPostcode';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
@@ -650,7 +651,7 @@ function ownerRefusedDigits(row: JsonObject): Pick<ApiParcelLink, 'refusedPhoneD
 
 /**
  * What the carrier of a lookup shows more with, and the lookup was made without: the delivery postcode (the catalog's
- * `showsMore`: DPD, Evri, J&T Germany), or the last digits of a phone (its `phoneDigits`: J&T China, JD Logistics). Once a
+ * `showsMore`: DPD, Evri, J&T Germany; DHL while the parcel waits at a place it has not named), or the last digits of a phone (its `phoneDigits`: J&T China, JD Logistics). Once a
  * check has run and while the parcel is on its way, its owner is asked for it, as an account's parcel page asks
  * (ParcelDetail.tsx): for one of the two, the postcode first as there, though no carrier takes both. Not when the check
  * asked for it itself, which its error says.
@@ -661,7 +662,8 @@ function ownerInputShowsMore(row: JsonObject): Pick<ApiParcelLink, 'postcodeShow
   const inputs = carrierRequirements(String(row.carrier) as ApiCarrierId, String(row.tracking_number ?? ''));
   // The postcode not before a scan: the carrier is asked with it first (linkPostcodes.ts), and refuses any for a number it
   // doesn't know yet. The digits before one too: without them such a carrier may show nothing at all.
-  if (row.current_stage !== 'pending' && !String(row.dpd_postcode ?? '').trim() && inputs.some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore)) return { postcodeShowsMore: true };
+  if (row.current_stage !== 'pending' && !String(row.dpd_postcode ?? '').trim()
+    && (inputs.some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore) || waitsForPickupPostcode(row, String(row.carrier)))) return { postcodeShowsMore: true };
   return !row.phone_digits && inputs.some(({ field }) => field === 'phoneDigits') ? { phoneDigitsShowMore: true } : {};
 }
 

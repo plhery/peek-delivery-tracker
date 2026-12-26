@@ -493,6 +493,44 @@ describe('ChangeCarrierSheet', () => {
       expect(save(sheet)).toBeDisabled();
     });
 
+    it('keeps the postcode a DHL parcel was given for its pickup point, under DHL alone', async () => {
+      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
+      const onChange = vi.fn().mockResolvedValue(undefined);
+      const user = userEvent.setup();
+      const dhl = { ...parcel, carrier: 'dhl', trackingNumber: '00340434161094000001' } as const;
+      const view = render(<ChangeCarrierSheet parcel={{ ...dhl, dpdPostcode: '10115', pickupPoint: 'Packstation 101' }} onChange={onChange} onClose={vi.fn()} />);
+      const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+      expect(postcodeField(sheet)).toHaveValue('10115');
+      expect(save(sheet)).toBeDisabled();
+      await user.clear(postcodeField(sheet));
+      await user.type(postcodeField(sheet), '20095');
+      await user.click(save(sheet));
+      expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'dhl', dpdPostcode: '20095' }));
+      view.unmount();
+      // Nothing to ask before the parcel waits, and none for a parcel filed under another carrier.
+      render(<ChangeCarrierSheet parcel={dhl} onChange={onChange} onClose={vi.fn()} />);
+      expect(screen.queryByRole('textbox', { name: /^Delivery postcode/ })).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['its own', { carrier: 'dhl', syncError: 'carrier:input_required' }],
+      ["another's", { carrier: 'unknown', inputNeeded: { carrier: 'dhl', field: 'dpdPostcode' } }],
+    ] as const)('takes any country\'s postcode once DHL asked for one to show the parcel, %s', async (_, asked) => {
+      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
+      const onChange = vi.fn().mockResolvedValue(undefined);
+      const user = userEvent.setup();
+      const dhl = { ...parcel, trackingNumber: '00340434161094000001', ...asked } as const;
+      const view = render(<ChangeCarrierSheet parcel={dhl} initialCarrier="dhl" onChange={onChange} onClose={vi.fn()} />);
+      const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+      await user.type(postcodeField(sheet), '1011 AB');
+      await user.click(save(sheet));
+      expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'dhl', dpdPostcode: '1011 AB' }));
+      view.unmount();
+      // Once saved, it stays, though the place where a parcel waits is named with a German one alone.
+      render(<ChangeCarrierSheet parcel={{ ...parcel, trackingNumber: dhl.trackingNumber, carrier: 'dhl', dpdPostcode: '1011 AB' }} onChange={onChange} onClose={vi.fn()} />);
+      expect(postcodeField(screen.getByRole('dialog', { name: 'Change carrier' }))).toBeValid();
+    });
+
     it('passes over a postcode given before that the field doesn’t take', async () => {
       vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
       const user = userEvent.setup();

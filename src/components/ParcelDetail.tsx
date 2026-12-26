@@ -97,6 +97,7 @@ import { ProgressTrack } from './ProgressTrack';
 import { PickupPointCard } from './PickupPointCard';
 import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from './PeekAi';
 import { pickupPoint } from '../lib/pickupPoint';
+import { parcelRequirements, waitsForPickupPostcode } from '../lib/pickupPostcode';
 import { scanCarrier } from '../lib/carrierAnswers';
 import { askingScan, openDeliveryRequest } from '../lib/deliveryRequest';
 import { useDeliveryRequestShown, usePaymentPageShown } from '../lib/deliveryRequestShown';
@@ -277,10 +278,11 @@ export function ParcelDetail({
   const inputPrompt = inputNeeded ?? inputSuggested;
   // Or its carrier shows more with the delivery postcode it was saved without. An account's own postcode is given at
   // the next check (docs/ROUTING.md), so this asks those who gave none, once the parcel has been checked, and not about a
-  // number the carrier refuses.
+  // number the carrier refuses. DHL names with it the place where the parcel waits, and nothing before.
+  const postcodeNamesPickup = waitsForPickupPostcode(parcel);
   const postcodeShowsMore = !inputPrompt && !parcel.dpdPostcode && !parcel.archivedAt && Boolean(parcel.lastSyncedAt)
     && parcel.syncError !== REFUSED_NUMBER && !['delivered', 'returned'].includes(current?.stage ?? '')
-    && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore);
+    && (postcodeNamesPickup || carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore));
   // Or its carrier shows its own scans only with the phone digits it was saved without (J&T Express Mexico and China),
   // unless the sync error already asks for them, or says that the carrier refuses the number itself.
   const phoneDigitsShowsMore = !inputPrompt && !postcodeShowsMore && !parcel.phoneDigits && !parcel.archivedAt
@@ -936,7 +938,7 @@ export function ParcelDetail({
         )}
         {(postcodeShowsMore || phoneDigitsShowsMore) && (
           <p className="detail__postcode-note">
-            {t(postcodeShowsMore ? 'detail.postcodeShowsMore' : 'detail.phoneDigitsShowsMore', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
+            {t(!postcodeShowsMore ? 'detail.phoneDigitsShowsMore' : postcodeNamesPickup ? 'detail.postcodeNamesPickup' : 'detail.postcodeShowsMore', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
             <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>
               {t(postcodeShowsMore ? 'detail.inputNeededAction' : 'detail.phoneDigitsAction')}
             </button>
@@ -1082,7 +1084,7 @@ export function ParcelDetail({
               : awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })
                 : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel)))}</p>
             {(parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input') && carrier.id === parcel.carrier
-              && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0 && (
+              && parcelRequirements(parcel, parcel.carrier).length > 0 && (
               <button type="button" className="button button--secondary" onClick={() => setEditingCarrier(true)}>{t('detail.updateTrackingDetails')}</button>
             )}
             {claimingCarrier && (

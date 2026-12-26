@@ -9381,7 +9381,7 @@
       "type": "timeseries",
       "id": 121,
       "title": "Postcodes given to parcels, daily",
-      "description": "Parcels Peek gave their owner's delivery postcode each day, from Prometheus: settings is the one an account saved in Settings, parcels one the account gave an earlier parcel, device the one a guest's device keeps, given their lookup. shows_more for a carrier that shows more with it, asked for one that asked for it. The counters restart with each deploy.",
+      "description": "Parcels Peek gave their owner's delivery postcode each day, from Prometheus: settings is the one an account saved in Settings, parcels one the account gave an earlier parcel, device the one a guest's device keeps, given their lookup. shows_more for a carrier that shows more with it, asked for one that asked for it, pickup for the place where a DHL parcel waits. The counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"

@@ -17,6 +17,7 @@ import {
   localizedCarrierUrl as scraperCarrierUrl,
   normalizeTrackingNumber,
   parseTrackingInput as scraperParseTrackingInput,
+  pickupRequirement,
   requiresAmazonAccount,
   tracksAutomatically,
   type TrackingInputMatch,
@@ -128,6 +129,18 @@ export function needsUnaskedInput(carrierId: string, trackingNumber: string): bo
   return activeRequirements(carrierId, trackingNumber).some(({ field }) => !APP_INPUT_FIELDS.has(field));
 }
 
+/**
+ * The postcode the carrier's lookup reads for this number: the one its catalog entry lists to be asked for, else the one
+ * it reads all the same (`pickupInput`: DHL, which names with it where a parcel waits, and asks for it itself for a
+ * number several shipments share).
+ */
+export function postcodeInputs(carrierId: string, trackingNumber: string): ReturnType<typeof activeRequirements> {
+  const listed = activeRequirements(carrierId, trackingNumber).filter(({ field }) => field === 'postcode');
+  if (listed.length > 0) return listed;
+  const pickup = pickupRequirement(carrierId, trackingNumber);
+  return pickup?.field === 'postcode' ? [pickup] : [];
+}
+
 // One object per catalog requirement, as the scraper returns: callers may compare them.
 const appRequirements = new WeakMap<ScraperInputRequirement, CarrierInputRequirement>();
 
@@ -136,14 +149,26 @@ const appRequirements = new WeakMap<ScraperInputRequirement, CarrierInputRequire
  * with the number: an input it stands for is not asked, as the postcode beside a Mondial Relay link that names the shop.
  */
 export function carrierRequirements(carrierId: CarrierId, trackingNumber: string, link?: string): CarrierInputRequirement[] {
-  return askableRequirements(scraperRequirements(carrierId, trackingNumber, link)).map((requirement) => {
-    let named = appRequirements.get(requirement);
-    if (!named) {
-      named = { ...requirement, field: appInputField(requirement.field) };
-      appRequirements.set(requirement, named);
-    }
-    return named;
-  });
+  return askableRequirements(scraperRequirements(carrierId, trackingNumber, link)).map(named);
+}
+
+function named(requirement: ScraperInputRequirement): CarrierInputRequirement {
+  let own = appRequirements.get(requirement);
+  if (!own) {
+    own = { ...requirement, field: appInputField(requirement.field) };
+    appRequirements.set(requirement, own);
+  }
+  return own;
+}
+
+/**
+ * The delivery postcode of a carrier that names the place where a parcel waits only to a reader who gives it, and shows
+ * nothing more with it before (the catalog's `pickupInput`: DHL's branch or Packstation). `carrierRequirements` leaves it
+ * out: a form asks for it once the parcel waits (`pickupPostcode.ts`), never as it is added.
+ */
+export function pickupPostcodeField(carrierId: CarrierId, trackingNumber: string): CarrierInputRequirement | undefined {
+  const requirement = pickupRequirement(carrierId, normalizeTrackingNumber(trackingNumber));
+  return requirement?.field === 'postcode' ? named(requirement) : undefined;
 }
 
 /** The pasted link when it stands for an input the carrier would ask for (`carrierRequirements`): it then goes with the parcel. */
@@ -158,6 +183,8 @@ export type FormRequirement = Omit<ScraperInputRequirement, 'field'> & {
   field: FormField;
   /** A postcode and a house number asked together: the carrier finds nothing with one of the two. */
   together?: true;
+  /** A postcode asked for the place where the parcel waits (`pickupPostcode.ts`). */
+  pickup?: true;
 };
 
 /** Whether the carrier's link takes the delivery address for this number, with or without the dashes and spaces it was typed with. */
@@ -274,11 +301,12 @@ const OPTIONAL_POSTCODE_HELP: Readonly<Partial<Record<string, MessageKey>>> = {
  * and a house number say why they are asked and where they go. A postcode asked together with a house number leaves
  * the line to that field, for both.
  */
-export function requirementHelpKey(carrierId: CarrierId, requirement: Pick<FormRequirement, 'field' | 'optional' | 'together'>): MessageKey | null {
+export function requirementHelpKey(carrierId: CarrierId, requirement: Pick<FormRequirement, 'field' | 'optional' | 'together' | 'pickup'>): MessageKey | null {
   if (requirement.field === 'trackingUrl') return 'add.requirement.trackingUrlHelp';
   if (requirement.field === 'phoneDigits') return 'add.requirement.phoneDigitsHelp';
   if (requirement.field === 'houseNumber') return requirement.together ? 'add.requirement.addressHelp' : 'add.requirement.houseNumberHelp';
   if (requirement.together) return null;
+  if (requirement.pickup) return 'detail.postcodeNamesPickup';
   if (!requirement.optional) return 'add.requirement.dpdPostcodeHelp';
   const adapter = carrierInfo(carrierId).capabilities.tracking.adapter;
   return (adapter ? OPTIONAL_POSTCODE_HELP[adapter] : undefined) ?? 'add.requirement.dpdPostcodeOptionalHelp';

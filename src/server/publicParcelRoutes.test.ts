@@ -1412,6 +1412,13 @@ describe('the postcode another carrier asks for', () => {
       { carrier: 'mondial-relay', tracking_number: '12345678' }, { carrier: 'fedex' }, { carrier: 'unknown' }]) {
       expect(await asked(row), JSON.stringify(row)).not.toHaveProperty('postcodeShowsMore');
     }
+    // DHL shows more with it only while the parcel waits at a place it has not named.
+    const dhl = { carrier: 'dhl', tracking_number: '00340434161094000001' };
+    expect(await asked({ ...dhl, current_stage: 'ready_for_pickup' })).toMatchObject({ postcodeShowsMore: true });
+    for (const row of [{ current_stage: 'in_transit' }, { current_stage: 'ready_for_pickup', dpd_postcode: heldPostcode },
+      { current_stage: 'ready_for_pickup', carrier_data: { pickup_point: 'Packstation 101' } }]) {
+      expect(await asked({ ...dhl, ...row }), JSON.stringify(row)).not.toHaveProperty('postcodeShowsMore');
+    }
   });
 
   it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {
@@ -1445,7 +1452,8 @@ describe('the postcode another carrier asks for', () => {
     expect(given).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, '75 001');
     expect(counted).toHaveBeenCalledExactlyOnceWith('Ship24', 'supplied');
     expect(await response.text()).not.toContain('75 001');
-    // One that takes it files it as the lookup's postcode, which the services receive too.
+    // One that takes it files it as the lookup's postcode, which the services receive too. DHL does for any number, though
+    // its catalog entry asks for none.
     const response2 = await add({ carrier: 'dhl', postcode: heldPostcode });
     expect(response2.status).toBe(200);
     expect(filed).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, 'dhl', heldPostcode, null, true);

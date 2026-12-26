@@ -6,7 +6,6 @@ import { createPortal } from 'react-dom';
 import {
   addressForm,
   carrierInfo,
-  carrierRequirements,
   carrierTrackingHintKey,
   detectCarrierMatch,
   type FormField,
@@ -20,6 +19,7 @@ import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import { countDigitsGiven } from '../lib/phoneDigitsAsk';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample } from '../lib/postcodeExample';
 import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
+import { parcelRequirements } from '../lib/pickupPostcode';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { useI18n } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
@@ -113,7 +113,7 @@ export function ChangeCarrierSheet({
   // just before the provider's postcode failed is not sent, or counted, again.
   const address = addressForm(chosenCarrier, parcel.trackingNumber, (chosenCarrier === parcel.carrier && parcel.trackingUrl) || undefined,
     { postcode: dpdPostcode, houseNumber });
-  const carrierFields = address ? address.requirements : carrierRequirements(chosenCarrier, parcel.trackingNumber);
+  const carrierFields = address ? address.requirements : parcelRequirements(parcel, chosenCarrier);
   const ownField = carrierFields.find(({ field }) => field === 'dpdPostcode');
   const ownPostcode = Boolean(ownField);
   // A required postcode starts from one given before, with its country; an optional one is only offered.

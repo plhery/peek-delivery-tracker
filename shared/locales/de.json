@@ -1250,6 +1250,7 @@
   "detail.postcodeRefused": "{{carrier}} hat dieses Paket mit der Postleitzahl {{postcode}} nicht gefunden.",
   "detail.editPostcode": "Postleitzahl ändern",
   "detail.postcodeShowsMore": "{{carrier}} zeigt mit der Postleitzahl der Lieferadresse mehr.",
+  "detail.postcodeNamesPickup": "{{carrier}} zeigt die Abholstelle nur mit der Postleitzahl der Lieferadresse an.",
   "detail.phoneDigitsShowsMore": "{{carrier}} zeigt die Scans mit den letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender an.",
   "detail.phoneDigitsAction": "Ziffern hinzufügen",
   "detail.phoneDigitsRefused": "{{carrier}} hat dieses Paket mit den Telefonziffern {{digits}} nicht gefunden.",

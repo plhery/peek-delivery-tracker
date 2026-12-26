@@ -3,7 +3,7 @@ import { PostcodeCountry } from '../../components/PostcodeCountry';
 import { useI18n, type MessageKey } from '../../i18n';
 import { localizedClockTime } from '../../lib/format';
 import { trackAction } from '../../lib/analytics';
-import { carrierInfo, carrierRequirements, type CarrierInputRequirement } from '../../lib/carriers';
+import { carrierInfo, carrierRequirements, pickupPostcodeField, type CarrierInputRequirement } from '../../lib/carriers';
 import { useDevicePostcode, type DevicePostcode } from '../../lib/devicePostcode';
 import type { Translate } from '../../lib/messages';
 import { providerRequestText } from '../../lib/parcelStatus';
@@ -74,7 +74,8 @@ export function startingPostcode(carrier: CarrierId, trackingNumber: string, kep
   given: readonly GivenPostcode[], refused?: string): RememberedPostcode | undefined {
   let requirement = ANY_POSTCODE_FIELD;
   try {
-    requirement = carrierRequirements(carrier, trackingNumber).find(({ field }) => field === 'dpdPostcode') ?? ANY_POSTCODE_FIELD;
+    requirement = carrierRequirements(carrier, trackingNumber).find(({ field }) => field === 'dpdPostcode')
+      ?? pickupPostcodeField(carrier, trackingNumber) ?? ANY_POSTCODE_FIELD;
   } catch { /* A carrier the catalog doesn't know takes any postcode. */ }
   const avoided = refused ? printedPostcode(refused) : null;
   const offered = [...kept ? [{ carrier: null, postcode: kept.postcode, country: kept.country }] : [], ...given]

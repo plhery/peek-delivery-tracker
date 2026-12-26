@@ -1250,6 +1250,7 @@
   "detail.postcodeRefused": "{{carrier}} не знаходить цю посилку за індексом {{postcode}}.",
   "detail.editPostcode": "Змінити індекс",
   "detail.postcodeShowsMore": "З індексом отримувача {{carrier}} показує більше.",
+  "detail.postcodeNamesPickup": "{{carrier}} показує пункт видачі, лише якщо вказати індекс отримувача.",
   "detail.phoneDigitsShowsMore": "З останніми 4 цифрами телефону отримувача чи відправника {{carrier}} показує свої відмітки.",
   "detail.phoneDigitsAction": "Додати цифри",
   "detail.phoneDigitsRefused": "{{carrier}} не знаходить цю посилку за цифрами телефону {{digits}}.",

@@ -16,7 +16,7 @@ import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
 import { tagLocale } from '../../lib/locale';
 import { translateMessage, type Translate } from '../../lib/messages';
 import {
-  carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, normalizeTrackingNumber, selectableCarriers,
+  carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, normalizeTrackingNumber, postcodeInputs, selectableCarriers,
 } from '../../lib/carriers';
 import { isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
@@ -1817,6 +1817,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const provider = askingProvider(row);
     const forProvider = provider !== null && carrier === row.carrier && !takes.has('dpdPostcode') && Boolean(postcode?.trim());
     const storedPostcode = nullableText(row.dpd_postcode);
+    // A postcode its own carrier reads without its catalog entry asking for it (DHL's) is kept too.
+    if (carrier === row.carrier && storedPostcode && postcodeInputs(carrier, number).length > 0) takes.add('dpdPostcode');
     const keptPostcode = forProvider ? '' : postcode ?? (takes.has('dpdPostcode') ? storedPostcode ?? '' : '');
     const keptCountry = keptPostcode.trim() && keptPostcode.trim() === storedPostcode
       ? storedPostcodeCountry(row.carrier_data, storedPostcode) ?? ''

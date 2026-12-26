@@ -1250,6 +1250,7 @@
   "detail.postcodeRefused": "{{carrier}} no ha encontrado este paquete con el código postal {{postcode}}.",
   "detail.editPostcode": "Cambiar código postal",
   "detail.postcodeShowsMore": "{{carrier}} muestra más con el código postal de entrega.",
+  "detail.postcodeNamesPickup": "{{carrier}} solo muestra el punto de recogida con el código postal de entrega.",
   "detail.phoneDigitsShowsMore": "{{carrier}} muestra los escaneos con los últimos 4 dígitos del teléfono del destinatario o del remitente.",
   "detail.phoneDigitsAction": "Añadir los dígitos",
   "detail.phoneDigitsRefused": "{{carrier}} no ha encontrado este paquete con los dígitos de teléfono {{digits}}.",

@@ -59,8 +59,11 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   отметка, a carrier a служба доставки, and Pip is Пип.
 - **Chinese** is Simplified, says 你 and uses full-width punctuation, with a space between
   Chinese and Latin words or digits but none beside a placeholder that becomes Chinese. A 包裹
-  has a 运单号; carriers are 快递公司; the statuses read as Chinese trackers write them
-  (已揽收, 运输中, 派送中, 已签收, 待取件).
+  has a 运单号 and waits at a 取件点 or in a 快递柜; a carrier is a 快递公司 (not 承运商), its depot a
+  派送网点, a scan a 扫描, the whole journey 物流 (派送 is its last leg), and a parcel on its way back is
+  退回. The statuses read as Chinese trackers write them (已揽收, 运输中, 派送中, 已签收, 待取件).
+  The shops a reader buys from are 商店 or 常用的商店: 你的商店 is a shop one runs. One 轻点 on a
+  phone, 点击 on a computer, and 登录 to an 账号.
 - **Ukrainian** says *ви*, lowercase mid-sentence, with no Russianisms. A посилка (feminine) has a
   трек-номер and is picked up at a пункт видачі, a поштомат or a відділення; a scan is a
   відмітка, a carrier a служба доставки, an app a застосунок, a map a мапа, and Pip is Піп.

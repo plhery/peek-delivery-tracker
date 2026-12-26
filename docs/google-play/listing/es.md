@@ -28,7 +28,7 @@ Pega un número de seguimiento y Peek te dice cuál de los más de 5500 transpor
 No hace falta cuenta. Sin anuncios.
 
 ¿ME ENTERARÉ CUANDO SE MUEVA?
-Sí, con cuenta o sin ella. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
+Sí, con cuenta o sin ella. Inicia sesión para elegir de qué te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará.
@@ -37,7 +37,7 @@ Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimació
 No. Conecta Amazon, Temu, AliExpress, eBay o Shein una sola vez y tus pedidos se añaden solos. Inicias sesión en la página de la propia tienda y Peek nunca ve tu contraseña. Con una cuenta, también puedes reenviar el correo de envío a tu dirección de Peek o dejar que Claude, ChatGPT o Gemini se encarguen.
 
 ¿SIGUES MÁS DE UNO?
-Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu móvil y en la web, en peektracker.com.
+Van todos en una sola lista: arriba, el próximo en llegar, con su viaje en el mapa. Con una cuenta tienes la misma lista en tu móvil y en la web, en peektracker.com.
 
 ¿LO ESPERA ALGUIEN MÁS?
 Comparte la página del paquete con un enlace: para abrirla no hace falta app ni cuenta. Envuélvelo como regalo y lo que lleva dentro seguirá siendo una sorpresa hasta que llegue.
@@ -57,4 +57,4 @@ Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio d
 Peek es independiente de los transportistas y las tiendas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2508 characters)
+(2506 characters)

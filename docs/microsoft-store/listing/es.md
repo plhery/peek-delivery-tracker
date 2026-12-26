@@ -28,7 +28,7 @@ Pega un número de seguimiento y Peek te dice cuál de los más de 5500 transpor
 No hace falta cuenta. Sin anuncios.
 
 ¿ME ENTERARÉ CUANDO SE MUEVA?
-Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distintivo en el icono de Peek en la barra de tareas espera a que lo mires. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
+Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distintivo en el icono de Peek en la barra de tareas espera a que lo mires. Inicia sesión para elegir de qué te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará.
@@ -37,7 +37,7 @@ Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimació
 Con una cuenta, no. Conecta tus tiendas en la app Peek de tu móvil y tus pedidos aparecerán también aquí, reenvía el correo de envío a tu dirección de Peek o deja que se encargue tu asistente de IA. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
 
 ¿SIGUES MÁS DE UNO?
-Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu PC, en tu móvil y en la web. Inicia sesión con Google, Apple o un código que te llega por correo.
+Van todos en una sola lista: arriba, el próximo en llegar, con su viaje en el mapa. Con una cuenta tienes la misma lista en tu PC, en tu móvil y en la web. Inicia sesión con Google, Apple o un código que te llega por correo.
 
 ¿LO ESPERA ALGUIEN MÁS?
 Comparte la página del paquete con un enlace: para abrirla no hace falta app ni cuenta. Envuélvelo como regalo y lo que lleva dentro seguirá siendo una sorpresa hasta que llegue.
@@ -56,7 +56,7 @@ Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio d
 Peek es independiente de los transportistas y las tiendas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2581 characters)
+(2579 characters)
 
 ## Product features
 
@@ -72,7 +72,7 @@ Comparte un número o un enlace de seguimiento con Peek desde otra app
 Comparte la página de un paquete con un enlace, o envuélvelo como regalo
 Con una cuenta, reenvía tus correos de envío a Peek y ten la misma lista en tu PC, tu móvil y la web
 Modo claro y modo oscuro, en once idiomas
-Sin cuenta, sin anuncios, sin venta de datos y de código abierto
+De código abierto, sin cuenta, sin anuncios y sin venta de datos
 ```
 
 (12 features, longest 103 characters)

@@ -151,6 +151,20 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Tracking number\n5281 7394 603')).toEqual(['52817394603 unknown']);
   });
 
+  it('reads a number printed in two halves whole where a carrier claims it so or its check digit holds, as the website does', () => {
+    for (const text of ['Tracking number: H100384756 1029384700', 'Tracking number:\nH100384756 1029384700\nThank you']) {
+      expect(read(text), text).toEqual(['H1003847561029384700 hermes-de']);
+      expect(read(text, ['hermes-de']), text).toEqual(['H1003847561029384700 hermes-de']);
+      expect(read(text, [], 'sent'), text).toEqual(['H1003847561029384700 hermes-de']);
+    }
+    expect(read('Tracking number: 0038475610 0938475611')).toEqual(['00384756100938475611 unknown']);
+    // Two numbers whose own check digits hold stay two, and nobody is there to choose where nothing tells.
+    expect(read('Tracking number: 3847561023 2938475610')).toEqual(['3847561023 unknown']);
+    expect(read('Tracking number: 384756102938 384756102949')).toEqual(['384756102938 unknown']);
+    // An email's two groups that no label stands before name no parcel.
+    expect(read('H100384756 1029384700')).toEqual([]);
+  });
+
   it('reads a pasted table\'s number glued to the next cell\'s words, under the carrier\'s name', () => {
     const row = (number: string, glue: string) => `1234567\nIN12345678 / LE12345678\nDPD\n${number}${glue}Example Shop BV\nAlex Example\n6.90\n`;
     const numbers = ['01234567890128', '01234567890135'];

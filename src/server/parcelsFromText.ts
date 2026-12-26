@@ -5,7 +5,7 @@ import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, requi
 import { countryOfPostcode, initialPostcodeCountry, sentPostcodeCountry } from '../lib/postcodeCountry';
 import {
   carrierNumberInText, certainNumbers, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText,
-  linkedNumbersOnce, nonTrackingShape, numberAlone,
+  linkedNumbersOnce, nonTrackingShape, numberAlone, wholeOfHalves,
   type LabelledCode, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
@@ -108,9 +108,10 @@ function underLastColumn(header: string, row: string): string {
  * message (`numbersInText`) with its guards that a shop's order number is never one, nor a page's name a link ends
  * with (`certainNumbers`), and after them those the text's own label calls a tracking number though their shape proves no
  * carrier (`labelledNumbersInText`). Each once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the
- * text. A label alone on its line names the number on the next, and a number glued to the next cell's words stands on
- * its own (GLUED_CELL). A link that names a printed number's parcel by another value adds no number (`linkedNumbersOnce`),
- * and the number takes it when the carrier is asked with it (`withTheirLinks`).
+ * text. A label alone on its line names the number on the next, a number glued to the next cell's words stands on
+ * its own (GLUED_CELL), and one printed in two halves is read whole (`halvesJoined`). A link that names a printed
+ * number's parcel by another value adds no number (`linkedNumbersOnce`), and the number takes it when the carrier is
+ * asked with it (`withTheirLinks`).
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
@@ -142,9 +143,19 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   }
   const lines = carriers.length ? [] : carriersOfLines(read);
   if (!numbers.length) numbers.push(...numbersOfNamedCarrier(joined, carriers.length ? carriers : lines));
-  const ofCarriers = numbers.map((number) => fromCarrier(number, carriers));
+  const ofCarriers = halvesJoined(joined, numbers).map((number) => fromCarrier(number, carriers));
   return withTheirLinks(linkedNumbersOnce(ofCarriers).map((number) => fromCarrierLine(number, lines)), ofCarriers)
     .slice(0, MOST_NUMBERS_PER_TEXT);
+}
+
+/**
+ * A text's numbers, or the one they are the halves of (`wholeOfHalves`): a carrier claims it with certainty, or its check
+ * digit holds. Where nothing tells, they stay as read, as nobody is there to choose.
+ */
+function halvesJoined(text: string, numbers: NumberInText[]): NumberInText[] {
+  const whole = wholeOfHalves(text, numbers)?.[0];
+  return whole && whole.either?.likely !== false && numbers.length && numbers.every(({ normalized }) => normalized !== whole.normalized
+    && whole.normalized.includes(normalized)) ? [whole] : numbers;
 }
 
 /**

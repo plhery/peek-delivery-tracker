@@ -1524,6 +1524,16 @@ class ParcelLogicTests {
         assertEquals("In transit", localizer.widgetStatus(parcel, saturday))
         assertEquals("Left for the pickup point on Fri 4 Dec", localizer.parcelStatus(parcel, friday.plusDays(3).atTime(9, 0).atZone(zone).toInstant()))
 
+        // The widget, published during the round, goes back to "In transit" by itself.
+        val published = ParcelStore.nextDeliveries(listOf(parcel), localizer, afternoon).first()
+        assertEquals("On its way to the pickup point", published.stage?.status)
+        assertEquals("On its way to the pickup point", published.detail)
+        assertTrue(published.isOutForDelivery)
+        val over = published.worded(saturday)
+        assertEquals("In transit", over.stage?.status)
+        assertEquals("In transit", over.detail)
+        assertFalse(over.isOutForDelivery)
+
         // Without the server's word the round goes to the door.
         for (door in listOf(null, false)) assertEquals("Out for delivery", localizer.parcelStatus(parcel.copy(roundToPickupPoint = door), afternoon))
         val waiting = parcel.copy(trackingEvents = parcel.trackingEvents + event(id, TrackingStage.ReadyForPickup, DateParser.isoString(saturday)))

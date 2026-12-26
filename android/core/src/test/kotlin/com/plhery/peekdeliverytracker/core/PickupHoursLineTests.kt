@@ -1,8 +1,14 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.PickupDay
 import com.plhery.peekdeliverytracker.core.api.PickupHours
 import com.plhery.peekdeliverytracker.core.api.PickupOpening
+import com.plhery.peekdeliverytracker.core.api.PublicPackage
+import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
+import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -46,6 +52,9 @@ class PickupHoursLineTests {
     fun itReadsTheDayAndTheTimeOnThePointsClock() {
         assertEquals("Open today 09:00–12:00 and 14:00–19:00", line("2026-10-08T22:30:00Z"))
         assertEquals("Open today until 04:30", line("2026-10-09T08:00:00Z", listOf(day("2026-10-09", "00:00-04:30")), zone = "America/Martinique"))
+        // The night the clocks go back has 25 hours, and the next day is still the next.
+        val clocksBack = listOf(day("2026-10-25", ""), day("2026-10-26", "09:00-12:00"))
+        assertEquals("Closed now, opens tomorrow at 09:00", line("2026-10-24T22:30:00Z", clocksBack))
     }
 
     @Test
@@ -78,6 +87,20 @@ class PickupHoursLineTests {
         assertEquals("Ouvert aujourd’hui\u00A0: 09:00–12:00 et 14:00–19:00", line("2026-10-09T06:00:00Z", language = AppLanguage.Fr))
         assertEquals("Gerade geschlossen, öffnet morgen um 09:00", line("2026-10-09T17:00:00Z", language = AppLanguage.De))
         assertEquals("今天营业时间：09:00–12:00 和 14:00–19:00", line("2026-10-09T06:00:00Z", language = AppLanguage.Zh))
+    }
+
+    @Test
+    fun aParcelReadThroughALinkKeepsItsPointsHours() {
+        val id = UUID.randomUUID()
+        val hours = PickupHours("Europe/Paris", week)
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, createdAt = "2026-10-08T08:00:00Z",
+                pickupHours = hours, syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(), notificationsMuted = false,
+                trackingEvents = listOf(event(id, TrackingStage.ReadyForPickup, "2026-10-09T07:00:00Z")),
+            ),
+        )
+        assertEquals(hours, shared.pickupHours)
     }
 
     @Test

@@ -4372,6 +4372,71 @@
             "textMode": "value",
             "wideLayout": true
           }
+        },
+        {
+          "type": "stat",
+          "id": 127,
+          "title": "Datacenter plan",
+          "description": "What the containers exchanged with the datacenter plan's addresses, counted by the host's firewall: this billing cycle's share of the plan and its bytes, the bytes at the cycle's end at the last day's pace, and the last 24 hours. FedEx, USPS, Correios, Australia Post, Temu and a few routes use it. Orange from 80%, where \"Peek datacenter plan data\" fires.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 0, "y": 270, "w": 24, "h": 6},
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "max(peek_static_datacenter_cycle_used_bytes) / max(peek_static_datacenter_cap_bytes)",
+              "legendFormat": "Used of the plan",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            },
+            {
+              "refId": "B",
+              "expr": "max(peek_static_datacenter_cycle_used_bytes)",
+              "legendFormat": "Used this cycle",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            },
+            {
+              "refId": "C",
+              "expr": "max(peek_static_datacenter_cycle_used_bytes) + sum(rate(peek_static_datacenter_bytes_total[1d])) * (max(peek_static_datacenter_cycle_end_timestamp_seconds) - time())",
+              "legendFormat": "At the cycle's end, at this pace",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            },
+            {
+              "refId": "D",
+              "expr": "sum(increase(peek_static_datacenter_bytes_total[24h]))",
+              "legendFormat": "Last 24 hours",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "decimals": 1,
+              "noValue": "Not counted",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+              "min": 0
+            },
+            "overrides": [
+              {
+                "matcher": {"id": "byName", "options": "Used of the plan"},
+                "properties": [
+                  {"id": "unit", "value": "percentunit"},
+                  {"id": "thresholds", "value": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "orange", "value": 0.8}, {"color": "red", "value": 0.95}]}}
+                ]
+              }
+            ]
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "value_and_name",
+            "wideLayout": true
+          }
         }
       ]
     },

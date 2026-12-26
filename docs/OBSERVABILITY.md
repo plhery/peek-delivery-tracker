@@ -1878,6 +1878,13 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   allowance for the provider's own overhead, into `peek_static_plan_cycle_used_bytes` beside
   the plan's cap and the cycle's end. Raise the plan, or cut the hosts the relays show. It
   also fires when the job has stopped for 30 minutes or its series are missing.
+- **Peek datacenter plan data**: the datacenter plan FedEx, USPS, Correios, Australia Post,
+  Temu and a few routes read through has carried 80% of its data for this billing cycle; the
+  provider refuses every address once it is spent. The host's firewall counts what the
+  containers exchange with the plan's addresses, and the same job publishes it as
+  `peek_static_datacenter_cycle_used_bytes` beside the plan's cap and the cycle's end; the
+  dashboard's "Proxy traffic" row shows it. It also fires when the series have been missing
+  for 30 minutes.
 - **Peek browser refresh failed**: the weekly job on the host that rebuilds the carrier
   browsers' image on the newest Chrome, checks that Chrome starts sandboxed in it and moves the
   browsers to it one at a time failed, and they stay on the previous image.

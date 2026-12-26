@@ -172,6 +172,18 @@
       "description": "The browsers that read carriers from static residential addresses reach them through relays on the host, which count each tunnel's bytes by host. The host's job (peek-static-egress-metrics, every minute) adds them up with an allowance for the provider's own overhead and publishes peek_static_plan_cycle_used_bytes, peek_static_plan_cap_bytes, peek_static_plan_cycle_end_timestamp_seconds and the counter peek_static_plan_bytes_total. The rule fires when what is left lasts under 5 days at the last day's rate and that rate would spend it before the cycle ends; then raise the plan or cut what the relays' peek_static_relay_bytes_total shows by host. It also fires when the job has not run for 30 minutes or its series are missing. Compare the provider's own usage figure from time to time and set it with peek-static-egress-metrics --set-used <GB>."
     },
     {
+      "uid": "peek-datacenter-plan-data",
+      "title": "Peek datacenter plan data",
+      "datasource": "prometheus",
+      "expr": "((max(peek_static_datacenter_cycle_used_bytes) / max(peek_static_datacenter_cap_bytes) >= bool 0.8) or vector(0)) + (absent(peek_static_datacenter_cycle_used_bytes) or vector(0))",
+      "for": "30m",
+      "severity": "warning",
+      "noDataState": "OK",
+      "execErrState": "KeepLast",
+      "summary": "The datacenter plan has carried 80% or more of its data for this billing cycle, or the host stopped counting it.",
+      "description": "FedEx, USPS, Correios, Australia Post, Temu and a few routes read through the datacenter plan's addresses. A firewall table on the host counts what the containers exchange with those addresses, and the host's job peek-static-egress-metrics publishes peek_static_datacenter_cycle_used_bytes, peek_static_datacenter_cap_bytes, peek_static_datacenter_cycle_end_timestamp_seconds and the counter peek_static_datacenter_bytes_total. The provider refuses every address once the plan is spent. FedEx's worker counts its own part (fedex_retry_proxy_bytes_total{route=\"datacenter\"}). The rule clears when the next cycle starts, or once the plan is raised in the job's settings. It also fires when the series are missing for 30 minutes. Compare the provider's own usage figure from time to time and set it with peek-static-egress-metrics --set-datacenter-used <GB>."
+    },
+    {
       "uid": "peek-browser-refresh-failed",
       "title": "Peek browser refresh failed",
       "datasource": "prometheus",

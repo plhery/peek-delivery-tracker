@@ -83,6 +83,24 @@ describe('NotificationControl', () => {
     expect(notificationInvitationDismissed(apiAuth.userId)).toBe(true);
   });
 
+  it('says it is at work while Peek installs, then what to do if the browser could not', async () => {
+    // The line that lost the installation fails the look after it too.
+    vi.mocked(inspectPushState).mockResolvedValueOnce({ kind: 'prompt', publicKey: 'public' }).mockRejectedValue(new Error('offline'));
+    let fail!: (reason: Error) => void;
+    vi.mocked(enablePushNotifications).mockImplementation(() => new Promise((_resolve, reject) => { fail = reject; }));
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl />);
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    await user.click(await screen.findByRole('switch', { name: 'Notifications' }));
+    expect(screen.getByText('Enabling…')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeDisabled();
+    expect(screen.queryByRole('alert')).toBeNull();
+    await act(async () => fail(new Error('This browser could not install Peek')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t turn on notifications. Check your connection and try again.');
+    expect(screen.queryByText('Enabling…')).toBeNull();
+    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeEnabled();
+  });
+
   it('turns alerts off for only this device', async () => {
     vi.mocked(inspectPushState)
       .mockResolvedValueOnce({ kind: 'enabled', publicKey: 'public' })

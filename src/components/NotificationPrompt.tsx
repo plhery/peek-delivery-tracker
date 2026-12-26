@@ -67,6 +67,7 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
     };
   }, [apiAuth, eligible, dismissed, closed]);
 
+  /** Also while alerts are being turned on, which takes as long as a first visit's installation: that goes on. */
   function dismiss() {
     // Return focus only when it would otherwise be stranded in the removed popup.
     if (panel.current?.contains(document.activeElement)) {
@@ -124,10 +125,10 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
       className="notification-prompt"
       aria-labelledby="notification-prompt-title"
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && !busy) { event.stopPropagation(); dismiss(); }
+        if (event.key === 'Escape') { event.stopPropagation(); dismiss(); }
       }}
     >
-      <button className="notification-prompt__close" type="button" aria-label={t('common.close')} disabled={busy} onClick={dismiss}>
+      <button className="notification-prompt__close" type="button" aria-label={t('common.close')} onClick={dismiss}>
         <Icon name="close" />
       </button>
       <h2 id="notification-prompt-title">{t(steps ? 'notifications.prompt.installTitle' : 'notifications.prompt.title')}</h2>
@@ -141,7 +142,7 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
           : <button ref={primary} className="button button--primary" type="button" disabled={busy} aria-busy={busy} onClick={steps || silent ? dismiss : () => void enable()}>
             {t(steps || silent ? 'notifications.prompt.gotIt' : busy ? 'notifications.enabling' : failed ? 'common.retry' : 'notifications.enable')}
           </button>}
-        {!steps && !silent && <button className="notification-prompt__later" type="button" disabled={busy} onClick={dismiss}>{t('onboarding.notifications.notNow')}</button>}
+        {!steps && !silent && <button className="notification-prompt__later" type="button" onClick={dismiss}>{t('onboarding.notifications.notNow')}</button>}
       </div>
       {offer && <p className="notification-prompt__or">
         {orBefore}<button type="button" onClick={() => setHelp(true)}>{t('notifications.prompt.homeScreenLink')}</button>{orAfter}

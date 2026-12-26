@@ -123,7 +123,7 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
         trackAction('notifications-silent-shown', undefined, 'settings');
         onceAllowed(() => void enable(true));
       }
-      setState(await inspectPushState(apiAuth));
+      setState(await inspectPushState(apiAuth).catch(() => state));
     } finally {
       setBusy(false);
     }
@@ -229,7 +229,8 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
               <span className="notification-status__mark" aria-hidden="true" />
               <div>
                 <strong>{enabled ? t('notifications.enabledTitle') : t('notifications.disabledTitle')}</strong>
-                {!install && <p>{copyFor(state, Boolean(error), t)}</p>}
+                {/* On a first visit it takes as long as Peek takes to install. */}
+                {!install && <p>{busy && !enabled ? t('notifications.enabling') : copyFor(state, Boolean(error), t)}</p>}
               </div>
             </div>
 
@@ -241,7 +242,7 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
             </> : <HomeScreenSteps then="notifications" cards />)}
 
             {(state?.kind === 'prompt' || enabled) && <>
-              <div className="settings-box settings-device-control"><button className="settings-row" type="button" role="switch" aria-checked={enabled} aria-label={t('settings.deliveryUpdates')} disabled={busy} onClick={() => void (enabled ? disable() : enable())}><span>{t('settings.deliveryUpdates')}</span><span className="settings-switch" aria-hidden="true" /></button></div>
+              <div className="settings-box settings-device-control"><button className="settings-row" type="button" role="switch" aria-checked={enabled} aria-label={t('settings.deliveryUpdates')} aria-busy={busy || undefined} disabled={busy} onClick={() => void (enabled ? disable() : enable())}><span>{t('settings.deliveryUpdates')}</span><span className="settings-switch" aria-hidden="true" /></button></div>
               {phoneApp}
             </>}
             {/* A browser that can't notify at all: the app instead, as under the switch. */}

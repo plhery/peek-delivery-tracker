@@ -1,6 +1,7 @@
 import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
+import { activeWorker } from './pwaUpdates';
 import { decodePublicKey } from './pushKey';
 import { askForNotifications, SilentRequestError } from './silentRequest';
 import type {
@@ -130,8 +131,9 @@ export async function inspectPushState(auth?: ApiAuth): Promise<PushState> {
   if (!config.available || !config.publicKey) return { kind: 'unavailable' };
   if (needsInstallation) return { kind: 'install' };
   if (Notification.permission === 'denied') return { kind: 'blocked' };
-  const registration = await navigator.serviceWorker.ready;
-  const subscription = await registration.pushManager.getSubscription();
+  // On a first visit the browser may still be installing the worker, or have failed to: it has no subscription then.
+  const registration = await navigator.serviceWorker.getRegistration();
+  const subscription = await registration?.pushManager.getSubscription();
   // The browser keeps its subscription after the server removed or expired it,
   // so a signed-in device counts as enabled only while the server delivers to it.
   const active = subscription && (!auth || (await request<ApiPushSubscriptionStatusResponse>(
@@ -168,7 +170,8 @@ export async function enablePushNotifications(
   const { permission, silent } = await askForNotifications();
   if (silent) throw new SilentRequestError();
   if (permission !== 'granted') throw new Error('Notifications were not allowed');
-  const registration = await navigator.serviceWorker.ready;
+  const registration = await activeWorker();
+  if (!registration) throw new Error('This browser could not install Peek');
   const subscribe = () => registration.pushManager.subscribe({
     userVisibleOnly: true,
     applicationServerKey: decodePublicKey(publicKey),

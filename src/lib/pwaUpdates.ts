@@ -45,7 +45,8 @@ export async function registerPwaServiceWorker(
 export async function activeWorker(): Promise<ServiceWorkerRegistration | null> {
   try {
     const kept = await navigator.serviceWorker.getRegistration();
-    // Asked while the worker installs, the browser answers with that same installation.
+    // Asked while the worker installs, Chromium answers with that same installation, and WebKit once it has ended,
+    // starting another where it failed.
     const registration = kept?.active ? kept : await registerWorker?.() ?? kept;
     while (registration && !registration.active) {
       const coming = [registration.installing, registration.waiting].find((worker) => worker && worker.state !== 'redundant');

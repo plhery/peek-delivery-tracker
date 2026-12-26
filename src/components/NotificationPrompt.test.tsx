@@ -102,10 +102,24 @@ describe('NotificationPrompt', () => {
     await user.click(await screen.findByRole('button', { name: 'Enable notifications' }));
     expect(enablePushNotifications).toHaveBeenCalledExactlyOnceWith('public', apiAuth, 'en');
     expect(screen.getByRole('button', { name: 'Enabling…' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Not now' })).toBeDisabled();
     await act(async () => finish(false));
     expect(popup()).not.toBeInTheDocument();
     expect(notificationInvitationDismissed(apiAuth.userId)).toBe(true);
+  });
+
+  it.each(['Not now', 'Close', 'Escape'])('goes away with %s while Peek still installs, and turns alerts on all the same', async (way) => {
+    let finish!: (value: boolean) => void;
+    vi.mocked(enablePushNotifications).mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationPrompt apiAuth={apiAuth} eligible />);
+    await user.click(await screen.findByRole('button', { name: 'Enable notifications' }));
+    if (way === 'Escape') fireEvent.keyDown(screen.getByRole('button', { name: 'Enabling…' }), { key: 'Escape' });
+    else await user.click(screen.getByRole('button', { name: way }));
+    expect(popup()).not.toBeInTheDocument();
+    expect(trackAction).not.toHaveBeenCalledWith('notifications-enable', 'success');
+    await act(async () => finish(true));
+    expect(trackAction).toHaveBeenCalledWith('notifications-enable', 'success');
+    expect(popup()).not.toBeInTheDocument();
   });
 
   it.each(['default', 'denied'])('remembers browser permission %s without showing an error', async (permission) => {

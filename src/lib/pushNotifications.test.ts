@@ -4,6 +4,7 @@ import { forgetAllRecents, rememberParcel } from '../peek/recents';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { deviceAlert, followAlertLanguage } from '../peek/alerts';
 import { ParcelLinkError } from '../peek/linkModel';
+import { stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
 import { decodePublicKey } from './pushKey';
 import {
   disablePushNotifications,
@@ -26,7 +27,7 @@ vi.mock('../peek/links', async (original) => ({
 const getSubscription = vi.fn();
 const subscribe = vi.fn();
 const getRegistration = vi.fn();
-const registration = { pushManager: { getSubscription, subscribe } };
+const registration = { active: {}, pushManager: { getSubscription, subscribe } };
 
 function response(body: unknown, ok = true): Response {
   return { ok, json: vi.fn().mockResolvedValue(body) } as unknown as Response;
@@ -41,7 +42,7 @@ beforeEach(() => {
   });
   Object.defineProperty(navigator, 'serviceWorker', {
     configurable: true,
-    value: { ready: Promise.resolve(registration), getRegistration },
+    value: { getRegistration },
   });
   getRegistration.mockReset().mockResolvedValue(registration);
   getSubscription.mockReset().mockResolvedValue(null);
@@ -252,6 +253,35 @@ describe('push subscription lifecycle', () => {
       '/api/push/subscriptions',
       expect.objectContaining({ method: 'POST' }),
     );
+  });
+
+  it('offers alerts while a first visit still installs Peek, and turns them on once it has', async () => {
+    const { install, pushManager, requestPermission } = stubAlertBrowser({ installing: true });
+    vi.mocked(fetch).mockResolvedValueOnce(response({ available: true, publicKey: TEST_PUSH_KEY }));
+    await expect(inspectPushState()).resolves.toEqual({ kind: 'prompt', publicKey: TEST_PUSH_KEY });
+
+    vi.mocked(fetch).mockResolvedValueOnce(response({ testSent: true }));
+    const enabling = enablePushNotifications(TEST_PUSH_KEY);
+    await new Promise((resolve) => { setTimeout(resolve); });
+    expect(requestPermission).toHaveBeenCalledOnce();
+    expect(pushManager.subscribe).not.toHaveBeenCalled();
+    install('activated');
+    await expect(enabling).resolves.toBe(true);
+    expect(fetch).toHaveBeenLastCalledWith('/api/push/subscriptions', expect.objectContaining({
+      method: 'POST', body: expect.stringContaining(TEST_PUSH_ENDPOINT),
+    }));
+  });
+
+  it('fails, rather than wait for ever, when the browser could not install Peek', async () => {
+    const { install, pushManager } = stubAlertBrowser({ installing: true });
+    const enabling = enablePushNotifications(TEST_PUSH_KEY);
+    const failed = expect(enabling).rejects.toThrow('could not install Peek');
+    await new Promise((resolve) => { setTimeout(resolve); });
+    install('redundant');
+    await failed;
+    expect(pushManager.subscribe).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+    await expect(inspectPushState()).resolves.toEqual({ kind: 'prompt', publicKey: 'AQID' });
   });
 
   it('rolls back a new browser subscription when the server rejects it', async () => {

@@ -293,7 +293,9 @@ Key server modules:
     on a day that has ended where its scan was (for a scan placed only by its country, where the parcel last showed in
     a town there; for one with no place, the destination's clock when the carrier delivering it doesn't serve that
     country), else on the clock of the carrier delivering it (the server serves that
-    day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; three days later for a China Post round,
+    day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; the next day's when a town's or a region's
+    clock read 19:00 or later at that scan, since a van loaded in the evening goes out the next morning;
+    three days later for a China Post round,
     whose relay leaves out the destination post's attempts, while the apps' widgets stop treating
     it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan ("No tracking update since Mon 12 Oct"),
     or, still out for delivery, as "No delivery recorded yet", links

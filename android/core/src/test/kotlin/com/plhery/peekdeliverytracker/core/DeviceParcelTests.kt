@@ -431,6 +431,27 @@ class DeviceParcelTests {
         assertEquals(mapOf("22222222222B" to key), storage.keys)
     }
 
+    /** An emptied field says so to the service, which otherwise keeps the postcode of a carrier that lists none (DHL). */
+    @Test
+    fun anEmptiedPostcodeIsSentAndNoneIsLeftOut() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        storage.parcels = listOf(parcel("22222222222A", "", id))
+        val calls = Calls()
+        val memory = PostcodeMemory(MemoryDefaults())
+        val device = device(
+            client(calls, move = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id)) }), storage, this, postcodes = memory,
+        )
+
+        device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = "")
+        device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null)
+
+        assertEquals(listOf<String?>("", null), calls.lookupPostcodes)
+        assertEquals(listOf<Boolean?>(false), storage.parcels.map { it.postcodeGiven })
+        assertTrue(memory.entries.isEmpty())
+    }
+
     @Test
     fun theSameDetailsGivenAgainKeepWhatTheDeviceKnowsOfTheParcel() = runTest {
         val id = UUID.randomUUID()

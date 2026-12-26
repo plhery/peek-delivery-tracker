@@ -260,6 +260,8 @@ struct CarrierDefinition: Codable, Sendable {
         let requirements: [CarrierRequirement]?
         /// The delivery postcode and house number of a carrier whose link the service builds from them (`CarrierAddressForm`).
         var addressRequirements: [CarrierRequirement]? = nil
+        /// What makes the carrier name the place where a parcel waits (`CarrierCatalog.pickupPostcodeField`).
+        var pickupInput: CarrierRequirement? = nil
         /// Present when the carrier can recognize a number; no two carriers share a rank.
         var recognitionRank: Int? = nil
         /// The numbers that recognition can answer; the carrier's rules only suggest it for others.
@@ -1242,9 +1244,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// nothing of the country, so it is not known (nil). As on the web.
     func givenPostcodeCountry(_ entry: GivenPostcode, homeUnrecorded: Bool = true) -> String? {
         if let country = entry.country?.nonEmpty { return country.uppercased() }
-        let requirements = info(for: entry.carrier).tracking.requirements ?? []
+        let tracking = info(for: entry.carrier).tracking
+        let requirements = tracking.requirements ?? []
         if requirements.contains(where: { $0.readsCountry == true }) { return homeUnrecorded ? homeCountry(of: entry.carrier) : nil }
-        return requirements.contains { $0.field == .dpdPostcode && $0.takesAnyPostcode } ? nil : homeCountry(of: entry.carrier)
+        return (requirements + [tracking.pickupInput].compactMap { $0 }).contains { $0.field == .dpdPostcode && $0.takesAnyPostcode } ? nil : homeCountry(of: entry.carrier)
     }
 
     /// The postcode given before to suggest for `carrier`'s field (`requirement`, before a country shapes it): the last
@@ -1312,6 +1315,44 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             guard let pattern = requirement.whenTrackingNumber else { return true }
             return Self.matches(normalized, pattern: pattern)
         }
+    }
+
+    /// The delivery postcode of a carrier that names the place where a parcel waits only to a reader who gives it, and shows
+    /// nothing more with it before (DHL's branch or Packstation). `requirements` leaves it out: the carrier change asks for
+    /// it once the parcel waits (`changeRequirements`), Add never. As the web's `pickupPostcodeField`.
+    func pickupPostcodeField(for carrier: CarrierID, trackingNumber: String) -> CarrierRequirement? {
+        guard let field = info(for: carrier).tracking.pickupInput, field.field == .dpdPostcode else { return nil }
+        guard let pattern = field.whenTrackingNumber else { return field }
+        return Self.matches(Self.normalize(trackingNumber), pattern: pattern) ? field : nil
+    }
+
+    /// What the carrier change asks for `carrier`: what its catalog entry lists, and a postcode it reads without listing it
+    /// (DHL's) once it asked for it, from any country as it then takes. Under the parcel's own, also the postcode that names
+    /// the place where it waits, while the page asks for it or once it was given: a field left out would forget it. As the
+    /// web's `parcelRequirements`.
+    func changeRequirements(for carrier: CarrierID, parcel: Parcel) -> [CarrierRequirement] {
+        let fields = requirements(for: carrier, trackingNumber: parcel.trackingNumber)
+        guard !fields.contains(where: { $0.field == .dpdPostcode }),
+              var field = pickupPostcodeField(for: carrier, trackingNumber: parcel.trackingNumber) else { return fields }
+        let asked = parcel.wasAskedPostcode(by: carrier)
+        let given = carrier == parcel.carrier ? parcel.dpdPostcode?.nonEmpty : nil
+        guard asked || given != nil || (carrier == parcel.carrier && parcel.asksPickupPostcode(self)) else { return fields }
+        if asked || given.map(field.accepts) == false {
+            field.pattern = CarrierRequirement.anyPostcode
+            field.maxLength = 12
+            field.inputMode = "text"
+            field.placeholder = ""
+        }
+        return fields + [field]
+    }
+
+    /// The line under an optional postcode in the carrier change: that it names the place where the parcel waits, when it is
+    /// asked for that, otherwise what it gives (`optionalPostcodeHelpKey`).
+    func changePostcodeHelpKey(for carrier: CarrierID, parcel: Parcel) -> String {
+        let listed = requirements(for: carrier, trackingNumber: parcel.trackingNumber).contains { $0.field == .dpdPostcode }
+        let namesPickup = carrier == parcel.carrier && pickupPostcodeField(for: carrier, trackingNumber: parcel.trackingNumber) != nil
+            && (parcel.asksPickupPostcode(self) || (!listed && !parcel.wasAskedPostcode(by: carrier)))
+        return namesPickup ? "detail.postcodeNamesPickup" : optionalPostcodeHelpKey(carrier)
     }
 
     /// The pasted link when it stands for an input the carrier would ask for: it then goes with the parcel. Mirrors

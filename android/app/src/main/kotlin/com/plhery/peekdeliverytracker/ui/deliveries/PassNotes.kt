@@ -591,6 +591,14 @@ internal const val DIGITS_REFUSED_SHOWN = "phone-digits-refused-shown"
 internal const val DIGITS_REFUSED_GIVEN = "phone-digits-refused-given"
 
 /**
+ * The postcode with which DHL names where a parcel waits, asked for on its page and given, never the postcode itself.
+ * Without an account they count among a lookup's postcode asks, by [PICKUP_POSTCODE_ASK].
+ */
+internal const val PICKUP_POSTCODE_SHOWN = "pickup-postcode-shown"
+internal const val PICKUP_POSTCODE_GIVEN = "pickup-postcode-given"
+internal const val PICKUP_POSTCODE_ASK = "pickup"
+
+/**
  * Runs [count] as [what] shows for the parcel with [parcelId]: once for each, the window made again included, and for
  * another it shows after it.
  */

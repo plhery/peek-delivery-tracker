@@ -160,6 +160,19 @@ extension Parcel {
             .contains { $0.field == .dpdPostcode && $0.showsMore == true }
     }
 
+    /// Whether the parcel's page asks for the delivery postcode, with which its carrier names the place where the parcel
+    /// waits (DHL). The service says so while the place is unknown and it can ask for it. As the web's `waitsForPickupPostcode`.
+    func asksPickupPostcode(_ catalog: CarrierCatalog) -> Bool {
+        pickupPostcodeAsked == true && dpdPostcode?.nonEmpty == nil
+            && catalog.pickupPostcodeField(for: carrier, trackingNumber: trackingNumber) != nil
+    }
+
+    /// Whether `carrier` asked for the delivery postcode to show the parcel, or refused the one it was given.
+    func wasAskedPostcode(by carrier: CarrierID) -> Bool {
+        (inputNeeded?.carrier == carrier && inputNeeded?.field == .dpdPostcode)
+            || (carrier == self.carrier && (syncError == "carrier:input_required" || syncError == "carrier:invalid_input"))
+    }
+
     /// Whether the parcel's carrier shows its own scans only with the last 4 digits of a phone it was saved without
     /// (J&T Express Mexico and China), once the parcel has been checked, unless the sync error already asks for them or
     /// the postcode is asked for instead. As the web's `phoneDigitsShowsMore`. `knowsInputs` is false for a parcel

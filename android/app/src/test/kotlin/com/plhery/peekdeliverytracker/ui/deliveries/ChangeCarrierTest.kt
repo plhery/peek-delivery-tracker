@@ -42,6 +42,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -63,6 +64,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierChange
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.api.CarrierData
@@ -83,6 +85,7 @@ import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.sheet.SHEET_GRABBER
 import com.plhery.peekdeliverytracker.ui.sheet.SHEET_PANEL
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import java.time.Duration
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -144,13 +147,14 @@ class ChangeCarrierTest {
         session: AuthenticationState = AuthenticationState.Demo,
         recreation: Recreation? = null,
         fontScale: Float = 1f,
+        identities: CarrierIdentities = DemoCards.identities,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         source = FakeDeliveries(list, session).apply(prepare)
         val content: @Composable () -> Unit = {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalDeliveriesState provides { deliveries = it }) {
-                RootHost(state = session, source = source, reduceMotion = false)
+                RootHost(state = session, source = source, reduceMotion = false, identities = identities)
             }
         }
         if (recreation != null) recreation.setContent(content) else compose.setContent(content)
@@ -730,6 +734,48 @@ class ChangeCarrierTest {
         )
         assertEquals(1, source.actions.count { it == "house-number-given" })
     }
+
+    /**
+     * A DHL parcel that waits at a place DHL names only with the delivery postcode: the page asks for it while the service
+     * says so, the editor has its field then, and the ask and the postcode given are counted, never the postcode.
+     */
+    private fun givesThePostcodeThatNamesWhereTheParcelWaits(guest: Boolean) {
+        val waiting = parcel(5, "Phone case", CarrierId.Dhl, "00340434000000000012").copy(lastSyncedAt = lamp.createdAt, pickupPostcodeAsked = true)
+        show(parcels + waiting, identities = pickupInputIdentities) { isGuest = guest }
+        compose.openCard(waiting.label)
+        settle()
+        compose.onNodeWithText("DHL shows the pickup point only with the delivery postcode.").assertExists()
+        compose.onNode(hasText("Add postcode") and hasClickAction() and hasAnyAncestor(hasTestTag(PAGE_POSTCODE_MORE))).performClick()
+        settle()
+        assertEquals("", fieldText(CHANGE_CARRIER_POSTCODE))
+        node(CHANGE_CARRIER_POSTCODE).performTextInput("10115")
+        compose.waitForIdle()
+        node(CHANGE_CARRIER_SAVE).assertIsEnabled().performClick()
+        settle()
+        assertEquals(listOf("10115"), source.carrierRequests.map { it.dpdPostcode })
+        val counted = source.actions.indices.filter { "postcode" in source.actions[it] }
+            .map { Triple(source.actions[it], source.outcomes[it], source.reasons[it]) }
+        assertEquals(
+            if (guest) {
+                listOf(
+                    Triple("parcel-link-postcode-shown", null, "pickup"),
+                    Triple("parcel-link-postcode", DeliveryAnalytics.Outcome.Success, "pickup"),
+                )
+            } else {
+                listOf(
+                    Triple("pickup-postcode-shown", null, null),
+                    Triple("pickup-postcode-given", DeliveryAnalytics.Outcome.Success, null),
+                )
+            },
+            counted,
+        )
+    }
+
+    @Test
+    fun thePostcodeThatNamesWhereADhlParcelWaitsIsAskedAndGiven() = givesThePostcodeThatNamesWhereTheParcelWaits(guest = false)
+
+    @Test
+    fun aGuestsPostcodeForThePickupPointCountsAmongTheLookupsPostcodes() = givesThePostcodeThatNamesWhereTheParcelWaits(guest = true)
 
     @Test
     fun whileItSavesSaveSaysSoAndNeitherCancelNorTheBackCloseItThenItCloses() {

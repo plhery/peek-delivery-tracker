@@ -72,6 +72,7 @@ extension Parcel {
             checksStoppedAt: package.checksStoppedAt,
             carrierOutage: package.carrierOutage,
             carrierRefusal: package.carrierRefusal,
+            pickupPostcodeAsked: package.pickupPostcodeAsked,
             destinationPlace: package.destinationPlace,
             newsAt: package.newsAt
         )

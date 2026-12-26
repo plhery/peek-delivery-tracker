@@ -343,4 +343,42 @@ internal object CarrierCatalogTestFixtures {
       }
     }
     """.trimIndent().toByteArray()
+
+    /**
+     * A catalog in which DHL names the place where a parcel waits to a reader who gives the delivery postcode, as the
+     * scraper's catalog has it (`pickupInput`), beside DPD's optional postcode (`PickupInputCatalog`).
+     */
+    val pickupInputCatalogData: ByteArray = """
+    {
+      "x-carriers": {
+        "dhl": {
+          "displayName": "DHL", "color": "#ffcc00", "selectable": true, "timezone": "Europe/Berlin",
+          "countries": ["DE"],
+          "tracking": { "mode": "automatic", "adapter": "dhl", "pickupInput": {
+            "field": "dpdPostcode", "validator": "internationalPostcode", "optional": true, "showsMore": true,
+            "label": "Delivery postcode", "type": "text", "pattern": "^[0-9]{5}$", "maxLength": 5,
+            "inputMode": "numeric", "placeholder": "10115", "autoComplete": "postal-code"
+          } },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^00340434\\d{12}$", "confidence": "high" }]
+        },
+        "dpd": {
+          "displayName": "DPD", "color": "#dc0032", "selectable": true, "timezone": "Europe/Zurich",
+          "countries": ["CH"],
+          "tracking": { "mode": "automatic", "adapter": "dpd", "requirements": [{
+            "field": "dpdPostcode", "validator": "internationalPostcode", "optional": true, "showsMore": true,
+            "label": "Delivery postcode", "type": "text", "maxLength": 12, "inputMode": "text"
+          }] },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^0608\\d{10}$", "confidence": "high" }]
+        },
+        "unknown": {
+          "displayName": "Carrier", "color": "#8e8e93", "selectable": false, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": []
+        }
+      }
+    }
+    """.trimIndent().toByteArray()
 }

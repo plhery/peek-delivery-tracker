@@ -1680,6 +1680,8 @@ class ParcelStore(
         val generation = session.generation
         val cleanedUrl = trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty
         val cleanedPostcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+        // One emptied over the parcel's own goes as it is, which removes it.
+        val sentPostcode = dpdPostcode?.let { cleanedPostcode.orEmpty() }
         // None sent removes the ones the parcel had.
         val cleanedDigits = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty
         val updated: Parcel
@@ -1689,7 +1691,7 @@ class ParcelStore(
             // The parcel's link moves to the new carrier with its notifications, or a new lookup takes its place.
             // The postcode a tracking service asks for goes to the link, as another for the carrier that refused one.
             device.changeCarrier(
-                parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode, deliveryAddress,
+                parcel.id, carrier, cleanedUrl, sentPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode, deliveryAddress,
                 onPostcodeKept,
             )
             session.checkGeneration(generation)
@@ -1702,7 +1704,7 @@ class ParcelStore(
             return
         } else {
             val response = api.changeCarrier(
-                parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, providerPostcode, cleanedDigits, deliveryAddress,
+                parcel.id, carrier, cleanedUrl, sentPostcode, dpdPostcodeCountry, providerPostcode, cleanedDigits, deliveryAddress,
             )
             updated = response.parcel
             session.checkGeneration(generation)

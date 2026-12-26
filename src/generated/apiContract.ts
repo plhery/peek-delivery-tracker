@@ -823,7 +823,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "pickupInput": {
-        "field": "postcode",
+        "field": "dpdPostcode",
         "validator": "internationalPostcode",
         "optional": true,
         "showsMore": true,

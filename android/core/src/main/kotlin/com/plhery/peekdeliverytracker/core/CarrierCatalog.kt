@@ -473,9 +473,10 @@ class CarrierCatalog private constructor(
      */
     fun givenPostcodeCountry(entry: GivenPostcode, homeUnrecorded: Boolean = true): String? {
         entry.country?.nonEmpty?.let { return it.uppercase() }
-        val requirements = info(entry.carrier).tracking.requirements ?: emptyList()
+        val tracking = info(entry.carrier).tracking
+        val requirements = tracking.requirements ?: emptyList()
         if (requirements.any { it.readsCountry == true }) return if (homeUnrecorded) homeCountry(entry.carrier) else null
-        return if (requirements.any { it.field == CarrierRequirement.Field.DpdPostcode && it.takesAnyPostcode }) null
+        return if ((requirements + listOfNotNull(tracking.pickupInput)).any { it.field == CarrierRequirement.Field.DpdPostcode && it.takesAnyPostcode }) null
         else homeCountry(entry.carrier)
     }
 
@@ -549,6 +550,50 @@ class CarrierCatalog private constructor(
             val pattern = requirement.whenTrackingNumber ?: return@filter true
             matches(normalized, pattern)
         }
+    }
+
+    /**
+     * The delivery postcode of a carrier that names the place where a parcel waits only to a reader who gives it, and
+     * shows nothing more with it before (DHL's branch or Packstation). [requirements] leaves it out: the carrier change
+     * asks for it once the parcel waits ([changeRequirements]), Add never. As the web's `pickupPostcodeField`.
+     */
+    fun pickupPostcodeField(carrier: CarrierId, trackingNumber: String): CarrierRequirement? {
+        val field = info(carrier).tracking.pickupInput?.takeIf { it.field == CarrierRequirement.Field.DpdPostcode } ?: return null
+        val pattern = field.whenTrackingNumber ?: return field
+        return field.takeIf { matches(normalize(trackingNumber), pattern) }
+    }
+
+    /**
+     * What the carrier change asks for `carrier`: what its catalog entry lists, and a postcode it reads without listing
+     * it (DHL's) once it asked for it, from any country as it then takes. Under the parcel's own, also the postcode that
+     * names the place where it waits, while the page asks for it or once it was given: a field left out would forget it.
+     * As the web's `parcelRequirements`.
+     */
+    fun changeRequirements(carrier: CarrierId, parcel: Parcel): List<CarrierRequirement> {
+        val fields = requirements(carrier, parcel.trackingNumber)
+        if (fields.any { it.field == CarrierRequirement.Field.DpdPostcode }) return fields
+        val field = pickupPostcodeField(carrier, parcel.trackingNumber) ?: return fields
+        val own = carrier == parcel.carrier
+        val asked = parcel.wasAskedPostcode(carrier)
+        val given = if (own) parcel.dpdPostcode?.nonEmpty else null
+        if (!asked && given == null && !(own && parcel.asksPickupPostcode(this))) return fields
+        val anyCountry = asked || given?.let(field::accepts) == false
+        return fields + if (anyCountry) {
+            field.copy(pattern = CarrierRequirement.anyPostcode, maxLength = 12, inputMode = "text", placeholder = "")
+        } else {
+            field
+        }
+    }
+
+    /**
+     * The line under an optional postcode in the carrier change: that it names the place where the parcel waits, when it
+     * is asked for that, otherwise what it gives ([optionalPostcodeHelpKey]).
+     */
+    fun changePostcodeHelpKey(carrier: CarrierId, parcel: Parcel): String {
+        val listed = requirements(carrier, parcel.trackingNumber).any { it.field == CarrierRequirement.Field.DpdPostcode }
+        val namesPickup = carrier == parcel.carrier && pickupPostcodeField(carrier, parcel.trackingNumber) != null &&
+            (parcel.asksPickupPostcode(this) || (!listed && !parcel.wasAskedPostcode(carrier)))
+        return if (namesPickup) "detail.postcodeNamesPickup" else optionalPostcodeHelpKey(carrier)
     }
 
     /**

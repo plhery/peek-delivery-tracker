@@ -346,6 +346,28 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(memory.entries, [given(.dpd, "75002")])
     }
 
+    /// An emptied field says so to the service, which otherwise keeps the postcode of a carrier that lists none (DHL).
+    func testAnEmptiedPostcodeIsSentAndNoneIsLeftOut() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let id = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [DeviceParcel(linkID: "22222222222A", label: "", archivedAt: nil,
+                                        parcel: Parcel(shared: package(id)), checkedAt: Date())]
+        let calls = Calls()
+        let memory = PostcodeMemory(defaults: defaults)
+        let same = package(id)
+        let device = DeviceParcels(client: client(calls, move: { _ in same }), storage: storage, postcodes: memory)
+
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: "")
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
+
+        XCTAssertEqual(calls.lookupPostcodes, ["", nil])
+        XCTAssertEqual(storage.parcels.map(\.postcodeGiven), [false])
+        XCTAssertEqual(memory.entries, [])
+    }
+
     /// The carrier a lookup's number points to that can't be asked without the postcode shows on the parcel, as an
     /// account's suggestion does; its postcode goes to the link (`POST …/postcode`), so the carrier is asked before
     /// anything moves. A viewer is offered nothing.

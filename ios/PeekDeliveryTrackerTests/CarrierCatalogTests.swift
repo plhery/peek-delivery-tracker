@@ -2926,6 +2926,62 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(catalog.requirements(for: .dpd, trackingNumber: "06080000000002").map(\.field), [.dpdPostcode])
     }
 
+    /// DHL reads the delivery postcode only to name the place where a parcel waits: Add never asks for it, the carrier
+    /// change does while the page asks for it, and keeps the one the parcel has.
+    func testDHLsPostcodeIsAskedInTheCarrierChangeOnlyForAParcelThatWaits() throws {
+        let catalog = try PickupInputCatalog.make()
+        let number = "00340434000000000012"
+        XCTAssertTrue(catalog.requirements(for: .dhl, trackingNumber: number).isEmpty)
+        XCTAssertEqual(catalog.pickupPostcodeField(for: .dhl, trackingNumber: number)?.maxLength, 5)
+        XCTAssertNil(catalog.pickupPostcodeField(for: .dpd, trackingNumber: "06080000000002"))
+        XCTAssertNil(catalog.givenPostcodeCountry(GivenPostcode(carrier: .dhl, postcode: "10115")), "DHL takes any country's")
+
+        var parcel = Parcel(shared: PublicPackage(
+            id: UUID(), trackingNumber: number, label: "", carrier: .dhl, createdAt: "2026-10-01T08:00:00Z", syncStatus: .ok,
+            carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: []
+        ))
+        XCTAssertTrue(catalog.changeRequirements(for: .dhl, parcel: parcel).isEmpty)
+
+        // Asked on the parcel's page.
+        parcel.pickupPostcodeAsked = true
+        let asked = try XCTUnwrap(catalog.changeRequirements(for: .dhl, parcel: parcel).first)
+        XCTAssertEqual(asked.field, .dpdPostcode)
+        XCTAssertTrue(asked.accepts("10115"))
+        XCTAssertFalse(asked.accepts("8001"))
+        XCTAssertTrue(asked.isSatisfied(by: ""), "The parcel is saved without it")
+        XCTAssertEqual(catalog.changePostcodeHelpKey(for: .dhl, parcel: parcel), "detail.postcodeNamesPickup")
+        XCTAssertEqual(catalog.changeRequirements(for: .dpd, parcel: parcel).map(\.field), [.dpdPostcode], "Another carrier asks as in Add")
+        XCTAssertEqual(catalog.changePostcodeHelpKey(for: .dpd, parcel: parcel), catalog.optionalPostcodeHelpKey(.dpd))
+
+        // Given: its field stays, whatever the service asks, and takes one from another country as it stands.
+        parcel.pickupPostcodeAsked = nil
+        parcel.dpdPostcode = "10115"
+        XCTAssertEqual(catalog.changeRequirements(for: .dhl, parcel: parcel).map(\.maxLength), [5])
+        XCTAssertEqual(catalog.changePostcodeHelpKey(for: .dhl, parcel: parcel), "detail.postcodeNamesPickup")
+        parcel.dpdPostcode = "SW1A 1AA"
+        XCTAssertTrue(try XCTUnwrap(catalog.changeRequirements(for: .dhl, parcel: parcel).first).accepts("SW1A 1AA"))
+        XCTAssertTrue(catalog.changeRequirements(for: .unknown, parcel: parcel).isEmpty)
+
+        // DHL itself asked for it, to tell shipments with the same number apart.
+        parcel.dpdPostcode = nil
+        parcel.syncError = "carrier:input_required"
+        XCTAssertTrue(try XCTUnwrap(catalog.changeRequirements(for: .dhl, parcel: parcel).first).accepts("SW1A 1AA"))
+        XCTAssertEqual(catalog.changePostcodeHelpKey(for: .dhl, parcel: parcel), catalog.optionalPostcodeHelpKey(.dhl))
+    }
+
+    /// The build before read the field over and cached the catalog without it, beside its ETag: the cache's name changed.
+    @MainActor
+    func testACatalogWithDHLsPickupFieldIsCachedWithIt() async throws {
+        let cacheURL = FileManager.default.temporaryDirectory.appending(path: "carrier-catalog-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: cacheURL) }
+        let first = CarrierCatalog(cacheURL: cacheURL, loader: { request in
+            (PickupInputCatalog.data, Self.response(for: request, status: 200, headers: ["ETag": "\"pickup-v1\""]))
+        })
+        let result = await first.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        XCTAssertEqual(result, .updated)
+        XCTAssertNotNil(CarrierCatalog(cacheURL: cacheURL).pickupPostcodeField(for: .dhl, trackingNumber: "00340434000000000012"))
+    }
+
     /// A build before the field could not read J&T's definition, so it kept its old one beside the new ETag: the
     /// cache's name changed with the field, and a cache this build writes keeps it.
     @MainActor
@@ -4259,6 +4315,46 @@ enum PhoneDigitsCatalog {
           }] },
           "linkRules": [],
           "detectionRules": [{ "pattern": "^JMX\\d{12}$", "confidence": "high" }]
+        },
+        "dpd": {
+          "displayName": "DPD", "color": "#dc0032", "selectable": true, "timezone": "Europe/Zurich",
+          "countries": ["CH"],
+          "tracking": { "mode": "automatic", "adapter": "dpd", "requirements": [{
+            "field": "dpdPostcode", "validator": "internationalPostcode", "optional": true, "showsMore": true,
+            "label": "Delivery postcode", "type": "text", "maxLength": 12, "inputMode": "text"
+          }] },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^0608\\d{10}$", "confidence": "high" }]
+        },
+        "unknown": {
+          "displayName": "Carrier", "color": "#8e8e93", "selectable": false, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": []
+        }
+      }
+    }
+    """#.utf8)
+
+    static func make() throws -> CarrierCatalog { try CarrierCatalog(data: data) }
+}
+
+/// A catalog in which DHL names the place where a parcel waits to a reader who gives the delivery postcode, as the
+/// scraper's catalog has it (`pickupInput`), beside DPD's optional postcode.
+enum PickupInputCatalog {
+    static let data = Data(#"""
+    {
+      "x-carriers": {
+        "dhl": {
+          "displayName": "DHL", "color": "#ffcc00", "selectable": true, "timezone": "Europe/Berlin",
+          "countries": ["DE"],
+          "tracking": { "mode": "automatic", "adapter": "dhl", "pickupInput": {
+            "field": "dpdPostcode", "validator": "internationalPostcode", "optional": true, "showsMore": true,
+            "label": "Delivery postcode", "type": "text", "pattern": "^[0-9]{5}$", "maxLength": 5,
+            "inputMode": "numeric", "placeholder": "10115", "autoComplete": "postal-code"
+          } },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^00340434\\d{12}$", "confidence": "high" }]
         },
         "dpd": {
           "displayName": "DPD", "color": "#dc0032", "selectable": true, "timezone": "Europe/Zurich",

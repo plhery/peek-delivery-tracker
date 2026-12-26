@@ -227,6 +227,8 @@ data class CarrierDefinition(
         val requirements: List<CarrierRequirement>? = null,
         /** The delivery postcode and house number of a carrier whose link the service builds from them ([CarrierAddressForm]). */
         val addressRequirements: List<CarrierRequirement>? = null,
+        /** What makes the carrier name the place where a parcel waits ([CarrierCatalog.pickupPostcodeField]). */
+        val pickupInput: CarrierRequirement? = null,
         /** Present when the carrier can recognize a number; no two carriers share a rank. */
         val recognitionRank: Int? = null,
         /** The numbers that recognition can answer; the carrier's rules only suggest it for others. */

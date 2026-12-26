@@ -1305,7 +1305,8 @@ class DeviceParcels(
      * another for the parcel's own carrier, which refused or could not check the one it has, and the one a tracking
      * service asks for (`providerPostcode` when the carrier has no postcode field of its own): [linkPostcodeAnswer].
      * The phone digits a link suggests go with the move, as any carrier's do. [onPostcodeKept]: the service kept the
-     * postcode without the carrier, which it couldn't ask, and asks it again by itself.
+     * postcode without the carrier, which it couldn't ask, and asks it again by itself. An empty `dpdPostcode` removes the
+     * one the parcel has; none at all leaves one its carrier's entry doesn't list (DHL's).
      */
     suspend fun changeCarrier(
         id: UUID,
@@ -1354,14 +1355,14 @@ class DeviceParcels(
                     entry.linkId, id, response, postcodeGiven = postcode != null,
                     phoneDigitsGiven = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null,
                 )
-                dpdPostcode?.let { postcodes.remember(it, carrier, dpdPostcodeCountry) }
+                postcode?.let { postcodes.remember(it, carrier, dpdPostcodeCountry) }
                 return parcel
             }
         }
         val added = lookUp(
             CreatePackageRequest(
                 trackingNumber = entry.parcel.trackingNumber, label = entry.label, carrier = carrier,
-                trackingUrl = trackingUrl, deliveryAddress = deliveryAddress, dpdPostcode = dpdPostcode,
+                trackingUrl = trackingUrl, deliveryAddress = deliveryAddress, dpdPostcode = postcode,
                 dpdPostcodeCountry = dpdPostcodeCountry, phoneDigits = phoneDigits, lookupCountryHint = ParcelLookupCountry.hint(region()),
             ),
             replacing = id,

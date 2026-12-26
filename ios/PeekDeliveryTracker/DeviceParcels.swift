@@ -1114,7 +1114,8 @@ final class DeviceParcels {
     /// that carrier first, and one it refuses changes nothing (`DevicePostcodeRefusal`). So does another postcode for the
     /// parcel's own carrier, which refused or could not check the one it has, and the one a tracking service asks for
     /// (`providerPostcode` when the carrier has no postcode field of its own). One the carrier couldn't be asked about is
-    /// kept for the parcel's next checks: `postcodeKept` is called, for the page to say so.
+    /// kept for the parcel's next checks: `postcodeKept` is called, for the page to say so. An empty `dpdPostcode` removes
+    /// the one the parcel has; none at all leaves one its carrier's entry doesn't list (DHL's).
     func changeCarrier(id: UUID, carrier: CarrierID, trackingURL: String?, deliveryAddress: DeliveryAddress? = nil,
                        dpdPostcode: String?, dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil,
                        providerPostcode: String? = nil, postcodeKept: () -> Void = {}) async throws -> Parcel {
@@ -1156,7 +1157,7 @@ final class DeviceParcels {
         ))
         guard let response else {
             return try await lookUpAgain(entry, carrier: carrier, trackingURL: trackingURL, deliveryAddress: deliveryAddress,
-                                         dpdPostcode: dpdPostcode, dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits)
+                                         dpdPostcode: given(dpdPostcode), dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits)
         }
         let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: given(dpdPostcode) != nil,
                                  phoneDigitsGiven: given(phoneDigits) != nil, client)

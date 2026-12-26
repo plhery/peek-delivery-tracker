@@ -623,15 +623,22 @@ struct ParcelDetailView: View {
                             }
                         }
                     }
-                    if editable, parcel.showsMoreWithPostcode(catalog, postcodeGiven: postcodeGiven) {
+                    let namesPickup = parcel.asksPickupPostcode(catalog)
+                    if editable, namesPickup || parcel.showsMoreWithPostcode(catalog, postcodeGiven: postcodeGiven) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(localizer.text("detail.postcodeShowsMore",
+                            Text(localizer.text(namesPickup ? "detail.postcodeNamesPickup" : "detail.postcodeShowsMore",
                                                 ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
                                 .font(.caption).foregroundStyle(Brand.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
                             Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.leading)
+                        }
+                        // Counted as the website counts it: among a lookup's postcode asks without an account.
+                        .task(id: namesPickup) {
+                            guard namesPickup else { return }
+                            if store.isGuest { DeliveryAnalytics.shared.action("parcel-link-postcode-shown", reason: "pickup") }
+                            else { DeliveryAnalytics.shared.action("pickup-postcode-shown") }
                         }
                     } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: store.knowsPhoneDigits(for: parcel),
                                                                          postcodeGiven: postcodeGiven) {
@@ -2133,7 +2140,7 @@ struct ChangeCarrierView: View {
     }
 
     private var carrierFields: [CarrierRequirement] {
-        address?.requirements ?? catalog.requirements(for: selectedCarrier, trackingNumber: parcel.trackingNumber)
+        address?.requirements ?? catalog.changeRequirements(for: selectedCarrier, parcel: parcel)
     }
 
     /// The house number is asked for while the parcel's link lacks it; after that its field is there to correct.
@@ -2258,7 +2265,7 @@ struct ChangeCarrierView: View {
         let postcodeHelp: String? = if let request = providerRequest, request.inCarrierField {
             localizer.providerRequest(request.provider, refused: request.refusedPostcode)
         } else if address == nil, postcodeRequirement?.isOptional == true {
-            localizer.text(catalog.optionalPostcodeHelpKey(selectedCarrier), carrier)
+            localizer.text(catalog.changePostcodeHelpKey(for: selectedCarrier, parcel: parcel), carrier)
         } else {
             nil
         }
@@ -2331,6 +2338,13 @@ struct ChangeCarrierView: View {
     private var normalizedPostcode: String {
         guard address == nil, let postcodeRequirement else { return "" }
         return postcodeRequirement.normalizedValue(deliveryPostcode)
+    }
+
+    /// The postcode sent. A field emptied of the parcel's own postcode says so: the service keeps the postcode of a
+    /// carrier that lists none (DHL) when a change leaves it out.
+    private var sentPostcode: String? {
+        let removed = address == nil && postcodeRequirement != nil && selectedCarrier == parcel.carrier && parcel.dpdPostcode?.nonEmpty != nil
+        return normalizedPostcode.nonEmpty ?? (removed ? "" : nil)
     }
 
     /// The digits sent: only while the carrier asks for them.
@@ -2429,18 +2443,25 @@ struct ChangeCarrierView: View {
         }
     }
 
+    /// The postcode given for the place where the parcel waits, counted by its outcome: among a lookup's postcodes without
+    /// an account, as the website counts it.
+    private func countPickupPostcode(_ outcome: DeliveryAnalytics.Outcome) {
+        if store.isGuest { DeliveryAnalytics.shared.action("parcel-link-postcode", outcome, reason: "pickup") }
+        else { DeliveryAnalytics.shared.action("pickup-postcode-given", outcome) }
+    }
+
     private func save() {
         guard canSave, !saving else { return }
         saving = true
         errorMessage = nil
         // As it is now: the first of two saves brings the parcel back with its new link.
-        let change = { [address, selectedCarrier, normalizedTrackingURL, normalizedPostcode, postcodeCountry, normalizedPhoneDigits] provider in
+        let change = { [address, selectedCarrier, normalizedTrackingURL, normalizedPostcode, sentPostcode, postcodeCountry, normalizedPhoneDigits] provider in
             try await store.changeCarrier(
                 parcel,
                 carrier: selectedCarrier,
                 trackingURL: normalizedTrackingURL.nonEmpty,
                 deliveryAddress: address?.deliveryAddress,
-                dpdPostcode: normalizedPostcode.nonEmpty,
+                dpdPostcode: sentPostcode,
                 dpdPostcodeCountry: catalog.sentPostcodeCountry(postcodeCountry, postcode: normalizedPostcode, for: selectedCarrier),
                 phoneDigits: normalizedPhoneDigits.nonEmpty,
                 providerPostcode: provider
@@ -2452,6 +2473,8 @@ struct ChangeCarrierView: View {
         // Other digits for those the parcel's carrier refused.
         let correctsDigits = parcel.refusedPhoneDigits != nil && selectedCarrier == parcel.carrier
             && normalizedPhoneDigits.nonEmpty != nil && normalizedPhoneDigits != parcel.phoneDigits
+        // The postcode that names where the parcel waits, which its page asked for.
+        let namesPickup = selectedCarrier == parcel.carrier && !normalizedPostcode.isEmpty && parcel.asksPickupPostcode(catalog)
         Task { [selectedCarrier] in
             do {
                 var postcodeKept = false
@@ -2463,10 +2486,12 @@ struct ChangeCarrierView: View {
                 }
                 if !addressChanged || (provider != nil && !store.isGuest) { postcodeKept = try await change(provider) }
                 if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .success) }
+                if namesPickup { countPickupPostcode(.success) }
                 dismiss()
                 if postcodeKept { onPostcodeKept(selectedCarrier) }
             } catch {
                 if correctsDigits { DeliveryAnalytics.shared.action("phone-digits-refused-given", .error) }
+                if namesPickup { countPickupPostcode(.error) }
                 errorMessage = localizer.errorMessage(error)
                 saving = false
             }

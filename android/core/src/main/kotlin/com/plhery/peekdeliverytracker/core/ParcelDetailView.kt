@@ -421,7 +421,7 @@ data class CarrierChange(
 
     /** The carrier's fields, before the postcode's country or a provider's request changes any. */
     private val carrierFields: List<CarrierRequirement>
-        get() = address?.requirements ?: catalog.requirements(selectedCarrier, parcel.trackingNumber)
+        get() = address?.requirements ?: catalog.changeRequirements(selectedCarrier, parcel)
 
     /**
      * The carrier's fields, the postcode's shaped for the country beside it, and required while a provider asks for it
@@ -531,7 +531,7 @@ data class CarrierChange(
             when {
                 postcode == null -> null
                 providerAsks -> localizer.providerRequest(inputProvider.orEmpty(), refusedPostcode)
-                address == null && postcode.isOptional -> localizer.text(catalog.optionalPostcodeHelpKey(selectedCarrier), carrier)
+                address == null && postcode.isOptional -> localizer.text(catalog.changePostcodeHelpKey(selectedCarrier, parcel), carrier)
                 else -> null
             },
             address?.let {
@@ -634,9 +634,16 @@ data class CarrierChange(
             return true
         }
 
-    /** The link, the postcode and the phone digits as `save()` sends them: none when empty. */
+    /**
+     * The link, the postcode and the phone digits as `save()` sends them: none when empty. A field emptied of the parcel's
+     * own postcode says so: the service keeps the postcode of a carrier that lists none (DHL) when a change leaves it out.
+     */
     val sentTrackingUrl: String? get() = normalizedTrackingUrl.nonEmpty
-    val sentPostcode: String? get() = normalizedPostcode.nonEmpty
+    val sentPostcode: String?
+        get() {
+            val removed = address == null && postcodeRequirement != null && selectedCarrier == parcel.carrier && parcel.dpdPostcode?.nonEmpty != null
+            return normalizedPostcode.nonEmpty ?: if (removed) "" else null
+        }
     val sentPhoneDigits: String? get() = normalizedPhoneDigits.nonEmpty
 
     /** The delivery address `save()` sends in place of a link, once it is complete ([address]). */
@@ -663,6 +670,10 @@ data class CarrierChange(
     val correctsPhoneDigits: Boolean
         get() = parcel.refusedPhoneDigits != null && selectedCarrier == parcel.carrier &&
             normalizedPhoneDigits.isNotEmpty() && normalizedPhoneDigits != parcel.phoneDigits
+
+    /** The save gives the postcode that names where the parcel waits, which its page asked for: counted. */
+    val givesPickupPostcode: Boolean
+        get() = selectedCarrier == parcel.carrier && normalizedPostcode.isNotEmpty() && parcel.asksPickupPostcode(catalog)
 
     /** The country sent with the postcode: none without one, nor for the carrier's home country. */
     val sentPostcodeCountry: String? get() = catalog.sentPostcodeCountry(postcodeCountry, normalizedPostcode, selectedCarrier)

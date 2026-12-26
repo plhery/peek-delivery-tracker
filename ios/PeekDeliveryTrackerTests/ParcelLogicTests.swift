@@ -924,6 +924,27 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(dhl.showsMoreWithPostcode(catalog))
     }
 
+    /// The service says when a waiting parcel's place would come with the delivery postcode; its page asks for it then.
+    func testAsksForThePostcodeThatNamesWhereAParcelWaits() throws {
+        let catalog = try PickupInputCatalog.make()
+        var parcel = Parcel(shared: PublicPackage(
+            id: UUID(), trackingNumber: "00340434000000000012", label: "", carrier: .dhl, createdAt: "2026-10-01T08:00:00Z",
+            syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: [],
+            pickupPostcodeAsked: true
+        ))
+        XCTAssertTrue(parcel.asksPickupPostcode(catalog), "A lookup's link brings it too")
+        XCTAssertFalse(parcel.showsMoreWithPostcode(catalog))
+        var given = parcel
+        given.dpdPostcode = "10115"
+        XCTAssertFalse(given.asksPickupPostcode(catalog))
+        // A carrier whose field this build doesn't know is not asked about.
+        parcel.carrier = .dpd
+        XCTAssertFalse(parcel.asksPickupPostcode(catalog))
+        parcel.carrier = .dhl
+        parcel.pickupPostcodeAsked = nil
+        XCTAssertFalse(parcel.asksPickupPostcode(catalog))
+    }
+
     func testAsksForThePhoneDigitsACheckedParcelsCarrierShowsItsScansWith() throws {
         let catalog = try PhoneDigitsCatalog.make()
         let json = """

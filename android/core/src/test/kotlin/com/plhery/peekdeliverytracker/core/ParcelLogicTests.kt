@@ -694,6 +694,19 @@ class ParcelLogicTests {
         assertFalse(parcel.copy(carrier = CarrierId.Dhl, trackingNumber = "000000000012").showsMoreWithPostcode(catalog))
     }
 
+    /** The service says when a waiting parcel's place would come with the delivery postcode; its page asks for it then. */
+    @Test
+    fun asksForThePostcodeThatNamesWhereAParcelWaits() {
+        val catalog = CarrierCatalog(CarrierCatalogTestFixtures.pickupInputCatalogData)
+        val parcel = makeParcel(trackingNumber = "00340434000000000012").copy(carrier = CarrierId.Dhl, pickupPostcodeAsked = true)
+        assertTrue(parcel.asksPickupPostcode(catalog))
+        assertFalse(parcel.showsMoreWithPostcode(catalog))
+        assertFalse(parcel.copy(dpdPostcode = "10115").asksPickupPostcode(catalog))
+        assertFalse(parcel.copy(pickupPostcodeAsked = null).asksPickupPostcode(catalog))
+        // A carrier whose field this build doesn't know is not asked about.
+        assertFalse(parcel.copy(carrier = CarrierId.Dpd).asksPickupPostcode(catalog))
+    }
+
     @Test
     fun asksForThePhoneDigitsACheckedParcelsCarrierShowsItsScansWith() {
         val catalog = CarrierCatalog(CarrierCatalogTestFixtures.phoneDigitsCatalogData)

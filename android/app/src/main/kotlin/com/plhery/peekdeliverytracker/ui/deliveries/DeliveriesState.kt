@@ -2474,8 +2474,12 @@ internal class DeliveriesState(
                     if (index == 0 && change.givesHouseNumber) source.action(HOUSE_NUMBER_GIVEN, spot = "change")
                 }
                 if (change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Success)
+                if (change.givesPickupPostcode) pickupPostcodeGiven(DeliveryAnalytics.Outcome.Success)
             } catch (error: Exception) {
-                if (error !is CancellationException && change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Error)
+                if (error !is CancellationException) {
+                    if (change.correctsPhoneDigits) source.action(DIGITS_REFUSED_GIVEN, DeliveryAnalytics.Outcome.Error)
+                    if (change.givesPickupPostcode) pickupPostcodeGiven(DeliveryAnalytics.Outcome.Error)
+                }
                 throw error
             }
             val carrier = localizer?.let(change::carrierName)
@@ -2483,6 +2487,12 @@ internal class DeliveriesState(
                 show(text("detail.waitingForCarrier", mapOf("carrier" to carrier)), waiting = true, pageId = request.pageId)
             }
         }
+    }
+
+    /** The postcode given for the place where the parcel waits, by its outcome, as [PICKUP_POSTCODE_SHOWN] is counted. */
+    private fun pickupPostcodeGiven(outcome: DeliveryAnalytics.Outcome) {
+        if (source.isGuest) source.action("parcel-link-postcode", outcome, reason = PICKUP_POSTCODE_ASK)
+        else source.action(PICKUP_POSTCODE_GIVEN, outcome)
     }
 
     /**

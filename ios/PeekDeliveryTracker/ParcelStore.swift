@@ -1839,6 +1839,8 @@ final class ParcelStore: ObservableObject {
             .trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
         let cleanedPostcode = dpdPostcode?
             .trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        // One emptied over the parcel's own goes as it is, which removes it.
+        let sentPostcode = dpdPostcode.map { _ in cleanedPostcode ?? "" }
         // None sent removes the ones the parcel had.
         let cleanedDigits = phoneDigits?
             .trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
@@ -1863,7 +1865,7 @@ final class ParcelStore: ObservableObject {
             do {
                 _ = try await device.changeCarrier(id: parcel.id, carrier: carrier, trackingURL: cleanedURL,
                                                    deliveryAddress: deliveryAddress,
-                                                   dpdPostcode: cleanedPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
+                                                   dpdPostcode: sentPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
                                                    phoneDigits: cleanedDigits, providerPostcode: providerPostcode,
                                                    postcodeKept: { postcodeKept = true })
             } catch {
@@ -1882,7 +1884,7 @@ final class ParcelStore: ObservableObject {
                 carrier: carrier,
                 trackingURL: cleanedURL,
                 deliveryAddress: deliveryAddress,
-                dpdPostcode: cleanedPostcode,
+                dpdPostcode: sentPostcode,
                 dpdPostcodeCountry: dpdPostcodeCountry,
                 phoneDigits: cleanedDigits,
                 providerPostcode: providerPostcode

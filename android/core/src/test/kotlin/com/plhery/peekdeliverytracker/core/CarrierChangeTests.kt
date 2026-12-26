@@ -434,6 +434,33 @@ class CarrierChangeTests {
         assertTrue(start(parcel(CarrierId.Dhl, number, trackingUrl = null)).choosing(CarrierId.TransOFlex).lacksHouseNumber)
     }
 
+    /**
+     * The postcode that names where a DHL parcel waits: given for the page's ask, which is counted, sent empty once the
+     * parcel's own was taken out, as the service otherwise keeps it, and not sent where there is none.
+     */
+    @Test
+    fun thePostcodeThatNamesWhereAParcelWaitsIsGivenAndTakenOut() {
+        val catalog = CarrierCatalog(CarrierCatalogTestFixtures.pickupInputCatalogData)
+        val waiting = parcel(CarrierId.Dhl, "00340434000000000012").copy(pickupPostcodeAsked = true)
+        val change = CarrierChange.start(waiting, null, catalog, "DE")
+        assertNull(change.sentPostcode)
+        assertFalse(change.givesPickupPostcode)
+        assertEquals(listOf(localizer.text("detail.postcodeNamesPickup", mapOf("carrier" to "DHL"))), listOf(change.requirementsHelp(localizer)))
+        val typed = change.copy(deliveryPostcode = "10115")
+        assertTrue(typed.canSave)
+        assertEquals("10115", typed.sentPostcode)
+        assertTrue(typed.givesPickupPostcode)
+        assertFalse(typed.choosing(CarrierId.Dpd).copy(deliveryPostcode = "10115").givesPickupPostcode)
+
+        val given = CarrierChange.start(waiting.copy(pickupPostcodeAsked = null, dpdPostcode = "10115"), null, catalog, "DE")
+        assertEquals("10115", given.sentPostcode)
+        assertFalse(given.changed)
+        val emptied = given.copy(deliveryPostcode = "")
+        assertTrue(emptied.canSave)
+        assertEquals("", emptied.sentPostcode)
+        assertNull(emptied.choosing(CarrierId.Dpd).sentPostcode)
+    }
+
     /** Other digits for those the parcel's carrier refused, not the same ones, none, or another carrier's. */
     @Test
     fun otherDigitsForTheRefusedOnesAreACorrection() {

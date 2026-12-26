@@ -20,10 +20,12 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.futureCata
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.lastResortCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.linkRulesCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.phoneDigitsCatalogData
+import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.pickupInputCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.recognitionPatternCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unknownChecksumCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unreadableCarrierCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.untrackedIssuerCatalogData
+import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import java.io.File
 import java.io.IOException
 import java.time.Duration
@@ -2723,6 +2725,63 @@ class CarrierCatalogTests {
         assertFalse(digits.isSatisfied("47"))
         // No other carrier asks for them.
         assertEquals(listOf(CarrierRequirement.Field.DpdPostcode), catalog.requirements(CarrierId.Dpd, trackingNumber = "06080000000002").map { it.field })
+    }
+
+    /**
+     * DHL reads the delivery postcode only to name the place where a parcel waits: Add never asks for it, the carrier
+     * change does while the page asks for it, and keeps the one the parcel has.
+     */
+    @Test
+    fun dhlsPostcodeIsAskedInTheCarrierChangeOnlyForAParcelThatWaits() {
+        val catalog = CarrierCatalog(pickupInputCatalogData)
+        val number = "00340434000000000012"
+        assertTrue(catalog.requirements(CarrierId.Dhl, trackingNumber = number).isEmpty())
+        assertEquals(5, catalog.pickupPostcodeField(CarrierId.Dhl, number)?.maxLength)
+        assertNull(catalog.pickupPostcodeField(CarrierId.Dpd, "06080000000002"))
+        assertNull("DHL takes any country's", catalog.givenPostcodeCountry(GivenPostcode(CarrierId.Dhl, "10115")))
+
+        val parcel = makeParcel(trackingNumber = number).copy(carrier = CarrierId.Dhl)
+        assertTrue(catalog.changeRequirements(CarrierId.Dhl, parcel).isEmpty())
+
+        // Asked on the parcel's page.
+        val waiting = parcel.copy(pickupPostcodeAsked = true)
+        val asked = catalog.changeRequirements(CarrierId.Dhl, waiting).single()
+        assertEquals(CarrierRequirement.Field.DpdPostcode, asked.field)
+        assertTrue(asked.accepts("10115"))
+        assertFalse(asked.accepts("8001"))
+        assertTrue("The parcel is saved without it", asked.isSatisfied(""))
+        assertEquals("detail.postcodeNamesPickup", catalog.changePostcodeHelpKey(CarrierId.Dhl, waiting))
+        assertEquals("Another carrier asks as in Add", listOf(CarrierRequirement.Field.DpdPostcode), catalog.changeRequirements(CarrierId.Dpd, waiting).map { it.field })
+        assertEquals(catalog.optionalPostcodeHelpKey(CarrierId.Dpd), catalog.changePostcodeHelpKey(CarrierId.Dpd, waiting))
+
+        // Given: its field stays, whatever the service asks, and takes one from another country as it stands.
+        val given = parcel.copy(dpdPostcode = "10115")
+        assertEquals(listOf<Int?>(5), catalog.changeRequirements(CarrierId.Dhl, given).map { it.maxLength })
+        assertEquals("detail.postcodeNamesPickup", catalog.changePostcodeHelpKey(CarrierId.Dhl, given))
+        assertTrue(catalog.changeRequirements(CarrierId.Dhl, parcel.copy(dpdPostcode = "SW1A 1AA")).single().accepts("SW1A 1AA"))
+        assertTrue(catalog.changeRequirements(CarrierId.Unknown, given).isEmpty())
+
+        // DHL itself asked for it, to tell shipments with the same number apart.
+        val needed = parcel.copy(syncError = "carrier:input_required")
+        assertTrue(catalog.changeRequirements(CarrierId.Dhl, needed).single().accepts("SW1A 1AA"))
+        assertEquals(catalog.optionalPostcodeHelpKey(CarrierId.Dhl), catalog.changePostcodeHelpKey(CarrierId.Dhl, needed))
+    }
+
+    /** The build before read the field over and cached the catalog without it, beside its ETag: the cache's name changed. */
+    @Test
+    fun aCatalogWithDhlsPickupFieldIsCachedWithIt() = runTest {
+        val cacheFile = File.createTempFile("carrier-catalog", ".json")
+        try {
+            val catalog = CarrierCatalog(
+                bundledCatalogData,
+                cacheFile = cacheFile,
+                loader = { CarrierCatalog.Response(200, headers = mapOf("ETag" to "\"pickup-v1\""), body = pickupInputCatalogData) },
+            )
+            assertEquals(CarrierCatalogRefreshResult.Updated, catalog.refresh("https://delivery.example", force = true))
+            assertNotNull(CarrierCatalog(cacheFile = cacheFile).pickupPostcodeField(CarrierId.Dhl, "00340434000000000012"))
+        } finally {
+            cacheFile.delete()
+        }
     }
 
     /** The catalog the app ships: J&T Express Mexico and China read, each with the digits as an optional field. */

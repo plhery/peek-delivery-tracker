@@ -47,6 +47,24 @@ internal fun pageIdentities(vararg pages: Pair<String, Map<String, String?>>): C
     return CarrierIdentities(CarrierCatalog(root.toString().toByteArray()))
 }
 
+/**
+ * The bundled catalog with DHL as it names where a parcel waits to a reader who gives the delivery postcode, which it
+ * lists for nothing else (`pickupInput`).
+ */
+internal val pickupInputIdentities: CarrierIdentities by lazy {
+    val root = JSONObject(SharedResources.text("CarrierCatalog.json"))
+    val tracking = root.getJSONObject("x-carriers").getJSONObject("dhl").getJSONObject("tracking")
+    tracking.remove("requirements")
+    tracking.put(
+        "pickupInput",
+        JSONObject()
+            .put("field", "dpdPostcode").put("validator", "internationalPostcode").put("optional", true).put("showsMore", true)
+            .put("label", "Delivery postcode").put("type", "text").put("pattern", "^[0-9]{5}$").put("maxLength", 5)
+            .put("inputMode", "numeric").put("placeholder", "10115"),
+    )
+    CarrierIdentities(CarrierCatalog(root.toString().toByteArray()))
+}
+
 private val PINNED_CARRIERS = listOf(
     "139express", "a-tu-hora-express", "ab-courier", "a-duie-pyle", "a1-post", "aaa-cooper", "abf-freight", "ace-ee",
     "ace-lv", "ace-lt", "aci-express-kr", "acs-courier", "aeropost", "aex-paraguay", "afghan-post", "air-star-xpress",

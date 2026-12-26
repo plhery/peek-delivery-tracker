@@ -108,6 +108,7 @@ import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.shopSays
 import com.plhery.peekdeliverytracker.core.asksHouseNumber
+import com.plhery.peekdeliverytracker.core.asksPickupPostcode
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
 import com.plhery.peekdeliverytracker.core.wasSentBack
@@ -462,7 +463,17 @@ internal fun LivePassCard(
                     Modifier.testTag(PAGE_POSTCODE),
                 ) { onEditCarrier(null, it) }
             }
-            if (editable && parcel.showsMoreWithPostcode(identities.catalog, postcodeGiven)) {
+            if (editable && parcel.asksPickupPostcode(identities.catalog)) {
+                // Counted as the website counts it: among a lookup's postcode asks without an account.
+                ShownOnce(parcel.id, PICKUP_POSTCODE_SHOWN) {
+                    if (guest) onPostcodeAskShown?.invoke(PICKUP_POSTCODE_ASK) else onPromptShown?.invoke(it)
+                }
+                PostcodeNote(
+                    localizer.text("detail.postcodeNamesPickup", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
+                    localizer.text("detail.inputNeededAction"),
+                    Modifier.testTag(PAGE_POSTCODE_MORE),
+                ) { onEditCarrier(null, it) }
+            } else if (editable && parcel.showsMoreWithPostcode(identities.catalog, postcodeGiven)) {
                 PostcodeNote(
                     localizer.text("detail.postcodeShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.inputNeededAction"),

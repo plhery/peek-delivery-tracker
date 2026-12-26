@@ -198,6 +198,18 @@ fun Parcel.showsMoreWithPostcode(catalog: CarrierCatalog, postcodeGiven: Boolean
 }
 
 /**
+ * Whether the parcel's page asks for the delivery postcode, with which its carrier names the place where the parcel waits
+ * (DHL). The service says so while the place is unknown and it can ask for it. As the web's `waitsForPickupPostcode`.
+ */
+fun Parcel.asksPickupPostcode(catalog: CarrierCatalog): Boolean =
+    pickupPostcodeAsked == true && dpdPostcode?.nonEmpty == null && catalog.pickupPostcodeField(carrier, trackingNumber) != null
+
+/** Whether `carrier` asked for the delivery postcode to show the parcel, or refused the one it was given. */
+fun Parcel.wasAskedPostcode(carrier: CarrierId): Boolean =
+    inputNeeded?.let { it.carrier == carrier && it.field == CarrierInputNeededField.DpdPostcode } == true ||
+        (carrier == this.carrier && (syncError == "carrier:input_required" || syncError == "carrier:invalid_input"))
+
+/**
  * Whether the parcel's carrier shows its own scans only with the last 4 digits of a phone it was saved without (J&T
  * Express Mexico and China), once the parcel has been checked, unless the sync error already asks for them or the
  * postcode is asked for instead. As the web's `phoneDigitsShowsMore`. `knowsInputs` is false for a parcel followed

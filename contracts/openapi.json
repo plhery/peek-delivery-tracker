@@ -828,7 +828,7 @@
           }
         ],
         "pickupInput": {
-          "field": "postcode",
+          "field": "dpdPostcode",
           "validator": "internationalPostcode",
           "optional": true,
           "showsMore": true,

@@ -20,19 +20,15 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
-import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.Size
 import com.plhery.peekdeliverytracker.core.WorldDetailPack
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.map.LocalMapSceneWatch
 import com.plhery.peekdeliverytracker.ui.map.MapScene
-import com.plhery.peekdeliverytracker.ui.map.WorldAtlases
 import com.plhery.peekdeliverytracker.ui.screenshot
 import kotlin.math.abs
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -68,9 +64,7 @@ class ParcelMapScreenshotTest {
      * glitters there, and a clock that runs while a picture is being made shows him later on a slower machine.
      */
     private fun openMap(dark: Boolean = false, top: Int = 62, bottom: Int = 24, name: String? = null) {
-        val atlas = runBlocking { WorldAtlases.load().await() }!!
-        val parcel = name?.let { DemoCards.parcel(it) }
-            ?: DemoCards.parcels().first { it.archivedAt == null && ParcelRoute(it, atlas, AppLanguage.En).hasNearView }
+        val parcel = name?.let { DemoCards.parcel(it) } ?: DemoCards.withBothViews()
         val source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
         compose.waitsForMaps()
         compose.setContent {

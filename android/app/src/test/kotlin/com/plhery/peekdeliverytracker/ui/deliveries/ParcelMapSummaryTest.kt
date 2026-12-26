@@ -6,7 +6,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
@@ -184,11 +185,11 @@ class ParcelMapSummaryTest {
         assertTrue(figures.toString(), Regex("\\d+ km").matches(figures.single()))
     }
 
-    private fun view(name: String): DpRect = compose.onNode(hasText(name) and hasClickAction()).getBoundsInRoot()
+    private fun view(name: String): DpRect = compose.onNode(hasText(name) and hasClickAction()).getUnclippedBoundsInRoot()
 
     @Test
     fun theViewsStandSideBySideWhereTheyFit() {
-        openMap("Moon lamp")
+        openMap(DemoCards.withBothViews().label)
         val journey = view("Journey")
         val nearby = view("Nearby")
         assertEquals(journey.top, nearby.top)
@@ -199,13 +200,15 @@ class ParcelMapSummaryTest {
     @Test
     @Config(qualifiers = "w320dp-h700dp-xhdpi")
     fun atTheLargestTextOnANarrowPhoneTheViewsStandOneUnderTheOther() {
-        openMap("Moon lamp", fontScale = 2f)
+        openMap(DemoCards.withBothViews().label, fontScale = 2f)
+        // The summary scrolls at this size, the views at its foot.
+        compose.onNode(hasText("Nearby") and hasClickAction()).performScrollTo()
         val journey = view("Journey")
         val nearby = view("Nearby")
         assertTrue("$journey over $nearby", nearby.top >= journey.bottom)
         assertEquals(journey.left, nearby.left)
         assertEquals(journey.width, nearby.width)
-        val switch = compose.onNodeWithTag(MAP_VIEWS).getBoundsInRoot()
+        val switch = compose.onNodeWithTag(MAP_VIEWS).getUnclippedBoundsInRoot()
         assertEquals(switch.width, journey.width)
     }
 

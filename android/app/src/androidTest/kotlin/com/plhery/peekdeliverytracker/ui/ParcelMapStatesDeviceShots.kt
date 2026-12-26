@@ -154,7 +154,7 @@ class ParcelMapStatesDeviceShots {
         walk.fontScale = 2f
         val parcels = demo()
         walk.show(parcels)
-        openMap(parcels.named("Moon lamp"))
+        openMap(parcels.named(DemoCards.withBothViews().label))
         // Where the summary scrolls at this size, scrolled to its foot, the views.
         compose.onNode(hasText("Nearby") and hasClickAction()).performScrollTo()
         walk.settle()

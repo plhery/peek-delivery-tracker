@@ -9,6 +9,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DemoRepository
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -54,6 +55,12 @@ object DemoCards {
     fun parcel(name: String, language: AppLanguage = AppLanguage.En): Parcel {
         val number = parcels().first { it.label.startsWith(name) }.trackingNumber
         return parcels(language).first { it.trackingNumber == number }
+    }
+
+    /** The demo's first parcel whose journey has a close-up of its own, so that its opened map has both views. */
+    fun withBothViews(): Parcel {
+        val atlas = runBlocking { WorldAtlases.load().await() }!!
+        return parcels().first { it.archivedAt == null && ParcelRoute(it, atlas, AppLanguage.En).hasNearView }
     }
 
     /** The archived demo parcels, the most recently archived first, as the shelf lists them. */

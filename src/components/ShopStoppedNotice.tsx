@@ -26,9 +26,9 @@ export function ShopStoppedNotice({ parcel, className = '' }: { parcel: ParcelWi
 }
 
 /** A card's line under its name, "Updates stopped" in the attention tone, while the parcel's updates from its shop stopped. */
-export function ShopStoppedLine({ stopped, className = 'parcel-card__sender' }: { stopped: string | null; className?: string }) {
+export function ShopStoppedLine({ stopped }: { stopped: string | null }) {
   if (!stopped) return null;
-  return <span className={className}><span className="parcel-card__stopped">{stopped}</span></span>;
+  return <span className="parcel-card__sender"><span className="parcel-card__stopped">{stopped}</span></span>;
 }
 
 /**

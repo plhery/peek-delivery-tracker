@@ -162,13 +162,6 @@ export function roundTenth(x: number): string {
 
 const mod = (a: number, b: number) => ((a % b) + b) % b;
 
-/** Delivery days after day `a` up to and including day `b` (days since 1970-01-01, a Thursday). */
-export function deliveryDaysBetween(days: readonly number[], a: number, b: number): number {
-  let n = 0;
-  for (let d = a + 1; d <= b; d++) if (days.includes(mod(d + 3, 7))) n++;
-  return n;
-}
-
 export interface ModelContext {
   deliveryDays: Readonly<Record<string, readonly number[]>>;
   homeCountries: Readonly<Record<string, readonly string[]>>;

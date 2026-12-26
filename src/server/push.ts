@@ -2684,9 +2684,3 @@ export function pushServices(client: SupabaseServiceClient): CompositePushNotifi
   }
   return globalPush.__deliveryPushRuntime.service;
 }
-
-export function pushConfigurationError(error: unknown): Error {
-  return new Error(`Push notification configuration failed: ${errorMessage(error)}`, {
-    cause: error,
-  });
-}

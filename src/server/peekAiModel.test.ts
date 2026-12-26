@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  codePoints, deliveryDaysBetween, encodingKeys, featureVector, orderedScans, predictArrival, predictArrivalRaw, pythonLower, pythonPattern,
+  codePoints, encodingKeys, featureVector, orderedScans, predictArrival, predictArrivalRaw, pythonLower, pythonPattern,
   rawScore, roundTenth, scanMilestones, serviceClass, snapshotFeatures, statusKey, withCarrierDay, withEncodings, withTargetEncoding,
   type AiParcel, type AiScan, type PeekAiModelDoc, type PeekAiTree,
 } from './peekAiModel';
@@ -129,14 +129,6 @@ describe('the features as the model reads them', () => {
     expect(roundTenth(47.3768)).toBe('47.4');
     expect(roundTenth(-0.04)).toBe('0.0');
     expect(roundTenth(NaN)).toBe('NaN');
-  });
-
-  it('counts delivery days after a day, up to and including another', () => {
-    const weekdays = [0, 1, 2, 3, 4];
-    // Friday 20 November to Monday 23: the Monday only.
-    expect(deliveryDaysBetween(weekdays, day('2026-11-20'), day('2026-11-23'))).toBe(1);
-    expect(deliveryDaysBetween([0, 1, 2, 3, 4, 5], day('2026-11-20'), day('2026-11-23'))).toBe(2);
-    expect(deliveryDaysBetween(weekdays, day('2026-11-20'), day('2026-11-20'))).toBe(0);
   });
 
   it('orders scans by time, then stage', () => {

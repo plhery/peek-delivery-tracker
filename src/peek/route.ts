@@ -99,11 +99,6 @@ export function parcelShareURL(id: string, words: Partial<LinkWords> = {}, origi
   return parcelLinkURL(id, origin) + (fragment ? `#${fragment}` : '');
 }
 
-/** The name in the open link's address. The address keeps it: a reload or a share still has it. */
-export function linkNameFromLocation(): string | null {
-  return typeof window === 'undefined' ? null : linkNameFromHash(window.location.hash);
-}
-
 function subscribe(notify: () => void) {
   window.addEventListener(eventName, notify);
   window.addEventListener('popstate', notify);

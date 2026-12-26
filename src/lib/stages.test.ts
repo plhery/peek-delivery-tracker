@@ -11,7 +11,6 @@ import {
   keptEnd,
   latestEvent,
   lookStage,
-  progressIndex,
   returnInProgress,
   returnStart,
   sortEventsDesc,
@@ -136,10 +135,9 @@ describe('sortEventsDesc / latestEvent', () => {
   });
 });
 
-describe('currentStage / progressIndex', () => {
-  it('returns null / -1 with no events', () => {
+describe('currentStage', () => {
+  it('returns null with no events', () => {
     expect(currentStage([])).toBeNull();
-    expect(progressIndex([])).toBe(-1);
   });
 
   it('follows the latest event', () => {
@@ -148,7 +146,6 @@ describe('currentStage / progressIndex', () => {
       makeEvent({ id: 'b', stage: 'out_for_delivery', occurredAt: '2026-06-03T08:00:00.000Z' }),
     ];
     expect(currentStage(events)).toBe('out_for_delivery');
-    expect(progressIndex(events)).toBe(4);
   });
 
   it('does not let a newer app tracking event override a carrier status', () => {
@@ -166,7 +163,6 @@ describe('currentStage / progressIndex', () => {
     expect(latestEvent([carrierUpdate, trackingAdded])).toBe(trackingAdded);
     expect(currentEvent([carrierUpdate, trackingAdded])).toBe(carrierUpdate);
     expect(currentStage([carrierUpdate, trackingAdded])).toBe('in_transit');
-    expect(progressIndex([carrierUpdate, trackingAdded])).toBe(3);
   });
 
   it('does not let a newer announcement or acceptance step a moving parcel back', () => {
@@ -256,13 +252,6 @@ describe('currentStage / progressIndex', () => {
     expect(currentEvent([failed, returned, problem, hub, round], true)).toBe(round);
     // A hold with no return among the rows reads them as they are.
     expect(currentEvent([failed, hub], true)).toBe(hub);
-  });
-
-  it('keeps progress at in-transit level while at customs', () => {
-    const events = [
-      makeEvent({ id: 'a', stage: 'customs', occurredAt: '2026-06-03T08:00:00.000Z' }),
-    ];
-    expect(progressIndex(events)).toBe(3);
   });
 });
 

@@ -140,8 +140,6 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
   };
 }
 
-export type PassportStatistics = ReturnType<typeof passportStatistics>;
-
 /** A stamp as the passport shows it: how far the reader is, and once earned, the day and the parcel that earned it. */
 export interface StampProgress extends StampDefinition {
   count: number;
@@ -302,18 +300,6 @@ export function passportNumbers(parcels: readonly ParcelWithEvents[], timeZone =
 /** The keys a reader marks as seen: a stamp by its key, a country by its code. */
 export const stampSeenKey = (stamp: Pick<StampProgress, 'key'>) => `stamp:${stamp.key}`;
 export const countrySeenKey = (country: Pick<CountryStamp, 'code'>) => `country:${country.code}`;
-
-/** What each delivered parcel earned: its stamps and its countries, by parcel. */
-export function earnedByParcel(book: PassportBook) {
-  const byParcel = new Map<string, Array<{ seen: string; stamp?: StampProgress; country?: CountryStamp }>>();
-  const add = (parcelId: string | null, item: { seen: string; stamp?: StampProgress; country?: CountryStamp }) => {
-    if (!parcelId) return;
-    byParcel.set(parcelId, [...(byParcel.get(parcelId) ?? []), item]);
-  };
-  for (const country of book.countries) add(country.parcelId, { seen: countrySeenKey(country), country });
-  for (const stamp of book.stamps) if (stamp.earned) add(stamp.parcelId, { seen: stampSeenKey(stamp), stamp });
-  return byParcel;
-}
 
 /** The stamps Friends shares, in the order the apps before the new stamps know them. */
 export const SHARED_STAMPS: ApiFriendStamp[] = ['first', 'ten', 'connected', 'express', 'acrossBorders', 'aroundWorld', 'theRegular', 'rightNextDoor', 'worthTheWait', 'busyDoorstep', 'pickedUp', 'homeForHolidays'];

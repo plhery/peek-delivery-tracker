@@ -17,7 +17,6 @@ const DRAWING = 1;
 
 /** The board's two themes: the pictures that stand on its background have one for each. */
 export type WidgetTheme = 'light' | 'dark';
-export const WIDGET_THEMES: readonly WidgetTheme[] = ['light', 'dark'];
 /** A surface's themes, and `any` for a board that doesn't say its own: one its background shows through. */
 export type WidgetSurfaceTheme = WidgetTheme | 'any';
 

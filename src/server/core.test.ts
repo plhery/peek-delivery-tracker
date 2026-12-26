@@ -24,7 +24,6 @@ import {
 } from './push';
 import {
   authConfiguration,
-  deliveryServiceConfigured,
   pageSupabaseOrigins,
   serviceClient,
 } from './runtime';
@@ -76,14 +75,12 @@ describe('server runtime configuration', () => {
     delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     expect(authConfiguration()).toBeNull();
     expect(serviceClient()).toBeNull();
-    expect(deliveryServiceConfigured()).toBe(false);
 
     process.env.SUPABASE_URL = 'not-a-url';
     process.env.SUPABASE_PUBLISHABLE_KEY = 'public-key';
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-key';
     expect(() => authConfiguration()).toThrow('required');
     expect(() => serviceClient()).toThrow('required');
-    expect(deliveryServiceConfigured()).toBe(false);
   });
 
   it('lets pages reach the built-in or runtime public Supabase origin, never the address inside the server', () => {
@@ -118,7 +115,6 @@ describe('server runtime configuration', () => {
     const first = serviceClient();
     expect(first).not.toBeNull();
     expect(serviceClient()).toBe(first);
-    expect(deliveryServiceConfigured()).toBe(true);
   });
 });
 

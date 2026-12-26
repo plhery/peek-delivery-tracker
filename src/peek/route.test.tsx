@@ -10,7 +10,6 @@ import {
   parcelLinkOpener,
   useLandingRoute,
   linkNameFromHash,
-  linkNameFromLocation,
   linkWordsFromHash,
   openParcelLink,
   parcelLinkIdFromPath,
@@ -56,8 +55,6 @@ describe('the parcel page’s address', () => {
     expect(linkNameFromHash('#n=%20%20Ada%0A%20%20Lovelace%20')).toBe('Ada Lovelace');
     expect([...linkNameFromHash(`#n=${'a'.repeat(200)}`)!]).toHaveLength(80);
     for (const hash of ['', '#', '#n=', '#name=Ada', '#x=1&n=Ada', '#n=%E0%A4%A']) expect(linkNameFromHash(hash)).toBeNull();
-    history.replaceState(null, '', `/p/${LINK_ID}#n=For%20Mum`);
-    expect(linkNameFromLocation()).toBe('For Mum');
   });
 
   it('reads a gift’s note and who it is from beside the name, each cleaned, and nothing from a # that is not a link’s', () => {

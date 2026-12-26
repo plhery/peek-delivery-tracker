@@ -782,15 +782,6 @@ export class SupabaseClient {
     await this.updatePackage(packageId, { marked_delivered_at: delivered ? new Date().toISOString() : null });
   }
 
-  async deleteArchivedPackage(packageId: string): Promise<boolean> {
-    const params = query({ id: `eq.${packageId}`, archived_at: 'not.is.null' });
-    const deleted = rows(await this.request(`/rest/v1/packages?${params}`, {
-      method: 'DELETE',
-      prefer: 'return=representation',
-    }));
-    return deleted.length === 1;
-  }
-
   async deletePackage(packageId: string): Promise<boolean> {
     const deleted = rows(await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}` })}`, {
       method: 'DELETE',
@@ -907,29 +898,6 @@ export class SupabaseClient {
       p_provider: provider, p_token: token, p_kind: kind,
       p_retry_ms: Math.ceil(Math.max(0, retryAfterMs)), p_duration_ms: Math.round(durationMs),
     } });
-  }
-
-  async insertEvents(events: JsonObject[]): Promise<void> {
-    if (events.length === 0) return;
-    await this.request(`/rest/v1/tracking_events?${query({
-      on_conflict: 'package_id,provider_event_id',
-    })}`, {
-      method: 'POST',
-      body: events,
-      prefer: 'resolution=merge-duplicates,return=minimal',
-    });
-  }
-
-  async deleteEventsByDescriptions(packageId: string, descriptions: Set<string>): Promise<void> {
-    if (descriptions.size === 0) return;
-    const params = query([
-      ['package_id', `eq.${packageId}`],
-      ['description', `in.(${[...descriptions].sort().join(',')})`],
-    ]);
-    await this.request(`/rest/v1/tracking_events?${params}`, {
-      method: 'DELETE',
-      prefer: 'return=minimal',
-    });
   }
 
   async upsertPushSubscription(
@@ -4526,13 +4494,6 @@ export class SupabaseUserClient extends SupabaseClient {
         p_dpd_postcode: dpdPostcode ?? null,
         p_phone_digits: phoneDigits,
       },
-    }) === true;
-  }
-
-  override async deleteArchivedPackage(packageId: string): Promise<boolean> {
-    return await this.request('/rest/v1/rpc/delete_owned_archived_package', {
-      method: 'POST',
-      body: { p_package_id: packageId },
     }) === true;
   }
 

@@ -41,11 +41,3 @@ export function serviceClient(): SupabaseServiceClient | null {
   }
   return globalRuntime.__deliveryServiceRuntime.client;
 }
-
-export function deliveryServiceConfigured(): boolean {
-  try {
-    return serviceClient() !== null;
-  } catch {
-    return false;
-  }
-}

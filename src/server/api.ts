@@ -12,7 +12,7 @@ import {
   type SupabaseServiceClient,
   type SupabaseUserClient,
 } from './supabase';
-import { errorMessage, isRecord, type JsonObject } from './types';
+import { isRecord, type JsonObject } from './types';
 import type { ApiErrorResponse } from '../generated/apiContract';
 
 const MAX_JSON_BODY = 16_384;
@@ -649,9 +649,4 @@ export async function requireRecentSignIn(context: ApiContext, refusal: string):
 export function parseUuid(value: string, label: string): string {
   if (!UUID.test(value)) throw new HttpError(400, `Invalid ${label}`);
   return value.toLowerCase();
-}
-
-export function validationError(error: unknown): never {
-  if (error instanceof HttpError) throw error;
-  throw new HttpError(400, errorMessage(error), undefined, { cause: error });
 }

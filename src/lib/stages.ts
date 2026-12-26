@@ -428,12 +428,6 @@ export function currentStage(events: TrackingEvent[], returnHeld = false): Stage
   return currentEvent(events, returnHeld)?.stage ?? null;
 }
 
-/** 0..5 position on the happy path; -1 when there are no events yet. */
-export function progressIndex(events: TrackingEvent[]): number {
-  const stage = currentStage(events);
-  return stage === null ? -1 : STAGE_META[stage].progress;
-}
-
 export function isDelivered(events: TrackingEvent[]): boolean {
   return currentStage(events) === 'delivered';
 }

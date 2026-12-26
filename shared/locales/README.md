@@ -63,8 +63,11 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   phone: only a person is *powiadamiany*. The shops a reader buys from are *sklepy*, as *twoje sklepy* are shops
   one runs.
 - **Russian** says *вы*, lowercase mid-sentence; its past tense is plural and marks no gender. A
-  посылка has a трек-номер and is picked up at a пункт выдачи or a постамат; a scan is an
-  отметка, a carrier a служба доставки, and Pip is Пип.
+  посылка has a трек-номер and is picked up at a пункт выдачи or a постамат (not ячейка); a scan is an
+  отметка, a carrier a служба доставки (the курьер is the person), its depot a местный склад, a carrier's
+  steps written ahead its плановый график, записано заранее, and Pip is Пип. Peek проверяет an order and
+  читает only a page or a letter. The shops a reader buys from are магазины, as ваши магазины are shops one
+  runs. An estimate is вероятно, its likeliest hour вероятнее всего. Passkeys are ключи входа for Apple.
 - **Chinese** is Simplified, says 你 and uses full-width punctuation, with a space between
   Chinese and Latin words or digits but none beside a placeholder that becomes Chinese. A 包裹
   has a 运单号 and waits at a 取件点 or in a 快递柜; a carrier is a 快递公司 (not 承运商), its depot a

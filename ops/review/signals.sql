@@ -730,7 +730,7 @@ order by parcels desc, carrier;
 \echo '   date or Peek AI''s, in shown.peek_ai), or no reason given. A parcel not received that the page said is on its'
 \echo '   way, or delivered by steps written in advance, is only counted. app assistant: a connected assistant says the'
 \echo '   carrier''s own tracking website shows the parcel otherwise.'
-\echo '   Close each one once it is routed or handled:'
+\echo '   Each stays listed until its lane closes it with what it was:'
 \echo '   ops/review/close-feedback.sql with its id, a review note and its outcome (docs/OBSERVABILITY.md)'
 select format('%s right, %s wrong, %s found elsewhere, %s not received', count(*) filter (where answer = 'right'),
          count(*) filter (where answer = 'wrong'), count(*) filter (where answer = 'found_elsewhere'),

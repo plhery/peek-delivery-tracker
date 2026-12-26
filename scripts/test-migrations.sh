@@ -779,23 +779,22 @@ fi
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/j_and_t_phone_digits.sql"
 
-# Closing a reader's answer marks it reviewed once. An answer other than right closes with an outcome, unless the
-# watcher routes it to a lane, which then gives the outcome.
+# Closing a reader's answer marks it reviewed once. An answer other than right closes with an outcome.
 feedback_id=$(psql "$database_url" -X -Atq -v ON_ERROR_STOP=1 -c "
   insert into public.parcel_feedback (id, tracking_number, carrier, answer, reasons, asked, via, app, locale, shown)
   values (gen_random_uuid(), 'TEST000000001', 'unknown', 'wrong', '{status}', 'page', 'link', 'web', 'en', '{}')
   returning id")
-if psql "$database_url" -X -At -v id="$feedback_id" -v note="Routed to the adapters lane" \
+if psql "$database_url" -X -At -v id="$feedback_id" -v note="Routed to adapters by the watcher (07:00)" \
   -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
   echo "close-feedback.sql closed an answer other than right without an outcome" >&2; exit 1
 fi
+# One closed without an outcome, before one was asked for, takes it with the note after the first; given again, nothing.
 routed="Routed to the adapters lane by the watcher (07:00): lane checks the reading"
-closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="$routed" -f "$repo_root/ops/review/close-feedback.sql")
-[[ "$closed" == "$feedback_id|$routed|" ]] || { echo "close-feedback.sql did not close the routed answer: $closed" >&2; exit 1; }
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
+  update public.parcel_feedback set reviewed_at = now(), review_note = '$routed' where id = '$feedback_id'"
 if psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
-  echo "the lane closed a routed answer without an outcome" >&2; exit 1
+  echo "close-feedback.sql left a closed answer without an outcome" >&2; exit 1
 fi
-# Its outcome, once the lane knows it, goes on the closed answer with the note after the first; given again, nothing.
 closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Outcome: the status map was fixed" -v outcome=ours \
   -f "$repo_root/ops/review/close-feedback.sql")
 [[ "$closed" == "$feedback_id|$routed Outcome: the status map was fixed|ours" ]] \

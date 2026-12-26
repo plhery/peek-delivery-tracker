@@ -1,6 +1,6 @@
--- Lists the reader answers closed without an outcome. Every routed answer other than `right` closes with one
--- (close-feedback.sql: ours, carrier, late, reader, unclear or stale). One line a lane: the lane the watcher routed
--- them to, as its note names it ("Routed to <lane> by the watcher"), or `by hand`; how many, the oldest and newest
+-- Lists the reader answers other than `right` closed without an outcome, as routing one to a lane once did;
+-- close-feedback.sql now asks for one (ours, carrier, late, reader, unclear or stale). One line a lane: the lane an
+-- answer went to, as its note names it ("Routed to <lane> by the watcher"), or `by hand`; how many, the oldest and newest
 -- closing day, and the short ids of the twenty oldest, for the lane to close each with close-feedback.sql and its
 -- outcome. It prints no note, number or reader's words.
 --

@@ -1,4 +1,4 @@
--- Closes a reader's answer once it is routed or handled: sets reviewed_at, the review note and its outcome.
+-- Closes a reader's answer once it is handled: sets reviewed_at, the review note and its outcome.
 -- An answer other than `right` closes with one of these outcomes (-v outcome=...):
 --   ours     Peek showed it wrong: fixed or to fix
 --   carrier  the carrier's own tracking said so
@@ -6,8 +6,7 @@
 --   reader   the reader's mistake
 --   unclear  can't tell
 --   stale    asked before the page caught up with a check on its way, so it judged an old state and counts in no share
--- A close without one fails and changes nothing. Only the watcher's routing ("Routed to <lane> by the watcher (...")
--- closes such an answer without one; its lane then closes it with the outcome (ops/review/missing-outcomes.sql lists them).
+-- A close without one fails and changes nothing: an answer routed to a lane stays open until that lane closes it.
 -- The note says what was off and what became of it in other words than the reader's, since their note can hold
 -- personal details.
 --
@@ -34,8 +33,7 @@
 \endif
 
 select coalesce(bool_or(answer <> 'right' and outcome is null), false)
-    and nullif(:'outcome', '') is null
-    and :'note' !~ '^Routed to .+ by the watcher \(' as outcome_missing
+    and nullif(:'outcome', '') is null as outcome_missing
 from public.parcel_feedback
 where id = :'id' \gset
 \if :outcome_missing

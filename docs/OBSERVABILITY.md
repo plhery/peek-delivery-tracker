@@ -403,8 +403,8 @@ given or completed with a note in the window, and counts the window's answers by
 `not_received` answer is listed, for the adapters lane, only when the page said a carrier's
 scan delivered the parcel (`page_said = 'delivered'`), which could be Peek's misreading;
 one on a parcel on its way or delivered by steps written in advance is only counted. An
-open answer comes back every hour until it is closed, so close each one as soon as it is
-routed or handled, with what became of it as its review note. A reader's note can hold
+open answer comes back every hour until it is closed: the lane it is routed to closes it once
+it knows what it was, with what became of it as its review note. A reader's note can hold
 personal details, so a review note says what was off in other words. An answer other than
 `right` closes with an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
 carrier's own tracking said so), `late` (the parcel was simply late), `reader` (the reader's
@@ -416,10 +416,8 @@ command sets another outcome on an answer closed before, appending the note:
 psql "$DATABASE_URL" -v id=ID -v note='WHAT WAS OFF AND WHAT BECAME OF IT' -v outcome=ours -f ops/review/close-feedback.sql
 ```
 
-Only the watcher's routing ("Routed to LANE by the watcher (…") closes an answer without an
-outcome; the lane it went to closes it again with one. `ops/review/missing-outcomes.sql` lists
-the closed answers other than `right` that have none, one line a lane, with the short ids of the
-oldest.
+`ops/review/missing-outcomes.sql` lists the answers other than `right` that were closed without
+an outcome before one was asked for, one line a lane, with the short ids of the oldest.
 
 `metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
 the page (right, wrong or found elsewhere), those with one that was not good (wrong or found

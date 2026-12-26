@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { currentStage, isDelivered } from '../lib/stages';
+import { carrierRequirements } from '../lib/carriers';
 import { hasNewUpdate } from '../lib/newUpdate';
 import { createDemoRepo, DEMO_STORAGE_KEY, nextStage } from './demoRepo';
 import { CARRIER_CAPABILITIES } from '../generated/apiContract';
@@ -91,6 +92,13 @@ describe('createDemoRepo', () => {
       crossBorderCount: 8, pickupDeliveryCount: 1, longWaitDeliveryCount: 1,
     });
     expect(passportStatistics(parcels).originCountries.length).toBe(7);
+  });
+
+  it('holds the postcode wherever its carrier shows more with one, so no example asks for it', async () => {
+    const parcels = await createDemoRepo(window.localStorage).list();
+    const without = parcels.filter((parcel) => !parcel.dpdPostcode
+      && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field }) => field === 'dpdPostcode'));
+    expect(without.map((parcel) => parcel.trackingNumber)).toEqual([]);
   });
 
   it('upgrades legacy examples once without replacing edits or restoring deleted samples', async () => {

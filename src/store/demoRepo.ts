@@ -229,7 +229,7 @@ export function seedParcels(now: number): ParcelWithEvents[] {
       createdAt: iso(Math.max(...sample.events.map((event) => event.hoursAgo))),
       expectedDelivery, syncStatus: 'ok',
       archivedAt: sample.archivedHoursAgo === undefined ? undefined : iso(sample.archivedHoursAgo),
-      dpdPostcode: sample.carrier === 'dpd' ? '8000' : undefined,
+      dpdPostcode: sample.carrier === 'dpd' ? '8000' : sample.carrier === 'gls-de' ? '80331' : undefined,
       senderName: sample.senderName, pickupPoint: sample.pickupPoint, weightKg: sample.weightKg,
       events: sample.events.map((event) => ({
         id: uid(), parcelId: id, stage: event.stage as Stage,

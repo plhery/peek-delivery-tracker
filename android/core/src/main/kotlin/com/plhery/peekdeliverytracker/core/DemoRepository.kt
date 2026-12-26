@@ -557,7 +557,11 @@ class DemoRepository(
                     createdAt = iso(sample.events.maxOfOrNull { it.hoursAgo } ?: 0.0), expectedDelivery = expected,
                     lastStatusText = history.sortedByDescending { it.occurredAt }.firstOrNull()?.description,
                     lastSyncedAt = iso(0.2), syncStatus = SyncStatus.Ok, syncError = null,
-                    trackingUrl = null, dpdPostcode = if (sample.carrier == CarrierId.Dpd) "8000" else null,
+                    trackingUrl = null, dpdPostcode = when (sample.carrier) {
+                        CarrierId.Dpd -> "8000"
+                        CarrierId.GlsDe -> "80331"
+                        else -> null
+                    },
                     carrierData = if (sample.senderName == null && sample.pickupPoint == null && sample.weightKg == null) {
                         null
                     } else {

@@ -11,6 +11,7 @@ import {
   WebPushNotificationService,
 } from './push';
 import { SUPPORTED_LOCALES } from '../lib/locale';
+import { messagesFor } from './requestLocale';
 import type { JsonObject } from './types';
 
 beforeEach(stubPeekEnv);
@@ -105,6 +106,16 @@ describe('friendly parcel notifications', () => {
   ])('starts the line with a capital when a %s parcel has no name', (locale, arrived, customs) => {
     expect(web.payload({ ...delivered, locale, label: '' }).body).toBe(arrived);
     expect(web.payload({ ...delivered, locale, label: null, stage: 'customs', expected_delivery: null }).body).toBe(customs);
+  });
+
+  it.each(SUPPORTED_LOCALES)('says what customs asks for in the words of the parcel\'s page, in %s', (locale) => {
+    for (const asks of ['duties', 'documents', 'tax_id']) {
+      const row = { ...delivered, locale, stage: 'customs', asks };
+      const words = messagesFor(locale)[`attention.customs_${asks}` as 'attention.customs_duties'];
+      expect(web.payload(row).body).toBe(`Coffee beans · ${words}`);
+      expect(alert(native.eventPayload(row)).body).toBe(`Coffee beans · ${words}`);
+      expect(web.payload({ ...row, label: null }).body).toBe(words);
+    }
   });
 
   it('uses the recipient timezone and a safe fallback for an invalid timezone', () => {

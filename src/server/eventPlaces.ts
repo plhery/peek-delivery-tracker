@@ -6,7 +6,7 @@ import { paymentPage } from '../lib/importCharges';
 import { currentScan, EVENT_STAGE_ORDER, keptEnd, laterAtOneInstant, tieOrder } from '../lib/stages';
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
-import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, classifyWording, type CarrierId } from 'universal-parcel-scraper';
 import { scanWords, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
 import { placesForEvents, type EventPlace, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
@@ -14,6 +14,7 @@ import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater 
 import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, earlierCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
+import { scanAction } from './scanAction';
 import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS, templateInCountry } from './scanTemplates';
 import { inCountry } from './mainland';
@@ -85,17 +86,6 @@ function served(event: JsonObject, parcelCarrier: unknown, relayOf?: string, fir
   if (rest.timed_position !== true) delete rest.timed_position;
   return action ? { ...rest, recipient_action: action } : rest;
 }
-
-/**
- * What a scan asks its recipient to do: as the scraper flagged it when the scan was stored, which
- * a carrier's own code can set too (UPS), or, for a row stored before the flag, as its words say.
- */
-function scanAction(event: JsonObject): string | undefined {
-  return RECIPIENT_ACTIONS.find((action) => action === event.recipient_action)
-    ?? actionAsked(typeof event.description === 'string' ? event.description : null);
-}
-
-const actionAsked = remembered((description: string | null) => recipientAction(description));
 
 /**
  * A scan with the times it was stored with read: the day it names, if any, and nothing else of

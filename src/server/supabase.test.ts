@@ -1659,6 +1659,20 @@ describe('notification reads', () => {
     await expect(template('unknown')).resolves.toBeUndefined();
   });
 
+  it('names what a recent scan asks its recipient to do, as flagged when it was stored, or by its words before the flag', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request');
+    const action = async (row: object) => {
+      request.mockReset().mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: 'scan', stage: 'customs',
+        occurred_at: '2026-09-09T14:16:00Z', provider_event_id: 'ups:a', ...row }]);
+      return (await client.recentScans(['package-1'])).get('package-1')?.[0]?.recipientAction;
+    };
+    await expect(action({ description: 'Held', recipient_action: 'documents' })).resolves.toBe('documents');
+    await expect(action({ description: 'Waiting for customs payment', recipient_action: null })).resolves.toBe('duties');
+    await expect(action({ description: 'Customs clearance', recipient_action: null })).resolves.toBeUndefined();
+    expect(new URL(`https://database.example${String(request.mock.calls[1]![0])}`).searchParams.get('select')).toContain('recipient_action:raw_data->>recipient_action');
+  });
+
   it('reads the scans of the parcels, with their carriers, for relay copies', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', created_at: '2026-09-09T15:30:01Z', provider_event_id: 'dhl:a' };

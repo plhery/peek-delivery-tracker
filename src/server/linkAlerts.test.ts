@@ -173,6 +173,27 @@ describe('what an alert announces', () => {
     expect(counted).toHaveBeenCalledExactlyOnceWith('skipped', 'web');
   });
 
+  it('says what customs asks for while it is the parcel\'s newest scan, to a gift\'s viewer as to its owner', async () => {
+    const scan = (id: string, occurredAt: string, asks?: 'duties') => ({ id, stage: 'customs' as const, location: 'Example Town', occurredAt,
+      description: id, source: 'usps', ...(asks ? { recipientAction: asks } : {}) });
+    const asked = scan('event-1', '2026-10-02T12:30:00Z', 'duties');
+    const body = async (changes: JsonObject, ...scans: ReturnType<typeof scan>[]) => {
+      send.mockClear();
+      pending([row({ stage: 'customs', ...changes })]);
+      vi.mocked(client.recentScans).mockResolvedValue(new Map([['package-1', scans]]));
+      await alerts.dispatch();
+      return send.mock.calls[0]?.[1];
+    };
+    const told = await body({}, asked);
+    expect(told).toMatchObject({ title: 'At customs', body: 'Import duties or taxes to pay\nExample Town' });
+    // The page's own sentence, whole: a phone that leads it with the parcel's name keeps its capital.
+    expect(told).not.toHaveProperty('after_name');
+    // The gift's page flags it too.
+    expect(await body({ gift: true }, asked)).toMatchObject({ body: 'At customs · Import duties or taxes to pay' });
+    // An older scan told late: the page is past what it asked.
+    expect(await body({}, scan('later', '2026-10-02T12:35:00Z'), asked)).toMatchObject({ body: 'Peek is keeping an eye on it\nExample Town' });
+  });
+
   it('handles a generated track\'s move silently: no network moved the parcel', async () => {
     pending([row()]);
     // A new place every 23 h 55 min 11 s, the newest the batch's scan.

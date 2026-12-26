@@ -1894,7 +1894,8 @@ number, which no carrier tracks.
   scraper flagged it when the scan was stored, or, for a row stored before the flag, as its
   words say. While it is the parcel's newest scan, the web and the iPhone app show the parcel
   as needing action, as after a missed delivery, and quote the carrier's words; a later scan
-  clears it.
+  clears it. The scan's notification says what is asked in the page's words ("Import duties or
+  taxes to pay"), before the day the parcel is expected; one at a pickup point gives its last day.
 - **A wrong address**: while the newest scans leave a carrier waiting for the right one, the parcel is
   served with `delivery_request` (`src/server/deliveryRequest.ts`), read from the scans' words as the
   scraper tells them (`isAddressProblem`). It names the scan that asks and who can correct the address

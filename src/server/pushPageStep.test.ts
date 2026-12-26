@@ -93,6 +93,56 @@ it("tells the owner of a returned parcel that its next scans carry it back", asy
   expect(await told([leg, back, scan('round', 'out_for_delivery', '5T08:00', '5T08:05'), trip], 'trip')).toEqual(['trip: On its way']);
 });
 
+describe('a scan in which customs asks for something', () => {
+  /** The words an account's device is told, with the scan's own as its carrier wrote them. */
+  async function line(scans: readonly (Scan & { asks?: 'duties' | 'documents' | 'tax_id'; toPoint?: boolean; row?: object })[], pending: string) {
+    const client = new SupabaseServiceClient('https://example.test', 'test');
+    const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-11-05T13:00:00Z'));
+    const sent: string[] = [];
+    vi.spyOn(service, 'send').mockImplementation(async (row) => {
+      const { title, body } = service.payload(row);
+      sent.push(`${String(title)}: ${String(body)}`);
+    });
+    vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+    vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+    vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
+    const newestFirst = [...scans].sort((a, b) => b.at.localeCompare(a.at));
+    vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored, asks, toPoint }) => ({
+      id, stage: stage as 'customs', occurredAt: at, storedAt: stored, stageSource: 'carrier_map', description: id, location: '', source: 'usps',
+      ...(asks ? { recipientAction: asks } : {}), ...(toPoint ? { toPoint } : {}),
+    }))]]));
+    vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', newestFirst[0]!.at]]));
+    vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValue(scans.filter(({ id }) => id === pending).map(({ id, stage, at, stored, row }) => ({
+      subscription_id: 'sub', package_id: 'pkg', event_id: id, stage, occurred_at: at, event_created_at: stored, event_has_time: true, locale: 'en', label: 'Shoes', ...row,
+    })));
+    await service.dispatch();
+    return sent;
+  }
+  const held = scan('held', 'customs', '5T10:00', '5T10:05');
+
+  it('says what it asks for, at customs, on the way or as a problem', async () => {
+    expect(await line([leg, { ...held, asks: 'duties' }], 'held')).toEqual(['At customs: Shoes · Import duties or taxes to pay']);
+    expect(await line([leg, { ...held, asks: 'documents' }], 'held')).toEqual(['At customs: Shoes · Customs needs documents from you']);
+    expect(await line([leg, { ...held, asks: 'tax_id' }], 'held')).toEqual(['At customs: Shoes · Customs needs your tax number']);
+    expect(await line([leg, { ...held, stage: 'in_transit', asks: 'duties' }], 'held')).toEqual(['On its way: Shoes · Import duties or taxes to pay']);
+    expect(await line([leg, { ...held, stage: 'exception', asks: 'documents' }], 'held')).toEqual(['Needs attention: Shoes · Customs needs documents from you']);
+    expect(await line([leg, { ...held, stage: 'out_for_delivery', asks: 'duties', toPoint: true }], 'held')).toEqual(['On its way to the pickup point: Shoes · Import duties or taxes to pay']);
+    // Before the day it is expected, as the page's flag comes first.
+    expect(await line([leg, { ...held, asks: 'duties', row: { expected_delivery: '2026-11-07' } }], 'held')).toEqual(['At customs: Shoes · Import duties or taxes to pay']);
+  });
+
+  it('says what it said before of any other scan at customs', async () => {
+    expect(await line([leg, held], 'held')).toEqual([expect.stringMatching(/^At customs: Shoes · .+ is keeping an eye on it$/)]);
+  });
+
+  it('asks nothing of a reader whose parcel comes back, waits at a pickup point or was delivered', async () => {
+    const back = scan('back', 'returned', '4T20:00', '4T20:30');
+    expect(await line([leg, back, { ...held, asks: 'duties' }], 'held')).toEqual(['Return in progress: Shoes · returning to the sender']);
+    expect(await line([leg, { ...held, stage: 'ready_for_pickup', asks: 'duties' }], 'held')).toEqual([expect.stringMatching(/^Ready for pickup: Shoes · (?!Import)/)]);
+    expect(await line([leg, { ...held, stage: 'delivered', asks: 'duties' }], 'held')).toEqual([expect.stringMatching(/^It’s arrived: Shoes · delivered/)]);
+  });
+});
+
 describe('a delivery told before', () => {
   const home = scan('home', 'delivered', '4T19:00', '4T19:05');
 

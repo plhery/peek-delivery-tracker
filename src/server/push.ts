@@ -885,14 +885,16 @@ function collectBySentence(row: JsonObject, locale: Locale, now: number): string
 }
 
 /**
- * What the step means: when the parcel arrives, or until when it can be collected, if that is known, the stage's own
- * sentence otherwise.
+ * What the step means: what customs asks of the reader (`asks`, `toldScan`), in the words of the parcel's page, else when
+ * the parcel arrives, or until when it can be collected, if that is known, the stage's own sentence otherwise.
  */
 function notificationDetail(row: JsonObject, locale: Locale, now: number, use24HourTime = true): string {
   const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
   if (stage === 'delivered') return deliveredMessage(row, locale, now, use24HourTime);
   if (stage === 'ready_for_pickup' && row.returning !== true) return collectBySentence(row, locale, now) ?? copy.body_ready_for_pickup!;
+  const asked = row.asks ? appWord(locale, `attention.customs_${stringField(row, 'asks')}`) : undefined;
+  if (asked) return asked;
   const expected = ETA_NOTIFICATION_STAGES.has(stage) && row.returning !== true
     ? expectedDelivery(row.expected_delivery, row.expected_delivery_from, stage, locale,
       stringField(row, 'timezone') || 'Europe/Zurich', now, row.timezone_chosen === false, use24HourTime, scanOffset(row))
@@ -1428,16 +1430,17 @@ function wrappedGift(row: JsonObject): boolean {
  * page is. An acceptance of a parcel already on its way, as by the carrier that takes it over, is told as that
  * step, which its page stays at. A return whose carrier is not known to say when the sender has the parcel is told
  * as `sent_back`, from its start, and as `back` if a scan does say it (`wayBackWords`). A round its carrier says goes to a
- * shop or a locker is told so (`to_point`, roundToPoint.ts), as its page says, but not of a gift still wrapped.
+ * shop or a locker is told so (`to_point`, roundToPoint.ts), as its page says, but not of a gift still wrapped. A scan that
+ * asks something of the parcel's reader is told with it (`asks`, `askedAt`).
  */
 function toldScan(newest: JsonObject, events: readonly JsonObject[], times: ToldTimes, batch: readonly JsonObject[] = events): JsonObject {
   const told = stepTold(newest, events, times, batch);
-  if (told.returning !== true && told.stage === 'out_for_delivery' && !wrappedGift(told)) {
-    const recent = times.recent.get(stringField(told, 'package_id')) ?? [];
-    const scan = recent.find(({ id }) => id === stringField(told, 'event_id'));
-    return scan && roundGoesToPoint(scan, recent) ? { ...told, to_point: true } : told;
+  if (told.returning !== true && told.stage !== 'returned') {
+    const asks = askedAt(told, times);
+    const recent = told.stage === 'out_for_delivery' && !wrappedGift(told) ? times.recent.get(stringField(told, 'package_id')) ?? [] : [];
+    const round = recent.find(({ id }) => id === stringField(told, 'event_id'));
+    return { ...told, ...(asks ? { asks } : {}), ...(round && roundGoesToPoint(round, recent) ? { to_point: true } : {}) };
   }
-  if (told.returning !== true && told.stage !== 'returned') return told;
   const { sentBack, withSender } = times.wayBackOf(told);
   if (sentBack) return { ...told, sent_back: true };
   return withSender && told.returning !== true ? { ...told, back: true } : told;
@@ -1449,6 +1452,13 @@ type ToldTimes = Pick<ParcelTimes, 'known' | 'recent' | 'collectBy' | 'stepsOf' 
 function pageScanAt(scan: JsonObject, stepsOf: ParcelTimes['stepsOf']): RecentScan | undefined {
   const { steps, index } = stepsOf(scan);
   return index < 0 ? undefined : currentScan(steps.slice(index));
+}
+
+/** What the scan told asks its reader to do for customs, as its page flags it: while it is the page's current scan, and not on the way back. */
+function askedAt(told: JsonObject, { stepsOf, returnStep: stepOf }: Pick<ToldTimes, 'stepsOf' | 'returnStep'>): RecentScan['recipientAction'] {
+  const { steps, index } = stepsOf(told);
+  const scan = steps[index];
+  return scan && scan === currentScan(steps) && !stepOf(told)?.current ? scan.recipientAction : undefined;
 }
 
 /** The scan `toldScan` tells of, before what its carrier's word on a return is worth. */

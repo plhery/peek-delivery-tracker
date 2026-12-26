@@ -14,6 +14,7 @@ import { COLLECT_BY } from './collectBy';
 import { recordProviderHourlyLimit, type SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
+import { scanAction } from './scanAction';
 import { scanSource } from './scanRepeats';
 import { saysToPoint } from './roundToPoint';
 import { servedTemplate } from './scanTemplates';
@@ -515,7 +516,7 @@ export type DeliveryEmailOutcome = 'sent' | 'failed' | 'skipped';
 
 /** One of a package's newest scans, with its words and its source (`scanSource`). */
 /** A stored scan as push reads it; `held`: a universal row its carrier's answer took over (`heldRows`), that carrier's scan; `parcelCarrier`: the parcel's own; `end`: the end the server keeps the parcel at, but a return held on the schedule; `toPoint`: it says its round goes to a shop or a locker (`saysToPoint`). */
-export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description' | 'tieOrder' | 'timedPosition'>
+export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description' | 'tieOrder' | 'timedPosition' | 'recipientAction'>
   & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState; parcelCarrier?: string; end?: 'delivered' | 'returned'; template?: string; toPoint?: boolean };
 
 /** A connected assistant or personal token of an account, as its owner sees it in Settings. */
@@ -1055,18 +1056,20 @@ export class SupabaseClient {
   /**
    * Each package's newest scans, enough to tell a generated track by (`generatedScans`), a carrier's
    * repeats of a scan (`repeatedScans`), its notices in the stage of the scan before them (`stageNotices`),
-   * its scans stored after a newer one (`storedLate`) and where a return starts and ends (`returnStep`).
+   * its scans stored after a newer one (`storedLate`), where a return starts and ends (`returnStep`) and what a scan asks its
+   * recipient to do (`scanAction`).
    */
   async recentScans(packageIds: string[]): Promise<Map<string, RecentScan[]>> {
     const ids = [...new Set(packageIds)];
     const [held, found] = await Promise.all([this.heldScans(ids), Promise.all(ids.map(async (packageId) => [packageId, rows(await this.request(
       `/rest/v1/tracking_events?${query([
         ['package_id', `eq.${packageId}`],
-        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,provider_code:raw_data->>provider_code,parcel:packages(carrier,current_stage,return_held:carrier_data->return_held,pickup_point:carrier_data->>pickup_point)'],
+        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,timed_position:raw_data->timed_position,provider_code:raw_data->>provider_code,recipient_action:raw_data->>recipient_action,parcel:packages(carrier,current_stage,return_held:carrier_data->return_held,pickup_point:carrier_data->>pickup_point)'],
         ['order', 'occurred_at.desc'],
         ['limit', '60'],
       ])}`))] as const))]);
-    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order, timed_position, provider_code, parcel }) => {
+    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order, timed_position, provider_code, recipient_action, parcel }) => {
+      const action = scanAction({ recipient_action, description });
       // By its words alone, as the page tells repeats by (`repeatScan`).
       const template = servedTemplate({ provider_event_id, universal_provider, provider_code, description }, isRecord(parcel) ? parcel.carrier : undefined);
       return typeof id === 'string' && typeof occurred_at === 'string' ? [{
@@ -1083,6 +1086,7 @@ export class SupabaseClient {
         ...(typeof provider_event_id === 'string' && held.get(packageId)?.has(provider_event_id) ? { held: true } : {}),
         ...(template ? { template: template.id } : {}),
         ...(isRecord(parcel) && saysToPoint({ provider_event_id, universal_provider, provider_code, description, stage }, parcel.carrier, parcel.pickup_point) ? { toPoint: true } : {}),
+        ...(action ? { recipientAction: action } : {}),
       }] : [];
     })]));
   }

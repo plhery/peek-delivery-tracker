@@ -105,6 +105,8 @@ import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomStack
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomTransition
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.max
@@ -619,7 +621,28 @@ internal class DeliveriesState(
     val promptsCover: Boolean
         get() = sharing.let { it != null && it.pageId == null } || carrierEditor.let { it != null && it.pageId == null }
 
-    /** Filtering, sorting and grouping, once for each change of the parcels or of the search and filters. */
+    /**
+     * The app's clock for the list and the pages, another function once the app comes back on another day ([lookAtDay]):
+     * the list is arranged and drawn again then, though no parcel changed, so that "expected today" and Next up aren't
+     * yesterday's.
+     */
+    var clock: () -> Instant by mutableStateOf(now)
+        private set
+
+    /** The day [clock] was last looked at, where the reader is. */
+    private var day: LocalDate = today()
+
+    private fun today(): LocalDate = now().atZone(ZoneId.systemDefault()).toLocalDate()
+
+    /** The app is in use again: on another day than it was, [clock] is another. */
+    fun lookAtDay() {
+        val today = today()
+        if (today == day) return
+        day = today
+        clock = { now() }
+    }
+
+    /** Filtering, sorting and grouping, once for each change of the parcels, of the search and filters, or of the day. */
     val layout: DeliveryListLayout by derivedStateOf { arrange(hold.arranged(parcels)) }
 
     /**
@@ -636,7 +659,7 @@ internal class DeliveriesState(
      */
     private fun arrange(parcels: List<Parcel>) = DeliveryListLayout(
         parcels, query = query, status = statusFilter, carrier = carrierFilter, sort = sort, featuresNext = !hasCustomView,
-        now = now(), frozen = parcels.filter(source::isFrozen).mapTo(HashSet()) { it.id },
+        now = clock(), frozen = parcels.filter(source::isFrozen).mapTo(HashSet()) { it.id },
     )
 
     /**

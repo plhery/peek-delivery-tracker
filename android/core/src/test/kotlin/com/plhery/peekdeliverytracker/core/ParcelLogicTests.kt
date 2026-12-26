@@ -2188,8 +2188,11 @@ class ParcelLogicTests {
         assertFalse(checked.checksStopped)
         assertNull(english.checksStoppedText(checked))
         assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.Stalled.label(checked, english, now))
-        // Without a written step, nothing says Peek stopped.
-        assertNull(english.checksStoppedText(stopped.copy(writtenAheadEvents = emptyList())))
+        // Without a written step, nothing says Peek stopped, neither the page nor the flag.
+        val unwritten = stopped.copy(writtenAheadEvents = emptyList())
+        assertFalse(unwritten.checksStopped)
+        assertNull(english.checksStoppedText(unwritten))
+        assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.Stalled.label(unwritten, english, now))
     }
 
     /** The written step's line counts apart from the pre-written timeline's, each once a day for each parcel. */

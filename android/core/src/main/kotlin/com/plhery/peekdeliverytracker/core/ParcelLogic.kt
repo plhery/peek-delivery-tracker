@@ -957,9 +957,9 @@ val Parcel.writtenAheadOnly: Boolean
 /**
  * Peek's schedule no longer checks the parcel (`checks_stopped_at`): the server sets it 30 days after a "Delivered" its
  * carrier wrote in advance while no real scan came since, and a real scan clears it. A refresh or a link opened still
- * checks it.
+ * checks it. Said only while a step the carrier wrote reaches past the scans ([writtenAheadStep]), as on the web.
  */
-val Parcel.checksStopped: Boolean get() = !checksStoppedAt.isNullOrEmpty()
+val Parcel.checksStopped: Boolean get() = !checksStoppedAt.isNullOrEmpty() && writtenAheadStep != null
 
 /**
  * How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of the

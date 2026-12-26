@@ -822,7 +822,7 @@ class Localizer(
      * schedule ([checksStopped]): "Peek stopped checking: this carrier adds no real scans."; null otherwise.
      */
     fun checksStoppedText(parcel: Parcel): String? =
-        text("detail.checksStopped").takeIf { parcel.checksStopped && parcel.writtenAheadStep != null }
+        text("detail.checksStopped").takeIf { parcel.checksStopped }
 
     /** The estimate a card, a widget or a shared line gives: a window of days that has begun, by the day it ends. */
     fun parcelDeliveryEstimate(parcel: Parcel, now: Instant = AppClock.now()): String? {

@@ -1172,7 +1172,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     val notice = if (!item.attention || flagging == null) {
         null
     } else {
-        remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
+        remember(flagging, localizer, language, now) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
     // Counted when the flag says that the carrier posts a schedule, not while a carrier that can't be checked takes its
     // place.
@@ -1239,7 +1239,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             }
         }
         else -> {
-            val notice = if (item.kind != ParcelSectionKind.Attention) null else remember(parcel, localizer, language) {
+            val notice = if (item.kind != ParcelSectionKind.Attention) null else remember(parcel, localizer, language, now) {
                 parcel.notice(now())?.label(parcel, localizer, now())
             }
             val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)

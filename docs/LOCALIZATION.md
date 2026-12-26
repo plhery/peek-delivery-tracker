@@ -36,7 +36,8 @@ translating the rest.
   countries, and serves the reading with each scan and planned step (`written_place`,
   `writtenPlaces` in [`eventPlaces.ts`](../src/server/eventPlaces.ts)): a region's code reads
   as its country and stays with its town ("BENTIVOGLIO (BO)" on a parcel to Italy is in
-  Italy). The web and both apps show that reading, and read a row without it themselves
+  Italy), and a code the scan was placed by, alone or with its country, as its town ("ORD, US" is
+  Chicago). The web and both apps show that reading, and read a row without it themselves
   ([`scanPlace.ts`](../src/lib/scanPlace.ts), `TrackingLocation` in
   `PassportStatistics.swift` and `PassportStatistics.kt`). Passport and Friends stamps count
   the served `passport_country`: a final country field or a region's code, read against the

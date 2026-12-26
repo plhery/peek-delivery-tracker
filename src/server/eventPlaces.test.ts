@@ -218,6 +218,12 @@ describe('withEventPlaces', () => {
         event('1', 'SH', '2026-12-07T09:00:00+00:00'),
         event('2', 'AMS', '2026-12-09T12:00:00+00:00'),
         event('3', 'NL', '2026-12-10T07:00:00+00:00'),
+        // With its country, a code reads the same: DHL Express writes "ORD, US" beside its "CHICAGO, US".
+        event('4', 'AMS, NL', '2026-12-09T13:00:00+00:00'),
+        event('5', 'SH, CN', '2026-12-07T10:00:00+00:00'),
+        // A depot's code no town is known by stays as written, and a town's own capitals do.
+        event('6', 'QZX, NL', '2026-12-10T08:00:00+00:00'),
+        event('7', 'UTRECHT, NL', '2026-12-10T09:00:00+00:00'),
       ],
     };
     const served = withEventPlaces(row) as { tracking_events: Record<string, unknown>[] };
@@ -225,6 +231,10 @@ describe('withEventPlaces', () => {
       expect.objectContaining({ country: 'CN', name: 'Shanghai' }),
       expect.objectContaining({ country: 'NL', name: 'Amsterdam' }),
       expect.objectContaining({ country: 'NL', name: '' }),
+      expect.objectContaining({ country: 'NL', name: 'Amsterdam' }),
+      expect.objectContaining({ country: 'CN', name: 'Shanghai' }),
+      expect.objectContaining({ country: 'NL', name: 'QZX' }),
+      expect.objectContaining({ country: 'NL', name: 'UTRECHT' }),
     ]);
   });
 

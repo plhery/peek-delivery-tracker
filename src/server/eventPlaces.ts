@@ -1099,11 +1099,13 @@ function writtenPlaces(locations: readonly (string | null)[], placed: readonly (
 const CODE_ALONE = /^[A-Z]{2,3}$/;
 
 /**
- * How a location's words read (`writtenPlaces`), a code alone by the town it was placed in: "AMS" is Amsterdam. A town
- * that shares its country's name reads as the country alone, as that name in words does: "HKG" is Hong Kong, said once.
+ * How a location's words read (`writtenPlaces`), a code, alone or with its country, by the town it was placed in: "AMS"
+ * and "AMS, NL" are Amsterdam. A town that shares its country's name reads as the country alone, as that name in words
+ * does: "HKG" is Hong Kong, said once.
  */
 function placedCodeName(location: unknown, place: EventPlace | null, written: JsonObject): JsonObject {
-  if (place?.precision !== 'city' || typeof location !== 'string' || !CODE_ALONE.test(location.trim())) return written;
+  if (place?.precision !== 'city' || typeof location !== 'string') return written;
+  if (!CODE_ALONE.test(location.trim()) && !(written.country === place.country && CODE_ALONE.test(String(written.name)))) return written;
   const named = trackingPlace(place.name);
   return { ...written, country: place.country, name: named.country === place.country ? named.place : place.name };
 }

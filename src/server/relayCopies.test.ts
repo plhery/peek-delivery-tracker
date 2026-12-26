@@ -15,14 +15,14 @@ describe('relayCopies', () => {
   it('pairs each scan the earlier carrier tells again with the new carrier\'s, at the same stage within a minute', () => {
     expect(relayCopies(handedOver([
       // DHL drops the seconds of Swiss Post's scans.
-      scan('arrived', 'swiss-post', 'in_transit', '2026-09-09T14:16:51Z'),
-      scan('arrived-copy', 'dhl', 'in_transit', '2026-09-09T14:16:00Z'),
-      scan('customs', 'swiss-post', 'customs', '2026-09-09T14:18:51Z'),
-      scan('customs-copy', 'dhl', 'customs', '2026-09-09T14:18:00Z'),
+      scan('arrived', 'swiss-post', 'in_transit', '2026-09-09T14:23:38Z'),
+      scan('arrived-copy', 'dhl', 'in_transit', '2026-09-09T14:23:00Z'),
+      scan('customs', 'swiss-post', 'customs', '2026-09-09T14:25:38Z'),
+      scan('customs-copy', 'dhl', 'customs', '2026-09-09T14:25:00Z'),
       // Chronopost tells DPD's scans after them, and a whole minute counts.
       scan('round', 'swiss-post', 'out_for_delivery', '2026-09-10T06:15:00Z'),
       scan('round-copy', 'dhl', 'out_for_delivery', '2026-09-10T06:16:00Z'),
-      scan('app', 'app', 'pending', '2026-09-09T14:16:30Z'),
+      scan('app', 'app', 'pending', '2026-09-09T14:23:30Z'),
     ]))).toEqual(new Map([['arrived-copy', 'arrived'], ['customs-copy', 'customs'], ['round-copy', 'round']]));
   });
 
@@ -30,11 +30,11 @@ describe('relayCopies', () => {
     expect(relayCopies(handedOver([
       scan('customs', 'swiss-post', 'customs', '2026-09-09T13:15:11Z'),
       scan('exchange', 'dhl', 'in_transit', '2026-09-09T13:15:04Z'),
-      scan('sorted', 'swiss-post', 'in_transit', '2026-09-09T15:42:29Z'),
-      scan('later', 'dhl', 'in_transit', '2026-09-09T15:43:30Z'),
+      scan('sorted', 'swiss-post', 'in_transit', '2026-09-09T15:53:34Z'),
+      scan('later', 'dhl', 'in_transit', '2026-09-09T15:54:35Z'),
       // Nor are two scans of the new carrier, or of the earlier one, a pair.
-      scan('sorted-again', 'swiss-post', 'in_transit', '2026-09-09T15:42:20Z'),
-      scan('later-again', 'dhl', 'in_transit', '2026-09-09T15:43:31Z'),
+      scan('sorted-again', 'swiss-post', 'in_transit', '2026-09-09T15:53:25Z'),
+      scan('later-again', 'dhl', 'in_transit', '2026-09-09T15:54:36Z'),
     ]))).toEqual(new Map());
   });
 
@@ -267,9 +267,9 @@ describe('relayCopies', () => {
   it('makes the closest pairs first, and one scan pairs once', () => {
     // Two Swiss Post scans of one minute that DHL tells once stay two rows.
     expect(relayCopies(handedOver([
-      scan('first', 'swiss-post', 'in_transit', '2026-09-09T15:40:38Z'),
-      scan('second', 'swiss-post', 'in_transit', '2026-09-09T15:40:53Z'),
-      scan('copy', 'dhl', 'in_transit', '2026-09-09T15:40:00Z'),
+      scan('first', 'swiss-post', 'in_transit', '2026-09-09T15:27:31Z'),
+      scan('second', 'swiss-post', 'in_transit', '2026-09-09T15:27:46Z'),
+      scan('copy', 'dhl', 'in_transit', '2026-09-09T15:27:00Z'),
     ]))).toEqual(new Map([['copy', 'first']]));
     // Three scans of a minute against two: each takes its closest free partner, and the one left, at the instant of
     // the copy of Swiss Post's only scan of its minute, goes under that scan too.
@@ -375,11 +375,11 @@ describe('relayCopies', () => {
     // Slovenská pošta stamps Poczta Polska's posting and departure when their messages arrive, placed in Poland alone.
     const placed = (id: string, source: string, stage: string, at: string, location: string) => ({ ...scan(id, source, stage, at), location });
     const rows = [
-      placed('posted', 'poczta-polska', 'accepted', '2026-10-23T07:44:21Z', 'Post office Łódź'),
-      placed('posted-message', 'slovenska-posta', 'accepted', '2026-10-23T08:45:12Z', 'Poland'),
-      placed('transport', 'poczta-polska', 'in_transit', '2026-10-23T23:37:48Z', 'Transshipment'),
-      placed('departed', 'poczta-polska', 'in_transit', '2026-10-24T00:40:19Z', 'Sorting centre Warszawa'),
-      placed('departed-message', 'slovenska-posta', 'in_transit', '2026-10-24T02:05:01Z', 'Poland'),
+      placed('posted', 'poczta-polska', 'accepted', '2026-10-23T07:51:33Z', 'Post office Łódź'),
+      placed('posted-message', 'slovenska-posta', 'accepted', '2026-10-23T08:52:09Z', 'Poland'),
+      placed('transport', 'poczta-polska', 'in_transit', '2026-10-23T23:44:55Z', 'Transshipment'),
+      placed('departed', 'poczta-polska', 'in_transit', '2026-10-24T00:47:33Z', 'Sorting centre Warszawa'),
+      placed('departed-message', 'slovenska-posta', 'in_transit', '2026-10-24T02:12:26Z', 'Poland'),
     ];
     const parcel = (tracking_events: object[]) => ({
       carrier: 'poczta-polska', carrier_data: { original_carrier: 'poczta-polska', active_tracking_carrier: 'slovenska-posta' }, tracking_events,
@@ -389,17 +389,17 @@ describe('relayCopies', () => {
     // of exchange, ahead of the departure), one over three hours on or whole hours away (one record on two clocks), and
     // a provider's row stay on their own.
     expect(relayCopies(parcel([...rows.slice(0, 4),
-      placed('home', 'slovenska-posta', 'in_transit', '2026-10-24T02:05:01Z', 'Slovakia'),
-      placed('town', 'slovenska-posta', 'in_transit', '2026-10-24T02:06:01Z', 'Warszawa, Poland'),
-      placed('exchange', 'slovenska-posta', 'in_transit', '2026-10-24T00:05:01Z', 'Poland'),
-      placed('provider', 'unknown', 'in_transit', '2026-10-24T02:05:01Z', 'Poland'),
+      placed('home', 'slovenska-posta', 'in_transit', '2026-10-24T02:12:26Z', 'Slovakia'),
+      placed('town', 'slovenska-posta', 'in_transit', '2026-10-24T02:13:26Z', 'Warszawa, Poland'),
+      placed('exchange', 'slovenska-posta', 'in_transit', '2026-10-24T00:12:26Z', 'Poland'),
+      placed('provider', 'unknown', 'in_transit', '2026-10-24T02:12:26Z', 'Poland'),
     ]))).toEqual(new Map([['posted-message', 'posted']]));
-    for (const at of ['2026-10-24T03:41:00Z', '2026-10-24T01:40:19Z', '2026-10-24T02:40:00Z']) {
+    for (const at of ['2026-10-24T03:48:00Z', '2026-10-24T01:47:33Z', '2026-10-24T02:47:00Z']) {
       expect(relayCopies(parcel([...rows.slice(0, 4), placed('message', 'slovenska-posta', 'in_transit', at, 'Poland')])))
         .toEqual(new Map([['posted-message', 'posted']]));
     }
     // A copy within a minute pairs first.
-    expect(relayCopies(parcel([...rows, placed('copy', 'slovenska-posta', 'in_transit', '2026-10-24T00:40:00Z', 'Poland')])))
+    expect(relayCopies(parcel([...rows, placed('copy', 'slovenska-posta', 'in_transit', '2026-10-24T00:47:00Z', 'Poland')])))
       .toEqual(new Map([['posted-message', 'posted'], ['departed', 'copy']]));
   });
 
@@ -589,39 +589,39 @@ describe('relayCopies', () => {
       carrier: 'chronopost', carrier_data: { auto_changed_from: 'brt', active_tracking_carrier: 'chronopost' }, tracking_events,
     });
     expect(relayCopies(corrected([
-      placed('sorted', 'chronopost', 'in_transit', '2026-10-15T16:11:42Z', 'UTRECHT NL'),
-      placed('sorted-copy', 'brt', 'in_transit', '2026-10-15T16:11:42Z', 'Utrecht, UT, NL'),
+      placed('sorted', 'chronopost', 'in_transit', '2026-10-15T16:26:17Z', 'UTRECHT NL'),
+      placed('sorted-copy', 'brt', 'in_transit', '2026-10-15T16:26:17Z', 'Utrecht, UT, NL'),
       placed('label', 'chronopost', 'registered', '2026-10-15T05:45:00Z'),
       placed('label-copy', 'brt', 'registered', '2026-10-15T05:45:00Z'),
       // Another stage, another second, a place that conflicts or a universal provider's row stays its own.
       placed('accepted', 'chronopost', 'accepted', '2026-10-16T08:00:00Z', 'UTRECHT NL'),
       placed('accepted-other', 'brt', 'in_transit', '2026-10-16T08:00:00Z', 'UTRECHT NL'),
-      placed('hub', 'chronopost', 'in_transit', '2026-10-16T13:58:15Z', 'ROTTERDAM NL'),
-      placed('hub-later', 'brt', 'in_transit', '2026-10-16T13:58:16Z', 'ROTTERDAM NL'),
+      placed('hub', 'chronopost', 'in_transit', '2026-10-16T13:49:38Z', 'ROTTERDAM NL'),
+      placed('hub-later', 'brt', 'in_transit', '2026-10-16T13:49:39Z', 'ROTTERDAM NL'),
       placed('depot', 'chronopost', 'in_transit', '2026-10-17T09:00:12Z', 'ROTTERDAM NL'),
       placed('depot-elsewhere', 'brt', 'in_transit', '2026-10-17T09:00:12Z', 'AMSTERDAM NL'),
       placed('round', 'chronopost', 'out_for_delivery', '2026-10-18T07:10:00Z', 'UTRECHT NL'),
       placed('round-provider', 'unknown', 'out_for_delivery', '2026-10-18T07:10:00Z', 'UTRECHT NL'),
       // Off a minute's first second, BRT's row tells Chronopost's scan in another stage too, after the same stage's pairs.
-      placed('collected', 'chronopost', 'accepted', '2026-10-19T08:27:59Z', 'UTRECHT NL'),
-      placed('collected-copy', 'brt', 'in_transit', '2026-10-19T08:27:59Z', 'Utrecht, UT, NL'),
-      placed('loaded', 'chronopost', 'in_transit', '2026-10-20T06:12:31Z', 'UTRECHT NL'),
-      placed('loaded-again', 'brt', 'accepted', '2026-10-20T06:12:31Z', 'UTRECHT NL'),
-      placed('loaded-copy', 'brt', 'in_transit', '2026-10-20T06:12:31Z', 'UTRECHT NL'),
+      placed('collected', 'chronopost', 'accepted', '2026-10-19T08:34:26Z', 'UTRECHT NL'),
+      placed('collected-copy', 'brt', 'in_transit', '2026-10-19T08:34:26Z', 'Utrecht, UT, NL'),
+      placed('loaded', 'chronopost', 'in_transit', '2026-10-20T06:19:47Z', 'UTRECHT NL'),
+      placed('loaded-again', 'brt', 'accepted', '2026-10-20T06:19:47Z', 'UTRECHT NL'),
+      placed('loaded-copy', 'brt', 'in_transit', '2026-10-20T06:19:47Z', 'UTRECHT NL'),
     ]))).toEqual(new Map([
       ['label-copy', 'label'], ['sorted-copy', 'sorted'], ['collected-copy', 'collected'], ['loaded-copy', 'loaded'],
     ]));
     // Two rows of the carrier tracking the parcel are no pair, nor two of the other carrier's.
     expect(relayCopies(corrected([
-      placed('first', 'chronopost', 'in_transit', '2026-10-15T16:11:42Z', 'UTRECHT NL'),
-      placed('again', 'chronopost', 'in_transit', '2026-10-15T16:11:42Z', 'UTRECHT NL'),
-      placed('old', 'brt', 'in_transit', '2026-10-14T16:11:42Z', 'UTRECHT NL'),
-      placed('old-again', 'brt', 'in_transit', '2026-10-14T16:11:42Z', 'UTRECHT NL'),
+      placed('first', 'chronopost', 'in_transit', '2026-10-15T16:26:17Z', 'UTRECHT NL'),
+      placed('again', 'chronopost', 'in_transit', '2026-10-15T16:26:17Z', 'UTRECHT NL'),
+      placed('old', 'brt', 'in_transit', '2026-10-14T16:26:17Z', 'UTRECHT NL'),
+      placed('old-again', 'brt', 'in_transit', '2026-10-14T16:26:17Z', 'UTRECHT NL'),
     ]))).toEqual(new Map());
     // The row stored second announces nothing: Chronopost's, which came after the correction.
     expect(relayRepeats(corrected([
-      { ...placed('sorted', 'chronopost', 'in_transit', '2026-10-15T16:11:42Z', 'UTRECHT NL'), created_at: '2026-10-21T01:01:43Z' },
-      { ...placed('sorted-copy', 'brt', 'in_transit', '2026-10-15T16:11:42Z', 'Utrecht, UT, NL'), created_at: '2026-10-20T07:44:49Z' },
+      { ...placed('sorted', 'chronopost', 'in_transit', '2026-10-15T16:26:17Z', 'UTRECHT NL'), created_at: '2026-10-21T01:08:15Z' },
+      { ...placed('sorted-copy', 'brt', 'in_transit', '2026-10-15T16:26:17Z', 'Utrecht, UT, NL'), created_at: '2026-10-20T07:51:20Z' },
     ]))).toEqual(new Set(['sorted']));
   });
 
@@ -766,24 +766,24 @@ describe('relayRepeats', () => {
   it('names the row of each pair that reached the parcel second, and the copy of a pair stored together', () => {
     expect(relayRepeats(handedOver([
       // DHL told it first; Swiss Post's history came with the handover.
-      scan('arrived-copy', 'dhl', 'in_transit', '2026-09-09T14:16:00Z', '2026-09-09T15:30:01Z'),
-      scan('arrived', 'swiss-post', 'in_transit', '2026-09-09T14:16:51Z', '2026-09-10T08:00:05Z'),
+      scan('arrived-copy', 'dhl', 'in_transit', '2026-09-09T14:23:00Z', '2026-09-09T15:30:01Z'),
+      scan('arrived', 'swiss-post', 'in_transit', '2026-09-09T14:23:38Z', '2026-09-10T08:00:05Z'),
       // Swiss Post told it first; DHL's copy came with a later check.
-      scan('depot', 'swiss-post', 'in_transit', '2026-09-10T04:44:36Z', '2026-09-10T05:00:00Z'),
-      scan('depot-copy', 'dhl', 'in_transit', '2026-09-10T04:44:00Z', '2026-09-10T06:00:03Z'),
+      scan('depot', 'swiss-post', 'in_transit', '2026-09-10T04:31:22Z', '2026-09-10T05:00:00Z'),
+      scan('depot-copy', 'dhl', 'in_transit', '2026-09-10T04:31:00Z', '2026-09-10T06:00:03Z'),
       // One check stored both.
-      scan('delivered', 'swiss-post', 'delivered', '2026-09-10T10:08:49Z', '2026-09-10T10:24:02Z'),
-      scan('delivered-copy', 'dhl', 'delivered', '2026-09-10T10:08:00Z', '2026-09-10T10:24:02Z'),
+      scan('delivered', 'swiss-post', 'delivered', '2026-09-10T10:15:26Z', '2026-09-10T10:24:02Z'),
+      scan('delivered-copy', 'dhl', 'delivered', '2026-09-10T10:15:00Z', '2026-09-10T10:24:02Z'),
       scan('alone', 'swiss-post', 'in_transit', '2026-09-09T20:00:00Z', '2026-09-10T08:00:05Z'),
     ]))).toEqual(new Set(['arrived', 'depot-copy', 'delivered-copy']));
   });
 
   it('leaves the news to the other row of a pair stored together when another rule keeps the scan silent', () => {
     const rows = handedOver([
-      scan('told', 'swiss-post', 'in_transit', '2026-09-09T14:16:51Z', '2026-09-09T15:30:01Z'),
-      scan('told-copy', 'dhl', 'in_transit', '2026-09-09T14:16:00Z', '2026-09-10T08:00:05Z'),
-      scan('delivered', 'swiss-post', 'delivered', '2026-09-10T10:08:49Z', '2026-09-10T10:24:02Z'),
-      scan('delivered-copy', 'dhl', 'delivered', '2026-09-10T10:08:00Z', '2026-09-10T10:24:02Z'),
+      scan('told', 'swiss-post', 'in_transit', '2026-09-09T14:23:38Z', '2026-09-09T15:30:01Z'),
+      scan('told-copy', 'dhl', 'in_transit', '2026-09-09T14:23:00Z', '2026-09-10T08:00:05Z'),
+      scan('delivered', 'swiss-post', 'delivered', '2026-09-10T10:15:26Z', '2026-09-10T10:24:02Z'),
+      scan('delivered-copy', 'dhl', 'delivered', '2026-09-10T10:15:00Z', '2026-09-10T10:24:02Z'),
     ]);
     // An earlier check told the first scan: its copy is no news even so.
     expect(relayRepeats(rows, new Map([['told', new Set()], ['delivered', new Set(['delivered-copy'])]])))

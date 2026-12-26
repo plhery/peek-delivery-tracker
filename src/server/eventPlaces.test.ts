@@ -1384,17 +1384,17 @@ describe('withEventPlaces', () => {
       tracking_events: [
         // YunExpress tells J&T Germany's English scans in German at their second: one step for every reader, the
         // German one reading J&T's template in German rather than that line and J&T's English words under it.
-        scan('hub', 'j-and-t-de', '2026-12-09T22:36:12+00:00',
+        scan('hub', 'j-and-t-de', '2026-12-09T22:44:11+00:00',
           'The shipment arrives at the distribution center and is prepared for transport to the next destination.'),
-        scan('hub-copy', 'yunexpress', '2026-12-09T22:36:12+00:00',
+        scan('hub-copy', 'yunexpress', '2026-12-09T22:44:11+00:00',
           'Die Sendung ist im Umschlagzentrum eingetroffen und wird für den Weitertransport vorbereitet'),
-        scan('left', 'j-and-t-de', '2026-12-09T23:23:05+00:00', 'The shipment is dispatched from the transit center to the next destination'),
-        scan('left-copy', 'yunexpress', '2026-12-09T23:23:05+00:00', 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt'),
+        scan('left', 'j-and-t-de', '2026-12-09T23:26:32+00:00', 'The shipment is dispatched from the transit center to the next destination'),
+        scan('left-copy', 'yunexpress', '2026-12-09T23:26:32+00:00', 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt'),
         // A stage apart, J&T's acceptance under the copy in transit tells the step once all the same, both rows in J&T's
         // words, which read in every language.
-        scan('picked', 'j-and-t-de', '2026-12-09T17:10:48+00:00',
+        scan('picked', 'j-and-t-de', '2026-12-09T17:11:54+00:00',
           'The shipment has been successfully picked up and is being prepared for transportation', 'accepted'),
-        scan('picked-copy', 'yunexpress', '2026-12-09T17:10:48+00:00',
+        scan('picked-copy', 'yunexpress', '2026-12-09T17:11:54+00:00',
           'Die Sendung wurde heute beim Absender abgeholt und wird nun für den Transport vorbereitet'),
         // Plainly in two languages, it is the scan whatever word both use: a carrier's name, or one both languages have.
         scan('depot', 'j-and-t-de', '2026-12-10T05:12:40+00:00', 'The shipment was sorted at the J&T depot'),
@@ -1552,24 +1552,24 @@ describe('withEventPlaces', () => {
       }));
       return { stages: Object.fromEntries(served.map(({ id, stage }) => [id, stage])), current: currentEvent(events)?.id };
     };
-    const announced = scan('announced', 'hermes-de', '2026-12-02T21:23:42Z', 'registered');
-    const depot = scan('depot', 'packeta', '2026-12-04T00:56:47Z');
-    const taken = scan('taken', 'hermes-de', '2026-12-04T12:06:59Z', 'accepted');
+    const announced = scan('announced', 'hermes-de', '2026-12-02T21:27:09Z', 'registered');
+    const depot = scan('depot', 'packeta', '2026-12-04T00:35:58Z');
+    const taken = scan('taken', 'hermes-de', '2026-12-04T12:14:58Z', 'accepted');
     // Hermes takes over the parcel Packeta carried: the hand-over on the way, the headline until Hermes scans again.
-    expect(serve([scan('posted', 'packeta', '2026-12-02T21:23:02Z', 'accepted'), announced, depot, taken])).toEqual({
+    expect(serve([scan('posted', 'packeta', '2026-12-02T21:26:29Z', 'accepted'), announced, depot, taken])).toEqual({
       stages: { posted: 'accepted', announced: 'registered', depot: 'in_transit', taken: 'in_transit' }, current: 'taken',
     });
-    expect(serve([depot, taken, scan('round', 'hermes-de', '2026-12-05T10:17:02Z', 'out_for_delivery')]).stages.taken).toBe('in_transit');
+    expect(serve([depot, taken, scan('round', 'hermes-de', '2026-12-05T10:20:29Z', 'out_for_delivery')]).stages.taken).toBe('in_transit');
     // So after a universal provider's row on the way, which tells a leg Hermes does not.
-    expect(serve([announced, scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'Ordertracker' }), taken]))
+    expect(serve([announced, scan('told', 'unknown', '2026-12-04T00:35:58Z', 'in_transit', { universal_provider: 'Ordertracker' }), taken]))
       .toEqual({ stages: { announced: 'registered', told: 'in_transit', taken: 'in_transit' }, current: 'taken' });
     // Its copy of Hermes's own scan, which it reads on the way, is left out, and comes before nothing.
-    const copy = scan('copy', 'unknown', '2026-12-04T12:06:00Z', 'in_transit', { universal_provider: 'Ordertracker', description: 'Fixture taken' });
+    const copy = scan('copy', 'unknown', '2026-12-04T12:14:00Z', 'in_transit', { universal_provider: 'Ordertracker', description: 'Fixture taken' });
     expect(serve([announced, copy, taken], { routing: { confirmed_carrier: 'hermes-de' } }))
       .toEqual({ stages: { announced: 'registered', taken: 'accepted' }, current: 'taken' });
     // Not after customs, whose stage the parcel keeps, nor after Hermes's own scan on the way: that acceptance only
     // tells again what came before.
-    expect(serve([scan('customs', 'packeta', '2026-12-04T00:56:47Z', 'customs'), taken])).toEqual({
+    expect(serve([scan('customs', 'packeta', '2026-12-04T00:35:58Z', 'customs'), taken])).toEqual({
       stages: { customs: 'customs', taken: 'accepted' }, current: 'customs',
     });
     expect(serve([depot, scan('own', 'hermes-de', '2026-12-04T08:00:00Z'), taken])).toEqual({
@@ -1808,17 +1808,17 @@ describe('withEventPlaces', () => {
     });
     const row = {
       id: 'parcel', carrier: 'dpd-pl', tracking_events: [
-        scan('collected', 'accepted', '2026-11-06T22:59:50Z', 'carrier_map'),
-        scan('notice', 'accepted', '2026-11-07T00:15:17Z', 'none'),
+        scan('collected', 'accepted', '2026-11-06T22:58:05Z', 'carrier_map'),
+        scan('notice', 'accepted', '2026-11-07T00:18:44Z', 'none'),
         // A scan no rule reads is in transit in `none` too: news that the parcel moves, a row of its own.
-        scan('depot', 'in_transit', '2026-11-07T05:20:32Z', 'carrier_map'),
+        scan('depot', 'in_transit', '2026-11-07T05:23:59Z', 'carrier_map'),
         scan('unread', 'in_transit', '2026-11-07T06:00:00Z', 'none'),
         // Unless it is stored as a notice its carrier's map says keeps the stage (keptNotices), which says nothing new.
         scan('kept', 'in_transit', '2026-11-07T06:30:00Z', 'none', { kept_stage: true }),
-        scan('point', 'ready_for_pickup', '2026-11-07T09:15:46Z', 'carrier_map'),
+        scan('point', 'ready_for_pickup', '2026-11-07T09:19:13Z', 'carrier_map'),
         // A mail notice and a text message of one instant both go under the scan.
-        scan('mail', 'ready_for_pickup', '2026-11-07T09:19:41Z', 'none'),
-        scan('text', 'ready_for_pickup', '2026-11-07T09:19:41Z', 'none'),
+        scan('mail', 'ready_for_pickup', '2026-11-07T09:23:08Z', 'none'),
+        scan('text', 'ready_for_pickup', '2026-11-07T09:23:08Z', 'none'),
         // A provider's row is no notice of the carrier's scan, nor a stage of its own the carrier gave.
         scan('provider', 'ready_for_pickup', '2026-11-07T09:30:00Z', 'none', { provider_event_id: 'unknown:provider', universal_provider: '17TRACK' }),
       ],
@@ -1901,9 +1901,9 @@ describe('withEventPlaces', () => {
     });
     const row = {
       id: 'parcel', carrier: 'dpd-de', tracking_events: [
-        scan('first', 'registered', '2026-11-16T15:03:56Z', 'none'),
-        scan('again', 'registered', '2026-11-16T15:23:02Z', 'none'),
-        scan('collected', 'accepted', '2026-11-17T18:47:46Z', 'carrier_map'),
+        scan('first', 'registered', '2026-11-16T15:07:21Z', 'none'),
+        scan('again', 'registered', '2026-11-16T15:26:29Z', 'none'),
+        scan('collected', 'accepted', '2026-11-17T18:51:13Z', 'carrier_map'),
       ],
     };
     const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
@@ -2036,13 +2036,13 @@ describe('withEventPlaces', () => {
     const row = {
       id: 'parcel', carrier: 'royal-mail', carrier_data: {
         original_carrier: 'royal-mail', active_tracking_carrier: 'ctt', routing: { confirmed_carrier: 'royal-mail' },
-        direct_history: { from: '2026-10-15T00:02:02.000Z', to: '2026-10-20T04:10:08.000Z', held: ['unknown:accepted', 'unknown:forwarded'] },
+        direct_history: { from: '2026-10-15T00:17:12.000Z', to: '2026-10-20T04:11:14.000Z', held: ['unknown:accepted', 'unknown:forwarded'] },
       },
       tracking_events: [
-        scan('accepted', 'unknown', 'accepted', '2026-10-16T17:21:00+00:00'),
-        scan('received', 'royal-mail', 'accepted', '2026-10-16T17:21:16+00:00'),
-        scan('forwarded', 'unknown', 'in_transit', '2026-10-20T04:10:00+00:00'),
-        scan('leaving', 'royal-mail', 'in_transit', '2026-10-20T04:10:08+00:00'),
+        scan('accepted', 'unknown', 'accepted', '2026-10-16T17:24:00+00:00'),
+        scan('received', 'royal-mail', 'accepted', '2026-10-16T17:24:43+00:00'),
+        scan('forwarded', 'unknown', 'in_transit', '2026-10-20T04:11:00+00:00'),
+        scan('leaving', 'royal-mail', 'in_transit', '2026-10-20T04:11:14+00:00'),
       ],
     };
     const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;

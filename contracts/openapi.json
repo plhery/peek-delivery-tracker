@@ -164857,7 +164857,7 @@
           "lookupCountryHint": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
-            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web when one country keeps it, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
+            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
           },
           "prefixOfSaved": {
             "type": "boolean",
@@ -172505,7 +172505,7 @@
           "lookupCountryHint": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
-            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web when one country keeps it, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
+            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
           },
           "addedBy": {
             "type": "string",
@@ -174685,7 +174685,7 @@
           "lookupCountryHint": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
-            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web when one country keeps it, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
+            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
           },
           "language": {
             "type": "string",
@@ -175982,7 +175982,7 @@
           "lookupCountryHint": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
-            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web when one country keeps it, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
+            "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
           },
           "language": {
             "type": "string",

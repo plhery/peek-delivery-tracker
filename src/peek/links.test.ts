@@ -221,7 +221,7 @@ describe('the API backend', () => {
     expect(new Headers(init!.headers).get('X-Peek-Inputs')).toBe('phoneDigits, carrierQuestion');
   });
 
-  it('sends the browser clock\'s country with a lookup, a carrier change and a detection, when one country keeps that clock', async () => {
+  it('sends the browser clock\'s country with a lookup, a carrier change and a detection', async () => {
     const clock = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions')
       .mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: 'Europe/Zurich' });
     onTestFinished(() => clock.mockRestore());
@@ -230,8 +230,8 @@ describe('the API backend', () => {
     await links.changeParcelCarrier(ID, KEY, { trackingNumber: 'TESTPARCEL983456', carrier: 'ups' });
     await links.detectCarrierPublic('1234567899');
     expect(request.mock.calls.map(([, init]) => JSON.parse(String(init!.body)).lookupCountryHint)).toEqual(['CH', 'CH', 'CH']);
-    // A clock several countries keep names none: the server takes the IP's.
-    clock.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: 'America/Toronto' });
+    // UTC names no country: the server takes the IP's.
+    clock.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: 'UTC' });
     const { links: other, request: otherRequest } = api(json(owner, 201));
     await other.lookupParcel({ trackingNumber: 'TESTPARCEL983456' });
     expect(JSON.parse(String(otherRequest.mock.calls[0][1]!.body))).not.toHaveProperty('lookupCountryHint');

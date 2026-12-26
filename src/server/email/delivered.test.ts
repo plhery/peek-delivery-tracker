@@ -64,9 +64,10 @@ describe('deliveredWhen, told what the scan knows', () => {
     expect(day('en-CH', 'Europe/London')).toBe('01/10/2026');
     expect(day('fr-CH', 'Europe/Paris')).toBe('01/10/2026');
     expect(day('de-CH', 'Europe/Berlin')).toBe('1.10.2026');
-    // English has no dates of its own in China, and a zone of a country with several names none here.
+    expect(day('en-CH', 'Australia/Sydney')).toBe('01/10/2026');
+    // English has no dates of its own in China, and UTC names no country.
     expect(day('en-CH', 'Asia/Shanghai')).toBe('01.10.2026');
-    expect(day('en-CH', 'Australia/Sydney')).toBe('01.10.2026');
+    expect(day('en-CH', 'UTC')).toBe('01.10.2026');
   });
 
   it('reads a day without a clock where the carrier’s day began, not where the reader is', () => {

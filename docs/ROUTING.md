@@ -199,7 +199,7 @@ through the same proxy host with another login, as the datacenter pool's, is not
 
 For new lookups, the country the client sends takes precedence over a trusted Cloudflare `CF-IPCountry` header as a
 country hint: the device region on the iPhone and Android apps, and on the web the country of the browser's time zone
-when one country keeps it (`timeZoneRegion`; any US zone names the US). The detection answer names the country it ranked
+(`zoneCountry`, which knows every name of the tz database, the replaced ones too). The detection answer names the country it ranked
 carriers for (`lookupCountry`), and the Add sheet shows it while carriers are asked or none knows the number. The
 reader can pick another country there for that number alone: recognition runs again with it, and the parcel added
 from that sheet keeps it as its hint. It is never saved as a setting. A parcel added from a forwarded email or by an

@@ -6,7 +6,7 @@ import { trackAction } from '../lib/analytics';
 import type { ApiAuth } from '../lib/apiClient';
 import { saveDevicePostcode, useDevicePostcode } from '../lib/devicePostcode';
 import { anyCountryPostcode, COUNTRIES, postcodeFormCountry, printedPostcode } from '../lib/postcodeCountry';
-import { countryPostcodeExample, deviceCountry } from '../lib/postcodeExample';
+import { countryPostcodeExample, deviceRegion } from '../lib/postcodeExample';
 import { loadNotificationPreferences, saveDeliveryPostcode, useNotificationPreferences } from '../store/notificationPreferences';
 import { Icon } from './Icon';
 
@@ -39,7 +39,7 @@ function PostcodeForm({ saved, save }: { saved: SavedPostcode | null; save: (val
   const [typed, setTyped] = useState<string>();
   const [chosen, setChosen] = useState<string>();
   const [status, setStatus] = useState<Status>('idle');
-  const [home] = useState(() => deviceCountry());
+  const [home] = useState(() => deviceRegion());
   useEffect(() => { trackAction('delivery-postcode-shown'); }, []);
 
   const postcode = printedPostcode(typed ?? saved?.postcode ?? '');

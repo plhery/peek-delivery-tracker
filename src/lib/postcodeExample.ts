@@ -1,21 +1,21 @@
-import { timeZoneCountry } from 'universal-parcel-scraper';
 import postcodes from '../../shared/postcode-examples.json';
 import { carrierInfo, type FormRequirement } from './carriers';
 import type { CarrierId } from '../types';
-import { US_TIME_ZONE } from './units';
+import { zoneCountry } from './zoneCountries';
 
 const EXAMPLES: Readonly<Record<string, string>> = postcodes.examples;
-const TIME_ZONES: Readonly<Record<string, string>> = postcodes.timeZones;
 
 /**
- * The country this device is set up for: its clock's when one country keeps
- * that time, otherwise the first region its languages name ("en-US").
+ * The country this device is set up for, among those whose postcodes the app knows: its clock's, otherwise the first
+ * region its languages name ("en-US"). A clock on another country's time names none, whatever the language: Chrome's
+ * English is en-US wherever it runs.
  */
 export function deviceCountry(
   timeZone: string | undefined = Intl.DateTimeFormat().resolvedOptions().timeZone,
   languages: readonly string[] = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language],
 ): string | null {
-  if (timeZone && Object.hasOwn(TIME_ZONES, timeZone)) return TIME_ZONES[timeZone]!;
+  const country = timeZoneRegion(timeZone);
+  if (country) return Object.hasOwn(EXAMPLES, country) ? country : null;
   for (const language of languages) {
     const region = languageRegion(language);
     if (region && Object.hasOwn(EXAMPLES, region)) return region;
@@ -23,26 +23,17 @@ export function deviceCountry(
   return null;
 }
 
-/** The names browsers give, after CLDR's, to zones the tz database has renamed since. */
-const RENAMED_ZONES: Readonly<Record<string, string>> = {
-  'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Rangoon': 'Asia/Yangon',
-  'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Atlantic/Faeroe': 'Atlantic/Faroe', 'Europe/Kiev': 'Europe/Kyiv',
-};
-
 /**
- * The country of this browser's clock, when the zone is one country's: a country that keeps one civil time, or one of
- * the United States' zones. None for UTC, an offset, or a zone of a country with several (the IP country then stands
- * in). Sent as the lookup country, as the apps send their region.
+ * The country of this browser's clock (`zoneCountry`). None for UTC or an offset: the IP country then stands in. Sent
+ * as the lookup country, as the apps send their region.
  */
 export function timeZoneRegion(timeZone: string | undefined = Intl.DateTimeFormat().resolvedOptions().timeZone): string | null {
-  if (!timeZone) return null;
-  const zone = RENAMED_ZONES[timeZone] ?? timeZone;
-  return timeZoneCountry(zone) ?? (US_TIME_ZONE.test(zone) ? 'US' : null);
+  return timeZone ? zoneCountry(timeZone) : null;
 }
 
 /**
- * The country this device is set up for, whichever it is, where the reader dials a phone number: its clock's when one
- * country keeps that time (`timeZoneRegion`), otherwise the first region its languages name.
+ * The country this device is set up for, whichever it is, where the reader dials a phone number: its clock's
+ * (`timeZoneRegion`), otherwise the first region its languages name.
  */
 export function deviceRegion(
   timeZone: string | undefined = Intl.DateTimeFormat().resolvedOptions().timeZone,

@@ -13,6 +13,12 @@ describe('postcode examples', () => {
     expect(deviceCountry('America/Chicago', ['es', 'en-US'])).toBe('US');
     expect(deviceCountry('America/Toronto', ['fr_CA'])).toBe('CA');
     expect(deviceCountry('Australia/Perth', ['zh-Hant-AU'])).toBe('AU');
+    // Chrome's English is en-US wherever it runs.
+    for (const [zone, country] of [['America/Toronto', 'CA'], ['America/Sao_Paulo', 'BR'], ['Asia/Calcutta', 'IN'], ['Europe/Moscow', 'RU']]) {
+      expect(deviceRegion(zone, ['en-US']), zone).toBe(country);
+      expect([country, null], zone).toContain(deviceCountry(zone, ['en-US']));
+    }
+    expect(deviceCountry('America/Toronto', ['en-US'])).toBe('CA');
     expect(deviceCountry('Etc/UTC', ['en'])).toBeNull();
     expect(deviceCountry('', ['en-ZZ'])).toBeNull();
   });
@@ -25,14 +31,16 @@ describe('postcode examples', () => {
     expect(deviceRegion('Etc/UTC', ['en'])).toBeNull();
   });
 
-  it('names the country of a clock only one country keeps, under its old name too, and the US for any of its zones', () => {
+  it("names the clock's country, under its old name too, and none for UTC", () => {
     expect(timeZoneRegion('Europe/Zurich')).toBe('CH');
     for (const [zone, country] of [['Asia/Calcutta', 'IN'], ['Europe/Kiev', 'UA'], ['Asia/Saigon', 'VN'], ['Asia/Katmandu', 'NP']]) {
       expect(timeZoneRegion(zone)).toBe(country);
     }
     expect(timeZoneRegion('America/Chicago')).toBe('US');
     expect(timeZoneRegion('Pacific/Honolulu')).toBe('US');
-    for (const zone of ['America/Toronto', 'Australia/Sydney', 'Etc/UTC', 'UTC', '']) expect(timeZoneRegion(zone)).toBeNull();
+    expect(timeZoneRegion('America/Toronto')).toBe('CA');
+    expect(timeZoneRegion('Australia/Sydney')).toBe('AU');
+    for (const zone of ['Etc/UTC', 'UTC', '+02:00', '']) expect(timeZoneRegion(zone)).toBeNull();
   });
 
   it("shows the reader's country where a carrier takes any postcode", () => {
@@ -56,6 +64,8 @@ describe('postcode examples', () => {
     for (const country of Object.values(postcodes.timeZones)) {
       expect(postcodes.examples, country).toHaveProperty(country);
     }
+    // The apps read this list; the website knows every zone.
+    for (const [zone, country] of Object.entries(postcodes.timeZones)) expect(timeZoneRegion(zone), zone).toBe(country);
   });
 
   it('keeps single spaces while a postcode is typed and digits in a numeric one', () => {

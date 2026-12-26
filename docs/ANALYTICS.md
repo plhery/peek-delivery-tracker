@@ -283,7 +283,8 @@ are virtual names, never real URLs.
   `pickup-postcode-given` by outcome. A carrier's ask for the delivery address's house number (trans-o-flex) counts, on
   the web and in the apps, as it shows (`house-number-shown`) and as one is given (`house-number-given`), both by where
   (`spot`): Add in the deliveries (`add`), the web's front door (`door`), the parcel's page (`page`, shown only) or the
-  carrier change it opens (`change`). Phone digits a parcel's own carrier refused (J&T China and Mexico, JD) count as
+  carrier change it opens (`change`). An account's parcel page counts, on the web, that its carrier found no parcel with the
+  postcode given (`postcode-refused-shown`, once per page). Phone digits a parcel's own carrier refused (J&T China and Mexico, JD) count as
   its page says so (`phone-digits-refused-shown`, once per page) and as others are given
   (`phone-digits-refused-given`, by outcome); on the web, so do the digits a carrier shows more with, on the page of a
   parcel that has none (`phone-digits-more-shown`, `phone-digits-more-given`). Sharing a parcel from an account counts under the

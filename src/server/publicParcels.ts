@@ -38,6 +38,7 @@ import {
   type AllowanceHolder, allowanceForecast, captureOverallAllowance, captureSharedAllowance, logOperationalEvent, type SharedAllowanceSign,
 } from './observability';
 import { destinationOf, parcelPrivateValues, senderMayBePrivate, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
+import { postcodeFindsNothing } from './neededDetail';
 import { pushServices } from './push';
 import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
@@ -632,7 +633,8 @@ function ownerPostcodes(row: JsonObject): Pick<ApiParcelLink, 'postcode' | 'prov
   const open = row.current_stage !== 'delivered' && row.current_stage !== 'returned';
   const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
   const country = storedPostcodeCountry(data, postcode);
-  const refused = open && isRecord(routing.postcode_refused) && routing.postcode_refused.carrier === row.carrier;
+  const refused = open && ((isRecord(routing.postcode_refused) && routing.postcode_refused.carrier === row.carrier)
+    || (row.marked_delivered_at == null && postcodeFindsNothing(row)));
   const unverified = open && data.dpd_postcode_verified === false;
   const needed = open && isRecord(routing.provider_input_needed) && routing.provider_input_needed.field === 'dpdPostcode'
     && typeof routing.provider_input_needed.provider === 'string' ? routing.provider_input_needed : null;

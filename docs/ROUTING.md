@@ -1172,6 +1172,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   asked again in 15 minutes and nothing is flagged. A second in a row is flagged.
   A miss of the carrier the parcel was handed to, or its wish for a postcode, flags nothing.
   Before the parcel's first scan the list then says it wasn't found with that postcode, not that it waits for the carrier.
+  Mondial Relay, GLS Spain and Paack answer a wrong postcode as an unknown number. When they still find nothing two days
+  after the parcel was added, its owner is told the same, worked out as the parcel is served
+  ([`neededDetail.ts`](../src/server/neededDetail.ts), `postcodeFindsNothing`) and never stored: the postcode may be right,
+  so the parcel's checks and the postcode's use for the next parcel stay as they are.
   A carrier that finds the parcel by its number alone and only shows more with the postcode
   (DPD) finding no parcel has lost the number, which is no refusal. A lookup without an account shows the request
   to whoever holds the link's owner key, and to no viewer

@@ -13,6 +13,7 @@ import { announcedLong, goneQuiet, notScannedLine } from '../lib/notScanned';
 import { useNotScannedShown } from '../lib/notScannedShown';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
 import { useLongWaitShown, useRefusalShown, useReturningShown } from '../lib/returningShown';
+import { usePostcodeRefusedShown } from '../lib/postcodeRefusedShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -306,6 +307,7 @@ export function ParcelDetail({
   const houseNumberAsked = !parcel.archivedAt && Boolean(parcel.lastSyncedAt) && !['delivered', 'returned'].includes(current?.stage ?? '')
     && addressForm(parcel.carrier, parcel.trackingNumber, parcel.trackingUrl ?? undefined, {})?.given === false;
   useHouseNumberShown(houseNumberAsked, 'page');
+  usePostcodeRefusedShown(parcel.id, parcel.postcodeRefused === true && !!parcel.dpdPostcode);
   // Or its carrier refused the phone digits it was given.
   const digitsRefused = ownCarrierRefusedDigits(parcel) && !parcel.archivedAt && !['delivered', 'returned'].includes(current?.stage ?? '');
   useDigitsAskShown('refused', parcel.id, digitsRefused);

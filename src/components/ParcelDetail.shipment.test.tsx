@@ -631,7 +631,10 @@ describe('shipment details', () => {
   });
 
   it('says when the parcel’s own carrier found no parcel with its postcode, and opens the editor to change it', async () => {
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
     const view = show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB', postcodeRefused: true });
+    expect(tracked.mock.calls.filter(([action]) => action === 'postcode-refused-shown')).toEqual([['postcode-refused-shown']]);
     expect(screen.getByText(/PostNL didn’t find this parcel with postcode 1234 AB\./)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Edit postcode' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();

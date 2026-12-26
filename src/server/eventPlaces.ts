@@ -29,7 +29,7 @@ import { deliveryRound } from './deliveryRound';
 import { waitingScan } from './longWait';
 import { returnScan } from './returnInProgress';
 import { roundToPoint } from './roundToPoint';
-import { neededDetail } from './neededDetail';
+import { neededDetail, postcodeFindsNothing } from './neededDetail';
 import { servedSentBack } from './sentBack';
 import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
 import { RETURN_STATE } from './returnState';
@@ -891,6 +891,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
   const needed = marked ? null : neededDetail(row, answered.current_stage);
   const pickupAsk = !marked && !back && !sentBack && servedPickupAsk(answered);
+  const refusedPostcode = !marked && postcodeFindsNothing(row, answered.current_stage) ? withRefusedPostcode(served) : null;
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup
   // point no longer hold.
   const planned = back ? [] : placedSteps(row, servedPlannedSteps(answered, shown));
@@ -906,12 +907,12 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !pickupAsk && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
-    ...pickupAsk ? { pickup_postcode_asked: true } : {},
+    ...pickupAsk ? { pickup_postcode_asked: true } : {}, ...refusedPostcode,
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...waiting ? { waiting_scan: waiting } : {}, ...hours ? { pickup_hours: hours as unknown as JsonObject } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
@@ -926,6 +927,12 @@ function withPaymentPage(row: JsonObject): JsonObject {
   if (page) charges.payment_url = page.url;
   else delete charges.payment_url;
   return { ...row, carrier_data: { ...data, import_charges: charges } };
+}
+
+/** The served row's carrier data naming its own carrier as one that found no parcel with its postcode (`postcodeFindsNothing`). */
+function withRefusedPostcode({ carrier, carrier_data: data }: JsonObject): JsonObject | null {
+  if (!isRecord(data) || !isRecord(data.routing)) return null;
+  return { carrier_data: { ...data, routing: { ...data.routing, postcode_refused: { carrier } as JsonObject } } };
 }
 
 /** The served row's carrier data without the pickup point the parcel went to before its return. */

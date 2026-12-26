@@ -5,6 +5,7 @@ import { parcelAttention } from '../lib/parcelPriority';
 import { parcelDisplayStatus, parcelStatusLabel } from '../lib/parcelStatus';
 import { toParcel } from '../store/apiRepo';
 import { withEventPlaces } from './eventPlaces';
+import { postcodeFindsNothing } from './neededDetail';
 import { publicParcelResponse } from './publicParcels';
 import { messagesFor } from './requestLocale';
 import type { JsonObject } from './types';
@@ -88,5 +89,55 @@ describe('what a carrier needs from the owner before a first scan', () => {
     expect(shown({ gift: true })).toBeUndefined();
     // An account's own link asks for nothing: its parcel's page does.
     expect(shown({ owner: true }, parcel('j-and-t-cn', 'JT0000000000001', { one_off: false }))).toBeUndefined();
+  });
+});
+
+describe('a parcel its carrier finds nothing for with the postcode given', () => {
+  const answer = (carrier: string, failure: JsonObject = { kind: 'not_found' }) => ({ configured_carrier: carrier, failures: { [carrier]: failure } });
+  /** A parcel with a postcode, added so many days before now, that its carrier doesn't know. */
+  const unfound = (carrier = 'mondial-relay', number = '00000001', fields: JsonObject = {}, days = 3) => parcel(carrier, number, {
+    sync_error: null, dpd_postcode: '75001', routing: answer(carrier), created_at: new Date(Date.now() - days * 86_400_000).toISOString(), ...fields });
+  const read = (row: JsonObject) => toParcel(withEventPlaces(row) as never);
+
+  it('names the postcode too, two days after it was added, at a carrier that answers a wrong one as an unknown number', () => {
+    for (const [carrier, number] of [['mondial-relay', '00000001'], ['gls-es', '00000000000001'], ['paack', PACKAGE]] as const) {
+      expect(read(unfound(carrier, number)).postcodeRefused, carrier).toBe(true);
+      expect(read(unfound(carrier, number, {}, 1.9)).postcodeRefused, carrier).toBeUndefined();
+    }
+    expect(card(unfound())[0]).toBe('Not found with your postcode');
+    // A number given up on asks to check the number first, and its page names the postcode beside it.
+    const unknown = unfound('mondial-relay', '00000001', { sync_status: 'error', sync_error: 'carrier:number_unknown' });
+    expect(card(unknown)[0]).toBe('Check the tracking number');
+    expect(read(unknown).postcodeRefused).toBe(true);
+  });
+
+  it('says nothing of the postcode where it can\'t be the reason', () => {
+    const quiet = (row: JsonObject, why: string) => expect(read(row).postcodeRefused, why).toBeUndefined();
+    quiet(unfound('mondial-relay', '0000000001'), 'a number that needs none');
+    quiet(unfound('mondial-relay', '00000001', { dpd_postcode: null }), 'none given');
+    quiet(unfound('dhl', '00340000000000000001'), 'a carrier that finds the parcel without');
+    quiet(unfound('mondial-relay', '00000001', { routing: answer('mondial-relay', { kind: 'transport' }) }), 'no answer');
+    quiet(unfound('mondial-relay', '00000001', { routing: answer('mondial-relay', { kind: 'no_history', listed: true }) }), 'an order without a scan');
+    quiet(unfound('mondial-relay', '00000001', { routing: { failures: { ship24: { kind: 'not_found' } } } }), 'another source');
+    quiet(unfound('mondial-relay', '00000001', { archived_at: '2026-12-19T10:00:00Z' }), 'an archived parcel');
+    quiet(unfound('mondial-relay', '00000001', { marked_delivered_at: '2026-12-19T10:00:00Z' }), 'a parcel its owner has');
+    quiet(unfound('mondial-relay', '00000001', { last_synced_at: null }), 'a postcode just changed');
+    quiet(unfound('mondial-relay', '00000001', { current_stage: 'in_transit', tracking_events: [{ id: 's1', package_id: 'p1', stage: 'in_transit',
+      description: 'Sorted', location: null, occurred_at: '2026-12-19T10:00:00Z', provider_event_id: 'mondial-relay:1' }] }), 'a parcel on its way');
+  });
+
+  it('is worked out as the parcel is served: the stored row, which sets its checks, keeps no refusal', () => {
+    const row = unfound();
+    withEventPlaces(row);
+    expect(postcodeFindsNothing(row)).toBe(true);
+    expect((row.carrier_data as JsonObject).routing).toEqual(answer('mondial-relay'));
+  });
+
+  it('tells a lookup\'s owner alone', () => {
+    const alerts: ApiParcelAlerts = { available: false, vapidPublicKey: null };
+    const shown = (owner: boolean) => publicParcelResponse({ link: { id: 'k7Qm2xHd9RtW', owner, created_at: CREATED, forget_at: null }, package: unfound() }, alerts);
+    expect(shown(true).link.postcode).toEqual({ postcode: '75001', refused: true });
+    expect(shown(false).link.postcode).toBeUndefined();
+    expect(JSON.stringify(shown(false))).not.toMatch(/75001|refused/);
   });
 });

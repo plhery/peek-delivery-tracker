@@ -1856,6 +1856,18 @@ describe('ParcelPage actions', () => {
     expect(counted).toHaveBeenCalledWith('parcel-link-postcode', 'success', undefined, 'refused');
   });
 
+  it('names the postcode beside a number to check that its carrier finds only with the right one', async () => {
+    const unknown = testView({ parcel: { carrier: 'mondial-relay', trackingNumber: '00000001', dpdPostcode: '75001', postcodeRefused: true,
+      syncStatus: 'error', syncError: 'carrier:number_unknown', events: [] } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: unknown });
+    mocks.read.mockResolvedValue(unknown);
+    open();
+    const prompt = await screen.findByText('Mondial Relay didn’t find this parcel with postcode 75001.');
+    expect(within(prompt.parentElement!).getByRole('button', { name: 'Edit postcode' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Check the tracking number' })).toBeVisible();
+    expect(within(card()).getByText('The carrier doesn’t know this number yet. A parcel from abroad can take days to show up.')).toBeVisible();
+  });
+
   it('asks the owner for other phone digits once the parcel’s own carrier refused those given, and looks it up again with them', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());

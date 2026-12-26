@@ -230,6 +230,11 @@ const BEFORE_WINDOW_MS = 30 * 60 * 1_000;
  * Swiss Post) scan them out for delivery hours before they leave.
  */
 const LAST_MILE_FROM_HOUR = 6;
+/**
+ * Before this hour on its delivery clock, a parcel expected today is not hurried for an alert alone: carriers sort all
+ * night, but next to none delivers.
+ */
+const NIGHT_ENDS_HOUR = 6;
 /** Scheduled checks fall back to hourly this long after a parcel's newest carrier event, or after it was added. */
 const IDLE_AFTER_MS = 48 * 60 * 60 * 1_000;
 /**
@@ -1039,6 +1044,11 @@ function expectedToday(parcel: JsonObject, now: Date): boolean {
     && /^\d{4}-\d{2}-\d{2}/.exec(typeof parcel.expected_delivery === 'string' ? parcel.expected_delivery.trim() : '')?.[0] === deliveryToday(parcel, now);
 }
 
+/** Whether the parcel is expected today and the night is over on its delivery clock (NIGHT_ENDS_HOUR). */
+function expectedDayBegun(parcel: JsonObject, now: Date): boolean {
+  return expectedToday(parcel, now) && DateTime.fromJSDate(now, { zone: deliveryClock(parcel) }).hour >= NIGHT_ENDS_HOUR;
+}
+
 /** The date `now` falls on on the delivery clock (`deliveryClock`), against which an expected day has passed or not. */
 export function deliveryToday(parcel: JsonObject, now: Date): string {
   return DateTime.fromJSDate(now, { zone: deliveryClock(parcel) }).toISODate() ?? now.toISOString().slice(0, 10);
@@ -1489,9 +1499,10 @@ function cadenceDue(
   const idleAfter = NOT_YET_MOVING.has(String(parcel.current_stage)) ? EARLY_IDLE_AFTER_MS : IDLE_AFTER_MS;
   const idle = activity !== null && now.getTime() - activity >= idleAfter;
   // Up to every 10 minutes, and on the last mile every 2 or 5, only while someone has the parcel on screen, or has an
-  // alert on and the parcel is out for delivery or expected today. Otherwise hourly, as an idle parcel is.
+  // alert on and the parcel is out for delivery, or expected today once the night is over. Otherwise hourly, as an idle
+  // parcel is.
   const hurried = opened || waiting === undefined || waiting === 'on_screen'
-    || (waiting === 'alert' && (delivering || expectedToday(parcel, now)));
+    || (waiting === 'alert' && (delivering || expectedDayBegun(parcel, now)));
   // A round from an earlier day is over, and the carrier's next scan starts another: until then, hourly, whoever waits
   // for the parcel, unless the carrier expects it today. Opening a link checks it as one on screen.
   const roundOver = parcel.current_stage === 'out_for_delivery' && !delivering && !opened && !expectedToday(parcel, now);

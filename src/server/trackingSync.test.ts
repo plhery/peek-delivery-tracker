@@ -6611,6 +6611,23 @@ describe('TrackingSyncService', () => {
     expect(isOpenedParcelSyncDue({ ...parcel, id: 'one-off', one_off: true }, now)).toBe(true);
   });
 
+  // Swiss Post's clock is Zurich's, two hours ahead: 06:00 there is 04:00 UTC, and the day starts at 22:00 UTC.
+  it.each([
+    { name: 'with an alert on', waiting: 'alert', last: '2026-09-08T22:30:15Z', now: '2026-09-08T22:40:00Z', checked: 0 },
+    { name: 'with an alert on', waiting: 'alert', last: '2026-09-09T02:00:15Z', now: '2026-09-09T03:00:00Z', checked: 1 },
+    { name: 'with an alert on', waiting: 'alert', last: '2026-09-09T03:40:15Z', now: '2026-09-09T03:50:00Z', checked: 0 },
+    { name: 'with an alert on', waiting: 'alert', last: '2026-09-09T03:40:15Z', now: '2026-09-09T04:00:00Z', checked: 1 },
+    { name: 'on screen', waiting: 'on_screen', last: '2026-09-09T02:00:15Z', now: '2026-09-09T02:10:00Z', checked: 1 },
+    { name: 'with an alert on, out for delivery', waiting: 'alert', stage: 'out_for_delivery', last: '2026-09-09T02:00:15Z', now: '2026-09-09T02:10:00Z', checked: 1 },
+  ] as const)('checks a parcel due today $name at $now after $last: $checked checks', async ({ waiting, stage = 'in_transit', last, now, checked }) => {
+    const client = fakeClient([{ id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR,
+      expected_delivery: '2026-09-09', last_synced_at: last, sync_status: 'ok' }]);
+    client.listWaitingPackages.mockResolvedValue(new Map([['owned', waiting]]));
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(now));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
+  });
+
   // The list names open parcels alone: archived with a shared link's alert on, one keeps its cadence. A held return and a
   // delivery its carrier has yet to make are open.
   it.each([

@@ -660,14 +660,14 @@ change the status shown: `early_answers_total` counts what it made of each ([OBS
 
 ## Refresh cadence
 
-The cadence is the same around the clock, but for a round sorted overnight (below): carriers
-and providers scan parcels across every time zone.
+The cadence is the same around the clock, but for a round sorted overnight and a parcel expected
+today (below): carriers and providers scan parcels across every time zone.
 
 | Parcels | Cadence |
 | --- | --- |
 | Out for delivery today (direct adapter), on screen or with an alert on, from 06:00 on the carrier's clock | every 2 min; every 5 min while its lookups open a browser; 15 min after a failed check |
 | The same, until 30 min before its delivery window opens | every 10 min |
-| On screen, or with an alert on and out for delivery or expected today (direct adapter) | every 10 min |
+| On screen, or with an alert on and out for delivery, or expected today from 06:00 on the delivery clock (direct adapter) | every 10 min |
 | Out for delivery on an earlier day (the carrier's newest scan, on its clock), not expected today | hourly, whoever waits for it, until the carrier scans it again; opening a link checks it as one on screen |
 | Someone waiting for it otherwise: an alert on, or a read in the last hour (direct adapter) | hourly around the clock; manual refresh still allowed |
 | A universal provider alone answers for it (its carrier's own adapter did not answer beside it) | hourly, whoever waits for it; every 3 h once its newest scan is a day old; out for delivery today, every 15 min |
@@ -807,7 +807,8 @@ on the read): a web page in a background tab keeps reading, so its title can cou
 and the Mac menu bar reloads its deliveries with the window closed, but those reads record no
 opening and queue no check. A parcel is checked up to every 10 minutes,
 and on the last mile every 2 or 5, only while it is on screen, or while an alert is on and it is
-out for delivery or expected today; any other parcel someone waits for is checked hourly.
+out for delivery, or expected today from 06:00 on its delivery clock: carriers sort all night, but next to
+none delivers. Any other parcel someone waits for is checked hourly.
 An archived parcel on the schedule for a shared link's alert, or every parcel when the list
 cannot be read, keeps the cadence of one on screen. Opening a link counts as on screen.
 Opened after more than 15 minutes out of sight, the account's apps get the checks the schedule then owes their parcels

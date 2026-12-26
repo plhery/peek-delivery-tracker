@@ -73,7 +73,7 @@ import {
 import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
-import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, oldLabel, ownRow, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
+import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, oldLabel, ownRow, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, serviceFailure, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
 import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
@@ -786,13 +786,17 @@ function refreshLimit(parcel: JsonObject): { minMinutes: number; afterFailureMin
 
 /**
  * The least minutes between two checks of the parcel that its carrier allows (`refreshLimit`): the carrier's shorter
- * interval while the parcel is out for delivery today, when it sets one (Poste Italiane's 10 minutes beside its 30).
+ * interval while the parcel is out for delivery today, when it sets one (Poste Italiane's 10 minutes beside its 30). A
+ * check its carrier failed brought nothing to space out: a shorter wait after a failure (Purolator's hour beside its
+ * three) holds then.
  */
 function minimumMinutes(parcel: JsonObject, now: Date): number | undefined {
   const refresh = refreshLimit(parcel);
   if (!refresh) return undefined;
   const delivering = parcel.current_stage === 'out_for_delivery' && deliveringToday(parcel, now);
-  return (delivering ? refresh.outForDeliveryMinutes : undefined) ?? refresh.minMinutes;
+  const interval = (delivering ? refresh.outForDeliveryMinutes : undefined) ?? refresh.minMinutes;
+  const failed = parcel.sync_status === 'error' || serviceFailure(storedRouting(parcel).failures[pacedBy(parcel)!]);
+  return failed ? Math.min(interval, refresh.afterFailureMinutes ?? interval) : interval;
 }
 
 /**

@@ -66,6 +66,26 @@ describe('a carrier asking for at most one check an hour', () => {
   });
 });
 
+// Purolator's catalog entry is Temu's: 3 hours between two checks, an hour after one the carrier failed.
+describe('a carrier with a longer interval than its wait after a failure', () => {
+  const parcel = (extra: JsonObject = {}, routing: JsonObject = {}): JsonObject => ({ id: 'spaced', user_id: 'owner', carrier: 'temu-order',
+    tracking_number: 'PO-211-01234567890123456', current_stage: 'in_transit', created_at: '2026-09-08T08:00:00Z', last_synced_at: '2026-09-09T10:00:15Z',
+    sync_status: 'ok', archived_at: null, ...extra, carrier_data: { last_update: '2026-09-09T09:00:00Z',
+      routing: { version: 1, configured_carrier: 'temu-order', last_event_at: '2026-09-09T09:00:00Z', ...routing } } });
+  const refused = { failures: { 'temu-order': { kind: 'verification', count: 1, retry_at: '2026-09-09T11:00:15Z' } }, next_check_at: '2026-09-09T11:00:15Z' };
+  it.each([
+    { name: 'answered', checked: parcel(), before: '2026-09-09T12:55:00Z', due: '2026-09-09T13:00:15Z' },
+    { name: 'answered, out for delivery', checked: parcel({ current_stage: 'out_for_delivery' }), before: '2026-09-09T12:55:00Z', due: '2026-09-09T13:00:15Z' },
+    { name: 'refused, showing it', checked: parcel({ sync_status: 'error' }, refused), before: '2026-09-09T10:55:00Z', due: '2026-09-09T11:00:15Z' },
+    { name: 'refused, still waiting', checked: parcel({ sync_status: 'waiting' }, refused), before: '2026-09-09T10:55:00Z', due: '2026-09-09T11:00:15Z' },
+    { name: 'a number it does not know', checked: parcel({ sync_status: 'waiting' }, { failures: { 'temu-order': { kind: 'not_found', count: 1,
+      retry_at: '2026-09-09T11:00:15Z' } } }), before: '2026-09-09T12:55:00Z', due: '2026-09-09T13:00:15Z' },
+  ])('$name', ({ checked, before, due }) => {
+    expect(trackingSyncDueAt(checked, new Date(before))).toBeGreaterThan(Date.parse(before));
+    expect(trackingSyncDueAt(checked, new Date(due))).toBeLessThanOrEqual(Date.parse(due));
+  });
+});
+
 describe('a carrier with a shorter interval out for delivery', () => {
   it('Poste Italiane checks a parcel out for delivery today every 10 minutes, any other every 30', async () => {
     expect(await checks('poste-italiane', '2026-09-09T10:50:00Z', '2026-09-09T11:00:30Z', 'out_for_delivery')).toBe(1);

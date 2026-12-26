@@ -1869,10 +1869,13 @@ export class TrackingRouter {
     const pacedDirect = new Set<string>();
     // When a carrier the parcel is not filed under may next be asked about its number, as epoch milliseconds: once its
     // minimum interval since the last ask, the router's (`paced_asks`) or a handoff probe's, has passed, zero when it
-    // sets none. The parcel's scheduled checks keep its carrier's interval (scheduledSyncDue in trackingSync.ts).
-    const askableAt = (carrier: string): number => carrier === declared ? 0
-      : Math.max(millis(state.paced_asks?.[carrier]), this.options.askedElsewhere?.(carrier, number) ?? 0)
-        + minimumInterval(carrier, parcel.current_stage === 'out_for_delivery');
+    // sets none. The parcel's scheduled checks keep its carrier's interval (scheduledSyncDue in trackingSync.ts). An
+    // interval over an hour is for them alone: a refresh by hand waits for none.
+    const askableAt = (carrier: string): number => {
+      const interval = minimumInterval(carrier, parcel.current_stage === 'out_for_delivery');
+      return carrier === declared || (this.options.refreshed && interval > HOUR) ? 0
+        : Math.max(millis(state.paced_asks?.[carrier]), this.options.askedElsewhere?.(carrier, number) ?? 0) + interval;
+    };
     // Those this check asked: the lookup that follows a carrier's recognition is part of the same ask.
     const askedNow = new Set<string>();
     const pacedOut = (carrier: string) => !askedNow.has(carrier) && askableAt(carrier) > now().getTime();

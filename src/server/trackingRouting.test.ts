@@ -1974,6 +1974,14 @@ describe('persistent tracking routing', () => {
         carrier_data: { routing: state({ discovered_carrier: 'poste-italiane', paced_asks: recent }) } }), false);
       expect(named.direct.mock.calls.map(([, carrier]) => carrier)).not.toContain('poste-italiane');
       expect(named.recognize).not.toHaveBeenCalled();
+      // An interval over an hour spaces the schedule's asks alone: a refresh by hand waits for none.
+      for (const [refreshed, asks] of [[false, []], [true, ['xyl-ships']]] as const) {
+        const spaced = setup(undefined, { refreshed });
+        spaced.universal.mockResolvedValue({ ...history(), discovered_carrier: 'xyl-ships' });
+        await spaced.router.fetch(parcel({ tracking_number: 'NUDE0000000001EX', carrier_data: { routing: state({
+          discovered_carrier: 'xyl-ships', paced_asks: { 'xyl-ships': '2026-09-10T11:30:00.000Z' } }) } }), false).catch(() => undefined);
+        expect(spaced.direct.mock.calls.map(([, carrier]) => carrier)).toEqual(asks);
+      }
       // The carrier the parcel is filed under keeps its own checks' cadence.
       const filed = setup();
       filed.direct.mockResolvedValue(directValue('poste-italiane'));

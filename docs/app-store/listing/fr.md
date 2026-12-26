@@ -39,7 +39,7 @@ EST-CE QUE JE SAURAI QUAND IL BOUGE ?
 Oui, avec ou sans compte. Connecte-toi pour choisir quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement à la livraison) et pour recevoir un e-mail à son arrivée.
 
 QUAND ARRIVERA-T-IL VRAIMENT ?
-Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.
+Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou « pas aujourd’hui ».
 
 FAUT-IL COLLER CHAQUE NUMÉRO ?
 Non. Connecte une fois Amazon, Temu, AliExpress, eBay ou Shein, et tes commandes s’ajoutent toutes seules. Tu t’identifies directement sur la page de la boutique, et Peek ne voit jamais ton mot de passe. Avec un compte, tu peux aussi transférer l’e-mail d’expédition à ton adresse Peek, ou laisser faire Claude, ChatGPT ou Gemini.

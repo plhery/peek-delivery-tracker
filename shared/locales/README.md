@@ -42,8 +42,10 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   happened takes the perfect (*Peek ha añadido*, not *añadió*), and *comprobar* its object (*Peek lo
   comprueba*). Settings are *Ajustes*; *Configuración* is Outlook's.
 - **Brazilian Portuguese** (`pt-br`) says *você*. The parcel is an *encomenda* with a *código
-  de rastreamento*, ready for *retirada* at a *ponto de retirada*; a scan is a *movimentação*,
-  a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*).
+  de rastreamento* (not *número*), ready for *retirada* at a *ponto de retirada* or in a *locker*; a scan is
+  a *movimentação*, a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*),
+  and its steps written ahead a *cronograma*, *registrado com antecedência*. A parcel *se move* or *se
+  movimenta*, never *se mexe*, and *saiu para entrega* on a *rota*. The reader *entra* and *exclui*.
   The postcode stays *código postal*, as the field takes any country's. *Ajustes* is Apple's
   Settings app, *Configurações* Peek's and Android's.
 - **Russian** says *вы*, lowercase mid-sentence; its past tense is plural and marks no gender. A

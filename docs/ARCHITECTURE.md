@@ -1087,6 +1087,9 @@ Key server modules:
     the next read's (`ShopReadKept.later`). How long a read of any shop took until its list
     showed, and the pages it opened and left closed for it, are counted
     (`shop-import-read-time`, by site).
+  - A package the shop says was delivered is added only as the reader picks it, and as delivered:
+    the apps mark it so (Marked as delivered, below) before their list shows it, since its
+    carrier may tell nothing of it any more.
   - Amazon's orders page says when a package goes back to it: by the link of its box to the
     return, else in words (`read.orders.returns`), and that it was delivered by a link too,
     where its words are in a language the rules don't know (`read.orders.overview.stage`). Such a package

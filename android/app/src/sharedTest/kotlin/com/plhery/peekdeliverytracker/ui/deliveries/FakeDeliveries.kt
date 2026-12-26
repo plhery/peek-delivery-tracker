@@ -632,6 +632,9 @@ class FakeDeliveries(
     /** The shop's site beside each addition: none for one the reader added themselves. */
     val shopSites = mutableListOf<String?>()
 
+    /** The numbers added as delivered, as their shop says. */
+    val addedDelivered = mutableListOf<String>()
+
     /** The sync status each added parcel comes back with, by its number: [SyncStatus.Pending], a carrier's to ask. */
     var addedStatus: (String) -> SyncStatus = { SyncStatus.Pending }
 
@@ -649,6 +652,7 @@ class FakeDeliveries(
         asTyped: Boolean,
         shopSite: String?,
         deliveryAddress: DeliveryAddress?,
+        delivered: Boolean,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
@@ -659,6 +663,7 @@ class FakeDeliveries(
         )
         carriersFrom += carrierFrom
         shopSites += shopSite
+        if (delivered) addedDelivered += trackingNumber
         if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
         val parcel = Parcel(
             id = addedId ?: UUID.randomUUID(), trackingNumber = CarrierCatalog.normalize(trackingNumber), label = label.trim(),

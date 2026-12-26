@@ -1258,10 +1258,12 @@ internal class ShopRead(
      * Adds [pick] of [order]: by its share link where the shop gave one Peek reads, under its own number where the rules
      * name the carrier that follows it (`shareCarrier`), else by its number, as a parcel, which takes the place of the
      * order [kept] waiting for it, named [label] (its items where none), and described as a parcel found in Peek is
-     * ([describe]); without either, an order. This device keeps what it became.
+     * ([describe]); without either, an order. One the reader picked that the shop says arrived is saved as delivered, as
+     * its carrier may tell nothing of it any more. This device keeps what it became.
      */
     private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null) {
         val name = label ?: shopLabel(pick, order, rules.name, source.localizer)
+        val arrived = kept == null && pick.arrived
         val number = pick.number
         val share = pick.share
         var triedAt: Instant? = null
@@ -1277,7 +1279,7 @@ internal class ShopRead(
                     paced(source) {
                         source.add(
                             found.number, name, found.carrier, trackingUrl = found.link, dpdPostcode = null, dpdPostcodeCountry = null,
-                            order = kept, shopSite = site.site,
+                            order = kept, shopSite = site.site, delivered = arrived,
                         )
                     }
                 } catch (error: DeliveryApiError.Service) {
@@ -1310,7 +1312,7 @@ internal class ShopRead(
         val parcel = paced(source) {
             source.add(
                 number, name, shopCarrier(number, pick.carrier), trackingUrl = null, dpdPostcode = null, dpdPostcodeCountry = null,
-                order = kept, shopSite = site.site,
+                order = kept, shopSite = site.site, delivered = arrived,
             )
         }
         keep(pick.key, parcel.id, triedAt = triedAt)

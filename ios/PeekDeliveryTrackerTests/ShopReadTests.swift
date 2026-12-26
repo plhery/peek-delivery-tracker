@@ -147,7 +147,7 @@ final class ShopReadTests: XCTestCase {
     /// A fake of ParcelStore's adding: what it was asked, and the parcels it answers, followed by the server unless
     /// `unsupported` names them.
     private final class Added {
-        var parcels: [(number: String, label: String, site: String, order: UUID?, url: String?, parcel: Parcel)] = []
+        var parcels: [(number: String, label: String, site: String, order: UUID?, url: String?, delivered: Bool, parcel: Parcel)] = []
         var orders: [ParcelOrder] = []
         var orderDetails: [ShopOrderDetails] = []
         var readings: [(UUID, ShopReadingRequest)] = []
@@ -178,14 +178,14 @@ final class ShopReadTests: XCTestCase {
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
-                add: { [self] number, label, carrier, site, order, url in
+                add: { [self] number, label, carrier, site, order, url, delivered in
                     if let addFailure { throw addFailure }
                     if url != nil, let linkFailure { throw linkFailure }
                     let parcel = Parcel(id: UUID(), trackingNumber: number, label: label, carrier: carrier,
                                         createdAt: "2026-12-13T10:00:00Z",
                                         syncStatus: unsupported.contains(number) ? .unsupported : .pending,
                                         notificationsMuted: false)
-                    parcels.append((number, label, site, order, url, parcel))
+                    parcels.append((number, label, site, order, url, delivered, parcel))
                     return parcel
                 },
                 keepOrder: { [self] label, details in
@@ -271,6 +271,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
         XCTAssertEqual(added.parcels.map(\.site), ["amazon.fr", "amazon.fr"])
         XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "2 items: Filtres à eau"])
+        XCTAssertEqual(added.parcels.map(\.delivered), [true, false], "The kettle arrived, the shop says")
         XCTAssertEqual(added.parcels.map(\.parcel.carrier)[1], .ups)
         // Only the parcel the server can't follow gets what its Track page said.
         XCTAssertEqual(added.readings.count, 1)
@@ -329,9 +330,9 @@ final class ShopReadTests: XCTestCase {
         var adder = added.adder
         let add = adder.add
         var steps: [String] = []
-        adder.add = { number, label, carrier, site, order, url in
+        adder.add = { number, label, carrier, site, order, url, delivered in
             steps.append("\(read.addingDone)/\(read.addingOf)")
-            return try await add(number, label, carrier, site, order, url)
+            return try await add(number, label, carrier, site, order, url, delivered)
         }
         let (count, failure) = await read.add(list, with: adder)
         XCTAssertNil(failure)

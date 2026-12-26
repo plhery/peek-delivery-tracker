@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.time.Duration
@@ -29,7 +30,9 @@ import java.time.Instant
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
@@ -165,6 +168,38 @@ class ShopGuestTests {
         assertEquals("amazon.fr", parcel.shop?.site)
         assertEquals(ShopId.Amazon, parcel.fromShop?.id)
         assertEquals("Amazon", store.parcels.single().fromShop?.name)
+    }
+
+    /**
+     * A package its shop says arrived is a guest's marked delivered from the first list that holds it; one whose carrier
+     * says how it ended, or that only the phone follows, is added as it is.
+     */
+    @Test
+    fun aPackageItsShopSaysArrivedIsAddedMarkedHere() = runTest {
+        for ((stage, sync, marked) in listOf(
+            Triple(null, SyncStatus.Ok, true),
+            Triple(TrackingStage.InTransit, SyncStatus.Ok, true),
+            Triple(TrackingStage.Returned, SyncStatus.Ok, false),
+            Triple(null, SyncStatus.Unsupported, false),
+        )) {
+            val id = UUID.randomUUID()
+            val scans = listOfNotNull(stage).map { TrackingEvent(id = UUID.randomUUID(), packageId = id, stage = it, description = "", occurredAt = "2026-10-02T08:00:00Z") }
+            val device = device(
+                client(lookup = { PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(id).copy(syncStatus = sync, trackingEvents = scans)) }),
+                backgroundScope,
+            )
+            val store = guestStore(device)
+            val shown = mutableListOf<Boolean>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { store.parcelsFlow.collect { list -> shown += list.map { it.isMarkedDelivered } } }
+
+            val parcel = store.add(
+                trackingNumber = "TESTPARCEL123789", label = "Kettle", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null,
+                shopSite = "amazon.fr", delivered = true,
+            )
+            assertEquals(marked, parcel.isMarkedDelivered)
+            assertEquals("The list never shows it otherwise", setOf(marked), shown.toSet())
+            assertEquals(marked, device.isMarkedDelivered("22222222222A"))
+        }
     }
 
     /** How a guest's Add ends is counted, with why it failed; what Import from shops adds has counts of its own. */

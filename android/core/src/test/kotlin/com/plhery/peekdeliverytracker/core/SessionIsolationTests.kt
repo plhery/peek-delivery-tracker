@@ -1669,6 +1669,44 @@ class SessionIsolationTests {
     }
 
     /**
+     * In an account, a package its shop says arrived is marked delivered as it is added, so the list never shows it on
+     * its way; where the mark can't be kept, it is added all the same.
+     */
+    @Test
+    fun aPackageItsShopSaysArrivedIsMarkedDeliveredAsItIsAdded() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        for (kept in listOf(true, false)) {
+            val store = store(session, transport)
+            val added = parcel()
+            val created = json(CreatePackageResponse.serializer(), CreatePackageResponse(parcel = added, jobIds = emptyList()))
+            val marked = json(Parcel.serializer(), added.copy(markedDeliveredAt = "2026-12-26T20:00:00Z"))
+            val asked = mutableListOf<String>()
+            transport.handler = { request ->
+                asked += "${request.method} ${request.path}"
+                when (request.method) {
+                    "POST" -> jsonResponse(201, created)
+                    "PUT" -> if (kept) jsonResponse(200, marked) else jsonResponse(503, "{}")
+                    else -> jsonResponse(200, "{}")
+                }
+            }
+            val shown = mutableListOf<Boolean>()
+            val watching = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                store.parcelsFlow.collect { list -> shown += list.map { it.isMarkedDelivered } }
+            }
+            val answered = store.add(
+                trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null,
+                shopSite = "amazon.fr", delivered = true,
+            )
+            assertEquals(listOf("POST /api/packages", "PUT /api/packages/${added.id.toString().uppercase()}/delivered"), asked.toList())
+            assertEquals(kept, answered.isMarkedDelivered)
+            assertEquals(setOf(kept), shown.toSet())
+            watching.cancel()
+        }
+    }
+
+    /**
      * In an account, a number added from Add takes the place of its start added from the same sign-in minutes before:
      * the server deletes that one before it answers (src/server/halfTypedParcels.ts). The list read after the add's
      * check drops it here, the widget with it, and the account's other device drops it at its next read.

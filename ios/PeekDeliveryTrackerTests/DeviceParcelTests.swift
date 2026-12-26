@@ -1,3 +1,4 @@
+import Combine
 import UserNotifications
 import XCTest
 @testable import PeekDeliveryTracker
@@ -5482,7 +5483,7 @@ final class DeviceParcelTests: XCTestCase {
 
         // A package of the site: looked up as from the shop, and the shop's.
         let adder = ShopRead.adder(store, client: client, pace: ShopLookupPace(sleep: { _ in XCTFail("No wait for one") }))
-        let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil)
+        let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil, false)
         XCTAssertEqual(lookups.map(\.addedBy), [.shop])
         XCTAssertEqual(lookups.map(\.shopSite), ["amazon.fr"])
         XCTAssertEqual(parcel.id, parcelID)
@@ -5925,6 +5926,35 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(device.list().first { $0.id == id }?.currentStage, .inTransit)
         try await device.refresh(all: true, only: id)
         XCTAssertEqual(calls.all.last, "read 22222222222A k")
+    }
+
+    /// A package its shop says arrived is a guest's marked delivered from the first list that holds it; one whose carrier
+    /// says how it ended, or that only this iPhone follows, is added as it is.
+    func testAPackageItsShopSaysArrivedIsAddedMarkedHere() async throws {
+        for (stage, sync, marked) in [(nil, .ok, true), (.inTransit, .ok, true), (.returned, .ok, false), (nil, .unsupported, false)]
+            as [(TrackingStage?, SyncStatus, Bool)] {
+            let transport = PostcodeTestURLProtocol.transport()
+            defer { transport.invalidateAndCancel() }
+            PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+            let id = UUID()
+            let answer = PublicLookupResponse(link: link("22222222222A"), key: key, package: package(id, stage: stage, sync: sync))
+            let device = DeviceParcels(client: client(Calls(), lookup: answer), storage: Memory())
+            let configuration = PostcodeTestURLProtocol.configuration
+            let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+            defer { session.forceSignOut() }
+            session.showWelcome()
+            let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                    device: device, deviceNotifications: quietNotifications())
+            var shown: [Bool] = []
+            let watching = store.$parcels.sink { shown += $0.map(\.isMarkedDelivered) }
+            defer { watching.cancel() }
+
+            let parcel = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Kettle", carrier: .dhl, trackingURL: nil,
+                                             dpdPostcode: nil, shopSite: "amazon.fr", delivered: true)
+            XCTAssertEqual(parcel.isMarkedDelivered, marked)
+            XCTAssertEqual(Set(shown), [marked], "The list never shows it otherwise")
+            XCTAssertEqual(device.markedDeliveredAt(linkID: "22222222222A") != nil, marked)
+        }
     }
 
     func testOnlyTheIPhonesOwnUpdatedLookupIsMarkedHere() throws {

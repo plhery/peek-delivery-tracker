@@ -783,6 +783,8 @@ data class ShopPick(
      * ([shopPickList]): only the reader adds it.
      */
     val deleted: Boolean = false,
+    /** The shop says it was delivered, not that it goes back alone: one the reader adds is saved as delivered. */
+    val arrived: Boolean = false,
 ) {
     enum class Kind {
         /** On its way: ticked. */
@@ -898,6 +900,7 @@ fun shopPickList(
                     items = items,
                     reading = read,
                     share = share,
+                    arrived = kind == ShopPick.Kind.Delivered && (reading.trackingStage ?: box.trackingStage) == TrackingStage.Delivered,
                 )
             }
         }

@@ -170,6 +170,8 @@ struct ShopPick: Equatable, Identifiable {
     /// Deleted from Peek after it was added (`ShopLinesLeft.gone`), or of an order that was before all of it arrived
     /// (`ShopReading.pickList`): only the reader adds it.
     var deleted = false
+    /// The shop says it was delivered, not that it goes back alone: one the reader adds is saved as delivered.
+    var arrived = false
 
     var id: String { key }
 
@@ -717,7 +719,8 @@ enum ShopReading {
                         key: box.key, kind: kind, index: index + 1, of: packages.count, carrier: reading.carrier,
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
                         status: words ?? reading.text ?? box.status, stage: over ? .delivered : reading.trackingStage,
-                        items: items, reading: read, share: share
+                        items: items, reading: read, share: share,
+                        arrived: kind == .delivered && (reading.trackingStage ?? box.trackingStage) == .delivered
                     )
                 }
             }

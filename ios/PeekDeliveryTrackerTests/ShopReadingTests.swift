@@ -256,12 +256,21 @@ final class ShopReadingTests: XCTestCase {
         let picks = list.delivered.flatMap(\.picks)
         XCTAssertEqual(picks.map(\.kind), [.delivered, .nothing])
         XCTAssertEqual(picks.map(\.stage), [.delivered, .delivered])
+        XCTAssertEqual(picks.map(\.arrived), [false, false], "Going back says nothing of its having arrived")
+        // One that arrived before it went back did, by its Track page, or by the orders page where that one says no stage.
+        for (stage, said) in [("delivered", nil), (nil, "delivered")] as [(String?, String?)] {
+            var (there, page) = (box, moving)
+            (there.stage, page.stage) = (said, stage)
+            let back = ShopReading.pickList(listing([there]), readings: [there.key: page], inPeek: [], shop: "Amazon")
+            XCTAssertEqual(back.delivered.flatMap(\.picks).map(\.arrived), [true])
+        }
         XCTAssertEqual(picks.map(\.status), ["Remboursement à réception de l’article", "Retourné"])
         XCTAssertEqual(ShopReading.automatic(list, seen: []).count, 0)
         // Its Track page alone may say so, where the orders page is in words Peek doesn't know.
         let said = ShopReading.pickList(listing([self.box(3)]), readings: [self.box(3).key: ShopReaderParcel(
             stage: "returned", text: "Retourné", number: "1Z999AA10123456784", carrier: "UPS")], inPeek: [], shop: "Amazon")
         XCTAssertEqual(said.delivered.flatMap(\.picks).map(\.kind), [.delivered])
+        XCTAssertEqual(said.delivered.flatMap(\.picks).map(\.arrived), [false])
         // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
         var refunded = self.box(4)
         (refunded.returned, refunded.returnText) = ("refunded", "Remboursement effectué")
@@ -479,6 +488,8 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(picks.count, 2)
         let kettle = picks[0]
         XCTAssertEqual(kettle.kind, .delivered)
+        XCTAssertTrue(kettle.arrived)
+        XCTAssertFalse(picks[1].arrived)
         XCTAssertTrue(kettle.byShop)
         XCTAssertEqual(kettle.number, "TBA312345678901")
         XCTAssertEqual(kettle.index, 1)

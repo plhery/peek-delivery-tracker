@@ -1072,6 +1072,7 @@ class ParcelStore(
      * `shopSite`: the shop's site Import from shops read the package on, which files the parcel under it, the account's
      * or a guest's lookup (`addedBy: shop`); a guest's parcel names its shop on this phone too.
      * `deliveryAddress`: what a carrier's own link is built from, in place of a link or a postcode ([CarrierAddressForm]).
+     * `delivered`: it arrived, as its shop says: the list first shows it marked delivered ([arrived]).
      */
     suspend fun add(
         trackingNumber: String,
@@ -1087,6 +1088,7 @@ class ParcelStore(
         asTyped: Boolean = false,
         shopSite: String? = null,
         deliveryAddress: DeliveryAddress? = null,
+        delivered: Boolean = false,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
@@ -1106,7 +1108,7 @@ class ParcelStore(
         )
         val parcel: Parcel
         if (isDemo) {
-            parcel = demo.add(request)
+            parcel = demo.add(request).let { if (delivered) arrived(it) else it }
         } else if (isGuest) {
             val taken = order?.let { orders?.onDevice(it) }
             var added = try {
@@ -1140,7 +1142,7 @@ class ParcelStore(
                     added
                 }
             }
-            parcel = added
+            parcel = if (delivered) arrived(added) else added
             // The lookups it took the place of, such as the start of its number typed before, leave the list with it.
             parcels = deviceList()
             // Its carrier answers in a moment: ask again soon.
@@ -1154,7 +1156,8 @@ class ParcelStore(
                 session.checkGeneration(generation)
             }
             val response = if (order != null) addOrderNumber(orders?.current(order) ?: order, request) else api.add(request)
-            parcel = response.parcel
+            session.checkGeneration(generation)
+            parcel = if (delivered) arrived(response.parcel) else response.parcel
             session.checkGeneration(generation)
             monitorJobs(response.jobIds)
             if (parcel.carrier == CarrierId.Unknown) readWhileChecking(response.jobIds)
@@ -1753,14 +1756,33 @@ class ParcelStore(
      */
     suspend fun setMarkedDelivered(parcel: Parcel, marked: Boolean) {
         val generation = session.generation
-        val updated = when {
-            isGuest -> device.setMarkedDelivered(parcel.id, marked)
-            isDemo -> demo.setMarkedDelivered(parcel.id, marked)
-            marked -> api.markDelivered(parcel.id)
-            else -> api.unmarkDelivered(parcel.id)
-        }
+        val updated = keepMark(parcel, marked)
         session.checkGeneration(generation)
         upsert(updated)
+    }
+
+    /** Writes the mark where the parcel is kept, and answers the parcel with it. */
+    private suspend fun keepMark(parcel: Parcel, marked: Boolean): Parcel = when {
+        isGuest -> device.setMarkedDelivered(parcel.id, marked)
+        isDemo -> demo.setMarkedDelivered(parcel.id, marked)
+        marked -> api.markDelivered(parcel.id)
+        else -> api.unmarkDelivered(parcel.id)
+    }
+
+    /**
+     * A parcel just added that its shop says arrived, marked delivered before the list shows it: its carrier may tell
+     * nothing of it any more, and what the carrier does tell later takes the mark's place. As it is where its scans say
+     * how it ended, where only this phone follows it, with the shop's own word, or where the mark can't be kept.
+     */
+    private suspend fun arrived(parcel: Parcel): Parcel {
+        if (parcel.syncStatus == SyncStatus.Unsupported || parcel.carrierEvent?.stage?.isFinal == true) return parcel
+        return try {
+            keepMark(parcel, true)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            parcel
+        }
     }
 
     /** Switches the delivery email off, or back on, for this parcel only. */

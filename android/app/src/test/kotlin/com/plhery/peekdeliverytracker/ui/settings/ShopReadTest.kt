@@ -758,6 +758,7 @@ class ShopReadTest {
         tap(SHOP_READ_ALL)
         press(SHOP_READ_ADD)
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER, LAMP_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals("The shop says the lamp arrived", listOf(LAMP_NUMBER), source.addedDelivered)
         assertFalse(exists(SHOP_READ))
         // Peek follows the lamp, the last added, as delivered; the next read opens no Track page for it.
         val lampParcel = source.parcels.value.last()

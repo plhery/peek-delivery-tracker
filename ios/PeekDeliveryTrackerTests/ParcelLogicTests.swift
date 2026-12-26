@@ -8630,6 +8630,41 @@ extension SessionIsolationTests {
         XCTAssertNil(store.errorMessage)
     }
 
+    /// In an account, a package its shop says arrived is marked delivered as it is added, so the list never shows it on
+    /// its way; where the mark can't be kept, it is added all the same.
+    @MainActor func testAPackageItsShopSaysArrivedIsMarkedDeliveredAsItIsAdded() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        for kept in [true, false] {
+            let store = self.store(session, transport)
+            let added = parcel()
+            var marked = added
+            marked.markedDeliveredAt = "2026-12-26T20:00:00Z"
+            let created = try JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: added, jobIDs: []))
+            let answer = try JSONEncoder.deliveryTracker.encode(marked)
+            nonisolated(unsafe) var asked: [String] = []
+            SessionTestURLProtocol.handler = { request, callback in
+                asked.append("\(request.httpMethod ?? "") \(request.url?.path ?? "")")
+                switch request.httpMethod {
+                case "POST": callback(.success((201, created)))
+                case "PUT": callback(.success(kept ? (200, answer) : (503, Data("{}".utf8))))
+                default: callback(.success((200, Data("{}".utf8))))
+                }
+            }
+            var shown: [Bool] = []
+            let watching = store.$parcels.sink { shown += $0.map(\.isMarkedDelivered) }
+            defer { watching.cancel() }
+            let answered = try await store.add(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, trackingURL: nil,
+                                               dpdPostcode: nil, shopSite: "amazon.fr", delivered: true)
+            XCTAssertEqual(asked, ["POST /api/packages", "PUT /api/packages/\(added.id.uuidString)/delivered"])
+            XCTAssertEqual(answered.isMarkedDelivered, kept)
+            XCTAssertEqual(Set(shown), [kept])
+        }
+    }
+
     /// In an account, a number added from Add takes the place of its start added from the same sign-in minutes before:
     /// the server deletes that one before it answers (src/server/halfTypedParcels.ts). The list read after the add's
     /// check drops it here, the widget with it, and the account's other device drops it at its next read.

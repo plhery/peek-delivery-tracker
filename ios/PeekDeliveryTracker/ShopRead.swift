@@ -1032,9 +1032,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     struct Adder {
         /// Adds a parcel of the shop's site: the number, its name, its carrier and the site, and the link the carrier
         /// tracks it by where it needs one; in place of the order kept without a number (`order`) where it is that
-        /// order's.
+        /// order's; saved as delivered where the shop says it arrived (`delivered`).
         var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?,
-                             _ trackingURL: String?) async throws -> Parcel
+                             _ trackingURL: String?, _ delivered: Bool) async throws -> Parcel
         /// Keeps an order without a number yet, by its name, with its shop, day and stage, and answers it.
         var keepOrder: @MainActor (_ label: String, _ details: ShopOrderDetails) async throws -> ParcelOrder
         /// What the phone read on the Track page of a parcel the server can't follow, or the carrier's number of one it
@@ -1083,10 +1083,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?, pace: ShopLookupPace? = nil) -> Adder {
         let pace = pace ?? .shared
         return Adder(
-            add: { [parcels] number, label, carrier, site, order, trackingURL in
+            add: { [parcels] number, label, carrier, site, order, trackingURL, delivered in
                 let add = {
                     try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: trackingURL,
-                                          dpdPostcode: nil, orderID: order, shopSite: site)
+                                          dpdPostcode: nil, orderID: order, shopSite: site, delivered: delivered)
                 }
                 return parcels.isGuest ? try await pace.run(add) : try await add()
             },
@@ -1180,14 +1180,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// Adds `pick` of `order`: by its share link where the shop gave one Peek reads, under its own number where the rules
     /// name the carrier that follows it (`shareCarrier`), else by its number, as a parcel, which takes the place of the
     /// order `kept` waiting for it, named `label` (its items where none), and described as a parcel found in Peek is
-    /// (`describe`); without either, an order. This device keeps what it became.
+    /// (`describe`); without either, an order. One the reader picked that the shop says arrived is saved as delivered,
+    /// as its carrier may tell nothing of it any more. This device keeps what it became.
     private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String? = nil,
                         kept: UUID? = nil) async throws {
         let name = label ?? ShopReading.label(pick, in: order, shop: rules.name)
+        let arrived = kept == nil && pick.arrived
         var triedAt: Date?
         if let share = pick.share, let number = pick.number, let carrier = rules.shareCarrier {
             do {
-                let parcel = try await adder.add(number, name, CarrierID(rawValue: carrier), site.site, kept, share)
+                let parcel = try await adder.add(number, name, CarrierID(rawValue: carrier), site.site, kept, share, arrived)
                 keep(pick.key, parcel.id, linkedAt: readAt)
                 adder.shared(site.site)
                 await describe(parcel, pick.key, adder)
@@ -1200,7 +1202,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         } else if let share = pick.share {
             if let found = await adder.link(share) {
                 let parcel = try await adder.add(found.trackingNumber, name, found.carrier ?? .amazonOrder, site.site, kept,
-                                                 found.trackingURL)
+                                                 found.trackingURL, arrived)
                 keep(pick.key, parcel.id)
                 adder.shared(site.site)
                 await describe(parcel, pick.key, adder)
@@ -1216,7 +1218,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             became[pick.key] = ShopImport(order: order.id)
             return
         }
-        let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept, nil)
+        let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept, nil, arrived)
         keep(pick.key, parcel.id, triedAt: triedAt)
         await describe(parcel, pick.key, adder)
         guard parcel.syncStatus == .unsupported,

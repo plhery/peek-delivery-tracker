@@ -1201,7 +1201,8 @@ final class ParcelStore: ObservableObject {
     /// recognises (`CarrierCatalog.readTrackingInput`) goes as typed, trimmed, its case kept, as the web sends every
     /// number: the server reads its case. `shopSite`: a package Import from shops read on that site of the reader's
     /// account, which the server files as the shop's. `deliveryAddress`: what a carrier's own link is built from, in
-    /// place of a link or a postcode (`CarrierAddressForm`).
+    /// place of a link or a postcode (`CarrierAddressForm`). `delivered`: it arrived, as its shop says: the list first
+    /// shows it marked delivered (`arrived`).
     @discardableResult
     func add(
         trackingNumber: String,
@@ -1216,7 +1217,8 @@ final class ParcelStore: ObservableObject {
         orderID: UUID? = nil,
         carrierFrom: CreatePackageRequestCarrierFrom? = nil,
         asTyped: Bool = false,
-        shopSite: String? = nil
+        shopSite: String? = nil,
+        delivered: Bool = false
     ) async throws -> Parcel {
         let generation = session.generation
         let request = CreatePackageRequest(
@@ -1238,7 +1240,8 @@ final class ParcelStore: ObservableObject {
         )
         let parcel: Parcel
         if isDemo {
-            parcel = try demo.add(request)
+            let added = try demo.add(request)
+            parcel = delivered ? await arrived(added) : added
         } else if isGuest {
             let order = orderID.flatMap { id in orders.first { $0.id == id } }
             var added: Parcel
@@ -1262,7 +1265,7 @@ final class ParcelStore: ObservableObject {
             // A package read on a shop's site is that shop's, as the server files an account's.
             if let shopSite, added.fromShop == nil, let taken = try? device.setShop(id: added.id, shop: shopSite) { added = taken }
             if let order { added = numbered(added, from: order) }
-            parcel = added
+            parcel = delivered ? await arrived(added) : added
             // A lookup can take others' places, such as the start of its number looked up a minute before.
             parcels = deviceList()
             // Its carrier answers in a moment: ask again soon.
@@ -1278,7 +1281,8 @@ final class ParcelStore: ObservableObject {
             // An order's number turns the order into this parcel, which takes its name and note.
             let orderID = orderID.map { movedOrders[$0] ?? $0 }
             let response = if let orderID { try await addNumber(toOrder: orderID, request) } else { try await api.add(request) }
-            parcel = response.package
+            try session.checkGeneration(generation)
+            parcel = delivered ? await arrived(response.package) : response.package
             try session.checkGeneration(generation)
             monitorJobs(response.jobIDs)
             if parcel.carrier == .unknown { readWhileChecking(response.jobIDs) }
@@ -2007,11 +2011,24 @@ final class ParcelStore: ObservableObject {
     /// at once. A guest's mark stays on this iPhone, beside the link.
     func setMarkedDelivered(_ parcel: Parcel, _ marked: Bool) async throws {
         let generation = session.generation
-        let updated = isDemo ? try demo.setMarkedDelivered(id: parcel.id, marked)
-            : isGuest ? try device.setMarkedDelivered(id: parcel.id, marked)
-            : marked ? try await api.markDelivered(id: parcel.id) : try await api.unmarkDelivered(id: parcel.id)
+        let updated = try await keepMark(parcel, marked)
         try session.checkGeneration(generation)
         upsert(updated)
+    }
+
+    /// Writes the mark where the parcel is kept, and answers the parcel with it.
+    private func keepMark(_ parcel: Parcel, _ marked: Bool) async throws -> Parcel {
+        isDemo ? try demo.setMarkedDelivered(id: parcel.id, marked)
+            : isGuest ? try device.setMarkedDelivered(id: parcel.id, marked)
+            : marked ? try await api.markDelivered(id: parcel.id) : try await api.unmarkDelivered(id: parcel.id)
+    }
+
+    /// A parcel just added that its shop says arrived, marked delivered before the list shows it: its carrier may tell
+    /// nothing of it any more, and what the carrier does tell later takes the mark's place. As it is where its scans say
+    /// how it ended, where only this device follows it, with the shop's own word, or where the mark can't be kept.
+    private func arrived(_ parcel: Parcel) async -> Parcel {
+        guard parcel.syncStatus != .unsupported, parcel.currentScan?.stage.isFinal != true else { return parcel }
+        return (try? await keepMark(parcel, true)) ?? parcel
     }
 
     func restore(_ parcel: Parcel) async throws {

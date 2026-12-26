@@ -301,6 +301,8 @@ class ShopReadingTests {
 
         val (kettle, filters) = list.onTheWay.first().picks
         assertEquals(ShopPick.Kind.Delivered, kettle.kind)
+        assertTrue(kettle.arrived)
+        assertFalse(filters.arrived)
         assertTrue(kettle.byShop)
         assertEquals("TBA312345678901", kettle.number)
         assertEquals(1 to 2, kettle.index to kettle.of)
@@ -844,14 +846,20 @@ class ShopReadingTests {
         val picks = list.delivered.flatMap { it.picks }
         assertEquals(listOf(ShopPick.Kind.Delivered, ShopPick.Kind.Nothing), picks.map { it.kind })
         assertEquals(listOf(TrackingStage.Delivered, TrackingStage.Delivered), picks.map { it.stage })
+        assertEquals("Going back says nothing of its having arrived", listOf(false, false), picks.map { it.arrived })
+        // One that arrived before it went back did, by its Track page, or by the orders page where that one says no stage.
+        for ((page, orders) in listOf("delivered" to null, null to "delivered")) {
+            val back = shopPickList(listing(box.copy(stage = orders)), mapOf(box.key to moving.copy(stage = page)), emptySet(), "Amazon")
+            assertEquals(listOf(true), back.delivered.flatMap { it.picks }.map { it.arrived })
+        }
         assertEquals(listOf(words, "Retourné"), picks.map { it.status })
         assertTrue(shopAutomatic(list, emptySet()).isEmpty())
         // Its Track page alone may say so, where the orders page is in words Peek doesn't know.
         val third = box(3)
         val said = ShopReaderParcel(stage = "returned", text = "Retourné", number = "1Z999AA10123456784", carrier = "UPS")
         assertEquals(
-            listOf(ShopPick.Kind.Delivered),
-            shopPickList(listing(third), mapOf(third.key to said), emptySet(), "Amazon").delivered.flatMap { it.picks }.map { it.kind },
+            listOf(ShopPick.Kind.Delivered to false),
+            shopPickList(listing(third), mapOf(third.key to said), emptySet(), "Amazon").delivered.flatMap { it.picks }.map { it.kind to it.arrived },
         )
         // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
         val refunded = box(4).copy(returned = "refunded", returnText = "Remboursement effectué")

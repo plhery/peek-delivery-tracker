@@ -1864,7 +1864,7 @@
   "shopImport.addedLine.one": "Peek ha aggiunto {{count}} pacco da {{shop}}",
   "shopImport.addedLine.few": "Peek ha aggiunto {{count}} pacchi da {{shop}}",
   "shopImport.addedLine.many": "Peek ha aggiunto {{count}} pacchi da {{shop}}",
-  "shopImport.bg.addedOne": "{{name}} è in arrivo",
+  "shopImport.bg.addedOne": "{{name}}: in arrivo",
   "shopImport.bg.addedOne.carrier": "Da {{shop}}, con {{carrier}}.",
   "shopImport.bg.addedOne.shop": "Da {{shop}}.",
   "shopImport.bg.newParcels.one": "{{count}} nuovo pacco da {{shop}}",

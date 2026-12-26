@@ -46,7 +46,7 @@ import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
 import { ShopStoppedLine } from '../../components/ShopStoppedNotice';
 import { ShopBadge } from '../../components/ShopBadge';
 import { fromShop, type FromShop } from '../../lib/shops';
-import { currentStage, isDelivered, isFinal, returnInProgress, wasSentBack } from '../../lib/stages';
+import { currentStage, goesToPickupPoint, isDelivered, isFinal, returnInProgress, wasSentBack } from '../../lib/stages';
 import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
 import { REFRESH_MESSAGES, refreshOutcome, type RefreshOutcome } from '../../lib/userMessages';
 import type { ParcelWithEvents } from '../../types';
@@ -323,7 +323,7 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
       {!arrived && <CardFlag parcel={parcel} />}
     </span>
     {/* The headline already says how far the parcel is. */}
-    <div className="door-nextup__progress" aria-hidden="true"><ProgressTrack stage={stage} returning={returnInProgress(parcel)} sentBack={wasSentBack(parcel)} /></div>
+    <div className="door-nextup__progress" aria-hidden="true"><ProgressTrack stage={stage} returning={returnInProgress(parcel)} sentBack={wasSentBack(parcel)} toPoint={goesToPickupPoint(parcel)} /></div>
   </a></Swipeable>;
 }
 

@@ -958,6 +958,8 @@
   "stage.in_transit": "Em trânsito",
   "stage.out_for_delivery": "Em distribuição",
   "status.outForDeliveryOn": "Saiu para distribuição {{when}}",
+  "stage.to_pickup_point": "A caminho do ponto de levantamento",
+  "status.toPickupPointOn": "Saiu para o ponto de levantamento {{when}}",
   "stage.pending": "Adicionada ao seguimento",
   "stage.ready_for_pickup": "Pronta para levantamento",
   "stage.registered": "Etiqueta criada",

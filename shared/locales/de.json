@@ -958,6 +958,8 @@
   "stage.in_transit": "Unterwegs",
   "stage.out_for_delivery": "In Zustellung",
   "status.outForDeliveryOn": "In Zustellung {{when}}",
+  "stage.to_pickup_point": "Unterwegs zur Abholstelle",
+  "status.toPickupPointOn": "Unterwegs zur Abholstelle {{when}}",
   "stage.pending": "Zum Tracking hinzugefügt",
   "stage.ready_for_pickup": "Abholbereit",
   "stage.registered": "Etikett erstellt",

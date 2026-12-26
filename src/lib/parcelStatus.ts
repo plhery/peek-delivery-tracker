@@ -1,7 +1,7 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, Parcel, ParcelWithEvents, PlannedEvent } from '../types';
-import { currentEvent, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
+import { currentEvent, goesToPickupPoint, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
 import { openDeliveryRequest } from './deliveryRequest';
 import type { ParcelAttention } from './parcelPriority';
@@ -327,6 +327,7 @@ export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStat
 
   if (wasSentBack(parcel)) return { label: 'Sent back', tone: 'warn', syncing: false };
   if (returnInProgress(parcel)) return { label: 'Return in progress', tone: 'warn', syncing: false };
+  if (goesToPickupPoint(parcel)) return { label: 'On its way to the pickup point', tone: 'ok', syncing: false };
   const meta = current ? stageMeta(current.stage) : null;
   return {
     label: meta?.label ?? 'Waiting for the carrier',
@@ -364,6 +365,7 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
   }
   if (wasSentBack(parcel)) return 'stage.sent_back';
   if (returnInProgress(parcel)) return 'stage.returning';
+  if (goesToPickupPoint(parcel)) return 'stage.to_pickup_point';
   return current ? (`stage.${current.stage}` as MessageKey) : 'status.unannounced';
 }
 
@@ -378,9 +380,14 @@ export function roundOverDay(parcel: ParcelWithEvents, now = Date.now()): Date |
   return Number.isFinite(ends) && now >= ends ? scanDate(current)?.date ?? null : null;
 }
 
+/** What the status line says of a round, and once it is over: to the door, or to a pickup point (`goesToPickupPoint`). */
+const ROUND_OVER: Readonly<Partial<Record<MessageKey, MessageKey>>> = {
+  'stage.out_for_delivery': 'status.outForDeliveryOn', 'stage.to_pickup_point': 'status.toPickupPointOn',
+};
+
 /** Whether the status line names the day of a delivery round that is over (`roundOverDay`): "Out for delivery on Fri 4 Dec". */
 export function parcelRoundOver(parcel: ParcelWithEvents, now = Date.now()): boolean {
-  return parcelDisplayStatusKey(parcel) === 'stage.out_for_delivery' && roundOverDay(parcel, now) !== null;
+  return ROUND_OVER[parcelDisplayStatusKey(parcel)] !== undefined && roundOverDay(parcel, now) !== null;
 }
 
 /**
@@ -388,8 +395,9 @@ export function parcelRoundOver(parcel: ParcelWithEvents, now = Date.now()): boo
  */
 export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale?: string, languageTag?: string, now = Date.now()): string {
   const key = parcelDisplayStatusKey(parcel);
-  const roundDay = key === 'stage.out_for_delivery' && languageTag ? roundOverDay(parcel, now) : null;
-  if (roundDay) return t('status.outForDeliveryOn', { when: localizedDatePhrase(localizedDeliveryDate(roundDay, t, languageTag!, now), t) });
+  const over = ROUND_OVER[key];
+  const roundDay = over && languageTag ? roundOverDay(parcel, now) : null;
+  if (over && roundDay) return t(over, { when: localizedDatePhrase(localizedDeliveryDate(roundDay, t, languageTag!, now), t) });
   const named = key === 'status.waitingFor' ? awaitedCarrier(parcel) : null;
   return named ? t(key, { carrier: carrierInfo(named, locale).name }) : t(key);
 }

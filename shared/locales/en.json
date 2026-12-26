@@ -958,6 +958,8 @@
   "stage.in_transit": "In transit",
   "stage.out_for_delivery": "Out for delivery",
   "status.outForDeliveryOn": "Out for delivery {{when}}",
+  "stage.to_pickup_point": "On its way to the pickup point",
+  "status.toPickupPointOn": "Left for the pickup point {{when}}",
   "stage.pending": "Added to tracking",
   "stage.ready_for_pickup": "Ready for pickup",
   "stage.registered": "Label created",

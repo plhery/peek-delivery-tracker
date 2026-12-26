@@ -771,6 +771,8 @@ export function publicParcelResponse(
       // Nor when its round was over.
       ...(!wrapped && typeof row.delivery_round_ends_at === 'string' ? { delivery_round_ends_at: row.delivery_round_ends_at } : {}),
       ...(!wrapped && typeof row.delivery_round_over_at === 'string' ? { delivery_round_over_at: row.delivery_round_over_at } : {}),
+      // Nor where that round goes.
+      ...(!wrapped && row.round_to_pickup_point === true ? { round_to_pickup_point: true } : {}),
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
       // Nor what its carrier waits for. Only the parcel's owner gets the page to answer on.

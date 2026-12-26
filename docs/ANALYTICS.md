@@ -109,6 +109,9 @@ are virtual names, never real URLs.
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
+  One whose carrier says that its round goes to a pickup point ("On its way to the pickup point") counts
+  `parcel-to-point-shown` the same way. The dashboard's table of that name counts, per platform, the sessions that then
+  opened the carrier's link or help page, or said "never came".
   A parcel at a pickup point whose card or page names its last day to collect ("Collect by Mon 28 Dec") counts
   `parcel-collect-by-shown` the same way. The dashboard's "Last day to collect" row counts, per platform, the
   sessions that then opened the way there or copied the address.

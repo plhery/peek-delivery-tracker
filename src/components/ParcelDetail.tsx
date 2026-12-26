@@ -72,7 +72,7 @@ import {
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, lookStage, returnInProgress, returnStart, returnTold, wasSentBack } from '../lib/stages';
+import { awaitingHandover, currentEvent, goesToPickupPoint, heldReturn, isFinal, lookStage, returnInProgress, returnStart, returnTold, wasSentBack } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -973,7 +973,7 @@ export function ParcelDetail({
         )}
         {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
-        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} sentBack={wasSentBack(parcel)} /></div>
+        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} sentBack={wasSentBack(parcel)} toPoint={goesToPickupPoint(parcel)} /></div>
       </section>
       {question && <div className="detail__quiet"><CarrierQuestion question={question} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
         note={question.kind === 'none' ? t('link.unknown.noFit') : unfoundForAWeek(parcel) ? t('link.unknown.week') : undefined}

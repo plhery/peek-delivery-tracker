@@ -958,6 +958,8 @@
   "stage.in_transit": "运输中",
   "stage.out_for_delivery": "派送中",
   "status.outForDeliveryOn": "{{when}}开始派送",
+  "stage.to_pickup_point": "正运往取件点",
+  "status.toPickupPointOn": "{{when}}已发往取件点",
   "stage.pending": "已加入跟踪",
   "stage.ready_for_pickup": "待取件",
   "stage.registered": "已生成面单",

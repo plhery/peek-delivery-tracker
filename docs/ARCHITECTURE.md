@@ -1942,6 +1942,11 @@ number, which no carrier tracks.
   active list nor how often it is checked. A second scan that only says it again sends no notification. A scan of theirs
   that does say the sender has it reads "Returned to sender": such a carrier then comes off the scraper's list
   ([`sentBack.ts`](../src/server/sentBack.ts)).
+- **A round to a pickup point**: a parcel out for delivery is served with `round_to_pickup_point` while its carrier's own scan
+  or answer says that the round goes to a shop or a locker. The web and the notification then say "On its way to the pickup
+  point" in place of "Out for delivery"; its stage, its place among the parcels and how often it is checked stay the same. A
+  carrier that takes every parcel to a shop without saying so, or words that leave the way open, say "Out for delivery", as
+  does the next day's round until it says so itself ([`roundToPoint.ts`](../src/server/roundToPoint.ts)).
 - **A detail its carrier needs**: a parcel without a scan whose carrier shows nothing before its owner gives the delivery
   postcode (`routing.input_needed`) or the last digits of a phone (the catalog's `phoneDigits`) is served with `needs_detail`:
   the web, the apps and the assistants say "Delivery postcode needed" or "Phone digits needed" as its status, in place of

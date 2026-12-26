@@ -1618,7 +1618,22 @@ describe('notification reads', () => {
     await expect(end({ current_stage: 'returned', return_held: true })).resolves.toBeUndefined();
     await expect(end({ current_stage: 'in_transit' })).resolves.toBeUndefined();
     expect(new URL(`https://database.example${String(request.mock.calls[1]![0])}`).searchParams.get('select'))
-      .toContain('parcel:packages(carrier,current_stage,return_held:carrier_data->return_held)');
+      .toContain('parcel:packages(carrier,current_stage,return_held:carrier_data->return_held,pickup_point:carrier_data->>pickup_point)');
+  });
+
+  it('reads of each recent scan whether its carrier says that its round goes to a shop or a locker', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request');
+    const toPoint = async (scan: object, parcel: object) => {
+      request.mockReset().mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: 'scan', stage: 'out_for_delivery', occurred_at: '2026-09-09T14:16:00Z', ...scan, parcel }]);
+      return (await client.recentScans(['package-1'])).get('package-1')?.[0]?.toPoint;
+    };
+    const evri = { provider_event_id: 'evri-uk:a', description: 'Delivery update' };
+    await expect(toPoint({ ...evri, provider_code: '3/DELIVERING_TO_PARCELSHOP' }, { carrier: 'evri-uk' })).resolves.toBe(true);
+    await expect(toPoint({ ...evri, provider_code: '3/OUT_FOR_DELIVERY' }, { carrier: 'evri-uk' })).resolves.toBeUndefined();
+    const packeta = { provider_event_id: 'packeta:a', description: 'Your parcel is on its way to you.' };
+    await expect(toPoint(packeta, { carrier: 'packeta', pickup_point: 'Example Kiosk' })).resolves.toBe(true);
+    await expect(toPoint(packeta, { carrier: 'packeta', pickup_point: null })).resolves.toBeUndefined();
   });
 
   it('names the common scan a recent row is, one stored before the carrier was known as the parcel\'s carrier\'s', async () => {

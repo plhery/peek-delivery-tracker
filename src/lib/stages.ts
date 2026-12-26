@@ -341,6 +341,14 @@ export function wasSentBack(parcel: ParcelWithEvents): boolean {
 }
 
 /**
+ * Whether the round the parcel is out on goes to a shop or a locker, as its carrier says (`roundToPickupPoint`): the apps
+ * say "On its way to the pickup point" in place of "Out for delivery". Its stage stays out for delivery.
+ */
+export function goesToPickupPoint(parcel: ParcelWithEvents): boolean {
+  return parcel.roundToPickupPoint === true && parcelStage(parcel) === 'out_for_delivery' && !returnInProgress(parcel);
+}
+
+/**
  * Whether an answer names a last day to collect the parcel or a return its page did not show, which can come with no new
  * scan. Neither ending is news: the day has passed, or the parcel is back, which its scan says.
  */

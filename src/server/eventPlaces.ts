@@ -25,6 +25,7 @@ import { deliveryToday } from './trackingSync';
 import { deliveryRequest } from './deliveryRequest';
 import { deliveryRound } from './deliveryRound';
 import { returnScan } from './returnInProgress';
+import { roundToPoint } from './roundToPoint';
 import { neededDetail } from './neededDetail';
 import { servedSentBack } from './sentBack';
 import { PRIVATE_PLACE, PRIVATE_WORDS } from './privateDetails';
@@ -853,7 +854,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * the apps head it with (stageNotices.ts). A parcel whose carrier's
  * site is down says so (`carrier_outage`, carrierOutages.ts, without the link it was given where `storedLink` is false), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
- * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), one waiting at a pickup point names the last
+ * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts) and whether its carrier says it goes to a shop or a
+ * locker (`round_to_pickup_point`, roundToPoint.ts), one waiting at a pickup point names the last
  * day to collect it where its carrier states one (`pickup_deadline`, collectBy.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
  * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
@@ -896,6 +898,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const planned = back ? [] : placedSteps(row, servedPlannedSteps(answered, shown));
   const passed = marked || back ? null : passedEstimateDay(row, served);
   const round = marked || back ? null : deliveryRound(row, served);
+  const toPoint = !marked && !back && !sentBack && roundToPoint(row, served, shown);
   const lastDay = marked || back ? null : shownLastDay(row, served, deliveryToday(row, new Date()));
   const request = marked || back || sentBack ? null : deliveryRequest(row, served, shown);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
@@ -903,12 +906,12 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !request && !back && !sentBack && !needed && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !request && !back && !sentBack && !needed && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},
-    ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {},
+    ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...toPoint ? { round_to_pickup_point: true } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...request ? { delivery_request: request as unknown as JsonObject } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
     ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }

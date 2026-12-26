@@ -165489,6 +165489,7 @@ export interface ApiPackageRow {
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;
   "sent_back"?: boolean;
+  "round_to_pickup_point"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -166089,6 +166090,7 @@ export interface ApiPublicPackage {
   "latest_notice"?: string;
   "needs_detail"?: ApiNeededDetail;
   "sent_back"?: boolean;
+  "round_to_pickup_point"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;

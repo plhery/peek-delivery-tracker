@@ -95,7 +95,7 @@ describe('the card a parcel’s page is sent with', () => {
     expect(JSON.stringify(props.sentCard)).not.toMatch(PRIVATE);
     expect(Object.keys(props.sentCard!).sort()).toEqual(['faces', 'locale']);
     for (const face of props.sentCard!.faces) expect(Object.keys(face).sort()).toEqual([
-      'carrier', 'changed', 'delivery', 'detail', 'detailMuted', 'flag', 'headline', 'notes', 'outage', 'phone', 'readers', 'returning', 'sentBack', 'shared', 'stage', 'wide', 'written',
+      'carrier', 'changed', 'delivery', 'detail', 'detailMuted', 'flag', 'headline', 'notes', 'outage', 'phone', 'readers', 'returning', 'sentBack', 'shared', 'stage', 'toPoint', 'wide', 'written',
     ]);
     // The rest of the page's data is what every address gets, but for the link's own id.
     found.mockResolvedValue(null);

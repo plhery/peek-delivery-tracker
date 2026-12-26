@@ -127,6 +127,11 @@ export interface Parcel {
    */
   sentBack?: boolean;
   /**
+   * The round the parcel is out on goes to a shop or a locker, as its carrier says (`round_to_pickup_point`,
+   * roundToPoint.ts): the apps say "On its way to the pickup point" (`goesToPickupPoint`, stages.ts).
+   */
+  roundToPickupPoint?: boolean;
+  /**
    * What its carrier needs from the parcel's owner before the parcel can show a first scan (served `needs_detail`,
    * neededDetail.ts): the apps say so as its status.
    */

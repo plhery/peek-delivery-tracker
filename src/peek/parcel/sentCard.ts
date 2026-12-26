@@ -3,7 +3,7 @@ import type { Locale } from '../../lib/locale';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { attentionLabel, autoChangeLine } from '../../lib/parcelStatus';
 import { readerClock } from '../../lib/readerClock';
-import { returnInProgress, wasSentBack } from '../../lib/stages';
+import { goesToPickupPoint, returnInProgress, wasSentBack } from '../../lib/stages';
 import type { Stage } from '../../types';
 import { sentCardReader } from '../earlyRead';
 import { firstCheckLanded, type ParcelLinkView } from '../linkModel';
@@ -24,6 +24,7 @@ export interface SentFace {
   written: Stage | null;
   returning: boolean;
   sentBack: boolean;
+  toPoint: boolean;
   headline: string;
   detail: SentLine | null;
   detailMuted: boolean;
@@ -89,7 +90,7 @@ function faceAt(view: ParcelLinkView, minutes: number, wording: SentWording): Om
   const { parcel } = view;
   return {
     carrier: only(card.displayed), delivery: card.delivering && only(card.delivering),
-    stage: card.stage, written: card.writtenStep?.stage ?? null, returning: returnInProgress(parcel), sentBack: wasSentBack(parcel),
+    stage: card.stage, written: card.writtenStep?.stage ?? null, returning: returnInProgress(parcel), sentBack: wasSentBack(parcel), toPoint: goesToPickupPoint(parcel),
     headline: card.headline, detail: card.detail && wording.doubted() ? { shape: shapeOf(card.detail) } : card.detail, detailMuted: !!card.passedDay,
     notes: card.notes, changed: autoChangeLine(parcel, t, locale, wording.now),
     flag: card.outageFlag || !card.flag ? null : { reason: card.flag, words: attentionLabel(card.flag, seen.parcel, t, languageTag, now) }, outage: card.outageFlag,

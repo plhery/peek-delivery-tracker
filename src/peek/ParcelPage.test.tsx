@@ -917,6 +917,12 @@ describe('ParcelPage stages and troubles', () => {
     expect(card().querySelector('.peekp-card__flag')).toBeNull();
   });
 
+  it('says that the round goes to a pickup point where the carrier says so', async () => {
+    await shown(view([...journey.slice(0, 2), scan('out_for_delivery', 0)], { roundToPickupPoint: true }));
+    expect(screen.getByRole('heading', { level: 1, name: 'On its way to the pickup point' })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: 'Out for delivery' })).toBeNull();
+  });
+
   it('says when a parcel was returned, and what to do about it', async () => {
     await shown(view([...journey, scan('returned', 0)]));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();

@@ -210,6 +210,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     ...(row.delivery_request ? { deliveryRequest: row.delivery_request } : {}),
     ...(row.return_scan ? { returnScan: row.return_scan } : {}),
     ...(row.sent_back ? { sentBack: true } : {}),
+    ...(row.round_to_pickup_point ? { roundToPickupPoint: true } : {}),
     ...(row.needs_detail ? { needsDetail: row.needs_detail } : {}),
     ...(row.latest_notice ? { latestNotice: row.latest_notice } : {}),
     ...(row.delivery_round_ends_at ? { deliveryRoundEndsAt: row.delivery_round_ends_at } : {}),

@@ -171496,6 +171496,11 @@
             "const": true,
             "description": "Present, as true, while the parcel goes back to its sender with a carrier that is not known to say when it gets there: at `returned`, or with a `return_scan`. The apps say \"Sent back\" in place of the stage's name or \"Return in progress\". Absent once a scan says that the sender has it."
           },
+          "round_to_pickup_point": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the newest scan is out for delivery and the carrier's own words or answer say that the round goes to a pickup point, shop or locker, not to the recipient's door. The apps say \"On its way to the pickup point\" in place of the stage's name."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -174348,6 +174353,11 @@
             "type": "boolean",
             "const": true,
             "description": "Present, as true, while the parcel goes back to its sender with a carrier that is not known to say when it gets there: at `returned`, or with a `return_scan`. The apps say \"Sent back\" in place of the stage's name or \"Return in progress\". Absent once a scan says that the sender has it. On a wrapped gift, only at `returned`."
+          },
+          "round_to_pickup_point": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the newest scan is out for delivery and the carrier's own words or answer say that the round goes to a pickup point, shop or locker, not to the recipient's door. The apps say \"On its way to the pickup point\" in place of the stage's name. Not on a wrapped gift."
           },
           "delivery_round_ends_at": {
             "type": "string",

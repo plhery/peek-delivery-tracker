@@ -17,7 +17,7 @@ function Columns({ face, layout: { figure, beside } }: { face: SentFace; layout:
   return <div className="peekp-columns" data-beside={beside || undefined}>
     <div className="peekp-column">
       <SharedLine>{line(face.shared)}</SharedLine>
-      <CardFace early stage={face.stage} written={face.written} returning={face.returning} sentBack={face.sentBack} carrier={face.carrier}
+      <CardFace early stage={face.stage} written={face.written} returning={face.returning} sentBack={face.sentBack} toPoint={face.toPoint} carrier={face.carrier}
         delivery={face.delivery} headline={face.headline} name={null} detail={face.detail && line(face.detail)} detailMuted={face.detailMuted}
         notes={face.notes.map(line)} changed={face.changed && <span className="peekp-card__note">{face.changed}</span>}
         flag={face.flag && { reason: face.flag.reason, words: line(face.flag.words) }} outage={face.outage} figure={figure} number={null}

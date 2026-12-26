@@ -958,6 +958,8 @@
   "stage.in_transit": "В пути",
   "stage.out_for_delivery": "Передана курьеру",
   "status.outForDeliveryOn": "Передана курьеру {{when}}",
+  "stage.to_pickup_point": "Едет в пункт выдачи",
+  "status.toPickupPointOn": "Отправлена в пункт выдачи {{when}}",
   "stage.pending": "Добавлена в отслеживание",
   "stage.ready_for_pickup": "Готова к выдаче",
   "stage.registered": "Этикетка создана",

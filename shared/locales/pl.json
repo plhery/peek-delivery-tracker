@@ -958,6 +958,8 @@
   "stage.in_transit": "W transporcie",
   "stage.out_for_delivery": "W doręczeniu",
   "status.outForDeliveryOn": "Wydana do doręczenia {{when}}",
+  "stage.to_pickup_point": "W drodze do punktu odbioru",
+  "status.toPickupPointOn": "Wyruszyła do punktu odbioru {{when}}",
   "stage.pending": "Dodana do śledzenia",
   "stage.ready_for_pickup": "Do odbioru",
   "stage.registered": "Zarejestrowana",

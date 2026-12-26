@@ -37,6 +37,7 @@ import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
 import { QUIET_STAGES, returnStart, returnStep, withRelayStates } from './returnInProgress';
+import { roundGoesToPoint } from './roundToPoint';
 import { isSentBack, returnWord, wayBack } from './sentBack';
 import { siteName } from './siteSettings';
 import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
@@ -854,13 +855,14 @@ const ETA_NOTIFICATION_STAGES = new Set([
 /**
  * The step a notification words: the scan's stage, but for a parcel collected from its pickup point (`collected`), one
  * on its way back to its sender (`returning`, or `sent_back` with a carrier that is not known to say when it is there)
- * and one that came back to them (`back`), all told by `toldScan`.
+ * and one that came back to them (`back`), and for a round to a shop or a locker (`to_point`), all told by `toldScan`.
  */
 function toldStep(row: JsonObject): string {
   const stage = stringField(row, 'stage');
   if (stage === 'delivered' && row.collected === true) return 'collected';
   if (row.sent_back === true) return 'sent_back';
   if (row.returning === true) return 'returning';
+  if (row.to_point === true) return 'to_pickup_point';
   return stage === 'returned' && row.back === true ? 'back' : stage;
 }
 
@@ -896,8 +898,8 @@ function notificationDetail(row: JsonObject, locale: Locale, now: number, use24H
     : null;
   if (!expected) {
     const step = toldStep(row);
-    // Sent back, the parcel is on its way to its sender as in any return.
-    return copy[`body_${step === 'sent_back' ? 'returning' : step}`] ?? copy.body_update!;
+    // Sent back, the parcel is on its way to its sender as in any return; a round to a shop is as near its end as any.
+    return copy[`body_${step === 'sent_back' ? 'returning' : step === 'to_pickup_point' ? stage : step}`] ?? copy.body_update!;
   }
   const changed = row.expected_delivery_changed === true ? 'eta_changed' : 'eta';
   // Functions, so that a day written with a dollar sign is kept as it is.
@@ -1390,10 +1392,16 @@ function wrappedGift(row: JsonObject): boolean {
  * back that says nothing of the return is told as one. A gift still wrapped is not told of a return before its
  * page is. An acceptance of a parcel already on its way, as by the carrier that takes it over, is told as that
  * step, which its page stays at. A return whose carrier is not known to say when the sender has the parcel is told
- * as `sent_back`, from its start, and as `back` if a scan does say it (`wayBackWords`).
+ * as `sent_back`, from its start, and as `back` if a scan does say it (`wayBackWords`). A round its carrier says goes to a
+ * shop or a locker is told so (`to_point`, roundToPoint.ts), as its page says, but not of a gift still wrapped.
  */
 function toldScan(newest: JsonObject, events: readonly JsonObject[], times: ToldTimes, batch: readonly JsonObject[] = events): JsonObject {
   const told = stepTold(newest, events, times, batch);
+  if (told.returning !== true && told.stage === 'out_for_delivery' && !wrappedGift(told)) {
+    const recent = times.recent.get(stringField(told, 'package_id')) ?? [];
+    const scan = recent.find(({ id }) => id === stringField(told, 'event_id'));
+    return scan && roundGoesToPoint(scan, recent) ? { ...told, to_point: true } : told;
+  }
   if (told.returning !== true && told.stage !== 'returned') return told;
   const { sentBack, withSender } = times.wayBackOf(told);
   if (sentBack) return { ...told, sent_back: true };

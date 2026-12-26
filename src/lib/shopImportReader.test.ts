@@ -1085,6 +1085,11 @@ describe('the shop reader on Shein', () => {
       .toMatchObject({ page: 'orders', understood: true, orders: [] });
   });
 
+  it('knows its check page, on each address it is served at', () => {
+    for (const url of ['https://ch.shein.com/risk/challenge?captcha_type=synthetic', 'https://m.shein.com/ch/risk/challenge', 'https://www.shein.com/risk/challenge'])
+      expect(readShein('<html><body></body></html>', url).page, url).toBe('check');
+  });
+
   it('knows its sign-in pages behind the site\'s path, and leaves other hosts alone', () => {
     expect(readShein('<html><body></body></html>', 'https://m.shein.com/ch/user/login?redirection=synthetic').page).toBe('signIn');
     expect(readShein('<html><body></body></html>', 'https://ch.shein.com/user/auth/login').page).toBe('signIn');

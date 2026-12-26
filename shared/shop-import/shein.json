@@ -2,7 +2,7 @@
   "shop": "shein",
   "name": "Shein",
   "schema": 1,
-  "version": "2026-12-18.1",
+  "version": "2026-12-27.1",
   "enabled": true,
   "computer": true,
   "paths": {
@@ -10,11 +10,13 @@
       "/user/login",
       "/user/auth/login"
     ],
-    "checks": [],
+    "checks": [
+      "/risk/challenge"
+    ],
     "orders": "/user/orders/list",
     "track": "/orders/track",
     "share": "/orders/track",
-    "language": "^/(?!user/|orders/)[a-z]{2,4}(?=/)"
+    "language": "^/(?!user/|orders/|risk/)[a-z]{2,4}(?=/)"
   },
   "codes": {},
   "sites": [
@@ -22,7 +24,8 @@
       "site": "fr.shein.com",
       "hosts": [
         "fr.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "fr-FR"
@@ -34,7 +37,8 @@
       "site": "de.shein.com",
       "hosts": [
         "de.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "de-DE"
@@ -46,7 +50,8 @@
       "site": "it.shein.com",
       "hosts": [
         "it.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "it-IT"
@@ -58,7 +63,8 @@
       "site": "es.shein.com",
       "hosts": [
         "es.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "es-ES"
@@ -70,7 +76,8 @@
       "site": "nl.shein.com",
       "hosts": [
         "nl.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "nl-NL"
@@ -94,7 +101,8 @@
       "site": "at.shein.com",
       "hosts": [
         "at.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "de-AT"
@@ -106,7 +114,8 @@
       "site": "ch.shein.com",
       "hosts": [
         "ch.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "de-CH",
@@ -133,7 +142,8 @@
       "site": "pl.shein.com",
       "hosts": [
         "pl.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "pl-PL"
@@ -145,7 +155,8 @@
       "site": "pt.shein.com",
       "hosts": [
         "pt.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "pt-PT"
@@ -157,7 +168,8 @@
       "site": "ro.shein.com",
       "hosts": [
         "ro.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "ro-RO"
@@ -169,7 +181,8 @@
       "site": "us.shein.com",
       "hosts": [
         "us.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "en-US",
@@ -182,7 +195,8 @@
       "site": "ca.shein.com",
       "hosts": [
         "ca.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "en-CA",
@@ -207,7 +221,8 @@
       "site": "br.shein.com",
       "hosts": [
         "br.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "pt-BR"
@@ -219,7 +234,8 @@
       "site": "au.shein.com",
       "hosts": [
         "au.shein.com",
-        "m.shein.com"
+        "m.shein.com",
+        "www.shein.com"
       ],
       "locales": [
         "en-AU"

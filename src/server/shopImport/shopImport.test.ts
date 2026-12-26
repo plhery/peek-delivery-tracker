@@ -164,7 +164,7 @@ describe('the rules', () => {
 
     expect(rules).toMatchObject({ name: 'Shein', enabled: true });
     expect(rules?.sites.every((site) => site.enabled && site.reason === undefined)).toBe(true);
-    expect(rules?.sites.find((site) => site.site === 'fr.shein.com')?.hosts).toEqual(['fr.shein.com', 'm.shein.com']);
+    expect(rules?.sites.find((site) => site.site === 'fr.shein.com')?.hosts).toEqual(['fr.shein.com', 'm.shein.com', 'www.shein.com']);
     expect(siteShop('shein.co.uk')?.shop).toBe('shein');
   });
 

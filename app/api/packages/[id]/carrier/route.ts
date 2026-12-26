@@ -16,7 +16,7 @@ import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { recordProviderInput } from '../../../../../src/server/metrics';
 import { logOperationalEvent } from '../../../../../src/server/observability';
-import { holdsPostcodeCountry, savePostcodeCountry } from '../../../../../src/server/postcodeCountry';
+import { holdsPostcodeCountry, savePostcodeCountry, withUnlistedPostcode } from '../../../../../src/server/postcodeCountry';
 import { isRecord } from '../../../../../src/server/types';
 import { keptByOwner } from '../../../../../src/server/toVerify';
 import { packageCarrierValues } from '../../../../../src/server/validation';
@@ -44,10 +44,7 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
   const packageId = String(original.id);
 
   const body = await readJsonObject(context.request);
-  const values = packageCarrierValues(
-    body,
-    original.tracking_number,
-  );
+  const values = packageCarrierValues(withUnlistedPostcode(body, original), original.tracking_number);
   const unchanged = original.carrier === values.carrier
     && nullableText(original.tracking_url) === values.trackingUrl
     && nullableText(original.dpd_postcode) === values.dpdPostcode

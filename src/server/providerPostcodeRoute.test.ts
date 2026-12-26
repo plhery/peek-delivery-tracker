@@ -85,3 +85,17 @@ it('gives the country to the postcode this change stored, never to one another d
   expect(update).not.toHaveBeenCalled();
   expect(overwrite).not.toHaveBeenCalled();
 });
+it('keeps the postcode of a DHL parcel when an app without a field for it leaves it out, and removes one that was emptied', async () => {
+  const dhl = { ...parcel, tracking_number: '340434999999999998', carrier: 'dhl', dpd_postcode: '10115', carrier_data: {} };
+  vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue(dhl);
+  expect((await patch({ carrier: 'dhl' })).status).toBe(200);
+  expect(SupabaseUserClient.prototype.changePackageCarrier).not.toHaveBeenCalled();
+  expect((await patch({ carrier: 'dhl', dpdPostcode: '' })).status).toBe(200);
+  expect(SupabaseUserClient.prototype.changePackageCarrier).toHaveBeenLastCalledWith(id, 'dhl', null, null, null);
+  // Another carrier gets none, and a carrier whose form lists the postcode sent what the form holds.
+  expect((await patch({ carrier: 'ups' })).status).toBe(200);
+  expect(SupabaseUserClient.prototype.changePackageCarrier).toHaveBeenLastCalledWith(id, 'ups', null, null, null);
+  vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...dhl, tracking_number: '3SABCD826405193', carrier: 'spring-gds', dpd_postcode: '1011 AB' });
+  expect((await patch({ carrier: 'spring-gds' })).status).toBe(200);
+  expect(SupabaseUserClient.prototype.changePackageCarrier).toHaveBeenLastCalledWith(id, 'spring-gds', null, null, null);
+});

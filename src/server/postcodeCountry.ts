@@ -1,5 +1,6 @@
 import 'server-only';
 import type { TrackingInput } from 'universal-parcel-scraper/node';
+import { carrierRequirements, isCatalogCarrier, pickupPostcodeField } from '../lib/carriers';
 import { storedPostcodeCountry } from '../lib/postcodeCountry';
 import type { SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
@@ -79,4 +80,17 @@ export async function savePostcodeCountry(
   if (!changed || stored !== postcode || typeof changed.tracking_generation !== 'string') return;
   const write = postcodeCountryWrite(changed, country);
   if (write) await service.updatePackageAtGeneration(packageId, changed.tracking_generation, write);
+}
+
+/**
+ * A carrier change's body, with the parcel's postcode when it leaves it out under the same carrier and that carrier's
+ * entry doesn't list it (DHL's, `pickupPostcodeField`): an app without a field for it would forget the postcode its owner
+ * gave. A field that was emptied says so with an empty text.
+ */
+export function withUnlistedPostcode(body: JsonObject, parcel: JsonObject): JsonObject {
+  const { carrier, tracking_number: number, dpd_postcode: postcode } = parcel;
+  if (body.dpdPostcode !== undefined || body.carrier !== carrier || typeof postcode !== 'string' || !postcode
+    || typeof number !== 'string' || typeof carrier !== 'string' || !isCatalogCarrier(carrier)) return body;
+  if (!pickupPostcodeField(carrier, number) || carrierRequirements(carrier, number).some(({ field }) => field === 'dpdPostcode')) return body;
+  return { ...body, dpdPostcode: postcode, dpdPostcodeCountry: storedPostcodeCountry(parcel.carrier_data, postcode) ?? '' };
 }

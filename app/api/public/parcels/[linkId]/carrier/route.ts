@@ -13,7 +13,7 @@ import { wakeSyncWorker } from '../../../../../../src/server/background';
 import { lookupCountry, rememberLookupCountry } from '../../../../../../src/server/lookupCountry';
 import { verifyLookupRequest } from '../../../../../../src/server/lookupVerification';
 import { logOperationalEvent } from '../../../../../../src/server/observability';
-import { holdsPostcodeCountry } from '../../../../../../src/server/postcodeCountry';
+import { holdsPostcodeCountry, withUnlistedPostcode } from '../../../../../../src/server/postcodeCountry';
 import {
   claimLookup,
   isParcelLinkId,
@@ -77,7 +77,7 @@ async function changeCarrier(context: ApiContext<LinkParameters>, progress: { st
     return json(PARCEL_UNAVAILABLE, 404);
   }
   const trackingNumber = found.package.tracking_number;
-  const values = packageCarrierValues(body, trackingNumber);
+  const values = packageCarrierValues(withUnlistedPostcode(body, found.package), trackingNumber);
   progress.change = { tracking_number: trackingNumber, previous_carrier: String(found.package.carrier), carrier: values.carrier };
   const answer = (parcel: StoredParcelLink) => json(publicParcelResponse(parcel, parcelAlerts(service), { inputs: clientInputs(context.request) }) satisfies ApiPublicParcelResponse);
   // The details the parcel has already change nothing, and cost nothing.

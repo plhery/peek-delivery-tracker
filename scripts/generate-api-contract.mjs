@@ -60,6 +60,7 @@ function contractEntry(carrier) {
   const tracking = Object.fromEntries(Object.entries(carrier.tracking)
     .filter(([key]) => !['refresh', 'localClocks', 'dateOnlyScans', 'browser'].includes(key))
     .flatMap(([key, value]) => {
+      if (key === 'pickupInput') return [[key, named([value])[0]]];
       if (key !== 'requirements') return [[key, value]];
       const address = addressRequirements(value);
       return [[key, named(askableRequirements(value))], ...address.length ? [['addressRequirements', named(address)]] : []];

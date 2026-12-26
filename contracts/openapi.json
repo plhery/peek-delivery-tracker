@@ -173368,8 +173368,8 @@
           },
           "dpdPostcode": {
             "type": "string",
-            "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$",
-            "description": "Recipient postcode, optional for DPD Switzerland and DPD Germany and required by GLS Switzerland, GLS Germany, Mondial Relay short shipment numbers, Heppner or Paack."
+            "pattern": "^(?:(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*)?$",
+            "description": "Recipient postcode, optional for DPD Switzerland and DPD Germany and required by GLS Switzerland, GLS Germany, Mondial Relay short shipment numbers, Heppner or Paack. Empty, the parcel keeps none. Left out, it keeps none either, unless its carrier stays and reads a postcode it does not list among its inputs, as DHL does: the parcel then keeps its own."
           },
           "dpdPostcodeCountry": {
             "type": "string",
@@ -176764,8 +176764,8 @@
           },
           "dpdPostcode": {
             "type": "string",
-            "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$",
-            "description": "Recipient postcode, for the carriers that take one; see CreatePackageRequest."
+            "pattern": "^(?:(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*)?$",
+            "description": "Recipient postcode, for the carriers that take one; see CreatePackageRequest. Empty or left out as in ChangePackageCarrierRequest."
           },
           "dpdPostcodeCountry": {
             "type": "string",

@@ -6549,7 +6549,8 @@ describe('TrackingSyncService', () => {
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
     await expect(service.sync()).resolves.toMatchObject({ checked });
     // Opened within the last hour is watched; a one-off parcel is still followed for 24 hours.
-    expect(client.listWaitingPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 3_600_000), new Date(now.getTime() - 900_000));
+    expect(client.listWaitingPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 3_600_000), new Date(now.getTime() - 900_000),
+      new Date(now.getTime() - 3 * 3_600_000));
     expect(client.listFollowedOneOffPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 86_400_000));
     // A manual refresh is never held back by it.
     if (!checked) await expect(service.syncPackage({ ...parcel, id: 'owned', user_id: 'a' })).resolves.toMatchObject({ checked: 1 });
@@ -6605,9 +6606,9 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
     await expect(service.sync()).resolves.toMatchObject({ checked });
-    // Read within the last 15 minutes is on screen, within the hour waited for.
+    // Read within the last 15 minutes is on screen, within the hour waited for; three hours without a break is left open.
     expect(client.listWaitingPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 3_600_000),
-      new Date(now.getTime() - 900_000));
+      new Date(now.getTime() - 900_000), new Date(now.getTime() - 3 * 3_600_000));
     // Opening a link queues a check at the cadence of one on screen.
     expect(isOpenedParcelSyncDue({ ...parcel, id: 'one-off', one_off: true }, now)).toBe(true);
   });
@@ -6624,6 +6625,25 @@ describe('TrackingSyncService', () => {
     const client = fakeClient([{ id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR,
       expected_delivery: '2026-09-09', last_synced_at: last, sync_status: 'ok' }]);
     client.listWaitingPackages.mockResolvedValue(new Map([['owned', waiting]]));
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(now));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
+  });
+
+  // A list left open on a screen is watched by day; from 22:00 to 06:00 in Zurich (20:00 to 04:00 UTC) it counts as an alert.
+  it.each([
+    { name: 'in transit', last: '2026-09-09T19:40:15Z', now: '2026-09-09T19:50:00Z', checked: 1 },
+    { name: 'in transit', last: '2026-09-09T20:00:15Z', now: '2026-09-09T20:10:00Z', checked: 0 },
+    { name: 'in transit', last: '2026-09-09T20:00:15Z', now: '2026-09-09T21:00:00Z', checked: 1 },
+    { name: 'in transit', last: '2026-09-09T03:00:15Z', now: '2026-09-09T03:50:00Z', checked: 0 },
+    { name: 'in transit', last: '2026-09-09T03:50:15Z', now: '2026-09-09T04:00:00Z', checked: 1 },
+    { name: 'expected today', expected: '2026-09-09', last: '2026-09-09T02:00:15Z', now: '2026-09-09T02:10:00Z', checked: 0 },
+    { name: 'expected today', expected: '2026-09-09', last: '2026-09-09T20:00:15Z', now: '2026-09-09T20:10:00Z', checked: 1 },
+    { name: 'out for delivery', stage: 'out_for_delivery', last: '2026-09-09T20:00:15Z', now: '2026-09-09T20:10:00Z', checked: 1 },
+  ])('checks a parcel $name in a list left open at $now after $last: $checked checks', async ({ stage = 'in_transit', expected, last, now, checked }) => {
+    const client = fakeClient([{ id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR,
+      expected_delivery: expected, last_synced_at: last, sync_status: 'ok' }]);
+    client.listWaitingPackages.mockResolvedValue(new Map([['owned', 'left_open']]));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(now));
     await expect(service.sync()).resolves.toMatchObject({ checked });

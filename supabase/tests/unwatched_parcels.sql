@@ -16,9 +16,9 @@ begin
       or not has_function_privilege('service_role', 'public.unwatched_package_ids(timestamptz)', 'EXECUTE') then
     raise exception 'Listing the unwatched parcels must be reserved to the server';
   end if;
-  if has_function_privilege('anon', 'public.waiting_package_ids(timestamptz, timestamptz)', 'EXECUTE')
-      or has_function_privilege('authenticated', 'public.waiting_package_ids(timestamptz, timestamptz)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.waiting_package_ids(timestamptz, timestamptz)', 'EXECUTE') then
+  if has_function_privilege('anon', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE') then
     raise exception 'Listing the parcels someone waits for must be reserved to the server';
   end if;
   if has_function_privilege('anon', 'public.record_account_opened()', 'EXECUTE')
@@ -60,7 +60,7 @@ as $$
 $$;
 
 -- The parcels of this test someone waits for, and why: on screen meaning within the last 15 minutes, an alert on, or
--- neither, only opened within the hour.
+-- neither, only opened within the hour. Left open means on screen only in a list read for over 3 hours.
 create function pg_temp.waiting()
 returns text[]
 language sql
@@ -68,8 +68,9 @@ as $$
   select coalesce(array_agg(package.tracking_number
       || case when waiting.on_screen then ' on screen' else '' end
       || case when waiting.alerted then ' alerted' else '' end
+      || case when waiting.left_open then ' left open' else '' end
     order by package.tracking_number), '{}')
-  from public.waiting_package_ids(now() - interval '1 hour', now() - interval '15 minutes') as waiting
+  from public.waiting_package_ids(now() - interval '1 hour', now() - interval '15 minutes', now() - interval '3 hours') as waiting
   join public.packages as package on package.id = waiting.id
   where package.tracking_number like 'UNWATCHED%';
 $$;
@@ -186,6 +187,41 @@ begin
   if (select last_opened_at from public.account_activity where user_id = reader) <> now()
       or 'UNWATCHED50' = any(pg_temp.unwatched()) then
     raise exception 'A read after five minutes was not recorded';
+  end if;
+  -- Reading on without a break, the list is left open after three hours; a server that does not ask is not told.
+  update public.account_activity set last_opened_at = now() - interval '19 minutes', watched_since = now() - interval '4 hours' where user_id = reader;
+  perform public.record_account_opened();
+  if not 'UNWATCHED50 on screen left open' = any(pg_temp.waiting()) then
+    raise exception 'A list read for four hours is not left open: %', pg_temp.waiting();
+  end if;
+  if (select count(*) from public.waiting_package_ids(now() - interval '1 hour', now() - interval '15 minutes') as waiting
+      where waiting.on_screen and not waiting.left_open) <> 1 then
+    raise exception 'A server that passes no left-open time reads a list left open';
+  end if;
+  -- One of the parcel's own links opened is a reader of that parcel.
+  insert into public.parcel_links (package_id, created_by) select id, reader from public.packages where tracking_number = 'UNWATCHED50';
+  if not 'UNWATCHED50 on screen' = any(pg_temp.waiting()) then
+    raise exception 'A parcel whose link was just opened counts as left open: %', pg_temp.waiting();
+  end if;
+  delete from public.parcel_links where created_by = reader;
+  -- A break of 20 minutes starts again, as does a refresh by hand; another check of the account's does not.
+  update public.account_activity set last_opened_at = now() - interval '21 minutes', watched_since = now() - interval '4 hours' where user_id = reader;
+  perform public.record_account_opened();
+  if not 'UNWATCHED50 on screen' = any(pg_temp.waiting()) then
+    raise exception 'A list opened again after a break is still left open: %', pg_temp.waiting();
+  end if;
+  insert into public.sync_jobs (kind, dedupe_key, user_id, package_id, reason, requested_at)
+  select 'package', 'package:' || id, reader, id, 'opened', now() - interval '3 minutes' from public.packages where tracking_number = 'UNWATCHED50';
+  update public.account_activity set last_opened_at = now() - interval '6 minutes', watched_since = now() - interval '4 hours' where user_id = reader;
+  perform public.record_account_opened();
+  if not 'UNWATCHED50 on screen left open' = any(pg_temp.waiting()) then
+    raise exception 'A check an opening asked for counts as a refresh by hand: %', pg_temp.waiting();
+  end if;
+  update public.sync_jobs set reason = 'refresh' where user_id = reader;
+  update public.account_activity set last_opened_at = now() - interval '6 minutes', watched_since = now() - interval '4 hours' where user_id = reader;
+  perform public.record_account_opened();
+  if not 'UNWATCHED50 on screen' = any(pg_temp.waiting()) then
+    raise exception 'A list refreshed by hand is still left open: %', pg_temp.waiting();
   end if;
   perform set_config('request.jwt.claim.sub', '', true);
   perform public.record_account_opened();

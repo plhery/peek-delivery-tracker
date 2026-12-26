@@ -803,7 +803,9 @@ pages by id: the database's API ends each answer at its row limit), and nobody w
 open, unarchived one.
 
 A parcel is **on screen** for 15 minutes after the account's apps or one of its links read it:
-an open page reads at least every 10 minutes. A page or app out of sight says so (`hidden=true`
+an open page reads at least every 10 minutes. From 22:00 to 06:00 on a parcel's delivery clock, an account's list read
+for 3 hours without a 20-minute break or a refresh by hand (`account_activity.watched_since`) was left open: it counts
+as an alert on, not as on screen. A page or app out of sight says so (`hidden=true`
 on the read): a web page in a background tab keeps reading, so its title can count new scans,
 and the Mac menu bar reloads its deliveries with the window closed, but those reads record no
 opening and queue no check. A parcel is checked up to every 10 minutes,

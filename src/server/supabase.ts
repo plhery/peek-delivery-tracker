@@ -341,10 +341,10 @@ export interface StoredParcelLink { link: JsonObject; package: JsonObject }
 /** One of an account's parcels, by the number and carrier it is followed under (accountParcelNumbers). */
 export interface AccountParcelNumber { id: string; carrier: string; trackingNumber: string }
 /**
- * Why someone waits for an open parcel (listWaitingPackages): it is on screen, an alert is on, or its link or
- * account's apps were only read lately.
+ * Why someone waits for an open parcel (listWaitingPackages): it is on screen, or on screen only in an account's list
+ * left open for hours, an alert is on, or its link or account's apps were only read lately.
  */
-export type Waiting = 'on_screen' | 'alert' | 'opened';
+export type Waiting = 'on_screen' | 'left_open' | 'alert' | 'opened';
 
 /** One use to count: against the client, its network when it has one, and everyone together. */
 export interface PublicAllowanceClaim {
@@ -1903,22 +1903,25 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * The open parcels someone is waiting for, by id, and why: `on_screen` when one of their links or their account's
-   * apps were read since `onScreenSince`, otherwise `alert` when a notification can reach someone about them, otherwise
+   * apps were read since `onScreenSince`, or `left_open` when only the apps were and have been reading without a break
+   * or a refresh by hand since before `leftOpenSince`; otherwise `alert` when a notification can reach someone about them, otherwise
    * `opened`, read since `openedSince` only. They come in pages by id until one adds none: the database's API ends every
    * answer at its row limit, and a parcel left past it would be checked as one nobody waits for.
    */
-  async listWaitingPackages(openedSince: Date, onScreenSince: Date): Promise<Map<string, Waiting>> {
+  async listWaitingPackages(openedSince: Date, onScreenSince: Date, leftOpenSince: Date): Promise<Map<string, Waiting>> {
     const waiting = new Map<string, Waiting>();
     for (;;) {
       const after = [...waiting.keys()].at(-1);
-      const params = query([['select', 'id,on_screen,alerted'], ['order', 'id.asc'], ['limit', String(WAITING_PAGE)],
+      const params = query([['select', 'id,on_screen,alerted,left_open'], ['order', 'id.asc'], ['limit', String(WAITING_PAGE)],
         ...(after === undefined ? [] : [['id', `gt.${after}`] as const])]);
       const page = rows(await this.request(`/rest/v1/rpc/waiting_package_ids?${params}`, {
-        method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_on_screen_since: onScreenSince.toISOString() },
+        method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_on_screen_since: onScreenSince.toISOString(),
+          p_left_open_since: leftOpenSince.toISOString() },
       })).filter((row) => typeof row.id === 'string' && !waiting.has(row.id));
       if (page.length === 0) return waiting;
       for (const row of page) {
-        waiting.set(String(row.id), row.on_screen === true ? 'on_screen' : row.alerted === true ? 'alert' : 'opened');
+        waiting.set(String(row.id), row.left_open === true ? 'left_open' : row.on_screen === true ? 'on_screen'
+          : row.alerted === true ? 'alert' : 'opened');
       }
     }
   }

@@ -183,6 +183,11 @@ const WATCHED_AFTER_OPEN_MS = 60 * 60 * 1_000;
  */
 const ON_SCREEN_MS = 15 * 60_000;
 /**
+ * An account's list on screen this long without a break or a refresh by hand was left open: from NIGHT_STARTS_HOUR to
+ * NIGHT_ENDS_HOUR it counts as an alert, not as a reader who looks at it.
+ */
+const LEFT_OPEN_AFTER_MS = 3 * 60 * 60 * 1_000;
+/**
  * How much later a check an opening of the account's apps brought forward counts as made: the 2 minutes between
  * scheduled runs, so it stands in for the next run's check and for no later one.
  */
@@ -235,6 +240,8 @@ const LAST_MILE_FROM_HOUR = 6;
  * night, but next to none delivers.
  */
 const NIGHT_ENDS_HOUR = 6;
+/** From this hour on its delivery clock, a list left open (LEFT_OPEN_AFTER_MS) no longer keeps a parcel on screen. */
+const NIGHT_STARTS_HOUR = 22;
 /** Scheduled checks fall back to hourly this long after a parcel's newest carrier event, or after it was added. */
 const IDLE_AFTER_MS = 48 * 60 * 60 * 1_000;
 /**
@@ -1060,6 +1067,12 @@ function expectedDayBegun(parcel: JsonObject, now: Date): boolean {
   return expectedToday(parcel, now) && DateTime.fromJSDate(now, { zone: deliveryClock(parcel) }).hour >= NIGHT_ENDS_HOUR;
 }
 
+/** Whether it is night on the parcel's delivery clock, from NIGHT_STARTS_HOUR to NIGHT_ENDS_HOUR. */
+function atNight(parcel: JsonObject, now: Date): boolean {
+  const { hour } = DateTime.fromJSDate(now, { zone: deliveryClock(parcel) });
+  return hour >= NIGHT_STARTS_HOUR || hour < NIGHT_ENDS_HOUR;
+}
+
 /** The date `now` falls on on the delivery clock (`deliveryClock`), against which an expected day has passed or not. */
 export function deliveryToday(parcel: JsonObject, now: Date): string {
   return DateTime.fromJSDate(now, { zone: deliveryClock(parcel) }).toISODate() ?? now.toISOString().slice(0, 10);
@@ -1338,7 +1351,7 @@ interface ScheduleContext {
   opened?: boolean;
   /**
    * Why someone waits for the parcel, from the run's list (waitingPackages): its page or the account's apps on
-   * screen, an alert on, or a read in the last hour alone. One the list never names, such as an archived one, keeps the
+   * screen, the apps left open for hours, an alert on, or a read in the last hour alone. One the list never names, such as an archived one, keeps the
    * cadence of one on screen, as every parcel does when the list cannot be read.
    */
   waiting?: Waiting;
@@ -1519,8 +1532,9 @@ function cadenceDue(
   // Up to every 10 minutes, and on the last mile every 2 or 5, only while someone has the parcel on screen, or has an
   // alert on and the parcel is out for delivery, or expected today once the night is over. Otherwise hourly, as an idle
   // parcel is.
-  const hurried = opened || waiting === undefined || waiting === 'on_screen'
-    || (waiting === 'alert' && (delivering || expectedDayBegun(parcel, now)));
+  // A list left open since the evening is watched by day alone: at night it counts as an alert.
+  const onScreen = waiting === undefined || waiting === 'on_screen' || (waiting === 'left_open' && !atNight(parcel, now));
+  const hurried = opened || onScreen || (waiting !== 'opened' && (delivering || expectedDayBegun(parcel, now)));
   // A round from an earlier day is over, and the carrier's next scan starts another: until then, hourly, whoever waits
   // for the parcel, unless the carrier expects it today. Opening a link checks it as one on screen.
   const roundOver = parcel.current_stage === 'out_for_delivery' && !delivering && !opened && !expectedToday(parcel, now);
@@ -3444,7 +3458,7 @@ export class TrackingSyncService {
   private async waitingPackages(now: Date, signal?: AbortSignal): Promise<Map<string, Waiting> | null> {
     try {
       return await this.client.listWaitingPackages(new Date(now.getTime() - WATCHED_AFTER_OPEN_MS),
-        new Date(now.getTime() - ON_SCREEN_MS));
+        new Date(now.getTime() - ON_SCREEN_MS), new Date(now.getTime() - LEFT_OPEN_AFTER_MS));
     } catch (error) {
       signal?.throwIfAborted();
       captureOperationalError(error, { component: 'tracking', operation: 'list_waiting_packages' });

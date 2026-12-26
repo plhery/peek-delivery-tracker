@@ -1,6 +1,7 @@
 import { isDemoBuild } from '../lib/buildMode';
 import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { ENTRY_HINT_BOOTSTRAP, ENTRY_HINT_KEYS } from '../lib/entryHintConfig';
+import { STARTING_CODE_BOOTSTRAP } from '../lib/startingCode';
 import { CLOCK_STORAGE_KEY } from '../lib/units';
 
 /** The first read of a parcel's link, started before the page's code was here. */
@@ -41,7 +42,7 @@ export const SENT_CARD_READERS = [-1, 0, 1].flatMap((day) => [sentCardReader(day
 export const EARLY_READ_BOOTSTRAP = isDemoBuild ? '' : `try{const m=/^\\/p\\/([2-9A-HJ-NP-Za-km-z]{12})$/.exec(location.pathname);if(m){const s=localStorage,known=(s.getItem('${ENTRY_HINT_KEYS.deviceParcels}')||'').includes(m[1]),d=new Date(),c=s.getItem('${CLOCK_STORAGE_KEY}');document.documentElement.dataset.${SENT_CARD_MARK}=known||location.hash.length>1||Array.from(s,(_,i)=>s.key(i)).some(k=>/^sb-.+-auth-token$/.test(k)&&s.getItem(k)&&s.getItem(k+'.signed-out')!=='true')?'${SENT_CARD_WITHHELD}':(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))/864e5+'h'+(c==='12'||c==='24'?c:/^h2/.test(new Intl.DateTimeFormat(void 0,{hour:'numeric'}).resolvedOptions().hourCycle)?24:12);if(!known&&!document.hidden&&!document.prerendering){const response=fetch('/api/public/parcels/'+m[1],{headers:{'X-Peek-Inputs':'${CLIENT_INPUTS}'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(${EARLY_READ_MS})});response.catch(()=>{});window.peekEarlyRead={id:m[1],startedAt:Date.now(),response}}}}catch(e){}`;
 
 /** The app's script that runs before the first paint, as a fixed text the page's security policy names by its hash (proxy.ts). */
-export const PREPAINT_BOOTSTRAP = `${ENTRY_HINT_BOOTSTRAP}${EARLY_READ_BOOTSTRAP}`;
+export const PREPAINT_BOOTSTRAP = `${STARTING_CODE_BOOTSTRAP}${ENTRY_HINT_BOOTSTRAP}${EARLY_READ_BOOTSTRAP}`;
 
 /**
  * The answer to the read started for this link, once; null when there was none, or the connection failed: the page asks

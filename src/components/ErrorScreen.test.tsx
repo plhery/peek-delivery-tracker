@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
@@ -62,6 +62,11 @@ describe('the error screen', () => {
     expect(reload).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(RELOADED_AT)).toBeNull();
     expect(trackAction).toHaveBeenCalledExactlyOnceWith('code-error-shown');
+    // Back online, the page reloads by itself, once.
+    fireEvent(window, new Event('online'));
+    expect(cause()).toBe('error-screen');
+    fireEvent(window, new Event('online'));
+    expect(reload).toHaveBeenCalledOnce();
   });
 
   it('comes when the reload does not', () => {

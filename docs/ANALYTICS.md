@@ -376,10 +376,10 @@ are virtual names, never real URLs.
   and counts nothing. The usage dashboard's "Notifications opened" row sets the taps beside the
   notifications sent ([OBSERVABILITY.md](OBSERVABILITY.md)).
 - **Reloads for new code** (web): a page whose own script was gone, as when a deploy replaced its
-  build, reloads by itself at most once a minute. The page the reload brings counts it once
-  (`code-reload`), with what made it reload as `reason`: the error screen (`error-screen`), a
-  language's texts (`language`), a screen's code that comes later (`screens`), or the error screen's
-  button (`error-button`). The error screen that comes all the same for such a script counts
+  build or the connection dropped, reloads by itself at most once a minute, once the server answers. The
+  page the reload brings counts it once (`code-reload`), with what made it reload as `reason`: a file the
+  page starts with (`start`), the error screen (`error-screen`), a language's texts (`language`), a
+  screen's code that comes later (`screens`), or the error screen's button (`error-button`). The error screen that comes all the same for such a script counts
   `code-error-shown`. The usage dashboard's "Pages after a deploy" row counts both by day.
 
 API actions report one final `outcome`: `success`, `error`, or `accepted` for a queued

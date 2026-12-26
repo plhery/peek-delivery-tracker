@@ -20,7 +20,7 @@ const reloadPage = () => window.location.reload();
  * the new one answer in turn for some seconds, and neither has the other's scripts; afterwards the old build's are
  * gone. Rendering again cannot bring such a script: the bundler asks for it once. So the page reloads by itself, at
  * most once a minute (`reloadForNewCode`), and shows nothing meanwhile. Where it may not reload again, or the device
- * is offline, the screen comes and its button reloads the page. Both reloads are counted on the page they bring
+ * is offline, the screen comes and its button reloads the page, which reloads by itself once the device is back online. Both reloads are counted on the page they bring
  * (`code-reload`), and the screen as it comes for such a script (`code-error-shown`).
  */
 export function ErrorScreen({ error, reset, reload = reloadPage }: {
@@ -44,7 +44,9 @@ export function ErrorScreen({ error, reset, reload = reloadPage }: {
     }
     if (!decided.current.reloads) {
       setReloading(false);
-      return;
+      const online = () => { reloadForNewCode('error-screen', reload); };
+      window.addEventListener('online', online);
+      return () => window.removeEventListener('online', online);
     }
     // A reload that does not come must not leave the page empty.
     const timer = setTimeout(() => setReloading(false), RELOAD_WAIT_MS);

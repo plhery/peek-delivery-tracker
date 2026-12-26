@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixtures from '../../contracts/fixtures/delivery-api.json';
 import { ENTRY_HINT_BOOTSTRAP } from '../lib/entryHintConfig';
+import { STARTING_CODE_BOOTSTRAP } from '../lib/startingCode';
 import { CLOCK_STORAGE_KEY, localeUses24HourTime } from '../lib/units';
 import { EARLY_READ_BOOTSTRAP, PREPAINT_BOOTSTRAP, SENT_CARD_MARK, takeEarlyRead } from './earlyRead';
 import { PARCEL_LINK_ID_ALPHABET } from './linkModel';
@@ -98,7 +99,7 @@ describe('the parcel request that starts before the page’s code', () => {
   });
 
   it('runs in the page’s one script, after the landing’s mark, and breaks neither where the browser has no such request', () => {
-    expect(PREPAINT_BOOTSTRAP).toBe(ENTRY_HINT_BOOTSTRAP + EARLY_READ_BOOTSTRAP);
+    expect(PREPAINT_BOOTSTRAP).toBe(STARTING_CODE_BOOTSTRAP + ENTRY_HINT_BOOTSTRAP + EARLY_READ_BOOTSTRAP);
     vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => { throw new TypeError('not a function'); });
     history.replaceState(null, '', `/p/${ID}`);
     expect(() => new Function(PREPAINT_BOOTSTRAP)()).not.toThrow();

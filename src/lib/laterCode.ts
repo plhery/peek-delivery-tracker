@@ -1,12 +1,10 @@
 import { use, useEffect, useSyncExternalStore } from 'react';
-import { type CodeReloadCause, noteCodeReload } from './codeReloads';
+import { CODE_RELOAD_EVERY_MS, CODE_RELOAD_KEY, type CodeReloadCause, noteCodeReload } from './codeReloads';
 import { claimReload } from './pageReload';
 import { StillToCome } from './stillToCome';
 
 /** How long to wait before asking again for code that could not be fetched. */
 const RETRY_MS = [1_000, 3_000];
-const RELOAD_KEY = 'sdt.code-reload.v1';
-const RELOAD_EVERY_MS = 60_000;
 
 const reloadPage = () => window.location.reload();
 
@@ -15,7 +13,7 @@ const reloadPage = () => window.location.reload();
  * it brings counts it, with its `cause`. Whether the page is reloading.
  */
 export function reloadForNewCode(cause: CodeReloadCause, reload: () => void = reloadPage): boolean {
-  if (!claimReload(RELOAD_KEY, RELOAD_EVERY_MS)) return false;
+  if (!claimReload(CODE_RELOAD_KEY, CODE_RELOAD_EVERY_MS)) return false;
   noteCodeReload(cause);
   reload();
   return true;

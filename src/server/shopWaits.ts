@@ -85,6 +85,8 @@ interface DueRow extends WaitRow {
   link: string;
   session?: string | null;
   checks: number;
+  /** Why the last check named no parcel; null too where the platform's page no longer said it was one. */
+  last_reason?: string | null;
   numbers?: string[] | null;
   added_by?: string | null;
   added_by_assistant?: string | null;
@@ -450,7 +452,9 @@ export interface ShopWaitRun {
  * One scheduled run's links: plain waits past their 14 days lose their link, and are forgotten a month later; parcels
  * added under a link's numbers point to it; then the few most overdue links are asked, one after another, while their
  * platform isn't paused. A wait whose platform names parcels adds them to its owner's deliveries (in place of its
- * order) and is followed from then on. A refusal or a rate limit backs that link off and pauses its platform.
+ * order) and is followed from then on. A refusal or a rate limit backs that link off and pauses its platform. A page
+ * that no longer says which platform's it is may be the shop's maintenance, queue or password page: the link is asked
+ * once more a day later before it is given up.
  */
 export async function checkShopWaits(
   service: SupabaseServiceClient,
@@ -464,9 +468,12 @@ export async function checkShopWaits(
     method: 'DELETE', prefer: 'return=minimal', signal,
   });
   await service.request('/rest/v1/rpc/attach_shop_link_parcels', { method: 'POST', body: { p_now: at }, signal });
+  // A paused platform's links leave the run's places to the others'.
+  const paused = [...pausedUntil].flatMap(([platform, until]) => (until > now ? [platform] : []));
   const due = await service.request<DueRow[]>(`/rest/v1/shop_waits?${new URLSearchParams({
-    select: `${WAIT_COLUMNS},user_id,link,session,checks,numbers,added_by,added_by_assistant`, expired_at: 'is.null', next_check_at: `lte.${at}`,
-    order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
+    select: `${WAIT_COLUMNS},user_id,link,session,checks,last_reason,numbers,added_by,added_by_assistant`, expired_at: 'is.null',
+    next_check_at: `lte.${at}`, order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
+    ...paused.length ? { platform: `not.in.(${paused.join(',')})` } : {},
   })}`, { signal });
   let checked = 0;
   let resolved = 0;
@@ -487,6 +494,8 @@ export async function checkShopWaits(
       method: 'PATCH', body: { checks: wait.checks + 1, ...session, ...body }, prefer: 'return=minimal',
     });
     const reason = resolution.status === 'unresolved' ? resolution.reason : resolution.parcels.length ? null : 'no_tracking_yet';
+    // The first page in a row that isn't the platform's: a followed link is read on, as it ends with its parcels.
+    const unread = answer.status === 'unresolved' && !WAITABLE.has(answer.reason) && (Boolean(wait.followed_at) || !wait.checks || Boolean(wait.last_reason));
     const addedBy = waitAddedBy(wait);
     if (wait.followed_at) {
       const parcels = resolution.status === 'resolved' ? resolution.parcels : [];
@@ -508,8 +517,8 @@ export async function checkShopWaits(
         ? !open && linked.every((parcel) => parcel.archived_at || parcel.current_stage === 'delivered' || DONE.has(parcel.shop_stage ?? ''))
         : now - Date.parse(wait.followed_at) > 86_400_000)
         || now - Date.parse(wait.followed_at) > FOLLOW_DAYS * 86_400_000;
-      const next = done || (reason && !WAITABLE.has(reason)) ? null
-        : new Date(now + (reason ? delayAfter(reason, wait.checks, FOLLOW_EVERY_MS) : FOLLOW_EVERY_MS)).toISOString();
+      const next = done ? null
+        : new Date(now + (unread ? LATE_CHECK_MS : reason ? delayAfter(reason, wait.checks, FOLLOW_EVERY_MS) : FOLLOW_EVERY_MS)).toISOString();
       if (reason && REFUSALS.has(reason)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
       await update({ next_check_at: next, last_reason: reason && WAITABLE.has(reason) ? reason : null, ...numbers.length ? { numbers, numbers_at: at } : {} });
       continue;
@@ -546,6 +555,10 @@ export async function checkShopWaits(
       continue;
     }
     const failure = reason ?? 'no_tracking_yet';
+    if (unread) {
+      await update({ last_reason: null, next_check_at: new Date(now + LATE_CHECK_MS).toISOString() });
+      continue;
+    }
     if (order) {
       // An order keeps its link: a link no platform reads any more, or an order the shop says is done, is no longer asked.
       const over = !WAITABLE.has(failure) || DONE.has(resolution.order?.stage ?? '');

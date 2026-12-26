@@ -255,10 +255,27 @@ describe('the scheduled check of waits', () => {
     expect(refused.resolve).toHaveBeenCalledTimes(1);
   });
 
-  it('stops waiting for a link no platform reads any more', async () => {
-    const gone = run({ status: 'unresolved', reason: 'unsupported' });
-    await gone.result;
-    expect(waitUpdate(gone.calls)).toEqual({ checks: 3, link: null, session: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
+  it('leaves the run\'s places to the other platforms while one is paused', async () => {
+    const dueOf = (calls: Call[]) => calls.find(({ method, path }) => method === 'GET' && path.includes('next_check_at=lte.'))?.path;
+    const refused = run({ platform: 'parcellab', shop: 'hm', status: 'unresolved', reason: 'refused' });
+    await refused.result;
+    expect(dueOf(refused.calls)).not.toContain('platform=');
+    const next = run({ platform: 'shopify', status: 'unresolved', reason: 'no_tracking_yet' }, []);
+    await next.result;
+    expect(dueOf(next.calls)).toContain('platform=not.in.(parcellab)');
+  });
+
+  it('stops waiting for a link no platform reads any more, two days in a row', async () => {
+    const gone = { status: 'unresolved' as const, reason: 'unsupported' as const };
+    // The shop's maintenance or password page has no mark of its platform either.
+    for (const extra of [{ last_reason: 'no_tracking_yet' }, { checks: 0, last_reason: null }]) {
+      const once = run(gone, [due(extra)]);
+      await once.result;
+      expect(waitUpdate(once.calls)).toEqual({ checks: (extra.checks ?? 2) + 1, last_reason: null, next_check_at: '2026-11-27T01:00:00.000Z' });
+    }
+    const twice = run(gone);
+    await twice.result;
+    expect(waitUpdate(twice.calls)).toEqual({ checks: 3, link: null, session: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
   });
 
   it('asks a Shopify order page as the browser of its first visit, and keeps the cookies it sets meanwhile', async () => {
@@ -302,6 +319,9 @@ describe('the scheduled check of waits', () => {
         expect(waitUpdate(over.calls)).toMatchObject({ next_check_at: null });
         expect(waitUpdate(over.calls)).not.toHaveProperty('link');
       }
+      const once = run({ status: 'unresolved', reason: 'unsupported' }, [ordered({ last_reason: 'no_tracking_yet' })], { orders: [ORDER] });
+      await once.result;
+      expect(waitUpdate(once.calls)).toMatchObject({ last_reason: null, next_check_at: '2026-11-27T01:00:00.000Z' });
     });
 
     it('numbers the order with its one parcel, under its title, and follows the link with the parcel', async () => {
@@ -341,6 +361,11 @@ describe('the scheduled check of waits', () => {
         { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, current_stage: 'delivered' }] });
       await rest.result;
       expect(waitUpdate(rest.calls)).toMatchObject({ next_check_at: '2026-11-26T13:00:00.000Z' });
+      // A page that isn't the platform's says nothing of them: it is read again a day later.
+      const other = run({ status: 'unresolved', reason: 'unsupported' }, [followed()],
+        { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, current_stage: 'in_transit' }] });
+      await other.result;
+      expect(waitUpdate(other.calls)).toMatchObject({ last_reason: null, next_check_at: '2026-11-27T01:00:00.000Z' });
     });
   });
 });

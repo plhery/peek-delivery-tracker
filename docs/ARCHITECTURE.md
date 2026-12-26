@@ -722,6 +722,8 @@ Key server modules:
     so the carrier's history, its language and its clocks stay the carrier's. Its owner opens the shop's page from the
     parcel or the order (`/api/packages/{id}/shop-page`, `/api/orders/{id}/shop-page`), and the link never leaves the
     server otherwise, nor travels in an address. It goes with the order, or a day after the last of its parcels.
+    A page that no longer says which platform's it is, such as a shop's maintenance or queue page, is asked once more a
+    day later before a waiting link is given up.
     Shopify shows an order to five browsers at most, so a Shopify link keeps the cookies its first reading was given
     (`shop_waits.session`) and asks as that browser each time; the cookies go with the link. Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a

@@ -288,6 +288,37 @@ extension NativeVerificationTests {
         XCTAssertFalse(requests.contains { $0.url?.path == "/api/public/verification" })
     }
 
+    /// A line that fails while signing says nothing of the key: the reader hears of the line, no browser check opens on it,
+    /// and the next lookup is signed.
+    func testALineThatFailsWhileSigningLeavesAppAttestOn() async throws {
+        for failure in [URLError(.timedOut) as Error, URLError(.notConnectedToInternet), ServerDown(unanswered: true)] {
+            let server = NativeTestServer(paid: true)
+            let verifier = NativeVerification(provider: signs, present: { _ in XCTFail("Unexpected browser check"); return "" },
+                                              records: registered, save: { _ in XCTFail("Unexpected key change") },
+                                              saveBackoffs: { _ in XCTFail("Unexpected pause") })
+            let failChallenge = NativeTestSwitch()
+            let send: NativeVerification.Send = { request in
+                if request.url?.path == "/api/public/native/challenge", await failChallenge.take() { throw failure }
+                return try await server.send(request)
+            }
+            await failChallenge.set(true)
+            do {
+                _ = try await verifier.send(lookup(), baseURL: base, using: send)
+                XCTFail("Expected the line's failure")
+            } catch {
+                XCTAssertTrue(error.isUnanswered, "\(error)")
+            }
+            // Then while signing ahead of the server's question, with and without an account.
+            await failChallenge.set(true)
+            let guest = try await verifier.send(lookup(), baseURL: base, using: send)
+            XCTAssertEqual(guest.1.statusCode, 201)
+            await failChallenge.set(true)
+            _ = try await verifier.sendSignedIn(refresh(), baseURL: base, using: send)
+            let result = try await verifier.send(lookup(), baseURL: base, using: send)
+            XCTAssertEqual(result.1.statusCode, 201)
+        }
+    }
+
     func testCancelledPreparationLeavesAppAttestOn() async throws {
         let base = URL(string: "https://prepare.peek.example")!
         URLProtocol.registerClass(NativeHeldRequest.self)

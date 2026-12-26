@@ -211,7 +211,7 @@ class NativeVerification(
         } catch (error: Exception) {
             throwIfCancelled(error)
             forgetInvalidKey(error, baseUrl)
-            pause(baseUrl)
+            if (!error.isUnanswered) pause(baseUrl)
         }
     }
 
@@ -235,7 +235,7 @@ class NativeVerification(
                 } catch (error: Exception) {
                     throwIfCancelled(error)
                     forgetInvalidKey(error, base)
-                    pause(base)
+                    if (!error.isUnanswered) pause(base)
                 }
             }
             // The initial probe also lets installations work when protection is disabled.
@@ -257,8 +257,10 @@ class NativeVerification(
                     if (keptKey(result, base, kind)) drop = false else changeRecords { it.remove(base) }
                 } catch (error: Exception) {
                     throwIfCancelled(error)
+                    // The line failed, which a browser check could not load on either: the reader is told so.
+                    if (error.isUnanswered) throw error
                     forgetInvalidKey(error, base)
-                    // Apple or the network can be unavailable; the browser check remains usable.
+                    // Google can be unavailable; the browser check remains usable.
                 }
                 if (drop) pause(base)
             }
@@ -368,7 +370,7 @@ class NativeVerification(
             signed(request, baseUrl, appId, config.playIntegrityProject, transport)
         } catch (error: Exception) {
             forgetInvalidKey(error, base)
-            pause(base)
+            if (!error.isUnanswered) pause(base)
             null
         }
     }

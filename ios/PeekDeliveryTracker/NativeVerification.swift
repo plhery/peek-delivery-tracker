@@ -136,7 +136,7 @@ actor NativeVerification {
             let config = try await configuration(baseURL, using: transport)
             if let appID = attestAppID(config) { _ = try await registeredKey(baseURL, appID: appID, using: transport) }
         } catch {
-            guard !error.isCancellation else { return }
+            guard !error.isCancellation, !error.isUnanswered else { return }
             forgetInvalidKey(error, base: base)
             pause(base)
         }
@@ -158,7 +158,7 @@ actor NativeVerification {
             catch where error.isCancellation { throw CancellationError() }
             catch {
                 forgetInvalidKey(error, base: base)
-                pause(base)
+                if !error.isUnanswered { pause(base) }
             }
         }
         // The initial probe also lets installations work when protection is disabled.
@@ -176,9 +176,11 @@ actor NativeVerification {
                 records[base] = nil
                 save(records)
             } catch where error.isCancellation { throw CancellationError() }
+            // The line failed, which a browser check could not load on either: the reader is told so.
+            catch where error.isUnanswered { throw error }
             catch {
                 forgetInvalidKey(error, base: base)
-                // Apple or the network can be unavailable; the browser check remains usable.
+                // Apple can be unavailable; the browser check remains usable.
             }
             pause(base)
         }
@@ -257,7 +259,7 @@ actor NativeVerification {
         do { return try await signed(request, baseURL: baseURL, appID: appID, using: transport) }
         catch {
             forgetInvalidKey(error, base: base)
-            pause(base)
+            if !error.isUnanswered { pause(base) }
             return nil
         }
     }

@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import java.io.IOException
+import java.net.SocketTimeoutException
 import java.security.MessageDigest
 import java.time.Instant
 import java.util.Base64
@@ -28,6 +29,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -719,6 +721,39 @@ class NativeVerificationTests {
             assertEquals(201, verifier.send(lookup(), base, using = send).statusCode)
         }
         assertFalse(server.requests.any { it.path == "/api/public/verification" })
+    }
+
+    /**
+     * A line that fails while signing says nothing of the key: the reader hears of the line, no browser check opens on
+     * it, and the next lookup is signed.
+     */
+    @Test
+    fun aLineThatFailsWhileSigningLeavesAppAttestOn() = runTest {
+        for (failure in listOf(SocketTimeoutException("timeout"), IOException("Unable to resolve host"), ServerDown(unanswered = true))) {
+            val server = NativeTestServer(paid = true)
+            val verifier = verification(signs, unexpectedCheck(), registered, save = { xctFail("Unexpected key change") })
+            var failChallenge = true
+            val send = HttpTransport { request ->
+                if (request.path == "/api/public/native/challenge" && failChallenge) {
+                    failChallenge = false
+                    throw failure
+                }
+                server.transport.data(request)
+            }
+            try {
+                verifier.send(lookup(), base, using = send)
+                fail("Expected the line's failure")
+            } catch (error: Exception) {
+                assertSame(failure, error)
+            }
+            // Then while signing ahead of the server's question, with and without an account.
+            failChallenge = true
+            assertEquals(201, verifier.send(lookup(), base, using = send).statusCode)
+            failChallenge = true
+            verifier.sendSignedIn(refresh(), base, using = send)
+            assertEquals(201, verifier.send(lookup(), base, using = send).statusCode)
+            assertFalse(server.requests.any { it.path == "/api/public/verification" })
+        }
     }
 
     /** Cancelled while it registers the key, preparation leaves that to the next lookup, which attests. */

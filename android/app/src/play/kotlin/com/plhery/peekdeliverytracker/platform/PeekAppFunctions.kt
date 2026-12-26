@@ -31,11 +31,15 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isMarked
+import com.plhery.peekdeliverytracker.core.lastDayToCollect
+import com.plhery.peekdeliverytracker.core.liveEstimate
 import com.plhery.peekdeliverytracker.core.localizationKey
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.sortedEvents
+import com.plhery.peekdeliverytracker.core.statedTime
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -87,7 +91,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
             // The list's search, but for the reader's notes, which an assistant gets nothing of.
             val unnoted = parcels(stores).map { it.copy(note = null, files = null) }
             val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now)
-            ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer) }, matching.size)
+            ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer, now) }, matching.size)
         }
 
     /**
@@ -190,31 +194,35 @@ abstract class PeekAppFunctions : AppFunctionService() {
         private val FRESH = Duration.ofMinutes(1)
         private const val READING = 8_000L
 
-        /** `parcel` as a function gives it, without its note, its sender or what the reader gave its carrier. */
-        internal fun summary(parcel: Parcel, localizer: Localizer): ParcelSummary {
+        /**
+         * `parcel` as a function gives it, with the carrier, days and times its page shows, without its note, its sender or what the
+         * reader gave its carrier.
+         */
+        internal fun summary(parcel: Parcel, localizer: Localizer, now: Instant = AppClock.now()): ParcelSummary {
             val latest = parcel.currentEvent
             // Before its carrier's first scan, the parcel's own line says more than its stage's name.
             val said = if (parcel.hasCarrierUpdate) latest?.let { words(it, localizer) } else latest?.description?.ifEmpty { null } ?: parcel.lastStatusText
             return ParcelSummary(
                 id = parcel.id.toString(),
                 name = parcel.label.ifBlank { null },
-                carrier = CarrierCatalog.shared.info(parcel.displayedCarrier).displayName,
+                carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, localizer.language).displayName,
                 trackingNumber = parcel.trackingNumber,
                 status = (latest?.stage ?: TrackingStage.Pending).rawValue,
                 statusText = said?.ifEmpty { null },
-                needsAttention = parcel.attention()?.rawValue,
+                needsAttention = parcel.attention(now)?.rawValue,
                 sentBack = parcel.wasSentBack,
-                expectedDelivery = parcel.expectedDelivery,
-                deliveredAt = latest?.takeIf { it.stage == TrackingStage.Delivered }?.let { it.day ?: it.occurredAt },
-                lastUpdateAt = latest?.let { it.day ?: it.occurredAt },
+                expectedDelivery = parcel.liveEstimate(now)?.first,
+                deliveredAt = latest?.takeIf { it.stage == TrackingStage.Delivered }?.statedTime,
+                lastUpdateAt = latest?.statedTime,
                 lastUpdateLocation = latest?.location,
                 pickupPoint = parcel.pickupPlace,
+                lastDayToCollect = parcel.lastDayToCollect(now)?.toString(),
                 archived = parcel.isArchived,
             )
         }
 
         internal fun scan(event: TrackingEvent, localizer: Localizer) =
-            ParcelScan(event.day ?: event.occurredAt, event.stage.rawValue, words(event, localizer), event.location)
+            ParcelScan(event.statedTime, event.stage.rawValue, words(event, localizer), event.location)
 
         /**
          * What a step says, as Peek's assistant tools on the server and the website's page tools word it: its carrier's
@@ -280,16 +288,18 @@ data class ParcelSummary(
      * "returned".
      */
     val sentBack: Boolean,
-    /** The day it is expected, as the carrier or Peek gives it (ISO 8601), if known. */
+    /** The day it is expected, as the carrier or Peek gives it (ISO 8601), if known and not passed. */
     val expectedDelivery: String?,
-    /** When it was delivered (ISO 8601), once it is. */
+    /** When it was delivered (ISO 8601), once it is: the day alone when the carrier gives no time. */
     val deliveredAt: String?,
-    /** When its latest scan happened (ISO 8601). */
+    /** When its latest scan happened (ISO 8601): the day alone when the carrier gives no time. */
     val lastUpdateAt: String?,
     /** Where its latest scan happened, if the carrier says. */
     val lastUpdateLocation: String?,
     /** The pickup point it waits at, while it waits at one. */
     val pickupPoint: String?,
+    /** The last day to collect it there (ISO 8601), if its carrier names one. */
+    val lastDayToCollect: String?,
     /** Whether the user put it away in the archive. */
     val archived: Boolean,
 )
@@ -306,7 +316,7 @@ data class ParcelDetails(
 /** One scan of a parcel. */
 @AppFunctionSerializable(isDescribedByKDoc = true)
 data class ParcelScan(
-    /** When it happened (ISO 8601). */
+    /** When it happened (ISO 8601): the day alone when the carrier gives no time. */
     val time: String,
     /** Where the parcel stood after it, as ParcelSummary's status words it. */
     val status: String,

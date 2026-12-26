@@ -251,6 +251,10 @@ class ParcelLogicFormattingTests {
         assertEquals(today, seen.displayDate)
         assertFalse(seen.showsTime)
         assertEquals("today", localizer.relativeTime(of = seen, now = now))
+        // An assistant gets the day alone, as of a scan its carrier dated by its day; a timed one keeps its moment.
+        assertEquals("2026-09-21", seen.statedTime)
+        assertEquals("2026-09-19", seen.copy(observed = null, day = "2026-09-19").statedTime)
+        assertEquals(seen.occurredAt, seen.copy(observed = null).statedTime)
     }
 
     @Test

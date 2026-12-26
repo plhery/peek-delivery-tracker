@@ -902,30 +902,14 @@ class Localizer(
      * "collect by Mon 28 Dec", "collect by tomorrow", "last day to collect", and nothing once that day has passed.
      */
     fun parcelCollectBy(parcel: Parcel, now: Instant = AppClock.now()): String? {
-        val value = parcel.pickupDeadline ?: return null
-        if (parcel.isArchived || parcel.currentStage != TrackingStage.ReadyForPickup) return null
+        val day = parcel.lastDayToCollect(now) ?: return null
         val zone = ZoneId.systemDefault()
-        val day = DateParser.deliveryDate(value)?.atZone(zone)?.toLocalDate() ?: return null
         val today = now.atZone(zone).toLocalDate()
         return when {
-            day < today -> null
             day == today -> text("parcel.collectToday")
             day == today.plusDays(1) -> text("parcel.collectTomorrow")
             else -> text("parcel.collectBy", mapOf("date" to shortDate(day.atStartOfDay(zone).toInstant(), now)))
         }
-    }
-
-    /** The carrier's estimate while the parcel is on its way and the estimate's last day has not passed. */
-    private fun liveEstimate(parcel: Parcel, now: Instant): Pair<String, Instant>? {
-        val value = parcel.expectedDelivery ?: return null
-        val stage = parcel.currentStage
-        if (stage?.isFinal == true || stage == TrackingStage.ReadyForPickup || stage == TrackingStage.FailedAttempt ||
-            stage == TrackingStage.Exception || parcel.returnInProgress || parcel.openDeliveryRequest(now) != null
-        ) return null
-        val date = DateParser.deliveryDate(value) ?: return null
-        val zone = ZoneId.systemDefault()
-        if (date.atZone(zone).toLocalDate() < now.atZone(zone).toLocalDate()) return null
-        return value to date
     }
 
     /**
@@ -934,7 +918,7 @@ class Localizer(
      * not a day, nor the last day of a window.
      */
     internal fun shownEstimate(parcel: Parcel, now: Instant): String? {
-        val (value, date) = liveEstimate(parcel, now) ?: return null
+        val (value, date) = parcel.liveEstimate(now) ?: return null
         if (parcel.currentStage == TrackingStage.OutForDelivery) {
             val zone = ZoneId.systemDefault()
             val (day, today) = date.atZone(zone).toLocalDate() to now.atZone(zone).toLocalDate()
@@ -951,7 +935,7 @@ class Localizer(
      */
     fun parcelArrivesToday(parcel: Parcel, now: Instant = AppClock.now()): Boolean {
         if (parcel.currentStage != TrackingStage.OutForDelivery) return false
-        val (_, date) = liveEstimate(parcel, now) ?: return false
+        val (_, date) = parcel.liveEstimate(now) ?: return false
         val zone = ZoneId.systemDefault()
         val today = now.atZone(zone).toLocalDate()
         return date.atZone(zone).toLocalDate() == today || parcel.currentEvent?.displayDate?.atZone(zone)?.toLocalDate() == today
@@ -1161,8 +1145,40 @@ val TrackingEvent.calendarDay: Instant?
 /** The date to show for the scan: its day when it has no clock time, else its moment. */
 val TrackingEvent.displayDate: Instant? get() = calendarDay ?: DateParser.date(occurredAt)
 
+/** When the scan was, for an assistant (ISO 8601): its moment, or its day alone where the carrier gave no time ([calendarDay]). */
+val TrackingEvent.statedTime: String
+    get() = calendarDay?.atZone(ZoneId.systemDefault())?.toLocalDate()?.toString() ?: occurredAt
+
 /** Whether the scan shows a time of day, which is the device's. */
 val TrackingEvent.showsTime: Boolean get() = calendarDay == null && DateParser.date(occurredAt) != null
+
+/**
+ * The carrier's estimate, as it gives it and as a date, while the parcel is on its way and the estimate's last day has not
+ * passed, as the web's `liveEstimate`.
+ */
+fun Parcel.liveEstimate(now: Instant = AppClock.now()): Pair<String, Instant>? {
+    val value = expectedDelivery ?: return null
+    val stage = currentStage
+    if (stage?.isFinal == true || stage == TrackingStage.ReadyForPickup || stage == TrackingStage.FailedAttempt ||
+        stage == TrackingStage.Exception || returnInProgress || openDeliveryRequest(now) != null
+    ) return null
+    val date = DateParser.deliveryDate(value) ?: return null
+    val zone = ZoneId.systemDefault()
+    if (date.atZone(zone).toLocalDate() < now.atZone(zone).toLocalDate()) return null
+    return value to date
+}
+
+/**
+ * The last day to collect a parcel waiting at its pickup point, where its carrier names one ([Parcel.pickupDeadline]) and
+ * it has not passed, as the web's `lastDayToCollect`.
+ */
+fun Parcel.lastDayToCollect(now: Instant = AppClock.now()): LocalDate? {
+    val value = pickupDeadline ?: return null
+    if (isArchived || currentStage != TrackingStage.ReadyForPickup) return null
+    val zone = ZoneId.systemDefault()
+    val day = DateParser.deliveryDate(value)?.atZone(zone)?.toLocalDate() ?: return null
+    return day.takeIf { it >= now.atZone(zone).toLocalDate() }
+}
 
 /** The day of a step the carrier dated by its day alone, as a local calendar day. */
 val PlannedTrackingEvent.calendarDay: Instant? get() = day?.let(DateParser::deliveryDate)

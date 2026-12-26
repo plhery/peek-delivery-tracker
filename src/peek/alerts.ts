@@ -164,7 +164,7 @@ export async function turnOnAlert({ linkId, key, alerts, preset, locale }: {
     await setParcelAlert(linkId, { subscription: address, preset, locale, timezone }, key);
   } catch (error) {
     // A subscription made for this alert alone does not outlive its refusal.
-    if (created) await subscription?.unsubscribe().catch(() => false);
+    if (created && !linkAlertsUse(address.endpoint)) await subscription?.unsubscribe().catch(() => false);
     throw error;
   }
   const alert = noted({ preset, endpoint: address.endpoint, locale }, timezone);

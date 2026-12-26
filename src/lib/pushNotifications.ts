@@ -185,7 +185,8 @@ export async function enablePushNotifications(
       if (auth) noteSent(auth.userId, { endpoint: subscription.endpoint, locale });
       return result.testSent;
     } catch (error) {
-      if (created) await subscription.unsubscribe();
+      // An alert on a parcel link, turned on meanwhile, keeps it.
+      if (created && !linkAlertsUse(subscription.endpoint)) await subscription.unsubscribe();
       throw error;
     }
   };
@@ -204,7 +205,7 @@ export async function enablePushNotifications(
   await existing.unsubscribe().catch(() => false);
   const replacement = await subscribe();
   await moveLinkAlerts(existing.endpoint, replacement);
-  return register(replacement, !linkAlertsUse(replacement.endpoint));
+  return register(replacement, true);
 }
 
 /**

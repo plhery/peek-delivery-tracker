@@ -296,6 +296,18 @@ describe('push subscription lifecycle', () => {
     expect(subscription.unsubscribe).toHaveBeenCalled();
   });
 
+  it('leaves the subscription to an alert on a parcel link turned on in the same wait', async () => {
+    const { install, subscription } = stubAlertBrowser({ installing: true });
+    vi.mocked(fetch).mockImplementation(async () => {
+      noteLink(LINK_ID, { alert: { preset: 'important', endpoint: TEST_PUSH_ENDPOINT, locale: 'en' } });
+      return response({ error: 'database offline' }, false);
+    });
+    const failed = expect(enablePushNotifications(TEST_PUSH_KEY)).rejects.toThrow('database offline');
+    install('activated');
+    await failed;
+    expect(subscription.unsubscribe).not.toHaveBeenCalled();
+  });
+
   it('removes an existing subscription from server and browser', async () => {
     const subscription = {
       endpoint: 'https://push.example/token',

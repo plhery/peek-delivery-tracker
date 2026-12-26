@@ -175,6 +175,24 @@ describe('turning alerts on', () => {
     expect(kept.subscription.unsubscribe).not.toHaveBeenCalled();
   });
 
+  it('keeps one parcel’s subscription when the server refuses another’s, turned on in the same wait', async () => {
+    const { install, pushManager, subscription } = browser({ installing: true });
+    await registerPwaServiceWorker();
+    mocks.set.mockImplementation(async (id: string) => {
+      if (id !== OTHER_LINK_ID) return;
+      await vi.waitFor(() => expect(linkNote(LINK_ID).alert).toBeDefined());
+      throw new ParcelLinkError('full');
+    });
+    const taken = turnOn(), refused = failed(turnOn({ linkId: OTHER_LINK_ID }));
+    await new Promise((resolve) => { setTimeout(resolve); });
+    install('activated');
+    expect(await taken).toMatchObject({ endpoint: ENDPOINT });
+    expect(await refused).toMatchObject({ kind: 'full' });
+    // Neither found one before it, so each made its own: the browser holds a single one.
+    expect(pushManager.subscribe).toHaveBeenCalledTimes(2);
+    expect(subscription.unsubscribe).not.toHaveBeenCalled();
+  });
+
   it('in the demo asks for permission and remembers the alert, without a push service', async () => {
     const { requestPermission, pushManager } = browser();
     const alert = await turnOn({ alerts: DEMO, preset: 'all', locale: 'en' });

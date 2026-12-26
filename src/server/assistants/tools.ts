@@ -16,7 +16,7 @@ import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
 import { tagLocale } from '../../lib/locale';
 import { translateMessage, type Translate } from '../../lib/messages';
 import {
-  carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, SELECTABLE_CARRIERS,
+  carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, selectableCarriers,
 } from '../../lib/carriers';
 import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
@@ -388,7 +388,8 @@ function carrierChoice(id: CarrierId, trackingNumber: string, fits: ReadonlySet<
 }
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const VALID_CARRIER_IDS: ReadonlySet<string> = new Set(SELECTABLE_CARRIERS.map((carrier) => carrier.id));
+const CHOICES = selectableCarriers();
+const VALID_CARRIER_IDS: ReadonlySet<string> = new Set(CHOICES.map((carrier) => carrier.id));
 
 /**
  * The carriers a search and a number point to, as the carrier pickers rank them: by name, other name or country, the
@@ -401,7 +402,7 @@ export function findCarriers(search: string, trackingNumber: string) {
   const fitting = detection ? (named ? [named] : detection.candidates).filter((id) => VALID_CARRIER_IDS.has(id)) : [];
   const fits = number ? new Set(fitting) : null;
   const found: Array<{ id: CarrierId; alias?: string }> = search.trim()
-    ? searchCarriers(search, SELECTABLE_CARRIERS, {
+    ? searchCarriers(search, CHOICES, {
       languageTag: 'en',
       countryNames: (code) => [regionNames.of(code) ?? code],
       preferred: new Set(fitting),

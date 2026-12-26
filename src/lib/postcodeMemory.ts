@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { CARRIERS, requirementSatisfied, type FormRequirement, type TrackingInputMatch } from './carriers';
+import { isCatalogCarrier, requirementSatisfied, type FormRequirement, type TrackingInputMatch } from './carriers';
 import {
   givenPostcodeCountry, homePostcodeCountry, mayReadPostcodeCountry, namedPostcodeGoesTo, postcodeCountries, postcodeFieldFor,
   printedPostcode, readsPostcodeCountry,
@@ -120,7 +120,7 @@ function stored(): string | null {
 function isKept(value: unknown): value is Kept {
   if (!value || typeof value !== 'object') return false;
   const { carrier, postcode, country } = value as Partial<Kept>;
-  return typeof carrier === 'string' && Object.hasOwn(CARRIERS, carrier)
+  return typeof carrier === 'string' && isCatalogCarrier(carrier)
     && typeof postcode === 'string' && /^[A-Z0-9][A-Z0-9 -]{1,14}$/.test(postcode)
     && (country === undefined || (typeof country === 'string' && /^[A-Z]{2}$/.test(country)));
 }

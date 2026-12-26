@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CARRIERS, carrierInfo } from './carriers';
-import type { CarrierId } from 'universal-parcel-scraper';
+import { CARRIERS, type CarrierId } from 'universal-parcel-scraper';
+import { carrierInfo } from './carriers';
 import { carrierBrand } from './carrierBrand';
 
 describe('carrier branding', () => {

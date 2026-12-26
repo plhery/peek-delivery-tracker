@@ -200,14 +200,14 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     mode: 'api',
 
     async detectCarrierPublic(number, signal, prefixOfSaved, carrierHint) {
-      const { CARRIERS, normalizeTrackingNumber, timeZoneRegion, typedNumber } = await catalogReaders();
+      const { isCatalogCarrier, normalizeTrackingNumber, timeZoneRegion, typedNumber } = await catalogReaders();
       const trackingNumber = normalizeTrackingNumber(number);
       const body: ApiCarrierDetectionRequest = { trackingNumber, ...typedNumber(number, trackingNumber), ...(prefixOfSaved ? { prefixOfSaved } : {}),
         ...(carrierHint ? { carrierHint } : {}), ...lookupCountryHint(timeZoneRegion()) };
       const response = await protectedPost('/api/public/detect', body, signal);
       if (!response.ok) throw await failure(response);
       const result = await answer<ApiCarrierDetectionResponse>(response);
-      if (result.trackingNumber !== trackingNumber || !Object.hasOwn(CARRIERS, result.carrier)
+      if (result.trackingNumber !== trackingNumber || !isCatalogCarrier(result.carrier)
         || (result.carrier === 'amazon-shipping' && !['available', 'expired'].includes(result.amazonShippingStatus ?? ''))) {
         throw new ParcelLinkError('server', { message: 'Unreadable carrier answer' });
       }

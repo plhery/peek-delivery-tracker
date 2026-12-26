@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { CARRIERS } from 'universal-parcel-scraper';
 import { carrierPages } from 'universal-parcel-scraper/pages';
-import { CARRIERS, carrierInfo } from './carriers';
+import { carrierInfo } from './carriers';
 import { carrierPages as listedPages } from './carrierPages';
 import { carrierHasWebsite } from './carrierWebsite';
 import type { CarrierId } from '../types';

@@ -1,6 +1,6 @@
 import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { ApiCarrierDetectionRequest, ApiCarrierDetectionResponse } from '../generated/apiContract';
-import { CARRIERS, normalizeTrackingNumber } from './carriers';
+import { isCatalogCarrier, normalizeTrackingNumber } from './carriers';
 import { timeZoneRegion } from './postcodeExample';
 
 /**
@@ -24,7 +24,7 @@ export async function lookupCarrier(typed: string, auth: ApiAuth, signal?: Abort
   });
   if (!response.ok) throw new Error('Carrier lookup unavailable');
   const result = await response.json() as ApiCarrierDetectionResponse;
-  if (result.trackingNumber !== trackingNumber || !Object.hasOwn(CARRIERS, result.carrier)) {
+  if (result.trackingNumber !== trackingNumber || !isCatalogCarrier(result.carrier)) {
     throw new Error('Invalid carrier lookup response');
   }
   if (result.carrier === 'amazon-shipping' && !['available', 'expired'].includes(result.amazonShippingStatus ?? '')) throw new Error('Unverified Amazon Shipping response');

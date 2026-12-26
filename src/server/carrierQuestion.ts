@@ -1,7 +1,7 @@
 import 'server-only';
-import { CARRIER_DEFINITIONS, isPlaceholderNumber, recognitionCandidates, SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, isPlaceholderNumber, recognitionCandidates } from 'universal-parcel-scraper';
 import type { ApiCarrierId, ApiCarrierQuestion } from '../generated/apiContract';
-import { detectCarrierMatch, normalizeTrackingNumber } from '../lib/carriers';
+import { detectCarrierMatch, normalizeTrackingNumber, selectableCarriers } from '../lib/carriers';
 import { unansweredShape } from '../peek/lookup/reading';
 import { guessedCarrier } from './likelyCarrier';
 import { normalizedLookupCountry } from './lookupCountry';
@@ -24,7 +24,7 @@ const sharedName = (carrier: string): string | undefined => OWN_NAME.has(carrier
   : SHARED_NAMES.find(([prefix]) => carrier === prefix || carrier.startsWith(`${prefix}-`))?.[1];
 
 const countriesOf = (carrier: string): readonly string[] => CARRIER_DEFINITIONS[carrier as ApiCarrierId]?.countries ?? [];
-const selectable: ReadonlySet<string> = new Set(SELECTABLE_CARRIERS.map(({ id }) => id));
+const selectable: ReadonlySet<string> = new Set(selectableCarriers().map(({ id }) => id));
 
 /**
  * The carriers a number may be from, likeliest first: the one its own format points to, the one that would show it with

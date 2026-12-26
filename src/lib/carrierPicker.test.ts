@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { carrierInfo, recognitionAskedCarriers, SELECTABLE_CARRIERS } from './carriers';
+import { SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
+import { carrierInfo, recognitionAskedCarriers } from './carriers';
 import { translate, type Translate } from '../i18n';
 import {
   alphabetSections,

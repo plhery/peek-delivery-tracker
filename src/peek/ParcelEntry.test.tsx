@@ -1,9 +1,9 @@
 import { act, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
+import { CARRIERS } from 'universal-parcel-scraper';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARD_CARRIERS } from '../generated/cardCarriers';
 import { I18nProvider, loadMessages } from '../i18n';
-import { CARRIERS } from '../lib/carriers';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { translateMessage } from '../lib/messages';
 import { LINK_ID, testView } from '../test/parcelLinks';

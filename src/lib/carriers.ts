@@ -4,7 +4,10 @@ import {
   carriedLink,
   carrierInfo as scraperCarrierInfo,
   carrierRequirements as scraperRequirements,
+  CARRIER_DEFINITIONS,
+  CARRIER_IDS,
   type CarrierId,
+  type CarrierInfo,
   type CarrierInputField as ScraperInputField,
   type CarrierInputRequirement as ScraperInputRequirement,
   detectCarrierMatch,
@@ -43,8 +46,6 @@ export type {
 } from 'universal-parcel-scraper';
 export type { ParcelTrackingLink } from 'universal-parcel-scraper/app';
 export {
-  CARRIERS,
-  SELECTABLE_CARRIERS,
   MAX_RECOGNITIONS,
   requirementSatisfied,
   tracksAutomatically,
@@ -57,6 +58,19 @@ export {
 } from 'universal-parcel-scraper/app';
 export { deliveringCarrierId, deliveryLineKey, SCHEDULED_DELIVERIES, scheduledDelivery, writtenDelivery } from './deliveringCarrier';
 export { trackingLinkNote, trackingLinksByNumber } from './trackingRows';
+
+/** Whether the catalog has a carrier of this id. */
+export function isCatalogCarrier(id: string): id is CarrierId {
+  return Object.hasOwn(CARRIER_DEFINITIONS, id);
+}
+
+/**
+ * The carriers a reader can choose from. The app asks this function and `isCatalogCarrier`, not the scraper's `CARRIERS`
+ * and `SELECTABLE_CARRIERS`: a table read anywhere in it, on the server too, is built each time a browser loads the catalog.
+ */
+export function selectableCarriers(locale?: string): CarrierInfo[] {
+  return CARRIER_IDS.filter((id) => CARRIER_DEFINITIONS[id].selectable).map((id) => carrierInfo(id, locale));
+}
 
 /** A carrier, named in the reader's own language where the catalog has it, as the unknown carrier's name, else as `catalogLocale` says. */
 export function carrierInfo(id: CarrierId, locale?: string) {

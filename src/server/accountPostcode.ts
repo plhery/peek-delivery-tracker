@@ -1,8 +1,7 @@
 import 'server-only';
 import type { StepRecord } from 'universal-parcel-scraper/node';
-import { CARRIERS, carrierRequirements, normalizeTrackingNumber } from '../lib/carriers';
+import { carrierRequirements, isCatalogCarrier, normalizeTrackingNumber } from '../lib/carriers';
 import { givenPostcodeCountry, namedPostcodeGoesTo, readsPostcodeCountry, storedPostcodeCountry } from '../lib/postcodeCountry';
-import type { CarrierId } from '../types';
 import { stepOutcome } from './metrics';
 import { withPostcodeCountry } from './postcodeCountry';
 import { isRecord, type JsonObject } from './types';
@@ -37,7 +36,7 @@ import { packageCarrierValues } from './validation';
 export const ACCOUNT_POSTCODE = 'account_postcode';
 
 function showsMorePostcode(carrier: string, number: string): boolean {
-  return Object.hasOwn(CARRIERS, carrier) && carrierRequirements(carrier as CarrierId, number)
+  return isCatalogCarrier(carrier) && carrierRequirements(carrier, number)
     .some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore === true);
 }
 
@@ -73,7 +72,7 @@ export function askedPostcodeCarrier(parcel: JsonObject): string | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const asked = isRecord(data.routing) && isRecord(data.routing.input_needed) ? data.routing.input_needed : {};
   const carrier = typeof asked.carrier === 'string' ? asked.carrier : '';
-  return asked.field === 'dpdPostcode' && Object.hasOwn(CARRIERS, carrier) && [carrier, 'unknown'].includes(String(parcel.carrier))
+  return asked.field === 'dpdPostcode' && isCatalogCarrier(carrier) && [carrier, 'unknown'].includes(String(parcel.carrier))
     && !parcel.tracking_url && !parcel.phone_digits && openWithoutPostcode(parcel) ? carrier : null;
 }
 
@@ -114,17 +113,17 @@ export function accountPostcodeFor(carrier: string, number: string, given: reado
   const saved = given.find(savedInSettings);
   const postcode = typeof saved?.dpd_postcode === 'string' ? saved.dpd_postcode : '';
   const country = typeof saved?.postcode_country === 'string' ? saved.postcode_country : null;
-  const fromSettings = postcode && country && Object.hasOwn(CARRIERS, carrier) && namedPostcodeGoesTo(carrier as CarrierId, number, country)
+  const fromSettings = postcode && country && isCatalogCarrier(carrier) && namedPostcodeGoesTo(carrier, number, country)
     ? fitting(carrier, number, postcode, country) : null;
   if (fromSettings) return { ...fromSettings, settings: true };
   const seen = new Set<string>();
-  const readsCountry = Object.hasOwn(CARRIERS, carrier) && readsPostcodeCountry(carrier as CarrierId, number);
+  const readsCountry = isCatalogCarrier(carrier) && readsPostcodeCountry(carrier, number);
   const fits = given.filter((row) => !savedInSettings(row)).flatMap((row) => {
     const from = String(row.carrier);
     const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
     const refused = row.dpd_postcode_verified === false || (isRecord(row.postcode_refused) && row.postcode_refused.carrier === from);
-    if (!postcode || refused || !Object.hasOwn(CARRIERS, from)) return [];
-    const country = givenPostcodeCountry(from as CarrierId, storedPostcodeCountry({ postcode_country: row.postcode_country }, postcode));
+    if (!postcode || refused || !isCatalogCarrier(from)) return [];
+    const country = givenPostcodeCountry(from, storedPostcodeCountry({ postcode_country: row.postcode_country }, postcode));
     if (!country && readsCountry) return [];
     // An account's parcels often repeat one address: each is checked once, at its newest.
     const key = JSON.stringify([from, postcode, country]);
@@ -225,8 +224,8 @@ export interface HandoffPostcodeMark {
 /** Whether an account's parcel, or a guest's lookup, is asked at `carrier`, which it is handed to under `number`, with a postcode. */
 export function wantsHandoffPostcode(parcel: JsonObject, carrier: string, number: string): boolean {
   return postcodeGiver(parcel) !== null && Object.hasOwn(POSTCODE_STEPS, carrier)
-    && Object.hasOwn(CARRIERS, carrier)
-    && carrierRequirements(carrier as CarrierId, number).some(({ field }) => field === 'dpdPostcode');
+    && isCatalogCarrier(carrier)
+    && carrierRequirements(carrier, number).some(({ field }) => field === 'dpdPostcode');
 }
 
 /** The parcel's record of the postcode `carrier` was asked with for `number`, if it has one. */

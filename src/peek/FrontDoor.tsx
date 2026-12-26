@@ -292,7 +292,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     if (!handed) return;
     if (!handed.pick) {
       // The page's carrier is asked first about the number, and alone about one no carrier's shape takes.
-      if (handed.carrier && Object.hasOwn(works.CARRIERS, handed.carrier)) send({ type: 'hint', carrier: handed.carrier as CarrierId });
+      if (handed.carrier && works.isCatalogCarrier(handed.carrier)) send({ type: 'hint', carrier: handed.carrier });
       // eslint-disable-next-line react-hooks/set-state-in-effect -- session storage, which only the live page can read
       return put(handed.text);
     }
@@ -302,8 +302,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'edit', text: handed.text, via: 'typing' });
     send({ type: 'pause', text: handed.text });
     send({ type: 'blur' });
-    if (handed.carrier && Object.hasOwn(works.CARRIERS, handed.carrier)) {
-      send({ type: 'choose', carrier: handed.carrier as CarrierId, completing: relinking.current?.id });
+    if (handed.carrier && works.isCatalogCarrier(handed.carrier)) {
+      send({ type: 'choose', carrier: handed.carrier, completing: relinking.current?.id });
       setLed((count) => count + 1);
     } else setPicking(true);
   }, [account, covered, works, put, send, touch]);

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { CARRIERS, carrierInfo } from '../lib/carriers';
+import { CARRIERS } from 'universal-parcel-scraper';
+import { carrierInfo } from '../lib/carriers';
 import { CarrierMark, CarrierTruck, PlatformMark } from './CarrierMark';
 import markup from './carrierMark.fixture.json';
 import { CARRIER_DECALS, LIVERY_VERSION, carrierDecal, type CarrierDecal } from '../brand';

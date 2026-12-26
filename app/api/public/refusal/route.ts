@@ -1,6 +1,6 @@
 import { apiRoute, HttpError, json, readJsonObject } from '../../../../src/server/api';
 import { refusesNumber } from '../../../../src/server/numberRefusal';
-import { addableTrackingNumber, CARRIERS, normalizeTrackingNumber } from '../../../../src/lib/carriers';
+import { addableTrackingNumber, isCatalogCarrier, normalizeTrackingNumber } from '../../../../src/lib/carriers';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -13,7 +13,7 @@ export const runtime = 'nodejs';
  */
 export const POST = apiRoute(async ({ request }) => {
   const body = await readJsonObject(request);
-  if (typeof body.carrier !== 'string' || !Object.hasOwn(CARRIERS, body.carrier)) throw new HttpError(400, 'Unknown carrier');
+  if (typeof body.carrier !== 'string' || !isCatalogCarrier(body.carrier)) throw new HttpError(400, 'Unknown carrier');
   if (typeof body.trackingNumber !== 'string' || body.trackingNumber.length > 80) throw new HttpError(400, 'Invalid tracking number');
   const trackingNumber = normalizeTrackingNumber(body.trackingNumber);
   if (!addableTrackingNumber(body.trackingNumber)) throw new HttpError(400, 'Invalid tracking number');

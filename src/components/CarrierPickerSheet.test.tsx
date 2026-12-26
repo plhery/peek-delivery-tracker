@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { SELECTABLE_CARRIERS } from '../lib/carriers';
 import { everyCarrierListed, listedCarrierRow } from '../test/carrierPicker';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 import { CarrierPickerSheet, type CarrierPickerSection } from './CarrierPickerSheet';

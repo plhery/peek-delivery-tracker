@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
-import { SELECTABLE_CARRIERS } from '../lib/carriers';
+import { SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
 import type { CarrierId } from '../types';
 
 /** The open carrier picker. */

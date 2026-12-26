@@ -1,7 +1,7 @@
 import { memo, startTransition, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { useI18n } from '../i18n';
-import { carrierInfo, SELECTABLE_CARRIERS, type CarrierInfo } from '../lib/carriers';
+import { carrierInfo, selectableCarriers, type CarrierInfo } from '../lib/carriers';
 import {
   alphabetSections,
   countryLine,
@@ -153,7 +153,7 @@ export function CarrierPickerSheet({
   const [dialog, close] = useSheetDialog<HTMLDivElement>(true, onClose, startInSearch ? search : undefined);
 
   const carriers = useMemo(
-    () => SELECTABLE_CARRIERS.map((carrier) => carrierInfo(carrier.id, locale)),
+    () => selectableCarriers(locale),
     [locale],
   );
   // Countries are shown in the reader's language and searched in theirs and in English.

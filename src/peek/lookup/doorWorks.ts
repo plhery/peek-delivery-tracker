@@ -4,7 +4,7 @@ import '../../cascade';
 export { CarrierPickerSheet } from '../../components/CarrierPickerSheet';
 export { shopLinkReader } from '../../components/shopLink/useShopLinkReading';
 export { carrierChoiceSections, carrierChoiceTags, shapeCarrier, usedCarrierIds } from '../../lib/carrierPicker';
-export { CARRIERS, carrierInfo, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
+export { carrierInfo, formatTrackingNumber, isCatalogCarrier, normalizeTrackingNumber } from '../../lib/carriers';
 export { deviceCountry, deviceRegion } from '../../lib/postcodeExample';
 export { postcodeStore, rememberPostcode } from '../../lib/postcodeMemory';
 export { LookupFeedback } from './LookupFeedback';

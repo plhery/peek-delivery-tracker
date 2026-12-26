@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { CARRIERS, SELECTABLE_CARRIERS } from 'universal-parcel-scraper';
 import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import {
-  CARRIERS,
   addressForm,
   askableRequirements,
-  SELECTABLE_CARRIERS,
+  selectableCarriers,
   carrierClaimingNumber,
   carrierInfo,
   displayedCarrierId,
@@ -2140,6 +2140,7 @@ describe('carrier metadata', () => {
 
   it('exposes every French carrier while excluding fallback-only carriers', () => {
     const selectable = SELECTABLE_CARRIERS.map((carrier) => carrier.id);
+    expect(selectableCarriers('en').map((carrier) => carrier.id)).toEqual(selectable);
     expect(selectable).not.toContain('unknown');
     expect(selectable).not.toContain('intl-post');
     expect(selectable).toContain('india-post');

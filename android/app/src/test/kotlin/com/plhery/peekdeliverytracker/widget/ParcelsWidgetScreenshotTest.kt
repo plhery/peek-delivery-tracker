@@ -259,6 +259,36 @@ class ParcelsWidgetScreenshotTest {
     fun peekAiDark() = peekAi("peek_ai_dark", dark = true)
 
     /**
+     * One parcel over its last steps, its name under Pip: the shortest large widget over one four by three, one four by
+     * four, and one down the whole screen; the demo's parcel with Peek AI's phrase, then with a `long` name and without
+     * the phrase.
+     */
+    private fun overSteps(name: String, dark: Boolean, long: String = LONG_NAME) {
+        fun one(size: DpSize, change: (DeliveryWidgetParcel) -> DeliveryWidgetParcel): Shown =
+            demoSource.list(CAPTURED).let { list -> widget(size, list.copy(parcels = list.parcels.take(1).map(change)), demoSource::read) }
+        fun row(change: (DeliveryWidgetParcel) -> DeliveryWidgetParcel) =
+            listOf(listOf(one(LIST_LARGE_SHORTEST, change), one(LIST_FOUR_BY_THREE, change)), listOf(one(LIST_LARGE, change)), listOf(one(LIST_LARGE_TALLEST, change)))
+        shoot(name, dark, listOf(row { it.copy(peekAi = "by 16:00") }, row { it.copy(label = long, peekAi = null) }))
+    }
+
+    @Test
+    @Config(qualifiers = "w1220dp-h1360dp-xhdpi")
+    fun overStepsLight() = overSteps("over_steps_light", dark = false)
+
+    @Test
+    @Config(qualifiers = "w1220dp-h1360dp-night-xhdpi")
+    fun overStepsDark() = overSteps("over_steps_dark", dark = true)
+
+    @Test
+    @Config(qualifiers = "w1220dp-h1360dp-xhdpi", fontScale = 2.0f)
+    fun overStepsAtTheLargestText() = overSteps("over_steps_largest_text", dark = false)
+
+    /** On a phone read from the right, with a name written from there. */
+    @Test
+    @Config(qualifiers = "ar-ldrtl-w1220dp-h1360dp-xhdpi")
+    fun overStepsFromTheRight() = overSteps("over_steps_rtl", dark = false, long = ARABIC_NAME)
+
+    /**
      * Between the three: three cells by two (two columns), two by three and two by four (one column of two-line rows),
      * four by three (one-line rows); and the widget's first look until it has drawn (parcels_widget_preview).
      */

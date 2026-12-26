@@ -16,9 +16,11 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.R
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetCard
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetList
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPicture
+import com.plhery.peekdeliverytracker.core.DeliveryWidgetPictures
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSnapshot
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
@@ -181,6 +183,56 @@ class WidgetSizingTest {
     @Test
     @Config(fontScale = 2.0f)
     fun cardMarksKeepTheirShapeAndPlaceAtTheLargestText() = marksKeepTheirShapeAndPlace()
+
+    /**
+     * One parcel over its last steps in a large widget: from the shortest to a whole screen and as narrow and as wide as
+     * they come, with a short name, a long one and one read from the right, with Peek AI's phrase and without, the name
+     * starts under Pip, who stands on the route down to its `floor`, and the latest step shows whole under the card.
+     */
+    private fun theNameStartsUnderPip(language: AppLanguage) = runBlocking {
+        val folder = files.newFolder("WidgetCards")
+        val store = DeliveryWidgetSharedStore(MemoryDefaults())
+        val source = widgetSource(app, folder, store, languages = listOf(language.rawValue))
+        publishDemo(app, store, folder, scale = density.toDouble(), language = language, drawn = 1)
+        val demo = source.list(CAPTURED).let { list -> list.copy(parcels = list.parcels.take(1)) }
+        val latest = requireNotNull(demo.parcels.single().steps).first()
+        val frame = DeliveryWidgetPictures.frame(DeliveryWidgetPicture.Wide)
+        for (width in listOf(110, 179, 250, 373, 900)) for (height in listOf(280, 319, 429, 760)) {
+            val size = DpSize(width.dp, height.dp)
+            assertEquals(DeliveryWidgetList.Size.Large, listSize(size))
+            for (name in listOf("Mug", LONG_NAME, ARABIC_NAME)) for (peekAi in listOf(null, "today or tomorrow")) {
+                val list = demo.copy(parcels = demo.parcels.map { it.copy(label = name, peekAi = peekAi) })
+                val where = "$name, Peek AI $peekAi, $width × $height, ${language.rawValue}"
+                val host = laidOut(listViews(app, size, list, source::read), size)
+                val route = views(host).filterIsInstance<ImageView>().single { view ->
+                    view.drawable?.let { abs(it.intrinsicWidth * frame.size.height - it.intrinsicHeight * frame.size.width) <= it.intrinsicWidth } == true
+                }
+                val texts = views(host).filterIsInstance<TextView>()
+                val label = bounds(texts.single { it.text.toString() == name }, host)
+                val drawn = RectF(route.drawable.bounds).also { route.imageMatrix.mapRect(it) }
+                val pip = bounds(route, host).top + drawn.top + drawn.height() * (frame.floor / frame.size.height).toFloat()
+                // A line has 3 dp of its own over its letters.
+                assertTrue("$where: the name from ${label.top / density} dp, Pip down to ${pip / density}", label.top + 3 * density >= pip - 1)
+                val step = texts.single { it.text.toString() == latest.text }
+                val words = bounds(step, host)
+                val place = latest.place?.let { place -> bounds(texts.first { it.text.toString() == place }, host) } ?: words
+                assertTrue("$where: the latest step stands under the card's words", words.top >= label.bottom)
+                assertTrue("$where: the latest step down to ${place.bottom / density} dp", place.bottom <= height * density)
+            }
+        }
+    }
+
+    @Test
+    fun theNameStartsUnderPipOverTheSteps() = theNameStartsUnderPip(AppLanguage.En)
+
+    @Test
+    @Config(fontScale = 2.0f)
+    fun theNameStartsUnderPipOverTheStepsAtTheLargestText() = theNameStartsUnderPip(AppLanguage.En)
+
+    /** Russian's words are the longest, its day often on a line of its own. */
+    @Test
+    @Config(fontScale = 2.0f)
+    fun theNameStartsUnderPipOverTheStepsInRussianAtTheLargestText() = theNameStartsUnderPip(AppLanguage.Ru)
 
     /** `views` applied on a host `size` big and laid out, as a launcher's cell holds them. */
     private fun laidOut(views: android.widget.RemoteViews, size: DpSize): FrameLayout {

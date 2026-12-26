@@ -184,6 +184,7 @@ internal class CardWords(
     hasRoute: Boolean = true,
 ) {
     private val half = shape == DeliveryWidgetPicture.Half
+    private val margin = if (half) CARD_PADDING else MARGIN
     private val locale = ExtensionLocalizer.locale(languageCode)
     val markHeight = markHeight(shape)
     private val day = parcel.detail.takeIf { it != card.status }
@@ -232,23 +233,27 @@ internal class CardWords(
             ?.let { listOfNotNull(Face(two, whole, it), Face(one, whole, it), dayAlone()?.let { day -> Face(one, day, it) }) }.orEmpty()
         val least = Face(one, dayAlone(wrapsSmaller = true) ?: status(wrapsSmaller = true))
         val faces = called + listOfNotNull(Face(two, whole), Face(one, whole), dayAlone()?.let { Face(one, it) }, least)
-        val route = if (hasRoute && shape != DeliveryWidgetPicture.Wide) underPip() else MARK_GAP
-        faces.firstOrNull { face ->
-            val status = face.status.fold(0.dp) { height, line -> height + line.height }
-            markHeight + route + face.label.height + spacing + status + (face.peekAi?.let { spacing + it.height } ?: 0.dp) <= room.height
-        } ?: least
+        val route = if (hasRoute && shape != DeliveryWidgetPicture.Wide) underPip(margin * 2 + room.height) else MARK_GAP
+        faces.firstOrNull { markHeight + route + height(it) <= room.height } ?: least
     }
     val label: FittedLine = face.label
 
+    /** How tall `face`'s words stand, from the name down. */
+    private fun height(face: Face): Dp =
+        face.label.height + spacing + face.status.fold(0.dp) { height, line -> height + line.height } + (face.peekAi?.let { spacing + it.height } ?: 0.dp)
+
     /**
-     * How far under the mark the words start, for the parcel's name to keep off Pip, who stands on the route down to its
-     * `floor`: the name's line has a little room of its own over the letters. A wide card's words stand beside him.
+     * How far under the mark the words start on a card `height` tall, for the parcel's name to keep off Pip, who stands on
+     * the route down to its `floor`: the name's line has a little room of its own over the letters. A wide card's words
+     * stand beside him, but where the card grows for them ([heightUnderPip]).
      */
-    private fun underPip(): Dp {
-        val margin = if (half) CARD_PADDING else MARGIN
-        val card = DpSize(room.width + margin * 2, room.height + margin * 2)
-        return maxOf((DeliveryWidgetPictures.frame(shape).floor * routeScale(shape, card)).dp - margin - markHeight - OVER_LETTERS, MARK_GAP)
+    private fun underPip(height: Dp): Dp {
+        val floor = DeliveryWidgetPictures.frame(shape).floor * routeScale(shape, DpSize(margin * 2 + room.width, height))
+        return maxOf(floor.dp - margin - markHeight - OVER_LETTERS, MARK_GAP)
     }
+
+    /** How tall a card is whose words, these ones, start under Pip on a route as wide as the card. */
+    val heightUnderPip: Dp = margin * 2 + markHeight + (if (hasRoute) underPip(Dp.Infinity) else MARK_GAP) + height(face)
 
     /** The status, and the day where it takes a line of its own; the day alone where the card has no room for both. */
     val lines: List<FittedLine> = face.status

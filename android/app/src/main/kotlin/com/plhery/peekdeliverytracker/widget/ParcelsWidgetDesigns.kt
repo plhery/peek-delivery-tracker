@@ -98,16 +98,19 @@ internal fun ListCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetPar
 }
 
 /**
- * One parcel in a large widget: its wide card across the top third, and under it, on the card's colour, its last steps,
- * latest first, joined by a thread; its card alone where it has no steps.
+ * One parcel in a large widget: its wide card across the top third, taller where its words would stand on Pip
+ * ([CardWords.heightUnderPip]), and under it, on the card's colour, as many of its last steps as fit, latest first,
+ * joined by a thread, the latest always; its card alone where it has no steps.
  */
 @Composable
 private fun CardAndSteps(list: DeliveryWidgetList, parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpSize, type: WidgetText) {
     val context = LocalContext.current
     val card = parcel.card ?: return
     val steps = parcel.steps.orEmpty()
-    val top = DpSize(size.width, if (steps.isEmpty()) size.height else size.height / 3)
-    val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = top.inside(PAGE_MARGIN), type, list.languageCode, hasRoute = art.route != null)
+    val third = DpSize(size.width, if (steps.isEmpty()) size.height else size.height / 3)
+    val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = third.inside(PAGE_MARGIN), type, list.languageCode, hasRoute = art.route != null)
+    val latest = STEP_TOP + stepHeight(type) + PAGE_MARGIN
+    val top = if (steps.isEmpty()) third else DpSize(size.width, maxOf(third.height, minOf(words.heightUnderPip, size.height - latest)))
     Box(root().background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))) {
         Column(GlanceModifier.fillMaxSize()) {
             Box(GlanceModifier.fillMaxWidth().height(top.height)) {
@@ -119,11 +122,16 @@ private fun CardAndSteps(list: DeliveryWidgetList, parcel: DeliveryWidgetParcel,
     }
 }
 
+/** How tall a step stands: its words over its place. */
+private fun stepHeight(type: WidgetText): Dp =
+    type.lineHeight(type.points(IosTextStyle.Footnote), FontWeight.Medium) + type.lineHeight(type.points(IosTextStyle.Caption2), FontWeight.Normal)
+
 /**
- * The steps that fit `height`, four at most: a dot on the thread, the brightest for the latest; the words the parcel's
- * page gives them, semibold for the latest, and the time at the end in the card's ink ([DeliveryWidgetStep.time]: the
- * time alone today, else after the weekday, and the weekday alone for a step dated by its day alone), on the app's
- * clock ([Device.appUses24HourTime]); the place under them in the app's quieter grey, as on the iPhone.
+ * The steps that fit `height`, four at most and the latest at least: a dot on the thread, the brightest for the latest;
+ * the words the parcel's page gives them, semibold for the latest, and the time at the end in the card's ink
+ * ([DeliveryWidgetStep.time]: the time alone today, else after the weekday, and the weekday alone for a step dated by its
+ * day alone), on the app's clock ([Device.appUses24HourTime]); the place under them in the app's quieter grey, as on the
+ * iPhone.
  */
 @Composable
 private fun Steps(list: DeliveryWidgetList, steps: List<DeliveryWidgetStep>, card: DeliveryWidgetCard, height: Dp, type: WidgetText) {
@@ -136,8 +144,8 @@ private fun Steps(list: DeliveryWidgetList, steps: List<DeliveryWidgetStep>, car
     val caption = type.points(IosTextStyle.Caption)
     val caption2 = type.points(IosTextStyle.Caption2)
     val textHeight = type.lineHeight(footnote, FontWeight.Medium)
-    val stepHeight = textHeight + type.lineHeight(caption2, FontWeight.Normal)
-    val kept = steps.take(fitting(height - STEP_TOP, stepHeight, STEP_GAP).coerceAtMost(DeliveryWidgetSelection.steps))
+    val stepHeight = stepHeight(type)
+    val kept = steps.take(fitting(height - STEP_TOP, stepHeight, STEP_GAP).coerceIn(1, DeliveryWidgetSelection.steps))
     val ink = WidgetCardColors.pair(card.ink)
     val thread = WidgetCardColors.pair(card.ink, 0.28f)
     val dotTop = (textHeight - STEP_DOT) / 2

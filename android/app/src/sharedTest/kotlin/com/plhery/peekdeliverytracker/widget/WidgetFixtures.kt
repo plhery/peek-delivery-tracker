@@ -63,6 +63,14 @@ val LIST_TWO_BY_THREE = DpSize(179.dp, 319.dp)
 val LIST_FOUR_BY_THREE = DpSize(373.dp, 319.dp)
 val LIST_TWO_BY_FOUR = DpSize(179.dp, 429.dp)
 
+/** The shortest widget whose look is the large one, and one down a phone's whole screen. */
+val LIST_LARGE_SHORTEST = DpSize(373.dp, 280.dp)
+val LIST_LARGE_TALLEST = DpSize(373.dp, 640.dp)
+
+/** Names a reader may give a parcel: one too long for a line, and one read from the right. */
+const val LONG_NAME = "Handmade Belgian chocolates for Grandma's birthday party 🍫"
+const val ARABIC_NAME = "شوكولاتة بلجيكية مصنوعة يدويا لعيد ميلاد الجدة 🍫"
+
 /** The list's sample (DeliveryWidgetListSample) at [CAPTURED] in `language`, as its gallery picture shows it. */
 fun sampleList(language: AppLanguage = AppLanguage.En): DeliveryWidgetList =
     DeliveryWidgetList.make(CAPTURED, language.rawValue, DeliveryWidgetListSample.snapshot(Localizer(language), CAPTURED), isSample = true)

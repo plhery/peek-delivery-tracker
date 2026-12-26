@@ -1055,17 +1055,17 @@ class LivePassTest {
 
     // As src/components/ParcelCard.test.tsx and ParcelDetail.writtenAhead.test.tsx.
     @Test
-    fun aLabelWhoseCarrierWroteTheRestAheadSaysItIsPreWrittenOnItsCardAndItsPageCountedOnce() {
+    fun aLabelWhoseCarrierWroteTheRestAheadSaysItsCarrierPostsAScheduleOnItsCardAndItsPageCountedOnce() {
         WrittenAheadShown.reset()
         show(parcels = preWritten())
         // The card's flag says it, in place of how long the parcel has been quiet.
-        assertEquals(1, compose.onAllNodes(hasText("GZYL posts a pre-written timeline, not real scans"), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodes(hasText("GZYL posts a schedule, not real scans"), useUnmergedTree = true).fetchSemanticsNodes().size)
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-shown" })
         open("Cat tree")
-        // Under the status, then the history's line, that the carrier's site lists the whole route in advance.
-        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a pre-written timeline, not real scans")
-        assertTrue(textExists("GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans."))
+        // Under the status, then the history's line, that the steps are the carrier's schedule.
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a schedule, not real scans. The parcel may not be there yet.")
+        assertTrue(textExists("GZYL’s schedule, not real scans."))
         assertFalse(textExists("Written in advance for"))
         assertFalse(textExists("hasn’t handed it"))
         assertFalse(textExists("ask the seller"))
@@ -1077,21 +1077,21 @@ class LivePassTest {
         WrittenAheadShown.reset()
     }
 
-    // As ParcelDetail.writtenAhead.test.tsx: the newest step GZYL wrote ahead past the label is named with its day on the
-    // card's flag and under the page's status, as the carrier's plan and no scan, the rail dashed on to its stage.
+    // As ParcelDetail.writtenAhead.test.tsx: with a step GZYL wrote ahead past the label, the card's flag and the page
+    // say it posts a schedule, the rail dashed on to that step's stage, which stands in the history alone.
     @Test
-    fun aWrittenStepPastTheScansIsNamedOnItsCardAndItsPageDashedOnTheRailCountedOnce() {
+    fun aWrittenStepPastTheScansSaysItsCarrierPostsAScheduleDashedOnTheRailCountedOnce() {
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
         val departed = PlannedTrackingEvent(description = "Departed the origin facility", stage = TrackingStage.InTransit, occurredAt = "2026-10-25T07:00:00Z")
         show(parcels = preWritten(listOf(departed)))
-        val flag = "Carrier’s plan: In transit 25 Oct (not a scan)"
+        val flag = "GZYL posts a schedule, not real scans"
         assertEquals(1, compose.onAllNodes(hasText(flag), useUnmergedTree = true).fetchSemanticsNodes().size)
-        assertFalse(textExists("posts a pre-written timeline"))
+        assertFalse(textExists("25 Oct"))
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
         open("Cat tree")
-        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL’s plan: In transit on 25 Oct. Written when the order was made, not a scan.")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a schedule, not real scans. The parcel may not be there yet.")
         // Still checked on its own: nothing says Peek stopped.
         assertFalse(exists(PAGE_CHECKS_STOPPED))
         // The status stays the scans'; the rail is filled to the label and dashed on to the written transit.
@@ -1105,16 +1105,16 @@ class LivePassTest {
     }
 
     // As ParcelDetail.writtenAhead.test.tsx: once Peek stopped checking the parcel on its own, the card's flag and the page
-    // say so, the page on a line of its own under the plan; counted as the plan's line.
+    // say so, the page on a line of its own under the schedule's; counted as that line.
     @Test
-    fun aParcelPeekStoppedCheckingSaysSoOnItsCardAndUnderThePlanOnItsPage() {
+    fun aParcelPeekStoppedCheckingSaysSoOnItsCardAndUnderTheScheduleOnItsPage() {
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
         val delivered = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-27T07:00:00Z")
         show(parcels = preWritten(listOf(delivered), checksStoppedAt = "2026-10-28T08:00:00Z"))
-        assertEquals(1, compose.onAllNodes(hasText("Carrier’s plan: Delivered 27 Oct · Peek stopped checking"), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodes(hasText("GZYL’s schedule, not real scans · Peek stopped checking"), useUnmergedTree = true).fetchSemanticsNodes().size)
         open("Cat tree")
-        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL’s plan: Delivered on 27 Oct. Written when the order was made, not a scan.")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a schedule, not real scans. The parcel may not be there yet.")
         node(PAGE_CHECKS_STOPPED).assertTextEquals("Peek stopped checking: this carrier adds no real scans.")
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
@@ -1128,7 +1128,7 @@ class LivePassTest {
         // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
         show(parcels = preWritten(listOf(written)), identities = helpPageIdentities(CarrierId.Gzyl.rawValue to null))
         open("Cat tree")
-        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a pre-written timeline, not real scans")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a schedule, not real scans. The parcel may not be there yet.")
         assertTrue(textExists("If you have any questions, contact the seller."))
         assertFalse(textExists("GZYL shows estimates rather than real scans"))
         // The step it wrote shows at first, greyed apart from the scans.
@@ -1147,7 +1147,7 @@ class LivePassTest {
         open("Cat tree")
         assertTrue(textExists("GZYL shows estimates rather than real scans. If you have any questions, contact the seller."))
         assertFalse(exists(PAGE_WRITTEN_AHEAD))
-        assertFalse(textExists("pre-written"))
+        assertFalse(textExists("posts a schedule"))
         assertFalse(textExists("Written in advance for"))
     }
 

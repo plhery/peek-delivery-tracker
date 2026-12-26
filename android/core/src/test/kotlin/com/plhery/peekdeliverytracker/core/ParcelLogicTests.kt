@@ -1970,8 +1970,8 @@ class ParcelLogicTests {
             .copy(carrier = CarrierId.Yusuda, writtenAheadBy = CarrierId.Yusuda)
         assertTrue(label.writtenAheadOnly)
         assertEquals(ParcelAttention.Stalled, label.attention(now))
-        assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.Stalled.label(label, english, now))
-        assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.NotAnnounced.label(label, english, now))
+        assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.Stalled.label(label, english, now))
+        assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.NotAnnounced.label(label, english, now))
         assertEquals(WrittenAheadLine.Timeline, label.writtenAheadLine)
         assertEquals(WrittenAheadLine.Timeline, label.writtenAheadFlag(ParcelAttention.Stalled))
         assertEquals(WrittenAheadLine.Timeline, label.writtenAheadFlag(ParcelAttention.NotAnnounced))
@@ -1991,7 +1991,7 @@ class ParcelLogicTests {
         assertFalse(label.copy(writtenAheadBy = null).writtenAheadOnly)
         assertEquals("No tracking update since Fri 20 Nov", ParcelAttention.Stalled.label(label.copy(writtenAheadBy = null), english, now))
         // Named in the reader's language from the catalog.
-        assertTrue(english.writtenAheadLine(CarrierId.XingheFreight).startsWith("Xinghe"))
+        assertEquals("Xinghe Freight posts a schedule, not real scans", english.writtenAheadFlagText(label.copy(writtenAheadBy = CarrierId.XingheFreight)))
     }
 
     // As src/components/ParcelDetail.writtenAhead.test.tsx: how far a carrier's route written in advance goes past the scans.
@@ -2010,19 +2010,19 @@ class ParcelLogicTests {
             ))
         assertEquals(TrackingStage.Delivered, script.writtenAheadStep?.stage)
         assertEquals(WrittenAheadLine.Step, script.writtenAheadLine)
-        // The page names the carrier and the plan's day, the card's flag the plan alone, neither the weekday.
-        assertEquals("Yusuda’s plan: Delivered on 2 Dec. Written when the order was made, not a scan.", english.writtenAheadText(script, now))
-        assertEquals("Carrier’s plan: Delivered 2 Dec (not a scan)", ParcelAttention.Stalled.label(script, english, now))
-        assertEquals("Carrier’s plan: Delivered 2 Dec (not a scan)", english.writtenAheadFlagText(script, now))
+        // The page and the card's flag say the carrier posts a schedule; the step and its day stand in the history alone.
+        assertEquals("Yusuda posts a schedule, not real scans. The parcel may not be there yet.", english.writtenAheadText(script))
+        assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.Stalled.label(script, english, now))
+        assertEquals("Yusuda posts a schedule, not real scans", english.writtenAheadFlagText(script))
         assertNull(english.checksStoppedText(script))
         assertEquals(WrittenAheadLine.Step, script.writtenAheadFlag(ParcelAttention.Stalled))
         assertNull(script.copy(carrierOutage = CarrierOutage(CarrierId.Yusuda, since = ago(1))).writtenAheadFlag(ParcelAttention.Stalled))
         // The stage stays the scans'.
         assertEquals(TrackingStage.Registered, script.currentStage)
-        // No written step passed: the timeline's line, as before.
+        // No written step passed: the same words.
         assertNull(script.copy(writtenAheadEvents = emptyList()).writtenAheadStep)
-        assertEquals("Yusuda posts a pre-written timeline, not real scans", english.writtenAheadText(script.copy(writtenAheadEvents = emptyList()), now))
-        assertEquals("Yusuda posts a pre-written timeline, not real scans", english.writtenAheadFlagText(script.copy(writtenAheadEvents = emptyList()), now))
+        assertEquals("Yusuda posts a schedule, not real scans. The parcel may not be there yet.", english.writtenAheadText(script.copy(writtenAheadEvents = emptyList())))
+        assertEquals("Yusuda posts a schedule, not real scans", english.writtenAheadFlagText(script.copy(writtenAheadEvents = emptyList())))
 
         // Meiteshun's collection was scanned; its route, written when the order was made, runs on to the destination. The
         // registration written after the customs is a step back.
@@ -2033,7 +2033,7 @@ class ParcelLogicTests {
             ))
         assertFalse(collected.writtenAheadOnly)
         assertEquals(TrackingStage.Customs, collected.writtenAheadStep?.stage)
-        assertEquals("Meiteshun Logistics’s plan: At customs on 21 Nov. Written when the order was made, not a scan.", english.writtenAheadText(collected, now))
+        assertEquals("Meiteshun Logistics posts a schedule, not real scans. The parcel may not be there yet.", english.writtenAheadText(collected))
         // Two steps at the same time: the later one in the list.
         val tie = collected.copy(writtenAheadEvents = listOf(step(TrackingStage.InTransit, ago(20)), step(TrackingStage.Customs, ago(20))))
         assertEquals(TrackingStage.Customs, tie.writtenAheadStep?.stage)
@@ -2042,8 +2042,8 @@ class ParcelLogicTests {
         val scanned = script.copy(trackingEvents = script.trackingEvents + event(id, TrackingStage.InTransit, ago(2)))
         assertNull(scanned.writtenAheadStep)
         assertNull(scanned.writtenAheadLine)
-        assertNull(english.writtenAheadText(scanned, now))
-        assertNull(english.writtenAheadFlagText(scanned, now))
+        assertNull(english.writtenAheadText(scanned))
+        assertNull(english.writtenAheadFlagText(scanned))
         assertTrue(ParcelAttention.Stalled.label(scanned, english, now).startsWith("No tracking update since"))
         // A status seen at a check, or one still pending, carries no carrier's time.
         val seen = event(id, TrackingStage.Registered, ago(2)).copy(observed = true)
@@ -2056,10 +2056,10 @@ class ParcelLogicTests {
         assertNull(script.copy(writtenAheadBy = null).writtenAheadStep)
     }
 
-    // As src/components/ParcelDetail.writtenAhead.test.tsx: Peek stopped checking once it did, on the page under the plan
-    // and on the card's flag.
+    // As src/components/ParcelDetail.writtenAhead.test.tsx: Peek stopped checking once it did, on the page under the
+    // schedule's line and on the card's flag.
     @Test
-    fun peekSaysItStoppedCheckingUnderTheCarriersPlanOnceItDid() {
+    fun peekSaysItStoppedCheckingUnderTheCarriersScheduleOnceItDid() {
         val zone = ZoneId.systemDefault()
         val now = ZonedDateTime.of(2026, 12, 11, 12, 0, 0, 0, zone).toInstant()
         val ago = { days: Long -> now.minusSeconds(days * 86_400).toString() }
@@ -2072,22 +2072,16 @@ class ParcelLogicTests {
                 writtenAheadEvents = listOf(PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = ago(31))),
             )
         assertTrue(stopped.checksStopped)
-        assertEquals("Yusuda’s plan: Delivered on 10 Nov. Written when the order was made, not a scan.", english.writtenAheadText(stopped, now))
+        assertEquals("Yusuda posts a schedule, not real scans. The parcel may not be there yet.", english.writtenAheadText(stopped))
         assertEquals("Peek stopped checking: this carrier adds no real scans.", english.checksStoppedText(stopped))
-        assertEquals("Carrier’s plan: Delivered 10 Nov · Peek stopped checking", ParcelAttention.Stalled.label(stopped, english, now))
-        // Still checked on its own: no such line, and the flag says the plan is no scan.
+        assertEquals("Yusuda’s schedule, not real scans · Peek stopped checking", ParcelAttention.Stalled.label(stopped, english, now))
+        // Still checked on its own: no such line, and the flag says the carrier posts a schedule.
         val checked = stopped.copy(checksStoppedAt = null)
         assertFalse(checked.checksStopped)
         assertNull(english.checksStoppedText(checked))
-        assertEquals("Carrier’s plan: Delivered 10 Nov (not a scan)", ParcelAttention.Stalled.label(checked, english, now))
+        assertEquals("Yusuda posts a schedule, not real scans", ParcelAttention.Stalled.label(checked, english, now))
         // Without a written step, nothing says Peek stopped.
         assertNull(english.checksStoppedText(stopped.copy(writtenAheadEvents = emptyList())))
-        // A plan in another year names it, as the short date does.
-        val lastYear = stopped.copy(
-            trackingEvents = listOf(event(id, TrackingStage.Registered, "2025-10-01T09:00:00Z")),
-            writtenAheadEvents = listOf(PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2025-11-02T09:00:00Z")),
-        )
-        assertEquals("Carrier’s plan: Delivered 2 Nov 2025 · Peek stopped checking", english.writtenAheadFlagText(lastYear, now))
     }
 
     /** The written step's line counts apart from the pre-written timeline's, each once a day for each parcel. */

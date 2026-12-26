@@ -618,9 +618,8 @@ private struct SharedParcelCard: View {
                     if let flag = parcel.sharedFlag() {
                         ParcelFlag(text: localizer.text(flag.localizationKey), symbol: "exclamationmark.triangle")
                     }
-                    // A carrier that wrote its route ahead past the scans: its plan, the step that route reaches and its day,
-                    // not a scan; with no such step and nothing confirmed past the order's registration, that the timeline
-                    // is pre-written. The card shows no flag that would say it already.
+                    // A carrier that wrote its route ahead: that it posts a schedule. The card shows no flag that would
+                    // say it already.
                     if !gift, let line = localizer.writtenAheadLine(for: parcel) {
                         Text(line)
                             .font(.caption).foregroundStyle(Brand.secondaryText)
@@ -657,7 +656,7 @@ private struct SharedParcelCard: View {
                         Text(catalog.estimatesNote(parcel.displayedCarrier, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
-                    // Under the line that names the written step or says the timeline is pre-written, only who to ask.
+                    // Under the line that says the carrier posts a schedule, only who to ask.
                     if !gift, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
                         Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadLine != nil))
                             .font(.caption).foregroundStyle(Brand.secondaryText)

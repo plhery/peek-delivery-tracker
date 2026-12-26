@@ -2931,7 +2931,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(parcel.currentStage, .registered)
         XCTAssertEqual(localizer.text("timeline.predicted.note"), "Other sites may show more steps, but they’re only predictions.")
         XCTAssertEqual(localizer.text("timeline.writtenAhead.note", ["carrier": "GZYL"]),
-                       "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.")
+                       "GZYL’s schedule, not real scans.")
         XCTAssertEqual(localizer.text("timeline.predicted.show"), "Show them")
         XCTAssertEqual(localizer.text("timeline.predicted.hide"), "Hide them")
     }
@@ -3674,7 +3674,7 @@ final class ParcelLogicTests: XCTestCase {
         label.carrier = yusuda
         label.writtenAheadBy = yusuda
         XCTAssertTrue(label.writtenAheadOnly)
-        let line = "Yusuda posts a pre-written timeline, not real scans"
+        let line = "Yusuda posts a schedule, not real scans"
         XCTAssertNotNil(label.notice(now: now))
         XCTAssertEqual(label.notice(now: now)?.text(for: label, localizer, now: now), line)
         XCTAssertEqual(ParcelAttention.stalled.text(for: label, localizer, now: now), line)
@@ -3701,7 +3701,9 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(plain.writtenAheadOnly)
         XCTAssertEqual(ParcelAttention.stalled.text(for: plain, localizer, now: now), "No tracking update since Fri 20 Nov")
         // Named in the reader's language from the catalog.
-        XCTAssertTrue(localizer.writtenAheadLine(CarrierID(rawValue: "xinghe-freight")).hasPrefix("Xinghe"))
+        var xinghe = label
+        xinghe.writtenAheadBy = CarrierID(rawValue: "xinghe-freight")
+        XCTAssertEqual(localizer.writtenAheadFlag(for: xinghe), "Xinghe Freight posts a schedule, not real scans")
         // Under it, once the written timeline holds the delivery, the note says only who to ask.
         let ask = String(CarrierCatalog.shared.estimatesNote(yusuda, localizer: localizer, askOnly: true).characters)
         XCTAssertTrue(ask.hasPrefix("If you have any questions, contact the seller"), ask)
@@ -3767,10 +3769,10 @@ final class ParcelLogicTests: XCTestCase {
             .map { step in step == .filled ? "#" : step == .written ? "~" : "." }.joined()
     }
 
-    // As src/components/ParcelDetail.writtenAhead.test.tsx: the newest written step past the scans is named on the flag and
-    // under the status, with its day, as the carrier's plan and no scan, while the stage stays the scans'.
+    // As src/components/ParcelDetail.writtenAhead.test.tsx: with a written step past the scans, the flag and the line
+    // under the status say the carrier posts a schedule, while the stage stays the scans'.
     @MainActor
-    func testTheNewestWrittenStepPastTheScansIsNamedAsNoRealScan() throws {
+    func testAWrittenStepPastTheScansSaysItsCarrierPostsASchedule() throws {
         let localizer = Localizer()
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
@@ -3786,15 +3788,15 @@ final class ParcelLogicTests: XCTestCase {
             PlannedTrackingEvent(description: "Departed from the origin hub", stage: .inTransit, occurredAt: "2026-11-24T12:00:00Z"),
             PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2026-12-02T12:00:00Z"),
         ]
-        let page = "Yusuda’s plan: Delivered on 2 Dec. Written when the order was made, not a scan."
-        let flag = "Carrier’s plan: Delivered 2 Dec (not a scan)"
+        let page = "Yusuda posts a schedule, not real scans. The parcel may not be there yet."
+        let flag = "Yusuda posts a schedule, not real scans"
         XCTAssertEqual(script.writtenAheadStep?.stage, .delivered)
         XCTAssertEqual(script.currentStage, .registered)
-        // The step's line takes the pre-written timeline's place, on the flag and under the status.
+        // The flag and the line under the status name no step and no day.
         XCTAssertTrue(script.writtenAheadOnly)
         XCTAssertEqual(script.writtenAheadLine, .step)
-        XCTAssertEqual(localizer.writtenAheadLine(for: script, now: now), page)
-        XCTAssertEqual(localizer.writtenAheadFlag(for: script, now: now), flag)
+        XCTAssertEqual(localizer.writtenAheadLine(for: script), page)
+        XCTAssertEqual(localizer.writtenAheadFlag(for: script), flag)
         XCTAssertEqual(ParcelAttention.stalled.text(for: script, localizer, now: now), flag)
         XCTAssertEqual(ParcelAttention.notAnnounced.text(for: script, localizer, now: now), flag)
         XCTAssertEqual(ParcelAttention.customs.text(for: script, localizer, now: now), localizer.text("attention.customs"))
@@ -3802,12 +3804,12 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(rail(script), "##~~~~")
         XCTAssertTrue(script.writtenDelivery)
 
-        // No written step has passed: the timeline is said to be pre-written, the rail filled to the label alone.
+        // No written step has passed: the same words, the rail filled to the label alone.
         var unwritten = script
         unwritten.writtenAheadEvents = []
         XCTAssertNil(unwritten.writtenAheadStep)
         XCTAssertEqual(unwritten.writtenAheadLine, .timeline)
-        XCTAssertEqual(ParcelAttention.stalled.text(for: unwritten, localizer, now: now), "Yusuda posts a pre-written timeline, not real scans")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: unwritten, localizer, now: now), "Yusuda posts a schedule, not real scans")
         XCTAssertEqual(rail(unwritten), "##....")
 
         // A scan takes the parcel further than the written steps: nothing is said, and the rail is the scans'.
@@ -3835,9 +3837,9 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(collected.currentStage, .accepted)
         XCTAssertFalse(collected.writtenAheadOnly)
         XCTAssertEqual(collected.writtenAheadStep?.description, "Customs clearance")
-        XCTAssertEqual(localizer.writtenAheadLine(for: collected, now: now),
-                       "Meiteshun Logistics’s plan: At customs on 21 Nov. Written when the order was made, not a scan.")
-        XCTAssertEqual(ParcelAttention.stalled.text(for: collected, localizer, now: now), "Carrier’s plan: At customs 21 Nov (not a scan)")
+        XCTAssertEqual(localizer.writtenAheadLine(for: collected),
+                       "Meiteshun Logistics posts a schedule, not real scans. The parcel may not be there yet.")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: collected, localizer, now: now), "Meiteshun Logistics posts a schedule, not real scans")
         XCTAssertEqual(rail(collected), "###~..")
         // Its written steps hold no delivery: the note under the line has nothing to add.
         XCTAssertFalse(collected.writtenDelivery)
@@ -3845,9 +3847,9 @@ final class ParcelLogicTests: XCTestCase {
 
     // As src/components/ParcelDetail.writtenAhead.test.tsx ("says Peek stopped checking once it did") and
     // src/peek/ParcelPage.test.tsx: once Peek stopped checking a parcel whose written "Delivered" passed weeks ago, the
-    // page says so under the dated plan and the card's flag adds it; still checked, neither does.
+    // page says so under the schedule's line and the card's flag adds it; still checked, neither does.
     @MainActor
-    func testTheCarriersPlanNamesItsDayAndSaysWhenPeekStoppedChecking() throws {
+    func testTheCarriersScheduleSaysWhenPeekStoppedChecking() throws {
         let localizer = Localizer()
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
@@ -3863,45 +3865,32 @@ final class ParcelLogicTests: XCTestCase {
         stopped.checksStoppedAt = "2026-12-13T12:00:00Z"
         XCTAssertTrue(stopped.checksStopped)
         XCTAssertEqual(stopped.writtenAheadLine, .step)
-        XCTAssertEqual(localizer.writtenAheadLine(for: stopped, now: now),
-                       "Yusuda’s plan: Delivered on 13 Nov. Written when the order was made, not a scan.")
+        XCTAssertEqual(localizer.writtenAheadLine(for: stopped), "Yusuda posts a schedule, not real scans. The parcel may not be there yet.")
         XCTAssertEqual(localizer.checksStoppedLine(for: stopped), "Peek stopped checking: this carrier adds no real scans.")
-        XCTAssertEqual(ParcelAttention.stalled.text(for: stopped, localizer, now: now), "Carrier’s plan: Delivered 13 Nov · Peek stopped checking")
-        XCTAssertEqual(localizer.writtenAheadFlag(for: stopped, now: now), "Carrier’s plan: Delivered 13 Nov · Peek stopped checking")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: stopped, localizer, now: now), "Yusuda’s schedule, not real scans · Peek stopped checking")
+        XCTAssertEqual(localizer.writtenAheadFlag(for: stopped), "Yusuda’s schedule, not real scans · Peek stopped checking")
 
-        // Still checked on its schedule: no second line, and the flag says it is no scan.
+        // Still checked on its schedule: no second line, and the flag says the carrier posts a schedule.
         var checked = stopped
         checked.checksStoppedAt = nil
         XCTAssertFalse(checked.checksStopped)
         XCTAssertNil(localizer.checksStoppedLine(for: checked))
-        XCTAssertEqual(ParcelAttention.stalled.text(for: checked, localizer, now: now), "Carrier’s plan: Delivered 13 Nov (not a scan)")
-        // With no written step to name, a stop says nothing: the pre-written timeline's line stays as it was.
+        XCTAssertEqual(ParcelAttention.stalled.text(for: checked, localizer, now: now), "Yusuda posts a schedule, not real scans")
+        // With no written step to name, a stop says nothing: the schedule's words stay as they were.
         var unwritten = stopped
         unwritten.writtenAheadEvents = []
         XCTAssertFalse(unwritten.checksStopped)
         XCTAssertNil(localizer.checksStoppedLine(for: unwritten))
-        XCTAssertEqual(ParcelAttention.stalled.text(for: unwritten, localizer, now: now), "Yusuda posts a pre-written timeline, not real scans")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: unwritten, localizer, now: now), "Yusuda posts a schedule, not real scans")
         // A real scan past the written step: nothing named, nothing said of the stop.
         var scanned = stopped
         scanned.trackingEvents.append(event(id, .inTransit, "2026-12-01T12:00:00Z"))
         XCTAssertNil(localizer.checksStoppedLine(for: scanned))
 
-        // The day has no weekday, and its year only under the short-date rule; a step dated by its day alone is that day.
-        var lastYear = checked
-        lastYear.writtenAheadEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2025-11-01T12:00:00Z")]
-        lastYear.trackingEvents = [event(id, .registered, "2025-10-20T12:00:00Z")]
-        XCTAssertEqual(ParcelAttention.stalled.text(for: lastYear, localizer, now: now), "Carrier’s plan: Delivered 1 Nov 2025 (not a scan)")
-        var dayAlone = checked
-        dayAlone.writtenAheadEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2026-11-12T23:00:00Z",
-                                                            day: "2026-11-13")]
-        XCTAssertEqual(localizer.writtenAheadLine(for: dayAlone, now: now),
-                       "Yusuda’s plan: Delivered on 13 Nov. Written when the order was made, not a scan.")
         // In the reader's language.
         localizer.language = .de
         XCTAssertEqual(ParcelAttention.stalled.text(for: stopped, localizer, now: now),
-                       "Plan des Paketdienstes: Zugestellt am 13. Nov · Peek prüft nicht mehr")
-        localizer.language = .zh
-        XCTAssertTrue(try XCTUnwrap(localizer.writtenAheadLine(for: stopped, now: now)).contains("11月13日"))
+                       "Zeitplan von Yusuda, keine echten Scans · Peek prüft nicht mehr")
     }
 
     // As src/lib/parcelStatus.ts (`writtenAheadStep`): which written step is named, and when none is.
@@ -4004,9 +3993,9 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(WrittenAheadShown.take(first, now: morning, calendar: calendar))
     }
 
-    // As src/components/TrackingJournal.test.tsx: the line says only that the carrier wrote its steps before they happened
-    // when none of them is a delivery.
-    @MainActor func testThePredictionsLineSaysTheCarrierWroteItsStepsWhenNoneIsADelivery() throws {
+    // As src/components/TrackingJournal.test.tsx: the line says the steps are the carrier's schedule, also when none of
+    // them is a delivery, and another carrier's are only predictions.
+    @MainActor func testThePredictionsLineNamesTheCarriersSchedule() throws {
         let localizer = Localizer()
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
@@ -4020,16 +4009,9 @@ final class ParcelLogicTests: XCTestCase {
             PlannedTrackingEvent(description: "Arrived at the port of origin", stage: .inTransit, occurredAt: "2024-09-09T01:00:00Z"),
             PlannedTrackingEvent(description: "Export clearance completed", stage: .customs, occurredAt: "2024-09-10T03:00:00Z"),
         ]
-        let line = try XCTUnwrap(parcel.predictedLine(now: now))
-        XCTAssertEqual(line.noteKey(writtenAhead: true), "timeline.writtenAhead.noteWithoutDelivery")
-        XCTAssertEqual(localizer.text(line.noteKey(writtenAhead: true), ["carrier": "Lingdong"]),
-                       "Lingdong wrote these steps before they happened. They aren’t real scans.")
-        // A delivery among the steps listed, written or planned, or none listed: the whole route, delivery included.
-        parcel.plannedEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2024-09-25T07:00:00Z")]
-        XCTAssertEqual(parcel.predictedLine(now: now)?.noteKey(writtenAhead: true), "timeline.writtenAhead.note")
-        XCTAssertEqual(PredictedLine.note.noteKey(writtenAhead: true), "timeline.writtenAhead.note")
-        // Another carrier's steps are only predictions.
-        XCTAssertEqual(line.noteKey(writtenAhead: false), "timeline.predicted.note")
+        XCTAssertEqual(parcel.predictedLine(now: now), .steps(parcel.writtenAheadEvents!.reversed()))
+        XCTAssertEqual(localizer.text(PredictedLine.noteKey(writtenAhead: true), ["carrier": "Lingdong"]), "Lingdong’s schedule, not real scans.")
+        XCTAssertEqual(PredictedLine.noteKey(writtenAhead: false), "timeline.predicted.note")
     }
 
     /// A parcel out for delivery is on its round only while the round lasts: until `delivery_round_ends_at`, or without it

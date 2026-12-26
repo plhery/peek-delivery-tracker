@@ -3,15 +3,16 @@ import { trackAction } from './analytics';
 
 const counted = new Set<string>();
 
-/** Which written-ahead line a card or a parcel's page shows: the pre-written timeline's, or the written step's. */
+/** What a carrier's schedule holds where a card or a parcel's page says it posts one: a step past the scans, or none yet. */
 export type WrittenAheadShown = 'timeline' | 'step';
 
 const ACTIONS = { timeline: 'parcel-written-ahead-shown', step: 'parcel-written-ahead-step-shown' } as const;
 
 /**
- * Counts what a card or a parcel's page says of a carrier that writes its route ahead: `parcel-written-ahead-shown` for
- * its pre-written timeline, not real scans (`writtenAheadOnly`), `parcel-written-ahead-step-shown` for how far that
- * route goes, as no real scan (`writtenAheadStep`). Each at most once a day for each parcel on this page load.
+ * Counts a card or a parcel's page that says the carrier posts a schedule, not real scans:
+ * `parcel-written-ahead-step-shown` when that schedule reaches past the scans (`writtenAheadStep`),
+ * `parcel-written-ahead-shown` when it doesn't and nothing is confirmed past the order's registration
+ * (`writtenAheadOnly`). Each at most once a day for each parcel on this page load.
  */
 export function useWrittenAheadShown(parcelId: string, shown: WrittenAheadShown | null): void {
   useEffect(() => {

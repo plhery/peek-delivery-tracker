@@ -2863,8 +2863,7 @@ private struct ExperimentalParcelPassCard: View {
                 .countsRefusal(parcel, shown: trouble?.refused == true)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen))
-                // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
-                // pre-written timeline (not while the outage chip takes its place).
+                // Its flag says that the carrier posts a schedule (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
                     && localizer.writtenAheadFlag(for: parcel) == notice ? parcel.writtenAheadLine : nil)
                 .countsShopBadge(parcel, shop: shop)
@@ -4696,10 +4695,9 @@ extension View {
             .onChange(of: shown) { _, now in CarrierRefusalShown.count(parcel.id, now) }
     }
 
-    /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`
-    /// (`Parcel.writtenAheadLine`): its plan, how far that route goes and on which day (`WrittenAheadStepShown`), or that
-    /// it posts a pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web
-    /// counts its cards and pages.
+    /// Counts a card's flag or a parcel's page that says its carrier posts a schedule (`shown`,
+    /// `Parcel.writtenAheadLine`): one that reaches past the scans (`WrittenAheadStepShown`) or not
+    /// (`WrittenAheadShown`); each once a day for each parcel, as the web counts its cards and pages.
     func countsWrittenAhead(_ parcel: Parcel, shown: WrittenAheadLine?) -> some View {
         onAppear { shown?.shown.count(parcel.id, true) }
             .onChange(of: shown) { _, now in now?.shown.count(parcel.id, true) }

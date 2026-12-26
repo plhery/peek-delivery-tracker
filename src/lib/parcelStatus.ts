@@ -1,5 +1,5 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
-import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
+import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, type MessageKey, type Translate } from './messages';
 import type { CarrierId, Parcel, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, goesToPickupPoint, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
@@ -153,26 +153,39 @@ const ATTENTION_LABELS: Record<ParcelAttention, MessageKey> = {
 
 /**
  * The carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's registration
- * is confirmed: the stage stays registered, or waiting without the registration, and, with no written step past the
- * scans to name (`writtenAheadStep`), one line says why (`writtenAheadLine`), on the card in place of the flag's words
- * and on the page under the status, where the history shows the carrier's pre-written steps open. Open parcels only.
+ * is confirmed: the stage stays registered, or waiting without the registration, and one line says why, on the card in
+ * place of the flag's words (`writtenAheadFlag`) and on the page under the status (`writtenAheadLine`), where the history
+ * shows the carrier's pre-written steps open. Open parcels only.
  */
 export function writtenAheadOnly(parcel: ParcelWithEvents): boolean {
   const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
   return !!parcel.writtenAheadBy && !parcel.archivedAt && (stage === undefined || stage === 'pending' || stage === 'registered');
 }
 
-/** "Yusuda posts a pre-written timeline, not real scans", naming the carrier that wrote it. */
+/**
+ * The card's flag for a carrier that writes its route ahead: "Yusuda posts a schedule, not real scans", or once Peek
+ * stopped checking the parcel (`checksStoppedAt`) "Yusuda’s schedule, not real scans · Peek stopped checking".
+ */
+export function writtenAheadFlag(parcel: ParcelWithEvents, t: Translate): string {
+  return t(parcel.checksStoppedAt ? 'attention.writtenAheadStopped' : 'attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+}
+
+/**
+ * The page's line under the status: "Yusuda posts a schedule, not real scans. The parcel may not be there yet." The
+ * planned steps and their days stand in the history alone. Once Peek stopped checking the parcel, a second line says so
+ * (`detail.checksStopped`).
+ */
 export function writtenAheadLine(parcel: ParcelWithEvents, t: Translate): string {
-  return t('attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+  return t('detail.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
 }
 
 /**
  * How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of the
  * written steps whose time has passed (`writtenAheadEvents`), dated after every scan the carrier made and no step back
- * from the parcel's stage; none for a parcel on its way back. Readers expect to see the parcel move, so the card's flag and the page name its stage, as
- * pre-written and no real scan (`writtenAheadStepLine`), the progress track draws it dashed, and the history shows the
- * written steps open. Every carrier that writes its route ahead alike. Open parcels only.
+ * from the parcel's stage; none for a parcel on its way back. Readers expect to see the parcel move, so the progress
+ * track draws it dashed and the history shows the written steps open, while the card's flag and the page say that the
+ * carrier posts a schedule (`writtenAheadFlag`, `writtenAheadLine`). Every carrier that writes its route ahead alike.
+ * Open parcels only.
  */
 export function writtenAheadStep(parcel: ParcelWithEvents): PlannedEvent | null {
   if (!parcel.writtenAheadBy || parcel.archivedAt || !parcel.writtenAheadEvents?.length || returnInProgress(parcel)) return null;
@@ -192,42 +205,13 @@ export function writtenAheadStep(parcel: ParcelWithEvents): PlannedEvent | null 
 }
 
 /**
- * The card's flag for the written step: "Carrier’s plan: Delivered 1 Dec (not a scan)", or once Peek stopped checking the
- * parcel (`checksStoppedAt`) "Carrier’s plan: Delivered 1 Dec · Peek stopped checking".
- */
-export function writtenAheadStepLine(parcel: ParcelWithEvents, step: PlannedEvent, t: Translate, languageTag: string, now = Date.now()): string {
-  return t(parcel.checksStoppedAt ? 'attention.writtenAheadPlanStopped' : 'attention.writtenAheadPlan',
-    { stage: stageLabel(t, step.stage), date: writtenStepDay(step, languageTag, now) });
-}
-
-/**
- * The page's line for the written step, naming the carrier: "Xinghe Freight’s plan: Delivered on 1 Dec. Written when the
- * order was made, not a scan." Once Peek stopped checking the parcel (`checksStoppedAt`), a second line says so
- * (`detail.checksStopped`).
- */
-export function writtenAheadPlanLine(parcel: ParcelWithEvents, step: PlannedEvent, t: Translate, languageTag: string, now = Date.now()): string {
-  return t('detail.writtenAheadPlan', { carrier: carrierInfo(parcel.writtenAheadBy!).name, stage: stageLabel(t, step.stage),
-    date: writtenStepDay(step, languageTag, now) });
-}
-
-/** The day a written step is planned for, on the reader's calendar, without its weekday: "1 Dec". */
-function writtenStepDay(step: PlannedEvent, languageTag: string, now: number): string {
-  const day = scanDate(step);
-  return day ? localizedCalendarDate(day.date, languageTag, now, { weekday: false }) : '';
-}
-
-/**
  * What a parcel's flag says. One that went quiet names the day of its latest update (`latestUpdate`), so a parcel silent
  * for a month doesn't read as four days.
  */
 export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string {
-  // A carrier that wrote its route ahead: the flag names how far that route goes, as no real scan, or, with no written step
-  // past the scans and nothing confirmed past the order's registration, says the timeline is pre-written.
-  if (flag === 'stalled' || flag === 'not_announced') {
-    const step = writtenAheadStep(parcel);
-    if (step) return writtenAheadStepLine(parcel, step, t, languageTag, now);
-    if (writtenAheadOnly(parcel)) return writtenAheadLine(parcel, t);
-  }
+  // A carrier that wrote its route ahead, past the scans or with nothing confirmed past the order's registration: the
+  // flag says it posts a schedule.
+  if ((flag === 'stalled' || flag === 'not_announced') && (writtenAheadStep(parcel) || writtenAheadOnly(parcel))) return writtenAheadFlag(parcel, t);
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;
   // A round that is over names its day in the status line: the flag says only what is missing.
   if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');

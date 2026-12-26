@@ -68,7 +68,6 @@ import {
   unfoundForAWeek,
   writtenAheadLine,
   writtenAheadOnly,
-  writtenAheadPlanLine,
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
@@ -246,9 +245,9 @@ export function ParcelDetail({
   // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
   // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and the
   // seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps
-  // following it. One in progress sends the reader to the sender. A carrier that wrote its route ahead past the scans: a line names how far it goes, as no real scan; with
-  // no such step and nothing confirmed past the order's registration, it says the timeline is pre-written. The note then
-  // says only who to ask, once that route holds the delivery.
+  // following it. One in progress sends the reader to the sender. A carrier that wrote its route
+  // ahead, past the scans or with nothing confirmed past the order's registration: a line says it posts a schedule. The
+  // note then says only who to ask, once that route holds the delivery.
   const writtenOnly = writtenAheadOnly(parcel);
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
@@ -959,8 +958,7 @@ export function ParcelDetail({
         <p className="sr-only" role="status">{rechecking === 'none' ? firstResult
           : t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with', { carrier: displayedCarrier.name })}</p>
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
-        {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadPlanLine(parcel, writtenStep, t, languageTag)}</p>
-          : writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
+        {(writtenStep || writtenOnly) && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
         {writtenStep && parcel.checksStoppedAt && <p className="detail__arrival detail__arrival--passed">{t('detail.checksStopped')}</p>}
         {backSince && <p className="detail__arrival">{backSince}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}

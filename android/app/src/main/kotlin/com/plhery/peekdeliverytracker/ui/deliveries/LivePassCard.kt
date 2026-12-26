@@ -493,10 +493,9 @@ internal fun LivePassCard(
                     Modifier.testTag(PAGE_HOUSE_NUMBER),
                 ) { onEditCarrier(null, it) }
             }
-            // A carrier that wrote its route ahead: its plan past the scans, its stage and day, as no scan, or, with no such
-            // step and nothing confirmed past the order's registration, that the timeline is pre-written; and once Peek
-            // stopped checking the parcel on its own, that too.
-            val writtenAhead = if (frozen) null else localizer.writtenAheadText(parcel, now)
+            // A carrier that wrote its route ahead: that it posts a schedule, and once Peek stopped checking the parcel
+            // on its own, that too.
+            val writtenAhead = if (frozen) null else localizer.writtenAheadText(parcel)
             val checksStopped = if (frozen) null else localizer.checksStoppedText(parcel)
             val writtenStep = if (frozen) null else parcel.writtenAheadStep
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -530,7 +529,7 @@ internal fun LivePassCard(
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
                 }
-                // The carrier's plan past the scans, or that its timeline is pre-written, then that Peek stopped checking, muted.
+                // That the carrier posts a schedule, then that Peek stopped checking, muted.
                 writtenAhead?.let {
                     Text(it, Modifier.testTag(PAGE_WRITTEN_AHEAD), color = secondary, style = type.caption.sfLines())
                 }

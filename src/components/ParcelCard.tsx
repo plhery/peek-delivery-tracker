@@ -9,7 +9,7 @@ import { cardFlag } from '../lib/cardFlag';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, writtenAheadFlag, writtenAheadOnly, writtenAheadStep } from '../lib/parcelStatus';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
@@ -107,12 +107,10 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   useRefusalShown(parcel.id, flagged?.refusal === true);
   const flag = flagged?.text ?? null;
   const flagIcon = flagged?.icon === 'warning' ? <Glyph name="warning" /> : <Icon name={flagged?.icon ?? 'clock'} />;
-  // Counted when the chip says how far the carrier's pre-written route goes, or that it posts a pre-written timeline, not
-  // while the carrier's site down takes its place.
-  const writtenStep = writtenAheadStep(parcel);
-  useWrittenAheadShown(parcel.id, !flag || flag !== notice ? null
-    : writtenStep && notice === writtenAheadStepLine(parcel, writtenStep, t, languageTag) ? 'step'
-      : writtenAheadOnly(parcel) && notice === writtenAheadLine(parcel, t) ? 'timeline' : null);
+  // Counted when the chip says that the carrier posts a schedule, with a step past the scans or without, not while the
+  // carrier's site down takes its place.
+  const written = writtenAheadStep(parcel) ? 'step' : writtenAheadOnly(parcel) ? 'timeline' : null;
+  useWrittenAheadShown(parcel.id, written && flag && flag === notice && notice === writtenAheadFlag(parcel, t) ? written : null);
   // Delivered where it stands, the card lets go of the flag it showed: the flag fades as the card shrinks to its new
   // height, so that the cards under it glide up.
   const turned = arrived && isDelivered(parcel.events);

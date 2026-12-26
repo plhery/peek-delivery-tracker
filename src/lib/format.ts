@@ -204,19 +204,19 @@ export function firstOfMonth(written: string, languageTag: string): string {
  * Compact calendar dates with explicit weekdays and months: "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", and the year
  * after them when it is needed (`dateShowsYear`): "Sat 12 Sep 2025". Names keep the language's own case, since the date
  * often sits mid-sentence ("Livré le sam 12 sept"), and the day keeps the period German writes after it. Chinese writes
- * its own, the year first: "9月12日周六", "2025年9月12日周六". Without the weekday (`weekday: false`): "12 Sep", "12. Sept", "9月12日".
+ * its own, the year first: "9月12日周六", "2025年9月12日周六".
  */
-export function localizedCalendarDate(date: Date, languageTag: string, now: number = Date.now(), { weekday = true } = {}): string {
+export function localizedCalendarDate(date: Date, languageTag: string, now: number = Date.now()): string {
   const withYear = dateShowsYear(date, now);
   const language = languageOf(languageTag);
-  const options: ZonedOptions = { ...(weekday && { weekday: 'short' }), day: 'numeric', month: 'short', timeZone: 'UTC' };
+  const options: ZonedOptions = { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' };
   if (language === 'zh') return dateFormat(language, { ...options, ...(withYear && { year: 'numeric' }) }).format(onReadersClock(date));
   const parts = dateFormat(language, options).formatToParts(onReadersClock(date));
   const index = (type: Intl.DateTimeFormatPartTypes) => parts.findIndex((entry) => entry.type === type);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts[index(type)]!.value.replaceAll('.', '');
   const dayPeriod = parts[index('day') + 1]?.value.startsWith('.') ? '.' : '';
   const day = firstOfMonth(`${part('day')}${dayPeriod} ${part('month')}`, languageTag);
-  return `${weekday ? `${part('weekday')} ` : ''}${day}${withYear ? ` ${date.getFullYear()}` : ''}`;
+  return `${part('weekday')} ${day}${withYear ? ` ${date.getFullYear()}` : ''}`;
 }
 
 /** A day and a time on it: "tomorrow, 09:00–12:00". Chinese runs them together with a space: "明天 09:00–12:00". */

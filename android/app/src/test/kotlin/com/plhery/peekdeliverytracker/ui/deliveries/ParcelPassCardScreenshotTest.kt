@@ -184,7 +184,7 @@ class ParcelPassCardScreenshotTest {
     @Test
     fun arrivedLight() = shot("card_arrived_light", arrived = true) { DemoCards.parcel("Coffee beans") }
 
-    /** Card 674: its carrier wrote the whole timeline ahead and confirmed only the label; the flag says it is pre-written. */
+    /** Card 674: its carrier wrote the whole timeline ahead and confirmed only the label; the flag says it posts a schedule. */
     @Test
     fun writtenAheadLight() = shot("card_written_ahead_light", noticed = true) { preWritten() }
 

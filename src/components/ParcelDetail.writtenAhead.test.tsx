@@ -4,7 +4,6 @@ import en from '../../shared/locales/en.json';
 import type { ParcelWithEvents } from '../types';
 import { translateMessage } from '../lib/messages';
 import { attentionLabel } from '../lib/parcelStatus';
-import { localizedCalendarDate } from '../lib/format';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
@@ -15,11 +14,8 @@ vi.mock('../lib/analytics', async (importOriginal) => ({ ...await importOriginal
 const DAY = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
-const LINE = 'Yusuda posts a pre-written timeline, not real scans';
-/** A written step's day as the lines name it, without its weekday: "5 Dec". */
-const day = (days: number) => localizedCalendarDate(new Date(Date.now() - days * DAY), 'en-GB', Date.now(), { weekday: false });
-const STEP = `Yusuda’s plan: Delivered on ${day(9)}. Written when the order was made, not a scan.`;
-const CARD = `Carrier’s plan: Delivered ${day(9)} (not a scan)`;
+const LINE = 'Yusuda posts a schedule, not real scans. The parcel may not be there yet.';
+const CARD = 'Yusuda posts a schedule, not real scans';
 const STOPPED = 'Peek stopped checking: this carrier adds no real scans.';
 /** Yusuda's order entry 20 days ago, its script written ahead behind it, its "Delivered" passed nine days ago. */
 const parcel: ParcelWithEvents = {
@@ -45,11 +41,10 @@ beforeEach(() => { resetWrittenAheadShown(); tracked.mockClear(); });
 afterEach(() => { resetWrittenAheadShown(); });
 
 describe('a timeline its carrier wrote in advance', () => {
-  it('stays at the label on the page, names how far the written route goes as no scan, and shows the carrier’s steps open, greyed', () => {
+  it('stays at the label on the page, says the carrier posts a schedule, and shows the carrier’s steps open, greyed, in the history alone', () => {
     show();
     expect(document.querySelector('.detail__state')).toHaveTextContent(/^Label created$/);
-    expect(screen.getByText(STEP)).toHaveClass('detail__arrival--passed');
-    expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.getByText(LINE)).toHaveClass('detail__arrival--passed');
     // The line takes the estimates note's place: the note says only who to ask about the written delivery.
     expect(screen.queryByText(/shows estimates rather than real scans/)).toBeNull();
     expect(document.querySelector('.detail__handover')).toHaveTextContent(/^If you have any questions, contact the seller or Yusuda\.$/u);
@@ -57,7 +52,7 @@ describe('a timeline its carrier wrote in advance', () => {
     expect(track()).toBe('##~~~~');
     const plan = document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement;
     expect(plan.open).toBe(true);
-    expect(plan.querySelector('summary')).toHaveTextContent(/^Yusuda’s site lists the whole route in advance, delivery included\. Those steps aren’t real scans\./u);
+    expect(plan.querySelector('summary')).toHaveTextContent(/^Yusuda’s schedule, not real scans\./u);
     expect([...plan.querySelectorAll('li p')].map((line) => line.textContent)).toEqual(['Delivered', 'Departed from the origin hub']);
     expect([...plan.querySelectorAll('time')].every((time) => /^Written in advance for /u.test(time.textContent ?? ''))).toBe(true);
     // The steps are no updates: the history counts the registration alone, and the last update is its day.
@@ -65,16 +60,15 @@ describe('a timeline its carrier wrote in advance', () => {
     expect(screen.getByText(/^Last shipment update: /)).not.toHaveTextContent(/today|yesterday/);
   });
 
-  it('says the timeline is pre-written when no written step has passed, the track filled to the label alone', () => {
+  it('says the same when no written step has passed, the track filled to the label alone', () => {
     show({ writtenAheadEvents: [] });
     expect(screen.getByText(LINE)).toHaveClass('detail__arrival--passed');
-    expect(screen.queryByText(STEP)).toBeNull();
     expect(track()).toBe('##....');
     expect(shown('parcel-written-ahead-shown')).toBe(1);
     expect(shown()).toBe(0);
   });
 
-  it('names the written step after a real scan too, as no scan, and no step back from the parcel’s stage', () => {
+  it('says it after a real scan too, the track dashed to the furthest written step and never back from the parcel’s stage', () => {
     // Meiteshun's collection was scanned; its route, written when the order was made, runs on to the destination.
     const collected: Partial<ParcelWithEvents> = {
       carrier: 'mtscn', writtenAheadBy: 'mtscn',
@@ -88,7 +82,7 @@ describe('a timeline its carrier wrote in advance', () => {
     };
     show(collected);
     expect(document.querySelector('.detail__state')).toHaveTextContent(/^Received by carrier$/);
-    expect(screen.getByText(`Meiteshun Logistics’s plan: At customs on ${day(20)}. Written when the order was made, not a scan.`)).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText('Meiteshun Logistics posts a schedule, not real scans. The parcel may not be there yet.')).toHaveClass('detail__arrival--passed');
     expect(track()).toBe('###~..');
     expect((document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement).open).toBe(true);
     expect(shown()).toBe(1);
@@ -104,16 +98,16 @@ describe('a timeline its carrier wrote in advance', () => {
     expect(screen.queryByText(CARD)).toBeNull();
   });
 
-  it('says Peek stopped checking once it did, on the page under the plan and on the card’s flag', () => {
+  it('says Peek stopped checking once it did, on the page under the schedule’s line and on the card’s flag', () => {
     const stopped = { ...parcel, events: [{ ...parcel.events[0]!, occurredAt: ago(45) }],
       writtenAheadEvents: [{ stage: 'delivered' as const, description: 'Delivered', occurredAt: ago(31) }], checksStoppedAt: ago(1) };
     const view = show(stopped);
-    expect(screen.getByText(`Yusuda’s plan: Delivered on ${day(31)}. Written when the order was made, not a scan.`)).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText(LINE)).toHaveClass('detail__arrival--passed');
     expect(screen.getByText(STOPPED)).toHaveClass('detail__arrival--passed');
     expect(shown()).toBe(1);
     view.unmount();
     render(<ParcelCard parcel={stopped} onOpen={vi.fn()} notice={attentionLabel('stalled', stopped, t, 'en-GB')} />);
-    expect(screen.getByText(`Carrier’s plan: Delivered ${day(31)} · Peek stopped checking`)).toBeInTheDocument();
+    expect(screen.getByText('Yusuda’s schedule, not real scans · Peek stopped checking')).toBeInTheDocument();
     // Still checked on its own: no such line.
     resetWrittenAheadShown();
     show();
@@ -133,7 +127,6 @@ describe('a timeline its carrier wrote in advance', () => {
   it('keeps the steps folded and says nothing under the status once a scan takes the parcel further', () => {
     show({ events: [...parcel.events, { id: 'scan', parcelId: 'parcel-script', stage: 'in_transit', description: 'Arrived at the destination country', occurredAt: ago(2) }] });
     expect(screen.queryByText(LINE)).toBeNull();
-    expect(screen.queryByText(STEP)).toBeNull();
     expect(track()).toBe('####..');
     expect((document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement).open).toBe(false);
     expect(shown()).toBe(0);

@@ -693,9 +693,7 @@ struct ParcelDetailView: View {
                             Text(localizer.text("attention.noDeliveryYet")).font(.caption).foregroundStyle(Brand.secondaryText)
                                 .accessibilityIdentifier("parcel.roundOver")
                         }
-                        // A carrier that wrote its route ahead past the scans: its plan, the step that route reaches and its
-                        // day, not a scan; with no such step and nothing confirmed past the order's registration, that the
-                        // timeline is pre-written.
+                        // A carrier that wrote its route ahead: that it posts a schedule.
                         if !frozen, let line = localizer.writtenAheadLine(for: parcel) {
                             Text(line).font(.caption).foregroundStyle(Brand.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -745,7 +743,7 @@ struct ParcelDetailView: View {
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    // Under the line that names the written step or says the timeline is pre-written, only who to ask.
+                    // Under the line that says the carrier posts a schedule, only who to ask.
                     if !parcel.isArchived, !frozen, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
                         Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadLine != nil))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
@@ -2472,8 +2470,8 @@ struct ParcelJournal: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showingFullJourney = true
     /// Whether the steps behind the line that says they're only predictions are shown: not until the reader asks, but
-    /// at first while the page names how far the carrier's pre-written route goes or says its timeline is all there is
-    /// (`Parcel.writtenAheadLine`), until a scan takes the parcel past them.
+    /// at first while the page says that the carrier posts a schedule (`Parcel.writtenAheadLine`), until a scan takes
+    /// the parcel past them.
     @State private var showingPredictions: Bool
 
     init(parcel: Parcel, tint: Color, checkingWith: String? = nil) {
@@ -2499,9 +2497,8 @@ struct ParcelJournal: View {
         // The steps the carrier's site shows that no scan confirms: those it planned and those it wrote in advance.
         let predicted = parcel.predictedLine(now: now)
         let predictedSteps = if case .steps(let steps) = predicted { steps } else { [PlannedTrackingEvent]() }
-        // A carrier that writes its route ahead is named: its site lists the whole route in advance, delivery included, or,
-        // when none of the steps listed is a delivery, it wrote them before they happened.
-        let predictedNote = localizer.text(predicted?.noteKey(writtenAhead: parcel.writtenAheadBy != nil) ?? "timeline.predicted.note",
+        // A carrier that writes its route ahead is named: these steps are its schedule.
+        let predictedNote = localizer.text(PredictedLine.noteKey(writtenAhead: parcel.writtenAheadBy != nil),
             parcel.writtenAheadBy.map { ["carrier": catalog.info(for: $0, language: localizer.language).displayName] } ?? [:])
         // The times are the device's, wherever the carrier scanned: one quiet line under the history says so.
         let timed = entries.contains { $0.event.showsTime } || predictedSteps.contains { $0.showsTime }

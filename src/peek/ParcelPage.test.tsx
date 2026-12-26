@@ -15,7 +15,6 @@ import { carrierPages } from '../lib/carrierPages';
 import { everyCarrierPages } from '../lib/carrierPagesCode';
 import { carrierInfo, localizedCarrierUrl } from '../lib/carriers';
 import { CHATGPT_VISIT_STORAGE_KEY, forgetSentCode, noteSentCode } from '../lib/codeFirst';
-import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
 import { ParcelLinkError, type ParcelLinkView } from './links';
 import { ParcelEntry as ParcelPage } from './ParcelEntry';
@@ -48,8 +47,6 @@ vi.mock('./links', async (original) => ({
 
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
-/** A written step's day, so many hours ago, as its line names it: "5 Dec". */
-const writtenDay = (hours: number) => localizedCalendarDate(new Date(Date.now() - hours * HOUR), 'en', Date.now(), { weekday: false });
 const scan = (stage: Stage, hoursAgo: number, description = `Scan at ${stage}`, extra: Partial<TrackingEvent> = {}): TrackingEvent =>
   ({ id: `${stage}-${hoursAgo}`, parcelId: 'parcel-1', stage, description, occurredAt: ago(hoursAgo), ...extra });
 /** A view of a parcel with its own scans, checked two minutes ago. */
@@ -461,16 +458,16 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/go quiet on long flights/)).toBeNull();
   });
 
-  it('says once on the card that the carrier posts a pre-written timeline, for a label whose carrier wrote the rest ahead, and says so in the history', async () => {
+  it('says once on the card that the carrier posts a schedule, for a label whose carrier wrote the rest ahead, and says so in the history', async () => {
     await shown(view([scan('registered', 140)], { carrier: 'gzyl', writtenAheadBy: 'gzyl' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
-    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toBeVisible();
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a schedule, not real scans`)).toBeVisible();
     expect(screen.queryByText(/written in advance|hasn’t handed it|hasn’t scanned the parcel yet|go quiet on long flights/)).toBeNull();
-    expect(screen.getByText(`${carrierInfo('gzyl', 'en').name}’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.`))
+    expect(screen.getByText(`${carrierInfo('gzyl', 'en').name}’s schedule, not real scans.`))
       .toBeVisible();
   });
 
-  it('shows the steps the carrier wrote in advance open, names how far they go as no real scan, the line above who to ask', async () => {
+  it('shows the steps the carrier wrote in advance open, says it posts a schedule, the line above who to ask', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());
     await shown(view([scan('registered', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
@@ -479,7 +476,7 @@ describe('ParcelPage stages and troubles', () => {
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
     // Not flagged yet: the line is a note on the card, and the track runs on dashed to the written delivery.
-    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s plan: Delivered on ${writtenDay(5)}. Written when the order was made, not a scan.`))
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a schedule, not real scans. The parcel may not be there yet.`))
       .toHaveClass('peekp-card__note');
     expect(within(card()).queryByText(/Peek stopped checking/)).toBeNull();
     expect(card().querySelectorAll('.progress-track__dot--written')).toHaveLength(4);
@@ -494,27 +491,27 @@ describe('ParcelPage stages and troubles', () => {
     expect(counted.mock.calls.filter(([name]) => name === 'parcel-written-ahead-shown')).toHaveLength(0);
   });
 
-  it('shows the carrier’s outage on the card’s flag and the pre-written line as a note while its site is down', async () => {
+  it('shows the carrier’s outage on the card’s flag and the schedule’s line as a note while its site is down', async () => {
     await shown(view([scan('registered', 140)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', carrierOutage: { carrier: 'gzyl', since: ago(3) } }));
     expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s tracking is having problems`)).toBeVisible();
-    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a schedule, not real scans. The parcel may not be there yet.`)).toHaveClass('peekp-card__note');
   });
 
   it('says on the card’s flag that Peek stopped checking once it did', async () => {
     await shown(view([scan('in_transit', 45 * 24)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', checksStoppedAt: ago(10), writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: ago(30 * 24 + 10) },
     ] }));
-    // Weeks without a scan: the flag names the plan, and that Peek stopped checking, in place of the notes' lines.
-    expect(within(card()).getByText(`Carrier’s plan: Delivered ${writtenDay(30 * 24 + 10)} · Peek stopped checking`)).toBeVisible();
+    // Weeks without a scan: the flag names the schedule, and that Peek stopped checking, in place of the notes' lines.
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s schedule, not real scans · Peek stopped checking`)).toBeVisible();
     expect(within(card()).queryByText('Peek stopped checking: this carrier adds no real scans.')).toBeNull();
   });
 
-  it('names a written delivery after a real scan as no real scan, and stays in transit', async () => {
+  it('says the carrier posts a schedule after a real scan too, and stays in transit', async () => {
     await shown(view([scan('in_transit', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
-    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s plan: Delivered on ${writtenDay(5)}. Written when the order was made, not a scan.`))
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a schedule, not real scans. The parcel may not be there yet.`))
       .toHaveClass('peekp-card__note');
     expect(within(card()).getByText('If you have any questions, contact the seller.')).toHaveClass('peekp-card__note');
     expect(document.querySelector<HTMLDetailsElement>('.tracking-journal__predicted')).toHaveAttribute('open');

@@ -244,7 +244,7 @@ class PassNotesScreenshotTest {
         )
     }
 
-    /** Card 674: nothing past the label confirmed, the line under the status says the timeline is pre-written, then who to ask. */
+    /** Card 674: nothing past the label confirmed, the line under the status says the carrier posts a schedule, then who to ask. */
     @Test
     fun aTimelineWrittenAheadOnly() = pass("pass_written_ahead_only_light") { preWritten(DemoCards.parcel("Moon lamp")) }
 

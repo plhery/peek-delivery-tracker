@@ -1171,8 +1171,8 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     } else {
         remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
-    // Counted when the flag names how far the carrier's pre-written route goes, or says it posts a pre-written timeline,
-    // not while a carrier that can't be checked takes its place.
+    // Counted when the flag says that the carrier posts a schedule, not while a carrier that can't be checked takes its
+    // place.
     WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { item.attention && !state.source.isFrozen(parcel) }) {
         state.source.action(it)
     }
@@ -1503,9 +1503,9 @@ private fun PeekAiCounted(state: DeliveriesState, parcel: Parcel, peekAi: Boolea
 }
 
 /**
- * Counts the line a card's flag or a parcel's page says of a carrier that writes its route ahead while it shows (`shown`,
- * [com.plhery.peekdeliverytracker.core.writtenAheadLine]): how far the route goes ([WrittenAheadStepShown]) or that the
- * timeline is pre-written ([WrittenAheadShown]), each once a day for each parcel, as the web counts its card and its page.
+ * Counts a card's flag or a parcel's page that says its carrier posts a schedule while it shows (`shown`,
+ * [com.plhery.peekdeliverytracker.core.writtenAheadLine]): one that reaches past the scans ([WrittenAheadStepShown]) or
+ * not ([WrittenAheadShown]), each once a day for each parcel, as the web counts its card and its page.
  */
 @Composable
 internal fun WrittenAheadCounted(parcelId: UUID, shown: WrittenAheadLine?, action: (String) -> Unit) {

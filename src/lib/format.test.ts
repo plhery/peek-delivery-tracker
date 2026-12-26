@@ -121,13 +121,6 @@ describe('readable localized calendar dates', () => {
     expect(localizedCalendarDateTime(date, 'zh-CN', true, date.getTime())).toBe('9月12日周六 14:05');
   });
 
-  it('leaves out the weekday when asked, as a carrier’s plan names its day', () => {
-    const date = new Date(2026, 8, 12, 14, 5);
-    const short = (locale: string, now = date.getTime()) => localizedCalendarDate(date, locale, now, { weekday: false });
-    expect([short('en-GB'), short('de-DE'), short('fr-FR'), short('ru-RU'), short('zh-CN')]).toEqual(['12 Sep', '12. Sept', '12 sept', '12 сент', '9月12日']);
-    expect(short('en-GB', new Date(2027, 8, 12).getTime())).toBe('12 Sep 2026');
-  });
-
   it('writes on the clock of the zone the reader is in now, also after a flight with the page open', () => {
     const zone = process.env.TZ;
     const at = new Date('2026-09-12T22:30:00Z');

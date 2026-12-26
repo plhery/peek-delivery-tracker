@@ -7,7 +7,7 @@ import { hasPlace } from '../../lib/generatedTrack';
 import { numberToCheck, trackingFailureMessage, type Translate } from '../../lib/messages';
 import type { ParcelCheck } from '../../lib/parcelCheck';
 import {
-  parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep,
+  parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep,
 } from '../../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn, isFinal, returnInProgress, returnTold } from '../../lib/stages';
 import type { CarrierId } from '../../types';
@@ -76,10 +76,9 @@ export function parcelCard({ view, trouble, name: named, shop: from, offline: di
   const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? carrierTrouble(parcel) : undefined;
   const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && !openDeliveryRequest(parcel, now) && stage !== 'failed_attempt' && stage !== 'exception'))
     ? carrierTroubleWords(outage, t, locale).chip : null;
-  // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
-  // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the
-  // history shows the pre-written steps open. With no such step and nothing confirmed past the order's registration,
-  // the line says the timeline is pre-written.
+  // A carrier that wrote its route ahead, past the scans or with nothing confirmed past the order's registration: the
+  // card's flag says it posts a schedule when the parcel is flagged and the carrier's site is up, a note on the card
+  // otherwise; the history shows the pre-written steps open, and the progress runs on dashed to one past the scans.
   const writtenShown = carrierKnown && !placeholder && !present && !wrapped;
   const writtenOnly = writtenShown && writtenAheadOnly(parcel);
   const writtenStep = writtenShown ? writtenAheadStep(parcel) : null;
@@ -136,7 +135,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
   orderNote?: string | null;
 }, wording: PageWording): (string | EstimatesLine)[] {
   const { parcel } = view;
-  const { t, languageTag, locale, now } = wording;
+  const { t, locale, now } = wording;
   const { stage, wrapped, present, displayed, carrierKnown, placeholder, writtenOnly, writtenStep, flagSaysWritten, deliveryNote } = card;
   if (present) return deliveryNote ? [deliveryNote] : [];
   if (placeholder) return [trackingFailureMessage(parcel.syncError, t)];
@@ -149,7 +148,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
-    flagSaysWritten ? null : writtenStep ? writtenAheadPlanLine(parcel, writtenStep, t, languageTag) : writtenOnly ? writtenAheadLine(parcel, t) : null,
+    !flagSaysWritten && (writtenStep || writtenOnly) ? writtenAheadLine(parcel, t) : null,
     // Once Peek stopped checking it on its own, the card's flag says so too.
     !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
     // On its way back, none of what a parcel on its way to its reader waits for.

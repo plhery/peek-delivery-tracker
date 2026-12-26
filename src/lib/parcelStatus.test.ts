@@ -336,14 +336,14 @@ describe('a timeline its carrier wrote in advance', () => {
     };
   }
 
-  it('says the carrier posts a pre-written timeline in place of the flag, with nothing past the registration', () => {
+  it('says the carrier posts a schedule in place of the flag, with nothing past the registration', () => {
     expect(writtenAheadOnly(scripted())).toBe(true);
     expect(parcelAttention(scripted(), now)).toBe('stalled');
-    expect(attentionLabel('stalled', scripted(), t, 'en-GB', now)).toBe('Yusuda posts a pre-written timeline, not real scans');
+    expect(attentionLabel('stalled', scripted(), t, 'en-GB', now)).toBe('Yusuda posts a schedule, not real scans');
     // Waiting for its registration, it says the same.
     const waiting = { ...scripted(), events: [], syncStatus: 'waiting' as const };
     expect(writtenAheadOnly(waiting)).toBe(true);
-    expect(attentionLabel('not_announced', waiting, t, 'en-GB', now)).toBe('Yusuda posts a pre-written timeline, not real scans');
+    expect(attentionLabel('not_announced', waiting, t, 'en-GB', now)).toBe('Yusuda posts a schedule, not real scans');
   });
 
   it('says nothing once a scan takes the parcel further, once archived, or for another carrier', () => {

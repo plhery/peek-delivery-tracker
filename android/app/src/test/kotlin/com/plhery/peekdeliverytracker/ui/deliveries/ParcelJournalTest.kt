@@ -276,7 +276,7 @@ class ParcelJournalTest {
     private fun predictedRows(): List<String> = compose.onAllNodes(hasTestTag(JOURNAL_PREDICTED_ROW)).fetchSemanticsNodes()
         .map { it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString() }
 
-    private val predictedNote = "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans."
+    private val predictedNote = "GZYL’s schedule, not real scans."
 
     /** The line's words as TalkBack reads them, its no-break spaces read as spaces. */
     private fun lineWords(): String = texts(predictedLine()).joinToString().replace(Char(0x00A0), ' ')
@@ -377,20 +377,6 @@ class ParcelJournalTest {
         // Nor has one whose planned steps have all gone by.
         show(parcel(listOf(label)).copy(plannedEvents = listOf(ahead.copy(occurredAt = "2026-10-28T09:00:00Z"))))
         assertTrue(compose.onAllNodes(hasTestTag(JOURNAL_PREDICTED)).fetchSemanticsNodes().isEmpty())
-    }
-
-    // As src/components/TrackingJournal.test.tsx: steps written ahead with no delivery among them aren't the whole route.
-    @Test
-    fun aCarrierWhoseListedStepsHoldNoDeliverySaysOnlyThatItWroteThemBeforeTheyHappened() {
-        val label = scan(1, "2026-10-20T12:30:00Z", "The sender created a shipping label", TrackingStage.Registered)
-        val noDelivery = wroteAhead.filter { it.stage != TrackingStage.Delivered } +
-            PlannedTrackingEvent(description = "Export clearance completed", stage = TrackingStage.Customs, occurredAt = "2026-10-27T03:00:00Z")
-        show(parcel(listOf(label)).copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = noDelivery))
-        assertEquals("GZYL wrote these steps before they happened. They aren’t real scans. Show them", lineWords())
-        // A delivery planned still ahead counts among the steps listed.
-        show(parcel(listOf(label)).copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = noDelivery,
-            plannedEvents = listOf(ahead.copy(stage = TrackingStage.Delivered))))
-        assertEquals("$predictedNote Show them", lineWords())
     }
 
     @Test

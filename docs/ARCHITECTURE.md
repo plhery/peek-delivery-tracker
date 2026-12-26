@@ -1804,27 +1804,22 @@ number, which no carrier tracks.
   tells it at the same minute, or in the same words within a day of it, and all go once a
   carrier scan says delivered or returned. A row the carrier later shows as a scan frees its
   clock, so it is told once, as a scan. The apps list these steps among the planned ones,
-  each with the day it was written in advance for, behind a line that names the carrier and
-  says its site lists the whole route in advance, delivery included, so those steps are no
-  real scans, or, when none of the steps listed is a delivery, only that the carrier wrote
-  them before they happened; they show the line alone while the carrier names no step in words. They
+  each with the day it was written in advance for, behind a line that says they are that
+  carrier's schedule, not real scans; they show the line alone while the carrier names no step in words. They
   are never scans either: a written "Delivered" sets no stage, status, estimate, alert, email,
   count, map or drawing. Once one has come while no scan says the parcel arrived, the apps say
   under the status that the carrier's site shows a delivery written in advance and to ask
   the seller if nothing came (`writtenDelivery`). Readers expect to see the parcel move, so for
   every carrier that writes its route ahead, the newest written step dated after the carrier's
-  scans and no step back from the parcel's stage (`writtenAheadStep`) is named by its stage and
-  day as the carrier's plan, not a scan (the card: "Carrier’s plan: Delivered 1 Dec (not a
-  scan)"; the page: "Xinghe Freight’s plan: Delivered on 1 Dec. Written when the order was
-  made, not a scan."), while the stage stays the scans'. Thirty days after a written "Delivered"
-  with no real scan since, Peek stops checking the parcel on schedule (`checks_stopped_at`,
-  [ROUTING.md](ROUTING.md)), and the card adds "· Peek stopped checking", the page "Peek stopped
-  checking: this carrier adds no real scans". With no such step and nothing confirmed past the
-  order's registration (`writtenAheadOnly`), the line says instead that the carrier posts a
-  pre-written timeline, not real scans. Either line shows on the card in place of the flag's
-  words (the carrier's outage takes its place while its site is down) and on the page under
-  the status, where the note under it keeps only who to ask; the progress track runs on dashed
-  to the written step's stage, and the history shows the steps open rather than folded. A
+  scans and no step back from the parcel's stage (`writtenAheadStep`) carries the progress track
+  on, dashed, while the stage stays the scans'. With such a step, or with nothing confirmed past
+  the order's registration (`writtenAheadOnly`), the card says "Yusuda posts a schedule, not real
+  scans" in place of the flag's words (the carrier's outage takes its place while its site is
+  down), and the page under the status adds "The parcel may not be there yet.", where the note
+  under it keeps only who to ask. The planned steps and their days stand in the history alone,
+  open rather than folded. Thirty days after a written "Delivered" with no real scan since, Peek
+  stops checking the parcel on schedule (`checks_stopped_at`, [ROUTING.md](ROUTING.md)), and the
+  card adds "· Peek stopped checking", the page "Peek stopped checking: this carrier adds no real scans". A
   wrapped gift's link shows neither the line nor the steps.
 - **Peek AI**: when Peek has a strong hint of when a parcel will come, its row is served with
   `peek_ai` (`src/server/peekAi.ts`), Peek's own estimate beside the carrier's: not today, by

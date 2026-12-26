@@ -666,18 +666,17 @@ class Localizer(
      * keep the language's own case, since the date often sits mid-sentence, and the day keeps the period German writes
      * after it. The names and the period are the iPhone's ([shortWeekday], "MMM" and "dMMM", FormatData.kt), not the
      * phone's CLDR. Chinese writes its own order, as the web's `localizedCalendarDate` and the iPhone do: "9月12日周六",
-     * "2025年9月12日周六". Without the `weekday`, as a carrier's plan names its day: "12 Sep", "12. Sept",
-     * "9月12日".
+     * "2025年9月12日周六".
      */
-    fun shortDate(date: Instant, now: Instant = AppClock.now(), weekday: Boolean = true): String {
+    fun shortDate(date: Instant, now: Instant = AppClock.now()): String {
         val fields = fields(date)
         val format = FormatData.language(language)
-        val name = if (weekday) shortWeekday(fields.weekday - 1) else ""
+        val name = shortWeekday(fields.weekday - 1)
         val month = format.months[fields.month - 1].replace(".", "")
         val withYear = showsYear(date, now)
         if (language == AppLanguage.Zh) return (if (withYear) "${fields.yearOfEra}年" else "") + "$month${fields.dayOfMonth}日$name"
         val day = LittleWords.firstOfMonth("${fields.dayOfMonth}${format.dayPeriod} $month", language.rawValue)
-        return (if (weekday) "$name " else "") + day + if (withYear) " ${fields.yearOfEra}" else ""
+        return "$name $day" + if (withYear) " ${fields.yearOfEra}" else ""
     }
 
     /**
@@ -796,60 +795,29 @@ class Localizer(
     fun widgetStatus(parcel: Parcel, now: Instant = AppClock.now()): String =
         if (parcel.returnInProgress || parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel, now) else text(TrackingStage.InTransit.localizationKey)
 
-    /** "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it ([writtenAheadOnly]). */
-    fun writtenAheadLine(carrier: CarrierId): String =
-        text("attention.writtenAhead", mapOf("carrier" to CarrierCatalog.shared.info(carrier, language).displayName))
+    /**
+     * What a card's flag says of a carrier that writes `parcel`'s route ahead ([Parcel.writtenAheadLine]): "Yusuda posts
+     * a schedule, not real scans", or, once Peek stopped checking the parcel ([checksStopped]), "Yusuda’s schedule, not
+     * real scans · Peek stopped checking"; null for any other parcel.
+     */
+    fun writtenAheadFlagText(parcel: Parcel): String? =
+        writtenAheadWords(parcel, if (parcel.checksStopped) "attention.writtenAheadStopped" else "attention.writtenAhead")
 
     /**
-     * The card's flag for the written step of `parcel` ([writtenAheadStep]), its stage and day: "Carrier’s plan: Delivered
-     * 1 Dec (not a scan)", or, once Peek stopped checking the parcel ([checksStopped]), "Carrier’s plan: Delivered 1 Dec ·
-     * Peek stopped checking".
+     * What a parcel's page says under its status of a carrier that writes its route ahead ([Parcel.writtenAheadLine]):
+     * "Yusuda posts a schedule, not real scans. The parcel may not be there yet."; null for any other parcel. The planned
+     * steps and their days stand in the history alone.
      */
-    fun writtenAheadPlanFlag(parcel: Parcel, step: PlannedTrackingEvent, now: Instant = AppClock.now()): String = text(
-        if (parcel.checksStopped) "attention.writtenAheadPlanStopped" else "attention.writtenAheadPlan",
-        mapOf("stage" to text(step.stage.localizationKey), "date" to writtenStepDay(step, now)),
-    )
+    fun writtenAheadText(parcel: Parcel): String? = writtenAheadWords(parcel, "detail.writtenAhead")
 
-    /**
-     * The page's line for the written step ([writtenAheadStep]), naming `carrier`, which wrote it: "Xinghe Freight’s plan:
-     * Delivered on 1 Dec. Written when the order was made, not a scan."
-     */
-    fun writtenAheadPlanLine(carrier: CarrierId, step: PlannedTrackingEvent, now: Instant = AppClock.now()): String = text(
-        "detail.writtenAheadPlan",
-        mapOf(
-            "carrier" to CarrierCatalog.shared.info(carrier, language).displayName,
-            "stage" to text(step.stage.localizationKey),
-            "date" to writtenStepDay(step, now),
-        ),
-    )
-
-    /** The day a written step is planned for, on the phone's calendar, without its weekday: "1 Dec". */
-    private fun writtenStepDay(step: PlannedTrackingEvent, now: Instant): String =
-        step.displayDate?.let { shortDate(it, now, weekday = false) }.orEmpty()
-
-    /**
-     * What a card's flag says of a carrier that writes `parcel`'s route ahead ([Parcel.writtenAheadLine]): its plan, as
-     * no scan ([writtenAheadPlanFlag]), else that the timeline is pre-written ([writtenAheadLine]); null when neither holds.
-     */
-    fun writtenAheadFlagText(parcel: Parcel, now: Instant = AppClock.now()): String? {
-        val writer = parcel.writtenAheadBy ?: return null
-        parcel.writtenAheadStep?.let { return writtenAheadPlanFlag(parcel, it, now) }
-        return if (parcel.writtenAheadOnly) writtenAheadLine(writer) else null
+    private fun writtenAheadWords(parcel: Parcel, key: String): String? {
+        val writer = parcel.writtenAheadBy?.takeIf { parcel.writtenAheadLine != null } ?: return null
+        return text(key, mapOf("carrier" to CarrierCatalog.shared.info(writer, language).displayName))
     }
 
     /**
-     * What a parcel's page says under its status of a carrier that writes its route ahead: its plan, as no scan
-     * ([writtenAheadPlanLine]), else that the timeline is pre-written ([writtenAheadLine]); null when neither holds.
-     */
-    fun writtenAheadText(parcel: Parcel, now: Instant = AppClock.now()): String? {
-        val writer = parcel.writtenAheadBy ?: return null
-        parcel.writtenAheadStep?.let { return writtenAheadPlanLine(writer, it, now) }
-        return if (parcel.writtenAheadOnly) writtenAheadLine(writer) else null
-    }
-
-    /**
-     * The page's second line under a carrier's plan once Peek stopped checking `parcel` on its schedule ([checksStopped]):
-     * "Peek stopped checking: this carrier adds no real scans."; null otherwise.
+     * The page's second line, under that its carrier posts a schedule, once Peek stopped checking `parcel` on its
+     * schedule ([checksStopped]): "Peek stopped checking: this carrier adds no real scans."; null otherwise.
      */
     fun checksStoppedText(parcel: Parcel): String? =
         text("detail.checksStopped").takeIf { parcel.checksStopped && parcel.writtenAheadStep != null }

@@ -1324,7 +1324,7 @@ class ParcelLinkSheetTest {
 
     // As src/peek/ParcelPage.test.tsx: a carrier that wrote the whole timeline ahead, nothing confirmed past the label.
     @Test
-    fun aLinkWhoseCarrierWroteTheWholeTimelineAheadNamesHowFarItGoesAsNoRealScanAndShowsItsStepsCountedOnce() {
+    fun aLinkWhoseCarrierWroteTheWholeTimelineAheadSaysItPostsAScheduleAndShowsItsStepsCountedOnce() {
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
         // Written for after the label's scans, which were this morning, and before now.
@@ -1337,9 +1337,8 @@ class ParcelLinkSheetTest {
         )
         show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().preWritten() else LinkFixtures.viewer().preWritten() } })
         open()
-        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda’s plan: Delivered on 29 Oct. Written when the order was made, not a scan.")
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda posts a schedule, not real scans. The parcel may not be there yet.")
         assertFalse(exists(LINK_CHECKS_STOPPED))
-        assertFalse(shows("posts a pre-written timeline"))
         // Only who to ask under it, the rail dashed from the label to the written delivery, and the step it wrote shows at first.
         assertTrue(shows("If you have any questions, contact the seller"))
         assertFalse(shows("shows estimates rather than real scans"))
@@ -1351,16 +1350,15 @@ class ParcelLinkSheetTest {
         open(giftId)
         check(exists(LINK_SURPRISE))
         assertFalse(exists(LINK_WRITTEN_AHEAD))
-        assertFalse(shows("pre-written"))
-        assertFalse(shows("’s plan"))
+        assertFalse(shows("schedule"))
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
     }
 
-    // As src/peek/ParcelPage.test.tsx: once Peek stopped checking the parcel on its own, the link says so under the plan,
-    // its card having no flag to say it; a gift on its way says nothing of it.
+    // As src/peek/ParcelPage.test.tsx: once Peek stopped checking the parcel on its own, the link says so under the
+    // schedule's line, its card having no flag to say it; a gift on its way says nothing of it.
     @Test
-    fun aLinkPeekStoppedCheckingSaysSoUnderTheCarriersPlan() {
+    fun aLinkPeekStoppedCheckingSaysSoUnderTheCarriersSchedule() {
         WrittenAheadStepShown.reset()
         val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-29T09:30:00Z")
         fun PublicParcelResponse.stopped() = copy(
@@ -1371,7 +1369,7 @@ class ParcelLinkSheetTest {
         )
         show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().stopped() else LinkFixtures.viewer().stopped() } })
         open()
-        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda’s plan: Delivered on 29 Oct. Written when the order was made, not a scan.")
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda posts a schedule, not real scans. The parcel may not be there yet.")
         compose.onNodeWithTag(LINK_CHECKS_STOPPED).assertTextEquals("Peek stopped checking: this carrier adds no real scans.")
         open(giftId)
         check(exists(LINK_SURPRISE))

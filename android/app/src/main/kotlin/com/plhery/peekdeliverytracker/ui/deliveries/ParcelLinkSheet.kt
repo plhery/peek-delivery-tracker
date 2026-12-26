@@ -1045,7 +1045,7 @@ private fun SharedParcelCard(
     val secondary = colors.secondaryText
     val uriHandler = LocalUriHandler.current
     val placed = parcel.hasMappedPlace
-    val writtenAhead = if (gift) null else localizer.writtenAheadText(parcel, now())
+    val writtenAhead = if (gift) null else localizer.writtenAheadText(parcel)
     val checksStopped = if (gift) null else localizer.checksStoppedText(parcel)
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
@@ -1215,9 +1215,8 @@ private fun SharedParcelCard(
                     if (!gift && parcel.scheduledDelivery) {
                         EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                     }
-                    // A carrier that wrote its route ahead: its plan past the scans, its stage and day, as no scan, or, with no
-                    // such step and nothing confirmed past the order's registration, that the timeline is pre-written; once
-                    // Peek stopped checking the parcel on its own, that too; then only who to ask.
+                    // A carrier that wrote its route ahead: that it posts a schedule; once Peek stopped checking the
+                    // parcel on its own, that too; then only who to ask.
                     writtenAhead?.let {
                         Text(
                             it, Modifier.testTag(LINK_WRITTEN_AHEAD),

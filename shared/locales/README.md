@@ -23,6 +23,11 @@ de envio*. It is *pronta para levantamento* at a *ponto de levantamento* and *le
 the recipient, while a carrier *recolhe* it from the sender; Peek sends *notificações*.
 Passport collectibles are postage stamps (sellos, selos, znaczki, марки, 邮票).
 
+- **French** says *tu*, and writes *Vos commandes* only as the name of a shop's own menu. The parcel is a
+  *colis* with a *numéro de suivi*, collected at a *point de retrait* or from a *consigne*; a scan is a
+  *scan*, a carrier a *transporteur*, a delivery round a *tournée*, a carrier's steps written ahead its
+  *planning*. Peek sends *notifications* and has *Réglages*, as Apple does; *Paramètres* is Android's,
+  Gmail's and Outlook's. A shop is a *boutique*, and a button or a link is an infinitive.
 - **Brazilian Portuguese** (`pt-br`) says *você*. The parcel is an *encomenda* with a *código
   de rastreamento*, ready for *retirada* at a *ponto de retirada*; a scan is a *movimentação*,
   a carrier a *transportadora*, written with no article before its name (*de {{carrier}}*).

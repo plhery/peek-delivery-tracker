@@ -2180,8 +2180,9 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   estimate states its UTC offset, on that offset, today included; or else in Zurich's.
 - Being out for delivery is announced once a round: carriers scan a parcel as it is loaded and again as the van
   leaves, and a second carrier tells the round too. A further scan of the round is recorded as handled, and the page keeps
-  it, unless the carrier has since given hours for today or a scan in another stage came between the two (`roundTold` in
-  [`push.ts`](../src/server/push.ts)). From 19:00 on a scan is of the next day's round.
+  it, unless the carrier has since given hours for today, the scan is the first to say that the round goes to a pickup
+  point, or a scan in another stage came between the two (`roundTold` in [`push.ts`](../src/server/push.ts)). From 19:00
+  on, on the scan's own clock, a scan is of the next day's round.
 - A carrier's window of several days (`expected_delivery_from` to `expected_delivery`)
   is shown whole until its first day. From then on cards, widgets, previews, shared
   lines and notifications give its last day ("by Fri 6 Nov"), since the parcel may come

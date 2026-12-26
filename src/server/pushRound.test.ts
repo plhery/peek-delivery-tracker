@@ -14,7 +14,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 /** `at` on 5 November unless it names its day, on Zurich's clock; stored five minutes later, or at `stored`. */
-interface Scan { id: string; stage: string; at: string; stored?: string; source?: string }
+interface Scan { id: string; stage: string; at: string; stored?: string; source?: string; toPoint?: boolean }
 const instant = (at: string) => new Date(`2026-11-${at.includes('T') ? at : `05T${at}`}:00+01:00`);
 const storedAt = ({ at, stored }: Scan) => stored ? instant(stored) : new Date(instant(at).getTime() + 5 * 60_000);
 const leg: Scan = { id: 'leg', stage: 'in_transit', at: '04T18:00' };
@@ -34,6 +34,7 @@ async function told(scans: readonly Scan[], { pending = [scans.at(-1)!.id], chan
   vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map((scan) => ({
     id: scan.id, stage: scan.stage as 'delivered', occurredAt: instant(scan.at).toISOString(), storedAt: storedAt(scan).toISOString(),
     stageSource: 'carrier_map', description: scan.id, location: '', source: scan.source ?? 'ups',
+    ...scan.toPoint ? { toPoint: true } : {},
   }))]]));
   const rows = scans.filter(({ id }) => pending.includes(id)).map((scan) => ({
     subscription_id: 'receiver', device_id: 'receiver', alert_id: 'receiver', link_id: 'k7Qm2xHd9RtW', endpoint: 'https://push.example/one', preset: 'all',
@@ -93,6 +94,23 @@ describe('a second scan out for delivery on one round', () => {
     // 07:10 and 08:50 in Zurich are 18:10 and 19:50 in Fiji, where the second is the next day's round.
     expect(await told([leg, loaded, left], { row: { timezone: 'Pacific/Fiji' } })).toEqual(['left']);
     expect(await told([leg, loaded, left], { row: { timezone_chosen: false, event_time: '2026-11-05T19:50:00+12:00' } })).toEqual(['left']);
+  });
+
+  it('counts the days of a round where the van is, not where its reader is', async () => {
+    // 10:30 on the 4th and 7:10 on the 5th in Los Angeles, each a morning's round there.
+    const [first, second] = [{ ...loaded, at: '04T19:30' }, { ...left, at: '16:10' }];
+    expect(await told([leg, first, second], { row: { event_time: '2026-11-05T07:10:00-08:00' } })).toEqual(['left']);
+    const again: Scan = { ...left, id: 'again', at: '19:20' };
+    expect(await told([leg, first, second, again], { row: { event_time: '2026-11-05T10:20:00-08:00' } })).toEqual([]);
+  });
+
+  it('is news once it says that the round goes to a pickup point, but not to the recipient of a wrapped gift', async () => {
+    const shop: Scan = { ...left, toPoint: true };
+    expect(await told([leg, loaded, shop])).toEqual(['left']);
+    expect(await told([leg, { ...loaded, toPoint: true }, shop])).toEqual([]);
+    // A plain scan after it is on the same round to the point.
+    expect(await told([leg, { ...loaded, toPoint: true }, left])).toEqual([]);
+    expect(await told([leg, loaded, shop], { channel: 'link', row: { gift: true } })).toEqual([]);
   });
 
   it('is news to someone who added the parcel after the first one', async () => {

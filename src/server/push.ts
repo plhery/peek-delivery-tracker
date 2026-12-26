@@ -1253,8 +1253,9 @@ function behindPage(told: JsonObject, { steps, index }: { steps: readonly Recent
 /**
  * Whether a scan out for delivery is of a round its reader was told of: UPS scans a parcel as it is loaded and again as
  * the van leaves, a second carrier tells the round too. The step beside it on the page is out for delivery on the same
- * round (`EVENING_HOUR`), on the clock a delivery's time is told on, and neither waits in the same batch nor was there when
- * the parcel was added. The round is news again with hours for today that the carrier gave after that scan.
+ * round (`EVENING_HOUR`), on the scan's own clock, else the one a delivery's time is told on, and neither waits in the same
+ * batch nor was there when the parcel was added. The round is news again with hours for today that the carrier gave after
+ * that scan, and once it goes to a pickup point no earlier scan told of (`roundGoesToPoint`), or no longer does.
  */
 function roundTold(
   scan: JsonObject, { steps, index }: { steps: readonly RecentScan[]; index: number }, waiting: ReadonlySet<string>,
@@ -1263,14 +1264,16 @@ function roundTold(
   if (scan.stage !== 'out_for_delivery' || index < 0) return false;
   const packageId = stringField(scan, 'package_id');
   const clock = deliveryClock(scan);
-  const round = (at: string) => DateTime.fromISO(at, { zone: clock }).plus({ hours: 24 - EVENING_HOUR }).toISODate();
+  const round = (at: string) => DateTime.fromISO(at, { zone: scanOffset(scan) ?? clock }).plus({ hours: 24 - EVENING_HOUR }).toISODate();
   const day = round(steps[index]!.occurredAt);
   const added = Date.parse(joined.get(packageId) ?? '') + ADD_CHECK_MS;
   const toldOn = (others: readonly RecentScan[]) => {
     const end = others.findIndex(({ stage, occurredAt }) => stage !== 'out_for_delivery' || round(occurredAt) !== day);
     return others.slice(0, end < 0 ? undefined : end).filter(({ id, storedAt }) => !waiting.has(id) && !(Date.parse(storedAt ?? '') < added));
   };
-  const told = [...toldOn(steps.slice(0, index).reverse()), ...toldOn(steps.slice(index + 1))];
+  const toPoint = (step: RecentScan) => !wrappedGift(scan) && roundGoesToPoint(step, steps);
+  const told = [...toldOn(steps.slice(0, index).reverse()), ...toldOn(steps.slice(index + 1))]
+    .filter((step) => toPoint(step) === toPoint(steps[index]!));
   if (!told.length) return false;
   if (!(Date.parse(estimated.get(packageId) ?? '') > Math.max(...told.map(({ storedAt }) => Date.parse(storedAt ?? ''))))) return true;
   return !expectedDelivery(scan.expected_delivery, scan.expected_delivery_from, 'out_for_delivery', 'en', stringField(scan, 'timezone') || 'Europe/Zurich',

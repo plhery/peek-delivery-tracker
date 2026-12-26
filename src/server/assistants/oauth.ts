@@ -9,6 +9,7 @@ import { noteValidToken } from './recentTokens';
 import {
   ACCESS_TOKEN_SECONDS,
   newClientId,
+  namesResource,
   newSecret,
   pkceChallenge,
   PKCE_VERIFIER,
@@ -27,10 +28,13 @@ export function oauthError(error: string, description: string, status = 400): Re
   return withErrorCode(Response.json({ error, error_description: description }, { status, headers: NO_STORE }), error);
 }
 
-/** What `/.well-known/oauth-protected-resource/mcp` says (RFC 9728). */
-export function protectedResourceMetadata(settings: AssistantSettings) {
+/**
+ * What `/.well-known/oauth-protected-resource/mcp` says of the MCP endpoint, and `/.well-known/oauth-protected-resource`
+ * of the whole site (RFC 9728): each names its own address as the resource.
+ */
+export function protectedResourceMetadata(settings: AssistantSettings, resource = settings.resource) {
   return {
-    resource: settings.resource,
+    resource,
     authorization_servers: [settings.issuer],
     scopes_supported: [...SCOPES],
     bearer_methods_supported: ['header'],
@@ -56,6 +60,8 @@ export function authorizationServerMetadata(settings: AssistantSettings) {
     code_challenge_methods_supported: ['S256'],
     client_id_metadata_document_supported: true,
     authorization_response_iss_parameter_supported: true,
+    // The site's own address is how a personal agent checks that this server speaks for the site (personalAgents.ts).
+    protected_resources: [issuer, settings.resource],
   };
 }
 
@@ -124,7 +130,7 @@ export async function exchangeToken(
   const clientId = form.get('client_id');
   if (!clientId) return oauthError('invalid_request', 'client_id is required');
   const resource = form.get('resource');
-  if (resource !== null && resource !== settings.resource && resource !== `${settings.resource}/`) {
+  if (resource !== null && !namesResource(settings, resource)) {
     return oauthError('invalid_target', `Tokens are only issued for ${settings.resource}`);
   }
   const access = newSecret('access');

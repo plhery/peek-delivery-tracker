@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 25 December 2026
+Effective: 26 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -184,8 +184,10 @@ your parcel inputs. See [Cloudflare's Turnstile Privacy
 Addendum](https://www.cloudflare.com/turnstile-privacy-policy/). A successful
 check gives your device a proof that lasts fifteen minutes. The service ties it
 to keyed hashes of the networks it is used on, which it keeps in memory only
-and forgets after the proof expires. Existing parcel pages remain readable
-without a check. Daily account usage counters prevent bulk lookups. New
+and forgets after the proof expires. The service also compares a few details of
+the browser, such as its kind and screen size, with those of automated ones it
+turns away, and remembers for a few minutes, in memory only and as keyed hashes,
+lookups it refused them. Existing parcel pages remain readable without a check. Daily account usage counters prevent bulk lookups. New
 requests clear counters older than seven days; deleting the account removes its
 counters.
 

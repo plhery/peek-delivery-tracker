@@ -90,7 +90,7 @@ describe('an authorization request', () => {
       [{ code_challenge_method: 'plain', code_challenge: 'v'.repeat(64) }, 'invalid_request'],
       [{ code_challenge: `${challenge}x` }, 'invalid_request'],
       [{ resource: 'https://other.example/mcp' }, 'invalid_target'],
-      [{ resource: 'https://peek.example' }, 'invalid_target'],
+      [{ resource: 'https://peek.example/parcels' }, 'invalid_target'],
     ] as const) {
       const answer = await returned(values);
       expect(answer.error, JSON.stringify(values)).toBe(error);
@@ -108,8 +108,8 @@ describe('an authorization request', () => {
     expect(answer.iss).toBe('https://peek.example');
   });
 
-  it('takes the resource with or without a trailing slash, or none', async () => {
-    for (const resource of ['https://peek.example/mcp/', null]) {
+  it('takes the resource with or without a trailing slash, the whole site, or none', async () => {
+    for (const resource of ['https://peek.example/mcp/', 'https://peek.example', 'https://peek.example/', null]) {
       expect('request' in await readAuthorizationRequest(settings, service, query({ resource }))).toBe(true);
     }
   });

@@ -19,7 +19,8 @@ export const POST = apiRoute(async (context) => {
   const { raw, value: body } = await readJsonBody(context.request);
   const country = lookupCountry(context.request, body.lookupCountryHint);
   const answer = await detectCarrier(body, async () => {
-    const verified = await verifyLookupRequest(context.request, requireService(context), raw);
+    const verified = await verifyLookupRequest(context.request, requireService(context), raw,
+      typeof body.trackingNumber === 'string' ? body.trackingNumber : undefined);
     const now = new Date();
     const allowance = await claimDetection(requireService(context), clientIp(context.request), now, verified);
     if (!allowance.allowed) {

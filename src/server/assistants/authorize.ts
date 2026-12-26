@@ -3,7 +3,7 @@ import 'server-only';
 import type { SupabaseServiceClient } from '../supabase';
 import { clientFromDocument, findClient, redirectMatches, redirectUriProblem, type AssistantClient } from './clients';
 import { homeAssistantClientDocument, homeAssistantClientId } from './oauth';
-import { knownScopes, PKCE_CHALLENGE, SCOPES, type AssistantSettings, type Scope } from './settings';
+import { knownScopes, namesResource, PKCE_CHALLENGE, SCOPES, type AssistantSettings, type Scope } from './settings';
 
 /** An authorization request Peek can ask the owner about. */
 export interface AuthorizationRequest {
@@ -29,10 +29,6 @@ export function redirectWith(settings: AssistantSettings, redirectUri: string, v
   for (const [name, value] of Object.entries(values)) if (value !== null) url.searchParams.set(name, value);
   url.searchParams.set('iss', settings.issuer);
   return url.href;
-}
-
-function sameResource(settings: AssistantSettings, value: string): boolean {
-  return value === settings.resource || value === `${settings.resource}/`;
 }
 
 /**
@@ -81,7 +77,7 @@ export async function readAuthorizationRequest(
     return back('invalid_request', 'PKCE with S256 is required');
   }
   const resource = parameters.get('resource');
-  if (resource !== null && !sameResource(settings, resource)) return back('invalid_target', `Tokens are only issued for ${settings.resource}`);
+  if (resource !== null && !namesResource(settings, resource)) return back('invalid_target', `Tokens are only issued for ${settings.resource}`);
   const named = knownScopes(parameters.get('scope'));
   if (parameters.has('scope') && !named.length) return back('invalid_scope', 'No requested parcel scope is supported');
   return { request: { client, redirectUri, state, challenge, scopes: named.length ? named : [...SCOPES] } };

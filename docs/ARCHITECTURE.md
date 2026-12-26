@@ -1605,7 +1605,7 @@ the carriers' list in each language a carrier's page is written in and every car
 the page on connecting an assistant in each language where assistants can connect, and, where `LEGAL_PAGES` is on, the privacy notice, the terms of use and the help page. `/llms.txt` says
 what the site is to language models and their agents and, where assistants can connect, that an assistant gets in
 through the MCP server with no browser check, linking its page, then lists the guides, the carrier pages and the apps the site has ([`llmsText.ts`](../src/server/llmsText.ts)); the
-notice of a failed browser check says so too. A guide or a carrier's page is dated by the day its
+notice of a failed browser check says so too, and `/.well-known/poppy.json` tells personal agents such as Muse the same. A guide or a carrier's page is dated by the day its
 facts were last checked, and never after the day the site was built: its text, its structured
 data and the sitemap show the build's day instead of a later one ([`buildDay.ts`](../src/server/buildDay.ts)). Each
 landing's HTML carries its title, description and canonical address, the address of every

@@ -5,7 +5,8 @@ import { POST as lookup } from '../../app/api/public/parcels/route';
 import { POST as detect } from '../../app/api/public/detect/route';
 import { SupabaseServiceClient } from './supabase';
 import * as amazon from './amazonShippingEligibility';
-import { lookupClient, requireLookupProof, turnstileSettings, verifyLookupBrowser, verifyLookupRequest } from './lookupVerification';
+import { lookupClient } from './automatedBrowsers';
+import { requireLookupProof, turnstileSettings, verifyLookupBrowser, verifyLookupRequest } from './lookupVerification';
 import { metricsText } from './metrics';
 import * as observability from './observability';
 
@@ -22,6 +23,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ success: true, hostname: 'peek.example', action: 'parcel_lookup' })));
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
+/** How logs name the browser of a request that says nothing of itself. */
+const unnamed = { system: 'other', hinted_system: 'none', brand: 'none' };
 /** A counter's value: the first scrape shows a new series at 0 and applies its updates. */
 async function series(name: string): Promise<number> {
   await metricsText();
@@ -157,13 +160,13 @@ describe('lookup verification', () => {
     const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
     vi.mocked(fetch).mockResolvedValueOnce(Response.json(result));
     await expect(verifyLookupBrowser(request(), 'token')).rejects.toMatchObject({ status: 403 });
-    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'rejected', reason, duration_ms: expect.any(Number) });
+    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'rejected', reason, ...unnamed, duration_ms: expect.any(Number) });
   });
 
   it('logs a verified token without a reason', async () => {
     const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
     await verifyLookupBrowser(request(), 'token');
-    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'verified', duration_ms: expect.any(Number) });
+    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'verified', ...unnamed, duration_ms: expect.any(Number) });
   });
 
   it('fails closed on an outage without exposing upstream diagnostics, and logs which outage', async () => {

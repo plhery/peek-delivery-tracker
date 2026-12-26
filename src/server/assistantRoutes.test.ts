@@ -2779,11 +2779,11 @@ describe('the OAuth endpoints', () => {
   }
 
   it('describe the server and the resource', async () => {
-    for (const handler of [protectedResource, mcpResource]) {
+    for (const [handler, resource] of [[protectedResource, 'https://peek.example'], [mcpResource, 'https://peek.example/mcp']] as const) {
       const response = handler();
       expect(response.status).toBe(200);
       expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
-      expect(await response.json()).toMatchObject({ resource: 'https://peek.example/mcp', authorization_servers: ['https://peek.example'] });
+      expect(await response.json()).toMatchObject({ resource, authorization_servers: ['https://peek.example'] });
     }
     expect(await authorizationServer().json()).toMatchObject({ issuer: 'https://peek.example', token_endpoint: 'https://peek.example/oauth/token' });
   });

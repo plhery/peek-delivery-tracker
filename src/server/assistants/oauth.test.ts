@@ -52,6 +52,10 @@ describe('the metadata', () => {
       bearer_methods_supported: ['header'],
       resource_name: 'Peek Parcel Tracker',
     });
+    // The site's own address names itself, as RFC 9728 wants of each.
+    expect(protectedResourceMetadata(settings, settings.issuer)).toMatchObject({
+      resource: 'https://peek.example', authorization_servers: ['https://peek.example'],
+    });
   });
 
   it('describes a public-client server with PKCE S256, metadata documents and the issuer in redirects', () => {
@@ -70,6 +74,7 @@ describe('the metadata', () => {
       code_challenge_methods_supported: ['S256'],
       client_id_metadata_document_supported: true,
       authorization_response_iss_parameter_supported: true,
+      protected_resources: ['https://peek.example', 'https://peek.example/mcp'],
     });
   });
 });
@@ -202,7 +207,9 @@ describe('the token endpoint', () => {
     expect(elsewhere.status).toBe(400);
     expect((await elsewhere.json()).error).toBe('invalid_target');
     expect(db.refreshAssistantTokens).not.toHaveBeenCalled();
-    expect((await exchangeToken(settings, db.client, form({ ...values, resource: 'https://peek.example/mcp/' }), now)).status).toBe(200);
+    for (const resource of ['https://peek.example/mcp/', 'https://peek.example', 'https://peek.example/']) {
+      expect((await exchangeToken(settings, db.client, form({ ...values, resource }), now)).status, resource).toBe(200);
+    }
     const password = await exchangeToken(settings, db.client, form({ grant_type: 'password', client_id: clientId }), now);
     expect((await password.json()).error).toBe('unsupported_grant_type');
   });

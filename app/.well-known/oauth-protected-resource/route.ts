@@ -4,9 +4,12 @@ import { protectedResourceMetadata } from '../../../src/server/assistants/oauth'
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** The MCP endpoint's protected resource metadata (RFC 9728), where clients look when `/mcp` names none. */
+/**
+ * The whole site's protected resource metadata (RFC 9728), where personal agents learn which authorization server speaks
+ * for it (`poppy.json`), and where an MCP client looks when `/mcp` has none of its own.
+ */
 export function GET(): Response {
   const settings = assistantsConfigured();
   if (!settings) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
-  return Response.json(protectedResourceMetadata(settings), { headers: { 'Cache-Control': 'public, max-age=3600' } });
+  return Response.json(protectedResourceMetadata(settings, settings.issuer), { headers: { 'Cache-Control': 'public, max-age=3600' } });
 }

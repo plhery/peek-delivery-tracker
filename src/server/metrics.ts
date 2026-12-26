@@ -114,6 +114,8 @@ interface PrometheusRuntime {
   nativeVerificationTotal: Counter<'kind' | 'outcome' | 'reason' | 'platform'>;
   androidAttestationTotal: Counter<'key' | 'play' | 'mode'>;
   lookupProofTotal: Counter<'kind' | 'proof' | 'client'>;
+  automatedBrowsersRefusedTotal: Counter<'rule'>;
+  personalAgentDocumentTotal: Counter<'agent'>;
   assistantToolCallTotal: Counter<'assistant' | 'tool' | 'outcome'>;
   refreshHeldTotal: Counter<'via' | 'reason'>;
   publicLookupClients: Gauge;
@@ -531,8 +533,20 @@ function createRuntime(): PrometheusRuntime {
     }),
     lookupProofTotal: new Counter({
       name: 'lookup_proof_total',
-      help: 'Lookups and detections without an account by the proof that let them through (app_attest, key_attestation, play_integrity, turnstile, none) or refused, and the client (agent, linux_chrome, other).',
+      help: 'Lookups and detections without an account by the proof that let them through (app_attest, key_attestation, play_integrity, turnstile, none) or refused, and the client (agent, muse, linux_chrome, other).',
       labelNames: ['kind', 'proof', 'client'] as const,
+      registers: [registry],
+    }),
+    automatedBrowsersRefusedTotal: new Counter({
+      name: 'automated_browsers_refused_total',
+      help: 'Automated browsers turned away beside the browser check, by the rule that named them (declared, webdriver, linux_screen, second_try).',
+      labelNames: ['rule'] as const,
+      registers: [registry],
+    }),
+    personalAgentDocumentTotal: new Counter({
+      name: 'personal_agent_document_total',
+      help: 'Reads of /.well-known/poppy.json, which leads personal agents to the MCP server, by who asks (muse, other).',
+      labelNames: ['agent'] as const,
       registers: [registry],
     }),
     assistantToolCallTotal: new Counter({
@@ -829,11 +843,21 @@ export function recordAndroidAttestation(key: string, play: string, mode: 'log' 
 export type LookupProof = 'app_attest' | 'key_attestation' | 'play_integrity' | 'turnstile' | 'none' | 'refused';
 
 /** Who a lookup without an account came from, as far as counts go (`lookupClient`). */
-export type LookupClient = 'agent' | 'linux_chrome' | 'other';
+export type LookupClient = 'agent' | 'muse' | 'linux_chrome' | 'other';
 
 /** What let a lookup or detection without an account through, or that it was refused, and who it came from. */
 export function recordLookupProof(kind: 'lookup' | 'detection', proof: LookupProof, client: LookupClient = 'other'): void {
   count(runtime.lookupProofTotal, 'lookup_proof_total', { kind, proof, client });
+}
+
+/** An automated browser turned away, a proof refused or a lookup, by the rule that named it (`automatedBrowsers`). */
+export function recordAutomatedRefusal(rule: string): void {
+  count(runtime.automatedBrowsersRefusedTotal, 'automated_browsers_refused_total', { rule });
+}
+
+/** A read of the document personal agents look for: by Meta's Muse, or by anyone else. */
+export function recordPersonalAgentDocument(agent: 'muse' | 'other'): void {
+  count(runtime.personalAgentDocumentTotal, 'personal_agent_document_total', { agent });
 }
 
 export function recordPublicParcelRead(outcome: 'ok' | 'not_found' | 'stopped'): void {

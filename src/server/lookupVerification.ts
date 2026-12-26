@@ -3,7 +3,10 @@ import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { clientIp, clientNetwork, HttpError } from './api';
-import { recordLookupProof, type LookupClient, type LookupProof } from './metrics';
+import {
+  automatedBrowser, browserKind, lookupClient, museSecondTry, noteMuseRefusal, type AutomatedRule, type BrowserSigns,
+} from './automatedBrowsers';
+import { recordAutomatedRefusal, recordLookupProof, type LookupProof } from './metrics';
 import { logOperationalEvent } from './observability';
 import { requestHostname } from './siteHosts';
 import { appPlatform, hasNativeAssertion, proofKind, verifyNativeRequest, type NativePlatform } from './nativeVerification';
@@ -19,25 +22,10 @@ const MOVED_PROOFS = 10_000;
 /** Expiry, nonce, the family and network tag it was issued on, signature. */
 const PROOF = /^(\d{10})\.([A-Za-z0-9_-]{22})\.([046][A-Za-z0-9_-]{11})\.([A-Za-z0-9_-]{43})$/;
 
+/** What a refusal says, whatever its reason: an automated browser learns nothing from it. */
+const REFUSED = 'Please verify your browser and try again.';
+
 type Refusal = 'missing' | 'malformed' | 'bad_signature' | 'expired' | 'too_many_networks';
-
-/**
- * Headers that say a request comes from an automated browser: those Cloudflare's Browser Run adds to every request its
- * browsers make, which their users cannot remove, and the agent of a Web Bot Auth signature.
- */
-const AGENT_HEADERS = ['cf-brapi-request-id', 'cf-brapi-devtools', 'cf-biso-devtools', 'cf-biso-request-id', 'signature-agent'];
-
-/**
- * Who a lookup without an account comes from, for `lookup_proof_total` only, never to let it through or stop it:
- * `agent` when it says it is automated (`AGENT_HEADERS`), `linux_chrome` for Chrome on desktop Linux, the browser the
- * automated visitors whose check fails on Cloudflare's network and cloud hosts present (a few readers too), and
- * `other` for the rest, readers and the apps.
- */
-export function lookupClient(request: Pick<Request, 'headers'>): LookupClient {
-  if (AGENT_HEADERS.some((name) => request.headers.has(name))) return 'agent';
-  const agent = request.headers.get('user-agent') ?? '';
-  return /\bLinux\b/.test(agent) && /\bChrome\/\d/.test(agent) && !/Android|CrOS/.test(agent) ? 'linux_chrome' : 'other';
-}
 
 export function turnstileSettings(env: Record<string, string | undefined> = process.env) {
   const siteKey = env.TURNSTILE_SITE_KEY?.trim();
@@ -145,8 +133,8 @@ export function requireLookupProof(request: Request, headers: Record<string, str
   if (!settings) return 'none';
   const { outcome, reason, fields } = checkProof(settings.secret, request);
   if (outcome === 'accepted') return 'turnstile';
-  logOperationalEvent('lookup_proof', { outcome, reason, ...fields });
-  if (outcome === 'refused') throw new HttpError(403, 'Please verify your browser and try again.', { ...headers, 'X-Lookup-Verification': 'required' });
+  logOperationalEvent('lookup_proof', { outcome, reason, ...fields, ...browserKind(request) });
+  if (outcome === 'refused') throw new HttpError(403, REFUSED, { ...headers, 'X-Lookup-Verification': 'required' });
   return 'turnstile';
 }
 
@@ -162,16 +150,21 @@ export interface LookupVerification {
  * browser proof, whose refusal says why in `X-Native-Assertion` (`mode`,
  * `limited` with `Retry-After`, or `refused`): the key never stops what the
  * browser check lets through. `body` is the request body as read: the request's
- * own body is already used. `lookup_proof_total` counts what let each request
- * through, or its refusal, and who it came from (`lookupClient`).
+ * own body is already used. `trackingNumber` is the number asked about, whose second
+ * try by Meta's assistant is refused with its proof (`museSecondTry`).
+ * `lookup_proof_total` counts what let each request through, or its refusal, and
+ * who it came from (`lookupClient`).
  */
-export async function verifyLookupRequest(request: Request, service: SupabaseServiceClient, body: Uint8Array): Promise<LookupVerification> {
+export async function verifyLookupRequest(request: Request, service: SupabaseServiceClient, body: Uint8Array,
+  trackingNumber?: string): Promise<LookupVerification> {
   const kind = proofKind(request);
   const passed = (proof: LookupVerification['proof']): LookupVerification => {
     recordLookupProof(kind, proof, lookupClient(request));
     return { proof, app: appPlatform(request) };
   };
-  if (!turnstileSettings()) return passed('none');
+  const settings = turnstileSettings();
+  if (!settings) return passed('none');
+  let secondTry = false;
   try {
     if (hasNativeAssertion(request)) {
       const native = await verifyNativeRequest(request, service, body);
@@ -180,11 +173,26 @@ export async function verifyLookupRequest(request: Request, service: SupabaseSer
       if (native.retryAfter) headers['Retry-After'] = String(native.retryAfter);
       return passed(requireLookupProof(request, headers));
     }
-    return passed(requireLookupProof(request));
+    const proof = requireLookupProof(request);
+    secondTry = Boolean(trackingNumber) && museSecondTry(settings.secret, request, trackingNumber!);
+    if (secondTry) {
+      logOperationalEvent('lookup_proof', { outcome: 'refused', reason: automated('second_try'), kind, ...browserKind(request) });
+      throw new HttpError(403, REFUSED, { 'X-Lookup-Verification': 'required' });
+    }
+    return passed(proof);
   } catch (error) {
-    if (error instanceof HttpError && (error.status === 403 || error.status === 429)) recordLookupProof(kind, 'refused', lookupClient(request));
+    if (error instanceof HttpError && (error.status === 403 || error.status === 429)) {
+      recordLookupProof(kind, 'refused', secondTry ? 'muse' : lookupClient(request));
+      if (trackingNumber && !request.headers.has('x-lookup-proof')) noteMuseRefusal(settings.secret, request, trackingNumber);
+    }
     throw error;
   }
+}
+
+/** Counts an automated browser turned away by a rule, which logs give as the reason. */
+function automated(rule: AutomatedRule): AutomatedRule {
+  recordAutomatedRefusal(rule);
+  return rule;
 }
 
 /** Siteverify's own error codes, which a refused token's log names (Cloudflare's server-side validation). */
@@ -204,13 +212,22 @@ function refusal(verified: { success?: unknown; hostname?: unknown; action?: unk
   return undefined;
 }
 
-/** Only the single-use Cloudflare token is exchanged; parcel inputs never go to Siteverify. */
-export async function verifyLookupBrowser(request: Request, token: unknown): Promise<{ proof: string; expiresAt: number }> {
+/**
+ * Only the single-use Cloudflare token is exchanged; parcel inputs never go to Siteverify. What the page says of its
+ * browser (`signs`) stays here too: a known automated one gets no proof, whatever Cloudflare makes of it
+ * (`automatedBrowser`).
+ */
+export async function verifyLookupBrowser(request: Request, token: unknown, signs: BrowserSigns = {}): Promise<{ proof: string; expiresAt: number }> {
   const settings = turnstileSettings();
   if (!settings) throw new HttpError(503, 'Browser verification is not configured');
   if (typeof token !== 'string' || !token || token.length > 2_048) throw new HttpError(400, 'Invalid verification token');
   const hostname = requestHostname(request.headers) ?? new URL(request.url).hostname;
   if (!settings.hostnames.includes(hostname)) throw new HttpError(403, 'Browser verification is unavailable on this hostname');
+  const rule = automatedBrowser(request, signs);
+  if (rule) {
+    logOperationalEvent('lookup_verification', { outcome: 'automated', reason: automated(rule), ...browserKind(request) });
+    throw new HttpError(403, REFUSED);
+  }
   const started = performance.now();
   let outcome = 'unavailable';
   /** Why the token was not verified: no answer, Siteverify's HTTP status, an unreadable answer, or its refusal. */
@@ -228,7 +245,7 @@ export async function verifyLookupBrowser(request: Request, token: unknown): Pro
     reason = refusal(result && typeof result === 'object' ? result : null, hostname);
     if (reason) {
       outcome = 'rejected';
-      throw new HttpError(403, 'Please verify your browser and try again.');
+      throw new HttpError(403, REFUSED);
     }
     outcome = 'verified';
     const expires = Math.floor(Date.now() / 1_000) + PROOF_SECONDS;
@@ -239,6 +256,8 @@ export async function verifyLookupBrowser(request: Request, token: unknown): Pro
     // Never attach upstream request diagnostics, which could contain the secret or token.
     throw new HttpError(503, 'Browser verification is temporarily unavailable. Try again shortly.', { 'Retry-After': '5' });
   } finally {
-    logOperationalEvent('lookup_verification', { outcome, ...(reason ? { reason } : {}), duration_ms: Math.round(performance.now() - started) });
+    logOperationalEvent('lookup_verification', {
+      outcome, ...(reason ? { reason } : {}), ...browserKind(request), duration_ms: Math.round(performance.now() - started),
+    });
   }
 }

@@ -3,7 +3,7 @@
  * (`packages.added_by_assistant`): read from where its sign-in returned to, never naming the grant or the account.
  * `local` is an app on the user's computer, which signs in through a loopback address; `personal` a personal token.
  */
-export const ASSISTANT_FAMILIES = ['claude', 'chatgpt', 'google', 'le_chat', 'home_assistant', 'local', 'personal', 'other'] as const;
+export const ASSISTANT_FAMILIES = ['claude', 'chatgpt', 'google', 'le_chat', 'muse', 'home_assistant', 'local', 'personal', 'other'] as const;
 export type AssistantFamily = typeof ASSISTANT_FAMILIES[number];
 
 const HOSTS: ReadonlyArray<readonly [RegExp, AssistantFamily]> = [
@@ -11,6 +11,7 @@ const HOSTS: ReadonlyArray<readonly [RegExp, AssistantFamily]> = [
   [/(^|\.)(chatgpt\.com|openai\.com)$/, 'chatgpt'],
   [/(^|\.)(google\.com|googleusercontent\.com)$/, 'google'],
   [/(^|\.)mistral\.ai$/, 'le_chat'],
+  [/(^|\.)(meta\.ai|muse\.ai)$/, 'muse'],
   [/(^|\.)home-assistant\.io$/, 'home_assistant'],
 ];
 

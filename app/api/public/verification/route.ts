@@ -9,8 +9,8 @@ export const GET = apiRoute(async () => json({ siteKey: turnstileSettings()?.sit
 });
 
 export const POST = apiRoute(async ({ request }) => {
-  const { token } = await readJsonObject(request);
-  return json(await verifyLookupBrowser(request, token));
+  const { token, screen, automated } = await readJsonObject(request);
+  return json(await verifyLookupBrowser(request, token, { screen, automated }));
 }, {
   authenticated: false, loadService: false, capability: true,
   publicRateLimit: { limit: 10, window: 60 },

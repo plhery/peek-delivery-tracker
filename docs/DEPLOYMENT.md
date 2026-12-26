@@ -357,6 +357,11 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
   `npm run review-password -- <email>` sets that password, and `REVIEW_DEMO_ACCOUNTS` lists
   by id the accounts whose `TEST…` numbers are demo parcels
   ([AUTHENTICATION.md](AUTHENTICATION.md)).
+- **Personal agents**: `/.well-known/poppy.json`, which Meta's Muse asks for before it opens a site
+  ([Personal Agent Protocol](https://personalagentprotocol.org/docs/1.0/spec)), leads them to the MCP server and,
+  where lookups check browsers, asks them not to browse the site ([`personalAgents.ts`](../src/server/assistants/personalAgents.ts)).
+  People connect it as any MCP server; the protocol's own sign-in is off. It answers 404 where assistants can't
+  connect or the origin is not HTTPS.
 - **In the browser**: the pages give an agent built into the browser, such as Gemini in
   Chrome, the parcels of the account signed in or of the guest, through WebMCP, whatever
   `ASSISTANTS` says ([ARCHITECTURE.md](ARCHITECTURE.md)). Chrome turns it on for an origin
@@ -365,7 +370,7 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
   `Origin-Trial` header. Without it no header goes, and only a browser that has WebMCP on
   by itself gets the functions.
 - **Cloudflare**: assistants call `/mcp`, `/api/parcels`, `/oauth/token`,
-  `/oauth/register`, `/oauth/revoke` and `/.well-known/oauth-*` from their own servers,
+  `/oauth/register`, `/oauth/revoke`, `/.well-known/oauth-*` and `/.well-known/poppy.json` from their own servers,
   as do scripts with a personal token, the server reads its own `/oauth/clients/*` through
   the public address, and OpenAI fetches `/.well-known/openai-apps-challenge`. A challenge there
   (Bot Fight Mode, a managed challenge, a WAF rule for non-browsers) breaks the connection,
@@ -627,6 +632,15 @@ and avoid Cloudflare challenge pages on JSON APIs and native app traffic.
 No user-agent is exempt: the iPhone and Mac apps verify with App Attest, the
 Android app with key attestation, or either with the hosted Turnstile check,
 like every other anonymous caller.
+
+Some automated browsers pass the widget. Beside it, the server refuses those it knows, each by one
+narrow rule ([`automatedBrowsers.ts`](../src/server/automatedBrowsers.ts)): a browser that says it is automated (its
+headers, its user-agent, or WebDriver), a Chrome on desktop Linux with a screen no reader has, and the second
+try of Meta's Muse, which makes a lookup refused on the networks it browses from again from a home
+connection: the same number, browser and country from elsewhere is refused for 5 minutes, which each
+process remembers in memory. They see the notice of a failed check, which leads to the page on connecting an assistant. A
+new rule names its visitor by what no reader has in the traffic, and
+[OBSERVABILITY.md](OBSERVABILITY.md) has what counts each.
 
 Native builds signed with a free Personal Team use the hosted Turnstile check
 and keep its proof in memory. Apple App Attest needs paid Developer membership.

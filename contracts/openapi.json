@@ -163210,6 +163210,14 @@
                   "token": {
                     "type": "string",
                     "maxLength": 2048
+                  },
+                  "screen": {
+                    "type": "string",
+                    "description": "The screen's size, as 1920x1080: a known automated browser gets no proof. Compared, never kept"
+                  },
+                  "automated": {
+                    "type": "boolean",
+                    "description": "The browser says that software drives it (WebDriver)"
                   }
                 }
               }
@@ -163243,7 +163251,7 @@
             "description": "Invalid token"
           },
           "403": {
-            "description": "Verification rejected"
+            "description": "Verification rejected, or a browser Peek knows to be automated"
           },
           "429": {
             "description": "Rate limited"

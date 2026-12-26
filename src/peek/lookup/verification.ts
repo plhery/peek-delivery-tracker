@@ -123,6 +123,14 @@ function loadScript(): Promise<void> {
   return script;
 }
 
+/**
+ * What the server compares with the automated browsers it knows, and does not keep: the screen's size, and whether
+ * software drives this browser, which it then says itself (WebDriver).
+ */
+function browserSigns(): { screen: string; automated?: true } {
+  return { screen: `${window.screen.width}x${window.screen.height}`, ...(navigator.webdriver ? { automated: true } : {}) };
+}
+
 /** Failures of the widget itself, after which the next check is shown (`mountLookupVerification`). */
 const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || reason.startsWith('widget');
 
@@ -190,7 +198,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
           exchanging = true;
           void fetch('/api/public/verification', {
             method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
-            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }),
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...browserSigns() }),
             signal: AbortSignal.timeout(12_000),
           }).then(async (response) => {
             if (!response.ok) throw new LookupVerificationError('refused');

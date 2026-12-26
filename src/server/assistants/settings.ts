@@ -27,6 +27,15 @@ export function resourceMetadataUrl(settings: Pick<AssistantSettings, 'issuer'>)
   return `${settings.issuer}/.well-known/oauth-protected-resource/mcp`;
 }
 
+/**
+ * Whether a `resource` a client names (RFC 8707) is the one tokens are issued for: the MCP endpoint, or the whole site,
+ * which holds it and which the site's own protected resource metadata names. A trailing slash changes nothing.
+ */
+export function namesResource(settings: AssistantSettings, value: string): boolean {
+  const named = value.replace(/\/$/, '');
+  return named === settings.resource || named === settings.issuer;
+}
+
 export const ACCESS_TOKEN_SECONDS = 3_600;
 export const REFRESH_TOKEN_DAYS = 60;
 

@@ -1235,7 +1235,7 @@
       "type": "timeseries",
       "id": 30,
       "title": "Lookups by proof, daily",
-      "description": "Lookups without an account each day, from Prometheus, by what let them through: app_attest is the iPhone app, key_attestation and play_integrity the Android app, turnstile the web; refused were stopped. Refused by automated browsers: Chrome on desktop Linux, which the automated visitors on Cloudflare's network and cloud hosts use, and browsers that say they are automated (Cloudflare Browser Run, Web Bot Auth); refused, others holds the readers. The counters restart with each deploy.",
+      "description": "Lookups without an account each day, from Prometheus, by what let them through: app_attest is the iPhone app, key_attestation and play_integrity the Android app, turnstile the web; refused were stopped. Refused by automated browsers: those that say they are automated (Cloudflare Browser Run, Web Bot Auth, headless Chrome), Chrome on the networks Meta's Muse browses from and Muse's second try from elsewhere, and any other Chrome on desktop Linux; refused, others holds the readers. The counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -1263,7 +1263,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client!~\"agent|linux_chrome\"}[1d]))",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client!~\"agent|muse|linux_chrome\"}[1d]))",
           "legendFormat": "refused, others",
           "range": true
         },
@@ -1273,7 +1273,7 @@
             "uid": "${prometheus}"
           },
           "refId": "C",
-          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=~\"agent|linux_chrome\"}[1d]))",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=~\"agent|muse|linux_chrome\"}[1d]))",
           "legendFormat": "refused by automated browsers",
           "range": true
         }
@@ -12048,6 +12048,177 @@
           "rawSql": "select case added when 'lookup' then 'No account' when 'hand' then 'Account, by hand' when 'assistant' then 'Account, by an assistant' else 'Account, from an email' end as \"Added\",\n  case app when 'web' then 'Website' when 'apple' then 'iPhone, iPad and Mac' when 'android' then 'Android' else 'Not known' end as \"Where\",\n  case news when 'status' then 'Any status' else 'A real scan' end as \"News\",\n  sum(parcels) as \"Parcels\", sum(carrier_down) as \"Carrier down\",\n  sum(at_once)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within 3 seconds\",\n  sum(at_once + within_minute)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within a minute\",\n  sum(at_once + within_minute + within_ten_minutes)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within 10 minutes\",\n  sum(at_once + within_minute + within_ten_minutes + within_day)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Within a day\",\n  sum(not_in_day)::numeric / nullif(sum(parcels - carrier_down), 0) as \"Not in a day\"\nfrom metrics.first_news_days\nwhere $__timeFilter(day)\ngroup by added, app, news\norder by array_position(array['lookup', 'hand', 'assistant', 'email'], added), array_position(array['web', 'apple', 'android', 'unknown'], app), news desc"
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 186,
+      "title": "Automated browsers and personal agents",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 773,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 187,
+      "title": "Automated browsers turned away, per day, by rule",
+      "description": "Automated browsers refused beside the browser check each day, from Prometheus, by the rule that named them (automated_browsers_refused_total): declared says so in its headers, webdriver to the page, linux_screen is Linux Chrome with the screen only one automated browser has, and second_try is Meta's Muse making a refused lookup again from another network. A browser may try several times. The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 774,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (rule) (increase(automated_browsers_refused_total[1d]))",
+          "legendFormat": "{{rule}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 188,
+      "title": "Muse: led to the MCP server, per day",
+      "description": "Meta's Muse each day, from Prometheus: its reads of /.well-known/poppy.json, which leads it to the MCP server (personal_agent_document_total), the lookups it was refused on the website (lookup_proof_total) and the tool calls of the accounts that connected it (assistant_tool_calls_total). The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 774,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(personal_agent_document_total{agent=\"muse\"}[1d]))",
+          "legendFormat": "poppy.json read by Muse",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(personal_agent_document_total{agent=\"other\"}[1d]))",
+          "legendFormat": "poppy.json read by others",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=\"muse\"}[1d]))",
+          "legendFormat": "website lookups refused",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "D",
+          "expr": "sum(increase(assistant_tool_calls_total{assistant=\"muse\"}[1d]))",
+          "legendFormat": "tool calls",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 20,
+            "showPoints": "auto",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
     }
   ]
 }

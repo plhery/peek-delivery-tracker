@@ -51,7 +51,20 @@ it('warms once, shares verification between requests, and reuses the resulting p
   await expect(getLookupProof()).resolves.toBe('verified-proof');
   expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
   expect(options).toMatchObject({ appearance: 'interaction-only', action: 'parcel_lookup', 'response-field': false });
-  expect(JSON.parse(vi.mocked(fetch).mock.calls[1]![1]!.body as string)).toEqual({ token: 'single-use-token' });
+  expect(JSON.parse(vi.mocked(fetch).mock.calls[1]![1]!.body as string)).toEqual({ token: 'single-use-token', screen: '0x0' });
+});
+
+it('says the screen\'s size with the token, and that software drives the browser when it does', async () => {
+  vi.stubGlobal('screen', { width: 1364, height: 1024 });
+  Object.defineProperty(navigator, 'webdriver', { value: true, configurable: true });
+  try {
+    mounted.warm();
+    await complete();
+    await expect(getLookupProof()).resolves.toBe('verified-proof');
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[1]![1]!.body as string)).toEqual({ token: 'single-use-token', screen: '1364x1024', automated: true });
+  } finally {
+    Reflect.deleteProperty(navigator, 'webdriver');
+  }
 });
 
 it('lets detection cancel without cancelling verification needed by the lookup', async () => {

@@ -56,7 +56,7 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
   const values = newPackageValues({ ...body, label: '' }, country, true, { amazonAccount: shopSite !== null });
   progress.parcel = { tracking_number: values.trackingNumber, carrier: values.carrier };
   progress.stage = 'verification';
-  const verified = await verifyLookupRequest(context.request, service, raw);
+  const verified = await verifyLookupRequest(context.request, service, raw, values.trackingNumber);
 
   progress.stage = 'allowance';
   const now = new Date();

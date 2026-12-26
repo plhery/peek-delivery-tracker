@@ -883,9 +883,9 @@ function awaitsEarlyRecheck(parcel: JsonObject): boolean {
 }
 
 /**
- * Whether the parcel's own carrier refused its first ask with a rate limit of its own (`first_refused`) and no check has
- * run since its wait ended (`next_check_at`): it is due then, whatever its cadence and its carrier's interval, which
- * spaces the asks a carrier answers.
+ * Whether the parcel's own carrier refused its first ask with a rate limit of its own, or failed in passing
+ * (`first_refused`), and no check has run since its wait ended (`next_check_at`): it is due then, whatever its cadence
+ * and its carrier's interval, which spaces the asks a carrier answers.
  */
 function awaitsRefusedCarrier(parcel: JsonObject): boolean {
   const routing = storedRouting(parcel);
@@ -3939,6 +3939,7 @@ export class TrackingSyncService {
               if (end) audit.noteRested(carrier);
               return end;
             } } : {}),
+            resting: (carrier: string) => carrierRests.rests(carrier, this.now().getTime()),
             ...(lateAsks ? { lateAsks, unread: release && unownedLookup(subject) } : {}),
             // The checks a carrier's own pacing deferred come back a run apart (pacedTurns.ts).
             pacedTurn: (carrier: string, free: number) => pacedTurns.take(carrier, subjectNumber, free, this.now().getTime()),

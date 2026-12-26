@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChallengeError, InvalidInputError, RateLimitedError } from 'universal-parcel-scraper';
+import { ChallengeError, InvalidInputError, NotFoundError, RateLimitedError, SchemaError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
 import { askedProviders } from './providerPolicy';
@@ -470,7 +470,7 @@ describe('the first missed check of a parcel nothing has answered for over 3 h',
   });
 });
 
-describe('a new parcel whose own carrier refuses its first ask with a 429', () => {
+describe('a new parcel whose own carrier refuses its first ask with a 429, or fails in passing', () => {
   const FIRST = Date.parse('2026-09-10T11:00:00Z');
   const added = (routing: JsonObject = {}, changes: JsonObject = {}): JsonObject => ({ id: 'added', carrier: 'royal-mail',
     tracking_number: 'TEST1234', current_stage: 'pending', sync_status: 'pending', last_synced_at: null, user_id: 'owner', one_off: false,
@@ -503,7 +503,7 @@ describe('a new parcel whose own carrier refuses its first ask with a 429', () =
     const third = await missed(run.router(), later(second.routing), true);
     expect(run.direct).toHaveBeenCalledTimes(3);
     expect(third.routing.first_refused).toEqual({ carrier: 'royal-mail', due: false });
-    expect(run.counted.mock.calls).toEqual([['royal-mail', 'due'], ['royal-mail', 'refused']]);
+    expect(run.counted.mock.calls).toEqual([['royal-mail', 'rate_limit', 'due'], ['royal-mail', 'rate_limit', 'refused']]);
   });
 
   it.each([
@@ -517,7 +517,7 @@ describe('a new parcel whose own carrier refuses its first ask with a 429', () =
     run.direct.mockResolvedValue(answer(stage));
     const { result } = await run.router().fetch(later(first.routing), scheduled);
     expect(result.routing).toMatchObject({ first_refused: { carrier: 'royal-mail', due: false } });
-    expect(run.counted.mock.calls).toEqual([['royal-mail', 'due'], ['royal-mail', outcome]]);
+    expect(run.counted.mock.calls).toEqual([['royal-mail', 'rate_limit', 'due'], ['royal-mail', 'rate_limit', outcome]]);
   });
 
   it('keeps the turn through a refresh made before the wait is over, and through the carrier\'s rest', async () => {
@@ -535,7 +535,7 @@ describe('a new parcel whose own carrier refuses its first ask with a 429', () =
     const rested = await missed(resting, later(refreshed.routing), true);
     expect(run.direct).toHaveBeenCalledOnce();
     expect(rested.routing).toMatchObject({ first_refused: { due: true }, paced_turn: true, next_check_at: new Date(restEnd).toISOString() });
-    expect(run.counted.mock.calls).toEqual([['royal-mail', 'due']]);
+    expect(run.counted.mock.calls).toEqual([['royal-mail', 'rate_limit', 'due']]);
   });
 
   it.each([
@@ -549,6 +549,66 @@ describe('a new parcel whose own carrier refuses its first ask with a 429', () =
     run.direct.mockRejectedValue(error);
     const first = await missed(run.router(), added({ version: 1, configured_carrier: 'royal-mail', ...routing }));
     expect(run.direct).toHaveBeenCalledOnce();
+    expect(first.routing.first_refused).toBeUndefined();
+    expect(run.counted).not.toHaveBeenCalled();
+  });
+
+  const lost = (carrier = 'la-poste', routing: JsonObject = {}) => added(routing, { carrier });
+  const lostLater = (routing: JsonObject) => ({ ...later(routing), carrier: 'la-poste' });
+
+  it.each([
+    ['its site did not answer', new TransportError('La Poste'), 10],
+    ['its site answered 503', new UpstreamHttpError('La Poste', 503), 10],
+    ['it showed a bot check', new ChallengeError('La Poste', 'a bot check'), 10],
+    ['it named a longer wait', new UpstreamHttpError('La Poste', 503, 25 * 60_000), 25],
+  ])('asks a carrier again once when %s', async (_, error, minutes) => {
+    const run = refusing();
+    run.direct.mockRejectedValue(error);
+    const first = await missed(run.router(), lost());
+    const asked = run.universal.mock.calls.length;
+    expect(first.routing.first_refused).toEqual({ carrier: 'la-poste', due: true, no_answer: true });
+    expect(at(first.routing) - FIRST).toBe(minutes * 60_000);
+    run.advance(minutes * 60_000);
+    const second = await missed(run.router(), lostLater(first.routing), true);
+    expect(run.direct).toHaveBeenCalledTimes(2);
+    // The providers are left alone: each still waits its own turn.
+    if (minutes === 10) expect(run.universal).toHaveBeenCalledTimes(asked);
+    // Once per parcel, and the next check comes after the carrier's usual wait for a second failure.
+    expect(second.routing.first_refused).toEqual({ carrier: 'la-poste', due: false, no_answer: true });
+    expect(at(second.routing) - FIRST).toBeGreaterThanOrEqual((minutes + 15) * 60_000);
+    expect(run.counted.mock.calls).toEqual([['la-poste', 'no_answer', 'due'], ['la-poste', 'no_answer', 'failed']]);
+  });
+
+  it('counts the scans a carrier that had failed gives ten minutes later', async () => {
+    const run = refusing();
+    run.direct.mockRejectedValue(new TransportError('La Poste'));
+    const first = await missed(run.router(), lost());
+    // A refresh made sooner asks nobody anew and keeps the turn.
+    run.advance(4 * 60_000);
+    const refreshed = await missed(run.router(), lostLater(first.routing));
+    expect(run.direct).toHaveBeenCalledOnce();
+    expect(refreshed.routing).toMatchObject({ first_refused: { due: true }, next_check_at: first.routing.next_check_at });
+    run.advance(6 * 60_000);
+    run.direct.mockResolvedValue({ ...answer('in_transit'), sourceCarrierId: 'la-poste' });
+    const { result } = await run.router().fetch(lostLater(refreshed.routing), true);
+    expect(result.routing).toMatchObject({ first_refused: { carrier: 'la-poste', due: false } });
+    expect(run.counted.mock.calls).toEqual([['la-poste', 'no_answer', 'due'], ['la-poste', 'no_answer', 'scans']]);
+  });
+
+  it.each([
+    ['a refusal that waits an hour', Object.assign(new Error('Refused'), { status: 403 }), 'la-poste', {}, false],
+    ['a page Peek cannot read', new SchemaError('La Poste', 'no list'), 'la-poste', {}, false],
+    ['a number the carrier does not know', new NotFoundError('La Poste'), 'la-poste', {}, false],
+    ['a carrier that refuses as a rule', new ChallengeError('Royal Mail', 'a bot check'), 'royal-mail', {}, false],
+    ['a carrier that is resting', new ChallengeError('USPS', 'a bot check'), 'usps', {}, true],
+    ['a parcel something answered for', new TransportError('La Poste'), 'la-poste', { last_success_at: '2026-09-10T09:00:00.000Z' }, false],
+  ])('brings no check forward after a failure for %s', async (_, error, carrier, routing: JsonObject, rested) => {
+    const run = refusing();
+    run.direct.mockRejectedValue(error);
+    const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health, providers: askedProviders(),
+      now: () => new Date(FIRST), resting: () => rested });
+    const first = await missed(router, lost(carrier, { version: 1, configured_carrier: carrier, ...routing }));
+    expect(run.direct).toHaveBeenCalled();
     expect(first.routing.first_refused).toBeUndefined();
     expect(run.counted).not.toHaveBeenCalled();
   });

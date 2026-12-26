@@ -1309,8 +1309,8 @@
     {
       "type": "timeseries",
       "id": 122,
-      "title": "New parcels their carrier refused at the first check, per day",
-      "description": "Each UTC day, the parcels whose own carrier met their first check with a 429 while nothing else had them, by carrier and outcome (first_check_refusals_total). due: the parcel is asked again as the carrier's wait ends, 15 minutes or what the carrier named. The others say what that check gave: scans, no_scans, refused (another 429, and the parcel keeps its usual cadence), or sooner when someone asked for a check first. The counters restart with each deploy.",
+      "title": "New parcels whose carrier refused or failed the first check, per day",
+      "description": "Each UTC day, the parcels whose own carrier met their first check with a 429 (rate_limit), or didn't answer it or showed a bot check (no_answer), while nothing else had them, by carrier, reason and outcome (first_check_refusals_total). due: the carrier is asked again as its wait ends, 15 minutes after a 429, 10 after a failure, or what the carrier named. The others say what that check gave: scans, no_scans, refused (another 429), failed (another failure; the parcel then keeps its usual cadence), or sooner when someone asked for a check first. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
       "gridPos": {"x": 0, "y": 73, "w": 24, "h": 8},
       "interval": "1d",
@@ -1318,8 +1318,8 @@
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "refId": "A",
-          "expr": "sum by (carrier, outcome) (increase(first_check_refusals_total[1d]))",
-          "legendFormat": "{{carrier}} ({{outcome}})",
+          "expr": "sum by (carrier, reason, outcome) (increase(first_check_refusals_total[1d]))",
+          "legendFormat": "{{carrier}}, {{reason}} ({{outcome}})",
           "range": true
         }
       ],

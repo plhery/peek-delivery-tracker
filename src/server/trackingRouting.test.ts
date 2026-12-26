@@ -1288,9 +1288,9 @@ describe('persistent tracking routing', () => {
       const after = refused('2026-09-10T14:00:00Z');
       await routed(after, first);
       expect(after.direct).toHaveBeenCalledOnce();
-      // A puzzle nobody solved is no refusal: it waits as a passing bot check.
+      // A puzzle nobody solved is no refusal: it waits as a passing bot check, ten minutes for a new parcel.
       const unsolved = await routed(refused(undefined, { reason: 'puzzle_unsolved' }));
-      expect(unsolved.failures.zto).toMatchObject({ retry_at: '2026-09-10T12:15:00.000Z' });
+      expect(unsolved.failures.zto).toMatchObject({ retry_at: '2026-09-10T12:10:00.000Z' });
       expect(unsolved.failures.zto).not.toHaveProperty('refresh_at');
     });
 
@@ -1356,7 +1356,7 @@ describe('persistent tracking routing', () => {
     const deferred = await router.fetch(parcel({ carrier: 'jd-logistics' }), false).catch((error: unknown) => error);
     const routing = (deferred as RoutingDeferred).routing;
     expect(routing.failures['jd-logistics']).toEqual({ kind: 'verification', count: 1, user_error: 'carrier:challenge', abstained: true,
-      retry_at: '2026-09-10T12:15:00.000Z' });
+      retry_at: '2026-09-10T12:10:00.000Z' });
     const next = setup(new Date('2026-09-10T12:15:00Z'));
     next.direct.mockRejectedValue(new ChallengeError('JD Logistics'));
     next.universal.mockRejectedValue(new NotFoundError('Ship24'));

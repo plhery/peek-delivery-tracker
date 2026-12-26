@@ -49,6 +49,10 @@ const SERVICE_FAILURES: readonly string[] = ['rate_limited', 'verification', 'sc
 const PASSING_FAILURES: readonly string[] = ['verification', 'transport'];
 /** The longest a scheduled check waits for the retry of a carrier that failed in passing before the providers stand in. */
 const CARRIER_RETRY_AWAIT_MAX_MS = HOUR;
+/** How long after a new parcel's first ask its carrier, which failed in passing, is asked again (`first_refused`). */
+const FIRST_RETRY_MS = 10 * 60_000;
+/** Those that refuse Peek as a rule: ten minutes later they mostly refuse again, so a failure of theirs brings no check forward. */
+const REFUSING_CARRIERS: ReadonlySet<string> = new Set(['correios-br', 'fedex', 'pasarex', 'royal-mail', 'skypostal']);
 /**
  * A carrier's failure that names the carrier holding the number's record, which is asked under the
  * same number: DHL's tracking holding only DHL Paket's record of a piece in DHL Express's range.
@@ -205,12 +209,13 @@ export interface RoutingState extends JsonObject {
    */
   early_recheck?: true;
   /**
-   * The parcel's own carrier met its first ask with a rate limit of its own, nothing having answered for the parcel
-   * yet: while `due`, a scheduled check asks it again at `next_check_at`, whatever the parcel's cadence and the
-   * carrier's interval, which would leave a new parcel empty for hours. The carrier's rest still puts that check off
-   * (`paced_turn`). Once per parcel: `due` ends for good when the carrier is asked again or a source answers.
+   * The parcel's own carrier met its first ask with a rate limit of its own, or failed in passing (`no_answer`: its site
+   * unreachable, a bot check), nothing having answered for the parcel yet: while `due`, a scheduled check asks it again
+   * at `next_check_at`, whatever the parcel's cadence and the carrier's interval, which would leave a new parcel empty
+   * for up to an hour or more. The carrier's rest still puts that check off (`paced_turn`). Once per parcel: `due` ends
+   * for good when the carrier is asked again or a source answers.
    */
-  first_refused?: { carrier: string; due: boolean };
+  first_refused?: { carrier: string; due: boolean; no_answer?: true };
   /** A carrier that knows the number but cannot track it without the user's input. */
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
@@ -1272,6 +1277,8 @@ export class TrackingRouter {
     /** Until when the check leaves a carrier resting from a spell of refusals, as epoch milliseconds, zero when it
      * doesn't (carrierRests.ts): given to scheduled checks only. */
     restsUntil?: (carrier: string) => number;
+    /** Whether scheduled checks leave the carrier now, resting from a spell of refusals: given to every check. */
+    resting?: (carrier: string) => boolean;
     /**
      * Given to a release's check of a parcel past CANDIDATE_PROBE_WINDOW: the carriers it asks (`lateCarriers` in
      * redetection.ts). It asks no other carrier and no provider.
@@ -1532,11 +1539,14 @@ export class TrackingRouter {
     // put no scheduled check off and bring none forward.
     let askedEarly: string | undefined;
     let nothingEarly = false;
+    /** The wait each source that failed in this check named itself, zero when it named none. */
+    const namedWaits = new Map<string, number>();
     const fail = (provider: string, error: unknown, universalSource = false): Failure => {
       const classified = routingFailure(error);
       const kind = classified.kind === 'transport' && answeredWithoutHistory(error, !universalSource)
         ? 'no_history' : classified.kind;
       const { retryAfterMs } = classified;
+      namedWaits.set(provider, retryAfterMs);
       const previous = state.failures[provider];
       const firstScanAwaited = universalSource && kind === 'no_history' && !state.last_success_at && !state.last_event_at;
       // Filed under a carrier the providers alone track, the parcel keeps the usual waits.
@@ -1712,12 +1722,12 @@ export class TrackingRouter {
         && !ids.some((id) => id === carrier || !countriesOf(id).length || countriesOf(id).includes(countryHint)
           || detectionExpects(number, id, countryHint));
     };
-    // The parcel's carrier refused its first ask (`first_refused`), and this check settled it: counted by what it gave,
+    // The parcel's carrier refused its first ask, or failed (`first_refused`), and this check settled it: counted by what it gave,
     // or as `sooner` when someone asked for the check before the schedule's came.
-    const settleFirstRefusal = (outcome: 'scans' | 'no_scans' | 'refused') => {
+    const settleFirstRefusal = (outcome: 'scans' | 'no_scans' | 'refused' | 'failed') => {
       if (!state.first_refused?.due) return;
       state.first_refused = { ...state.first_refused, due: false };
-      recordFirstRefusal(state.first_refused.carrier, scheduled ? outcome : 'sooner');
+      recordFirstRefusal(state.first_refused.carrier, state.first_refused.no_answer ? 'no_answer' : 'rate_limit', scheduled ? outcome : 'sooner');
     };
     const persistResult = (value: RoutedResult, provider: string, withoutProgress = false): RoutedResult => {
       settleFirstRefusal(hasRoutingProgress(value.result) ? 'scans' : 'no_scans');
@@ -3333,14 +3343,26 @@ export class TrackingRouter {
     // most (`first_refused`). Asked again, it settles that whatever it says; a check made sooner, which its wait or its
     // pacing left without it, keeps the turn.
     const contacted = attemptedDirect.has(primary) && !pacedDirect.has(primary);
-    const limited = state.failures[primary]?.kind === 'rate_limited';
-    const free = Math.max(millis(state.next_check_at), millis(state.quiet_until), millis(state.failures[primary]?.retry_at));
-    if (state.first_refused?.due && contacted) settleFirstRefusal(limited ? 'refused' : 'no_scans');
-    else if (limited && free - now().getTime() <= HOUR && (state.first_refused?.due || (firstAsk && contacted))) {
+    const failed = state.failures[primary];
+    const limited = failed?.kind === 'rate_limited';
+    const named = namedWaits.get(primary) ?? 0;
+    // Its first ask met its site unreachable or a bot check, which come and go, and nobody else had the parcel: it is
+    // asked again in FIRST_RETRY_MS, or after the wait it named, rather than at the parcel's next hourly check. A
+    // refusal that waits an hour (a 403) is none of these, nor is one of a carrier that refuses as a rule or is resting.
+    const passing = firstAsk && contacted && failed !== undefined && PASSING_FAILURES.includes(failed.kind)
+      && millis(failed.retry_at) - now().getTime() <= Math.max(15 * 60_000, named)
+      && !REFUSING_CARRIERS.has(primary) && !this.options.resting?.(primary);
+    if (passing && named <= HOUR) failed.retry_at = iso(now().getTime() + Math.max(FIRST_RETRY_MS, named));
+    const unanswered = passing || (state.first_refused?.due && state.first_refused.no_answer);
+    const free = Math.max(unanswered ? 0 : millis(state.next_check_at), millis(state.quiet_until), millis(failed?.retry_at));
+    if (state.first_refused?.due && contacted) {
+      settleFirstRefusal(limited ? 'refused' : SERVICE_FAILURES.includes(String(failed?.kind)) ? 'failed' : 'no_scans');
+    } else if ((limited || unanswered) && free > now().getTime() && free - now().getTime() <= HOUR
+      && (state.first_refused?.due || (firstAsk && contacted))) {
       state.next_check_at = iso(free);
       if (firstAsk) {
-        state.first_refused = { carrier: primary, due: true };
-        recordFirstRefusal(primary, 'due');
+        state.first_refused = { carrier: primary, due: true, ...(passing ? { no_answer: true as const } : {}) };
+        recordFirstRefusal(primary, passing ? 'no_answer' : 'rate_limit', 'due');
       }
     }
     report(namingRests ? 'naming_spaced' : 'all_providers_unavailable', preferred ?? 'none');

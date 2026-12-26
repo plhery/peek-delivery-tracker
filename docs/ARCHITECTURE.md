@@ -432,7 +432,8 @@ Key server modules:
     copy no longer updated, with its note and files, until the reader deletes it; the apps do
     the same.
   - The iPhone and Android apps bring their parcels into the account each time the
-    account's list starts, at sign-in and at each launch, but not on a refresh. One a full
+    account's list starts, at sign-in and at each launch, but not on a refresh. When that
+    gets no answer, as on a lost line, it goes again once the list has been read. One a full
     account refuses stays on the phone, and the list says how many stayed once a sign-in,
     then again only when that number changes. A parcel archived on the phone is archived in
     the account, and, as on the web, one whose bell was turned off on the phone stays quiet

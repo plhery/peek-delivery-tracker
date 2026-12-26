@@ -3097,6 +3097,48 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertTrue(device.isEmpty)
     }
 
+    /// A line lost as a guest signs in answers no claim: the parcels followed here join the account once its list has been
+    /// read, not at the next launch, and the list then shows them. A claim the service refused isn't sent again.
+    func testParcelsALostLineHeldBackAtSignInJoinTheAccountOnceTheListIsRead() async throws {
+        for goesAgain in [true, false] {
+            let account = AccountRoom(2)
+            let (store, session, device, _) = try signingIn(["22222222222A", "22222222222B"], into: account)
+            defer { session.forceSignOut() }
+            let moved = Parcel(shared: package(UUID(), number: "TESTPARCEL123000"))
+            let list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [moved]))
+            let answers = try XCTUnwrap(PostcodeTestURLProtocol.handler)
+            nonisolated(unsafe) var lost = false
+            nonisolated(unsafe) var claims = 0
+            PostcodeTestURLProtocol.unanswered = { _ in lost && goesAgain }
+            defer { PostcodeTestURLProtocol.unanswered = nil }
+            PostcodeTestURLProtocol.handler = { request in
+                if request.url?.path == "/api/packages/claim" { claims += 1 }
+                if lost { return (400, Data(#"{"error":"No"}"#.utf8)) }
+                let listed = request.httpMethod == "GET" && request.url?.path == "/api/packages"
+                return listed && !account.claims.isEmpty ? (200, list) : answers(request)
+            }
+            try await session.verifyCode(email: "test@example.com", code: "123456")
+            lost = true
+            await store.claimDeviceParcels()
+            XCTAssertEqual(device.claims.count, 2)
+            // The line is still lost: the list isn't read, and it is asked for again by itself a moment later.
+            await store.load(showSpinner: false)
+            XCTAssertEqual(account.claims, [])
+            lost = false
+            claims = 0
+            if goesAgain {
+                await eventually("the moved parcel shows") { store.parcels.map(\.id) == [moved.id] }
+            } else {
+                await store.load(showSpinner: false)
+            }
+            XCTAssertEqual(account.claims, goesAgain ? [["22222222222A", "22222222222B"]] : [])
+            XCTAssertEqual(device.claims.count, goesAgain ? 0 : 2)
+            // Once is enough.
+            await store.load(showSpinner: false)
+            XCTAssertEqual(claims, goesAgain ? 1 : 0)
+        }
+    }
+
     /// An answer that waits for the test to give it.
     private final class LateAnswer: @unchecked Sendable {
         private let lock = NSLock()
@@ -5986,6 +6028,8 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var held: ((URLRequest) -> Bool)?
     /// True for a request answered once the test calls what this is given.
     nonisolated(unsafe) static var later: ((URLRequest, @escaping () -> Void) -> Bool)?
+    /// True for a request whose connection is lost before an answer.
+    nonisolated(unsafe) static var unanswered: ((URLRequest) -> Bool)?
 
     @MainActor static var configuration: AppConfiguration {
         AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://postcodes.test")!, supabaseURL: URL(string: "https://postcodes.test")!,
@@ -6021,6 +6065,10 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         if Self.held?(request) == true { return }
+        if Self.unanswered?(request) == true {
+            client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost))
+            return
+        }
         if Self.later?(request, { self.answer() }) == true { return }
         answer()
     }

@@ -3208,6 +3208,63 @@ class DeviceParcelTests {
     }
 
     /**
+     * A line lost as a guest signs in answers no claim: the parcels and the orders kept here join the account once its
+     * list has been read, not at the next launch, and the list then shows them. A claim the service refused isn't sent
+     * again.
+     */
+    @Test
+    fun whatALostLineHeldBackAtSignInJoinsTheAccountOnceTheListIsRead() = runTest {
+        val refused = jsonResponse(400, """{"error":"No"}""")
+        for (goesAgain in listOf(true, false)) {
+            val account = AccountRoom(2)
+            val phone = signingIn(listOf("22222222222A", "22222222222B"), account, backgroundScope)
+            DeviceOrders(phone.defaults).save(listOf(lampOrder))
+            val kept = AccountOrders()
+            val orders = ParcelOrdersStore(kept, DeviceOrders(phone.defaults))
+            val session = phone.session(backgroundScope)
+            session.showWelcome()
+            val store = phone.store(session, backgroundScope, orders)
+            session.verifyCode(email = "test@example.com", code = "123456")
+            orders.show(session.state.ordersOwner)
+            val moved = Parcel(shared = pkg(UUID.randomUUID(), number = "TESTPARCEL123000"))
+            val answers = phone.transport.handler
+            var lost = true
+            var claims = 0
+            phone.transport.handler = { request ->
+                if (request.path == "/api/packages/claim") claims += 1
+                when {
+                    lost && goesAgain -> throw IOException("unexpected end of stream")
+                    lost -> refused
+                    request.method == "GET" && request.path == "/api/packages" && account.claims.isNotEmpty() ->
+                        jsonResponse(200, JsonEncoder.deliveryTracker.encode(PackageListResponse.serializer(), PackageListResponse(listOf(moved))).decodeToString())
+                    else -> answers(request)
+                }
+            }
+
+            store.start()
+            val sent = claims
+            assertEquals(2, phone.device.claims.size)
+            // The orders wait with the parcels: on a lost line they would hold the list back as long again.
+            assertEquals(!goesAgain, "move Desk lamp" in kept.requests)
+
+            // The line is still lost: the list isn't read, and nothing more waits for an answer.
+            store.load()
+            assertEquals(sent, claims)
+            lost = false
+            // The list is asked for again by itself a second later; after a refusal the next look asks for it.
+            if (goesAgain) advanceTimeBy(2_000) else store.load()
+            assertEquals(if (goesAgain) listOf(listOf("22222222222A", "22222222222B")) else emptyList(), account.claims)
+            assertEquals(if (goesAgain) listOf(moved.id) else emptyList(), store.parcels.map { it.id })
+            assertEquals(if (goesAgain) 0 else 2, phone.device.claims.size)
+            assertEquals(1, kept.requests.count { it == "move Desk lamp" })
+            // Once is enough.
+            store.load()
+            assertEquals(if (goesAgain) sent + 1 else sent, claims)
+            session.forceSignOut()
+        }
+    }
+
+    /**
      * An account without parcels, opened while the service is still told of a link forgotten here: the read of the list is
      * over then, and the launch, which asks for itself, leaves no spinner behind.
      */

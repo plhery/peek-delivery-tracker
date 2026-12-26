@@ -599,6 +599,12 @@ class ParcelStore(
     /** The read of the list as the app opens ([openList]), while it is on its way. */
     private class OpeningRead(val generation: UUID, val revision: Int, val began: Instant, val read: Job)
     private var openingRead: OpeningRead? = null
+
+    /**
+     * Whether the claim of the parcels kept on this phone had no answer ([claimDeviceParcels]): it goes again once the
+     * list has been read ([bringTheRest]).
+     */
+    private var claimCutShort = false
     private var mutationRevision = 0
     private var loadSequence = 0
 
@@ -850,17 +856,12 @@ class ParcelStore(
             // A list asked for before they had all moved into the account may lack some.
             if (moving) openingRead = null
             if (!stillCurrent(generation)) return
-            session.user?.let { user -> orders?.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation } }
+            // On a line that gave no answer the orders wait with the parcels, rather than hold the list back as long again.
+            if (!claimCutShort) bringOrdersAlong()
         }
         if (!stillCurrent(generation)) return
         openList(showSpinner = true)
-        // The files of the notes brought along, and those that could not go last time, follow the list, which reads
-        // them again once some have arrived.
-        if (!isDemo && device.noteFiles?.sending?.isNotEmpty() == true) {
-            scope.launch {
-                if (sendKeptNoteFiles() > 0 && stillCurrent(generation)) load(showSpinner = false)
-            }
-        }
+        if (!isDemo) sendNoteFilesAfterTheList(generation)
         if (!stillCurrent(generation)) return
         refreshNotificationState()
         if (!stillCurrent(generation)) return
@@ -868,6 +869,17 @@ class ParcelStore(
             loadNotificationPreferences()
             if (!stillCurrent(generation)) return
             beginPolling()
+        }
+    }
+
+    /**
+     * The files of the notes brought along, and those that could not go last time, follow the list, which reads them
+     * again once some have arrived.
+     */
+    private fun sendNoteFilesAfterTheList(generation: UUID) {
+        if (device.noteFiles?.sending?.isNotEmpty() != true) return
+        scope.launch {
+            if (sendKeptNoteFiles() > 0 && stillCurrent(generation)) load(showSpinner = false)
         }
     }
 
@@ -903,7 +915,32 @@ class ParcelStore(
             return
         }
         loadAccountParcels(showSpinner)
+        bringTheRest()
         tellForgotten()
+    }
+
+    /**
+     * The parcels kept on this phone that a lost line held back as the account's list started join the account, and the
+     * orders after them, as soon as the list is read, rather than at the next launch: until then the reader misses them.
+     */
+    private suspend fun bringTheRest() {
+        if (!claimCutShort || !session.isAuthenticated || isDemo) return
+        if (errorMessage != null || serverDown != null || recheck != Recheck.Idle) return
+        val generation = session.generation
+        val parcelsHere = device.claims.size
+        claimDeviceParcels()
+        if (!stillCurrent(generation)) return
+        if (!claimCutShort) bringOrdersAlong()
+        if (!stillCurrent(generation) || device.claims.size == parcelsHere) return
+        loadAccountParcels(showSpinner = false)
+        sendNoteFilesAfterTheList(generation)
+    }
+
+    /** The orders kept on this phone join the account ([ParcelOrdersStore.bringAlong]). */
+    private suspend fun bringOrdersAlong() {
+        val user = session.user ?: return
+        val generation = session.generation
+        orders?.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation }
     }
 
     /**
@@ -945,6 +982,7 @@ class ParcelStore(
             read.start()
             read.join()
         }
+        bringTheRest()
         tellForgotten()
     }
 
@@ -1112,7 +1150,7 @@ class ParcelStore(
         } else {
             // Kept by a guest who signed in with Add open for it, the order joins the account before its number does.
             if (order != null && orders?.onDevice(order) != null) {
-                session.user?.let { user -> orders.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation } }
+                bringOrdersAlong()
                 session.checkGeneration(generation)
             }
             val response = if (order != null) addOrderNumber(orders?.current(order) ?: order, request) else api.add(request)
@@ -2886,6 +2924,8 @@ class ParcelStore(
         downRetryTask?.cancel()
         downRetryTask = scope.launch {
             delay(wait.seconds)
+            // Its wait is over: the answer that ends the retries ([noteUp]) must not cancel what this load asks next.
+            downRetryTask = null
             sending()
             if (appActive) load()
         }
@@ -2941,9 +2981,10 @@ class ParcelStore(
      * comes or goes. The device lets go of each one the account now has. One whose link the service no longer has, as
      * when it expired, stays here no longer updated, with its note and its files. One the account has no room for stays
      * here, and the list says how many stayed once a sign-in, and again only when that number changes; a claim cut short
-     * says nothing.
+     * says nothing, and one that had no answer goes again once the list is read ([bringTheRest]).
      */
     private suspend fun claimDeviceParcels() {
+        claimCutShort = false
         val user = session.user ?: return
         val claims = device.claims
         val generation = session.generation
@@ -2953,6 +2994,9 @@ class ParcelStore(
             val response = try {
                 api.claimParcels(ClaimParcelsRequest(batch))
             } catch (error: Exception) {
+                // No answer came, or Peek is down. A refusal waits for the next launch.
+                val unanswered = error.isUnanswered || error is CancellationException || error is ServerDown
+                if (generation == session.generation && unanswered) claimCutShort = true
                 if (error is CancellationException) currentCoroutineContext().ensureActive()
                 return
             }

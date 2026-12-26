@@ -240,6 +240,9 @@ final class ParcelStore: ObservableObject {
         let task: Task<Void, Never>
     }
     private var openingRead: OpeningRead?
+    /// Whether the claim of the parcels kept on this iPhone had no answer (`claimDeviceParcels`): it goes again once the
+    /// list has been read (`bringTheRest`).
+    private var claimCutShort = false
     private var mutationRevision = 0
     private var loadSequence = 0
     /// The `seen_at` the account's parcels were last marked with on this device, until a read of the list brings one
@@ -739,7 +742,8 @@ final class ParcelStore: ObservableObject {
             await claimDeviceParcels()
             // A list asked for before they had all moved into the account may lack some.
             if moving { openingRead = nil }
-            await bringDeviceOrdersAlong()
+            // On a line that gave no answer the orders wait with the parcels, rather than hold the list back as long again.
+            if !claimCutShort { await bringDeviceOrdersAlong() }
         }
         guard (try? session.checkGeneration(generation)) != nil else { return }
         if !isDemo { Task { await loadShopWaits() }; Task { await loadOrders() } }
@@ -803,7 +807,23 @@ final class ParcelStore: ObservableObject {
         guard !retired else { return }
         if isGuest { await loadDeviceParcels(hidden: hidden); return }
         await loadAccountParcels(showSpinner: showSpinner, hidden: hidden)
+        await bringTheRest()
         await tellForgotten()
+    }
+
+    /// The parcels kept on this iPhone that a lost line held back as the account's list started join the account, and the
+    /// orders after them, as soon as the list is read, rather than at the next launch: until then the reader misses them.
+    private func bringTheRest() async {
+        guard claimCutShort, session.isAuthenticated, !isDemo,
+              errorMessage == nil, serverDown == nil, unansweredSince == nil else { return }
+        let generation = session.generation
+        let parcelsHere = device.claims.count
+        let ordersHere = deviceOrders.load().count
+        await claimDeviceParcels()
+        if !claimCutShort { await bringDeviceOrdersAlong() }
+        guard (try? session.checkGeneration(generation)) != nil else { return }
+        if device.claims.count < parcelsHere { await loadAccountParcels(showSpinner: false) }
+        if deviceOrders.load().count < ordersHere { await loadOrders() }
     }
 
     /// The links forgotten on this iPhone before the service could be told reach it as a guest's refresh sends them,
@@ -830,6 +850,7 @@ final class ParcelStore: ObservableObject {
             openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now, task: task)
             await task.value
         }
+        await bringTheRest()
         await tellForgotten()
     }
 
@@ -3244,7 +3265,10 @@ final class ParcelStore: ObservableObject {
         downRetryTask?.cancel()
         downRetryTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))
-            guard !Task.isCancelled, let self, self.isActive else { return }
+            guard !Task.isCancelled, let self else { return }
+            // Its wait is over: the answer that ends the retries (`noteUp`) must not cancel what this load asks next.
+            self.downRetryTask = nil
+            guard self.isActive else { return }
             await self.load()
         }
     }
@@ -3298,17 +3322,26 @@ final class ParcelStore: ObservableObject {
     /// invitation comes or goes. The device lets go of each one the account now has. One whose link the service no
     /// longer has, as when it expired, stays here no longer updated, with its note and its files. One the account
     /// has no room for stays here, and the list says how many stayed once a sign-in, and again only
-    /// when that number changes; a claim cut short says nothing. Tests call it directly: the rest of
-    /// a signed-in start asks the system for the notification settings, which a fresh simulator can hold for minutes.
+    /// when that number changes; a claim cut short says nothing, and one that had no answer goes again once the list is
+    /// read (`bringTheRest`). Tests call it directly: the rest of a signed-in start asks the system for the notification
+    /// settings, which a fresh simulator can hold for minutes.
     func claimDeviceParcels() async {
+        claimCutShort = false
         guard let user = session.user else { return }
         let claims = device.claims
         let generation = session.generation
         var full = 0
         for start in stride(from: 0, to: claims.count, by: 20) {
             let batch = Array(claims[start..<min(start + 20, claims.count)])
-            guard let response = try? await api.claimParcels(ClaimParcelsRequest(links: batch)),
-                  generation == session.generation else { return }
+            let response: ClaimParcelsResponse
+            do {
+                response = try await api.claimParcels(ClaimParcelsRequest(links: batch))
+            } catch {
+                // No answer came, or Peek is down. A refusal waits for the next launch.
+                if generation == session.generation, error.isUnanswered || error.isCancellation || error is ServerDown { claimCutShort = true }
+                return
+            }
+            guard generation == session.generation else { return }
             for result in response.results where result.outcome == .kept || result.outcome == .already {
                 // The note went with the claim; its files follow, to the account's parcel.
                 if let id = result.packageID { device.handOverNoteFiles(linkID: result.id, to: id, account: user.id) }
@@ -3333,7 +3366,8 @@ final class ParcelStore: ObservableObject {
     /// The orders a guest kept on this iPhone join the account, oldest first, with their notes, shops, days and stages,
     /// each time its list starts, as the parcels do (`claimDeviceParcels`), or as one gets its number in Add. Each one kept
     /// leaves the device; one the account has no room for (409) stays here, for a later start to bring; any other failure
-    /// stops until then. They count as moved, never as orders kept.
+    /// stops until then: sent again soon, one whose answer was lost would be there twice. They count as moved, never as
+    /// orders kept.
     func bringDeviceOrdersAlong() async {
         // One pass at a time: two would bring an order twice.
         while let movingOrders { await movingOrders.value }

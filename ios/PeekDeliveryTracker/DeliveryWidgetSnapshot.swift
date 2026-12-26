@@ -54,11 +54,7 @@ struct DeliveryWidgetParcel: Codable, Equatable, Hashable, Identifiable, Sendabl
     /// needs the reader, whose stage says why.
     var dayAlone: Bool? = nil
 
-    var deepLink: URL {
-        URL(string: "peekdeliverytracker://parcel/\(id.uuidString)")!
-    }
-
-    /// `deepLink` marked as the widget's (`DeliveryWidgetList.marker`), which the app counts as `widget-open`.
+    /// The parcel's page, marked as the widget's (`DeliveryWidgetList.marker`), which the app counts as `widget-open`.
     var widgetLink: URL {
         URL(string: "peekdeliverytracker://parcel/\(id.uuidString)?\(DeliveryWidgetList.marker)")!
     }

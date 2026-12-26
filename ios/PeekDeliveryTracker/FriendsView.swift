@@ -341,8 +341,6 @@ private struct DottedLine: View {
 struct FriendsProfileForm: View {
     @EnvironmentObject private var localizer: Localizer
     @EnvironmentObject private var parcels: ParcelStore
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.scenePhase) private var scenePhase
     let profile: FriendProfile?
     let busy: Bool
     let submitKey: String?
@@ -350,7 +348,6 @@ struct FriendsProfileForm: View {
     @State private var name: String
     @State private var sharing: FriendsSharing
     @State private var magicTrigger = 0
-    @State private var settledName: String?
     @FocusState private var nameFocused: Bool
     init(profile: FriendProfile?, busy: Bool, submitKey: String? = nil, save: @escaping (FriendProfile) -> Void) {
         self.profile = profile; self.busy = busy; self.submitKey = submitKey; self.save = save
@@ -358,7 +355,6 @@ struct FriendsProfileForm: View {
         _sharing = State(initialValue: FriendsSharing(profile))
     }
     private var value: FriendProfile { sharing.profile(nickname: name.trimmingCharacters(in: .whitespacesAndNewlines)) }
-    private var invitesAttention: Bool { profile == nil && !busy && !reduceMotion && scenePhase == .active }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 8) {
@@ -367,7 +363,6 @@ struct FriendsProfileForm: View {
                     .drawnField()
                     .focused($nameFocused).submitLabel(.done).onSubmit { nameFocused = false }
                     .onChange(of: name) { _, next in
-                        settledName = nil
                         if next.unicodeScalars.count > 24 { name = String(String.UnicodeScalarView(next.unicodeScalars.prefix(24))) }
                     }
             }
@@ -394,12 +389,6 @@ struct FriendsProfileForm: View {
         }.disabled(busy)
             .sensoryFeedback(.impact(weight: .light, intensity: 0.5), trigger: magicTrigger)
             .onChange(of: sharing) { _, _ in magicTrigger += 1 }
-            .task(id: name) {
-                guard profile == nil, !value.nickname.isEmpty else { return }
-                do { try await Task.sleep(for: .milliseconds(900)) } catch { return }
-                guard !Task.isCancelled else { return }
-                settledName = value.nickname
-            }
     }
     /// A sharing switch with its title, and its detail under it unless `showsDetail` is off; a `resting` one is off, dimmed
     /// and can't change.
@@ -436,41 +425,6 @@ struct FriendsSharing: Equatable {
     /// The profile the form saves: every save says whether it shares its countries.
     func profile(nickname: String) -> FriendProfile {
         FriendProfile(nickname: nickname, shareStats: stats, shareArrival: arrival, shareCountries: countries)
-    }
-}
-
-/// Keep the control mounted while its repeating cue starts and stops, preserving text focus.
-private struct FriendsAttentionCue: ViewModifier {
-    let active: Bool
-    let cornerRadius: CGFloat
-    let growth: CGFloat
-    @State private var startedAt = Date()
-    func body(content: Content) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !active)) { context in
-            let phase = max(0, context.date.timeIntervalSince(startedAt) - 0.2).truncatingRemainder(dividingBy: 2.6)
-            let breath = active && phase < 1.6 ? pow(sin(phase / 1.6 * .pi), 2) : 0
-            content.scaleEffect(1 + growth * breath)
-                .overlay {
-                    RoundedRectangle(cornerRadius: cornerRadius)
-                        .stroke(Brand.accent.opacity(0.85 * breath), lineWidth: 1.8)
-                        .padding(-2 - 2.5 * breath)
-                        .allowsHitTesting(false).accessibilityHidden(true)
-                }
-        }
-        .onChange(of: active) { _, next in if next { startedAt = .now } }
-    }
-}
-
-private struct FriendsSharingToggleStyle: ToggleStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        Button { configuration.isOn.toggle() } label: {
-            HStack(spacing: 7) {
-                Image(systemName: configuration.isOn ? "checkmark.square.fill" : "square")
-                    .font(.system(size: 17)).foregroundStyle(configuration.isOn ? ExperimentalPalette.delivered : Brand.ink.opacity(0.45))
-                configuration.label.fixedSize(horizontal: false, vertical: true)
-            }.frame(minHeight: 44).contentShape(Rectangle())
-        }.buttonStyle(.plain)
-            .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch) }
     }
 }
 

@@ -276,26 +276,6 @@ struct ExperimentalLiftButtonStyle: ButtonStyle {
     }
 }
 
-struct ExperimentalCarrierToken: View {
-    let carrier: CarrierDefinition
-    let tint: Color
-
-    var body: some View {
-        HStack(spacing: 7) {
-            Image(systemName: "shippingbox.fill")
-                .font(.caption2.weight(.bold))
-            Text(carrier.displayName)
-                .lineLimit(1)
-        }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(.primary)
-        .padding(.horizontal, 10)
-        .frame(height: 30)
-        .background(tint.opacity(0.14), in: Capsule())
-        .overlay(Capsule().stroke(tint.opacity(0.22), lineWidth: 0.7))
-    }
-}
-
 struct ExperimentalJourneyRail: View {
     let stage: TrackingStage?
     /// The stage the carrier's route written in advance reaches past the scans (`Parcel.writtenAheadStep`): the steps on

@@ -14,7 +14,6 @@ typealias PlatformImage = NSImage
 enum Brand {
     // Postal yellow anchors the interface; content surfaces adapt to appearance.
     static let accent = Color(hex: "#F3CF48")
-    static let accentBright = accent
     static let onAccent = Color(hex: "#20251E")
     static let ink = color(light: "#20251E", dark: "#FAF6EB")
     /// The ink's quieter shade, as in the name's tagline: 4.5:1 or more on the page, the paper, the cream and the first
@@ -649,69 +648,6 @@ struct TactileButtonStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed && !reduceMotion ? scale : 1)
             .opacity(configuration.isPressed ? 0.94 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: configuration.isPressed)
-    }
-}
-
-struct StatusBadge: View {
-    let status: ParcelDisplayStatus
-    @EnvironmentObject private var localizer: Localizer
-
-    var body: some View {
-        HStack(spacing: 6) {
-            if status.syncing {
-                ProgressView().controlSize(.mini)
-            } else {
-                Circle().fill(status.tone.color).frame(width: 7, height: 7)
-            }
-            Text(localizer.text(status.key))
-                .font(.caption.weight(.semibold))
-                .lineLimit(1)
-        }
-        .foregroundStyle(status.tone == .warning ? Brand.ink : .primary)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(status.tone.color.opacity(0.13), in: Capsule())
-    }
-}
-
-struct DeliveryProgress: View {
-    let stage: TrackingStage?
-    @EnvironmentObject private var localizer: Localizer
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        let position = stage?.metadata.progress ?? -1
-        HStack(spacing: 5) {
-            ForEach(Array(TrackingStage.core.enumerated()), id: \.offset) { index, _ in
-                Capsule()
-                    .fill(index <= position ? (stage?.metadata.tone.color ?? Brand.accent) : Color.secondary.opacity(0.16))
-                    .frame(height: index == position ? 5 : 3)
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: position)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(localizer.text("native.deliveryProgress"))
-        .accessibilityValue(
-            position >= 0
-                ? localizer.text("progress.step", [
-                    "step": position + 1,
-                    "total": TrackingStage.core.count,
-                    "stage": localizer.text(stage?.localizationKey ?? "status.pending"),
-                ])
-                : localizer.text("progress.empty")
-        )
-    }
-}
-
-struct CountPill: View {
-    let count: Int
-    var body: some View {
-        Text("\(count)")
-            .font(.caption2.weight(.bold).monospacedDigit())
-            .foregroundStyle(Brand.secondaryText)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(.secondary.opacity(0.1), in: Capsule())
     }
 }
 

@@ -37,6 +37,25 @@ describe('the dashboards', () => {
   });
 });
 
+describe('the panels from Umami', () => {
+  const people = 'with website_event as not materialized (select e.* from public.website_event e where not exists '
+    + '(select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id))';
+  const asBefore = panel => panel.title.endsWith(', as before');
+  const counting = dashboards.flatMap(({ dashboard }) => dashboard.panels.flatMap(panel => [panel, ...(panel.panels ?? [])]))
+    .flatMap(panel => (panel.targets ?? []).map(target => ({ panel, sql: target.rawSql ?? '' })))
+    .filter(({ sql }) => /\bwebsite_event\b/.test(sql));
+
+  it('leave out the visits that are mostly scripts', () => {
+    assert.ok(counting.length > 50);
+    assert.deepEqual(counting.filter(({ panel, sql }) => !asBefore(panel) && !sql.startsWith(people)).map(({ panel }) => panel.title), []);
+  });
+
+  it('keep the figures as they were only in the row that goes', () => {
+    const row = dashboards.flatMap(({ dashboard }) => dashboard.panels).filter(panel => panel.type === 'row' && panel.title.startsWith('As counted before'));
+    assert.deepEqual(counting.filter(({ panel }) => asBefore(panel)).map(({ panel }) => panel), row.flatMap(({ panels }) => panels));
+  });
+});
+
 describe('a sync', () => {
   const [{ dashboard }] = dashboards;
   const variable = dashboard.templating.list[0];

@@ -2069,7 +2069,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select date_trunc('day', e.created_at) as time,\n  count(*) filter (where e.event_name = 'parcel-feedback-held') as \"Held back\",\n  count(*) filter (where e.event_name = 'parcel-feedback-reopen') as \"Opened again\"\nfrom website_event e\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.website_id in ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid)\n  and e.event_name in ('parcel-feedback-held', 'parcel-feedback-reopen')\ngroup by 1\norder by 1"
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id))\nselect date_trunc('day', e.created_at) as time,\n  count(*) filter (where e.event_name = 'parcel-feedback-held') as \"Held back\",\n  count(*) filter (where e.event_name = 'parcel-feedback-reopen') as \"Opened again\"\nfrom website_event e\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.website_id in ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid)\n  and e.event_name in ('parcel-feedback-held', 'parcel-feedback-reopen')\ngroup by 1\norder by 1"
         }
       ],
       "fieldConfig": {

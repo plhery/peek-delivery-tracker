@@ -1726,6 +1726,15 @@ only: no account, parcel or number. To set it up, give the role `LOGIN` and a pa
 add the data source and import the dashboard. In production, the Grafana container joins
 the Supabase stack's network to reach the database.
 
+Automated browsers run the website's analytics and press its buttons as readers do. Every panel
+from Umami therefore starts its query with a `website_event` of its own that leaves out the
+sessions of `ops_metrics.mostly_scripts`, a table in Umami's database
+([ops/grafana/mostly-scripts.sql](../ops/grafana/mostly-scripts.sql) makes it), and a test
+refuses one that does not. In production a rule fills the table every hour from the browser, screen, language
+and first page Umami keeps, the same for all the maintainer's sites; the "Website visits per day"
+panel shows how many it sets apart. They are only counted apart: what is refused is
+`automated_browsers_refused_total`'s.
+
 - `metrics.daily`: accounts, accounts made, parcels added and parcels being tracked, with
   and without an account. The maintenance pass after each scheduled sync rewrites today's
   row and yesterday's additions, and logs `usage_metrics_failed` when it cannot.

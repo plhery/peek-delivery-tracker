@@ -36,7 +36,7 @@ Paste a tracking number and Peek tells you: which of 5,500+ carriers has it, whe
 No account needed. No ads.
 
 WILL I KNOW WHEN IT MOVES?
-Yes, account or not. Sign in to choose how much Peek tells you (every scan, the important steps or delivery only) and to get an email when it arrives.
+Yes, account or not. Sign in to choose how much Peek tells you (every scan, the important steps or delivery day only) and to get an email when it arrives.
 
 WHEN WILL IT REALLY ARRIVE?
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.

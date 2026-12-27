@@ -28,7 +28,7 @@ Pega un número de seguimiento y Peek te dice cuál de los más de 5500 transpor
 No hace falta cuenta. Sin anuncios.
 
 ¿ME ENTERARÉ CUANDO SE MUEVA?
-Sí, con cuenta o sin ella. Inicia sesión para elegir de qué te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
+Sí, con cuenta o sin ella. Inicia sesión para elegir de qué te avisa Peek (cada escaneo, los pasos importantes o solo los del día de la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará.
@@ -57,4 +57,4 @@ Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio d
 Peek es independiente de los transportistas y las tiendas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2506 characters)
+(2521 characters)

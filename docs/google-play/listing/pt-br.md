@@ -28,7 +28,7 @@ Rastreie qualquer encomenda ou pedido: cole um código de rastreamento e o Peek 
 Não precisa de conta. Sem anúncios.
 
 VOU SABER QUANDO ELA SE MOVER?
-Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
+Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só no dia da entrega) e para receber um e-mail quando ela chegar.
 
 QUANDO CHEGA DE VERDADE?
 As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega.
@@ -57,4 +57,4 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então ne
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
-(2576 characters)
+(2584 characters)

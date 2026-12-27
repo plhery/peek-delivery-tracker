@@ -1,0 +1,2 @@
+If your parcel is going to a pickup point, Peek says so and, for some carriers, when the point is open.
+Import from shops: orders already delivered are no longer added as still on the way.

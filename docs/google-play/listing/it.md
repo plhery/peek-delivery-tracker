@@ -28,7 +28,7 @@ Incolla un numero di tracciamento e Peek ti dice quale degli oltre 5.500 corrier
 Non serve un account. Niente pubblicità.
 
 SAPRÒ QUANDO SI MUOVE?
-Sì, con o senza account. Accedi per scegliere di cosa ti avvisa Peek (ogni scansione, i passaggi importanti o solo la consegna) e per ricevere un’e-mail quando arriva.
+Sì, con o senza account. Accedi per scegliere di cosa ti avvisa Peek (ogni scansione, i passaggi importanti o solo quelli del giorno di consegna) e per ricevere un’e-mail quando arriva.
 
 QUANDO ARRIVA DAVVERO?
 I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà.
@@ -57,4 +57,4 @@ Niente pubblicità e nessun dato venduto. Peek disegna da sé le sue mappe: ness
 Peek è indipendente dai corrieri e dai negozi che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
 ```
 
-(2438 characters)
+(2456 characters)

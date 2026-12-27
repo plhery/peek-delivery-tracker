@@ -28,7 +28,7 @@ Verfolge jedes Paket und jede Bestellung: Füge eine Sendungsnummer ein, und Pee
 Kein Konto nötig. Keine Werbung.
 
 ERFAHRE ICH, WENN SICH ETWAS TUT?
-Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur am Zustelltag), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
@@ -57,4 +57,4 @@ Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sie
 Peek ist unabhängig von den Paketdiensten und Shops, deren Daten die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
-(2676 characters)
+(2675 characters)

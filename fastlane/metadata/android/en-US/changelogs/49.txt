@@ -1,0 +1,2 @@
+Even without an account, a parcel’s page now shows the recipient and, once delivered, who received it and the delivery address, if the carrier gives them.
+Peek finds the right carrier more often: for parcels imported from your shops, and for Evri numbers typed with an O instead of a zero.

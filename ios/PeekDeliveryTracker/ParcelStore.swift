@@ -2971,7 +2971,8 @@ final class ParcelStore: ObservableObject {
             query: "",
             status: .active,
             carrier: nil,
-            sort: .standard
+            sort: .standard,
+            now: now
         )
         return ordered.map { parcel in
             var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) {

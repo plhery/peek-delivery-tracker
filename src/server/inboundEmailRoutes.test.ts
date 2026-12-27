@@ -971,6 +971,14 @@ describe('an email to a forwarding address', () => {
       expect(db.record).toHaveBeenCalledWith(userId, 'deleted', 0, null, 'Example Market');
     });
 
+    it('is not added again by its carrier\'s email under its other number', async () => {
+      const db = account({ deleted: ['Z7KQRT48'] });
+      await posted(mail('GLS <noreply@gls-pakete.de>', 'Dein Paket ist unterwegs', 'Dein GLS Paket ist unterwegs.\nSendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender\nExample Shop'));
+      expect(db.deleted).toHaveBeenCalledExactlyOnceWith(userId, ['52817394603', 'Z7KQRT48']);
+      expect(db.create).not.toHaveBeenCalled();
+      expect(db.record).toHaveBeenCalledWith(userId, 'deleted', 0, null, 'Example Shop');
+    });
+
     it('is not asked about for an email that tells of a delivery, which adds nothing', async () => {
       const db = account({ deleted: [UPS] });
       await posted(mail('"Example Shop" <orders@example-shop.com>', 'Delivered', `Your parcel ${UPS} was delivered today.`));
@@ -1342,6 +1350,22 @@ describe('an email to a forwarding address', () => {
       db.emailNote.mockResolvedValue({ note: { items: [{ name: 'Example tea mug', quantity: 1 }] }, removed: false });
       await posted(order(UPS));
       expect(db.writeNote.mock.calls[0]?.[2]).toMatchObject({ items: [{ name: 'Example tea mug', quantity: 1 }, { name: 'Example wool socks', quantity: 2 }] });
+    });
+
+    it('joins what another email read at the same moment says', async () => {
+      const db = account({ known: [UPS] });
+      let kept: Record<string, unknown> | null = null;
+      db.emailNote.mockImplementation(async () => {
+        const note = kept;
+        await new Promise((read) => { setTimeout(read, 5); });
+        return note && { note, removed: false };
+      });
+      db.writeNote.mockImplementation(async (_, __, note) => {
+        kept = note as Record<string, unknown>;
+        return true;
+      });
+      await Promise.all([posted(order(UPS)), posted(mail('"Example Shop" <orders@example-shop.com>', 'Your order EX-4821 has shipped', `Tracking: ${UPS}\n\nExample tea mug\nQuantity: 1`))]);
+      expect((kept as { items?: { name: string }[] } | null)?.items?.map(({ name }) => name).sort()).toEqual(['Example tea mug', 'Example wool socks']);
     });
 
     it('stays off a parcel whose owner removed it', async () => {

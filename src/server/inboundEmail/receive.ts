@@ -163,6 +163,19 @@ function saidOf(mail: InboundMail, additions: readonly ParcelAddition[], field: 
   return said.size === 1 ? [...said][0] : undefined;
 }
 
+/** The email note being written to each parcel: a second email about it waits, to add to that note. */
+const writingNotes = new Map<string, Promise<unknown>>();
+
+async function afterEarlierNote<T>(packageId: string, write: () => Promise<T>): Promise<T> {
+  const written = (writingNotes.get(packageId) ?? Promise.resolve()).then(write, write);
+  writingNotes.set(packageId, written);
+  try {
+    return await written;
+  } finally {
+    if (writingNotes.get(packageId) === written) writingNotes.delete(packageId);
+  }
+}
+
 /**
  * Puts what a shop's email says about the one parcel it names (emailNoteOf) on that parcel's page, beside what earlier
  * emails said, unless the owner removed it or turned notes from emails off. Its hidden data gives the order number
@@ -184,14 +197,16 @@ async function noteFromEmail(
   });
   if (!read) return false;
   try {
-    const stored = await service.packageEmailNote(userId, packageId);
-    if (stored?.removed) return false;
-    const earlier = stored ? storedEmailNote(stored.note) : null;
-    const note = mergeEmailNotes(earlier, read);
-    const written = await service.setPackageEmailNote(userId, packageId, { ...note });
-    if (written && said.has('order') && !earlier?.order) onSaid('order');
-    if (written && said.has('expectedDay')) onSaid('expectedDay');
-    return written;
+    return await afterEarlierNote(packageId, async () => {
+      const stored = await service.packageEmailNote(userId, packageId);
+      if (stored?.removed) return false;
+      const earlier = stored ? storedEmailNote(stored.note) : null;
+      const note = mergeEmailNotes(earlier, read);
+      const written = await service.setPackageEmailNote(userId, packageId, { ...note });
+      if (written && said.has('order') && !earlier?.order) onSaid('order');
+      if (written && said.has('expectedDay')) onSaid('expectedDay');
+      return written;
+    });
   } catch (error) {
     logOperationalEvent('inbound_email_note_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'email_note' });

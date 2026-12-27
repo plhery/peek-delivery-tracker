@@ -578,11 +578,12 @@ export interface AddingOptions {
    */
   postcode?: { postcode: string; country: string };
   /**
-   * For an email: the delivery postcode it gives (deliveryPostcode.ts), or null for none. A number whose carrier finds
-   * a parcel only with its postcode (GLS Germany's) is added with it, as the Add sheet adds one typed in that carrier's
-   * field, unless its carrier's own link holds the parcel's. Without one, or with one that field refuses, the number is
-   * filed under no carrier yet, and its owner is asked for the postcode that carrier needs (`routing.input_needed`), as
-   * when a carrier asks a check for it: the database files a parcel under such a carrier only with its postcode.
+   * For an email: the delivery postcode it gives (deliveryPostcode.ts), or null for none, as for a shop's link. A
+   * number whose carrier finds a parcel only with its postcode (GLS Germany's) is added with it, as the Add sheet adds
+   * one typed in that carrier's field, unless its carrier's own link holds the parcel's. Without one, or with one that
+   * field refuses, the number is filed under no carrier yet, and its owner is asked for the postcode that carrier needs
+   * (`routing.input_needed`), as when a carrier asks a check for it: the database files a parcel under such a carrier
+   * only with its postcode.
    */
   emailPostcode?: DeliveryPostcode | null;
   /** How the text came in (addedBy.ts): each parcel it adds, and each shop's wait it keeps, says so. */
@@ -603,8 +604,8 @@ export interface AddingOptions {
   verify?: ToVerify;
   /**
    * For an email: a number whose parcel the account's owner deleted for good in the last 90 days
-   * (accountDeletedNumbers) is not added again, and neither is the other number of its twin pair. Adding by hand is
-   * unaffected, and a number the account follows again is followed as any other.
+   * (accountDeletedNumbers) is not added again, and neither is the other number of its pair (`twins`, `pairs`). Adding
+   * by hand is unaffected, and a number the account follows again is followed as any other.
    */
   skipDeleted?: boolean;
   /**
@@ -722,12 +723,11 @@ export async function addNumbersToAccount(
   let twin = pair ? known.get(pair.earlier.normalized) ?? known.get(pair.later.normalized) ?? null : null;
   const unfollowed = numbers.flatMap(({ normalized }) => (known.has(normalized) ? [] : [normalized]));
   const deleted = skipDeleted && addNew && !twin && unfollowed.length
-    ? await service.accountDeletedNumbers(userId, unfollowed)
+    ? await service.accountDeletedNumbers(userId, [...new Set([...unfollowed, ...pairs.flat()])])
     : new Set<string>();
-  // A twin pair is one package: one of its numbers deleted is the other's too.
-  if (pair && (deleted.has(pair.earlier.normalized) || deleted.has(pair.later.normalized))) {
-    deleted.add(pair.earlier.normalized);
-    deleted.add(pair.later.normalized);
+  // A pair is one package: one of its numbers deleted is the other's too.
+  for (const both of [...pair ? [[pair.earlier.normalized, pair.later.normalized]] : [], ...pairs]) {
+    if (both.some((number) => deleted.has(number))) for (const number of both) deleted.add(number);
   }
   const contradicted = verify && addNew && unfollowed.length
     ? await service.accountContradictedNumbers(userId, unfollowed)

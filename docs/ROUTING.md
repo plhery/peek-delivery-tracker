@@ -1844,7 +1844,11 @@ within that minute. An answer without any date is neither older nor newer, so it
 not displace the parcel's dated progress either, unless it is the status alone (`summary_only`) of the network
 recognition settled on, for a brand a provider named alone, at a stage further on than the parcel's: GLS's overview of
 a Track ID, which lists no scans without the postcode, can show the parcel at a ParcelShop while the provider still
-shows the round. That files the parcel under the network and sets its stage; the provider's rows stay its history. An answer it sets aside stays in
+shows the round. That files the parcel under the network and sets its stage; the provider's rows stay its history. Nor does it
+stay aside while no provider has progress for the parcel, when the days it gives alone (Israel Post's) go past the parcel's
+rows (`daysPast`): its newest day is later than theirs, or is theirs and it ends the journey, at no earlier stage than the
+parcel's and with no day still to come. A parcel already at its end, or with another delivery carrier, takes none; a carrier
+confirmed for the number before goes on serving on the rows' newest day at the parcel's stage. An answer it sets aside stays in
 `routing.set_aside` until the carrier is asked again, so the review tells it from a carrier
 not asked: why (older, no movement, local clocks only unless the check then takes that
 answer, undated, or behind a provider's delivered or returned stage), when, how many checks

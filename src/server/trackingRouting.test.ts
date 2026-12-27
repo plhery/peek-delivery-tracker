@@ -1023,6 +1023,64 @@ describe('persistent tracking routing', () => {
       expect(again.result.routing).toMatchObject({ set_aside: { ups: { reason: 'undated', count: 2 } } });
     });
 
+    it('takes an answer of days alone that goes past the parcel only while no provider has progress', async () => {
+      const daysPast = vi.fn().mockReturnValue(true);
+      const { router, direct, universal } = setup(time, { daysPast });
+      const answer = { ...directValue(), result: { status: 'delivered', current_stage: 'delivered', last_update: null, last_update_local: '2026-09-10',
+        events: [{ local_time: '2026-09-10', description: 'Delivered', stage: 'delivered' }] } };
+      direct.mockResolvedValue(answer);
+      // A provider that shows the parcel moving serves it.
+      const served = await router.fetch(named(), false);
+      expect(served.correction).toBeUndefined();
+      expect(served.result.routing).toMatchObject({ set_aside: { ups: { reason: 'undated', count: 1 } } });
+      const setAside = (served.result.routing as JsonObject).set_aside as JsonObject;
+      for (const silent of [
+        () => universal.mockResolvedValue(preAdvice().result),
+        () => universal.mockImplementation(async (source) => { throw new NotFoundError(source); }),
+      ]) {
+        silent();
+        universal.mockClear();
+        const taken = await router.fetch(named({ set_aside: setAside }), false);
+        expect(universal).toHaveBeenCalled();
+        expect(taken).toMatchObject({ sourceCarrierId: 'ups', correction: { carrier: 'ups' },
+          result: { current_stage: 'delivered', routing: { confirmed_carrier: 'ups' } } });
+        expect(taken.result.routing).not.toHaveProperty('set_aside');
+        expect(taken.result).not.toHaveProperty('tracking_provider');
+      }
+      expect(daysPast).toHaveBeenLastCalledWith(expect.objectContaining({ sourceCarrierId: 'ups' }), false);
+      // A parcel handed to another carrier stays with it.
+      const handed = named({ set_aside: setAside });
+      const stays = await router.fetch({ ...handed, carrier_data: { ...(handed.carrier_data as JsonObject), original_carrier: 'dhl', active_tracking_carrier: 'usps' } }, false)
+        .catch((error: unknown) => error);
+      expect((stays as RoutingDeferred).routing).toMatchObject({ set_aside: { ups: { reason: 'undated', count: 2 } } });
+      // One that goes no further than the parcel stays aside.
+      daysPast.mockReturnValue(false);
+      const refused = await router.fetch(named({ set_aside: setAside }), false).catch((error: unknown) => error);
+      expect(refused).toBeInstanceOf(RoutingDeferred);
+      expect((refused as RoutingDeferred).routing).toMatchObject({ set_aside: { ups: { reason: 'undated', count: 2 } } });
+    });
+
+    it('keeps what the reader gave for the carrier confirmed before, whose days it takes once the one chosen by hand has none', async () => {
+      const daysPast = vi.fn().mockReturnValue(true);
+      const { router, direct, universal } = setup(time, { daysPast });
+      const given = { confirmed_tracking_url: 'https://example.test/track?key=1', confirmed_postcode: '75001' };
+      direct.mockImplementation(async (_parcel: JsonObject, carrier: string) => {
+        if (carrier !== 'ups') throw new NotFoundError(carrier);
+        return { ...directValue(), result: { status: 'in_transit', current_stage: 'in_transit', last_update: null, last_update_local: '2026-09-10',
+          events: [{ local_time: '2026-09-10', description: 'Sorted', stage: 'in_transit' }] } };
+      });
+      universal.mockImplementation(async (source) => { throw new NotFoundError(source); });
+      const taken = await router.fetch(parcel({ carrier: 'fedex', current_stage: 'in_transit', carrier_data: { routing: state({ configured_carrier: 'ups',
+        confirmed_carrier: 'ups', confirmed_number: 'TEST1234', last_event_at: '2026-09-09T11:00:00.000Z', ...given }) } }), false);
+      expect(direct.mock.calls.map((call) => call[1])).toEqual(['fedex', 'ups']);
+      expect(daysPast).toHaveBeenCalledWith(expect.objectContaining({ sourceCarrierId: 'ups' }), true);
+      expect(taken).toMatchObject({ sourceCarrierId: 'ups', result: { routing: { confirmed_carrier: 'ups', ...given } } });
+      // The carrier the parcel is filed under takes what its reader changes.
+      const changed = await router.fetch(parcel({ carrier: 'ups', dpd_postcode: '69001', current_stage: 'in_transit', carrier_data: { routing: state({
+        configured_carrier: 'ups', confirmed_carrier: 'ups', confirmed_number: 'TEST1234', ...given }) } }), false);
+      expect(changed.result.routing).toMatchObject({ confirmed_postcode: '69001', confirmed_tracking_url: null });
+    });
+
     it('holds the carrier against the copies in the answer of the provider that names it', async () => {
       const withoutCopies = vi.fn((watermark: number) => watermark > Date.parse('2026-09-10T11:00:00Z') ? Date.parse('2026-09-10T03:00:00Z') : watermark);
       const { router, direct, universal } = setup(time, { withoutCopies });

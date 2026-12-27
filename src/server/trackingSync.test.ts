@@ -40,6 +40,7 @@ import {
   providerEventId,
   restagedNews,
   resultHasUpdate,
+  daysPast,
   scansMissing,
   holdsTruncatedPart,
   scopedCarrier,
@@ -13471,6 +13472,124 @@ it('keeps one row for a scan its carrier dates by its day alone, however many sc
   }
   // It follows the scans of its day, and is dated by its day.
   expect(store.rows.get('brt:midnight')).toMatchObject({ occurred_at: '2026-12-15T04:10:01Z', raw_data: { local_time: '2026-12-15' } });
+});
+
+describe('a carrier that gives its scans\' days alone, for a parcel whose rows are timed', () => {
+  // Israel Post keeps the calendar day of a scan. The rows came from a provider that no longer has the parcel.
+  const now = new Date('2026-12-23T12:00:00Z');
+  const row = (time: string, stage = 'in_transit', raw: JsonObject = {}): JsonObject => ({ provider_event_id: `unknown:${time}`,
+    occurred_at: new Date(time).toISOString(), stage, description: 'On its way', raw_data: { time, universal_provider: 'Ship24', ...raw } });
+  const scan = (day: string, stage: string): JsonObject => ({ local_time: day, description: `Step of ${day}`, stage });
+  const answer = (...events: JsonObject[]) => ({ status: events[0]!.stage, current_stage: events[0]!.stage,
+    last_status_text: events[0]!.description, last_update: null, last_update_local: events[0]!.local_time, events }) as CarrierResult;
+  const routed = (result: CarrierResult): RoutedResult => ({ result, sourceCarrierId: 'israel-post', swissPostReady: false, handoffFallbackErrorType: null });
+  const past = (rows: JsonObject[], result: CarrierResult, stage = 'in_transit', confirmed = false) => daysPast(
+    { id: 'days', carrier: 'unknown', current_stage: stage, [STORED_EVENT_IDENTITIES]: rows }, routed(result), now, confirmed);
+
+  it('goes past the parcel with a scan of a later day, or with its end on the same day', () => {
+    const rows = [row('2026-12-21T10:58:00+02:00'), row('2026-12-22T10:58:00+02:00')];
+    expect(past(rows, answer(scan('2026-12-23', 'in_transit'), scan('2026-12-21', 'in_transit')))).toBe(true);
+    // Which of two scans of one day came last is not known, but nothing follows the end.
+    expect(past(rows, answer(scan('2026-12-22', 'out_for_delivery')))).toBe(false);
+    expect(past(rows, answer(scan('2026-12-22', 'delivered')))).toBe(true);
+    expect(past(rows, answer(scan('2026-12-21', 'delivered')))).toBe(false);
+    // Neither back from a stage the parcel reached, nor on to a day still to come.
+    expect(past([...rows, row('2026-12-22T12:00:00+02:00', 'out_for_delivery')], answer(scan('2026-12-23', 'in_transit')), 'out_for_delivery')).toBe(false);
+    expect(past(rows, answer(scan('2026-12-24', 'delivered'), scan('2026-12-23', 'in_transit')))).toBe(false);
+    // A parcel at its end has nothing to wait for.
+    expect(past([...rows, row('2026-12-22T12:00:00+02:00', 'delivered')], answer(scan('2026-12-23', 'delivered')), 'delivered')).toBe(false);
+  });
+
+  it('compares days on the clock the carrier\'s own start on, and a day another source gave as that day', () => {
+    // 23:30 UTC on the 22nd is the 23rd in Israel.
+    expect(past([row('2026-12-22T23:30:00Z')], answer(scan('2026-12-23', 'in_transit')))).toBe(false);
+    expect(past([row('2026-12-22T21:30:00Z')], answer(scan('2026-12-23', 'in_transit')))).toBe(true);
+    // A provider's midnight UTC stands for the day it names.
+    expect(past([row('2026-12-23T00:00:00Z')], answer(scan('2026-12-23', 'in_transit')))).toBe(false);
+    expect(past([row('2026-12-22T00:00:00Z')], answer(scan('2026-12-23', 'in_transit')))).toBe(true);
+    // A time in UTC is an instant, whatever day it reads: this one is the evening of the 22nd in Brazil.
+    expect(daysPast({ id: 'days', carrier: 'unknown', current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: [{ ...row('2026-12-23T01:30:00Z'), time: '2026-12-23T01:30:00Z' }] },
+      { ...routed(answer(scan('2026-12-22', 'delivered'))), sourceCarrierId: 'loggi' }, now)).toBe(true);
+    // Israel Post may date a scan abroad by the day there.
+    expect(past([{ ...row('2026-12-22T20:00:00Z'), time: '2026-12-23T05:00:00+09:00' }], answer(scan('2026-12-23', 'in_transit')))).toBe(false);
+    // Neither Peek's own row nor one stamped when it was seen is a scan.
+    expect(past([row('2026-12-22T10:00:00Z'), { ...row('2026-12-23T09:00:00Z', 'pending'), provider_event_id: 'app:added' },
+      { ...row('2026-12-23T09:30:00Z'), observed_without_provider_timestamp: true }], answer(scan('2026-12-23', 'in_transit')))).toBe(true);
+    // Without the rows nothing can be said.
+    expect(daysPast({ id: 'days', carrier: 'unknown', current_stage: 'in_transit' },
+      routed(answer(scan('2026-12-23', 'in_transit'))), now)).toBe(false);
+  });
+
+  it('goes on serving a carrier confirmed before while its days are level with the parcel\'s', () => {
+    const rows = [row('2026-12-22T10:58:00+02:00'), { ...row('2026-12-22T22:00:00Z'), local_time: '2026-12-23', time: '2026-12-23' }];
+    const level = answer(scan('2026-12-23', 'in_transit'));
+    expect(past(rows, level)).toBe(false);
+    expect(past(rows, level, 'in_transit', true)).toBe(true);
+    expect(past(rows, answer(scan('2026-12-22', 'in_transit')), 'in_transit', true)).toBe(false);
+    expect(past(rows, level, 'out_for_delivery', true)).toBe(false);
+    // Its round of that day does not take back the failure another source told after it.
+    const failed = [...rows, row('2026-12-23T11:00:00+02:00', 'out_for_delivery'), row('2026-12-23T13:00:00+02:00', 'exception')];
+    expect(past(failed, answer(scan('2026-12-23', 'out_for_delivery')), 'exception', true)).toBe(false);
+    const delivered = [...rows, { ...row('2026-12-22T22:00:01Z', 'delivered'), local_time: '2026-12-23', time: '2026-12-23' }];
+    expect(past(delivered, answer(scan('2026-12-23', 'delivered')), 'delivered', true)).toBe(true);
+  });
+
+  it('serves a parcel filed by hand under a carrier that refuses the number, at every check', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const store = eventStore();
+    const held = row('2026-12-22T10:58:00+02:00');
+    store.rows.set(String(held.provider_event_id), { ...held, id: 'row-0', created_at: '2026-12-22T10:00:00Z' });
+    let events = [scan('2026-12-23', 'in_transit')];
+    const adapter = { fetch: vi.fn(async (carrier: string) => { if (carrier !== 'israel-post') throw new NotFoundError(carrier); return answer(...events); }),
+      fetchUniversal: vi.fn(async (source: string) => { throw new NotFoundError(source); }) };
+    const client = { ...store.client, acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-12-23T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter as unknown as TrackingAdapter, null, () => now);
+    let parcel: JsonObject = { id: 'by-hand', user_id: 'owner', carrier: 'fedex', tracking_number: 'RR123456785IL', current_stage: 'in_transit',
+      sync_status: 'ok', carrier_data: { routing: { version: 1, configured_carrier: 'fedex', confirmed_carrier: 'israel-post', confirmed_number: 'RR123456785IL',
+        last_event_at: '2026-12-22T08:58:00.000Z' } } };
+    const check = async () => {
+      await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return [store.rows.size, parcel.sync_error ?? null];
+    };
+    expect(await check()).toEqual([2, null]);
+    expect(await check()).toEqual([2, null]);
+    events = [{ ...scan('2026-12-23', 'in_transit'), description: 'Sorted' }, ...events];
+    expect(await check()).toEqual([3, null]);
+    expect(await check()).toEqual([3, null]);
+  });
+
+  it('files the parcel under it once no provider has progress, keeps every scan and says nothing twice', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const store = eventStore();
+    const held = [row('2026-12-21T10:58:00+02:00'), row('2026-12-22T10:58:00+02:00')];
+    held.forEach((event, index) => store.rows.set(String(event.provider_event_id), { ...event, id: `row-${index}`, created_at: '2026-12-22T10:00:00Z' }));
+    const result = answer(scan('2026-12-23', 'delivered'), scan('2026-12-22', 'ready_for_pickup'), scan('2026-12-20', 'in_transit'));
+    const adapter = { fetch: vi.fn().mockResolvedValue(result), fetchUniversal: vi.fn(async (source: string) => { throw new NotFoundError(source); }) };
+    const client = { ...store.client, acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-12-23T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter as unknown as TrackingAdapter, null, () => now);
+    let parcel: JsonObject = { id: 'days', user_id: 'owner', carrier: 'unknown', tracking_number: 'RR123456785IL', current_stage: 'in_transit',
+      sync_status: 'ok', carrier_data: { routing: { version: 1, discovered_carrier: 'israel-post', last_event_at: '2026-12-22T08:58:00.000Z' } } };
+    const check = async () => {
+      await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return [...store.rows.values()].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at)))
+        .map((event) => [String(event.occurred_at).replace('.000Z', 'Z'), event.stage]);
+    };
+    const timeline = await check();
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['israel-post']);
+    expect(adapter.fetchUniversal).toHaveBeenCalled();
+    expect(parcel).toMatchObject({ carrier: 'israel-post', current_stage: 'delivered' });
+    expect((parcel.carrier_data as JsonObject).routing).not.toHaveProperty('set_aside');
+    // Each scan on its day, after the timed ones of that day.
+    expect(timeline).toEqual([['2026-12-19T22:00:00Z', 'in_transit'], ['2026-12-21T08:58:00Z', 'in_transit'],
+      ['2026-12-22T08:58:00Z', 'in_transit'], ['2026-12-22T08:58:01Z', 'ready_for_pickup'], ['2026-12-22T22:00:00Z', 'delivered']]);
+    const ids = [...store.rows.keys()];
+    expect(await check()).toEqual(timeline);
+    expect([...store.rows.keys()]).toEqual(ids);
+  });
 });
 
 describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan', () => {

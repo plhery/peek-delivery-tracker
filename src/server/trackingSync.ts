@@ -7,7 +7,7 @@ import { AMAZON_HISTORY_EXPIRED, requiresAmazonAccount } from '../lib/amazon';
 import { normalizeTrackingNumber } from '../lib/carriers';
 import { isLocale } from '../lib/locale';
 import { carrierAdapter } from './carriers';
-import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, type InstantScan } from '../lib/stages';
+import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, stepRank, type InstantScan } from '../lib/stages';
 
 import { createHash, randomUUID } from 'node:crypto';
 import { DateTime } from 'luxon';
@@ -4131,6 +4131,7 @@ export class TrackingSyncService {
             ...(this.adapter.plannedScans ? { plannedScans: (carrier: string) => this.adapter.plannedScans!(carrier) } : {}),
             withoutCopies: (watermark: number, value: RoutedResult, provider?: CarrierResult) => watermarkWithoutCopies(parcel, watermark, value, provider, now.getTime()),
             newScans: (value: RoutedResult) => scansMissing(parcel, value),
+            daysPast: (value: RoutedResult, confirmed: boolean) => daysPast(parcel, value, now, confirmed),
             holdsTruncatedPart: (value: RoutedResult) => holdsTruncatedPart(parcel, value),
             // What the carrier answered the Add sheet a moment ago stands for asking it again.
             ...(this.adapter.recognize ? { recognize: (carrier: string, number: string, context?: TrackingContext) =>
@@ -5886,6 +5887,36 @@ function unstoredScans(parcel: JsonObject, events: JsonObject[]): JsonObject[] {
   const dated = datedObservations(events, stored, shared);
   return events.filter(({ provider_event_id: id }) => typeof id === 'string' && !known.has(id) && !shared.reused.has(id)
     && !shared.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id));
+}
+
+/**
+ * Whether an answer that gives its scans' days alone (Israel Post's), on the clock their rows start on, goes past what
+ * the rows of a parcel still on its way show: its newest day is later than theirs, or is theirs and it ends the journey.
+ * Another scan of that day could come before theirs, and an answer at an earlier stage than the parcel's, or one with a
+ * day still to come, waits. A carrier `confirmed` for the number before, whose own scans the rows may be, goes on serving
+ * on their newest day at the parcel's stage. False for a parcel loaded without its rows.
+ */
+export function daysPast(parcel: JsonObject, value: RoutedResult, now: Date, confirmed = false): boolean {
+  if (!Array.isArray(parcel[STORED_EVENT_IDENTITIES])) return false;
+  const ended = (stage: unknown) => ['delivered', 'returned'].includes(String(stage));
+  const { result, sourceCarrierId } = value;
+  const stage = resultStage(result), saved = rereadStage(parcel);
+  if ((ended(saved) && !confirmed) || stepRank(stage) < stepRank(saved)) return false;
+  const zone = carrierHomeZone(sourceCarrierId, result) ?? resultTimezone(sourceCarrierId, result);
+  const dayOf = (time: number) => Number.isFinite(time) ? DateTime.fromMillis(time, { zone }).toISODate() ?? '' : '';
+  const newest = newestScanDay(result, dayOf(now.getTime()));
+  if (!newest || newestScanDay(result, '9999') !== newest) return false;
+  const shown = storedEventIdentities(parcel)
+    .filter((row) => !String(row.provider_event_id ?? '').startsWith('app:') && row.observed_without_provider_timestamp !== true)
+    // A row's day on its own clock counts too: the carrier may date a scan abroad by the day there. A time in UTC is an
+    // instant, but its midnight can stand for a day.
+    .flatMap((row) => {
+      const written = String(row.provider_time_iso ?? row.time ?? '');
+      const day = /(?:Z|[+-]00:?00)$/i.test(written) && !/[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)$/i.test(written) ? '' : /^\d{4}-\d{2}-\d{2}/.exec(written)?.[0] ?? '';
+      return scanDay(row) ?? clockDay(row) ?? [dayOf(Date.parse(String(row.occurred_at ?? ''))), day];
+    })
+    .reduce((latest, day) => day > latest ? day : latest, '');
+  return newest > shown || (newest === shown && (ended(stage) || (confirmed && stepRank(stage) === stepRank(saved))));
 }
 
 /** How far a universal provider's copy read in the wrong zone can fall from its scan: the widest gap between two zones. */

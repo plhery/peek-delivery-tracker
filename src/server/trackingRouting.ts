@@ -1317,6 +1317,11 @@ export class TrackingRouter {
     /** How many of an answer's scans the parcel's stored rows lack; undefined when they were not loaded. */
     newScans?: (value: RoutedResult) => number | undefined;
     /**
+     * Whether an answer that gives its scans' days alone goes past the parcel's stored rows, or for a carrier confirmed for
+     * the number before, says the same step on their newest day (daysPast in trackingSync.ts).
+     */
+    daysPast?: (value: RoutedResult, confirmed: boolean) => boolean;
+    /**
      * Whether the parcel's stored rows already hold the part of its history an answer listing the carrier's newest
      * scans alone leaves out (holdsTruncatedPart in trackingSync.ts); undefined when they were not loaded.
      */
@@ -1433,6 +1438,9 @@ export class TrackingRouter {
     // Carriers asked in this check whose own answer for the number moved but had only
     // local clocks: the answer, the local history it brought, and how to confirm the carrier.
     const localAnswers = new Map<string, { value: RoutedResult; history: JsonObject | undefined; confirm: () => void }>();
+    // Carriers asked in this check whose answer, set aside as undated, goes past the parcel's rows by its days (daysPast):
+    // how to take it after all.
+    const dayAnswers = new Map<string, () => RoutedResult>();
     // Carriers asked in this check whose own answer for the number was its label alone, set aside
     // as no movement: whether on local clocks, the local history it brought, and how to confirm it.
     const labelAnswers = new Map<string, { value: RoutedResult; history: JsonObject | undefined; confirm: () => void; local: boolean }>();
@@ -2140,6 +2148,32 @@ export class TrackingRouter {
             state.confirmed_postcode = typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null;
           }
         };
+        // The check takes the answer, now or once nobody else has progress: it serves the parcel, confirmed unless it is
+        // an earlier leg's.
+        const origin = originBeforeIssuer, { confirmed_tracking_url, confirmed_postcode } = state;
+        const take = (): RoutedResult => {
+          originBeforeIssuer = origin;
+          if (capturedHistory) localHistory = capturedHistory;
+          // It shows the parcel until the filed carrier has it, and is neither
+          // confirmed in its place nor reported as a detection gap.
+          if (earlierLeg(carrier, value)) return value;
+          // A probe finding the carrier its number points to is the expected
+          // outcome, not a detection gap: log it without raising an alert. The
+          // same holds when detection already names the confirming carrier. Nor is the carrier the parcel
+          // was handed to, asked again by name after the handoff's lookup of it gave no answer, nor the EMS
+          // Cooperative, which answers for the post the parcel stays under.
+          const delivers = metadata.original_carrier === declared && metadata.active_tracking_carrier === carrier;
+          if (carrier !== declared && state.confirmed_carrier !== carrier && !confirmedBefore(carrier) && !delivers
+            && !issuersItem(declared, carrier, number)) {
+            report(probe ? 'candidate_probe_confirmed'
+              : detectionExpects(number, carrier, countryHint) ? 'detected_carrier_confirmed' : 'carrier_mismatch_confirmed', carrier);
+          }
+          confirm();
+          // What the reader gave for it, which the check may have dropped since for the carrier chosen by hand.
+          if (candidate && ownInputs) Object.assign(state, { confirmed_tracking_url, confirmed_postcode });
+          state.direct_retry_at = undefined;
+          return value;
+        };
         // The partner this check's probe handed the parcel to: providers are asked for the parcel under its filed
         // carrier, whose scans they hold, with no copy of the partner's to date. The handover stands, as one dated does.
         const handedOver = !candidate && !metadata.original_carrier && value.sourceCarrierId !== carrier;
@@ -2180,6 +2214,9 @@ export class TrackingRouter {
         // files the parcel and sets its stage, and the provider's rows stay its history.
         if (candidate && !latest(value) && millis(state.last_event_at) && !summaryAhead(carrier, value)) {
           setAsideAs('undated', value);
+          // A parcel already with another delivery carrier stays with it.
+          const elsewhere = metadata.original_carrier && metadata.active_tracking_carrier !== carrier;
+          if (!elsewhere && this.options.daysPast?.(value, ownInputs)) dayAnswers.set(carrier, take);
           return null;
         }
         if (candidate && olderThanParcel(value, provider)) {
@@ -2192,24 +2229,7 @@ export class TrackingRouter {
           setAsideAs('behind_final', value);
           return null;
         }
-        if (capturedHistory) localHistory = capturedHistory;
-        // It shows the parcel until the filed carrier has it, and is neither
-        // confirmed in its place nor reported as a detection gap.
-        if (earlierLeg(carrier, value)) return value;
-        // A probe finding the carrier its number points to is the expected
-        // outcome, not a detection gap: log it without raising an alert. The
-        // same holds when detection already names the confirming carrier. Nor is the carrier the parcel
-        // was handed to, asked again by name after the handoff's lookup of it gave no answer, nor the EMS
-        // Cooperative, which answers for the post the parcel stays under.
-        const delivers = metadata.original_carrier === declared && metadata.active_tracking_carrier === carrier;
-        if (carrier !== declared && state.confirmed_carrier !== carrier && !confirmedBefore(carrier) && !delivers
-          && !issuersItem(declared, carrier, number)) {
-          report(probe ? 'candidate_probe_confirmed'
-            : detectionExpects(number, carrier, countryHint) ? 'detected_carrier_confirmed' : 'carrier_mismatch_confirmed', carrier);
-        }
-        confirm();
-        state.direct_retry_at = undefined;
-        return value;
+        return take();
       } catch (error) {
         signal?.throwIfAborted();
         // Admission paused this optional browser before any carrier contact: providers remain available.
@@ -2377,6 +2397,17 @@ export class TrackingRouter {
       localHistory = answer.history;
       state.direct_retry_at = undefined;
       return keepLocal({ value: answer.value, carrier });
+    };
+    // While no provider has progress for the parcel either, an answer without an instant whose days go past the parcel's
+    // rows serves it, as one dated later than the parcel's newest scan would (Israel Post gives its scans' days alone):
+    // set aside at every check, it would leave the parcel standing still.
+    const dayAnswer = (): RoutedResult | undefined => {
+      const [answer] = dayAnswers;
+      if (!answer) return undefined;
+      const [carrier, take] = answer;
+      clearSetAside(carrier);
+      unmarkLookups(carrier);
+      return persistResult(take(), carrier);
     };
     // A parcel filed under no carrier that nothing showed moving, in this check or before: the
     // one carrier that answered for the number with its own label alone, as recognition finds a
@@ -3211,7 +3242,7 @@ export class TrackingRouter {
         }
         state.reported_carriers_seen = [...new Set([...seen, ...value.result.reported_carriers])].slice(-20);
       }
-      const own = hasRoutingProgress(value.result) ? undefined : ownLocalAnswer() ?? labelAnswer(value.result);
+      const own = hasRoutingProgress(value.result) ? undefined : ownLocalAnswer() ?? dayAnswer() ?? labelAnswer(value.result);
       if (own) return own;
       // A provider holding just the carrier's scans, which only guesses the clock of those the
       // carrier dates by their day alone, adds nothing: a midnight it gives one can even put it
@@ -3342,7 +3373,7 @@ export class TrackingRouter {
       return persistResult(partialDirect.value, partialDirect.carrier);
     }
     if (localDirectFallback) return keepLocal(localDirectFallback);
-    const own = ownLocalAnswer() ?? labelAnswer();
+    const own = ownLocalAnswer() ?? dayAnswer() ?? labelAnswer();
     if (own) return own;
     // The carrier confirmed for an unknown parcel's number answered not found or without history,
     // and no other source answered: the confirmation goes, as when the sync leaves the parcel

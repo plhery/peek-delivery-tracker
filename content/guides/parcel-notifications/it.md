@@ -1,20 +1,20 @@
 ---
 title: Notifiche di consegna dei pacchi: scegli cosa ti dice Peek
-description: Ricevi una notifica quando il tuo pacco si muove, è in consegna o arriva, nel browser o nell'app Peek. Ogni scansione, passaggi importanti o solo la consegna.
+description: Ricevi una notifica quando il tuo pacco si muove, è in consegna o arriva, nel browser o nell'app Peek. Ogni scansione, passaggi importanti o il giorno di consegna.
 slug: notifiche-consegna-pacchi
 picture: Un telefono si illumina con una notifica di consegna, e Pip, il pacco con la faccia, suona un campanellino lì accanto.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek ti manda una notifica quando il tuo pacco ha novità, nel browser su peektracker.com o nell'app Peek su iPhone, iPad, Mac e Android. Scegli tu quanto ti dice, «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e con un account Peek può anche mandarti un'e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato.
+Peek ti manda una notifica quando il tuo pacco ha novità, nel browser su peektracker.com o nell'app Peek su iPhone, iPad, Mac e Android. Scegli tu quanto ti dice, «Ogni scansione», «Passaggi importanti» o «Il giorno di consegna», e con un account Peek può anche mandarti un'e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato.
 
 Con un account bastano tre passaggi:
 
 :::steps
 - Apri «Notifiche» | Sul sito o nelle app per iPhone, iPad e Android, il pulsante rotondo dell'account con la tua iniziale apre «Impostazioni»: in «Consegne», scegli «Notifiche». Su Mac è una scheda della finestra «Impostazioni» di Peek.
 - Attiva «Notifiche» | Così si attivano per questo browser o questo telefono. Peek lo conferma con una prima notifica, «Peek ti terrà al corrente».
-- Scegli in «Quali aggiornamenti?» | «Ogni scansione», «Passaggi importanti» o «Solo la consegna», poi «Salva preferenze». La scelta viene salvata con il tuo account, «Su tutti i tuoi dispositivi».
+- Scegli in «Quali aggiornamenti?» | «Ogni scansione», «Passaggi importanti» o «Il giorno di consegna», poi «Salva preferenze». La scelta viene salvata con il tuo account, «Su tutti i tuoi dispositivi».
 :::
 
 Peek può anche proporti un piccolo riquadro, «Ricevi aggiornamenti»: il browser o il telefono ti chiede il permesso solo quando tocchi «Attiva notifiche».
@@ -23,7 +23,7 @@ Bloccate? Le app mostrano un pulsante verso le impostazioni di sistema, come «A
 
 ## Come ricevo una notifica quando arriva il mio pacco?
 
-Attiva le notifiche come sopra: tutte e tre le scelte includono la consegna, annunciata da «È arrivato», o da «Ritirato» per un pacco ritirato in un punto di ritiro. «Solo la consegna» manda solo due passaggi: in consegna e consegnato. Sotto il titolo, una notifica indica il pacco e, se il corriere la fornisce, la sua stima di consegna. Più scansioni nuove insieme danno una sola notifica, per il passaggio più recente coperto dalla tua scelta.
+Attiva le notifiche come sopra: tutte e tre le scelte includono la consegna, annunciata da «È arrivato», o da «Ritirato» per un pacco ritirato in un punto di ritiro. «Il giorno di consegna» manda solo due passaggi: in consegna e consegnato. Sotto il titolo, una notifica indica il pacco e, se il corriere la fornisce, la sua stima di consegna. Più scansioni nuove insieme danno una sola notifica, per il passaggio più recente coperto dalla tua scelta.
 
 Quanto presto lo sai dipende da quando Peek controlla di nuovo. Con le sue parole: «Con le notifiche attive, i pacchi vengono controllati ogni ora, giorno e notte, anche ogni 10 minuti il giorno della consegna e persino ogni 2 minuti quando sono in consegna. Altrimenti, più volte al giorno, e anche ogni 10 minuti mentre li guardi.» [A che ora consegna il corriere](guide:delivery-times) e [perché il tracking non si aggiorna](guide:tracking-not-updating) spiegano meglio.
 
@@ -37,7 +37,7 @@ Fino a dieci passaggi del tracking, a seconda della tua scelta:
 | --- | --- | --- |
 | «Ogni scansione» | «Ogni nuovo evento, incluse le normali scansioni del corriere.» | Etichetta creata, preso in carico, in transito, in dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
 | «Passaggi importanti» | «Consegna, ritiro, dogana, tentativi non riusciti e resi.» | In dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
-| «Solo la consegna» | «Quando il pacco è in consegna e quando arriva.» | In consegna, consegnato |
+| «Il giorno di consegna» | «Quando il pacco è in consegna e quando arriva.» | In consegna, consegnato |
 
 Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Tornato al mittente»; gli altri usano il nome del passaggio, come «In consegna». Quando il corriere dice fino a quando il punto di ritiro tiene un pacco, «Ogni scansione» e «Passaggi importanti» aggiungono un promemoria alle 10:00 del giorno prima della scadenza: «Domani ultimo giorno per il ritiro».
 
@@ -45,7 +45,7 @@ Cosa significa ogni passaggio: [gli stati del tracking spiegati](guide:tracking-
 
 ## Posso ricevere notifiche senza un account?
 
-Sì, pacco per pacco. Sul sito, la pagina di un pacco ha un pulsante «Avvisami»: prima che il pacco si sia mosso dice «Avvisami quando si muove», e finché il corriere è ancora sconosciuto, «Avvisami quando viene trovato». In «Avvisami per», scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna», poi «Attiva». «Funziona anche con questa pagina chiusa. Si ferma quando il pacco è consegnato.» Una volta attivo, «Per ogni pacco in questo browser» dà le stesse notifiche ai pacchi che segui lì.
+Sì, pacco per pacco. Sul sito, la pagina di un pacco ha un pulsante «Avvisami»: prima che il pacco si sia mosso dice «Avvisami quando si muove», e finché il corriere è ancora sconosciuto, «Avvisami quando viene trovato». In «Avvisami per», scegli «Ogni scansione», «Passaggi importanti» o «Il giorno di consegna», poi «Attiva». «Funziona anche con questa pagina chiusa. Si ferma quando il pacco è consegnato.» Una volta attivo, «Per ogni pacco in questo browser» dà le stesse notifiche ai pacchi che segui lì.
 
 Senza account, anche le app hanno Impostazioni › «Notifiche», con le stesse tre scelte sotto «Quali aggiornamenti?», salvate sul dispositivo per ogni pacco che segue. Finché non scegli, ogni pacco ancora in viaggio riceve ogni scansione se non si era ancora mosso quando l'hai aggiunto, altrimenti i passaggi importanti. L'interruttore della pagina le spegne tutte, e la campanella di un pacco spegne le sue. L'app per iPhone chiede il permesso la prima volta che un pacco arriva sul telefono; l'app per Android ti invita con «Ricevi aggiornamenti» nell'elenco finché un pacco è in viaggio. Su Mac, è la scheda «Notifiche» della finestra «Impostazioni».
 
@@ -76,7 +76,7 @@ Sì, con un account. Nella pagina «Notifiche», in «Via e-mail», attiva «Un�
 | Per fermare | Fai così |
 | --- | --- |
 | Tutte, su un dispositivo | Disattiva «Notifiche» nella pagina «Notifiche» |
-| Quasi tutte | Scegli «Solo la consegna», poi «Salva preferenze» |
+| Quasi tutte | Scegli «Il giorno di consegna», poi «Salva preferenze» |
 | Un pacco | Tocca la sua campanella («Disattiva le notifiche del pacco»). Resta silenziato su tutti i tuoi dispositivi |
 | L'e-mail di consegna | Il suo interruttore nella pagina «Notifiche», oppure «Disattivala qui» in fondo a ogni e-mail |
 | Un pacco sul sito, senza account | «Notifiche attive» → «Disattiva» |

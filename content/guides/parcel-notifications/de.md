@@ -1,20 +1,20 @@
 ---
 title: Paketbenachrichtigungen: Wähle, was Peek dir meldet
-description: Benachrichtigungen, wenn dein Paket sich bewegt, in Zustellung geht oder ankommt, im Browser oder in der App: jeder Scan, wichtige Schritte oder nur die Zustellung.
+description: Benachrichtigungen, wenn dein Paket sich bewegt, in Zustellung geht oder ankommt, im Browser oder in der App: jeder Scan, wichtige Schritte oder nur der Zustelltag.
 slug: paket-benachrichtigungen
 picture: Ein Handy leuchtet mit einer Zustellbenachrichtigung auf, und daneben läutet Pip, das Paket mit Gesicht, eine kleine Glocke.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek schickt dir eine Benachrichtigung, wenn es Neues von deinem Paket gibt, im Browser auf peektracker.com oder in der Peek-App auf iPhone, iPad, Mac und Android. Du wählst, wie viel Peek dir meldet, „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“, und mit einem Konto kann Peek dir auch eine E-Mail schicken, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist.
+Peek schickt dir eine Benachrichtigung, wenn es Neues von deinem Paket gibt, im Browser auf peektracker.com oder in der Peek-App auf iPhone, iPad, Mac und Android. Du wählst, wie viel Peek dir meldet, „Jeden Scan“, „Wichtige Schritte“ oder „Nur am Zustelltag“, und mit einem Konto kann Peek dir auch eine E-Mail schicken, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist.
 
 Mit einem Konto geht es in drei Schritten:
 
 :::steps
 - Öffne „Mitteilungen“ | Auf der Website oder in den Apps für iPhone, iPad und Android öffnet der runde Konto-Knopf mit deinem Anfangsbuchstaben die „Einstellungen“: Wähle unter „Sendungen“ den Eintrag „Mitteilungen“. Auf dem Mac ist es ein Tab in Peeks Fenster „Einstellungen“.
 - Schalte „Mitteilungen“ ein | Damit sind sie für diesen Browser oder dieses Handy an. Peek bestätigt mit einer ersten Benachrichtigung: „Ab jetzt hörst du von Peek“.
-- Wähle unter „Welche Aktualisierungen?“ | „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“, dann „Einstellungen speichern“. Die Wahl wird mit deinem Konto gespeichert, „Auf allen deinen Geräten“.
+- Wähle unter „Welche Aktualisierungen?“ | „Jeden Scan“, „Wichtige Schritte“ oder „Nur am Zustelltag“, dann „Einstellungen speichern“. Die Wahl wird mit deinem Konto gespeichert, „Auf allen deinen Geräten“.
 :::
 
 Peek bietet dir vielleicht auch eine kleine Karte an, „Lieferupdates erhalten“: Dein Browser oder Handy fragt erst dann nach der Erlaubnis, wenn du auf „Mitteilungen aktivieren“ tippst.
@@ -23,7 +23,7 @@ Blockiert? Die Apps zeigen einen Knopf zu den Systemeinstellungen, etwa „iPhon
 
 ## Wie bekomme ich eine Benachrichtigung, wenn mein Paket ankommt?
 
-Schalte die Benachrichtigungen wie oben ein: Alle drei Optionen enthalten die Zustellung, die als „Angekommen“ gemeldet wird, oder als „Abgeholt“, wenn das Paket an einer Abholstelle abgeholt wurde. „Nur die Zustellung“ meldet nur zwei Schritte: in Zustellung und zugestellt. Unter dem Titel nennt eine Benachrichtigung das Paket und, falls der Paketdienst eine angibt, die voraussichtliche Ankunft. Mehrere neue Scans auf einmal ergeben eine einzige Benachrichtigung, für den neuesten Schritt, den deine Wahl abdeckt.
+Schalte die Benachrichtigungen wie oben ein: Alle drei Optionen enthalten die Zustellung, die als „Angekommen“ gemeldet wird, oder als „Abgeholt“, wenn das Paket an einer Abholstelle abgeholt wurde. „Nur am Zustelltag“ meldet nur zwei Schritte: in Zustellung und zugestellt. Unter dem Titel nennt eine Benachrichtigung das Paket und, falls der Paketdienst eine angibt, die voraussichtliche Ankunft. Mehrere neue Scans auf einmal ergeben eine einzige Benachrichtigung, für den neuesten Schritt, den deine Wahl abdeckt.
 
 Wie schnell du davon erfährst, hängt davon ab, wann Peek das nächste Mal nachsieht. In Peeks eigenen Worten: „Mit aktivierten Mitteilungen werden Pakete Tag und Nacht stündlich geprüft, am Zustelltag bis zu alle 10 Minuten und in der Zustellung bis zu alle 2 Minuten. Sonst alle paar Stunden und, solange du sie ansiehst, bis zu alle 10 Minuten.“ [Uhrzeit der Paketzustellung](guide:delivery-times) und [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating) erklären das genauer.
 
@@ -37,7 +37,7 @@ Bis zu zehn Sendungsschritte, je nach deiner Wahl:
 | --- | --- | --- |
 | „Jeden Scan“ | „Jedes neue Sendungsupdate, auch reguläre Scans beim Paketdienst.“ | Etikett erstellt, beim Paketdienst eingegangen, unterwegs, beim Zoll, Handlungsbedarf, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
 | „Wichtige Schritte“ | „Zustellung, Abholung, Zoll, fehlgeschlagene Zustellversuche und Rücksendungen.“ | Beim Zoll, Handlungsbedarf, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
-| „Nur die Zustellung“ | „Wenn dein Paket in Zustellung geht und wenn es ankommt.“ | In Zustellung, zugestellt |
+| „Nur am Zustelltag“ | „Wenn dein Paket in Zustellung geht und wenn es ankommt.“ | In Zustellung, zugestellt |
 
 Ein Konto, das nie gewählt hat, bekommt jeden Schritt. Sechs Schritte haben eigene Titel: „Etikett erstellt“, „Unterwegs“, „Abholbereit“, „Angekommen“, „Zustellung verpasst“ und „Wieder beim Absender“; die übrigen tragen den Namen des Schritts, etwa „In Zustellung“. Sagt der Paketdienst, wie lange die Abholstelle ein Paket aufbewahrt, kommt mit „Jeden Scan“ und „Wichtige Schritte“ um 10:00 Uhr am Tag vor dem letzten Abholtag eine Erinnerung dazu: „Morgen ist der letzte Abholtag“.
 
@@ -45,7 +45,7 @@ Was jeder Schritt bedeutet: [Sendungsstatus erklärt](guide:tracking-statuses). 
 
 ## Bekomme ich Benachrichtigungen auch ohne Konto?
 
-Ja, Paket für Paket. Auf der Website hat die Seite eines Pakets einen Knopf „Sag mir Bescheid“: Bevor sich das Paket bewegt hat, steht dort „Sag mir Bescheid, wenn sich etwas tut“, und solange der Paketdienst noch unbekannt ist, „Sag mir Bescheid, wenn es gefunden ist“. Wähle unter „Mitteilungen für“ zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“, dann „Einschalten“. Es „Funktioniert auch, wenn diese Seite geschlossen ist. Endet mit der Zustellung.“ Ist es an, gibt „Für jedes Paket in diesem Browser“ den Paketen, die du dort verfolgst, dieselben Benachrichtigungen.
+Ja, Paket für Paket. Auf der Website hat die Seite eines Pakets einen Knopf „Sag mir Bescheid“: Bevor sich das Paket bewegt hat, steht dort „Sag mir Bescheid, wenn sich etwas tut“, und solange der Paketdienst noch unbekannt ist, „Sag mir Bescheid, wenn es gefunden ist“. Wähle unter „Mitteilungen für“ zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur am Zustelltag“, dann „Einschalten“. Es „Funktioniert auch, wenn diese Seite geschlossen ist. Endet mit der Zustellung.“ Ist es an, gibt „Für jedes Paket in diesem Browser“ den Paketen, die du dort verfolgst, dieselben Benachrichtigungen.
 
 In den Apps ohne Konto bietet Einstellungen › „Mitteilungen“ unter „Welche Aktualisierungen?“ dieselben drei Möglichkeiten, gespeichert auf dem Gerät für jedes Paket, das es verfolgt. Bis du wählst, bekommt jedes Paket, das noch unterwegs ist, jeden Scan, wenn es sich beim Hinzufügen noch nicht bewegt hatte, sonst die wichtigen Schritte. Der Schalter der Seite schaltet alle ab, die Glocke eines Pakets nur seine. Die iPhone-App fragt nach der Erlaubnis, sobald zum ersten Mal ein Paket aufs Handy kommt; die Android-App lädt dich mit „Lieferupdates erhalten“ in deiner Liste ein, solange ein Paket unterwegs ist. Auf dem Mac ist es der Tab „Mitteilungen“ im Fenster „Einstellungen“.
 
@@ -76,7 +76,7 @@ Sie ist aus, bis du sie einschaltest, und gilt nie für frühere Scans oder für
 | Was du stoppen willst | So geht es |
 | --- | --- |
 | Alle auf einem Gerät | „Mitteilungen“ auf der Seite „Mitteilungen“ ausschalten |
-| Die meisten | „Nur die Zustellung“ wählen, dann „Einstellungen speichern“ |
+| Die meisten | „Nur am Zustelltag“ wählen, dann „Einstellungen speichern“ |
 | Ein Paket | Auf seine Glocke tippen („Mitteilungen für dieses Paket ausschalten“). Es ist dann auf allen deinen Geräten stumm |
 | Die Zustell-E-Mail | Ihr Schalter auf der Seite „Mitteilungen“ oder „Hier ausschalten“ unten in jeder E-Mail |
 | Ein Paket auf der Website, ohne Konto | „Mitteilungen an“ → „Ausschalten“ |

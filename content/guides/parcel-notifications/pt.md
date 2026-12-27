@@ -1,20 +1,20 @@
 ---
 title: Notificações de entrega de encomendas: escolhe os avisos
-description: Recebe uma notificação quando a encomenda se mexe, sai para entrega ou chega, no navegador ou na app Peek. Escolhe cada leitura, passos importantes ou só a entrega.
+description: Recebe uma notificação quando a encomenda se mexe, sai para entrega ou chega, no navegador ou na app Peek. Cada leitura, passos importantes ou só o dia da entrega.
 slug: notificacoes-entrega-encomendas
 picture: Um telemóvel acende-se com uma notificação de entrega, e o Pip, a encomenda com cara, toca um pequeno sino ao lado.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-O Peek envia uma notificação quando a tua encomenda tem novidades, no teu navegador em peektracker.com ou na app Peek para iPhone, iPad, Mac e Android. Tu escolhes quanto te conta, «Todos os registos», «Passos importantes» ou «Só a entrega», e com uma conta o Peek também te pode enviar um e-mail quando uma encomenda estiver pronta para levantamento, antes do último dia para a levantar e quando for entregue.
+O Peek envia uma notificação quando a tua encomenda tem novidades, no teu navegador em peektracker.com ou na app Peek para iPhone, iPad, Mac e Android. Tu escolhes quanto te conta, «Todos os registos», «Passos importantes» ou «Só no dia da entrega», e com uma conta o Peek também te pode enviar um e-mail quando uma encomenda estiver pronta para levantamento, antes do último dia para a levantar e quando for entregue.
 
 Com uma conta, são três passos:
 
 :::steps
 - Abre «Notificações» | No site ou nas apps para iPhone, iPad e Android, o botão redondo da conta, com a tua inicial, abre «Definições»: em «Entregas», escolhe «Notificações». Num Mac, é um separador da janela de definições do Peek.
 - Ativa «Notificações» | Assim ficam ativas neste navegador ou neste telemóvel. O Peek confirma com uma primeira notificação, «O Peek vai dando notícias».
-- Escolhe em «Que atualizações queres receber?» | «Todos os registos», «Passos importantes» ou «Só a entrega», e depois «Guardar preferências». A escolha fica guardada com a tua conta, «Em todos os teus dispositivos».
+- Escolhe em «Que atualizações queres receber?» | «Todos os registos», «Passos importantes» ou «Só no dia da entrega», e depois «Guardar preferências». A escolha fica guardada com a tua conta, «Em todos os teus dispositivos».
 :::
 
 O Peek também pode mostrar um pequeno cartão, «Receber atualizações de entrega»: o teu navegador ou telemóvel só pede autorização quando tocas em «Ativar notificações».
@@ -23,7 +23,7 @@ Bloqueadas? As apps mostram um botão que leva às definições do sistema, como
 
 ## Como recebo uma notificação quando a minha encomenda chega?
 
-Ativa as notificações como acima: as três opções incluem a entrega, que aparece como «Chegou», ou como «Levantada» se a encomenda foi levantada num ponto de levantamento. «Só a entrega» envia apenas dois passos: em distribuição e entregue. Por baixo do título, a notificação indica a encomenda e, se a transportadora a der, a data prevista. Várias leituras novas ao mesmo tempo dão uma só notificação, a do passo mais recente que a tua escolha cobre.
+Ativa as notificações como acima: as três opções incluem a entrega, que aparece como «Chegou», ou como «Levantada» se a encomenda foi levantada num ponto de levantamento. «Só no dia da entrega» envia apenas dois passos: em distribuição e entregue. Por baixo do título, a notificação indica a encomenda e, se a transportadora a der, a data prevista. Várias leituras novas ao mesmo tempo dão uma só notificação, a do passo mais recente que a tua escolha cobre.
 
 Quando ficas a saber depende de quando o Peek voltar a verificar. Nas suas próprias palavras: «Com as notificações ativadas, as encomendas são verificadas de hora a hora, de dia e de noite, até de 10 em 10 minutos no dia da entrega e até de 2 em 2 minutos depois de saírem para distribuição. Caso contrário, de poucas em poucas horas, e até de 10 em 10 minutos enquanto as acompanhas». [A que horas são entregues as encomendas](guide:delivery-times) e [porque é que o seguimento deixa de atualizar](guide:tracking-not-updating) explicam com mais pormenor.
 
@@ -37,7 +37,7 @@ Até dez passos do seguimento, conforme a tua escolha:
 | --- | --- | --- |
 | «Todos os registos» | «Cada novo evento, incluindo os registos habituais da transportadora.» | Etiqueta criada, aceite pela transportadora, em trânsito, na alfândega, precisa de atenção, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
 | «Passos importantes» | «Entrega, levantamento, alfândega, tentativas falhadas e devoluções.» | Na alfândega, precisa de atenção, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
-| «Só a entrega» | «Quando a encomenda sai para distribuição e quando chega.» | Em distribuição, entregue |
+| «Só no dia da entrega» | «Quando a encomenda sai para distribuição e quando chega.» | Em distribuição, entregue |
 
 Uma conta que nunca escolheu recebe todos os passos. Seis passos têm título próprio: «Etiqueta criada», «A caminho», «Pronta para levantamento», «Chegou», «Entrega falhada» e «Regressou ao remetente»; os outros usam o nome do passo, como «Em distribuição». Quando a transportadora diz até quando o ponto de levantamento guarda uma encomenda, «Todos os registos» e «Passos importantes» acrescentam um lembrete às 10:00 da véspera do último dia: «Amanhã é o último dia para levantar».
 
@@ -45,7 +45,7 @@ O que significa cada passo: [os estados do seguimento explicados](guide:tracking
 
 ## Posso receber notificações sem conta?
 
-Sim, encomenda a encomenda. No site, a página de uma encomenda tem um botão «Notificar-me»: antes de a encomenda se mexer diz «Notificar-me quando se mexer» e, enquanto a transportadora ainda não é conhecida, «Notificar-me quando for encontrada». Em «Notificar-me de», escolhe «Todos os registos», «Passos importantes» ou «Só a entrega» e depois «Ativar». Como resume o Peek: «Funciona com esta página fechada. Termina quando a encomenda for entregue». Depois de ativado, «Para todas as encomendas neste navegador» dá as mesmas notificações às encomendas que segues nesse navegador.
+Sim, encomenda a encomenda. No site, a página de uma encomenda tem um botão «Notificar-me»: antes de a encomenda se mexer diz «Notificar-me quando se mexer» e, enquanto a transportadora ainda não é conhecida, «Notificar-me quando for encontrada». Em «Notificar-me de», escolhe «Todos os registos», «Passos importantes» ou «Só no dia da entrega» e depois «Ativar». Como resume o Peek: «Funciona com esta página fechada. Termina quando a encomenda for entregue». Depois de ativado, «Para todas as encomendas neste navegador» dá as mesmas notificações às encomendas que segues nesse navegador.
 
 Sem conta, as apps também têm Definições › «Notificações», com as mesmas três opções em «Que atualizações queres receber?», guardadas no dispositivo para todas as encomendas que segue. Até escolheres, cada encomenda ainda a caminho recebe todas as leituras se ainda não se tinha mexido quando a adicionaste; caso contrário, os passos importantes. O interruptor da página desliga-as todas, e o sino de uma encomenda desliga as dela. A app para iPhone pede autorização na primeira vez que uma encomenda chega ao telemóvel; a app para Android convida-te com «Receber atualizações de entrega» na tua lista enquanto uma encomenda está a caminho. Num Mac, é o separador «Notificações» da janela de definições.
 
@@ -76,7 +76,7 @@ Está desativado até o ativares e nunca cobre leituras anteriores nem uma encom
 | Para deixar de receber | Faz isto |
 | --- | --- |
 | Todas, num dispositivo | Desativa «Notificações» na página Notificações |
-| A maioria | Escolhe «Só a entrega» e depois «Guardar preferências» |
+| A maioria | Escolhe «Só no dia da entrega» e depois «Guardar preferências» |
 | As de uma encomenda | Toca no sino dela («Desativar notificações da encomenda»). Fica silenciada em todos os teus dispositivos |
 | O e-mail de entrega | O interruptor dele na página Notificações, ou «Desativa-o aqui» no fundo de cada e-mail |
 | Uma encomenda no site, sem conta | «Notificações ativas» → «Desativar» |

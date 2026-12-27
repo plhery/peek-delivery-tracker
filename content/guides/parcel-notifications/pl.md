@@ -1,20 +1,20 @@
 ---
 title: Powiadomienia o dostawie przesyłek: wybierz, co mówi ci Peek
-description: Dostań powiadomienie, gdy przesyłka rusza, trafia do doręczenia lub dociera, w przeglądarce lub aplikacji Peek. Wybierz każdy skan, ważne etapy lub tylko doręczenie.
+description: Dostań powiadomienie, gdy przesyłka rusza, trafia do doręczenia lub dociera, w przeglądarce lub aplikacji Peek. Wybierz każdy skan, ważne etapy lub dzień doręczenia.
 slug: powiadomienia-o-dostawie-przesylek
 picture: Telefon rozświetla się powiadomieniem o dostawie, a Pip, paczka z buzią, dzwoni obok małym dzwoneczkiem.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek wysyła powiadomienie, gdy twoja przesyłka ma nowości: w przeglądarce na peektracker.com albo w aplikacji Peek na iPhone’a, iPada, Maca i Androida. Ty wybierasz, ile ci mówi: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a z kontem Peek może też wysłać ci e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie doręczona.
+Peek wysyła powiadomienie, gdy twoja przesyłka ma nowości: w przeglądarce na peektracker.com albo w aplikacji Peek na iPhone’a, iPada, Maca i Androida. Ty wybierasz, ile ci mówi: „Każdy skan”, „Ważne etapy” lub „W dniu doręczenia”, a z kontem Peek może też wysłać ci e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie doręczona.
 
 Z kontem to trzy kroki:
 
 :::steps
 - Otwórz „Powiadomienia” | Na stronie albo w aplikacjach na iPhone’a, iPada i Androida okrągły przycisk konta z twoim inicjałem otwiera „Ustawienia”: w sekcji „Dostawy” wybierz „Powiadomienia”. Na Macu to karta w oknie ustawień Peek.
 - Włącz „Powiadomienia” | Tak włączysz je w tej przeglądarce lub na tym telefonie. Peek potwierdza to pierwszym powiadomieniem: „Peek da ci znać”.
-- Wybierz w „Które aktualizacje?” | „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a potem „Zapisz ustawienia”. Wybór zapisuje się na twoim koncie, „Na wszystkich urządzeniach”.
+- Wybierz w „Które aktualizacje?” | „Każdy skan”, „Ważne etapy” lub „W dniu doręczenia”, a potem „Zapisz ustawienia”. Wybór zapisuje się na twoim koncie, „Na wszystkich urządzeniach”.
 :::
 
 Peek może też pokazać małą kartę „Otrzymuj aktualizacje dostaw”: przeglądarka lub telefon poprosi o zgodę dopiero wtedy, gdy stukniesz „Włącz powiadomienia”.
@@ -23,7 +23,7 @@ Zablokowane? Aplikacje pokazują przycisk prowadzący do ustawień systemu, np. 
 
 ## Jak dostać powiadomienie, gdy przesyłka dotrze?
 
-Włącz powiadomienia jak wyżej: wszystkie trzy opcje obejmują doręczenie, które przychodzi jako „Dotarła”, albo jako „Paczka odebrana”, gdy przesyłkę odebrano w punkcie odbioru. „Tylko doręczenie” wysyła tylko dwa etapy: w doręczeniu i dostarczona. Pod tytułem powiadomienie podaje nazwę przesyłki oraz przewidywany termin, jeśli przewoźnik go udostępnia. Kilka nowych skanów naraz daje jedno powiadomienie, o najnowszym etapie, który obejmuje twój wybór.
+Włącz powiadomienia jak wyżej: wszystkie trzy opcje obejmują doręczenie, które przychodzi jako „Dotarła”, albo jako „Paczka odebrana”, gdy przesyłkę odebrano w punkcie odbioru. „W dniu doręczenia” wysyła tylko dwa etapy: w doręczeniu i dostarczona. Pod tytułem powiadomienie podaje nazwę przesyłki oraz przewidywany termin, jeśli przewoźnik go udostępnia. Kilka nowych skanów naraz daje jedno powiadomienie, o najnowszym etapie, który obejmuje twój wybór.
 
 To, jak szybko się dowiesz, zależy od tego, kiedy Peek znów sprawdzi przesyłkę. Jak mówi sam Peek: „Przy włączonych powiadomieniach przesyłki są sprawdzane co godzinę, w dzień i w nocy; w dniu doręczenia nawet co 10 minut, a gdy są już w doręczeniu — nawet co 2 minuty. W przeciwnym razie co kilka godzin, a gdy je przeglądasz — nawet co 10 minut”. Poradniki [o której godzinie doręczane są przesyłki](guide:delivery-times) i [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) wyjaśniają to dokładniej.
 
@@ -37,7 +37,7 @@ O maksymalnie dziesięciu etapach śledzenia, zależnie od twojego wyboru:
 | --- | --- | --- |
 | „Każdy skan” | „Każde nowe zdarzenie, w tym rutynowe skany przewoźnika.” | Zarejestrowana, przyjęta przez przewoźnika, w transporcie, w urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
 | „Ważne etapy” | „Dostawa, odbiór, odprawa celna, nieudane doręczenia i zwroty.” | W urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
-| „Tylko doręczenie” | „Gdy przesyłka trafia do doręczenia i gdy dociera.” | W doręczeniu, dostarczona |
+| „W dniu doręczenia” | „Gdy przesyłka trafia do doręczenia i gdy dociera.” | W doręczeniu, dostarczona |
 
 Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „Wróciła do nadawcy”; pozostałe mają nazwę etapu, np. „W doręczeniu”. Gdy przewoźnik podaje, jak długo punkt odbioru przechowuje przesyłkę, „Każdy skan” i „Ważne etapy” dodają przypomnienie o 10:00 w przeddzień ostatniego dnia: „Jutro ostatni dzień na odbiór”.
 
@@ -45,7 +45,7 @@ Co oznacza każdy etap: [statusy śledzenia wyjaśnione](guide:tracking-statuses
 
 ## Czy mogę dostawać powiadomienia bez konta?
 
-Tak, dla każdej przesyłki osobno. W przeglądarce strona przesyłki ma przycisk „Powiadom mnie”: zanim przesyłka ruszy, brzmi on „Powiadom mnie, gdy ruszy”, a dopóki przewoźnik jest nieznany – „Powiadom mnie, gdy się znajdzie”. W sekcji „Kiedy wysyłać powiadomienia?” wybierz „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a potem „Włącz”. Jak podsumowuje Peek: „Działa, gdy ta strona jest zamknięta. Kończy się po doręczeniu przesyłki”. Po włączeniu opcja „Dla każdej przesyłki w tej przeglądarce” daje te same powiadomienia przesyłkom, które śledzisz w tej przeglądarce.
+Tak, dla każdej przesyłki osobno. W przeglądarce strona przesyłki ma przycisk „Powiadom mnie”: zanim przesyłka ruszy, brzmi on „Powiadom mnie, gdy ruszy”, a dopóki przewoźnik jest nieznany – „Powiadom mnie, gdy się znajdzie”. W sekcji „Kiedy wysyłać powiadomienia?” wybierz „Każdy skan”, „Ważne etapy” lub „W dniu doręczenia”, a potem „Włącz”. Jak podsumowuje Peek: „Działa, gdy ta strona jest zamknięta. Kończy się po doręczeniu przesyłki”. Po włączeniu opcja „Dla każdej przesyłki w tej przeglądarce” daje te same powiadomienia przesyłkom, które śledzisz w tej przeglądarce.
 
 Bez konta aplikacje też mają Ustawienia › „Powiadomienia”, z tymi samymi trzema opcjami w sekcji „Które aktualizacje?”, zapisanymi na urządzeniu dla każdej śledzonej na nim przesyłki. Dopóki nie wybierzesz, każda przesyłka, która jest jeszcze w drodze, dostaje każdy skan, jeśli w chwili dodania jeszcze nie ruszyła, a w przeciwnym razie ważne etapy. Przełącznik na tej stronie wyłącza wszystkie, a dzwonek przesyłki wyłącza jej własne. Aplikacja na iPhone’a prosi o zgodę, gdy pierwsza przesyłka trafi na telefon; aplikacja na Androida zaprasza cię na liście kartą „Otrzymuj aktualizacje dostaw”, dopóki jakaś przesyłka jest w drodze. Na Macu to karta „Powiadomienia” w oknie ustawień.
 
@@ -76,7 +76,7 @@ E-mail jest wyłączony, dopóki go nie włączysz, i nigdy nie obejmuje wcześn
 | Aby wyłączyć | Zrób tak |
 | --- | --- |
 | Wszystkie na jednym urządzeniu | Wyłącz „Powiadomienia” na stronie Powiadomienia |
-| Większość | Wybierz „Tylko doręczenie”, a potem „Zapisz ustawienia” |
+| Większość | Wybierz „W dniu doręczenia”, a potem „Zapisz ustawienia” |
 | Jedną przesyłkę | Stuknij jej dzwonek („Wyłącz powiadomienia o przesyłce”). Zostaje wyciszona na wszystkich twoich urządzeniach |
 | E-mail o doręczeniu | Jego przełącznik na stronie Powiadomienia albo „Wyłącz ją tutaj” na dole każdego e-maila |
 | Przesyłkę na stronie, bez konta | „Powiadomienia włączone” → „Wyłącz” |

@@ -1,20 +1,20 @@
 ---
 title: Notificaciones de entrega de paquetes: elige tus avisos
-description: Recibe una notificación cuando tu paquete se mueva, salga a reparto o llegue, en el navegador o la app Peek. Elige cada escaneo, pasos importantes o solo la entrega.
+description: Recibe una notificación cuando tu paquete se mueva, salga a reparto o llegue, en el navegador o la app Peek. Cada escaneo, pasos importantes o el día de la entrega.
 slug: notificaciones-entrega-paquetes
 picture: Un móvil se ilumina con una notificación de entrega, y Pip, el paquete con cara, toca una campanita a su lado.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek te envía una notificación cuando tu paquete tiene novedades, en tu navegador en peektracker.com o en la app Peek para iPhone, iPad, Mac y Android. Tú eliges cuánto te cuenta, «Cada escaneo», «Pasos importantes» o «Solo la entrega», y con una cuenta Peek también puede escribirte un correo cuando un paquete está listo para recoger, la víspera del último día de recogida y cuando se ha entregado.
+Peek te envía una notificación cuando tu paquete tiene novedades, en tu navegador en peektracker.com o en la app Peek para iPhone, iPad, Mac y Android. Tú eliges cuánto te cuenta, «Cada escaneo», «Pasos importantes» o «El día de la entrega», y con una cuenta Peek también puede escribirte un correo cuando un paquete está listo para recoger, la víspera del último día de recogida y cuando se ha entregado.
 
 Con una cuenta, son tres pasos:
 
 :::steps
 - Abre «Notificaciones» | En la web o en las apps de iPhone, iPad y Android, el botón redondo de la cuenta, con tu inicial, abre «Ajustes»: en «Entregas», elige «Notificaciones». En un Mac, es una pestaña de la ventana de ajustes de Peek.
 - Activa «Notificaciones» | Así se activan en este navegador o en este móvil. Peek lo confirma con una primera notificación, «Peek te mantendrá al tanto».
-- Elige en «¿Qué novedades quieres recibir?» | «Cada escaneo», «Pasos importantes» o «Solo la entrega», y luego «Guardar preferencias». La elección se guarda con tu cuenta, «En todos tus dispositivos».
+- Elige en «¿Qué novedades quieres recibir?» | «Cada escaneo», «Pasos importantes» o «El día de la entrega», y luego «Guardar preferencias». La elección se guarda con tu cuenta, «En todos tus dispositivos».
 :::
 
 Peek también puede mostrarte una pequeña tarjeta, «Recibir novedades de entrega»: tu navegador o tu móvil solo te pide permiso cuando tocas «Activar notificaciones».
@@ -23,7 +23,7 @@ Peek también puede mostrarte una pequeña tarjeta, «Recibir novedades de entre
 
 ## ¿Cómo recibo una notificación cuando llega mi paquete?
 
-Activa las notificaciones como se explica arriba: las tres opciones incluyen la entrega, que aparece como «Ha llegado», o como «Recogido» si el paquete se recogió en un punto de recogida. «Solo la entrega» envía solo dos pasos: en reparto y entregado. Bajo el título, la notificación nombra el paquete y, si el transportista la da, su fecha prevista. Varios escaneos nuevos a la vez dan una sola notificación, la del paso más reciente que cubre tu elección.
+Activa las notificaciones como se explica arriba: las tres opciones incluyen la entrega, que aparece como «Ha llegado», o como «Recogido» si el paquete se recogió en un punto de recogida. «El día de la entrega» envía solo dos pasos: en reparto y entregado. Bajo el título, la notificación nombra el paquete y, si el transportista la da, su fecha prevista. Varios escaneos nuevos a la vez dan una sola notificación, la del paso más reciente que cubre tu elección.
 
 Cuándo te enteras depende de cuándo vuelva a consultar Peek. En sus propias palabras: «Con las notificaciones activadas, los paquetes se consultan cada hora, de día y de noche, hasta cada 10 minutos el día de la entrega y hasta cada 2 minutos cuando están en reparto. Si no, cada pocas horas, y hasta cada 10 minutos mientras los miras». [A qué hora se entregan los paquetes](guide:delivery-times) y [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) lo explican con más detalle.
 
@@ -37,7 +37,7 @@ De hasta diez pasos del seguimiento, según lo que elijas:
 | --- | --- | --- |
 | «Cada escaneo» | «Cada novedad, incluidos los escaneos habituales del transportista.» | Etiqueta creada, admitido por el transportista, en tránsito, en aduanas, incidencia, en reparto, intento de entrega, listo para recoger, entregado, devuelto |
 | «Pasos importantes» | «Entregas, paquetes listos para recoger, aduanas, intentos fallidos y devoluciones.» | En aduanas, incidencia, en reparto, intento de entrega, listo para recoger, entregado, devuelto |
-| «Solo la entrega» | «Cuando el paquete sale a reparto y cuando llega.» | En reparto, entregado |
+| «El día de la entrega» | «Cuando el paquete sale a reparto y cuando llega.» | En reparto, entregado |
 
 Una cuenta que nunca ha elegido recibe todos los pasos. Seis pasos tienen título propio: «Etiqueta creada», «En camino», «Listo para recoger», «Ha llegado», «Entrega fallida» y «Ha vuelto al remitente»; los demás usan el nombre del paso, como «En reparto». Si el transportista dice hasta cuándo guarda el paquete el punto de recogida, «Cada escaneo» y «Pasos importantes» añaden un recordatorio a las 10:00 de la víspera: «Mañana, último día de recogida».
 
@@ -45,7 +45,7 @@ Qué significa cada paso: [los estados del seguimiento, explicados](guide:tracki
 
 ## ¿Puedo recibir notificaciones sin cuenta?
 
-Sí, paquete a paquete. En la web, la página de un paquete tiene un botón «Notificarme»: antes de que el paquete se mueva dice «Notificarme cuando se mueva» y, mientras aún no se sabe el transportista, «Notificarme cuando aparezca». En «Notificarme de», elige «Cada escaneo», «Pasos importantes» o «Solo la entrega» y luego «Activar». Peek lo resume así: «Funciona aunque esta página esté cerrada. Se detiene cuando se entrega el paquete». Una vez activado, «Para todos los paquetes de este navegador» da las mismas notificaciones a los paquetes que sigues en ese navegador.
+Sí, paquete a paquete. En la web, la página de un paquete tiene un botón «Notificarme»: antes de que el paquete se mueva dice «Notificarme cuando se mueva» y, mientras aún no se sabe el transportista, «Notificarme cuando aparezca». En «Notificarme de», elige «Cada escaneo», «Pasos importantes» o «El día de la entrega» y luego «Activar». Peek lo resume así: «Funciona aunque esta página esté cerrada. Se detiene cuando se entrega el paquete». Una vez activado, «Para todos los paquetes de este navegador» da las mismas notificaciones a los paquetes que sigues en ese navegador.
 
 Sin cuenta, las apps también tienen Ajustes › «Notificaciones», con las mismas tres opciones bajo «¿Qué novedades quieres recibir?», guardadas en el dispositivo para cada paquete que sigue. Hasta que elijas, cada paquete que sigue en camino recibe cada escaneo si aún no se había movido cuando lo añadiste, y si no, los pasos importantes. El interruptor de la página las apaga todas, y la campana de un paquete apaga las suyas. La app de iPhone pide permiso la primera vez que llega un paquete al móvil; la de Android te invita con «Recibir novedades de entrega» en tu lista mientras un paquete está en camino. En un Mac, es la pestaña «Notificaciones» de la ventana de ajustes.
 
@@ -76,7 +76,7 @@ Está desactivado hasta que lo actives, y nunca cubre escaneos anteriores ni un 
 | Para dejar de recibir | Haz esto |
 | --- | --- |
 | Todas, en un dispositivo | Desactiva «Notificaciones» en la página Notificaciones |
-| La mayoría | Elige «Solo la entrega» y luego «Guardar preferencias» |
+| La mayoría | Elige «El día de la entrega» y luego «Guardar preferencias» |
 | Las de un paquete | Toca su campana («Desactivar notificaciones del paquete»). Queda silenciado en todos tus dispositivos |
 | El correo de entrega | Su interruptor en la página Notificaciones, o «Desactívalo aquí» al pie de cada correo |
 | Un paquete en la web, sin cuenta | «Notificaciones activadas» → «Desactivar» |

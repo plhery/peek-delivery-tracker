@@ -1,20 +1,20 @@
 ---
 title: Parcel delivery notifications: choose what Peek tells you
-description: Get a notification when your parcel moves, goes out for delivery or arrives, in your browser or the Peek app. Choose every scan, important steps or delivery only.
+description: Get a notification when your parcel moves, goes out for delivery or arrives, in your browser or the Peek app. Choose every scan, important steps or the delivery day.
 slug: parcel-delivery-notifications
 picture: A phone lighting up with a delivery notification, and Pip, the parcel with a face, ringing a small bell beside it.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek sends a notification when your parcel has news, in your browser on peektracker.com or in the Peek app on iPhone, iPad, Mac and Android. You choose how much it tells you, "Every scan", "Important steps" or "Delivery only", and with an account Peek can also email you when a parcel is ready for pickup, before its last day to collect, and when it's delivered.
+Peek sends a notification when your parcel has news, in your browser on peektracker.com or in the Peek app on iPhone, iPad, Mac and Android. You choose how much it tells you, "Every scan", "Important steps" or "Delivery day only", and with an account Peek can also email you when a parcel is ready for pickup, before its last day to collect, and when it's delivered.
 
 With an account, it takes three steps:
 
 :::steps
 - Open "Notifications" | On the website or in the iPhone, iPad and Android apps, the round account button with your initial opens "Settings": under "Deliveries", choose "Notifications". On a Mac, it's a tab of Peek's Settings window.
 - Switch on "Notifications" | That turns them on for this browser or phone. Peek confirms with a first notification, "You’ll hear from Peek".
-- Choose under "Which updates?" | "Every scan", "Important steps" or "Delivery only", then "Save preferences". The choice is saved with your account, "On all your devices".
+- Choose under "Which updates?" | "Every scan", "Important steps" or "Delivery day only", then "Save preferences". The choice is saved with your account, "On all your devices".
 :::
 
 Peek may also offer a small card, "Get delivery updates": your browser or phone asks for permission only once you tap "Enable notifications".
@@ -23,7 +23,7 @@ Blocked? The apps show a button to the system's settings, such as "Open iPhone S
 
 ## How do I get a notification when my parcel arrives?
 
-Turn notifications on as above: all three choices include the delivery, which comes as "It’s arrived", or "Picked up" for a parcel collected from a pickup point. "Delivery only" sends just two steps: out for delivery, and delivered. Under the title, a notification names the parcel and, if the carrier gives one, its estimate. Several new scans at once give one notification, for the newest step your choice covers.
+Turn notifications on as above: all three choices include the delivery, which comes as "It’s arrived", or "Picked up" for a parcel collected from a pickup point. "Delivery day only" sends just two steps: out for delivery, and delivered. Under the title, a notification names the parcel and, if the carrier gives one, its estimate. Several new scans at once give one notification, for the newest step your choice covers.
 
 How soon you hear depends on when Peek next checks. In its own words: "With notifications on, parcels are checked hourly, day and night, up to every 10 minutes on delivery day and every 2 minutes once out for delivery. Otherwise, every few hours, and up to every 10 minutes while you look at them." [What time parcels get delivered](guide:delivery-times) and [why tracking stops updating](guide:tracking-not-updating) go into more detail.
 
@@ -37,7 +37,7 @@ Up to ten tracking steps, depending on your choice:
 | --- | --- | --- |
 | "Every scan" | "Every new tracking event, including routine carrier scans." | Label created, received by carrier, in transit, at customs, needs attention, out for delivery, delivery attempted, ready for pickup, delivered, returned |
 | "Important steps" | "Delivery, pickup, customs, missed attempts and returns." | At customs, needs attention, out for delivery, delivery attempted, ready for pickup, delivered, returned |
-| "Delivery only" | "When your parcel goes out for delivery and when it arrives." | Out for delivery, delivered |
+| "Delivery day only" | "When your parcel goes out for delivery and when it arrives." | Out for delivery, delivered |
 
 An account that never chose gets every step. Six steps have titles of their own: "Label created", "On its way", "Ready for pickup", "It’s arrived", "Delivery missed" and "Back with the sender"; the others use the step's name, such as "Out for delivery". When the carrier says how long the pickup point keeps a parcel, "Every scan" and "Important steps" add a reminder at 10:00 the day before its last day: "Last day to collect is tomorrow".
 
@@ -45,7 +45,7 @@ What each step means: [tracking statuses explained](guide:tracking-statuses). Af
 
 ## Can I get notifications without an account?
 
-Yes, parcel by parcel. On the website, a parcel's page has a "Notify me" button: before the parcel has moved it reads "Notify me when it moves", and while the carrier is still unknown, "Notify me when it’s found". Under "Tell me about", pick "Every scan", "Important steps" or "Delivery only", then "Turn on". It "Works while this page is closed. Stops when the parcel is delivered." Once it's on, "For every parcel in this browser" gives the parcels you track there the same notifications.
+Yes, parcel by parcel. On the website, a parcel's page has a "Notify me" button: before the parcel has moved it reads "Notify me when it moves", and while the carrier is still unknown, "Notify me when it’s found". Under "Tell me about", pick "Every scan", "Important steps" or "Delivery day only", then "Turn on". It "Works while this page is closed. Stops when the parcel is delivered." Once it's on, "For every parcel in this browser" gives the parcels you track there the same notifications.
 
 In the apps without an account, Settings › "Notifications" offers the same three choices under "Which updates?", kept on that device for every parcel it follows. Until you choose, each parcel still on its way gets every scan if it hadn't moved yet when added, otherwise the important steps. The page's switch turns them all off, and a parcel's bell turns that parcel's off. The iPhone app asks for permission the first time a parcel comes to the phone; the Android app invites you with "Get delivery updates" in your list while a parcel is on its way. On a Mac, it's the Settings window's "Notifications" tab.
 
@@ -76,7 +76,7 @@ It's off until you turn it on, and never covers earlier scans or a parcel alread
 | To stop | Do this |
 | --- | --- |
 | All of them on one device | Switch "Notifications" off on the Notifications page |
-| Most of them | Choose "Delivery only", then "Save preferences" |
+| Most of them | Choose "Delivery day only", then "Save preferences" |
 | One parcel | Tap its bell ("Turn off parcel notifications"). It's muted on all your devices |
 | The delivery email | Its switch on the Notifications page, or "Turn it off here" at the foot of each email |
 | A parcel on the website, without an account | "Notifications on" → "Turn off" |

@@ -1,20 +1,20 @@
 ---
 title: Notifications de livraison : choisis ce que Peek te signale
-description: Une notification quand ton colis bouge, part en livraison ou arrive, dans ton navigateur ou l'app Peek. Chaque scan, étapes importantes ou livraison seulement.
+description: Une notification quand ton colis bouge, part en livraison ou arrive, dans ton navigateur ou l'app Peek. Chaque scan, étapes importantes ou le jour de livraison.
 slug: notifications-livraison-colis
 picture: Un téléphone s'allume sur une notification de livraison, et Pip, le colis avec un visage, fait tinter une petite cloche à côté.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Peek t'envoie une notification quand ton colis a du nouveau, dans ton navigateur sur peektracker.com ou dans l'app Peek sur iPhone, iPad, Mac et Android. Tu choisis ce qu'il te dit, « Chaque scan », « Étapes importantes » ou « Livraison seulement », et avec un compte, Peek peut aussi t'envoyer un e-mail quand un colis est prêt à être retiré, la veille du dernier jour de retrait et quand il est livré.
+Peek t'envoie une notification quand ton colis a du nouveau, dans ton navigateur sur peektracker.com ou dans l'app Peek sur iPhone, iPad, Mac et Android. Tu choisis ce qu'il te dit, « Chaque scan », « Étapes importantes » ou « Le jour de livraison », et avec un compte, Peek peut aussi t'envoyer un e-mail quand un colis est prêt à être retiré, la veille du dernier jour de retrait et quand il est livré.
 
 Avec un compte, il suffit de trois étapes :
 
 :::steps
 - Ouvre « Notifications » | Sur le site ou dans les apps iPhone, iPad et Android, le bouton rond de ton compte, avec ton initiale, ouvre « Réglages » : sous « Livraisons », choisis « Notifications ». Sur Mac, c'est un onglet de la fenêtre « Réglages » de Peek.
 - Active « Notifications » | Elles sont alors activées pour ce navigateur ou ce téléphone. Peek confirme par une première notification, « Peek te tient au courant ».
-- Choisis sous « Quelles mises à jour ? » | « Chaque scan », « Étapes importantes » ou « Livraison seulement », puis « Enregistrer les préférences ». Ton choix est enregistré avec ton compte, « Sur tous tes appareils ».
+- Choisis sous « Quelles mises à jour ? » | « Chaque scan », « Étapes importantes » ou « Le jour de livraison », puis « Enregistrer les préférences ». Ton choix est enregistré avec ton compte, « Sur tous tes appareils ».
 :::
 
 Peek peut aussi te proposer une petite carte, « Recevoir les mises à jour » : ton navigateur ou ton téléphone ne te demande l'autorisation qu'une fois que tu touches « Activer les notifications ».
@@ -23,7 +23,7 @@ Bloquées ? Les apps affichent un bouton vers les réglages du système, comme �
 
 ## Comment être prévenu quand mon colis arrive ?
 
-Active les notifications comme ci-dessus : les trois choix incluent la livraison, annoncée par « Bien arrivé », ou par « Colis retiré » pour un colis retiré en point de retrait. « Livraison seulement » n'envoie que deux étapes : en livraison, et livré. Sous le titre, une notification nomme le colis et, si le transporteur en donne une, son estimation de livraison. Plusieurs nouveaux scans à la fois donnent une seule notification, pour l'étape la plus récente que couvre ton choix.
+Active les notifications comme ci-dessus : les trois choix incluent la livraison, annoncée par « Bien arrivé », ou par « Colis retiré » pour un colis retiré en point de retrait. « Le jour de livraison » n'envoie que deux étapes : en livraison, et livré. Sous le titre, une notification nomme le colis et, si le transporteur en donne une, son estimation de livraison. Plusieurs nouveaux scans à la fois donnent une seule notification, pour l'étape la plus récente que couvre ton choix.
 
 Le délai dépend du moment où Peek vérifie à nouveau. Selon ses propres mots : « Avec les notifications activées, les colis sont vérifiés toutes les heures, de jour comme de nuit, jusqu’à toutes les 10 minutes le jour de la livraison, et jusqu’à toutes les 2 minutes une fois en cours de livraison. Sinon, plusieurs fois par jour, et jusqu’à toutes les 10 minutes tant que tu les regardes. » [À quelle heure les colis sont livrés](guide:delivery-times) et [pourquoi le suivi ne bouge plus](guide:tracking-not-updating) donnent plus de détails.
 
@@ -37,7 +37,7 @@ Jusqu'à dix étapes du suivi, selon ton choix :
 | --- | --- | --- |
 | « Chaque scan » | « Chaque nouvel événement, y compris les scans habituels du transporteur. » | Étiquette créée, pris en charge, en transit, à la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
 | « Étapes importantes » | « Livraison, retrait, douane, tentatives de livraison échouées et retours. » | À la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
-| « Livraison seulement » | « Quand ton colis part en livraison et quand il arrive. » | En livraison, livré |
+| « Le jour de livraison » | « Quand ton colis part en livraison et quand il arrive. » | En livraison, livré |
 
 Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « De retour chez l’expéditeur » ; les autres prennent le nom de l'étape, comme « En livraison ». Quand le transporteur dit combien de temps le point de retrait garde un colis, « Chaque scan » et « Étapes importantes » ajoutent un rappel à 10 h la veille du dernier jour : « Demain, dernier jour de retrait ».
 
@@ -45,7 +45,7 @@ Ce que veut dire chaque étape : [les statuts de suivi expliqués](guide:trackin
 
 ## Peut-on recevoir des notifications sans compte ?
 
-Oui, colis par colis. Sur le site, la page d'un colis a un bouton « Préviens-moi » : avant que le colis ait bougé, il affiche « Préviens-moi quand il bouge », et tant que le transporteur est encore inconnu, « Préviens-moi quand il est trouvé ». Sous « Préviens-moi pour », choisis « Chaque scan », « Étapes importantes » ou « Livraison seulement », puis « Activer ». Cela « Fonctionne même quand cette page est fermée. S’arrête à la livraison du colis. » Une fois activé, « Pour chaque colis dans ce navigateur » donne les mêmes notifications aux colis que tu y suis.
+Oui, colis par colis. Sur le site, la page d'un colis a un bouton « Préviens-moi » : avant que le colis ait bougé, il affiche « Préviens-moi quand il bouge », et tant que le transporteur est encore inconnu, « Préviens-moi quand il est trouvé ». Sous « Préviens-moi pour », choisis « Chaque scan », « Étapes importantes » ou « Le jour de livraison », puis « Activer ». Cela « Fonctionne même quand cette page est fermée. S’arrête à la livraison du colis. » Une fois activé, « Pour chaque colis dans ce navigateur » donne les mêmes notifications aux colis que tu y suis.
 
 Sans compte, les apps ont aussi Réglages › « Notifications », avec les trois mêmes choix sous « Quelles mises à jour ? », gardés sur l'appareil pour chaque colis qu'il suit. Tant que tu n'as pas choisi, chaque colis encore en route reçoit chaque scan s'il n'avait pas encore bougé quand tu l'as ajouté, sinon les étapes importantes. L'interrupteur de la page les coupe toutes, et la cloche d'un colis coupe les siennes. L'app iPhone demande l'autorisation la première fois qu'un colis arrive sur le téléphone ; l'app Android t'invite avec « Recevoir les mises à jour » dans ta liste tant qu'un colis est en route. Sur Mac, c'est l'onglet « Notifications » de la fenêtre « Réglages ».
 
@@ -76,7 +76,7 @@ Il reste désactivé tant que tu ne l'actives pas, et ne couvre jamais les scans
 | Pour arrêter | Fais ceci |
 | --- | --- |
 | Toutes, sur un appareil | Désactive « Notifications » sur la page « Notifications » |
-| La plupart | Choisis « Livraison seulement », puis « Enregistrer les préférences » |
+| La plupart | Choisis « Le jour de livraison », puis « Enregistrer les préférences » |
 | Un colis | Touche sa cloche (« Désactiver les notifications de ce colis »). Il est mis en sourdine sur tous tes appareils |
 | L'e-mail de livraison | Son interrupteur sur la page « Notifications », ou « Désactive-le ici » en bas de chaque e-mail |
 | Un colis sur le site, sans compte | « Notifications activées » → « Désactiver » |

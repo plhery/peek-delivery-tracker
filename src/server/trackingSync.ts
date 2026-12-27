@@ -28,7 +28,7 @@ import type { StepRecord, StepRecorder } from 'universal-parcel-scraper/node';
 import { createAdapterRegistry, hostAdapterEnvironment } from './adapterRegistry';
 import { amazonAccountMessage } from './amazonGuide';
 import { normalizedLookupCountry } from './lookupCountry';
-import { preflightInputNeeded, takePreflightHistory } from './trackingPreflight';
+import { preflightInputNeeded, takePreflightHistory, takePreflightMiss } from './trackingPreflight';
 import { loadProviderCoverage, observedCoverage } from './providerCoverage';
 import { providerRefusals } from './providerRefusals';
 import { refusesNumber } from './numberRefusal';
@@ -4112,8 +4112,13 @@ export class TrackingSyncService {
             goesOn,
             universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
               () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
-            ...(checks ? { reusedUniversal: (source: UniversalSource, number: string, postcode: string | null, timezone: string | null, carrier: string | null) =>
-              checks.reuse<CarrierResult>(universalLookupKey(source, number, postcode, timezone, carrier)) } : {}),
+            reusedUniversal: (source, number, postcode, timezone, carrier) => {
+              const shared = checks?.reuse<CarrierResult>(universalLookupKey(source, number, postcode, timezone, carrier));
+              if (shared || context.trigger !== 'added') return shared;
+              // What a provider told the Add sheet a moment ago, that it has nothing for the number, stands for asking it again.
+              const miss = takePreflightMiss(source, number, postcode, timezone, carrier);
+              return miss === undefined ? undefined : Promise.reject(miss);
+            },
             health: this.client, now: this.now, refusals: providerRefusals, observed: observedCoverage,
             askedElsewhere: probeAsked, onAsk: (carrier: string) => { routerAsks.set(carrier, this.now().getTime()); },
             // Only a scheduled check leaves a carrier resting from a spell of refusals: a release's re-check reads it.

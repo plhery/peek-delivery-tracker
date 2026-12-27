@@ -14,7 +14,7 @@ import { onScreenBut, withListedParcels } from '../test/listedParcels';
 import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
-import type { UniversalTracker } from 'universal-parcel-scraper/node';
+import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { eventTimestamp, neverTellsArrival } from 'universal-parcel-scraper/app';
 import {
   CarrierTrackingAdapter,
@@ -70,6 +70,8 @@ import { lookupPostcode } from '../test/lookupPostcode';
 import { doubled, s10 } from '../test/trackingNumbers';
 import { withEventPlaces } from './eventPlaces';
 import { rememberPreflightRecognition } from './preflightRecognition';
+import { preflightTracking } from './trackingPreflight';
+import type { ProviderHealth } from './trackingRouting';
 
 // Keep the published plan configurable without changing the scraper's other exports. Poste Italiane stands for a
 // carrier that allows an hour between two lookups of a number, whatever interval the release gives it.
@@ -2269,6 +2271,37 @@ describe('TrackingSyncService', () => {
     adapter.recognize.mockClear();
     await service.syncPackage({ ...parcel, carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } });
     expect(adapter.recognize.mock.calls.map(([carrier]) => carrier)).toEqual(carriers);
+  });
+
+  it('does not ask a provider again in a parcel\'s first check for what it told the Add sheet moments ago', async () => {
+    vi.spyOn(scraper, 'recognitionCandidates').mockReturnValue([]);
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24', '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn(async (source: string) => { throw new NoHistoryError(source); }) };
+    const number = '00000000000019';
+    const sheet = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(new NoHistoryError('Ship24'));
+    const check = async (trigger: 'added' | 'scheduled') => {
+      await preflightTracking(number, client as unknown as ProviderHealth);
+      client.acquireTrackingProvider.mockClear();
+      adapter.fetchUniversal.mockClear();
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
+      await service.syncPackage({ id: `from-sheet-${trigger}`, carrier: 'unknown', tracking_number: number, current_stage: 'pending',
+        created_at: '2026-09-10T11:59:00Z', carrier_data: {} }, { trigger });
+      return { asked: adapter.fetchUniversal.mock.calls.map(([source]) => source).sort(), leased: client.acquireTrackingProvider.mock.calls.map(([source]) => source).sort(),
+        failures: client.updatePackage.mock.calls.at(-1)![1].carrier_data.routing.failures };
+    };
+    const first = await check('added');
+    expect(sheet).toHaveBeenCalledOnce();
+    expect(first.asked).toEqual(['17TRACK']);
+    expect(first.leased).toEqual(['17TRACK']);
+    // Its answer counts as this check's own: it waits as the one asked does.
+    expect(first.failures.Ship24).toEqual(first.failures['17TRACK']);
+    expect(first.failures.Ship24).toMatchObject({ kind: 'no_history' });
+    // Another check of the number, whoever's it is, asks it.
+    expect((await check('scheduled')).asked).toContain('Ship24');
   });
 
   it('still files a parcel under the carrier that told the Add sheet it knows the number', async () => {

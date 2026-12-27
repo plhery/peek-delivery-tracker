@@ -3,7 +3,7 @@ import { IndeterminateError, InputRequiredError, InvalidInputError, NotFoundErro
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { currentLookupPurpose } from './metrics';
 import type { ProviderHealth } from './trackingRouting';
-import { preflightInputNeeded, preflightTracking, takePreflightHistory } from './trackingPreflight';
+import { preflightInputNeeded, preflightTracking, takePreflightHistory, takePreflightMiss } from './trackingPreflight';
 // The host's telemetry: metrics, logs and Sentry.
 const telemetry = vi.hoisted(() => ({ step: vi.fn(), lookup: vi.fn() }));
 vi.mock('./adapterRegistry', () => ({ hostAdapterEnvironment: () => ({ recorder: telemetry }) }));
@@ -101,6 +101,27 @@ it('ends a provider\'s run of failures on its answer without history, not on a b
     expect(await preflightTracking(number, service)).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }] });
   }
   expect(service.finishTrackingProvider.mock.calls.map((call) => call[2])).toEqual(['unanswered', 'not_found']);
+});
+it('keeps a provider\'s answer that it has nothing for the number, once, for a lookup that sends the number alone', async () => {
+  vi.useFakeTimers({ now: new Date('2026-10-20T17:48:00Z'), toFake: ['Date'] });
+  const miss = new NotFoundError('Ship24');
+  const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(miss);
+  await preflightTracking('1234500062', health());
+  expect(takePreflightMiss('17TRACK', '1234500062', null)).toBeUndefined();
+  expect(takePreflightMiss('Ship24', '1234500062', '8000', null, null)).toBeUndefined();
+  expect(takePreflightMiss('Ship24', '1234500062', null, null, 'dhl')).toBeUndefined();
+  expect(takePreflightMiss('Ship24', '1234500062', null, null, null)).toBe(miss);
+  expect(takePreflightMiss('Ship24', '1234500062', null, null, null)).toBeUndefined();
+  await preflightTracking('1234500079', health());
+  vi.setSystemTime(new Date('2026-10-20T17:53:00Z'));
+  expect(takePreflightMiss('Ship24', '1234500079', null)).toBeUndefined();
+  // A provider that was busy, down or wants a postcode gave no such answer.
+  for (const [number, error] of [['1234500086', new IndeterminateError('Ship24', 'Busy')], ['1234500093', new UpstreamNetworkError('Ship24', new Error('refused'))],
+    ['9876000060', new InputRequiredError('Ship24', 'postcode')]] as const) {
+    lookup.mockRejectedValue(error);
+    await preflightTracking(number, health());
+    expect(takePreflightMiss('Ship24', number, null)).toBeUndefined();
+  }
 });
 it('asks Ship24 while the setting allows it, and nobody once it does not', async () => {
   const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(new NotFoundError('Ship24'));

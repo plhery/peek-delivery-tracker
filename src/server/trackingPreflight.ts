@@ -27,12 +27,14 @@ type KeptOutcome = PreflightOutcome & { asking?: string; endedIn?: string[] };
 type KeptAnswer = Omit<PreflightAnswer, 'providers'> & { providers: KeptOutcome[] };
 interface State {
   histories: Map<string, { at: number; result: CarrierResult }>;
+  /** The answers that a provider has nothing for the number, as the errors they came as. */
+  misses: Map<string, { at: number; error: unknown }>;
   answers: Map<string, { at: number; answer: KeptAnswer }>;
   pending: Map<string, { controller: AbortController; users: number; promise: Promise<KeptAnswer> }>;
 }
 const key = Symbol.for('peek.trackingPreflight');
 const scope = globalThis as typeof globalThis & { [key]?: State };
-const state: State = scope[key] ??= { histories: new Map(), answers: new Map(), pending: new Map() };
+const state: State = scope[key] ??= { histories: new Map(), misses: new Map(), answers: new Map(), pending: new Map() };
 let tracker: UniversalTracker | undefined;
 /** The signal that ends the provider call running in this context, when the preflight no longer waits for it. */
 const stopped = new AsyncLocalStorage<AbortSignal>();
@@ -101,6 +103,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // A reused number's earlier parcel is no history for the one being added, as on a sync.
       if (foreignHistory(result, 'unknown', new Date().toISOString(), number)) { kind = 'not_found'; return { provider, outcome: 'no_history' }; }
       remember(state.histories, `${provider}:${number}`, { at: Date.now(), result: structuredClone(result) });
+      state.misses.delete(`${provider}:${number}`);
       // A carrier whose adapter refuses the number does not identify it, as on a sync.
       const named = providerCarrier(result, number);
       identities.add(named && await refusesNumber(named, number) ? undefined : named);
@@ -124,6 +127,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // refused) keep it closed too, but they are no answer, so they end no run of failures.
       if (failure === 'not_found' || failure === 'indeterminate' || failure === 'invalid_input') {
         kind = failure === 'indeterminate' && !answeredWithoutHistory(error) ? 'unanswered' : 'not_found';
+        if (kind === 'not_found') remember(state.misses, `${provider}:${number}`, { at: Date.now(), error });
         return { provider, outcome: 'no_history' };
       }
       // The sheet's short wait ended the call, which a lookup reports as a network failure: the provider was still
@@ -191,6 +195,19 @@ export function takePreflightHistory(source: UniversalSource, number: string, po
   const key = `${source}:${number}`; const entry = state.histories.get(key);
   if (!entry || Date.now() - entry.at >= TTL_MS) return undefined;
   state.histories.delete(key); return structuredClone(entry.result);
+}
+
+/**
+ * The provider's answer to the Add sheet that it has nothing for the number, taken once: the first check of the parcel saved
+ * from the sheet would ask the same again moments later, and wait out the provider's pause after the sheet's own lookup.
+ * Undefined for a lookup that sends more than the number, or when the provider gave the sheet no answer.
+ */
+export function takePreflightMiss(source: UniversalSource, number: string, ...sent: (string | null)[]): unknown {
+  if (sent.some((value) => value)) return undefined;
+  const key = `${source}:${number}`; const entry = state.misses.get(key);
+  if (!entry) return undefined;
+  state.misses.delete(key);
+  return Date.now() - entry.at < TTL_MS ? entry.error : undefined;
 }
 
 /** The postcode request the Add preflight met for a number no carrier is known for, unless its carrier does not serve `country`. */

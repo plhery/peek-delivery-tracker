@@ -51,7 +51,8 @@ several carriers share is the exception: the first check asks those carriers fir
 recognition does without the preflight's history, the carrier that history names first. One that
 knows the number serves the parcel only when the history names no other carrier and, where both say
 where the parcel goes, the same country (`set_aside_elsewhere` otherwise); else the history does. Credentialed lookups bypass it. Browser confirmation keeps the same reuse
-policy. These caches are transient; persisted routing remains the source of retry times.
+policy. A provider that told the sheet it has nothing for the number is not asked again by that first sync either: its
+answer, kept five minutes, counts as the sync's own. These caches are transient; persisted routing remains the source of retry times.
 
 An explicit universal postcode requirement is retained separately from carrier inputs.
 The owner supplies it through the carrier editor, in the carrier's own postcode field when it

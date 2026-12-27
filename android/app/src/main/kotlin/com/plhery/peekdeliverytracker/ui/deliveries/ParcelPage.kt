@@ -568,7 +568,8 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         working = state.pageWorking(pageId), guest = state.source.isGuest, knowsPhoneDigits = state.source.knowsPhoneDigits(parcel),
         postcodeGiven = state.source.postcodeGiven(parcel), peekAiDoubt = doubt,
         onMap = { state.openMap(pageId, it) },
-        onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
+        onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) },
+        onAddDetail = { asked, carrier, focus -> state.editCarrier(pageId, carrier, focus, asked) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },
         onTrackSuggested = { state.trackSuggested(it, parcel.label) }, sameParcel = sameParcel,
         onPromptShown = { state.source.action(it) },
@@ -737,6 +738,7 @@ private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID
     TrackingNotes(
         parcel, editable = !sample && state.source.viewerLink(parcel) == null && !state.source.isFrozen(parcel), working = state.pageWorking(pageId),
         ink = PeekTheme.colors.resolve(identity.ink), onEditCarrier = { state.editCarrier(pageId, focus = it) },
+        onUpdateDetails = { state.editCarrier(pageId, focus = it, asked = "detail.updateTrackingDetails") },
         onSwitch = { carrier, focus -> state.switchCarrierOnPage(pageId, parcel, carrier, focus) },
         onDelete = if (sample) null else { focus -> state.deleteOnPage(pageId, focus) },
         onCarrierPage = { trouble, name ->

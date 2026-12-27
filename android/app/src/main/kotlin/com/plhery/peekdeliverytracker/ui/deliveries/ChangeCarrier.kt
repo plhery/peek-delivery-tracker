@@ -161,7 +161,7 @@ internal fun CarrierEditorHost(state: DeliveriesState) {
     Sheet(
         visible = visible,
         onDismiss = { state.closeCarrierEditor() },
-        paneTitle = localized("detail.changeCarrier"), id = "changeCarrier",
+        paneTitle = localized(editing.titleKey(change)), id = "changeCarrier",
         detents = listOf(SheetDetent.Medium, SheetDetent.Large),
         onClosed = {
             up = false
@@ -278,6 +278,13 @@ internal class CarrierEditorForm(
 }
 
 /**
+ * The key of the editor's title: what the button that opened it says ("Add postcode"), as long as the carrier it opened
+ * on stays chosen, otherwise "Change carrier".
+ */
+private fun CarrierEditorRequest?.titleKey(change: CarrierChange?): String =
+    this?.asked?.takeIf { change != null && change.selectedCarrier == (initialCarrier ?: change.parcel.carrier) } ?: CHANGE_CARRIER
+
+/**
  * `ChangeCarrierView`'s `NavigationStack`: the form, and the carrier picker pushed over it from the carrier's row, the
  * form going out to the left and the picker coming in from the right as the system pushes, at once under Reduce Motion.
  * The bar's ‹ and the system's back take the picker away, as a choice in it does once it has set the carrier.
@@ -328,7 +335,7 @@ private fun ChangeCarrierView(
             if (form.pushed || pickerShown) {
                 Box(Modifier.graphicsLayer { translationX = (1 - push.value) * size.width }) {
                     PushedPicker(
-                        state, change,
+                        state, change, localized(request.titleKey(change)),
                         onChoose = { carrier ->
                             val next = change.choosing(carrier, state.source.givenPostcodes)
                             if (next.selectedCarrier != change.selectedCarrier) work.dismiss(request.id)
@@ -352,8 +359,9 @@ private fun ChangeCarrierView(
 }
 
 /**
- * `ChangeCarrierView`'s `Form`: the number and what changing its carrier does; the carrier, whose row pushes the picker,
- * and how it tracks; the fields the carrier asks for, an optional postcode offered from those given before as in Add;
+ * `ChangeCarrierView`'s `Form`, titled by what opened it ([titleKey]): the number, and what changing its carrier does
+ * unless it was opened for a detail; the carrier, whose row pushes the picker, and how it tracks; the fields the carrier
+ * asks for, an optional postcode offered from those given before as in Add;
  * the postcode a provider asks for, in the carrier's own field when it has one ([CarrierChange.needsProviderPostcode]);
  * and why the change failed, brought into view where it stands under what a small phone shows, and read by TalkBack.
  * Cancel and Save in the bar, Save on only once the change is complete, and both off while it is saved. TalkBack starts
@@ -383,11 +391,13 @@ private fun ChangeCarrierForm(
         refusedQuestion = if (NumberRefusals.refuses(asked) { state.source.numberRefusal(it) }) asked else null
     }
     val refused = question != null && refusedQuestion == question
+    val title = request.titleKey(change)
+    val changes = title == CHANGE_CARRIER
     SheetPage(
-        title = localized("detail.changeCarrier"),
+        title = localized(title),
         // "Save" alone leaves the title beside it whole on a narrow phone; TalkBack says what it saves.
         confirmation = localized(if (saving) "detail.changingCarrier" else "friends.save"),
-        spokenConfirmation = if (saving) null else localized("detail.saveCarrier"),
+        spokenConfirmation = if (saving || !changes) null else localized("detail.saveCarrier"),
         onConfirm = { state.saveCarrier(request, change) },
         confirmTag = CHANGE_CARRIER_SAVE,
         confirmEnabled = change.canSave && !saving,
@@ -404,11 +414,13 @@ private fun ChangeCarrierForm(
                     style = type.style(IosTextStyle.Body, FontWeight.SemiBold, FontDesign.Monospaced).sfLines(),
                 )
             }
-            FormRowFrame(Modifier) {
-                Text(
-                    localizer.text("detail.changeCarrierDescription", mapOf("number" to number)),
-                    color = colors.secondaryText, style = type.footnote.sfLines(),
-                )
+            if (changes) {
+                FormRowFrame(Modifier) {
+                    Text(
+                        localizer.text("detail.changeCarrierDescription", mapOf("number" to number)),
+                        color = colors.secondaryText, style = type.footnote.sfLines(),
+                    )
+                }
             }
         }
         FormSection(localized("add.carrier")) {
@@ -753,10 +765,17 @@ internal fun CountryMenu(
 /**
  * The picker pushed in the editor (`NavigationLink { CarrierPickerView(...) }`), on the sheet's ground: automatic
  * detection first where the number has an automatic carrier, then the parcel's own carrier, those its number fits and
- * those used before (`pickerSections`), without tags; the stack's ‹ at the bar's leading end.
+ * those used before (`pickerSections`), without tags; the stack's ‹ at the bar's leading end, read by the form's
+ * `title`.
  */
 @Composable
-private fun PushedPicker(state: DeliveriesState, change: CarrierChange, onChoose: (CarrierId?) -> Unit, onBack: () -> Unit) {
+private fun PushedPicker(
+    state: DeliveriesState,
+    change: CarrierChange,
+    title: String,
+    onChoose: (CarrierId?) -> Unit,
+    onBack: () -> Unit,
+) {
     val localizer = LocalLocalizer.current
     val parcels = state.parcels
     val sections = remember(change.parcel, change.catalog, parcels, localizer) {
@@ -775,21 +794,20 @@ private fun PushedPicker(state: DeliveriesState, change: CarrierChange, onChoose
             onSelect = onChoose,
             onLeave = onBack,
             automatic = automatic,
-            leading = { PickerBack(onBack) },
+            leading = { PickerBack(title, onBack) },
         )
     }
 }
 
 /**
- * The stack's ‹ on its glass circle. TalkBack reads it by the form's title, "Change carrier", as VoiceOver reads UIKit's
- * back button, and goes there as the picker comes in.
+ * The stack's ‹ on its glass circle. TalkBack reads it by the form's title ([label]), as VoiceOver reads UIKit's back
+ * button, and goes there as the picker comes in.
  */
 @Composable
-private fun PickerBack(onBack: () -> Unit) {
+private fun PickerBack(label: String, onBack: () -> Unit) {
     val colors = PeekTheme.colors
     val focus = remember { AccessibilityFocus() }
     LaunchedEffect(Unit) { focus.request() }
-    val label = localized("detail.changeCarrier")
     GlassSurface(CapsuleShape, Modifier.size(BACK_SIZE), backdrop = null, behind = colors.groupedBackground) {
         Box(
             Modifier
@@ -827,6 +845,7 @@ internal const val CHANGE_CARRIER_PROVIDER_POSTCODE = "changeCarrier.providerPos
 internal const val CHANGE_CARRIER_ERROR = "changeCarrier.error"
 internal const val CHANGE_CARRIER_BACK = "changeCarrier.back"
 
+private const val CHANGE_CARRIER = "detail.changeCarrier"
 private const val PUSH_DURATION = 0.5
 /** How far the form goes left as the picker comes in, of its width, as UIKit's push moves the page under. */
 private const val PUSH_PARALLAX = 0.3f

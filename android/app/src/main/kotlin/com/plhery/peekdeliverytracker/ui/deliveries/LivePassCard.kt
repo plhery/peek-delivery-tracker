@@ -183,7 +183,8 @@ internal class PassBell(
  * any, `postcodeGiven` such a parcel whose lookup had a postcode, which its link never shows, and `working` a change
  * being saved, which the bell waits for.
  * `onMap` opens the map, TalkBack going back to the given element once it closes, `onEditCarrier` the carrier
- * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
+ * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onAddDetail`
+ * the same editor from a button that asks for a postcode, phone digits or a house number, by its words' key, `onRename`
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
  * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
  * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows,
@@ -213,6 +214,8 @@ internal fun LivePassCard(
     peekAiDoubt: String? = null,
     onMap: (AccessibilityFocus?) -> Unit,
     onEditCarrier: (initialCarrier: CarrierId?, focus: AccessibilityFocus?) -> Unit,
+    onAddDetail: (asked: String, initialCarrier: CarrierId?, focus: AccessibilityFocus?) -> Unit =
+        { _, carrier, focus -> onEditCarrier(carrier, focus) },
     onRename: (AccessibilityFocus?) -> Unit,
     onShare: (AccessibilityFocus?) -> Unit,
     modifier: Modifier = Modifier,
@@ -394,6 +397,7 @@ internal fun LivePassCard(
             val needed = parcel.carrierData?.routing?.providerInputNeeded
             if (editable && needed != null && !parcel.isArchived) {
                 val refused = parcel.providerRefusedPostcode
+                val asked = if (refused == null) "detail.inputNeededAction" else "detail.editPostcode"
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         localizer.providerRequest(needed.provider, refused),
@@ -401,10 +405,10 @@ internal fun LivePassCard(
                         style = type.footnote.sfLines(),
                     )
                     Text(
-                        localizer.text(if (refused == null) "detail.inputNeededAction" else "detail.editPostcode"),
+                        localizer.text(asked),
                         Modifier
                             .accessibilityFocus(neededFocus)
-                            .button(interactionSource = null, indication = PlainPress, role = Role.Button) { onEditCarrier(null, neededFocus) },
+                            .button(interactionSource = null, indication = PlainPress, role = Role.Button) { onAddDetail(asked, null, neededFocus) },
                         color = colors.ink,
                         style = type.footnote.sfLines(),
                     )
@@ -414,7 +418,9 @@ internal fun LivePassCard(
                 carrierPrompt(parcel, localizer, identities, language)?.let { prompt ->
                     // Counted once for each parcel it shows on, as ParcelDetailView's onAppear.
                     ShownOnce(parcel.id, prompt.shown) { onPromptShown?.invoke(it) }
-                    CarrierPrompt(prompt, ink, onTrackSuggested) { onEditCarrier(prompt.carrier, it) }
+                    CarrierPrompt(prompt, ink, onTrackSuggested) {
+                        if (prompt.asked == null) onEditCarrier(prompt.carrier, it) else onAddDetail(prompt.asked, prompt.carrier, it)
+                    }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -461,7 +467,7 @@ internal fun LivePassCard(
                     ),
                     localizer.text("detail.editPostcode").takeIf { parcel.archivedAt == null && editable },
                     Modifier.testTag(PAGE_POSTCODE),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.editPostcode", null, it) }
             }
             if (editable && parcel.asksPickupPostcode(identities.catalog)) {
                 // Counted as the website counts it: among a lookup's postcode asks without an account.
@@ -472,19 +478,19 @@ internal fun LivePassCard(
                     localizer.text("detail.postcodeNamesPickup", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.inputNeededAction"),
                     Modifier.testTag(PAGE_POSTCODE_MORE),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.inputNeededAction", null, it) }
             } else if (editable && parcel.showsMoreWithPostcode(identities.catalog, postcodeGiven)) {
                 PostcodeNote(
                     localizer.text("detail.postcodeShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.inputNeededAction"),
                     Modifier.testTag(PAGE_POSTCODE_MORE),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.inputNeededAction", null, it) }
             } else if (editable && parcel.showsMoreWithPhoneDigits(identities.catalog, knowsInputs = knowsPhoneDigits, postcodeGiven)) {
                 PostcodeNote(
                     localizer.text("detail.phoneDigitsShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.phoneDigitsAction"),
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.phoneDigitsAction", null, it) }
             }
             // The phone digits its carrier refused, for its owner to check.
             val digits = if (editable && parcel.isActive) parcel.refusedPhoneDigits else null
@@ -494,7 +500,7 @@ internal fun LivePassCard(
                     localizer.text("detail.phoneDigitsRefused", mapOf("carrier" to identities.displayName(parcel.carrier, language), "digits" to digits)),
                     localizer.text("detail.editPhoneDigits"),
                     Modifier.testTag(PAGE_PHONE_DIGITS_REFUSED),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.editPhoneDigits", null, it) }
             }
             // Its carrier shows it only with the house number of the delivery address, which its owner can add.
             if (editable && parcel.asksHouseNumber(identities.catalog, linked = guest)) {
@@ -503,7 +509,7 @@ internal fun LivePassCard(
                     localizer.text("detail.houseNumberAsked", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.houseNumberAction"),
                     Modifier.testTag(PAGE_HOUSE_NUMBER),
-                ) { onEditCarrier(null, it) }
+                ) { onAddDetail("detail.houseNumberAction", null, it) }
             }
             // A carrier that wrote its route ahead: that it posts a schedule, and once Peek stopped checking the parcel
             // on its own, that too.
@@ -893,6 +899,8 @@ internal class CarrierPromptCopy(
     val text: String,
     val action: String?,
     val carrier: CarrierId? = null,
+    /** The key of [action] where it asks for a detail, a postcode or phone digits, rather than for the carrier. */
+    val asked: String? = null,
     /** The number a mistyped one's note suggests, and the button that adds it. */
     val suggestion: Pair<String, String>? = null,
     /** The action counted as the note shows, never with the number: a shop's order number's, by shop, or the Shein package number's. */
@@ -914,16 +922,16 @@ internal fun carrierPrompt(
 ): CarrierPromptCopy? {
     fun named(key: String, carrier: CarrierId) =
         localizer.text(key, mapOf("carrier" to identities.displayName(carrier, language)))
-    val action = localizer.text("detail.inputNeededAction")
+    fun asking(key: String, carrier: CarrierId, asked: String = "detail.inputNeededAction") =
+        CarrierPromptCopy(named(key, carrier), localizer.text(asked), carrier, asked)
     parcel.inputNeededPrompt?.let {
-        val key = if (it.carrier == parcel.carrier) "detail.carrierInputNeeded" else "detail.inputNeeded"
-        return CarrierPromptCopy(named(key, it.carrier), action, it.carrier)
+        return asking(if (it.carrier == parcel.carrier) "detail.carrierInputNeeded" else "detail.inputNeeded", it.carrier)
     }
     parcel.inputSuggestedPrompt?.takeIf { parcel.carrierAsk == null }?.let {
         if (it.field == CarrierInputSuggestedField.PhoneDigits) {
-            return CarrierPromptCopy(named("detail.phoneDigitsSuggested", it.carrier), localizer.text("detail.phoneDigitsAction"), it.carrier)
+            return asking("detail.phoneDigitsSuggested", it.carrier, "detail.phoneDigitsAction")
         }
-        return CarrierPromptCopy(named("detail.inputSuggested", it.carrier), action, it.carrier)
+        return asking("detail.inputSuggested", it.carrier)
     }
     val shape = parcel.nonTrackingShape ?: return null
     val suggestion = (shape as? NonTrackingShape.Mistyped)?.suggestion

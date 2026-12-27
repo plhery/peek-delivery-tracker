@@ -245,7 +245,7 @@ struct ParcelDetailView: View {
         }
         .sheet(item: $carrierEditor) { request in
             if let parcel {
-                ChangeCarrierView(parcel: parcel, initialCarrier: request.initialCarrier) { postcodeKeptFor = $0 }
+                ChangeCarrierView(parcel: parcel, initialCarrier: request.initialCarrier, asked: request.asked) { postcodeKeptFor = $0 }
                     .environmentObject(store)
                     .environmentObject(localizer)
             }
@@ -553,11 +553,10 @@ struct ParcelDetailView: View {
                     }
                     if editable, let needed = parcel.carrierData?.routing?.providerInputNeeded, !parcel.isArchived {
                         let refused = parcel.providerRefusedPostcode
+                        let asked = refused == nil ? "detail.inputNeededAction" : "detail.editPostcode"
                         VStack(alignment: .leading, spacing: 8) {
                             Text(localizer.providerRequest(needed.provider, refused: refused))
-                            Button(localizer.text(refused == nil ? "detail.inputNeededAction" : "detail.editPostcode")) {
-                                carrierEditor = CarrierEditorRequest()
-                            }
+                            Button(localizer.text(asked)) { carrierEditor = CarrierEditorRequest(asked: asked) }
                         }.font(.footnote)
                     }
                     if editable {
@@ -618,7 +617,7 @@ struct ParcelDetailView: View {
                                 .font(.caption).foregroundStyle(Brand.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
                             if parcel.archivedAt == nil, editable {
-                                Button(localizer.text("detail.editPostcode")) { carrierEditor = CarrierEditorRequest() }
+                                Button(localizer.text("detail.editPostcode")) { carrierEditor = CarrierEditorRequest(asked: "detail.editPostcode") }
                                     .font(.caption.weight(.semibold))
                             }
                         }
@@ -630,7 +629,9 @@ struct ParcelDetailView: View {
                                                 ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
                                 .font(.caption).foregroundStyle(Brand.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
-                            Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
+                            Button(localizer.text("detail.inputNeededAction")) {
+                                carrierEditor = CarrierEditorRequest(asked: "detail.inputNeededAction")
+                            }
                                 .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.leading)
                         }
@@ -647,7 +648,9 @@ struct ParcelDetailView: View {
                                                 ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
                                 .font(.caption).foregroundStyle(Brand.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
-                            Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
+                            Button(localizer.text("detail.phoneDigitsAction")) {
+                                carrierEditor = CarrierEditorRequest(asked: "detail.phoneDigitsAction")
+                            }
                                 .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.leading)
                         }
@@ -655,12 +658,12 @@ struct ParcelDetailView: View {
                     if let refusedDigits {
                         RefusedDigitsNote(carrier: catalog.info(for: parcel.carrier, language: localizer.language).displayName,
                                           digits: refusedDigits) {
-                            carrierEditor = CarrierEditorRequest()
+                            carrierEditor = CarrierEditorRequest(asked: "detail.editPhoneDigits")
                         }
                     }
                     if asksHouseNumber {
                         HouseNumberAsk(carrier: catalog.info(for: parcel.carrier, language: localizer.language).displayName) {
-                            carrierEditor = CarrierEditorRequest()
+                            carrierEditor = CarrierEditorRequest(asked: "detail.houseNumberAction")
                         }
                     }
                     // Its shop's site no longer read, and only this phone's reads follow it: why, and the way to read it again.
@@ -974,7 +977,9 @@ struct ParcelDetailView: View {
                         .font(.footnote).foregroundStyle(Brand.warning)
                     if editable, ["carrier:input_required", "carrier:invalid_input"].contains(error), parcel.activeTrackingCarrier == parcel.carrier,
                        !catalog.requirements(for: parcel.carrier, trackingNumber: parcel.trackingNumber).isEmpty {
-                        Button(localizer.text("detail.updateTrackingDetails")) { carrierEditor = CarrierEditorRequest() }
+                        Button(localizer.text("detail.updateTrackingDetails")) {
+                            carrierEditor = CarrierEditorRequest(asked: "detail.updateTrackingDetails")
+                        }
                             .font(.footnote).foregroundStyle(branding.ink)
                     }
                     if editable, let claiming {
@@ -1013,7 +1018,7 @@ struct ParcelDetailView: View {
             .font(.footnote)
             .fixedSize(horizontal: false, vertical: true)
             Button {
-                carrierEditor = CarrierEditorRequest(initialCarrier: carrier)
+                carrierEditor = CarrierEditorRequest(initialCarrier: carrier, asked: action)
             } label: {
                 Text(localizer.text(action))
                     .font(.footnote.weight(.semibold))
@@ -1887,6 +1892,9 @@ struct ChangeCarrierView: View {
     let parcel: Parcel
     /// Told the carrier once the sheet closes on a postcode it couldn't be asked about, which is kept.
     private let onPostcodeKept: (CarrierID) -> Void
+    /// The carrier it opened on, and what the button that opened it says where it asked for a detail, a postcode say.
+    private let openedOn: CarrierID
+    private let asked: String?
 
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
@@ -1918,11 +1926,15 @@ struct ChangeCarrierView: View {
     private static let errorPlace = "change-carrier-error"
 
     /// `initialCarrier` preselects a carrier, such as one that recognized the number and needs a postcode, or one the
-    /// number points to that shows it only with a phone's last 4 digits: its field shows.
-    init(parcel: Parcel, initialCarrier: CarrierID? = nil, onPostcodeKept: @escaping (CarrierID) -> Void = { _ in }) {
+    /// number points to that shows it only with a phone's last 4 digits: its field shows. `asked` is the key of the
+    /// title, the words of the button that opened it, where that isn't "Change carrier".
+    init(parcel: Parcel, initialCarrier: CarrierID? = nil, asked: String? = nil,
+         onPostcodeKept: @escaping (CarrierID) -> Void = { _ in }) {
         self.parcel = parcel
         self.onPostcodeKept = onPostcodeKept
+        self.asked = asked
         let carrier = initialCarrier ?? parcel.carrier
+        openedOn = carrier
         let unfiled = parcel.carrier == .unknown || parcel.carrier == .internationalPost
         _chosenCarrier = State(initialValue: unfiled && carrier == parcel.carrier
             && !CarrierCatalog.shared.isAmazonTrackingNumber(parcel.trackingNumber) ? nil : carrier)
@@ -1938,11 +1950,13 @@ struct ChangeCarrierView: View {
                 Section {
                     Text(CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier))
                         .font(.system(.body, design: .monospaced, weight: .semibold))
-                    Text(localizer.text("detail.changeCarrierDescription", [
-                        "number": CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier),
-                    ]))
-                    .font(.footnote)
-                    .foregroundStyle(Brand.secondaryText)
+                    if askedNow == nil {
+                        Text(localizer.text("detail.changeCarrierDescription", [
+                            "number": CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier),
+                        ]))
+                        .font(.footnote)
+                        .foregroundStyle(Brand.secondaryText)
+                    }
                 }
 
                 Section {
@@ -2032,16 +2046,16 @@ struct ChangeCarrierView: View {
                 Task { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { scroller.scrollTo(Self.errorPlace, anchor: .bottom) } }
             }
             }
-            .navigationTitle(localizer.text("detail.changeCarrier"))
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             #if os(iOS)
             // Between two long buttons the title takes two lines rather than being cut off.
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     ViewThatFits(in: .horizontal) {
-                        Text(localizer.text("detail.changeCarrier")).font(.headline).lineLimit(1)
-                        Text(localizer.text("detail.changeCarrier")).font(.subheadline.weight(.semibold)).lineLimit(1)
-                        Text(localizer.text("detail.changeCarrier")).font(.footnote.weight(.semibold))
+                        Text(title).font(.headline).lineLimit(1)
+                        Text(title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        Text(title).font(.footnote.weight(.semibold))
                             .multilineTextAlignment(.center).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityAddTraits(.isHeader)
@@ -2060,7 +2074,7 @@ struct ChangeCarrierView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     // "Save" alone leaves the title beside it whole on a narrow phone; VoiceOver says what it saves.
-                    let saves = localizer.text(saving ? "detail.changingCarrier" : "detail.saveCarrier")
+                    let saves = localizer.text(saving ? "detail.changingCarrier" : askedNow == nil ? "detail.saveCarrier" : "friends.save")
                     let short = saving ? saves : localizer.text("friends.save")
                     Button(short) { save() }
                         .fontWeight(.semibold)
@@ -2121,6 +2135,11 @@ struct ChangeCarrierView: View {
 
     /// The carrier the change files the parcel under.
     private var selectedCarrier: CarrierID { chosenCarrier ?? automaticCarrier ?? parcel.carrier }
+
+    /// What it was opened for, as long as the carrier it opened on stays chosen.
+    private var askedNow: String? { selectedCarrier == openedOn ? asked : nil }
+
+    private var title: String { localizer.text(askedNow ?? "detail.changeCarrier") }
 
     private var carrierName: String {
         automatic ? localizer.text("add.detect") : catalog.info(for: selectedCarrier, language: localizer.language).displayName
@@ -2744,6 +2763,8 @@ private struct EqualWidthRow: Layout {
 private struct CarrierEditorRequest: Identifiable {
     let id = UUID()
     var initialCarrier: CarrierID?
+    /// The key of what the button that opened it says, where it asks for a detail rather than another carrier.
+    var asked: String?
 }
 
 private struct JournalDay: Identifiable {

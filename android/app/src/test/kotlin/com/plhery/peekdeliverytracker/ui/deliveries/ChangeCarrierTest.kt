@@ -1145,6 +1145,37 @@ class ChangeCarrierTest {
         }
     }
 
+    /** Opened by "Add postcode", the editor is called that and says nothing of a new carrier, until one is picked. */
+    @Test
+    fun theEditorIsNamedAfterTheButtonThatOpenedItUntilAnotherCarrierIsPicked() {
+        val asked = lamp.copy(
+            carrierData = CarrierData(routing = CarrierDataRouting(inputNeeded = CarrierInputNeeded(CarrierId.Dpd, CarrierInputNeededField.DpdPostcode))),
+        )
+        val changes = hasText("Your tracking history is kept while Peek checks the new carrier.", substring = true)
+        show(listOf(asked, chair, kettle, boots), session = AuthenticationState.Welcome)
+        compose.openCard(asked.label)
+        settle()
+        compose.onNode(hasText("Add postcode") and hasClickAction() and hasAnyAncestor(hasTestTag(PAGE_PROMPT))).performClick()
+        settle()
+        compose.onNode(isHeading() and hasText("Add postcode")).assertExists()
+        compose.onNode(changes).assertDoesNotExist()
+        assertEquals(null, node(CHANGE_CARRIER_SAVE).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription))
+        val request = checkNotNull(deliveries.carrierEditor)
+        assertEquals(request, CarrierEditorRequest.from(request.saved))
+        // As a window left before the editor had such a title kept it.
+        assertEquals(request.copy(asked = null), CarrierEditorRequest.from(request.saved.substringBeforeLast(" ")))
+
+        pushPicker()
+        node(CHANGE_CARRIER_BACK).assertContentDescriptionEquals("Add postcode")
+        pick(CarrierId.GlsCh)
+        compose.onNode(isHeading() and hasText("Change carrier")).assertExists()
+        compose.onNode(changes).assertExists()
+        node(CHANGE_CARRIER_SAVE).assertContentDescriptionEquals("Save carrier")
+        pushPicker()
+        pick(CarrierId.Dpd)
+        compose.onNode(isHeading() and hasText("Add postcode")).assertExists()
+    }
+
     @Test
     fun talkBackGoesBackToThePromptThatOpenedTheEditor() {
         val asked = lamp.copy(

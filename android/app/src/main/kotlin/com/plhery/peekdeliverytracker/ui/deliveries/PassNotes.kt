@@ -406,8 +406,9 @@ internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modif
  * Nothing for a check that lacked the house number the page asks for above ([asksHouseNumber], [guest] a parcel followed
  * without an account), nor for one whose phone digits the page says the carrier refused ([refusedPhoneDigits]).
  *
- * The carrier's changes open the editor (`onEditCarrier`), the switch moves the parcel or opens it, and Delete asks
- * first, as the ••• menu's does, TalkBack coming back to the button that did.
+ * The carrier's changes open the editor (`onEditCarrier`), as "Update tracking details" does (`onUpdateDetails`), the
+ * switch moves the parcel or opens it, and Delete asks first, as the ••• menu's does, TalkBack coming back to the button
+ * that did.
  */
 @Composable
 internal fun TrackingNotes(
@@ -417,6 +418,7 @@ internal fun TrackingNotes(
     ink: Color,
     onEditCarrier: (AccessibilityFocus) -> Unit,
     onSwitch: (CarrierId, AccessibilityFocus) -> Unit,
+    onUpdateDetails: (AccessibilityFocus) -> Unit = onEditCarrier,
     onDelete: ((AccessibilityFocus) -> Unit)? = null,
     onCarrierPage: (CarrierTrouble, String) -> Unit = { _, _ -> },
     action: (String) -> Unit = {},
@@ -495,7 +497,7 @@ internal fun TrackingNotes(
         style = type.footnote.sfLines(),
     )
     if (editable && error in INPUT_ERRORS && active == parcel.carrier && catalog.requirements(parcel.carrier, parcel.trackingNumber).isNotEmpty()) {
-        NoteButton(localizer.text("detail.updateTrackingDetails"), ink, action = onEditCarrier)
+        NoteButton(localizer.text("detail.updateTrackingDetails"), ink, action = onUpdateDetails)
     }
     if (editable && claiming != null) {
         NoteButton(

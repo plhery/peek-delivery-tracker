@@ -11,6 +11,7 @@ import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { resetShownToday } from '../lib/shownToday';
 import { localizedCalendarDateTime } from '../lib/format';
 import { withoutPages } from '../test/carrierHelp';
+import { pickCarrier } from '../test/carrierPicker';
 import type { ParcelWithEvents } from '../types';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
@@ -532,6 +533,23 @@ describe('shipment details', () => {
     expect(screen.queryByText(/didn’t accept postcode/)).not.toBeInTheDocument();
   });
 
+  it('calls the sheet what its button says until another carrier is picked', async () => {
+    const user = userEvent.setup();
+    show({ carrier: 'dpd', trackingNumber: '06080000000002', lastSyncedAt: '2026-10-20T08:00:00Z' });
+    await user.click(screen.getByRole('button', { name: 'Add postcode' }));
+    const sheet = screen.getByRole('dialog', { name: 'Add postcode' });
+    expect(within(sheet).queryByText(/tracking history is kept/)).not.toBeInTheDocument();
+    expect(within(sheet).getByRole('button', { name: 'Save' })).toBeInTheDocument();
+    await pickCarrier(user, within(sheet).getByRole('button', { name: /^Carrier / }), 'DPD Germany');
+    expect(sheet).toHaveAccessibleName('Change carrier');
+    expect(within(sheet).getByText(/tracking history is kept/)).toBeInTheDocument();
+    expect(within(sheet).getByRole('button', { name: 'Save carrier' })).toBeInTheDocument();
+    // Opened again from the carrier's mark, it is the change of carrier it always was.
+    await user.click(within(sheet).getByRole('button', { name: 'Cancel' }));
+    await user.click(screen.getByRole('button', { name: /^Change carrier from DPD Switzerland/ }));
+    expect(screen.getByRole('dialog', { name: 'Change carrier' })).toBeInTheDocument();
+  });
+
   it('asks for the postcode a checked parcel’s carrier shows more with', async () => {
     const view = show({ carrier: 'dpd', trackingNumber: '06080000000002', lastSyncedAt: '2026-10-20T08:00:00Z' });
     expect(screen.getByText(/DPD Switzerland shows more with the delivery postcode\./)).toBeInTheDocument();
@@ -615,7 +633,7 @@ describe('shipment details', () => {
     expect(screen.queryByText(/More information is needed/)).not.toBeInTheDocument();
     expect(tracked.mock.calls.filter(([action]) => action === 'phone-digits-refused-shown')).toEqual([['phone-digits-refused-shown']]);
     await userEvent.click(screen.getByRole('button', { name: 'Edit the digits' }));
-    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    const sheet = screen.getByRole('dialog', { name: 'Edit the digits' });
     expect(within(sheet).getByRole('textbox', { name: /^Last 4 digits/ })).toHaveValue('0123');
     view.unmount();
     // Digits it only asks for, or a parcel archived, say nothing of the kind.
@@ -632,7 +650,7 @@ describe('shipment details', () => {
     const view = show(without);
     expect(screen.getByText(words)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Add the digits' }));
-    expect(within(screen.getByRole('dialog', { name: 'Change carrier' })).getByRole('textbox', { name: /^Last 4 digits/ })).toHaveValue('');
+    expect(within(screen.getByRole('dialog', { name: 'Add the digits' })).getByRole('textbox', { name: /^Last 4 digits/ })).toHaveValue('');
     expect(tracked.mock.calls.filter(([action]) => action.startsWith('phone-digits'))).toEqual([['phone-digits-more-shown']]);
     view.unmount();
     show({ ...without, phoneDigits: '0123' });
@@ -645,7 +663,7 @@ describe('shipment details', () => {
     expect(screen.getByText('Ship24 didn’t find this parcel with postcode 1234 AB.')).toBeInTheDocument();
     expect(screen.queryByText(/needs the delivery postcode/)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Edit postcode' }));
-    const sheet = screen.getByRole('dialog', { name: 'Change carrier' });
+    const sheet = screen.getByRole('dialog', { name: 'Edit postcode' });
     expect(within(sheet).getByRole('textbox', { name: /^Delivery postcode/ })).toHaveValue('1234 AB');
     view.unmount();
     // A request the parcel held no postcode for asks for one.
@@ -705,7 +723,7 @@ describe('shipment details', () => {
     expect(postcode).toHaveAttribute('placeholder', '1000');
     await user.type(postcode, '1000');
     expect(postcode).toBeValid();
-    await user.click(screen.getByRole('button', { name: 'Save carrier' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(onChangeCarrier).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'spring-gds' }),
       expect.objectContaining({ carrier: 'spring-gds', dpdPostcode: '1000', dpdPostcodeCountry: 'BE' }));
     // A Dutch one goes without a country, as it always has.

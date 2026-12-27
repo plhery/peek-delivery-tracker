@@ -1316,6 +1316,7 @@ class PassNotesTest {
         button("Update tracking details").performScrollTo().performClick()
         settle()
         assertEquals(kit to null, editor())
+        assertEquals("detail.updateTrackingDetails", deliveries.carrierEditor?.asked)
         cancelEditor()
 
         compose.runOnUiThread { source.parcels.value = demo("Trail weekend kit") { it.failing("carrier:invalid_input") } }

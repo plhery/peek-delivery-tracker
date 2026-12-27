@@ -22,7 +22,7 @@ import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample } from '.
 import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
 import { parcelRequirements, waitsForPickupPostcode } from '../lib/pickupPostcode';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
-import { useI18n } from '../i18n';
+import { type MessageKey, useI18n } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
 import { useNumberRefusal } from '../lib/numberRefusal';
 import { ownCarrierRefusedDigits, providerRequestText } from '../lib/parcelStatus';
@@ -40,6 +40,7 @@ import { RequirementHelp } from './RequirementHelp';
 export function ChangeCarrierSheet({
   parcel,
   initialCarrier = parcel.carrier,
+  asked,
   usedCarriers = [],
   postcodes = [],
   onChange,
@@ -48,6 +49,9 @@ export function ChangeCarrierSheet({
   parcel: ParcelWithEvents;
   /** Preselected carrier, such as one that recognized the number and needs a postcode. */
   initialCarrier?: CarrierId;
+  /** What the button that opened it says, where it asks for a detail, such as "Add postcode": the title, as long as that
+   * carrier stays chosen. */
+  asked?: MessageKey;
   /** The carriers of the latest parcels, offered first in the picker. */
   usedCarriers?: readonly CarrierId[];
   /** The postcodes given for earlier parcels, newest first. */
@@ -67,6 +71,8 @@ export function ChangeCarrierSheet({
     automaticCarrier && unfiled && initialCarrier === parcel.carrier ? 'auto' : initialCarrier);
   const automatic = selectedCarrier === 'auto';
   const chosenCarrier = selectedCarrier === 'auto' ? automaticCarrier ?? parcel.carrier : selectedCarrier;
+  const askedNow = chosenCarrier === initialCarrier ? asked : undefined;
+  const number = formatTrackingNumber(parcel.trackingNumber, parcel.carrier);
   const [trackingUrl, setTrackingUrl] = useState(initialCarrier === parcel.carrier ? parcel.trackingUrl ?? '' : '');
   // The parcel's postcode for its own carrier, then what the reader types; until then the field starts from the
   // postcodes given before.
@@ -229,7 +235,7 @@ export function ChangeCarrierSheet({
           <div>
             <p className="sheet__eyebrow">{t('detail.label')}</p>
             <h2 className="sheet__title" id="change-carrier-title">
-              {t('detail.changeCarrier')}
+              {t(askedNow ?? 'detail.changeCarrier')}
             </h2>
           </div>
           <button
@@ -241,11 +247,7 @@ export function ChangeCarrierSheet({
             ×
           </button>
         </div>
-        <p className="sheet__intro">
-          {t('detail.changeCarrierDescription', {
-            number: formatTrackingNumber(parcel.trackingNumber, parcel.carrier),
-          })}
-        </p>
+        <p className="sheet__intro">{askedNow ? number : t('detail.changeCarrierDescription', { number })}</p>
         <form className="sheet__form" onSubmit={submit}>
           <div className="field">
             <span className="field__label" id={`${fieldId}-label`}>{t('add.carrier')}</span>
@@ -343,7 +345,7 @@ export function ChangeCarrierSheet({
               className="button button--primary"
               disabled={!requirementsSatisfied || !changed || saving}
             >
-              {saving ? t('detail.changingCarrier') : t('detail.saveCarrier')}
+              {t(saving ? 'detail.changingCarrier' : askedNow ? 'friends.save' : 'detail.saveCarrier')}
             </button>
           </div>
         </form>

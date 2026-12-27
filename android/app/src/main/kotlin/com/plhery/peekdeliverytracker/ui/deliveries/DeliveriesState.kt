@@ -2437,12 +2437,13 @@ internal class DeliveriesState(
 
     /**
      * Opens the carrier editor on the page with `pageId` (`carrierEditor = CarrierEditorRequest(initialCarrier:)`), on
-     * `initialCarrier` where a prompt names one. TalkBack goes back to `focus`, the prompt or the mark that asked, once
-     * the editor has closed; from the ••• menu, back to the •••.
+     * `initialCarrier` where a prompt names one, titled `asked`, the key of what the button that opened it says, where
+     * it asks for a detail rather than another carrier. TalkBack goes back to `focus`, the prompt or the mark that
+     * asked, once the editor has closed; from the ••• menu, back to the •••.
      */
-    fun editCarrier(pageId: UUID, initialCarrier: CarrierId? = null, focus: AccessibilityFocus? = null) {
+    fun editCarrier(pageId: UUID, initialCarrier: CarrierId? = null, focus: AccessibilityFocus? = null, asked: String? = null) {
         if (focus != null) returnFocus = focus
-        openCarrierEditor(CarrierEditorRequest(UUID.randomUUID(), pageId, pageId, initialCarrier))
+        openCarrierEditor(CarrierEditorRequest(UUID.randomUUID(), pageId, pageId, initialCarrier, asked))
     }
 
     private fun openCarrierEditor(request: CarrierEditorRequest, parcel: Parcel? = null) {
@@ -3422,20 +3423,28 @@ internal data class CopiedNumber(val pageId: UUID, val number: String)
 
 /**
  * The carrier editor asked for on the parcel with `parcelId`, from the page with `pageId` or a card's menu, opening on
- * `initialCarrier` where a prompt names one (`CarrierEditorRequest`): each request another ([id]), as each of the
- * iPhone's has its own id.
+ * `initialCarrier` where a prompt names one (`CarrierEditorRequest`), and the key of what the button that opened it says
+ * where it asked for a detail, a postcode say ([asked]): each request another ([id]), as each of the iPhone's has its own
+ * id.
  */
 @Immutable
-internal data class CarrierEditorRequest(val id: UUID, val parcelId: UUID, val pageId: UUID?, val initialCarrier: CarrierId?) {
-    /** As a window keeps it: the ids, the page's or "-", and the carrier or "-", a space between. */
-    val saved: String get() = listOf(id, parcelId, pageId ?: "-", initialCarrier?.rawValue ?: "-").joinToString(" ")
+internal data class CarrierEditorRequest(
+    val id: UUID,
+    val parcelId: UUID,
+    val pageId: UUID?,
+    val initialCarrier: CarrierId?,
+    val asked: String? = null,
+) {
+    /** As a window keeps it: the ids, the page's or "-", the carrier or "-", and what was asked or "-", a space between. */
+    val saved: String get() = listOf(id, parcelId, pageId ?: "-", initialCarrier?.rawValue ?: "-", asked ?: "-").joinToString(" ")
 
     companion object {
         fun from(saved: String): CarrierEditorRequest {
-            val (id, parcelId, pageId, carrier) = saved.split(" ")
+            val fields = saved.split(" ")
+            val (id, parcelId, pageId, carrier) = fields
             return CarrierEditorRequest(
                 UUID.fromString(id), UUID.fromString(parcelId), pageId.takeIf { it != "-" }?.let(UUID::fromString),
-                carrier.takeIf { it != "-" }?.let(::CarrierId),
+                carrier.takeIf { it != "-" }?.let(::CarrierId), fields.getOrNull(4)?.takeIf { it != "-" },
             )
         }
     }

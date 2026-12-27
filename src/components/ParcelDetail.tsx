@@ -47,7 +47,7 @@ import {
   useI18n,
 } from '../i18n';
 import { localizedCalendarDate, localizedCalendarDateTime } from '../lib/format';
-import { estimateDay, estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
+import { estimateDay, estimateDays, type MessageKey, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
 import { settleCarrierPick } from '../lib/carrierAsk';
@@ -292,6 +292,10 @@ export function ParcelDetail({
     && Boolean(parcel.lastSyncedAt) && parcel.syncError !== 'carrier:input_required' && parcel.syncError !== REFUSED_NUMBER && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field }) => field === 'phoneDigits');
   useDigitsAskShown('more', parcel.id, phoneDigitsShowsMore);
+  // What the buttons under these asks say, which the sheet they open is called.
+  const promptAsks = inputPrompt?.field === 'phoneDigits' ? 'detail.phoneDigitsAction' : 'detail.inputNeededAction';
+  const showsMoreAsks = postcodeShowsMore ? 'detail.inputNeededAction' : 'detail.phoneDigitsAction';
+  const providerAsks = parcel.providerInputNeeded?.refusedPostcode ? 'detail.editPostcode' : 'detail.inputNeededAction';
   // Or its carrier shows it only with the house number of the delivery address, which the parcel's link lacks (trans-o-flex).
   const houseNumberAsked = !parcel.archivedAt && Boolean(parcel.lastSyncedAt) && !['delivered', 'returned'].includes(current?.stage ?? '')
     && addressForm(parcel.carrier, parcel.trackingNumber, parcel.trackingUrl ?? undefined, {})?.given === false;
@@ -363,6 +367,8 @@ export function ParcelDetail({
   const [editingCarrier, setEditingCarrier] = useState(false);
   // The carrier sheet opens on a recognized carrier when the prompt below asks for its input.
   const [carrierSheetInitial, setCarrierSheetInitial] = useState<CarrierId>();
+  // What the button that opened it says, where it asks for a detail rather than another carrier.
+  const [carrierSheetAsked, setCarrierSheetAsked] = useState<MessageKey>();
   const [title, setTitle] = useState(parcel.label);
   const [savingTitle, setSavingTitle] = useState(false);
   const [titleError, setTitleError] = useState<string | null>(null);
@@ -534,6 +540,12 @@ export function ParcelDetail({
     } catch (error) {
       throw new Error(userErrorMessage(error, t, 'detail.changeCarrierFailed'));
     }
+  }
+
+  function addDetail(asked: MessageKey, carrier?: CarrierId) {
+    setCarrierSheetInitial(carrier);
+    setCarrierSheetAsked(asked);
+    setEditingCarrier(true);
   }
 
   async function switchCarrier(id: CarrierId) {
@@ -856,18 +868,13 @@ export function ParcelDetail({
           onAnswer={onAnswerSameParcel ? (answer) => onAnswerSameParcel(parcel, answer) : undefined} />
         {parcel.providerInputNeeded && !parcel.archivedAt && <div className="detail__input-needed" role="status">
           <p>{providerRequestText(parcel.providerInputNeeded, t)}</p>
-          <button type="button" className="text-button" onClick={() => {
-            setCarrierSheetInitial(parcel.carrier); setEditingCarrier(true);
-          }}>{t(parcel.providerInputNeeded.refusedPostcode ? 'detail.editPostcode' : 'detail.inputNeededAction')}</button>
+          <button type="button" className="text-button" onClick={() => addDetail(providerAsks, parcel.carrier)}>{t(providerAsks)}</button>
         </div>}
         {inputPrompt && (
           <div className="detail__input-needed" role="status">
             <p>{t(!inputNeeded ? inputPrompt.field === 'phoneDigits' ? 'detail.phoneDigitsSuggested' : 'detail.inputSuggested'
               : ownCarrierAsks ? 'detail.carrierInputNeeded' : 'detail.inputNeeded', { carrier: carrierInfo(inputPrompt.carrier, locale).name })}</p>
-            <button type="button" className="text-button" onClick={() => {
-              setCarrierSheetInitial(inputPrompt.carrier);
-              setEditingCarrier(true);
-            }}>{t(inputPrompt.field === 'phoneDigits' ? 'detail.phoneDigitsAction' : 'detail.inputNeededAction')}</button>
+            <button type="button" className="text-button" onClick={() => addDetail(promptAsks, inputPrompt.carrier)}>{t(promptAsks)}</button>
           </div>
         )}
         {shape && (
@@ -927,7 +934,7 @@ export function ParcelDetail({
           <p className="detail__postcode-note">
             {t(parcel.postcodeRefused ? 'detail.postcodeRefused' : 'detail.postcodeNotVerified', { carrier: carrier.name, postcode: parcel.dpdPostcode })}{' '}
             {!parcel.archivedAt && (
-              <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>
+              <button type="button" className="detail__postcode-edit" onClick={() => addDetail('detail.editPostcode')}>
                 {t('detail.editPostcode')}
               </button>
             )}
@@ -936,21 +943,19 @@ export function ParcelDetail({
         {digitsRefused && (
           <p className="detail__postcode-note">
             {t('detail.phoneDigitsRefused', { carrier: carrierInfo(parcel.carrier, locale).name, digits: parcel.phoneDigits! })}{' '}
-            <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>{t('detail.editPhoneDigits')}</button>
+            <button type="button" className="detail__postcode-edit" onClick={() => addDetail('detail.editPhoneDigits')}>{t('detail.editPhoneDigits')}</button>
           </p>
         )}
         {(postcodeShowsMore || phoneDigitsShowsMore) && (
           <p className="detail__postcode-note">
             {t(!postcodeShowsMore ? 'detail.phoneDigitsShowsMore' : postcodeNamesPickup ? 'detail.postcodeNamesPickup' : 'detail.postcodeShowsMore', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
-            <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>
-              {t(postcodeShowsMore ? 'detail.inputNeededAction' : 'detail.phoneDigitsAction')}
-            </button>
+            <button type="button" className="detail__postcode-edit" onClick={() => addDetail(showsMoreAsks)}>{t(showsMoreAsks)}</button>
           </p>
         )}
         {houseNumberAsked && (
           <p className="detail__postcode-note">
             {t('detail.houseNumberAsked', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
-            <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>{t('detail.houseNumberAction')}</button>
+            <button type="button" className="detail__postcode-edit" onClick={() => addDetail('detail.houseNumberAction')}>{t('detail.houseNumberAction')}</button>
           </p>
         )}
         <p className={`detail__state${sweep}`}>{statusLabel}</p>
@@ -1088,7 +1093,7 @@ export function ParcelDetail({
                 : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel)))}</p>
             {(parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input') && carrier.id === parcel.carrier
               && parcelRequirements(parcel, parcel.carrier).length > 0 && (
-              <button type="button" className="button button--secondary" onClick={() => setEditingCarrier(true)}>{t('detail.updateTrackingDetails')}</button>
+              <button type="button" className="button button--secondary" onClick={() => addDetail('detail.updateTrackingDetails')}>{t('detail.updateTrackingDetails')}</button>
             )}
             {claimingCarrier && (
               <button type="button" className="button button--secondary" disabled={switchingCarrier} onClick={() => void switchCarrier(claimingCarrier)}>
@@ -1175,10 +1180,11 @@ export function ParcelDetail({
         <ChangeCarrierSheet
           parcel={parcel}
           initialCarrier={carrierSheetInitial}
+          asked={carrierSheetAsked}
           usedCarriers={usedCarriers}
           postcodes={postcodes}
           onChange={(input) => onChangeCarrier(parcel, input)}
-          onClose={() => { setEditingCarrier(false); setCarrierSheetInitial(undefined); }}
+          onClose={() => { setEditingCarrier(false); setCarrierSheetInitial(undefined); setCarrierSheetAsked(undefined); }}
         />
       )}
 

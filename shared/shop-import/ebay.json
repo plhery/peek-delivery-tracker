@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-27.1",
+  "version": "2026-12-27.2",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -240,6 +240,23 @@
         ".item-banner-text",
         ".primaryMessage"
       ],
+      "stages": {
+        "cancelled": [
+          "Canceled",
+          "Cancelled",
+          "Order canceled",
+          "Order cancelled"
+        ]
+      },
+      "returns": {
+        "text": [
+          ".item-banner-text",
+          ".primaryMessage"
+        ],
+        "refunded": [
+          "^refunded\\b"
+        ]
+      },
       "list": [
         "body:has(a[href*='moduleId=']):has(a[href*='/itm/'][href*='_trksid=']):not(:has([class*='m-mweb']))"
       ]

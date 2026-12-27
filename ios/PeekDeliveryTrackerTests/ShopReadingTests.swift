@@ -581,6 +581,24 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.automatic(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon", at: late), seen: []).count, 1)
     }
 
+    func testAPackageWhoseMoneyWentBackIsWaitedForOnlyWhereTheShopHasMoreToSayOfIt() throws {
+        func pick(returned: String? = "refunded", number: String? = nil, stage: String? = nil,
+                  added: [String: ShopImport] = [:]) throws -> ShopPick {
+            var box = self.box(1)
+            (box.stage, box.returned) = (nil, returned)
+            let made = ShopReaderOrder(order: box.order, placed: "2026-12-10", packages: [box])
+            return try XCTUnwrap(ShopReading.pickList([made], readings: [box.key: ShopReaderParcel(stage: stage, number: number)],
+                                                      inPeek: [], shop: "eBay", added: added).picks.first)
+        }
+
+        XCTAssertEqual(try pick().kind, .nothing)
+        XCTAssertEqual(try pick(returned: nil).kind, .notShipped)
+        // Money may come back for a parcel that is late.
+        XCTAssertEqual(try pick(stage: "in_transit").kind, .notShipped)
+        XCTAssertEqual(try pick(number: "RB000000001CN").kind, .onTheWay)
+        XCTAssertEqual(try pick(added: [self.box(1).key: ShopImport(order: UUID())]).kind, .inPeek)
+    }
+
     func testAnOrderWithNoTrackLinkYetIsNotShipped() throws {
         let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
         let pick = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first?.picks.first)

@@ -1390,6 +1390,27 @@ class ShopReadingTests {
     }
 
     @Test
+    fun aPackageWhoseMoneyWentBackIsWaitedForOnlyWhereTheShopHasMoreToSayOfIt() {
+        fun pick(
+            returned: String? = "refunded",
+            number: String? = null,
+            stage: String? = null,
+            added: Map<String, ShopImport> = emptyMap(),
+        ): ShopPick {
+            val box = box(1).copy(stage = null, returned = returned)
+            val made = ShopReaderOrder(order = box.order, placed = "2026-12-10", packages = listOf(box))
+            return shopPickList(listOf(made), mapOf(box.key to ShopReaderParcel(number = number, stage = stage)), emptySet(), "eBay", added).picks.single()
+        }
+
+        assertEquals(ShopPick.Kind.Nothing, pick().kind)
+        assertEquals(ShopPick.Kind.NotShipped, pick(returned = null).kind)
+        // Money may come back for a parcel that is late.
+        assertEquals(ShopPick.Kind.NotShipped, pick(stage = "in_transit").kind)
+        assertEquals(ShopPick.Kind.OnTheWay, pick(number = "RB000000001CN").kind)
+        assertEquals(ShopPick.Kind.InPeek, pick(added = mapOf(box(1).key to ShopImport(order = UUID.randomUUID().toString()))).kind)
+    }
+
+    @Test
     fun anOrderWithNoTrackLinkYetIsNotShipped() {
         val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-12-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
         val pick = shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon").onTheWay.single().picks.single()

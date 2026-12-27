@@ -1064,8 +1064,8 @@ describe('the shop reader on eBay', () => {
       const two = [first, second].map((status, index) => box.replace('>Livré<', `>${status}<`)
         .replace('transactionId=0', `transactionId=${index}`).replace('Lot de 3 bandes dessinées', `Item ${index}`)).join('');
       return (readEbay(page.slice(0, from) + two + page.slice(from + box.length), purchases)
-        .orders as { order: string; items: string[]; packages: { items: string[]; stage?: string }[] }[])
-        .map(({ order, items, packages }) => ({ order, items, packages: packages.map((one) => ({ items: one.items, stage: one.stage })) }));
+        .orders as { order: string; items: string[]; packages: { items: string[]; stage?: string; returned?: string }[] }[])
+        .map(({ order, items, packages }) => ({ order, items, packages: packages.map((one) => ({ items: one.items, stage: one.stage, returned: one.returned })) }));
     };
     const both = ['Item 0', 'Item 1'];
     const other = { order: '12-00000-00001', items: ['Objectif 50 mm f/1.8, d\'occasion'], packages: [{ items: ['Objectif 50 mm f/1.8, d\'occasion'], stage: undefined }] };
@@ -1074,6 +1074,28 @@ describe('the shop reader on eBay', () => {
     expect(orders('Livré', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: 'delivered' }] }]);
     expect(orders('Livré', 'En cours de livraison')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
     expect(orders('En cours de livraison', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
+    // An item cancelled leaves the order to the others, and an order with none left is one cancelled order.
+    expect(orders('Canceled', 'En cours de livraison')).toEqual([other, { order: '12-00000-00002', items: ['Item 1'], packages: [{ items: ['Item 1'], stage: undefined }] }]);
+    expect(orders('Livré', 'Canceled')).toEqual([other, { order: '12-00000-00002', items: ['Item 0'], packages: [{ items: ['Item 0'], stage: 'delivered' }] }]);
+    // Money back for one item leaves the other to come; for each, it is the package's.
+    expect(orders('Refunded', 'Tracking available')[1].packages).toEqual([{ items: both, stage: undefined, returned: undefined }]);
+    expect(orders('Refunded', 'Refunded')[1].packages).toEqual([{ items: both, stage: undefined, returned: 'refunded' }]);
+    expect(orders('Canceled', 'Canceled')).toEqual([other, { order: '12-00000-00002', items: ['Item 0'], packages: [] }]);
+  });
+
+  it('waits for nothing of an order it says is cancelled, and tells one whose money went back', () => {
+    const order = (status: string) => (readEbay(ebayPage('orders-mobile.html').replace('>Livré<', `>${status}<`), purchases)
+      .orders as { nothing: boolean; stage?: string; packages: { returned?: string; stage?: string }[] }[])[1];
+
+    for (const status of ['Canceled', 'Cancelled', 'Order Cancelled'])
+      expect(order(status), status).toMatchObject({ order: '12-00000-00002', stage: 'cancelled', nothing: true, packages: [] });
+    for (const status of ['Cancellation requested', 'You\'ve requested to cancel the order', 'Partially refunded']) {
+      expect(order(status), status).toMatchObject({ nothing: false, packages: [{ status }] });
+      expect(order(status).stage, status).toBeUndefined();
+      expect(order(status).packages[0].returned, status).toBeUndefined();
+    }
+    expect(order('Refunded')).toMatchObject({ nothing: false, packages: [{ status: 'Refunded', returned: 'refunded' }] });
+    expect(order('Refunded').packages[0].stage).toBeUndefined();
   });
 
   it('leaves the orders past the 40 packages it reads on a page, rather than take them as not shipped yet', () => {

@@ -1021,7 +1021,7 @@ Key server modules:
     order to its details (its card is the link on a phone, and holds it on a wide screen),
     which give the order's one Track page (`read.orders.overview` without a shipment
     parameter); an order whose card's status is one of the rules' `cancelled` words is
-    nothing to add. Its Track page has no state of the shop's, so its stage comes from the
+    nothing to add (eBay's too, for the item cancelled where each item has its card). Its Track page has no state of the shop's, so its stage comes from the
     words of its promise line (`read.track.updateStages`), matched as the line's first
     words.
     A package is delivered too where the orders page says so, in the `delivered` words of its
@@ -1103,7 +1103,9 @@ Key server modules:
     that was added from the site, a read tells the server what is new of it (`returned` on the
     parcel's shop reading): that the return has started, that the shop has the parcel back, or
     that it was called off, said only where the box shows the package stays. A refund with
-    nothing to send back is no return, and says nothing of where the package is. An older order's return is seen when all the orders
+    nothing to send back is no return, and says nothing of where the package is: such a package
+    (eBay's "Refunded" too) isn't waited for only where neither of the shop's pages has its number
+    or says where it is. An older order's return is seen when all the orders
     pages are read, once a day.
   - Where the rules' `read.track.share` says how, a read asks the shop for the share link of a
     package still to come, shipped or not, that only the phone could follow (the shop's own

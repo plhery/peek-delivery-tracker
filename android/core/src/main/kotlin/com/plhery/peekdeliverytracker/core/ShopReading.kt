@@ -808,7 +808,7 @@ data class ShopPick(
         /** Its number is in Peek already. */
         InPeek,
 
-        /** Nothing to send (an e-book, a gift card), or delivered without a number. */
+        /** Nothing to send (an e-book, a gift card), or cancelled, delivered or refunded without a number. */
         Nothing,
     }
 
@@ -849,7 +849,8 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * wasn't read is in Peek; another whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is
  * left for the next read, and so is an order left with none. A package the shop gave a share link for ([shares], by
  * key) is on its way, with or without a number. One that goes back to the shop, by its box or its Track page, is as one
- * delivered: nothing of it is still to come. A Track page that says no stage leaves the word to the orders page.
+ * delivered: nothing of it is still to come. A Track page that says no stage leaves the word to the orders page. One
+ * whose money went back isn't waited for where neither page has its number or says where it is.
  *
  * A line deleted from Peek ([gone], by key, which [added] is without) can be picked again but isn't ticked
  * ([ShopPick.deleted]). Another package of its order, never in Peek itself, is new as any other while a package of the
@@ -901,7 +902,10 @@ fun shopPickList(
                     number != null -> if (over) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
                     share != null && !over -> ShopPick.Kind.OnTheWay
                     over -> ShopPick.Kind.Nothing
-                    else -> waiting(box.key)
+                    else -> waiting(box.key).let {
+                        val refunded = it == ShopPick.Kind.NotShipped && stage == null && box.returned == "refunded"
+                        if (refunded) ShopPick.Kind.Nothing else it
+                    }
                 }
                 ShopPick(
                     key = box.key,

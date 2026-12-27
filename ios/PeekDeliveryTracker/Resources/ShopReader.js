@@ -601,6 +601,10 @@
       var card = closest(link, rule.card);
       var at = card ? cards.indexOf(card) : -1;
       var arrived = target !== named && ((rule.overview || {}).stage === 'delivered');
+      if (at >= 0 && orders[at].stage === 'cancelled') {
+        if (!orders[at].order) orders[at].order = order;
+        return;
+      }
       // A package with a link in each of its items' boxes (a tile per item): one package, with every item.
       if (seen[key]) {
         if (arrived && !stageOfUpdate(seen[key].status)) seen[key].stage = 'delivered';
@@ -614,7 +618,6 @@
         });
         return;
       }
-      if (at >= 0 && orders[at].stage === 'cancelled') return;
       if (count >= MOST_PACKAGES) {
         if (at >= 0) unread.push(orders[at]);
         return;
@@ -671,10 +674,15 @@
       var ended = done && index < cards.length && all(cards[index], rule.links).length === 0;
       entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order) || ended);
     });
-    // A card for another item of an order (eBay's phone page) is that order, not one that isn't shipped yet. An order none
-    // of whose links was read, past the page's packages, is left out: what it waits for isn't known.
-    orders = orders.filter(function (entry) {
-      return entry.packages.length > 0 || (repeated.indexOf(entry) < 0 && unread.indexOf(entry) < 0);
+    // A card for another item of an order (eBay's phone page) is that order, not one that isn't shipped yet, and an item
+    // cancelled doesn't cancel the order's others. An order none of whose links was read, past the page's packages, is left
+    // out: what it waits for isn't known.
+    orders = orders.filter(function (entry, index) {
+      if (entry.packages.length > 0) return true;
+      if (repeated.indexOf(entry) >= 0 || unread.indexOf(entry) >= 0) return false;
+      return entry.stage !== 'cancelled' || !entry.order || !orders.some(function (other, at) {
+        return other !== entry && other.order === entry.order && (other.stage !== 'cancelled' || at < index);
+      });
     });
     var next = null;
     all(doc, rule.next).some(function (link) {

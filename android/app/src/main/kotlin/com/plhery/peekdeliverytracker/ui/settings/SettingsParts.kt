@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
@@ -49,6 +50,9 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ClockPreference
@@ -161,9 +165,9 @@ internal fun SettingsDivider() {
  * ink, [leading], if any, 5 before the title on its line, and its [badge], if any, 8 after it, or under it where they
  * don't fit side by side; the [detail] under it in caption secondary, then the [value] in caption at the trailing end
  * and a chevron of 10 light, both in the opaque secondary grey; 15 in and 54 tall at least where [padded]. A [warning]
- * puts the detail in the warning's orange, and its dot of 7 before the value. At the
- * accessibility sizes the value goes under the title, a value of one word made smaller down to half rather than broken
- * and ending in an ellipsis past that, and the symbol gives its room to the words.
+ * puts the detail in the warning's orange, and its dot of 7 before the chevron. The value goes under the title where a
+ * word beside it would break, and always at the accessibility sizes, where the symbol gives its room to the words; a
+ * value of one word is made smaller down to half rather than broken, and ends in an ellipsis past that.
  */
 @Composable
 internal fun SettingsRow(
@@ -203,37 +207,77 @@ internal fun SettingsRow(
                 PeekSymbol(symbol, font = type.fixed(15f, FontWeight.Light), tint = colors.secondaryText)
             }
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (badge != null) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                ) {
-                    titleLine()
-                    SettingsBadge(badge)
-                }
-            } else {
-                titleLine()
-            }
-            if (stacked && !value.isNullOrEmpty()) {
-                val style = type.caption.sfLines().copy(color = colors.secondaryText)
-                if (' ' !in value) {
-                    BasicText(
-                        value, style = style.oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        autoSize = MinimumScale(style.fontSize, 0.5f),
-                    )
+        SettingsWords(
+            title = {
+                if (badge != null) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        titleLine()
+                        SettingsBadge(badge)
+                    }
                 } else {
-                    Text(value, style = style)
+                    titleLine()
                 }
-            }
-            if (detail != null) Text(detail, color = if (warning) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
-        }
+            },
+            value = {
+                if (!value.isNullOrEmpty()) {
+                    val style = type.caption.sfLines().copy(color = colors.secondaryText)
+                    if (' ' !in value) {
+                        BasicText(
+                            value, style = style.oneLine().copy(textAlign = if (stacked) TextAlign.Start else TextAlign.End), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            autoSize = MinimumScale(style.fontSize, 0.5f),
+                        )
+                    } else {
+                        Text(value, style = style)
+                    }
+                }
+            },
+            detail = {
+                if (detail != null) Text(detail, color = if (warning) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
+            },
+            stacked = stacked,
+            modifier = Modifier.weight(1f),
+        )
         if (warning) Box(Modifier.size(7.dp).background(colors.resolve(ExperimentalPalette.pickup), CircleShape))
-        if (!stacked && !value.isNullOrEmpty()) {
-            Text(value, Modifier.padding(start = 4.dp), color = colors.secondaryText, style = type.caption.sfLines(), textAlign = TextAlign.End)
-        }
         if (chevron) PeekSymbol("chevron.right", font = type.fixed(10f, FontWeight.Light), tint = colors.secondaryText)
+    }
+}
+
+/**
+ * A [SettingsRow]'s words: the [title] over the [detail], 4 apart, and the [value] at the trailing end, 15 after them at
+ * least; or under the title where a word of theirs would break beside it, or where [stacked].
+ */
+@Composable
+private fun SettingsWords(
+    title: @Composable () -> Unit,
+    value: @Composable () -> Unit,
+    detail: @Composable () -> Unit,
+    stacked: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Layout(contents = listOf(title, value, detail), modifier = modifier) { (titles, values, details), constraints ->
+        val lines = 4.dp.roundToPx()
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val longestWord = (titles + details).maxOfOrNull { it.minIntrinsicWidth(Constraints.Infinity) } ?: 0
+        val aside = if (stacked) null else values.firstOrNull()?.maxIntrinsicWidth(Constraints.Infinity)?.plus(15.dp.roundToPx())
+        val beside = aside != null && (!constraints.hasBoundedWidth || longestWord + aside <= constraints.maxWidth)
+        val end = if (beside) values.map { it.measure(loose) } else emptyList()
+        val words = if (beside && constraints.hasBoundedWidth) loose.copy(maxWidth = constraints.maxWidth - aside) else loose
+        val column = (if (beside) titles + details else titles + values + details).map { it.measure(words) }
+        val columnHeight = column.sumOf { it.height } + lines * (column.size - 1).coerceAtLeast(0)
+        val width = constraints.constrainWidth((column.maxOfOrNull { it.width } ?: 0) + if (beside) aside else 0)
+        val height = constraints.constrainHeight(maxOf(columnHeight, end.maxOfOrNull { it.height } ?: 0))
+        layout(width, height) {
+            var y = Alignment.CenterVertically.align(columnHeight, height)
+            column.forEach {
+                it.placeRelative(0, y)
+                y += it.height + lines
+            }
+            end.forEach { it.placeRelative(width - it.width, Alignment.CenterVertically.align(it.height, height)) }
+        }
     }
 }
 

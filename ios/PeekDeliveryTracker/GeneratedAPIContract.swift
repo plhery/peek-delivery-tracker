@@ -13142,6 +13142,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var statusText: String? = nil
     var needsAttention: String? = nil
     var sentBack: Bool? = nil
+    var toPickupPoint: Bool? = nil
     var postcodeAsk: TokenPostcodeAsk? = nil
     var carrierWarning: String? = nil
     var expectedDelivery: String? = nil

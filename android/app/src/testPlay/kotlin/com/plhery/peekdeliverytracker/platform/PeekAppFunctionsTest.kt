@@ -140,6 +140,15 @@ class PeekAppFunctionsTest {
     }
 
     @Test
+    fun aRoundToAPickupPointSaysSoBesideItsStage() {
+        val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.OutForDelivery }
+        assertFalse(PeekAppFunctions.summary(parcel, localizer).toPickupPoint)
+        val summary = PeekAppFunctions.summary(parcel.copy(roundToPickupPoint = true), localizer)
+        assertTrue(summary.toPickupPoint)
+        assertEquals("out_for_delivery", summary.status)
+    }
+
+    @Test
     fun aParcelSentBackSaysSoBesideItsStage() {
         val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
         assertFalse(PeekAppFunctions.summary(parcel, localizer).sentBack)

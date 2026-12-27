@@ -167289,6 +167289,7 @@ export interface ApiTokenParcel {
   "statusText": string | null;
   "needsAttention": string | null;
   "sentBack"?: boolean;
+  "toPickupPoint"?: boolean;
   "postcodeAsk"?: ApiTokenPostcodeAsk;
   "carrierWarning"?: string;
   "expectedDelivery": string | null;

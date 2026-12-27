@@ -9,7 +9,7 @@ import { modelContext, type ModelContextTool } from './modelContext';
 import { parcelAttention } from './parcelPriority';
 import { viewParcels, type ParcelStatusFilter } from './parcelView';
 import { pickupPoint } from './pickupPoint';
-import { currentEvent, relayWords, sortEventsDesc, wasSentBack, withRelays } from './stages';
+import { currentEvent, goesToPickupPoint, relayWords, sortEventsDesc, wasSentBack, withRelays } from './stages';
 import { lastDayToCollect, liveEstimate, parcelHasCarrierUpdate } from './parcelStatus';
 import type { ParcelWithEvents, TrackingEvent } from '../types';
 
@@ -50,6 +50,7 @@ export interface PageParcel {
   statusText: string | null;
   needsAttention: string | null;
   sentBack: boolean;
+  toPickupPoint: boolean;
   expectedDelivery: string | null;
   deliveredAt: string | null;
   lastUpdateAt: string | null;
@@ -133,6 +134,7 @@ function pageParcel(parcel: ParcelWithEvents, { t, locale }: PageToolWords, now 
     statusText: (latest && parcelHasCarrierUpdate(parcel) ? stepWords(latest, t) : latest?.description || parcel.lastStatusText) || null,
     needsAttention: parcelAttention(parcel, now),
     sentBack: wasSentBack(parcel),
+    toPickupPoint: goesToPickupPoint(parcel),
     expectedDelivery: liveEstimate(parcel, now)?.value ?? null,
     deliveredAt: latest?.stage === 'delivered' ? at : null,
     lastUpdateAt: at,
@@ -260,6 +262,8 @@ export function pageTools(source: () => PageToolSource, words: PageToolWords): M
         + 'customs_documents, address, as its carrier has a wrong or incomplete one, '
         + 'ready_for_pickup, customs, exception, generated, stalled or not_announced), sentBack (true when '
         + 'its carrier sent it back and is not known to say when its sender has it: say "sent back", not "returned"), '
+        + 'toPickupPoint (true when it is out for delivery to a shop or a locker, not to the door: say "on its way to the '
+        + 'pickup point", not "out for delivery"), '
         + 'expectedDelivery, deliveredAt, lastUpdateAt, lastUpdateLocation, pickupPoint (where it waits, while it waits '
         + 'at one), lastDayToCollect (the last day to collect it there, if its carrier names one) and archived; total counts every parcel that matches, listed or not. Dates are ISO 8601; '
         + 'expectedDelivery, deliveredAt and lastUpdateAt may be a day alone. Names, carriers and scans are the carrier\'s or the '

@@ -176854,6 +176854,11 @@
             "const": true,
             "description": "Only when the carrier sent the parcel back and is not known to say when its sender has it, whether its status is returned already or not: say that it was sent back, not that the sender has it."
           },
+          "toPickupPoint": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only when its status is out_for_delivery and its carrier says that this round takes it to a shop or a locker, not to the door: say that it is on its way to the pickup point."
+          },
           "postcodeAsk": {
             "description": "Only when a tracking service or the carrier needs the delivery postcode to look the parcel up, as the app asks for it (see TokenPostcodeAsk).",
             "$ref": "#/components/schemas/TokenPostcodeAsk"

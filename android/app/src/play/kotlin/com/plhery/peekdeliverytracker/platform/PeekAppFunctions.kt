@@ -31,6 +31,7 @@ import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.collectedPlace
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.displayedCarrier
+import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isMarked
@@ -214,6 +215,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
                 statusText = said?.ifEmpty { null },
                 needsAttention = parcel.attention(now)?.rawValue,
                 sentBack = parcel.wasSentBack,
+                toPickupPoint = parcel.goesToPickupPoint,
                 expectedDelivery = parcel.liveEstimate(now)?.first,
                 deliveredAt = latest?.takeIf { it.stage == TrackingStage.Delivered }?.statedTime,
                 lastUpdateAt = latest?.statedTime,
@@ -297,6 +299,11 @@ data class ParcelSummary(
      * "returned".
      */
     val sentBack: Boolean,
+    /**
+     * Whether it is out for delivery to a shop or a locker, not to the door, as its carrier says: say "on its way to the
+     * pickup point" then, not "out for delivery".
+     */
+    val toPickupPoint: Boolean,
     /** The day it is expected, as the carrier or Peek gives it (ISO 8601), if known and not passed. */
     val expectedDelivery: String?,
     /** When it was delivered (ISO 8601), once it is: the day alone when the carrier gives no time. */

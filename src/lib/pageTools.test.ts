@@ -139,6 +139,7 @@ describe('the page\'s assistant functions', () => {
       statusText: 'Scan 2',
       needsAttention: null,
       sentBack: false,
+      toPickupPoint: false,
       expectedDelivery: '2026-12-12',
       deliveredAt: null,
       lastUpdateAt: '2026-12-10T08:00:00.000Z',
@@ -151,6 +152,16 @@ describe('the page\'s assistant functions', () => {
       name: null, carrier: carrierInfo('dpd', 'en').name, status: 'ready_for_pickup', needsAttention: 'ready_for_pickup', pickupPoint: 'Kiosk Central',
     });
     expect(tracked).toHaveBeenCalledWith('app-function', 'success', 'list-parcels');
+  });
+
+  it('says a round goes to a pickup point while the parcel is out on it', async () => {
+    const list = [
+      parcel(TODAY, { roundToPickupPoint: true }, [['out_for_delivery', '2026-12-10T08:00:00.000Z']]),
+      parcel(PICKUP, { roundToPickupPoint: true }, [['ready_for_pickup', '2026-12-10T08:00:00.000Z']]),
+    ];
+    const { call } = await registered(source({ parcels: () => list }));
+    const { parcels } = await call('list_parcels', {}) as { parcels: { id: string; toPickupPoint: boolean }[] };
+    expect(Object.fromEntries(parcels.map(({ id, toPickupPoint }) => [id, toPickupPoint]))).toEqual({ [TODAY]: true, [PICKUP]: false });
   });
 
   it('gives an expected day and a last day to collect only while the parcel\'s page shows them', async () => {

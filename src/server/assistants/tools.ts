@@ -25,7 +25,7 @@ import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../.
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
 import { readerClock } from '../../lib/readerClock';
 import { scanPlace } from '../../lib/scanPlace';
-import { currentEvent, currentStage, relayWords, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
+import { currentEvent, currentStage, goesToPickupPoint, relayWords, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
 import { cleanParcelName } from '../../peek/parcelName';
 import { toParcel } from '../../store/apiRepo';
 import type { CarrierId, ParcelWithEvents, TrackingEvent } from '../../types';
@@ -156,6 +156,7 @@ function parcelSummary(parcel: ParcelWithEvents, { timeZone, showPeekAi }: Accou
     statusText: (latest && parcelHasCarrierUpdate(parcel) ? stepWords(latest) : parcel.lastStatusText) || parcelStatusLabel(parcel, inEnglish),
     needsAttention: tokenAttention(parcel, now, ask),
     ...(wasSentBack(parcel) ? { sentBack: true } : {}),
+    ...(goesToPickupPoint(parcel) ? { toPickupPoint: true } : {}),
     ...(ask ? { postcodeAsk: ask } : {}),
     ...(parcel.servedElsewhere ? { carrierWarning: ENGLISH['detail.pickedCarrierSilent']!
       .replace('{{picked}}', carrierInfo(parcel.carrier).name).replace('{{carrier}}', carrierInfo(parcel.servedElsewhere).name) } : {}),
@@ -2047,7 +2048,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'forwarded to Peek lists for it, such as its items; get_parcel gives both. needsAttention says why a '
       + 'parcel needs the user; postcode_needed and postcode_refused come with postcodeAsk, which says who needs the '
       + 'delivery postcode and how to give it. sentBack marks a parcel its carrier sent back and is not known to say when '
-      + 'the sender has it: say "sent back", not "returned". '
+      + 'the sender has it: say "sent back", not "returned". toPickupPoint marks one out for delivery to a shop or a '
+      + 'locker, not to the door: say "on its way to the pickup point", not "out for delivery". '
       + 'Choose the status, sort and search that answer the question, '
       + 'and a small limit when one parcel will do; total says how many match. For example: the latest delivered parcel '
       + 'is status "delivered" with limit 1; what arrives this week is status "week"; the parcel from IKEA is search "IKEA". '

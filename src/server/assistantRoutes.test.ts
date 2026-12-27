@@ -589,6 +589,21 @@ describe('the MCP endpoint', () => {
     expect(parcels.find((parcel) => parcel.id === home.id)).not.toHaveProperty('sentBack');
   });
 
+  it('says a round goes to a pickup point where its carrier says so', async () => {
+    const out = (index: number, description: string) => {
+      const row = stored(index, 'out_for_delivery');
+      return { ...row, carrier: 'dpd-de', tracking_events: row.tracking_events.map((event, at) => ({ ...event, provider_event_id: `dpd-de:${at}`,
+        ...event.stage === 'out_for_delivery' ? { description, occurred_at: new Date(Date.now() - 60_000).toISOString() } : {} })) };
+    };
+    const [point, door] = [out(1, 'Transfer to Pickup parcelshop by DPD driver.'), out(2, 'Out for delivery')];
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([point, door]);
+    const answer = await call(connect(['parcels:read']), 'list_parcels');
+    const parcels = (answer.result!.structuredContent as { parcels: Record<string, unknown>[] }).parcels;
+    expect(parcels.find((parcel) => parcel.id === point.id)).toMatchObject({ status: 'out_for_delivery', toPickupPoint: true });
+    expect(parcels.find((parcel) => parcel.id === door.id)).toMatchObject({ status: 'out_for_delivery' });
+    expect(parcels.find((parcel) => parcel.id === door.id)).not.toHaveProperty('toPickupPoint');
+  });
+
   it('says when a tracking service or the carrier needs the delivery postcode, as the app asks for it, and never the postcode', async () => {
     const asking = (index: number, carrier: string, routing: Record<string, unknown>, postcode: string | null = null) => {
       const base = stored(index, 'pending');

@@ -12649,6 +12649,7 @@ data class TokenParcel(
     val statusText: String? = null,
     val needsAttention: String? = null,
     val sentBack: Boolean? = null,
+    val toPickupPoint: Boolean? = null,
     val postcodeAsk: TokenPostcodeAsk? = null,
     val carrierWarning: String? = null,
     val expectedDelivery: String? = null,

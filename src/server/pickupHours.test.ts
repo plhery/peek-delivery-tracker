@@ -58,6 +58,30 @@ describe('pickup_hours', () => {
     expect(served({ ...week, time_zone: 'Europe/Madrid' })!.days.every((day) => day.usual || !day.open.length)).toBe(true);
   });
 
+  describe('at a point open day and night', () => {
+    const ALL_DAY = [['00:00', '24:00']];
+    const always = Array.from({ length: 7 }, () => ALL_DAY);
+
+    it.each(['Europe/Warsaw', 'Europe/Budapest', 'Europe/Paris', 'Europe/Berlin'])('calls no day\'s hours the usual ones, holidays included, in %s', (time_zone) => {
+      vi.setSystemTime(Date.parse('2026-12-31T08:00:00Z'));
+      expect(days(served({ time_zone, read_at: '2026-12-31T06:00:00Z', week: always })))
+        .toEqual(['12-31', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06'].map((date) => `${date} 00:00–24:00`));
+    });
+
+    it.each([
+      ['closes on Sundays', []], ['has shorter hours on Sundays', [['08:00', '20:00']]], ['closes for an hour', [['00:00', '03:00'], ['04:00', '24:00']]], ['doesn\'t tell its Sundays', null],
+    ])('keeps them the usual ones when it %s', (_, sunday) => {
+      const hours = served({ ...week, time_zone: 'Europe/Warsaw', week: [...always.slice(0, 6), sunday] })!;
+      expect(hours.days.every((day) => day.usual || !day.open.length)).toBe(true);
+      expect(hours.days[0]).toMatchObject({ date: '2026-10-07', usual: true });
+    });
+
+    it('still gives a day the carrier wrote by its date as it is', () => {
+      const hours = served({ ...week, time_zone: 'Europe/Warsaw', week: always, days: { '2026-10-08': [] } });
+      expect(days(hours)!.slice(0, 3)).toEqual(['10-07 00:00–24:00', '10-08 closed', '10-09 00:00–24:00']);
+    });
+  });
+
   it('ends once the parcel has left the point, was archived or marked as delivered, and never shows as stored', () => {
     for (const stage of ['delivered', 'in_transit', 'out_for_delivery', 'returned']) expect(served(week, {}, stage)).toBeUndefined();
     expect(served(week, { archived_at: '2026-10-07T07:00:00Z' })).toBeUndefined();

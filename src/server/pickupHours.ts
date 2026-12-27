@@ -55,12 +55,20 @@ function openings(value: unknown): { from: string; to: string }[] | null {
   return ranges.every((range) => range !== null) ? ranges : null;
 }
 
+/** Whether a point is open day and night on all seven days of its ordinary week, as a street locker is: a holiday closes nothing there. */
+function neverCloses(week: unknown[]): boolean {
+  return week.length === 7 && week.every((day) => {
+    const open = openings(day);
+    return open?.length === 1 && open[0]!.from === '00:00' && open[0]!.to === '24:00';
+  });
+}
+
 /**
  * When the pickup point a parcel waits at is open (`pickup_hours`), day by day from today, as its carrier told it of that
  * very point, for the week after it was read: an older answer tells nothing. A day read off the point's ordinary week on
- * which a holiday may change it says so (`usual`), so that no app calls the point open then; a day the carrier wrote by its
- * date, holidays included, holds as it is. A day it doesn't tell is left out. None once the parcel is archived or has left the point,
- * by the scans the apps show (`served`).
+ * which a holiday may change it says so (`usual`), so that no app calls the point open then, unless the point never closes; a
+ * day the carrier wrote by its date, holidays included, holds as it is. A day it doesn't tell is left out. None once the
+ * parcel is archived or has left the point, by the scans the apps show (`served`).
  */
 export function servedPickupHours(row: JsonObject, served: JsonObject, now = Date.now()): ApiPickupHours | null {
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
@@ -75,6 +83,7 @@ export function servedPickupHours(row: JsonObject, served: JsonObject, now = Dat
   if (currentEvent(parcel.events, parcel.returnHeld)?.stage !== 'ready_for_pickup') return null;
   const dated = isRecord(stored.days) ? stored.days : {};
   const week = Array.isArray(stored.week) ? stored.week : [];
+  const always = neverCloses(week);
   const days: ApiPickupHours['days'] = [];
   for (let ahead = 0; ahead < DAYS_TOLD; ahead++) {
     const day = read.startOf('day').plus({ days: ahead });
@@ -82,7 +91,7 @@ export function servedPickupHours(row: JsonObject, served: JsonObject, now = Dat
     const date = day.toISODate()!;
     const byDate = openings(dated[date]);
     const open = byDate ?? openings(week[day.weekday - 1]);
-    if (open) days.push({ date, open, ...!byDate && open.length && mayDiffer(day, zone) ? { usual: true } : {} });
+    if (open) days.push({ date, open, ...!byDate && open.length && !always && mayDiffer(day, zone) ? { usual: true } : {} });
   }
   return days.some((day) => day.open.length) ? { time_zone: zone, days } : null;
 }

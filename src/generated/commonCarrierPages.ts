@@ -331,7 +331,7 @@ export const COMMON_CARRIER_PAGES: Readonly<Partial<Record<string, readonly [sea
   "thailand-post": ["https://track.thailandpost.co.th/","https://www.thailandpost.co.th/un/contact_thp/un/41"],
   "thhy": ["http://134.175.221.174:8082/trackIndex.htm",""],
   "tipsa": ["https://www.tip-sa.com/es/localizacion-envios","https://www.tip-sa.com/es/contacto"],
-  "tiptop": ["https://www.tiptop56.com/","https://www.tiptop56.com/aboutus/contact/"],
+  "tiptop": ["http://yhwl.rtb56.com/track_query.aspx","https://www.tiptop56.com/aboutus/contact/"],
   "tnt": ["https://www.tnt.com/express/en_gb/site/shipping-tools/tracking.html","https://www.tnt.com/express/en_gb/site/support.html"],
   "tnt-au": ["https://www.tntexpress.com.au/interaction/Trackntrace.aspx","https://www.tnt.com/express/en_au/site/support.html"],
   "tnt-it": ["https://www.tnt.it/tracking/Tracking.do","https://www.tnt.com/express/it_it/site/support/numero-unico.html"],
@@ -380,7 +380,7 @@ export const PAGES_BY_LANGUAGE: Readonly<Partial<Record<string, Readonly<Partial
 export const SITE_NAMES: Readonly<Partial<Record<string, string>>> = {"unknown":"17TRACK"};
 
 /** The carriers without a page that shows one parcel. */
-export const WITHOUT_PARCEL_PAGE: readonly string[] = ["atual-cargas","dk-logistics-ee","juxi-express","kuayuan-express","russian-post","siuntos-autobusais","starintlship","takesend","tiptop","xuchuan-logistics","xyl-ships","z-leading"];
+export const WITHOUT_PARCEL_PAGE: readonly string[] = ["atual-cargas","dk-logistics-ee","juxi-express","kuayuan-express","russian-post","siuntos-autobusais","starintlship","takesend","xuchuan-logistics","xyl-ships","z-leading"];
 
 /** The carriers whose page doesn't show some parcels' journey in the destination country. */
 export const HIDE_DESTINATION_LEG: readonly string[] = ["spring-gds"];

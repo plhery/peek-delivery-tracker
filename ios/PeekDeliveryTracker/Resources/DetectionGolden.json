@@ -1644,6 +1644,18 @@
     ]
   },
   {
+    "input": "00100001999999920261120101010",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "paack",
+      "seur"
+    ],
+    "asked": [
+      "seur"
+    ]
+  },
+  {
     "input": "00100909086360120251130131718",
     "carrier": "unknown",
     "confidence": "low",
@@ -10886,11 +10898,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -32761,11 +32777,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -32777,11 +32797,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -33329,6 +33353,30 @@
   },
   {
     "input": "191189574928",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "191246965574",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -33914,11 +33962,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -49747,11 +49799,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -57615,11 +57671,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -59187,6 +59247,9 @@
     ],
     "preferred": [
       "australia-post"
+    ],
+    "asked": [
+      "lingdong"
     ]
   },
   {
@@ -63750,11 +63813,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -72277,11 +72344,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -91783,6 +91854,38 @@
     ]
   },
   {
+    "input": "816299999992",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "team-global-express",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "japan-post",
+      "sf-express",
+      "sto",
+      "zto",
+      "yamato",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sagawa",
+      "sending"
+    ],
+    "preferred": [
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express",
+      "japan-post",
+      "brt"
+    ]
+  },
+  {
     "input": "8173505659",
     "carrier": "unknown",
     "confidence": "low",
@@ -95606,11 +95709,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -99270,11 +99377,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "iran-post",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "iran-post"
     ],
     "asked": [
       "austrian-post",
@@ -103586,6 +103697,18 @@
     ]
   },
   {
+    "input": "99W9999901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post",
+      "post-luxembourg"
+    ],
+    "asked": [
+      "post-luxembourg"
+    ]
+  },
+  {
     "input": "99ZZZ999999999000999980",
     "carrier": "unknown",
     "confidence": "none",
@@ -104125,6 +104248,22 @@
     "confidence": "high",
     "candidates": [
       "osm-worldwide"
+    ]
+  },
+  {
+    "input": "A4999999986ABCDEF014",
+    "carrier": "dhl",
+    "confidence": "high",
+    "candidates": [
+      "dhl"
+    ]
+  },
+  {
+    "input": "A5999999986ABCDEF012",
+    "carrier": "dhl",
+    "confidence": "high",
+    "candidates": [
+      "dhl"
     ]
   },
   {
@@ -108161,10 +108300,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "aliexpress",
       "morning-global"
     ],
     "asked": [
-      "morning-global"
+      "morning-global",
+      "aliexpress"
     ]
   },
   {
@@ -108172,10 +108313,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "aliexpress",
       "morning-global"
     ],
     "asked": [
-      "morning-global"
+      "morning-global",
+      "aliexpress"
     ]
   },
   {
@@ -108216,6 +108359,19 @@
     "confidence": "high",
     "candidates": [
       "spx-br"
+    ]
+  },
+  {
+    "input": "BR999999980MG",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress",
+      "morning-global"
+    ],
+    "asked": [
+      "morning-global",
+      "aliexpress"
     ]
   },
   {
@@ -108346,6 +108502,14 @@
   },
   {
     "input": "BTYCN0092384464YQ",
+    "carrier": "anserx",
+    "confidence": "high",
+    "candidates": [
+      "anserx"
+    ]
+  },
+  {
+    "input": "BTYCN0096914864YQ",
     "carrier": "anserx",
     "confidence": "high",
     "candidates": [
@@ -114882,6 +115046,17 @@
     "confidence": "high",
     "candidates": [
       "ctt"
+    ]
+  },
+  {
+    "input": "DW990000000012CN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ywd"
+    ],
+    "asked": [
+      "ywd"
     ]
   },
   {
@@ -124241,6 +124416,17 @@
     ]
   },
   {
+    "input": "JC9900000008JD",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "jcex"
+    ],
+    "asked": [
+      "jcex"
+    ]
+  },
+  {
     "input": "JCB9900000007YQ",
     "carrier": "jcex",
     "confidence": "high",
@@ -124972,13 +125158,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -124987,13 +125175,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -125002,13 +125192,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -125017,13 +125209,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -125032,13 +125226,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -125047,13 +125243,15 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
-      "inpost"
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -125062,13 +125260,32 @@
     "confidence": "low",
     "candidates": [
       "inpost",
+      "aliexpress",
       "dhl"
     ],
     "preferred": [
       "inpost"
     ],
     "asked": [
+      "inpost",
+      "aliexpress"
+    ]
+  },
+  {
+    "input": "JJD0002299999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "aliexpress",
+      "dhl"
+    ],
+    "preferred": [
       "inpost"
+    ],
+    "asked": [
+      "inpost",
+      "aliexpress"
     ]
   },
   {
@@ -128272,6 +128489,9 @@
     "confidence": "low",
     "candidates": [
       "lingdong"
+    ],
+    "asked": [
+      "lingdong"
     ]
   },
   {
@@ -129506,6 +129726,17 @@
     ],
     "asked": [
       "aliexpress"
+    ]
+  },
+  {
+    "input": "LPD99999999999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "lianpaida"
+    ],
+    "asked": [
+      "lianpaida"
     ]
   },
   {
@@ -132248,6 +132479,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "MTY01WE5940906",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "paquetexpress"
+    ],
+    "asked": [
+      "paquetexpress"
+    ]
   },
   {
     "input": "MTY01WW3809008",
@@ -145805,6 +146047,28 @@
     ]
   },
   {
+    "input": "SYN01WWA100002",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "paquetexpress"
+    ],
+    "asked": [
+      "paquetexpress"
+    ]
+  },
+  {
+    "input": "SYN01WWA100002001002",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "paquetexpress"
+    ],
+    "asked": [
+      "paquetexpress"
+    ]
+  },
+  {
     "input": "SYNL009802016",
     "carrier": "sunyou",
     "confidence": "high",
@@ -152792,6 +153056,9 @@
     "confidence": "low",
     "candidates": [
       "tiptop"
+    ],
+    "asked": [
+      "tiptop"
     ]
   },
   {
@@ -152809,6 +153076,14 @@
   },
   {
     "input": "YHC251680103912CN",
+    "carrier": "tiptop",
+    "confidence": "high",
+    "candidates": [
+      "tiptop"
+    ]
+  },
+  {
+    "input": "YHC251680104328CN",
     "carrier": "tiptop",
     "confidence": "high",
     "candidates": [
@@ -153420,6 +153695,19 @@
     "confidence": "high",
     "candidates": [
       "nova-global"
+    ]
+  },
+  {
+    "input": "YW020406084",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "yanwen",
+      "gls-it"
+    ],
+    "asked": [
+      "yanwen",
+      "gls-it"
     ]
   },
   {

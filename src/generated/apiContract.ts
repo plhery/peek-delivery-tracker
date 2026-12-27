@@ -363,6 +363,14 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^BR\\d{9}MG$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^JJD00022\\d{11}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^ECSC00AARO\\d{8}$",
         "confidence": "low"
       },
@@ -814,6 +822,20 @@ export const CARRIER_CAPABILITIES = {
           "autoComplete": "postal-code"
         }
       ],
+      "pickupInput": {
+        "field": "postcode",
+        "validator": "internationalPostcode",
+        "optional": true,
+        "showsMore": true,
+        "label": "Delivery postcode",
+        "type": "text",
+        "placeholder": "10115",
+        "help": "The postcode the parcel is addressed to. DHL names the branch or Packstation only to readers who have it.",
+        "pattern": "^[0-9]{5}$",
+        "maxLength": 5,
+        "inputMode": "numeric",
+        "autoComplete": "postal-code"
+      },
       "recognitionRank": 999,
       "recognitionPattern": "^(?:\\d{12}|00\\d4016138\\d{10})$"
     },
@@ -860,12 +882,12 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10"
       },
       {
-        "pattern": "^A0[0-9A-F]{18}$",
+        "pattern": "^A[045][0-9A-F]{18}$",
         "confidence": "high",
         "checksum": "frankier-id"
       },
       {
-        "pattern": "^JJD(?:0146\\d{14}|000090\\d{14,16}|000(?:061|064|268|269|368)\\d{14})$",
+        "pattern": "^JJD(?:0146\\d{14}|000090\\d{14,16}|000(?:061|062|064|268|269|368)\\d{14})$",
         "confidence": "low"
       },
       {
@@ -2331,7 +2353,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^00100909\\d{7}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d$",
+        "pattern": "^0010\\d{11}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d$",
         "confidence": "low"
       },
       {
@@ -3529,7 +3551,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "seur",
       "recognitionRank": 870,
-      "recognitionPattern": "^(?:\\d{14}|\\d{21,22}|REC\\d{12}|00100909\\d{21})$"
+      "recognitionPattern": "^(?:\\d{14}|\\d{21,22}|REC\\d{12}|0010\\d{25})$"
     },
     "linkRules": [
       {
@@ -3566,7 +3588,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^00100909\\d{7}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d$",
+        "pattern": "^0010\\d{11}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d$",
         "confidence": "low"
       }
     ],
@@ -6522,7 +6544,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "yanwen"
+      "adapter": "yanwen",
+      "recognitionRank": 554,
+      "recognitionPattern": "^YW\\d{9}$"
     },
     "linkRules": [
       {
@@ -6547,6 +6571,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^YW[A-Z]{3}\\d{12}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^YW\\d{9}$",
+        "confidence": "low",
+        "checksum": "s10-serial"
       }
     ],
     "trackingUrlTemplate": "https://track.yw56.com.cn/en/querydel?nums={trackingNumber}",
@@ -6791,7 +6820,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^JD00(?!0(?:090|061|064|268|269|368))\\d{18}$",
+        "pattern": "^JD00(?!0(?:090|061|062|064|268|269|368))\\d{18}$",
         "confidence": "low"
       }
     ],
@@ -7592,7 +7621,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^JJD000(?:061|064|268|269|368)\\d{14}$",
+        "pattern": "^JJD000(?:061|062|064|268|269|368)\\d{14}$",
         "confidence": "high"
       }
     ],
@@ -9685,6 +9714,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "s10",
         "preferred": true
+      },
+      {
+        "pattern": "^\\d{2}W\\d{7}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.post.lu/en/particuliers/colis-courrier/track-and-trace",
@@ -11689,7 +11722,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^[A-Z]{3}\\d{2}[A-Z]{2}\\d{5,7}$",
+        "pattern": "^[A-Z]{3}\\d{2}(?:[A-Z]{2}\\d{5,7}|[A-Z]{3}\\d{6}(?:00[1-9]00[1-9])?)$",
         "confidence": "low"
       },
       {
@@ -17300,6 +17333,12 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^B[A-Z]{3}\\d{6}$",
         "confidence": "low",
         "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^8162\\d{8}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "preferred": true
       },
       {
         "pattern": "^00\\d9352978\\d{10}$",
@@ -27078,7 +27117,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^\\d{5}0\\d(?:00[1-9]|0[1-9]\\d|[12]\\d{2}|3[0-5]\\d|36[0-6])0\\d{10}1(?:1[1-9]|30|78)$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ]
   },
   "kronos-express": {
     "displayName": "Kronos Express",
@@ -35521,7 +35566,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lingdong"
+      "adapter": "lingdong",
+      "recognitionRank": 182
     },
     "linkRules": [
       {
@@ -35576,7 +35622,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "jcex",
       "recognitionRank": 651,
-      "recognitionPattern": "^(?:JCY)?\\d{10}DH$"
+      "recognitionPattern": "^(?:(?:JCY)?\\d{10}DH|JC\\d{10}JD)$"
     },
     "trackingUrlTemplate": "https://track.jcex.com/?nums={trackingNumber}",
     "linkRules": [
@@ -35605,6 +35651,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{10}DH$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^JC\\d{10}JD$",
         "confidence": "low"
       }
     ],
@@ -47651,10 +47701,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "hye"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tms.hyexp.net"
+        ],
+        "pathPattern": "^/outtrack/?$",
+        "params": [
+          "serialNumber"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE",
-    "trackingUrlTemplate": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE"
+    "trackingUrlTemplate": "https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE&serialNumber={trackingNumber}"
   },
   "hzt": {
     "displayName": "HZT International Logistics",
@@ -54142,9 +54202,20 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tiptop",
+      "recognitionRank": 181
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "yhwl.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^YHC\\d{12}CN$",
@@ -54155,8 +54226,9 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.tiptop56.com/",
-    "helpUrl": "https://www.tiptop56.com/aboutus/contact/"
+    "trackingSearchUrl": "http://yhwl.rtb56.com/track_query.aspx",
+    "helpUrl": "https://www.tiptop56.com/aboutus/contact/",
+    "trackingUrlTemplate": "http://yhwl.rtb56.com/track_query.aspx"
   },
   "jumppoint-international": {
     "displayName": "Jumppoint International Express",
@@ -71542,6 +71614,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^YWD\\d{12}HQ$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^DW\\d{12}CN$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "http://www.yiwangda.cn/track.html?c={trackingNumber}",
@@ -91515,7 +91591,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "联派达",
       "佛山联派达国际供应链有限公司",
-      "佛山市联派达国际供应链有限公司"
+      "佛山市联派达国际供应链有限公司",
+      "LPD"
     ],
     "countries": [
       "CN"
@@ -91525,7 +91602,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lianpaida"
+      "adapter": "lianpaida",
+      "recognitionRank": 531
     },
     "trackingUrlTemplate": "http://159.75.235.87:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -91539,7 +91617,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LPD\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://159.75.235.87:8082/trackIndex.htm"
   },
   "lide-international": {
@@ -139240,16 +139323,27 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jomalls"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "express.jomalls.com"
+        ],
+        "pathPattern": "^/guest-track/?$",
+        "params": [
+          "nos"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^JMWL\\d{10}YQ$",
         "confidence": "high"
       }
     ],
-    "noOfficialPage": "down"
+    "trackingUrlTemplate": "https://express.jomalls.com/guest-track?companyId=1509095506715103233&nos={trackingNumber}",
+    "trackingSearchUrl": "https://express.jomalls.com/guest-track?companyId=1509095506715103233"
   },
   "turkish-cargo": {
     "displayName": "Turkish Cargo",
@@ -158469,8 +158563,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://tms.cosco-eglobal.com/xms/wnos.htm"
+    "detectionRules": []
   },
   "coyne-airways": {
     "displayName": "Coyne Airways",
@@ -160223,6 +160316,40 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.jtexpress.my/tracking",
     "helpUrl": "https://www.jtexpress.my/faq"
+  },
+  "qiaojie-international": {
+    "displayName": "Qiaojie International Logistics",
+    "aliases": [
+      "Qiaojie",
+      "Qiaojie International",
+      "巧捷国际物流",
+      "巧捷国际物流（江苏）有限公司"
+    ],
+    "countries": [
+      "CN",
+      "US"
+    ],
+    "color": "#172a88",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "qiaojie-international"
+    },
+    "trackingUrlTemplate": "https://tms.qiaojiexp.net/outtrack?companyId=34&companyNo=QIL&serialNumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "tms.qiaojiexp.net"
+        ],
+        "pathPattern": "^/outtrack/?$",
+        "params": [
+          "serialNumber"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tms.qiaojiexp.net/outtrack?companyId=34&companyNo=QIL"
   }
 } as const;
 
@@ -165829,7 +165956,8 @@ export const CARRIER_IDS = [
   "amazon-in",
   "go21",
   "spaceship",
-  "j-and-t-my"
+  "j-and-t-my",
+  "qiaojie-international"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

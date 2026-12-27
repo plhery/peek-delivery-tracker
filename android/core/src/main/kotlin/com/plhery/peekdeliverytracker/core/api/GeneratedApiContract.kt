@@ -11496,11 +11496,11 @@ data class Parcel(
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
-    @SerialName("pickup_hours") val pickupHours: PickupHours? = null,
+    @SerialName("pickup_hours") @Serializable(with = LenientPickupHoursSerializer::class) val pickupHours: PickupHours? = null,
     @SerialName("waiting_scan") val waitingScan: UUID? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
-    @SerialName("needs_detail") val needsDetail: NeededDetail? = null,
+    @SerialName("needs_detail") @Serializable(with = LenientNeededDetailSerializer::class) val needsDetail: NeededDetail? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
     @SerialName("round_to_pickup_point") val roundToPickupPoint: Boolean? = null,
     @SerialName("delivery_round_ends_at") val deliveryRoundEndsAt: String? = null,
@@ -11510,7 +11510,7 @@ data class Parcel(
     @SerialName("last_synced_at") val lastSyncedAt: String? = null,
     @SerialName("checked_at") val checkedAt: String? = null,
     @SerialName("checking_since") val checkingSince: String? = null,
-    @SerialName("checking_reason") val checkingReason: CheckingReason? = null,
+    @SerialName("checking_reason") @Serializable(with = LenientCheckingReasonSerializer::class) val checkingReason: CheckingReason? = null,
     @SerialName("checking_queued") val checkingQueued: Boolean? = null,
     @SerialName("sync_status") val syncStatus: SyncStatus,
     @SerialName("sync_error") val syncError: String? = null,
@@ -12208,11 +12208,11 @@ data class PublicPackage(
     @SerialName("expected_delivery_passed") val expectedDeliveryPassed: String? = null,
     @SerialName("pickup_deadline") val pickupDeadline: String? = null,
     @SerialName("delivery_request") @Serializable(with = LenientDeliveryRequestSerializer::class) val deliveryRequest: DeliveryRequest? = null,
-    @SerialName("pickup_hours") val pickupHours: PickupHours? = null,
+    @SerialName("pickup_hours") @Serializable(with = LenientPickupHoursSerializer::class) val pickupHours: PickupHours? = null,
     @SerialName("waiting_scan") val waitingScan: UUID? = null,
     @SerialName("return_scan") val returnScan: UUID? = null,
     @SerialName("latest_notice") val latestNotice: UUID? = null,
-    @SerialName("needs_detail") val needsDetail: NeededDetail? = null,
+    @SerialName("needs_detail") @Serializable(with = LenientNeededDetailSerializer::class) val needsDetail: NeededDetail? = null,
     @SerialName("sent_back") val sentBack: Boolean? = null,
     @SerialName("round_to_pickup_point") val roundToPickupPoint: Boolean? = null,
     @SerialName("delivery_round_ends_at") val deliveryRoundEndsAt: String? = null,
@@ -12222,7 +12222,7 @@ data class PublicPackage(
     @SerialName("last_synced_at") val lastSyncedAt: String? = null,
     @SerialName("checked_at") val checkedAt: String? = null,
     @SerialName("checking_since") val checkingSince: String? = null,
-    @SerialName("checking_reason") val checkingReason: CheckingReason? = null,
+    @SerialName("checking_reason") @Serializable(with = LenientCheckingReasonSerializer::class) val checkingReason: CheckingReason? = null,
     @SerialName("checking_queued") val checkingQueued: Boolean? = null,
     @SerialName("sync_status") val syncStatus: SyncStatus,
     @SerialName("sync_error") val syncError: String? = null,
@@ -13724,10 +13724,16 @@ object LenientCarrierDetectionInputSuggestedSerializer : KSerializer<CarrierDete
 
 object LenientCarrierInputSuggestedSerializer : KSerializer<CarrierInputSuggested?> by LenientSerializer(CarrierInputSuggested.serializer())
 
+object LenientCheckingReasonSerializer : KSerializer<CheckingReason?> by LenientSerializer(CheckingReason.serializer())
+
 object LenientDeliveryRequestSerializer : KSerializer<DeliveryRequest?> by LenientSerializer(DeliveryRequest.serializer())
+
+object LenientNeededDetailSerializer : KSerializer<NeededDetail?> by LenientSerializer(NeededDetail.serializer())
 
 object LenientParcelLinkInputSuggestedSerializer : KSerializer<ParcelLinkInputSuggested?> by LenientSerializer(ParcelLinkInputSuggested.serializer())
 
 object LenientParcelLinkProviderInputNeededSerializer : KSerializer<ParcelLinkProviderInputNeeded?> by LenientSerializer(ParcelLinkProviderInputNeeded.serializer())
 
 object LenientPeekAiSerializer : KSerializer<PeekAi?> by LenientSerializer(PeekAi.serializer())
+
+object LenientPickupHoursSerializer : KSerializer<PickupHours?> by LenientSerializer(PickupHours.serializer())

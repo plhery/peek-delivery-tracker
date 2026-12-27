@@ -106,6 +106,10 @@ test('reads Peek AI leniently in Swift, so an estimate it cannot read leaves out
     const decoder = swift.match(new RegExp(`extension ${name} \\{\\n    init\\(from decoder: Decoder\\) throws \\{[\\s\\S]*?\\n    \\}`))?.[0];
     assert.ok(decoder, name);
     assert.match(decoder, /peekAi = try\? values\.decodeIfPresent\(PeekAi\.self, forKey: \.peekAi\)/);
+    // So are the detail its status asks for, why its check takes long and its pickup point's hours.
+    for (const [field, type] of [['needsDetail', 'NeededDetail'], ['checkingReason', 'CheckingReason'], ['pickupHours', 'PickupHours']]) {
+      assert.match(decoder, new RegExp(`${field} = try\\? values\\.decodeIfPresent\\(${type}\\.self, forKey: \\.${field}\\)`));
+    }
     assert.match(decoder, /syncStatus = try values\.decode\(SyncStatus\.self, forKey: \.syncStatus\)/);
   }
 });
@@ -134,6 +138,9 @@ test('reads a parcel\'s Peek AI leniently in Kotlin, so that a value added later
     'core', 'api', 'GeneratedApiContract.kt'), 'utf8');
   const lenient = kotlin.match(/@SerialName\("peek_ai"\) @Serializable\(with = LenientPeekAiSerializer::class\) val peekAi: PeekAi\? = null,/g);
   assert.equal(lenient?.length, 2);
+  for (const type of ['NeededDetail', 'CheckingReason', 'PickupHours']) {
+    assert.equal(kotlin.match(new RegExp(`@Serializable\\(with = Lenient${type}Serializer::class\\) val \\w+: ${type}\\? = null,`, 'g'))?.length, 2, type);
+  }
 });
 
 test('stops on two carriers given one Swift and Kotlin name, naming both, and writes nothing', (t) => {

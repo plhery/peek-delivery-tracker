@@ -526,9 +526,10 @@ function swiftBaseType(schema, parentSchemaName, propertyName) {
  * is left out, never the parcel, the link, the answer or the list it came in. Peek AI's estimate is a hint beside the
  * carrier's; an input that may find the parcel (`inputSuggested`) is one the server sends only to the apps that ask
  * for it (`X-Peek-Inputs`), and the next one added stays unread by the apps before it. A notice the server sets
- * (`AppNotice`) never stops the list it comes with.
+ * (`AppNotice`) never stops the list it comes with. The detail a parcel's status asks for (`NeededDetail`), why its
+ * check takes long (`CheckingReason`) and when its pickup point is open (`PickupHours`) stand beside what it says.
  */
-const lenientSchemas = new Set(['PeekAi', 'AppNotice', 'DeliveryRequest']);
+const lenientSchemas = new Set(['PeekAi', 'AppNotice', 'DeliveryRequest', 'NeededDetail', 'CheckingReason', 'PickupHours']);
 const lenientProperties = new Set([
   'CarrierDetectionResponse.inputSuggested',
   'ParcelLink.inputSuggested',

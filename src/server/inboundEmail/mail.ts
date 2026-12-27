@@ -1,7 +1,6 @@
 import 'server-only';
 
 import { decodeHTMLStrict } from 'entities';
-import { Parser } from 'htmlparser2';
 import PostalMime, { type Address, type Email } from 'postal-mime';
 import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
 import { isDeliveryEmailLink } from '../email/config';
@@ -9,6 +8,7 @@ import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink, site } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
+import { parseHtml } from './parseHtml';
 import { isRoleName, withoutReplyNote } from './shopName';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
@@ -196,9 +196,12 @@ const TEXT_LINK = /<?https?:\/\/[^\s<>"]+>?/gi;
  * when the link stands alone on its own.
  */
 function wordsBefore(text: string, at: number): string {
-  const start = text.lastIndexOf('\n', at - 1) + 1;
+  // Its line's start is looked for no further back than a long link: a text on one line may hold thousands of links.
+  const from = Math.max(0, at - MOST_LINK_LENGTH);
+  const newline = text.slice(from, at).lastIndexOf('\n');
+  const start = from + newline + 1;
   const line = text.slice(Math.max(start, at - MOST_LINK_WORDS), at).replace(TEXT_LINK, ' ');
-  if (/\p{L}/u.test(line) || start === 0) return line.trim();
+  if (/\p{L}/u.test(line) || newline < 0) return line.trim();
   const above = text.slice(Math.max(0, start - 1 - MOST_LINK_WORDS), start - 1);
   return above.slice(above.lastIndexOf('\n') + 1).replace(TEXT_LINK, ' ').trim();
 }
@@ -233,7 +236,7 @@ export function htmlLinks(html: string): Map<string, string> {
     if (open) addWords(links, open.link, open.words);
     open = null;
   };
-  const parser = new Parser({
+  parseHtml(html.slice(0, MOST_HTML_LENGTH), {
     onopentag(name, attributes) {
       if (name === 'a') {
         close();
@@ -245,7 +248,6 @@ export function htmlLinks(html: string): Map<string, string> {
       } else if (open && name === 'img' && attributes.alt) {
         open.words += ` ${attributes.alt}`;
       }
-      if (links.size >= MOST_LINKS) parser.pause();
     },
     ontext(text) {
       if (open && open.words.length < MOST_LINK_WORDS) open.words += text;
@@ -253,8 +255,7 @@ export function htmlLinks(html: string): Map<string, string> {
     onclosetag(name) {
       if (name === 'a') close();
     },
-  });
-  parser.end(html.slice(0, MOST_HTML_LENGTH));
+  }, () => links.size >= MOST_LINKS);
   close();
   return links;
 }

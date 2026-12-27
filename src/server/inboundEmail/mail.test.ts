@@ -522,6 +522,8 @@ describe('a hostile email', () => {
     ['styles that never close', '<style'.repeat(big / 6), 'text/html'],
     ['comments that never close', '<!--'.repeat(big / 4), 'text/html'],
     ['breaks that never close', '<br'.repeat(big / 3), 'text/html'],
+    ['tags left open, then closings of another tag', '<b>'.repeat(65_000) + '</i>'.repeat(50_000), 'text/html'],
+    ['one link thousands of times on one line', 'http://a '.repeat(big / 9), 'text/plain'],
     ['a forwarded From line of spaces', `From: a${' '.repeat(big)}x`, 'text/plain'],
     ['a forwarded named sender of spaces', `From: ${'a '.repeat(big / 2)}<a@example.com>`, 'text/plain'],
   ])('is read in bounded time, with %s', async (_, body, type) => {
@@ -633,6 +635,9 @@ describe('a mailing tool\'s redirects', () => {
       const plain = await readInboundMail(alternative(headers, text, '<p>Your order is on its way.</p>'));
       expect(plain.redirectLinks, text).toEqual([{ platform: 'redirect', url: TRACK }]);
     }
+    // On a text's one line, only what is just before the address: not the words far above it.
+    const oneLine = await readInboundMail(alternative(headers, `Track your parcel ${'. '.repeat(1_500)}${TRACK}`, '<p>Your order is on its way.</p>'));
+    expect(oneLine.redirectLinks).toEqual([]);
     // A carrier's own link is read instead: no click is counted.
     const linked = await readInboundMail(alternative(headers, null,
       `<a href="https://www.ups.com/track?tracknum=${UPS}">UPS</a> <a href="${TRACK}">Track your parcel</a>`));

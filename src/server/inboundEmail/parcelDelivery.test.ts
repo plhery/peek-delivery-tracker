@@ -53,13 +53,15 @@ describe('carrier evidence in schema.org ParcelDelivery metadata', () => {
       + parcel('1234567899', 'Example Carrier'))).toEqual(new Map());
   });
 
-  it('reads items nested thousands deep in time linear in the email', () => {
+  it('reads items nested hundreds deep, and stops at tags open in one another by the thousand', () => {
     // Each item's number holds the items below it, which the reader would otherwise read again at every level.
     const level = '<div itemscope itemtype="https://schema.org/ParcelDelivery"><meta itemprop="carrier" content="Budbee"><span itemprop="trackingNumber">';
-    const nested = level.repeat(12_000) + '1704000000007' + '</span></div>'.repeat(12_000);
+    const nested = (levels: number) => level.repeat(levels) + '1704000000007' + '</span></div>'.repeat(levels);
+    expect(carriers(nested(400))).toEqual(new Map([['1704000000007', 'budbee']]));
     const started = performance.now();
-    expect(carriers(nested)).toEqual(new Map([['1704000000007', 'budbee']]));
-    expect(performance.now() - started).toBeLessThan(5_000);
+    expect(carriers(parcel('1704000000007', 'Budbee') + nested(12_000))).toEqual(new Map([['1704000000007', 'budbee']]));
+    expect(parcelDeliveryData(`ParcelDelivery${'<b>'.repeat(66_000)}${'</i>'.repeat(50_000)}`)).toEqual({ found: false, parcels: new Map() });
+    expect(performance.now() - started).toBeLessThan(2_000);
   });
 
   it('reads a number written across white space and inline markup, and no value spread over more', () => {

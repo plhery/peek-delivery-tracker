@@ -1,10 +1,11 @@
 import 'server-only';
 
-import { DomUtils, parseDocument } from 'htmlparser2';
+import { DomHandler, DomUtils } from 'htmlparser2';
 import { normalizeTrackingNumber } from '../../lib/carriers';
 import type { CarrierId } from '../../types';
 import { isRecord } from '../types';
 import { carriersNamed } from './carrierSender';
+import { parseHtml } from './parseHtml';
 
 type Element = ReturnType<typeof DomUtils.findAll>[number];
 
@@ -196,7 +197,9 @@ export function parcelDeliveryData(html: string): ParcelDeliveryData {
     parcels.set(normalized, parcel);
   };
 
-  const pending = [...parseDocument(html).children];
+  const document = new DomHandler();
+  parseHtml(html, document);
+  const pending = [...document.root.children];
   while (pending.length) {
     const node = pending.pop()!;
     if (!DomUtils.isTag(node)) continue;

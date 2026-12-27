@@ -53,9 +53,9 @@ Peek has no passwords. It emails a six-digit code to the address you enter.
 - Nothing arrives? Check that Peek may send notifications: in the browser's
   site settings, or in iPhone or Android settings.
 - Peek announces only the updates you chose: every scan, the important steps or
-  delivery only. In the apps without an account, until you choose in Settings ›
-  Notifications: every scan for a parcel not yet on its way when added, the
-  important steps for one already on its way.
+  the delivery day only. In the apps without an account, until you choose in
+  Settings › Notifications: every scan for a parcel not yet on its way when
+  added, the important steps for one already on its way.
 - Signed in, Settings › Notifications also has
   **Email me when a parcel arrives**.
 

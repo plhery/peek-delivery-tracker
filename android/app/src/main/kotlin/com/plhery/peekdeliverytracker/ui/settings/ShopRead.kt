@@ -71,6 +71,7 @@ import com.plhery.peekdeliverytracker.core.shopNumberTakes
 import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopOlder
+import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.core.shopPageReads
 import com.plhery.peekdeliverytracker.core.shopListedShareScript
 import com.plhery.peekdeliverytracker.core.shopListedShares
@@ -120,13 +121,17 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** Whether Import from shops is [account]'s now: the account signed in, or this phone's guest ([shopOwner]). */
+internal fun DeliveriesSource.isShopOwner(account: UUID): Boolean = session.value.shopOwner { shopGuest } == account
+
 /**
- * How [read] ended for [account] ([outcome]): kept for its site on this device, and sent to the server, which counts the
- * reads by outcome; one that failed or didn't understand its page brings the census of the last page the reader read, and
- * why no page came.
+ * How [read] ended for [account] ([outcome]): kept for its site on this device, and sent to the server while [account] is
+ * still signed in, which counts the reads by outcome; one that failed or didn't understand its page brings the census of
+ * the last page the reader read, and why no page came.
  */
 internal fun DeliveriesSource.shopReadEnded(account: UUID, read: ShopRead, outcome: ShopReadResultRequestOutcome) {
     shopConnections.ended(account, read.site.site, outcome)
+    if (!isShopOwner(account)) return
     val report = shopReadResult(read.site.site, outcome, read.last, read.rules.version, read.pageFailure)
     scope.launch {
         try {
@@ -550,6 +555,7 @@ internal class ShopRead(
         // What the pages say now, which the last read's older orders may not.
         val current = orders.toList()
         orders += older
+        checkOwner(source)
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         became.putAll(added)
         this.gone = gone.keys
@@ -706,6 +712,14 @@ internal class ShopRead(
         failed?.let { failure = source.errorMessage(it) }
     }
 
+    /**
+     * Gives the read up once someone else than [account] is signed in, or no one: nothing of it reaches Peek. Asked again
+     * after each wait, right before Peek is told anything.
+     */
+    private fun checkOwner(source: DeliveriesSource) {
+        if (!source.isShopOwner(account)) throw CancellationException("The account the read is for signed out")
+    }
+
     /** Where a read whose list is [list] stands: to pick from, else all in Peek already, else nothing to add. */
     private fun listed(list: ShopPickList): ShopReadState {
         if (list.picks.any { it.pickable && it.key !in done }) return ShopReadState.Picking(list)
@@ -761,6 +775,7 @@ internal class ShopRead(
             return
         }
         try {
+            checkOwner(source)
             source.describe(parcel, change.shop, null)
             imports.describe(account, site.site, pick.key)
             source.action("shop-import-described", reason = site.site)
@@ -785,6 +800,7 @@ internal class ShopRead(
             val parcel = pick.number?.let(followed::get) ?: continue
             val reading = shopReadingRequest(pick, site.site, rules.version, readAt) ?: continue
             try {
+                checkOwner(source)
                 source.shopImportClient.reading(parcel.id, reading)
             } catch (error: CancellationException) {
                 throw error
@@ -816,6 +832,7 @@ internal class ShopRead(
             val number = pick?.number ?: said[key]?.number
             val request = shopNumberRequest(number, pick, site.site, rules.version, readAt, waits = key in waiting) ?: continue
             try {
+                checkOwner(source)
                 source.shopImportClient.reading(id, request)
                 source.action(if (request.number != null) "shop-import-share-numbered" else "shop-import-share-read", reason = site.site)
             } catch (error: CancellationException) {
@@ -833,6 +850,7 @@ internal class ShopRead(
     private suspend fun sendReturns(source: DeliveriesSource, orders: List<ShopReaderOrder>) {
         for ((parcel, reading) in shopReturns(orders, became, source.parcels.value, site.site)) {
             try {
+                checkOwner(source)
                 source.shopImportClient.reading(
                     parcel, ShopReadingRequest(site = site.site, rulesVersion = rules.version, readAt = readAt.toString(), returned = reading),
                 )
@@ -1309,6 +1327,7 @@ internal class ShopRead(
             // The order says which shop it is from, when it was placed, how far the shop has it, when its page says, and
             // the shop's number for it, under which the server answers the order the account keeps already.
             val shop = ShopOrder(rules.name, order.placed, order.stage ?: OrderStage.Ordered, order.order)
+            checkOwner(source)
             val id = source.keepOrder(name, shop).id
             imports.order(account, site.site, pick.key, id)
             became[pick.key] = ShopImport(order = id.toString())
@@ -1328,6 +1347,7 @@ internal class ShopRead(
         val reading = shopReadingRequest(pick, site.site, rules.version, readAt) ?: return
         // The parcel is added: a reading that doesn't reach the server waits for the next read.
         try {
+            checkOwner(source)
             source.shopImportClient.reading(parcel.id, reading)
         } catch (error: CancellationException) {
             throw error
@@ -1335,15 +1355,21 @@ internal class ShopRead(
         }
     }
 
-    /** [lookUp] at a guest's pace: once more after the server's wait where it turned the lookup away for the minute's. */
+    /**
+     * [lookUp] at a guest's pace: once more after the server's wait where it turned the lookup away for the minute's; for
+     * the read's account alone ([checkOwner]).
+     */
     private suspend fun <T> paced(source: DeliveriesSource, lookUp: suspend () -> T): T {
+        checkOwner(source)
         if (!source.isGuest) return lookUp()
         pace.next()
+        checkOwner(source)
         return try {
             lookUp()
         } catch (error: DeliveryApiError.RateLimited) {
             pace.refused(error.retryAfter)
             pace.next()
+            checkOwner(source)
             lookUp()
         }
     }
@@ -1360,6 +1386,7 @@ internal class ShopRead(
         val url = read.trackingUrl
         if (read.source == TrackingInputMatch.Source.Link && read.carrier == CarrierId.AmazonOrder && url != null) return Followed(read.trackingNumber, CarrierId.AmazonOrder, url)
         val parcel = try {
+            checkOwner(source)
             shopSharedParcel(source.readShopLink(link))
         } catch (error: CancellationException) {
             throw error

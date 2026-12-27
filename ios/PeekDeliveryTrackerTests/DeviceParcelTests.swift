@@ -5510,7 +5510,8 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertFalse(read.takesSamples)
 
         // A package of the site: looked up as from the shop, and the shop's.
-        let adder = ShopRead.adder(store, client: client, pace: ShopLookupPace(sleep: { _ in XCTFail("No wait for one") }))
+        let adder = ShopRead.adder(store, client: client, account: owner,
+                                   pace: ShopLookupPace(sleep: { _ in XCTFail("No wait for one") }))
         let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil, false)
         XCTAssertEqual(lookups.map(\.addedBy), [.shop])
         XCTAssertEqual(lookups.map(\.shopSite), ["amazon.fr"])
@@ -5722,6 +5723,178 @@ final class DeviceParcelTests: XCTestCase {
         for _ in 0..<50 where reads.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertEqual(reads.map(\.outcome), [.signedOut])
         XCTAssertNil(finds.going)
+    }
+
+    /// The orders page of a shop's site with one order not shipped yet, then its Track page: `opened` hears each address.
+    @MainActor
+    private final class UnshippedShopPage: ShopWebPage {
+        weak var owner: ShopRead?
+        let opened: (URL) -> Void
+        private var current: URL?
+        init(_ opened: @escaping (URL) -> Void) { self.opened = opened }
+        func load(_ url: URL) {
+            current = url
+            opened(url)
+            Task { @MainActor [weak self] in self?.owner?.finished(url) }
+        }
+        func reload() {}
+        func evaluate(_ script: String) async -> String? {
+            guard let current, let host = current.host else { return nil }
+            guard current.path == "/your-orders/orders" else { return ShopReadingTests.notShipped }
+            return """
+            {"schema":1,"page":"orders","understood":true,"orders":[
+              {"order":"402-0000000-0000002","placed":"2026-12-12","items":["Lampe de bureau LED"],"nothing":false,
+               "packages":[{"order":"402-0000000-0000002","shipment":"SynthShip03","item":null,"index":"0",
+                 "track":"https://\(host)/progress-tracker/package?orderId=402-0000000-0000002&shipmentId=SynthShip03&packageIndex=0",
+                 "items":["Lampe de bureau LED"],"status":"Expédition prévue demain"}]}]}
+            """
+        }
+    }
+
+    /// Someone signs in on this device, or signs out, while a site is read in the menu bar: what the read found is kept
+    /// for no one, no line tells of it, the service doesn't hear how it ended, and the sites left aren't read. Otherwise
+    /// the round reads both.
+    func testAShopsReadStopsOnceWhomItIsForIsSignedOut() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let rules = ShopImportRules(
+            shop: "amazon", name: "Amazon", schema: 1, version: "test.1", enabled: true,
+            paths: ShopImportRulesPaths(signIn: ["/ap/signin"], checks: [], orders: "/your-orders/orders",
+                                        track: "/progress-tracker/package", share: "/progress-tracker/package/share"),
+            codes: [:], sites: ["amazon.fr", "amazon.de"].map { ShopImportSite(site: $0, hosts: ["www.\($0)"], enabled: true) })
+        for leaves in [false, true] {
+            let (defaults, suite) = defaults()
+            defer { defaults.removePersistentDomain(forName: suite) }
+            nonisolated(unsafe) var reads: [ShopReadResultRequest] = []
+            var links = client(Calls())
+            links.shopImport = { _ in .rules(ShopImportResponse(schema: 1, shops: [rules]), tag: nil, served: ["amazon": "{}"]) }
+            links.shopRead = { reads.append($0) }
+            let configuration = PostcodeTestURLProtocol.configuration
+            let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+            defer { session.forceSignOut() }
+            session.showWelcome()
+            let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                    device: DeviceParcels(client: links, storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                    deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+            let owner = try XCTUnwrap(store.shopImportOwner)
+            var clock = Date(timeIntervalSince1970: 1_800_000_000)
+            let connections = ShopConnections(defaults: defaults, now: { clock })
+            for site in rules.sites { connections.connected(owner, shop: "amazon", site: site.site) }
+            clock += 60 * 60
+            let finds = ShopFinds(now: { clock })
+            let page = UnshippedShopPage { url in
+                if leaves, url.path != "/your-orders/orders" { session.forceSignOut() }
+            }
+            var attached: [String] = []
+            await finds.readDueFromMenuBar(store, store: ShopImportStore(), connections: connections, imports: ShopImports(defaults: defaults)) { read in
+                attached.append(read.site.site)
+                page.owner = read
+                read.page = page
+            }
+            XCTAssertNil(finds.going)
+            if leaves {
+                XCTAssertEqual(attached.count, 1)
+                XCTAssertTrue(DeviceOrders(defaults: defaults).load().isEmpty)
+                XCTAssertTrue(finds.found.isEmpty)
+                try await Task.sleep(for: .milliseconds(100))
+                XCTAssertTrue(reads.isEmpty)
+            } else {
+                XCTAssertEqual(Set(attached), ["amazon.fr", "amazon.de"])
+                XCTAssertEqual(DeviceOrders(defaults: defaults).load().map(\.label), ["Lampe de bureau LED", "Lampe de bureau LED"])
+                XCTAssertEqual(finds.found.map(\.added), [1, 1])
+            }
+        }
+    }
+
+    /// What a read adds is for whom it began: once someone else is signed in, or no one, each of its calls gives up
+    /// before the service or this device is told anything, a guest's after its wait for room too; signed in again, the
+    /// same reader's go on.
+    func testAReadsFindsReachOnlyWhomItBeganFor() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var signedIn = Data()
+        nonisolated(unsafe) var asked: [String] = []
+        PostcodeTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            if path.hasPrefix("/api/"), request.httpMethod != "GET" { asked.append("\(request.httpMethod ?? "") \(path)") }
+            return (404, Data(#"{"error":"Not found"}"#.utf8))
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        nonisolated(unsafe) var lookups = 0
+        var links = client(Calls())
+        links.lookup = { _ in
+            lookups += 1
+            throw DeliveryAPIError.invalidResponse
+        }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: links, storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+        let first = AuthUser(id: UUID(), email: "first@example.com", isAnonymous: false)
+        let second = AuthUser(id: UUID(), email: "second@example.com", isAnonymous: false)
+        func signIn(_ user: AuthUser) async throws {
+            signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+                accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+                expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+            ))
+            try await session.verifyCode(email: user.email ?? "", code: "123456")
+        }
+        func givesUp(_ what: String, _ call: () async throws -> Void) async {
+            do {
+                try await call()
+                XCTFail("\(what) went on")
+            } catch {
+                XCTAssertTrue(error is CancellationError, "\(what): \(error)")
+            }
+        }
+        let parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl, createdAt: "2026-12-11T09:00:00Z",
+                            syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
+
+        // A guest's lookup waits for room in the minute; someone signs in meanwhile.
+        let guest = try XCTUnwrap(store.shopImportOwner)
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        let pace = ShopLookupPace(now: { clock }, sleep: { wait in
+            clock += wait
+            try await signIn(first)
+        })
+        for _ in 0..<ShopLookupPace.perMinute { try await pace.run {} }
+        let guests = ShopRead.adder(store, client: store.shopImportClient(), account: guest, pace: pace)
+        await givesUp("The guest's Add") { _ = try await guests.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil, false) }
+        XCTAssertEqual(store.shopImportOwner, first.id)
+        XCTAssertEqual(lookups, 0)
+
+        // An account's read, which it signs out of, then someone else signs in.
+        let adder = ShopRead.adder(store, client: store.shopImportClient(), account: first.id)
+        for next in [nil, second] {
+            session.forceSignOut()
+            session.showWelcome()
+            if let next { try await signIn(next) }
+            asked = []
+            await givesUp("Add") { _ = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil, false) }
+            await givesUp("An order") { _ = try await adder.keepOrder("Rug", ShopOrderDetails(shop: "Amazon", orderedOn: nil, stage: .preparing)) }
+            await givesUp("A reading") { try await adder.reading(parcel.id, ShopReadingRequest(site: "amazon.fr", rulesVersion: "test.1")) }
+            await givesUp("A share link given") { try await adder.follow(parcel, .amazonOrder, "https://www.amazon.fr/progress-tracker/share/synthetic") }
+            await givesUp("The shop's name") { try await adder.describe(parcel, ShopDescription(shop: "Amazon")) }
+            let link = await adder.link("https://www.amazon.fr/progress-tracker/share/synthetic")
+            XCTAssertNil(link)
+            XCTAssertEqual(asked, [])
+            XCTAssertEqual(lookups, 0)
+            XCTAssertTrue(store.orders.isEmpty)
+        }
+
+        // The reader signs in again: the service is asked.
+        session.forceSignOut()
+        session.showWelcome()
+        try await signIn(first)
+        asked = []
+        _ = try? await adder.keepOrder("Rug", ShopOrderDetails(shop: "Amazon", orderedOn: nil, stage: .preparing))
+        XCTAssertEqual(asked, ["POST /api/orders"])
     }
 
     /// Orders stored before they had a shop, day or stage still read, and a stage this version doesn't know is left out

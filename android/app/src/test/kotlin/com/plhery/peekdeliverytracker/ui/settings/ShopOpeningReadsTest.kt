@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopImports
@@ -248,6 +249,53 @@ class ShopOpeningReadsTest {
         assertEquals(listOf<String?>("read", "read"), counted("shop-import-bg-read"))
         assertEquals(3, counted("shop-import-auto-add").size)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-shown"))
+    }
+
+    /**
+     * Someone else signs in on this device, or no one, while a site is read: the read gives up. Nothing it found is added,
+     * kept or told of, to them or on this device, and the server doesn't hear how it ended.
+     */
+    @Test
+    fun aReadGivesUpOnceItsAccountSignsOut() {
+        val other = AuthenticationState.SignedIn(AuthUser(UUID(0, 8), email = "other@example.com"))
+        for (next in listOf(other, AuthenticationState.Welcome)) {
+            closed(ago = Duration.ofHours(25)) {
+                val pages = FakeShop.pages()
+                shopPages.shop = { url ->
+                    if (url == track(KETTLE, "S1")) {
+                        session.value = next
+                        isGuest = next == AuthenticationState.Welcome
+                    }
+                    pages[url]
+                }
+            }
+            assertTrue(readInBackground().isEmpty())
+            assertEquals(1, source.shopPages.made.single().torn)
+            assertTrue(source.additions.isEmpty())
+            assertTrue(source.parcelOrdersClient.requests.none { it.startsWith("keep") })
+            assertTrue(source.parcelOrders.orders(OrdersOwner.Device).isEmpty())
+            assertTrue(source.shopImportFake.readings.isEmpty())
+            assertTrue(source.shopImportFake.results.isEmpty())
+            assertTrue(source.shopFinds.found.isEmpty())
+            assertNull(notification())
+        }
+    }
+
+    /** Where they sign in between two of the parcels a read adds, the second isn't added: the first is their own account's. */
+    @Test
+    fun aReadAddsNoMoreOnceItsAccountSignsOut() {
+        closed(ago = Duration.ofHours(25)) {
+            addedStatus = {
+                session.value = AuthenticationState.SignedIn(AuthUser(UUID(0, 8), email = "other@example.com"))
+                SyncStatus.Pending
+            }
+        }
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(listOf(CARRIER_NUMBER), source.additions.map { it.trackingNumber })
+        assertTrue(source.parcelOrdersClient.requests.none { it.startsWith("keep") })
+        assertTrue(source.shopFinds.found.isEmpty())
+        assertEquals(1, source.shopImports.of(account, "amazon.fr").size)
+        assertNull(notification())
     }
 
     /** A parcel the reader deleted isn't added back while the app is closed, nor told of. */

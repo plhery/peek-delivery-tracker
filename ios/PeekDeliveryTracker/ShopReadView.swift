@@ -992,7 +992,7 @@ struct ShopOpeningReads: ViewModifier {
     /// couldn't be.
     private func add(_ list: ShopPickList, _ read: ShopRead) {
         DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
-        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient())
+        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient(), account: read.account)
         Task {
             let (_, failure) = await read.add(list, with: adder)
             if let failure {

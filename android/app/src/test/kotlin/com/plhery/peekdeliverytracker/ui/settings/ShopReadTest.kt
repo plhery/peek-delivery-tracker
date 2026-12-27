@@ -438,6 +438,26 @@ class ShopReadTest {
         assertFalse(exists(SHOP_READ))
     }
 
+    /** Someone signs in while Add goes through what the guest ticked: the rest isn't added to their account. */
+    @Test
+    fun addStopsWhereSomeoneSignsInMeanwhile() {
+        shownBefore(GUEST_SHOP_OWNER)
+        read(FakeShop.pages(), guest = true) {
+            addedStatus = {
+                session.value = reader
+                isGuest = false
+                SyncStatus.Pending
+            }
+        }
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
+        press(SHOP_READ_ADD)
+        repeat(5) { settle() }
+        assertEquals(listOf(CARRIER_NUMBER), source.additions.map { it.trackingNumber })
+        assertFalse(source.parcelOrdersClient.requests.any { it.startsWith("keep") })
+        assertTrue(source.parcelOrders.orders(OrdersOwner.Device).isEmpty())
+        assertTrue(source.shopImports.of(account, "amazon.fr").isEmpty())
+    }
+
     /**
      * The parcel Amazon delivers itself, which the phone follows, moves on with each read: the next one sends what its
      * Track page says again, though the list doesn't offer it again.

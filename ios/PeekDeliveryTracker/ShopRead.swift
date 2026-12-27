@@ -540,7 +540,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 adder.automatic(site.site)
             } catch {
                 if automaticFailure == nil { automaticFailure = error }
-                if error is DeviceLookupsSpent || Task.isCancelled { break }
+                if error is DeviceLookupsSpent || error is CancellationError || Task.isCancelled { break }
             }
         }
     }
@@ -1079,21 +1079,34 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// `ParcelStore`'s: what is added goes to the account signed in, or to this iPhone for a guest, whose lookups go
-    /// at the pace the service allows them (`pace`); readings through `client`.
-    static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?, pace: ShopLookupPace? = nil) -> Adder {
+    /// `ParcelStore`'s, for a read begun for `account` (`shopImportOwner`): what is added goes to the account signed in,
+    /// or to this iPhone for a guest, whose lookups go at the pace the service allows them (`pace`); readings through
+    /// `client`. Once someone else is signed in, or no one, nothing of the read reaches Peek: every call gives up.
+    static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?, account: UUID, pace: ShopLookupPace? = nil) -> Adder {
         let pace = pace ?? .shared
+        // Asked again after each wait, right before Peek is told anything.
+        let checkOwner: @MainActor () throws -> Void = { [parcels] in
+            guard ShopImportStore.account(parcels.shopImportOwner) == account else { throw CancellationError() }
+        }
         return Adder(
             add: { [parcels] number, label, carrier, site, order, trackingURL, delivered in
                 let add = {
-                    try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: trackingURL,
-                                          dpdPostcode: nil, orderID: order, shopSite: site, delivered: delivered)
+                    try checkOwner()
+                    return try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: trackingURL,
+                                                 dpdPostcode: nil, orderID: order, shopSite: site, delivered: delivered)
                 }
                 return parcels.isGuest ? try await pace.run(add) : try await add()
             },
-            keepOrder: { [parcels] label, details in try await parcels.keepOrder(label: label, details: details) },
-            reading: { parcel, value in try await client?.reading(parcel, value) },
+            keepOrder: { [parcels] label, details in
+                try checkOwner()
+                return try await parcels.keepOrder(label: label, details: details)
+            },
+            reading: { parcel, value in
+                try checkOwner()
+                try await client?.reading(parcel, value)
+            },
             link: { [parcels] link in
+                guard (try? checkOwner()) != nil else { return nil }
                 let read = CarrierCatalog.shared.readTrackingInput(link)
                 if read.source == .link, read.carrier == .amazonOrder, let url = read.trackingURL {
                     return ShopLinkOutcome.Found(trackingNumber: read.trackingNumber, carrier: .amazonOrder, trackingURL: url)
@@ -1105,12 +1118,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             },
             follow: { [parcels] parcel, carrier, link in
                 let follow = {
+                    try checkOwner()
                     try await parcels.changeCarrier(parcel, carrier: carrier, trackingURL: link, dpdPostcode: nil,
                                                     dpdPostcodeCountry: nil)
                 }
                 if parcels.isGuest { try await pace.run(follow) } else { try await follow() }
             },
-            describe: { [parcels] parcel, change in try await parcels.describe(parcel, shop: change.shop, note: nil) }
+            describe: { [parcels] parcel, change in
+                try checkOwner()
+                try await parcels.describe(parcel, shop: change.shop, note: nil)
+            }
         )
     }
 
@@ -1170,8 +1187,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 done.insert(pick.key)
             } catch {
                 if first == nil { first = error }
-                // The day's lookups are spent, or the Add was given up: the rest would fail alike.
-                if error is DeviceLookupsSpent || Task.isCancelled { break }
+                // The day's lookups are spent, the Add was given up or its account signed out: the rest would fail alike.
+                if error is DeviceLookupsSpent || error is CancellationError || Task.isCancelled { break }
             }
             addingDone += 1
         }
@@ -1465,7 +1482,7 @@ final class ShopFinds: ObservableObject {
 
     /// Reads `account`'s sites due on opening one after another, against what `parcels` holds, with the rules the server
     /// offers now: none where no site is due, nor where it no longer offers the site. A read given up, as Peek leaves the
-    /// front, stops them; that site is read again the next time.
+    /// front, stops them; that site is read again the next time. So does someone else signing in, or `account` signing out.
     /// `attach` gives a read its page where no screen does: the menu bar's.
     func readDue(_ account: UUID, parcels: ParcelStore, store: ShopImportStore? = nil,
                  connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports(),
@@ -1477,7 +1494,9 @@ final class ShopFinds: ObservableObject {
         let client = parcels.shopImportClient()
         if let client, !Self.preview { await store.read(account, client: client) }
         guard !Task.isCancelled, let offer = store.offer(for: account), let reader = ShopReading.reader else { return }
+        let isOwner = { ShopImportStore.account(parcels.shopImportOwner) == account }
         for connection in connections.connections(account) {
+            guard isOwner() else { return }
             guard let rules = offer.offeredShops.first(where: { $0.shop == connection.shop }),
                   let site = rules.openSites.first(where: { $0.site == connection.site }),
                   // Read from Settings meanwhile, or signed out there.
@@ -1489,13 +1508,18 @@ final class ShopFinds: ObservableObject {
             going = read
             attach?(read)
             let outcome = await read.run(ShopRead.holding(parcels, account: account, site: site.site, imports: imports),
-                                         with: ShopRead.adder(parcels, client: client))
+                                         with: ShopRead.adder(parcels, client: client, account: account))
             guard let outcome else {
                 going = nil
                 tried[site.site] = nil
                 return
             }
             read.ended(outcome, connections: connections, client: client)
+            // Someone else signed in meanwhile, or no one: the read's list isn't theirs, nor are the sites left.
+            guard isOwner() else {
+                going = nil
+                return
+            }
             found.removeAll { $0.read.site.site == site.site }
             if let find = ShopFind.of(read, seen: imports.seen(account, site: site.site)) { found.append(find) }
             await read.rest()

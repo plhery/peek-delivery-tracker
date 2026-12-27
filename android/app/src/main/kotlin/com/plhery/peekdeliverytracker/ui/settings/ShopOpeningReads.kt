@@ -44,6 +44,9 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeParseException
 import java.util.UUID
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
@@ -234,7 +237,7 @@ class ShopFinds {
      * Reads, with [run], each of [account]'s sites [due] the server offers now, one after another: none where no site is
      * due, nor where it no longer offers the site. [run] is given what each read's end goes to, as it ends: it is kept and
      * sent ([shopReadEnded]), and what the read added by itself, and what it couldn't add, takes the place of its site's
-     * find. Answers the reads.
+     * find. Someone else signing in meanwhile, or [account] signing out, stops them. Answers the reads.
      */
     private suspend fun readEach(
         source: DeliveriesSource,
@@ -246,6 +249,7 @@ class ShopFinds {
         val offer = source.shopImport.offer(account) ?: return emptyList()
         val reads = mutableListOf<ShopRead>()
         for (connection in source.shopConnections.connections(account)) {
+            if (!source.isShopOwner(account)) break
             val rules = offer.shops.firstOrNull { it.shop == connection.shop } ?: continue
             val site = rules.openSites.firstOrNull { it.site == connection.site } ?: continue
             // Read from Settings meanwhile, or signed out there.
@@ -253,11 +257,19 @@ class ShopFinds {
             val served = source.shopImport.served(account, rules.shop) ?: continue
             val read = ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
             reads += read
-            run(read) { outcome ->
-                source.shopReadEnded(account, read, outcome)
-                val find = ShopFind(read, read.automatic.size, read.fresh(source.shopImports.seen(account, site.site)).size)
-                found.removeAll { it.read.site.site == site.site }
-                if (find.added > 0 || find.fresh > 0) found += find
+            try {
+                run(read) { outcome ->
+                    source.shopReadEnded(account, read, outcome)
+                    // Its list and what it added are no one else's to see.
+                    if (!source.isShopOwner(account)) throw CancellationException("The account the read is for signed out")
+                    val find = ShopFind(read, read.automatic.size, read.fresh(source.shopImports.seen(account, site.site)).size)
+                    found.removeAll { it.read.site.site == site.site }
+                    if (find.added > 0 || find.fresh > 0) found += find
+                }
+            } catch (error: CancellationException) {
+                // The read gave itself up as its account signed out: what called for it goes on.
+                if (source.isShopOwner(account)) throw error
+                currentCoroutineContext().ensureActive()
             }
         }
         return reads

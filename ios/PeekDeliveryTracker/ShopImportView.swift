@@ -231,7 +231,7 @@ struct ShopImportPage: View {
         guard !read.fromKept else { return }
         let client = parcels.shopImportClient()
         let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
-        guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client)) else { return }
+        guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client, account: read.account)) else { return }
         read.ended(outcome, connections: connections, client: client)
         if let failure = read.automaticFailure { read.failure = localizer.errorMessage(failure) }
         if !read.automatic.isEmpty { Haptics.success() }
@@ -277,7 +277,7 @@ struct ShopImportPage: View {
     /// the sheet says why a line couldn't be.
     private func add(_ list: ShopPickList, _ read: ShopRead) {
         DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
-        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient())
+        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient(), account: read.account)
         Task {
             let (_, failure) = await read.add(list, with: adder)
             if let failure {

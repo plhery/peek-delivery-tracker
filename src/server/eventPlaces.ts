@@ -42,6 +42,7 @@ import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
 import { withReceivedBy } from './receivedBy';
 import { remembered } from './remembered';
 import { withShopReading } from './shopImport/served';
+import { wordedAsPromise } from './orderPromise';
 import { isRecord, type JsonObject } from './types';
 
 let reported = false;
@@ -263,10 +264,12 @@ function storedAhead(event: JsonObject): boolean {
 /**
  * A scan in the words its carrier's answer would have today (`scanWords`): one stored before the scraper read its wording
  * so may name its place twice, tell its step in Chinese and in English, or keep a gap the carrier left in it. The stored
- * row keeps its words, which its identity holds.
+ * row keeps its words, which its identity holds. A step whose words only promise a day has none (`wordedAsPromise`), so
+ * the apps name its stage.
  */
 function plainlyWorded(event: JsonObject): JsonObject {
   if (typeof event.description !== 'string' || isOwnRow(event)) return event;
+  if (wordedAsPromise(event)) return { ...event, description: UNWORDED_STEP };
   const text = (value: unknown) => (typeof value === 'string' ? value : null);
   const description = plainWords(event.description, text(event.stage), text(event.location));
   return description === event.description ? event : { ...event, description, [STORED_WORDS]: event.description };

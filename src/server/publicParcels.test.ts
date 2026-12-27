@@ -284,6 +284,21 @@ describe('what a link shows', () => {
     expect(timed).not.toHaveProperty('observed');
   });
 
+  it('names the stage of a step in which Amazon only promised a day to whoever opens the link', () => {
+    const step = (id: string, stage: string, day: string, description: string) => ({ id, package_id: 'parcel', stage, description, location: null,
+      occurred_at: `2026-12-${day}T08:00:00+00:00`, provider_event_id: `amazon-order:${id}`, observed: true, point: null });
+    for (const link of [{ owner: true, show_number: true }, { owner: false, shared: true }, { owner: false, shared: true, gift: true }]) {
+      const { tracking_events } = publicParcelResponse({
+        link: { id: 'k7Qm2xHd9RtW', created_at: '2026-12-02T08:00:00Z', forget_at: null, ...link },
+        package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'amazon-order', sync_status: 'ok', created_at: '2026-12-02T08:00:00Z',
+          current_stage: 'out_for_delivery', carrier_data: {}, tracking_events: [step('sent', 'in_transit', '09', 'Arriving tomorrow'),
+            step('round', 'out_for_delivery', '10', 'Arriving today')] },
+      }, alerts).package;
+      expect(tracking_events.map((event) => [event.stage, event.description, event.template])).toEqual([
+        ['in_transit', '', undefined], ['out_for_delivery', '', undefined]]);
+    }
+  });
+
   it('says how each place reads, as an account is told, and nothing of a place it hides or a gift on its way', () => {
     const scan = (id: string, stage: string, location: string, day: string) => ({ id, package_id: 'parcel', stage, description: 'Sorted', location,
       occurred_at: `2026-12-${day}T08:00:00+00:00`, provider_event_id: `shouwu:${id}`, point: null });

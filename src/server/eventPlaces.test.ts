@@ -2099,6 +2099,35 @@ it('serves a scan or stage change seen without the carrier\'s words without Peek
   expect((withoutEventSources(row) as typeof served).tracking_events[0].description).toBe('Tracking update');
 });
 
+it('names the stage of a step of a shared Amazon link whose words only promise a day, and keeps the words that tell what happened', () => {
+  const step = (id: string, stage: string, occurredAt: string, description: string, source = 'amazon-order') => ({
+    ...event(id, null, occurredAt), provider_event_id: `${source}:${id}`, stage, description, observed: true,
+  });
+  const row = { id: 'parcel', carrier: 'amazon-order', last_status_text: 'Delivered today', tracking_events: [
+    step('registered', 'registered', '2026-12-20T08:00:00+00:00', 'Arriving 1 January'),
+    step('on-its-way', 'in_transit', '2026-12-22T08:00:00+00:00', 'Arriving 1 January'),
+    // A template of its own would name the day in the reader's language.
+    step('round', 'out_for_delivery', '2026-12-23T08:00:00+00:00', 'Arriving today'),
+    step('delivered', 'delivered', '2026-12-23T15:00:00+00:00', 'Delivered today'),
+  ] };
+  type Served = { last_status_text: string; tracking_events: Array<Record<string, unknown>> };
+  const served = withEventPlaces(row) as Served;
+  expect(served.tracking_events.map((scan) => [scan.id, scan.stage, scan.description])).toEqual([
+    ['registered', 'registered', ''], ['on-its-way', 'in_transit', ''], ['round', 'out_for_delivery', ''], ['delivered', 'delivered', 'Delivered today'],
+  ]);
+  // Each is a step of its own, and the delivery keeps its template.
+  expect(served.tracking_events.filter((scan) => 'relay_of' in scan)).toEqual([]);
+  expect(served.tracking_events.map((scan) => 'template' in scan)).toEqual([false, false, false, true]);
+  // The account's export has the words as Amazon wrote them.
+  expect((withoutEventSources(row) as Served).tracking_events.map((scan) => scan.description))
+    .toEqual(['Arriving 1 January', 'Arriving 1 January', 'Arriving today', 'Delivered today']);
+  const words = (...steps: object[]) => (withEventPlaces({ ...row, tracking_events: steps }) as Served).tracking_events.map((scan) => scan.description);
+  expect(words(step('supposed', 'in_transit', '2026-12-26T08:00:00+00:00', 'Likely delivered 23 December'))).toEqual(['Likely delivered 23 December']);
+  expect(words(step('waits', 'ready_for_pickup', '2026-12-26T08:00:00+00:00', 'Ready for pickup'))).toEqual(['Ready for pickup']);
+  // The carrier that took the parcel over tells its own scans.
+  expect(words(step('scan', 'in_transit', '2026-12-22T08:00:00+00:00', 'Arriving tomorrow', 'colis-prive'))).toEqual(['Arriving tomorrow']);
+});
+
 it('leaves out a sighting a scan of its source tells in another stage, once the parcel has moved on', () => {
   const at = (id: string, source: string, stage: string, occurredAt: string, description: string, extra: Record<string, unknown> = {}) => ({
     ...event(id, null, occurredAt), provider_event_id: `${source}:${id}`, stage, description, ...extra,

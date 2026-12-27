@@ -1204,7 +1204,7 @@ struct ParcelDetailView: View {
                         let symbol = copiedNumber == entry.number ? "checkmark" : "doc.on.doc"
                         if typeSize.isAccessibilitySize {
                             // Under the number, the button says what it does.
-                            Label(localizer.text(copiedNumber == entry.number ? "detail.copied" : "detail.copyTracking"), systemImage: symbol)
+                            Label { WholeWords(localizer.text(copiedNumber == entry.number ? "detail.copied" : "detail.copyTracking")) } icon: { Image(systemName: symbol) }
                                 .font(.footnote)
                                 .frame(minHeight: 44).contentShape(Rectangle())
                         } else {
@@ -1976,7 +1976,7 @@ struct ChangeCarrierView: View {
                             if automatic {
                                 Image(systemName: "wand.and.sparkles")
                                     .foregroundStyle(ExperimentalPalette.ochre)
-                                    .frame(width: 27)
+                                    .frame(minWidth: 27)
                             } else {
                                 CarrierTruckMark(identity: CarrierVisualIdentity.of(selectedCarrier, language: localizer.language))
                             }
@@ -2574,7 +2574,7 @@ struct ParcelJournal: View {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showingFullJourney.toggle() }
             } label: {
                 HStack(spacing: 12) {
-                    let heading = Text(localizer.text("timeline.label")).font(.subheadline.weight(.semibold))
+                    let heading = WholeWords(localizer.text("timeline.label")) { $0.font(.subheadline.weight(.semibold)) }
                     let count = Text(localizer.text(eventCount == 1 ? "detail.updateCount.one" : "detail.updateCount.many", ["count": eventCount]))
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                     if typeSize.isAccessibilitySize {
@@ -3369,7 +3369,7 @@ private struct CarrierPageLink: View {
     var body: some View {
         Link(destination: url) {
             HStack(spacing: 6) {
-                Text(label)
+                WholeWords(label)
                 OutwardArrow()
             }
             .font(.footnote.weight(.semibold))

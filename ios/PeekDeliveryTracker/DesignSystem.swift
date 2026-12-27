@@ -812,6 +812,40 @@ struct LongestWord: View {
     }
 }
 
+/// A text that at the largest text sizes gets smaller rather than break in the middle of a word: it takes the reader's
+/// size, or else the largest under it at which its longest word has room. A word too long for all of them breaks, at the
+/// reader's size.
+struct WholeWords: View {
+    @Environment(\.dynamicTypeSize) private var size
+    private let text: String
+    private let style: (Text) -> Text
+
+    init(_ text: String, style: @escaping (Text) -> Text = { $0 }) {
+        self.text = text
+        self.style = style
+    }
+
+    var body: some View {
+        if size.isAccessibilitySize {
+            ViewThatFits(in: .horizontal) {
+                ForEach(DynamicTypeSize.allCases.filter { $0 >= .xLarge && $0 <= size }.reversed(), id: \.self) { fitted in
+                    // As wide, for whether it fits, as its longest word alone.
+                    ZStack {
+                        LongestWord(text, style: style)
+                        whole.frame(idealWidth: 0)
+                    }
+                    .dynamicTypeSize(fitted)
+                }
+                whole
+            }
+        } else {
+            whole
+        }
+    }
+
+    private var whole: some View { style(Text(text)).fixedSize(horizontal: false, vertical: true) }
+}
+
 /// A toast's symbol, its words, their `LongestWord` and what stands at its end, if anything: in a row, each in its
 /// middle. The end goes under the words, which then have the rest of the symbol's line, where the toast `stacks`, as at
 /// the largest text sizes, or where the row would break one of the words or take more than `lines` lines for them: a

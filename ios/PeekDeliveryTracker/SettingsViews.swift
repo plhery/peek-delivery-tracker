@@ -66,6 +66,7 @@ struct NotificationPromptView: View {
             HStack(spacing: 8) {
                 if store.notificationEnableInProgress { ProgressView().tint(Brand.onAccent) }
                 Text(localizer.text(store.notificationEnableInProgress ? "notifications.enabling" : "notifications.enable"))
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .font(.subheadline.weight(.semibold))
@@ -1389,7 +1390,7 @@ private struct SettingsDeliveryPostcodeRow: View {
             HStack(spacing: 4) {
                 if let country {
                     Text(TrackingLocation.flag(country))
-                    Text(country).fontWeight(.medium)
+                    Text(country).fontWeight(.medium).fixedSize()
                 } else {
                     Image(systemName: "globe").foregroundStyle(Brand.secondaryText)
                 }

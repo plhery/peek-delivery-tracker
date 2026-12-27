@@ -119,9 +119,8 @@ struct ParcelShareSheet: View {
 
     private var header: some View {
         HStack(alignment: .center, spacing: 16) {
-            Text(model.name.map { localizer.text("share.titleNamed", ["name": $0]) } ?? localizer.text("share.title"))
+            WholeWords(model.name.map { localizer.text("share.titleNamed", ["name": $0]) } ?? localizer.text("share.title"))
                 .font(.title2.weight(.semibold))
-                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             Button { dismiss() } label: {
@@ -250,7 +249,7 @@ struct ParcelShareSheet: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: copy) {
-                Label(localizer.text(copied ? "detail.copied" : "detail.copy"), systemImage: copied ? "checkmark" : "doc.on.doc")
+                Label { WholeWords(localizer.text(copied ? "detail.copied" : "detail.copy")) } icon: { Image(systemName: copied ? "checkmark" : "doc.on.doc") }
                     .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 14)
                     .frame(minHeight: 44)
@@ -275,9 +274,7 @@ struct ParcelShareSheet: View {
             // At the largest text sizes the title has the row to itself, and the value goes under it.
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.subheadline.weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
+                    WholeWords(title) { $0.font(.subheadline.weight(.semibold)) }
                     if let hint { switchHint(hint) }
                     if let value {
                         Text(value)
@@ -384,7 +381,7 @@ struct ParcelShareSheet: View {
                 } else if let symbol {
                     Image(systemName: symbol).font(.body.weight(.semibold)).accessibilityHidden(true)
                 }
-                Text(title).multilineTextAlignment(.center)
+                WholeWords(title).multilineTextAlignment(.center)
             }
             .font(.headline)
             .foregroundStyle(Brand.onAccent)

@@ -6924,6 +6924,26 @@ extension SessionIsolationTests {
         XCTAssertEqual(absence(account: false, asking: true), .gone)
     }
 
+    /// At the largest text sizes a word wider than its room, as "Sendungsverlauf" beside an arrow, gets smaller rather than
+    /// break; words that fit wrap at the reader's size.
+    func testAWordWiderThanItsRoomGetsSmallerRatherThanBreak() {
+        func size(_ text: String, in width: CGFloat, _ type: DynamicTypeSize = .accessibility5) -> CGSize {
+            UIHostingController(rootView: WholeWords(text).font(.headline).environment(\.dynamicTypeSize, type))
+                .sizeThatFits(in: CGSize(width: width, height: 2_000))
+        }
+        let line = size("Sendungsverlauf", in: 2_000)
+        XCTAssertGreaterThan(line.width, 300)
+        let smaller = size("Sendungsverlauf", in: 300)
+        XCTAssertLessThanOrEqual(smaller.width, 300)
+        XCTAssertLessThan(smaller.height, line.height)
+        XCTAssertGreaterThan(smaller.height, size("Sendungsverlauf", in: 2_000, .xxxLarge).height)
+        XCTAssertEqual(size("Alle Daten", in: 200).height, line.height * 2, accuracy: 2)
+        // An order's number too long at any size breaks, as it would by itself.
+        let broken = size(String(repeating: "W0", count: 20), in: 300)
+        XCTAssertLessThanOrEqual(broken.width, 300)
+        XCTAssertGreaterThan(broken.height, line.height * 2)
+    }
+
     func testAToastsWordsAreMeasuredWhole() {
         XCTAssertEqual(LongestWord.words("Did it go back to its sender? It did").sorted(), ["Did", "It", "back", "did", "go", "it", "its", "sender?", "to"])
         XCTAssertEqual(LongestWord.words("Baden-Württemberg").sorted(), ["Baden-", "Württemberg"])

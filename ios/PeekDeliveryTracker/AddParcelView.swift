@@ -915,7 +915,8 @@ struct AddParcelView: View {
                             .foregroundStyle(ExperimentalPalette.ochre)
                     }
                 }
-                .frame(width: 27)
+                // The symbol grows past the mark's width at the largest text sizes.
+                .frame(minWidth: 27)
                 // At the largest text sizes the words have the line to themselves, and the way to change them goes under.
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 2) {

@@ -1091,8 +1091,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   and the sheet names tracking services instead of the carriers asked. Saving continues the full provider chain. The detect route and a newly created
   parcel's first saved check (added on the Add sheet, from a forwarded email or by an assistant) ask a second batch
   of unqueried HTTP candidates when the first found none. Detection gives it three seconds of its own; the first check's batches share
-  its HTTP budget, and later refreshes ask one batch. A carrier that answered the detect route over HTTP in the five
-  minutes before is not asked again: the check takes that answer once
+  its HTTP budget, and later refreshes ask one batch. A tracker that needs longer than that budget to answer at all
+  (`SLOW_RECOGNITION_MS` in [`trackingRouting.ts`](../src/server/trackingRouting.ts): La Poste Tunisienne) is left out of
+  every check a reader waits for, the first and a refresh, and gets its time in the next scheduled one. A carrier that
+  answered the detect route over HTTP in the five minutes before is not asked again: the check takes that answer once
   ([`preflightRecognition.ts`](../src/server/preflightRecognition.ts)). One that failed or ran out of time there is asked. Reused universal history still takes precedence over speculative confirmation, except for an all-digit number several carriers' shapes fit (under Add preflight).
   A pasted number continues into that lookup when recognition
   finds no carrier or cannot answer, so the universals can retrieve its history. A typed

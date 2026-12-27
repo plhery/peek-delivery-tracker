@@ -1212,6 +1212,12 @@ const MISS_DOUBLINGS = 5;
 const EARLY_ASKS = 6;
 /** Every recognition answer a sync waits for; later answers are ignored. */
 const RECOGNITION_BUDGET_MS = 15_000;
+/**
+ * Carriers whose tracker needs longer than that to answer at all, with the time their recognition gets. La Poste
+ * Tunisienne's host holds every new connection for some sixteen seconds. A check a reader waits for, the first or a
+ * refresh, leaves them to the next scheduled one.
+ */
+const SLOW_RECOGNITION_MS: ReadonlyMap<string, number> = new Map([['la-poste-tunisienne', 30_000]]);
 /** A recognition answer in a check's trail, from the least to the most a carrier said. */
 const RECOGNITION_VERDICTS = ['failed', 'unknown', 'no_history', 'known'] as const;
 /**
@@ -2559,7 +2565,8 @@ export class TrackingRouter {
       const excluded = ownBrand(primary);
       const skip = (candidate: string) => excluded(candidate) || attemptedDirect.has(candidate) || (late !== undefined && !late.has(candidate))
           || probeTurn(candidate) > now().getTime()
-          || millis(state.failures[candidate]?.retry_at) > now().getTime() || pacedOut(candidate);
+          || millis(state.failures[candidate]?.retry_at) > now().getTime() || pacedOut(candidate)
+          || ((addition || !scheduled) && SLOW_RECOGNITION_MS.has(candidate));
       const ordering = recognitionOrder(skip);
       const eligible = recognize ? recognitionCandidates(number, ordering) : [];
       const inside = eligible.filter((candidate) => !lastResort(candidate));
@@ -2570,7 +2577,8 @@ export class TrackingRouter {
       const outsideTurn = inside.length <= due.length + next.length
         && !heldInside(recognize ? recognitionCandidates(number, recognitionOrder(excluded)) : []);
       const outside = outsideTurn ? eligible.filter(lastResort).slice(0, MAX_RECOGNITIONS) : [];
-      const recognitionDeadline = performance.now() + RECOGNITION_BUDGET_MS;
+      const longer = Math.max(0, ...due.map(({ carrier }) => (SLOW_RECOGNITION_MS.get(carrier) ?? 0) - RECOGNITION_BUDGET_MS));
+      const recognitionDeadline = performance.now() + RECOGNITION_BUDGET_MS + longer;
       const errors = new Map<string, unknown>();
       // Carriers whose last read our own pacing refused before any request: not asked, so their interval does not start.
       const refused = new Set<string>();
@@ -2583,7 +2591,7 @@ export class TrackingRouter {
         catch (error) { errors.set(candidate, error); settled(candidate, error); throw error; }
       };
       const outcomes = due.length ? await recognizeAll(due, ask,
-        next.length || outside.length ? Math.floor(RECOGNITION_BUDGET_MS / 2) : RECOGNITION_BUDGET_MS, signal) : [];
+        (next.length || outside.length ? Math.floor(RECOGNITION_BUDGET_MS / 2) : RECOGNITION_BUDGET_MS) + longer, signal) : [];
       const missed = () => { const found = settledFor(parcel.created_at, outcomes, now()); return !found.carrier && !found.choices.length; };
       const remaining = Math.floor(recognitionDeadline - performance.now());
       if (next.length && missed() && remaining > 0) {

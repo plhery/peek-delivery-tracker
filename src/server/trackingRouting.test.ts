@@ -1494,6 +1494,27 @@ describe('persistent tracking routing', () => {
       } finally { vi.useRealTimers(); }
     });
 
+    it('gives a tracker slower than the budget its time in a scheduled check, and leaves it out of one a reader waits for', async () => {
+      const shared = ['la-poste-tunisienne', 'chronopost'].map((carrier) => ({ carrier, needsInput: null, preferred: false }));
+      vi.spyOn(scraper, 'recognitionCandidates').mockImplementation((_number, options) =>
+        options?.phase === 'browser' ? [] : shared.filter(({ carrier }) => !options?.skip?.(carrier)));
+      const added = setup();
+      await added.router.fetch(parcel({ tracking_number: '00000000000004' }), false, undefined, true);
+      expect(asked(added.recognize)).toEqual(['chronopost']);
+      expect(added.recognize.mock.calls[0]![2]).toMatchObject({ budgetMs: 15_000 });
+      const refreshed = setup();
+      await refreshed.router.fetch(parcel({ tracking_number: '00000000000004' }), false);
+      expect(asked(refreshed.recognize)).toEqual(['chronopost']);
+      expect(refreshed.recognize.mock.calls[0]![2]).toMatchObject({ budgetMs: 15_000 });
+      const later = setup();
+      later.recognize.mockImplementation(knows('la-poste-tunisienne'));
+      later.direct.mockResolvedValue(directValue('la-poste-tunisienne'));
+      const result = await later.router.fetch(parcel({ tracking_number: '00000000000004' }), true);
+      expect(asked(later.recognize)).toEqual(['la-poste-tunisienne', 'chronopost']);
+      expect(later.recognize.mock.calls[0]![2]).toMatchObject({ budgetMs: 30_000 });
+      expect(result.correction?.carrier).toBe('la-poste-tunisienne');
+    });
+
     it('passes the saved country to query ordering without using it to settle ownership', async () => {
       const candidates = vi.spyOn(scraper, 'recognitionCandidates').mockReturnValue(twoBatches.slice(0, 2));
       const { router, recognize, direct } = setup();

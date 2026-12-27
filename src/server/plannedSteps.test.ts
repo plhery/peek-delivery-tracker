@@ -300,7 +300,9 @@ describe('withEventPlaces', () => {
   });
 
   it('serves the carrier writing the timeline ahead, and keeps the stored clocks out of the carrier data', () => {
-    const served = withEventPlaces(row({ carrier_data: { routing: { version: 1, ...ahead({ gzyl: ['2026-11-03T08:00:00+08:00'] }) } } }));
+    // Nor are the carriers asked about a waybill one letter off, which are guesses.
+    const letter_asks = { number: 'TEST1234', asked_at: '2026-11-01T08:00:00Z', carriers: { yusuda: { asks: 1 } } };
+    const served = withEventPlaces(row({ carrier_data: { routing: { version: 1, letter_asks, ...ahead({ gzyl: ['2026-11-03T08:00:00+08:00'] }) } } }));
     expect(served.written_ahead_by).toBe('gzyl');
     expect((served.carrier_data as JsonObject).routing).toEqual({ version: 1 });
     expect(withEventPlaces(row())).not.toHaveProperty('written_ahead_by');

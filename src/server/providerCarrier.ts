@@ -3,6 +3,7 @@ import { detectCarrierMatch, inferStage, type CarrierResult } from 'universal-pa
 import { brandCarrierIds, carrierIdFromName, latestResultTime, universalCarrierHints } from 'universal-parcel-scraper/app';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { AUTOMATIC_CARRIER_IDS, requiredRequirements } from './carriers';
+import { letterGuesses } from './letterAsks';
 
 /** Whether the number's own rules point to this carrier alone: it names it, or it is their only candidate. */
 function ownsNumber(carrier: string, number: string): boolean {
@@ -28,8 +29,9 @@ export function namesBrandOf(result: CarrierResult, network: string): boolean {
  * names are one journey's legs (Mayi Yinfu and the DHL networks that deliver it):
  * the one the provider settled on counts only when the number's own rules point
  * to it alone. A brand's name alone (GLS) counts for the `network` of it that the
- * caller settled on. Callers then ask that carrier's adapter whether it refuses
- * the number (numberRefusal.ts).
+ * caller settled on. A forwarder whose waybill is one letter slip away from the
+ * number is not identified: only recognition asks it (letterAsks.ts). Callers
+ * then ask the carrier's adapter whether it refuses the number (numberRefusal.ts).
  */
 export function providerCarrier(result: CarrierResult, number: string, network?: string): ApiCarrierId | undefined {
   const names: unknown[] = Array.isArray(result.reported_carriers) ? result.reported_carriers : [];
@@ -40,7 +42,7 @@ export function providerCarrier(result: CarrierResult, number: string, network?:
     ? universalCarrierHints(names, number).discovered_carrier ?? (network && namesBrandOf(result, network) ? network : undefined)
     : discovered && ownsNumber(discovered, number) ? discovered : undefined;
   if (!carrier || carrier !== discovered || !AUTOMATIC_CARRIER_IDS.has(carrier)
-    || requiredRequirements(carrier, number).length) return undefined;
+    || requiredRequirements(carrier, number).length || letterGuesses(number).includes(carrier)) return undefined;
   const datedProgress = result.events?.some((event) => {
     const stage = event.stage ?? inferStage(event.description ?? '', 'pending');
     const instant = latestResultTime({ events: [event] }, 'unknown');

@@ -155,9 +155,9 @@ const SERVICE_DATA = ['add_recognition_pending', DIRECT_HISTORY, 'delivery_probe
 
 /**
  * The routing state served on its own: planned steps (`planned_events`) and the rows written ahead (`written_ahead_by`,
- * `written_ahead_events`).
+ * `written_ahead_events`). The carriers asked about a waybill one letter off (`letter_asks`) are not served at all.
  */
-const SERVED_APART = ['planned', 'written_ahead'];
+const SERVED_APART = ['planned', 'written_ahead', 'letter_asks'];
 
 /**
  * A package row without the carrier data that only the service reads (`SERVICE_DATA`), and with what the card says of

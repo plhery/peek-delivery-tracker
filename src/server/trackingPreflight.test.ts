@@ -176,6 +176,13 @@ it('names no carrier whose adapter refuses the number', async () => {
   expect(answer.trackingFound).toBe(true);
   expect(answer.carrier).toBeUndefined();
 });
+it('names no forwarder whose waybill is one letter slip away, which nobody has asked yet', async () => {
+  vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockResolvedValue({ ...history, discovered_carrier: 'yusuda', reported_carriers: ['Yusuda'] });
+  expect((await preflightTracking('SYD9999999970YQ', health())).carrier).toBe('yusuda');
+  const answer = await preflightTracking('YD9999999970YQ', health());
+  expect(answer.trackingFound).toBe(true);
+  expect(answer.carrier).toBeUndefined();
+});
 it('sends the provider no country hint and no carrier', async () => {
   const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockResolvedValue(history);
   await preflightTracking('1234500301', health());

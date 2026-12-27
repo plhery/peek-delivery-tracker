@@ -4,6 +4,7 @@ import { universalCarrierHints } from 'universal-parcel-scraper/app';
 import { detectCarrierMatch } from '../lib/carriers';
 import { AUTOMATIC_CARRIER_IDS, requiredRequirements } from './carriers';
 import { localClockCarrier } from './directLocalHistory';
+import { letterGuesses } from './letterAsks';
 import { normalizedLookupCountry } from './lookupCountry';
 import { refusesNumber } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
@@ -183,11 +184,12 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
  * The carrier rerouteCarrier points the parcel to, with its rank, passing over those
  * whose adapter refuses the number by its own check, which sends nothing: the queued
  * check could not ask them. A later release, whose adapters may take the number, looks again.
+ * It passes over the forwarders asked at the parcel's own checks too (letterAsks.ts).
  */
 export async function rerouteAskable(parcel: JsonObject, rules = catalogRules(), now = Date.now(),
   refuses: (carrier: string, number: string) => Promise<boolean> = refusesNumber): Promise<RerouteLead | null> {
   const number = String(parcel.tracking_number ?? '');
-  const refused = new Set<string>();
+  const refused = new Set(letterGuesses(number).filter((carrier) => carrier !== parcel.carrier));
   // Each refusal leaves that carrier out of the next pick, so the catalog bounds the loop.
   for (let lead = rerouteLead(parcel, rules, now, refused); lead; lead = rerouteLead(parcel, rules, now, refused)) {
     if (!await refuses(lead.carrier, number)) return lead;
@@ -210,7 +212,8 @@ export function lateUnfiled(parcel: JsonObject, now = Date.now()): boolean {
  * recognition takes the number and did not at the last check that could ask one (`routing.recognizers`), or, when no
  * check noted that, that the parcel never asked. Not one recognition asks only after every other (`lastResort`), whose
  * country the parcel's is not: its answer would be another parcel's. Nor one that refuses the number by its own check,
- * one that wants an input the parcel does not hold, or one of `TRACKING_METERED_CARRIERS`. Nothing is sent. The check
+ * one that wants an input the parcel does not hold, one asked at the parcel's own checks (letterAsks.ts), or one of
+ * `TRACKING_METERED_CARRIERS`. Nothing is sent. The check
  * asks these alone, with no provider, and notes them in `routing.late_asks`.
  */
 export async function lateCarriers(parcel: JsonObject, now = Date.now(),
@@ -228,9 +231,10 @@ export async function lateCarriers(parcel: JsonObject, now = Date.now(),
   const taught = [...recognitionCandidates(number, { countryHint }), ...recognitionCandidates(number, { countryHint, phase: 'browser' })]
     .filter((candidate) => !lastResort(candidate) && !routing.recognizers?.includes(candidate.carrier)).map(({ carrier }) => carrier);
   const able = [detected.confidence === 'high' ? detected.carrier : undefined, routing.discovered_carrier, ...taught];
+  const guesses = letterGuesses(number);
   const late: string[] = [];
   for (const carrier of new Set(able)) {
-    if (carrier && AUTOMATIC_CARRIER_IDS.has(carrier) && directCarrier(carrier) && !asked(carrier) && !metered.has(carrier)
+    if (carrier && AUTOMATIC_CARRIER_IDS.has(carrier) && directCarrier(carrier) && !asked(carrier) && !metered.has(carrier) && !guesses.includes(carrier)
       && !requiredRequirements(carrier, number).length && !await refuses(carrier, number)) late.push(carrier);
   }
   return late;

@@ -1379,6 +1379,18 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   keeps a turn an hour on. A lookup nobody has answered for is checked at that turn while
   someone follows it (Refresh cadence), so the carrier is asked again within a day of its
   outage's end.
+- **One letter off.** No carrier's rule takes the number, but one letter slip parts it from a
+  forwarder's waybill (the scraper's `repairs`: YD for SYD or YDH): a check asks those
+  forwarders, three at most, together about the waybill with its letters right. One files the
+  parcel only when it alone knows its own, and the parcel then shows that waybill as "<carrier>
+  tracks this as". What each said is kept in `routing.letter_asks` and not asked again. One
+  that gave no answer, or whose lookup of the parcel it alone knows failed, is asked again at
+  the parcel's usual checks, an hour apart at least and three times in all; the others'
+  answers wait for it. An answer without history counts as none, unless it says that it holds
+  the waybill. What the lookup answers ends the asks, even when it files nothing: a waybill
+  booked but not yet scanned is not asked about again. These are guesses: they bring no check
+  forward, a release's included, a provider naming one gives no lead to follow, and no page or
+  carrier choice names them.
 - **After a scraper release.** A parcel keeps a digest of the catalog that last routed it
   (`routing.rules`: the scraper release, each carrier's detection rules, names, whether it
   has an adapter of its own and whether that adapter's clocks are local), so every release

@@ -39,6 +39,7 @@ import manifest from '../../package.json';
 import { getRecognitionPriorities } from './recognitionRanking';
 import { partnerTold, recipientTold } from './recipientTold';
 import { guessedCarrier, likelyCarrier } from './likelyCarrier';
+import { letterAsksDue, letterGuesses, type LetterAsks } from './letterAsks';
 import { confirmationLookup } from './trackingHealth';
 import { RoyalBrowserPaused } from './royalBrowserAdmission';
 
@@ -301,6 +302,8 @@ export interface RoutingState extends JsonObject {
    * carrier's answer replaces its own, as does its finding no history for the number; a failed check keeps them.
    */
   planned?: { number: string; carriers: Record<string, PlannedStep[]> };
+  /** The forwarders asked about the waybills one letter slip away from this number, and what each said (letterAsks.ts). */
+  letter_asks?: LetterAsks;
   probe_cursor: number;
   discovery_cursor: number;
   failures: Record<string, Failure>;
@@ -1429,6 +1432,8 @@ export class TrackingRouter {
     if (servedBy) state.served_elsewhere = { picked: declared, carrier: servedBy };
     else delete state.served_elsewhere;
     const countryHint = normalizedLookupCountry(metadata.lookup_country_hint);
+    // No carrier's rule takes the number, but one letter slip parts it from these forwarders' waybills (letterAsks.ts).
+    const guesses = letterGuesses(number);
     const suggested = suggestedInput(parcel, state);
     if (suggested) state.input_suggested = suggested;
     else delete state.input_suggested;
@@ -2408,9 +2413,9 @@ export class TrackingRouter {
     };
     // While no provider has progress for the parcel, a carrier's own answer that moved serves
     // it, on local clocks too: the filed carrier's, or for an unknown parcel the one detection
-    // names or a provider named, which it is then filed under and confirmed for, as a probe's
-    // answer with dated scans would be. A registration alone is no movement. That carrier is
-    // asked first on the next check.
+    // names, a provider named or that alone knows a waybill one letter slip away, which it is
+    // then filed under and confirmed for, as a probe's answer with dated scans would be. A
+    // registration alone is no movement. That carrier is asked first on the next check.
     const ownLocalAnswer = (): RoutedResult | undefined => {
       if (localDirectFallback) {
         if (!hasRoutingProgress(localDirectFallback.value.result)) return undefined;
@@ -2418,7 +2423,7 @@ export class TrackingRouter {
         return keepLocal(localDirectFallback);
       }
       if (declared !== 'unknown' || state.confirmed_carrier || metadata.original_carrier || universalNumber !== number) return undefined;
-      const carrier = [...localAnswers.keys()].find((answered) => detectionNames(number, answered))
+      const carrier = [...localAnswers.keys()].find((answered) => detectionNames(number, answered) || guesses.includes(answered))
         ?? (state.discovered_carrier && localAnswers.has(state.discovered_carrier) ? state.discovered_carrier : undefined);
       const answer = carrier ? localAnswers.get(carrier) : undefined;
       if (!carrier || !answer || !hasRoutingProgress(answer.value.result)) return undefined;
@@ -2626,11 +2631,13 @@ export class TrackingRouter {
     };
     if ((!prefetchedUniversal.size || probesFirst) && recognizes(primary, young || Boolean(late?.size))) {
       const excluded = ownBrand(primary);
+      const letterAsks = state.letter_asks?.number === number ? state.letter_asks : undefined;
       const skip = (candidate: string) => excluded(candidate) || attemptedDirect.has(candidate) || (late !== undefined && !late.has(candidate))
           || probeTurn(candidate) > now().getTime()
           || millis(state.failures[candidate]?.retry_at) > now().getTime() || pacedOut(candidate)
           || ((addition || !scheduled) && SLOW_RECOGNITION_MS.has(candidate));
-      const ordering = recognitionOrder(skip);
+      // The guesses are asked together or not yet: beside one that can't be asked now, the others' answers tell nothing.
+      const ordering = { ...recognitionOrder(skip), repairs: !guesses.some(skip) && letterAsksDue(guesses, letterAsks, now().getTime()) };
       const eligible = recognize ? recognitionCandidates(number, ordering) : [];
       const inside = eligible.filter((candidate) => !lastResort(candidate));
       const due = inside.slice(0, MAX_RECOGNITIONS);
@@ -2650,9 +2657,26 @@ export class TrackingRouter {
         if (error !== undefined && selfPacedRefusal(error)) refused.add(candidate);
         else refused.delete(candidate);
       };
+      // What each guess says about its waybill, in this check or, remembered, in one before.
+      const heard = new Map(guesses.flatMap((carrier) => {
+        const answer = letterAsks?.carriers[carrier]?.answer;
+        return answer ? [[carrier, answer] as const] : [];
+      }));
+      const recalled = new Set(heard.keys());
       const ask = async (candidate: string, context: TrackingContext) => {
-        try { const answer = await recognize!(candidate, number, context); settled(candidate); return answer; }
-        catch (error) { settled(candidate, error); throw error; }
+        if (recalled.has(candidate)) return heard.get(candidate)!;
+        try {
+          const answer = await recognize!(candidate, number, context);
+          settled(candidate);
+          if (guesses.includes(candidate)) heard.set(candidate, answer);
+          return answer;
+        } catch (error) {
+          settled(candidate, error);
+          // "Not found" is an answer. One without history may be about a waybill it holds without a scan: it settles nothing.
+          if (!guesses.includes(candidate) || serviceFailure(routingFailure(error))) throw error;
+          heard.set(candidate, { known: false });
+          return { known: false };
+        }
       };
       const outcomes = due.length ? await recognizeAll(due, ask,
         (next.length || outside.length ? Math.floor(RECOGNITION_BUDGET_MS / 2) : RECOGNITION_BUDGET_MS) + longer, signal) : [];
@@ -2687,19 +2711,30 @@ export class TrackingRouter {
         if (outside.length && httpLeft > 0) outcomes.push(...await recognizeAll(outside, ask, httpLeft, signal));
         if (this.options.recognizeBrowser && missed()) await readInBrowser(true);
       }
-      for (const outcome of outcomes) if (!refused.has(outcome.carrier)) noteAsk(outcome.carrier);
+      for (const { carrier } of outcomes) if (!refused.has(carrier) && !recalled.has(carrier)) noteAsk(carrier);
       signal?.throwIfAborted();
       recognized = settledFor(parcel.created_at, outcomes, now()).carrier;
       // A carrier that knows only an older shipment with the number answered without history for this parcel.
       // Each carrier asked shows in the check's trail by its best answer, from known down to failed.
       const verdicts = new Map<string, number>();
       for (const outcome of outcomes) {
+        if (recalled.has(outcome.carrier)) continue;
         const older = outcome.status === 'known' && settledFor(parcel.created_at, [outcome], now()).carrier !== outcome.carrier;
         if (older) markLookup(outcome.carrier, 'older_answer');
-        const rank = RECOGNITION_VERDICTS.indexOf(older ? 'no_history' : outcome.status);
+        // A guess that knows its waybill beside one that gave no answer comes back failed (recognizeAll), but it answered.
+        const waits = outcome.status === 'failed' && heard.has(outcome.carrier);
+        const rank = RECOGNITION_VERDICTS.indexOf(older || waits ? 'no_history' : outcome.status);
         verdicts.set(outcome.carrier, Math.max(rank, verdicts.get(outcome.carrier) ?? -1));
       }
       for (const [carrier, rank] of verdicts) reportTrackingRecognition(carrier, RECOGNITION_VERDICTS[rank]!);
+      if (ordering.repairs) {
+        state.letter_asks = { number, asked_at: now().toISOString(),
+          carriers: Object.fromEntries(outcomes.map(({ carrier }) => {
+            const answer = heard.get(carrier);
+            const asked = !recalled.has(carrier) && !refused.has(carrier);
+            return [carrier, { asks: (letterAsks?.carriers[carrier]?.asks ?? 0) + Number(asked), ...(answer ? { answer } : {}) }];
+          })) };
+      }
       homeNetwork = recognized && !requiredRequirements(recognized, number).length
         && outcomes.some((outcome) => outcome.carrier === recognized && outcome.countryMatch === 'home') ? recognized : undefined;
       // A carrier that knows the number and needs no input gets a full
@@ -2717,15 +2752,18 @@ export class TrackingRouter {
       for (const outcome of outcomes) {
         if (outcome.needsInput || settledFor(parcel.created_at, [outcome], now()).carrier !== outcome.carrier) continue;
         if (preflightNamed && preflightNamed !== outcome.carrier) continue;
+        const guess = guesses.includes(outcome.carrier) ? state.letter_asks : undefined;
         const failure = state.failures[outcome.carrier];
         const retry = state.direct_retry_at;
+        const told = { written_ahead: state.written_ahead, planned: state.planned, listed_at: state.listed_at };
         const confirmation = (({ confirmed_carrier, confirmed_number, confirmed_tracking_url, confirmed_postcode, cleared_confirmation }) =>
           ({ confirmed_carrier, confirmed_number, confirmed_tracking_url, confirmed_postcode, cleared_confirmation }))(state);
         const value = await tryDirect(outcome.carrier, true, undefined, true).catch((error: unknown) => {
           if (!(error instanceof RoutingDeferred)) throw error;
           return null;
         });
-        if (attemptedDirect.has(outcome.carrier) && !pacedDirect.has(outcome.carrier)) probeContacts++;
+        const contacted = attemptedDirect.has(outcome.carrier) && !pacedDirect.has(outcome.carrier);
+        if (contacted) probeContacts++;
         if (value && !elsewhere(value)) {
           if (state.candidate_probes) delete state.candidate_probes[outcome.carrier];
           return persistResult(value, outcome.carrier);
@@ -2742,6 +2780,13 @@ export class TrackingRouter {
         if (failure) state.failures[outcome.carrier] = failure;
         else delete state.failures[outcome.carrier];
         state.direct_retry_at = retry;
+        if (!guess) continue;
+        // The steps it lists would name a guess to the reader: they wait for a check of the parcel filed under it.
+        for (const [key, kept] of Object.entries(told)) {
+          if (kept === undefined) delete state[key]; else state[key] = kept;
+        }
+        if (contacted && recalled.has(outcome.carrier)) guess.carriers[outcome.carrier]!.asks++;
+        if (contacted && !unsettledDirect.has(outcome.carrier)) guess.closed = true;
       }
       // A carrier that knows the number but needs the user's input (GLS's
       // postcode) is offered to the user instead, as is one whose lookup found
@@ -2793,7 +2838,8 @@ export class TrackingRouter {
       const counted = new Set<string>();
       for (const carrier of new Set(outcomes.map((outcome) => outcome.carrier))) {
         // Our own pacing refused the read before any request: the carrier was not asked, so no miss counts.
-        if (refused.has(carrier) || forReader.has(carrier)) continue;
+        // Nor does a guess's: it has asks of its own (`letter_asks`).
+        if (refused.has(carrier) || forReader.has(carrier) || guesses.includes(carrier)) continue;
         counted.add(carrier);
         const previous = state.candidate_probes?.[carrier];
         const count = Math.min(20, (previous?.count ?? 0) + 1);
@@ -3262,9 +3308,10 @@ export class TrackingRouter {
       if (homeNetwork && !withoutProgress && typeof value.result.discovered_carrier !== 'string'
         && namesBrandOf(value.result, homeNetwork)) value = { ...value, result: { ...value.result, discovered_carrier: homeNetwork } };
       // A carrier whose adapter refuses the number as one it does not issue is no
-      // hint: asked, it would only refuse again. The check sends nothing.
+      // hint: asked, it would only refuse again. The check sends nothing. Nor is a guess.
       const refused = typeof value.result.discovered_carrier === 'string'
-        && await this.options.refuses?.(value.result.discovered_carrier, universalNumber);
+        && ((guesses.includes(value.result.discovered_carrier) && value.result.discovered_carrier !== declared)
+          || await this.options.refuses?.(value.result.discovered_carrier, universalNumber));
       if (refused && state.discovered_carrier === value.result.discovered_carrier) delete state.discovered_carrier;
       if (typeof value.result.discovered_carrier === 'string' && !refused) {
         state.discovered_carrier = value.result.discovered_carrier;

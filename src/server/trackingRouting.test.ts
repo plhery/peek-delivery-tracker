@@ -1511,6 +1511,149 @@ describe('persistent tracking routing', () => {
       expect(refresh.universal).toHaveBeenCalled();
     });
 
+    describe('of the waybills one letter slip away', () => {
+      const typed = 'YD9999999970YQ';
+      const down = async () => { throw new TransportError('YDH', 'Connection reset'); };
+      type Answers = Record<string, () => Promise<{ known: boolean; lastActivityAt?: string }>>;
+      const yes = async () => ({ known: true }), no = async () => ({ known: false });
+      /** One check of the parcel, `hour` hours after the first, going on from what the one before kept. */
+      const check = async (answers: Answers, { routing, hour = 0, direct = async (_parcel: JsonObject, carrier: string) => directValue(carrier), number = typed,
+        provider = async () => { throw new NoHistoryError('Ship24'); } }: { routing?: JsonObject; hour?: number; number?: string; provider?: () => Promise<JsonObject>;
+        direct?: (parcel: JsonObject, carrier: string) => Promise<ReturnType<typeof directValue>> } = {}) => {
+        const steps: string[] = [];
+        const run = setup(new Date(time.getTime() + hour * 3_600_000));
+        run.universal.mockImplementation(provider);
+        run.recognize.mockImplementation((carrier: string) => (answers[carrier] ?? no)());
+        run.direct.mockImplementation(direct);
+        const outcome = await monitoring.withTrackingAttempt('synthetic-attempt', () => run.router.fetch(parcel({ tracking_number: number,
+          created_at: time.toISOString(), ...(routing ? { carrier_data: { routing } } : {}) }), false),
+        undefined, (step, carrier, said) => { if (step === monitoring.RECOGNITION_STEP) steps.push(`${carrier} ${said}`); })
+          .catch((deferred: unknown) => deferred);
+        const deferred = outcome instanceof RoutingDeferred;
+        return { asked: asked(run.recognize), steps, lookedUp: run.direct.mock.calls.map(([, carrier]) => carrier),
+          routing: (deferred ? outcome.routing : (outcome as RoutedAnswer).result.routing) as JsonObject,
+          filed: deferred ? undefined : (outcome as RoutedAnswer).correction?.carrier };
+      };
+      type RoutedAnswer = Awaited<ReturnType<TrackingRouter['fetch']>>;
+
+      it('files the parcel under the only forwarder that knows its own', async () => {
+        const found = await check({ yusuda: yes });
+        expect(found).toMatchObject({ asked: ['yusuda', 'ydh'], lookedUp: ['yusuda'], filed: 'yusuda' });
+      });
+
+      it('files it under none when both or neither know theirs, and asks them once', async () => {
+        const neither: Answers = { yusuda: async () => { throw new NotFoundError('Yusuda'); } };
+        for (const answers of [{ yusuda: yes, ydh: yes }, {}, neither] as Answers[]) {
+          const first = await check(answers);
+          expect(first).toMatchObject({ asked: ['yusuda', 'ydh'], lookedUp: [], filed: undefined });
+          const later = await check(answers, { routing: first.routing, hour: 30 });
+          expect(later).toMatchObject({ asked: [], lookedUp: [], filed: undefined });
+        }
+      });
+
+      it('asks only the one that gave no answer again, and files the parcel once it has said no', async () => {
+        const first = await check({ yusuda: yes, ydh: down });
+        // The one that knows its own did not fail.
+        expect(first).toMatchObject({ asked: ['yusuda', 'ydh'], steps: ['yusuda no_history', 'ydh failed'], lookedUp: [], filed: undefined });
+        // A refresh soon after meets the same outage.
+        expect((await check({ yusuda: yes }, { routing: first.routing, hour: 0.5 })).asked).toEqual([]);
+        const second = await check({ yusuda: yes }, { routing: first.routing, hour: 2 });
+        expect(second).toMatchObject({ asked: ['ydh'], steps: ['ydh unknown'], lookedUp: ['yusuda'], filed: 'yusuda' });
+        // Had it known its own too, neither would be the one.
+        expect(await check({ ydh: yes }, { routing: first.routing, hour: 2 })).toMatchObject({ asked: ['ydh'], lookedUp: [], filed: undefined });
+      });
+
+      it('asks one three times in all', async () => {
+        let routing: JsonObject | undefined;
+        const asks: string[][] = [];
+        for (const hour of [0, 2, 4, 6, 30]) {
+          const run = await check({ yusuda: yes, ydh: down }, { routing, hour });
+          expect(run.filed).toBeUndefined();
+          asks.push(run.asked);
+          routing = run.routing;
+        }
+        expect(asks).toEqual([['yusuda', 'ydh'], ['ydh'], ['ydh'], [], []]);
+      });
+
+      it('repeats the lookup of the parcel one alone knows only when it failed', async () => {
+        const repeated = async (direct: () => Promise<never>) => {
+          let routing: JsonObject | undefined;
+          const lookups: string[][] = [];
+          for (const hour of [0, 2, 4, 6]) {
+            const run = await check({ yusuda: yes }, { routing, hour, direct });
+            expect(run.asked).toEqual(hour ? [] : ['yusuda', 'ydh']);
+            lookups.push(run.lookedUp);
+            routing = run.routing;
+          }
+          return lookups;
+        };
+        expect(await repeated(async () => { throw new TransportError('Yusuda', 'Connection reset'); })).toEqual([['yusuda'], ['yusuda'], ['yusuda'], []]);
+        expect(await repeated(async () => { throw new NoHistoryError('Yusuda'); })).toEqual([['yusuda'], [], [], []]);
+      });
+
+      it('sets aside an older shipment under the waybill', async () => {
+        const first = await check({ yusuda: async () => ({ known: true, lastActivityAt: '2026-01-05T08:00:00Z' }) });
+        expect(first).toMatchObject({ lookedUp: [], filed: undefined });
+        expect((await check({}, { routing: first.routing, hour: 30 })).asked).toEqual([]);
+      });
+
+      it('takes an answer without history, which a carrier also gives for a waybill it holds without a scan, for none', async () => {
+        const first = await check({ yusuda: yes, ydh: async () => { throw new NoHistoryError('YDH'); } });
+        expect(first).toMatchObject({ lookedUp: [], filed: undefined });
+        expect((await check({}, { routing: first.routing, hour: 2 })).asked).toEqual(['ydh']);
+      });
+
+      it('counts no ask our own pacing refused, and asks none while one waits', async () => {
+        const paced = async () => { throw new RateLimitedError('YDH', 60_000, undefined, { reason: 'self_paced' }); };
+        const first = await check({ yusuda: yes, ydh: paced });
+        expect(first.routing.letter_asks).toMatchObject({ carriers: { yusuda: { asks: 1 }, ydh: { asks: 0 } } });
+        const waiting = state({ failures: { ydh: { kind: 'transport', count: 1, retry_at: '2026-09-10T18:00:00Z' } } });
+        expect((await check({ yusuda: yes }, { routing: waiting })).asked).toEqual([]);
+      });
+
+      it('files the parcel under one whose scans have only local clocks', async () => {
+        const direct = async (_parcel: JsonObject, carrier: string): Promise<RoutedResult> => ({ ...directValue(carrier), result: { status: 'in_transit',
+          current_stage: 'in_transit', last_update: null, events: [{ local_time: '2026-09-10T09:00:00', description: 'Departed', stage: 'in_transit' }] } });
+        const found = await check({ ydh: yes }, { direct });
+        expect(found).toMatchObject({ lookedUp: ['ydh'], filed: 'ydh', routing: { confirmed_carrier: 'ydh' } });
+        expect(found.routing).not.toHaveProperty('set_aside');
+      });
+
+      it('takes no lead from a provider that names one', async () => {
+        const answers: Answers = { yusuda: yes, ydh: yes };
+        // Its history neither files the parcel under the one it names nor has that one looked up, and its label brings no check forward.
+        for (const answer of [history(), thinHistory()]) {
+          const run = await check(answers, { provider: async () => ({ ...answer, discovered_carrier: 'yusuda', reported_carriers: ['Yusuda'] }) });
+          expect(run).toMatchObject({ asked: ['yusuda', 'ydh'], lookedUp: [], filed: undefined });
+          for (const key of ['discovered_carrier', 'carrier_named_at']) expect(run.routing).not.toHaveProperty(key);
+          expect(run.routing.next_check_at).toBe((await check(answers, { provider: async () => answer })).routing.next_check_at);
+        }
+        // Filed under it by its reader, the parcel's own carrier is no guess.
+        const { router, direct, universal } = setup();
+        direct.mockRejectedValue(new NotFoundError('Yusuda'));
+        universal.mockResolvedValue({ ...history(), discovered_carrier: 'yusuda' });
+        const own = await router.fetch(parcel({ carrier: 'yusuda', tracking_number: typed }), false);
+        expect(own.result.routing).toMatchObject({ discovered_carrier: 'yusuda' });
+      });
+
+      it('keeps nothing that names a carrier to the reader until the parcel is filed under it', async () => {
+        const direct = async () => { throw new NoHistoryError('Yusuda', 'No scan yet', { reason: 'written_ahead', writtenAhead: ['2026-09-10T19:00:00+08:00'] }); };
+        const { lookedUp, routing } = await check({ yusuda: yes }, { direct });
+        expect(lookedUp).toEqual(['yusuda']);
+        for (const key of ['written_ahead', 'planned', 'listed_at']) expect(routing).not.toHaveProperty(key);
+      });
+
+      it('brings no check forward, and starts again with another number', async () => {
+        const first = await check({ yusuda: yes, ydh: down });
+        // No layout is a letter off this one.
+        const plain = await check({}, { number: 'YD9999999970XX' });
+        expect(plain.asked).toEqual([]);
+        expect(first.routing.next_check_at).toBe(plain.routing.next_check_at);
+        for (const key of ['candidate_probes', 'first_refused', 'likely_carrier']) expect(first.routing).not.toHaveProperty(key);
+        expect((await check({}, { routing: first.routing, hour: 2, number: 'YD9999999971YQ' })).asked).toEqual(['yusuda', 'ydh']);
+      });
+    });
+
     it("gives each carrier recognition asked to the check's trail by its answer", async () => {
       vi.spyOn(scraper, 'recognitionCandidates').mockImplementation((_number, options) => options?.phase === 'browser' ? [] : twoBatches);
       const { router, recognize } = setup();

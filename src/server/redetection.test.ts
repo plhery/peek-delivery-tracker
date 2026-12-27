@@ -31,6 +31,19 @@ it('points an unknown parcel to a carrier a provider named, read with the curren
     { reported_carriers: ['UPS'], routing: { discovered_carrier: 'ups' } }))).toBeNull();
 });
 
+it('leaves a forwarder whose waybill is one letter off to the parcel\'s own checks, whatever named it', async () => {
+  const named = { reported_carriers: ['Yusuda'], routing: { discovered_carrier: 'yusuda' } };
+  const slip = (values: JsonObject = {}, data: JsonObject = named) => parcel({ tracking_number: 'YD9999999970YQ', ...values }, data);
+  await expect(rerouteAskable(slip({ tracking_number: UNCLAIMED, current_stage: 'delivered' }))).resolves.toMatchObject({ carrier: 'yusuda' });
+  await expect(rerouteAskable(slip({ current_stage: 'delivered' }))).resolves.toBeNull();
+  await expect(rerouteAskable(slip({}, { reported_carriers: ['Yusuda'] }))).resolves.toBeNull();
+  await expect(rerouteAskable(slip({}, { routing: { last_event_at: '2026-09-01T12:00:00Z',
+    set_aside: { yusuda: { reason: 'older', newest: '2026-09-02T12:00:00Z', checked_at: '2026-09-02T12:00:00Z', count: 1 } } } }))).resolves.toBeNull();
+  // Filed under it, the parcel is asked about as any other is.
+  await expect(rerouteAskable(slip({ carrier: 'ydh' }, { direct_local_history: { carrier: 'ydh' } }))).resolves.toMatchObject({ carrier: 'ydh' });
+  await expect(lateCarriers(slip({ created_at: '2026-08-01T12:00:00Z' }), Date.parse('2026-09-10T12:00:00Z'))).resolves.toEqual([]);
+});
+
 it('points a delivered parcel filed under no carrier to the carrier a provider named only while it never asked it', async () => {
   const finished = (stage: string, data: JsonObject = {}, values: JsonObject = {}) =>
     parcel({ tracking_number: UNCLAIMED, current_stage: stage, ...values }, { reported_carriers: ['UPS'], ...data });

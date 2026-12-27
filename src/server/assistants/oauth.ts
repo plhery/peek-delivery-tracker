@@ -171,7 +171,8 @@ export async function exchangeToken(
   // A client that signs may name itself in the signature alone (RFC 7521 §4.2). Its grant says whether that is checked.
   const clientId = form.get('client_id') ?? claimedClient(form);
   if (!clientId) return oauthError('invalid_request', 'client_id is required');
-  const resource = form.get('resource');
+  // A parameter sent without a value is one left out (RFC 6749 §3.2).
+  const resource = form.get('resource') || null;
   if (resource !== null && !namesResource(settings, resource)) {
     return oauthError('invalid_target', `Tokens are only issued for ${settings.resource}`);
   }
@@ -197,8 +198,8 @@ export async function exchangeToken(
     case 'refresh_token': {
       const presented = form.get('refresh_token');
       if (!presented) return oauthError('invalid_request', 'refresh_token is required');
-      const scope = form.get('scope');
-      const scopes = scope === null ? undefined : [...new Set(scope.trim().split(/\s+/))];
+      const scope = form.get('scope')?.trim() || null;
+      const scopes = scope === null ? undefined : [...new Set(scope.split(/\s+/))];
       if (scopes?.some((s) => !SCOPES.includes(s as Scope))) return oauthError('invalid_scope', 'Unsupported refresh scope');
       const issued = await askForTokens(settings, service, form, clientId, now, (signatureChecked) => service.refreshAssistantTokens({
         ...(scopes ? { scopes } : {}),

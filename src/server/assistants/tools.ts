@@ -45,6 +45,7 @@ import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNo
 import { accountOrders, createOrder, findOrder, ORDER_STAGES, orderNumber, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
 import { destinationOf, parcelPrivateValues, redactedScans, senderMayBePrivate, viewerStatusText } from '../privateDetails';
+import { RateLimiter } from '../rateLimit';
 import { accountShopWaits, removeShopWait } from '../shopWaits';
 import { assistantServerTitle, parcelFeedbackOn } from '../siteSettings';
 import { SupabaseError, type SameParcelAnswer, type SupabaseServiceClient } from '../supabase';
@@ -77,6 +78,9 @@ const NO_CARRIER = 'Peek has no carrier with this id: find_carriers gives the id
 const DELETED_SOON_MS = 86_400_000;
 /** The parcels a refusal names for words that are no parcel's id or number. */
 const MOST_FITTING = 5;
+/** The photos and PDFs one account's assistants may send a minute: each is downloaded, and a photo written again. */
+const FILES_PER_MINUTE = 20;
+const fileCalls = new RateLimiter();
 
 /**
  * Who a call is for: the account behind the token, the grant it was issued for, what the token may do, and the kind
@@ -920,6 +924,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + AMAZON_SUMMARY,
     },
   );
+  /** An order kept before as this token may hear it: one that may not read hears which it is, not what it holds. */
+  const saidOrder = (order: ApiParcelOrder) => (caller.scopes.includes('parcels:read')
+    ? orderSummary(order) : { id: order.id, title: order.label });
   /**
    * A refusal for an order Peek can't find by `named`, listing the user's orders to a token that may read them, or saying
    * `none` when they have none.
@@ -1185,7 +1192,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
           return refusal(`"${kept.label}" is already kept, as order ${kept.id}, and was not changed: ${toolWords(error.message)}.`);
         }
       }
-      const value = { order: orderSummary(order), outcome: Object.keys(changes).length ? 'updated' : 'known' };
+      const value = { order: saidOrder(order), outcome: Object.keys(changes).length ? 'updated' : 'known' };
       return answer(value, `"${kept.label}" is already kept, as order ${kept.id}`
         + `${Object.keys(changes).length ? ', and now has what was given' : ''}.\n\n${JSON.stringify(value)}`);
     }
@@ -1202,7 +1209,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     if (matched) {
       // Kept already under its number, as an import keeps the orders it reads: it took what it lacked, kept its title.
-      const value = { order: orderSummary(order), outcome: 'known' };
+      const value = { order: saidOrder(order), outcome: 'known' };
       return answer(value, `This order is already kept under order number ${order.shop_order ?? number}, as "${order.label}" `
         + `(order ${order.id}): it now has what it lacked of what was given. rename_parcel gives it the title "${label}" `
         + `if the user prefers it.\n\n${JSON.stringify(value)}`);
@@ -1244,7 +1251,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const summary = additionSummary(addition);
     const parcel = summary.reason ? { ...summary, reason: await withAmazonGuide(summary.reason) } : summary;
     const filled = addition.outcome === 'added' && addition.order === order.id;
-    const value = { parcel, order: { ...orderSummary(order), filled } };
+    const value = { parcel, order: { ...saidOrder(order), filled } };
     const outcome = `${displayReference(addition)} (${carrierInfo(addition.carrier as Parameters<typeof carrierInfo>[0]).name}): `
       + `${OUTCOME_TEXT[addition.outcome]}${addition.outcome === 'added' && addition.postcode ? ', with the delivery postcode' : ''}`;
     const place = filled ? `, in the place of the order "${order.label}"` : addition.outcome === 'added' ? '' : `; the order "${order.label}" stays`;
@@ -1325,7 +1332,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return refusal(`Not changed: ${toolWords(error.message)}.`);
     }
     if (!changed) return refusal(NO_PARCEL_OR_ORDER);
-    const value = { order: orderSummary(changed) };
+    const value = { order: saidOrder(changed) };
     return answer(value, `Changed the order "${changed.label}".\n\n${JSON.stringify(value)}`);
   });
 
@@ -1360,7 +1367,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       const order = await findOrder(service, caller.userId, named);
       if (!order) return await noParcel(named, { orders: true });
       const archived = await setOrderArchived(service, caller.userId, order.id, true);
-      return archived ? answer({ order: orderSummary(archived) }) : refusal(NO_PARCEL_OR_ORDER);
+      return archived ? answer({ order: saidOrder(archived) }) : refusal(NO_PARCEL_OR_ORDER);
     }
     if (!parcel.archivedAt && !await service.setAccountPackageArchived(caller.userId, parcel.id, true)) return refusal(NO_PARCEL);
     await keptByOwner(service, caller.userId, parcel.id);
@@ -1389,7 +1396,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         }
         throw error;
       }
-      return restored ? answer({ order: orderSummary(restored) }) : refusal(NO_PARCEL_OR_ORDER);
+      return restored ? answer({ order: saidOrder(restored) }) : refusal(NO_PARCEL_OR_ORDER);
     }
     if (parcel.archivedAt) {
       try {
@@ -1484,8 +1491,10 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const own = given === parcel.trackingNumber.toUpperCase()
       || normalizeTrackingNumber(trackingNumber) === normalizeTrackingNumber(String(row.tracking_number ?? ''));
     if (!own) {
-      return refusal(`Nothing deleted: this parcel's tracking number is ${parcel.trackingNumber}. Check with the user `
-        + 'that this is the parcel to delete, then give its number.');
+      return refusal(caller.scopes.includes('parcels:read')
+        ? `Nothing deleted: this parcel's tracking number is ${parcel.trackingNumber}. Check with the user `
+          + 'that this is the parcel to delete, then give its number.'
+        : 'Nothing deleted: that is not this parcel\'s tracking number. Ask the user for the number of the parcel to delete.');
     }
     const { note } = assistantNote(row);
     const age = Date.now() - Date.parse(String(row.created_at ?? ''));
@@ -1557,7 +1566,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // The order add_parcels kept for the link stays, as a kept order does: the user may want it gone too.
     const order = stopped.orderId ? await findOrder(service, caller.userId, stopped.orderId) : null;
     if (!order) return answer({ id, stopped: true });
-    const value = { id, stopped: true, order: orderSummary(order) };
+    const value = { id, stopped: true, order: saidOrder(order) };
     return answer(value, `Peek no longer asks the shop. The order "${order.label}" it kept for this link stays among the user's `
       + `deliveries: remove_order deletes it when they want it gone too.\n\n${JSON.stringify(value)}`);
   });
@@ -1571,7 +1580,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (!order) return null;
     try {
       const changed = await updateOrder(service, caller.userId, order.id, changes);
-      return changed ? answer({ order: orderSummary(changed) }) : refusal(NO_PARCEL_OR_ORDER);
+      return changed ? answer({ order: saidOrder(changed) }) : refusal(NO_PARCEL_OR_ORDER);
     } catch (error) {
       return refused(error);
     }
@@ -1693,14 +1702,18 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (!row) return await noParcel(named);
     const id = String(row.id);
     const full = `A parcel's note holds up to ${MAX_PARCEL_FILES} files: remove_parcel_file takes one away first.`;
-    if (assistantNote(row).files.length >= MAX_PARCEL_FILES) return refusal(full);
+    const { files } = assistantNote(row);
+    if (fileCalls.retryAfter(caller.userId, { limit: FILES_PER_MINUTE, window: 60 })) {
+      return refusal('Too many files at once: send this one again in a minute.');
+    }
     let added: JsonObject;
     try {
       const downloaded = await downloadedFile(from, name ?? file?.file_name);
       const stored = await storedFile(downloaded.bytes, downloaded.type);
       // The same file sent again, as a call repeated, is the one the note holds: the same name and the same bytes' size.
-      const kept = assistantNote(row).files.find((one) => one.name === downloaded.name && one.size === stored.content.byteLength);
+      const kept = files.find((one) => one.name === downloaded.name && one.size === stored.content.byteLength);
       if (kept) return answer({ id, file: kept, outcome: 'known' });
+      if (files.length >= MAX_PARCEL_FILES) return refusal(full);
       added = await service.addAccountPackageFile(caller.userId, id, { name: downloaded.name, ...stored });
     } catch (error) {
       if (error instanceof SupabaseError) {
@@ -1734,6 +1747,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const value = wanted.trim();
     const byName = files.filter((file) => file.name.toLocaleLowerCase() === value.toLocaleLowerCase());
     const file = files.find((file) => file.id === value.toLowerCase()) ?? (byName.length === 1 ? byName[0] : undefined);
+    if (!file && !caller.scopes.includes('parcels:read')) return refusal(`No one file on this parcel's note is "${value}".`);
     if (!file) {
       return {
         ...refusal(files.length
@@ -2086,7 +2100,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     ]);
     if (!row) {
       const order = await findOrder(service, caller.userId, named);
-      return order ? answer({ order: orderSummary(order) }) : await noParcel(named, { orders: true });
+      return order ? answer({ order: saidOrder(order) }) : await noParcel(named, { orders: true });
     }
     const parcel = asParcel(row);
     const [shared, same] = await Promise.all([

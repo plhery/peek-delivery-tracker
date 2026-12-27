@@ -184,6 +184,15 @@ describe('the token endpoint', () => {
     expect(await refused.json()).toMatchObject({ error: 'invalid_scope' });
   });
 
+  it('takes a scope or resource sent without a value as one left out', async () => {
+    const db = service();
+    const values = { grant_type: 'refresh_token', refresh_token: newSecret('refresh'), client_id: clientId };
+    for (const empty of [{ scope: '' }, { scope: ' ' }, { resource: '' }] as Record<string, string>[]) {
+      expect((await exchangeToken(settings, db.client, form({ ...values, ...empty }), now)).status).toBe(200);
+      expect(db.refreshAssistantTokens.mock.lastCall![0]).not.toHaveProperty('scopes');
+    }
+  });
+
   it('gives a new refresh token only when the grant rotates them', async () => {
     const db = service();
     const presented = newSecret('refresh');

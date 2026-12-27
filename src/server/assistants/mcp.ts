@@ -14,6 +14,8 @@ import { assistantServer, type AssistantCaller } from './tools';
 
 /** Requests one grant may make a minute. */
 const PER_GRANT_PER_MINUTE = 120;
+/** Requests one account's grants may make a minute together, so that many grants bring one account no more. */
+const PER_ACCOUNT_PER_MINUTE = 240;
 const MOST_MCP_BODY_BYTES = 65_536;
 
 /**
@@ -25,6 +27,7 @@ const MOST_MCP_BODY_BYTES = 65_536;
 const UNKNOWN_TOKENS_PER_MINUTE = 600;
 
 const grants = new RateLimiter();
+let accounts = new RateLimiter();
 const unknownTokens = new RateLimiter();
 const refusedNetworks = new Map<string, number>();
 let handler: McpHttpHandler | null = null;
@@ -67,8 +70,8 @@ function unauthorized(settings: AssistantSettings, error?: 'invalid_token'): Res
 
 /**
  * The grant behind a bearer token, or the answer that refuses it: none (401), unknown, expired or revoked (401), too
- * many requests from its grant or its network (429), or an account the setting is not open to (403). `/mcp` and
- * `GET /api/parcels` share it, and so share each grant's allowance.
+ * many requests from its grant, its account or its network (429), or an account the setting is not open to (403). `/mcp`
+ * and `GET /api/parcels` share it, and so share each grant's and account's allowance.
  */
 export async function tokenOwner(
   settings: AssistantSettings,
@@ -98,9 +101,15 @@ export async function tokenOwner(
   }
   noteValidToken(digest, owner.expiresAt ? owner.expiresAt * 1_000 : now + 3_600_000);
   if (owner.clientId) noteConnectedClient(owner.clientId);
-  const retryAfter = grants.retryAfter(owner.grantId, { limit: PER_GRANT_PER_MINUTE, window: 60 });
+  const retryAfter = grants.retryAfter(owner.grantId, { limit: PER_GRANT_PER_MINUTE, window: 60 })
+    || accounts.retryAfter(owner.userId, { limit: PER_ACCOUNT_PER_MINUTE, window: 60 });
   if (retryAfter) return tooMany(retryAfter);
   return owner;
+}
+
+/** Forgets each account's requests, for tests. */
+export function forgetAccountRequests(): void {
+  accounts = new RateLimiter();
 }
 
 function rpcError(id: unknown, code: number, message: string): Response {

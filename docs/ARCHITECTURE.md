@@ -688,7 +688,7 @@ Key server modules:
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding and the "> " marks a quoted plain-text part opens
     its lines with are dropped before the reading. It reads at most 16,000 characters, with patterns that stay linear on any
-    input, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
+    input, and its HTML up to 1,000 tags open in one another, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop", and an alias service's "Example Shop - orders(a)example-shop.com", "Example Shop 'orders at example-shop.com'" or "Example Shop <orders@example-shop.com> [via Relay]" is "Example Shop" writing from example-shop.com), without a "(Do Not Reply)", trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its
@@ -699,7 +699,7 @@ Key server modules:
     sender is the reader. A forward's sender is its forwarded From line (less the stars Gmail's plain text sets a bold name in), or the quote line it opens with when it forwards as a reply does ("On <date> at <time>, Example Shop <…> wrote:"). So does a message the mailbox that forwards to Peek by a rule wrote itself (first in Gmail's X-Forwarded-For), as a reply its owner copies to themselves. One the account follows already costs nothing, takes that name when it has none, and, while it is on its way, keeps the carrier's
     private link the email gives and is checked with it (`keepCarrierLink`). A name
     it has is never changed. One whose parcel the reader deleted for good in the last 90 days is not added again, nor
-    the other number of its twin pair, and an email that did nothing else is logged `deleted`, which the account's log
+    the other number its carrier's or marketplace's email names it by, nor through the shop's link an email brought, and an email that did nothing else is logged `deleted`, which the account's log
     serves as `none` with `deleted`: the apps show "Not added again: you deleted this parcel" on its row, and apps
     from before read it as an email with no number. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
     A link to a shop's own tracking or order page (parcelLab's `delivery-status.com`, as H&M's "Follow
@@ -717,7 +717,8 @@ Key server modules:
     kept (`shop_waits`, `src/server/shopWaits.ts`), the same way for every platform. One that names no parcel yet but
     gives its order becomes that order, with the order's number, date and the stage the shop gives it, read again every
     four hours, daily after 14 days or once archived, until the shop ships, cancels or delivers; one that gives no
-    order waits 14 days. Once it names parcels, they point to it (`packages.shop_wait_id`), it is read again every 12
+    order waits 14 days. The order goes once one of the parcels is in the account; one the account could not add yet is
+    asked for again, and one whose carrier needs a postcode is added and asks its reader for it. Once it names parcels, they point to it (`packages.shop_wait_id`), it is read again every 12
     hours for the parcels the shop ships later, until each of its parcels is delivered or archived and the shop's page
     no longer says the order is under way, 60 days at most, and a parcel added later under one of its numbers, as from a pasted link, points
     to it within the day. Each parcel shows where the shop's page says it stands (`shop_stage`) in a line of its own,
@@ -1349,7 +1350,8 @@ Key server modules:
     allows the same request ([AUTHENTICATION.md](AUTHENTICATION.md)). An account the list no
     longer names gets no token, so its grants lapse. The database keeps
     tokens and codes as their SHA-256, and only the service role reaches those tables.
-  - A grant makes at most 120 requests a minute, each `/mcp` request one message: a batch
+  - A grant makes at most 120 requests a minute, and an account's grants 240 together, with 20
+    files for notes, as in the app. Each `/mcp` request holds one message: a batch
     and `subscriptions/listen` get 400, and the server says its tool list never changes, so a
     client has nothing to listen for. A network may present 600 unknown tokens a minute,
     as may an IPv6 /48; while it waits, a token issued or found valid lately still goes
@@ -1383,7 +1385,7 @@ Key server modules:
     services alone when that carrier takes no postcode. `add_parcels` takes a postcode and its
     country, given to each parcel whose carrier takes one, as the Add sheet sends it. No answer
     holds a postcode. A grant that may not read
-    hears back only what it set. `find_carriers` searches the catalog as the carrier pickers do and lists
+    hears back only what it set, and what it deletes, to keep it again. `find_carriers` searches the catalog as the carrier pickers do and lists
     the carriers a number's shape fits, with the inputs each asks for; it asks no carrier.
   - `check_parcel` queues the check the app's refresh does and waits up to 20 seconds for it,
     then answers the parcel, whether the check ended, failed (as the app reads a refresh that

@@ -23,6 +23,7 @@ import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import { amazonAccountMessage } from './amazonGuide';
+import { forgetAccountRequests } from './assistants/mcp';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
 import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
@@ -94,6 +95,7 @@ function connect(scopes: Scope[], user = userId, kind: 'access' | 'personal' = '
 }
 
 beforeEach(() => {
+  forgetAccountRequests();
   stubPeekEnv();
   vi.stubEnv('SUPABASE_URL', 'https://database.example');
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
@@ -343,6 +345,15 @@ describe('the MCP endpoint', () => {
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0);
     expect((await mcp(connect(['parcels:read'], otherUser), 'tools/list')).status).toBe(200);
+  });
+
+  it('limits an account\'s grants to 240 requests a minute together, and no other account\'s', async () => {
+    const each = [connect(['parcels:read'], otherUser), connect(['parcels:read'], otherUser), connect(['parcels:read'], otherUser)];
+    for (let index = 0; index < 240; index += 1) expect((await mcp(each[index % 3]!, 'tools/list')).status).toBe(200);
+    const limited = await mcp(each[0]!, 'tools/list');
+    expect(limited.status).toBe(429);
+    expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0);
+    expect((await mcp(connect(['parcels:read']), 'tools/list')).status).toBe(200);
   });
 
   it('lists every tool to every grant, each request on its own, each naming the scope it needs', async () => {
@@ -1406,7 +1417,8 @@ describe('the MCP endpoint', () => {
     });
     // An assistant that calls again keeps no second order of that title.
     const again = await call(writer, 'keep_order', { title: 'shoes from example shop' });
-    expect(again.result!.structuredContent).toMatchObject({ order: { id: SHOES.id }, outcome: 'known' });
+    // Kept before, it says what it holds only to a grant that may read.
+    expect(again.result!.structuredContent).toEqual({ order: { id: SHOES.id, title: SHOES.label }, outcome: 'known' });
     expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'assistant']]);
     const reader = await call(connect(['parcels:read']), 'keep_order', { title: 'Lamp' });
     expect(reader.result).toMatchObject({ isError: true });
@@ -1415,7 +1427,7 @@ describe('the MCP endpoint', () => {
 
   it('gives an order kept without a note the one given with its title again, and leaves a note it has', async () => {
     orders({ ...SHOES, note: null });
-    const writer = connect(['parcels:write']);
+    const writer = connect(['parcels:read', 'parcels:write']);
     const given = await call(writer, 'keep_order', { title: SHOES.label, note: 'Gift for Sam' });
     expect(given.result!.structuredContent).toMatchObject({ order: { id: SHOES.id, note: 'Gift for Sam' }, outcome: 'updated' });
     const again = await call(writer, 'keep_order', { title: SHOES.label, note: 'Another note' });
@@ -1513,7 +1525,7 @@ describe('the MCP endpoint', () => {
     });
     expect(answer.result!.structuredContent).toEqual({
       parcel: { trackingNumber: UPS, carrier: 'UPS', outcome: 'added', id: ADDED_ID },
-      order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', filled: true },
+      order: { id: SHOES.id, title: SHOES.label, filled: true },
     });
     expect(answer.result!.content![0]!.text).toContain(`${UPS} (UPS): added, in the place of the order "Shoes from Example Shop".`);
     expect(service.parcelsAddedByAssistant).toHaveBeenCalledExactlyOnceWith(userId, owners.get(secretDigest(writer))!.grantId, [ADDED_ID]);
@@ -1524,6 +1536,31 @@ describe('the MCP endpoint', () => {
     expect(vi.mocked(addParcelsFromText).mock.lastCall?.[5]).toMatchObject({ trust: 'named', order: { id: SHOES.id } });
     expect(known.result!.content![0]!.text).toContain('already followed; the order "Shoes from Example Shop" stays.');
     expect(recordParcelOrder).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells a grant that may not read nothing an order or a parcel holds that it did not say itself', async () => {
+    const held = { ...SHOES, note: 'Hide from Sam', shop_name: 'Example Shop', shop_order: 'AB-1234-5678', stage: 'preparing' };
+    const parcel = {
+      ...stored(41, 'in_transit', { trackingNumber: UPS }), package_notes: { body: 'Hide from Sam' },
+      package_files: [{ id: '8e000000-0000-4000-a000-000000000001', name: 'Example receipt.pdf', content_type: 'application/pdf', size: 1234, created_at: ADDED }],
+    };
+    ownParcel(parcel);
+    const editor = connect(['parcels:write', 'parcels:edit']);
+    for (const [tool, args] of [
+      ['keep_order', { title: held.label }], ['rename_parcel', { parcel: held.label, name: held.label }], ['update_order', { order: held.id, stage: 'ordered' }],
+      ['archive_parcel', { parcel: held.label }], ['restore_parcel', { parcel: held.id }],
+    ] as const) {
+      orders({ ...held });
+      const { result } = await call(editor, tool, args);
+      expect(result!.isError, tool).toBeFalsy();
+      expect(result!.structuredContent, tool).toMatchObject({ order: { id: held.id, title: held.label } });
+      expect(JSON.stringify(result), tool).not.toMatch(/Hide from Sam|AB-1234-5678|preparing/);
+    }
+    const file = await call(editor, 'remove_parcel_file', { parcel: UPS, file: 'Invoice.pdf' });
+    expect(file.result).toMatchObject({ isError: true, content: [{ text: 'No one file on this parcel\'s note is "Invoice.pdf".' }] });
+    const wrong = await call(editor, 'delete_parcel', { parcel: parcel.id, trackingNumber: 'SYNTHETIC42' });
+    expect(wrong.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('that is not this parcel\'s tracking number') }] });
+    expect(JSON.stringify([file, wrong])).not.toMatch(/Example receipt|1Z999/);
   });
 
   it('gives an order no number on a guess: one number a call, and the orders listed when none is the one named', async () => {
@@ -2096,7 +2133,7 @@ describe('the MCP endpoint', () => {
     const answered = kept.getMockImplementation()!;
     kept.mockImplementation(async (path, init) => (String(path).startsWith('/rest/v1/shop_waits?') ? [{ id: wait, order_id: SHOES.id }] : answered(path, init)));
     const answer = (await call(connect(['parcels:edit']), 'stop_shop_wait', { wait })).result!;
-    expect(answer.structuredContent).toEqual({ id: wait, stopped: true, order: { id: SHOES.id, title: SHOES.label, note: SHOES.note } });
+    expect(answer.structuredContent).toEqual({ id: wait, stopped: true, order: { id: SHOES.id, title: SHOES.label } });
     expect(answer.content![0]!.text).toContain(`The order "${SHOES.label}" it kept for this link stays`);
   });
 
@@ -2428,11 +2465,15 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: expect.stringContaining('200 MB') }],
     });
     parcel.package_files.push(...Array.from({ length: 4 }, (_, index) => ({ ...parcel.package_files[0], id: `7f000000-0000-4000-a000-00000000001${index}`, name: `Page ${index}.pdf` })));
+    vi.mocked(downloadedFile).mockResolvedValueOnce({ bytes: PDF, type: 'application/pdf', name: 'Invoice.pdf' });
     expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/Invoice.pdf' })).result).toMatchObject({
       isError: true, content: [{ text: expect.stringContaining('up to 5 files') }],
     });
+    // The last one sent again, its answer lost, is the one kept, in a full note too.
+    expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/Receipt.pdf' })).result!.structuredContent)
+      .toMatchObject({ file: { id: FILE }, outcome: 'known' });
     parcel.package_files.splice(1);
-    expect(downloadedFile).toHaveBeenCalledTimes(4);
+    expect(downloadedFile).toHaveBeenCalledTimes(6);
 
     expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: 'Invoice.pdf' })).result).toMatchObject({
       isError: true, content: [{ text: `No one file on this parcel's note is "Invoice.pdf". Its files: "Receipt.pdf" (${FILE}).` }],
@@ -2450,6 +2491,20 @@ describe('the MCP endpoint', () => {
     expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: FILE })).result).toMatchObject({
       isError: true, content: [{ text: 'This parcel\'s note has no photo or PDF.' }],
     });
+  });
+
+  it('takes 20 files a minute from an account\'s assistants together, as the app\'s', async () => {
+    const PDF = new TextEncoder().encode('%PDF-1.4 synthetic');
+    const FILE = '7f000000-0000-4000-a000-000000000001';
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (_, owner) => (owner === otherUser
+      ? { ...stored(9, 'in_transit', { trackingNumber: UPS }), package_files: [{ id: FILE, name: 'Receipt.pdf', content_type: 'application/pdf', size: PDF.byteLength, created_at: ADDED }] } as never
+      : null));
+    vi.mocked(downloadedFile).mockResolvedValue({ bytes: PDF, type: 'application/pdf', name: 'Receipt.pdf' });
+    const each = [connect(['parcels:edit'], otherUser), connect(['parcels:edit'], otherUser)];
+    const send = async (index: number) => (await call(each[index % 2]!, 'add_parcel_file', { parcel: '7d000000-0000-4000-a000-000000000009', link: 'https://files.example/Receipt.pdf' })).result!;
+    for (let index = 0; index < 20; index += 1) expect((await send(index)).structuredContent).toMatchObject({ outcome: 'known' });
+    expect(await send(20)).toMatchObject({ isError: true, content: [{ text: 'Too many files at once: send this one again in a minute.' }] });
+    expect(downloadedFile).toHaveBeenCalledTimes(20);
   });
 
   it('takes a file shared in ChatGPT as the Apps SDK hands it', async () => {

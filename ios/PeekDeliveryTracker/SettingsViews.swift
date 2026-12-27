@@ -519,7 +519,7 @@ struct AccountView: View {
                         SettingsGroup(title: localizer.text("native.deliveries")) {
                             if hasNotifications {
                                 NavigationLink {
-                                    NotificationSettingsView(embedded: true)
+                                    NotificationSettingsView(embedded: true).handed(store, session, localizer)
                                 } label: {
                                     SettingsRow(title: localizer.text("settings.deliveryUpdates"), symbol: "bell", value: notificationSummary, chevron: true)
                                 }
@@ -586,7 +586,7 @@ struct AccountView: View {
                         }
                     }
                     SettingsGroup {
-                        NavigationLink { accountPage } label: {
+                        NavigationLink { accountPage.handed(store, session, localizer) } label: {
                             SettingsRow(title: accountTitle, chevron: true)
                         }
                         .buttonStyle(.plain)
@@ -603,13 +603,16 @@ struct AccountView: View {
             .navigationTitle(localizer.text("settings.title"))
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(isPresented: $showingShops) {
-                if let account = ShopImportStore.account(store.shopImportOwner) { ShopImportPage(store: shopImport, account: account) }
+                if let account = ShopImportStore.account(store.shopImportOwner) {
+                    ShopImportPage(store: shopImport, account: account).handed(store, session, localizer)
+                }
             }
             .navigationDestination(isPresented: $showingEmail) {
                 AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL)
+                    .handed(store, session, localizer)
             }
             .navigationDestination(isPresented: $showingAssistants) {
-                AssistantsPage(model: assistants)
+                AssistantsPage(model: assistants).handed(store, session, localizer)
             }
             .sheet(isPresented: $showingHomePage) {
                 SafariPage(url: session.configuration.homePageURL).ignoresSafeArea()
@@ -1664,7 +1667,7 @@ struct SettingsWindow: View {
             if shopsOffered {
                 Tab(localizer.text("shopImport.title"), systemImage: "storefront", value: .shops) {
                     if let account = ShopImportStore.account(store.shopImportOwner) {
-                        NavigationStack { ShopImportPage(store: shopImport, account: account) }
+                        NavigationStack { ShopImportPage(store: shopImport, account: account).handed(store, session, localizer) }
                             .frame(height: 540)
                             .onAppear {
                                 beneathShops = DeliveryAnalytics.shared.screen
@@ -2266,11 +2269,13 @@ private struct ServerFoundRow: View {
 
 /// Server's sheet, from Settings and from the sign-in, with its own Close.
 struct ServerSheet: View {
+    @EnvironmentObject private var app: AppStores
     @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var localizer: Localizer
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        NavigationStack { ServerSettingsView() }
+        NavigationStack { ServerSettingsView().environmentObject(app).environmentObject(session).environmentObject(localizer) }
             .serverSheetDetents(halfHeight: session.configuration.storageSuffix.isEmpty && !dynamicTypeSize.isAccessibilitySize,
                                 formSheet: DeviceIdiom.isPad)
     }

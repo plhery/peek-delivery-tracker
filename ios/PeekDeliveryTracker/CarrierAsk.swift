@@ -166,8 +166,8 @@ struct CarrierQuestionView: View {
                         Button(localizer.text("common.cancel")) { self.picking = nil }
                     }
                 }
+                .environmentObject(localizer)
             }
-            .environmentObject(localizer)
             .formOnPad()
         }
     }

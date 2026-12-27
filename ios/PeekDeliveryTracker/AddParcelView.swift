@@ -241,8 +241,8 @@ struct AddParcelView: View {
                             Button(localizer.text("common.cancel")) { showingCarrierPicker = false }
                         }
                     }
+                    .environmentObject(localizer)
                 }
-                .environmentObject(localizer)
                 .formOnPad()
             }
             #if os(iOS)

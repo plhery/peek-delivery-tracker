@@ -142,6 +142,31 @@ final class AppStores: ObservableObject {
     }
 }
 
+extension View {
+    /// The stores a page reads, given by the page that opens it in a navigation stack or beside a list. UIKit measures a
+    /// page's bar items as it comes in, which can draw the page before the stack has passed its own surroundings on: a
+    /// store missing then closes the app.
+    func handed(_ parcels: ParcelStore, _ session: SessionStore, _ localizer: Localizer) -> some View {
+        modifier(HandedStores(parcels: parcels, session: session, localizer: localizer))
+    }
+
+    /// The same for the page of a parcel or of what is not one yet, which reads two stores more.
+    func handed(_ parcels: ParcelStore, _ session: SessionStore, _ localizer: Localizer, _ links: ParcelLinkStore,
+                _ invitation: FriendInvitationStore) -> some View {
+        handed(parcels, session, localizer).environmentObject(links).environmentObject(invitation)
+    }
+}
+
+private struct HandedStores: ViewModifier {
+    let parcels: ParcelStore
+    let session: SessionStore
+    let localizer: Localizer
+
+    func body(content: Content) -> some View {
+        content.environmentObject(parcels).environmentObject(session).environmentObject(localizer)
+    }
+}
+
 struct RootView: View {
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var parcels: ParcelStore

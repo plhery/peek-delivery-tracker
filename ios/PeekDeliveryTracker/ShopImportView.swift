@@ -77,7 +77,7 @@ struct ShopImportPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: opened == nil ? $cover : .constant(nil), onDismiss: coverClosed, content: coverView)
         .navigationDestination(item: $opened) { shop in
-            shopPage(shop)
+            shopPage(shop).environmentObject(parcels).environmentObject(localizer)
         }
         .onAppear { reload() }
         // A parcel's page asked for a site's sign-in, once the server's rules are here.
@@ -128,6 +128,8 @@ struct ShopImportPage: View {
                     signIn(rules, site, checking: connection?.state == .check, adding: true)
                 }
                 .sheet(item: $cover, onDismiss: coverClosed, content: coverView)
+                .environmentObject(parcels)
+                .environmentObject(localizer)
             }
         }
     }

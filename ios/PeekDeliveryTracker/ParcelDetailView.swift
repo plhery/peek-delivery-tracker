@@ -1949,6 +1949,7 @@ struct ChangeCarrierView: View {
                         }
                         // The full list, and room for its letter rail.
                         .onAppear { detent = .large }
+                        .environmentObject(localizer)
                     } label: {
                         HStack(spacing: 10) {
                             if automatic {
@@ -3077,6 +3078,8 @@ struct ShopStoppedNotice: View {
                                 Button(localizer.text("common.close")) { resuming = false }
                             }
                         }
+                        .environmentObject(store)
+                        .environmentObject(localizer)
                 }
             }
         }

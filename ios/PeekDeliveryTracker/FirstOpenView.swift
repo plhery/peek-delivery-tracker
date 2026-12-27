@@ -241,6 +241,7 @@ struct FirstOpenView: View {
                 .navigationDestination(isPresented: $showingSample) {
                     ParcelDetailView(parcelID: FirstOpenJourney.parcelID, transition: transition, sample: sample)
                         .environment(\.keyboardInFront, !covered && links.route == nil)
+                        .handed(store, session, localizer)
                 }
             }
         }

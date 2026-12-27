@@ -835,6 +835,7 @@ private struct DeliveryListView: View {
                     list(layout, leaving: leaving)
                         .navigationDestination(for: UUID.self) {
                             page($0).id(PageID(parcel: $0, turn: pageTurn)).safeAreaInset(edge: .top, spacing: 0) { DemoModeBar() }
+                                .handed(store, session, localizer, links, invitation)
                         }
                 }
                 .id(stackTurn)
@@ -849,6 +850,7 @@ private struct DeliveryListView: View {
                 } detail: {
                     beside(layout)
                         .toolbar { besideToolbar }
+                        .handed(store, session, localizer, links, invitation)
                 }
                 .navigationSplitViewStyle(.balanced)
                 #if os(macOS)
@@ -1568,10 +1570,8 @@ private struct DeliveryListView: View {
                             Button(localizer.text("common.close")) { stoppedResuming = false }
                         }
                     }
+                    .handed(store, session, localizer)
             }
-            .environmentObject(store)
-            .environmentObject(session)
-            .environmentObject(localizer)
         }
     }
     #endif

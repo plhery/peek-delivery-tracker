@@ -72,7 +72,7 @@ struct FriendsView: View {
             .navigationTitle(text("friends.title")).navigationBarTitleDisplayMode(.inline)
             .toolbar { AccountToolbarItem { showingAccount = true } }
             .refreshable { await model.load(parcels: parcels.parcels) }
-            .navigationDestination(item: $openFriend) { friendPage($0) }
+            .navigationDestination(item: $openFriend) { friendPage($0).handed(parcels, session, localizer) }
             .task(id: focusReady ? activity.presentationID.uuidString : "waiting") {
                 guard focusReady, presented != activity.presentationID, let friendID = activity.focusID else { return }
                 arrivingID = friendID; cardLanded = false

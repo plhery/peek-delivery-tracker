@@ -1041,6 +1041,81 @@ final class ParcelOrderTests: XCTestCase {
         }
     }
 
+    /// UIKit can draw a page as it comes in before the stack's own surroundings reach it: the pages of a parcel, an order
+    /// and a shop wait draw, bar and all, with nothing but the stores handed to them (`View.handed`).
+    func testAPageTheListOpensDrawsWithOnlyTheStoresHandedToIt() async throws {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123792", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
+                                               occurredAt: "2026-12-02T09:00:00Z")]
+        let english = try XCTUnwrap(english)
+        let storage = ShopWaitTestStorage()
+        storage.parcels = [DeviceParcel(linkID: "test-link", label: "Desk lamp", parcel: parcel, checkedAt: Date())]
+        let configuration = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil,
+                                             supabasePublishableKey: "", googleAuthEnabled: false, appleAuthEnabled: false,
+                                             emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence())
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english,
+                                device: DeviceParcels(client: nil, storage: storage),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        session.showWelcome()
+        for _ in 0..<20 where store.parcels.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        let shown = try XCTUnwrap(store.parcels.first, "The guest's parcel is listed")
+
+        struct Opened<Page: View>: View {
+            let page: (Namespace.ID) -> Page
+            @Namespace private var transition
+            var body: some View {
+                NavigationStack { Color.clear.navigationDestination(isPresented: .constant(true)) { page(transition) } }
+            }
+        }
+        let links = ParcelLinkStore(defaults: defaults, configuration: configuration)
+        let invitation = FriendInvitationStore(defaults: defaults)
+        let pages: [(String, UIViewController)] = [
+            ("parcel", UIHostingController(rootView: Opened { transition in
+                ParcelDetailView(parcelID: shown.id, transition: transition).handed(store, session, english, links, invitation)
+            })),
+            ("order", UIHostingController(rootView: Opened { transition in
+                OrderPage(orderID: UUID(), transition: transition, besideList: false, focusesNumber: false, leave: {}, added: { _ in },
+                          needsAdd: { _, _ in }).handed(store, session, english, links, invitation)
+            })),
+            ("wait", UIHostingController(rootView: Opened { transition in
+                ShopWaitPage(waitID: UUID(), transition: transition, besideList: false, leave: {})
+                    .handed(store, session, english, links, invitation)
+            })),
+        ]
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        for (name, host) in pages {
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true }
+            try await Task.sleep(for: .milliseconds(600))
+            XCTAssertNotNil(host.viewIfLoaded?.window, name)
+        }
+    }
+
+    /// Every page a stack holds or opens, or the list sets beside it, is handed its stores there.
+    func testEveryPageAStackOpensIsHandedItsStores() throws {
+        let opening = /\.navigationDestination\([^\n]*\{|\bNavigationLink\b[^\n{]*\{|\} detail: \{|\bNavigationStack \{(?=\s*\w+(?:Page|PickerView|SettingsView)\()/
+        let folder = Self.appSource("ParcelListView").deletingLastPathComponent()
+        var pages = 0
+        for file in try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) where file.pathExtension == "swift" {
+            let source = try String(contentsOf: file, encoding: .utf8)
+            for match in source.matches(of: opening) {
+                var depth = 1
+                let page = source[match.range.upperBound...].prefix { character in
+                    if character == "{" { depth += 1 } else if character == "}" { depth -= 1 }
+                    return depth > 0
+                }
+                pages += 1
+                XCTAssertTrue(page.contains(".handed(") || page.contains(".environmentObject(localizer)"),
+                              "\(file.lastPathComponent): \(match.output)\(page.prefix(120))")
+            }
+        }
+        XCTAssertGreaterThanOrEqual(pages, 17)
+    }
+
     func testAnEditSavesATrimmedNameAndSendsABlankNoteAsNull() throws {
         var edit = ParcelOrderEdit(Self.order(Self.first, label: "Desk lamp"))
         XCTAssertEqual(edit.note, "")

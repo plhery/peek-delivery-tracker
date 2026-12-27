@@ -965,18 +965,11 @@ enum ShopReading {
         return digits > 0 && digits + letters >= 4 ? number : nil
     }
 
-    /// The carrier a package's `number` is filed under: the one its shape names, else among the carriers it fits the
-    /// one whose name is the shop's word for it (`named`), else the first that fits, else none known (the server's own
-    /// choice).
+    /// The carrier a package's `number` is filed under, beside the shop's word for it (`named`), as
+    /// `CarrierCatalog.carrier(of:named:)` tells it; unknown leaves it to the server's checks.
     @MainActor
     static func carrier(_ number: String, named: String?, catalog: CarrierCatalog = .shared) -> CarrierID {
-        let match = catalog.detect(number)
-        if match.confidence == .high && match.carrier != .unknown { return match.carrier }
-        let word = named.map(fold) ?? ""
-        if !word.isEmpty, let byName = match.candidates.first(where: { fold(catalog.info(for: $0).displayName) == word }) {
-            return byName
-        }
-        return match.candidates.first ?? .unknown
+        catalog.carrier(of: number, named: named)
     }
 
     /// The parcel in Peek a line of the list is (`pick`), among `parcels`: the one it became (`added`, by key), else the

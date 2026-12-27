@@ -1630,6 +1630,29 @@ class ShopReadingTests {
     }
 
     @Test
+    fun aShopsWordForTheCarrierCountsWhereTheNumberFitsIt() {
+        // Ten digits fit a dozen carriers.
+        assertEquals(CarrierId.MondialRelay, shopCarrier("1234567892", "Mondial Relay"))
+        assertEquals(CarrierId.MondialRelay, shopCarrier("1234567892", "MONDIAL RELAY"))
+        // DHL alone is several networks: only DHL Express's check digit tells which.
+        assertEquals(CarrierId.DhlExpress, shopCarrier("1234567891", "DHL"))
+        assertEquals(CarrierId.Unknown, shopCarrier("1234567892", "DHL"))
+        assertEquals(CarrierId.Unknown, shopCarrier("1234567892", "DHL Express"))
+        // The shop's word holds over a check digit that one number in ten passes.
+        assertEquals(CarrierId.MondialRelay, shopCarrier("1234567891", "Mondial Relay"))
+    }
+
+    @Test
+    fun aNumberSeveralCarriersFitIsFiledUnderNoneWhereTheShopNamesNoneOfThem() {
+        for (named in listOf(null, "", "Example Courier", "UPS")) {
+            assertEquals(named, CarrierId.Unknown, shopCarrier("1234567892", named))
+            // One its check digit backs, and the only one a number fits, need no word.
+            assertEquals(named, CarrierId.DhlExpress, shopCarrier("1234567891", named))
+            assertEquals(named, CarrierId.Aliexpress, shopCarrier("LP12345678901234", named))
+        }
+    }
+
+    @Test
     fun aParcelFollowedFromThePhoneSendsWhatItsTrackPageSaid() {
         val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
         val kettle = list.onTheWay.first().picks.first()

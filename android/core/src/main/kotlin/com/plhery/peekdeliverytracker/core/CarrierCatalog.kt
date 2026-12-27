@@ -1413,8 +1413,8 @@ class CarrierCatalog private constructor(
      * surely another carrier's keeps that carrier. One that fits none of their rules can fit a shape one of them gives
      * only beside its name, as Airmee's six letters and digits: the name then names that carrier.
      */
-    private fun namedDetection(number: String, carriers: List<CarrierId>): TrackingInputMatch {
-        val detected = detect(number, inText = true)
+    private fun namedDetection(number: String, carriers: List<CarrierId>, inText: Boolean = true): TrackingInputMatch {
+        val detected = detect(number, inText = inText)
         fun match(carrier: CarrierId, confidence: CarrierMatch.Confidence, candidates: List<CarrierId>) =
             TrackingInputMatch(number, carrier, confidence, candidates, trackingUrl = null, source = TrackingInputMatch.Source.Text)
         if (detected.confidence == CarrierMatch.Confidence.High || carriers.isEmpty()) {
@@ -1432,6 +1432,21 @@ class CarrierCatalog private constructor(
         val named = fits.singleOrNull() ?: detected.preferred.filter { it in fits }.singleOrNull()
             ?: return match(detected.carrier, detected.confidence, fits)
         return match(named, CarrierMatch.Confidence.High, listOf(named) + fits.filter { it != named })
+    }
+
+    /**
+     * The carrier a shop's [number] is filed under beside the word its page gives for the carrier ([named]): the one its
+     * shape surely names, else the one the word names, as beside a number in a text ([namedDetection]). A brand named bare
+     * (DHL) is its one network the number fits, and none where it fits several. A word that names no carrier the number
+     * fits tells nothing: the one its check digit or a narrower shape backs is taken, or the only one it fits. Unknown
+     * otherwise, never the first of several: the checks then find it.
+     */
+    fun carrierOf(number: String, named: String?): CarrierId {
+        val carriers = named?.let(::namedCarriers).orEmpty()
+        val read = namedDetection(number, carriers, inText = false)
+        if (read.confidence == CarrierMatch.Confidence.High) return read.carrier
+        if (read.candidates.any { it in carriers }) return CarrierId.Unknown
+        return detect(number).preferred.singleOrNull() ?: read.candidates.singleOrNull() ?: CarrierId.Unknown
     }
 
     /** The carriers among [carriers] that give a number of this shape only beside their name (`namedOnlyCarriers`). */

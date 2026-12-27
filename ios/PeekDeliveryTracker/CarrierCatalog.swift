@@ -2156,8 +2156,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
     /// surely another carrier's keeps that carrier. One that fits none of their rules can fit a shape one of them gives
     /// only beside its name, as Airmee's six letters and digits: the name then names that carrier.
-    private func namedDetection(_ number: String, carriers: [CarrierID]) -> TrackingInputMatch {
-        let detected = detect(number, inText: true)
+    private func namedDetection(_ number: String, carriers: [CarrierID], inText: Bool = true) -> TrackingInputMatch {
+        let detected = detect(number, inText: inText)
         func match(_ carrier: CarrierID, _ confidence: CarrierMatch.Confidence, _ candidates: [CarrierID]) -> TrackingInputMatch {
             TrackingInputMatch(trackingNumber: number, carrier: carrier, confidence: confidence, candidates: candidates, trackingURL: nil, source: .text)
         }
@@ -2173,6 +2173,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return match(detected.carrier, detected.confidence, fits)
         }
         return match(named, .high, [named] + fits.filter { $0 != named })
+    }
+
+    /// The carrier a shop's `number` is filed under beside the word its page gives for the carrier (`named`): the one its
+    /// shape surely names, else the one the word names, as beside a number in a text (`namedDetection`). A brand named
+    /// bare (DHL) is its one network the number fits, and none where it fits several. A word that names no carrier the
+    /// number fits tells nothing: the one its check digit or a narrower shape backs is taken, or the only one it fits.
+    /// Unknown otherwise, never the first of several: the checks then find it.
+    func carrier(of number: String, named: String?) -> CarrierID {
+        let carriers = named.map(namedCarriers) ?? []
+        let read = namedDetection(number, carriers: carriers, inText: false)
+        if read.confidence == .high { return read.carrier }
+        guard !read.candidates.contains(where: carriers.contains) else { return .unknown }
+        let backed = detect(number).preferred
+        if backed.count == 1 { return backed[0] }
+        return read.candidates.count == 1 ? read.candidates[0] : .unknown
     }
 
     /// The carriers among `carriers` that give a number of this shape only beside their name (`namedOnlyCarriers`).

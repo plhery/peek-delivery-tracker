@@ -1105,17 +1105,11 @@ fun shopLabel(title: String): String {
 }
 
 /**
- * The carrier a package's [number] is filed under: the one its shape names, else among the carriers it fits the one
- * whose name is the shop's word for it ([named]), else the first that fits, else none known (the server's own choice).
+ * The carrier a package's [number] is filed under, beside the shop's word for it ([named]), as
+ * [CarrierCatalog.carrierOf] tells it; unknown leaves it to the server's checks.
  */
-fun shopCarrier(number: String, named: String?, catalog: CarrierCatalog = CarrierCatalog.shared): CarrierId {
-    val match = catalog.detect(number)
-    if (match.confidence == CarrierMatch.Confidence.High && match.carrier != CarrierId.Unknown) return match.carrier
-    val candidates = match.preferred + match.candidates
-    val word = named?.let(::fold)?.takeIf { it.isNotEmpty() }
-    val byName = word?.let { candidates.firstOrNull { fold(catalog.info(it).displayName) == word } }
-    return byName ?: candidates.firstOrNull() ?: CarrierId.Unknown
-}
+fun shopCarrier(number: String, named: String?, catalog: CarrierCatalog = CarrierCatalog.shared): CarrierId =
+    catalog.carrierOf(number, named)
 
 /** The parcel in Peek a line of the list is ([pick]), among [parcels]: the one it became ([added], by key), else the one of its number. */
 fun shopParcel(pick: ShopPick, added: Map<String, ShopImport>, parcels: List<Parcel>): Parcel? {

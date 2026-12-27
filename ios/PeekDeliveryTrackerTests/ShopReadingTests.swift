@@ -1377,6 +1377,27 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.carrier("ZZ", named: nil), .unknown)
     }
 
+    func testAShopsWordForTheCarrierCountsWhereTheNumberFitsIt() {
+        // Ten digits fit a dozen carriers.
+        XCTAssertEqual(ShopReading.carrier("1234567892", named: "Mondial Relay"), .mondialRelay)
+        XCTAssertEqual(ShopReading.carrier("1234567892", named: "MONDIAL RELAY"), .mondialRelay)
+        // DHL alone is several networks: only DHL Express's check digit tells which.
+        XCTAssertEqual(ShopReading.carrier("1234567891", named: "DHL"), .dhlExpress)
+        XCTAssertEqual(ShopReading.carrier("1234567892", named: "DHL"), .unknown)
+        XCTAssertEqual(ShopReading.carrier("1234567892", named: "DHL Express"), .unknown)
+        // The shop's word holds over a check digit that one number in ten passes.
+        XCTAssertEqual(ShopReading.carrier("1234567891", named: "Mondial Relay"), .mondialRelay)
+    }
+
+    func testANumberSeveralCarriersFitIsFiledUnderNoneWhereTheShopNamesNoneOfThem() {
+        for named in [nil, "", "Example Courier", "UPS"] {
+            XCTAssertEqual(ShopReading.carrier("1234567892", named: named), .unknown, named ?? "no word")
+            // One its check digit backs, and the only one a number fits, need no word.
+            XCTAssertEqual(ShopReading.carrier("1234567891", named: named), .dhlExpress, named ?? "no word")
+            XCTAssertEqual(ShopReading.carrier("LP12345678901234", named: named), .aliexpress, named ?? "no word")
+        }
+    }
+
     func testAParcelFollowedFromThePhoneSendsWhatItsTrackPageSaid() throws {
         let list = list()
         let kettle = list.onTheWay[0].picks[0]

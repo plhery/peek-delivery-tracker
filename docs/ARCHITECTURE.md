@@ -1039,6 +1039,11 @@ Key server modules:
     word of the carrier header. The rules' words (carrier prefixes, update stages) only add
     to that. It reads nothing on a page with a password field. Its tests use pages written by
     hand with made-up orders (`shared/shop-import/fixtures/`).
+  - A package is filed under the carrier its number's shape names for certain, else the one
+    the page names, where the number fits it (`carrier(of:named:)` in the iPhone's
+    `CarrierCatalog`, `carrierOf` in Android's). Where the page names a brand (DHL) and the
+    number fits several of its networks, or nothing tells which of several carriers has it,
+    it is filed under none, for the checks to find it.
   - Each account's sign-in to a site lives in web data of its own: on Android a WebView
     profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
     data store named for the account and site, left out of the iPhone's and iPad's backups.

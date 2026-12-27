@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import SHORT from '../content/carriers-short.json' with { type: 'json' };
 import en from '../shared/locales/en.json' with { type: 'json' };
 import italian from '../shared/locales/it.json' with { type: 'json' };
 import { CARRIER_LINKS, CARRIER_LOCALES } from '../src/generated/carriers';
@@ -95,7 +96,8 @@ test('a carrier’s page shows its title, the tracker and whose it is not, and n
   const alternates = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"\/>/g)].map(([, language, href]) => [language, href]);
   expect(alternates).toEqual(Object.entries(english.languages));
   expect(html).toContain('<meta property="og:type" content="article"/>');
-  expect(html).toContain('"@type":"FAQPage"');
+  // The pages being tried without their questions have none for search engines either.
+  expect(html.includes('"@type":"FAQPage"')).toBe(!SHORT.includes(carrier.id));
 
   await page.goto(pathOf(english.url));
   await expect(page.getByRole('heading', { level: 1, name: carrier.title })).toBeVisible();

@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.PeekAiDoubtShown
+import com.plhery.peekdeliverytracker.core.PickupHoursShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.ToPickupPointShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
@@ -131,6 +132,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OPEN_EXISTING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OUTAGE_PAGE
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_PICKUP_HOURS
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REQUEST
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SCROLL
@@ -513,6 +515,23 @@ class ParcelLinkSheetTest {
         settle()
         assertFalse(exists(PeekTab.Passport.screen))
         assertEquals("parcel", views.last())
+    }
+
+    /**
+     * As linkAlertsOver in src/lib/stages.ts: nothing is left to tell once the parcel arrived, so signing in to keep it is
+     * all that is offered; a delivery only a tracking service reported still is followed.
+     */
+    @Test
+    fun aParcelThatArrivedIsNoLongerOfferedToFollow() {
+        val arrived = LinkFixtures.arrived().parcel
+        val unconfirmed = arrived.copy(carrierData = arrived.carrierData.copy(unconfirmedDeliveryUntil = "2026-10-31T09:00:00Z"))
+        show(FakeParcelLinks().apply { read = { id, _ -> LinkFixtures.keepable().copy(parcel = if (id == viewerId) arrived else unconfirmed) } })
+        open()
+        assertFalse(exists(LINK_FOLLOW))
+        assertFalse(shows(text("native.follow.hint")))
+        assertTrue(exists(LINK_SIGN_IN))
+        open("unconfirmed")
+        assertTrue(exists(LINK_FOLLOW))
     }
 
     /** Followed over the friends, the deliveries come forward and say it was added (`Arrival.added`). */
@@ -1325,6 +1344,43 @@ class ParcelLinkSheetTest {
         CollectByShown.reset()
     }
 
+    /** As its own page's card says it, kept true while the sheet is open; a wrapped gift tells no point. */
+    @Test
+    fun aLinkSaysWhenThePointItWaitsAtIsOpenCountedOnceAndNotOnceCollected() {
+        PickupHoursShown.reset()
+        now = Instant.parse("2026-10-29T17:58:30Z")
+        fun PublicParcelResponse.at(stage: TrackingStage) = copy(
+            parcel = parcel.copy(
+                trackingEvents = listOf(parcel.trackingEvents.first().copy(stage = stage, occurredAt = "2026-10-29T08:00:00Z")),
+                carrierData = parcel.carrierData.copy(pickupPoint = "Kiosk im Hauptbahnhof\nBahnhofplatz 15, 8001 Zürich"),
+                pickupHours = DemoCards.pickupHours,
+            ),
+        )
+        show(
+            FakeParcelLinks().apply {
+                read = { id, _ ->
+                    when (id) {
+                        giftId -> LinkFixtures.wrappedGift().at(TrackingStage.ReadyForPickup)
+                        viewerId -> LinkFixtures.viewer().at(TrackingStage.ReadyForPickup)
+                        else -> LinkFixtures.viewer().at(TrackingStage.Delivered)
+                    }
+                }
+            },
+        )
+        open()
+        compose.onNodeWithTag(LINK_PICKUP_HOURS, useUnmergedTree = true).assertTextEquals("Open today until 19:00")
+        now = now.plusSeconds(120)
+        compose.mainClock.advanceTimeBy(60_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag(LINK_PICKUP_HOURS, useUnmergedTree = true).assertTextEquals("Closed now, opens tomorrow at 08:00")
+        open("collected")
+        assertFalse(exists(LINK_PICKUP_HOURS))
+        open(giftId)
+        assertFalse(exists(LINK_PICKUP_HOURS))
+        assertEquals(1, links.actions.count { it == "parcel-pickup-hours-shown" })
+        PickupHoursShown.reset()
+    }
+
     /** A gift says no more than when it arrives: neither line, and nothing counted. */
     @Test
     fun aLinkSaysItsRoundGoesToAPickupPointAndSinceWhenItWaitsEachCountedOnceAndAGiftNeither() {
@@ -1467,7 +1523,7 @@ class ParcelLinkSheetTest {
     }
 
     @Test
-    fun aGiftDeliveredOpensWithItsNoteAndMayBeFollowed() {
+    fun aGiftDeliveredOpensWithItsNoteAndNothingIsLeftToFollow() {
         show(FakeParcelLinks(answer = LinkFixtures.openedGift()))
         open(giftId)
         assertHeading(text("share.gift.here"))
@@ -1476,7 +1532,7 @@ class ParcelLinkSheetTest {
         compose.onNodeWithTag(LINK_GIFT_NOTE).assert(hasText("Happy birthday, Alex!", substring = true))
         compose.onNodeWithTag(LINK_GIFT_NOTE).assert(hasText("— Sam", substring = true))
         compose.onNodeWithTag(LINK_GIFT_NOTE).assert(hasText("trail running shoes", substring = true))
-        assertTrue(exists(LINK_FOLLOW))
+        assertFalse(exists(LINK_FOLLOW))
         assertTrue(shows("TESTPARCEL123789"))
     }
 

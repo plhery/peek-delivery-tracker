@@ -584,8 +584,7 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
 
 /**
  * [PickupPointCard] while the parcel waits at its pickup point ([waitingAt]); afterwards the point is one of its
- * facts. When it is open ([pickupHoursLine]) follows the clock while the page shows, as the app comes back to it and
- * each minute, and is counted once a day ([PickupHoursShown]). Its directions and its copy are counted, and the copy puts
+ * facts. Under its address, when it is open ([pickupHours]). Its directions and its copy are counted, and the copy puts
  * the point's name and address on the clipboard with the success tap ([DeliveriesState.copy]), read out up to
  * Android 12L ([DeliveriesState.announceCopy]).
  */
@@ -594,6 +593,27 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
     val point = parcel.waitingAt ?: return
     val localizer = LocalLocalizer.current
     val identity = shownCarrierIdentity(parcel, localizer, LocalLanguage.current) ?: return
+    PickupPointCard(
+        point, identity,
+        onDirections = { state.source.action("parcel-pickup-directions") },
+        onCopy = {
+            state.source.action("parcel-pickup-copy", DeliveryAnalytics.Outcome.Success)
+            state.copy(point.query)
+            state.announceCopy()
+        },
+        Modifier.testTag(PAGE_PICKUP),
+        hours = pickupHours(parcel) { state.source.action(it) },
+    )
+}
+
+/**
+ * When the pickup point the parcel waits at is open ([pickupHoursLine]), as its page and its link's sheet say it: the
+ * line follows the clock while it shows, as the app comes back to it and each minute, and is counted once a day
+ * ([PickupHoursShown]).
+ */
+@Composable
+internal fun pickupHours(parcel: Parcel, action: (String) -> Unit): String? {
+    val localizer = LocalLocalizer.current
     LocalUse24HourTime.current
     val now = LocalNow.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -608,19 +628,9 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
     }
     val hours = localizer.pickupHoursLine(parcel.pickupHours, time)
     LaunchedEffect(parcel.id, hours != null) {
-        if (hours != null && PickupHoursShown.take(parcel.id, now())) state.source.action(PickupHoursShown.action)
+        if (hours != null && PickupHoursShown.take(parcel.id, now())) action(PickupHoursShown.action)
     }
-    PickupPointCard(
-        point, identity,
-        onDirections = { state.source.action("parcel-pickup-directions") },
-        onCopy = {
-            state.source.action("parcel-pickup-copy", DeliveryAnalytics.Outcome.Success)
-            state.copy(point.query)
-            state.announceCopy()
-        },
-        Modifier.testTag(PAGE_PICKUP),
-        hours = hours,
-    )
+    return hours
 }
 
 /**

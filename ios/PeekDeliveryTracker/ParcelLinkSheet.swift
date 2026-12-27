@@ -181,8 +181,9 @@ struct ParcelLinkSheet: View {
                     let says = CarrierCatalog.shared.info(for: parcel.quotedCarrier(else: parcel.displayedCarrier), language: localizer.language).displayName
                     CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? says : says)
                 }
-                // A gift cannot be kept before it is delivered: that would show its number.
-                keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped)
+                // A gift cannot be kept before it is delivered: that would show its number. Following tells of what comes
+                // next: once the journey is over nothing does, as on the web.
+                keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped && !DeviceParcels.over(parcel))
                 // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
                 if !wrapped, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
                     ParcelQuietNote(parcel: parcel, tint: tint)
@@ -611,6 +612,10 @@ private struct SharedParcelCard: View {
                             .foregroundStyle(identity.ink)
                             .checkSweep(check?.sweeping == true)
                             .accessibilityIdentifier("link.longWait")
+                    }
+                    // When the point it waits at is open, as on its own page.
+                    if parcel.currentStage == .readyForPickup, parcel.pickupPlace != nil, parcel.pickupHours != nil {
+                        PickupHoursText(parcel: parcel)
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     // VoiceOver hears it from the status.

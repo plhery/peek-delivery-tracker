@@ -137,6 +137,7 @@ import com.plhery.peekdeliverytracker.core.giftDetail
 import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
+import com.plhery.peekdeliverytracker.core.isOver
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.paymentLink
@@ -152,6 +153,7 @@ import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.sharedReturnLines
 import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.core.troubleNote
+import com.plhery.peekdeliverytracker.core.waitingAt
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -703,8 +705,12 @@ private fun LinkShared(
                         CarrierSaysNote(words, says, Modifier.testTag(LINK_CARRIER_SAYS))
                     }
                 }
-                // A gift cannot be kept before it is delivered: that would show its number.
-                Keeping(source, state, response, keeping, keepable = response.link.canKeep && !wrapped, followable = !wrapped)
+                // A gift cannot be kept before it is delivered: that would show its number. Following tells of what comes
+                // next: once the journey is over nothing does, as on the web.
+                Keeping(
+                    source, state, response, keeping,
+                    keepable = response.link.canKeep && !wrapped, followable = !wrapped && !parcel.isOver(now()),
+                )
                 // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
                 if (!wrapped && parcel.displayedCarrier != CarrierId.Unknown && parcel.attention(now()) == ParcelAttention.Stalled &&
                     !parcel.awaitingHandover(now())
@@ -1054,6 +1060,7 @@ private fun SharedParcelCard(
     CollectByCounted(parcel, named = true, source::action)
     val longWait = if (gift) null else localizer.parcelLongWait(parcel, now())
     LongWaitCounted(parcel, named = longWait != null, source::action)
+    val hours = if (parcel.waitingAt == null) null else pickupHours(parcel, source::action)
     ReturningCounted(parcel, source::action)
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()
@@ -1189,6 +1196,10 @@ private fun SharedParcelCard(
                             it, Modifier.checkSweep(check.sweeping).testTag(LINK_LONG_WAIT),
                             color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign,
                         )
+                    }
+                    // When the point it waits at is open, as on its own page.
+                    if (hours != null) {
+                        Text(hours, Modifier.testTag(LINK_PICKUP_HOURS), color = colors.label, style = type.footnote.sfLines(), textAlign = textAlign)
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     if (checkLine != null && check != ParcelCheck.Checking) {
@@ -1786,6 +1797,7 @@ const val LINK_CHECK = "parcelLink.check"
 const val LINK_FLAG = "parcelLink.flag"
 const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_LONG_WAIT = "parcelLink.longWait"
+const val LINK_PICKUP_HOURS = "parcelLink.pickupHours"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_CARRIER_SAYS = "parcelLink.carrierSays"

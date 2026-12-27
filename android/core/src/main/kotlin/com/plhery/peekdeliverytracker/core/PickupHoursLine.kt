@@ -55,7 +55,7 @@ fun Localizer.pickupHoursLine(hours: PickupHours?, now: Instant = AppClock.now()
 private val String.sameMidnight: String get() = if (this == "24:00") "00:00" else this
 
 /**
- * Counts `parcel-pickup-hours-shown` as a parcel's page says when its pickup point is open ([pickupHoursLine]): at most
+ * Counts `parcel-pickup-hours-shown` as a parcel's page or a shared parcel says when its pickup point is open ([pickupHoursLine]): at most
  * once a day for each parcel while the app runs, as the web counts it on a page load.
  */
 object PickupHoursShown : ShownOnceADay("parcel-pickup-hours-shown")

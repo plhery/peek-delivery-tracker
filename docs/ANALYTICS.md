@@ -119,8 +119,8 @@ are virtual names, never real URLs.
   The page of a parcel that waits there for three weeks without a word ("Waiting since Fri 30 Oct. It may have gone back to the
   sender.") counts `parcel-long-wait-shown` the same way. The dashboard's "Waiting at the pickup point for three weeks" table counts,
   per platform, the sessions that then opened the carrier's link or help page, or marked the parcel as delivered.
-  The pickup point's card with its opening hours ("Open today until 19:00", "Closed now, opens tomorrow at 09:00") counts
-  `parcel-pickup-hours-shown` the same way. The dashboard's "Opening hours of the pickup point" table counts, per platform, the
+  The pickup point's opening hours ("Open today until 19:00", "Closed now, opens tomorrow at 09:00"), on its card or on a shared
+  parcel in the apps, count `parcel-pickup-hours-shown` the same way. The dashboard's "Opening hours of the pickup point" table counts, per platform, the
   sessions that then opened the way there, copied the address or told Peek that something is wrong.
   A history that names a scan's step above words in another language ("In transit" above a line in Chinese) counts
   `parcel-step-name-shown` the same way. The dashboard's "Step's name above a scan in another language" table counts, per

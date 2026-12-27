@@ -62,6 +62,8 @@ const MOST_NUMBERS = 20;
 /** Why a link is worth waiting for: the order may still ship, or the platform may answer later. */
 const WAITABLE: ReadonlySet<ShopLinkFailure> = new Set(['not_found', 'no_tracking_yet', 'refused', 'rate_limited', 'unavailable']);
 const REFUSALS: ReadonlySet<ShopLinkFailure> = new Set(['refused', 'rate_limited']);
+/** What becomes of a parcel the account could not add yet. */
+const UNADDED: ReadonlySet<ParcelAddition['outcome']> = new Set(['limited', 'full', 'unavailable']);
 /** The shop's stages past which nothing is left to wait for. */
 const DONE: ReadonlySet<string> = new Set(['delivered', 'cancelled']);
 
@@ -202,6 +204,12 @@ async function keepLinkOrder(service: SupabaseServiceClient, userId: string, lin
   };
 }
 
+async function deleteOrder(service: SupabaseServiceClient, userId: string, id: string): Promise<void> {
+  await service.request(`/rest/v1/parcel_orders?${new URLSearchParams({ id: `eq.${id}`, user_id: `eq.${userId}` })}`, {
+    method: 'DELETE', prefer: 'return=minimal',
+  });
+}
+
 export interface KeptWaits {
   waits: ApiShopWait[];
   /** The orders that stand for the links, which the apps list with the account's other orders. */
@@ -257,6 +265,8 @@ export async function keepShopWaits(
       kept.waits.push(...created.map(shopWaitResponse));
       if (order && created.length) kept.orders.push(order);
     } catch (error) {
+      // The order was made for this wait alone, unless the shop's number named it: one the account kept before stays.
+      if (order && !keptOrderNumber(link.order?.number)) await deleteOrder(service, userId, order.id);
       // The same link kept by another request meanwhile: one wait is enough.
       if (!(error instanceof SupabaseError && error.code === '23505')) throw error;
     }
@@ -316,9 +326,15 @@ async function pointParcels(
   return packages;
 }
 
-/** The numbers a link named, each once, as a row remembers them. */
-function linkNumbers(parcels: readonly ShopLinkParcel[]): string[] {
-  return [...new Set(parcels.flatMap(({ trackingNumber }) => normalizeTrackingNumber(trackingNumber) ?? []))].slice(0, MOST_NUMBERS);
+/**
+ * The numbers a link named, each once, as a row remembers them: but those the account could not add yet, for its
+ * allowance, its parcel limit or their carrier, which are asked for again at the next reading.
+ */
+function linkNumbers(parcels: readonly ShopLinkParcel[], additions: readonly ParcelAddition[]): string[] {
+  const unadded = new Set(additions.flatMap(({ outcome, trackingNumber }) => (
+    UNADDED.has(outcome) ? [normalizeTrackingNumber(trackingNumber) ?? trackingNumber] : [])));
+  return [...new Set(parcels.flatMap(({ trackingNumber }) => normalizeTrackingNumber(trackingNumber) ?? []))]
+    .filter((number) => !unadded.has(number)).slice(0, MOST_NUMBERS);
 }
 
 /** The parcels an addition gave the account: added now, or followed already. */
@@ -344,26 +360,33 @@ export async function followShopLinks(
   const at = new Date(now).toISOString();
   const byLink = await keptLinks(service, userId);
   for (const { link, parcels, session } of links.slice(0, MOST_SHOP_LINKS)) {
-    const numbers = linkNumbers(parcels);
-    if (!numbers.length) continue;
-    const named = new Set(numbers);
-    const packageIds = addedPackages(additions.filter(({ trackingNumber }) => named.has(normalizeTrackingNumber(trackingNumber) ?? trackingNumber)));
+    const named = linkNumbers(parcels, []);
+    if (!named.length) continue;
+    const packageIds = addedPackages(additions.filter(({ trackingNumber }) => named.includes(normalizeTrackingNumber(trackingNumber) ?? trackingNumber)));
     const kept = byLink.get(link.url);
     const sessionColumn = session && session.length <= MOST_SESSION ? { session } : {};
+    // None of its parcels is in the account yet, which could not add them, or whose reader has only pasted the link
+    // again: it waits on, with its order, and the next check adds them.
+    if (kept && !kept.followed_at && !packageIds.length) {
+      await service.request(waitPath(kept.id), {
+        method: 'PATCH', prefer: 'return=minimal', body: { next_check_at: new Date(now + FIRST_CHECK_MS).toISOString(), ...sessionColumn },
+      });
+      continue;
+    }
+    const remembered = [...new Set([...kept?.numbers ?? [], ...linkNumbers(parcels, additions)])].slice(-MOST_NUMBERS);
+    const numbers = remembered.length ? remembered : named;
     let row: { id: string; shop: string | null } | undefined;
     if (kept) {
       await service.request(waitPath(kept.id), {
         method: 'PATCH', prefer: 'return=minimal',
         body: {
-          numbers: [...new Set([...kept.numbers ?? [], ...numbers])].slice(-MOST_NUMBERS), numbers_at: at, ...sessionColumn,
+          numbers, numbers_at: at, ...sessionColumn,
           ...kept.followed_at ? {} : { followed_at: at, expires_at: null, next_check_at: new Date(now + FOLLOW_EVERY_MS).toISOString() },
         },
       });
       // The order the link stood for is its parcels now; the followed link stays (forget_order_shop_waits).
       if (!kept.followed_at && kept.order_id) {
-        await service.request(`/rest/v1/parcel_orders?${new URLSearchParams({ id: `eq.${kept.order_id}`, user_id: `eq.${userId}` })}`, {
-          method: 'DELETE', prefer: 'return=minimal',
-        });
+        await deleteOrder(service, userId, kept.order_id);
       }
       row = kept;
     } else {
@@ -442,6 +465,111 @@ async function updateLinkOrder(service: SupabaseServiceClient, userId: string, o
   });
 }
 
+/** Asks one due link and keeps what its platform says; whether it named the parcels it was waiting for. */
+async function checkWait(service: SupabaseServiceClient, wait: DueRow, now: number, resolve: Resolver | undefined): Promise<boolean> {
+  const at = new Date(now).toISOString();
+  const link = { platform: wait.platform as ShopTrackingPlatform, url: wait.link, ...(wait.shop ? { shop: wait.shop } : {}) };
+  const answer = await resolveSafely(link, resolve, undefined, wait.session ?? undefined);
+  // An email's link adds no short number of no courier's, as the email itself (`unattended`); a followed one still
+  // gives its parcels their stage.
+  const email = wait.added_by === 'email';
+  const resolution = email && !wait.followed_at ? unattended(answer, Boolean(wait.order_id)) : answer;
+  recordShopLink(resolution.platform ?? link.platform, wait.followed_at ? 'follow' : 'wait', resolution.status === 'resolved' ? 'resolved' : resolution.reason);
+  // The cookies the platform set this time, for the next check to ask as the same browser.
+  const session = resolution.session && resolution.session !== wait.session && resolution.session.length <= MOST_SESSION
+    ? { session: resolution.session } : {};
+  const update = (body: Record<string, unknown>) => service.request(waitPath(wait.id), {
+    method: 'PATCH', body: { checks: wait.checks + 1, ...session, ...body }, prefer: 'return=minimal',
+  });
+  const reason = resolution.status === 'unresolved' ? resolution.reason : resolution.parcels.length ? null : 'no_tracking_yet';
+  // The first page in a row that isn't the platform's: a followed link is read on, as it ends with its parcels.
+  const unread = answer.status === 'unresolved' && !WAITABLE.has(answer.reason) && (Boolean(wait.followed_at) || !wait.checks || Boolean(wait.last_reason));
+  const addedBy = waitAddedBy(wait);
+  if (wait.followed_at) {
+    const parcels = resolution.status === 'resolved' ? resolution.parcels : [];
+    const known = new Set(wait.numbers ?? []);
+    // The parcels the shop shipped since: those the link named before were added then, or left out by the reader.
+    const later = parcelNumbers(email ? withoutShortNumbers(parcels) : parcels).filter(({ normalized }) => !known.has(normalized));
+    const additions = later.length
+      ? await addNumbersToAccount(service, wait.user_id, later, wait.label, { skipDeleted: true, emailPostcode: null, ...addedBy ? { addedBy } : {} })
+      : [];
+    const linked = await pointParcels(service, wait.user_id, wait, addedPackages(additions), parcels);
+    const numbers = [...new Set([...known, ...linkNumbers(parcels, additions)])].slice(-MOST_NUMBERS);
+    // An order the shop still ships parcels for, or says is not over, is read again even when its parcels so far arrived.
+    const open = later.length > 0 || Boolean(resolution.order?.stage && !DONE.has(resolution.order.stage));
+    // A link whose parcels the reader hasn't added a day on has none to follow: it goes (attach_shop_link_parcels).
+    const done = (linked.length
+      ? !open && linked.every((parcel) => parcel.archived_at || parcel.current_stage === 'delivered' || DONE.has(parcel.shop_stage ?? ''))
+      : now - Date.parse(wait.followed_at) > 86_400_000)
+      || now - Date.parse(wait.followed_at) > FOLLOW_DAYS * 86_400_000;
+    const next = done ? null
+      : new Date(now + (unread ? LATE_CHECK_MS : reason ? delayAfter(reason, wait.checks, FOLLOW_EVERY_MS) : FOLLOW_EVERY_MS)).toISOString();
+    if (reason && REFUSALS.has(reason)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
+    await update({ next_check_at: next, last_reason: reason && WAITABLE.has(reason) ? reason : null, ...numbers.length ? { numbers, numbers_at: at } : {} });
+    return false;
+  }
+  const [order] = wait.order_id
+    ? await service.request<KeptOrder[]>(`/rest/v1/parcel_orders?${new URLSearchParams({
+      select: 'id,label,stage,shop_order,archived_at', id: `eq.${wait.order_id}`, user_id: `eq.${wait.user_id}`,
+    })}`) ?? []
+    : [];
+  // The reader deleted the order, and its wait with it, while the shop was asked, or gave its number by hand.
+  if (wait.order_id && !order) return false;
+  if (order) await updateLinkOrder(service, wait.user_id, order, resolution.order, now);
+  if (resolution.status === 'resolved' && resolution.parcels.length) {
+    const label = order?.label ?? wait.label;
+    // One parcel takes the order's place, under its title, with its note and shop. No postcode comes with a link: the
+    // reader is asked for the one a carrier needs, as for an email's parcel. One an email's link names is added again
+    // no more than one the email itself names.
+    const additions = await addNumbersToAccount(service, wait.user_id, parcelNumbers(resolution.parcels), label, {
+      emailPostcode: null, ...email ? { skipDeleted: true } : {}, ...addedBy ? { addedBy } : {},
+      ...order ? { order: { id: order.id, keepTitle: true } } : {},
+    });
+    const outcomes = new Set(additions.map(({ outcome }) => outcome));
+    // An order goes for a parcel in its place alone; a plain wait ends as well with parcels Peek can't add.
+    if (outcomes.has('added') || outcomes.has('known') || !order && (outcomes.has('refused') || outcomes.has('deleted'))) {
+      const numbers = linkNumbers(resolution.parcels, additions);
+      await update({
+        followed_at: at, expires_at: null, label, last_reason: null, next_check_at: new Date(now + FOLLOW_EVERY_MS).toISOString(),
+        ...numbers.length ? { numbers, numbers_at: at } : {},
+      });
+      // Several parcels take the order's title, and the order goes; its link stays with them.
+      if (order) await deleteOrder(service, wait.user_id, order.id);
+      await pointParcels(service, wait.user_id, wait, addedPackages(additions), resolution.parcels);
+      return true;
+    }
+    if (!order || additions.some(({ outcome }) => UNADDED.has(outcome))) {
+      // The account's allowance or the database: the parcels are asked for again within the hour.
+      await update({ next_check_at: new Date(now + PLATFORM_PAUSE_MS).toISOString() });
+      return false;
+    }
+  }
+  const failure = reason ?? 'no_tracking_yet';
+  if (unread) {
+    await update({ last_reason: null, next_check_at: new Date(now + LATE_CHECK_MS).toISOString() });
+    return false;
+  }
+  if (order) {
+    // An order keeps its link: a link no platform reads any more, or an order the shop says is done, is no longer asked.
+    const over = !WAITABLE.has(failure) || DONE.has(resolution.order?.stage ?? '');
+    const late = order.archived_at || now - Date.parse(wait.created_at) > WAIT_DAYS * 86_400_000;
+    if (REFUSALS.has(failure)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
+    await update({
+      last_reason: WAITABLE.has(failure) ? failure : null,
+      next_check_at: over ? null : new Date(now + delayAfter(failure, wait.checks, late ? LATE_CHECK_MS : CHECK_EVERY_MS)).toISOString(),
+    });
+    return false;
+  }
+  if (!WAITABLE.has(failure)) {
+    // A link no platform reads any more: nothing to wait for.
+    await update({ link: null, session: null, expired_at: at, last_reason: null });
+    return false;
+  }
+  if (REFUSALS.has(failure)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
+  await update({ last_reason: failure, next_check_at: new Date(now + delayAfter(failure, wait.checks)).toISOString() });
+  return false;
+}
+
 export interface ShopWaitRun {
   checked: number;
   resolved: number;
@@ -480,103 +608,15 @@ export async function checkShopWaits(
   for (const wait of Array.isArray(due) ? due : []) {
     if (signal?.aborted || (pausedUntil.get(wait.platform) ?? 0) > now || typeof wait.link !== 'string') continue;
     checked += 1;
-    const link = { platform: wait.platform as ShopTrackingPlatform, url: wait.link, ...(wait.shop ? { shop: wait.shop } : {}) };
-    const answer = await resolveSafely(link, resolve, undefined, wait.session ?? undefined);
-    // An email's link adds no short number of no courier's, as the email itself (`unattended`); a followed one still
-    // gives its parcels their stage.
-    const email = wait.added_by === 'email';
-    const resolution = email && !wait.followed_at ? unattended(answer, Boolean(wait.order_id)) : answer;
-    recordShopLink(resolution.platform ?? link.platform, wait.followed_at ? 'follow' : 'wait', resolution.status === 'resolved' ? 'resolved' : resolution.reason);
-    // The cookies the platform set this time, for the next check to ask as the same browser.
-    const session = resolution.session && resolution.session !== wait.session && resolution.session.length <= MOST_SESSION
-      ? { session: resolution.session } : {};
-    const update = (body: Record<string, unknown>) => service.request(waitPath(wait.id), {
-      method: 'PATCH', body: { checks: wait.checks + 1, ...session, ...body }, prefer: 'return=minimal',
-    });
-    const reason = resolution.status === 'unresolved' ? resolution.reason : resolution.parcels.length ? null : 'no_tracking_yet';
-    // The first page in a row that isn't the platform's: a followed link is read on, as it ends with its parcels.
-    const unread = answer.status === 'unresolved' && !WAITABLE.has(answer.reason) && (Boolean(wait.followed_at) || !wait.checks || Boolean(wait.last_reason));
-    const addedBy = waitAddedBy(wait);
-    if (wait.followed_at) {
-      const parcels = resolution.status === 'resolved' ? resolution.parcels : [];
-      const known = new Set(wait.numbers ?? []);
-      // The parcels the shop shipped since: those the link named before were added then, or left out by the reader.
-      const later = parcelNumbers(email ? withoutShortNumbers(parcels) : parcels).filter(({ normalized }) => !known.has(normalized));
-      const additions = later.length
-        ? await addNumbersToAccount(service, wait.user_id, later, wait.label, { skipDeleted: true, ...addedBy ? { addedBy } : {} })
-        : [];
-      // A parcel the account could not add yet is asked for again at the next reading.
-      const unadded = new Set(additions.flatMap(({ outcome, trackingNumber }) => (
-        outcome === 'limited' || outcome === 'full' || outcome === 'unavailable' ? [normalizeTrackingNumber(trackingNumber) ?? trackingNumber] : [])));
-      const linked = await pointParcels(service, wait.user_id, wait, addedPackages(additions), parcels);
-      const numbers = [...new Set([...known, ...linkNumbers(parcels).filter((number) => !unadded.has(number))])].slice(-MOST_NUMBERS);
-      // An order the shop still ships parcels for, or says is not over, is read again even when its parcels so far arrived.
-      const open = later.length > 0 || Boolean(resolution.order?.stage && !DONE.has(resolution.order.stage));
-      // A link whose parcels the reader hasn't added a day on has none to follow: it goes (attach_shop_link_parcels).
-      const done = (linked.length
-        ? !open && linked.every((parcel) => parcel.archived_at || parcel.current_stage === 'delivered' || DONE.has(parcel.shop_stage ?? ''))
-        : now - Date.parse(wait.followed_at) > 86_400_000)
-        || now - Date.parse(wait.followed_at) > FOLLOW_DAYS * 86_400_000;
-      const next = done ? null
-        : new Date(now + (unread ? LATE_CHECK_MS : reason ? delayAfter(reason, wait.checks, FOLLOW_EVERY_MS) : FOLLOW_EVERY_MS)).toISOString();
-      if (reason && REFUSALS.has(reason)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
-      await update({ next_check_at: next, last_reason: reason && WAITABLE.has(reason) ? reason : null, ...numbers.length ? { numbers, numbers_at: at } : {} });
-      continue;
-    }
-    const [order] = wait.order_id
-      ? await service.request<KeptOrder[]>(`/rest/v1/parcel_orders?${new URLSearchParams({
-        select: 'id,label,stage,shop_order,archived_at', id: `eq.${wait.order_id}`, user_id: `eq.${wait.user_id}`,
-      })}`) ?? []
-      : [];
-    if (order) await updateLinkOrder(service, wait.user_id, order, resolution.order, now);
-    if (resolution.status === 'resolved' && resolution.parcels.length) {
-      const label = order?.label ?? wait.label;
-      // One parcel takes the order's place, under its title, with its note and shop.
-      const additions = await addNumbersToAccount(service, wait.user_id, parcelNumbers(resolution.parcels), label, {
-        ...addedBy ? { addedBy } : {}, ...order ? { order: { id: order.id, keepTitle: true } } : {},
+    try {
+      if (await checkWait(service, wait, now, resolve)) resolved += 1;
+    } catch (error) {
+      // What the platform said of this link can't be kept: it is asked again later, and the links after it go on.
+      captureOperationalError(error, { component: 'shop_links', operation: 'check_wait' });
+      await service.request(waitPath(wait.id), {
+        method: 'PATCH', body: { checks: wait.checks + 1, next_check_at: new Date(now + CHECK_EVERY_MS).toISOString() }, prefer: 'return=minimal',
       });
-      if (additions.some(({ outcome }) => outcome === 'added' || outcome === 'known' || outcome === 'refused')) {
-        await update({
-          followed_at: at, expires_at: null, label, numbers: linkNumbers(resolution.parcels), numbers_at: at, last_reason: null,
-          next_check_at: new Date(now + FOLLOW_EVERY_MS).toISOString(),
-        });
-        // Several parcels take the order's title, and the order goes; its link stays with them.
-        if (order) {
-          await service.request(`/rest/v1/parcel_orders?${new URLSearchParams({ id: `eq.${order.id}`, user_id: `eq.${wait.user_id}` })}`, {
-            method: 'DELETE', prefer: 'return=minimal',
-          });
-        }
-        await pointParcels(service, wait.user_id, wait, addedPackages(additions), resolution.parcels);
-        resolved += 1;
-      } else {
-        // The account's allowance or the database: the parcels are asked for again within the hour.
-        await update({ next_check_at: new Date(now + PLATFORM_PAUSE_MS).toISOString() });
-      }
-      continue;
     }
-    const failure = reason ?? 'no_tracking_yet';
-    if (unread) {
-      await update({ last_reason: null, next_check_at: new Date(now + LATE_CHECK_MS).toISOString() });
-      continue;
-    }
-    if (order) {
-      // An order keeps its link: a link no platform reads any more, or an order the shop says is done, is no longer asked.
-      const over = !WAITABLE.has(failure) || DONE.has(resolution.order?.stage ?? '');
-      const late = order.archived_at || now - Date.parse(wait.created_at) > WAIT_DAYS * 86_400_000;
-      if (REFUSALS.has(failure)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
-      await update({
-        last_reason: WAITABLE.has(failure) ? failure : null,
-        next_check_at: over ? null : new Date(now + delayAfter(failure, wait.checks, late ? LATE_CHECK_MS : CHECK_EVERY_MS)).toISOString(),
-      });
-      continue;
-    }
-    if (!WAITABLE.has(failure)) {
-      // A link no platform reads any more: nothing to wait for.
-      await update({ link: null, session: null, expired_at: at, last_reason: null });
-      continue;
-    }
-    if (REFUSALS.has(failure)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);
-    await update({ last_reason: failure, next_check_at: new Date(now + delayAfter(failure, wait.checks)).toISOString() });
   }
   if (checked || expired) logOperationalEvent('shop_waits_checked', { checked, resolved, expired });
   return { checked, resolved, expired };

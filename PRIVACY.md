@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 27 December 2026
+Effective: 28 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -425,16 +425,17 @@ number yet. A note and its files reach the service only when
 you keep the parcel in your account. The iPhone and Android apps also note
 whether you gave a postcode or phone digits with a lookup, never what they
 were, so they don't ask again. The list stays on the device until the parcel is
-forgotten or kept in an account. In the browser and the iPhone and Android
-apps, a parcel it looked up stays in the list after the service forgets the
-lookup, marked as no longer updated, with what its page last showed and without
-its key, until you remove it or clear the site's or the app's data. To open the
-list on another phone or computer, the browser makes a link, or a code to scan,
-that carries it after its `#`: each parcel's link and key, with details such as
-its name and shop, and your orders, but not your notes and their files.
-Browsers don't send that part to Peek: the other device reads it and removes it
-from its address bar. Anyone given the link can open those parcels as you do, and
-forget them.
+forgotten or kept in an account. What stays on the device may also be in the
+device's own backup, which Peek never receives. In the browser and the iPhone
+and Android apps, a parcel it looked up stays in the list after the service
+forgets the lookup, marked as no longer updated, with what its page last showed
+and without its key, until you remove it or clear the site's or the app's data.
+To open the list on another phone or computer, the browser makes a link, or a
+code to scan, that carries it after its `#`: each parcel's link and key, with
+details such as its name and shop, and your orders, but not your notes and
+their files. Browsers don't send that part to Peek: the other device reads it
+and removes it from its address bar. Anyone given the link can open those
+parcels as you do, and forget them.
 
 Apart from that list, the device keeps the last five postcodes you entered for
 these lookups, each with the carrier it was for, so the next parcel's postcode

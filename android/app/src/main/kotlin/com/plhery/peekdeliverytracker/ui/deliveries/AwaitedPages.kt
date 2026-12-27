@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
@@ -88,8 +89,10 @@ import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.FontDesign
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
+import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
 
@@ -365,14 +368,7 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
                 onKeyboardAction = { add() },
                 decorator = { text ->
                     Box(contentAlignment = Alignment.CenterStart) {
-                        if (field.text.isEmpty()) {
-                            Text(
-                                placeholder,
-                                color = colors.secondaryText.copy(alpha = colors.secondaryText.alpha * 0.8f),
-                                style = type.subheadline.sfLines(),
-                                maxLines = 1,
-                            )
-                        }
+                        if (field.text.isEmpty()) NumberPlaceholder(placeholder)
                         text()
                     }
                 },
@@ -406,6 +402,17 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
             )
         }
     }
+}
+
+/** What the number's empty field says, on one line: a little smaller where it is too long for it, then ending in "…". */
+@Composable
+internal fun NumberPlaceholder(words: String) {
+    val ink = PeekTheme.colors.secondaryText
+    val style = PeekTheme.type.subheadline.sfLines().oneLine()
+    Text(
+        words, color = ink.copy(alpha = ink.alpha * 0.8f), style = style, maxLines = 1, softWrap = false,
+        overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, PLACEHOLDER_MINIMUM_SCALE),
+    )
 }
 
 /**
@@ -639,6 +646,9 @@ private val FIELD_RADIUS = 15.dp
 private val FIELD_HEIGHT = 50.dp
 private val BUTTON_RADIUS = 11.dp
 private val BUTTON_HEIGHT = 40.dp
+
+/** How far the number's placeholder may shrink, of its style's size. */
+private const val PLACEHOLDER_MINIMUM_SCALE = 0.8f
 
 /** The test tags of an order's and a shop wait's page. */
 const val ORDER_PAGE_NUMBER = "orderPage.number"

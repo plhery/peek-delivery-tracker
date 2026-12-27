@@ -30,6 +30,7 @@ import com.plhery.peekdeliverytracker.ui.arrival.SignInTextField
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FirstOpenPing
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalFirstOpenPing
+import com.plhery.peekdeliverytracker.ui.deliveries.NumberPlaceholder
 import com.plhery.peekdeliverytracker.ui.deliveries.QuietButton
 import com.plhery.peekdeliverytracker.ui.deliveries.ShrinkingText
 import com.plhery.peekdeliverytracker.ui.settings.SettingsRow
@@ -131,6 +132,14 @@ class ShrinkThenEllipsisTest {
             )
         }
         assertShrinksThenEllipsizes(0.25f, 24.dp) { checkNotNull(probed) }
+    }
+
+    /** The words of an order's empty number field shrink to 80 %, then end in "…" (OrderNumberField). */
+    @Test
+    fun anOrdersNumberPlaceholderShrinksThenEndsInAnEllipsis() {
+        val words = localizer.text("order.numberPlaceholder")
+        show { NumberPlaceholder(words) }
+        assertShrinksThenEllipsizes(0.8f, 120.dp) { layout(words) }
     }
 
     /** At the accessibility sizes Add's button keeps to two lines, shrinking to 70 %, then ends in "…" (AddParcelView). */

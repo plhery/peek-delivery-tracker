@@ -140,6 +140,13 @@ describe('the shop reader on Amazon', () => {
     // A shop whose rules don't say so: not shipped yet.
     expect(second(noLink, { ...amazon, read: { ...amazon.read, orders: { ...amazon.read.orders, linklessDone: false } } }))
       .toMatchObject({ nothing: false });
+    // Nor does a page of more packages than it reads change what either says.
+    const more = Array.from({ length: 41 }, (_, index) => cards[2].replaceAll('402-0000000-0000002', `402-0000000-1${String(index).padStart(6, '0')}`)
+      .replaceAll('SynthShip03', `SynthMore${index}`));
+    const last = (card: string) => (read([cards[0], ...more, card].join('<div class="order-card js-order-card">'), orders)
+      .orders as { order: string; nothing: boolean; packages: unknown[] }[]).slice(39).map(({ order, nothing, packages }) => [order.slice(-3), nothing, packages.length]);
+    expect(last(noTrack)).toEqual([['039', false, 1], ['002', false, 0]]);
+    expect(last(noLink)).toEqual([['039', false, 1], ['002', true, 0]]);
   });
 
   it('groups Track links by the order they name on a page without order cards', () => {
@@ -852,6 +859,14 @@ describe('the shop reader on Temu', () => {
     expect(delivered.packages).toEqual([]);
   });
 
+  it('leaves an order whose packages are past the 40 it reads, rather than take it as not shipped yet', () => {
+    const html = temuPage('orders-mobile.html');
+    const more = Array.from({ length: 41 }, (_, index) => `{"packageSn":"SynthMore${index}","trackingNumber":"SY1000000${String(index).padStart(2, '0')}FR"}`).join(',');
+    const listOf = (page: string) => (readTemu(page).orders as { order: string; packages: unknown[] }[]).map(({ order, packages }) => [order.slice(-1), packages.length]);
+    expect(listOf(html)).toEqual([['1', 0], ['2', 1], ['3', 1]]);
+    expect(listOf(html.replace('{"packageName":"Package 1","packageSn":"SynthPkg02"', `${more},$&`))).toEqual([['1', 0], ['2', 40]]);
+  });
+
   it('reads an empty list as nothing to add, and a page without its JSON as one it doesn\'t understand', () => {
     expect(readTemu(temuPage('orders-empty-mobile.html'))).toMatchObject({ page: 'orders', understood: true, orders: [] });
     // The computer's page fills its list after it loads, and a page whose JSON doesn't parse has none.
@@ -1059,6 +1074,19 @@ describe('the shop reader on eBay', () => {
     expect(orders('Livré', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: 'delivered' }] }]);
     expect(orders('Livré', 'En cours de livraison')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
     expect(orders('En cours de livraison', 'Livré')).toEqual([other, { order: '12-00000-00002', items: both, packages: [{ items: both, stage: undefined }] }]);
+  });
+
+  it('leaves the orders past the 40 packages it reads on a page, rather than take them as not shipped yet', () => {
+    const html = ebayPage('orders-computer.html');
+    const from = html.indexOf('<div class="m-ph-card m-order-card">', html.indexOf('12-00000-00003</span>'));
+    const to = html.indexOf('</body>');
+    const card = html.slice(from, html.indexOf('\n</div>', from) + '\n</div>'.length);
+    const cards = Array.from({ length: 45 }, (_, index) => card.replaceAll('12-00000-00004', `12-00000-1${String(index).padStart(4, '0')}`)).join('\n');
+    const { orders } = readEbay(html.slice(0, html.indexOf('<div class="m-ph-card m-order-card">')) + cards + html.slice(to), purchases) as { orders: { order: string; packages: unknown[] }[] };
+
+    expect(orders).toHaveLength(40);
+    expect(orders.every(({ packages }) => packages.length === 1)).toBe(true);
+    expect(orders[39].order).toBe('12-00000-10039');
   });
 
   it('reads a computer\'s page without an order as an empty list, once what stands under the list is there', () => {

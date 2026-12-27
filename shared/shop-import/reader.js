@@ -428,6 +428,7 @@
       var found = { order: order, placed: day, items: textsAt(entry, rule.items, MOST_ORDER_ITEMS), packages: [], nothing: false };
       if (stage) found.stage = stage;
       var seen = {};
+      var unread = false;
       each(entry, rule.packages).forEach(function (shipped) {
         if (shipped === null || typeof shipped !== 'object') return;
         if (box.unshipped && each(shipped, box.unshipped)[0] === true) return;
@@ -445,7 +446,10 @@
         var known = key ? seen[key] : null;
         if (!known && !track && !number) return;
         if (!known) {
-          if (count >= MOST_PACKAGES) return;
+          if (count >= MOST_PACKAGES) {
+            unread = true;
+            return;
+          }
           count += 1;
           known = { order: order, shipment: shipment, item: null, index: null, track: null, items: [], status: textAt(shipped, box.status, 120) };
           if (key) seen[key] = known;
@@ -464,7 +468,8 @@
         if (!made.carrier && orderCarrier) made.carrier = orderCarrier;
         if (!made.stage && stage === 'delivered') made.stage = 'delivered';
       });
-      orders.push(found);
+      // Past the packages read, it isn't one that isn't shipped yet.
+      if (found.packages.length || !unread) orders.push(found);
     });
     return orders;
   }
@@ -580,9 +585,9 @@
     var boxes = {};
     var holders = {};
     var repeated = [];
+    var unread = [];
     var count = 0;
     all(doc, rule.links).forEach(function (link) {
-      if (count >= MOST_PACKAGES) return;
       var named = onSite(link.getAttribute('href'));
       var target = named && (trackLink(named) ? named : overviewTrack(named));
       if (!target) return;
@@ -610,6 +615,10 @@
         return;
       }
       if (at >= 0 && orders[at].stage === 'cancelled') return;
+      if (count >= MOST_PACKAGES) {
+        if (at >= 0) unread.push(orders[at]);
+        return;
+      }
       count += 1;
       var entry = at >= 0 ? orders[at] : linkless[order];
       if (!entry) {
@@ -656,15 +665,17 @@
       });
     });
     // A shop whose cards show a Track link until the order is done (`linklessDone`, Amazon's): a card with no link the
-    // rules name is done (delivered or returned long ago) and has nothing to send. Not past the packages read, as the
-    // links after them weren't.
-    var done = rule.linklessDone === true && count < MOST_PACKAGES;
+    // rules name is done (delivered or returned long ago) and has nothing to send.
+    var done = rule.linklessDone === true;
     orders.forEach(function (entry, index) {
       var ended = done && index < cards.length && all(cards[index], rule.links).length === 0;
       entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order) || ended);
     });
-    // A card for another item of an order (eBay's phone page) is that order, not one that isn't shipped yet.
-    orders = orders.filter(function (entry) { return entry.packages.length > 0 || repeated.indexOf(entry) < 0; });
+    // A card for another item of an order (eBay's phone page) is that order, not one that isn't shipped yet. An order none
+    // of whose links was read, past the page's packages, is left out: what it waits for isn't known.
+    orders = orders.filter(function (entry) {
+      return entry.packages.length > 0 || (repeated.indexOf(entry) < 0 && unread.indexOf(entry) < 0);
+    });
     var next = null;
     all(doc, rule.next).some(function (link) {
       var target = onSite(link.getAttribute('href'));

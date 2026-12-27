@@ -22,6 +22,7 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
     var failure: Exception? = null
     var keepFailure: Exception? = null
     var keepHolding: CompletableDeferred<Unit>? = null
+    var changeHolding: CompletableDeferred<Unit>? = null
     var changeFailure: Exception? = null
     var removeFailure: Exception? = null
     var moveFailure: Exception? = null
@@ -50,6 +51,7 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
 
     override suspend fun change(id: UUID, label: String, note: String?): ParcelOrder {
         requests += "change $id $label ${note.orEmpty()}"
+        changeHolding?.await()
         changeFailure?.let { throw it }
         val changed = orders.first { it.id == id }.copy(label = label, note = note?.trim()?.ifEmpty { null })
         orders = orders.map { if (it.id == id) changed else it }

@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.maxLength
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -251,7 +250,7 @@ private fun AwaitedHero(
  * An order's page: its hero card in its card's colours, with its mark and status ([OrderCard]), the name pressed to
  * rename, and the track as far as its shop has it ([trackedStage]), the number's field where a parcel shows its number
  * ([OrderNumberField]), a line, the note ([OrderNoteCard]) and, at the foot, the day it was ordered and when it was
- * added.
+ * added. What is being typed for the number and the note outlasts the page ([OrderDrafts]).
  */
 @Composable
 private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: UUID) {
@@ -259,6 +258,7 @@ private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: U
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val identity = orderIdentity(order, localizer.text("order.mark"))
+    val draft = remember(pageId) { state.source.orderDrafts.of(pageId) }
     AwaitedHero(
         identity,
         mark = { OrderMark(order, identity) },
@@ -267,9 +267,9 @@ private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: U
         stage = order.trackedStage,
         onRename = { focus -> state.renameOrderOnPage(pageId, focus) },
     )
-    OrderNumberField(state, order, pageId)
+    OrderNumberField(state, draft.number, pageId)
     Box(Modifier.fillMaxWidth().height(1.dp / LocalDensity.current.density).background(colors.divider))
-    OrderNoteCard(state, order, pageId)
+    OrderNoteCard(state, order, draft, pageId)
     val now = LocalNow.current()
     localizer.orderedDay(order, now)?.let { day ->
         Text(
@@ -297,14 +297,13 @@ private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: U
  * keyboard as the page comes. Why a paste or an Add failed is said under it.
  */
 @Composable
-private fun OrderNumberField(state: DeliveriesState, order: ParcelOrder, pageId: UUID) {
+private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, pageId: UUID) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val catalog = LocalCarrierIdentities.current?.catalog ?: CarrierCatalog.shared
     val region = remember { CarrierCatalog.deviceCountry() }
     val lookupCountry = remember { ParcelLookupCountry.hint(Device.region()) }
-    val field = rememberTextFieldState()
     var pasteFailed by rememberSaveable(pageId) { mutableStateOf(false) }
     val requester = remember { FocusRequester() }
     val buttonFocus = remember { AccessibilityFocus() }
@@ -411,14 +410,14 @@ private fun OrderNumberField(state: DeliveriesState, order: ParcelOrder, pageId:
 
 /**
  * The order's "Your note", as a parcel's is drawn ([ParcelNoteCard]): its title and its pen, then its words. Text alone,
- * no files. Shown while the order has a note or one is being written ([DeliveriesState.writingOrderNote]); written in
- * place, up to 1000 characters, with Cancel and Save.
+ * no files. Shown while the order has a note or one is being written ([OrderDraft.note]); written in place, up to 1000
+ * characters, with Cancel and Save.
  */
 @Composable
-private fun OrderNoteCard(state: DeliveriesState, order: ParcelOrder, pageId: UUID) {
-    val writing = state.writingOrderNote == pageId
+private fun OrderNoteCard(state: DeliveriesState, order: ParcelOrder, draft: OrderDraft, pageId: UUID) {
+    val writing = draft.note
     val note = order.note?.trim().orEmpty()
-    if (!writing && note.isEmpty()) return
+    if (writing == null && note.isEmpty()) return
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -438,7 +437,7 @@ private fun OrderNoteCard(state: DeliveriesState, order: ParcelOrder, pageId: UU
                 color = colors.secondaryText,
                 style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines(),
             )
-            if (!writing) {
+            if (writing == null) {
                 val edit = localizer.text("note.edit")
                 Box(
                     Modifier
@@ -453,21 +452,25 @@ private fun OrderNoteCard(state: DeliveriesState, order: ParcelOrder, pageId: UU
             }
         }
         Box(Modifier.padding(end = 12.dp)) {
-            if (writing) OrderNoteEditor(state, order, pageId) else NoteText(note, selectable = false)
+            if (writing != null) OrderNoteEditor(state, draft, writing, pageId) else NoteText(note, selectable = false)
         }
     }
 }
 
-/** The order's note being written: its words in body, up to 1000 characters, then Cancel and Save. */
+/**
+ * The order's note being written: its words in body, up to 1000 characters, then Cancel and Save. It takes the keyboard as
+ * it comes, on a page drawn again too, unless something is open over the page or the page opened for its number.
+ */
 @Composable
-private fun OrderNoteEditor(state: DeliveriesState, order: ParcelOrder, pageId: UUID) {
+private fun OrderNoteEditor(state: DeliveriesState, draft: OrderDraft, field: TextFieldState, pageId: UUID) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val field: TextFieldState = rememberTextFieldState(order.note.orEmpty())
     val requester = remember { FocusRequester() }
     val working = state.pageWorking(pageId)
-    LaunchedEffect(Unit) { requester.requestFocus() }
+    // The card's "Add number" opened the page: the keyboard is the number's, which clears that as it takes it.
+    val numberFirst = remember { state.focusNumber == pageId }
+    LaunchedEffect(Unit) { if (!state.modal && !numberFirst) requester.requestFocus() }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val placeholder = localizer.text("note.placeholder")
         BasicTextField(
@@ -496,10 +499,10 @@ private fun OrderNoteEditor(state: DeliveriesState, order: ParcelOrder, pageId: 
         Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             NoteAction(localizer.text("common.cancel"), ORDER_NOTE_CANCEL, colors.secondaryText, enabled = !working) {
                 state.source.pageWork.dismiss(pageId)
-                state.writeOrderNote(null)
+                draft.cancelNote()
             }
             NoteAction(localizer.text("order.save"), ORDER_NOTE_SAVE, colors.ink, enabled = !working, bold = true) {
-                state.saveOrderNote(pageId, field.text.toString()) { state.writeOrderNote(null) }
+                state.saveOrderNote(pageId, field.text.toString())
             }
         }
     }

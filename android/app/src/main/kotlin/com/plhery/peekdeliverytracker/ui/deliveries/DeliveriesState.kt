@@ -1427,12 +1427,10 @@ internal class DeliveriesState(
         if (focusNumber == id) focusNumber = null
     }
 
-    /** The order whose page is writing its note in place, from the note's pen or the ••• menu's "Add a note". */
-    var writingOrderNote: UUID? by mutableStateOf(null)
-        private set
-
-    fun writeOrderNote(pageId: UUID?) {
-        writingOrderNote = pageId
+    /** The order's page writes its note in place, from the note's pen or the ••• menu's "Add a note" ([OrderDraft.note]). */
+    fun writeOrderNote(pageId: UUID) {
+        val order = shownOrder(pageId) ?: return
+        source.orderDrafts.of(order.id).writeNote(order.note)
     }
 
     /** The account's order with [id], as the list shows it now; none for anyone else's. */
@@ -1461,12 +1459,12 @@ internal class DeliveriesState(
 
     /**
      * The order's page leaves, removed or turned into a parcel: over the list it goes back into its card, beside it the
-     * next card shows in its place ([leaveShown]).
+     * next card shows in its place ([leaveShown]). What was being typed for the order goes, wherever its page is.
      */
     fun leaveAwaited(id: UUID) {
+        source.orderDrafts.forget(id)
         if (navigator.navigation.shown != id) return
         pageMenu = null
-        if (writingOrderNote == id) writingOrderNote = null
         leaveShown(rows)
     }
 
@@ -1482,14 +1480,15 @@ internal class DeliveriesState(
 
     /**
      * The order's page's "Your note", saved: its name kept, [note] its note, none once empty. While it saves the page
-     * waits; once saved, [then]; once failed, the page says why ([PageWork.failure]).
+     * waits; once saved, the note is no longer being written; once failed, the page says why ([PageWork.failure]).
      */
-    fun saveOrderNote(pageId: UUID, note: String, then: () -> Unit) {
+    fun saveOrderNote(pageId: UUID, note: String) {
         val order = shownOrder(pageId) ?: return
         val owner = source.session.value.ordersOwner ?: return
+        val draft = source.orderDrafts.of(order.id)
         source.pageWork.run(pageId, source.scope, ::changeFailure) {
             source.parcelOrders.change(owner, order.id, order.label, note.trim().ifEmpty { null })
-            then()
+            draft.noteSaved(note)
         }
     }
 

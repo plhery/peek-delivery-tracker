@@ -183,6 +183,7 @@ class FakeDeliveries(
 
     /** What the pages wait for, for this process: a window made again finds it as it was. */
     override val pageWork = PageWork()
+    override val orderDrafts = OrderDrafts()
 
     /** The screens and actions counted, in their order, and the outcome and reason each action was counted with. */
     val views = mutableListOf<String>()

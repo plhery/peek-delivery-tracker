@@ -223,6 +223,12 @@ fun DeliveriesTab(
         navigator.settle(arrangement, rows)
 
         LaunchedEffect(state) { source.parcels.collect(state::receive) }
+        // An order that went, here or on another device, or with its account, takes what was being typed for it.
+        LaunchedEffect(state) {
+            source.parcelOrders.shownFlow.collect { shown ->
+                if (shown == null || shown.whole) source.orderDrafts.keepOnly(shown?.orders.orEmpty().map { it.id })
+            }
+        }
         // A page whose change was saved leaves, from the window that shows it by then, made again since or not.
         LaunchedEffect(state) {
             snapshotFlow { source.pageWork.leaving.toMap() }.collect { leaving ->

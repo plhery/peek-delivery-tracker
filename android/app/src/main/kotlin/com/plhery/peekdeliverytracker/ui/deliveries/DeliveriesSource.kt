@@ -119,6 +119,9 @@ interface DeliveriesSource {
     /** What the parcel pages wait for, by page, for as long as the changes they asked for run in [scope]. */
     val pageWork: PageWork
 
+    /** What is being typed on the orders' pages, for every window this process makes ([OrderDrafts]). */
+    val orderDrafts: OrderDrafts
+
     val parcels: StateFlow<List<Parcel>>
 
     /** `store.unlistedDeviceParcelsFlow`: signed out, this phone's parcels whose saved copy is lost and still to be read again. */
@@ -697,6 +700,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val launch: UUID get() = container.launch
     override val scope: CoroutineScope get() = container.scope
     override val pageWork: PageWork get() = PAGE_WORK
+    override val orderDrafts: OrderDrafts get() = ORDER_DRAFTS
     override val parcels get() = container.parcels.parcelsFlow
     override val unlistedDeviceParcels get() = container.parcels.unlistedDeviceParcelsFlow
     override val loading get() = container.parcels.loadingFlow
@@ -1041,6 +1045,9 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     private companion object {
         /** What this process's pages wait for, for every window it makes. */
         val PAGE_WORK = PageWork()
+
+        /** What is being typed on the orders' pages, for every window this process makes. */
+        val ORDER_DRAFTS = OrderDrafts()
 
         /** This process's share sheets, for every window it makes, as its pages' work is. */
         val SHARES = ParcelShares()

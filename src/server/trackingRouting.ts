@@ -37,6 +37,7 @@ import { normalizedLookupCountry } from './lookupCountry';
 import { mainland } from './mainland';
 import manifest from '../../package.json';
 import { getRecognitionPriorities } from './recognitionRanking';
+import { recipientTold } from './recipientTold';
 import { guessedCarrier, likelyCarrier } from './likelyCarrier';
 import { confirmationLookup } from './trackingHealth';
 import { RoyalBrowserPaused } from './royalBrowserAdmission';
@@ -3269,9 +3270,12 @@ export class TrackingRouter {
       state.last_probe_at ??= now().toISOString();
       state.discovery_cursor = 0;
       // The carrier answered too: only its clock, a partial answer or its label alone sent the result elsewhere, so links stay with it.
-      // Its label alone says so, as the provider's history keeps no row of it (the gaps view reads it).
-      if (localDirectFallback || partialDirect) {
-        value.result = { ...value.result, carrier_answered: true, ...(partialDirect?.label && !localDirectFallback ? { carrier_label_alone: true } : {}) };
+      // Its label alone says so, as the provider's history keeps no row of it (the gaps view reads it). The recipient it
+      // names stays too.
+      const beside = localDirectFallback ?? partialDirect;
+      if (beside) {
+        value.result = { ...value.result, ...(universalNumber === number ? recipientTold(beside.value.result, value.result) : {}),
+          carrier_answered: true, ...(partialDirect?.label && !localDirectFallback ? { carrier_label_alone: true } : {}) };
       }
       // A delivery only the provider shows, which the carrier's own answer disputes, goes (disputedDelivery.ts).
       const undisputed = localDirectFallback && universalNumber === number ? withoutDisputedDelivery(

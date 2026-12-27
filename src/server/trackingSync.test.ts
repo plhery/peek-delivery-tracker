@@ -7961,6 +7961,25 @@ describe('TrackingSyncService', () => {
     for (const key of Object.keys(told)) expect(saved.carrier_data[key]).toBeUndefined();
   });
 
+  it('keeps the recipient its carrier named when a provider answers in its place, and who took it with a delivery', async () => {
+    const told = { receiver_name: 'Robin Example', receiver_address: 'Example Street 1\n1000 Example Town', signed_by: 'Front desk' };
+    const saved = async (result: CarrierResult) => {
+      const client = fakeClient();
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(result) }, null)
+        .syncPackage({ id: 'recipient', carrier: 'dpd-nl', tracking_number: 'TEST1234', carrier_data: told });
+      return client.updatePackage.mock.calls.at(-1)![1].carrier_data;
+    };
+    const { signed_by, ...addressed } = told;
+    const moving = await saved({ status: 'in_transit', tracking_provider: 'Ship24' });
+    expect(moving).toMatchObject(addressed);
+    expect(moving).not.toHaveProperty('signed_by');
+    expect(await saved({ status: 'delivered', tracking_provider: 'Ship24', receiver_name: 'R. Example' }))
+      .toMatchObject({ ...addressed, receiver_name: 'R. Example', signed_by });
+    // The carrier's own answer says itself what it shows.
+    const own = await saved({ status: 'delivered' });
+    for (const key of Object.keys(told)) expect(own).not.toHaveProperty(key);
+  });
+
   it('takes the destination from an older reply when the newer summary kept does not name one', async () => {
     const client = fakeClient();
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit',

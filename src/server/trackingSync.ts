@@ -86,6 +86,7 @@ import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, ha
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows, providerCopies } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
+import { recipientTold } from './recipientTold';
 import { remembered } from './remembered';
 import {
   type LastingDetail, lastingDetails, markedTexts, PRIVATE_PLACE, PRIVATE_WORDS, unmarkedPrivateScans, withPrivateMarks,
@@ -4685,9 +4686,11 @@ export class TrackingSyncService {
         carrierData.sender_name = previousSender;
       }
       // A carrier the router swapped to tracks another shipment, so it inherits nothing of this one. An earlier carrier
-      // asked again after the handoff may tell its weight only then.
+      // asked again after the handoff may tell its weight only then. A provider answering in the carrier's place keeps
+      // the recipient the carrier named.
       if (!fetched.correction) {
-        Object.assign(carrierData, fetched.earlierResult && toldBefore(fetched.earlierResult, result), toldBefore(previousData, result));
+        Object.assign(carrierData, fetched.earlierResult && toldBefore(fetched.earlierResult, result), toldBefore(previousData, result),
+          recipientTold(previousData, result));
       }
       if (handoff) {
         carrierData.active_tracking_carrier = sourceCarrierId;

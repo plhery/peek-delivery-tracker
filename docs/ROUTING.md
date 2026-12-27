@@ -1929,7 +1929,8 @@ or Ship24 result links to that provider with the lookup number. Direct recovery
 restores the carrier link. When the carrier's own lookup answered the same check and only its
 missing clock, partial answer or label alone sent the result elsewhere, the result is marked
 `carrier_answered`, and `carrier_label_alone` too for its label alone, and the link stays with the carrier. Postal Ninja and UPU link to their public forms. No deep links are
-guessed. A carrier whose page fills in the delivery postcode from its link
+guessed. A provider's result in the carrier's place keeps the recipient the carrier named, and who took the parcel once
+it is delivered (`recipientTold.ts`). A carrier whose page fills in the delivery postcode from its link
 (`postcodeTrackingUrlTemplate`, Mondial Relay's) gets the parcel's own postcode under the parcel's own
 number, on the web, iPhone and Android, unless the carrier refused it. A page that takes a number only
 in another form, with its hyphens or in lower case, or another page of the carrier's that knows it, is in

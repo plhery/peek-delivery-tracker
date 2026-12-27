@@ -571,10 +571,13 @@ A check that leaves a carrier unasked for that wait logs `rate_limit_awaited` an
 its own carrier and nothing has answered for the parcel yet, a scheduled check asks that carrier again as that wait
 ends, whatever the parcel's cadence and the carrier's interval, so a new parcel doesn't stay empty for hours
 (`routing.first_refused`). It does so once per parcel, for a wait of an hour at most: refused again, the parcel keeps
-its usual cadence. A carrier whose site didn't answer that first ask, or met it with a bot check, is asked again once in
-the same way ten minutes later, or after the wait it named; the providers, which had nothing, still wait their own turns.
-Carriers that refuse Peek as a rule (`REFUSING_CARRIERS`) and a carrier that is resting are left out, as ten minutes
-later they mostly refuse again. `first_check_refusals_total` counts these parcels and what the second ask gave. Royal Mail's API turns away
+its usual cadence. A carrier whose site didn't answer that first ask, or met it with a bot check, is asked again in the
+same way 10 minutes later, then after 20, 30 and 60 minutes more while it keeps failing so (`FIRST_RETRIES_MS`), or after
+the wait it names, since such an outage lasts minutes or an hour or two; the providers, which had nothing, still wait their
+own turns. So is a carrier recognition asked that failed so, for a parcel nobody else had, without the other candidates.
+Carriers that refuse Peek as a rule (`REFUSING_CARRIERS`) and a carrier that is resting are left out, as they mostly refuse
+again, and so is a refusal that waits an hour or more. `first_check_refusals_total` counts these parcels and what the last
+of these asks gave. Royal Mail's API turns away
 a share of every caller's reads in its busy hours, naming no wait, and refuses the next lookup as often two minutes
 later as at once: such a 429 holds back only the parcel that met it. One of its 429s that names a wait also rests it:
 scheduled checks leave it for that wait, 2 minutes at least and 15 at most, as they leave USPS during a

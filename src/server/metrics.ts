@@ -292,7 +292,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     firstRefusalTotal: new Counter({
       name: 'first_check_refusals_total',
-      help: 'Parcels whose own carrier refused their first check for its rate limit (rate_limit) or failed in passing (no_answer) and are asked again soon after (due), and what the check that settled each gave (scans, no_scans, refused, failed, or sooner when someone asked for it first), by carrier.',
+      help: 'Parcels whose own carrier refused their first check for its rate limit (rate_limit), or whose carrier or one recognition asked failed it in passing (no_answer), and are asked again soon after (due), and what the check that settled each gave (scans, no_scans, refused, failed, or sooner when someone asked for it first), by carrier.',
       labelNames: ['carrier', 'reason', 'outcome'] as const,
       registers: [registry],
     }),
@@ -929,10 +929,10 @@ export function recordRateLimitAwaited(carrier: string, scheduled: boolean): voi
 }
 
 /**
- * A parcel's own carrier refused its first check for its rate limit (`rate_limit`) or failed in passing (`no_answer`),
- * nothing else having the parcel (`first_refused` in trackingRouting.ts): `due` when the check that asks it again is set,
- * then what the check that settled it gave: `scans`, `no_scans`, `refused` for a rate limit, `failed` for another
- * failure, or `sooner` for one someone asked for before the schedule's.
+ * A parcel's own carrier refused its first check for its rate limit (`rate_limit`) or failed in passing (`no_answer`), as
+ * one recognition asked did, nothing else having the parcel (`first_refused` in trackingRouting.ts): `due` when the first
+ * check that asks it again is set, then what the check that settled it gave: `scans`, `no_scans`, `refused` for a rate
+ * limit, `failed` for another failure, or `sooner` for one someone asked for before the schedule's.
  */
 export function recordFirstRefusal(carrier: string, reason: 'rate_limit' | 'no_answer',
   outcome: 'due' | 'scans' | 'no_scans' | 'refused' | 'failed' | 'sooner'): void {

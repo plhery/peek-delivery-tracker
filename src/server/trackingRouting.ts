@@ -50,10 +50,13 @@ const SERVICE_FAILURES: readonly string[] = ['rate_limited', 'verification', 'sc
 const PASSING_FAILURES: readonly string[] = ['verification', 'transport'];
 /** The longest a scheduled check waits for the retry of a carrier that failed in passing before the providers stand in. */
 const CARRIER_RETRY_AWAIT_MAX_MS = HOUR;
-/** How long after a new parcel's first ask its carrier, which failed in passing, is asked again (`first_refused`). */
-const FIRST_RETRY_MS = 10 * 60_000;
+/**
+ * How long after each ask that failed in passing a new parcel's carrier is asked again, nothing having answered yet
+ * (`first_refused`): an outage lasts minutes or an hour or two, and its interval would leave the parcel empty for longer.
+ */
+const FIRST_RETRIES_MS: readonly number[] = [10, 20, 30, 60].map((minutes) => minutes * 60_000);
 /** Those that refuse Peek as a rule: ten minutes later they mostly refuse again, so a failure of theirs brings no check forward. */
-const REFUSING_CARRIERS: ReadonlySet<string> = new Set(['correios-br', 'fedex', 'pasarex', 'royal-mail', 'skypostal']);
+const REFUSING_CARRIERS: ReadonlySet<string> = new Set(['fedex', 'pasarex', 'royal-mail']);
 /**
  * A carrier's failure that names the carrier holding the number's record, which is asked under the
  * same number: DHL's tracking holding only DHL Paket's record of a piece in DHL Express's range.
@@ -218,10 +221,11 @@ export interface RoutingState extends JsonObject {
    * The parcel's own carrier met its first ask with a rate limit of its own, or failed in passing (`no_answer`: its site
    * unreachable, a bot check), nothing having answered for the parcel yet: while `due`, a scheduled check asks it again
    * at `next_check_at`, whatever the parcel's cadence and the carrier's interval, which would leave a new parcel empty
-   * for up to an hour or more. The carrier's rest still puts that check off (`paced_turn`). Once per parcel: `due` ends
-   * for good when the carrier is asked again or a source answers.
+   * for up to an hour or more. So is a carrier recognition asked that failed in passing, for a parcel filed under none.
+   * The carrier's rest still puts that check off (`paced_turn`). Once per parcel: `due` ends for good when the carrier
+   * answers or refuses, a source answers, or it failed in passing at the last of its repeats (`asks`, FIRST_RETRIES_MS).
    */
-  first_refused?: { carrier: string; due: boolean; no_answer?: true };
+  first_refused?: { carrier: string; due: boolean; no_answer?: true; asks?: number };
   /** A carrier that knows the number but cannot track it without the user's input. */
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
@@ -1888,7 +1892,9 @@ export class TrackingRouter {
     // interval over an hour is for them alone: a refresh by hand waits for none.
     const askableAt = (carrier: string): number => {
       const interval = minimumInterval(carrier, parcel.current_stage === 'out_for_delivery');
-      return carrier === declared || (this.options.refreshed && interval > HOUR) ? 0
+      // Its first ask failed in passing: its turn is its probe's, as the interval spaces the asks a carrier answers.
+      const repeated = state.first_refused?.due && state.candidate_probes?.[carrier]?.unanswered;
+      return carrier === declared || repeated || (this.options.refreshed && interval > HOUR) ? 0
         : Math.max(millis(state.paced_asks?.[carrier]), this.options.askedElsewhere?.(carrier, number) ?? 0) + interval;
     };
     // Those this check asked: the lookup that follows a carrier's recognition is part of the same ask.
@@ -2306,6 +2312,16 @@ export class TrackingRouter {
       ? state.confirmed_carrier : declared;
     // Nothing has answered for the parcel, and its own carrier has not failed for it yet.
     const firstAsk = !state.first_refused && !state.failures[primary] && !state.last_success_at && !state.last_event_at;
+    // The repeats of a carrier's first ask made so far, this check's included, while it keeps failing in passing (`first_refused`).
+    const repeats = !state.first_refused ? 0 : state.first_refused.due && state.first_refused.no_answer
+      ? (state.first_refused.asks ?? 0) + 1 : FIRST_RETRIES_MS.length;
+    // How long until a carrier that failed in passing is asked again for a new parcel: the next of FIRST_RETRIES_MS, or the
+    // wait it named. None after the last, for a carrier that refuses as a rule or is resting, or a wait over an hour.
+    const firstRetry = (carrier: string, named: number): number | undefined => repeats < FIRST_RETRIES_MS.length && named <= HOUR
+      && !REFUSING_CARRIERS.has(carrier) && !this.options.resting?.(carrier) ? Math.max(FIRST_RETRIES_MS[repeats]!, named) : undefined;
+    // The carriers recognition asked in this check, and how long until each that failed in passing for a new parcel is asked
+    // again if nobody else has it.
+    const askedProbes = new Map<string, number | undefined>();
     // The wait an older release's answer set while a provider serves the parcel ends: this
     // release's adapter may date the scans it gave on local clocks. A carrier whose lookup can
     // open a browser keeps it, and a failure's own retry time still holds.
@@ -2615,12 +2631,13 @@ export class TrackingRouter {
       // Carriers whose last read our own pacing refused before any request: not asked, so their interval does not start.
       const refused = new Set<string>();
       const settled = (candidate: string, error?: unknown) => {
+        if (error !== undefined) errors.set(candidate, error);
         if (error !== undefined && selfPacedRefusal(error)) refused.add(candidate);
         else refused.delete(candidate);
       };
       const ask = async (candidate: string, context: TrackingContext) => {
         try { const answer = await recognize!(candidate, number, context); settled(candidate); return answer; }
-        catch (error) { errors.set(candidate, error); settled(candidate, error); throw error; }
+        catch (error) { settled(candidate, error); throw error; }
       };
       const outcomes = due.length ? await recognizeAll(due, ask,
         (next.length || outside.length ? Math.floor(RECOGNITION_BUDGET_MS / 2) : RECOGNITION_BUDGET_MS) + longer, signal) : [];
@@ -2750,20 +2767,28 @@ export class TrackingRouter {
       // Juxi's own parcels share): it knows the number in the first days or not at all, so its waits double from then on.
       const pointsTo = (carrier: string, asks: number) => carrier === guessed
         || (stillAsked.size === 1 && stillAsked.has(carrier) && (!guessed || asks <= EARLY_ASKS));
+      // As for the parcel's own carrier below: a lost connection, an outage or a bot check, no refusal that waits an hour.
+      const probeRetry = (carrier: string, error: unknown) => {
+        const { kind, retryAfterMs } = routingFailure(error);
+        return !PASSING_FAILURES.includes(kind) || answeredWithoutHistory(error, true) || refusalPause(carrier, error)
+          || (kind === 'verification' && carrierErrorKind(error) !== 'challenge') ? undefined : firstRetry(carrier, retryAfterMs);
+      };
       const addedToday = typeof parcel.created_at === 'string' && now().getTime() - millis(parcel.created_at) < DAY;
       const counted = new Set<string>();
       for (const carrier of new Set(outcomes.map((outcome) => outcome.carrier))) {
         // Our own pacing refused the read before any request: the carrier was not asked, so no miss counts.
         if (refused.has(carrier) || forReader.has(carrier)) continue;
         counted.add(carrier);
-        const count = Math.min(20, (state.candidate_probes?.[carrier]?.count ?? 0) + 1);
+        const previous = state.candidate_probes?.[carrier];
+        const count = Math.min(20, (previous?.count ?? 0) + 1);
         const longest = count > EARLY_ASKS && carrier !== guessed ? DAY : 6 * HOUR;
         // Known only on a recent answer: an older parcel sharing the number (FAN Courier reuses its AWBs) is not this one.
         const known = !laterParcels.has(carrier) && outcomes.some((outcome) => outcome.carrier === carrier && settledFor(parcel.created_at, [outcome], now()).carrier === carrier);
         const answered = outcomes.some((outcome) => outcome.carrier === carrier && outcome.status !== 'failed');
         if (answered && !known) delete state.awaits_reader?.[carrier];
+        askedProbes.set(carrier, !answered && (previous ? previous.unanswered && state.first_refused?.due : firstAsk)
+          ? probeRetry(carrier, errors.get(carrier)) : undefined);
         const missed = answered && !known && !pointsTo(carrier, count);
-        const previous = state.candidate_probes?.[carrier];
         // The misses in a row it answered asked with the same, this one included.
         const misses = missed ? (previous?.asked_as === askedAs ? previous.misses ?? 1 : 0) + 1 : 0;
         const missWait = misses === 1 ? addedToday && !previous?.asked_as ? FIRST_MISS_WAIT : DAY
@@ -3388,6 +3413,11 @@ export class TrackingRouter {
       state.discovery_cursor = (offset + Math.max(1, [...attemptedUniversal].filter((source) => rotation.includes(source)).length))
         % Math.max(1, rotation.length);
     }
+    // Nobody had the parcel: a carrier recognition asked that failed in passing gets its turn as the parcel's own does below.
+    const lost = [...askedProbes].flatMap(([carrier, wait]) => wait === undefined ? [] : [carrier]);
+    for (const carrier of lost) {
+      state.candidate_probes![carrier] = { ...state.candidate_probes![carrier]!, count: 1, retry_at: iso(now().getTime() + askedProbes.get(carrier)!) };
+    }
     const deadlines = [...Object.entries(state.failures).filter(([provider]) => !awaitsInput(provider))
       .map(([, failure]) => millis(failure.retry_at)), ...heldUntil.values()].filter((time) => time > now().getTime());
     state.next_check_at = iso(Math.max(now().getTime() + 15 * 60_000, Math.min(...deadlines, now().getTime() + HOUR)));
@@ -3405,22 +3435,32 @@ export class TrackingRouter {
     const limited = failed?.kind === 'rate_limited';
     const named = namedWaits.get(primary) ?? 0;
     // Its first ask met its site unreachable or a bot check, which come and go, and nobody else had the parcel: it is
-    // asked again in FIRST_RETRY_MS, or after the wait it named, rather than at the parcel's next hourly check. A
-    // refusal that waits an hour (a 403) is none of these, nor is one of a carrier that refuses as a rule or is resting.
-    const passing = firstAsk && contacted && failed !== undefined && PASSING_FAILURES.includes(failed.kind)
-      && millis(failed.retry_at) - now().getTime() <= Math.max(15 * 60_000, named)
-      && !REFUSING_CARRIERS.has(primary) && !this.options.resting?.(primary);
-    if (passing && named <= HOUR) failed.retry_at = iso(now().getTime() + Math.max(FIRST_RETRY_MS, named));
-    const unanswered = passing || (state.first_refused?.due && state.first_refused.no_answer);
-    const free = Math.max(unanswered ? 0 : millis(state.next_check_at), millis(state.quiet_until), millis(failed?.retry_at));
-    if (state.first_refused?.due && contacted) {
-      settleFirstRefusal(limited ? 'refused' : SERVICE_FAILURES.includes(String(failed?.kind)) ? 'failed' : 'no_scans');
-    } else if ((limited || unanswered) && free > now().getTime() && free - now().getTime() <= HOUR
-      && (state.first_refused?.due || (firstAsk && contacted))) {
-      state.next_check_at = iso(free);
-      if (firstAsk) {
-        state.first_refused = { carrier: primary, due: true, ...(passing ? { no_answer: true as const } : {}) };
-        recordFirstRefusal(primary, passing ? 'no_answer' : 'rate_limit', 'due');
+    // asked again after each of FIRST_RETRIES_MS, or the wait it named, while it keeps failing so, rather than at the
+    // parcel's next check, hours later where its interval is long. These asks count as one for its failure's later waits.
+    // A refusal that waits an hour (a 403) is none of these, nor is one of a carrier that refuses as a rule or is resting.
+    const again = (firstAsk || state.first_refused?.no_answer) && contacted && failed !== undefined && PASSING_FAILURES.includes(failed.kind)
+      && millis(failed.retry_at) - now().getTime() <= Math.max(15 * 60_000 * 2 ** (failed.count - 1), named) ? firstRetry(primary, named) : undefined;
+    if (failed && again !== undefined) Object.assign(failed, { count: 1, retry_at: iso(now().getTime() + again) });
+    // Of several carriers recognition asked that failed so, the one waited for since an earlier check comes first.
+    const waited = state.first_refused?.due ? state.first_refused.carrier : undefined;
+    const missing = again !== undefined ? primary : lost.find((carrier) => carrier === waited) ?? lost[0];
+    const turnOf = (carrier: string) => Math.max(millis(state.quiet_until),
+      millis((carrier === primary ? failed : state.candidate_probes?.[carrier])?.retry_at));
+    if (missing !== undefined) {
+      state.first_refused = { carrier: missing, due: true, no_answer: true, ...(repeats ? { asks: repeats } : {}) };
+      state.next_check_at = iso(turnOf(missing));
+      if (firstAsk) recordFirstRefusal(missing, 'no_answer', 'due');
+    } else if (waited !== undefined && (contacted || askedProbes.has(waited))) {
+      settleFirstRefusal(limited ? 'refused' : state.candidate_probes?.[waited]?.unanswered
+        || SERVICE_FAILURES.includes(String(failed?.kind)) ? 'failed' : 'no_scans');
+    } else if (waited !== undefined || (limited && firstAsk && contacted)) {
+      const free = Math.max(state.first_refused?.no_answer ? 0 : millis(state.next_check_at), turnOf(waited ?? primary));
+      if (free > now().getTime() && free - now().getTime() <= HOUR) {
+        state.next_check_at = iso(free);
+        if (firstAsk) {
+          state.first_refused = { carrier: primary, due: true };
+          recordFirstRefusal(primary, 'rate_limit', 'due');
+        }
       }
     }
     report(namingRests ? 'naming_spaced' : 'all_providers_unavailable', preferred ?? 'none');

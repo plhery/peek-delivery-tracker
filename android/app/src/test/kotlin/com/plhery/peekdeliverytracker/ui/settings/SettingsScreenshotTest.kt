@@ -25,6 +25,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppClock
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.NotificationPreset
@@ -104,6 +105,7 @@ class SettingsScreenshotTest {
         session: AuthenticationState = reader,
         dark: Boolean = false,
         fontScale: Float = 1f,
+        language: AppLanguage = AppLanguage.En,
         bars: Bars = Bars(),
         chooser: ServerChooser? = null,
         prepare: FakeDeliveries.() -> Unit = {},
@@ -122,7 +124,7 @@ class SettingsScreenshotTest {
                 LocalServerChooser provides chooser,
             ) {
                 Box(Modifier.fillMaxSize().testTag(SHOT)) {
-                    RootHost(state = session, dark = dark, source = source, identities = guideIdentities)
+                    RootHost(state = session, language = language, dark = dark, source = source, identities = guideIdentities)
                 }
             }
         }
@@ -405,8 +407,15 @@ class SettingsScreenshotTest {
      * the reader was shown its lines before, so the read adds none of them by itself; where [samples], Amazon's rules
      * take pages.
      */
-    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages(), fresh: Boolean = false, samples: Boolean? = null) {
-        show(dark = dark) {
+    private fun readShop(
+        dark: Boolean = false,
+        pages: Map<String, String> = FakeShop.pages(),
+        fresh: Boolean = false,
+        samples: Boolean? = null,
+        fontScale: Float = 1f,
+        language: AppLanguage = AppLanguage.En,
+    ) {
+        show(dark = dark, fontScale = fontScale, language = language) {
             shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(samples = samples))
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
@@ -428,7 +437,25 @@ class SettingsScreenshotTest {
      */
     @Test
     fun aShopsSites() {
-        show {
+        showSites()
+        compose.screenshot("settings_shop_import_sites_light")
+        tap(SHOP_IMPORT_ADD_SITE)
+        compose.screenshot("settings_shop_import_add_site_light")
+    }
+
+    /** Both at the largest text, in German: how a site stands, and Sign in, go under its name. */
+    @Test
+    fun aShopsSitesAtTheLargestText() {
+        showSites(fontScale = 2f, language = AppLanguage.De)
+        compose.onNodeWithTag(SHOP_IMPORT_ADD_SITE).performScrollTo()
+        settle()
+        compose.screenshot("settings_shop_import_sites_largest_text")
+        tap(SHOP_IMPORT_ADD_SITE)
+        compose.screenshot("settings_shop_import_add_site_largest_text")
+    }
+
+    private fun showSites(fontScale: Float = 1f, language: AppLanguage = AppLanguage.En) {
+        show(fontScale = fontScale, language = language) {
             shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = listOf("amazon.fr", "amazon.de", "amazon.it")))
             shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = false)
             shopConnections.connected(UUID(0, 7), "amazon", "amazon.de", background = false)
@@ -436,9 +463,6 @@ class SettingsScreenshotTest {
         }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
-        compose.screenshot("settings_shop_import_sites_light")
-        tap(SHOP_IMPORT_ADD_SITE)
-        compose.screenshot("settings_shop_import_add_site_light")
     }
 
     /** The orders read, the first Track page loading. */
@@ -459,6 +483,13 @@ class SettingsScreenshotTest {
     fun pickingFromAShopInDark() {
         readShop(dark = true)
         compose.screenshot("settings_shop_pick_dark")
+    }
+
+    /** At the largest text, in German: Select all under the title, and Not now under Add. */
+    @Test
+    fun pickingFromAShopAtTheLargestText() {
+        readShop(fontScale = 2f, language = AppLanguage.De)
+        compose.screenshot("settings_shop_pick_largest_text")
     }
 
     /**
@@ -528,11 +559,21 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_in_peek_dark")
     }
 
-    private fun showShopInPeek(dark: Boolean = false) {
+    /** The same at the largest text, in German: Connect under the shop's name, and Read now under when it was read. */
+    @Test
+    fun aShopWithParcelsInPeekAtTheLargestText() {
+        showShopInPeek(fontScale = 2f, language = AppLanguage.De)
+        tap(SETTINGS_SHOP_IMPORT)
+        compose.screenshot("settings_shops_connected_largest_text")
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_in_peek_largest_text")
+    }
+
+    private fun showShopInPeek(dark: Boolean = false, fontScale: Float = 1f, language: AppLanguage = AppLanguage.En) {
         val amazon = FromShop(ShopId.Amazon, "Amazon")
         val site = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z")
         val held = DemoCards.parcels().filter { it.archivedAt == null && !it.isDelivered }.take(2).map { it.id }.toSet()
-        show(dark = dark) {
+        show(dark = dark, fontScale = fontScale, language = language) {
             shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(), ShopImportFixtures.aliExpress())
             // Read in the background already, so the screen doesn't ask.
             ShopConnections(shopImportDefaults) { AppClock.now().minus(Duration.ofHours(1)) }.run {

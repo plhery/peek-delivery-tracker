@@ -338,14 +338,12 @@ private fun SendPage(state: ShopSendState, title: String, close: () -> Unit, sen
                 }
             }
         }
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 12.dp + bottom),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TextAction(localized("shopImport.notNow"), SHOP_READ_SEND_NOT_NOW, close, enabled = !sending)
+        Actions(
+            Modifier.padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 12.dp + bottom),
+            words = { TextAction(localized("shopImport.notNow"), SHOP_READ_SEND_NOT_NOW, close, enabled = !sending) },
+        ) { room ->
             ProminentButton(
-                localized("shopImport.send.send"), Modifier.weight(1f), enabled = preview != null, tag = SHOP_READ_SEND_SEND, working = sending,
+                localized("shopImport.send.send"), room, enabled = preview != null, tag = SHOP_READ_SEND_SEND, working = sending,
                 action = send,
             )
         }
@@ -432,14 +430,15 @@ private fun ReadList(
             if (reading) {
                 ReadingHeader(read, sections.found)
             } else {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                // Select all goes under the title at the accessibility sizes.
+                BesideOrUnder(Modifier.fillMaxWidth(), gap = 0.dp, gapUnder = 4.dp) { room ->
                     val title = when {
                         added > 0 -> localizer.text("shopImport.added.many", mapOf("count" to added, "shop" to read.rules.name))
                         allInPeek -> localized("shopImport.allInPeek.title")
                         else -> localized("shopImport.pick.title")
                     }
                     Text(
-                        title, Modifier.weight(1f).semantics { heading() },
+                        title, room.semantics { heading() },
                         color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(),
                     )
                     if (ticks) {
@@ -487,19 +486,18 @@ private fun ReadList(
                     color = colors.warning, style = type.footnote.sfLines(), textAlign = TextAlign.Center,
                 )
             }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (allInPeek || count == 0 && !read.adding) {
-                    ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE) { done(read) }
-                } else {
-                    TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
+            val picking = !allInPeek && (count > 0 || read.adding)
+            Actions(
+                Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                words = if (picking) ({ TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding) }) else null,
+            ) { room ->
+                if (picking) {
                     ProminentButton(
                         localizer.text("shopImport.pick.add.many", mapOf("count" to count)),
-                        Modifier.weight(1f), enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
+                        room, enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
                     ) { onAdd(read, result) }
+                } else {
+                    ProminentButton(localized("shopImport.done"), room, tag = SHOP_READ_DONE) { done(read) }
                 }
             }
         }
@@ -611,7 +609,8 @@ private fun DeliveredRow(count: Int, open: Boolean, onClick: () -> Unit) {
 
 /**
  * "Read 2 hours ago · Read again", under the title of a list shown again from the site's last read: Read again is
- * counted as Read now is ("shop-import-read-now", by site) and reads the site afresh ([onAgain]).
+ * counted as Read now is ("shop-import-read-now", by site) and reads the site afresh ([onAgain]). It stands under the
+ * time at the accessibility sizes.
  */
 @Composable
 private fun KeptLine(read: ShopRead, source: DeliveriesSource, onAgain: (ShopRead) -> Unit) {
@@ -619,13 +618,14 @@ private fun KeptLine(read: ShopRead, source: DeliveriesSource, onAgain: (ShopRea
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
     val now = LocalNow.current()
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    BesideOrUnder(gap = 6.dp, gapUnder = 0.dp) {
         Text(
             localizer.text("shopImport.read", mapOf("age" to localizer.relativeTime(read.readAt.toString(), now))),
             Modifier.testTag(SHOP_READ_KEPT),
             color = colors.secondaryText, style = type.subheadline.sfLines(),
         )
-        Text("·", Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = type.subheadline.sfLines())
+        if (!stacked) Text("·", Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = type.subheadline.sfLines())
         Text(
             localized("shopImport.readAgain"),
             Modifier
@@ -893,6 +893,25 @@ private fun Message(title: String, line: String, badge: MessageBadge, tag: Strin
         Text(line, color = colors.secondaryText, style = type.body.sfLines(), textAlign = TextAlign.Center)
         Box(Modifier.height(6.dp))
         actions()
+    }
+}
+
+/**
+ * A sheet's two ways on: [words] (Not now), where there are some, and [main], the filled button that takes the room
+ * left. At the accessibility sizes [words] stand under it, as a message's actions do.
+ */
+@Composable
+private fun Actions(modifier: Modifier, words: (@Composable () -> Unit)?, main: @Composable (room: Modifier) -> Unit) {
+    if (words != null && PeekTheme.dynamicTypeSize.isAccessibilitySize) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            main(Modifier.fillMaxWidth())
+            words()
+        }
+    } else {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            words?.invoke()
+            main(Modifier.weight(1f))
+        }
     }
 }
 

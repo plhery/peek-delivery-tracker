@@ -70,6 +70,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
@@ -625,7 +626,10 @@ private fun ShopsPage(
                         else -> null
                     }
                     Box(Modifier.accessibilityFocus(connectFocus)) {
-                        ShopRow(shop, detail = detail, warning = trouble?.let { shopTroubleLine(localizer, it) }, onClick = { onOpen(shop) }) {
+                        ShopRow(
+                            shop, detail = detail, warning = trouble?.let { shopTroubleLine(localizer, it) }, endsInWords = trouble != null,
+                            onClick = { onOpen(shop) },
+                        ) {
                             if (trouble != null) {
                                 TroublePill(trouble, shopImportShopSignInTag(shop.shop)) { onSignIn(shop, trouble) }
                             } else {
@@ -641,12 +645,12 @@ private fun ShopsPage(
                 listed.more.forEachIndexed { index, shop ->
                     if (index > 0) SettingsDivider()
                     if (shop.paused) {
-                        ShopRow(shop, detail = localized("shopImport.pausedLine")) {
+                        ShopRow(shop, detail = localized("shopImport.pausedLine"), endsInWords = true) {
                             Text(localized("shopImport.paused"), color = colors.secondaryText, style = type.caption.sfLines())
                         }
                     } else {
                         Box(Modifier.accessibilityFocus(connectFocus)) {
-                            ShopRow(shop, onClick = { onOpen(shop) }) {
+                            ShopRow(shop, endsInWords = true, onClick = { onOpen(shop) }) {
                                 Pill(localized("shopImport.connect"), fill = colors.sheet, ink = colors.ink)
                             }
                         }
@@ -661,20 +665,23 @@ private fun ShopsPage(
  * A shop's row: its truck in its colours and its name in subheadline semibold in its brand colour, as a parcel card
  * draws the shop ([CarrierVisualIdentity.platform], the neutral truck for a shop the brand doesn't know), the [detail]
  * under it in caption secondary and the [warning] under that in the warning's orange, and [trailing] at the end; 15 in
- * and 54 tall at least. With [onClick] the whole row is one button, which TalkBack reads as the name and what the
- * trailing words say, but for a button of their own.
+ * and 54 tall at least. Where it ends in words ([endsInWords]), they stand under the shop's at the accessibility sizes.
+ * With [onClick] the whole row is one button, which TalkBack reads as the name and what the trailing words say, but for
+ * a button of their own.
  */
 @Composable
 private fun ShopRow(
     shop: ShopImportRules,
     detail: String? = null,
     warning: String? = null,
+    endsInWords: Boolean = false,
     onClick: (() -> Unit)? = null,
     trailing: @Composable () -> Unit,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val identity = CarrierVisualIdentity.platform(shop.shop, shop.name)
+    val under = endsInWords && PeekTheme.dynamicTypeSize.isAccessibilitySize
     Row(
         Modifier
             .fillMaxWidth()
@@ -691,8 +698,9 @@ private fun ShopRow(
             Text(shop.name, color = colors.resolve(identity.brand), style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
             if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
             if (warning != null) Text(warning, color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines())
+            if (under) Box(Modifier.padding(top = 6.dp)) { trailing() }
         }
-        trailing()
+        if (!under) trailing()
     }
 }
 
@@ -735,6 +743,19 @@ internal fun shopImportLine(state: AccountHost, account: UUID?): Pair<String, Bo
 /** "amazon.de signed you out", or "amazon.de: confirm it's you". */
 internal fun shopTroubleLine(localizer: Localizer, trouble: ShopConnection): String =
     localizer.text(if (trouble.state == ShopConnection.State.Check) "shopImport.confirmSite" else "shopImport.rowSignedOut", mapOf("site" to trouble.site))
+
+/**
+ * A row of two texts, [gap] apart and in its middle, that stand under each other at the accessibility sizes, [gapUnder]
+ * apart, so none breaks inside a word. [content] gives its first the `room` left.
+ */
+@Composable
+internal fun BesideOrUnder(modifier: Modifier = Modifier, gap: Dp, gapUnder: Dp, content: @Composable (room: Modifier) -> Unit) {
+    if (PeekTheme.dynamicTypeSize.isAccessibilitySize) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(gapUnder)) { content(Modifier.fillMaxWidth()) }
+    } else {
+        Row(modifier, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) { content(Modifier.weight(1f)) }
+    }
+}
 
 /** A capsule of words in footnote semibold, after [symbol] where there is one: [ink] on [fill]. */
 @Composable
@@ -960,18 +981,15 @@ private fun ShopCard(rules: ShopImportRules, connections: List<ShopConnection>, 
     val (standing, warning) = shopScreenStanding(rules, connections)
     val read = connections.mapNotNull { it.read }.maxOrNull()
     val ink = colors.resolve(identity.ink)
+    val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize
     Column(
         Modifier
             .fillMaxWidth()
             .background(colors.resolve(identity.surface), ContinuousRoundedShape(20.dp))
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
     ) {
-        Row(
-            Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.weight(1f)) { CarrierFleetMark(identity) }
+        BesideOrUnder(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, gap = 12.dp, gapUnder = 10.dp) { room ->
+            Box(room) { CarrierFleetMark(identity) }
             Box(Modifier.testTag(SHOP_IMPORT_STANDING)) {
                 Pill(
                     localized(standing),
@@ -985,13 +1003,13 @@ private fun ShopCard(rules: ShopImportRules, connections: List<ShopConnection>, 
             localized("shopImport.promiseFind"), Modifier.padding(top = 10.dp).semantics { heading() },
             color = colors.label, style = type.style(IosTextStyle.Title3, FontWeight.Bold).sfLines(),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        BesideOrUnder(gap = 6.dp, gapUnder = 0.dp) {
             if (read != null) {
                 Text(
                     localizer.text("shopImport.read", mapOf("age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now))),
-                    color = ink, style = type.subheadline.sfLines(),
+                    Modifier.padding(top = if (stacked) 10.dp else 0.dp), color = ink, style = type.subheadline.sfLines(),
                 )
-                Text("·", Modifier.clearAndSetSemantics {}, color = ink, style = type.subheadline.sfLines())
+                if (!stacked) Text("·", Modifier.clearAndSetSemantics {}, color = ink, style = type.subheadline.sfLines())
             }
             Box(
                 Modifier
@@ -1111,26 +1129,27 @@ private fun SiteRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(
-            Modifier
-                .weight(1f)
-                .heightIn(min = 38.dp)
-                .then(
-                    if (onOpen != null) {
-                        Modifier
-                            .testTag(shopImportSiteOpenTag(connection.site))
-                            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onOpen)
-                    } else {
-                        Modifier
-                    },
-                )
-                .semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
-        ) {
-            Text(connection.site, color = colors.ink, style = type.subheadline.sfLines())
-            Text(line, color = if (trouble) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
+        BesideOrUnder(Modifier.weight(1f), gap = 8.dp, gapUnder = 8.dp) { room ->
+            Column(
+                room
+                    .heightIn(min = 38.dp)
+                    .then(
+                        if (onOpen != null) {
+                            Modifier
+                                .testTag(shopImportSiteOpenTag(connection.site))
+                                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onOpen)
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .semantics(mergeDescendants = true) {},
+                verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+            ) {
+                Text(connection.site, color = colors.ink, style = type.subheadline.sfLines())
+                Text(line, color = if (trouble) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
+            }
+            if (trouble && !paused) TroublePill(connection, shopImportSiteSignInTag(connection.site), onSignIn)
         }
-        if (trouble && !paused) TroublePill(connection, shopImportSiteSignInTag(connection.site), onSignIn)
         val label = localizer.text("shopImport.siteMenu", mapOf("site" to connection.site))
         Box(
             Modifier
@@ -1190,19 +1209,21 @@ private fun ShopAddSitePage(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(site.site, color = if (connected) colors.secondaryText else colors.ink, style = type.subheadline.sfLines())
-                        shopSiteCountryName(site.site, language)?.let { Text(it, color = colors.secondaryText, style = type.caption.sfLines()) }
-                    }
-                    when {
-                        connected -> Pill(
-                            localized("shopImport.connected"), symbol = "checkmark",
-                            fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
-                        )
-                        connection != null -> Text(
-                            localized(if (connection.state == ShopConnection.State.Check) "shopImport.confirm" else "shopImport.signedOut"),
-                            color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines(),
-                        )
+                    BesideOrUnder(Modifier.weight(1f), gap = 10.dp, gapUnder = 6.dp) { room ->
+                        Column(room, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(site.site, color = if (connected) colors.secondaryText else colors.ink, style = type.subheadline.sfLines())
+                            shopSiteCountryName(site.site, language)?.let { Text(it, color = colors.secondaryText, style = type.caption.sfLines()) }
+                        }
+                        when {
+                            connected -> Pill(
+                                localized("shopImport.connected"), symbol = "checkmark",
+                                fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
+                            )
+                            connection != null -> Text(
+                                localized(if (connection.state == ShopConnection.State.Check) "shopImport.confirm" else "shopImport.signedOut"),
+                                color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines(),
+                            )
+                        }
                     }
                     if (!connected) PeekSymbol("chevron.right", font = type.fixed(10f, FontWeight.Light), tint = colors.secondaryText)
                 }

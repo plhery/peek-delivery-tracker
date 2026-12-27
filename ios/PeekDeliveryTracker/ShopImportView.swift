@@ -40,6 +40,7 @@ struct ShopImportPage: View {
     @EnvironmentObject private var localizer: Localizer
     @EnvironmentObject private var parcels: ParcelStore
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The sites connected on this device for the account, read again as they change.
     @State private var connected: [ShopConnection] = []
     /// The shop whose page or screen of sites stands over this page.
@@ -404,7 +405,10 @@ struct ShopImportPage: View {
             } else {
                 nil
             }
-            HStack(spacing: 0) {
+            // At the accessibility sizes the way back stands under the shop's words, as a row's own do.
+            let stacked = dynamicTypeSize.isAccessibilitySize
+            let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+            layout {
                 Button {
                     opened = shop.shop
                 } label: {
@@ -420,11 +424,13 @@ struct ShopImportPage: View {
                 if let trouble {
                     ShopTroublePill(trouble: trouble) { signInAgain(shop, trouble) }
                         .padding(.trailing, 15)
+                        .padding(.leading, stacked ? ShopImportRowMetrics.words : 0)
+                        .padding(.bottom, stacked ? 15 : 0)
                         .accessibilityIdentifier("shopImport.shop.\(shop.shop).signIn")
                 }
             }
         } else if shop.paused {
-            ShopImportRow(shop: shop, detail: localizer.text("shopImport.pausedLine")) {
+            ShopImportRow(shop: shop, detail: localizer.text("shopImport.pausedLine"), endsInWords: true) {
                 Text(localizer.text("shopImport.paused")).font(.caption).foregroundStyle(Brand.secondaryText)
             }
             .accessibilityElement(children: .combine)
@@ -434,7 +440,7 @@ struct ShopImportPage: View {
                 DeliveryAnalytics.shared.action("shop-import-connect", reason: shop.shop)
                 opened = shop.shop
             } label: {
-                ShopImportRow(shop: shop) {
+                ShopImportRow(shop: shop, endsInWords: true) {
                     ShopImportPill(text: localizer.text("shopImport.connect"), fill: Brand.sheet, ink: Brand.ink)
                 }
             }
@@ -696,6 +702,7 @@ private struct ShopSitesPage: View {
     let onDisconnect: (_ sites: [String], _ all: Bool) -> Void
 
     @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// What the reader asked to disconnect, until they answer.
     @State private var asking: Asking?
     @State private var counted = false
@@ -791,10 +798,13 @@ private struct ShopSitesPage: View {
         let identity = CarrierVisualIdentity(platform: rules.shop, name: rules.name)
         let (state, warning) = standing
         let read = connections.compactMap(\.read).max().map { Date(timeIntervalSince1970: Double($0) / 1000) }
+        let stacked = dynamicTypeSize.isAccessibilitySize
+        let mark = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 12))
+        let last = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
         return VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
+            mark {
                 CarrierFleetMark(identity: identity)
-                Spacer(minLength: 0)
+                if !stacked { Spacer(minLength: 0) }
                 ShopImportPill(text: localizer.text(state),
                                fill: warning ? ExperimentalPalette.pickupSurface : ExperimentalPalette.deliveredSurface,
                                ink: warning ? ExperimentalPalette.pickup : ExperimentalPalette.delivered,
@@ -806,11 +816,12 @@ private struct ShopSitesPage: View {
                 .font(.title3.bold()).foregroundStyle(Brand.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            HStack(spacing: 6) {
+            last {
                 if let read {
                     Text(localizer.text("shopImport.read", ["age": localizer.relativeTime(read, now: now)]))
                         .foregroundStyle(Brand.secondaryText)
-                    Text(verbatim: "·").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
+                        .fixedSize(horizontal: false, vertical: stacked)
+                    if !stacked { Text(verbatim: "·").foregroundStyle(Brand.secondaryText).accessibilityHidden(true) }
                 }
                 Button { onRead(readable, true) } label: {
                     Text(localizer.text("shopImport.readNow"))
@@ -825,7 +836,8 @@ private struct ShopSitesPage: View {
                 .accessibilityIdentifier("shopImport.readNow")
             }
             .font(.subheadline)
-            .padding(.vertical, -10)
+            .padding(.top, stacked && read != nil ? 0 : -10)
+            .padding(.bottom, -10)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -917,20 +929,24 @@ private struct ShopSitesPage: View {
         }
         .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
         .contentShape(Rectangle())
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return HStack(spacing: 8) {
-            Group {
-                if let site {
-                    Button { onOpen(site) } label: { words }
-                        .buttonStyle(.plain)
-                } else {
-                    words
+            layout {
+                Group {
+                    if let site {
+                        Button { onOpen(site) } label: { words }
+                            .buttonStyle(.plain)
+                    } else {
+                        words
+                    }
                 }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("shopImport.sites.\(connection.site)")
-            if trouble {
-                ShopTroublePill(trouble: connection) { onSignIn(connection) }
-                    .accessibilityIdentifier("shopImport.sites.\(connection.site).signIn")
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("shopImport.sites.\(connection.site)")
+                if trouble {
+                    ShopTroublePill(trouble: connection) { onSignIn(connection) }
+                        .accessibilityIdentifier("shopImport.sites.\(connection.site).signIn")
+                }
             }
             Menu {
                 if let site {
@@ -965,6 +981,7 @@ private struct ShopAddSitePage: View {
     let onPick: (ShopImportSite, ShopConnection?) -> Void
 
     @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var counted = false
 
     var body: some View {
@@ -1013,8 +1030,11 @@ private struct ShopAddSitePage: View {
     }
 
     @ViewBuilder private func row(_ site: ShopImportSite, connection: ShopConnection?) -> some View {
+        // At the accessibility sizes how the site stands goes under its name.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))
         if let connection, connection.state == .connected {
-            HStack(spacing: 10) {
+            layout {
                 name(site, ink: Brand.secondaryText)
                 ShopImportPill(text: localizer.text("shopImport.connected"), fill: ExperimentalPalette.deliveredSurface,
                                ink: ExperimentalPalette.delivered, symbol: "checkmark")
@@ -1026,10 +1046,12 @@ private struct ShopAddSitePage: View {
         } else {
             Button { onPick(site, connection) } label: {
                 HStack(spacing: 10) {
-                    name(site, ink: Brand.ink)
-                    if let connection {
-                        Text(localizer.text(connection.state == .check ? "shopImport.confirm" : "shopImport.signedOut"))
-                            .font(.caption).foregroundStyle(ExperimentalPalette.pickup)
+                    layout {
+                        name(site, ink: Brand.ink)
+                        if let connection {
+                            Text(localizer.text(connection.state == .check ? "shopImport.confirm" : "shopImport.signedOut"))
+                                .font(.caption).foregroundStyle(ExperimentalPalette.pickup)
+                        }
                     }
                     Image(systemName: "chevron.right").font(.system(size: 10, weight: .light))
                         .foregroundStyle(Brand.secondaryText)
@@ -1044,17 +1066,27 @@ private struct ShopAddSitePage: View {
     }
 }
 
+private enum ShopImportRowMetrics {
+    /// Where a shop's words start in its row: 15 in, after its truck of 27 and 12 more.
+    static let words: CGFloat = 54
+}
+
 /// A shop's row: its truck in its colours, its name in subheadline semibold in its brand colour, as a parcel card draws
 /// the shop, the detail under it in caption secondary and the warning under that in the warning's orange, and what ends
-/// it; 15 in and 54 tall at least. A shop the brand doesn't know has the neutral truck.
+/// it; 15 in and 54 tall at least. Where it ends in words (`endsInWords`), they stand under the shop's at the
+/// accessibility sizes. A shop the brand doesn't know has the neutral truck.
 private struct ShopImportRow<Trailing: View>: View {
     let shop: ShopImportRules
     var detail: String? = nil
     var warning: String? = nil
+    var endsInWords = false
     @ViewBuilder let trailing: Trailing
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let identity = CarrierVisualIdentity(platform: shop.shop, name: shop.name)
+        let under = endsInWords && dynamicTypeSize.isAccessibilitySize
         HStack(spacing: 12) {
             HStack(spacing: 12) {
                 CarrierTruckMark(identity: identity)
@@ -1068,10 +1100,11 @@ private struct ShopImportRow<Trailing: View>: View {
                         Text(warning).font(.caption).foregroundStyle(ExperimentalPalette.pickup)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    if under { trailing.padding(.top, 6) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            trailing
+            if !under { trailing }
         }
         .padding(15)
         .frame(minHeight: 54)
@@ -1096,24 +1129,38 @@ private struct ShopTroublePill: View {
     }
 }
 
-/// A capsule of words in footnote semibold, after `symbol` where there is one: `ink` on `fill`.
+/// A capsule of words in footnote semibold, after `symbol` where there is one: `ink` on `fill`. On one line, but at the
+/// accessibility sizes words wider than the room are drawn smaller, over several lines where they still don't fit.
 private struct ShopImportPill: View {
     let text: String
     let fill: Color
     let ink: Color
     var symbol: String? = nil
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            ViewThatFits(in: .horizontal) {
+                capsule(lines: 1).fixedSize()
+                capsule(lines: nil).fixedSize(horizontal: false, vertical: true)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+            }
+        } else {
+            capsule(lines: 1).fixedSize()
+        }
+    }
+
+    private func capsule(lines: Int?) -> some View {
         HStack(spacing: 5) {
             if let symbol {
                 Image(systemName: symbol).font(.system(size: 12, weight: .semibold)).accessibilityHidden(true)
             }
-            Text(text).font(.footnote.weight(.semibold)).lineLimit(1)
+            Text(text).font(.footnote.weight(.semibold)).lineLimit(lines)
         }
         .foregroundStyle(ink)
         .padding(.horizontal, 14).padding(.vertical, 7)
         .background(fill, in: Capsule())
-        .fixedSize()
     }
 }
 

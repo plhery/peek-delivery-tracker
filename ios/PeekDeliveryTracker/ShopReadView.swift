@@ -149,6 +149,7 @@ private struct ShopReadListView: View {
 
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The delivered lines not in Peek show.
     @State private var deliveredOpen = false
 
@@ -245,12 +246,18 @@ private struct ShopReadListView: View {
         .padding(.top, 8).padding(.bottom, 6)
     }
 
-    /// The title, Select all where a line shown can still be added, and the line under the title.
+    /// The title, Select all where a line shown can still be added, under it at the accessibility sizes, and the line
+    /// under the title.
     @ViewBuilder private func header(_ shown: [ShopPickSections.Line], ticks: Bool) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        layout {
             Text(title)
                 .font(.title2.bold()).foregroundStyle(Brand.ink)
                 .fixedSize(horizontal: false, vertical: true)
+                // At the very largest size a long verb is wider than most phones, and breaks.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility4)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             if ticks {
@@ -313,10 +320,11 @@ private struct ShopReadListView: View {
                 .buttonStyle(TactileButtonStyle())
                 .accessibilityIdentifier("shopRead.done")
             } else {
-                HStack(spacing: 16) {
+                ShopReadActions {
                     ShopReadWords(text: localizer.text("shopImport.notNow"), action: close)
                         .disabled(read.adding)
                         .accessibilityIdentifier("shopRead.notNow")
+                } main: {
                     Button { onAdd(list) } label: {
                         ZStack {
                             FirstParcelPrimaryLabel(title: localizer.text("shopImport.pick.add.many", ["count": count]),
@@ -345,12 +353,16 @@ private struct ShopReadListView: View {
         .overlay(alignment: .top) { Brand.sheetLine(0.12).frame(height: 0.5) }
     }
 
-    /// "Read 2 hours ago · Read again", under the title of a list shown again from the site's last read.
+    /// "Read 2 hours ago · Read again", under the title of a list shown again from the site's last read; Read again under
+    /// the time at the accessibility sizes.
     private var keptLine: some View {
-        HStack(spacing: 6) {
+        let stacked = dynamicTypeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
             Text(localizer.text("shopImport.read", ["age": localizer.relativeTime(read.readAt, now: Date())]))
                 .foregroundStyle(Brand.secondaryText)
-            Text(verbatim: "·").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
+                .fixedSize(horizontal: false, vertical: stacked)
+            if !stacked { Text(verbatim: "·").foregroundStyle(Brand.secondaryText).accessibilityHidden(true) }
             Button {
                 DeliveryAnalytics.shared.action("shop-import-read-now", reason: read.site.site)
                 onAgain()
@@ -366,7 +378,7 @@ private struct ShopReadListView: View {
             .accessibilityIdentifier("shopRead.readAgain")
         }
         .font(.subheadline)
-        .padding(.top, -10)
+        .padding(.top, stacked ? 0 : -10)
     }
 
     @ViewBuilder private func section(_ title: String, _ lines: [ShopPickSections.Line], ticks: Bool) -> some View {
@@ -820,10 +832,11 @@ struct ShopPageSendSheet: View {
                 .buttonStyle(TactileButtonStyle())
                 .accessibilityIdentifier("shopSend.done")
             case .preparing, .ready, .sending:
-                HStack(spacing: 16) {
+                ShopReadActions {
                     ShopReadWords(text: localizer.text("shopImport.notNow"), action: close)
                         .disabled(sending)
                         .accessibilityIdentifier("shopSend.notNow")
+                } main: {
                     Button {
                         DeliveryAnalytics.shared.action("shop-import-send", reason: send.read.site.site)
                         Task { await send.send(deliver) }
@@ -850,6 +863,23 @@ struct ShopPageSendSheet: View {
     }
 }
 
+/// A sheet's two ways on: `words` (Not now) and `main`, the filled button that takes the room left. At the accessibility
+/// sizes `words` stands under `main`, as a message's actions do.
+private struct ShopReadActions<Words: View, Main: View>: View {
+    @ViewBuilder let words: Words
+    @ViewBuilder let main: Main
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(spacing: 8) { main; words }
+        } else {
+            HStack(spacing: 16) { words; main }
+        }
+    }
+}
+
 /// Words that act as a button, in the ink: Not now, Done, Cancel.
 private struct ShopReadWords: View {
     let text: String
@@ -860,6 +890,7 @@ private struct ShopReadWords: View {
     var body: some View {
         Button(action: action) {
             Text(text).font(.body.weight(.semibold)).foregroundStyle(enabled ? Brand.ink : Brand.secondaryText)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())

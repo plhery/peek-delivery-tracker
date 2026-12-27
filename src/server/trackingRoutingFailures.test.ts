@@ -842,3 +842,197 @@ describe('a refresh by hand of a parcel its carrier does not know yet', () => {
     expect(run.direct).not.toHaveBeenCalled();
   });
 });
+
+describe('a new parcel nobody had while a provider was resting', () => {
+  const FIRST = Date.parse('2026-09-10T11:00:00Z');
+  const MINUTE = 60_000;
+  const added = (routing: JsonObject = {}, changes: JsonObject = {}): JsonObject => ({ id: 'added', carrier: 'la-poste',
+    tracking_number: 'TEST1234', current_stage: 'pending', sync_status: 'pending', last_synced_at: null, user_id: 'owner', one_off: false,
+    created_at: '2026-09-10T10:59:00.000Z', carrier_data: { routing }, ...changes });
+  const later = (routing: JsonObject, changes: JsonObject = {}) => added(routing, { sync_status: 'waiting', last_synced_at: '2026-09-10T11:00:10.000Z', ...changes });
+  const at = (routing: JsonObject) => (Date.parse(String(routing.next_check_at)) - FIRST) / MINUTE;
+  /** `provider` rests until `minutes` after the first check; everyone asked knows nothing of the parcel. */
+  const resting = (minutes: number, provider = '17TRACK') => {
+    const run = setup();
+    const state = { until: FIRST + minutes * MINUTE, now: FIRST, held: false };
+    run.direct.mockRejectedValue(new NotFoundError('La Poste'));
+    run.universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source); });
+    run.health.acquireTrackingProvider.mockImplementation(async (source: string) => source === provider && state.until > state.now
+      ? { token: null, retry_at: new Date(state.until).toISOString(), ...(state.held ? { limited: true } : {}) }
+      : { token: 'lease', retry_at: new Date(state.now).toISOString() });
+    const counted = vi.spyOn(metrics, 'recordFirstRefusal').mockImplementation(() => undefined);
+    const asked = () => run.universal.mock.calls.map(([source]) => source).splice(0);
+    return { ...run, counted, asked, state,
+      to: (minute: number) => { run.advance(FIRST + minute * MINUTE - state.now); state.now = FIRST + minute * MINUTE; run.universal.mockClear(); run.direct.mockClear(); } };
+  };
+
+  it.each([
+    ['as its rest ends', 4, 4],
+    ['a minute later when its rest ends sooner', 0.3, 1],
+  ])('asks that provider alone %s, once', async (_, minutes, turn) => {
+    const run = resting(minutes);
+    const first = await missed(run.router(), added());
+    expect(run.asked()).toContain('Ship24');
+    expect(run.asked()).not.toContain('17TRACK');
+    expect(first.routing.first_refused).toEqual({ carrier: '17TRACK', due: true, rested: true });
+    expect(at(first.routing)).toBe(turn);
+    run.to(turn);
+    const second = await missed(run.router(), later(first.routing), true);
+    expect(run.asked()).toEqual(['17TRACK']);
+    expect(run.direct).not.toHaveBeenCalled();
+    expect(second.routing.first_refused).toMatchObject({ carrier: '17TRACK', due: false });
+    // The ask belongs to the first check: no second check was missed.
+    expect(second.routing.consecutive_failures).toBe(first.routing.consecutive_failures);
+    expect(at(second.routing)).toBeGreaterThanOrEqual(turn + 15);
+    // A later rest brings no check forward.
+    run.state.until = FIRST + 26 * 60 * MINUTE;
+    run.to(25 * 60);
+    expect((await missed(run.router(), later(second.routing), true)).routing.first_refused).toMatchObject({ due: false });
+    expect(run.counted.mock.calls).toEqual([['17TRACK', 'rested', 'due'], ['17TRACK', 'rested', 'no_scans']]);
+  });
+
+  it('asks it too when its rest ended while the check asked the others', async () => {
+    const run = resting(0.3);
+    run.universal.mockImplementation(async (source: string) => { if (source === 'Ship24') run.advance(MINUTE); throw new NoHistoryError(source); });
+    const { routing } = await missed(run.router(), added());
+    expect(routing.first_refused).toEqual({ carrier: '17TRACK', due: true, rested: true });
+    expect(at(routing)).toBe(2);
+  });
+
+  it.each([
+    ['the scans it has', true, undefined, 'scans'],
+    ['the scans it has to someone who asked first', false, undefined, 'sooner'],
+    ['its failure', true, new TransportError('17TRACK'), 'failed'],
+  ])('counts %s', async (_, scheduled, error, outcome) => {
+    const run = resting(2);
+    const first = await missed(run.router(), added());
+    run.to(2);
+    run.universal.mockImplementation(async () => { if (error) throw error; return { status: 'in_transit', current_stage: 'in_transit' }; });
+    if (error) await missed(run.router(), later(first.routing), scheduled);
+    else expect((await run.router().fetch(later(first.routing), scheduled)).result.routing).toMatchObject({ first_refused: { due: false } });
+    expect(run.counted.mock.calls).toEqual([['17TRACK', 'rested', 'due'], ['17TRACK', 'rested', outcome]]);
+  });
+
+  it('keeps the turn while the provider rests again or other checks hold it, until a rest over an hour', async () => {
+    const run = resting(2);
+    const first = await missed(run.router(), added());
+    // A refresh before the rest ends asks nobody and keeps the turn.
+    run.to(1);
+    const refreshed = await missed(run.router(), later(first.routing));
+    expect(run.asked()).toEqual([]);
+    expect(refreshed.routing).toMatchObject({ first_refused: { due: true }, next_check_at: first.routing.next_check_at });
+    // Another parcel's read failed as the rest ended.
+    run.state.until = FIRST + 6 * MINUTE;
+    run.to(2);
+    const again = await missed(run.router(), later(refreshed.routing), true);
+    expect(again.routing.first_refused).toEqual({ carrier: '17TRACK', due: true, rested: true, asks: 1 });
+    expect(at(again.routing)).toBe(6);
+    // Its lookups for the hour are spent.
+    Object.assign(run.state, { until: FIRST + 9 * MINUTE, held: true });
+    run.to(6);
+    const spent = await missed(run.router(), later(again.routing), true);
+    expect(at(spent.routing)).toBe(9);
+    Object.assign(run.state, { until: FIRST + 80 * MINUTE, held: false });
+    run.to(9);
+    const long = await missed(run.router(), later(spent.routing), true);
+    expect(run.asked()).toEqual([]);
+    expect(long.routing.first_refused).toMatchObject({ due: false });
+    expect(at(long.routing)).toBeGreaterThanOrEqual(24);
+    expect(run.counted.mock.calls).toEqual([['17TRACK', 'rested', 'due'], ['17TRACK', 'rested', 'failed']]);
+  });
+
+  it('gives up the turn after four checks that could not ask it', async () => {
+    const run = resting(15);
+    let { routing } = await missed(run.router(), added());
+    for (const minute of [15, 30, 45]) {
+      run.state.until = FIRST + (minute + 15) * MINUTE;
+      run.to(minute);
+      ({ routing } = await missed(run.router(), later(routing), true));
+      expect(routing.first_refused).toMatchObject({ carrier: '17TRACK', due: true });
+      expect(at(routing)).toBe(minute + 15);
+    }
+    run.state.until = FIRST + 75 * MINUTE;
+    run.to(60);
+    ({ routing } = await missed(run.router(), later(routing), true));
+    // The last of them asks the parcel's carrier too, whose own turn has come: that settles nothing.
+    expect(run.direct).toHaveBeenCalled();
+    expect(routing.first_refused).toMatchObject({ due: false });
+    expect(run.counted.mock.calls).toEqual([['17TRACK', 'rested', 'due'], ['17TRACK', 'rested', 'failed']]);
+  });
+
+  it('is not kept waiting for a provider that rests longer than another source', async () => {
+    const run = resting(55);
+    run.universal.mockImplementation(async (source: string) => { throw source === 'Ship24' ? new TransportError(source) : new NoHistoryError(source); });
+    const { routing } = await missed(run.router(), added());
+    expect(routing.first_refused).toEqual({ carrier: '17TRACK', due: true, rested: true });
+    expect(at(routing)).toBe(15);
+  });
+
+  it.each(['17TRACK', 'Ship24'])('waits for the first of two resting providers to be free: %s', async (soonest) => {
+    const run = resting(50);
+    run.health.acquireTrackingProvider.mockImplementation(async (source: string) => ['17TRACK', 'Ship24'].includes(source)
+      ? { token: null, retry_at: new Date(FIRST + (source === soonest ? 2 : 50) * MINUTE).toISOString() } : { token: 'lease', retry_at: new Date(FIRST).toISOString() });
+    const { routing } = await missed(run.router(), added());
+    expect(routing.first_refused).toEqual({ carrier: soonest, due: true, rested: true });
+    expect(at(routing)).toBe(2);
+  });
+
+  it('still counts the check as missed when another provider it asks fails', async () => {
+    const run = resting(20);
+    run.universal.mockImplementation(async (source: string) => { throw new TransportError(source); });
+    const first = await missed(run.router(), added({}, { carrier: 'unknown' }));
+    run.to(20);
+    const second = await missed(run.router(), later(first.routing, { carrier: 'unknown' }), true);
+    expect(run.asked()).toEqual(expect.arrayContaining(['17TRACK', 'Ship24']));
+    expect(second.routing.consecutive_failures).toBe(Number(first.routing.consecutive_failures) + 1);
+  });
+
+  it('leaves the turn to the parcel\'s carrier when that was paced', async () => {
+    const run = resting(5);
+    run.direct.mockRejectedValue(new RateLimitedError('La Poste', 3 * MINUTE, 'paced', { reason: 'self_paced' }));
+    const first = await missed(run.router(), added());
+    expect(first.routing.first_refused).toBeUndefined();
+    expect(at(first.routing)).toBe(3);
+    // Down at its first real ask, it is asked again soon after.
+    run.direct.mockRejectedValue(new TransportError('La Poste'));
+    run.to(3);
+    expect((await missed(run.router(), later(first.routing), true)).routing.first_refused).toMatchObject({ carrier: 'la-poste', due: true, no_answer: true });
+  });
+
+  it('gives up the turn of a provider the check no longer asks', async () => {
+    const run = resting(2);
+    const first = await missed(run.router(), added());
+    run.to(2);
+    const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health, now: () => new Date(run.state.now), providers: 'Ship24' });
+    const second = await missed(router, later({ ...first.routing, failures: {} }), true);
+    expect(second.routing.first_refused).toMatchObject({ due: false });
+    expect(at(second.routing)).toBeGreaterThanOrEqual(17);
+  });
+
+  it.each([
+    ['a rest over an hour', 61, '17TRACK', {}],
+    ['Postal Ninja', 2, 'Postal Ninja', {}],
+    ['a provider asked about the parcel before', 2, '17TRACK', { failures: { '17TRACK': { count: 1, kind: 'no_history', retry_at: '2026-09-10T10:00:00.000Z' } } }],
+    ['a parcel something answered for', 2, '17TRACK', { last_success_at: '2026-09-10T09:00:00.000Z' }],
+  ])('brings no check forward for %s', async (_, minutes, provider, routing: JsonObject) => {
+    const run = resting(minutes, provider);
+    const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health, now: () => new Date(FIRST), providers: askedProviders(),
+      enablePostalNinja: true });
+    const first = await missed(router, added({ version: 1, configured_carrier: 'la-poste', ...routing }));
+    expect(run.health.acquireTrackingProvider.mock.calls.map(([source]) => source)).toContain(provider);
+    expect(first.routing.first_refused).toBeUndefined();
+    expect(run.counted).not.toHaveBeenCalled();
+  });
+
+  it('leaves the turn to the parcel\'s carrier when that failed in passing', async () => {
+    const run = resting(2);
+    run.direct.mockRejectedValue(new TransportError('La Poste'));
+    const first = await missed(run.router(), added());
+    expect(first.routing.first_refused).toEqual({ carrier: 'la-poste', due: true, no_answer: true });
+    expect(at(first.routing)).toBe(10);
+    // Its repeat asks the provider too, whose rest is over.
+    run.to(10);
+    await missed(run.router(), later(first.routing), true);
+    expect(run.asked()).toEqual(['17TRACK']);
+  });
+});

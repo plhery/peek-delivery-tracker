@@ -576,11 +576,15 @@ same way 10 minutes later, then after 20, 30 and 60 minutes more while it keeps 
 the wait it names, since such an outage lasts minutes or an hour or two; the providers, which had nothing, still wait their
 own turns. So is a carrier recognition asked that failed so, for a parcel nobody else had, without the other candidates.
 Carriers that refuse Peek as a rule (`REFUSING_CARRIERS`) and a carrier that is resting are left out, as they mostly refuse
-again, and so is a refusal that waits an hour or more. `first_check_refusals_total` counts these parcels and what the last
-of these asks gave. Royal Mail's API turns away
-a share of every caller's reads in its busy hours, naming no wait, and refuses the next lookup as often two minutes
-later as at once: such a 429 holds back only the parcel that met it. One of its 429s that names a wait also rests it:
-scheduled checks leave it for that wait, 2 minutes at least and 15 at most, as they leave USPS during a
+again, and so is a refusal that waits an hour or more. A universal provider that was resting when a new parcel's first
+check would have asked it (17TRACK rests a minute or a few after another parcel's failed read) is asked once in the same
+way as that rest ends, a minute after the check at least, when nobody else had the parcel. Found resting again, or held
+by other checks, it is asked at the next end; after four such checks, or for a rest over an hour, it waits for the
+parcel's usual cadence. Postal Ninja is left out: its turn comes after the others'. `first_check_refusals_total` counts
+these parcels and what the last of these asks gave. Royal Mail's API turns away a share of every caller's reads in its
+busy hours, naming no wait, and refuses the next lookup as often two minutes later as at once: such a 429 holds back
+only the parcel that met it. One of its 429s that names a wait also rests it: scheduled checks leave it for that wait, 2
+minutes at least and 15 at most, as they leave USPS during a
 rest (below), and an answer meanwhile does not end that rest.
 
 A lookup our own pacing refuses before any request (`reason: 'self_paced'`: Poste Italiane's
@@ -1984,7 +1988,8 @@ which parcel the carrier answered for. A link shows it only where it shows the p
   none for six hours. A check nobody waits for leaves a third of the
   allowance to the Adds and refreshes someone does wait for. A lookup the allowance refuses
   goes to the next provider and records no cooldown; with no other answer the parcel is
-  checked again once the first of them has a lookup, 15 minutes later at the earliest;
+  checked again once the first of them has a lookup, 15 minutes later at the earliest, unless it waits for a provider
+  that rested through its first check (above);
 - cooldowns: 429 → at least 15 min, or the wait the provider's answer names, verification → 1 h, other failures → 1 min to 1 h
   (exponential). A parcel's own wait for the provider, which doubles with its failures, sets
   no cooldown. A provider still fetching the carrier's history when its call ends

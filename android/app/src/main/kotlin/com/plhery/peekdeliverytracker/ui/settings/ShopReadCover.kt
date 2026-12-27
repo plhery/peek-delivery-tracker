@@ -590,11 +590,10 @@ private fun DeliveredRow(count: Int, open: Boolean, onClick: () -> Unit) {
             .padding(top = 6.dp)
             .fillMaxWidth()
             .heightIn(min = 50.dp)
-            .clip(shape)
-            .background(colors.sheetLine(0.08f), shape)
             .testTag(SHOP_READ_DELIVERED)
-            .button(interactionSource = null, indication = PressStyle.tactile(0.98f), role = Role.Button, onClick = onClick)
+            .button(interactionSource = null, indication = PressStyle.tactile(0.98f), role = Role.Button, shape = shape, onClick = onClick)
             .semantics { stateDescription = state }
+            .background(colors.sheetLine(0.08f), shape)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,

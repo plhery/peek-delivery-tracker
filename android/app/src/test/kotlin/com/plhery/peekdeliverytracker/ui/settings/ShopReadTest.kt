@@ -1,15 +1,20 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -41,6 +46,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.awaitFrame
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
@@ -61,10 +67,12 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
+import com.plhery.peekdeliverytracker.ui.theme.PeekColors
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
+import kotlin.math.abs
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -784,6 +792,46 @@ class ShopReadTest {
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
+    }
+
+    /** A key pressed and let go on a hardware keyboard, through the window as the system sends it. */
+    private fun press(key: Int) {
+        val window = compose.activity.window.decorView.parent
+        val deliver = window.javaClass.getMethod("dispatchKeyFromIme", KeyEvent::class.java)
+        compose.runOnUiThread {
+            deliver.invoke(window, KeyEvent(0, 0, KeyEvent.ACTION_DOWN, key, 0, 0))
+            deliver.invoke(window, KeyEvent(0, 0, KeyEvent.ACTION_UP, key, 0, 0))
+        }
+        compose.waitForIdle()
+    }
+
+    /** The sides of the control tagged [tag] where the keyboard's ring shows, looked at in its middle, 1.5 points out. */
+    private fun ringed(tag: String): List<String> {
+        compose.awaitFrame()
+        val map = compose.onRoot().captureToImage().toPixelMap()
+        val out = 1.5f * compose.activity.resources.displayMetrics.density
+        val accent = PeekColors(dark = false).accent
+        val box = node(tag).fetchSemanticsNode().boundsInRoot
+        val sides = mapOf(
+            "top" to Offset(box.center.x, box.top - out), "bottom" to Offset(box.center.x, box.bottom + out),
+            "left" to Offset(box.left - out, box.center.y), "right" to Offset(box.right + out, box.center.y),
+        )
+        return sides.filterValues { at ->
+            val pixel = map[at.x.toInt(), at.y.toInt()]
+            maxOf(abs(pixel.red - accent.red), abs(pixel.green - accent.green), abs(pixel.blue - accent.blue)) < 0.04f
+        }.keys.toList()
+    }
+
+    /** With a hardware keyboard, each row of the list that takes the focus has its whole ring round it. */
+    @Test
+    fun theKeyboardsRingGoesWholeRoundTheListsRows() {
+        shownBefore()
+        read(FakeShop.pages())
+        for (tag in listOf(kettle, SHOP_READ_DELIVERED)) {
+            node(tag).performScrollTo()
+            repeat(30) { if (node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) != true) press(KeyEvent.KEYCODE_TAB) }
+            assertEquals(tag, listOf("top", "bottom", "left", "right"), ringed(tag))
+        }
     }
 
     /**

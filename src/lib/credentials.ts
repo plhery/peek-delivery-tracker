@@ -10,7 +10,7 @@ export const FILTERED = '[Filtered]';
 const ADDRESS = /\b[a-z][a-z\d+.-]*:\/\/[^\s"'`<>\\)]+/gi;
 
 /** The words of a name that say its value is an access value. */
-const CREDENTIAL_WORD = /^(?:auth|authorization|bearer|jwt|token|tokens|secret|secrets|session|sessions|sessionid|sid|password|passwd|pwd|passcode|otp|csrf|xsrf|credential|credentials|cookie|cookies|key|keys|apikey|signature|sig|nonce|verifier|dsn|p256dh)$/;
+const CREDENTIAL_WORD = /^(?:auth|authorization|bearer|jwt|token|tokens|secret|secrets|session|sessions|sessionid|sid|password|passwd|pwd|passcode|otp|csrf|xsrf|credential|credentials|cookie|cookies|key|keys|apikey|signature|sig|assertion|nonce|verifier|dsn|p256dh)$/;
 
 /**
  * Whether a field, header, query parameter or cookie named so holds an access value: a key, a token,
@@ -43,8 +43,11 @@ const CAPABILITY_QUERY = /^\/(?:api\/email\/unsubscribe|api\/friends\/invite-ima
  * its portal, and Shopify's customer accounts on `shopify.com`. Its whole path and query are a capability.
  */
 const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delivery-status\.com|parcellab\.com|shopify\.com)(?::\d+)?$/i;
-/** A Shopify shop's order page on the shop's own domain, `/<shop id>/orders/<token>`, whose key opens the order. */
-const SHOP_ORDER_PATH = /^\/\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}(?:[/?#]|$)/i;
+/**
+ * An order's page on a Shopify shop's own domain: `/<shop id>/orders/<token>`, whose key opens the order, or
+ * ParcelPanel's `/apps/parcelpanel`, whose query names the order and its buyer's email.
+ */
+const SHOP_ORDER_PATH = /^\/(?:\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}|(?:[a-z]{2,3}(?:-[a-z\d]{2,4})?\/)?apps\/parcelpanel)(?:[/?#]|$)/i;
 
 /** Whether an origin and the path after it are a shop's tracking page's. */
 const shopPage = (origin: string, rest: string) => SHOP_PAGE.test(origin) || SHOP_ORDER_PATH.test(rest);

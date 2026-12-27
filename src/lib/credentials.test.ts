@@ -4,7 +4,7 @@ import { credentialName, scrubAddress, scrubQueryString, scrubValue, shopPageAdd
 describe('access values', () => {
   it('are named after a key, a token, a password, a session, a signature or a cookie', () => {
     for (const name of ['api_key', 'accessToken', 'set-cookie', 'Authorization', 'x-api-key', 'sessionId', 'client_secret',
-      'code_verifier', 'p256dh', 'svix-signature', 'x-peek-recipient']) {
+      'client_assertion', 'code_verifier', 'p256dh', 'svix-signature', 'x-peek-recipient']) {
       expect(credentialName(name), name).toBe(true);
     }
     for (const name of ['tracking_number', 'postcode', 'phone', 'keyword', 'monkey', 'state', 'code', 'number_pattern']) {
@@ -57,5 +57,12 @@ describe('access values', () => {
     expect(shopPageAddress(order)).toBe(true);
     expect(scrubAddress('https://shopify.com/12345678901/account/oauth/token?resource_id=0123456789abcdef0123456789abcdef')).toBe('https://shopify.com/[Filtered]');
     expect(shopPageAddress('https://www.example-shop.it/collections/sale')).toBe(false);
+    // ParcelPanel's page on the shop's own domain, in the shop's language or not, names the buyer's email.
+    for (const page of ['apps/parcelpanel', 'en-us/apps/parcelpanel']) {
+      const tracked = `https://www.example-shop.it/${page}?order=1001&token=x&email=alex%40example.com`;
+      expect(scrubAddress(tracked)).toBe('https://www.example-shop.it/[Filtered]');
+      expect(withoutCredentials(`GET ${tracked} answered 503`)).toBe('GET https://www.example-shop.it/[Filtered] answered 503');
+    }
+    expect(shopPageAddress('https://www.example-shop.it/apps/parcelpanels')).toBe(false);
   });
 });

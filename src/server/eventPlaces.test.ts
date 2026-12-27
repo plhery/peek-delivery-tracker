@@ -1426,7 +1426,7 @@ describe('withEventPlaces', () => {
     expect(byId['far-copy']!.template).not.toEqual(byId['far']!.template);
   });
 
-  it('reads a row stored before the carrier was known by its words alone, and takes no template while no carrier is known', () => {
+  it('reads a row stored before the carrier was known by its words alone, and by those every carrier means alike while none is known', () => {
     const early = (id: string, description: string, more: Record<string, unknown> = {}) => ({ id, stage: 'in_transit', description,
       provider_event_id: `unknown:${id}`, occurred_at: `2026-12-1${id}T09:00:00+00:00`, ...more });
     const templates = (carrier: string, event: Record<string, unknown>) => (withEventPlaces({ id: 'parcel', carrier, carrier_data: {},
@@ -1435,8 +1435,9 @@ describe('withEventPlaces', () => {
     expect(templates('zeleris', words)).toEqual({ id: 'out_for_delivery', language: 'es' });
     // Not by its code, which may be another carrier's or a provider's.
     expect(templates('zeleris', { ...early('2', 'Una línea sin plantilla'), provider_code: '6' })).toBeUndefined();
-    // Nothing to read it as, and Peek's own rows, take none.
-    expect(templates('unknown', words)).toBeUndefined();
+    // While nobody knows the carrier, a wording that some carrier means another step by stays as written. Peek's own rows take none.
+    expect(templates('unknown', words)).toEqual({ id: 'out_for_delivery', language: 'es' });
+    expect(templates('unknown', { ...words, description: 'Out for delivery' })).toBeUndefined();
     expect(templates('zeleris', { ...words, provider_event_id: 'app:1' })).toBeUndefined();
   });
 

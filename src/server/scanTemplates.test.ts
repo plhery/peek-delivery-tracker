@@ -27,6 +27,22 @@ describe('servedTemplate', () => {
     ]);
   });
 
+  it('reads a parcel whose carrier nobody knows by the wordings every carrier means alike', async () => {
+    const actual = await vi.importActual<typeof import('universal-parcel-scraper/app')>('universal-parcel-scraper/app');
+    vi.mocked(scanTemplate).mockImplementation(actual.scanTemplate);
+    const read = (description: string, parcelCarrier?: string, more = {}) =>
+      servedTemplate({ provider_event_id: 'unknown:1', provider_code: 'IT', stage: 'in_transit', description, ...more }, parcelCarrier)?.id;
+    expect(read('Arrived at sorting center', 'unknown')).toBe('arrived_sorting_center');
+    // LEX also writes this of a parcel bound for a collection point: the parcel's carrier decides, and nobody without one.
+    expect(['usps', 'unknown', undefined].map((carrier) => read('Out for delivery', carrier, { stage: 'out_for_delivery' })))
+      .toEqual(['out_for_delivery', undefined, undefined]);
+    // The words the scan was stored with can say what the plainer ones it is shown in don't.
+    expect(read('Processed', 'unknown', { [STORED_WORDS]: 'Arrived at sorting center' })).toBe('arrived_sorting_center');
+    // A row stored under a carrier stays that carrier's.
+    expect(read('Out for delivery', 'unknown', { provider_event_id: 'usps:1', stage: 'out_for_delivery' })).toBe('out_for_delivery');
+    vi.mocked(scanTemplate).mockReset();
+  });
+
   it('reads a row in the words of the scan it is shown under at that scan\'s stage', () => {
     // YunExpress tells DHL's loading onto the delivery van, which DHL calls out for delivery, in English as in transit.
     vi.mocked(scanTemplate).mockImplementation((_, scan) => ({ id: `at_${(scan as { stage?: string }).stage}`, language: 'de' }));

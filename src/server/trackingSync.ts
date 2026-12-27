@@ -79,7 +79,7 @@ import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
 import { COLLECT_BY, lastDayKept } from './collectBy';
 import { collectedPickupPoint } from './collectedPickupPoint';
-import { afterSameDayScans } from './dayScans';
+import { afterSameDayScans, dayStep } from './dayScans';
 import { withExpectedYear } from './expectedYear';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
@@ -2179,7 +2179,8 @@ export function buildEvents(
     worded[index].location, worded[index].description);
   const firstReads = days.map((day, index) => day && !clockDays[index]
     ? dayScanFirstRead({ ...worded[index], ...provider, provider_event_id: identityOf(index) }, day, stored) : null);
-  const ordered = afterSameDayScans(read, days, dayZone, instants, stages, [...stored, ...beside.map(asStoredRow)], firstReads, observedAt);
+  const ordered = afterSameDayScans(read, days, dayZone, instants, stages, [...stored, ...beside.map(asStoredRow)], firstReads,
+    new Set(days.flatMap((day, index) => day ? [dayStep(day, worded[index].description)] : [])), observedAt);
   const dated = scanStages(read, ordered).every((stage, index) => stage === stages[index]) ? ordered : instants;
   for (const [index, raw] of read.entries()) {
     const { description, location } = worded[index];

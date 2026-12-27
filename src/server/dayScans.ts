@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon';
 import { EVENT_STAGE_ORDER, isFinal } from '../lib/stages';
-import { clockDay, scanDay } from './eventIdentity';
+import { clockDay, scanDay, UNWORDED_STEP } from './eventIdentity';
 import type { Stage } from '../types';
 import type { JsonObject } from './types';
 
@@ -17,21 +17,25 @@ function clockedAfter(instants: readonly (string | null)[], days: readonly (stri
   });
 }
 
+/** A scan its source gives by the day alone, by its day and words: another source's copy of it is the same step. */
+export const dayStep = (day: string, words: unknown) => `${day} ${String(words ?? UNWORDED_STEP).trim()}`;
+
 /**
  * The instants of an answer's scans (`instants`, as `buildEvents` dates them) once a scan its carrier
  * dates by its day alone (`days`, which start on `dayZone`) also follows the newest scan of that day
  * in a stage no further on than its own (`stages`), of the answer or stored from any source: a second
  * after it. FedEx gives its pickup by its day; 17TRACK timed the label that day. A scan Peek has had
  * since `firstReads` follows none of its own stage dated later than that: Česká pošta's morning scan
- * is not the step after the one DHL timed that evening. A delivery follows
- * the delivery another source timed that day, whatever was scanned after it. A scan dated after
- * the check (`now`) leads none. The answer's own order stands: such a scan stays at its date when the
- * move would take it past the next scan the answer lists after it, a scan of that day in a later
- * stage, or a stage change Peek saw that day without a time, in its stage or a later one. Then the
- * scans of that day all stay as given, except a delivery or a return, which still follows its day where
- * its own move fits: 17TRACK timed a depot scan after the round, and Česká pošta's delivery comes before
- * neither. Those of other days move. A row that the scan its carrier lists before it already stands past
- * holds it back no more. A wall clock in no zone (YunExpress's) keeps its date and leads none.
+ * is not the step after the one DHL timed that evening. A delivery follows the delivery another source timed that
+ * day, whatever was scanned after it. A delivery or a return also follows the scans another source gave by that day
+ * alone, whose day may start later: the stored ones that are no scan of the answer (`given`, each `dayStep`). A scan
+ * dated after the check (`now`) leads none. The answer's own order stands: such a scan stays at its date when the move
+ * would take it past the next scan the answer lists after it, a scan of that day in a later stage, or a stage change
+ * Peek saw that day without a time, in its stage or a later one. Then the scans of that day all stay as given, except a
+ * delivery or a return, which still follows its day where its own move fits: 17TRACK timed a depot scan after the
+ * round, and Česká pošta's delivery comes before neither. Those of other days move. A row that the scan its carrier
+ * lists before it already stands past holds it back no more. A wall clock in no zone (YunExpress's) keeps its date and
+ * leads none.
  */
 export function afterSameDayScans(
   scans: readonly JsonObject[],
@@ -41,6 +45,7 @@ export function afterSameDayScans(
   stages: readonly string[],
   stored: readonly JsonObject[],
   firstReads: readonly (number | null)[],
+  given: ReadonlySet<string>,
   now?: Date,
 ): (string | null)[] {
   const rank = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
@@ -54,6 +59,9 @@ export function afterSameDayScans(
   ].filter((row) => Number.isFinite(row.at) && row.rank > 0);
   const seen = stored.filter((row) => scan(row) && row.observed_without_provider_timestamp === true)
     .map((row) => ({ at: at(row.occurred_at), rank: rank(row.stage) })).filter((row) => Number.isFinite(row.at) && row.rank > 0);
+  const byDay = stored.filter((row) => scan(row) && row.observed_without_provider_timestamp !== true)
+    .map((row) => ({ day: scanDay(row) ?? clockDay(row), words: row.description, at: at(row.occurred_at), rank: rank(row.stage) }))
+    .filter((row) => row.day !== null && !given.has(dayStep(row.day, row.words)) && Number.isFinite(row.at) && row.rank > 0);
   const nextClocked = clockedAfter(instants, days);
   const kept = new Set<string>();
   let moved = [...instants];
@@ -75,7 +83,9 @@ export function afterSameDayScans(
       .filter((row) => ofDay(row) && leads(row.rank) && row.at <= until && (!now || row.at <= now.getTime())).map((row) => row.at));
     const delivery = stages[index] === 'delivered' ? newest((other) => other === own) : Number.NEGATIVE_INFINITY;
     const lead = Number.isFinite(delivery) ? delivery
-      : Math.max(newest((other) => other < own), newest((other) => other === own, firstReads[index] ?? undefined));
+      : Math.max(newest((other) => other < own), newest((other) => other === own, firstReads[index] ?? undefined),
+        ...isFinal(stages[index] as Stage) ? byDay.filter((row) => row.day === day && row.rank < own && row.at + SECOND_MS < nextClocked[index]!
+          && (!now || row.at <= now.getTime())).map((row) => row.at) : []);
     const to = Math.min(nextDay - 1, Math.max(given, ofDay({ at: older }) ? older + SECOND_MS : given, lead + SECOND_MS));
     const passed = (row: { at: number }) => row.at <= older;
     const bound = Math.min(nextClocked[index]!, ...clocked.filter((row) => ofDay(row) && row.rank > own && !passed(row)).map((row) => row.at),

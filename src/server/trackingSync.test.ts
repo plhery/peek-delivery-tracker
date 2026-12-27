@@ -568,6 +568,30 @@ describe('tracking event normalization', () => {
       stored('Collected', '2026-11-18T08:00:00+00:00', 'accepted')])).toEqual(['2026-11-18T08:00:01Z']);
   });
 
+  it('dates a delivery given by its day alone after the stored scans of that day another source gave by the day too', () => {
+    // A provider that names no carrier starts the day in UTC, Israel Post two hours earlier (synthetic scans).
+    const dated = (stage: string, day: string, event = '2026-12-22') => buildEvents(
+      { id: 'package-1', carrier: 'israel-post', current_stage: stage, [STORED_EVENT_IDENTITIES]: [{ provider_event_id: 'unknown:pickup',
+        occurred_at: `${day}T00:00:00+00:00`, local_time: day, stage: 'ready_for_pickup', description: 'Ready' }] },
+      { status: 'in_transit', current_stage: stage, last_status_text: 'Step', last_update: null,
+        events: [{ local_time: event, description: 'Step', stage }] } as CarrierResult,
+      'israel-post', new Date('2026-12-23T08:00:00Z')).map((row) => row.occurred_at);
+    expect(dated('delivered', '2026-12-22')).toEqual(['2026-12-22T00:00:01Z']);
+    expect(dated('returned', '2026-12-22')).toEqual(['2026-12-22T00:00:01Z']);
+    // The answer's own rows, which are dated in its order, lead none, under a provider's identity either: the next check changes nothing.
+    const own = { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: null,
+      events: [{ local_time: '2026-12-22', description: 'Data sent', stage: 'in_transit' }, { local_time: '2026-12-22', description: 'Delivered', stage: 'delivered' }] } as CarrierResult;
+    const first = buildEvents({ id: 'package-1', carrier: 'israel-post', current_stage: 'delivered', [STORED_EVENT_IDENTITIES]: [] }, own, 'israel-post', new Date('2026-12-23T08:00:00Z'));
+    for (const stored of [{}, { provider_event_id: 'unknown:copy' }]) {
+      const again = buildEvents({ id: 'package-1', carrier: 'israel-post', current_stage: 'delivered',
+        [STORED_EVENT_IDENTITIES]: first.map((event) => ({ ...event, ...(event.raw_data as JsonObject), ...stored })) }, own, 'israel-post', new Date('2026-12-23T09:00:00Z'));
+      expect(again.map((event) => event.occurred_at)).toEqual(first.map((event) => event.occurred_at));
+    }
+    // Which of two steps before the end came first is not known, and another day's scan leads none.
+    expect(dated('out_for_delivery', '2026-12-22')).toEqual(['2026-12-21T22:00:00Z']);
+    expect(dated('delivered', '2026-12-21')).toEqual(['2026-12-21T22:00:00Z']);
+  });
+
   it('leaves a scan known by its day alone before a scan of its stage dated after Peek first read it', () => {
     // Česká pošta tells its morning step by the day; DHL times its own that evening (synthetic scans).
     const morning = { local_time: '2026-11-18', description: 'Taken over', stage: 'in_transit' };

@@ -106,8 +106,9 @@ describe('a parcel’s page left open', () => {
     };
     const back = async (name: string) => {
       act(() => { window.history.back(); });
-      await waitFor(() => expect(screen.queryByRole('dialog', { name, hidden: true })).not.toBeInTheDocument());
-      expect(screen.queryByRole('dialog', { name: 'Your note', hidden: true })).not.toBeInTheDocument();
+      // The page under its sheet has no name to be found by: the sheet is what shows that both are gone.
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).not.toBeInTheDocument());
+      expect(screen.queryByRole('dialog', { name })).not.toBeInTheDocument();
     };
     fireEvent.change(await note('Running shoes'), { target: { value: 'Ring twice' } });
     await back('Running shoes');

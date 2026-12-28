@@ -739,7 +739,8 @@ private fun listEntries(
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
         } else if (parcels.isEmpty() && allWaits.isEmpty() && allOrders.all { it.isArchived }) {
-            first("empty", "empty", ListItem.Empty)
+            // Not where the list could not be read: the notice says so, and nobody knows yet that it is empty.
+            if (notice == null) first("empty", "empty", ListItem.Empty)
         } else if (layout.visible.isEmpty() && shopWaits.isEmpty() && orders.isEmpty() && archivedOrders.isEmpty()) {
             first("noResults", "noResults", ListItem.NoResults)
         } else if (parcels.isNotEmpty() && (!guest || !state.source.accountInvitation.stands) && !custom && notice == null &&

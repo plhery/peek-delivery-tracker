@@ -1739,9 +1739,12 @@ private struct DeliveryListView: View {
             // A parcel a shop is still to ship, or an order waiting for its number, is on its way: its card stands where
             // the empty list's words would.
             } else if store.parcels.isEmpty, store.shopWaits.waits.isEmpty, store.orders.isEmpty {
-                DeliveriesEmptyState(transition: parcelTransition, onAdd: add) {
-                    sample = FirstOpenJourney.delivered(localizer: localizer)
-                    open(FirstOpenJourney.parcelID)
+                // Not where the list could not be read: the notice says so, and nobody knows yet that it is empty.
+                if store.errorMessage == nil {
+                    DeliveriesEmptyState(transition: parcelTransition, onAdd: add) {
+                        sample = FirstOpenJourney.delivered(localizer: localizer)
+                        open(FirstOpenJourney.parcelID)
+                    }
                 }
             } else if layout.visible.isEmpty, shownPending == 0 {
                 ContentUnavailableView {

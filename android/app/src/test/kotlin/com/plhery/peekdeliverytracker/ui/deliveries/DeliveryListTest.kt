@@ -790,6 +790,24 @@ class DeliveryListTest {
         compose.onNodeWithTag(LIST_MAINTENANCE_EMPTY).assertDoesNotExist()
     }
 
+    /** A list that could not be read is not an empty one: its notice stands alone, with no invitation to a first parcel. */
+    @Test
+    fun aListThatCouldNotBeReadInvitesNoFirstParcel() {
+        show(width = 600.dp, session = reader)
+        compose.runOnUiThread {
+            source.parcels.value = emptyList()
+            source.errorMessage.value = localizer.text("error.connection")
+        }
+        compose.waitForIdle()
+        assertTrue(noticeSays(localizer.text("app.trackingBreak")))
+        compose.onNodeWithTag(EMPTY_ADD).assertDoesNotExist()
+        assertFalse("noResults" in deliveries.itemKeys)
+        // Read, and there are none: the invitation is right.
+        compose.runOnUiThread { source.errorMessage.value = null }
+        compose.waitForIdle()
+        compose.onNodeWithTag(EMPTY_ADD).assertExists()
+    }
+
     /** No answer at all: the line may be what failed, so the notice speaks of the connection, not of a maintenance. */
     @Test
     fun aListThatGotNoAnswerSpeaksOfTheConnection() {

@@ -2218,6 +2218,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   from the one it noted, as it does the language); one without, or with a zone the server does not know, is worded
   as for an account without one. A save that sends no timezone saves none (`timezone_chosen`): the row's Zurich is
   only the column's default.
+  The website gives the account its browser's zone when the page starts or is come back to, once it differs from the
+  one that browser last gave ([`toldZone.ts`](../src/lib/toldZone.ts)), and no switch or other setting carries it.
 - A link's alert never carries the parcel's name: a name given without an account stays on its
   device. The device that shows the alert leads its line with the name it gave the parcel, as
   an account's notification is led ("Birthday gift · one step closer"): the browser's push

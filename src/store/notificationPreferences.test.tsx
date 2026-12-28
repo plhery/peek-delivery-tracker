@@ -1,10 +1,12 @@
 import { act, renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import {
   getNotificationPreferences,
   saveNotificationPreferences,
   type NotificationPreferences,
 } from '../lib/pushNotifications';
+import { noteToldZone } from '../lib/toldZone';
+import { clearApiCache } from './apiRepo';
 import {
   loadNotificationPreferences,
   saveEmailOnDelivery,
@@ -29,9 +31,12 @@ const SAVED: NotificationPreferences = {
   emailOnDelivery: null,
   emailAvailable: true,
 };
+/** The time zone these tests run in. */
+const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const session = () => ({ userId: 'user-1', getAccessToken: vi.fn().mockResolvedValue('token') });
 
 beforeEach(() => {
+  window.localStorage.clear();
   vi.mocked(getNotificationPreferences).mockReset().mockResolvedValue(SAVED);
   // The server answers with what it kept: the request, over what was stored.
   let stored = { ...SAVED };
@@ -82,9 +87,7 @@ describe('the account’s shared notification preferences', () => {
     await loadNotificationPreferences(auth);
     const { result } = renderHook(() => useNotificationPreferences(auth));
     await act(async () => { await saveEmailOnDelivery(true, auth); });
-    expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({
-      emailOnDelivery: true, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    }, auth);
+    expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({ emailOnDelivery: true }, auth);
     expect(result.current).toMatchObject({ emailOnDelivery: true, emailAvailable: true });
 
     // The server may keep something else than was asked for: its answer is what shows.
@@ -143,7 +146,7 @@ describe('the account’s shared notification preferences', () => {
     vi.mocked(saveNotificationPreferences).mockResolvedValueOnce({ ...SAVED, enabledStages: ['delivered'], emailOnDelivery: true });
     await saveNotificationStages(['delivered'], auth);
     const [sent] = vi.mocked(saveNotificationPreferences).mock.calls[0];
-    expect(sent).toEqual({ enabledStages: ['delivered'], quietHoursStart: null, quietHoursEnd: null, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    expect(sent).toEqual({ enabledStages: ['delivered'], quietHoursStart: null, quietHoursEnd: null });
     expect(sent).not.toHaveProperty('emailOnDelivery');
     expect(sent).not.toHaveProperty('emailAvailable');
     expect(renderHook(() => useNotificationPreferences(auth)).result.current).toMatchObject({ enabledStages: ['delivered'], emailOnDelivery: true });
@@ -153,10 +156,8 @@ describe('the account’s shared notification preferences', () => {
     const auth = session();
     await act(async () => { await saveMarkNewUpdates(false, auth); });
     expect(getNotificationPreferences).toHaveBeenCalledTimes(1);
-    // The mark goes alone, with the browser's time zone: the server keeps everything else as it has it.
-    expect(saveNotificationPreferences).toHaveBeenCalledWith({
-      markNewUpdates: false, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    }, auth);
+    // The mark goes alone: the server keeps everything else as it has it.
+    expect(saveNotificationPreferences).toHaveBeenCalledWith({ markNewUpdates: false }, auth);
     expect(renderHook(() => useNotificationPreferences(auth)).result.current?.markNewUpdates).toBe(false);
     await act(async () => { await saveMarkNewUpdates(true, auth); });
     expect(getNotificationPreferences).toHaveBeenCalledTimes(1);
@@ -165,18 +166,17 @@ describe('the account’s shared notification preferences', () => {
 
   it('saves the clock and units the app shows where the account has others, and nothing else', async () => {
     const auth = session();
+    noteToldZone(auth.userId, HERE);
     await act(async () => { await expect(saveShownUnits({ clock: '12', distance: 'mi' }, auth)).resolves.toBe(true); });
     expect(getNotificationPreferences).toHaveBeenCalledTimes(1);
-    // What differs goes, with the browser's time zone: the server keeps everything else as it has it.
-    expect(saveNotificationPreferences).toHaveBeenCalledWith({
-      clock: '12', distance: 'mi', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    }, auth);
+    // What differs goes: the server keeps everything else as it has it.
+    expect(saveNotificationPreferences).toHaveBeenCalledWith({ clock: '12', distance: 'mi' }, auth);
     expect(renderHook(() => useNotificationPreferences(auth)).result.current).toMatchObject({ clock: '12', distance: 'mi' });
     // What the account has already is not sent again.
     await expect(saveShownUnits({ clock: '12', distance: 'mi' }, auth)).resolves.toBe(false);
     expect(saveNotificationPreferences).toHaveBeenCalledTimes(1);
     await expect(saveShownUnits({ clock: '24', distance: 'mi' }, auth)).resolves.toBe(true);
-    expect(saveNotificationPreferences).toHaveBeenLastCalledWith({ clock: '24', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }, auth);
+    expect(saveNotificationPreferences).toHaveBeenLastCalledWith({ clock: '24' }, auth);
     // Changed since on another device: the next read brings it, and the app here sends its own again.
     vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, clock: '12', distance: 'km' });
     await loadNotificationPreferences(auth);
@@ -195,6 +195,78 @@ describe('the account’s shared notification preferences', () => {
     vi.mocked(saveNotificationPreferences).mockRejectedValueOnce(new Error('offline'));
     await expect(saveShownUnits({ clock: '12', distance: 'km' }, failing)).rejects.toThrow('offline');
     await expect(saveShownUnits({ clock: '12', distance: 'km' }, failing)).resolves.toBe(true);
+  });
+
+  it('gives the account the browser’s time zone when it changed, and never with another setting', async () => {
+    const shown = { clock: '24', distance: 'km' } as const;
+    vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, ...shown });
+    vi.mocked(saveNotificationPreferences).mockImplementation(async (patch) => ({ ...SAVED, ...shown, ...patch }));
+    const sent = () => vi.mocked(saveNotificationPreferences).mock.calls.map(([patch]) => patch);
+    // An account this browser never gave one.
+    await expect(saveShownUnits(shown, session())).resolves.toBe(true);
+    expect(sent()).toEqual([{ timezone: HERE }]);
+    // Given: neither this sign-in nor the next start gives it again, and a switch leaves it out.
+    const auth = session();
+    await expect(saveShownUnits(shown, auth)).resolves.toBe(false);
+    await saveEmailOnDelivery(true, auth);
+    expect(sent().slice(1)).toEqual([{ emailOnDelivery: true }]);
+
+    // The reader travels. A save that failed is tried again at the next chance.
+    const resolved = Intl.DateTimeFormat().resolvedOptions();
+    const zone = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ ...resolved, timeZone: 'Asia/Tokyo' });
+    onTestFinished(() => zone.mockRestore());
+    vi.mocked(saveNotificationPreferences).mockRejectedValueOnce(new Error('offline'));
+    await expect(saveShownUnits(shown, auth)).rejects.toThrow('offline');
+    await expect(saveShownUnits(shown, auth)).resolves.toBe(true);
+    await expect(saveShownUnits(shown, auth)).resolves.toBe(false);
+    expect(sent().slice(2)).toEqual([{ timezone: 'Asia/Tokyo' }, { timezone: 'Asia/Tokyo' }]);
+    // Another account has its own, and the end of a sign-in forgets it.
+    await expect(saveShownUnits(shown, { ...session(), userId: 'user-2' })).resolves.toBe(true);
+    clearApiCache(window.localStorage, 'user-1');
+    await expect(saveShownUnits(shown, session())).resolves.toBe(true);
+    expect(sent()).toHaveLength(6);
+  });
+
+  describe('the zone given', () => {
+    const shown = { clock: '24', distance: 'km' } as const;
+    const zone = (timeZone: string) => {
+      vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+    };
+    const given = () => vi.mocked(saveNotificationPreferences).mock.calls.map(([patch]) => patch.timezone);
+    beforeEach(() => {
+      vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, ...shown });
+      vi.mocked(saveNotificationPreferences).mockResolvedValue({ ...SAVED, ...shown });
+      onTestFinished(() => { vi.restoreAllMocks(); });
+    });
+
+    it('goes once per sign-in where the browser has no room to keep it', async () => {
+      noteToldZone('user-1', 'Europe/Zurich');
+      vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => { throw new DOMException('Full', 'QuotaExceededError'); });
+      zone('Asia/Tokyo');
+      const auth = session();
+      await expect(saveShownUnits(shown, auth)).resolves.toBe(true);
+      await expect(saveShownUnits(shown, auth)).resolves.toBe(false);
+      await expect(saveShownUnits(shown, session())).resolves.toBe(true);
+      expect(given()).toEqual(['Asia/Tokyo', 'Asia/Tokyo']);
+    });
+
+    it('is shared by the tabs: one opened at home gives home’s again after another gave one away', async () => {
+      const [first, second] = [session(), session()];
+      zone('Europe/Zurich');
+      await saveShownUnits(shown, first);
+      await saveShownUnits(shown, second);
+      zone('Asia/Tokyo');
+      await saveShownUnits(shown, second);
+      zone('Europe/Zurich');
+      await saveShownUnits(shown, first);
+      expect(given()).toEqual(['Europe/Zurich', 'Asia/Tokyo', 'Europe/Zurich']);
+    });
+
+    it('is none where the browser can’t tell', async () => {
+      zone('Etc/Unknown');
+      await expect(saveShownUnits(shown, session())).resolves.toBe(false);
+      expect(given()).toEqual([]);
+    });
   });
 
   it('does not let a read that began before a save undo it', async () => {

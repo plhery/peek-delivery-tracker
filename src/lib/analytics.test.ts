@@ -290,6 +290,9 @@ describe('action mapping shared with native', () => {
     expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes"}')).toBe('order-add');
     expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes","from_device":false}')).toBe('order-add');
     expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes","from_device":true}')).toBeUndefined();
+    // Nor is the time zone, which the browser gives by itself.
+    expect(apiAnalyticsEvent('/api/push/preferences', 'PATCH', '{"timezone":"Asia/Tokyo"}')).toBeUndefined();
+    expect(apiAnalyticsEvent('/api/push/preferences', 'PATCH', '{"clock":"12","timezone":"Asia/Tokyo"}')).toBe('notifications-preferences');
   });
 });
 

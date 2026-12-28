@@ -294,6 +294,14 @@ function noteAlone(body: unknown): boolean {
   } catch { return false; }
 }
 
+/** The browser's time zone, given to the account by itself: nobody changed a setting. */
+function zoneAlone(body: unknown): boolean {
+  try {
+    const value: unknown = typeof body === 'string' ? JSON.parse(body) : body;
+    return Boolean(value && typeof value === 'object' && Object.keys(value).join() === 'timezone');
+  } catch { return false; }
+}
+
 /** Only fixed event names leave this mapper. Paths, IDs and request bodies never do. */
 export function apiAnalyticsEvent(path: string, method = 'GET', body?: unknown): string | undefined {
   const pathname = path.split(/[?#]/, 1)[0];
@@ -310,6 +318,7 @@ export function apiAnalyticsEvent(path: string, method = 'GET', body?: unknown):
   // rename.
   if (method === 'PATCH' && /^\/api\/packages\/[^/]+$/.test(pathname) && noteAlone(body)) return;
   if (method === 'POST' && pathname === '/api/orders' && movedOrder(body)) return;
+  if (method === 'PATCH' && pathname === '/api/push/preferences' && zoneAlone(body)) return;
   return catalog.operations.find((rule) => rule.method === method && new RegExp(rule.path).test(pathname))?.event;
 }
 

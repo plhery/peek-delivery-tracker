@@ -1,12 +1,13 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import App from './App';
 import './test/accountScreens';
 import { I18nProvider } from './i18n';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from './lib/newUpdate';
 import { SHOW_PEEK_AI_STORAGE_KEY } from './lib/peekAi';
 import { getNotificationPreferences, inspectPushState, saveNotificationPreferences } from './lib/pushNotifications';
+import { noteToldZone } from './lib/toldZone';
 import { createDemoRepo } from './store/demoRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
 import type { ParcelRepo, ParcelWithEvents } from './types';
@@ -105,10 +106,18 @@ describe('the delivery email in the deliveries', () => {
     localStorage.setItem('deliveryTrackerClock', '24');
     localStorage.setItem('deliveryTrackerDistanceUnit', 'km');
     vi.mocked(getNotificationPreferences).mockResolvedValue({ ...EMAIL_ON, enabledStages: [...EMAIL_ON.enabledStages], clock: '24', distance: 'km' });
-    render(<I18nProvider initialLocale="en"><ParcelsProvider repo={accountRepo().repo}><App apiAuth={session()} accountEmail="alex@example.com" /></ParcelsProvider></I18nProvider>);
+    const apiAuth = session();
+    noteToldZone(apiAuth.userId, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    render(<I18nProvider initialLocale="en"><ParcelsProvider repo={accountRepo().repo}><App apiAuth={apiAuth} accountEmail="alex@example.com" /></ParcelsProvider></I18nProvider>);
     expect(await screen.findByText('Belgian chocolate 🍫')).toBeVisible();
     await waitFor(() => expect(getNotificationPreferences).toHaveBeenCalledOnce());
     expect(saveNotificationPreferences).not.toHaveBeenCalled();
+
+    // Back at the page in another time zone, which it is told.
+    const zone = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ ...Intl.DateTimeFormat().resolvedOptions(), timeZone: 'Asia/Tokyo' });
+    onTestFinished(() => zone.mockRestore());
+    document.dispatchEvent(new Event('visibilitychange'));
+    await waitFor(() => expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({ timezone: 'Asia/Tokyo' }, apiAuth));
   });
 
   it('takes the account’s choices to mark new updates and show Peek AI from its other devices without Settings opening', async () => {

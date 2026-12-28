@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import type { ApiAuth } from '../lib/apiClient';
 import type { ApiDeliveryPostcode as DeliveryPostcode } from '../generated/apiContract';
+import { noteToldZone, toldZone } from '../lib/toldZone';
 import {
   getNotificationPreferences,
   saveNotificationPreferences,
@@ -20,8 +21,10 @@ interface Session {
   reading: Promise<NotificationPreferences> | null;
   /** Counts the answers taken: a read that began before a save must not undo it. */
   revision: number;
-  /** The clock and units sent and not yet kept, so a server that does not keep them is not asked again and again. */
+  /** The clock, units and zone sent and not yet kept, so a server that does not keep them is not asked again and again. */
   unitsSent: string | null;
+  /** The zone this tab gave, for where the browser keeps none (`toldZone`). What it keeps comes first: another tab may have given one since. */
+  zoneTold: string | null;
   listeners: Set<() => void>;
 }
 
@@ -32,7 +35,7 @@ function sessionOf(auth: ApiAuth): Session {
   const key = auth.signal ?? auth;
   let session = sessions.get(key);
   if (!session) {
-    session = { preferences: null, reading: null, revision: 0, unitsSent: null, listeners: new Set() };
+    session = { preferences: null, reading: null, revision: 0, unitsSent: null, zoneTold: null, listeners: new Set() };
     sessions.set(key, session);
   }
   return session;
@@ -65,13 +68,9 @@ export function loadNotificationPreferences(auth: ApiAuth, { once = false } = {}
   return reading;
 }
 
-/**
- * Sends what changed, and the browser's time zone, which the delivery email writes its times in:
- * the server keeps every other setting as it has it, whatever another device saved since.
- */
+/** Sends what changed: the server keeps every other setting as it has it, whatever another device saved since. */
 async function save(preferences: Partial<NotificationPreferences>, auth: ApiAuth): Promise<NotificationPreferences> {
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return take(sessionOf(auth), await saveNotificationPreferences({ ...preferences, ...(timezone ? { timezone } : {}) }, auth));
+  return take(sessionOf(auth), await saveNotificationPreferences(preferences, auth));
 }
 
 /** Saves which events are announced, and clears the retired quiet hours, which no app shows any more. */
@@ -132,25 +131,34 @@ export interface ShownUnits {
 
 /**
  * Saves how the app here writes a time and a distance where the account has them otherwise, so
- * the delivery email writes them as the app last opened does. Nothing else changes: the events
- * and the other choices go as they were last saved. Says whether it asked the server, which it
- * does not again for the same clock and units until it has kept them.
+ * the delivery email writes them as the app last opened does, and the browser's time zone once it
+ * differs from the one it last gave the account, which no other save carries. Nothing else changes:
+ * the events and the other choices go as they were last saved. Says whether it asked the server,
+ * which it does not again for the same clock, units and zone until it has kept them.
  */
 export async function saveShownUnits(shown: ShownUnits, auth: ApiAuth): Promise<boolean> {
   const session = sessionOf(auth);
   const saved = session.preferences ?? await loadNotificationPreferences(auth, { once: true });
-  const sent = `${shown.clock} ${shown.distance}`;
-  if ((saved.clock === shown.clock && saved.distance === shown.distance) || session.unitsSent === sent) return false;
+  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  // "Etc/Unknown" is a browser that can't tell. The server would refuse it, and the clock and units with it.
+  const timezone = here && here !== 'Etc/Unknown' && here !== (toldZone(auth.userId) ?? session.zoneTold) ? here : null;
+  const sent = `${shown.clock} ${shown.distance} ${timezone ?? ''}`;
+  if ((saved.clock === shown.clock && saved.distance === shown.distance && !timezone) || session.unitsSent === sent) return false;
   session.unitsSent = sent;
   let answer: NotificationPreferences;
   try {
     answer = await save({
       ...(saved.clock !== shown.clock ? { clock: shown.clock } : {}),
       ...(saved.distance !== shown.distance ? { distance: shown.distance } : {}),
+      ...(timezone ? { timezone } : {}),
     }, auth);
   } catch (error) {
     if (session.unitsSent === sent) session.unitsSent = null;
     throw error;
+  }
+  if (timezone && !auth.signal?.aborted) {
+    session.zoneTold = timezone;
+    noteToldZone(auth.userId, timezone);
   }
   // Kept: should another device change them, the next difference read here is sent again.
   if (session.unitsSent === sent && answer.clock === shown.clock && answer.distance === shown.distance) session.unitsSent = null;

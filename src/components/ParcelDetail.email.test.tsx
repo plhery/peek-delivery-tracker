@@ -223,9 +223,7 @@ describe('the email offer on a delivered parcel', () => {
   it('turns the email on and leaves a line in its place', async () => {
     const { user, auth } = await open(never);
     await user.click(within(offer()!).getByRole('button', { name: 'Turn on' }));
-    expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({
-      emailOnDelivery: true, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    }, auth);
+    expect(saveNotificationPreferences).toHaveBeenCalledExactlyOnceWith({ emailOnDelivery: true }, auth);
     expect(await screen.findByText('Email is on. You can change it in Settings › Notifications.', { selector: '[role="status"]' })).toBeVisible();
     expect(offer()).toBeNull();
     expect(mocks.track).toHaveBeenCalledWith('email-offer-accept', 'success');

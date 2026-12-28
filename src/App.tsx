@@ -266,11 +266,18 @@ export default function App({
     if (mode === 'api' && apiAuth) void loadNotificationPreferences(apiAuth, { once: true }).catch(() => undefined);
   }, [mode, apiAuth]);
 
-  // The delivery email writes a time and a distance as the app does: the app last opened tells the account how.
+  // The delivery email writes a time and a distance as the app does, on the clock of where the reader is: the app last
+  // opened tells the account how, and its time zone once that changed.
   const preferences = useNotificationPreferences(mode === 'api' ? apiAuth : undefined);
   useEffect(() => {
     if (mode !== 'api' || !apiAuth || !preferences) return;
-    void saveShownUnits({ clock: use24HourTime ? '24' : '12', distance: distanceUnit }, apiAuth).catch(() => undefined);
+    const tell = () => {
+      if (document.visibilityState === 'visible') void saveShownUnits({ clock: use24HourTime ? '24' : '12', distance: distanceUnit }, apiAuth).catch(() => undefined);
+    };
+    tell();
+    // Whoever comes back to the page may be in another time zone since.
+    document.addEventListener('visibilitychange', tell);
+    return () => document.removeEventListener('visibilitychange', tell);
   }, [mode, apiAuth, preferences, use24HourTime, distanceUnit]);
 
   // The account's choices to mark new updates and to show Peek AI reach this browser with that read, not when Settings

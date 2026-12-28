@@ -5,6 +5,7 @@ import { ApiAuthenticationError, authenticatedFetch, type ApiAuth } from '../lib
 import { CLIENT_INPUTS } from '../lib/clientInputs';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
+import { noteToldZone } from '../lib/toldZone';
 import { announcedMaintenance, deviceOnline, noAnswerAtAll, ServerDownError, serverDown, unanswered } from '../lib/maintenance';
 import type {
   ApiAddPackageFileResponse,
@@ -62,7 +63,9 @@ export function browserStorage(): Storage | null {
   }
 }
 
+/** At the end of a sign-in: what this browser kept of the account's list, and the time zone it gave the account. */
 export function clearApiCache(storage: Storage | null, userId: string): void {
+  noteToldZone(userId, null);
   if (!storage) return;
   try {
     for (const key of [API_CACHE_KEY, `${API_CACHE_KEY}.${userId}`]) {

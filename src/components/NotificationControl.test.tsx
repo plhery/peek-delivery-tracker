@@ -257,7 +257,6 @@ describe('NotificationControl', () => {
       ],
       quietHoursStart: null,
       quietHoursEnd: null,
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     }, apiAuth);
     expect(await screen.findByText('Preferences saved')).toBeInTheDocument();
   });

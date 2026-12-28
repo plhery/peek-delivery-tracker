@@ -863,6 +863,22 @@ export function codeFollowsOtherLabel(text: string, normalized: string): boolean
   return false;
 }
 
+/** A tracking number's own label: one that says tracking (TRACKING_LABEL), or "Sendungsnummer" and its like (TRACKING_NUMBER_WORDS). */
+const SURE_LABEL = new RegExp(`${TRACKING_LABEL.source}|${TRACKING_NUMBER_WORDS}`, 'iu');
+
+/**
+ * Whether a text gives a number as its order's or its customer's (`codeFollowsOtherLabel`) and only a word for a shipment
+ * or a parcel labels it elsewhere, as a shop's subject does: "Shipment W4820175936" over "Order number: W4820175936". A
+ * tracking number's own label (SURE_LABEL), wherever it stands, is believed.
+ */
+export function shipmentWordsOrderNumber(text: string, normalized: string): boolean {
+  if (!codeFollowsOtherLabel(text, normalized)) return false;
+  for (const { match, before } of labelReads(text)) {
+    if (normalizeTrackingNumber(match.trackingNumber) === normalized && SURE_LABEL.test(before.slice(-LABEL_REACH).replace(PHRASE_BREAK, ''))) return false;
+  }
+  return true;
+}
+
 /**
  * How far a text is read beyond an email's, when someone chose to send it, as an assistant does. `sent` takes a
  * number the text labels, or the one the whole text is, though its shape fits no carrier, as the Add sheet takes

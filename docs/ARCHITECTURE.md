@@ -690,7 +690,8 @@ Key server modules:
     label that names a carrier or a brand ("DPD tracking number:", "FedEx:") names the one of
     them the number fits, or the one its shape prefers. A shop's email that labels a number of eight characters or
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
-    or order number is that short. A line or a sentence that names the carrier ("Transporteur : Mondial Relay", "Carrier:
+    or order number is that short. A number it also gives as its order's is none when only a word for a shipment stands
+    before it elsewhere ("Your shipment W4820175936" in the subject). A line or a sentence that names the carrier ("Transporteur : Mondial Relay", "Carrier:
     DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
     and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number of
     letters and digits right after a carrier's name ("View details on Speedaf PK482917305164") is read without a label

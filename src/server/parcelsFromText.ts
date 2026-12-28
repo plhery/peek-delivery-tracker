@@ -5,7 +5,7 @@ import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, requi
 import { countryOfPostcode, initialPostcodeCountry, sentPostcodeCountry } from '../lib/postcodeCountry';
 import {
   carrierNumberInText, certainNumbers, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText,
-  linkedNumbersOnce, nonTrackingShape, numberAlone, wholeOfHalves,
+  linkedNumbersOnce, nonTrackingShape, numberAlone, shipmentWordsOrderNumber, wholeOfHalves,
   type LabelledCode, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
@@ -122,7 +122,8 @@ function underLastColumn(header: string, row: string): string {
  * though no carrier is known to write numbers so (`numbersOfNamedCarrier`).
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
- * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
+ * as short as an order's names one of the couriers it fits (`unnamedShortNumber`), and the number it calls its order's is
+ * none though a shipment's word stands before it too (`shipmentWordsOrderNumber`).
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
   const read = readPart(text);
@@ -130,7 +131,8 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   const named = new Set(certain.map(({ normalized }) => normalized));
   const joined = labelsJoined(read);
   const labelled = labelledNumbersInText(joined, trust)
-    .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));
+    .filter((number) => trust || carriers.length
+      || !(unnamedShortNumber(number, read) || shipmentWordsOrderNumber(joined, number.normalized)));
   const numbers = [...certain];
   for (const number of [...carriers.length ? [] : numbersAfterNames(joined), ...labelled]) {
     if (named.has(number.normalized)) continue;

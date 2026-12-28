@@ -56,6 +56,24 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Shipment Number: 4829173651')).toEqual(['4829173651 unknown']);
   });
 
+  it('adds no order\'s number of a shop\'s email that a word for a shipment stands before too', () => {
+    const ORDER = 'W4820175936';
+    expect(read(`Notificación de envío ${ORDER}\n\nNúmero de pedido: ${ORDER}`)).toEqual([]);
+    expect(read(`Votre envoi ${ORDER}\nCommande n° ${ORDER}`)).toEqual([]);
+    expect(read(`Your shipment ${ORDER}\n\nOrder number\n${ORDER}`)).toEqual([]);
+    // Without an order's label, or with another number after it, a shipment's word is enough.
+    expect(read(`Notificación de envío ${ORDER}`)).toEqual([`${ORDER} unknown`]);
+    expect(read(`Notificación de envío ${ORDER}\nNúmero de pedido: 60718293`)).toEqual([`${ORDER} unknown`]);
+    // A tracking number's own label is believed, before or after the shipment's word.
+    expect(read(`Your shipment ${ORDER}\nTracking number: ${ORDER}\nOrder number: ${ORDER}`)).toEqual([`${ORDER} unknown`]);
+    expect(read(`Order number: ${ORDER}\nTracking number: ${ORDER}\nYour shipment ${ORDER}`)).toEqual([`${ORDER} unknown`]);
+    expect(read(`Sendungsnummer: ${ORDER}\nBestellnummer: ${ORDER}`)).toEqual([`${ORDER} unknown`]);
+    // The email's real tracking number is still read.
+    expect(read(`Notificación de envío ${ORDER}\nNúmero de pedido: ${ORDER}\nNúmero de seguimiento: 4829173651`)).toEqual(['4829173651 unknown']);
+    // A text someone chose to send is read as before.
+    expect(read(`Your shipment ${ORDER}\nOrder number: ${ORDER}`, [], 'sent')).toEqual([`${ORDER} unknown`]);
+  });
+
   it('names the carrier a seller\'s line names, among those a number\'s shape fits', () => {
     const notice = (carrier: string) => `Suivi colis\nTransporteur : ${carrier}\nNuméro de suivi : 48371926\nNom du client : Alex Example`;
     expect(read(notice('Mondial Relay - Point Relais'))).toEqual(['48371926 mondial-relay']);

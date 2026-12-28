@@ -636,7 +636,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     scheduledSyncOverdue: new Gauge({
       name: 'scheduled_sync_overdue_seconds',
-      help: 'How long the longest-waiting parcel the latest scheduled run found due had been due, to the minute, by whose: account, lookup, or unfollowed lookup; 0 when none was. Those a carrier\'s limits held back count in scheduled_sync_held_overdue_seconds.',
+      help: 'How long the longest-waiting parcel the latest scheduled run found due had been due, to the minute, by whose: account, lookup, or unfollowed lookup; 0 when none was, no value at the first run since a server\'s start that could list them. Those a carrier\'s limits held back count in scheduled_sync_held_overdue_seconds.',
       labelNames: ['kind'] as const,
       registers: [registry],
       collect: () => dropStaleBacklog(),
@@ -1353,21 +1353,26 @@ function dropStaleBacklog(now = Date.now()): void {
   }
 }
 
-/** At its start, the scheduled run's due parcels of one kind, and how long the longest-waiting of them has been due. */
-/** `null` when the run could not list them: the kind shows no value rather than an empty backlog. */
-export function recordScheduledBacklog(kind: 'account' | 'lookup' | 'unfollowed', due: number | null, overdueMs = 0): void {
+/**
+ * At its start, the scheduled run's due parcels of one kind, and how long the longest-waiting of them has been due.
+ * `null` when the run could not list them: the kind shows no value rather than an empty backlog. A wait of `null` is
+ * unknown (measureOverdue): the kind shows none.
+ */
+export function recordScheduledBacklog(kind: 'account' | 'lookup' | 'unfollowed', due: number | null, overdueMs: number | null = 0): void {
   if (due === null) {
     forgetBacklog(kind);
     return;
   }
   runtime.scheduledSyncDue.set({ kind }, due);
-  runtime.scheduledSyncOverdue.set({ kind }, Math.round(overdueMs / 1_000));
+  if (overdueMs === null) runtime.scheduledSyncOverdue.remove({ kind });
+  else runtime.scheduledSyncOverdue.set({ kind }, Math.round(overdueMs / 1_000));
   runtime.backlogReadAt.set(kind, Date.now());
 }
 
 /**
  * At its start, by carrier, how long the longest-waiting of the scheduled run's due parcels that the carrier's limits
- * held back has been due (carrierLimits.ts). `null` when the run could not list them all: no carrier shows a value.
+ * held back has been due (carrierLimits.ts). `null` when the run could not list the followed lookups, or was the
+ * first to since the server's start: no carrier shows a value.
  */
 export function recordScheduledHeldBack(overdueMs: ReadonlyMap<string, number> | null): void {
   forgetBacklog(HELD_BACK);

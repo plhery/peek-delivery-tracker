@@ -338,6 +338,12 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('scheduled_sync_due{kind="lookup"} 42');
     expect(text).toContain('scheduled_sync_overdue_seconds{kind="lookup"} 10830');
     expect(text).toContain('scheduled_sync_overdue_seconds{kind="account"} 0');
+    // A server's first run knows how many are due, not since when.
+    metrics.recordScheduledBacklog('account', 7, null);
+    const first = await metrics.metricsText();
+    expect(first).toContain('scheduled_sync_due{kind="account"} 7');
+    expect(first).not.toContain('scheduled_sync_overdue_seconds{kind="account"}');
+    metrics.recordScheduledBacklog('account', 0, 0);
     // A run that could not list the lookups knows nothing of them.
     metrics.recordScheduledBacklog('lookup', null);
     const unknown = await metrics.metricsText();
@@ -351,7 +357,7 @@ describe('prometheus carrier metrics', () => {
     expect(await metrics.metricsText()).toContain('scheduled_sync_held_overdue_seconds{carrier="correios-br"} 4860');
     metrics.recordScheduledHeldBack(new Map());
     expect(await metrics.metricsText()).not.toContain('scheduled_sync_held_overdue_seconds{');
-    // A run that could not list every parcel knows no carrier's.
+    // A run that could not list the followed lookups knows no carrier's.
     metrics.recordScheduledHeldBack(new Map([['correios-br', 60_000]]));
     metrics.recordScheduledHeldBack(null);
     expect(await metrics.metricsText()).not.toContain('scheduled_sync_held_overdue_seconds{');

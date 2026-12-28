@@ -171969,7 +171969,7 @@
           },
           "wording_language": {
             "type": "string",
-            "description": "The language a carrier's description is plainly in, as the apps name languages, such as en or zh. Set on a scan without a template, and absent when the words don't show one language: a place or a name alone, a code, a line in two languages. When it is another than the reader's and the apps show the description as it is, they name the scan's stage in the reader's language above it, once for scans of one stage that follow each other in a day."
+            "description": "The language a carrier's description is plainly in, as the apps name languages, such as en or zh. Set on a scan without a template, and absent when the words don't show one language (a place or a name alone, a code, a line in two languages) and on a notice that keeps the stage of the scan before it. When it is another than the reader's and the apps show the description as it is, they name the scan's stage in the reader's language above it, once for scans of one stage that follow each other in a day."
           },
           "written_place": {
             "$ref": "#/components/schemas/WrittenPlace",

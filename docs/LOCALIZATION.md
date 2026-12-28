@@ -34,7 +34,8 @@ translating the rest.
 - Above such a description in another language than the reader's, the history names the scan's step in theirs ("In
   transit"). The server says which language the carrier's words are in (`wording_language`, from
   [`wordingLanguage.ts`](../src/server/wordingLanguage.ts)): by the script, or by the small words that only one language
-  has. It says none for words it can't tell, such as a place, a code or a line in two languages, and those stand alone.
+  has. It says none for words it can't tell, such as a place, a code or a line in two languages, nor for a notice that
+  keeps the step of the scan before it, and those stand alone.
   A step that the line above already says isn't said again, and a shared link that replaces a scan's words drops their
   language with them (`stepsAbove` in [`scanWording.ts`](../src/lib/scanWording.ts), `ParcelDetailView.swift` and
   `ParcelDetailView.kt`).

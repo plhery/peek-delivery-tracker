@@ -97,6 +97,9 @@ async function configuredClient(config: AuthConfig, storage: SessionStorage | nu
 /** How long a session's token outlives signing out, for the request that says so to the server. */
 const LAST_REQUEST_MS = 3_000;
 
+/** Refusals of a refresh that no later one gets past: the session is gone, or its account, as when deleted elsewhere. */
+const SESSION_GONE = new Set<unknown>(['refresh_token_not_found', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned']);
+
 /** A page opened by a sign-in link or an OAuth return, which the SDK exchanges for a session. */
 function signInRedirect(): boolean {
   return typeof window !== 'undefined' && (/[?&](code|error)=/.test(window.location.search)
@@ -388,16 +391,22 @@ export function AuthProvider({
     state.signal.throwIfAborted();
     if (!configured || !userId) return null;
     const { auth } = arrived.current ?? await requestClient();
+    const asked = savedSession(storage)?.refresh_token;
     const { data, error } = refresh
       ? await auth.refreshSession()
       : await auth.getSession();
     state.signal.throwIfAborted();
-    if (error) throw error;
+    if (error) {
+      // Asked after the server refused the token: with no other to be had, the caller ends the session. One signed in
+      // meanwhile, as in another tab, stands.
+      if (refresh && SESSION_GONE.has(error.code) && savedSession(storage)?.refresh_token === asked) return null;
+      throw error;
+    }
     if (data.session && data.session.user.id !== userId) {
       throw new DOMException('The signed-in account changed', 'AbortError');
     }
     return data.session?.access_token ?? null;
-  }, [configured, requestClient, userId, state.signal]);
+  }, [configured, requestClient, storage, userId, state.signal]);
 
   const value = useMemo(
     () => ({

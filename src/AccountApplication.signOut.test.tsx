@@ -66,6 +66,7 @@ async function signedIn() {
   };
   render(<AuthProvider config={null} client={{ auth } as unknown as { auth: GoTrueClient }}><ApiApplication /></AuthProvider>);
   await screen.findByRole('button', { name: 'Sign out' });
+  return auth;
 }
 
 it('removes the browser’s push registration from the account when signing out, though the session has ended', async () => {
@@ -98,6 +99,20 @@ it('says why and stops the account’s alerts here when the server refuses its s
   expect(removals()).toHaveLength(0);
   // The browser's subscription also carries the alerts it turned on for parcel links.
   expect(unsubscribe).not.toHaveBeenCalled();
+});
+
+it.each([
+  ['ends the account when its session can’t be renewed either, as one deleted on another device', { code: 'refresh_token_not_found', status: 400 }, true],
+  ['keeps the account when the renewal fails on the way', { status: 0 }, false],
+  ['keeps the account when another tab has renewed the session', { code: 'refresh_token_already_used', status: 400 }, false],
+])('%s', async (_case, error, ends) => {
+  exportStatus = 401;
+  const { refreshSession } = await signedIn();
+  refreshSession.mockResolvedValue({ data: { session: null }, error: Object.assign(new Error('Invalid Refresh Token'), error) });
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Export' }));
+  await waitFor(() => expect(refreshSession).toHaveBeenCalledOnce());
+  await act(async () => { await new Promise((resolve) => { setTimeout(resolve, 20); }); });
+  expect(screen.queryByRole('button', { name: 'Sign out' }) === null).toBe(ends);
 });
 
 it.each([['a refusal of another kind', 403], ['too many requests', 429], ['a fault of the server', 503]])('keeps the account and its alerts after %s', async (_case, status) => {

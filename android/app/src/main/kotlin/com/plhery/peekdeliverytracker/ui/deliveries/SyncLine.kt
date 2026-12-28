@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.currentRecomposeScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,6 +20,9 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -32,18 +37,20 @@ import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import kotlinx.coroutines.delay
 
 /**
  * `syncStatus` (B-S08): when the carrier was last asked and last said something, as the web says them, 3 apart, in
  * caption medium in the opaque secondary grey: when the next check comes, in caption regular, as the iPhone's format
  * style writes a date with its time ([com.plhery.peekdeliverytracker.core.Localizer.abbreviatedDateTime]) on the app's
  * clock, while the parcel isn't archived; how long ago the carrier was last asked; and how long ago its latest scan
- * was, but a pending one. The times are those of when the page was drawn, as the iPhone's are. Then, 7 after them and
- * centred on them, the refresh where `onRefresh` is given ([RefreshButton]), waiting while `working`. The refresh keeps
- * its 26 and the lines wrap in what is left, as SwiftUI sizes the fixed button first, at the largest text or in a
- * narrow column. Nothing where there is nothing to say, so the page leaves no gap for it. TalkBack reads the lines
- * before the refresh, as VoiceOver reads them in the order they are written. `noAnswer`, that the carrier didn't answer
- * the check on opening ([com.plhery.peekdeliverytracker.core.ParcelCheck.Failed]), comes first, in the warning orange.
+ * was, but a pending one. The ages follow the clock while the page shows: drawn again as the app comes back, and each
+ * minute. Then, 7 after them and centred on them, the refresh where `onRefresh` is given ([RefreshButton]), waiting
+ * while `working`. The refresh keeps its 26 and the lines wrap in what is left, as SwiftUI sizes the fixed button
+ * first, at the largest text or in a narrow column. Nothing where there is nothing to say, so the page leaves no gap
+ * for it. TalkBack reads the lines before the refresh, as VoiceOver reads them in the order they are written.
+ * `noAnswer`, that the carrier didn't answer the check on opening
+ * ([com.plhery.peekdeliverytracker.core.ParcelCheck.Failed]), comes first, in the warning orange.
  */
 @Composable
 internal fun SyncLine(
@@ -52,6 +59,16 @@ internal fun SyncLine(
     val localizer = LocalLocalizer.current
     LocalUse24HourTime.current
     val now = LocalNow.current()
+    val redraw = currentRecomposeScope
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                redraw.invalidate()
+                delay(60_000)
+            }
+        }
+    }
     val next = parcel.carrierData?.routing?.nextCheckAt?.let(DateParser::date)?.takeUnless { parcel.isArchived }
     val checked = parcel.answeredAt
     // How long since the carrier's latest scan: its owner's delivered mark is none ([carrierEvent]).

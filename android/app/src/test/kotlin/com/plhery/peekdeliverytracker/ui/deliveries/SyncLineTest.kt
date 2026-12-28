@@ -419,6 +419,32 @@ class SyncLineTest {
         assertArrayEquals("Upright once checked", rest, after)
     }
 
+    /** A page left open: its ages follow the clock each minute, though the parcel is the one it was. */
+    @Test
+    fun theAgesFollowTheClockWhileThePageStaysOpen() {
+        var clock = CAPTURED
+        source = FakeDeliveries(demo(), AuthenticationState.Demo)
+        compose.waitsForMaps()
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = AuthenticationState.Demo, source = source, now = { clock })
+            }
+        }
+        compose.waitForIdle()
+        open()
+        val synced = parcel().lastSyncedAt!!
+        val update = parcel().currentEvent!!
+        fun ages() = listOf("Last checked: ${localizer.relativeTime(synced, clock)}", "Last shipment update: ${localizer.relativeTime(update, clock)}")
+        val before = ages()
+        assertEquals(before, lines())
+
+        clock = CAPTURED.plus(Duration.ofHours(3))
+        compose.mainClock.advanceTimeBy(60_000)
+        compose.waitForIdle()
+        assertFalse(before == ages())
+        assertEquals(ages(), lines())
+    }
+
     @Test
     fun underReduceMotionTheArrowPulsesInsteadOfTurning() {
         // Faded to a third 0.75 s on, and back after 1.5 s: four pulses take 6 s, a whole number of frames.

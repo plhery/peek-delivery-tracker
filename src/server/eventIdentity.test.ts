@@ -1844,6 +1844,42 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(kept.reused.size + kept.absorbed.size).toBe(0);
   });
 
+  it('stores a carrier\'s bare scan where the page leaves its fuller copy out beside another of the carrier\'s scans', () => {
+    // The carrier tells the delivery and the signature in one second, the signature without its place.
+    const at = '2026-12-24T10:15:40.000Z';
+    const signed = scan('ups:signed', at, 'Signed for', 'delivered');
+    const delivered = { ...scan('ups:delivered', at, 'Delivered', 'delivered'), location: 'Example Town' };
+    const copy = { ...row('unknown:delivered', at, 'Package delivered', 'delivered'), location: 'Example Town', universal_provider: 'Ship24' };
+    for (const answer of [[signed, delivered], [delivered, signed]]) {
+      const shared = sharedScans(answer, [copy]);
+      expect(pairs(shared.reused)).toEqual([[answer[0]!.provider_event_id, 'unknown:delivered']]);
+      expect(shared.skipped.size + shared.absorbed.size).toBe(0);
+    }
+    // A copy in the bare scan's words, beside a notice later in the minute or one stored already.
+    const notice = scan('ups:notice', '2026-12-24T10:15:58.000Z', 'The sender was told', 'delivered');
+    const worded = { ...copy, description: 'Signed for' };
+    for (const [answer, stored] of [[[signed, notice], [worded]],
+      [[signed], [worded, row('ups:notice', notice.occurred_at, notice.description, 'delivered')]]] as const) {
+      const shared = sharedScans(answer, stored);
+      expect(pairs(shared.reused)).toEqual([['ups:signed', 'unknown:delivered']]);
+      expect(shared.skipped.size).toBe(0);
+    }
+    // A scan of its stage minutes away hides the copy too, and the scan that takes that copy over hides the next one.
+    const [sorted, left, sent] = ['Sorted', 'Left the depot', 'Sent on'].map((words, index) => (
+      scan(`ups:${index}`, `2026-12-24T09:${10 + index * 12}:07.000Z`, words, 'in_transit')));
+    const towns = [left!, sent!].map((event, index) => ({ ...copy, ...event, provider_event_id: `unknown:${index}`, location: 'Example Town' }));
+    const chain = sharedScans([sent!, left!, sorted!], towns);
+    expect(pairs(chain.reused)).toEqual([['ups:1', 'unknown:0'], ['ups:2', 'unknown:1']]);
+    expect(chain.skipped.size).toBe(0);
+    // Beside a scan of another stage minutes away, or another bare scan whose own copy stands, the copy keeps its row and its town.
+    const later = { ...notice, occurred_at: '2026-12-24T10:16:02.000Z', stage: 'in_transit' };
+    expect(pairs(sharedScans([signed, later], [worded]).skipped)).toEqual([['ups:signed', 'unknown:delivered']]);
+    const round = scan('ups:round', at, 'On its round', 'out_for_delivery');
+    const both = sharedScans([round, signed], [copy, { ...copy, provider_event_id: 'unknown:round', description: 'With the courier', stage: 'out_for_delivery' }]);
+    expect(pairs(both.skipped)).toEqual([['ups:round', 'unknown:round'], ['ups:signed', 'unknown:delivered']]);
+    expect(both.reused.size).toBe(0);
+  });
+
   it('matches a provider\'s copy to the minute that names the carrier\'s place in another language, whichever arrives first', () => {
     // Poczta Polska keeps seconds and words its scans in Polish; Ordertracker keeps the minute and translates both.
     const own = { ...row('poczta-polska:sent', '2026-10-24T00:58:46+00:00', 'Wysłano z Polski', 'in_transit'), location: 'Sortownia Warszawa' };

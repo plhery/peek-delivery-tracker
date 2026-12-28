@@ -7,6 +7,7 @@ import { CARRIER_DEFINITIONS, CarrierError, ChallengeError } from 'universal-par
 import { REGISTRY } from 'universal-parcel-scraper/node';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { idlePollDelay, secondsUntilNextSync, syncWindowStart, workerPollDelay } from './background';
+import { providerCopies } from './providerCopies';
 import { deployedVersion } from './reviewQueues';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
 import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, type WaitingReleaseCheck } from './supabase';
@@ -14601,6 +14602,32 @@ describe('scans a carrier and a universal provider both report', () => {
     // GOFO's scan takes over the provider's row, which its history then holds.
     await sync('out_for_delivery');
     expect(history().direct_history).toEqual({ from: '2026-01-02T12:30:00.000Z', to: '2026-01-04T21:58:30.000Z', held: [copy(out)] });
+  });
+
+  it('shows GOFO\'s bare scan beside its other scan of the minute, once a provider\'s copy with the town was stored', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const store = eventStore();
+    const client = { ...store.client,
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-01-05T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const told: Scan = { ...out, time: '2026-01-04T12:59:03Z', description: 'The courier has the parcel' };
+    const bare: Scan = { ...out, location: undefined };
+    const notice: Scan = { time: '2026-01-04T07:59:41-05:00', description: 'The recipient was told of the delivery', stage: 'out_for_delivery' };
+    const adapter = {
+      fetch: vi.fn().mockRejectedValueOnce(new Error('GOFO tracking endpoint is unavailable')).mockResolvedValue(result([notice, bare, label])),
+      fetchUniversal: vi.fn().mockResolvedValue({ ...result([told]), tracking_provider: 'Ship24' }),
+    };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, now);
+    await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() });
+    const row = providerEventId('unknown', told.time, told.location!, told.description);
+    expect([...store.rows.keys()]).toEqual([row]);
+    await service.syncPackage({ ...parcel, current_stage: 'out_for_delivery', [STORED_EVENT_IDENTITIES]: store.identities() });
+    expect([...store.rows.keys()].sort()).toEqual([own(label), own(notice), row].sort());
+    expect(store.rows.get(row)).toMatchObject({ description: bare.description });
+    const { direct_history: history } = (client.updatePackage.mock.calls.at(-1)?.[1] as JsonObject).carrier_data as JsonObject;
+    expect(providerCopies({ tracking_events: [...store.rows.values()],
+      carrier_data: { routing: { confirmed_carrier: 'gofo' }, direct_history: history } }).size).toBe(0);
   });
 
   it('lets GOFO read its delivery again once its scan took over the provider\'s row', async () => {

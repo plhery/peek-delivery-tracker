@@ -88,6 +88,7 @@ import { carrierIdFromName, eventTimestamp, sameInstantIdentityPolicy, statusMap
 import type { CarrierResult } from 'universal-parcel-scraper';
 import { carrierHomeZone, locatePlace } from 'universal-parcel-scraper/places';
 import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { repeatsScan } from './providerCopies';
 import { remembered } from './remembered';
 import { isRecord, type JsonObject } from './types';
 
@@ -1644,8 +1645,8 @@ function addsToWording(longer: string, shorter: string): boolean {
  *
  * A carrier's scan takes over the universal row it matches, unless the row is a provider's copy in the scan's minute,
  * second or instant that names the town the scan does not, in its stage (`fullerCopy`): the copy keeps its row, and
- * the scan is left out. A universal scan
- * that matches any row is left out, unless it states the offset of a carrier's
+ * the scan is left out, unless the page would leave that copy out beside another of
+ * the carrier's scans (`repeatsScan`). A universal scan that matches any row is left out, unless it states the offset of a carrier's
  * row whose zone the scraper deduced, at the row's wall clock: it takes the row
  * over, and the carrier's scan keeps that offset (`withStatedClocks`). A universal scan whose own identity
  * is stored at another instant is left out too: a carrier's scan has taken that row over and corrected
@@ -1932,6 +1933,24 @@ export function sharedScans(
       )));
     }
     for (const row of copied) shared.absorbed.add(identity(row));
+  }
+  // A page leaves a provider's copy out beside a carrier's scan it seems to repeat (`providerCopies`): a copy left to
+  // tell a bare scan would go unseen beside another scan of the carrier's, and the bare scan with it. That scan takes
+  // the copy's row over instead, and a copy left beside it may then go the same way.
+  let standing = events.filter((event) => sourceOf(identity(event)) !== UNIVERSAL && shared.skipped.has(identity(event)));
+  if (standing.length) {
+    const told = [...stored, ...events].filter((row) => heldByCarrier(row) && !observedOnly(row)
+      && !shared.skipped.has(identity(row)) && !shared.absorbed.has(identity(row)));
+    for (const scan of told) {
+      standing = standing.filter((event) => {
+        const rowId = shared.skipped.get(identity(event))!;
+        if (!repeatsScan(storedById.get(rowId)!, scan)) return true;
+        shared.skipped.delete(identity(event));
+        shared.reused.set(identity(event), rowId);
+        told.push(event);
+        return false;
+      });
+    }
   }
   // A copy of a scan a carrier holds stays out, so the copies it absorbed do not come back.
   const held = stored.filter((row) => heldByCarrier(row) && !observedOnly(row));

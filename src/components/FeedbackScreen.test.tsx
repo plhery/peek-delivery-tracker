@@ -93,3 +93,27 @@ it('changes to another language and back, and keeps its few words to itself', as
   // Another screen of the same page still gets the whole language.
   expect((await loadMessages('de'))['app.emptyTitle']).toBe(de['app.emptyTitle']);
 });
+
+it('asks for the page that was wanted again from the offline page, and for home from the offline page’s own address', async () => {
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+  const { FeedbackScreen } = await import('./FeedbackScreen');
+  const reload = vi.fn();
+  const at = (pathname: string) => vi.stubGlobal('location', { ...window.location, pathname, reload });
+  const press = () => {
+    const again = screen.getByRole('link', { name: en['app.tryAgain'] });
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    // The browser would follow the link: nothing here can.
+    const followed = vi.fn((event: Event) => { const kept = event.defaultPrevented; event.preventDefault(); return !kept; });
+    document.addEventListener('click', followed, { once: true });
+    act(() => { again.dispatchEvent(click); });
+    return followed.mock.results[0]?.value as boolean;
+  };
+  at('/p/k7Qm2xHd9RtW');
+  render(<FeedbackScreen title="offline.title" description="offline.description" />);
+  expect(press()).toBe(false);
+  expect(reload).toHaveBeenCalledOnce();
+  at('/~offline');
+  expect(press()).toBe(true);
+  expect(reload).toHaveBeenCalledOnce();
+  expect(screen.getByRole('link', { name: en['app.tryAgain'] })).toHaveAttribute('href', '/');
+});

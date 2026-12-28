@@ -5,6 +5,7 @@ import { AppearanceProvider } from '../lib/appearance';
 import { ENGLISH_FEEDBACK_WORDS } from '../lib/feedbackWords';
 import { healthSaysDown } from '../lib/maintenance';
 import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
+import { followInPlace } from '../peek/landing/links';
 import { ParcelArt } from './Pip';
 import { PeekLockup } from './PeekMark';
 
@@ -51,9 +52,13 @@ function FeedbackContent({ title, description, retry }: FeedbackProps) {
       {retry ? <button type="button" className="button button--primary" onClick={retry}>{t('app.tryAgain')}</button>
         // A page the server could not answer for maintenance is asked for again as it is.
         : title === 'maintenance.title' ? <button type="button" className="button button--primary" onClick={() => window.location.reload()}>{t('app.tryAgain')}</button>
-        // A document navigation also retries connectivity from the offline fallback.
+        // A document navigation also retries connectivity from the offline fallback. It stands at the address asked for
+        // where the worker keeps no copy, such as a parcel's or an invitation's, which is asked for again; from other pages
+        // the worker redirects to the fallback's own.
         // eslint-disable-next-line @next/next/no-html-link-for-pages
-        : <a className="button button--primary" href="/">{t(title === 'offline.title' ? 'app.tryAgain' : 'web.backHome')}</a>}
+        : <a className="button button--primary" href="/" onClick={(event) => {
+          if (title === 'offline.title' && window.location.pathname !== '/~offline') followInPlace(event, () => window.location.reload());
+        }}>{t(title === 'offline.title' ? 'app.tryAgain' : 'web.backHome')}</a>}
     </section>
   </main>;
 }

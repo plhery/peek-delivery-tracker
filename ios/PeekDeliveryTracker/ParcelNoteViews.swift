@@ -1,3 +1,4 @@
+import Network
 import PhotosUI
 import QuickLook
 import SwiftUI
@@ -94,6 +95,11 @@ final class ParcelNoteModel: ObservableObject {
         let finish: () -> Void
     }
 
+    /// Returns once this device is online: tests say when.
+    var online: () async -> Void = { for await path in NWPathMonitor() where path.status == .satisfied { return } }
+    /// Before a file that waited for the line goes again, longer each time: a network may refuse this app alone.
+    var pause = Duration.seconds(2)
+    private var resending = false
     private var chosen: [Int: Chosen] = [:]
     private var waiting: Waiting?
     private var serial = 0
@@ -251,7 +257,25 @@ final class ParcelNoteModel: ObservableObject {
                     return
                 }
                 self.fail(key, error)
+                if self.uploads.contains(where: { $0.problem == .offline }) { self.sendOnceOnline(to: parcel, in: store) }
             }
+        }
+    }
+
+    /// Back online, the files that waited for a connection go, though the page was left since: this holds the model
+    /// until they are sent. Not for a parcel no longer in the list, as in another account.
+    private func sendOnceOnline(to parcel: Parcel, in store: ParcelStore) {
+        guard !resending else { return }
+        resending = true
+        Task {
+            await online()
+            try? await Task.sleep(for: pause)
+            pause = min(pause * 2, .seconds(60))
+            resending = false
+            guard store.parcels.contains(where: { $0.id == parcel.id }) else { return }
+            let waited = uploads.filter { $0.problem == .offline }.map(\.id)
+            for key in waited { send(key, to: parcel, in: store) }
+            for task in waited.compactMap({ chosen[$0]?.task }) { await task.value }
         }
     }
 

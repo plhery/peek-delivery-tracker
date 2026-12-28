@@ -5213,6 +5213,52 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertFalse(NoteFileProblem.accountFull.retriable)
     }
 
+    /// A file added without a line goes by itself once the device is back online, though its page was left since.
+    func testAFileAddedOfflineGoesOnceTheDeviceIsBackOnline() async throws {
+        let (store, session, _, _) = try signingIn([], into: AccountRoom(0))
+        defer { PostcodeTestURLProtocol.offline = false; session.forceSignOut() }
+        let id = UUID(), fileID = UUID()
+        let file = PackageFile(id: fileID, name: "Receipt.pdf", contentType: .applicationPdf, size: 20, createdAt: "2026-11-26T08:00:00Z",
+                               url: "/api/files/\(fileID.uuidString)?v=full&e=1&s=x", expiresAt: "2099-01-01T00:00:00Z")
+        let row = Parcel(id: id, trackingNumber: "TESTPARCEL1230", label: "Records", carrier: .dhl, createdAt: "2026-11-26T08:00:00Z",
+                         syncStatus: .ok, notificationsMuted: false)
+        let answer = PostcodeTestURLProtocol.handler
+        let sent = Calls()
+        PostcodeTestURLProtocol.handler = { request in
+            switch (request.httpMethod ?? "", request.url?.path ?? "") {
+            case ("GET", "/api/packages"):
+                return (200, (try? JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [row]))) ?? Data())
+            case ("POST", "/api/packages/\(id.uuidString)/files"):
+                sent.add("POST")
+                var filed = row
+                filed.files = [file]
+                return (201, (try? JSONEncoder.deliveryTracker.encode(AddPackageFileResponse(file: file, package: filed))) ?? Data())
+            default:
+                return answer?(request) ?? (404, Data())
+            }
+        }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        await store.load(showSpinner: false)
+
+        let (line, back) = AsyncStream.makeStream(of: Void.self)
+        var model: ParcelNoteModel? = ParcelNoteModel()
+        model?.online = { for await _ in line { return } }
+        model?.pause = .zero
+        PostcodeTestURLProtocol.offline = true
+        model?.add([pick("Receipt.pdf", Data("%PDF-1.4\nreceipt\n".utf8))], to: row, in: store)
+        for _ in 0..<200 where model?.uploads.first?.problem == nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(model?.uploads.first?.problem, .offline)
+
+        weak let left = model
+        model = nil
+        PostcodeTestURLProtocol.offline = false
+        XCTAssertEqual(sent.all, [])
+        back.yield()
+        try await settled { store.parcels.first?.files?.map(\.name) == ["Receipt.pdf"] }
+        XCTAssertEqual(sent.all, ["POST"])
+        try await settled { left == nil }
+    }
+
     // MARK: - A guest's orders without a number
 
     /// A guest keeps orders on this iPhone as an account keeps its own, named as the web's front door names one, and
@@ -6263,6 +6309,8 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var later: ((URLRequest, @escaping () -> Void) -> Bool)?
     /// True for a request whose connection is lost before an answer.
     nonisolated(unsafe) static var unanswered: ((URLRequest) -> Bool)?
+    /// The device has no line: every request fails at once.
+    nonisolated(unsafe) static var offline = false
 
     @MainActor static var configuration: AppConfiguration {
         AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://postcodes.test")!, supabaseURL: URL(string: "https://postcodes.test")!,
@@ -6298,8 +6346,8 @@ private final class PostcodeTestURLProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         if Self.held?(request) == true { return }
-        if Self.unanswered?(request) == true {
-            client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost))
+        if Self.offline || Self.unanswered?(request) == true {
+            client?.urlProtocol(self, didFailWithError: URLError(Self.offline ? .notConnectedToInternet : .networkConnectionLost))
             return
         }
         if Self.later?(request, { self.answer() }) == true { return }

@@ -12,6 +12,10 @@ import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
 import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -25,6 +29,7 @@ import org.junit.Test
  * Orders without a tracking number yet (the web's `parcelOrdersApi.ts` and `useParcelOrders`): the client's requests to
  * `/api/orders`, the number given through Add, and the store the list reads.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class ParcelOrdersTests {
     private val configuration = AppConfiguration(
         mode = AppConfiguration.Mode.Api, apiBaseUrl = "https://peek.example", supabaseUrl = "https://peek.example", supabasePublishableKey = "public",
@@ -253,10 +258,15 @@ class ParcelOrdersTests {
         /** What the service answers a kept order with where it keeps one already under the shop's number. */
         var already: ParcelOrder? = null
 
+        /** Holds the answer to a read, as it stood, until completed. */
+        var held: CompletableDeferred<Unit>? = null
+
         override suspend fun list(): List<ParcelOrder> {
             requests += "list"
+            val answer = orders
+            held?.await()
             failure?.let { throw it }
-            return orders
+            return answer
         }
 
         override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
@@ -343,6 +353,53 @@ class ParcelOrdersTests {
         client.failure = IllegalStateException("offline")
         store.read(reader)
         assertEquals(listOf(shoes), store.orders(reader))
+    }
+
+    /** An order kept while the first read is on its way stays, and the others come with the list's next read. */
+    @Test
+    fun anOrderKeptDuringTheFirstReadLeavesTheOthersToTheNext() = runTest {
+        for (lost in listOf(null, DeliveryApiError.InvalidResponse())) {
+            val client = FakeClient().apply {
+                orders = listOf(shoes)
+                held = CompletableDeferred()
+            }
+            val store = ParcelOrdersStore(client)
+            store.show(reader)
+            val first = launch { store.read(reader) }
+            runCurrent()
+            store.keep(reader, "Desk lamp")
+            client.failure = lost
+            checkNotNull(client.held).complete(Unit)
+            first.join()
+            assertEquals(listOf("Desk lamp"), store.orders(reader).map { it.label })
+            assertTrue(store.missed)
+
+            client.failure = null
+            store.read(reader)
+            assertEquals(listOf("Running shoes", "Desk lamp"), store.orders(reader).map { it.label })
+            assertEquals(false, store.missed)
+        }
+    }
+
+    /** A read that began before an order was renamed doesn't bring its old name back; what else it told comes with the next. */
+    @Test
+    fun aReadBegunBeforeARenameLeavesTheNewName() = runTest {
+        val client = FakeClient().apply { orders = listOf(shoes) }
+        val store = ParcelOrdersStore(client)
+        store.show(reader)
+        store.read(reader)
+        client.orders = listOf(shoes, lamp)
+        client.held = CompletableDeferred()
+        val before = launch { store.read(reader) }
+        runCurrent()
+        store.change(reader, shoes.id, "Trail shoes", null)
+        checkNotNull(client.held).complete(Unit)
+        before.join()
+        assertEquals(listOf("Trail shoes"), store.orders(reader).map { it.label })
+        assertTrue(store.missed)
+        client.orders = listOf(shoes.copy(label = "Trail shoes"), lamp)
+        store.read(reader)
+        assertEquals(listOf("Trail shoes", "Desk lamp"), store.orders(reader).map { it.label })
     }
 
     /** An account's orders are all there are once read, and stay so past a read that fails; before, one missing may just not be read yet. */

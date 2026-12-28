@@ -81,8 +81,8 @@ const val ORDER_ORDERED = "deliveries.order.ordered"
 
 /**
  * The orders the list shows for [session]: a signed-in account's, or a guest's on this phone; none for the demo. They
- * are read as the list opens and comes back to the foreground, and as a check of every parcel starts (a pull, the
- * button).
+ * are read as the list opens and comes back to the foreground, as a check of every parcel starts (a pull, the button),
+ * and, where that read failed, with the list's next one.
  */
 @Composable
 internal fun rememberParcelOrders(source: DeliveriesSource, session: AuthenticationState): List<ParcelOrder> {
@@ -95,6 +95,7 @@ internal fun rememberParcelOrders(source: DeliveriesSource, session: Authenticat
         if (owner == null) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             launch { source.refreshing.drop(1).filter { it }.collect { store.read(owner) } }
+            launch { source.listReadAt.drop(1).collect { if (store.missed) store.read(owner) } }
             store.read(owner)
         }
     }

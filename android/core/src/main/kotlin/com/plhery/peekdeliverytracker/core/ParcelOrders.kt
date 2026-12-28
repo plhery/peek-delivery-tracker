@@ -376,13 +376,19 @@ class ParcelOrdersStore(
     /** Bumped as the owner changes: work begun for one never finishes for another. */
     private var generation = 0
 
-    /** Bumped as each read begins: one that answers after a newer one began is set aside. */
+    /** Bumped as each read begins, and as an order joins or changes: a read begun before is set aside. */
     private var reads = 0
+
+    /** The last read of an account's orders failed, or was set aside: the list's next one brings them with it. */
+    @Volatile
+    var missed = false
+        private set
 
     /** The list shows [owner]'s orders: an account's none until read, a guest's as this phone keeps them; null for the demo. */
     fun show(owner: OrdersOwner?) {
         if (owner != null && shownState.value?.owner == owner) return
         generation += 1
+        missed = false
         gone.clear()
         undoState.value = null
         shownState.value = when (owner) {
@@ -409,9 +415,14 @@ class ParcelOrdersStore(
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
+            null
+        }
+        if (started != generation) return
+        if (next == null || read != reads) {
+            missed = true
             return
         }
-        if (started != generation || read != reads) return
+        missed = false
         shownState.value = Shown(owner, next.filter { it.id !in gone }, whole = true)
     }
 
@@ -444,6 +455,7 @@ class ParcelOrdersStore(
         val order = client.keep(label, shop)
         val shown = shownState.value
         if (started != generation || shown == null) return order
+        reads += 1
         shownState.value = shown.with(order)
         return order
     }
@@ -451,6 +463,7 @@ class ParcelOrdersStore(
     /** The orders the service kept for shop links [owner] waits for ([ShopWaitsStore.keep]): their cards join the list at once. */
     fun kept(owner: OrdersOwner.Account, orders: List<ParcelOrder>) {
         show(owner)
+        reads += 1
         shownState.value = orders.fold(shownState.value ?: return) { shown, order -> shown.with(order) }
     }
 
@@ -478,9 +491,7 @@ class ParcelOrdersStore(
         }
         val started = generation
         val changed = client.change(id, label, note)
-        val shown = shownState.value
-        if (started != generation || shown?.owner != owner) return
-        shownState.value = shown.copy(orders = shown.orders.map { if (it.id == id) changed else it })
+        if (started == generation) replace(owner, changed)
     }
 
     /**

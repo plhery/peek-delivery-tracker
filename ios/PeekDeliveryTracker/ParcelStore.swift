@@ -55,6 +55,8 @@ final class ParcelStore: ObservableObject {
     private var orderReads = 0
     /// The account's orders were read since it opened.
     private var ordersRead = false
+    /// The last read of the account's orders failed, or was set aside: the list's next one brings them with it.
+    private var ordersMissed = false
     /// The ids an account gave the orders it took from this iPhone, by their ids here: Add open for one as the guest signs
     /// in gives it its number all the same.
     private var movedOrders: [UUID: UUID] = [:]
@@ -415,6 +417,7 @@ final class ParcelStore: ObservableObject {
         shopWaits = .opening(demo: session.isDemo)
         orders = ordersOnDevice ? deviceOrders.load() : []
         ordersRead = false
+        ordersMissed = false
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
         // On screen without a check, its parcels show one the first read brings a moment later.
         if let saved { observeChecks(saved) }
@@ -922,8 +925,10 @@ final class ParcelStore: ObservableObject {
         let changes = orderChanges
         orderReads += 1
         let turn = orderReads
-        guard let read = try? await api.orders(), generation == session.generation, changes == orderChanges,
-              turn == orderReads else { return }
+        let answer = try? await api.orders()
+        guard generation == session.generation, turn == orderReads else { return }
+        ordersMissed = answer == nil || changes != orderChanges
+        guard let read = answer, changes == orderChanges else { return }
         ordersRead = true
         if orders != read { orders = read }
     }
@@ -1009,6 +1014,8 @@ final class ParcelStore: ObservableObject {
         do {
             let answered = try await api.archiveOrder(id: id)
             try session.checkGeneration(generation)
+            // A read that began meanwhile may not know it yet.
+            orderChanges += 1
             if let index = orders.firstIndex(where: { $0.id == id }) { orders[index] = answered }
         } catch {
             guard generation == session.generation else { throw error }
@@ -1057,6 +1064,10 @@ final class ParcelStore: ObservableObject {
         orders.removeAll { $0.id == id }
         do {
             try await api.removeOrder(id: id)
+            guard generation == session.generation else { return true }
+            // A read that began meanwhile may hold it still, or have brought it back.
+            orderChanges += 1
+            orders.removeAll { $0.id == id }
             return true
         } catch {
             guard generation == session.generation else { return false }
@@ -1170,6 +1181,7 @@ final class ParcelStore: ObservableObject {
             if let ownerID { cache.markRead(userID: ownerID) }
             listReadAt = Date()
             noteUp()
+            if ordersMissed { Task { await loadOrders() } }
             if errorMessage != nil { errorMessage = nil }
             if authenticationRequired { authenticationRequired = false }
             if usingCachedData { usingCachedData = false }

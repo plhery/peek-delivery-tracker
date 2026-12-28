@@ -40,6 +40,8 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import java.io.IOException
+import java.time.Instant
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -703,6 +705,25 @@ class OrderCardsTest {
         assertFalse(keys().toString(), key(shoes) in keys())
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(source.deviceOrderDefaults).load())
         assertEquals(1, source.actions.count { it == "order-number" })
+    }
+
+    @Test
+    fun ordersAReadMissedComeWithTheListsNextOne() {
+        source = FakeDeliveries(parcels(), reader)
+        client.orders = listOf(shoes)
+        client.failure = IOException("offline")
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = reader, source = source, reduceMotion = true)
+            }
+        }
+        settle()
+        assertFalse(keys().toString(), key(shoes) in keys())
+        // The line is back: the list is read again by itself, and its orders with it.
+        client.failure = null
+        compose.runOnUiThread { source.listReadAt.value = Instant.now() }
+        settle()
+        assertTrue(keys().toString(), key(shoes) in keys())
     }
 
     @Test

@@ -1176,6 +1176,62 @@ final class ParcelOrderTests: XCTestCase {
 
     // MARK: - The store
 
+    /// Orders whose read failed, as with no line at the start, come with the list's next good read.
+    func testOrdersAReadMissedComeWithTheListsNextOne() async throws {
+        try await ordersComeWithTheListsNextRead { store in
+            await store.loadOrders()
+            XCTAssertEqual(store.orders, [])
+        }
+    }
+
+    /// So do those whose read was on its way as another order was kept.
+    func testOrdersAReadSetAsideComeWithTheListsNextOne() async throws {
+        try await ordersComeWithTheListsNextRead(lost: false) { store in
+            let held = ParcelOrderTestURLProtocol.hold("GET")
+            let first = Task { await store.loadOrders() }
+            try await ParcelOrderTestURLProtocol.untilHeld()
+            try await store.keepOrder(label: "Rain jacket")
+            held.signal()
+            await first.value
+            XCTAssertEqual(store.orders.map(\.id), [Self.second])
+        }
+    }
+
+    /// The orders `miss` left out are all there after the list's next good read, and nothing else.
+    private func ordersComeWithTheListsNextRead(lost atFirst: Bool = true, miss: (ParcelStore) async throws -> Void) async throws {
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let user = AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        nonisolated(unsafe) var lost = atFirst
+        ParcelOrderTestURLProtocol.handler = { request in
+            switch request.url?.path ?? "" {
+            case "/auth/v1/verify": return (200, signedIn)
+            case "/api/orders" where request.httpMethod == "POST": return (201, Data(Self.json(Self.second, label: "Rain jacket").utf8))
+            case "/api/orders": return lost ? (500, Data()) : (200, Data(#"{"orders":[\#(Self.json(Self.first, label: "Desk lamp"))]}"#.utf8))
+            case "/api/packages": return lost ? (500, Data()) : (200, Data(#"{"packages":[]}"#.utf8))
+            default: return (404, Data(#"{"error":"Not found"}"#.utf8))
+            }
+        }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        try await session.verifyCode(email: "test@example.test", code: "123456")
+        try await miss(store)
+        XCTAssertNil(store.wholeOrders)
+        // The list's next read, on its own, is all that runs.
+        lost = false
+        await store.load()
+        for _ in 0..<100 where store.wholeOrders == nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(store.orders.map(\.id), [Self.first])
+    }
+
     func testTheStoreReadsKeepsChangesRemovesAndTurnsAnOrderIntoAParcel() async throws {
         let transport = ParcelOrderTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }
@@ -1411,11 +1467,16 @@ final class ParcelOrderTests: XCTestCase {
         }
         XCTAssertTrue(try XCTUnwrap(store.orders.last).isArchived)
 
-        // Deleted for good from the archive.
+        // Deleted for good from the archive, though a read that passes the deletion on its way still has it.
         let before = requests.count
-        let deleted = await store.removeOrder(Self.second)
+        let held = ParcelOrderTestURLProtocol.hold("DELETE")
+        let deletion = Task { await store.removeOrder(Self.second) }
+        try await ParcelOrderTestURLProtocol.untilHeld()
+        await store.loadOrders()
+        held.signal()
+        let deleted = await deletion.value
         XCTAssertTrue(deleted)
-        XCTAssertEqual(Array(requests.dropFirst(before)), ["DELETE /api/orders/\(second)"])
+        XCTAssertEqual(Array(requests.dropFirst(before)), ["GET /api/orders?include=archived", "DELETE /api/orders/\(second)"])
         XCTAssertEqual(store.orders.map(\.id), [Self.first])
 
         // A parcel's toast takes the order's place, and the other way round.
@@ -1932,7 +1993,32 @@ final class ParcelOrderTestURLProtocol: URLProtocol {
 
     override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "parcel-orders.test" }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    nonisolated(unsafe) private static var held: (method: String, until: DispatchSemaphore)?
+
+    /// Holds the next `method` of the orders until what this answers is signalled, while other requests go on.
+    static func hold(_ method: String) -> DispatchSemaphore {
+        let until = DispatchSemaphore(value: 0)
+        held = (method, until)
+        return until
+    }
+
+    static func untilHeld() async throws {
+        for _ in 0..<100 where held != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(held)
+    }
+
     override func startLoading() {
+        guard let held = Self.held, request.httpMethod == held.method, request.url?.path.hasPrefix("/api/orders") == true else { return answer() }
+        Self.held = nil
+        nonisolated(unsafe) let loading = self
+        DispatchQueue.global().async {
+            held.until.wait()
+            loading.answer()
+        }
+    }
+
+    private func answer() {
         let (status, data) = Self.handler?(request) ?? (500, Data())
         // A request that never gets its answer.
         guard status != 0 else { return }

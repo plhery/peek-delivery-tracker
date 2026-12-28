@@ -346,6 +346,17 @@ describe('prometheus carrier metrics', () => {
     expect(unknown).toContain('scheduled_sync_due{kind="account"} 0');
   });
 
+  it('shows how long the parcels a carrier\'s limits held back have waited, by carrier, and nothing once none has', async () => {
+    metrics.recordScheduledHeldBack(new Map([['correios-br', 81 * 60_000]]));
+    expect(await metrics.metricsText()).toContain('scheduled_sync_held_overdue_seconds{carrier="correios-br"} 4860');
+    metrics.recordScheduledHeldBack(new Map());
+    expect(await metrics.metricsText()).not.toContain('scheduled_sync_held_overdue_seconds{');
+    // A run that could not list every parcel knows no carrier's.
+    metrics.recordScheduledHeldBack(new Map([['correios-br', 60_000]]));
+    metrics.recordScheduledHeldBack(null);
+    expect(await metrics.metricsText()).not.toContain('scheduled_sync_held_overdue_seconds{');
+  });
+
   it('shows the parcels the scheduled run stopped checking of each kind, and none for a kind it could not list', async () => {
     metrics.recordChecksStopped('account', 12);
     metrics.recordChecksStopped('lookup', 3);
@@ -366,6 +377,7 @@ describe('prometheus carrier metrics', () => {
       metrics.recordScheduledBacklog('account', 3, 60_000);
       vi.advanceTimersByTime(14 * 60_000);
       metrics.recordScheduledBacklog('lookup', 5, 120_000);
+      metrics.recordScheduledHeldBack(new Map([['correios-br', 60_000]]));
       expect(await metrics.metricsText()).toContain('scheduled_sync_due{kind="account"} 3');
       vi.advanceTimersByTime(60_000);
       const stale = await metrics.metricsText();
@@ -374,6 +386,9 @@ describe('prometheus carrier metrics', () => {
       expect(stale).toContain('scheduled_sync_due{kind="lookup"} 5');
       metrics.recordScheduledBacklog('account', 1, 0);
       expect(await metrics.metricsText()).toContain('scheduled_sync_due{kind="account"} 1');
+      expect(await metrics.metricsText()).toContain('scheduled_sync_held_overdue_seconds{carrier="correios-br"} 60');
+      vi.advanceTimersByTime(14 * 60_000);
+      expect(await metrics.metricsText()).not.toContain('scheduled_sync_held_overdue_seconds{');
     } finally {
       vi.useRealTimers();
     }

@@ -45,7 +45,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 33;
+const RUNTIME_VERSION = 34;
 
 interface PrometheusRuntime {
   version: number;
@@ -131,6 +131,7 @@ interface PrometheusRuntime {
   syncJobsOldestWait: Gauge<'kind'>;
   scheduledSyncDue: Gauge<'kind'>;
   scheduledSyncOverdue: Gauge<'kind'>;
+  scheduledSyncHeldOverdue: Gauge<'carrier'>;
   scheduledChecksStopped: Gauge<'kind'>;
   providerHourlyLimit: Gauge<'provider'>;
   /** When a scheduled run last read each kind's backlog, and its parcels it stopped checking (`stopped:<kind>`), in milliseconds. */
@@ -635,8 +636,15 @@ function createRuntime(): PrometheusRuntime {
     }),
     scheduledSyncOverdue: new Gauge({
       name: 'scheduled_sync_overdue_seconds',
-      help: 'How long the longest-waiting parcel the latest scheduled run found due had been due, to the minute, by whose: account, lookup, or unfollowed lookup; 0 when none was.',
+      help: 'How long the longest-waiting parcel the latest scheduled run found due had been due, to the minute, by whose: account, lookup, or unfollowed lookup; 0 when none was. Those a carrier\'s limits held back count in scheduled_sync_held_overdue_seconds.',
       labelNames: ['kind'] as const,
+      registers: [registry],
+      collect: () => dropStaleBacklog(),
+    }),
+    scheduledSyncHeldOverdue: new Gauge({
+      name: 'scheduled_sync_held_overdue_seconds',
+      help: 'How long the longest-waiting due parcel, an account\'s or a followed lookup, that its carrier\'s limits held back had been due at the latest scheduled run, to the minute, by carrier; no value when none was.',
+      labelNames: ['carrier'] as const,
       registers: [registry],
       collect: () => dropStaleBacklog(),
     }),
@@ -1327,6 +1335,7 @@ const BACKLOG_STALE_MS = 15 * 60_000;
 
 function forgetBacklog(key: string): void {
   if (key.startsWith(STOPPED)) runtime.scheduledChecksStopped.remove({ kind: key.slice(STOPPED.length) });
+  else if (key === HELD_BACK) runtime.scheduledSyncHeldOverdue.reset();
   else {
     runtime.scheduledSyncDue.remove({ kind: key });
     runtime.scheduledSyncOverdue.remove({ kind: key });
@@ -1335,6 +1344,7 @@ function forgetBacklog(key: string): void {
 }
 
 const STOPPED = 'stopped:';
+const HELD_BACK = 'held';
 
 /** At each scrape, a kind no scheduled run has read for 15 minutes shows no value rather than the last one. */
 function dropStaleBacklog(now = Date.now()): void {
@@ -1353,6 +1363,17 @@ export function recordScheduledBacklog(kind: 'account' | 'lookup' | 'unfollowed'
   runtime.scheduledSyncDue.set({ kind }, due);
   runtime.scheduledSyncOverdue.set({ kind }, Math.round(overdueMs / 1_000));
   runtime.backlogReadAt.set(kind, Date.now());
+}
+
+/**
+ * At its start, by carrier, how long the longest-waiting of the scheduled run's due parcels that the carrier's limits
+ * held back has been due (carrierLimits.ts). `null` when the run could not list them all: no carrier shows a value.
+ */
+export function recordScheduledHeldBack(overdueMs: ReadonlyMap<string, number> | null): void {
+  forgetBacklog(HELD_BACK);
+  if (!overdueMs?.size) return;
+  for (const [carrier, ms] of overdueMs) runtime.scheduledSyncHeldOverdue.set({ carrier }, Math.round(ms / 1_000));
+  runtime.backlogReadAt.set(HELD_BACK, Date.now());
 }
 
 /**

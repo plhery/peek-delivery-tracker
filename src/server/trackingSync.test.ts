@@ -55,6 +55,7 @@ import {
 } from './trackingSync';
 import type { JsonObject } from './types';
 import * as observability from './observability';
+import { carrierLimits } from './carrierLimits';
 import * as metrics from './metrics';
 import { catalogRules, minimumInterval, recognizers, routingFailure, routingState, RoutingDeferred, TrackingRouter, type RoutedResult, type RoutingFailureKind } from './trackingRouting';
 import { TrackingSyncAudit, WorkerShutdown } from './trackingAudit';
@@ -6169,6 +6170,90 @@ describe('TrackingSyncService', () => {
     const later = recorded.mock.calls.filter(([kind]) => kind === 'lookup')[2][2];
     expect(later).toBeGreaterThan(2 * 60_000);
     expect(later).toBeLessThanOrEqual(4 * 60_000);
+  });
+
+  it('times the parcels a carrier\'s limits held back apart from those the runs are late for', async () => {
+    // A day of its own: the rest is the server's, kept across runs.
+    const now = new Date('2025-03-10T10:00:00Z');
+    const parcel = (id: string, carrier: string, checked: string, owner: JsonObject): JsonObject => ({ id, carrier, current_stage: 'in_transit',
+      tracking_number: `QB${id.length}73182659BR`, sync_status: 'ok', last_synced_at: `2025-03-10T${checked}Z`, ...owner });
+    const lookup = { user_id: null, one_off: true };
+    const client = fakeClient([parcel('owned', 'correios-br', '08:00:00', { user_id: 'a' })]);
+    client.listFollowedOneOffPackages.mockResolvedValue([
+      parcel('left', 'correios-br', '07:00:00', lookup), parcel('late', 'swiss-post', '09:40:00', lookup)]);
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'correios-br') throw new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' });
+      return { status: 'in_transit' };
+    });
+    const backlog = vi.spyOn(metrics, 'recordScheduledBacklog');
+    const heldBack = vi.spyOn(metrics, 'recordScheduledHeldBack');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    const run = async (time: string) => {
+      now.setTime(Date.parse(`2025-03-10T${time}Z`));
+      backlog.mockClear();
+      heldBack.mockClear();
+      const summary = await service.sync();
+      const minutes = (ms: number | undefined) => ms === undefined ? undefined : Math.round(ms / 60_000);
+      return { account: minutes(backlog.mock.calls[0][2]), lookup: minutes(backlog.mock.calls[1][2]),
+        heldBack: minutes(heldBack.mock.calls[0][0]?.get('correios-br')), summary };
+    };
+    // Correios has refused nothing yet: every wait is the runs'.
+    const before = await run('10:00:00');
+    expect(before.heldBack).toBeUndefined();
+    expect(before.account).toBeGreaterThan(60);
+    expect(before.lookup).toBeGreaterThan(120);
+    // It rests, and its reads free up at 10:05: its parcels' waits are its own pace until their checks.
+    for (const time of ['10:02:00', '10:05:00']) {
+      const { account, lookup: waited, heldBack: held, summary } = await run(time);
+      expect(account).toBe(0);
+      expect(waited).toBeLessThan(20);
+      expect(held).toBeGreaterThan(120);
+      expect(summary).toMatchObject({ lookups_due: 2 });
+      expect(Math.round((summary.lookup_overdue_s ?? 0) / 60)).toBe(waited);
+    }
+    // Unknown when the run could not list every parcel.
+    client.listFollowedOneOffPackages.mockRejectedValueOnce(new Error('timeout'));
+    await run('10:06:00');
+    expect(heldBack).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
+  it('holds against the runs a wait its carrier\'s limits had no part in, and any unfollowed lookup\'s', async () => {
+    // A day of its own: the rest is the server's, kept across runs. Correios rests until 10:05.
+    const now = new Date('2025-03-11T10:00:00Z');
+    carrierLimits.noteLookup('correios-br', new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' }), now.getTime());
+    const lookup = (id: string, checked: string, extra: JsonObject = {}): JsonObject => ({ id, user_id: null, one_off: true, carrier: 'correios-br',
+      current_stage: 'in_transit', tracking_number: `QB${id.length}82039171BR`, sync_status: 'ok', last_synced_at: `2025-03-11T${checked}Z`, ...extra });
+    const client = fakeClient([]);
+    client.listFollowedOneOffPackages.mockResolvedValue([
+      // Nobody reads it, so it is not due, until its link is opened after the rest.
+      lookup('opened', '07:00:00'),
+      // Correios failed for it, and its wait isn't over: its check asks the providers alone.
+      lookup('refused', '08:00:00', { carrier_data: { tracking_provider: 'Ship24', routing: { version: 1, configured_carrier: 'correios-br',
+        preferred_provider: 'Ship24', direct_retry_at: '2025-03-11T15:00:00Z',
+        failures: { 'correios-br': { kind: 'challenge', count: 2, retry_at: '2025-03-11T15:00:00Z' } } } } }),
+    ]);
+    // Handed over to Correios, and followed by nobody.
+    client.listUnfiledOneOffPackages.mockResolvedValue([lookup('unfollowed', '01:00:00', { carrier: 'unknown', archived_at: null,
+      created_at: '2025-03-08T10:00:00Z', carrier_data: { original_carrier: 'unknown', active_tracking_carrier: 'correios-br', routing: { version: 1,
+        configured_carrier: 'unknown', failures: {}, last_success_at: '2025-03-10T10:00:00Z', last_event_at: '2025-03-10T09:00:00Z' } } })]);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('opened', 'unfollowed'));
+    const backlog = vi.spyOn(metrics, 'recordScheduledBacklog');
+    const heldBack = vi.spyOn(metrics, 'recordScheduledHeldBack');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
+    now.setTime(Date.parse('2025-03-11T10:06:00Z'));
+    await service.sync();
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('unfollowed'));
+    now.setTime(Date.parse('2025-03-11T10:08:00Z'));
+    backlog.mockClear();
+    heldBack.mockClear();
+    await service.sync();
+    const [, lookups, unfollowed] = backlog.mock.calls;
+    expect(lookups.slice(0, 2)).toEqual(['lookup', 2]);
+    expect(lookups[2]).toBeGreaterThan(60 * 60_000);
+    expect(unfollowed.slice(0, 2)).toEqual(['unfollowed', 1]);
+    expect(unfollowed[2]).toBeGreaterThan(60 * 60_000);
+    expect(heldBack).toHaveBeenCalledExactlyOnceWith(new Map());
   });
 
   it('leaves a kind of lookup unknown, not empty, when the run cannot list it', async () => {

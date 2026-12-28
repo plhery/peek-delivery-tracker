@@ -35,6 +35,22 @@ describe('a carrier\'s rest after a refusal', () => {
       { carrier: 'correios-br', rest_ms: minutes(4), reason: 'self_paced' });
   });
 
+  it('says whether its limits held back a parcel due since a time: at rest, or taken one a run, after it', () => {
+    const limits = new CarrierLimits();
+    expect(limits.heldBackSince('correios-br', start)).toBe(false);
+    limits.noteLookup('correios-br', paced(minutes(4)), start);
+    // Due before the rest or during it, and still so once its reads free up; not one due after.
+    expect(limits.heldBackSince('correios-br', start - minutes(60))).toBe(true);
+    expect(limits.heldBackSince('correios-br', start + minutes(4) - 1)).toBe(true);
+    expect(limits.heldBackSince('correios-br', start + minutes(4))).toBe(false);
+    // The carrier's own refusal holds them back for the hour a run takes one.
+    limits.noteLookup('correios-br', new RateLimitedError('Correios'), start + minutes(10));
+    expect(limits.heldBackSince('correios-br', start + minutes(10) + LIMIT_SPELL_MS - 1)).toBe(true);
+    expect(limits.heldBackSince('correios-br', start + minutes(10) + LIMIT_SPELL_MS)).toBe(false);
+    limits.noteLookup('swiss-post', new RateLimitedError('Swiss Post'), start);
+    expect(limits.heldBackSince('swiss-post', start - minutes(60))).toBe(false);
+  });
+
   it('after the carrier\'s own 429 or challenge, rests a minute at least, then gives a run one of its parcels for an hour', () => {
     const limits = new CarrierLimits();
     limits.noteLookup('correios-br', new RateLimitedError('Correios'), start);

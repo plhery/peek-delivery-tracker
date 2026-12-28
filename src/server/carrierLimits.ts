@@ -47,6 +47,16 @@ export class CarrierLimits {
   }
 
   /**
+   * Whether the carrier's limits held back a parcel of it due since `since`: they left its parcels, or all but one a
+   * run, at some time after that. Those left wait for each other once its reads free up, so such a wait is the
+   * carrier's pace until the parcel's check, not a run's delay.
+   */
+  heldBackSince(carrier: string, since: number): boolean {
+    const refused = this.#refusedAt.get(carrier);
+    return (this.#restUntil.get(carrier) ?? 0) > since || (refused !== undefined && refused + LIMIT_SPELL_MS > since);
+  }
+
+  /**
    * One scheduled run's admission, asked in the run's order with the carrier whose limits the parcel keeps: false for
    * a parcel the run leaves, because its carrier rests or the run took the one it takes of it.
    */

@@ -644,7 +644,8 @@ a Correios lookup is refused, whoever asked for the check, scheduled runs leave 
   no Correios parcel.
 
 The parcels left stay due and keep their place; no provider is asked for them, and they take no
-place in the run's share of lookups or among their account's five. A parcel Correios itself failed
+place in the run's share of lookups or among their account's five. How long they wait is measured apart from the runs'
+delay (`scheduled_sync_held_overdue_seconds`), but for lookups nobody follows. A parcel Correios itself failed
 for, whose wait isn't over, is not left: its check asks the providers alone. A check someone asked
 for and a release's re-check read the carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
 

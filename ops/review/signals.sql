@@ -656,7 +656,8 @@ order by parcels desc, kind, carrier;
 \echo '== Lookups behind schedule: every scheduled run of the last 30 minutes found a followed lookup due for over an hour,'
 \echo '   none expected. The runs can''t keep up: lookups of many carriers not checked for 8 h, below, are then the runs'''
 \echo '   capacity, not those carriers. Runs: the runs since; due: the lookups due when the latest started; waited_min: how'
-\echo '   long the longest-waiting of them had been due, at the latest run and at the run where it was shortest.'
+\echo '   long the longest-waiting of them had been due, at the latest run and at the run where it was shortest. The waits'
+\echo '   leave out a lookup its carrier''s limits held back (Correios): scheduled_sync_held_overdue_seconds has its own.'
 with runs as (
   select job.started_at, (job.result->>'lookups_due')::int as due, (job.result->>'lookup_overdue_s')::int as overdue_s
   from public.sync_jobs as job

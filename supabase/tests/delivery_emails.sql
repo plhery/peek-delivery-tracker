@@ -173,6 +173,19 @@ begin
       or saved.timezone <> 'Europe/Paris' or cardinality(saved.enabled_stages) <> 2 then
     raise exception 'A save without the email changed it: %', saved;
   end if;
+  -- Another time zone is looked up, and one no server knows is refused; the stored one was when it was chosen.
+  begin
+    perform public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Nowhere');
+    raise exception 'An unknown time zone was saved';
+  exception when invalid_parameter_value then null;
+  end;
+  set local role service_role;
+  update public.notification_preferences set timezone = 'Europe/Renamed' where user_id = alex;
+  set local role authenticated;
+  saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Renamed', null);
+  if saved.timezone <> 'Europe/Renamed' then
+    raise exception 'The stored time zone was looked up again: %', saved;
+  end if;
   saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich', false);
   if saved.email_on_delivery is not false or saved.email_enabled_at <> now() - interval '3 days' then
     raise exception 'The email was not switched off: %', saved;

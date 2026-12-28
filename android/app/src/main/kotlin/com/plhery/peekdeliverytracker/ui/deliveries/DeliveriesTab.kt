@@ -242,7 +242,6 @@ fun DeliveriesTab(
         state.inFront = resumed
         // The app in use again may begin a visit: whether the guest's invitation to an account stands is decided afresh.
         LifecycleEventEffect(Lifecycle.Event.ON_START) { source.accountInvitation.resume() }
-        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { state.lookAtDay() }
         state.linkShown = LocalParcelLinkOpen.current
         val invited by source.shouldInviteNotifications.collectAsState()
         val enabling by source.notificationEnableInProgress.collectAsState()
@@ -330,10 +329,10 @@ fun DeliveriesTab(
                 entryProvider = { key ->
                     when (key) {
                         DeliveriesEntry.ParcelList -> NavEntry<DeliveriesEntry>(key, metadata = mapOf(PANE to LIST_PANE)) {
-                            CompositionLocalProvider(LocalNow provides state.clock) { DeliveryList(state) }
+                            DeliveryList(state)
                         }
                         is DeliveriesEntry.ParcelPage -> NavEntry<DeliveriesEntry>(key, metadata = mapOf(PANE to PAGE_PANE)) {
-                            CompositionLocalProvider(LocalNow provides state.clock) { DemoPage(state) { ParcelPage(state, key.id) } }
+                            DemoPage(state) { ParcelPage(state, key.id) }
                         }
                     }
                 },
@@ -400,6 +399,7 @@ internal fun rememberDeliveriesState(source: DeliveriesSource, firstOpen: FirstO
         state.endArrival()
     }
     state.localizer = LocalLocalizer.current
+    state.clock = now
     // What the paper and the flights are drawn with, as the list was last drawn.
     state.identities = LocalCarrierIdentities.current
     state.language = LocalLanguage.current

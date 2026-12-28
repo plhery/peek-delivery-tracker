@@ -283,7 +283,9 @@ internal fun PeekRoot(
         // them as resource ids, as XCUITest reads the identifiers. Sized and placed as its first child is.
         Box(Modifier.semantics { testTagsAsResourceId = true }, propagateMinConstraints = true) {
             ProvideLinks {
-                CompositionLocalProvider(LocalWindowLayers provides window, LocalAnnouncementHost provides announcements) {
+                CompositionLocalProvider(
+                    LocalWindowLayers provides window, LocalAnnouncementHost provides announcements, LocalNow provides rememberDayClock(),
+                ) {
                     Box((if (front.covered) Modifier.clearAndSetSemantics {} else Modifier).underLayers(window), propagateMinConstraints = true) {
                         if (source != null && presenting && state != AuthenticationState.Loading) {
                             key(presentation) { InvitationArrival(source, state, session, work) }

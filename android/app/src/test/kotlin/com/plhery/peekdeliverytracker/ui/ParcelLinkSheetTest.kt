@@ -89,6 +89,7 @@ import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.masked
+import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.ui.deliveries.ACTION_ERROR
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
@@ -284,6 +285,26 @@ class ParcelLinkSheetTest {
         assertHeading(localizer.parcelStatus(Parcel(shared = LinkFixtures.viewer().parcel)))
         assertTrue(shows("••• 3456"))
         assertEquals("One read a presentation", 1, links.reads.size)
+    }
+
+    /** The sheet left open overnight, its link not read again: the day it is expected is named from the day it has become. */
+    @Test
+    fun theSheetSaysTheNewDayAsTheAppComesBack() {
+        val parcel = Parcel(shared = LinkFixtures.viewer().parcel)
+        fun detail() = compose.onNodeWithTag(LINK_DETAIL, useUnmergedTree = true).fetchSemanticsNode()
+            .config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }
+        show(FakeParcelLinks())
+        open()
+        val evening = localizer.sharedParcelDetail(parcel, now)
+        assertEquals(evening, detail())
+
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        now = Instant.parse("2026-10-30T07:00:00Z")
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        settle()
+        val morning = localizer.sharedParcelDetail(parcel, now)
+        assertFalse(evening == morning)
+        assertEquals(morning, detail())
     }
 
     @Test

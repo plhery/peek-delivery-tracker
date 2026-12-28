@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import java.time.Instant
+import java.util.TimeZone
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,9 +32,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The list on another day than it was last looked at, no parcel read anew since: as the app comes back, Next up is the
- * day's own, and the cards and an open page say "today" and "tomorrow" of the day it is. The app is left on Thursday
- * 29 October 2026 at 23:30 in Zurich.
+ * The list on another day than it was last looked at, no parcel read anew since: as the app comes back, and at midnight
+ * while it stays in front, Next up is the day's own, and the cards and an open page say "today" and "tomorrow" of the
+ * day it is; in another time zone they write its hours. The app is left on Thursday 29 October 2026 at 23:30 in Zurich.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -116,6 +117,34 @@ class ListDayTest {
         val layout = deliveries.layout
         comeBack("2026-10-29T22:50:00Z")
         assertSame(layout, deliveries.layout)
+    }
+
+    @Test
+    fun theListTurnsAtMidnightWhileTheAppStaysInFront() {
+        clock = Instant.parse("2026-10-29T22:59:50Z")
+        show()
+        assertEquals(thursday.id, deliveries.layout.next?.id)
+        assertTrue(says("Teapot", "expected tomorrow"))
+
+        clock = Instant.parse("2026-10-29T23:00:05Z")
+        compose.mainClock.advanceTimeBy(11_000)
+        compose.waitForIdle()
+        assertEquals(friday.id, deliveries.layout.next?.id)
+        assertTrue(says("Teapot", "expected today"))
+    }
+
+    /** The phone is in New York's zone as the app comes back, on the same Thursday: the scan of 15:02 UTC is written there. */
+    @Test
+    fun anOpenPageIsTheNewZonesAsTheAppComesBackFromAFlight() {
+        show()
+        compose.openCard("Teapot")
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        assertTrue(writes("16:02"))
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        comeBack("2026-10-29T22:50:00Z")
+        assertTrue(writes("11:02"))
+        assertFalse(writes("16:02"))
     }
 
     @Test

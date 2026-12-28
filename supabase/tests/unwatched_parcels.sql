@@ -18,7 +18,10 @@ begin
   end if;
   if has_function_privilege('anon', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE') then
+      or not has_function_privilege('service_role', 'public.waiting_package_ids(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.waiting_packages(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.waiting_packages(timestamptz, timestamptz, timestamptz)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.waiting_packages(timestamptz, timestamptz, timestamptz)', 'EXECUTE') then
     raise exception 'Listing the parcels someone waits for must be reserved to the server';
   end if;
   if has_function_privilege('anon', 'public.record_account_opened()', 'EXECUTE')
@@ -72,6 +75,18 @@ as $$
     order by package.tracking_number), '{}')
   from public.waiting_package_ids(now() - interval '1 hour', now() - interval '15 minutes', now() - interval '3 hours') as waiting
   join public.packages as package on package.id = waiting.id
+  where package.tracking_number like 'UNWATCHED%';
+$$;
+
+-- The same parcels as the server reads them, each with the one reason it goes by.
+create function pg_temp.reasons()
+returns text[]
+language sql
+as $$
+  select coalesce(array_agg(package.tracking_number || ' ' || waiting.reason order by package.tracking_number), '{}')
+  from jsonb_each_text(public.waiting_packages(now() - interval '1 hour', now() - interval '15 minutes', now() - interval '3 hours'))
+    as waiting(id, reason)
+  join public.packages as package on package.id = waiting.id::uuid
   where package.tracking_number like 'UNWATCHED%';
 $$;
 
@@ -150,6 +165,9 @@ begin
       'UNWATCHED50 on screen'] then
     raise exception 'Someone would be waiting for %', pg_temp.waiting();
   end if;
+  if pg_temp.reasons() <> array['UNWATCHED10 alert', 'UNWATCHED20 alert', 'UNWATCHED40 alert', 'UNWATCHED50 on_screen'] then
+    raise exception 'The server would read %', pg_temp.reasons();
+  end if;
   perform pg_temp.check_lists();
 
   -- A subscription or a phone that was switched off reaches nobody, nor does an email that was declined.
@@ -176,6 +194,9 @@ begin
   if not 'UNWATCHED50' = any(pg_temp.waiting()) then
     raise exception 'An account that read its parcels 16 minutes ago is not just waiting: %', pg_temp.waiting();
   end if;
+  if not 'UNWATCHED50 opened' = any(pg_temp.reasons()) then
+    raise exception 'The server reads an account that read its parcels 16 minutes ago as %', pg_temp.reasons();
+  end if;
   perform pg_temp.check_lists();
   update public.account_activity set last_opened_at = now() - interval '4 minutes' where user_id = reader;
   perform public.record_account_opened();
@@ -193,6 +214,9 @@ begin
   perform public.record_account_opened();
   if not 'UNWATCHED50 on screen left open' = any(pg_temp.waiting()) then
     raise exception 'A list read for four hours is not left open: %', pg_temp.waiting();
+  end if;
+  if not 'UNWATCHED50 left_open' = any(pg_temp.reasons()) then
+    raise exception 'The server reads a list read for four hours as %', pg_temp.reasons();
   end if;
   if (select count(*) from public.waiting_package_ids(now() - interval '1 hour', now() - interval '15 minutes') as waiting
       where waiting.on_screen and not waiting.left_open) <> 1 then

@@ -362,6 +362,7 @@ do $$
 declare
   key_a constant text := repeat('a', 64);
   unfiled text[];
+  ids uuid[];
 begin
   perform public.create_one_off_parcel('ONEOFFUNFILED01', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFUNFILED02', 'unknown', null, null, key_a);
@@ -381,6 +382,15 @@ begin
   where tracking_number like 'ONEOFFUNFILED%';
   if unfiled is distinct from array['ONEOFFUNFILED01', 'ONEOFFUNFILED02'] then
     raise exception 'Scheduled sync would re-detect %', unfiled;
+  end if;
+  -- Asked by pages, it gives each parcel once, whatever carriers and nulls the list holds.
+  select array_agg(id order by id) into ids from public.packages where tracking_number in ('ONEOFFUNFILED01', 'ONEOFFUNFILED02');
+  if (select array_agg(id) from public.unfiled_one_off_packages(now() - interval '30 days', array['unknown', null, 'intl-post'], null, 1)
+      where id = any(ids)) is distinct from ids[1:1]
+    or (select array_agg(id) from public.unfiled_one_off_packages(now() - interval '30 days', array['unknown', null], ids[1], 1)) is distinct from ids[2:2]
+    or exists (select 1 from public.unfiled_one_off_packages(now() - interval '30 days', array['unknown'], ids[2]) where id = any(ids))
+    or exists (select 1 from public.unfiled_one_off_packages(now() - interval '30 days', '{}') where id = any(ids)) then
+    raise exception 'The parcels to re-detect do not come by pages';
   end if;
   delete from public.packages where tracking_number like 'ONEOFFUNFILED%';
 end;

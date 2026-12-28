@@ -1507,8 +1507,6 @@ export class SupabaseClient {
 
 /** How many parcels a page of redetection candidates holds. */
 export const REDETECTION_PAGE = 500;
-/** How many ids a page of the parcels nobody is waiting for holds: the API's row limit. */
-const WAITING_PAGE = 1000;
 /** How many parcels a page of scheduled sync candidates holds: the API's row limit. */
 const CANDIDATE_PAGE = 1000;
 /** How many parcels a page of a Friends circle's Passports holds: the API's row limit. */
@@ -1975,25 +1973,16 @@ export class SupabaseServiceClient extends SupabaseClient {
    * The open parcels someone is waiting for, by id, and why: `on_screen` when one of their links or their account's
    * apps were read since `onScreenSince`, or `left_open` when only the apps were and have been reading without a break
    * or a refresh by hand since before `leftOpenSince`; otherwise `alert` when a notification can reach someone about them, otherwise
-   * `opened`, read since `openedSince` only. They come in pages by id until one adds none: the database's API ends every
-   * answer at its row limit, and a parcel left past it would be checked as one nobody waits for.
+   * `opened`, read since `openedSince` only. They come as one value, which the API's row limit cannot cut: a parcel left
+   * out would be checked as one nobody waits for.
    */
   async listWaitingPackages(openedSince: Date, onScreenSince: Date, leftOpenSince: Date): Promise<Map<string, Waiting>> {
-    const waiting = new Map<string, Waiting>();
-    for (;;) {
-      const after = [...waiting.keys()].at(-1);
-      const params = query([['select', 'id,on_screen,alerted,left_open'], ['order', 'id.asc'], ['limit', String(WAITING_PAGE)],
-        ...(after === undefined ? [] : [['id', `gt.${after}`] as const])]);
-      const page = rows(await this.request(`/rest/v1/rpc/waiting_package_ids?${params}`, {
-        method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_on_screen_since: onScreenSince.toISOString(),
-          p_left_open_since: leftOpenSince.toISOString() },
-      })).filter((row) => typeof row.id === 'string' && !waiting.has(row.id));
-      if (page.length === 0) return waiting;
-      for (const row of page) {
-        waiting.set(String(row.id), row.left_open === true ? 'left_open' : row.on_screen === true ? 'on_screen'
-          : row.alerted === true ? 'alert' : 'opened');
-      }
-    }
+    const waiting = await this.request('/rest/v1/rpc/waiting_packages', {
+      method: 'POST', body: { p_opened_since: openedSince.toISOString(), p_on_screen_since: onScreenSince.toISOString(),
+        p_left_open_since: leftOpenSince.toISOString() },
+    });
+    if (!isRecord(waiting)) throw new TypeError('Invalid waiting parcels response');
+    return new Map(Object.entries(waiting) as [string, Waiting][]);
   }
 
   /** When the account's apps last read its parcels, as its export shows it; null when no read was recorded. */

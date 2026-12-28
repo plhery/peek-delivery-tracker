@@ -808,9 +808,9 @@ nobody has seen and a postcode awaited, which keep their own cadence (table abov
 nobody would hear of a new scan before they look, and a look checks it. Opening the
 apps or a link puts it back on its cadence at the next run, and so does turning its
 notifications on; turned off, it waits 6 hours from its last check. A run reads the parcels someone
-waits for ([`waiting_package_ids`](../supabase/migrations/20261117171000_waiting_parcels.sql), in
-pages by id: the database's API ends each answer at its row limit), and nobody waits for any other
-open, unarchived one.
+waits for as one value, which the API's row limit cannot cut
+([`waiting_packages`](../supabase/migrations/20261228050100_scheduled_lists_from_their_page.sql)), and
+nobody waits for any other open, unarchived one.
 
 A parcel is **on screen** for 15 minutes after the account's apps or one of its links read it:
 an open page reads at least every 10 minutes. From 22:00 to 06:00 on a parcel's delivery clock, an account's list read

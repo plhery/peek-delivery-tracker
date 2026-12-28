@@ -270,6 +270,10 @@ don't expire by default, so users stay signed in until they sign out or delete t
 account. Keep the access-token lifetime short (about an hour); refresh tokens carry the
 long session. If you enable time-box or inactivity limits, use at least 30 days.
 
+On the web only Auth's own word ends a session it can't renew: a refusal with an error code.
+Auth out of reach, a limit reached, several renewals at once and an error page of the gateway
+keep the reader signed in, and the page asks again.
+
 What outlasts the session needs a sign-in from the last ten minutes: deleting the account,
 making a personal token and allowing an assistant. The server asks Auth about the token
 afresh, not from its cache, and reads when the session signed in from the token. An older

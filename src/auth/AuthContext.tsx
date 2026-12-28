@@ -75,6 +75,18 @@ function authSdk() {
   });
 }
 
+/**
+ * What the SDK is told of a renewal's answer. It drops a session whose token is out of date at any refusal, so one that says
+ * nothing of the session is given as a server away, which it asks again: a limit reached, several renewals at once, or a
+ * page of whatever stands in front of Auth, whose own refusals all have a code.
+ */
+async function renewalAnswer(response: Response): Promise<Response> {
+  if (response.status < 400 || response.status >= 500) return response;
+  const said = await response.clone().json().catch(() => null) as { code?: unknown; error_code?: unknown } | null;
+  const judged = typeof said?.code === 'string' || typeof said?.error_code === 'string';
+  return judged && response.status !== 429 && response.status !== 409 ? response : new Response(null, { status: 503 });
+}
+
 async function configuredClient(config: AuthConfig, storage: SessionStorage | null): Promise<SupabaseAuth> {
   const { AuthClient } = await authSdk();
   return {
@@ -83,7 +95,8 @@ async function configuredClient(config: AuthConfig, storage: SessionStorage | nu
       headers: { Authorization: `Bearer ${config.publishableKey}`, apikey: config.publishableKey },
       fetch: (input, init) => {
         const signal = AbortSignal.any([AbortSignal.timeout(10_000), ...(init?.signal ? [init.signal] : [])]);
-        return abortable(fetch(input, { ...init, signal }), signal);
+        const answer = abortable(fetch(input, { ...init, signal }), signal);
+        return String(input).includes('grant_type=refresh_token') ? answer.then(renewalAnswer) : answer;
       },
       ...(storage ? { storage, storageKey: storage.key } : {}),
       autoRefreshToken: true,

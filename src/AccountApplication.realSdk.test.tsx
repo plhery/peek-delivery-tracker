@@ -49,10 +49,11 @@ function issue(session: string, life = HOUR) {
     refresh_token: refresh, expires_in: life, expires_at: expires, token_type: 'bearer', user: USER,
   };
 }
+/** A refusal of Auth's own. */
+const refuse = (status: number, code: string) => () => Response.json({ code, message: code }, { status, headers: { 'x-supabase-api-version': '2024-01-01' } });
 function renew(refresh: string) {
   const session = sessions.get(refresh);
-  return session ? Response.json(issue(session))
-    : Response.json({ code: 'refresh_token_not_found', message: 'Not found' }, { status: 400, headers: { 'x-supabase-api-version': '2024-01-01' } });
+  return session ? Response.json(issue(session)) : refuse(400, 'refresh_token_not_found')();
 }
 function known(authorization: string | null) {
   const { session_id: session, exp } = JSON.parse(atob(authorization!.split('.')[1])) as { session_id: string; exp: number };
@@ -145,6 +146,33 @@ it.each([
   await tab.press('Ask');
   expect(tab.signedIn()).toBe(true);
   expect(screen.queryByText(EXPIRED)).not.toBeInTheDocument();
+});
+
+it.each([
+  ['a limit reached', refuse(429, 'over_request_rate_limit')],
+  ['too many renewals at once', refuse(409, 'conflict')],
+  ['a gateway’s 403', () => Response.json({ message: 'Access is forbidden.' }, { status: 403 })],
+  ['a proxy’s 404', () => new Response('404 page not found', { status: 404 })],
+] satisfies [string, typeof wayToAuth][])('stays signed in when a token out of date is refused for no fault of the session: %s', async (_, way) => {
+  saveSignIn(-60);
+  const before = issued;
+  wayToAuth = way;
+  const tab = await openTab();
+  await pass(100);
+  expect(tab.signedIn()).toBe(true);
+  wayToAuth = (answer) => answer();
+  await pass(90);
+  expect(sessions.get((JSON.parse(localStorage.getItem(key)!) as { refresh_token: string }).refresh_token)).toBe('first');
+  expect(issued).toBeGreaterThan(before);
+  expect(screen.queryByText(EXPIRED)).not.toBeInTheDocument();
+});
+
+it.each([[403, 'user_banned'], [400, 'session_expired'], [400, 'refresh_token_already_used']])('leaves when Auth itself refuses the session: %s %s', async (status, code) => {
+  saveSignIn(-60);
+  wayToAuth = refuse(status, code);
+  const tab = await openTab();
+  expect(tab.signedIn()).toBe(false);
+  expect(screen.getByText(EXPIRED)).toBeInTheDocument();
 });
 
 it('keeps the new sign-in when a tab hears only then that the old session is gone', async () => {

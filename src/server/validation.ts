@@ -316,6 +316,7 @@ export function pushSubscription(payload: JsonObject): {
   if (publicKey.length !== 65 || publicKey[0] !== 4 || authSecret.length !== 16) {
     throw new HttpError(400, 'Send valid push encryption keys');
   }
+  onCurve(keys.p256dh);
   return { endpoint, p256dh: keys.p256dh, auth: keys.auth,
     ...(payload.locale == null ? {} : { locale: nativePushLocale(payload.locale) }) };
 }
@@ -332,15 +333,13 @@ export interface ParcelAlertValues {
 
 /**
  * An alert for a parcel link: the browser's subscription, checked as an
- * account's is, what to announce and in which language. The key must also be a
- * point of the curve, so a made-up one is refused here and not at every send.
+ * account's is, what to announce and in which language.
  */
 export function parcelAlert(payload: JsonObject): ParcelAlertValues {
   if (!isRecord(payload.subscription)) throw new HttpError(400, 'Send a valid push subscription');
   const { endpoint, p256dh, auth } = pushSubscription({
     endpoint: payload.subscription.endpoint, keys: payload.subscription.keys,
   });
-  onCurve(p256dh);
   return {
     endpoint, p256dh, auth, locale: nativePushLocale(payload.locale), preset: alertPreset(payload.preset),
     timezone: alertTimezone(payload.timezone),
@@ -363,7 +362,7 @@ function alertTimezone(value: unknown): string | null {
   }
 }
 
-/** Refuses a key that is no point of the P-256 curve, which no message could be encrypted to. */
+/** Refuses a key that is no point of the P-256 curve, which no message could be encrypted to: here, and not at every send. */
 function onCurve(p256dh: string): void {
   try {
     const exchange = createECDH('prime256v1');

@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { generateKeyPairSync } from 'node:crypto';
+import { createECDH, generateKeyPairSync } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   apiRoute,
@@ -990,16 +990,21 @@ describe('input validation', () => {
   });
 
   it('validates Web Push key material and APNs registrations', () => {
-    const publicKey = Buffer.concat([Buffer.from([4]), Buffer.alloc(64)]).toString('base64url');
+    const exchange = createECDH('prime256v1');
+    exchange.generateKeys();
+    const publicKey = exchange.getPublicKey().toString('base64url');
     const auth = Buffer.alloc(16).toString('base64url');
     expect(pushSubscription({
       endpoint: 'https://web.push.apple.com/Q123',
       keys: { p256dh: publicKey, auth },
     })).toMatchObject({ p256dh: publicKey, auth });
-    expect(() => pushSubscription({
-      endpoint: 'https://web.push.apple.com/Q123',
-      keys: { p256dh: Buffer.alloc(65).toString('base64url'), auth },
-    })).toThrow('encryption keys');
+    // The second has the shape of a key but is no point of the curve: no message could be encrypted to it.
+    for (const key of [Buffer.alloc(65), Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 1)])]) {
+      expect(() => pushSubscription({
+        endpoint: 'https://web.push.apple.com/Q123',
+        keys: { p256dh: key.toString('base64url'), auth },
+      })).toThrow('encryption keys');
+    }
 
     expect(nativePushDevice({
       token: 'AB'.repeat(32),

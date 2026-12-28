@@ -180,6 +180,14 @@ begin
       or public.queue_pickup_reminder(trainers, viewer, tomorrow, later, true) is not null then
     raise exception 'The wrong alerts of a link were reminded';
   end if;
+  -- Its notifications turned off in the account that keeps it: its own alert is quiet, someone it was shared with isn't.
+  update public.packages set notifications_muted = true where id = lookup;
+  if (select array_agg(alert.id) from public.parcel_link_alerts alert join public.parcel_links link on link.id = alert.link_id
+      join public.packages package on package.id = link.package_id
+      where alert.link_id = 'reminderhnkA' and private.link_alert_reminds(alert, link, package)) is distinct from array[viewer] then
+    raise exception 'A muted parcel''s own alert was reminded, or its viewer was not';
+  end if;
+  update public.packages set notifications_muted = false where id = lookup;
   update public.parcel_links set gift = true where id = 'reminderhnkA';
   claimed := array(select public.claim_pickup_reminder_push(true, true));
   if cardinality(claimed) <> 1 or claimed[1] ->> 'alert_id' <> owner::text or claimed[1] ->> 'pickup_point' <> 'Example Kiosk' then

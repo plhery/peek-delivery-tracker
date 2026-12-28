@@ -1214,13 +1214,13 @@ export class SupabaseClient {
       ? [[row.id, row.expected_delivery_changed_at]] : []));
   }
 
-  /** The packages among these that their account archived. */
-  async archivedPackageIds(packageIds: string[]): Promise<Set<string>> {
+  /** The packages among these that their account archived or, with `orMuted`, whose notifications it turned off. */
+  async archivedPackageIds(packageIds: string[], orMuted = false): Promise<Set<string>> {
     const ids = [...new Set(packageIds)];
     const pages = Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
     const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
       ['id', `in.(${page.join(',')})`],
-      ['archived_at', 'not.is.null'],
+      orMuted ? ['or', '(archived_at.not.is.null,notifications_muted.is.true)'] : ['archived_at', 'not.is.null'],
       ['select', 'id'],
     ])}`))));
     return new Set(found.flat().flatMap((row) => typeof row.id === 'string' ? [row.id] : []));

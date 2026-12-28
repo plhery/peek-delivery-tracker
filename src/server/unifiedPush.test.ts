@@ -189,9 +189,21 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     expect(await service.dispatch()).toMatchObject({ attempted: 1, failed: 0, expired: 1 });
     expect(update).toHaveBeenLastCalledWith('device-1', {
       disabled_at: expect.any(String),
-      last_error: 'UnifiedPush distributor refused every send for half a day',
+      last_error: 'UnifiedPush distributor took no send for half a day',
     }, endpoint);
     expect(delivered).not.toHaveBeenCalled();
+  });
+
+  it('put away a device whose host never answers, as one that refuses them', async () => {
+    post.mockRejectedValue(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
+    clock = Date.parse('2026-10-03T00:29:00Z');
+    for (const wait of [0, 60_000, 120_000, 240_000]) {
+      clock += wait;
+      expect(await service.dispatch()).toMatchObject({ attempted: 1, failed: 1, expired: 0 });
+    }
+    clock += 480_000;
+    expect(await service.dispatch()).toMatchObject({ attempted: 1, failed: 0, expired: 1 });
+    expect(client.updateNativePushDevice).toHaveBeenLastCalledWith('device-1', expect.objectContaining({ disabled_at: expect.any(String) }), endpoint);
   });
 
   it('keep a device whose distributor refused them for a quarter of an hour, while none has waited half a day', async () => {

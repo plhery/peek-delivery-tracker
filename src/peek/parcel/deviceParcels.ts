@@ -89,7 +89,6 @@ export interface BroughtAlong {
   refused: { id: string; reason: 'quota' | 'unavailable' }[];
 }
 
-/** Archives a parcel the account has just taken: one the device had archived stays archived. A failure leaves it listed. */
 /**
  * Keeps several of the device's parcels in the account, twenty to a request. A
  * parcel the account now has leaves the device as soon as its request answers,

@@ -1555,6 +1555,12 @@ describe('notification reads', () => {
     expect(pages.map((page) => page.get('id')!.slice(4, -1).split(',').length)).toEqual([100, 1]);
     expect(pages[0]!.get('archived_at')).toBe('not.is.null');
     expect(pages[0]!.get('select')).toBe('id');
+    // For a link's own alert, those muted as well.
+    request.mockResolvedValueOnce([{ id: 'package-3' }]);
+    await expect(client.archivedPackageIds(['package-3'], true)).resolves.toEqual(new Set(['package-3']));
+    const both = new URL(`https://database.example${String(request.mock.calls.at(-1)![0])}`).searchParams;
+    expect(both.get('or')).toBe('(archived_at.not.is.null,notifications_muted.is.true)');
+    expect(both.get('archived_at')).toBeNull();
   });
 
   it('reads which parcels someone they were shared with gets alerts for, a page of ids at a time', async () => {

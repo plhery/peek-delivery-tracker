@@ -200,8 +200,8 @@ Key server modules:
   The device keeps the failures and the wait (`retry_failures`, `retry_at`), so a server just
   deployed waits and counts on as the last one did; a device registered again starts over.
   Its notices stay pending until one goes through or they are a day old. A device refused
-  five times in a row while its oldest notice has waited half a day is put away, until the
-  app registers again at its next launch. Without a distributor, or with one whose endpoint is not
+  or left unanswered five times in a row while its oldest notice has waited half a day is
+  put away, until the app registers again at its next launch. Without a distributor, or with one whose endpoint is not
   HTTPS on a public host, the notices wait in its inbox, which the app empties
   about every quarter of an hour (`/api/public/push/inbox`): a later notice about the same
   thing replaces the waiting one, and none is kept more than a day, nor the reminder of a last
@@ -214,8 +214,9 @@ Key server modules:
   and tries again on its next page when the server can't be reached. Signing in
   to the account again there brings them back, also on the page where an assistant asks to connect
   (`src/lib/accountPush.ts`).
-  A browser or phone taken off an account's notifications keeps its link alerts, except those it
-  had turned on for parcels that are in that account since. In a browser that never had the
+  A browser or phone taken off an account's notifications, or registered by another account,
+  keeps its link alerts, except those it had turned on for parcels that are in the first account
+  since. In a browser that never had the
   account's notifications, those go on after its sign-in expired, until another account signs in.
 - `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),
@@ -575,7 +576,8 @@ Key server modules:
     parcel too, the owner's or one a viewer kept, so it hears each update once. A viewer's
     copy counts only when it can tell the update: of the shared parcel's carrier, with the
     postcode and phone digits the shared parcel has. A copy archived or muted there keeps the
-    link quiet too: the account's settings rule, as for the owner's archived parcels.
+    link quiet too: the account's settings rule, as on a parcel its owner archived or muted,
+    whose own alert is quiet.
   - On an iPhone outside the Home Screen, "Notify me" offers the app first, on a site with
     one on the App Store (`APP_STORE_ID`), once the App Store's version follows links (`APP_FOLLOWS_LINKS_FROM` in `appStoreRelease.ts`, checked
     hourly against the App Store). Its "Open" leads through a legacy host, since Safari opens

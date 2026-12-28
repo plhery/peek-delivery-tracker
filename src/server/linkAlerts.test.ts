@@ -306,7 +306,7 @@ describe('what an alert announces', () => {
     expect(handled).toHaveBeenCalledExactlyOnceWith('alert-1', ['event-1']);
   });
 
-  it('handles the scans of a parcel its owner archived silently on the owner\'s own alert, as for accounts', async () => {
+  it('handles the scans of a parcel its owner archived or muted silently on the owner\'s own alert, as for accounts', async () => {
     pending([row({ owner: true, stage: 'ready_for_pickup', package_stage: 'ready_for_pickup' })]);
     vi.mocked(client.archivedPackageIds).mockResolvedValue(new Set(['package-1']));
     const counted = vi.spyOn(metrics, 'recordParcelAlertSent');
@@ -327,7 +327,7 @@ describe('what an alert announces', () => {
     expect(error).toBeInstanceOf(PushDispatchError);
     expect(error).toMatchObject({ errors: [outage], summary: { attempted: 1, sent: 1 } });
     // The lookup asks only about the owner's parcels: the people it was shared with are told whatever it says.
-    expect(archived).toHaveBeenCalledExactlyOnceWith(['package-1']);
+    expect(archived).toHaveBeenCalledExactlyOnceWith(['package-1'], true);
     expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ alert_id: 'viewer-alert' }), expect.anything());
     expect(handled).toHaveBeenCalledExactlyOnceWith('viewer-alert', ['event-1']);
 

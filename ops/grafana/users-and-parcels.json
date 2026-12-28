@@ -202,7 +202,7 @@
       "type": "stat",
       "id": 3,
       "title": "Active accounts",
-      "description": "Accounts that opened their deliveries, on the web or the iPhone in the last 24 hours, 7 days and 30 days.",
+      "description": "Accounts that opened their deliveries, on the web or in an app, in the last 24 hours, 7 days and 30 days.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -738,7 +738,7 @@
       "type": "timeseries",
       "id": 11,
       "title": "Active accounts per day",
-      "description": "Accounts that opened their deliveries, on the web or the iPhone each UTC day. Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
+      "description": "Accounts that opened their deliveries, on the web or in an app, each UTC day. Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -803,7 +803,7 @@
       "type": "timeseries",
       "id": 12,
       "title": "Active accounts per week",
-      "description": "Accounts that opened their deliveries, on the web or the iPhone each UTC week (from Monday). Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
+      "description": "Accounts that opened their deliveries, on the web or in an app, each UTC week (from Monday). Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -868,7 +868,7 @@
       "type": "timeseries",
       "id": 13,
       "title": "Active accounts per month",
-      "description": "Accounts that opened their deliveries, on the web or the iPhone each UTC month. Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
+      "description": "Accounts that opened their deliveries, on the web or in an app, each UTC month. Earlier periods count sign-ins and session renewals instead, from before openings were recorded.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -6455,7 +6455,7 @@
       "type": "table",
       "id": 62,
       "title": "Notifications opened of sent, per week",
-      "description": "Each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: the notifications sent (parcel news and link alerts, from metrics.push_sends_daily, which counts skipped parcel news too, about 20 %, and misses most link alerts: \"Notifications sent per day\" has the right numbers for the last 14 days), how many of those were opened (Umami's notification-open with that kind), and the share. Opened, any kind also counts the notices of a parcel added from an email or by an assistant, the reminders of a last day to collect, friends' notices, and the apps' taps that name no kind. The web counts a tap with its kind since this panel was added. The apps send the kind from their next release, so until then their share reads 0 and their taps show under any kind only, and they miss a tap that starts the app. Umami counts nothing from a browser that asks not to be tracked, so the share is a floor.",
+      "description": "Each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: the notifications sent (parcel news and link alerts, from metrics.push_sends_daily, which counts skipped parcel news too, about 20 %, and misses most link alerts: \"Notifications sent per day\" has the right numbers for the last 14 days), how many of those were opened (Umami's notification-open with that kind), and the share. Opened, any kind also counts the notices of a parcel added from an email or by an assistant, the reminders of a last day to collect, friends' notices, and the apps' taps that name no kind. App versions from before the kind was sent show their taps under any kind only, and miss one that starts the app. Umami counts nothing from a browser that asks not to be tracked, so the share is a floor.",
       "datasource": {
         "type": "datasource",
         "uid": "-- Mixed --"
@@ -11330,7 +11330,7 @@
       "type": "table",
       "id": 173,
       "title": "House number asks: shown and given, per week",
-      "description": "A carrier that shows a parcel only with the house number of its delivery address (trans-o-flex) asks for it on the web, each week (from Monday, UTC), by where: Add in the deliveries (add), the front door (door), the parcel's page (page), whose button opens the carrier change (change) or, for a guest, the front door. Shown: the ask shown, once per opening, and the sessions it was shown in. Given: a parcel saved or looked up with one; the page gives none itself. From Umami's house-number-shown and house-number-given events.",
+      "description": "A carrier that shows a parcel only with the house number of its delivery address (trans-o-flex) asks for it, each week (from Monday, UTC), by where: Add in the deliveries (add), the front door (door), the parcel's page (page), whose button opens the carrier change (change) or, for a guest, the front door. Shown: the ask shown, once per opening, and the sessions it was shown in. Given: a parcel saved or looked up with one; the page gives none itself. From Umami's house-number-shown and house-number-given events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"

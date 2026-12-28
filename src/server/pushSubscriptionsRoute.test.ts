@@ -4,7 +4,10 @@ import { DELETE as LEAVE } from '../../app/api/public/push/subscriptions/route';
 import { DELETE, PATCH } from '../../app/api/push/subscriptions/route';
 import { POST as status } from '../../app/api/push/subscriptions/status/route';
 import { SupabaseAuthenticator } from './auth';
+import { captureOperationalError } from './observability';
 import { SupabaseServiceClient } from './supabase';
+
+vi.mock('./observability', async (original) => ({ ...await original<typeof import('./observability')>(), captureOperationalError: vi.fn() }));
 
 const owner = '10000000-0000-0000-0000-000000000001';
 const endpoint = 'https://fcm.googleapis.com/fcm/send/test-locale';
@@ -118,7 +121,7 @@ describe('a browser whose account is no longer signed in there', () => {
   }), { params: Promise.resolve({}) });
   /** The account has a registration here, and one alert on a parcel of its own. */
   const stored = (registrations: unknown[] = [{ id: 'subscription-1' }]) => vi.spyOn(SupabaseServiceClient.prototype, 'request')
-    .mockImplementation(async (path, options) => path.includes('push_subscriptions') ? registrations : options?.method === 'DELETE' ? null : [{ id: 'alert-1' }]);
+    .mockImplementation(async (path, options) => options?.method ? null : path.includes('push_subscriptions') ? registrations : [{ id: 'alert-1' }]);
 
   beforeEach(() => {
     vi.stubEnv('TRUST_PROXY_HEADERS', 'true');
@@ -127,25 +130,43 @@ describe('a browser whose account is no longer signed in there', () => {
 
   it('leaves the account’s notifications by its subscription’s address, off but not turned off', async () => {
     const database = stored();
-    const response = await leave({ userId: owner, endpoint });
+    const response = await leave({ userId: owner, endpoint, replaced: false });
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(await response.json()).toEqual({ had: true });
     expect(SupabaseAuthenticator.prototype.validate).not.toHaveBeenCalled();
-    const [alerts, gone, registration] = asked(database);
+    const [held, alerts, gone, registration] = asked(database);
+    expect(held).toEqual({ method: 'GET', table: 'push_subscriptions', where: { user_id: `eq.${owner}`, endpoint: `eq.${endpoint}`, select: 'id' }, body: undefined });
     expect(alerts).toEqual(KEPT_ALERTS);
+    // They go first: the account's notifications stand in for them while they are on.
     expect(gone).toMatchObject({ method: 'DELETE', table: 'parcel_link_alerts', where: { id: 'in.(alert-1)' } });
     // As one the push service dropped, so the account's next start here takes it up again.
     expect(registration).toMatchObject({
       method: 'PATCH', table: 'push_subscriptions', where: { user_id: `eq.${owner}`, endpoint: `eq.${endpoint}` },
       body: { disabled_at: expect.any(String), last_error: 'Push endpoint expired' },
     });
-    expect(database).toHaveBeenCalledTimes(3);
+    expect(database).toHaveBeenCalledTimes(4);
   });
 
-  it('is told when the account had none there', async () => {
-    stored([]);
-    expect(await (await leave({ userId: owner, endpoint })).json()).toEqual({ had: false });
+  it('keeps the alerts on single parcels of an account that had no notifications there, while nobody else signs in', async () => {
+    const database = stored([]);
+    expect(await (await leave({ userId: owner, endpoint, replaced: false })).json()).toEqual({ had: false });
+    expect(asked(database).map(({ method, table }) => `${method} ${table}`)).toEqual(['GET push_subscriptions']);
+  });
+
+  it('ends those once another account is signed in there', async () => {
+    const database = stored([]);
+    expect(await (await leave({ userId: owner, endpoint, replaced: true })).json()).toEqual({ had: false });
+    expect(asked(database).map(({ method, table }) => `${method} ${table}`)).toEqual([
+      'GET push_subscriptions', 'GET parcel_link_alerts', 'DELETE parcel_link_alerts',
+    ]);
+    expect(asked(database)[1]).toEqual(KEPT_ALERTS);
+  });
+
+  it('keeps the subscription’s address out of the report when the database fails', async () => {
+    vi.spyOn(SupabaseServiceClient.prototype, 'request').mockRejectedValue(new Error('database down'));
+    expect((await leave({ userId: owner, endpoint, replaced: false })).status).toBeGreaterThanOrEqual(500);
+    expect(captureOperationalError).toHaveBeenCalledExactlyOnceWith(expect.any(Error), expect.objectContaining({ withoutRequest: true }));
   });
 
   it.each([

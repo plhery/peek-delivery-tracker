@@ -163097,7 +163097,7 @@
           "Notifications"
         ],
         "summary": "Take a browser off the notifications of an account no longer signed in there, without a sign-in",
-        "description": "For a browser whose sign-in expired or was replaced by another account's. Knowing the push subscription's address is the right to it. The browser's alerts on parcel links stay, except those on parcels now in the account.",
+        "description": "For a browser whose sign-in expired or was replaced by another account's. Knowing the push subscription's address is the right to it. The browser's alerts on parcel links stay, except those on parcels now in the account: they end with its notifications, or once another account is signed in there.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -174209,7 +174209,8 @@
         "additionalProperties": false,
         "required": [
           "userId",
-          "endpoint"
+          "endpoint",
+          "replaced"
         ],
         "properties": {
           "userId": {
@@ -174221,6 +174222,10 @@
             "format": "uri",
             "pattern": "^https://",
             "maxLength": 4096
+          },
+          "replaced": {
+            "type": "boolean",
+            "description": "Whether another account is signed in there now. The alerts the browser had turned on for parcels the account kept since then end though the account had no notifications there."
           }
         }
       },

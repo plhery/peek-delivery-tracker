@@ -61,6 +61,19 @@ function notedAccounts(): { userId: string; endpoint: string }[] {
     }), []);
 }
 
+/** When this browser last asked whether the push service dropped the account's subscription: once a day is enough. */
+const CHECKED = 'deliveryTrackerPushCheck:';
+const RENEWAL_CHECK_MS = 24 * 60 * 60 * 1_000;
+
+export function renewalCheckDue(userId: string, now: number): boolean {
+  return stored((storage) => !(now - Number(storage.getItem(CHECKED + userId) ?? 0) < RENEWAL_CHECK_MS), true);
+}
+
+/** Without storage the check runs again on the next start. `null` makes it due at once. */
+export function noteRenewalCheck(userId: string, now: number | null): void {
+  stored((storage) => now === null ? storage.removeItem(CHECKED + userId) : storage.setItem(CHECKED + userId, String(now)), undefined);
+}
+
 let leaving: Promise<void> = Promise.resolve();
 
 /** Settles once the accounts that left this browser have been taken off its alerts, or could not be. */
@@ -69,25 +82,32 @@ export const accountsLeft = (): Promise<void> => leaving;
 /**
  * Takes the accounts that are no longer signed in here off this browser's alerts: one whose sign-in the server ended,
  * or another account replaced. They have no sign-in left to say so with, so the subscription's address says it, which
- * only this browser and the server know. The alerts this browser turned on for parcel links keep that address.
+ * only this browser and the server know. The alerts this browser turned on for parcel links keep that address. Those on
+ * parcels the account kept since go on too while nobody else signs in, if its own notifications never came here.
  * Turning alerts off and signing out in Settings tell the server themselves and leave no note. An account that can't
- * be taken off now keeps its note, for the next time the page learns who is signed in.
+ * be taken off now keeps its note, for the next time the page learns who is signed in, and so does one that had only
+ * such alerts, for when another account signs in.
  */
 export function leaveOtherAccounts(signedIn: () => string | null): Promise<void> {
   leaving = leaving.then(async () => {
     for (const { userId, endpoint } of notedAccounts()) {
-      if (userId === signedIn()) continue;
-      const response = await authenticatedFetch('/api/public/push/subscriptions', undefined, {
-        method: 'DELETE',
-        body: JSON.stringify({ userId, endpoint }),
-        // Sent though the page is left right after, as to sign in with a provider.
-        keepalive: true,
-      });
-      if (!response.ok) continue;
-      const { had } = await response.json() as ApiLeavePushSubscriptionResponse;
-      if (had) stored((storage) => storage.setItem(LEFT + userId, endpoint), undefined);
-      noteSent(userId, null);
+      const now = signedIn();
+      if (userId === now) continue;
+      // The answer may never be read, as when the page is left: the account's next start here asks how it stands.
+      noteRenewalCheck(userId, null);
+      try {
+        const response = await authenticatedFetch('/api/public/push/subscriptions', undefined, {
+          method: 'DELETE',
+          body: JSON.stringify({ userId, endpoint, replaced: now !== null }),
+          // Sent though the page is left right after, as to sign in with a provider.
+          keepalive: true,
+        });
+        if (!response.ok) continue;
+        const { had } = await response.json() as ApiLeavePushSubscriptionResponse;
+        if (had) stored((storage) => storage.setItem(LEFT + userId, endpoint), undefined);
+        if (had || now !== null) noteSent(userId, null);
+      } catch { /* The next account is still taken off; this one at the page's next turn. */ }
     }
-  }).catch(() => undefined);
+  });
   return leaving;
 }

@@ -9,14 +9,12 @@ import { demoCode } from './store/demoCode';
 import { deleteAccount, downloadAccountExport, exportAccount } from './lib/account';
 import {
   disablePushNotifications,
-  followPushNotificationLocale,
   releasePushSubscription,
-  renewPushSubscription,
 } from './lib/pushNotifications';
-import { useFollowLanguage } from './lib/followLanguage';
+import { useAccountPush } from './lib/accountPush';
 import { browserStorage, clearApiCache, createApiRepo, savedParcels } from './store/apiRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
-import { useI18n, type Locale } from './i18n';
+import { useI18n } from './i18n';
 import type { PendingInvitationState } from './lib/friendInvites';
 import { createFriendsClient } from './lib/friends';
 import { takePendingConsent } from './lib/pendingConsent';
@@ -117,17 +115,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     } : undefined,
     [sessionAuth, handleRefusedSession],
   );
-  // The account's alerts on this browser are written in the app's language, on whichever of its screens it is open.
-  // First they come back if the push service dropped this browser's subscription, or the account had left the browser:
-  // following the language would otherwise record the browser's new address in place of the dropped one.
-  const followLanguage = useMemo(
-    () => apiAuth && (async (locale: Locale) => {
-      await renewPushSubscription(locale, apiAuth).catch(() => false);
-      await followPushNotificationLocale(locale, apiAuth);
-    }),
-    [apiAuth],
-  );
-  useFollowLanguage(followLanguage);
+  useAccountPush(apiAuth);
   const handleExport = useCallback(async () => {
     if (!apiAuth) return;
     const result = await exportAccount(apiAuth);

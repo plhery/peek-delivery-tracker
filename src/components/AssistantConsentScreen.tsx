@@ -9,6 +9,7 @@ import { ApiAuthenticationError, ApiRecentSignInError } from '../lib/apiClient';
 import { AppearanceProvider } from '../lib/appearance';
 import { answerAssistantConsent, AssistantRequestError } from '../lib/assistants';
 import { sentences } from '../lib/format';
+import { useAccountPush } from '../lib/accountPush';
 import { rememberPendingConsent } from '../lib/pendingConsent';
 import { isReviewAccount } from '../lib/reviewAccount';
 import { dropSignInAgain, noteSignInAgain, takeSignInAgain } from '../lib/signInAgain';
@@ -93,6 +94,8 @@ function Consent({ request, query, busy, reviewAccount }: {
   const apiAuth = useMemo(() => userId ? { userId, getAccessToken: auth.getAccessToken, signal: auth.signal } : undefined,
     [userId, auth.getAccessToken, auth.signal]);
   useTabTitle(`${t('app.title')} — ${t('assistants.consent.tab')}`);
+  // Signing in again may happen on this page alone, without the deliveries ever opening.
+  useAccountPush(apiAuth);
   // The review account signs in with its password; any other address gets a code.
   const password = reviewAccount
     ? { passwordFor: (email: string) => isReviewAccount(reviewAccount, email), signInWithPassword: auth.signInWithPassword }

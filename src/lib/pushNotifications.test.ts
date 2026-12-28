@@ -633,6 +633,37 @@ describe('an account back in a browser it had left', () => {
     expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'GET /api/push/config', 'POST /api/push/subscriptions']);
   });
 
+  it('gets them back at once though the browser never read that it was taken off', async () => {
+    answers['DELETE /api/public/push/subscriptions'] = () => Promise.reject(new TypeError('Load failed'));
+    answers['POST /api/push/subscriptions/status'] = () => response({ active: false, expired: true });
+    await leaveOtherAccounts(() => null);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(true);
+    expect(asked()).toEqual([
+      'DELETE /api/public/push/subscriptions', 'POST /api/push/subscriptions/status', 'GET /api/push/config', 'POST /api/push/subscriptions',
+    ]);
+  });
+
+  it('turns them on by hand only once the browser took it off', async () => {
+    let taken: (answer: Response) => void = () => undefined;
+    answers['DELETE /api/public/push/subscriptions'] = () => new Promise((resolve) => { taken = resolve; });
+    void leaveOtherAccounts(() => null);
+    const on = enablePushNotifications('AQID', auth, 'fr');
+    await vi.waitFor(() => expect(asked()).toEqual(['DELETE /api/public/push/subscriptions']));
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+    expect(asked()).toHaveLength(1);
+    taken(response({ had: true }));
+    await on;
+    expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'POST /api/push/subscriptions']);
+  });
+
+  it('keeps them off when it turns them off before they came back', async () => {
+    await leaveOtherAccounts(() => null);
+    await disablePushNotifications(auth);
+    vi.mocked(fetch).mockClear();
+    await renewPushSubscription('fr', auth, NOW + 60_000);
+    expect(asked()).not.toContain('POST /api/push/subscriptions');
+  });
+
   it('gets them back at its next start when the server could not take them now', async () => {
     await leaveOtherAccounts(() => null);
     answers['POST /api/push/subscriptions'] = () => response({ error: 'offline' }, false);

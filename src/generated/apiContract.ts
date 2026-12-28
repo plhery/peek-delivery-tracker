@@ -166703,6 +166703,7 @@ export interface ApiDeletePushSubscriptionRequest {
 export interface ApiLeavePushSubscriptionRequest {
   "userId": string;
   "endpoint": string;
+  "replaced": boolean;
 }
 
 export interface ApiLeavePushSubscriptionResponse {

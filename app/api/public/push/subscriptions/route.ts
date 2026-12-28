@@ -12,7 +12,8 @@ export const runtime = 'nodejs';
  */
 export const DELETE = apiRoute(async (context) => {
   const body = await readJsonObject(context.request);
-  const had = await requireService(context).leavePushSubscription(parseUuid(String(body.userId), 'account'), pushEndpoint(body.endpoint));
+  const had = await requireService(context)
+    .leavePushSubscription(parseUuid(String(body.userId), 'account'), pushEndpoint(body.endpoint), body.replaced === true);
   return json({ had } satisfies ApiLeavePushSubscriptionResponse);
 }, {
   authenticated: false, serviceRequired: true, capability: true,

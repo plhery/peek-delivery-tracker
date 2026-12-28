@@ -12311,10 +12311,12 @@ struct DeletePushSubscriptionRequest: Codable, Equatable, Hashable, Sendable {
 struct LeavePushSubscriptionRequest: Codable, Equatable, Hashable, Sendable {
     var userID: UUID
     var endpoint: String
+    var replaced: Bool
 
     private enum CodingKeys: String, CodingKey {
         case userID = "userId"
         case endpoint
+        case replaced
     }
 }
 

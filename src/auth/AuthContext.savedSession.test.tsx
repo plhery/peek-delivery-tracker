@@ -250,7 +250,7 @@ describe('the notifications of an account this browser had signed in', () => {
     expect(leftWithAlerts('user-1')).toBe(false);
   });
 
-  it('stop when another account signs in over it, here or in another tab, whose own go on', async () => {
+  it('stop when another account signs in over it, whose own go on', async () => {
     noteSent('user-2', { endpoint: ENDPOINT, locale: 'en' });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(OTHER));
     const auth = start();
@@ -265,6 +265,14 @@ describe('the notifications of an account this browser had signed in', () => {
     });
     expect(auth.current.user?.id).toBe('user-1');
     expect(await taken()).toEqual(['user-2']);
+  });
+
+  it('go on when another tab has it signed in, though this one signs it out', async () => {
+    const auth = start();
+    await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+    await act(async () => { emit('SIGNED_OUT', null); });
+    expect(auth.current.status).toBe('anonymous');
+    expect(await taken()).toEqual([]);
   });
 
   it('are left to the page a sign-in returns to until it knows who signed in', async () => {

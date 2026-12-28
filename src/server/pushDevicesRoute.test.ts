@@ -274,7 +274,9 @@ describe('a phone that signed out while the server could not be reached', () => 
     headers: { 'content-type': 'application/json', 'x-real-ip': `192.0.2.${++address}`, ...headers },
     body: JSON.stringify(body),
   }), { params: Promise.resolve({}) });
-  const removal = () => vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null);
+  /** The phone is on one account's notifications, and has turned on no alert for a parcel of it. */
+  const removal = () => vi.spyOn(SupabaseServiceClient.prototype, 'request')
+    .mockImplementation(async (path, options) => !options?.method && path.includes('native_push_devices') ? [{ user_id: owner }] : null);
 
   beforeEach(() => { vi.stubEnv('TRUST_PROXY_HEADERS', 'true'); });
 
@@ -290,17 +292,29 @@ describe('a phone that signed out while the server could not be reached', () => 
     // The same answer whether or not an account had it: the database is asked to return nothing.
     expect(await response.json()).toEqual({ ok: true });
     expect(SupabaseAuthenticator.prototype.validate).not.toHaveBeenCalled();
-    // One registration, after the alerts the phone had turned on for parcels an account has: it holds no others of those.
-    expect(asked).toHaveBeenCalledTimes(2);
-    const alerts = new URL(asked.mock.calls[0]![0], 'https://database.example');
+    // One registration, after the alerts the phone had turned on for parcels its account has since.
+    expect(asked).toHaveBeenCalledTimes(3);
+    const held = new URL(asked.mock.calls[0]![0], 'https://database.example');
+    expect(held.pathname).toBe('/rest/v1/native_push_devices');
+    expect(Object.fromEntries(held.searchParams)).toEqual({ token: `eq.${token}`, transport: `eq.${transport}`, select: 'user_id' });
+    const alerts = new URL(asked.mock.calls[1]![0], 'https://database.example');
     expect(alerts.pathname).toBe('/rest/v1/parcel_link_alerts');
     expect(alerts.searchParams.get({ apns: 'apns_token', fcm: 'fcm_token', inbox: 'app_token' }[transport]!)).toBe(`eq.${token}`);
     expect(alerts.searchParams.get('owner')).toBe('is.true');
-    expect(alerts.searchParams.get('parcel_links.packages.user_id')).toBe('not.is.null');
-    const [path, options] = asked.mock.calls[1]!;
+    // Those on parcels another account kept, as somebody else's in the family, are none of this one's.
+    expect(alerts.searchParams.get('parcel_links.packages.user_id')).toBe(`eq.${owner}`);
+    const [path, options] = asked.mock.calls[2]!;
     expect(path.split('?')[0]).toBe('/rest/v1/native_push_devices');
     expect(Object.fromEntries(new URLSearchParams(path.split('?')[1]))).toEqual({ token: `eq.${token}`, transport: `eq.${transport}` });
     expect(options).toEqual({ method: 'DELETE', prefer: 'return=minimal' });
+  });
+
+  it('ends no alert of a phone no account has', async () => {
+    const asked = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null);
+    expect(await (await forget({ token: fcmToken, transport: 'fcm' })).json()).toEqual({ ok: true });
+    expect(asked.mock.calls.map(([path, options]) => `${options?.method ?? 'GET'} ${path.split('?')[0]}`)).toEqual([
+      'GET /rest/v1/native_push_devices', 'DELETE /rest/v1/native_push_devices',
+    ]);
   });
 
   it.each([

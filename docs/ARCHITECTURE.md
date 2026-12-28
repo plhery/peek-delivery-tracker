@@ -207,9 +207,12 @@ Key server modules:
   notifications later without a sign-in, by its token alone (`DELETE /api/public/push/devices`).
   A browser whose sign-in expired, or was replaced by another account's, does so by its
   subscription's address (`DELETE /api/public/push/subscriptions`, `src/lib/pushAccounts.ts`),
-  and tries again on its next page when the server can't be reached.
-  A browser or phone taken off an account's notifications, whichever way, keeps its link alerts,
-  except those it had turned on for parcels that are in that account since.
+  and tries again on its next page when the server can't be reached. Signing in
+  to the account again there brings them back, also on the page where an assistant asks to connect
+  (`src/lib/accountPush.ts`).
+  A browser or phone taken off an account's notifications keeps its link alerts, except those it
+  had turned on for parcels that are in that account since. In a browser that never had the
+  account's notifications, those go on after its sign-in expired, until another account signs in.
 - `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),
   `deliveryEmails.ts` writes the email and sends it through any SMTP service, and

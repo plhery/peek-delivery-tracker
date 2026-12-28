@@ -964,28 +964,34 @@ export class SupabaseClient {
    * Takes a browser off the notifications of an account that is no longer signed in there, and answers whether it had
    * them. The row stays, off as one the push service dropped: nobody turned the alerts off, and the browser registers
    * again once the account is back.
+   *
+   * The alerts the browser had on parcels the account kept since end with the account's notifications, which told of
+   * those parcels, or once it is `replaced` by another account there. An account that had no notifications there keeps
+   * them while nobody else signs in: they are all its reader asked of this browser, and nothing would bring them back.
    */
-  async leavePushSubscription(userId: string, endpoint: string): Promise<boolean> {
-    await this.endKeptParcelAlerts('endpoint', endpoint, userId);
+  async leavePushSubscription(userId: string, endpoint: string, replaced: boolean): Promise<boolean> {
+    const registration = { user_id: `eq.${userId}`, endpoint: `eq.${endpoint}` };
+    const had = rows(await this.request(`/rest/v1/push_subscriptions?${query({ ...registration, select: 'id' })}`)).length > 0;
+    if (had || replaced) await this.endKeptParcelAlerts('endpoint', endpoint, userId);
     const now = new Date().toISOString();
-    const params = query({ user_id: `eq.${userId}`, endpoint: `eq.${endpoint}`, select: 'id' });
-    return rows(await this.request(`/rest/v1/push_subscriptions?${params}`, {
-      method: 'PATCH', body: { disabled_at: now, last_error: EXPIRED_PUSH_ENDPOINT, updated_at: now }, prefer: 'return=representation',
-    })).length > 0;
+    if (had) await this.request(`/rest/v1/push_subscriptions?${query(registration)}`, {
+      method: 'PATCH', body: { disabled_at: now, last_error: EXPIRED_PUSH_ENDPOINT, updated_at: now }, prefer: 'return=minimal',
+    });
+    return had;
   }
 
   /**
-   * Ends the alerts a browser or a phone had turned on for parcels it followed without an account, and which are in an
-   * account since: in `userId`'s, or in any. While the account's notifications go there, they stand in for those alerts
+   * Ends the alerts a browser or a phone had turned on for parcels it followed without an account, and which are in
+   * `userId`'s account since. While the account's notifications go there, they stand in for those alerts
    * (`pending_parcel_link_alerts`); once they no longer do, the device must not go on hearing of the account's parcels.
    * Its alerts on parcels in no account stay, as do those on a link somebody shared with it.
    */
-  private async endKeptParcelAlerts(channel: 'endpoint' | 'apns_token' | 'fcm_token' | 'app_token', address: string, userId?: string): Promise<void> {
+  private async endKeptParcelAlerts(channel: 'endpoint' | 'apns_token' | 'fcm_token' | 'app_token', address: string, userId: string): Promise<void> {
     const alerts = rows(await this.request(`/rest/v1/parcel_link_alerts?${query({
       select: 'id,parcel_links!inner(packages!inner(user_id))',
       [channel]: `eq.${address}`,
       owner: 'is.true',
-      'parcel_links.packages.user_id': userId ? `eq.${userId}` : 'not.is.null',
+      'parcel_links.packages.user_id': `eq.${userId}`,
     })}`)).flatMap(({ id }) => typeof id === 'string' ? [id] : []);
     for (let start = 0; start < alerts.length; start += 100) {
       await this.request(`/rest/v1/parcel_link_alerts?${query({ id: `in.(${alerts.slice(start, start + 100).join(',')})` })}`, {
@@ -1055,8 +1061,11 @@ export class SupabaseClient {
 
   /** Removes a phone's registration by its token alone, from whichever account has it. */
   async forgetNativePushDevice(token: string, transport: NativePushTransport): Promise<void> {
-    await this.endKeptParcelAlerts(ALERT_TOKENS[transport], token);
-    await this.request(`/rest/v1/native_push_devices?${query({ token: `eq.${token}`, transport: `eq.${transport}` })}`, {
+    const registration = { token: `eq.${token}`, transport: `eq.${transport}` };
+    const accounts = rows(await this.request(`/rest/v1/native_push_devices?${query({ ...registration, select: 'user_id' })}`))
+      .flatMap(({ user_id }) => typeof user_id === 'string' ? [user_id] : []);
+    for (const userId of new Set(accounts)) await this.endKeptParcelAlerts(ALERT_TOKENS[transport], token, userId);
+    await this.request(`/rest/v1/native_push_devices?${query(registration)}`, {
       method: 'DELETE',
       prefer: 'return=minimal',
     });

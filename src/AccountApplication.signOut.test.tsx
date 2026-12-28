@@ -90,7 +90,7 @@ it('stops the account’s alerts here when the server refuses its session, and n
   await waitFor(() => expect(leftWithAlerts(SESSION.user.id)).toBe(true));
   expect(leaves()).toHaveLength(1);
   const [, init] = leaves()[0];
-  expect(JSON.parse(String(init!.body))).toEqual({ userId: SESSION.user.id, endpoint: ENDPOINT });
+  expect(JSON.parse(String(init!.body))).toEqual({ userId: SESSION.user.id, endpoint: ENDPOINT, replaced: false });
   expect(removals()).toHaveLength(0);
   // The browser's subscription also carries the alerts it turned on for parcel links.
   expect(unsubscribe).not.toHaveBeenCalled();

@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { accountsLeft, forgetLeft, leaveOtherAccounts, leftWithAlerts, noteSent, sentEndpoint } from './pushAccounts';
+import { accountsLeft, forgetLeft, leaveOtherAccounts, leftWithAlerts, noteRenewalCheck, noteSent, renewalCheckDue, sentEndpoint } from './pushAccounts';
 
 const ENDPOINT = 'https://push.example/this-browser';
 const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const requests = () => vi.mocked(fetch).mock.calls.map(([path, init]) => [init?.method, path, JSON.parse(String(init?.body))]);
-const leaving = (userId: string, endpoint = ENDPOINT) => ['DELETE', '/api/public/push/subscriptions', { userId, endpoint }];
+/** The request that takes an account off, with whether another one is signed in here now. */
+const leaving = (userId: string, endpoint = ENDPOINT, replaced = false) => ['DELETE', '/api/public/push/subscriptions', { userId, endpoint, replaced }];
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>(async () => answer({ had: true })));
@@ -34,13 +35,19 @@ it('leaves the account that is signed in alone, and takes off the one it replace
 
   noteSent('user-2', { endpoint: 'https://push.example/older', locale: 'pt-br' });
   await leaveOtherAccounts(() => 'user-1');
-  expect(requests()).toEqual([leaving('user-2', 'https://push.example/older')]);
+  expect(requests()).toEqual([leaving('user-2', 'https://push.example/older', true)]);
   expect(sentEndpoint('user-1')).toBe(ENDPOINT);
 });
 
-it('has nothing to bring back for an account whose alerts were already off here', async () => {
-  vi.mocked(fetch).mockResolvedValueOnce(answer({ had: false }));
+it('has nothing to bring back for an account without notifications here, and tells the server once another signs in', async () => {
+  vi.mocked(fetch).mockImplementation(async () => answer({ had: false }));
   await leaveOtherAccounts(() => null);
+  expect(leftWithAlerts('user-1')).toBe(false);
+  // The alerts it had turned on for single parcels go on until then.
+  expect(sentEndpoint('user-1')).toBe(ENDPOINT);
+
+  await leaveOtherAccounts(() => 'user-2');
+  expect(requests()).toEqual([leaving('user-1'), leaving('user-1', ENDPOINT, true)]);
   expect(leftWithAlerts('user-1')).toBe(false);
   expect(sentEndpoint('user-1')).toBeNull();
 });
@@ -50,14 +57,21 @@ it.each([
   ['the server refuses', async () => answer({ error: 'Too many requests' }, 429)],
   ['the server fails', async () => answer({ error: 'Unavailable' }, 503)],
 ])('tries again the next time when %s', async (_case, refusal) => {
+  noteSent('user-2', { endpoint: ENDPOINT, locale: 'fr' });
+  const now = Date.now();
+  noteRenewalCheck('user-1', now);
   vi.mocked(fetch).mockImplementationOnce(refusal);
   await leaveOtherAccounts(() => null);
-  expect(leftWithAlerts('user-1')).toBe(false);
-  expect(sentEndpoint('user-1')).toBe(ENDPOINT);
+  const [first, second] = requests().map(([, , body]) => (body as { userId: string }).userId);
+  // One account's refusal leaves the next to be taken off.
+  expect([leftWithAlerts(first), sentEndpoint(first)]).toEqual([false, ENDPOINT]);
+  expect([leftWithAlerts(second), sentEndpoint(second)]).toEqual([true, null]);
+  // The server may have taken it off all the same: the account asks at its next start here, not a day later.
+  expect(renewalCheckDue('user-1', now + 1)).toBe(true);
 
   await leaveOtherAccounts(() => null);
-  expect(requests()).toEqual([leaving('user-1'), leaving('user-1')]);
-  expect(leftWithAlerts('user-1')).toBe(true);
+  expect(requests()).toEqual([leaving(first), leaving(second), leaving(first)]);
+  expect(leftWithAlerts(first)).toBe(true);
 });
 
 it('lets an account that comes back wait until it was taken off, and passes over one back before its turn', async () => {

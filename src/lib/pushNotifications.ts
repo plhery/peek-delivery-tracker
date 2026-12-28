@@ -2,7 +2,7 @@ import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
 import { activeWorker } from './pwaUpdates';
-import { accountsLeft, forgetLeft, leftWithAlerts, noteSent, sentEndpoint, wasSent } from './pushAccounts';
+import { accountsLeft, forgetLeft, leftWithAlerts, noteRenewalCheck, noteSent, renewalCheckDue, sentEndpoint, wasSent } from './pushAccounts';
 import { decodePublicKey } from './pushKey';
 import { askForNotifications, SilentRequestError } from './silentRequest';
 import type {
@@ -67,26 +67,6 @@ function supported(): boolean {
     typeof window.PushManager !== 'undefined' &&
     typeof window.Notification !== 'undefined'
   );
-}
-
-/** When this browser last asked whether the push service dropped the account's subscription: once a day is enough. */
-const renewalCheckKey = (userId: string) => `deliveryTrackerPushCheck:${userId}`;
-const RENEWAL_CHECK_MS = 24 * 60 * 60 * 1_000;
-
-function renewalCheckDue(userId: string, now: number): boolean {
-  try {
-    return !(now - Number(localStorage.getItem(renewalCheckKey(userId)) ?? 0) < RENEWAL_CHECK_MS);
-  } catch {
-    return true;
-  }
-}
-
-function noteRenewalCheck(userId: string, now: number): void {
-  try {
-    localStorage.setItem(renewalCheckKey(userId), String(now));
-  } catch {
-    // Without storage the check runs again on the next start.
-  }
 }
 
 export async function inspectPushState(auth?: ApiAuth): Promise<PushState> {
@@ -235,7 +215,9 @@ export async function renewPushSubscription(locale: Locale, auth: ApiAuth, now =
   if (!lost) return false;
   const config = await request<ApiPushConfigResponse>('/api/push/config', auth);
   if (!config.available || !config.publicKey) return false;
-  return enablePushNotifications(config.publicKey, auth, locale);
+  const reached = await enablePushNotifications(config.publicKey, auth, locale);
+  noteRenewalCheck(auth.userId, now);
+  return reached;
 }
 
 /**

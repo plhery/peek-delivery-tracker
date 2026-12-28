@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useAccountPush } from '../lib/accountPush';
 import { ApiAuthenticationError, ApiRecentSignInError } from '../lib/apiClient';
 import { AssistantRequestError, answerAssistantConsent } from '../lib/assistants';
 import { PENDING_CONSENT_STORAGE_KEY } from '../lib/pendingConsent';
@@ -19,6 +20,7 @@ vi.mock('../auth/AuthContext', () => ({
   },
   useAuth: () => mocks.auth,
 }));
+vi.mock('../lib/accountPush', () => ({ useAccountPush: vi.fn() }));
 vi.mock('../lib/assistants', async (original) => ({
   ...await original<typeof import('../lib/assistants')>(), answerAssistantConsent: vi.fn(),
 }));
@@ -68,6 +70,15 @@ describe('the page where an assistant asks to connect', () => {
     };
     render(<SiteProvider site={{ ...PLAIN_SITE, auth: runtimeAuth }}><AssistantConsentScreen request={null} query="" busy /></SiteProvider>);
     expect(mocks.config).toEqual(runtimeAuth);
+  });
+
+  it('looks after the notifications of the account signed in here, which may never open its deliveries', () => {
+    signedIn();
+    const page = render(<AssistantConsentScreen request={request} query={QUERY} />);
+    expect(useAccountPush).toHaveBeenLastCalledWith(expect.objectContaining({ userId: 'user-a' }));
+    mocks.auth = { ...mocks.auth, status: 'anonymous', user: null };
+    page.rerender(<AssistantConsentScreen request={request} query={QUERY} />);
+    expect(useAccountPush).toHaveBeenLastCalledWith(undefined);
   });
 
   it('asks to try again when opened too often from one network', () => {

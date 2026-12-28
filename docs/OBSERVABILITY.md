@@ -1741,6 +1741,9 @@ and first page Umami keeps, the same for all the maintainer's sites; the "Websit
 panel shows how many it sets apart. They are only counted apart: what is refused is
 `automated_browsers_refused_total`'s.
 
+A weekly table counts a session in each week it came, with what it did in that week. A test refuses
+one that counts it once in the range shown.
+
 - `metrics.daily`: accounts, accounts made, parcels added and parcels being tracked, with
   and without an account. The maintenance pass after each scheduled sync rewrites today's
   row and yesterday's additions, and logs `usage_metrics_failed` when it cannot.
@@ -1774,7 +1777,7 @@ panel shows how many it sets apart. They are only counted apart: what is refused
   (`packages.added_by`, [its migration](../supabase/migrations/20261206050000_parcel_added_by.sql)):
   typed or pasted in Add, scanned by an app's camera (the app sends `addedBy`), an email to
   the account's address, an assistant (with its kind, as in `assistant_tool_calls_total`), a
-  link someone shared, or a lookup kept at sign-in. The server sets it just after adding the
+  link someone shared, an import from a shop, or a lookup kept at sign-in. The server sets it just after adding the
   parcel; a shop's tracking link that waits for the shop to ship passes it to the parcels it
   leads to. Counted from the first parcel that says so: older parcels say nothing.
   `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails

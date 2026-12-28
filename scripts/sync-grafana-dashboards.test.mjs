@@ -45,9 +45,17 @@ describe('the panels from Umami', () => {
     .flatMap(panel => (panel.targets ?? []).map(target => ({ panel, sql: target.rawSql ?? '' })))
     .filter(({ sql }) => /\bwebsite_event\b/.test(sql));
 
+  // The one panel that sets both sides beside each other.
+  const setsApart = sql => /"People",\n.*"Mostly scripts"\n/.test(sql);
+
   it('leave out the visits that are mostly scripts', () => {
     assert.ok(counting.length > 50);
-    assert.deepEqual(counting.filter(({ panel, sql }) => !asBefore(panel) && !sql.startsWith(people)).map(({ panel }) => panel.title), []);
+    assert.deepEqual(counting.filter(({ panel, sql }) => !asBefore(panel) && !setsApart(sql) && !sql.startsWith(people)).map(({ panel }) => panel.title), []);
+    assert.equal(counting.filter(({ sql }) => setsApart(sql)).length, 1);
+  });
+
+  it('count a session in each week it came, not once in the range shown', () => {
+    assert.deepEqual(counting.filter(({ panel, sql }) => !asBefore(panel) && /date_trunc\('week', min\(/.test(sql)).map(({ panel }) => panel.title), []);
   });
 
   it('keep the figures as they were only in the row that goes', () => {

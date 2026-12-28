@@ -3025,7 +3025,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S, or with ATMS
     /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
-    /// leading zeros; an I or a V for the Y of its TYZRB before those zeros is that Y;
+    /// leading zeros; an I or a V for the Y of its TYZRB before those zeros is that Y; a letter O among the ten digits of
+    /// an AnserX waybill, BTYCN or typed BYTCN, is a zero;
     /// 4PX, thirteen digits and C is a 4PX number typed without its last N, which it gets back when its GS1 check digit holds;
     /// a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right
     /// (`withLettersRight`), and one with its code typed twice with it once (`withCodeOnce`); a letter O among a YWE
@@ -3139,6 +3140,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
         if matches(compact, pattern: "^T[IV]ZRB00[0-9]{8}YQ$") { return "TYZRB" + compact.dropFirst(5) }
+        if matches(compact, pattern: "^B(TY|YT)CN[0-9O]{10}YQ$"), compact.contains("O") {
+            return "BTYCN" + compact.dropFirst(5).prefix(10).replacingOccurrences(of: "O", with: "0") + "YQ"
+        }
         if matches(compact, pattern: "^4PX[0-9]{13}C$"), hasGs1CheckDigitInDigits(compact) { return compact + "N" }
         if let lettersRight = withLettersRight(compact) ?? withCodeOnce(compact) ?? slipRead(compact) { return lettersRight }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
@@ -3210,6 +3214,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let tail: String
         /// Only slips in the closing letters are read: DHHL is a letter off DHL, another carrier's name.
         var tailOnly = false
+        /// One wrong letter in the code or in either closing letter is read too, since no other forwarder's waybills
+        /// come near: AMYS, RX for EX.
+        var ownTail = false
     }
 
     private static let letterLayouts = [
@@ -3220,15 +3227,38 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         LetterLayout(code: "JXC", line: 2, digits: 10, tail: "YQ"),
         LetterLayout(code: "HHW", line: 2, digits: 10, tail: "YQ"),
         LetterLayout(code: "TYZR", line: 1, digits: 10, tail: "YQ"),
-        LetterLayout(code: "JRT", digits: 10, tail: "MM"),
-        LetterLayout(code: "AMTS", digits: 9, tail: "FS"),
+        LetterLayout(code: "JRT", digits: 10, tail: "MM", ownTail: true),
+        LetterLayout(code: "AMTS", digits: 9, tail: "FS", ownTail: true),
         LetterLayout(code: "HYYT", digits: 12, tail: "GZ"),
         LetterLayout(code: "DHHL", digits: 8, tail: "CN", tailOnly: true),
         LetterLayout(code: "SXW", digits: 12, tail: ""),
+        LetterLayout(code: "JFGJ", digits: 9, tail: "CN"),
+        LetterLayout(code: "LHGJ", digits: 8, tail: "CD"),
+        LetterLayout(code: "NUDE", digits: 10, tail: "EX", ownTail: true),
+        LetterLayout(code: "FXLP", digits: 10, tail: "DH", ownTail: true),
+        LetterLayout(code: "DOFR", digits: 13, tail: "HD"),
     ]
 
-    /// Closing letters naming where the parcel leaves from: another letter can name another place.
-    private static let placeTails: Set<String> = ["CN", "GZ"]
+    /// Slips the layouts above don't read, whole: the letters as typed, how many digits stand between them, and the
+    /// letters under which the carrier's tracker knows the number. The shared engine's SEEN_SLIPS holds the same list.
+    private static let seenSlips: [(typed: (String, String), digits: Int, right: (String, String))] = [
+        (("ATMS", "SF"), 9, ("AMTS", "FS")),
+        (("CN", "YQ"), 12, ("SWECN", "YQ")),
+        (("GZXH", "YQWQ"), 10, ("GZXH", "YQ")),
+        (("JESELE", "YQ"), 10, ("JSELE", "YQ")),
+        (("HWNO", "YQ"), 10, ("HHWNO", "YQ")),
+        (("WNBA", "YQ"), 10, ("WNBAA", "YQ")),
+        (("JRT", "PP"), 10, ("JRT", "MM")),
+        (("HTTY", "GZ"), 12, ("HYYT", "GZ")),
+        (("YNC", "CN"), 12, ("YHC", "CN")),
+        (("FM", "XN"), 10, ("FM", "CN")),
+        (("LHGL", "CD"), 8, ("LHGJ", "CD")),
+        (("BYTCN", "YQ"), 10, ("BTYCN", "YQ")),
+    ]
+
+    /// Closing letters naming where the parcel leaves from (China, Guangzhou, Chengdu) or its service (HD): another
+    /// letter can name another.
+    private static let placeTails: Set<String> = ["CN", "GZ", "CD", "HD"]
 
     /// `typed` is `right` with two neighbouring letters swapped, one left out or one too many.
     private static func movedLetter(_ typed: String, _ right: String) -> Bool {
@@ -3243,24 +3273,46 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return long.count == short.count + 1 && long.indices.contains { Array(long[..<$0] + long[($0 + 1)...]) == short }
     }
 
-    /// The waybill with its letters put right, when it is one of `letterLayouts` with one slip in its code or in its
-    /// closing letters. No digit is changed: an O or an I beside the digits can be one more of them, so it stays.
+    /// `typed` is `right` with one letter typed as another.
+    private static func wrongLetter(_ typed: String, _ right: String) -> Bool {
+        typed.count == right.count && zip(typed, right).filter { $0 != $1 }.count == 1
+    }
+
+    /// A letter moved in the closing letters, or their last one typed as another, or any when they are the carrier's
+    /// own. An O or an I right after the digits can be one more digit.
+    private static func slippedTail(_ typed: String, _ layout: LetterLayout) -> Bool {
+        let tail = layout.tail
+        guard !typed.isEmpty, typed != tail, !typed.hasPrefix("O"), !typed.hasPrefix("I") else { return false }
+        return movedLetter(typed, tail)
+            || (!placeTails.contains(tail) && wrongLetter(typed, tail) && (layout.ownTail || typed.first == tail.first))
+    }
+
+    /// A letter moved in the code, or a wrong one where the layout allows it. An O or an I right before the digits can
+    /// be one more digit.
+    private static func slippedCode(_ typed: String, _ layout: LetterLayout) -> Bool {
+        guard layout.line == 0, !layout.tailOnly, !typed.hasSuffix("O"), !typed.hasSuffix("I") else { return false }
+        return (layout.code.count >= 4 && movedLetter(typed, layout.code)) || (layout.ownTail && wrongLetter(typed, layout.code))
+    }
+
+    /// The waybill with its letters put right, when it is a slip of `seenSlips` or one of `letterLayouts` with one
+    /// slip in its code or in its closing letters. None of its digits is changed. Digits typed in a Shouwu waybill's
+    /// closing letters or after them, Y4Y or YQ12, are left out: the Y behind the twelfth digit says its own are all there.
     private static func withLettersRight(_ number: String) -> String? {
+        if matches(number, pattern: "^SWECN[0-9]{12}Y([0-9]Y|Q[0-9]{1,2})$") { return number.prefix(18) + "Q" }
         let isDigit = { (character: Character) in ("0"..."9").contains(character) }
         let start = String(number.prefix { !isDigit($0) })
         let digits = String(number.dropFirst(start.count).prefix(while: isDigit))
         let end = String(number.dropFirst(start.count + digits.count))
-        guard (3...6).contains(start.count), end.count <= 3,
+        guard (2...6).contains(start.count), end.count <= 4,
               (start + end).allSatisfy({ ("A"..."Z").contains($0) }) else { return nil }
+        if let seen = seenSlips.first(where: { $0.typed == (start, end) && $0.digits == digits.count }) {
+            return seen.right.0 + digits + seen.right.1
+        }
         for layout in letterLayouts where layout.digits == digits.count {
             let whole = start.hasPrefix(layout.code) && start.count == layout.code.count + layout.line
-            let tail = layout.tail
-            let slipped = whole
-                ? !end.isEmpty && end != tail && !end.hasPrefix("O") && !end.hasPrefix("I")
-                    && (movedLetter(end, tail) || (!placeTails.contains(tail) && end.count == tail.count && end.dropLast() == tail.dropLast()))
-                : end == tail && layout.line == 0 && !layout.tailOnly && layout.code.count >= 4
-                    && !start.hasSuffix("O") && !start.hasSuffix("I") && movedLetter(start, layout.code)
-            if slipped { return (whole ? start : layout.code) + digits + tail }
+            if whole ? slippedTail(end, layout) : end == layout.tail && slippedCode(start, layout) {
+                return (whole ? start : layout.code) + digits + layout.tail
+            }
         }
         return nil
     }

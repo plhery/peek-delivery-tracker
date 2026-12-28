@@ -2595,7 +2595,7 @@ class CarrierCatalog private constructor(
          * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS, its A or its S, or with ATMS for AMTS, gets it back; a letter O among a TopYou TYZR waybill's ten
          * digits is a zero, and a letter O before eight digits its two leading zeros; an I or a V for the Y of its TYZRB before
-         * those zeros is that Y; 4PX, thirteen digits and C is a 4PX number typed without its last N, which it gets back when its GS1 check digit holds; a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right ([withLettersRight]), and one with its code typed twice with it once ([withCodeOnce]); a letter O among a YWE waybill's
+         * those zeros is that Y; a letter O among the ten digits of an AnserX waybill, BTYCN or typed BYTCN, is a zero; 4PX, thirteen digits and C is a 4PX number typed without its last N, which it gets back when its GS1 check digit holds; a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right ([withLettersRight]), and one with its code typed twice with it once ([withCodeOnce]); a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three zeros and a one
          * is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1 check digit holds; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
@@ -2671,6 +2671,9 @@ class CarrierCatalog private constructor(
             }
             if (matches(compact, "^TYZR[A-Z]O[0-9]{8}YQ$")) return compact.substring(0, 5) + "00" + compact.substring(6)
             if (matches(compact, "^T[IV]ZRB00[0-9]{8}YQ$")) return "TYZRB" + compact.substring(5)
+            if (matches(compact, "^B(TY|YT)CN[0-9O]{10}YQ$") && 'O' in compact) {
+                return "BTYCN" + compact.substring(5, 15).replace('O', '0') + "YQ"
+            }
             if (matches(compact, "^4PX[0-9]{13}C$") && hasGs1CheckDigitInDigits(compact)) return compact + "N"
             (withLettersRight(compact) ?: withCodeOnce(compact) ?: slipRead(compact))?.let { return it }
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
@@ -2727,7 +2730,14 @@ class CarrierCatalog private constructor(
             val line: Int = 0,
             /** Only slips in the closing letters are read: DHHL is a letter off DHL, another carrier's name. */
             val tailOnly: Boolean = false,
+            /** One wrong letter in the code or in either closing letter is read too, since no other forwarder's waybills
+             * come near: AMYS, RX for EX. */
+            val ownTail: Boolean = false,
         )
+
+        /** A slip in a waybill's letters: those typed before and after its digits, how many digits stand between them,
+         * and the letters under which the carrier's tracker knows the number. */
+        private class SeenSlip(val start: String, val end: String, val digits: Int, val code: String, val tail: String)
 
         private val letterLayouts = listOf(
             LetterLayout("SWECN", 12, "YQ"),
@@ -2737,15 +2747,37 @@ class CarrierCatalog private constructor(
             LetterLayout("JXC", 10, "YQ", line = 2),
             LetterLayout("HHW", 10, "YQ", line = 2),
             LetterLayout("TYZR", 10, "YQ", line = 1),
-            LetterLayout("JRT", 10, "MM"),
-            LetterLayout("AMTS", 9, "FS"),
+            LetterLayout("JRT", 10, "MM", ownTail = true),
+            LetterLayout("AMTS", 9, "FS", ownTail = true),
             LetterLayout("HYYT", 12, "GZ"),
             LetterLayout("DHHL", 8, "CN", tailOnly = true),
             LetterLayout("SXW", 12, ""),
+            LetterLayout("JFGJ", 9, "CN"),
+            LetterLayout("LHGJ", 8, "CD"),
+            LetterLayout("NUDE", 10, "EX", ownTail = true),
+            LetterLayout("FXLP", 10, "DH", ownTail = true),
+            LetterLayout("DOFR", 13, "HD"),
         )
 
-        /** Closing letters naming where the parcel leaves from: another letter can name another place. */
-        private val placeTails = setOf("CN", "GZ")
+        /** Slips the layouts above don't read, whole. The shared engine's SEEN_SLIPS holds the same list. */
+        private val seenSlips = listOf(
+            SeenSlip("ATMS", "SF", 9, "AMTS", "FS"),
+            SeenSlip("CN", "YQ", 12, "SWECN", "YQ"),
+            SeenSlip("GZXH", "YQWQ", 10, "GZXH", "YQ"),
+            SeenSlip("JESELE", "YQ", 10, "JSELE", "YQ"),
+            SeenSlip("HWNO", "YQ", 10, "HHWNO", "YQ"),
+            SeenSlip("WNBA", "YQ", 10, "WNBAA", "YQ"),
+            SeenSlip("JRT", "PP", 10, "JRT", "MM"),
+            SeenSlip("HTTY", "GZ", 12, "HYYT", "GZ"),
+            SeenSlip("YNC", "CN", 12, "YHC", "CN"),
+            SeenSlip("FM", "XN", 10, "FM", "CN"),
+            SeenSlip("LHGL", "CD", 8, "LHGJ", "CD"),
+            SeenSlip("BYTCN", "YQ", 10, "BTYCN", "YQ"),
+        )
+
+        /** Closing letters naming where the parcel leaves from (China, Guangzhou, Chengdu) or its service (HD): another
+         * letter can name another. */
+        private val placeTails = setOf("CN", "GZ", "CD", "HD")
 
         /** [typed] is [right] with two neighbouring letters swapped, one left out or one too many. */
         private fun movedLetter(typed: String, right: String): Boolean {
@@ -2757,25 +2789,43 @@ class CarrierCatalog private constructor(
             return long.length == short.length + 1 && long.indices.any { long.removeRange(it, it + 1) == short }
         }
 
-        /** The waybill with its letters put right, when it is one of [letterLayouts] with one slip in its code or in its
-         * closing letters. No digit is changed: an O or an I beside the digits can be one more of them, so it stays. */
+        /** [typed] is [right] with one letter typed as another. */
+        private fun wrongLetter(typed: String, right: String): Boolean =
+            typed.length == right.length && typed.indices.count { typed[it] != right[it] } == 1
+
+        /** A letter moved in the closing letters, or their last one typed as another, or any when they are the carrier's
+         * own. An O or an I right after the digits can be one more digit. */
+        private fun slippedTail(typed: String, layout: LetterLayout): Boolean {
+            val tail = layout.tail
+            if (typed.isEmpty() || typed == tail || typed[0] == 'O' || typed[0] == 'I') return false
+            return movedLetter(typed, tail) ||
+                (tail !in placeTails && wrongLetter(typed, tail) && (layout.ownTail || typed[0] == tail[0]))
+        }
+
+        /** A letter moved in the code, or a wrong one where the layout allows it. An O or an I right before the digits can
+         * be one more digit. */
+        private fun slippedCode(typed: String, layout: LetterLayout): Boolean {
+            if (layout.line > 0 || layout.tailOnly || typed.endsWith('O') || typed.endsWith('I')) return false
+            return (layout.code.length >= 4 && movedLetter(typed, layout.code)) || (layout.ownTail && wrongLetter(typed, layout.code))
+        }
+
+        /** The waybill with its letters put right, when it is a slip of [seenSlips] or one of [letterLayouts] with one
+         * slip in its code or in its closing letters. None of its digits is changed. Digits typed in a Shouwu waybill's
+         * closing letters or after them, Y4Y or YQ12, are left out: the Y behind the twelfth digit says its own are all there. */
         private fun withLettersRight(number: String): String? {
+            if (matches(number, "^SWECN[0-9]{12}Y([0-9]Y|Q[0-9]{1,2})$")) return number.take(18) + "Q"
             val start = number.takeWhile { it !in '0'..'9' }
             val digits = number.drop(start.length).takeWhile { it in '0'..'9' }
             val end = number.drop(start.length + digits.length)
-            if (start.length !in 3..6 || end.length > 3 || !(start + end).all { it in 'A'..'Z' }) return null
+            if (start.length !in 2..6 || end.length > 4 || !(start + end).all { it in 'A'..'Z' }) return null
+            seenSlips.firstOrNull { it.start == start && it.end == end && it.digits == digits.length }
+                ?.let { return it.code + digits + it.tail }
             for (layout in letterLayouts) {
                 if (layout.digits != digits.length) continue
-                val tail = layout.tail
                 val whole = start.startsWith(layout.code) && start.length == layout.code.length + layout.line
-                val slipped = if (whole) {
-                    end.isNotEmpty() && end != tail && end[0] != 'O' && end[0] != 'I' &&
-                        (movedLetter(end, tail) || (tail !in placeTails && end.length == tail.length && end.dropLast(1) == tail.dropLast(1)))
-                } else {
-                    end == tail && layout.line == 0 && !layout.tailOnly && layout.code.length >= 4 &&
-                        start.last() != 'O' && start.last() != 'I' && movedLetter(start, layout.code)
+                if (if (whole) slippedTail(end, layout) else end == layout.tail && slippedCode(start, layout)) {
+                    return (if (whole) start else layout.code) + digits + layout.tail
                 }
-                if (slipped) return (if (whole) start else layout.code) + digits + tail
             }
             return null
         }

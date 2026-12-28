@@ -1988,6 +1988,13 @@ class CarrierCatalogTests {
         for (number in listOf("JTDE900000979617", "JTDE100027319089", "JTDE901000979616", "JTDE90000097961")) {
             assertEquals(number, false, CarrierCatalog.checksumPasses("j-and-t-de", number))
         }
+        // The digits typed alone or behind the last letters of JTDE have a check of their own.
+        for (number in listOf("990099999995", "E990099999995", "DE990099999982")) {
+            assertEquals(number, true, CarrierCatalog.checksumPasses("j-and-t-de-digits", number))
+        }
+        for (number in listOf("990099999996", "DE990099999983", "TDE990099999995", "990199999995", "JTDE990099999995")) {
+            assertEquals(number, false, CarrierCatalog.checksumPasses("j-and-t-de-digits", number))
+        }
     }
 
     /** Public Cainiao home-delivery numbers from France. */

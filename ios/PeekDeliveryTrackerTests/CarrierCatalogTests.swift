@@ -2187,6 +2187,13 @@ final class CarrierCatalogTests: XCTestCase {
         for number in ["JTDE900000979617", "JTDE100027319089", "JTDE901000979616", "JTDE90000097961"] {
             XCTAssertEqual(CarrierCatalog.checksumPasses("j-and-t-de", number), false, number)
         }
+        // The digits typed alone or behind the last letters of JTDE have a check of their own.
+        for number in ["990099999995", "E990099999995", "DE990099999982"] {
+            XCTAssertEqual(CarrierCatalog.checksumPasses("j-and-t-de-digits", number), true, number)
+        }
+        for number in ["990099999996", "DE990099999983", "TDE990099999995", "990199999995", "JTDE990099999995"] {
+            XCTAssertEqual(CarrierCatalog.checksumPasses("j-and-t-de-digits", number), false, number)
+        }
     }
 
     /// Public Cainiao home-delivery numbers from France.

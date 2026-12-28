@@ -50,6 +50,7 @@ fun CarrierCatalog.Companion.checksumPasses(checksum: String, number: String): B
     "s10-serial" -> startsWithS10Serial(number)
     "gofo-europe" -> isValidGofoEuropeWaybill(number)
     "j-and-t-de" -> isValidJAndTGermanyNumber(number)
+    "j-and-t-de-digits" -> isValidJAndTGermanyDigits(number)
     "cainiao-hd" -> isValidCainiaoHdNumber(number)
     "australia-post" -> isValidAustraliaPostArticleId(number)
     "poczta-polska-px" -> isValidPocztaPolskaPxNumber(number)
@@ -489,6 +490,10 @@ fun CarrierCatalog.Companion.isValidJAndTGermanyNumber(value: String): Boolean {
     val check = ((5 - sum) % 11 + 11) % 11
     return digits[11] == (if (check == 10) 5 else check)
 }
+
+/** The same digits typed without the start of their letters: alone, or behind DE or E. */
+fun CarrierCatalog.Companion.isValidJAndTGermanyDigits(value: String): Boolean =
+    matches(value, "^(?:D?E)?[0-9]{12}$") && isValidJAndTGermanyNumber("JTDE" + value.takeLast(12))
 
 /**
  * Cainiao's French home-delivery numbers: four letters, thirteen digits and HD. The fourth to twelfth digits

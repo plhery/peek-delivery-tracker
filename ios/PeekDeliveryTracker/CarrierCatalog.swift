@@ -4259,6 +4259,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         case "s10-serial": startsWithS10Serial(number)
         case "gofo-europe": isValidGofoEuropeWaybill(number)
         case "j-and-t-de": isValidJAndTGermanyNumber(number)
+        case "j-and-t-de-digits": isValidJAndTGermanyDigits(number)
         case "cainiao-hd": isValidCainiaoHdNumber(number)
         case "australia-post": isValidAustraliaPostArticleId(number)
         case "poczta-polska-px": isValidPocztaPolskaPxNumber(number)
@@ -4650,6 +4651,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let sum = zip(weights, digits).reduce(0) { $0 + $1.0 * $1.1 }
         let check = ((5 - sum) % 11 + 11) % 11
         return digits[11] == (check == 10 ? 5 : check)
+    }
+
+    /// The same digits typed without the start of their letters: alone, or behind DE or E.
+    static func isValidJAndTGermanyDigits(_ value: String) -> Bool {
+        matches(value, pattern: "^(?:D?E)?[0-9]{12}$") && isValidJAndTGermanyNumber("JTDE\(value.suffix(12))")
     }
 
     /// Cainiao's French home-delivery numbers: four letters, thirteen digits and HD. The fourth to

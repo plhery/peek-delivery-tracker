@@ -15604,7 +15604,7 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     // Off the schedule six hours after it was added, where an account's parcel gets its recheck.
     await expect(checked([], '2026-09-02T10:00:00Z', client)).resolves.toEqual([]);
     await expect(checked([unseen('owned', { last_synced_at: '2026-09-02T06:00:15Z' })], '2026-09-02T10:00:00Z')).resolves.toEqual(['owned']);
-    // Opening one of its links still checks it daily, as it does an account's parcel.
+    // Opening one of its links still checks it daily.
     expect(isOpenedParcelSyncDue(lookup, new Date('2026-09-02T13:00:00Z'))).toBe(true);
     const owned = unseen('owned', { last_synced_at: '2026-09-04T10:00:15Z' });
     expect(isOpenedParcelSyncDue(owned, new Date('2026-09-05T11:00:00Z'))).toBe(true);

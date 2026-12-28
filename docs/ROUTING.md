@@ -972,7 +972,7 @@ parcel checked since the run listed it ([`unseenLookup.ts`](../src/server/unseen
 A recheck, like a release's re-check of such a parcel, asks the carriers as any check does
 and contacts one universal provider at most: the first free one with history for the
 likeliest carrier the number's detection points to, fuller first, else Ship24. Opening one
-of its links still checks it daily, a refresh asks every provider, and a first answer puts
+of its links does not check it; a refresh asks every provider, and a first answer puts
 it on the regular cadence. One whose number points to a carrier (`routing.likely_carrier`)
 keeps the regular cadence for 30 days after it was added, as that carrier's parcel waiting
 for its first scan would.

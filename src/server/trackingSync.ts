@@ -1436,7 +1436,6 @@ function cadenceDue(
   // An account's parcel whose number nobody has answered for a day, with the rechecks on: once
   // 1, 3 and 7 days after it was added, archived or not, and no more from 14 days. Any
   // check since the latest of these stands in for it, so a run that finds it done skips it.
-  // Opening one of its links still checks it daily.
   const recheck = oneOff || opened ? undefined : unseenRecheckDue(parcel, now);
   if (recheck !== undefined) {
     return recheck !== null && !(Date.parse(String(parcel.last_synced_at ?? '')) >= recheck);

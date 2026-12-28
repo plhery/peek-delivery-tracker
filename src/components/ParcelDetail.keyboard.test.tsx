@@ -80,3 +80,20 @@ it('leaves a name given elsewhere when the field is saved as it opened, and stay
   expect(onRename.mock.calls.map(([label]) => label)).toEqual(['Shoes for Ann and Ben', 'Shoes for Ann and Ben, blue']);
   expect(await screen.findByRole('button', { name: 'Shoes for Ann and Ben, blue' })).toHaveFocus();
 });
+
+it.each([false, true])('saves the opening name again after a save that failed: its answer alone may have been lost (field closed meanwhile: %s)', async (closed) => {
+  const { user, onRename } = open();
+  onRename.mockImplementationOnce(() => { throw new Error('lost'); });
+  await user.click(name('New sneakers'));
+  await user.keyboard(' for Ann{Enter}');
+  expect(await screen.findByRole('alert')).toBeInTheDocument();
+  if (closed) {
+    await user.keyboard('{Escape}');
+    await user.click(name('New sneakers'));
+  }
+  const field = screen.getByRole('textbox', { name: 'Parcel name' });
+  await user.clear(field);
+  await user.type(field, 'New sneakers{Enter}');
+  expect(await screen.findByRole('button', { name: 'New sneakers' })).toHaveFocus();
+  expect(onRename.mock.calls.map(([label]) => label)).toEqual(['New sneakers for Ann', 'New sneakers']);
+});

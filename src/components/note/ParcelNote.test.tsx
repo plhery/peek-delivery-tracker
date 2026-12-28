@@ -140,6 +140,31 @@ describe('a note changed elsewhere or typed on while it is saved', () => {
   });
 });
 
+describe('a note whose save failed, its answer perhaps lost on the way', () => {
+  it.each([
+    ['the opening words again', 'Ring twice', false, 'Ring twice'], ['none again', '', false, null],
+    ['the opening words, from the sheet opened again', 'Ring twice', true, 'Ring twice'],
+  ])('is saved again with %s, which may no longer be the saved ones', async (_, opening, reopened, sent) => {
+    const user = userEvent.setup();
+    let lost = true;
+    const calls = setup({ text: opening, editing: true, saveText: async () => { if (lost) { lost = false; throw new Error('lost'); } } });
+    const press = (name: string) => user.click(within(sheet()).getByRole('button', { name }));
+    await user.clear(field());
+    await user.type(field(), 'Leave at the door');
+    await press('Save note');
+    expect(within(sheet()).getByRole('alert')).toBeInTheDocument();
+    if (reopened) {
+      await press('Close');
+      await user.click(screen.getByRole('button', { name: 'Edit note' }));
+    }
+    await user.clear(field());
+    if (opening) await user.type(field(), opening);
+    await press('Save note');
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).not.toBeInTheDocument());
+    expect(calls.saveText.mock.calls.map(([text]) => text)).toEqual(['Leave at the door', sent]);
+  });
+});
+
 describe("a parcel's note on its page", () => {
   it('shows nothing without a note, and the card with its words, links and files when there is one', () => {
     setup();

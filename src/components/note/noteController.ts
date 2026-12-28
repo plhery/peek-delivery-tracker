@@ -153,10 +153,13 @@ export function useNoteController({ text, files, store }: { text: string; files:
     }, () => unhide([file.id], false));
   }, [wait, unhide]);
 
+  // A save that failed may have been written, its answer alone lost: what is saved is not known until one succeeds.
+  const [unanswered, setUnanswered] = useState(false);
+
   /** Deletes the text and every file at once, with one Undo for all of it. */
   const deleteNote = useCallback(() => {
     const ids = filesRef.current.map((file) => file.id);
-    const hadText = Boolean(text.trim());
+    const hadText = Boolean(text.trim()) || unanswered;
     setHidden({ text: true, files: new Set(ids) });
     wait('note', undefined, async (keepalive) => {
       if (hadText) await storeRef.current.saveText(null, keepalive);
@@ -164,7 +167,7 @@ export function useNoteController({ text, files, store }: { text: string; files:
       trackAction('parcel-note-delete', 'success');
       unhide(ids, true);
     }, () => unhide(ids, true));
-  }, [text, wait, unhide]);
+  }, [text, unanswered, wait, unhide]);
 
   const update = useCallback((key: string, changes: Partial<NoteUpload>) => {
     setUploads((current) => current.map((upload) => upload.key === key ? { ...upload, ...changes } : upload));
@@ -273,20 +276,24 @@ export function useNoteController({ text, files, store }: { text: string; files:
   const saveText = useCallback(async (next: string): Promise<'saved' | 'deleted' | 'unchanged'> => {
     const trimmed = next.trim();
     if (!trimmed && !visibleFiles.length && !busy) {
-      if (!text.trim()) return 'unchanged';
-      deleteNote();
-      return 'deleted';
+      if (text.trim()) {
+        deleteNote();
+        return 'deleted';
+      }
+      if (!unanswered) return 'unchanged';
     }
-    if (trimmed === text.trim()) return 'unchanged';
+    if (trimmed === text.trim() && !unanswered) return 'unchanged';
     try {
       await storeRef.current.saveText(trimmed || null);
+      setUnanswered(false);
       trackAction('parcel-note-save', 'success');
       return 'saved';
     } catch (error) {
+      setUnanswered(true);
       trackAction('parcel-note-save', 'error');
       throw error;
     }
-  }, [visibleFiles.length, busy, text, deleteNote]);
+  }, [visibleFiles.length, busy, text, unanswered, deleteNote]);
 
   /** The file with addresses that work: the note is read again once they have expired. */
   const fresh = useCallback(async (file: NoteFile): Promise<NoteFile> => {
@@ -318,6 +325,7 @@ export function useNoteController({ text, files, store }: { text: string; files:
     removeFile,
     deleteNote,
     saveText,
+    unanswered,
     undo,
     commitNow,
     fresh,

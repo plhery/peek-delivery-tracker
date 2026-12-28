@@ -370,8 +370,9 @@ export function ParcelDetail({
   // What the button that opened it says, where it asks for a detail rather than another carrier.
   const [carrierSheetAsked, setCarrierSheetAsked] = useState<MessageKey>();
   const [title, setTitle] = useState(parcel.label);
-  // The name the field holds unchanged: the one it opened with, then the one it saved.
-  const [keptTitle, setKeptTitle] = useState(parcel.label);
+  // The name the field holds unchanged: the one it opened with, then the one it saved. After a save that failed, null:
+  // it may have been written, its answer alone lost.
+  const [keptTitle, setKeptTitle] = useState<string | null>(parcel.label);
   const titleField = useRef<HTMLInputElement>(null);
   const [savingTitle, setSavingTitle] = useState(false);
   const [titleError, setTitleError] = useState<string | null>(null);
@@ -488,7 +489,7 @@ export function ParcelDetail({
 
   function beginTitleEdit() {
     setTitle(parcel.label);
-    setKeptTitle(parcel.label);
+    setKeptTitle((kept) => kept === null ? null : parcel.label);
     setTitleError(null);
     setEditingTitle(true);
   }
@@ -503,7 +504,7 @@ export function ParcelDetail({
     if (savingTitle) return;
     const nextTitle = title.trim();
     // As the field opened with it: a name another window or device gave meanwhile stays.
-    if (nextTitle === parcel.label || nextTitle === keptTitle) {
+    if (keptTitle !== null && (nextTitle === parcel.label || nextTitle === keptTitle)) {
       cancelTitleEdit();
       return;
     }
@@ -512,12 +513,13 @@ export function ParcelDetail({
     try {
       await onRename(parcel, nextTitle);
       // What was typed while it was saved is not saved yet: the field stays with it.
-      if (titleField.current && titleField.current.value !== title) setKeptTitle(nextTitle);
-      else setEditingTitle(false);
+      setKeptTitle(nextTitle);
+      if (!titleField.current || titleField.current.value === title) setEditingTitle(false);
     } catch (error) {
       setTitleError(userErrorMessage(error, t, 'detail.renameFailed'));
     } finally {
       setSavingTitle(false);
+      setKeptTitle(null);
     }
   }
 

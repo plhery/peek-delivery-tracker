@@ -314,7 +314,7 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
   async function save() {
     if (saving) return;
     // Nothing was written here: what another window or device saved meanwhile stays.
-    if (draft.trim() === kept.trim()) { onSaved(); return; }
+    if (!note.unanswered && draft.trim() === kept.trim()) { onSaved(); return; }
     setSaving(true);
     setFailed(false);
     try {

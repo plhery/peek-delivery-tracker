@@ -656,6 +656,21 @@ describe('an account back in a browser it had left', () => {
     expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'POST /api/push/subscriptions']);
   });
 
+  it('gets them back after another account had them here, though it could not be taken off when it left', async () => {
+    answers['DELETE /api/public/push/subscriptions'] = () => response({ error: 'offline' }, false);
+    await leaveOtherAccounts(() => null);
+    const other = { ...auth, userId: 'user-2' };
+    await leaveOtherAccounts(() => other.userId);
+    vi.mocked(fetch).mockClear();
+    answers['DELETE /api/public/push/subscriptions'] = () => response({ had: true });
+    await enablePushNotifications('AQID', other, 'fr');
+    expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'POST /api/push/subscriptions']);
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body))).toEqual({ userId: 'user-1', endpoint: ENDPOINT, replaced: true });
+
+    await disablePushNotifications(other);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(true);
+  });
+
   it('keeps them off when it turns them off before they came back', async () => {
     await leaveOtherAccounts(() => null);
     await disablePushNotifications(auth);
@@ -670,6 +685,26 @@ describe('an account back in a browser it had left', () => {
     await expect(renewPushSubscription('fr', auth, NOW + 60_000)).rejects.toThrow('offline');
     answers['POST /api/push/subscriptions'] = () => response({ ok: true, testSent: true });
     await expect(renewPushSubscription('fr', auth, NOW + 120_000)).resolves.toBe(true);
+  });
+
+  it('gets them back at its next start when the push service had dropped the address and the new one could not be given', async () => {
+    const fresh = { endpoint: 'https://push.example/fresh', toJSON: () => ({ endpoint: 'https://push.example/fresh' }), unsubscribe: vi.fn().mockResolvedValue(true) };
+    subscribe.mockResolvedValue(fresh);
+    await leaveOtherAccounts(() => null);
+    vi.mocked(fetch).mockClear();
+    let given = 0;
+    answers['POST /api/push/subscriptions'] = () => given++ === 0 ? response({ ok: true, testSent: false }) : response({ error: 'offline' }, false);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).rejects.toThrow('offline');
+    expect(asked()).toEqual(['GET /api/push/config', 'POST /api/push/subscriptions', 'DELETE /api/push/subscriptions', 'POST /api/push/subscriptions']);
+
+    // The browser holds no address now, and the server no row that says one was dropped.
+    getSubscription.mockResolvedValue(null);
+    answers['POST /api/push/subscriptions/status'] = () => response({ active: false, expired: false });
+    answers['POST /api/push/subscriptions'] = () => response({ ok: true, testSent: true });
+    await expect(renewPushSubscription('fr', auth, NOW + 120_000)).resolves.toBe(true);
+    vi.mocked(fetch).mockClear();
+    await expect(renewPushSubscription('fr', auth, NOW + 180_000)).resolves.toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('keeps them off once they were turned off, by signing out in Settings too, and after the account was deleted', async () => {

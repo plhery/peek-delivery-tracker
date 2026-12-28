@@ -44,8 +44,12 @@ export function sentEndpoint(userId: string): string | null {
   return stored((storage) => address(storage.getItem(SENT + userId)), null);
 }
 
-/** An account whose alerts reached this browser when it left. They come back by themselves when it signs in here again. */
+/** An account whose alerts reached this browser when it left, or until their address was replaced. They come back by themselves at its next start here. */
 const LEFT = 'deliveryTrackerPushLeft:';
+
+export function noteLeft(userId: string, endpoint: string): void {
+  stored((storage) => storage.setItem(LEFT + userId, endpoint), undefined);
+}
 
 export function leftWithAlerts(userId: string): boolean {
   return stored((storage) => storage.getItem(LEFT + userId) !== null, false);
@@ -113,7 +117,7 @@ export function leaveOtherAccounts(signedIn: () => string | null): Promise<void>
         });
         if (!response.ok) continue;
         const { had } = await response.json() as ApiLeavePushSubscriptionResponse;
-        if (had) stored((storage) => storage.setItem(LEFT + userId, endpoint), undefined);
+        if (had) noteLeft(userId, endpoint);
         if (had || replaced) noteSent(userId, null);
       } catch { /* The next account is still taken off; this one at the page's next turn. */ }
     }

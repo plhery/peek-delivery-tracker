@@ -2,7 +2,7 @@ import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
 import { activeWorker } from './pwaUpdates';
-import { accountsLeft, forgetLeft, leftWithAlerts, noteRenewalCheck, noteSent, renewalCheckDue, sentEndpoint, wasSent } from './pushAccounts';
+import { accountsLeft, forgetLeft, leaveOtherAccounts, leftWithAlerts, noteLeft, noteRenewalCheck, noteSent, renewalCheckDue, sentEndpoint, wasSent } from './pushAccounts';
 import { decodePublicKey } from './pushKey';
 import { askForNotifications, SilentRequestError } from './silentRequest';
 import type {
@@ -118,8 +118,9 @@ export async function enablePushNotifications(
   const { permission, silent } = await askForNotifications();
   if (silent) throw new SilentRequestError();
   if (permission !== 'granted') throw new Error('Notifications were not allowed');
-  // An account that just left this browser goes off the subscription before this one goes on it.
-  await accountsLeft();
+  // An account that left this browser goes off the subscription before this one goes on it, now if it couldn't be before:
+  // afterwards the server would no longer know that its alerts came here, nor this browser that they should come back.
+  await (auth ? leaveOtherAccounts(() => auth.userId) : accountsLeft());
   const registration = await activeWorker();
   if (!registration) throw new Error('This browser could not install Peek');
   const subscribe = () => registration.pushManager.subscribe({
@@ -149,7 +150,9 @@ export async function enablePushNotifications(
   // A kept subscription can be one the push service already dropped. Replace it
   // once rather than registering an endpoint that cannot receive alerts. The
   // alerts this browser turned on for parcel links move to the new one, which
-  // then stays for them even if the account's request fails.
+  // then stays for them even if the account's request fails. The account's come
+  // back at its next start here if this ends halfway.
+  if (auth) noteLeft(auth.userId, existing.endpoint);
   await request<ApiOkResponse>('/api/push/subscriptions', auth, {
     method: 'DELETE',
     body: JSON.stringify({ endpoint: existing.endpoint }),

@@ -172,9 +172,7 @@ class DeviceParcelsFile private constructor(private val context: Context, folder
 class QueuedDeviceParcelStorage(
     private val storage: DeviceParcelStorage,
     private val queue: Executor = Executors.newSingleThreadExecutor { task -> Thread(task, "Peek device parcels").apply { isDaemon = true } },
-) : DeviceParcelStorage {
-    override fun load(): DeviceParcelStorage.Contents = storage.load()
-
+) : DeviceParcelStorage by storage {
     override fun save(parcels: List<DeviceParcel>, keys: Map<String, String>, pendingForgets: Map<String, String>) {
         queue.execute { storage.save(parcels, keys, pendingForgets) }
     }

@@ -540,6 +540,12 @@ class DeviceParcelClient(
 interface DeviceParcelStorage {
     fun load(): Contents
 
+    /**
+     * The keys [load] could not read because their store failed, given once, when a [save] has read them since; empty
+     * otherwise. It asks no store itself: the main thread never waits for one.
+     */
+    fun lateKeys(): Map<String, String> = emptyMap()
+
     fun save(parcels: List<DeviceParcel>, keys: Map<String, String>, pendingForgets: Map<String, String> = emptyMap())
 
     /**
@@ -596,14 +602,30 @@ class DeviceParcelFiles(
     /** What `forgets` holds as far as this store knows, so that a save leaves it alone when it is the same; nil, unknown. */
     @Volatile private var forgetsOnFile: Map<String, String>? = null
 
+    /**
+     * The links of this phone's own parcels at a launch whose store of the keys failed, which are listed without them;
+     * null when it answered. No save writes over keys that could not be read: each reads them again first.
+     */
+    @Volatile private var keyless: List<String>? = null
+
+    /** The keys that launch missed, once a save has read them; and the same until [lateKeys] has given them. */
+    @Volatile private var late: Map<String, String>? = null
+    @Volatile private var untold: Map<String, String> = emptyMap()
+
     override fun load(): DeviceParcelStorage.Contents {
         // As KeychainStore's and Data(contentsOf:)'s `try?`: a store or file the system fails to read reads as missing,
         // so a lost Keystore key or a broken disk never stops the app from opening.
         val keys = secrets(keychain) ?: emptyMap()
+        val missed = keychain.failed
+        val bytes = quietly { file.read() }
+        val opened = opened(bytes, keys, missed, log)
+        keyless = if (missed && bytes != null) opened.parcels.filter { !it.isViewer }.map { it.linkId } else null
         val pendingForgets = secrets(forgets)
         forgetsOnFile = pendingForgets
-        return opened(quietly { file.read() }, keys, log).copy(pendingForgets = pendingForgets ?: emptyMap())
+        return opened.copy(pendingForgets = pendingForgets ?: emptyMap())
     }
+
+    override fun lateKeys(): Map<String, String> = untold.also { if (it.isNotEmpty()) untold = emptyMap() }
 
     override fun save(parcels: List<DeviceParcel>, keys: Map<String, String>, pendingForgets: Map<String, String>) {
         // The links still to be forgotten go first: one left among the keys too is still to be forgotten.
@@ -620,24 +642,53 @@ class DeviceParcelFiles(
             }
             forgetsOnFile = pendingForgets
         }
-        if (parcels.isEmpty() && keys.isEmpty()) {
+        val all = withLateKeys(parcels, keys, pendingForgets)
+        if (all == null && keys.isEmpty()) {
+            // The keys' store still fails, and has none to take: what it holds stays.
+            quietly { file.write(encoder.encode(parcelsSerializer, parcels)) }
+            return
+        }
+        val saved = all ?: keys
+        if (parcels.isEmpty() && saved.isEmpty()) {
             quietly { keychain.delete() }
             quietly { file.delete() }
             return
         }
         // The keys go first: a parcel on file always has its key.
-        if (keys.isEmpty()) {
+        if (saved.isEmpty()) {
             quietly { keychain.delete() }
         } else {
             try {
-                keychain.save(JsonEncoder.deliveryTracker.encode(keysSerializer, keys))
+                keychain.save(JsonEncoder.deliveryTracker.encode(keysSerializer, saved))
             } catch (_: Exception) {
                 return
             }
         }
+        // A new key took the place of those that still can't be read.
+        if (all == null) keyless = null
         // Keys alone are those of parcels whose saved copy couldn't be read: their keys read them again, and the file
         // holds the list as it is, even empty, as on the iPhone, so a parcel forgotten meanwhile stays forgotten.
         quietly { file.write(encoder.encode(parcelsSerializer, parcels)) }
+    }
+
+    /**
+     * `keys` with those the launch missed, but for the parcels that have left the list since; null while their store
+     * still fails.
+     */
+    private fun withLateKeys(parcels: List<DeviceParcel>, keys: Map<String, String>, pendingForgets: Map<String, String>): Map<String, String>? {
+        val listed = keyless ?: return keys
+        val missed = late ?: run {
+            val read = secrets(keychain) ?: emptyMap()
+            if (keychain.failed) return null
+            read.also {
+                late = it
+                untold = it
+            }
+        }
+        return missed.filterKeys { linkId ->
+            pendingForgets.keyOf(linkId) == null &&
+                (listed.none { it.equalsCanonically(linkId) } || parcels.any { it.linkId.equalsCanonically(linkId) })
+        } + keys
     }
 
     private inline fun <T> quietly(block: () -> T): T? = try {
@@ -668,7 +719,9 @@ class DeviceParcelFiles(
          * out. Their keys stay, and read their parcels again from the service (`DeviceParcels.refresh`): what was
          * saved here is a copy, and losing it changes nothing there.
          */
-        fun opened(file: ByteArray?, keys: Map<String, String>, log: (String) -> Unit = {}): DeviceParcelStorage.Contents {
+        fun opened(
+            file: ByteArray?, keys: Map<String, String>, keysMissed: Boolean = false, log: (String) -> Unit = {},
+        ): DeviceParcelStorage.Contents {
             if (file == null) return DeviceParcelStorage.Contents(emptyList(), emptyMap())
             val rows = decodeSwiftKeysEach(DeviceParcel.serializer(), file)
             if (rows == null) {
@@ -677,7 +730,7 @@ class DeviceParcelFiles(
             }
             val parcels = rows.filterNotNull()
             if (parcels.size < rows.size) log("${rows.size - parcels.size} of ${rows.size} saved parcels could not be read; their keys read them again.")
-            return matched(parcels, keys)
+            return matched(parcels, keys, keysMissed)
         }
 
         /**
@@ -699,10 +752,11 @@ class DeviceParcelFiles(
         /**
          * A parcel of this phone's own without its key cannot be read or forgotten, and a key beside someone else's
          * parcel opens nothing. A key without its parcel stays: its parcel is read again with it. A parcel followed
-         * through someone else's link needs no key, nor does a copy the service has forgotten.
+         * through someone else's link needs no key, nor does a copy the service has forgotten. `keysMissed`: the keys'
+         * store failed, and every parcel stays as it was last read, for its key to come later ([lateKeys]).
          */
-        fun matched(parcels: List<DeviceParcel>, keys: Map<String, String>): DeviceParcelStorage.Contents {
-            val kept = parcels.filter { it.isViewer || it.isFrozen || keys.keyOf(it.linkId) != null }
+        fun matched(parcels: List<DeviceParcel>, keys: Map<String, String>, keysMissed: Boolean = false): DeviceParcelStorage.Contents {
+            val kept = parcels.filter { it.isViewer || it.isFrozen || keysMissed || keys.keyOf(it.linkId) != null }
             fun theirs(linkId: String): Boolean {
                 val beside = kept.filter { it.linkId.equalsCanonically(linkId) }
                 return beside.isNotEmpty() && beside.all { it.isViewer }
@@ -746,7 +800,10 @@ class DeviceParcels(
     private var entries: List<DeviceParcel>
     private var keys: Map<String, String>
 
-    /** Parcels forgotten here whose notifications are still to be turned off, on file beside the others. */
+    /**
+     * Parcels forgotten here whose notifications are still to be turned off, or whose key the launch could not read
+     * ([waitsForKey]), on file beside the others.
+     */
     private var forgotten: List<DeviceParcel>
 
     /**
@@ -810,6 +867,7 @@ class DeviceParcels(
         entries = loaded.parcels.filter { it.forgotten != true && (it.isViewer || !pending(it.linkId)) }
         forgotten = loaded.parcels.filter { it.forgotten == true }
         keys = loaded.keys.filterKeys { !pending(it) }
+        forgetThoseWithKeys()
     }
 
     val isEmpty: Boolean get() = entries.isEmpty()
@@ -821,6 +879,28 @@ class DeviceParcels(
      * again: not listed, yet Forget all forgets them too.
      */
     val unlistedCount: Int get() = keys.keys.count { linkId -> entries.none { it.linkId.equalsCanonically(linkId) } }
+
+    /** Whether the launch could not read this own parcel's key: it is listed as it was last read, until the key comes. */
+    private fun waitsForKey(entry: DeviceParcel): Boolean = !entry.isViewer && !entry.isFrozen && keys.keyOf(entry.linkId) == null
+
+    /** The keys the launch could not read join their parcels, once their store has answered. */
+    private fun takeLateKeys() {
+        for ((linkId, key) in storage.lateKeys()) {
+            if (pendingForgets.keyOf(linkId) == null && keys.keyOf(linkId) == null && !isViewer(linkId)) keys = keys.setting(linkId, key)
+        }
+        forgetThoseWithKeys()
+    }
+
+    /** This phone's own parcels forgotten without their keys: the service is told of each whose key is here now. */
+    private fun forgetThoseWithKeys() {
+        for (entry in forgotten) {
+            val key = if (entry.isViewer) null else keys.keyOf(entry.linkId)
+            if (key == null) continue
+            forgotten = forgotten.filter { it !== entry }
+            keys = keys.setting(entry.linkId, null)
+            pendingForgets = pendingForgets.setting(entry.linkId, key)
+        }
+    }
 
     /** The parcels as the list shows them, under the names this device gave them. */
     fun list(): List<Parcel> = entries.map(::shown)
@@ -891,7 +971,7 @@ class DeviceParcels(
     private suspend fun lookUp(request: CreatePackageRequest, replacing: UUID?): Parcel {
         val client = client ?: throw DeliveryApiError.ServiceFailed(503)
         entries.firstOrNull {
-            it.parcel.id != replacing && !it.isFrozen && it.parcel.trackingNumber.equalsCanonically(request.trackingNumber) &&
+            it.parcel.id != replacing && !it.isFrozen && !waitsForKey(it) && it.parcel.trackingNumber.equalsCanonically(request.trackingNumber) &&
                 it.parcel.carrier.rawValue.equalsCanonically(request.carrier?.rawValue)
         }?.let { existing -> throw DeliveryApiError.DuplicateTracking(existing.parcel.id) }
         // A carrier that words its scans in several languages answers the parcel in the app's.
@@ -921,6 +1001,7 @@ class DeviceParcels(
         superseded.name?.let { name -> if (entry.label.isEmpty()) entry = entry.copy(label = name) }
         entry = carryOver(superseded, entry)
         // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place.
+        val keyless = entries.any { it.parcel.id == response.parcel.id && waitsForKey(it) }
         removeTwin(response.parcel.id, besides = null, client)?.let { old ->
             // The parcel being replaced came back unchanged: only its link is new.
             if (old.parcel.id == replacing) {
@@ -931,6 +1012,8 @@ class DeviceParcels(
             } else {
                 // Followed here through another link: its note and files come along, as on the iPhone, and its shop.
                 entry = carryOver(Superseded(true, null, noted(old), old.shop), entry)
+                // Added again as it could no longer be refreshed, it keeps its name.
+                if (keyless && entry.label.isEmpty()) entry = entry.copy(label = old.label)
             }
         }
         // The start of this number, looked up here minutes before and with no scan yet, was the number half typed: this
@@ -969,6 +1052,7 @@ class DeviceParcels(
      */
     suspend fun refresh(all: Boolean = false, only: UUID? = null, check: Boolean = false, hidden: Boolean = false): Boolean {
         val client = client ?: return false
+        takeLateKeys()
         var told = stopForgottenAlerts(client)
         val recovery = try {
             if (tellPendingForgets(client)) told = true
@@ -1139,6 +1223,7 @@ class DeviceParcels(
         val entry = entries.firstOrNull { it.parcel.id == id } ?: return false
         val client = client
         val key = keys.keyOf(entry.linkId)
+        val keyless = waitsForKey(entry)
         entries = entries.filter { !it.linkId.equalsCanonically(entry.linkId) }
         keys = keys.setting(entry.linkId, null)
         // Its note's files go with it.
@@ -1148,9 +1233,9 @@ class DeviceParcels(
         // On file as still to be forgotten before the service is asked, so that nothing stopping the app loses it.
         if (client != null && key != null) pendingForgets = pendingForgets.setting(entry.linkId, key)
         // A forgotten link of this phone's own takes its notifications with it; someone else's goes on, and stays on
-        // file until its notifications here are turned off.
+        // file until its notifications here are turned off. So does one of this phone's own until its key is here.
         val token = if (client == null) null else entry.alertToken
-        if (token != null && entry.isViewer) forgotten = forgotten + entry.copy(forgotten = true)
+        if (client != null && (if (entry.isViewer) token != null else keyless)) forgotten = forgotten + entry.copy(forgotten = true)
         save()
         client ?: return false
         var answered = false
@@ -1183,6 +1268,7 @@ class DeviceParcels(
     private suspend fun stopForgottenAlerts(client: DeviceParcelClient): Boolean {
         var answered = false
         for (entry in forgotten) {
+            if (!entry.isViewer) continue
             val token = entry.alertToken
             if (token != null) {
                 if (!succeeds { client.removeAlert(entry.linkId, removal(token)) }) return answered
@@ -1277,6 +1363,7 @@ class DeviceParcels(
      */
     suspend fun forgetAll(): Boolean {
         val client = client
+        takeLateKeys()
         val unread = keys.filterKeys { linkId -> entries.none { it.linkId.equalsCanonically(linkId) } }
         if (unread.isNotEmpty()) {
             for ((linkId, key) in unread) {
@@ -1903,6 +1990,7 @@ class DeviceParcels(
      * forgotten here would be, on file until the service has been told, and its notifications are turned off.
      */
     private fun giveWay(old: DeviceParcel, client: DeviceParcelClient) {
+        if (waitsForKey(old)) forgotten = forgotten + old.copy(forgotten = true)
         entries = entries.filter { it !== old }
         val key = keys.keyOf(old.linkId)
         keys = keys.setting(old.linkId, null)

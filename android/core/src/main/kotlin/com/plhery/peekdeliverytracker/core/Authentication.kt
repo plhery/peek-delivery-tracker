@@ -167,6 +167,12 @@ interface SessionPersistence {
     /** Nil when nothing is saved, or when it cannot be read (a Keystore key lost, say): it never throws for that. */
     fun load(): ByteArray?
 
+    /**
+     * Whether the last [load] came back with nothing because the store failed, where a later one may read what is
+     * saved. A store that can't tell says no.
+     */
+    val failed: Boolean get() = false
+
     /** Never throws: nothing left to delete is no failure. Gone from storage once it returns. */
     fun delete()
 }

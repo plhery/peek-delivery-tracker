@@ -5603,6 +5603,146 @@ class DeviceParcelTests {
         assertTrue(device(client(Calls()), storage, this).isEmpty)
     }
 
+    /** A Keystore that can stop answering, and answers again. */
+    private class StumblingKeys(data: ByteArray?) : SessionPersistence {
+        private val kept = MemorySessionPersistence().also { it.data = data }
+        var down = false
+        override var failed = false
+            private set
+
+        override fun save(data: ByteArray) {
+            if (down) throw java.security.GeneralSecurityException("System error")
+            kept.save(data)
+        }
+
+        override fun load(): ByteArray? {
+            failed = down
+            return if (down) null else kept.load()
+        }
+
+        override fun delete() = kept.delete()
+    }
+
+    /** A phone's own parcel "Lamp" under the link 22222222222A, at a start whose Keystore fails. */
+    private inner class FailedStart(val lamp: UUID) {
+        val keys = StumblingKeys(savedKeys(mapOf("22222222222A" to key)).data)
+        val file = MemoryFile(DeviceParcelFiles.encoder.encode(parcels, listOf(parcel("22222222222A", "Lamp", lamp).copy(note = "For the desk"))))
+        val forgets = MemorySessionPersistence()
+
+        fun start(scope: CoroutineScope, client: DeviceParcelClient? = null) = device(client, DeviceParcelFiles(keys, file, forgets), scope)
+    }
+
+    /** Its parcels are listed as they were last read, and read again once a save has found the Keystore answering. */
+    @Test
+    fun aStartWhoseKeystoreFailsListsThePhonesParcelsAndReadsThemOnceItAnswers() = runTest {
+        val lamp = UUID.randomUUID()
+        val phone = FailedStart(lamp)
+        phone.keys.down = true
+        val calls = Calls()
+        val device = phone.start(this, client(calls, read = { PublicParcelResponse(link = link(it), parcel = pkg(lamp)) }))
+        assertEquals(listOf("Lamp"), device.list().map { it.label })
+        device.refresh(all = true)
+        assertEquals(emptyList<String>(), calls.all)
+
+        phone.keys.down = false
+        device.refresh(all = true)
+        device.refresh(all = true)
+        assertEquals(listOf("read 22222222222A k"), calls.all)
+        assertEquals(listOf("Lamp"), device.list().map { it.label })
+        val next = phone.start(this)
+        assertEquals(listOf("Lamp"), next.list().map { it.label })
+        assertEquals(listOf("22222222222A"), next.claims.map { it.id })
+    }
+
+    /** Added again as it no longer refreshes, a parcel stands there once, under the name and with the note it had. */
+    @Test
+    fun aParcelWithoutItsKeyIsAddedAgainInItsOwnPlace() = runTest {
+        val lamp = UUID.randomUUID()
+        val phone = FailedStart(lamp)
+        phone.keys.down = true
+        val calls = Calls()
+        val device = phone.start(this, client(calls, lookup = PublicLookupResponse(link = link("22222222222B"), key = key, parcel = pkg(lamp))))
+        phone.keys.down = false
+        val number = device.list().single().trackingNumber
+        device.add(CreatePackageRequest(trackingNumber = number, label = "", carrier = device.list().single().carrier))
+        assertEquals(listOf("Lamp" to "For the desk"), device.list().map { it.label to it.note })
+        // The link it had is forgotten once its key is back, as when a parcel is looked up again.
+        device.refresh()
+        assertEquals(listOf("forget 22222222222A"), calls.all.drop(1))
+        val next = phone.start(this)
+        assertEquals(listOf("22222222222B"), next.claims.map { it.id })
+        assertEquals(listOf(lamp), next.list().map { it.id })
+    }
+
+    /** Its own link opened meanwhile finds it there, still the phone's own. */
+    @Test
+    fun aParcelWithoutItsKeyStaysThePhonesOwnWhenItsLinkIsOpened() = runTest {
+        val lamp = UUID.randomUUID()
+        val phone = FailedStart(lamp)
+        phone.keys.down = true
+        val device = phone.start(this)
+        assertFalse(device.follow(PublicParcelResponse(reader("22222222222A"), pkg(lamp)), key = null, label = null).added)
+        phone.keys.down = false
+        for (shown in listOf(device, phone.start(this))) {
+            assertEquals(listOf("Lamp"), shown.list().map { it.label })
+            assertFalse(shown.isViewer("22222222222A"))
+        }
+    }
+
+    /** A parcel added while the Keystore fails can't be kept yet, nor may it cost those on file. */
+    @Test
+    fun aParcelAddedWhileTheKeystoreFailsLeavesThoseOnFile() = runTest {
+        val phone = FailedStart(UUID.randomUUID())
+        phone.keys.down = true
+        val boots = PublicLookupResponse(link = link("22222222222B"), key = key, parcel = pkg(UUID.randomUUID(), number = "TESTPARCEL456"))
+        val device = phone.start(this, client(Calls(), lookup = boots))
+        val added = device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL456", label = "Boots", carrier = CarrierId.Dhl))
+        assertEquals(listOf("Lamp"), phone.start(this).list().map { it.label })
+
+        phone.keys.down = false
+        device.rename(added.id, "Winter boots")
+        val next = phone.start(this)
+        assertEquals(listOf("Lamp", "Winter boots"), next.list().map { it.label })
+        assertEquals(listOf("22222222222A", "22222222222B"), next.claims.map { it.id })
+    }
+
+    /** One forgotten while its key can't be read stays forgotten, and the service is told once the key is back. */
+    @Test
+    fun aParcelForgottenWithoutItsKeyStaysForgotten() = runTest {
+        for (sameLaunch in listOf(true, false)) for (all in listOf(true, false)) {
+            val lamp = UUID.randomUUID()
+            val phone = FailedStart(lamp)
+            phone.keys.down = true
+            val calls = Calls()
+            val device = phone.start(this, client(calls))
+            if (all) device.forgetAll() else device.forget(lamp)
+            assertTrue(phone.start(this).isEmpty)
+
+            phone.keys.down = false
+            val later = if (sameLaunch) device else phone.start(this, client(calls))
+            assertEquals(emptyList<ClaimParcelLink>(), later.claims)
+            later.refresh()
+            later.refresh()
+            assertTrue(later.isEmpty)
+            assertEquals(listOf("forget 22222222222A"), calls.all)
+            val next = phone.start(this)
+            assertTrue(next.isEmpty)
+            assertEquals(0, next.unlistedCount)
+            assertNull(phone.file.data)
+        }
+    }
+
+    /** A saved copy this build can't read has its key alone to be read again with: such a start leaves the key too. */
+    @Test
+    fun aKeyWhoseParcelCannotBeReadOutlivesAFailingKeystore() = runTest {
+        val phone = FailedStart(UUID.randomUUID())
+        phone.file.data = "[{}]".encodeToByteArray()
+        phone.keys.down = true
+        phone.start(this, client(Calls())).refresh()
+        phone.keys.down = false
+        assertEquals(1, phone.start(this).unlistedCount)
+    }
+
     @Test
     fun aCancelledRoundOfNotificationRequestsEndsInItsCancellation() = runTest {
         val storage = Memory()

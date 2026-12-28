@@ -4,7 +4,11 @@ import android.os.Looper
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.DeviceParcel
+import com.plhery.peekdeliverytracker.core.DeviceParcelFile
+import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
 import com.plhery.peekdeliverytracker.core.SessionPersistence
+import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -243,6 +247,75 @@ class KeystoreSecretStoreTest {
         keys.reads = 0
         assertNull(store(keys).load())
         assertEquals(1, keys.reads)
+    }
+
+    /** The phone's parcels in memory, as `DeviceParcelsFile` keeps them. */
+    private class ParcelsInMemory : DeviceParcelFile {
+        var bytes: ByteArray? = null
+
+        override fun read(): ByteArray? = bytes
+
+        override fun write(data: ByteArray) {
+            bytes = data
+        }
+
+        override fun delete() {
+            bytes = null
+        }
+    }
+
+    private object NoForgets : SessionPersistence {
+        override fun save(data: ByteArray) {}
+
+        override fun load(): ByteArray? = null
+
+        override fun delete() {}
+    }
+
+    private fun followed(linkId: String, label: String, parcel: Int) =
+        DeviceParcel(linkId = linkId, label = label, archivedAt = null, parcel = DemoCards.parcels()[parcel], checkedAt = 0.0)
+
+    /**
+     * The Keystore fails as the app starts: the parcels are listed all the same, no save writes over their keys, and the
+     * app has them once a save finds it answering. Through the queue the app saves on ([QueuedDeviceParcelStorage]).
+     */
+    @Test
+    fun aLaunchWhoseKeystoreFailsLosesNoParcel() {
+        val keys = FlakyKeys()
+        val file = ParcelsInMemory()
+        fun launched() = QueuedDeviceParcelStorage(DeviceParcelFiles(store(keys), file, NoForgets), queue = Runnable::run)
+        val gift = followed("22222222222A", "Birthday gift", 0)
+        val key = mapOf(gift.linkId to "synthetic-key")
+        launched().save(listOf(gift), key, emptyMap())
+
+        // Three tries as it starts, and three more at its first save.
+        keys.failures = 6
+        val launch = launched()
+        assertEquals(listOf("Birthday gift") to emptyMap<String, String>(), launch.load().let { loaded -> loaded.parcels.map { it.label } to loaded.keys })
+        launch.save(listOf(gift), emptyMap(), emptyMap())
+        assertEquals(emptyMap<String, String>(), launch.lateKeys())
+        launch.save(listOf(gift), emptyMap(), emptyMap())
+        assertEquals(key, launch.lateKeys())
+        assertEquals(emptyMap<String, String>(), launch.lateKeys())
+        // A save that was on its way before the app had them keeps them too.
+        launch.save(listOf(gift), emptyMap(), emptyMap())
+
+        val next = launched().load()
+        assertEquals(listOf("Birthday gift") to key, next.parcels.map { it.label } to next.keys)
+    }
+
+    /** Keys that are gone for good, or never were on this phone, keep nothing: the file holds what can be read. */
+    @Test
+    fun parcelsWhoseKeysAreGoneAreNotKept() {
+        val keys = FlakyKeys()
+        val file = ParcelsInMemory()
+        val gift = followed("22222222222A", "Birthday gift", 0)
+        DeviceParcelFiles(store(keys), file, NoForgets).save(listOf(gift), mapOf(gift.linkId to "synthetic-key"), emptyMap())
+        keys.keys.clear()
+        val launched = DeviceParcelFiles(store(keys), file, NoForgets)
+        assertEquals(emptyList<DeviceParcel>(), launched.load().parcels)
+        launched.save(emptyList(), emptyMap(), emptyMap())
+        assertNull(file.bytes)
     }
 
     @Test

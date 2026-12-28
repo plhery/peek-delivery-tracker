@@ -28,7 +28,8 @@ import javax.crypto.spec.GCMParameterSpec
  * The Keystore can fail where the keychain hardly does. A save whose key no longer works (one an update of the system
  * left unreadable, say) makes a new key and seals with it once more, rather than failing every save from then on. A
  * read whose Keystore fails asks again twice before it reads as nothing saved, as KeychainStore reads any failed
- * `SecItemCopyMatching`; a read with no key, or with bytes the key did not seal, reads so at once.
+ * `SecItemCopyMatching`, and says so ([failed]); a read with no key, or with bytes the key did not seal, reads so at
+ * once.
  */
 class KeystoreSecretStore(
     private val service: String,
@@ -40,6 +41,10 @@ class KeystoreSecretStore(
     private val file = AtomicBytesFile(File(folder, service))
     private val alias = "$ALIAS_PREFIX$service"
     private val associatedData = service.toByteArray(Charsets.UTF_8)
+
+    @Volatile
+    override var failed = false
+        private set
 
     @Synchronized
     override fun save(data: ByteArray) {
@@ -72,6 +77,7 @@ class KeystoreSecretStore(
 
     @Synchronized
     override fun load(): ByteArray? {
+        failed = false
         val sealed = file.read() ?: return null
         if (sealed.size < 1 + NONCE_BYTES + TAG_BITS / 8 || sealed[0] != VERSION) return null
         repeat(READ_ATTEMPTS) { attempt ->
@@ -85,6 +91,7 @@ class KeystoreSecretStore(
                 // A Keystore that fails, or a key it no longer allows.
             }
         }
+        failed = true
         return null
     }
 

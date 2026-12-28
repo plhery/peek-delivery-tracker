@@ -28,6 +28,7 @@ function accountRepo(more: Partial<ParcelRepo> = {}) {
   return { repo, async lose(id: string) { listed = listed.filter((one) => one.id !== id); await act(async () => { changed(); }); } };
 }
 
+const MISSING = 'This parcel is no longer in your delivery list.';
 const page = (name: string) => screen.findByRole('dialog', { name });
 
 beforeEach(() => { window.history.replaceState(null, '', '/'); });
@@ -113,5 +114,53 @@ describe('a parcel’s page left open', () => {
     expect(await note('Desk lamp')).toHaveValue('');
     await back('Desk lamp');
     expect(await note('Running shoes')).toHaveValue('Ring twice');
+  });
+
+  it('closes, and says why, once the parcel is gone from the list', async () => {
+    const account = accountRepo();
+    renderOnPeek(<ParcelsProvider repo={account.repo}><App /></ParcelsProvider>);
+    fireEvent.click(await screen.findByRole('button', { name: /Running shoes/ }));
+    await page('Running shoes');
+    await account.lose(SHOES);
+    expect(await screen.findByText(MISSING)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Running shoes' })).not.toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe(''));
+  });
+
+  it('closes onto the deliveries, not onto the page of the parcel open before it', async () => {
+    const account = accountRepo();
+    renderOnPeek(<ParcelsProvider repo={account.repo}><App /></ParcelsProvider>);
+    const lamp = await screen.findByRole('button', { name: /Desk lamp/ });
+    fireEvent.click(await screen.findByRole('button', { name: /Running shoes/ }));
+    await page('Running shoes');
+    fireEvent.click(lamp);
+    await page('Desk lamp');
+    await account.lose(LAMP);
+    expect(await screen.findByText(MISSING)).toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe(''));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('says nothing of a parcel deleted on it, nor of an address that names none of the list’s', async () => {
+    let deleted!: () => void;
+    const deletePermanently = vi.fn(() => new Promise<void>((resolve) => { deleted = resolve; }));
+    const account = accountRepo({ deletePermanently });
+    window.history.replaceState(null, '', '/?parcel=0b6f0a52-6d1e-4c39-9d43-3f1c5a0e7a09');
+    renderOnPeek(<ParcelsProvider repo={account.repo}><App /></ParcelsProvider>);
+    await screen.findByRole('button', { name: /Running shoes/ });
+    expect(screen.queryByText(MISSING)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Running shoes/ }));
+    const back = vi.spyOn(window.history, 'back');
+    const shoes = await page('Running shoes');
+    fireEvent.click(within(shoes).getByRole('button', { name: /^delete/i, hidden: true }));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: /delete/i })).getByRole('button', { name: /^delete/i }));
+    // The list may be read again before the deletion's own answer.
+    await account.lose(SHOES);
+    expect(screen.queryByText(MISSING)).not.toBeInTheDocument();
+    await act(async () => { deleted(); });
+    expect(await screen.findByText(/Running shoes deleted|deleted/i)).toBeInTheDocument();
+    expect(deletePermanently).toHaveBeenCalledExactlyOnceWith(SHOES);
+    expect(screen.queryByText(MISSING)).not.toBeInTheDocument();
+    expect(back).toHaveBeenCalledOnce();
   });
 });

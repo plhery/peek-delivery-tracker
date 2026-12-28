@@ -5,7 +5,7 @@ import { ON_THE_WAY, useDeliveredHold } from './lib/deliveredHold';
 import { DELIVERY_CARDS } from './lib/deliveredMove';
 import { takeResumedScreen, type ResumedScreen } from './lib/pwaUpdates';
 import { REFRESH_MESSAGES, refreshOutcome, userErrorMessage } from './lib/userMessages';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ParcelAddedBurst } from './components/ParcelAddedBurst';
 import { AccountMenu } from './components/AccountMenu';
 import { AppFoot } from './components/AppFoot';
@@ -82,6 +82,8 @@ import { ShopStoppedBanners } from './components/ShopStoppedNotice';
 import { accountScreensCode } from './accountCode';
 
 const DETAIL_HISTORY_KEY = 'parcelPostDetail';
+/** Whether the step before a parcel's page is another parcel's. */
+const OVER_PARCEL_KEY = 'parcelPostOverParcel';
 
 /** Something just archived, which the undo toast brings back. */
 type UndoItem = { kind: 'parcel'; parcel: ParcelWithEvents } | { kind: 'order'; order: ApiParcelOrder };
@@ -395,16 +397,16 @@ export default function App({
       ? window.history.state
       : {};
     window.history.pushState(
-      { ...currentState, [DETAIL_HISTORY_KEY]: packageId },
+      { ...currentState, [DETAIL_HISTORY_KEY]: packageId, [OVER_PARCEL_KEY]: openParcelId !== null },
       '',
       `${url.pathname}${url.search}${url.hash}`,
     );
     setOpenParcelId(packageId);
   }
 
-  function closeParcelDetail() {
+  function closeParcelDetail(stepBack = true) {
     setDetailOrigin(null);
-    if (window.history.state?.[DETAIL_HISTORY_KEY] === openParcelId) {
+    if (stepBack && window.history.state?.[DETAIL_HISTORY_KEY] === openParcelId) {
       setOpenParcelId(null);
       window.history.back();
       return;
@@ -425,6 +427,24 @@ export default function App({
     lists: (id) => parcelNamed(currentParcels(), id) !== undefined,
     open: (id) => { if (!openParcel || parcelNamed(currentParcels(), id)?.id !== openParcel.id) openParcelDetail(id); },
   } : null);
+  // A parcel whose page is open may leave the list in another window or on another device: the page closes, and a line
+  // says why. A parcel deleted here closes its page itself, and an address that never showed one says nothing.
+  const shownParcel = useRef<{ address: string; id: string } | null>(null);
+  const deletingHere = useRef<string | null>(null);
+  const leaveMissingParcel = useEffectEvent(() => {
+    // Back on the page of another parcel, "this parcel" would be that one: the deliveries show instead.
+    closeParcelDetail(!window.history.state?.[OVER_PARCEL_KEY]);
+    setRefreshNotice({ mark: 'pending', text: t('native.parcelMissing') });
+  });
+  useEffect(() => {
+    if (openParcel && openParcelId) {
+      shownParcel.current = { address: openParcelId, id: openParcel.id };
+      return;
+    }
+    const shown = shownParcel.current;
+    shownParcel.current = null;
+    if (shown && shown.address === openParcelId && shown.id !== deletingHere.current) leaveMissingParcel();
+  }, [openParcel, openParcelId]);
   // An agent in the browser, such as Gemini in Chrome, reads the list and opens a parcel's page, or Add filled in with a
   // number, which the reader then adds or not (pageTools.ts). Add opens again with a new number.
   const [addSheet, setAddSheet] = useState(0);
@@ -565,8 +585,13 @@ export default function App({
   }
 
   async function handleDelete(parcel: ParcelWithEvents) {
-    await changeList(() => deleteParcel(parcel.id));
-    if (openParcel?.id === parcel.id) closeParcelDetail();
+    deletingHere.current = parcel.id;
+    try {
+      await changeList(() => deleteParcel(parcel.id));
+      if (openParcel?.id === parcel.id) closeParcelDetail();
+    } finally {
+      deletingHere.current = null;
+    }
     forgetUndo(parcel.id);
     setRefreshNotice({ mark: 'success', text: t('app.deletedToast', {
       name: parcel.label || t('common.parcel'),

@@ -276,8 +276,8 @@ them on the case. Recognition reasons from the Add sheet, gap
 evidence, and sightings older than the case's latest still add to them, so a reason that no
 longer applies leaves with the next check.
 
-Cases and their bounded `tracking_support_observations` are service-role only. They
-survive parcel deletion and audit pruning. A case goes 10 days after no parcel, an
+Cases and their `tracking_support_observations`, one line a check or detection kept 90 days,
+are service-role only. Cases survive parcel deletion and audit pruning. A case goes 10 days after no parcel, an
 account's or a lookup's, follows its number any more (its parcel or account was deleted, or
 the number was checked without being saved) and after its last check; a parcel following the
 number again stops the clock (`unfollowed_at`). Repeating an audit write does not count the

@@ -491,4 +491,30 @@ begin
 end;
 $$;
 
+-- A line goes after 90 days, also when its check went earlier with its parcel, or when it is a detection's; the case
+-- keeps its count.
+do $$
+declare
+  account uuid := 'a7200000-0000-4000-8000-000000000001';
+  parcel uuid := 'a7200000-0000-4000-8000-000000000002';
+  context jsonb := '{"tracking_number":"AUDITTEST1234","configured_carrier":"unknown","reasons":["unknown_shape"]}';
+begin
+  insert into auth.users(id, email) values(account, 'audit-line-test@example.test');
+  insert into public.packages(id, user_id, tracking_number, carrier) values(parcel, account, 'AUDITTEST1234', 'unknown');
+  insert into public.tracking_sync_attempts(id, package_id, trigger, configured_carrier, outcome, current_step, started_at, completed_at, support_context)
+  values('a7200000-0000-4000-8000-000000000003', parcel, 'package', 'unknown', 'unchanged', 'complete', now() - interval '91 days', now() - interval '91 days', context),
+    ('a7200000-0000-4000-8000-000000000004', parcel, 'package', 'unknown', 'unchanged', 'complete', now() - interval '89 days', now() - interval '89 days', context),
+    ('a7200000-0000-4000-8000-000000000005', parcel, 'package', 'unknown', 'unchanged', 'complete', now() - interval '91 days', now() - interval '91 days', context);
+  perform public.record_tracking_support_observation('AUDITTEST1234', context - 'tracking_number', '{}', now() - interval '92 days', 'detection:audit-91');
+  assert (select count(*) from public.tracking_support_observations as line join public.tracking_support_cases as listed on listed.id = line.case_id
+    where listed.tracking_number = 'AUDITTEST1234') = 4;
+  delete from public.tracking_sync_attempts where id = 'a7200000-0000-4000-8000-000000000005';
+  assert (select purged from public.maintain_tracking_sync_audit()) = 1;
+  assert (select array_agg(line.observation_key) from public.tracking_support_observations as line
+    join public.tracking_support_cases as listed on listed.id = line.case_id where listed.tracking_number = 'AUDITTEST1234')
+    = array['attempt:a7200000-0000-4000-8000-000000000004'], 'A line of over 90 days stayed';
+  assert (select seen_count from public.tracking_support_cases where tracking_number = 'AUDITTEST1234') = 4, 'The case lost a check';
+end;
+$$;
+
 rollback;

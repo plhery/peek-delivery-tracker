@@ -1,10 +1,12 @@
 import type { Locale } from '../i18n';
 import type { AlertsReason } from '../lib/analytics';
+import { authenticatedFetch, type ApiAuth } from '../lib/apiClient';
 import { pageLocale } from '../lib/locale';
 import { decodePublicKey } from '../lib/pushKey';
 import { activeWorker } from '../lib/pwaUpdates';
 import { askForNotifications } from '../lib/silentRequest';
 import { uid } from '../lib/uid';
+import type { ApiPushSubscriptionStatusResponse } from '../generated/apiContract';
 import { linkNote, notedAlerts, noteLink, type DeviceAlert } from './deviceNotes';
 import { ParcelLinkError, parcelAlertActive, removeParcelAlert, setParcelAlert, type ParcelAlertPreset, type ParcelAlerts } from './links';
 import { ownerKeyFor, recentFor } from './recents';
@@ -220,6 +222,20 @@ export async function turnOffAlert(linkId: string): Promise<void> {
   });
   moving = off.catch(() => undefined);
   await off;
+}
+
+/**
+ * Ends this browser's alert on a parcel the account has just kept, where the account's notifications tell of the parcel
+ * from now on. The device forgets the parcel and the alert's note with it, so nobody could turn it off here once the
+ * account has left. Without the account's notifications here, the alert goes on. Never rejects: the parcel is kept.
+ */
+export async function endKeptParcelAlert(linkId: string, auth: ApiAuth): Promise<void> {
+  const endpoint = linkNote(linkId).alert?.endpoint;
+  if (!endpoint) return;
+  try {
+    const response = await authenticatedFetch('/api/push/subscriptions/status', auth, { method: 'POST', body: JSON.stringify({ endpoint }) });
+    if (response.ok && (await response.json() as ApiPushSubscriptionStatusResponse).active) await removeParcelAlert(linkId, endpoint);
+  } catch { /* The server passes over the alert while the account's notifications go here. */ }
 }
 
 /**

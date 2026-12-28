@@ -6,6 +6,7 @@ import { ParcelAlreadyExistsError, type ParcelRepo } from '../types';
 import { claimParcelLinks, forgetParcelLink, markKeptDelivered, readParcelLink } from './links';
 import { isParcelLinkId, type ParcelClaimResult } from './linkModel';
 import { handOverNoteFiles, moveNoteIntoDemo } from './keptNotes';
+import { endKeptParcelAlert } from './alerts';
 import { linkNote } from './deviceNotes';
 import { forgetRecent, recentFor } from './recents';
 
@@ -150,6 +151,7 @@ export async function keepParcelLink(id: string, auth: ApiAuth, signal?: AbortSi
   if (settled(outcome.outcome)) {
     await handOverNoteFiles(id, outcome.packageId, auth);
     if (recent?.markedDeliveredAt) await markKeptDelivered(outcome.packageId, auth);
+    void endKeptParcelAlert(id, auth);
     forgetRecent(id);
   }
   return outcome;

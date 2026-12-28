@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_EDGE, IPHONE_SAFARI, restoreAlertBrowser, stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
 import { registerPwaServiceWorker } from '../lib/pwaUpdates';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
-import { AlertError, alertFailure, alertSupport, deviceAlert, followAlertLanguage, turnOffAlert, turnOnAlert } from './alerts';
+import { AlertError, alertFailure, alertSupport, deviceAlert, endKeptParcelAlert, followAlertLanguage, turnOffAlert, turnOnAlert } from './alerts';
 import { forgetAllLinkNotes, linkNote, noteLink } from './deviceNotes';
 import { ParcelLinkError } from './links';
 import { forgetAllRecents, rememberParcel } from './recents';
@@ -271,6 +271,45 @@ describe('the alert a browser has', () => {
     mocks.remove.mockRejectedValueOnce(new ParcelLinkError('offline'));
     await expect(turnOffAlert(LINK_ID)).rejects.toMatchObject({ kind: 'offline' });
     expect(linkNote(LINK_ID).alert).toBeDefined();
+  });
+});
+
+describe('the alert of a parcel an account has just kept', () => {
+  const auth = { userId: 'user-1', getAccessToken: async () => 'token' };
+  const answers = (response: () => Promise<Response>) => {
+    const fetch = vi.fn<typeof globalThis.fetch>(response);
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  };
+  beforeEach(() => { noteLink(LINK_ID, { alert: { preset: 'important', endpoint: ENDPOINT } }); });
+
+  it('ends once the account’s notifications reach this browser and tell of the parcel', async () => {
+    const fetch = answers(async () => Response.json({ active: true, expired: false }));
+    const ending = endKeptParcelAlert(LINK_ID, auth);
+    // The device forgets the parcel, and its alert's note, right after.
+    forgetAllLinkNotes();
+    await ending;
+    const [path, init] = fetch.mock.calls[0];
+    expect([init?.method, path, JSON.parse(String(init?.body))]).toEqual(['POST', '/api/push/subscriptions/status', { endpoint: ENDPOINT }]);
+    expect(mocks.remove).toHaveBeenCalledExactlyOnceWith(LINK_ID, ENDPOINT);
+  });
+
+  it('goes on in a browser the account’s notifications don’t reach, or while the server can’t say', async () => {
+    answers(async () => Response.json({ active: false, expired: false }));
+    await endKeptParcelAlert(LINK_ID, auth);
+    answers(async () => Response.json({ error: 'Unavailable' }, { status: 503 }));
+    await endKeptParcelAlert(LINK_ID, auth);
+    answers(() => Promise.reject(new TypeError('Failed to fetch')));
+    await endKeptParcelAlert(LINK_ID, auth);
+    expect(mocks.remove).not.toHaveBeenCalled();
+  });
+
+  it('asks nothing about a parcel without one, and fails nobody when it could not be ended', async () => {
+    const fetch = answers(async () => Response.json({ active: true, expired: false }));
+    await endKeptParcelAlert(OTHER_LINK_ID, auth);
+    expect(fetch).not.toHaveBeenCalled();
+    mocks.remove.mockRejectedValueOnce(new ParcelLinkError('offline'));
+    await expect(endKeptParcelAlert(LINK_ID, auth)).resolves.toBeUndefined();
   });
 });
 

@@ -24,6 +24,7 @@ import { archiveRecent, forgetAllRecents, markRecentDelivered, noteParcel, recen
 
 const mocks = vi.hoisted(() => ({
   claim: vi.fn(),
+  endAlert: vi.fn(),
   demo: null as ParcelLinksClient | null,
 }));
 vi.mock('./links', async (original) => ({
@@ -33,12 +34,15 @@ vi.mock('./links', async (original) => ({
   forgetParcelLink: (...call: Parameters<ParcelLinksClient['forgetParcelLink']>) => mocks.demo!.forgetParcelLink(...call),
 }));
 
+vi.mock('./alerts', async (original) => ({ ...await original<typeof import('./alerts')>(), endKeptParcelAlert: mocks.endAlert }));
+
 const auth = { userId: 'user-1', getAccessToken: async () => 'token' };
 let heard: KeepOutcome[] = [];
 let stop = () => {};
 
 beforeEach(() => {
   mocks.claim.mockReset();
+  mocks.endAlert.mockReset().mockResolvedValue(undefined);
   heard = [];
   stop = onKeepOutcome((outcome) => heard.push(outcome));
 });
@@ -143,6 +147,25 @@ describe('keeping after sign-in', () => {
     expect(mocks.claim).toHaveBeenCalledWith([{ id: LINK_ID, key: OWNER_KEY, label: null, note: 'Door code 4812' }], auth, undefined);
     expect(handed).toHaveBeenCalledWith(LINK_ID, 'p1', auth);
     expect(recentFor(LINK_ID)).toBeNull();
+  });
+
+  it('ends the device’s own alert on a parcel the account took, while the device still knows it, without waiting for it', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    askToKeep('user-1');
+    mocks.endAlert.mockImplementation(() => {
+      expect(recentFor(LINK_ID)).not.toBeNull();
+      return new Promise(() => undefined);
+    });
+    mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }]);
+    await keepPendingParcel(auth);
+    expect(mocks.endAlert).toHaveBeenCalledExactlyOnceWith(LINK_ID, auth);
+    expect(recentFor(LINK_ID)).toBeNull();
+
+    // One the account has no room for stays the device's, alert and all.
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }) });
+    mocks.claim.mockResolvedValueOnce([{ id: OTHER_LINK_ID, outcome: 'quota' }]);
+    await keepParcelLink(OTHER_LINK_ID, auth);
+    expect(mocks.endAlert).toHaveBeenCalledOnce();
   });
 
   it('sends the shop the device knows with the claim', async () => {

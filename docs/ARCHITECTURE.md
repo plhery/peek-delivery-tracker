@@ -204,8 +204,9 @@ Key server modules:
   day to collect once that day has begun. A phone that switches
   between the two keeps its registration and its link alerts.
   A phone that signed out while the server could not be reached takes itself off that account's
-  notifications later without a sign-in, by its token alone (`DELETE /api/public/push/devices`);
-  its link alerts stay.
+  notifications later without a sign-in, by its token alone (`DELETE /api/public/push/devices`).
+  A browser or phone taken off an account's notifications, whichever way, keeps its link alerts,
+  except those it had turned on for parcels that are in that account since.
 - `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),
   `deliveryEmails.ts` writes the email and sends it through any SMTP service, and

@@ -79,10 +79,19 @@ describe('an Android phone\'s registration', () => {
     expect(write).not.toHaveBeenCalled();
   });
 
-  it('is removed by its token and transport, letter case kept', async () => {
-    const write = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null);
+  it('is removed by its token and transport, letter case kept, once its alerts on the account’s parcels are gone', async () => {
+    const write = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null)
+      .mockResolvedValueOnce([{ id: 'alert-1' }, { id: 'alert-2' }]);
     expect((await call(DELETE, 'DELETE', { token: fcmToken, transport: 'fcm' })).status).toBe(200);
-    const url = new URL(write.mock.calls[0]![0], 'https://database.example');
+    const [alerts, gone] = write.mock.calls.map(([path]) => new URL(path, 'https://database.example'));
+    expect(write.mock.calls.map(([, options]) => options?.method ?? 'GET')).toEqual(['GET', 'DELETE', 'DELETE']);
+    expect(alerts!.pathname).toBe('/rest/v1/parcel_link_alerts');
+    expect(Object.fromEntries(alerts!.searchParams)).toEqual({
+      select: 'id,parcel_links!inner(packages!inner(user_id))', fcm_token: `eq.${fcmToken}`, owner: 'is.true', 'parcel_links.packages.user_id': `eq.${owner}`,
+    });
+    expect(gone!.pathname).toBe('/rest/v1/parcel_link_alerts');
+    expect(Object.fromEntries(gone!.searchParams)).toEqual({ id: 'in.(alert-1,alert-2)' });
+    const url = new URL(write.mock.calls[2]![0], 'https://database.example');
     expect(url.pathname).toBe('/rest/v1/native_push_devices');
     expect(Object.fromEntries(url.searchParams)).toEqual({ user_id: `eq.${owner}`, token: `eq.${fcmToken}`, transport: 'eq.fcm' });
   });
@@ -238,7 +247,8 @@ describe('an Android phone without Google\'s services', () => {
   it.each(['unifiedpush', 'inbox'])('is removed by its token and %s, without endpoint or keys', async (transport) => {
     const write = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null);
     expect((await call(DELETE, 'DELETE', { token, transport })).status).toBe(200);
-    const url = new URL(write.mock.calls[0]![0], 'https://database.example');
+    const [alerts, url] = write.mock.calls.map(([path]) => new URL(path, 'https://database.example')) as [URL, URL];
+    expect(alerts.searchParams.get('app_token')).toBe(`eq.${token}`);
     expect(Object.fromEntries(url.searchParams)).toEqual({ user_id: `eq.${owner}`, token: `eq.${token}`, transport: `eq.${transport}` });
     expect(parcelAppAlertToken({ token, transport })).toBe(token);
   });
@@ -280,9 +290,14 @@ describe('a phone that signed out while the server could not be reached', () => 
     // The same answer whether or not an account had it: the database is asked to return nothing.
     expect(await response.json()).toEqual({ ok: true });
     expect(SupabaseAuthenticator.prototype.validate).not.toHaveBeenCalled();
-    // One registration, and nothing of the alerts the phone holds on parcel links.
-    expect(asked).toHaveBeenCalledOnce();
-    const [path, options] = asked.mock.calls[0]!;
+    // One registration, after the alerts the phone had turned on for parcels an account has: it holds no others of those.
+    expect(asked).toHaveBeenCalledTimes(2);
+    const alerts = new URL(asked.mock.calls[0]![0], 'https://database.example');
+    expect(alerts.pathname).toBe('/rest/v1/parcel_link_alerts');
+    expect(alerts.searchParams.get({ apns: 'apns_token', fcm: 'fcm_token', inbox: 'app_token' }[transport]!)).toBe(`eq.${token}`);
+    expect(alerts.searchParams.get('owner')).toBe('is.true');
+    expect(alerts.searchParams.get('parcel_links.packages.user_id')).toBe('not.is.null');
+    const [path, options] = asked.mock.calls[1]!;
     expect(path.split('?')[0]).toBe('/rest/v1/native_push_devices');
     expect(Object.fromEntries(new URLSearchParams(path.split('?')[1]))).toEqual({ token: `eq.${token}`, transport: `eq.${transport}` });
     expect(options).toEqual({ method: 'DELETE', prefer: 'return=minimal' });

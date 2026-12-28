@@ -2,6 +2,7 @@ import type { ApiAuth } from '../../lib/apiClient';
 import { withDeliveryMark } from '../../lib/markedDelivery';
 import { keepOrder, OrderRequestError } from '../../lib/parcelOrdersApi';
 import { ParcelAlreadyExistsError, type ParcelRepo } from '../../types';
+import { endKeptParcelAlert } from '../alerts';
 import { linkNote } from '../deviceNotes';
 import { deviceOrderFor, forgetDeviceOrder, type DeviceOrder } from '../deviceOrders';
 import { claimParcelLinks, forgetParcelLink, markKeptDelivered, readParcelLink } from '../links';
@@ -113,6 +114,7 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
       }
       await handOverNoteFiles(result.id, result.packageId, auth);
       if (batch.find((recent) => recent.id === result.id)?.markedDeliveredAt) await markKeptDelivered(result.packageId, auth);
+      void endKeptParcelAlert(result.id, auth);
       forgetRecent(result.id);
       outcome.brought += 1;
     }

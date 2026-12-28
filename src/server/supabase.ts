@@ -302,6 +302,9 @@ function storedAppNotice(row: JsonObject): StoredAppNotice | null {
 /** A web push row's `last_error` once the push service answered that its endpoint is gone. */
 export const EXPIRED_PUSH_ENDPOINT = 'Push endpoint expired';
 
+/** Where a link alert keeps a phone's token. */
+const ALERT_TOKENS = { apns: 'apns_token', fcm: 'fcm_token', unifiedpush: 'app_token', inbox: 'app_token' } as const satisfies Record<NativePushTransport, string>;
+
 function rows(value: unknown): JsonObject[] {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 }
@@ -949,11 +952,32 @@ export class SupabaseClient {
   }
 
   async deletePushSubscription(userId: string, endpoint: string): Promise<void> {
+    await this.endKeptParcelAlerts('endpoint', endpoint, userId);
     const params = query({ user_id: `eq.${userId}`, endpoint: `eq.${endpoint}` });
     await this.request(`/rest/v1/push_subscriptions?${params}`, {
       method: 'DELETE',
       prefer: 'return=minimal',
     });
+  }
+
+  /**
+   * Ends the alerts a browser or a phone had turned on for parcels it followed without an account, and which are in an
+   * account since: in `userId`'s, or in any. While the account's notifications go there, they stand in for those alerts
+   * (`pending_parcel_link_alerts`); once they no longer do, the device must not go on hearing of the account's parcels.
+   * Its alerts on parcels in no account stay, as do those on a link somebody shared with it.
+   */
+  private async endKeptParcelAlerts(channel: 'endpoint' | 'apns_token' | 'fcm_token' | 'app_token', address: string, userId?: string): Promise<void> {
+    const alerts = rows(await this.request(`/rest/v1/parcel_link_alerts?${query({
+      select: 'id,parcel_links!inner(packages!inner(user_id))',
+      [channel]: `eq.${address}`,
+      owner: 'is.true',
+      'parcel_links.packages.user_id': userId ? `eq.${userId}` : 'not.is.null',
+    })}`)).flatMap(({ id }) => typeof id === 'string' ? [id] : []);
+    for (let start = 0; start < alerts.length; start += 100) {
+      await this.request(`/rest/v1/parcel_link_alerts?${query({ id: `in.(${alerts.slice(start, start + 100).join(',')})` })}`, {
+        method: 'DELETE', prefer: 'return=minimal',
+      });
+    }
   }
 
   async updatePushSubscriptionLocale(userId: string, endpoint: string, locale: string): Promise<void> {
@@ -1007,6 +1031,7 @@ export class SupabaseClient {
   }
 
   async deleteNativePushDevice(userId: string, token: string, transport: NativePushTransport = 'apns'): Promise<void> {
+    await this.endKeptParcelAlerts(ALERT_TOKENS[transport], token, userId);
     const params = query({ user_id: `eq.${userId}`, token: `eq.${token}`, transport: `eq.${transport}` });
     await this.request(`/rest/v1/native_push_devices?${params}`, {
       method: 'DELETE',
@@ -1016,6 +1041,7 @@ export class SupabaseClient {
 
   /** Removes a phone's registration by its token alone, from whichever account has it. */
   async forgetNativePushDevice(token: string, transport: NativePushTransport): Promise<void> {
+    await this.endKeptParcelAlerts(ALERT_TOKENS[transport], token);
     await this.request(`/rest/v1/native_push_devices?${query({ token: `eq.${token}`, transport: `eq.${transport}` })}`, {
       method: 'DELETE',
       prefer: 'return=minimal',

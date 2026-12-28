@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { PATCH } from '../../app/api/push/subscriptions/route';
+import { DELETE, PATCH } from '../../app/api/push/subscriptions/route';
 import { POST as status } from '../../app/api/push/subscriptions/status/route';
 import { SupabaseAuthenticator } from './auth';
 import { SupabaseServiceClient } from './supabase';
@@ -81,4 +81,29 @@ it('rejects a status check without a push endpoint', async () => {
   const read = vi.spyOn(SupabaseServiceClient.prototype, 'request');
   expect((await statusRequest({})).status).toBe(400);
   expect(read).not.toHaveBeenCalled();
+});
+
+/** The requests the database got: method, table, filters and body. */
+const asked = (request: { mock: { calls: Parameters<SupabaseServiceClient['request']>[] } }) => request.mock.calls.map(([path, options]) => {
+  const url = new URL(path, 'https://database.example');
+  return { method: options?.method ?? 'GET', table: url.pathname.replace('/rest/v1/', ''), where: Object.fromEntries(url.searchParams), body: options?.body };
+});
+const KEPT_ALERTS = {
+  method: 'GET', table: 'parcel_link_alerts', body: undefined,
+  where: { select: 'id,parcel_links!inner(packages!inner(user_id))', endpoint: `eq.${endpoint}`, owner: 'is.true', 'parcel_links.packages.user_id': `eq.${owner}` },
+};
+
+it('turns the account’s notifications off here with the alerts it had turned on for parcels now in the account', async () => {
+  const database = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(null)
+    .mockResolvedValueOnce(Array.from({ length: 101 }, (_, index) => ({ id: `alert-${index}` })));
+  const response = await DELETE(new NextRequest('https://delivery.example/api/push/subscriptions', {
+    method: 'DELETE', headers: { 'content-type': 'application/json', Authorization: 'Bearer test-session' }, body: JSON.stringify({ endpoint }),
+  }), { params: Promise.resolve({}) });
+  expect(response.status).toBe(200);
+  const [alerts, first, second, registration] = asked(database);
+  expect(alerts).toEqual(KEPT_ALERTS);
+  expect([first, second].map((deletion) => [deletion!.method, deletion!.table, deletion!.where.id!.split(',').length])).toEqual([
+    ['DELETE', 'parcel_link_alerts', 100], ['DELETE', 'parcel_link_alerts', 1],
+  ]);
+  expect(registration).toEqual({ method: 'DELETE', table: 'push_subscriptions', where: { user_id: `eq.${owner}`, endpoint: `eq.${endpoint}` }, body: undefined });
 });

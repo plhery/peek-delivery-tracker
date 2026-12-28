@@ -14,7 +14,7 @@ import { archiveRecent, forgetAllRecents, forgetRecent, freezeRecent, MAX_RECENT
 import { BringAlongInDemo, BringAlongParcels } from './BringAlong';
 import { bringable, BRING_ALONG_STORAGE_KEY, bringAlong, bringAlongInDemo, markOffered, offeredParcels } from './deviceParcels';
 
-const mocks = vi.hoisted(() => ({ claim: vi.fn(), read: vi.fn(), forget: vi.fn(), retryLoad: vi.fn(), fetch: vi.fn() }));
+const mocks = vi.hoisted(() => ({ claim: vi.fn(), read: vi.fn(), forget: vi.fn(), retryLoad: vi.fn(), fetch: vi.fn(), removeAlert: vi.fn() }));
 vi.mock('../../lib/apiClient', async (original) => ({
   ...await original<typeof import('../../lib/apiClient')>(),
   authenticatedFetch: mocks.fetch,
@@ -24,6 +24,7 @@ vi.mock('../links', async (original) => ({
   claimParcelLinks: mocks.claim,
   readParcelLink: mocks.read,
   forgetParcelLink: mocks.forget,
+  removeParcelAlert: mocks.removeAlert,
 }));
 vi.mock('../../store/ParcelsContext', () => ({ useParcels: () => ({ retryLoad: mocks.retryLoad }) }));
 
@@ -389,6 +390,16 @@ describe('the device’s parcels to bring along', () => {
     expect(await bringAlong([recentFor(LINK_ID)!, recentFor(OTHER_LINK_ID)!], auth)).toEqual({ brought: 1, refused: [{ id: OTHER_LINK_ID, reason: 'quota' }] });
     expect(recentFor(LINK_ID)).toBeNull();
     expect(recentFor(OTHER_LINK_ID)).not.toBeNull();
+  });
+
+  it('lose this browser’s alert on each parcel the account took, where the account’s notifications reach it, and keep the others’', async () => {
+    const endpoint = 'https://push.example/this-browser';
+    for (const id of [LINK_ID, OTHER_LINK_ID]) noteLink(id, { alert: { preset: 'important', endpoint } });
+    mocks.fetch.mockResolvedValue(Response.json({ active: true, expired: false }));
+    mocks.claim.mockResolvedValue([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }, { id: OTHER_LINK_ID, outcome: 'quota' }]);
+    await bringAlong([recentFor(LINK_ID)!, recentFor(OTHER_LINK_ID)!], auth);
+    await waitFor(() => expect(mocks.removeAlert).toHaveBeenCalledExactlyOnceWith(LINK_ID, endpoint));
+    expect(mocks.fetch).toHaveBeenCalledExactlyOnceWith('/api/push/subscriptions/status', auth, { method: 'POST', body: JSON.stringify({ endpoint }) });
   });
 
   it('keep on the device one of its own whose link expired, no longer updated, with its note and files, for the reader to delete', async () => {

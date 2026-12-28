@@ -160,13 +160,18 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const { state, found: surveyed, retryIn, send } = lookup;
   // What signing in unlocks is asked here, over the door, and what was typed waits for the deliveries' add sheet.
   const [unlock, setUnlock] = useState<UnlockReason | null>(null);
-  const unlockFor = useCallback((reason: UnlockReason) => {
-    if (signInWith) return setUnlock(reason);
-    rememberPendingAdd(state.text, { step: true });
-    onSignIn();
-  }, [signInWith, onSignIn, state.text]);
-  const form = useRef<HTMLFormElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
+  const signInWithText = useCallback(() => {
+    // An empty field takes along nothing, nor what was typed before an earlier way in was given up. The field itself
+    // is read: until the door's code is here, what is typed stands nowhere else.
+    if (!rememberPendingAdd(field.current?.value ?? state.text, { step: true })) clearPendingAdd();
+    onSignIn();
+  }, [onSignIn, state.text]);
+  const unlockFor = useCallback((reason: UnlockReason) => {
+    if (signInWith) setUnlock(reason);
+    else signInWithText();
+  }, [signInWith, signInWithText]);
+  const form = useRef<HTMLFormElement>(null);
   const pasting = useRef(false);
   // How the field's text last came, for the lookup to read it so once what reads the field is here.
   const came = useRef<'typing' | 'paste'>('typing');
@@ -510,7 +515,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
           ? <a className="door-signin door-mine" href="/" onClick={(event) => followInPlace(event, () => mine())}>
             <span className="door-mine__avatar" aria-hidden="true">{initial || <Icon name="account" />}</span>{t('landing.mine')}
           </a>
-          : <button type="button" className="door-signin" disabled={!ready} onClick={onSignIn}>{t('arrival.signInTitle')}</button>}
+          : <button type="button" className="door-signin" disabled={!ready} onClick={signInWithText}>{t('arrival.signInTitle')}</button>}
       </div>
     </header>
     {!poster && <AndroidTestBanner />}
@@ -581,17 +586,17 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
           <p className="sr-only" role="status">{mayWait && <span className={unlessWaiting.trim() || undefined}>{t('door.opening')}</span>}</p>
           {linked && written && !app && !opening && <TrackLinkApp className="door-app" text={state.text.trim()} />}
           {/* A guest's Add: the other ways, which the server draws with the landing, counted there as its parts are. */}
-          {account !== 'signed-in' && !opening && <AddWays className="door-ways" landing={firstVisit && !app} signedIn={false} onOpen={onSignIn} />}
+          {account !== 'signed-in' && !opening && <AddWays className="door-ways" landing={firstVisit && !app} signedIn={false} onOpen={signInWithText} />}
           {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written && !pending} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
           {mayWait && <div className={`door-skeleton${unlessWaiting}`} aria-hidden="true"><span /><span /><span /></div>}
-          {deviceList && <deviceList.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
+          {deviceList && <deviceList.DeviceParcels onSignIn={signInWithText} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
         </div>
         {poster && <AppJourney header={header} body={body} paused={written || unboxing || covered} onOpen={openSample} />}
         {(firstVisit || !app) && <CarrierRibbon />}
       </section>
-      {!app && <Landing onSignIn={onSignIn} />}
+      {!app && <Landing onSignIn={signInWithText} />}
     </main>
     {!app && <LandingFooter />}
     {unlock && signInWith && <UnlockSheet reason={unlock} methods={signInWith} before={() => rememberPendingAdd(state.text)}

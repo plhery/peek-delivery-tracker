@@ -17,7 +17,7 @@ import { FIRST_SAMPLE_MS, SAMPLE_PERIOD_MS } from './landing/useSampleLoop';
 import { ParcelLinkError, type ParcelLookup } from './links';
 import { forgetDeviceChecks } from './lookup/deviceList';
 import { LookupVerificationError } from './lookup/verification';
-import { takePendingAdd } from './pendingAdd';
+import { rememberPendingAdd, takePendingAdd } from './pendingAdd';
 import { askAdd, askedAdd, takeAskedAdd } from './askedAdd';
 import { holdTrackLink, takeTrackLink, trackLinkOf } from './trackAddress';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
@@ -134,6 +134,20 @@ describe('FrontDoor', () => {
     expect(screen.queryByRole('heading', { name: 'On this device' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(onSignIn).toHaveBeenCalledOnce();
+  });
+
+  it('takes what stands in the field along to sign in, and nothing when it is empty', async () => {
+    const { user, field } = door();
+    await user.type(field, UPS);
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(onSignIn).toHaveBeenCalledOnce();
+    expect(takePendingAdd()).toBe(UPS);
+    // The sign-in was given up, and the field emptied: the next one adds nothing by surprise.
+    rememberPendingAdd(UPS, { step: true });
+    await user.clear(field);
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(onSignIn).toHaveBeenCalledTimes(2);
+    expect(takePendingAdd()).toBeNull();
   });
 
   it('waits for Track when a number is typed, then looks it up and hands the answer over', async () => {

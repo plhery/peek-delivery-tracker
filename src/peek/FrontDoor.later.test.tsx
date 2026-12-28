@@ -11,6 +11,7 @@ import { ownScripts } from '../test/ownScripts';
 import { FrontDoor } from './FrontDoor';
 import type { ParcelLookup } from './links';
 import { doorWaits, endDoorWait } from './lookup/doorWait';
+import { takePendingAdd } from './pendingAdd';
 import { forgetAllRecents } from './recents';
 
 // What reads the door's field comes when the test lets it, as it comes after the page in a browser.
@@ -51,7 +52,8 @@ const UPS = '1ZDEMO202600000001';
 const lookup: ParcelLookup = { id: LINK_ID, key: OWNER_KEY, view: testView() };
 const onTracked = vi.fn();
 const waits = () => mocks.track.mock.calls.filter(([name]) => name === 'door-wait');
-const door = () => <FrontDoor onTracked={onTracked} onSample={vi.fn()} onSignIn={vi.fn()} />;
+const onSignIn = vi.fn();
+const door = () => <FrontDoor onTracked={onTracked} onSample={vi.fn()} onSignIn={onSignIn} />;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -101,6 +103,15 @@ describe('FrontDoor before what reads its field is here', () => {
     handed.end();
   });
 
+  it('takes along to sign in what was typed before it is here', async () => {
+    render(door(), { wrapper: servingGuides });
+    await act(async () => undefined);
+    fireEvent.input(screen.getByRole('textbox', { name: 'Tracking number or link' }), { target: { value: UPS } });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(onSignIn).toHaveBeenCalledOnce();
+    expect(takePendingAdd()).toBe(UPS);
+  });
+
   it('stands as the server drew it, keeps what is typed and tracks it on Enter once it is here', async () => {
     // The clipboard the Paste button reads exists from here on, as it does in a browser.
     userEvent.setup();
@@ -144,7 +155,8 @@ describe('FrontDoor before what reads its field is here', () => {
     await waitFor(() => expect(onTracked).toHaveBeenCalledWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'dhl', response: lookup.view }));
     expect(opening.works).toEqual(expect.any(Number));
     expect(mocks.lookup).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: UPS, carrier: 'ups' }), expect.any(AbortSignal));
-    expect(doorWaits()).toBe(false);
+    // The drawing after the answer ends the wait.
+    await waitFor(() => expect(doorWaits()).toBe(false));
   });
 
   it('looks up what was tracked before the page was live, with its wait counted once', async () => {

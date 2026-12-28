@@ -29,7 +29,6 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
   const [panel, setPanel] = useState<Panel>(null);
   const [origin, setOrigin] = useState<CardOrigin | null>(null);
   const [invite, setInvite] = useState<{ code: string; previewId?: string; previousInviteCount?: number } | null>(null);
-  const [notice, setNotice] = useState<MessageKey | null>(null);
   const generation = useRef(0);
   /** Moves on as the page is put away or shows another account's friends: an action asked for before then says nothing. */
   const shown = useRef(0);
@@ -83,7 +82,7 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
   }, [load, invalidate, activity?.arrival?.key]);
   async function act(action: ApiFriendsActionRequest): Promise<ApiFriendsActionResponse | null> {
     if (working.current) return null;
-    working.current = true; setBusy(true); setError(null); setNotice(null);
+    working.current = true; setBusy(true); setError(null);
     const current = ++generation.current;
     const page = shown.current;
     try {
@@ -113,7 +112,6 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
   const friendButton = (friend: ApiFriendCard) => <button key={friend.id} ref={friend.id === focusId ? arrivalCard : undefined} data-arriving={friend.id === focusId ? (landed ? 'landed' : 'waiting') : undefined} data-friend={friend.id} className={`friend-card tone-${friendTone(friend.id)}`} onClick={(event) => { setOrigin(captureCardOrigin(event.currentTarget)); setPanel(friend); trackAction('friend-open'); }}><FriendCardBody friend={friend} /></button>;
   return <div className="friends-page" data-empty={!!data?.profile && !data.friends.length}>
     {data && focusId && checkedFocusId === focusId && !focusReady && <p className="friends-notice" role="status">{t('friends.friendUnavailable')}</p>}
-    {notice && <p role="status" className="friends-notice"><Icon name="check" />{t(notice)}</p>}
     {!panel && errorView}
     {!data ? <div className="friends-loading" role="status">{error ? <button className="button button--secondary" onClick={() => void load()}>{t('common.retry')}</button> : <div className="skeleton" aria-label={t('friends.title')} />}</div> : !data.profile ? <div className="friends-start">
       <FriendsSample /><h2>{t('friends.title')}</h2><p>{t('friends.introSideBySide')}</p>

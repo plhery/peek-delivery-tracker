@@ -246,7 +246,6 @@ export function useNoteController({ text, files, store }: { text: string; files:
     drop(key);
     setLines((current) => current.filter((line) => line.key !== key));
   }, [drop]);
-  const clearLines = useCallback(() => setLines([]), []);
   /** Says the note holds as many files as it can, for a chooser that would add none. */
   const refuseFull = useCallback(() => {
     trackAction('parcel-file-add', 'error', undefined, 'parcel-full');
@@ -314,7 +313,6 @@ export function useNoteController({ text, files, store }: { text: string; files:
     add,
     retry,
     dismiss,
-    clearLines,
     refuseFull,
     room,
     removeFile,

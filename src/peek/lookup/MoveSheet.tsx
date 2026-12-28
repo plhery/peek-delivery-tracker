@@ -9,7 +9,7 @@ import type { RecentParcel } from '../recents';
 import { moveURL } from '../transfer';
 
 /** Past this many characters a code is too dense for a phone to read off a screen: the link is offered alone. */
-export const CODE_LIMIT = 1_800;
+const CODE_LIMIT = 1_800;
 
 /** The code's squares, drawn once its encoder has arrived. It comes only with this sheet. */
 function useCode(text: string): boolean[][] | null {

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { useI18n } from '../i18n';
-import { noteSnippet, searchPieces, searchRanges, type NoteSnippet, type SearchRange } from '../lib/searchMatch';
+import { noteSnippet, searchPieces, type NoteSnippet, type SearchRange } from '../lib/searchMatch';
 
 /**
  * What the reader's own list is searching for, empty when it isn't. Only the account's list and the device's list give
@@ -18,11 +18,6 @@ export function SearchMarked({ text, ranges }: { text: string; ranges: readonly 
   return <>{searchPieces(text, ranges).map((piece, index) => piece.matched
     ? <mark key={index} className="search-mark">{piece.text}</mark>
     : piece.text)}</>;
-}
-
-/** Text with the list's search marked in it, when the list is searching. */
-export function ListSearchMarked({ text }: { text: string }) {
-  return <SearchMarked text={text} ranges={searchRanges(text, useListSearch())} />;
 }
 
 /**

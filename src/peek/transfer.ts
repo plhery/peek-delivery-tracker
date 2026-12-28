@@ -8,8 +8,6 @@ import { announceNotice } from './parcel/Toast';
 import { shopName } from '../lib/shops';
 import { archiveRecent, cleanParcelName, MAX_RECENTS, recentFor, recentsRoom, rememberParcel, shopParcel, type RecentParcel } from './recents';
 
-export { MOVE_PATH } from './moveAddress';
-
 const OWNER_KEY = /^[A-Za-z0-9_-]{43}$/;
 /** How many parcels the other device reads at once. */
 const READS_AT_ONCE = 4;

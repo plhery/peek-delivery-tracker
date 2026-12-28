@@ -791,9 +791,35 @@ describe('createApiRepo', () => {
     await Promise.resolve();
     expect(onChange).toHaveBeenCalledTimes(2);
 
+    // Back on a line, at once too; out of sight, it waits to be looked at.
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(onChange).toHaveBeenCalledTimes(3);
+    visibility = 'hidden';
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(onChange).toHaveBeenCalledTimes(3);
+    visibility = 'visible';
+
     unsubscribe?.();
+    window.dispatchEvent(new Event('online'));
     await vi.advanceTimersByTimeAsync(1_000);
+    expect(onChange).toHaveBeenCalledTimes(3);
+  });
+
+  it('reads the list once more when the line comes back while a request it held is still on its way', async () => {
+    let fail!: () => void;
+    const onChange = vi.fn(async () => undefined).mockImplementationOnce(() => new Promise<undefined>((resolve) => { fail = () => resolve(undefined); }));
+    const unsubscribe = createApiRepo(1_000).subscribe?.(onChange);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(onChange).toHaveBeenCalledOnce();
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(onChange).toHaveBeenCalledOnce();
+    fail();
+    await vi.advanceTimersByTimeAsync(0);
     expect(onChange).toHaveBeenCalledTimes(2);
+    unsubscribe?.();
   });
 
   it('says when it reads the list out of sight, which does not count as the account\'s apps open', async () => {

@@ -430,6 +430,14 @@ export class RefreshTimeoutError extends Error {
   }
 }
 
+/** A tracking check ended in an error: the parcel's, which its page says, not the list's. */
+export class CheckFailedError extends Error {
+  constructor(message = 'Tracking refresh failed. Try again.') {
+    super(message);
+    this.name = 'CheckFailedError';
+  }
+}
+
 /** Storage backends: the shared server API in production, local demo in development. */
 export interface ParcelRepo {
   readonly mode: 'api' | 'demo';

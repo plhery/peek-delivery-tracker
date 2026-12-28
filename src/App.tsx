@@ -66,7 +66,7 @@ import { loadNotificationPreferences, saveShownUnits, useNotificationPreferences
 import { useParcels } from './store/ParcelsContext';
 import { MaintenanceStrip } from './components/MaintenanceStrip';
 import { onKeepOutcome, type KeepOutcome } from './peek/pending';
-import type { CarrierId, ParcelWithEvents } from './types';
+import { CheckFailedError, type CarrierId, type ParcelWithEvents } from './types';
 import { usePassportNews } from './components/passport/news';
 import { ShopWaitCards, shopWaitName } from './components/shopLink/ShopWaitCards';
 import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
@@ -610,13 +610,17 @@ export default function App({
   }
 
   // The pull indicator shows its own result; the button reports through the toast.
-  // A failure's reason is in the shared error banner.
+  // A parcel's own failed check is said there too; any other failure's reason is in the shared error banner.
   function refreshWithButton() {
     return animateRefresh(async () => {
       setRefreshNotice({ text: t('app.refreshing'), mark: 'pending', working: true });
-      const outcome = await refreshOutcome(refresh());
-      setRefreshNotice(outcome === 'failed' ? null
-        : { text: t(REFRESH_MESSAGES[outcome]), mark: outcome === 'pending' ? 'pending' : 'success' });
+      let inBanner = false;
+      const outcome = await refreshOutcome(refresh().catch((reason) => {
+        inBanner = !(reason instanceof CheckFailedError);
+        throw reason;
+      }));
+      setRefreshNotice(outcome === 'failed' && inBanner ? null
+        : { text: t(REFRESH_MESSAGES[outcome]), mark: outcome === 'updated' || outcome === 'unchanged' ? 'success' : 'pending' });
     });
   }
 
@@ -814,7 +818,7 @@ export default function App({
           </div>
         )}
         {loading && (
-          <div className="parcel-grid" aria-label={t('app.loadingParcels')}>
+          <div className="parcel-grid" role="status" aria-label={t('app.loadingParcels')}>
             <div className="parcel-card parcel-card--skeleton" />
             <div className="parcel-card parcel-card--skeleton" />
           </div>

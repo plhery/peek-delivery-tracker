@@ -30,6 +30,7 @@ import type {
   ApiSyncJobListResponse,
 } from '../generated/apiContract';
 import {
+  CheckFailedError,
   ParcelAlreadyExistsError,
   RefreshTimeoutError,
   type EmailNote,
@@ -554,7 +555,7 @@ export function createApiRepo(
         const failed = jobs.find((job) => job.status === 'failed' || (job.result?.errors ?? 0) > 0);
         if (failed) {
           notifySubscriber?.();
-          throw new Error(failed.error ?? 'Tracking refresh failed. Try again.');
+          throw new CheckFailedError(failed.error ?? undefined);
         }
         // A check left out went with its parcel, deleted meanwhile: there is no end to wait for.
         const underWay = new Set(jobs.filter((job) => job.status !== 'succeeded').map((job) => job.id));
@@ -997,6 +998,13 @@ export function createApiRepo(
       const worker = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
       notifySubscriber = () => { void trigger(); };
       document.addEventListener('visibilitychange', onVisible);
+      // The line is back: what it kept from the list comes now, and the error it left goes. A request it still holds may
+      // fail yet, so it is followed by one more.
+      const onOnline = () => {
+        if (pollInFlight) pollAgain = true;
+        else onVisible();
+      };
+      window.addEventListener('online', onOnline);
       worker?.addEventListener('message', onServerUpdate);
       worker?.startMessages?.();
       schedule();
@@ -1008,6 +1016,7 @@ export function createApiRepo(
         if (timer !== null) window.clearTimeout(timer);
         notifySubscriber = null;
         document.removeEventListener('visibilitychange', onVisible);
+        window.removeEventListener('online', onOnline);
         worker?.removeEventListener('message', onServerUpdate);
       };
     },

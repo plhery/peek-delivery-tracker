@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  CheckFailedError,
   RefreshTimeoutError,
   type NewParcelInput,
   type ParcelCarrierInput,
@@ -24,6 +25,9 @@ import { withoutFile } from '../lib/parcelNote';
 import { namesDayOrReturn } from '../lib/stages';
 import { nextNotice, noticeFromEdge, quietRetryDelay, readMaintenance, ServerDownError, type MaintenanceNotice } from '../lib/maintenance';
 import { useI18n } from '../i18n';
+
+/** How a check ended, which is no trouble of the list's: one still running past the wait, or a parcel's own failure. */
+const isCheckOutcome = (error: unknown) => error instanceof RefreshTimeoutError || error instanceof CheckFailedError;
 
 // What these screens can't draw without the carrier catalog fetches it.
 fetchCatalogWith(catalogCode.insist);
@@ -561,16 +565,17 @@ export function ParcelsProvider({
         setParcels(seenAsHere(list, seenHere.current));
         setError(null);
         setAuthenticationRequired(false);
+        setUsingCachedData(false);
+        noteUp();
       }
       return changed;
     } catch (e) {
-      // Checks that outlive the wait are still running, which is no error.
-      if (!(e instanceof RefreshTimeoutError)) rememberError(e);
+      if (!isCheckOutcome(e)) rememberError(e);
       throw e;
     } finally {
       if (mounted.current) setRefreshing(false);
     }
-  }, [repo, rememberError]);
+  }, [repo, rememberError, noteUp]);
 
   const refreshParcel = useCallback(async (id: string) => {
     const before = parcelsRef.current;
@@ -591,7 +596,7 @@ export function ParcelsProvider({
       }
       return trackingChanged(before.filter((candidate) => candidate.id === id), [parcel]);
     } catch (error) {
-      if (!(error instanceof RefreshTimeoutError)) rememberError(error);
+      if (!isCheckOutcome(error)) rememberError(error);
       throw error;
     }
   }, [repo, rememberError]);

@@ -139,6 +139,32 @@ describe('the server down for maintenance', () => {
     }
   });
 
+  it('goes once a refresh read the list, without waiting for its next try', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ planned: false, mode: 'soft', since: null, backAround: null })));
+    try {
+      let reload: () => void = () => undefined;
+      const repo: ParcelRepo = {
+        mode: 'api', add: vi.fn(), rename: vi.fn(), remove: vi.fn(), refresh: vi.fn().mockResolvedValue([shoes]),
+        list: vi.fn().mockResolvedValueOnce([shoes]).mockRejectedValueOnce(new ServerDownError(60_000)),
+        cachedAt: vi.fn(() => '2026-11-17T08:55:00.000Z'),
+        subscribe: (listener) => { reload = listener; return () => undefined; },
+      };
+      function Refresh() {
+        const { refresh } = useParcels();
+        return <button type="button" onClick={() => void refresh()}>Refresh</button>;
+      }
+      render(<ParcelsProvider repo={repo}><List /><Refresh /></ParcelsProvider>);
+      expect(await screen.findByText(/· up ·/)).toBeVisible();
+      act(() => { reload(); });
+      expect(await screen.findByText(/· down ·/)).toBeVisible();
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Refresh' }));
+      expect(await screen.findByText(/· up ·/)).toBeVisible();
+      expect(repo.list).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('shows no empty list when it has nothing saved to show', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<!doctype html>', { status: 404, headers: { 'Content-Type': 'text/html' } })));
     try {

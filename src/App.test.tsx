@@ -11,7 +11,7 @@ import { createDemoRepo } from './store/demoRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
 import { carrierPicker, everyCarrierListed, listedCarriers, pickCarrier } from './test/carrierPicker';
 import { shutOff } from './test/modalBackground';
-import { RefreshTimeoutError, type ParcelRepo, type ParcelWithEvents } from './types';
+import { CheckFailedError, RefreshTimeoutError, type ParcelRepo, type ParcelWithEvents } from './types';
 import { rememberPendingAdd } from './peek/pendingAdd';
 import { holdTrackLink } from './peek/trackAddress';
 
@@ -261,6 +261,31 @@ describe('App', () => {
     const toast = await screen.findByText('Still checking. Updates will appear here.');
     expect(toast.closest('.action-toast')?.querySelector('.toast-mark')).toHaveClass('toast-mark--pending');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('says a check failed where the refresh was asked for, not as trouble of the whole list', async () => {
+    const repo = createDemoRepo(window.localStorage);
+    repo.refresh = vi.fn<ParcelRepo['refresh']>().mockRejectedValue(new CheckFailedError());
+    const user = userEvent.setup();
+    renderApp(repo);
+    await screen.findByText('Coffee beans ☕');
+    await user.click(screen.getByRole('button', { name: 'Refresh tracking' }));
+    const toast = await screen.findByText(/^Couldn’t check\./);
+    expect(toast.closest('.action-toast')?.querySelector('.toast-mark')).toHaveClass('toast-mark--pending');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('leaves a refresh that never reached the checks to the banner alone', async () => {
+    const repo = createDemoRepo(window.localStorage);
+    repo.refresh = vi.fn<ParcelRepo['refresh']>().mockRejectedValue(new TypeError('Failed to fetch'));
+    const user = userEvent.setup();
+    renderApp(repo);
+    await screen.findByText('Coffee beans ☕');
+    await user.click(screen.getByRole('button', { name: 'Refresh tracking' }));
+    expect(await screen.findByRole('alert')).toBeVisible();
+    const toast = () => document.querySelector('.action-toast')?.textContent ?? '';
+    await waitFor(() => expect(toast()).not.toMatch(/^Checking/));
+    expect(toast()).toBe('');
   });
 
   it('opens the archive while a search or a filter finds something in it, then leaves it as it was', async () => {

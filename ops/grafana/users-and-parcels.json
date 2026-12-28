@@ -13077,7 +13077,7 @@
       "type": "timeseries",
       "id": 194,
       "title": "Website visits per day: people, and mostly scripts",
-      "description": "Visits to the website each day, from Umami. Automated browsers run its analytics and press its buttons as readers do, so one rule sets their visits apart by the browser, screen, language and first page they give (ops_metrics.mostly_scripts, filled every hour). Every panel from Umami here leaves them out; nothing refuses them for it. About 1 in 20 of those left out is a reader who looks the same.",
+      "description": "Visits to the website each day, from Umami. Automated browsers run its analytics and press its buttons as readers do, so one rule sets their visits apart by the browser, screen, language and first page they give (ops_metrics.mostly_scripts, filled every hour). Every panel from Umami here leaves them out; nothing refuses them for it. About 1 in 20 of those left out is a reader who looks the same. On 28 December 2026 the rule took in two more looks, for every day shown and not from that day on: Meta's Muse coming from Bing or DuckDuckGo, and Chinese-language Linux browsers on cloud servers. 1,034 visits left People for it, 2 to 4 in 100 of a week in December and about 1 in 100 before.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"

@@ -178,6 +178,7 @@ describe('Copy a Mac shows instead of the iPad\'s', () => {
 describe('Localized Info.plist strings', () => {
   const catalogs = () => Object.fromEntries(locales.map((locale) => [locale, {
     'native.cameraUsage': `Camera ${locale}`,
+    'native.localNetworkUsage': `Local network ${locale}`,
     'shareExtension.title': `Add to Peek ${locale}`,
     'menuBar.trackWithPeek': `Track with Peek ${locale}`,
   }]));
@@ -192,6 +193,7 @@ describe('Localized Info.plist strings', () => {
       ...folders.map((folder) => `PeekDeliveryTracker/Resources/${folder}.lproj/ServicesMenu.strings`),
     ]);
     assert.match(files[1][1], /^"NSCameraUsageDescription" = "Camera de";$/m);
+    assert.match(files[1][1], /^"NSLocalNetworkUsageDescription" = "Local network de";$/m);
     assert.match(files[2 * locales.length - 1][1], new RegExp(`^"CFBundleDisplayName" = "Add to Peek ${locales.at(-1)}";$`, 'm'));
     assert.match(files.at(-1)[1], new RegExp(`^"Track with Peek" = "Track with Peek ${locales.at(-1)}";$`, 'm'));
   });

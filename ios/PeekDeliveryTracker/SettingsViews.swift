@@ -1837,6 +1837,7 @@ private struct GeneralSettings: View {
 
 /// What the address typed in Server's sheet answered: nothing yet, a check under way, a server, or why not. A check
 /// starts once typing pauses (`pause`), or at once on Go; a newer address cancels an older check, whose answer is dropped.
+/// A server on the reader's local network waits for the system's question (`LocalNetworkPrivacy`).
 @MainActor
 final class ServerCheck: ObservableObject {
     enum Phase: Equatable {
@@ -1854,7 +1855,7 @@ final class ServerCheck: ObservableObject {
     private var task: Task<Void, Never>?
 
     init(pause: Duration = .milliseconds(600),
-         ask: @escaping (URL) async -> Result<InstanceResponse, ServerSetting.Failure> = { await ServerSetting.ask($0) }) {
+         ask: @escaping (URL) async -> Result<InstanceResponse, ServerSetting.Failure> = { await ServerSetting.ask($0, localNetwork: .system) }) {
         self.pause = pause
         self.ask = ask
     }
@@ -1918,6 +1919,10 @@ struct ServerSettingsView: View {
     @State private var confirming: Target?
     @State private var switching = false
     @State private var switchError: String?
+    /// The system keeps the app from the server in use, on the reader's local network.
+    @State private var heldBack = false
+    /// How often the reader came back to the app, as from the system's question or from Settings.
+    @State private var returns = 0
 
     /// Where Switch goes: another server, or back to Peek's (nil).
     private struct Target { let choice: ServerChoice? }
@@ -1942,6 +1947,10 @@ struct ServerSettingsView: View {
                     .padding(.bottom, 14)
                 #endif
                 currentCard
+                if heldBack {
+                    failureLine(.localNetwork).accessibilityIdentifier("server.heldBack")
+                    settingsButton
+                }
                 if onPeek || choosingAnother {
                     anotherServer.padding(.top, 22)
                 } else {
@@ -1989,6 +1998,7 @@ struct ServerSettingsView: View {
             .frame(maxWidth: .infinity)
             .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: check.phase)
             .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: choosingAnother)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: heldBack)
         }
         .scrollBounceBehavior(.basedOnSize)
         .sheetGround()
@@ -2015,6 +2025,18 @@ struct ServerSettingsView: View {
         .onChange(of: crashReports) { _, _ in CrashReports.follow() }
         .onChange(of: address) { _, text in check.edit(text) }
         .onChange(of: check.phase) { _, phase in announce(phase) }
+        .onChange(of: heldBack) { _, held in
+            if held { AccessibilityNotification.Announcement(localizer.text(ServerSetting.Failure.localNetwork.messageKey)).post() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in
+            returns += 1
+            check.returned()
+        }
+        .task(id: returns) {
+            guard !ServerSetting.isPeeks(session.configuration) else { return }
+            let answer = await ServerSetting.ask(session.configuration.apiBaseURL, localNetwork: .system)
+            if !Task.isCancelled { heldBack = answer == .failure(.localNetwork) }
+        }
         .alert(localizer.text("server.switchTitle", ["name": confirming.map(name) ?? ""]),
                isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }), presenting: confirming) { target in
             Button(localizer.text("common.cancel"), role: .cancel) {}
@@ -2024,7 +2046,8 @@ struct ServerSettingsView: View {
         }
     }
 
-    /// The server in use: Peek's on its soft yellow with Peek's mark, another on the raised ground with Connected.
+    /// The server in use: Peek's on its soft yellow with Peek's mark, another on the raised ground with Connected, unless
+    /// the system keeps the app from it.
     private var currentCard: some View {
         let stacked = dynamicTypeSize.isAccessibilitySize
         let host = session.configuration.apiBaseURL.host ?? ""
@@ -2042,11 +2065,11 @@ struct ServerSettingsView: View {
                 if onPeek { PeekMark(size: 42) } else { ServerTile(size: 42) }
             }
             if stacked {
-                VStack(alignment: .leading, spacing: 8) { names; pill }
+                VStack(alignment: .leading, spacing: 8) { names; if !heldBack { pill } }
             } else {
                 names
                 Spacer(minLength: 8)
-                pill
+                if !heldBack { pill }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -2078,30 +2101,44 @@ struct ServerSettingsView: View {
                     ServerFoundRow(name: origin.host ?? "", peek: false, detail: nil, badge: localizer.text("server.olderBadge"))
                         .padding(.top, 10)
                 }
-                Label {
-                    Text(localizer.text(failure.messageKey))
-                } icon: {
-                    Image(systemName: failure == .tooOld ? "info.circle" : "exclamationmark.triangle")
-                }
-                .font(.footnote)
-                .foregroundStyle(Brand.warning)
-                .padding(.top, 10)
-                .padding(.horizontal, 3)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("server.failure")
-                if failure == .unreachable {
-                    Button { check.submitAgain() } label: {
-                        Text(localizer.text("common.retry")).font(.body.weight(.medium)).foregroundStyle(Brand.ink)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(Brand.sheetControl, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    }
-                    .padding(.top, 14)
-                    .accessibilityIdentifier("server.retry")
+                failureLine(failure).accessibilityIdentifier("server.failure")
+                if failure == .localNetwork { settingsButton }
+                if failure == .unreachable || failure == .localNetwork {
+                    wideButton(localizer.text("common.retry")) { check.submitAgain() }
+                        .accessibilityIdentifier("server.retry")
                 }
             case .found(let choice):
                 found(choice)
             }
         }
+    }
+
+    private func failureLine(_ failure: ServerSetting.Failure) -> some View {
+        Label {
+            Text(localizer.text(failure.messageKey))
+        } icon: {
+            Image(systemName: failure == .tooOld ? "info.circle" : "exclamationmark.triangle")
+        }
+        .font(.footnote)
+        .foregroundStyle(Brand.warning)
+        .padding(.top, 10)
+        .padding(.horizontal, 3)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// The way to Settings, where the reader allows the local network.
+    private var settingsButton: some View {
+        wideButton(localizer.text("native.openSettings")) { LocalNetworkPrivacy.openSettings() }
+            .accessibilityIdentifier("server.openSettings")
+    }
+
+    private func wideButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.body.weight(.medium)).foregroundStyle(Brand.ink)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Brand.sheetControl, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .padding(.top, 14)
     }
 
     private var addressField: some View {
@@ -2205,6 +2242,15 @@ extension ServerCheck {
     func submitAgain() {
         if case .refused = phase { phase = .idle }
         submit()
+    }
+
+    /// The reader is back in the app, where they may have just allowed the local network: a server that didn't answer is
+    /// asked again.
+    func returned() {
+        switch phase {
+        case .refused(_, .localNetwork), .refused(_, .unreachable): submitAgain()
+        default: break
+        }
     }
 }
 

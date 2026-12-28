@@ -15,6 +15,10 @@
     <!-- Notifications, asked for from Android 13 by the invitation ("Get delivery updates", with or without an account)
          or the Notifications switch, never at launch or as a parcel is added or followed (platform/Notifications.kt). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- A server the reader chose that is on their own network, which Android 17 keeps from an app without it. Asked for
+         just before the first request there, never on Peek's own server nor in the background
+         (platform/LocalNetworkPermission.kt). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />

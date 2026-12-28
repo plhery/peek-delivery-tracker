@@ -73,6 +73,7 @@ import com.plhery.peekdeliverytracker.core.PostcodeMemory
 import com.plhery.peekdeliverytracker.core.PushNotifications
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
+import com.plhery.peekdeliverytracker.core.ServerAnswer
 import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.SessionStore
 import com.plhery.peekdeliverytracker.core.SwipeAction
@@ -96,6 +97,7 @@ import com.plhery.peekdeliverytracker.platform.AndroidAttestationKeys
 import com.plhery.peekdeliverytracker.platform.KeystoreAttestation
 import com.plhery.peekdeliverytracker.platform.KeystoreSecretStore
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
+import com.plhery.peekdeliverytracker.platform.LocalNetworkPermission
 import com.plhery.peekdeliverytracker.platform.MemoryCookieJar
 import com.plhery.peekdeliverytracker.platform.NotificationPermission
 import com.plhery.peekdeliverytracker.platform.NoAppleSignIn
@@ -110,6 +112,7 @@ import com.plhery.peekdeliverytracker.platform.SensorArrivalMotion
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.platform.WebViewShopPages
 import com.plhery.peekdeliverytracker.platform.WebViewTurnstilePages
+import com.plhery.peekdeliverytracker.platform.askingForLocalNetwork
 import com.plhery.peekdeliverytracker.platform.serverFolder
 import com.plhery.peekdeliverytracker.ui.TurnstileSheet
 import com.plhery.peekdeliverytracker.ui.arrival.ArrivalMotionSource
@@ -141,6 +144,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 
 /**
@@ -172,6 +176,8 @@ class AppContainer(
     linkReader: ParcelLinkReader? = null,
     /** POST_NOTIFICATIONS' question from the window on screen: the process's, which each window registers with. */
     notificationPermission: NotificationPermission = (context as? PeekApplication)?.notificationPermission ?: NotificationPermission(context),
+    /** The local network's question, on a server of the reader's own: the process's, which each window registers with. */
+    internal val localNetwork: LocalNetworkPermission = (context as? PeekApplication)?.localNetworkPermission ?: LocalNetworkPermission(context),
     /** The notifications the app posts and takes away: the process's. */
     val posted: AppNotifications = (context as? PeekApplication)?.posted ?: AppNotifications(context),
     /** Web sign-in in an Auth Tab or a Custom Tab over the window in front: the process's, which each window registers with. */
@@ -203,8 +209,23 @@ class AppContainer(
     private val userAgent = PeekHttp.userAgent(BuildConfig.VERSION_CODE)
     private val log: ((String) -> Unit)? = if (debug) { line -> Log.d("PeekHttp", line) } else null
 
-    /** URLSession.shared: the API, sign-in, catalog and link requests, cookies kept for the process. */
-    val transport: HttpTransport = OkHttpTransport(http, log).identifying(userAgent)
+    /**
+     * URLSession.shared: the API, sign-in, catalog and link requests, cookies kept for the process. On another server than
+     * Peek's, the first that would reach the reader's local network, for the API or for a sign-in with a host of its own,
+     * waits for Android's question ([LocalNetworkPermission]).
+     */
+    val transport: HttpTransport = OkHttpTransport(http, log).identifying(userAgent).let {
+        if (ServerSetting.isPeeks(configuration)) it
+        else it.askingForLocalNetwork(localNetwork, listOfNotNull(configuration.apiBaseUrl, configuration.supabaseUrl))
+    }
+
+    /** Whether Android keeps the app from the reader's own server, on their local network, and it answers at no other address. */
+    suspend fun serverHeldBack(): Boolean {
+        val host = configuration.apiBaseUrl.toHttpUrlOrNull()?.host ?: return false
+        if (ServerSetting.isPeeks(configuration) || !localNetwork.holdsBack(host)) return false
+        return ServerSetting.ask(configuration.apiBaseUrl, transport, heldBack = true) ==
+            ServerAnswer.Refused(ServerSetting.Failure.LocalNetwork)
+    }
 
     /**
      * `Localizer()`: the language saved here, else the phone's first the app speaks, and the phone's again when they

@@ -777,6 +777,23 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_server_unreachable_light")
     }
 
+    /** A server on the reader's network that they kept Android from letting the app reach: what to allow, and where. */
+    @Test
+    fun serverOnTheLocalNetworkRefused() {
+        show(chooser = ShotChooser(ServerAnswer.Refused(ServerSetting.Failure.LocalNetwork)))
+        openServer()
+        typeAddress()
+        compose.screenshot("settings_server_local_network_light")
+    }
+
+    /** The server in use held back by Android: no Connected on its card, and what to allow under it. */
+    @Test
+    fun serverHeldBackInDark() {
+        show(dark = true, chooser = ShotChooser(origin = "https://parcels.example", chosenName = "Parcels", held = true))
+        openServer()
+        compose.screenshot("settings_server_held_back_dark")
+    }
+
     /** On another server: Connected, Peek's relay, crash reports, Use another server and Use Peek's server. */
     @Test
     fun serverAnother() {
@@ -818,6 +835,7 @@ class SettingsScreenshotTest {
         private val answer: ServerAnswer = ServerAnswer.Refused(ServerSetting.Failure.Unreachable),
         override val origin: String = "https://api.peektracker.com",
         override val chosenName: String? = null,
+        private val held: Boolean = false,
     ) : ServerChooser {
         override val onPeek = chosenName == null
         override val switching = false
@@ -825,6 +843,8 @@ class SettingsScreenshotTest {
         override val relay: Boolean? = if (onPeek) null else false
 
         override suspend fun ask(origin: String) = answer
+
+        override suspend fun heldBack() = held
 
         override suspend fun switchTo(choice: ServerChoice?) = Unit
 

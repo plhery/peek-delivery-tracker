@@ -1,2 +1,3 @@
 /* Generated from shared/locales by npm run ios:resources. */
 "NSCameraUsageDescription" = "Peek використовує камеру, щоб сканувати штрихкоди посилок (тоді їх можна додавати без введення номера) і фотографувати для нотатки до посилки.";
+"NSLocalNetworkUsageDescription" = "Peek використовує локальну мережу лише для зв’язку із сервером, адресу якого ви ввели.";

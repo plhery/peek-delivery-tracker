@@ -187,6 +187,21 @@ class ServerSettingTests {
         assertEquals(switched, ServerSetting.storedChoice(defaults, builtIn))
     }
 
+    /** Held back by Android, a server gets a short try, as it may have another address; any answer counts over it. */
+    @Test
+    fun aServerHeldBackSaysSoOnlyWhereNothingAnswers() = runBlocking {
+        val waits = mutableListOf<Double>()
+        var handler: () -> HttpResponse = { throw java.io.IOException("timed out") }
+        val transport = HttpTransport { waits += it.timeout; handler() }
+        assertEquals(ServerAnswer.Refused(ServerSetting.Failure.LocalNetwork), ServerSetting.ask("https://parcels.example", transport, heldBack = true))
+        assertEquals(ServerAnswer.Refused(ServerSetting.Failure.Unreachable), ServerSetting.ask("https://parcels.example", transport))
+        assertEquals(listOf(4.0, 15.0), waits)
+        handler = { HttpResponse(502) }
+        assertEquals(ServerAnswer.Refused(ServerSetting.Failure.Unreachable), ServerSetting.ask("https://parcels.example", transport, heldBack = true))
+        handler = { HttpResponse(200, body = answer.encodeToByteArray()) }
+        assertEquals(ServerAnswer.Offers(instance()), ServerSetting.ask("https://parcels.example", transport, heldBack = true))
+    }
+
     @Test
     fun peeksOwnBuildAsksAndRemindsAsAlwaysAndAsksTheServerNothing() = runBlocking {
         val defaults = MemoryDefaults()

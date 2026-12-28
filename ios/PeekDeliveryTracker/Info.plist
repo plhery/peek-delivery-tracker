@@ -53,6 +53,8 @@
 	<string>public.app-category.utilities</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Peek uses the camera to scan tracking barcodes, so you can add parcels without typing.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Peek uses your local network only to reach the server whose address you entered.</string>
 	<key>NSServices</key>
 	<array>
 		<dict>

@@ -96,6 +96,12 @@ own, so a switch back finds each server's parcels as they were. Play Integrity s
 there come through UnifiedPush or the inbox, signed with that server's VAPID key, or, in Google Play's build, through
 Firebase from a server that holds its Firebase project (`Store.firebaseHere`).
 
+Android 17 lets the app reach a server on the reader's own network only with "Nearby devices" allowed
+(ACCESS_LOCAL_NETWORK, `platform/LocalNetworkPermission.kt`). The app asks just before the first request to such a
+server, once, looking its name up each time as it may lead there later; Server asks again whenever such an address is
+typed, and says what to allow, with a button to Android's settings, after a no. Peek's own server never has it asked,
+nor do background checks and the widget.
+
 On any other server with a VAPID key, Google Play's build offers Peek's relay, as the iPhone does: a switch in Delivery
 updates and in Server, off at first (`platform/PushRelay.kt`). Turned on, Peek's server makes a Web Push endpoint from
 the phone's FCM token, and the app registers it with that server as a UnifiedPush device under its installation token,

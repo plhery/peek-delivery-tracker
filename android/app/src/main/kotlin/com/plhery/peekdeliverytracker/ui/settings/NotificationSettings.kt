@@ -463,6 +463,18 @@ private fun QuietLink(key: String, tag: String, onClick: () -> Unit) {
     }
 }
 
+/** The app's own page in Android's settings. */
+internal fun openAppSettings(context: Context) {
+    try {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    } catch (_: ActivityNotFoundException) {
+        // Nowhere to send the reader: nothing opens.
+    }
+}
+
 /**
  * "Open Settings": the app's notification settings in Android's settings (`openSettingsURLString`), or the app's own
  * page where a phone has no such screen.
@@ -472,13 +484,7 @@ private fun openNotificationSettings(context: Context) {
     try {
         context.startActivity(notifications)
     } catch (_: ActivityNotFoundException) {
-        try {
-            context.startActivity(
-                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null)),
-            )
-        } catch (_: ActivityNotFoundException) {
-            // Nowhere to send the reader: nothing opens.
-        }
+        openAppSettings(context)
     }
 }
 

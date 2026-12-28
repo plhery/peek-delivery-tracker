@@ -9,7 +9,7 @@ const nativeSourceDirectories = ['PeekDeliveryTracker', 'DeliveryWidgetExtension
 // InfoPlist.strings in one lproj per catalog language, named like the project's knownRegions.
 // A Mac's Services menu reads its item's title, keyed by the English one, from ServicesMenu.strings.
 const infoPlistCopy = [
-  ['PeekDeliveryTracker/Resources', { NSCameraUsageDescription: 'native.cameraUsage' }],
+  ['PeekDeliveryTracker/Resources', { NSCameraUsageDescription: 'native.cameraUsage', NSLocalNetworkUsageDescription: 'native.localNetworkUsage' }],
   ['ShareExtension', { CFBundleDisplayName: 'shareExtension.title' }],
   ['PeekDeliveryTracker/Resources', { 'Track with Peek': 'menuBar.trackWithPeek' }, 'ServicesMenu.strings'],
 ];

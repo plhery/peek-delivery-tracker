@@ -31,6 +31,13 @@ APNs key, OAuth secret or SMTP credential in the app.
   `carrierPages` names the carriers' own pages for a claim, which a parcel shown delivered
   that never came links.
 
+For a server on the reader's local network, iOS and macOS ask by themselves at the first request
+there, with `NSLocalNetworkUsageDescription`'s sentence, and may fail that request
+(`LocalNetworkPrivacy.swift`). Settings › Server waits for the answer and asks the server again;
+after a no it says what to allow, with a button to Settings. Whatever kept a server from answering,
+it is asked again when the reader comes back to the app, and by Try again. The simulator has no such
+question.
+
 ## Links that open in the app
 
 Parcel links (`/p/…`) and invitations (`/i/…`, `/invite`) open in the app when it is

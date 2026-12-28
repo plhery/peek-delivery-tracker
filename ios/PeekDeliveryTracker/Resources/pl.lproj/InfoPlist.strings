@@ -1,2 +1,3 @@
 /* Generated from shared/locales by npm run ios:resources. */
 "NSCameraUsageDescription" = "Peek używa aparatu do skanowania kodów kreskowych, dzięki czemu dodasz przesyłki bez wpisywania numerów, oraz do robienia zdjęć do notatki przesyłki.";
+"NSLocalNetworkUsageDescription" = "Peek używa twojej sieci lokalnej tylko do połączenia z serwerem o podanym przez ciebie adresie.";

@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
@@ -92,6 +93,7 @@ import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * What Settings › Server asks of the app (`ServerSettingsView`): the server the stores work with, what another one
@@ -138,6 +140,15 @@ internal interface ServerChooser {
     val relayError: String? get() = null
 
     fun useRelay(on: Boolean) = Unit
+
+    /** Whether Android keeps the app from this server, on the reader's local network, until they allow it. */
+    suspend fun heldBack(): Boolean = false
+
+    /** Whether the reader has allowed the local network since a server there was refused. */
+    val localNetworkAllowed: Boolean get() = false
+
+    /** The app's page in Android's settings, where its permissions are. */
+    fun openSettings() = Unit
 }
 
 /** Settings › Server's app, in a build that offers another server; null in one that doesn't yet. */
@@ -152,7 +163,18 @@ internal class ContainerServerChooser(private val app: PeekApplication, private 
     override var switching by mutableStateOf(false)
         private set
 
-    override suspend fun ask(origin: String) = ServerSetting.ask(origin, container.transport)
+    /** A server on the reader's local network has Android's question asked first. */
+    override suspend fun ask(origin: String): ServerAnswer {
+        val host = origin.toHttpUrlOrNull()?.host
+        val heldBack = host != null && host != ServerSetting.PEEK_HOST && container.localNetwork.ask(host)
+        return ServerSetting.ask(origin, container.transport, heldBack)
+    }
+
+    override suspend fun heldBack(): Boolean = container.serverHeldBack()
+
+    override val localNetworkAllowed: Boolean get() = container.localNetwork.granted
+
+    override fun openSettings() = openAppSettings(app)
 
     override suspend fun switchTo(choice: ServerChoice?) {
         switching = true
@@ -245,7 +267,9 @@ internal fun ServerChooser.signInName(): String = if (onPeek) name() else hostOf
  * pauses or on Go) shows under it: the intro, Checking…, why not (with Try again where it couldn't be reached, and the
  * server marked Needs an update where it runs an older Peek), or the server found with Switch to it. On another server,
  * Peek's relay, crash reports and Use another server stand under the card instead, and Use Peek's server under them
- * all. Switch asks first (`server.switchTitle`, `server.switchBody`); while the switch runs nothing in the sheet takes a
+ * all. A server on the reader's local network that Android holds back says so, under the card or under the field, with
+ * the way to Android's settings, and is asked again once the reader is back having allowed it.
+ * Switch asks first (`server.switchTitle`, `server.switchBody`); while the switch runs nothing in the sheet takes a
  * tap, a spinner stands at the bar's trailing end, and why it failed shows under it all. TalkBack hears each answer as
  * it comes (a polite live region).
  */
@@ -262,6 +286,14 @@ internal fun ServerSettingsPage(chooser: ServerChooser, scroll: ScrollState, onC
     var switchError by remember { mutableStateOf<String?>(null) }
     val switching = chooser.switching
     val reduceMotion = PeekTheme.reduceMotion
+    // Looked at again on each return to the window: from Android's question, or its settings.
+    var heldBack by remember(chooser) { mutableStateOf(false) }
+    LifecycleResumeEffect(chooser, check) {
+        val look = scope.launch { heldBack = chooser.heldBack() }
+        val refusal = check.phase.value as? ServerCheck.Phase.Refused
+        if (refusal?.failure == ServerSetting.Failure.LocalNetwork && chooser.localNetworkAllowed) check.retry()
+        onPauseOrDispose { look.cancel() }
+    }
     // `.onChange(of: address)`: another address forgets the last answer and is checked once typing pauses.
     LaunchedEffect(address, check) {
         snapshotFlow { address.text.toString() }.collect { check.edit(it) }
@@ -281,7 +313,8 @@ internal fun ServerSettingsPage(chooser: ServerChooser, scroll: ScrollState, onC
         Column(
             Modifier.fillMaxWidth().then(if (reduceMotion) Modifier else Modifier.animateContentSize(Motion.snappy(0.25))),
         ) {
-            CurrentServerCard(chooser)
+            CurrentServerCard(chooser, heldBack)
+            if (heldBack) LocalNetworkRefused(chooser, SERVER_HELD_BACK)
             if (chooser.onPeek || choosingAnother) {
                 AnotherServer(chooser, check, phase, address, Modifier.padding(top = 22.dp)) { confirming = ServerTarget(it) }
             } else {
@@ -349,11 +382,12 @@ internal fun ServerSettingsPage(chooser: ServerChooser, scroll: ScrollState, onC
 
 /**
  * The server in use: Peek's mark, or the rack's tile, 42 wide; its name in headline and its host in footnote under it
- * (ochre on Peek's yellow); its pill at the trailing end, or under the names at the accessibility sizes. One element
+ * (ochre on Peek's yellow); its pill at the trailing end, or under the names at the accessibility sizes, and none while
+ * Android keeps the app from it ([heldBack]). One element
  * for TalkBack.
  */
 @Composable
-private fun CurrentServerCard(chooser: ServerChooser) {
+private fun CurrentServerCard(chooser: ServerChooser, heldBack: Boolean) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize
@@ -390,10 +424,10 @@ private fun CurrentServerCard(chooser: ServerChooser) {
     ) {
         if (onPeek) PeekMark(42.dp) else ServerTile(42.dp)
         if (stacked) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { names(); pill() }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { names(); if (!heldBack) pill() }
         } else {
             Box(Modifier.weight(1f)) { names() }
-            pill()
+            if (!heldBack) pill()
         }
     }
 }
@@ -422,7 +456,7 @@ private fun AnotherServer(
         when (phase) {
             ServerCheck.Phase.Idle -> Note(localized("server.intro"))
             is ServerCheck.Phase.Checking -> Note(LocalLocalizer.current.text("server.checking", mapOf("host" to hostOf(phase.origin).orEmpty())), live = true)
-            is ServerCheck.Phase.Refused -> Refused(phase, check)
+            is ServerCheck.Phase.Refused -> Refused(chooser, phase, check)
             is ServerCheck.Phase.Found -> Found(chooser, phase.choice, onSwitch)
         }
     }
@@ -430,25 +464,42 @@ private fun AnotherServer(
 
 /** Why the address can't be used: Needs an update on the server's row where it runs an older Peek, the reason, and Try again where it couldn't be reached. */
 @Composable
-private fun Refused(phase: ServerCheck.Phase.Refused, check: ServerCheck) {
-    val colors = PeekTheme.colors
+private fun Refused(chooser: ServerChooser, phase: ServerCheck.Phase.Refused, check: ServerCheck) {
+    if (phase.failure == ServerSetting.Failure.LocalNetwork) return LocalNetworkRefused(chooser, SERVER_FAILURE)
     val tooOld = phase.failure == ServerSetting.Failure.TooOld
     if (tooOld) {
         ServerFoundRow(hostOf(phase.origin).orEmpty(), detail = null, badge = localized("server.olderBadge"), Modifier.padding(top = 10.dp))
     }
+    FailureLine(phase.failure, SERVER_FAILURE)
+    if (phase.failure == ServerSetting.Failure.Unreachable) {
+        PlainWideButton(localized("common.retry"), SERVER_RETRY, Modifier.padding(top = 14.dp), filled = true, onClick = check::retry)
+    }
+}
+
+/** What the reader's local network needs, and the way to Android's settings. */
+@Composable
+private fun LocalNetworkRefused(chooser: ServerChooser, tag: String) {
+    FailureLine(ServerSetting.Failure.LocalNetwork, tag)
+    PlainWideButton(
+        localized("native.openSettings"), "$tag.$SERVER_OPEN_SETTINGS", Modifier.padding(top = 14.dp), filled = true, onClick = chooser::openSettings,
+    )
+}
+
+@Composable
+private fun FailureLine(failure: ServerSetting.Failure, tag: String) {
+    val colors = PeekTheme.colors
     Row(
         Modifier
             .padding(top = 10.dp, start = 3.dp, end = 3.dp)
-            .testTag(SERVER_FAILURE)
+            .testTag(tag)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         val style = PeekTheme.type.footnote.sfLines()
-        PeekSymbol(if (tooOld) "info.circle" else "exclamationmark.triangle", font = style, tint = colors.warning)
-        Text(localized(phase.failure.messageKey), color = colors.warning, style = style)
-    }
-    if (phase.failure == ServerSetting.Failure.Unreachable) {
-        PlainWideButton(localized("common.retry"), SERVER_RETRY, Modifier.padding(top = 14.dp), filled = true, onClick = check::retry)
+        PeekSymbol(
+            if (failure == ServerSetting.Failure.TooOld) "info.circle" else "exclamationmark.triangle", font = style, tint = colors.warning,
+        )
+        Text(localized(failure.messageKey), color = colors.warning, style = style)
     }
 }
 
@@ -652,6 +703,8 @@ internal const val SERVER_ADDRESS = "$SERVER_PAGE.address"
 internal const val SERVER_RETRY = "$SERVER_PAGE.retry"
 internal const val SERVER_USE_ANOTHER = "$SERVER_PAGE.useAnother"
 internal const val SERVER_FAILURE = "$SERVER_PAGE.failure"
+internal const val SERVER_HELD_BACK = "$SERVER_PAGE.heldBack"
+internal const val SERVER_OPEN_SETTINGS = "openSettings"
 internal const val SERVER_FOUND = "$SERVER_PAGE.found"
 internal const val SERVER_SWITCH = "$SERVER_PAGE.switch"
 internal const val SERVER_SWITCH_ACTION = "$SERVER_PAGE.switch.action"

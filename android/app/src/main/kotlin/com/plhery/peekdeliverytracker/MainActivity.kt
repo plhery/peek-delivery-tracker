@@ -71,9 +71,10 @@ class MainActivity : ComponentActivity() {
         val systemDark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         systemBars(dark = AppearanceStore.of(this).appearance.value.isDark(systemDark))
         super.onCreate(savedInstanceState)
-        // Notifications are asked for from the window on screen, a window made again included, and web sign-in opens
-        // over it.
+        // Notifications, and the local network for a reader's own server, are asked for from the window on screen, a
+        // window made again included, and web sign-in opens over it.
         app.notificationPermission.attach(this)
+        app.localNetworkPermission.attach(this)
         app.signInTab.attach(this)
         // The stores are made with the first window, as the iPhone's are with its app.
         app.makeContainer()

@@ -1,2 +1,3 @@
 /* Generated from shared/locales by npm run ios:resources. */
 "NSCameraUsageDescription" = "Peek nutzt die Kamera, um Sendungsbarcodes zu scannen, damit du Pakete ohne Tippen hinzufügen kannst, und um Fotos für die Notiz zu einem Paket aufzunehmen.";
+"NSLocalNetworkUsageDescription" = "Peek nutzt dein lokales Netzwerk nur, um den Server zu erreichen, dessen Adresse du eingegeben hast.";

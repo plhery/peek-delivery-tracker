@@ -1,2 +1,3 @@
 /* Generated from shared/locales by npm run ios:resources. */
 "NSCameraUsageDescription" = "Peek uses the camera to scan tracking barcodes, so you can add parcels without typing, and to take photos for a parcel’s note.";
+"NSLocalNetworkUsageDescription" = "Peek uses your local network only to reach the server whose address you entered.";

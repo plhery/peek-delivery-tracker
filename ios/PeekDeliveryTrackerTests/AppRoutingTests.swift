@@ -664,6 +664,7 @@ final class ServerSettingTests: XCTestCase {
         let older = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"apiVersion\":1", with: "\"apiVersion\":0").utf8)
         XCTAssertEqual(ServerSetting.instance(from: older, status: 200), .failure(.tooOld))
         XCTAssertEqual(ServerSetting.Failure.tooOld.messageKey, "server.tooOld")
+        XCTAssertEqual(ServerSetting.Failure.localNetwork.messageKey, "server.localNetwork")
     }
 
     func testAnotherServerSignsInItsOwnWayButNeverWithApple() throws {
@@ -1061,7 +1062,7 @@ final class ServerSettingTests: XCTestCase {
     @MainActor
     func testEachAnswerOfTheServerShowsAsItsOwnPhaseAndRetryAsksAgain() async throws {
         let parcels = URL(string: "https://parcels.example")!
-        for failure in [ServerSetting.Failure.unreachable, .notPeek, .tooOld] {
+        for failure in [ServerSetting.Failure.unreachable, .notPeek, .tooOld, .localNetwork] {
             let asker = Asker()
             asker.answers[parcels] = .failure(failure)
             let check = ServerCheck(pause: .milliseconds(10)) { await asker.ask($0) }
@@ -1071,6 +1072,105 @@ final class ServerSettingTests: XCTestCase {
             try await settle(check) { asker.asked.count == 2 && check.phase == .refused(parcels, failure) }
         }
     }
+
+    /// The system fails the first request to a local server before the reader has answered its question.
+    func testALocalServerIsAskedAgainOnceTheReaderAllowsTheLocalNetwork() async throws {
+        let home = URL(string: "https://home.test")!
+        let transport = HeldBackURLProtocol.transport()
+        HeldBackURLProtocol.answer = nil
+        HeldBackURLProtocol.asked = 0
+        func ask(_ answer: LocalNetworkPrivacy.Answer?) async -> Result<InstanceResponse, ServerSetting.Failure> {
+            await ServerSetting.ask(home, session: transport, localNetwork: answer.map { answer in
+                LocalNetworkPrivacy { server in
+                    XCTAssertEqual(server, home)
+                    if answer == .allowed { HeldBackURLProtocol.answer = self.answer }
+                    return answer
+                }
+            })
+        }
+        let refused = await ask(.refused)
+        XCTAssertEqual(refused, .failure(.localNetwork))
+        let down = await ask(.open)
+        XCTAssertEqual(down, .failure(.unreachable))
+        let atLaunch = await ask(nil)
+        XCTAssertEqual(atLaunch, .failure(.unreachable), "The check at launch asks nothing of the reader")
+        XCTAssertEqual(HeldBackURLProtocol.asked, 3)
+        let allowed = await ask(.allowed)
+        XCTAssertEqual(allowed, try .success(ServerSetting.instance(from: answer, status: 200).get()))
+        XCTAssertEqual(HeldBackURLProtocol.asked, 5)
+        // It answers now: nothing is looked at, whatever would be said.
+        let again = await ask(.refused)
+        XCTAssertEqual(again, allowed)
+    }
+
+    /// Allowed in the system's question or in Settings, or merely back: what didn't answer is asked again, nothing else is.
+    @MainActor
+    func testBackInTheAppAServerThatDidNotAnswerIsAskedAgain() async throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let home = URL(string: "https://home.example")!
+        for failure in [ServerSetting.Failure.localNetwork, .unreachable] {
+            let asker = Asker()
+            asker.answers[home] = .failure(failure)
+            let check = ServerCheck(pause: .milliseconds(10)) { await asker.ask($0) }
+            check.returned()
+            check.edit("home.example")
+            try await settle(check) { check.phase == .refused(home, failure) }
+            check.returned()
+            try await settle(check) { asker.asked.count == 2 && check.phase == .refused(home, failure) }
+            asker.answers[home] = .success(instance)
+            check.returned()
+            try await settle(check) { check.phase == .found(ServerChoice(origin: home, instance: instance)) }
+            check.returned()
+            XCTAssertEqual(check.phase, .found(ServerChoice(origin: home, instance: instance)))
+            XCTAssertEqual(asker.asked, [home, home, home])
+        }
+
+        let asker = Asker()
+        asker.answers[home] = .failure(.notPeek)
+        let check = ServerCheck(pause: .milliseconds(10)) { await asker.ask($0) }
+        check.edit("home.example")
+        try await settle(check) { check.phase == .refused(home, .notPeek) }
+        check.returned()
+        XCTAssertEqual(check.phase, .refused(home, .notPeek))
+        XCTAssertEqual(asker.asked, [home])
+    }
+
+    /// The simulator holds nothing back: a server that is simply down, or whose name leads nowhere, is only that, said soon.
+    func testAServerThatIsDownIsNotHeldBack() async {
+        for down in ["https://127.0.0.1:1", "https://home.invalid"] {
+            let start = ContinuousClock.now
+            let answer = await LocalNetworkPrivacy.system.answer(URL(string: down)!)
+            XCTAssertEqual(answer, .open, down)
+            XCTAssertLessThan(ContinuousClock.now - start, .seconds(8), down)
+        }
+    }
+}
+
+/// A server the system lets no request through to, until it has an answer.
+private final class HeldBackURLProtocol: URLProtocol {
+    nonisolated(unsafe) static var answer: Data?
+    nonisolated(unsafe) static var asked = 0
+
+    static func transport() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [HeldBackURLProtocol.self]
+        return URLSession(configuration: configuration)
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        Self.asked += 1
+        guard let answer = Self.answer else {
+            client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+            return
+        }
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!,
+                            cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: answer)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }
 
 private final class ServerTestURLProtocol: URLProtocol {

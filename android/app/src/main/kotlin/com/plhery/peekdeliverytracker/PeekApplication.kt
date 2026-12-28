@@ -28,6 +28,7 @@ import com.plhery.peekdeliverytracker.platform.AppFunctionLinks
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.CustomTabSignIn
+import com.plhery.peekdeliverytracker.platform.LocalNetworkPermission
 import com.plhery.peekdeliverytracker.platform.NotificationPermission
 import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
 import com.plhery.peekdeliverytracker.platform.ShopBackgroundReads
@@ -105,6 +106,9 @@ open class PeekApplication : Application(), Configuration.Provider {
 
     /** POST_NOTIFICATIONS' question, which each window registers with as it is made ([MainActivity]). */
     internal val notificationPermission by lazy { NotificationPermission(this) }
+
+    /** ACCESS_LOCAL_NETWORK's question, for a reader's own server, which each window registers with too. */
+    internal val localNetworkPermission by lazy { LocalNetworkPermission(this) }
 
     /**
      * Web sign-in (ASWebAuthenticationSession), opened over the window in front, which each window registers with as

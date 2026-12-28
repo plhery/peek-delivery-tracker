@@ -26,6 +26,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -131,6 +132,17 @@ class ServerSettingsTest {
             relayed += on
             refusal?.let { relayError = it } ?: run { relay = on }
         }
+
+        /** Whether Android keeps the app from this server. */
+        var held = false
+        override var localNetworkAllowed = false
+        var settingsOpened = 0
+
+        override suspend fun heldBack() = held
+
+        override fun openSettings() {
+            settingsOpened++
+        }
     }
 
     private fun show(chooser: ServerChooser?, session: AuthenticationState = reader) {
@@ -180,6 +192,13 @@ class ServerSettingsTest {
 
     private fun back() {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+
+    /** Away to Android's settings and back. */
+    private fun returnToTheWindow() {
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         settle()
     }
 
@@ -242,6 +261,45 @@ class ServerSettingsTest {
         assertFalse(exists(SERVER_FOUND))
         typeQuickly("example.net")
         assertFalse(exists(SERVER_FAILURE))
+    }
+
+    @Test
+    fun aLocalServerTheReaderRefusedSaysWhatToAllowAndIsAskedAgainOnceAllowed() {
+        val chooser = Chooser().apply { answer = ServerAnswer.Refused(ServerSetting.Failure.LocalNetwork) }
+        show(chooser)
+        openServer()
+        type("home.example")
+        node(SERVER_FAILURE).assert(hasText(text("server.localNetwork.android")))
+        assertFalse("Trying again changes nothing", exists(SERVER_RETRY))
+        tap("$SERVER_FAILURE.$SERVER_OPEN_SETTINGS")
+        assertEquals(1, chooser.settingsOpened)
+
+        // Back without allowing it, then having allowed it.
+        returnToTheWindow()
+        assertEquals(listOf("https://home.example"), chooser.asked)
+        chooser.localNetworkAllowed = true
+        chooser.answer = ServerAnswer.Offers(parcels)
+        returnToTheWindow()
+        assertEquals(listOf("https://home.example", "https://home.example"), chooser.asked)
+        node(SERVER_FOUND).assert(hasText("Parcels"))
+        assertFalse(exists(SERVER_FAILURE))
+    }
+
+    @Test
+    fun aServerInUseThatAndroidHoldsBackIsNotSaidConnected() {
+        val chooser = Chooser(origin = "https://home.example", chosenName = "Home").apply { held = true }
+        show(chooser)
+        openServer()
+        val connected = hasText(text("server.connected"))
+        node(SERVER_IN_USE).assert(hasText("Home")).assert(!connected)
+        node(SERVER_HELD_BACK).assert(hasText(text("server.localNetwork.android")))
+        tap("$SERVER_HELD_BACK.$SERVER_OPEN_SETTINGS")
+        assertEquals(1, chooser.settingsOpened)
+
+        chooser.held = false
+        returnToTheWindow()
+        assertFalse(exists(SERVER_HELD_BACK))
+        node(SERVER_IN_USE).assert(connected)
     }
 
     @Test

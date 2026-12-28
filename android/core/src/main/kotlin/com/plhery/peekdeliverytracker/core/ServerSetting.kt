@@ -49,6 +49,9 @@ object ServerSetting {
         Unreachable("server.unreachable"),
         NotPeek("server.notPeek"),
         TooOld("server.tooOld"),
+
+        /** The server is on the reader's local network, which Android doesn't let the app reach until they allow it. */
+        LocalNetwork("server.localNetwork"),
     }
 
     /**
@@ -83,18 +86,21 @@ object ServerSetting {
         return if (instance.apiVersion >= MINIMUM_API_VERSION) ServerAnswer.Offers(instance) else ServerAnswer.Refused(Failure.TooOld)
     }
 
-    /** Asks a server what it offers, with no cookie. */
-    suspend fun ask(origin: String, transport: HttpTransport): ServerAnswer {
+    /**
+     * Asks a server what it offers, with no cookie. One whose address Android holds back ([heldBack]) may still answer
+     * at another, so it is asked too, but not for long: Android lets the request wait for nothing.
+     */
+    suspend fun ask(origin: String, transport: HttpTransport, heldBack: Boolean = false): ServerAnswer {
         val request = HttpRequest(
             origin.appendingPath("api/public/instance"), "GET", linkedMapOf("Accept" to "application/json"),
-            timeout = 15.0, handlesCookies = false,
+            timeout = if (heldBack) 4.0 else 15.0, handlesCookies = false,
         )
         val response = try {
             transport.data(request)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
-            return ServerAnswer.Refused(Failure.Unreachable)
+            return ServerAnswer.Refused(if (heldBack) Failure.LocalNetwork else Failure.Unreachable)
         }
         return instance(response.body, response.statusCode)
     }

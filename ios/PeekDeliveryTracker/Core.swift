@@ -220,12 +220,15 @@ enum ServerSetting {
         case unreachable
         case notPeek
         case tooOld
+        /// The server is on the reader's local network, which the system doesn't let the app reach until they allow it.
+        case localNetwork
 
         var messageKey: String {
             switch self {
             case .unreachable: "server.unreachable"
             case .notPeek: "server.notPeek"
             case .tooOld: "server.tooOld"
+            case .localNetwork: "server.localNetwork"
             }
         }
     }
@@ -258,13 +261,19 @@ enum ServerSetting {
         return instance.apiVersion >= minimumAPIVersion ? .success(instance) : .failure(.tooOld)
     }
 
-    /// Asks a server what it offers.
-    static func ask(_ origin: URL, session: URLSession = .shared) async -> Result<InstanceResponse, Failure> {
+    /// Asks a server what it offers. With `localNetwork`, one that doesn't answer waits for the system's question about the
+    /// reader's local network, where it is on it: allowed, it is asked again; refused, that is why.
+    static func ask(_ origin: URL, session: URLSession = .shared,
+                    localNetwork: LocalNetworkPrivacy? = nil) async -> Result<InstanceResponse, Failure> {
         var request = URLRequest(url: origin.appending(path: "api/public/instance"), timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         guard let (data, response) = try? await session.data(for: request),
               let status = (response as? HTTPURLResponse)?.statusCode else {
-            return .failure(.unreachable)
+            switch await localNetwork?.answer(origin) {
+            case .allowed: return await ask(origin, session: session)
+            case .refused: return .failure(.localNetwork)
+            case .open, nil: return .failure(.unreachable)
+            }
         }
         return instance(from: data, status: status)
     }

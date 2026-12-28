@@ -1871,6 +1871,7 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   took minutes.
 - **Peek stopped checking parcels**: no check has finished for 30 minutes, at any hour,
   while Prometheus still reaches Peek. The scheduled sync can run without checking anything.
+  A check given up, cut by a deploy, overtaken by another or that asked nobody finished none.
 - **Peek server errors**: 5 API requests or more answered a 5xx in 15 minutes, health checks
   and metric scrapes aside. Sentry alerts only on a new or regressed issue, not on a known
   one that starts repeating.
@@ -1886,8 +1887,10 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
 - **Peek source finding no parcels**: a carrier or provider was asked about 20 parcels or
   more in the last 3 hours and found none. A "not found" or "no history" answer counts as
   healthy, so a provider that says it has no history for every number opens no incident and
-  Sentry stays quiet. Ordinary days never reach it. It fires once for each such carrier or
-  provider, labelled `source`, read from `metrics.silent_sources`.
+  Sentry stays quiet. An answer whose scans were all written in advance found its parcel; a status
+  without a scan found none. A carrier `metrics.known_down` names is left out until its day. It
+  fires once for each such carrier or provider, labelled `source`, read from
+  `metrics.silent_sources`.
 - **Peek tracker refusing**: a universal provider refused the server 5 times or more in an
   hour (`tracking_provider_refused_total`). Each refusal already halves its limit for six
   hours; refusals that go on mean the limit is still too high for it.
@@ -1926,18 +1929,17 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   days, two weekly runs, or its series is missing; it reaches the user.
 
 Each threshold sits above what ordinary days reach; a future scan alerts every time, as each
-is a fault to fix. The database rules read
-`metrics.health` through the usage dashboard's data source: the last 3 hours' checks,
-failures and the carriers they failed for, the time since a check last finished, the
-longest scheduled sync of the last 2 hours, the open health incidents, those of them that
-failed in the last 3 hours, the carriers of those whose failures left a check without an
-answer, the ones known to be down apart, the parcels first flagged with a scan in the future in the last hour, and the
-carriers and providers asked about 20 parcels or more in the last 3 hours that found none,
-counted when read. A query that fails, as while Prometheus restarts, leaves each
-rule in its last state instead of putting it in Error. A query that returns nothing alerts,
-except for the server errors, future scans and sources finding no parcels, which count it as none: the other database
-rules already alert when `metrics.health` is empty. **Peek down for 15 minutes** counts it as
-none too, leaving a missing scrape to **Peek unreachable**.
+is a fault to fix. The database rules read `metrics.health` through the usage dashboard's
+data source: the last 3 hours' checks, failures and the carriers they failed for, the time
+since a check last finished, the longest scheduled sync of the last 2 hours, the carriers of
+the open health incidents that failed in the last 3 hours and left a check without an answer,
+the ones known to be down apart, and the parcels first flagged with a scan in the future in
+the last hour, counted when read; the rule on sources finding no parcels reads
+`metrics.silent_sources`. A query that fails, as while Prometheus restarts, leaves each rule
+in its last state instead of putting it in Error. A query that returns nothing alerts, except
+for the server errors, future scans and sources finding no parcels, which count it as none:
+the other database rules already alert when `metrics.health` is empty. **Peek down for 15
+minutes** counts it as none too, leaving a missing scrape to **Peek unreachable**.
 
 Grafana does not take rules from CI. After changing the file, run
 `npm run grafana:alerts` to see what would change, then `npm run grafana:alerts -- --apply`.

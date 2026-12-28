@@ -162,6 +162,11 @@ begin
     -- A check that asked nobody is no check of its carrier's.
     (parcel, 'scheduled', 'health-d', 'skipped', now() - interval '61 minutes', now() - interval '60 minutes'),
     (parcel, 'package', 'health-c', 'running', now() - interval '1 minute', null),
+    -- Nor did these finish a check: its server died, a deploy cut it, another took its place, it asked nobody.
+    (parcel, 'scheduled', 'health-e', 'abandoned', now() - interval '9 minutes', now() - interval '1 minute'),
+    (parcel, 'scheduled', 'health-e', 'interrupted', now() - interval '9 minutes', now() - interval '1 minute'),
+    (parcel, 'package', 'health-e', 'superseded', now() - interval '9 minutes', now() - interval '1 minute'),
+    (parcel, 'scheduled', 'health-e', 'skipped', now() - interval '9 minutes', now() - interval '1 minute'),
     (parcel, 'scheduled', 'health-c', 'error', now() - interval '4 hours', now() - interval '4 hours');
   insert into public.sync_jobs (kind, state, started_at, completed_at) values
     ('scheduled', 'succeeded', now() - interval '20 minutes', now() - interval '20 minutes' + interval '400 seconds'),
@@ -185,12 +190,12 @@ begin
     (gen_random_uuid(), 'direct', 'health-direct-only', false, now() - interval '1 hour');
   select * into strict after from metrics.health;
 
-  if after.checks_3h <> before.checks_3h + 3 or after.failed_checks_3h <> before.failed_checks_3h + 2
+  if after.checks_3h <> before.checks_3h + 5 or after.failed_checks_3h <> before.failed_checks_3h + 2
       or after.failed_carriers_3h <> before.failed_carriers_3h + 2 then
     raise exception 'The last three hours'' finished checks were miscounted: % then %', before, after;
   end if;
-  if after.seconds_since_check > 3600 then
-    raise exception 'The last finished check was missed: %', after;
+  if after.seconds_since_check <> least(before.seconds_since_check, 3600) then
+    raise exception 'The last finished check was missed, or one that never finished taken for it: % then %', before, after;
   end if;
   if after.longest_scheduled_sync_2h < 400 or after.longest_scheduled_sync_2h >= 1800 then
     raise exception 'The longest scheduled sync of the last two hours was missed: %', after;
@@ -278,13 +283,17 @@ $$;
 
 -- A carrier or provider asked about 20 parcels or more in the last three hours that found none of
 -- them counts once, whether it said it had no history or failed; one that found one, was asked
--- less, or was asked earlier does not, nor a direct step.
+-- less, or was asked earlier does not, nor a direct step. An answer whose scans were all written ahead
+-- found its parcel, a status without a scan did not; a carrier known to be down counts from the day after its last.
 do $$
 declare
   before metrics.health;
   after metrics.health;
 begin
   select * into strict before from metrics.health;
+  insert into metrics.known_down (source, until, why, confirmed_on) values
+    ('health-known-down', current_date, 'Its site is down', current_date - 3),
+    ('health-known-before', current_date - 1, 'Its site was down', current_date - 9);
   -- As checks record them: a provider sample names its check attempt, and the attempt its parcel.
   -- health-repeated asks five parcels four times each, every other subject twenty parcels once.
   insert into public.packages (id, user_id, one_off, tracking_number, carrier)
@@ -302,31 +311,39 @@ begin
       ('health-found-one-ok', 1, now() - interval '2 hours'),
       ('health-asked-less', 19, now() - interval '1 hour'),
       ('health-asked-earlier', 20, now() - interval '4 hours'),
-      ('health-direct-silent', 20, now() - interval '1 hour'))
+      ('health-direct-silent', 20, now() - interval '1 hour'),
+      ('health-written-ahead', 20, now() - interval '1 hour'),
+      ('health-status-alone', 20, now() - interval '1 hour'),
+      ('health-known-down', 20, now() - interval '1 hour'),
+      ('health-known-before', 20, now() - interval '1 hour'))
     as attempt (subject, attempts, observed_at),
     generate_series(1, attempt.attempts) n;
   insert into public.tracking_health_samples (attempt_id, kind, subject, healthy, details, observed_at)
   select md5('health-attempt-' || subject || case when category = 'ok' then '-ok' else '' end || '-' || n)::uuid,
-    kind, subject, category <> 'transport', jsonb_build_object('category', category), observed_at
+    kind, subject, category <> 'transport', jsonb_build_object('category', category, 'reason', reason), observed_at
   from (values
-      ('provider', 'health-silent', 'not_found', 20, now() - interval '1 hour'),
-      ('provider', 'health-repeated', 'not_found', 20, now() - interval '1 hour'),
-      ('provider', 'health-down', 'transport', 20, now() - interval '1 hour'),
-      ('provider', 'health-found-one', 'not_found', 20, now() - interval '1 hour'),
-      ('provider', 'health-found-one', 'ok', 1, now() - interval '2 hours'),
-      ('provider', 'health-asked-less', 'not_found', 19, now() - interval '1 hour'),
-      ('provider', 'health-asked-earlier', 'not_found', 20, now() - interval '4 hours'),
-      ('direct', 'health-direct-silent', 'not_found', 20, now() - interval '1 hour'))
-    as sample (kind, subject, category, samples, observed_at),
+      ('provider', 'health-silent', 'not_found', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-repeated', 'not_found', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-down', 'transport', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-found-one', 'not_found', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-found-one', 'ok', null, 1, now() - interval '2 hours'),
+      ('provider', 'health-asked-less', 'not_found', null, 19, now() - interval '1 hour'),
+      ('provider', 'health-asked-earlier', 'not_found', null, 20, now() - interval '4 hours'),
+      ('direct', 'health-direct-silent', 'not_found', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-written-ahead', 'not_found', 'written_ahead', 20, now() - interval '1 hour'),
+      ('provider', 'health-status-alone', 'summary_only', 'summary_only', 20, now() - interval '1 hour'),
+      ('provider', 'health-known-down', 'challenge', null, 20, now() - interval '1 hour'),
+      ('provider', 'health-known-before', 'challenge', null, 20, now() - interval '1 hour'))
+    as sample (kind, subject, category, reason, samples, observed_at),
     generate_series(1, sample.samples) n;
   select * into strict after from metrics.health;
 
-  if after.silent_sources_3h <> before.silent_sources_3h + 2 then
+  if after.silent_sources_3h <> before.silent_sources_3h + 4 then
     raise exception 'Carriers and providers that found nothing in the last three hours were miscounted: % then %', before, after;
   end if;
   -- Grafana's rule names each of them.
   if (select array_agg(source order by source) from metrics.silent_sources where source like 'health-%')
-      is distinct from array['health-down', 'health-silent']
+      is distinct from array['health-down', 'health-known-before', 'health-silent', 'health-status-alone']
      or (select count(*) from metrics.silent_sources) <> after.silent_sources_3h then
     raise exception 'metrics.silent_sources does not name the sources metrics.health counts';
   end if;

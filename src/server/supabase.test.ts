@@ -946,6 +946,13 @@ describe('one-off parcels and their links', () => {
       ['PATCH', '/rest/v1/native_push_devices', { id: 'eq.phone-1', endpoint: 'eq.https://push.example/up?id=1' }],
       ['DELETE', '/rest/v1/parcel_link_alerts', { id: 'eq.alert-1', app_endpoint: 'eq.https://push.example/up?id=1' }],
     ]);
+
+    // An address kept from before there was a limit doesn't fit in a filter: refused by the gateway, it would stop the queue.
+    const long = `https://push.example/${':'.repeat(3_000)}`;
+    request.mockClear();
+    await client.updateNativePushDevice('phone-1', { last_error: null }, long);
+    await client.deleteParcelLinkAlert('alert-1', long);
+    expect(request.mock.calls.map(([path]) => path)).toEqual(['/rest/v1/native_push_devices?id=eq.phone-1', '/rest/v1/parcel_link_alerts?id=eq.alert-1']);
   });
 
   it.each([

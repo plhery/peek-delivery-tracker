@@ -2102,10 +2102,10 @@ export function fcmData(payload: JsonObject): Record<string, string> {
 const UNIFIEDPUSH_RETRY_MS = 60_000;
 const UNIFIEDPUSH_RETRY_MAX_MS = 15 * 60_000;
 /**
- * A UnifiedPush device whose distributor refused this many sends in a row, a quarter of an hour, while its oldest
- * notice has waited half a day, is put away: ntfy's 507 goes on until the phone's distributor app subscribes again. The
- * app registers again at its next launch, which enables it. A send nobody answers counts for no refusal: this server's
- * own network may be down, and every phone would fall silent.
+ * A distributor's refusal puts its UnifiedPush device away once this many sends in a row failed, a quarter of an hour,
+ * and the oldest notice has waited half a day: ntfy's 507 goes on until the phone's distributor app subscribes again. The
+ * app registers again at its next launch, which enables it. A send nobody answers puts none away: this server's own
+ * network may be down, and every phone would fall silent.
  */
 const UNIFIEDPUSH_DEAD_FAILURES = 5;
 const UNIFIEDPUSH_DEAD_AFTER_MS = 12 * 60 * 60_000;
@@ -2187,7 +2187,9 @@ abstract class AppPushNotificationService {
         else this.#retries.delete(deviceId);
       }
     }
-    for (const events of grouped.values()) {
+    // The phones whose last send failed come last: a host that doesn't answer takes all of a dispatch's `UnifiedPushTime`.
+    const failures = (events: JsonObject[]) => this.#retries.get(stringField(events[0]!, 'device_id'))?.failures ?? 0;
+    for (const events of [...grouped.values()].sort((one, other) => failures(one) - failures(other))) {
       signal?.throwIfAborted();
       const newest = announcedScan(events, times);
       const deviceId = stringField(events[0]!, 'device_id');

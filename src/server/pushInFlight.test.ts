@@ -203,6 +203,34 @@ describe('a push host a phone chose', () => {
     expect(post).toHaveBeenCalledTimes(11);
   });
 
+  it('is asked after the others once it failed to answer, so that its silence takes no other phone\'s turn', async () => {
+    vi.useFakeTimers({ now });
+    const silent = ['silent-one', 'silent-two'];
+    const order: string[] = [];
+    vi.spyOn(publicAddress, 'postToPublicEndpoint').mockImplementation(async (address) => {
+      const id = String(address).slice(host.length);
+      order.push(id);
+      if (!silent.includes(id)) return 201;
+      await new Promise((resolve) => { setTimeout(resolve, 15_000); });
+      throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+    });
+    const up = new UnifiedPushNotificationService(client, vapid.publicKey, vapid.privateKey, 'https://delivery.example', () => Date.now() / 1_000);
+    const dispatch = async () => {
+      const summary = up.dispatch();
+      await vi.advanceTimersByTimeAsync(15_000);
+      return summary;
+    };
+    wait(...silent.map(device));
+    await dispatch();
+    await dispatch();
+    expect(order).toEqual(silent);
+    // Their waits are over, and a phone that answers has news too.
+    await vi.advanceTimersByTimeAsync(60_000);
+    wait(device('phone-one'));
+    expect(await dispatch()).toMatchObject({ attempted: 2, sent: 1, failed: 1 });
+    expect(order.slice(2)).toEqual(['phone-one', 'silent-one']);
+  });
+
   it('puts away or ends only the address it says is gone', async () => {
     vi.spyOn(publicAddress, 'postToPublicEndpoint').mockResolvedValue(410);
     const up = unifiedpush();

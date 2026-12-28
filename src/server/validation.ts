@@ -20,6 +20,7 @@ import { capabilityUrlFromAddress, capabilityUrlTakesAddress } from 'universal-p
 import { capabilityUrlFromTyped, normalizeCarrierInputs } from './carriers';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isPublicHost, urlHost } from './publicAddress';
+import { fitsInUrl } from './pushAddress';
 import { vapidPublicKey, type RelayTarget } from './pushRelay';
 import type { SameParcelAnswer, WebPushKeys } from './supabase';
 import { isRecord, type JsonObject } from './types';
@@ -262,17 +263,9 @@ export function sameParcelAnswer(payload: JsonObject): SameParcelAnswer {
   throw new HttpError(400, 'Send merge, keep_both, undo or dismiss as the answer');
 }
 
-/**
- * How long a push address may be once encoded in a URL. The database's filters name it there (`endpoint=eq.…`), and its
- * gateway takes a request line of 8 KB: one that didn't fit would stop the queue everybody shares. Browsers' and
- * distributors' addresses are a few hundred characters.
- */
-const MAX_ENCODED_ENDPOINT = 6_000;
-
 /** An address as it was sent, if it is short enough to be kept and asked for. */
 function addressText(value: unknown): value is string {
-  return typeof value === 'string' && value.length > 0 && value.length <= 4_096
-    && new URLSearchParams([['', value]]).toString().length <= MAX_ENCODED_ENDPOINT;
+  return typeof value === 'string' && value.length > 0 && value.length <= 4_096 && fitsInUrl(value);
 }
 
 export function pushEndpoint(value: unknown): string {

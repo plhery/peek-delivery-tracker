@@ -22,6 +22,7 @@ import { servedTemplate } from './scanTemplates';
 import type { PeekAiCallRecord, PeekAiCase, PeekAiEstimate } from './peekAi';
 import { DIRECT_HISTORY, heldRows } from './providerCopies';
 import { providerLimit } from './providerPolicy';
+import { fitsInUrl } from './pushAddress';
 import { withReviewDemo } from './reviewDemo';
 import { isReturnState, type ReturnState } from './returnState';
 import { keptStage } from './stageNotices';
@@ -1485,9 +1486,9 @@ export class SupabaseClient {
       .flatMap(({ notice }) => typeof notice === 'string' ? [notice] : []);
   }
 
-  /** Changes a phone's registration, or, with `endpoint`, only while it still has that UnifiedPush address. */
+  /** Changes a phone's registration, or, with `endpoint`, only while it still has that UnifiedPush address (one kept too long for a filter goes by the phone alone). */
   async updateNativePushDevice(deviceId: string, values: JsonObject, endpoint?: string): Promise<void> {
-    const params = query({ id: `eq.${deviceId}`, ...endpoint ? { endpoint: `eq.${endpoint}` } : {} });
+    const params = query({ id: `eq.${deviceId}`, ...endpoint && fitsInUrl(endpoint) ? { endpoint: `eq.${endpoint}` } : {} });
     await this.request(`/rest/v1/native_push_devices?${params}`, {
       method: 'PATCH',
       body: { ...values, updated_at: new Date().toISOString() },
@@ -4069,9 +4070,9 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  /** Ends a link's alert, or, with `endpoint`, only while its phone still has that UnifiedPush address. */
+  /** Ends a link's alert, or, with `endpoint`, only while its phone still has that UnifiedPush address, as `updateNativePushDevice`. */
   async deleteParcelLinkAlert(alertId: string, endpoint?: string): Promise<void> {
-    const params = query({ id: `eq.${alertId}`, ...endpoint ? { app_endpoint: `eq.${endpoint}` } : {} });
+    const params = query({ id: `eq.${alertId}`, ...endpoint && fitsInUrl(endpoint) ? { app_endpoint: `eq.${endpoint}` } : {} });
     await this.request(`/rest/v1/parcel_link_alerts?${params}`, {
       method: 'DELETE', prefer: 'return=minimal',
     });

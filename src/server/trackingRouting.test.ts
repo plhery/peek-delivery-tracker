@@ -3390,6 +3390,194 @@ describe('persistent tracking routing', () => {
     await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Postal Ninja' }) } }), false).catch(() => undefined);
     expect(asked()).toContain('Postal Ninja');
   });
+  describe('Postal Ninja beside 17TRACK in a first check', () => {
+    const none = (source: string) => { throw new NoHistoryError(source, 'No history'); };
+    const lease = { token: 'lease', retry_at: '2026-09-10T12:01:30Z' };
+    /** Providers that answer when the test says so, with what each was asked and how many were under way at once. */
+    const held = (options: Partial<ConstructorParameters<typeof TrackingRouter>[0]> = {}) => {
+      const late: Promise<RoutedResult | null>[] = [];
+      const setting = setup(time, { enablePostalNinja: true, besideAnswer: (answer) => { late.push(answer); }, ...options });
+      const calls = new Map<string, { answer: (value: CarrierResult) => void; fail: (error: unknown) => void }>();
+      setting.universal.mockImplementation((source: string) => new Promise((answer, fail) => { calls.set(source, { answer, fail }); }));
+      const asked = () => setting.universal.mock.calls.map(([source]) => source);
+      const until = (source: string) => vi.waitFor(() => { expect(calls.has(source)).toBe(true); return calls.get(source)!; });
+      return { ...setting, late, asked, until };
+    };
+    beforeEach(() => { fixedPlan('Ship24', '17TRACK', 'Postal Ninja'); });
+
+    it('asks both at once when Ship24 found nothing, and takes Postal Ninja\'s answer when 17TRACK has none', async () => {
+      const { router, until, asked, late, health } = held();
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      const seventeen = await until('17TRACK');
+      const ninja = await until('Postal Ninja');
+      // It answers first: the check still waits for 17TRACK, whose answer goes before it.
+      ninja.answer(history());
+      await vi.waitFor(() => expect(health.finishTrackingProvider.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'Postal Ninja']));
+      seventeen.fail(new NoHistoryError('17TRACK', 'No history'));
+      const { result } = await check;
+      expect(result).toMatchObject({ tracking_provider: 'Postal Ninja', routing: { preferred_provider: 'Postal Ninja' } });
+      expect(asked()).toEqual(['Ship24', '17TRACK', 'Postal Ninja']);
+      expect(late).toEqual([]);
+    });
+    it('takes Postal Ninja\'s answer when 17TRACK fails, which left nobody else to ask', async () => {
+      const { router, until } = held();
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      (await until('17TRACK')).fail(new TransportError('17TRACK', 'down'));
+      (await until('Postal Ninja')).answer(history());
+      expect((await check).result).toMatchObject({ tracking_provider: 'Postal Ninja', routing: { failures: { '17TRACK': { kind: 'transport' } } } });
+    });
+    it('answers with 17TRACK\'s history at once, and hands Postal Ninja\'s over once it comes', async () => {
+      const { router, until, late } = held();
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      const ninja = await until('Postal Ninja');
+      (await until('17TRACK')).answer(history());
+      const { result } = await check;
+      expect(result).toMatchObject({ tracking_provider: '17TRACK', routing: { preferred_provider: '17TRACK' } });
+      expect(late).toHaveLength(1);
+      ninja.answer(history('2026-09-10T11:30:00Z'));
+      expect(await late[0]).toMatchObject({ sourceCarrierId: 'unknown', result: { tracking_provider: 'Postal Ninja', last_update: '2026-09-10T11:30:00Z' } });
+    });
+    it('hands over an answer that came before 17TRACK\'s too', async () => {
+      const { router, until, late, health } = held();
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      (await until('Postal Ninja')).answer(history('2026-09-10T11:30:00Z'));
+      await vi.waitFor(() => expect(health.finishTrackingProvider).toHaveBeenCalledTimes(2));
+      (await until('17TRACK')).answer(history());
+      expect((await check).result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(await late[0]).toMatchObject({ result: { tracking_provider: 'Postal Ninja' } });
+    });
+    it('leaves the state of a check that is over as it was when Postal Ninja then fails, and ends its lease', async () => {
+      const { router, until, late, health } = held();
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      const ninja = await until('Postal Ninja');
+      (await until('17TRACK')).answer(history());
+      const { result } = await check;
+      const saved = structuredClone(result.routing);
+      expect((saved as JsonObject).failures).not.toHaveProperty('Postal Ninja');
+      ninja.fail(new InputRequiredError('Postal Ninja', 'postcode'));
+      expect(await late[0]).toBeNull();
+      expect(result.routing).toEqual(saved);
+      expect(health.finishTrackingProvider.mock.calls.map(([source]) => source)).toEqual(['Ship24', '17TRACK', 'Postal Ninja']);
+    });
+    it('asks the carrier each names beside a history without dates, whichever ends first', async () => {
+      const undated = (source: string, carrier: string) => Object.assign(new scraper.IndeterminateError(source, 'No dated tracking events',
+        { reason: 'undated_history' }), { discoveredCarrier: carrier });
+      for (const names of [false, true]) {
+        const { router, until, direct, health } = held();
+        direct.mockRejectedValue(new NotFoundError('carrier'));
+        const check = router.fetch(parcel(), false).catch((error: unknown) => error);
+        (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+        (await until('Postal Ninja')).fail(undated('Postal Ninja', 'ups'));
+        await vi.waitFor(() => expect(health.finishTrackingProvider).toHaveBeenCalledTimes(2));
+        expect(direct).not.toHaveBeenCalled();
+        (await until('17TRACK')).fail(names ? undated('17TRACK', 'fedex') : new NoHistoryError('17TRACK', 'No history'));
+        await check;
+        expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual([...names ? ['fedex'] : [], 'ups']);
+      }
+    });
+    it('leaves no trace in the check\'s state when its lease can\'t be read', async () => {
+      const { router, until, late, health } = held();
+      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Postal Ninja' ? Promise.reject(new Error('store down')) : lease);
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      (await until('17TRACK')).answer(history());
+      expect((await check).result.routing).toMatchObject({ failures: { Ship24: { kind: 'no_history' } } });
+      expect(await late[0]).toBeNull();
+      expect(((await check).result.routing as JsonObject).failures).not.toHaveProperty('Postal Ninja');
+    });
+    it('asks each once when none has the parcel', async () => {
+      const { router, universal, asked, late } = held();
+      universal.mockImplementation(async (source: string) => none(source));
+      const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error) as RoutingDeferred;
+      expect(asked()).toEqual(['Ship24', '17TRACK', 'Postal Ninja']);
+      expect(Object.fromEntries(Object.entries(deferred.routing.failures).map(([source, failure]) => [source, failure!.kind])))
+        .toEqual({ Ship24: 'no_history', '17TRACK': 'no_history', 'Postal Ninja': 'no_history' });
+      expect(late).toEqual([]);
+    });
+    it('waits for 17TRACK\'s end in every other check, and while Ship24 may still have the parcel', async () => {
+      // A re-check, whoever asked for it, and a scheduled one.
+      for (const [options, scheduled] of [[{ besideAnswer: undefined }, false], [{}, true]] as const) {
+        const { router, until, asked } = held(options);
+        const check = router.fetch(parcel(), scheduled);
+        (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+        const seventeen = await until('17TRACK');
+        await new Promise((resolve) => { setTimeout(resolve, 5); });
+        expect(asked()).toEqual(['Ship24', '17TRACK']);
+        seventeen.answer(history());
+        await check;
+      }
+      // Ship24 failed: neither beside 17TRACK nor after it.
+      const { router, universal, asked } = held();
+      universal.mockImplementation(async (source: string) => source === 'Ship24' ? Promise.reject(new TransportError(source, 'down')) : none(source));
+      await router.fetch(parcel(), false).catch(() => undefined);
+      expect(asked()).toEqual(['Ship24', '17TRACK']);
+    });
+    it('is asked once, after it, about a parcel whose 17TRACK answer another check already has', async () => {
+      const { router, universal, asked } = held({ reusedUniversal: (source) => source === '17TRACK' ? Promise.resolve(history()) : undefined });
+      universal.mockImplementation(async (source: string) => none(source));
+      expect((await router.fetch(parcel(), false)).result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(asked()).toEqual(['Ship24']);
+    });
+    it('changes nothing while Postal Ninja rests, has its lookups for the hour or answers another check', async () => {
+      for (const pause of [{ token: null, retry_at: '2026-09-10T18:00:00Z' }, { token: null, retry_at: '2026-09-10T13:00:00Z', limited: true }]) {
+        const outcomes = await Promise.all([{}, { besideAnswer: undefined }].map(async (options) => {
+          const { router, universal, health, asked } = held(options);
+          universal.mockImplementation(async (source: string) => none(source));
+          health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Postal Ninja' ? pause : lease);
+          const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error) as RoutingDeferred;
+          expect(asked()).toEqual(['Ship24', '17TRACK']);
+          return deferred.routing;
+        }));
+        expect(outcomes[0]).toEqual(outcomes[1]);
+      }
+      // Free again by its turn, it is asked then.
+      const { router, universal, health, asked } = held();
+      universal.mockImplementation(async (source: string) => none(source));
+      let refused = 0;
+      health.acquireTrackingProvider.mockImplementation(async (source: string) =>
+        source === 'Postal Ninja' && refused++ === 0 ? { token: null, retry_at: '2026-09-10T13:00:00Z', limited: true } : lease);
+      await router.fetch(parcel(), false).catch(() => undefined);
+      expect(asked()).toEqual(['Ship24', '17TRACK', 'Postal Ninja']);
+      // Beside 17TRACK it leaves the hour's last lookups to the checks that have nobody else to ask, as this one by then.
+      expect(health.acquireTrackingProvider.mock.calls).toEqual([['Ship24', false], ['17TRACK', false], ['Postal Ninja', true], ['Postal Ninja', false]]);
+    });
+    it('waits for another check\'s lookup no longer once 17TRACK failed, as when it was asked after it', async () => {
+      const turn: (() => void)[] = [];
+      const { router, until, health, asked } = held({ wait: () => new Promise<void>((resolve) => { turn.push(resolve); }) });
+      health.acquireTrackingProvider.mockImplementation(async (source: string) =>
+        source === 'Postal Ninja' ? { token: null, retry_at: new Date(time.getTime() + 60_000).toISOString(), held: true } : lease);
+      const check = router.fetch(parcel(), false).catch((error: unknown) => error);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      (await until('17TRACK')).fail(new TransportError('17TRACK', 'down'));
+      await new Promise((resolve) => { setImmediate(resolve); });
+      turn[0]();
+      expect(await check).toBeInstanceOf(RoutingDeferred);
+      expect(turn).toHaveLength(1);
+      expect(asked()).toEqual(['Ship24', '17TRACK']);
+    });
+    it('is asked no more once 17TRACK has served the check it still waits its turn in', async () => {
+      const turn: (() => void)[] = [];
+      const { router, until, late, health, asked } = held({ wait: () => new Promise<void>((resolve) => { turn.push(resolve); }) });
+      health.acquireTrackingProvider.mockImplementation(async (source: string) =>
+        source === 'Postal Ninja' ? { token: null, retry_at: new Date(time.getTime() + 2_000).toISOString(), held: true } : lease);
+      const check = router.fetch(parcel(), false);
+      (await until('Ship24')).fail(new NoHistoryError('Ship24', 'No history'));
+      (await until('17TRACK')).answer(history());
+      const { result } = await check;
+      expect(turn).toHaveLength(1);
+      const leases = health.acquireTrackingProvider.mock.calls.length;
+      turn[0]();
+      expect(await late[0]).toBeNull();
+      expect(health.acquireTrackingProvider).toHaveBeenCalledTimes(leases);
+      expect(asked()).toEqual(['Ship24', '17TRACK']);
+      expect(result.routing).toMatchObject({ failures: {} });
+    });
+  });
   it('asks about an ID of letters alone filed under no carrier once on its first day, then as before', async () => {
     const { direct, universal, health } = setup();
     const hoursAgo = (hours: number) => new Date(time.getTime() - hours * 3_600_000).toISOString();

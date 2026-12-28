@@ -242,6 +242,23 @@ describe('sentryStepRecorder', () => {
     expect(observability.reportTrackingLookup).toHaveBeenLastCalledWith('usps', 'success', undefined);
   });
 
+  it('records at once a lookup that ends after its check, which no verdict can reach any more', async () => {
+    const extra = { step: vi.fn(), lookup: vi.fn() };
+    addStepRecorder(extra);
+    const recorder = hostStepRecorder();
+    let end!: () => void;
+    let beside!: Promise<void>;
+    await withLookupVerdicts(async () => {
+      beside = new Promise<void>((resolve) => { end = resolve; }).then(() => {
+        recorder.lookup({ carrier: 'postal-ninja', finalStep: 'direct', outcome: 'ok', errorType: null, durationMs: 1, attempts: 1 });
+      });
+    });
+    expect(extra.lookup).not.toHaveBeenCalled();
+    end();
+    await beside;
+    expect(extra.lookup).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ carrier: 'postal-ninja', outcome: 'ok' }));
+  });
+
   it('records a carrier\'s status alone that the check set aside as its own outcome, everywhere', async () => {
     const extra = { step: vi.fn(), lookup: vi.fn() };
     addStepRecorder(extra);

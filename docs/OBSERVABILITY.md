@@ -1026,6 +1026,8 @@ Key JSON events:
   them. Alert when they repeat for two minutes (`failing_for_ms` of 120000 or more).
   `sync_claim_recovered` follows with the first claim that works again and says how long
   the streak lasted;
+- `late_answer_added`: a first check 17TRACK served got what Postal Ninja, asked beside it, told later
+  ([ROUTING.md](ROUTING.md)): how many `scans`, and whether the newest gave the parcel its stage (`leads`);
 - `scheduled_sync_budget_reached`: a scheduled run reached its 4 minutes and left the rest
   to the run queued again at once, with how many parcels it `checked` (those under way included) and how many it `left`;
   its `sync_job_completed` line says `budget_left`;

@@ -173,8 +173,8 @@ const VERDICT_MESSAGES: Record<string, string> = {
   older_answer: 'The carrier answered with no movement in recognition\'s 60 days or since the parcel was added',
 };
 
-/** A check's successful lookups, held back until it ends, with the verdict Peek gave each answer. */
-type CheckLookups = { records: { record: LookupRecord; sinks: StepRecorder; verdict?: LookupVerdict }[] };
+/** A check's successful lookups, held back until it ends (`ended`), with the verdict Peek gave each answer. */
+type CheckLookups = { ended?: true; records: { record: LookupRecord; sinks: StepRecorder; verdict?: LookupVerdict }[] };
 const checkLookups = new AsyncLocalStorage<CheckLookups>();
 
 /**
@@ -214,11 +214,12 @@ function withoutHistory(record: LookupRecord, verdict: LookupVerdict): LookupRec
 
 /**
  * Hands a lookup to the sinks, or holds a successful one back for the running check. Another step or lookup
- * of the same carrier lets the carrier's held ones go first, so each carrier's records reach health in order.
+ * of the same carrier lets the carrier's held ones go first, so each carrier's records reach health in order. One
+ * that ends after its check, as Postal Ninja's beside 17TRACK's may, is held back no more.
  */
 function deliver(record: LookupRecord, sinks: StepRecorder): void {
   const check = checkLookups.getStore();
-  if (check && record.outcome === 'ok') {
+  if (check && !check.ended && record.outcome === 'ok') {
     check.records.push({ record, sinks });
     return;
   }
@@ -243,6 +244,7 @@ export async function withLookupVerdicts<T>(operation: () => Promise<T>): Promis
   try {
     return await checkLookups.run(check, operation);
   } finally {
+    check.ended = true;
     try { release(check); } catch { /* Telemetry must never change a tracking result. */ }
   }
 }

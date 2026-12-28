@@ -1352,6 +1352,11 @@ export class TrackingRouter {
     /** Waits out a provider's spacing; tests replace the timer. */
     wait?: (ms: number, signal?: AbortSignal) => Promise<unknown>;
     enablePostalNinja?: boolean;
+    /**
+     * Given to a parcel's first check: under no carrier, Postal Ninja's ask starts beside 17TRACK's once Ship24's turn is
+     * over, rather than after it. Told of the ask when another source serves the check: its answer, or null for none.
+     */
+    besideAnswer?: (answer: Promise<RoutedResult | null>) => void;
     enableTrack123?: boolean;
     /** What each provider had for a carrier's parcels here (providerCoverage.ts): it grades the plan's order for that carrier. */
     observed?: (carrier: string) => Partial<Record<UniversalSource, ObservedCoverage>> | undefined;
@@ -3019,18 +3024,32 @@ export class TrackingRouter {
     const paused = new Set<UniversalSource>();
     const pausing = (source: UniversalSource) => paused.has(source)
       || (state.failures[source]?.kind === 'rate_limited' && millis(state.failures[source]?.retry_at) > now().getTime());
-    // The carrier the provider asked last names beside a history it could not date.
-    let undatedCarrier: string | undefined;
+    // The carrier each provider asked names beside a history it could not date.
+    const undatedCarriers = new Map<UniversalSource, string>();
+    // Postal Ninja's ask under way beside 17TRACK's, until its turn or the end of the check takes its answer.
+    let ninjaBeside: Promise<RoutedResult | null> | undefined;
+    let seventeenOver = false;
+    let served = false;
+    // Both are asked in the first check of a parcel filed under no carrier when neither knows the number, as most new ones:
+    // their lookups run at once. 17TRACK failing to answer then leaves Postal Ninja's answer too.
+    const askNinjaBeside = () => {
+      if (!this.options.besideAnswer || scheduled || !ninjaAfter.includes('17TRACK') || ordered.indexOf('Postal Ninja') < ordered.indexOf('17TRACK')
+        || ninjaAfter.some((other) => other !== '17TRACK' && !answeredEmpty.includes(other) && !pausing(other))) return;
+      ninjaBeside = universal('Postal Ninja', false, true);
+      // Read at its turn or by `besideAnswer`: a failure before then is no unhandled one.
+      ninjaBeside.catch(() => undefined);
+    };
     // `patient`: asked for as long as the provider's patience, because others are left to ask and it reads on after
-    // the call.
-    const universal = async (source: UniversalSource, patient = false): Promise<RoutedResult | null> => {
+    // the call. `beside`: Postal Ninja's ask beside 17TRACK's, which leaves its turn as it was when it can't be made (a
+    // rest, its hourly lookups, another check's call until 17TRACK's turn is over).
+    const universal = async (source: UniversalSource, patient = false, beside = false): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (late) return null;
       // Node's AbortSignal.timeout requires integer milliseconds.
       const remaining = Math.floor(universalDeadline - performance.now());
       if (attemptedUniversal.has(source) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
         || (scheduled && awaitsInput(source)) || ((sparse || slowNaming) && attempts > 0) || namingRests) return null;
-      if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
+      if (source === 'Postal Ninja' && !beside && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
       if (besideLabel && attempts >= LABEL_ROUND.length) return null;
       attemptedUniversal.add(source);
       const prefetched = prefetchedUniversal.get(source) ?? this.options.takePrefetchedUniversal?.(source, universalNumber, providerPostcode);
@@ -3045,10 +3064,11 @@ export class TrackingRouter {
       const reused = this.options.reusedUniversal?.(source, universalNumber, providerPostcode, zone, askedCarrier);
       const tracked = state.preferred_provider === source && state.preferred_number === universalNumber;
       const acquire = async () => {
-        try { return await this.options.health.acquireTrackingProvider(source, scheduled); }
+        // An ask beside 17TRACK's leaves the lookups kept for those that have nobody else to ask.
+        try { return await this.options.health.acquireTrackingProvider(source, scheduled || beside); }
         catch {
           report('health_store_unavailable', source, 'transport');
-          state.failures[source] = { count: 0, kind: 'transport', retry_at: iso(now().getTime() + 15 * 60_000) };
+          if (!beside) state.failures[source] = { count: 0, kind: 'transport', retry_at: iso(now().getTime() + 15 * 60_000) };
           return null;
         }
       };
@@ -3081,8 +3101,10 @@ export class TrackingRouter {
             waited += Math.max(250, wait);
             round++;
           }
+          if (beside && seventeenOver) break;
           lease = await acquire();
         }
+        if (beside && !lease?.token) { attemptedUniversal.delete(source); return null; }
         if (!lease) return null; // Fail closed: do not flood upstreams when coordination is down.
         if (!lease.token && (lease.held || lease.limited)) {
           // Still another check's when the wait would cut into its budget, or sent its lookups for the hour
@@ -3106,6 +3128,7 @@ export class TrackingRouter {
       contactedUniversal.add(source);
       if (restEnds && source === state.first_refused?.carrier) restAsks++;
       if (nameless && !reused) state.naming_asked_at = iso(now().getTime());
+      if (source === '17TRACK' && !reused) askNinjaBeside();
       const before = performance.now();
       let kind: RoutingFailureKind | null = null;
       let retryAfterMs = 0;
@@ -3176,14 +3199,21 @@ export class TrackingRouter {
             : `${source} finds no history for numbers it tracked`, { reason: 'refuses_tracked_numbers', cause: caught })
           : !inputPlausible && carrierErrorKind(caught) === 'input_required'
             ? new NoHistoryError(source, `${source} asked for a postcode for a number that no carrier issues`, { cause: caught }) : caught;
+        const { failures: { [source]: earlier }, provider_input_needed: askedFor } = state;
         const failure = fail(source, error, true);
         kind = failure.kind;
-        undatedCarrier = undatedHistoryCarrier(caught);
+        // The check is over, served by another source: its answer carries the state, which this failure leaves as it was.
+        if (beside && served) {
+          if (earlier) state.failures[source] = earlier; else delete state.failures[source];
+          if (askedFor) state.provider_input_needed = askedFor; else delete state.provider_input_needed;
+        }
+        const undated = undatedHistoryCarrier(caught);
+        if (undated) undatedCarriers.set(source, undated);
         if (kind === 'not_found' || kind === 'no_history') answeredEmpty.push(source);
         // The provider rests as long as its own answer (or its block's pause) says, not as long as this parcel waits
         // for it: a parcel's wait doubles with its own failures, up to 6 h.
         retryAfterMs = routingFailure(error).retryAfterMs;
-        if (kind === 'rate_limited' && recent() && !localDirectFallback && !partialDirect) {
+        if (kind === 'rate_limited' && recent() && !localDirectFallback && !partialDirect && !(beside && served)) {
           state.next_check_at = iso(Math.min(millis(failure.retry_at), millis(state.last_success_at) + FRESHNESS_WINDOW_MS));
           defer(false);
         }
@@ -3213,9 +3243,9 @@ export class TrackingRouter {
     // take. Its name is kept only with an answer of its own (on local clocks, set aside): a number the carrier does not know
     // is still one nobody has answered for, and is asked of it again within hours, not after the day a carrier waits
     // whose provider tracks the parcel.
-    const askUndated = async (): Promise<RoutedResult | null> => {
-      const carrier = undatedCarrier;
-      undatedCarrier = undefined;
+    const askUndated = async (source: UniversalSource): Promise<RoutedResult | null> => {
+      const carrier = undatedCarriers.get(source);
+      undatedCarriers.delete(source);
       if (!carrier || declared !== 'unknown' || universalNumber !== number || metadata.original_carrier || !directCarrier(carrier)
         || carrier === state.confirmed_carrier || attemptedDirect.has(carrier) || await this.options.refuses?.(carrier, number)) return null;
       const before = performance.now();
@@ -3240,14 +3270,17 @@ export class TrackingRouter {
     for (const [index, source] of ordered.entries()) {
       // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
       // over, and asks the providers after it.
-      const value = await universal(source, !scheduled && index < ordered.length - 1).catch((error: unknown) => {
+      const ask = () => universal(source, !scheduled && index < ordered.length - 1).finally(() => { seventeenOver ||= source === '17TRACK'; });
+      const beside = source === 'Postal Ninja' ? ninjaBeside : undefined;
+      if (beside) ninjaBeside = undefined;
+      const value = await (beside ? beside.then((answer) => answer ?? ask()) : ask()).catch((error: unknown) => {
         // A later cooldown cannot erase an answer already available to preserve.
         if (thinAnswer && error instanceof RoutingDeferred) return null;
         throw error;
       });
       if (!value) {
-        const own = await askUndated();
-        if (own) return own;
+        const own = await askUndated(source);
+        if (own) { served = true; return own; }
         continue;
       }
       // A newly preferred fallback must not hide progress already held by another source.
@@ -3267,6 +3300,9 @@ export class TrackingRouter {
       selected = { value, source };
       break;
     }
+    // What Postal Ninja still finds comes after this check's answer, which waits for nothing.
+    served = selected !== undefined;
+    if (selected && ninjaBeside) this.options.besideAnswer?.(ninjaBeside);
     const withoutProgress = !selected && Boolean(thinAnswer);
     selected ??= thinAnswer;
     if (selected) {

@@ -174,6 +174,15 @@ through the same proxy host with another login, as the datacenter pool's, is not
      found nothing for the number in the same check, unless it already tracks the parcel. One
      of the two the check can't ask while its service pauses (a cooldown or rate limit, or its
      hourly lookups spent) doesn't hold it back.
+   - Someone waits for the first check of a parcel just added: there, Postal Ninja is asked beside
+     17TRACK once Ship24 has found nothing, within its usual rests and limits and leaving the hour's last
+     lookups to the checks that need them. 17TRACK's answer still goes first, and is shown without waiting for
+     Postal Ninja's. With none from 17TRACK, the check takes Postal Ninja's at its turn. After one from 17TRACK,
+     while the parcel is filed under no carrier Peek asks itself, Postal Ninja's adds only the scans that can't be
+     a stored one on another clock or in other words, and gives the stage only when the apps then read one of
+     them as the current one and it is no step back (`addLateAnswer` and `lateScans` in
+     [`trackingSync.ts`](../src/server/trackingSync.ts)). Later checks are 17TRACK's, and Postal
+     Ninja's too while 17TRACK has no more than the label.
    - From 3 days after a parcel filed under no carrier was added, while nothing has answered for its number, a
      check nobody asked for asks one provider about it every third day from the last check
      that asked one, picked as for an account's recheck (below), and none in between. A check

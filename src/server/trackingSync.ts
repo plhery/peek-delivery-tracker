@@ -56,7 +56,7 @@ import { LIST_REFRESH_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED
 import { askedProviders, providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, type SharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -2691,6 +2691,12 @@ export function heldStage(parcel: JsonObject, previousStage: string, rows: reado
   return furthest;
 }
 
+/** The scan of these rows the apps read as current (`currentScan`), none dated ahead of its check (`aheadOfCheck`, with the parcel's `stored` rows). */
+function shownScan(rows: readonly JsonObject[], now: Date, stored: readonly JsonObject[]): JsonObject | undefined {
+  const ahead = aheadOfCheck(stored, now);
+  return currentScan(rows.filter((row) => row.stage !== 'pending' && !ahead(row)).sort(newestScanFirst));
+}
+
 /**
  * The stage the parcel's rows show past an early stage to save, as the apps read them (`currentScan`):
  * an announcement or acceptance after the scans that moved the parcel, in one answer with them or a
@@ -2700,8 +2706,7 @@ export function heldStage(parcel: JsonObject, previousStage: string, rows: reado
  */
 export function stageShown(stage: string, rows: readonly JsonObject[], now: Date, stored: readonly JsonObject[]): string {
   if (!EARLY_STAGES.includes(stage)) return stage;
-  const ahead = aheadOfCheck(stored, now);
-  const shown = String(currentScan(rows.filter((row) => row.stage !== 'pending' && !ahead(row)).sort(newestScanFirst))?.stage ?? '');
+  const shown = String(shownScan(rows, now, stored)?.stage ?? '');
   return MOVING_STAGES.has(shown) ? shown : stage;
 }
 
@@ -2751,8 +2756,7 @@ export function newestScanStage(stage: string, parcel: JsonObject, summary: { te
 export function shownScanText(summary: unknown, stage: string, rows: readonly JsonObject[], now: Date,
   stored: readonly JsonObject[]): string | null {
   const text = String(summary ?? '').trim();
-  const ahead = aheadOfCheck(stored, now);
-  const current = currentScan(rows.filter((row) => row.stage !== 'pending' && !ahead(row)).sort(newestScanFirst));
+  const current = shownScan(rows, now, stored);
   if (!text || current?.stage !== stage) return null;
   const at = Date.parse(String(current.occurred_at ?? ''));
   const named = rows.filter((row) => String(row.description ?? '').trim() === text);
@@ -3319,13 +3323,15 @@ export class TrackingSyncService {
     };
     const release = await this.#holds.acquire(hold, context.signal);
     const checked = parcel;
+    let late: Promise<RoutedResult | null> | undefined;
     try {
       const prior = same ? joined?.completed : undefined;
       if (due && !(prior && prior.generation === parcel.tracking_generation && prior.carrier === parcel.carrier && prior.postcode === parcel.dpd_postcode)) {
         summary.checked = 1;
         const from = this.now().getTime();
         // A check that fails has still asked, and stored when it did.
-        const outcome = await this.syncOne(checked, context, lookups, () => { if (userId) this.#unmerged.add(checked); })
+        const outcome = await this.syncOne(checked, context, lookups, () => { if (userId) this.#unmerged.add(checked); },
+          (answer) => { late = answer; })
           .finally(() => { if (context.onSchedule) this.#broughtForward.set(id, { from, to: this.now().getTime() }); });
         if (outcome === 'updated' || outcome === 'unchanged') {
           hold.completed = { generation: parcel.tracking_generation, carrier: parcel.carrier, postcode: parcel.dpd_postcode };
@@ -3337,11 +3343,65 @@ export class TrackingSyncService {
       this.#unmerged.delete(checked);
       release();
     }
+    // Neither the check's reader nor the next job waits for it.
+    if (late) void this.addLateAnswer(id, String(parcel.tracking_number), late);
     // An account parcel another check has stored and not merged yet: that check sends the news once merged. A check
     // that stored no news, as most readers' checks, has none to send but what another left it: what waits, such as a
     // notice held for quiet hours, goes with the next dispatch, as a scheduled run's check without news leaves it.
     if (summary.updated > 0 || this.#newsOwed) await this.notifyOnceMerged(summary, context.signal);
     return summary;
+  }
+
+  /**
+   * Adds what Postal Ninja still tells of a parcel 17TRACK served first (`besideAnswer` in trackingRouting.ts), once it
+   * answers: its scans that no stored one can be (`lateScans`) and, when the apps then read one of them as the current
+   * one, its stage and words, never a step back. It asks nobody and is no check: when the parcel was checked and what
+   * 17TRACK told of it stay. A parcel its reader changed meanwhile, or that a carrier Peek asks itself now has, is left as
+   * it is. One 17TRACK has no more than a label for is Postal Ninja's from then on: a label is no answer for a parcel that
+   * moves.
+   */
+  private async addLateAnswer(id: string, number: string, late: Promise<RoutedResult | null>): Promise<void> {
+    try {
+      const answer = await late;
+      const listed = answer && await this.client.getPackage(id);
+      if (!answer || !listed) return;
+      // After a check of the parcel or a merge of its account's under way.
+      const release = await this.#holds.acquire({ parcelId: id, browser: false,
+        keys: [numberKey(listed), ...(typeof listed.user_id === 'string' ? [`account:${listed.user_id}`] : [])] });
+      try {
+        const parcel = await this.client.getPackage(id);
+        const data = parcel?.carrier_data;
+        if (!parcel || !isRecord(data) || parcel.tracking_number !== number || parcel.sync_status !== 'ok'
+          || data.tracking_provider !== '17TRACK' || directCarrier(String(parcel.carrier))) return;
+        const now = this.now();
+        const added = lateScans(parcel, buildEvents(parcel, answer.result, answer.sourceCarrierId, now), now);
+        if (added.length === 0) return;
+        const stored = storedEventIdentities(parcel);
+        const routing = isRecord(data.routing) ? data.routing : {};
+        const shown = shownScan([...stored, ...added], now, stored);
+        const leads = shown !== undefined && added.includes(shown) && !['delivered', 'returned'].includes(String(parcel.current_stage))
+          && stepRank(shown.stage) >= stepRank(parcel.current_stage);
+        const last = new Date(Math.max(Date.parse(String(routing.last_event_at)) || 0, ...added.map((scan) => Date.parse(String(scan.occurred_at))))).toISOString();
+        const moved = hasRoutingProgress({ current_stage: parcel.current_stage, events: stored } as unknown as CarrierResult);
+        const details = [...markedTexts(stored).map((value) => ({ value })), ...lastingDetails(data), ...lastingDetails(answer.result)];
+        const applied = await this.client.applyTrackingSync(parcel, leads ? {
+          current_stage: shown.stage, last_status_text: shown.description,
+          // A parcel on its way back to the sender has no delivery to expect.
+          ...shown.stage === 'returned' ? { expected_delivery: null } : {},
+          carrier_data: { ...data, last_status_text: shown.description, last_update: last,
+            ...shown.stage === 'returned' ? { return_followed_until: new Date(now.getTime() + RETURN_FOLLOWED_MS).toISOString() } : {},
+            // 17TRACK's next answer, which may lack that scan, is then older than the parcel.
+            routing: { ...routing, last_event_at: last, ...moved ? {} : { preferred_provider: 'Postal Ninja' } } },
+        } : {}, withPrivateMarks(added, details));
+        if (!applied) return;
+        logOperationalEvent('late_answer_added', { package_id: id, provider: 'Postal Ninja', scans: added.length, leads });
+      } finally {
+        release();
+      }
+      await this.notifyOnceMerged({ ...emptySyncSummary(), checked: 1, updated: 1 });
+    } catch (error) {
+      captureOperationalError(error, { component: 'tracking', operation: 'add_late_answer' });
+    }
   }
 
   /** Sends the news stored so far, or leaves it to the check under way that merges its account's parcels last. */
@@ -3814,8 +3874,9 @@ export class TrackingSyncService {
     }
   }
 
-  /** `stored`: told each time the check writes what it found. */
-  private async syncOne(parcel: JsonObject, context: SyncRunContext, lookups?: SharedLookups, stored?: () => void): Promise<SyncOutcome> {
+  /** `stored`: told each time the check writes what it found. `late`: given Postal Ninja's answer to come (`addLateAnswer`). */
+  private async syncOne(parcel: JsonObject, context: SyncRunContext, lookups?: SharedLookups, stored?: () => void,
+    late?: (answer: Promise<RoutedResult | null>) => void): Promise<SyncOutcome> {
     context.signal?.throwIfAborted();
     const id = String(parcel.id ?? '');
     if (!id) throw new TypeError('A package id is required for synchronization');
@@ -3843,7 +3904,7 @@ export class TrackingSyncService {
     const filed: { carrier?: string; postcode?: boolean } = {};
     try {
       const outcome = await untilShutdown(withRoyalBrowserAdmission(String(parcel.carrier ?? ''), this.client,
-        () => this.check(parcel, context, audit, now, lookups, filed, stored), context.signal), context.signal);
+        () => this.check(parcel, context, audit, now, lookups, filed, stored, late), context.signal), context.signal);
       // A number that reads as mistyped is counted for review, never suggested, and apart when
       // its first check found scans all the same.
       if (firstAnswer && outcome !== 'superseded') {
@@ -3933,6 +3994,7 @@ export class TrackingSyncService {
     lookups: SharedLookups | undefined,
     filed: { carrier?: string; postcode?: boolean },
     stored?: () => void,
+    late?: (answer: Promise<RoutedResult | null>) => void,
   ): Promise<SyncOutcome> {
     const carrierId = String(parcel.carrier ?? '');
     const accountRequired = requiresAmazonAccount(carrierId, String(parcel.tracking_number ?? ''));
@@ -4195,6 +4257,8 @@ export class TrackingSyncService {
             ...(this.adapter.recognizeBrowser ? { recognizeBrowser: (carrier: string, number: string, context?: TrackingContext, previousError?: unknown) =>
               once(recognitionKey('browser', carrier, number), () => this.adapter.recognizeBrowser!(carrier, number, context, previousError)) } : {}),
             enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
+            // Someone who just added the parcel waits for this answer: with no carrier to ask, Postal Ninja goes beside 17TRACK.
+            ...(late && context.trigger === 'added' && parcel.last_synced_at == null ? { besideAnswer: late } : {}),
             enableTrack123: true,
             providers: askedProviders(),
             refreshed: context.trigger === 'refresh',
@@ -5873,6 +5937,7 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
   const shared = sharedScans(events.filter((event) => !relays.has(String(event.provider_event_id))
     && !placeless.has(String(event.provider_event_id))), stored, reworded, relaying, held);
   for (const [id, saved] of placeless) shared.skipped.set(id, saved);
+  meetNinjaRows(events, stored, shared, reworded);
   const matched = new Map([...reworded, ...shared.reused, ...shared.skipped]);
   const retimed = retimeFor === null ? new Map<string, string>() : retimedScans(events, stored, retimeFor, matched);
   // So does its status snapshot restated later in the same words, however much later.
@@ -5942,10 +6007,72 @@ function unstoredScans(parcel: JsonObject, events: JsonObject[]): JsonObject[] {
   const stored = storedEventIdentities(parcel);
   const known = new Set(stored.map((row) => row.provider_event_id));
   const shared = sharedScans(events, stored, new Map(), earlierCarrier(parcel));
+  meetNinjaRows(events, stored, shared);
   // A provider's copy dated by its day alone of a scan a row holds adds nothing either, nor a scan taking over such a copy.
   const dated = datedObservations(events, stored, shared);
   return events.filter(({ provider_event_id: id }) => typeof id === 'string' && !known.has(id) && !shared.reused.has(id)
     && !shared.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id));
+}
+
+/** Two copies of one scan on one clock are closer than this, one of them to the minute; on two clocks, that close to a zone's offset. */
+const SAME_SCAN_MS = 2 * MINUTE_MS;
+
+/**
+ * Has another universal provider's scans that `shared` leaves new take over the rows of Postal Ninja's that tell them, whatever the
+ * words and the stage of each: a late answer (`addLateAnswer`) leaves the scans of both in one history. Those less than a
+ * minute apart go together, one of them told to the minute, of one stage first, then the nearest: a parcel's next step can
+ * come a minute or two later. A row further along than the scan stays, and the scan is left out.
+ */
+function meetNinjaRows(events: readonly JsonObject[], stored: readonly JsonObject[], shared: SharedScans, reused: ReadonlyMap<string, string> = new Map()): void {
+  const id = (scan: JsonObject) => String(scan.provider_event_id);
+  const at = (scan: JsonObject) => Date.parse(String(scan.occurred_at));
+  const taken = new Set([...events.map(id), ...reused.values(), ...shared.reused.values(), ...shared.skipped.values()]);
+  const rows = stored.filter((row) => row[UNIVERSAL_PROVIDER] === 'Postal Ninja' && typeof row.time === 'string'
+    && !scanDay(row) && !taken.has(id(row)));
+  const met = new Set([...stored.map(id), ...reused.keys(), ...shared.reused.keys(), ...shared.skipped.keys()]);
+  const pairs = events.filter(({ raw_data: raw, provider_event_id: scan }) => isRecord(raw) && typeof raw.time === 'string'
+    && typeof raw[UNIVERSAL_PROVIDER] === 'string' && raw[UNIVERSAL_PROVIDER] !== 'Postal Ninja' && !met.has(String(scan)))
+    .flatMap((scan) => rows.map((row) => ({ scan: id(scan), row: id(row), gap: Math.abs(at(scan) - at(row)), restaged: scan.stage !== row.stage,
+      ahead: stepRank(row.stage) > stepRank(scan.stage) })))
+    .filter(({ gap }) => gap < MINUTE_MS).sort((left, right) => Number(left.restaged) - Number(right.restaged) || left.gap - right.gap);
+  for (const { scan, row, ahead } of pairs) {
+    if (met.has(scan) || taken.has(row)) continue;
+    (ahead ? shared.skipped : shared.reused).set(scan, row);
+    met.add(scan);
+    taken.add(row);
+  }
+}
+
+/**
+ * The scans of Postal Ninja's late answer that no stored one can be, on another clock or in other words. The answer tells a
+ * stored scan at its time, or it may be about another parcel or on another clock as a whole. Each of these has a time that is
+ * no guess, two days or more from every stored scan without one or that the answer doesn't tell. Nor is it one the answer does
+ * tell, or another of these, a zone away (whole hours, or quarter hours in one stage): Postal Ninja lists a scan once for
+ * each service that reports it. Those up to a delivery or a return that stored scans came after are an earlier parcel's.
+ */
+function lateScans(parcel: JsonObject, events: readonly JsonObject[], now: Date): JsonObject[] {
+  if (!Array.isArray(parcel[STORED_EVENT_IDENTITIES])) return [];
+  const at = (scan: JsonObject) => Date.parse(String(scan.occurred_at));
+  const same = (left: JsonObject, right: JsonObject) => Math.abs(at(left) - at(right)) <= SAME_SCAN_MS;
+  const rows = storedEventIdentities(parcel).filter((row) => !ownRow(row));
+  const timed = events.filter(({ raw_data: raw, occurred_at: time }) => isRecord(raw) && typeof raw.time === 'string'
+    && raw.time_zone_basis !== 'neighbour' && !scanDay(raw) && !datedAfterCheck(time, 'UTC', now));
+  const told = new Set(rows.filter((row) => !scanDay(row) && timed.some((scan) => same(scan, row))));
+  if (told.size === 0) return [];
+  const newest = Math.max(...rows.map(at));
+  const ended = Math.max(...timed.filter((scan) => ['delivered', 'returned'].includes(String(scan.stage)) && at(scan) < newest
+    && !rows.some((row) => same(scan, row))).map(at));
+  const added: JsonObject[] = [];
+  const apart = (scan: JsonObject, other: JsonObject) => {
+    const gap = Math.abs(at(scan) - at(other));
+    if (rows.includes(other) && !told.has(other)) return gap >= 2 * DAY_MS;
+    const step = scan.stage === other.stage ? 15 * MINUTE_MS : HOUR_MS;
+    return gap > EARLIER_LEAD_MS || Math.min(gap % step, step - gap % step) > SAME_SCAN_MS;
+  };
+  for (const scan of timed) {
+    if (!(at(scan) <= ended) && [...rows, ...added].every((other) => apart(scan, other))) added.push(scan);
+  }
+  return added;
 }
 
 /**

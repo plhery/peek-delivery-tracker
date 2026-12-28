@@ -879,6 +879,37 @@ describe('FrontDoor', () => {
       expect(screen.getAllByText('Checking your browser…')).toHaveLength(1);
       expect(screen.queryByText('Checking tracking services…')).toBeNull();
     });
+
+    it('looks the number up by itself when the check passes after its notice, and counts it', async () => {
+      const told = await checks();
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      onTestFinished(() => counted.mockRestore());
+      mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('timeout'));
+      const { user, field } = door();
+      await user.type(field, `${UPS}{Enter}`);
+      await screen.findByRole('alert');
+      act(() => told().onLate());
+      await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+      expect(mocks.lookup).toHaveBeenCalledTimes(2);
+      expect(counted.mock.calls.filter(([name]) => name === 'door-verification-late')).toHaveLength(1);
+    });
+
+    it('looks nothing up after a late check once another number is in the field', async () => {
+      const told = await checks();
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      onTestFinished(() => counted.mockRestore());
+      mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('timeout'));
+      const { user, field } = door();
+      await user.type(field, `${UPS}{Enter}`);
+      await screen.findByRole('alert');
+      type(field, '1ZDEMO202600000002');
+      act(() => told().onLate());
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+      expect(mocks.lookup).toHaveBeenCalledOnce();
+      expect(onTracked).not.toHaveBeenCalled();
+      expect(field).toHaveValue('1ZDEMO202600000002');
+      expect(counted.mock.calls.filter(([name]) => name === 'door-verification-late')).toEqual([]);
+    });
   });
 
   it('offers a phone the app under a failed browser check, and a computer nothing', async () => {

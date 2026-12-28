@@ -242,11 +242,16 @@ are virtual names, never real URLs.
   (`timeout`), the token refused by Peek (`refused`) or left unanswered (`unanswered`), the proof
   just given refused (`proof`), or `other`. After the widget fails or times out, the page's next check is
   shown, and how it ends is counted once (`door-verification-shown`, outcome `success`, or `error` with
-  the reason). A number that waits is told that its browser is being checked after five seconds, or at once under a check
-  that is shown (`door-verification-wait`, once per wait). The notice asks the reader to allow the check's script after
-  `script`, to turn off a VPN or privacy extension after a `widget-600…` code, and to try again otherwise. Grafana's
-  "The browser check on the website's front door" table says how many of those told looked a parcel up after. A paste
-  that fails, here, in Add or on an order's page, is a paste with outcome `error` and why as `reason`: `blocked` (the browser kept the
+  the reason). That next check starts by itself, once, when a number waits for one that nobody saw and that was cut
+  off (`setup`, `script`, `timeout`, `unanswered` or `widget-300…`) or still runs after 25 seconds (`timeout`), counted
+  as `door-verification-again` with that `reason`. The unseen one stays beside it, and the first of the two that passes
+  counts: `door-verification-first` when it is the unseen one. Each check gives up after a minute. A number that waits
+  is told that its browser is being checked after five seconds, or at once under a check that is shown
+  (`door-verification-wait`, once per wait). A check that passes after its notice looks up the number still in the field
+  (`door-verification-late`). The notice asks the reader to allow the check's script after `script`, to turn off a VPN
+  or privacy extension after a `widget-600…` code, and to try again otherwise. Grafana's "The browser check on the
+  website's front door" table says how many of them looked a parcel up after. A paste that fails, here, in Add
+  or on an order's page, is a paste with outcome `error` and why as `reason`: `blocked` (the browser kept the
   clipboard) or `empty`.
   Never the text.
 - **Landing** (web): each part of the landing as it is shown (`landing-view`), once per page
@@ -479,7 +484,7 @@ sees the IP, user agent, basic device data and language.
 On the web, every event carries the app's language (`locale`) when the page declares one, events in
 the app the Microsoft Store installed their `store`, the
 Android test's and the house number's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
-`door-verification` or `door-verification-shown` its `reason`, a `parcel-link-postcode` or `parcel-link-postcode-shown`
+`door-verification`, `door-verification-again` or `door-verification-shown` its `reason`, a `parcel-link-postcode` or `parcel-link-postcode-shown`
 why the postcode was asked for, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts
 sources from page views only: the `referrer`, as origin and path without query or fragment,

@@ -88,6 +88,8 @@ export function useLookup(
   const asking = useRef<{ number: string; stop: () => void } | null>(null);
   const working = useRef<{ job: LookupJob; stop: () => void } | null>(null);
   const ticking = useRef<ReturnType<typeof setInterval> | null>(null);
+  // The browser check its reader just saw fail as the carriers were asked: the lookup that follows makes no other one.
+  const failedCheck = useRef<LookupVerificationError | null>(null);
   const sendRef = useRef<(event: LookupEvent) => void>(() => undefined);
 
   const send = useCallback((event: LookupEvent) => {
@@ -103,6 +105,8 @@ export function useLookup(
     if (next === previous) return;
     live.current.state = next;
     setState(next);
+    // The number is looked up without its reader asking again.
+    if (event.type === 'checked') trackAction('door-verification-late');
     const dispatch = sendRef.current;
 
     // Ask the carriers about the number the state now wants asked, and nobody about any other.
@@ -117,7 +121,11 @@ export function useLookup(
         asking.current = { number: ask, stop: () => { clearTimeout(patience); controller.abort(); } };
         // A refusal or a failure degrades quietly: the lookup works without the answer.
         detectCarrierPublic(askTyped ?? ask, controller.signal, works.startsDeviceParcel(ask, live.current.device), next.hint ?? undefined)
-          .then(answer, () => answer()).finally(() => clearTimeout(patience));
+          .then(answer, (error: unknown) => {
+            failedCheck.current = error instanceof LookupVerificationError && error.seen ? error : null;
+            answer();
+            failedCheck.current = null;
+          }).finally(() => clearTimeout(patience));
       }
     }
 
@@ -140,7 +148,8 @@ export function useLookup(
         const relinked = live.current.relinking?.current;
         const key = relinked?.number === works.normalizeTrackingNumber(job.input.trackingNumber) ? recentFor(relinked.id)?.key : null;
         const action = key ? 'parcel-link-choose-carrier' : 'parcel-lookup';
-        (relinked && key ? changeParcelCarrier(relinked.id, key, job.input, controller.signal) : lookupParcel(job.input, controller.signal)).then(async (lookup) => {
+        (failedCheck.current ? Promise.reject<ParcelLookup>(failedCheck.current)
+          : relinked && key ? changeParcelCarrier(relinked.id, key, job.input, controller.signal) : lookupParcel(job.input, controller.signal)).then(async (lookup) => {
           await beat;
           if (controller.signal.aborted) return;
           trackAction(action, 'success');

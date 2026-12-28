@@ -56,8 +56,8 @@ export type LookupTrouble =
   /** No answer came, though the device says it is online. */
   | { kind: 'unanswered' }
   | { kind: 'server' }
-  /** The browser check failed; `reason` says why, for usage counts only. */
-  | { kind: 'verification'; reason?: VerificationReason }
+  /** The browser check failed; `reason` says why. `job` is the lookup it stopped, which goes on by itself if the check passes late. */
+  | { kind: 'verification'; reason?: VerificationReason; job?: LookupJob }
   /** The server, or the form, refused an input. */
   | { kind: 'validation'; message: MessageKey };
 
@@ -129,6 +129,8 @@ export type LookupEvent =
   | { type: 'asTyped' }
   | { type: 'recheck' }
   | { type: 'failed'; trouble: LookupTrouble }
+  /** The browser check passed after its notice had shown. */
+  | { type: 'checked' }
   | { type: 'done' }
   | { type: 'cooled' }
   | { type: 'online' }
@@ -476,8 +478,18 @@ export function lookupStep(
         countries: { ...state.countries, [event.carrier]: event.country },
         trouble: state.trouble?.kind === 'validation' ? null : state.trouble,
       };
-    case 'failed':
-      return { ...state, job: null, intent: 'none', trouble: event.trouble };
+    case 'failed': {
+      const stopped = event.trouble.kind === 'verification' && state.job ? { ...event.trouble, job: state.job } : event.trouble;
+      return { ...state, job: null, intent: 'none', trouble: stopped };
+    }
+    case 'checked': {
+      // The lookup goes on only as it was stopped: the same number, carrier and inputs, with its notice still in view.
+      const stopped = state.trouble?.kind === 'verification' ? state.trouble.job : undefined;
+      if (state.job || stopped?.type !== 'lookup') return state;
+      const found = survey(state, device, postcodes);
+      if (found.need || found.onDevice || JSON.stringify(lookupInput(found)) !== JSON.stringify(stopped.input)) return state;
+      return { ...state, intent: 'none', trouble: null, job: stopped };
+    }
     case 'done':
       return state.job ? { ...state, job: null, intent: 'none' } : state;
     case 'cooled':

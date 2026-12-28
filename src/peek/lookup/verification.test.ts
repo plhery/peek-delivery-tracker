@@ -104,7 +104,6 @@ it('recovers after verification fails without retaining a bad token', async () =
 });
 
 it('shows the check on the retry after the widget failed, and counts how the shown check ends', async () => {
-  const analytics = await import('../../lib/analytics');
   const counted = vi.spyOn(analytics, 'trackAction');
   const first = getLookupProof();
   const failure = expect(first).rejects.toMatchObject({ reason: 'widget-600010' });
@@ -119,7 +118,7 @@ it('shows the check on the retry after the widget failed, and counts how the sho
   await complete();
   await expect(second).resolves.toBe('verified-proof');
   expect(counted.mock.calls.filter(([name]) => name === 'door-verification-shown'))
-    .toEqual([['door-verification-shown', 'success', undefined, undefined]]);
+    .toEqual([['door-verification-shown', 'success']]);
   counted.mockRestore();
 });
 
@@ -136,7 +135,7 @@ it('keeps the check out of sight after a failure that is not the widget’s', as
 });
 
 it('keeps a proof that comes after the check gave up, for the next try', async () => {
-  const first = getLookupProof();
+  const first = watchLookupProof();
   const failure = expect(first).rejects.toMatchObject({ reason: 'timeout' });
   await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
   (options['timeout-callback'] as () => void)();
@@ -214,7 +213,7 @@ it('does not loop or resend writes for ordinary forbidden responses', async () =
 });
 
 it('fails closed on an unavailable configuration and can retry', async () => {
-  vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+  vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch')).mockRejectedValueOnce(new TypeError('Failed to fetch'));
   await expect(getLookupProof()).rejects.toThrow('verification');
   const retry = getLookupProof();
   await complete();
@@ -223,7 +222,7 @@ it('fails closed on an unavailable configuration and can retry', async () => {
 
 it('handles a blocked script without hanging, and retries with a fresh script', async () => {
   delete window.turnstile;
-  const first = getLookupProof();
+  const first = watchLookupProof();
   const rejected = expect(first).rejects.toMatchObject({ reason: 'script' });
   await vi.waitFor(() => expect(document.querySelector('script[src*="turnstile"]')).not.toBeNull());
   document.querySelector('script[src*="turnstile"]')!.dispatchEvent(new Event('error'));
@@ -365,14 +364,14 @@ describe('why a check failed, in one word', () => {
     ['600010<b>', 'widget'],
     [undefined, 'widget'],
   ])('names the widget error %s by its code: %s', async (code, word) => {
-    const failed = reason(getLookupProof());
+    const failed = reason(watchLookupProof());
     await rendered();
     (options['error-callback'] as (code?: string) => void)(code);
     await expect(failed).resolves.toBe(word);
   });
 
   it.each(['timeout-callback', 'expired-callback'])('counts the %s as a timeout', async (callback) => {
-    const failed = reason(getLookupProof());
+    const failed = reason(watchLookupProof());
     await rendered();
     (options[callback] as () => void)();
     await expect(failed).resolves.toBe('timeout');
@@ -381,7 +380,7 @@ describe('why a check failed, in one word', () => {
   it('counts no token within a minute as a timeout', async () => {
     vi.useFakeTimers();
     try {
-      const failed = reason(getLookupProof());
+      const failed = reason(watchLookupProof());
       await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
       await vi.advanceTimersByTimeAsync(60_000);
       await expect(failed).resolves.toBe('timeout');
@@ -389,12 +388,12 @@ describe('why a check failed, in one word', () => {
   });
 
   it('tells a token Peek refused from one it never answered', async () => {
-    const refused = reason(getLookupProof());
+    const refused = reason(watchLookupProof());
     await rendered();
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ error: 'Forbidden' }, { status: 403 }));
     (options.callback as (token: string) => void)('single-use-token');
     await expect(refused).resolves.toBe('refused');
-    const unanswered = reason(getLookupProof());
+    const unanswered = reason(watchLookupProof());
     await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
     vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
     (options.callback as (token: string) => void)('single-use-token');
@@ -403,17 +402,17 @@ describe('why a check failed, in one word', () => {
 
   it('counts settings it cannot read as setup', async () => {
     vi.mocked(fetch).mockResolvedValueOnce(new Response('', { status: 503 }));
-    await expect(reason(getLookupProof())).resolves.toBe('setup');
+    await expect(reason(watchLookupProof())).resolves.toBe('setup');
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ siteKey: 42 }));
-    await expect(reason(getLookupProof())).resolves.toBe('setup');
+    await expect(reason(watchLookupProof())).resolves.toBe('setup');
   });
 
   it('sends the failed check\'s word with the refusal, and the proof\'s when the server refuses a proof', async () => {
     const request = vi.fn().mockImplementation(async () => required());
     const failed = reason(createApiLinks(request).detectCarrierPublic('TEST123456'));
     await rendered();
-    (options['error-callback'] as (code: string) => void)('300030');
-    await expect(failed).resolves.toBe('widget-300030');
+    (options['error-callback'] as (code: string) => void)('600010');
+    await expect(failed).resolves.toBe('widget-600010');
     const refusedProof = reason(createApiLinks(request).detectCarrierPublic('TEST123456'));
     await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
     await complete();
@@ -422,18 +421,284 @@ describe('why a check failed, in one word', () => {
 });
 
 describe('a number that waits for the check', () => {
+  const again = 'door-verification-again';
   const onWait = vi.fn();
+  const onLate = vi.fn();
   let counted: ReturnType<typeof vi.fn>;
-  const counts = () => counted.mock.calls.filter(([action]) => action === 'door-verification-wait');
+  const counts = (name: string) => counted.mock.calls.filter(([action]) => action === name);
   const renders = (times: number) => vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(times));
+  const fails = (code: string) => (options['error-callback'] as (code: string) => void)(code);
   beforeEach(() => {
     mounted.dispose();
     onWait.mockReset();
+    onLate.mockReset();
     vi.useFakeTimers();
     counted = vi.spyOn(analytics, 'trackAction') as unknown as typeof counted;
-    mounted = mountLookupVerification(document.createElement('div'), 'en', { onWait });
+    mounted = mountLookupVerification(document.createElement('div'), 'en', { onWait, onLate });
   });
   afterEach(() => { vi.useRealTimers(); });
+
+  it.each([['300030', 'widget-300030'], ['110600', 'timeout']])('gets one more check, shown, after one that hung unseen (%s)', async (code, reason) => {
+    const waiting = getLookupProof();
+    await renders(1);
+    expect(options.appearance).toBe('interaction-only');
+    fails(code);
+    await renders(2);
+    expect(options.appearance).toBe('always');
+    expect(onWait.mock.calls).toEqual([[true]]);
+    await complete();
+    await expect(waiting).resolves.toBe('verified-proof');
+    expect(counts(again)).toEqual([[again, undefined, undefined, reason]]);
+    expect(counts('door-verification-shown')).toEqual([['door-verification-shown', 'success']]);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(onWait.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it('has its proof from the check that hung, when Cloudflare tries that one again by itself', async () => {
+    const waiting = getLookupProof();
+    await renders(1);
+    const unseen = options;
+    fails('300030');
+    await renders(2);
+    expect(window.turnstile?.remove).not.toHaveBeenCalled();
+    options = unseen;
+    await complete();
+    await expect(waiting).resolves.toBe('verified-proof');
+    expect(window.turnstile?.remove).toHaveBeenCalledTimes(1);
+    expect(counts('door-verification-first')).toHaveLength(1);
+    expect(counts('door-verification-shown')).toEqual([]);
+  });
+
+  it('gets one more check after settings that could not be read, a script that did not load and a token left unanswered', async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const waiting = getLookupProof();
+    await renders(1);
+    await complete();
+    await expect(waiting).resolves.toBe('verified-proof');
+    expect(counts(again)).toEqual([[again, undefined, undefined, 'setup']]);
+  });
+
+  it('gets no third check', async () => {
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: 'widget-300030', seen: true });
+    await renders(1);
+    fails('300030');
+    await renders(2);
+    fails('300030');
+    await failure;
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(2);
+    expect(counts(again)).toHaveLength(1);
+    // One its reader asks for is shown, and not made again by itself either.
+    const asked = getLookupProof();
+    const second = expect(asked).rejects.toMatchObject({ reason: 'timeout', seen: true });
+    await renders(3);
+    fails('110600');
+    await second;
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(3);
+    expect(counts(again)).toHaveLength(1);
+  });
+
+  it.each(['600010', '110200'])('gets no other check by itself after one that judged the browser or the site (%s)', async (code) => {
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: `widget-${code}`, seen: false });
+    await renders(1);
+    fails(code);
+    await failure;
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    expect(counts(again)).toEqual([]);
+  });
+
+  it('gets no other check by itself without a connection', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: 'widget-300030' });
+    await renders(1);
+    fails('300030');
+    await failure;
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+  });
+
+  it('gets a shown check beside an unseen one after 25 seconds, and a refusal a minute later when neither passed', async () => {
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: 'timeout', seen: true });
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(24_000);
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1_500);
+    await renders(2);
+    await vi.advanceTimersByTimeAsync(55_000);
+    expect(counts('door-verification-shown')).toEqual([]);
+    await vi.advanceTimersByTimeAsync(6_000);
+    await failure;
+    expect(counts('door-verification-shown')).toEqual([['door-verification-shown', 'error', undefined, 'timeout']]);
+  });
+
+  it('gets no shown check beside one nobody waits for, until a number does', async () => {
+    mounted.warm();
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(40_000);
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    const waiting = getLookupProof();
+    await renders(2);
+    expect(options.appearance).toBe('always');
+    await complete();
+    await expect(waiting).resolves.toBe('verified-proof');
+  });
+
+  describe('beside one that runs for too long', () => {
+    const first = 'door-verification-first';
+    let made: Record<string, unknown>[];
+    const token = (nth: number, value: string) => (made[nth - 1]!.callback as (token: string) => void)(value);
+    const error = (nth: number, code: string) => (made[nth - 1]!['error-callback'] as (code: string) => void)(code);
+    const sent = () => vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST')
+      .map(([, init]) => (JSON.parse(init!.body as string) as { token: string }).token);
+    const removed = () => vi.mocked(window.turnstile!.remove).mock.calls.map(([id]) => id);
+    const proof = (value: string) => Response.json({ proof: value, expiresAt: Date.now() + 900_000 });
+    /** A number has waited 25 seconds for a check that still runs: the shown one is beside it. In an object, since an async function would wait for it. */
+    async function both() {
+      made = [];
+      vi.mocked(window.turnstile!.render).mockImplementation((_element, config) => `check-${made.push(config)}`);
+      const waiting = getLookupProof();
+      await renders(1);
+      const before = removed();
+      await vi.advanceTimersByTimeAsync(25_500);
+      await renders(2);
+      expect(made.map(({ appearance }) => appearance)).toEqual(['interaction-only', 'always']);
+      expect(removed()).toEqual(before);
+      // The site key is in hand.
+      expect(fetch).toHaveBeenCalledTimes(1);
+      return { waiting };
+    }
+
+    it('has its proof from the first one, when that one passes', async () => {
+      const { waiting } = await both();
+      vi.mocked(fetch).mockResolvedValueOnce(proof('first-proof'));
+      token(1, 'first-token');
+      await expect(waiting).resolves.toBe('first-proof');
+      expect(removed()).toEqual(['check-2']);
+      token(2, 'second-token');
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(sent()).toEqual(['first-token']);
+      expect(lookupProof()).toBe('first-proof');
+      expect(counts(first)).toHaveLength(1);
+      expect(counts('door-verification-shown')).toEqual([]);
+      expect(onLate).not.toHaveBeenCalled();
+    });
+
+    it('has its proof from the shown one, when that one passes', async () => {
+      const { waiting } = await both();
+      vi.mocked(fetch).mockResolvedValueOnce(proof('second-proof'));
+      token(2, 'second-token');
+      await expect(waiting).resolves.toBe('second-proof');
+      expect(removed()).toEqual(['check-1']);
+      expect(counts(first)).toEqual([]);
+      expect(counts('door-verification-shown')).toEqual([['door-verification-shown', 'success']]);
+    });
+
+    it('sends one token of two that come together, and the other only if Peek refused that one', async () => {
+      const { waiting } = await both();
+      vi.mocked(fetch).mockResolvedValueOnce(proof('first-proof'));
+      token(1, 'first-token');
+      token(2, 'second-token');
+      await expect(waiting).resolves.toBe('first-proof');
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(sent()).toEqual(['first-token']);
+
+      forgetLookupProof('first-proof');
+      vi.mocked(fetch).mockClear();
+      vi.mocked(window.turnstile!.render).mockClear();
+      vi.mocked(window.turnstile!.remove).mockClear();
+      const { waiting: next } = await both();
+      vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 403 })).mockResolvedValueOnce(proof('second-proof'));
+      token(1, 'refused-token');
+      token(2, 'other-token');
+      await expect(next).resolves.toBe('second-proof');
+      expect(sent()).toEqual(['refused-token', 'other-token']);
+    });
+
+    it.each([[1, 2], [2, 1]])('fails once both have, for the reason of the one in view (check %i first)', async (one, other) => {
+      const { waiting } = await both();
+      const settled = vi.fn();
+      const failure = expect(waiting.finally(settled)).rejects.toMatchObject({ reason: 'widget-300030', seen: true });
+      const code = { 1: '600010', 2: '300030' } as Record<number, string>;
+      error(one, code[one]!);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(settled).not.toHaveBeenCalled();
+      error(other, code[other]!);
+      await failure;
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(window.turnstile?.render).toHaveBeenCalledTimes(2);
+      expect(counts(again)).toHaveLength(1);
+    });
+
+    it('has its proof from a check that failed and then passed by Cloudflare\'s own retry, while the other runs', async () => {
+      const { waiting } = await both();
+      error(2, '300030');
+      vi.mocked(fetch).mockResolvedValueOnce(proof('second-proof'));
+      token(2, 'retried-token');
+      await expect(waiting).resolves.toBe('second-proof');
+      expect(onLate).not.toHaveBeenCalled();
+    });
+
+    it('sees one box: the first one goes when Cloudflare wants to show it too', async () => {
+      const { waiting } = await both();
+      (made[0]!['before-interactive-callback'] as () => void)();
+      await vi.advanceTimersByTimeAsync(10);
+      expect(removed()).toEqual(['check-1']);
+      vi.mocked(fetch).mockResolvedValueOnce(proof('second-proof'));
+      token(2, 'second-token');
+      await expect(waiting).resolves.toBe('second-proof');
+    });
+
+    it('hears of either one that passes after both gave up', async () => {
+      const { waiting } = await both();
+      const failure = expect(waiting).rejects.toMatchObject({ reason: 'timeout' });
+      await vi.advanceTimersByTimeAsync(61_000);
+      await failure;
+      vi.mocked(fetch).mockResolvedValueOnce(proof('first-proof'));
+      token(1, 'first-token');
+      await vi.waitFor(() => expect(onLate).toHaveBeenCalledTimes(1));
+      expect(lookupProof()).toBe('first-proof');
+      token(2, 'second-token');
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(sent()).toEqual(['first-token']);
+    });
+
+    it('leaves nothing on the page when the form goes', async () => {
+      const { waiting } = await both();
+      const failure = expect(waiting).rejects.toMatchObject({ reason: 'other' });
+      mounted.dispose();
+      await failure;
+      expect(removed()).toEqual(['check-1', 'check-2']);
+      expect(counts('door-verification-shown')).toEqual([]);
+    });
+  });
+
+  it('waits for the check without a connection, instead of making another one', async () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const waiting = getLookupProof();
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(40_000);
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    online.mockReturnValue(true);
+    await complete();
+    await expect(waiting).resolves.toBe('verified-proof');
+  });
+
+  it('leaves the reader the box Cloudflare shows, for a minute, and makes no other check after it', async () => {
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: 'timeout', seen: true });
+    await renders(1);
+    (options['before-interactive-callback'] as () => void)();
+    expect(onWait.mock.calls).toEqual([[true]]);
+    await vi.advanceTimersByTimeAsync(50_000);
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(11_000);
+    await failure;
+    expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
+    expect(counts(again)).toEqual([]);
+  });
 
   it('is told after five seconds what it waits for, once, and no longer once it has its proof', async () => {
     const detection = getLookupProof();
@@ -447,7 +712,7 @@ describe('a number that waits for the check', () => {
     await Promise.all([detection, lookup]);
     await vi.advanceTimersByTimeAsync(100);
     expect(onWait.mock.calls).toEqual([[true], [false]]);
-    expect(counts()).toHaveLength(1);
+    expect(counts('door-verification-wait')).toHaveLength(1);
   });
 
   it('is told nothing of a check that ends within five seconds', async () => {
@@ -458,7 +723,7 @@ describe('a number that waits for the check', () => {
     await waiting;
     await vi.advanceTimersByTimeAsync(10_000);
     expect(onWait).not.toHaveBeenCalled();
-    expect(counts()).toEqual([]);
+    expect(counts('door-verification-wait')).toEqual([]);
   });
 
   it('is told at once when the reader has the check in view', async () => {
@@ -486,6 +751,19 @@ describe('a number that waits for the check', () => {
     await complete();
     await expect(watched).resolves.toBe('verified-proof');
     expect(onWait).not.toHaveBeenCalled();
+  });
+
+  it('hears of a check that passes after it gave up', async () => {
+    const waiting = getLookupProof();
+    const failure = expect(waiting).rejects.toMatchObject({ reason: 'timeout' });
+    await renders(1);
+    (options['before-interactive-callback'] as () => void)();
+    (options['timeout-callback'] as () => void)();
+    await failure;
+    expect(onLate).not.toHaveBeenCalled();
+    await complete();
+    await vi.waitFor(() => expect(onLate).toHaveBeenCalledTimes(1));
+    expect(lookupProof()).toBe('verified-proof');
   });
 });
 

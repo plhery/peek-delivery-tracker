@@ -784,6 +784,28 @@ describe('trouble', () => {
     expect(run([typed('1ZDEMO202600000002')], [], refused).trouble).toBeNull();
   });
 
+  it('goes on with the lookup a browser check stopped, once the check passes late', () => {
+    const stopped = run([{ type: 'failed', trouble: { kind: 'verification', reason: 'timeout' } }], [], opening);
+    expect(stopped).toMatchObject({ job: null, trouble: { kind: 'verification', reason: 'timeout' } });
+    expect(run([{ type: 'checked' }], [], stopped)).toMatchObject({ job: opening.job, trouble: null, text: UPS });
+  });
+
+  it('looks nothing up after a late check once the reader is at something else', () => {
+    const stopped = run([{ type: 'failed', trouble: { kind: 'verification' } }], [], opening);
+    for (const next of [
+      run([typed('1ZDEMO202600000002')], [], stopped),
+      run([typed(`${UPS}0`), typed(UPS)], [], stopped),
+      run([typed('')], [], stopped),
+      run([{ type: 'choose', carrier: 'dhl' }], [], stopped),
+      run([track], [], stopped),
+      opening,
+      run([{ type: 'failed', trouble: { kind: 'server' } }], [], opening),
+      initialLookup(),
+    ]) expect(run([{ type: 'checked' }], [], next)).toBe(next);
+    // The number is on this device by then: its parcel is opened with Track.
+    expect(run([{ type: 'checked' }], [{ id: 'p1', number: UPS, carrier: 'ups' }], stopped)).toBe(stopped);
+  });
+
   it('notes why Paste could not paste until the field changes', () => {
     const blocked = run([{ type: 'pasteFailed', reason: 'blocked' }]);
     expect(blocked.paste).toBe('blocked');

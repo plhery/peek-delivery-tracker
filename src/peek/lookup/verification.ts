@@ -1,4 +1,5 @@
 import { trackAction, type VerificationReason } from '../../lib/analytics';
+import { deviceOnline } from '../../lib/maintenance';
 
 /**
  * Browser verification is kept in this tab's session storage, so a reload keeps
@@ -14,9 +15,12 @@ declare global { interface Window { turnstile?: Turnstile } }
 export class LookupVerificationError extends Error {
   /** Why the check failed, as one fixed word for usage counts. */
   readonly reason: VerificationReason;
-  constructor(reason: VerificationReason) {
+  /** The reader saw the check that failed: the same go makes no other one. */
+  readonly seen: boolean;
+  constructor(reason: VerificationReason, seen = false) {
     super('Browser verification could not finish. Please try again.');
     this.reason = reason;
+    this.seen = seen;
   }
 }
 
@@ -31,7 +35,10 @@ function widgetFailure(code: unknown): VerificationReason {
 }
 
 const PROOF_KEY = 'sdt.lookup-proof.v1';
-
+/** A number that waits for a check nobody sees gets a shown one beside it after this long. */
+const UNSEEN_MS = 25_000;
+/** Any check gives up after this long. */
+const CHECK_MS = 60_000;
 /** A number that has waited this long for the check is told what it waits for. */
 const SAY_AFTER_MS = 5_000;
 
@@ -97,7 +104,7 @@ export function canVerifyLookup(): boolean {
   return checker !== null;
 }
 
-/** The proof a number waits for: its reader is told so when it takes long. */
+/** The proof a number waits for: its reader is told so when it takes long, and a check that hung unseen is made again. */
 export async function getLookupProof(signal?: AbortSignal, refresh = false): Promise<string | null> {
   signal?.throwIfAborted();
   if (lookupProof()) return lookupProof();
@@ -116,7 +123,7 @@ export async function getLookupProof(signal?: AbortSignal, refresh = false): Pro
   }
 }
 
-/** How the check ends that started before any number waits for it: nothing is said of it. */
+/** How the check ends that started before any number waits for it: nothing is said of it, and it is not made again. */
 export async function watchLookupProof(): Promise<string | null> {
   if (lookupProof()) return lookupProof();
   if (!checker) throw new LookupVerificationError('other');
@@ -158,27 +165,93 @@ function browserSigns(): { screen: string; automated?: true } {
 const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || reason.startsWith('widget');
 
 /**
+ * Failures that say nothing against the browser, whose check hung or was cut off on its way: a number that waits gets
+ * another check. One that judged the browser, or whose token Peek refused, is not made again by itself.
+ */
+const CUT_OFF = (reason: VerificationReason) => ['timeout', 'script', 'setup', 'unanswered'].includes(reason) || reason.startsWith('widget-300');
+
+/** Peek's settings for the check: the site key, or null when the server verifies no one. */
+async function siteKey(): Promise<string | null> {
+  let configuration: { siteKey?: unknown };
+  try {
+    const response = await fetch('/api/public/verification', {
+      credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8_000),
+    });
+    if (!response.ok) throw new Error('No verification settings');
+    configuration = (await response.json() ?? {}) as { siteKey?: unknown };
+  } catch {
+    throw new LookupVerificationError('setup');
+  }
+  if (configuration.siteKey === null) return null;
+  if (typeof configuration.siteKey !== 'string' || !configuration.siteKey) throw new LookupVerificationError('setup');
+  return configuration.siteKey;
+}
+
+/** The proof Peek gives for a token, which it reads once. */
+async function exchange(token: string): Promise<Proof> {
+  let response: Response;
+  try {
+    response = await fetch('/api/public/verification', {
+      method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...browserSigns() }),
+      signal: AbortSignal.timeout(12_000),
+    });
+  } catch {
+    throw new LookupVerificationError('unanswered');
+  }
+  if (!response.ok) throw new LookupVerificationError('refused');
+  const result = (await response.json().catch(() => null) ?? {}) as Partial<Proof>;
+  if (typeof result.proof !== 'string' || typeof result.expiresAt !== 'number') throw new LookupVerificationError('refused');
+  const expiresAt = localExpiry(result.expiresAt, response.headers.get('Date'));
+  if (expiresAt <= Date.now()) throw new LookupVerificationError('refused');
+  return { proof: result.proof, expiresAt };
+}
+
+/** One check on the page, a widget of Cloudflare's. */
+interface Check {
+  /** It is in view from its start. */
+  readonly visible: boolean;
+  /** It passed or failed. Cloudflare may still try again by itself, and a token that comes then counts too. */
+  over: boolean;
+  end(): void;
+  remove(): void;
+}
+
+/**
  * The widget stays in the form; Cloudflare shows it only when interaction is needed. Once the widget has failed or
  * timed out on this page, the next check is shown from the start, with Cloudflare's box to tick where it asks for one,
- * and counted (`door-verification-shown`). A token that comes after a check gave up, from Cloudflare's own retry or a
- * box ticked late, still gives the tab its proof for the next try. `onWait` says when a number has waited long enough for
- * the check to be told so, and when that wait is over. A `quiet` check never shows Cloudflare's box: where one is asked
- * for, it ends.
+ * and counted (`door-verification-shown`). It starts by itself, once and counted (`door-verification-again`), when a
+ * number waits for a check that nobody saw and that was cut off (`CUT_OFF`) or runs for too long. That one stays beside
+ * it, still running or tried again by Cloudflare itself, and the first of the two that passes counts
+ * (`door-verification-first` when it is the unseen one). A token that comes after both gave up, from Cloudflare's own
+ * retry or a box ticked late, still gives the tab its proof (`onLate`). `onWait` says when a number has waited long
+ * enough for the check to be told so, and when that wait is over. A `quiet` check never shows Cloudflare's box: where
+ * one is asked for, it ends.
  */
-export function mountLookupVerification(container: HTMLElement, language: string, { quiet = false, onWait }: {
+export function mountLookupVerification(container: HTMLElement, language: string, { quiet = false, onWait, onLate }: {
   quiet?: boolean;
   onWait?: (waits: boolean) => void;
+  onLate?: () => void;
 } = {}) {
   let disposed = false;
-  let widget: string | null = null;
   let pending: Promise<string | null> | null = null;
-  let cancel: (() => void) | null = null;
-  /** The server verifies no one: asked once per page. */
-  let unprotected = false;
+  /** The site key once read; null when the server verifies no one, which is asked once per page. */
+  let key: string | null | undefined;
+  /** The checks on the page: one, or an unseen one and the shown one beside it. */
+  const checks = new Set<Check>();
+  /** The check that the go which runs, or ran last, began with, once it is on the page. */
+  let first: Check | null = null;
+  /** Gives the go that runs its proof, and tells it that the check nobody sees runs for too long. */
+  let passed: ((proof: string) => void) | null = null;
+  let hangs: (() => void) | null = null;
+  /** The token being read: the next one is sent only if this one gave no proof. */
+  let reading: Promise<void> = Promise.resolve();
   /** The widget failed on this page: the next check is shown. */
   let shown = false;
   /** The reader has the check that runs in view: it is shown, or Cloudflare showed its box. */
   let seen = false;
+  /** Once the check that runs unseen has run for too long: a number that waits gets the shown one too. */
+  let hurry: (() => void) | null = null;
   /** How many requests wait for the check, and whether their reader was told. */
   let waiting = 0;
   let said = false;
@@ -195,6 +268,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
   function wait() {
     clearTimeout(resting);
     waiting += 1;
+    hurry?.();
     if (pending && seen) say(true);
     else saying ??= setTimeout(() => say(true), SAY_AFTER_MS);
     return () => {
@@ -216,46 +290,66 @@ export function mountLookupVerification(container: HTMLElement, language: string
     if (waiting) say(true);
   }
 
-  async function start(): Promise<string | null> {
-    if (lookupProof()) return lookupProof();
-    if (unprotected) return null;
-    seen = false;
-    if (shown) show();
-    let configuration: { siteKey?: unknown };
-    try {
-      const configResponse = await fetch('/api/public/verification', {
-        credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8_000),
-      });
-      if (!configResponse.ok) throw new Error('No verification settings');
-      configuration = (await configResponse.json() ?? {}) as { siteKey?: unknown };
-    } catch {
-      throw new LookupVerificationError('setup');
+  function pass(check: Check, proof: Proof) {
+    if (check.visible) { if (!check.over) trackAction('door-verification-shown', 'success'); }
+    else if (passed && checks.size > 1) trackAction('door-verification-first');
+    check.end();
+    keep(proof);
+    // After the go the proof waits in the tab for the next try, the door's own or the reader's.
+    if (passed) passed(proof.proof);
+    else onLate?.();
+    // One is enough: the other goes, and its token is never sent.
+    for (const other of checks) if (other !== check) other.remove();
+  }
+
+  /** Starts a check, beside the go's first one or in the place of those of earlier goes. Its proof comes by `pass`. */
+  async function start(visible: boolean): Promise<string | null> {
+    if (!first) {
+      key = await siteKey();
+      if (key === null) return null;
+      await loadScript();
+      if (disposed || !window.turnstile) throw new LookupVerificationError(disposed ? 'other' : 'script');
+      // The check before this one may have passed meanwhile.
+      if (lookupProof()) return lookupProof();
+      for (const check of checks) check.remove();
     }
-    if (configuration.siteKey === null) { unprotected = true; return null; }
-    if (typeof configuration.siteKey !== 'string' || !configuration.siteKey) throw new LookupVerificationError('setup');
-    await loadScript();
-    if (disposed || !window.turnstile) throw new LookupVerificationError(disposed ? 'other' : 'script');
-    if (widget !== null) window.turnstile.remove(widget);
-    const visible = shown;
-    return new Promise<string>((resolve, reject) => {
-      let finished = false;
+    return new Promise<never>((_, reject) => {
+      const place = document.createElement('div');
+      let widget: string | null = null;
       let exchanging = false;
-      const timer = setTimeout(() => finish('timeout'), 60_000);
-      function finish(result: Proof | VerificationReason) {
-        if (finished) return;
-        finished = true;
-        clearTimeout(timer);
-        cancel = null;
-        const passed = typeof result === 'object' && !disposed;
-        if (visible && result !== 'other') trackAction('door-verification-shown', passed ? 'success' : 'error', undefined,
-          typeof result === 'string' ? result : undefined);
-        if (typeof result === 'string' && WIDGET_FAILED(result)) shown = true;
-        if (passed) { keep(result); resolve(result.proof); }
-        else reject(new LookupVerificationError(typeof result === 'string' ? result : 'other'));
+      const timer = setTimeout(() => fail('timeout'), CHECK_MS);
+      const unseen = visible ? undefined : setTimeout(() => {
+        // One whose token Peek is reading is about to end, and without a connection another one would hang too.
+        hurry = () => { if (!exchanging && deviceOnline()) hangs?.(); };
+        if (waiting) hurry();
+      }, UNSEEN_MS);
+      const check: Check = {
+        visible, over: false, end,
+        remove: () => {
+          fail('other');
+          checks.delete(check);
+          if (widget !== null) window.turnstile?.remove(widget);
+          place.remove();
+        },
+      };
+      function fail(reason: VerificationReason) {
+        if (check.over) return;
+        end();
+        if (visible && reason !== 'other') trackAction('door-verification-shown', 'error', undefined, reason);
+        if (WIDGET_FAILED(reason)) shown = true;
+        reject(new LookupVerificationError(reason));
       }
-      cancel = () => finish('other');
-      widget = window.turnstile!.render(container, {
-        sitekey: configuration.siteKey,
+      function end() {
+        check.over = true;
+        clearTimeout(timer);
+        clearTimeout(unseen);
+        if (!visible) hurry = null;
+      }
+      checks.add(check);
+      first ??= check;
+      container.append(place);
+      widget = window.turnstile!.render(place, {
+        sitekey: key,
         action: 'parcel_lookup',
         appearance: visible ? 'always' : 'interaction-only',
         theme: 'auto',
@@ -265,35 +359,60 @@ export function mountLookupVerification(container: HTMLElement, language: string
         callback: (token: string) => {
           if (exchanging || disposed) return;
           exchanging = true;
-          void fetch('/api/public/verification', {
-            method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
-            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...browserSigns() }),
-            signal: AbortSignal.timeout(12_000),
-          }).then(async (response) => {
-            if (!response.ok) throw new LookupVerificationError('refused');
-            const result = (await response.json().catch(() => null) ?? {}) as Partial<Proof>;
-            if (typeof result.proof !== 'string' || typeof result.expiresAt !== 'number') throw new LookupVerificationError('refused');
-            const expiresAt = localExpiry(result.expiresAt, response.headers.get('Date'));
-            if (expiresAt <= Date.now()) throw new LookupVerificationError('refused');
-            // After the check gave up, the proof waits in the tab for the reader's next try.
-            if (finished) { if (!disposed) keep({ proof: result.proof, expiresAt }); }
-            else finish({ proof: result.proof, expiresAt });
-          }).catch((error: unknown) => finish(error instanceof LookupVerificationError ? error.reason : 'unanswered'))
-            .finally(() => { exchanging = false; });
+          reading = reading.then(async () => {
+            if (disposed || lookupProof()) return;
+            const read = await exchange(token).catch((error: unknown) => error instanceof LookupVerificationError ? error.reason : 'unanswered');
+            if (typeof read === 'string') fail(read);
+            else if (!disposed) pass(check, read);
+          }).finally(() => { exchanging = false; });
         },
-        'error-callback': (code: unknown) => { finish(widgetFailure(code)); return true; },
-        'expired-callback': () => finish('timeout'),
-        'timeout-callback': () => finish('timeout'),
-        'before-interactive-callback': () => { if (quiet) finish('other'); else show(); },
+        'error-callback': (code: unknown) => { fail(widgetFailure(code)); return true; },
+        'expired-callback': () => fail('timeout'),
+        'timeout-callback': () => fail('timeout'),
+        'before-interactive-callback': () => {
+          if (quiet) return fail('other');
+          if (visible) return;
+          // The shown one is in view already: one box is enough.
+          if (checks.size > 1) return queueMicrotask(check.remove);
+          // The reader has the box in view: it stays for as long as any check may take.
+          clearTimeout(unseen);
+          hurry = null;
+          show();
+        },
       });
     });
   }
 
+  /** One go: a check and, once, a shown one when a number waits for a check that nobody saw and that was cut off or hangs. */
+  async function go(): Promise<string | null> {
+    if (lookupProof()) return lookupProof();
+    if (key === null) return null;
+    const proof = new Promise<string>((resolve) => { passed = resolve; });
+    const hung = new Promise<never>((_, reject) => { hangs = () => reject(new LookupVerificationError('timeout')); });
+    first = null;
+    seen = false;
+    if (shown) show();
+    try {
+      const one = start(shown);
+      return await Promise.race([proof, one, hung]).catch((error: unknown) => {
+        const reason = error instanceof LookupVerificationError ? error.reason : 'other';
+        if (seen || !waiting || disposed || !CUT_OFF(reason) || !deviceOnline()) throw error;
+        trackAction('door-verification-again', undefined, undefined, reason);
+        show();
+        const other = start(true);
+        // Both have to fail, and the one its reader saw says why.
+        return Promise.race([proof, Promise.any([one, other]).catch(() => other)]);
+      });
+    } catch (error) {
+      throw new LookupVerificationError(error instanceof LookupVerificationError ? error.reason : 'other', seen);
+    } finally {
+      passed = hangs = null;
+    }
+  }
+
   function run(refresh = false) {
-    if (refresh) unprotected = false;
-    if (!pending) pending = start().catch((error: unknown) => {
-      throw error instanceof LookupVerificationError ? error : new LookupVerificationError('other');
-    }).finally(() => { pending = null; });
+    if (refresh && key === null) key = undefined;
+    if (!pending) pending = go().finally(() => { pending = null; });
     return pending;
   }
   const mounted: Checker = { run, wait };
@@ -302,10 +421,9 @@ export function mountLookupVerification(container: HTMLElement, language: string
     warm: () => { void run().catch(() => undefined); },
     dispose: () => {
       disposed = true;
-      cancel?.();
       clearTimeout(resting);
       rest();
-      if (widget !== null) window.turnstile?.remove(widget);
+      for (const check of checks) check.remove();
       if (checker === mounted) checker = null;
     },
   };

@@ -582,7 +582,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                 onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} />
                 : <div className="door-feedback"><div className="door-said" aria-live="polite" aria-busy={false} /></div>}
               {shopLink.applies && <DoorShopLink reading={shopLink.reading} signedIn={Boolean(mine)} onWait={waitForShop} />}
-              <LookupVerification active={touched} onWait={setVerifying} />
+              {/* A check that passes after its notice looks the number up by itself, unless the visitor is at something else. */}
+              <LookupVerification active={touched} onWait={setVerifying} onLate={() => { if (!covered && !unlock && !picking) send({ type: 'checked' }); }} />
             </div>
           </form>
           <p className="sr-only" role="status">{mayWait && <span className={unlessWaiting.trim() || undefined}>{t('door.opening')}</span>}</p>

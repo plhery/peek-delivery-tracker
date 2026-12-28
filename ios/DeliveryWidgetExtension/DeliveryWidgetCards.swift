@@ -441,6 +441,35 @@ private struct WidgetLineLayout: Layout {
     }
 }
 
+/// A parcel's name and, at the end of its line, its stage, in a large widget's pass: the stage in its shorter words where
+/// the whole would cut the name, then half the line at most.
+struct ParcelPassLine: View {
+    let parcel: DeliveryWidgetParcel
+    let ink: Color
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let status = parcel.listLine.status
+        ViewThatFits(in: .horizontal) {
+            line(status)
+            line(parcel.stage?.short ?? status)
+        }
+    }
+
+    private func line(_ status: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(parcel.listName).font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary)
+            Spacer(minLength: 4)
+            HStack(spacing: 0) {
+                NewUpdateDot(shown: parcel.newUpdate == true)
+                Text(status.openingLine(in: locale))
+            }
+            .font(.caption2).foregroundStyle(ink)
+        }
+        .lineLimit(1)
+    }
+}
+
 /// The dot before a parcel's status line, in the app's list and the Parcels widget, on a parcel with updates since it
 /// was last opened, in the line's own colour. It brings the room between itself and the words. Off, it keeps its place
 /// in the line without any width, so it fades and the words slide back as it clears.

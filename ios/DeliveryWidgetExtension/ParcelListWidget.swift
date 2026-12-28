@@ -367,13 +367,11 @@ private struct ParcelPass: View {
     @Environment(\.peekAiCopy) private var peekAiCopy
     @Environment(\.colorScheme) private var scheme
     @Environment(\.widgetRenderingMode) private var renderingMode
-    @Environment(\.locale) private var locale
 
     var body: some View {
         let colored = renderingMode == .fullColor
         let surface = parcel.card.map { DeliveryWidgetCardColors.color($0.surface, scheme) } ?? Color.primary.opacity(0.08)
         let ink = parcel.card.map { DeliveryWidgetCardColors.color($0.ink, scheme) } ?? (colored ? DeliveryWidgetCardColors.secondary(scheme) : Color.secondary)
-        let line = parcel.listLine
         VStack(alignment: .leading, spacing: 1) {
             HStack(alignment: .center, spacing: 6) {
                 markView(ink)
@@ -385,17 +383,10 @@ private struct ParcelPass: View {
             }
             Spacer(minLength: 0)
             if wide {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    name
-                    Spacer(minLength: 4)
-                    HStack(spacing: 0) {
-                        NewUpdateDot(shown: marked)
-                        Text(line.status.openingLine(in: locale))
-                    }
-                    .font(.caption2).foregroundStyle(ink).lineLimit(1).fixedSize()
-                }
+                ParcelPassLine(parcel: parcel, ink: ink)
             } else {
-                name
+                Text(parcel.listName)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary).lineLimit(1)
                 ParcelListStatus(parcel: parcel, ink: ink)
                     .font(.caption2)
             }
@@ -411,13 +402,6 @@ private struct ParcelPass: View {
     }
 
     private var marked: Bool { parcel.newUpdate == true }
-
-    private var name: some View {
-        Text(parcel.listName)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.primary)
-            .lineLimit(1)
-    }
 
     @ViewBuilder
     private func markView(_ ink: Color) -> some View {

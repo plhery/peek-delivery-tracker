@@ -2197,6 +2197,25 @@ final class ParcelLogicTests: XCTestCase {
         }
     }
 
+    /// A large widget's pass writes the stage in its shorter words before it cuts the parcel's name.
+    @MainActor
+    func testALargeWidgetsPassShortensItsStageBeforeItsName() throws {
+        func picture(_ label: String, _ status: String, short: String?) throws -> Data {
+            var parcel = widgetParcel(label: label, outForDelivery: false)
+            parcel.stage = DeliveryWidgetStage(status: status, symbol: "shippingbox.fill", tint: ["#22588A", "#9BCBFF"], short: short)
+            // A pass's room on an iPhone whose large widget is 338 points wide.
+            let renderer = ImageRenderer(content: ParcelPassLine(parcel: parcel, ink: .gray).frame(width: 286)
+                .environment(\.locale, Locale(identifier: "de")).environment(\.dynamicTypeSize, .large))
+            return try XCTUnwrap(renderer.uiImage?.pngData())
+        }
+        let long = "Beim Paketdienst eingegangen"
+        XCTAssertEqual(try picture("Geschenk für Oma und Opa", long, short: "Eingegangen"),
+                       try picture("Geschenk für Oma und Opa", "Eingegangen", short: nil))
+        // A name with room beside the whole status keeps it.
+        XCTAssertEqual(try picture("Buch", long, short: "Eingegangen"), try picture("Buch", long, short: nil))
+        XCTAssertNotEqual(try picture("Buch", long, short: "Eingegangen"), try picture("Buch", "Eingegangen", short: nil))
+    }
+
     /// For a widget's line too narrow for all of it, the app also publishes the day without its hours or a window's first
     /// day, at each midnight, and the stage in its shorter words, where they differ.
     @MainActor

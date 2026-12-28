@@ -2438,6 +2438,9 @@ struct ParcelJournal: View {
     let parcel: Parcel
     let tint: Color
     var checkingWith: String?
+    /// The start of the reader's day, another at midnight and after a flight: SwiftUI leaves out a view given what it
+    /// had, and the days are named again then though the parcel is the same.
+    private let today = Calendar.current.startOfDay(for: Date())
 
     @EnvironmentObject private var localizer: Localizer
     @ObservedObject private var catalog = CarrierCatalog.shared
@@ -2697,6 +2700,8 @@ private struct JournalEventRow: View {
     let isCurrent: Bool
     let syncing: Bool
     let sentBack: Bool
+    /// The zone its time is written in, so that the row is drawn again in another.
+    private let zone = TimeZone.current.identifier
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.dynamicTypeSize) private var typeSize
     /// The time's column grows with its text; at the largest sizes the time goes above the scan instead.

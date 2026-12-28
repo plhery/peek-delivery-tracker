@@ -9993,6 +9993,62 @@ extension ParcelLogicTests {
         XCTAssertEqual(ahead.writtenAheadStep?.stage, .customs)
         XCTAssertGreaterThan(height(ahead), height(folded) + 40, "its steps show open")
     }
+
+    /// A page left open overnight, its parcel the one it was: the morning's read of the list names the history's days
+    /// again.
+    @MainActor func testTheHistoryNamesItsDaysAgainAfterMidnight() async throws {
+        let home = NSTimeZone.default
+        defer { NSTimeZone.default = home }
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let language = localizer.language
+        defer { localizer.language = language }
+        localizer.language = .en
+        /// The zone where it is now `seconds` after midnight.
+        func zone(at seconds: Int) throws -> TimeZone {
+            var offset = seconds - Int(Date().timeIntervalSince1970) % 86_400
+            if offset < -43_200 { offset += 86_400 }
+            return try XCTUnwrap(TimeZone(secondsFromGMT: offset))
+        }
+        let id = UUID()
+        let scan = TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "Sorted",
+                                 occurredAt: DateParser.isoString(Date().addingTimeInterval(-3_600)))
+        let parcel = makeParcel(id: id, events: [scan])
+        let reads = ListReads()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        func open() -> UIWindow {
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: JournalPage(parcel: parcel)
+                .environmentObject(reads).environmentObject(localizer))
+            window.isHidden = false
+            return window
+        }
+        func picture(_ window: UIWindow) async throws -> Data {
+            try await Task.sleep(for: .milliseconds(500))
+            return try XCTUnwrap(UIGraphicsImageRenderer(size: window.bounds.size).image { _ in
+                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }.pngData())
+        }
+        NSTimeZone.default = try zone(at: 12 * 3_600)
+        // SwiftUI draws all of a page at its first few reads, then only what changed: another page takes those reads.
+        let first = open()
+        for _ in 0..<15 {
+            try await Task.sleep(for: .milliseconds(100))
+            reads.at = Date()
+        }
+        first.isHidden = true
+        let page = open()
+        defer { page.isHidden = true }
+        let evening = try await picture(page)
+
+        NSTimeZone.default = try zone(at: 30 * 60)
+        reads.at = Date()
+        let morning = try await picture(page)
+        let fresh = open()
+        defer { fresh.isHidden = true }
+        let opened = try await picture(fresh)
+        XCTAssertNotEqual(evening, opened, "Today, then Yesterday")
+        XCTAssertEqual(morning, opened)
+    }
 }
 
 /// A parcel's page as the list opens it, over itself or beside it, with the transition it comes in by.
@@ -11224,5 +11280,18 @@ extension XCTestCase {
 
     @MainActor func accessibilityLabels(_ view: UIView) -> [String] {
         accessibilityElements(view).compactMap(\.accessibilityLabel)
+    }
+}
+
+/// The list read again, which draws the page and not what it gives the same values.
+@MainActor private final class ListReads: ObservableObject { @Published var at = Date() }
+
+private struct JournalPage: View {
+    @EnvironmentObject private var reads: ListReads
+    let parcel: Parcel
+
+    var body: some View {
+        let _ = reads.at
+        ParcelJournal(parcel: parcel, tint: .orange)
     }
 }

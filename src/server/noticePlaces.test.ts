@@ -111,6 +111,7 @@ describe('a notice in transit that names a place', () => {
       vi.spyOn(client, 'relayScans').mockResolvedValue([]);
       vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
       vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
+      vi.spyOn(client, 'stillPending').mockResolvedValue(true);
       vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
       vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
       vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['parcel', '2026-11-01T08:00:00Z']]));

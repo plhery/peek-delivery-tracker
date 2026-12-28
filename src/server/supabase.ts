@@ -119,6 +119,13 @@ const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,shop_number,${SYNC
 /** Where each channel records that a scan was announced, or handled without an alert. */
 const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries'] as const;
 
+/** The queues of parcel notifications, each with the column that names the browser, phone or link alert a row is for. */
+const PUSH_QUEUES = {
+  pending_push_notifications: 'subscription_id',
+  pending_native_push_notifications: 'device_id',
+  pending_parcel_link_alerts: 'alert_id',
+} as const;
+
 /**
  * A parcel merged into another still answers to its old id and number: the kept parcel names them as the earlier leg
  * of a linked journey (`original_*`) or as a second number of the same parcel (`merged_*`).
@@ -1308,6 +1315,24 @@ export class SupabaseClient {
     return rows(await this.request(`/rest/v1/pending_native_push_notifications?${params}`));
   }
 
+  /**
+   * Whether a scan read from its queue still waits for the same browser, phone or link alert, at the address it had. A
+   * dispatch sends one after another what it read at once: since then someone may have signed out or in there, turned
+   * the alert off or muted the parcel, or the phone may have given another address.
+   */
+  async stillPending(queue: keyof typeof PUSH_QUEUES, row: JsonObject): Promise<boolean> {
+    const receiver = PUSH_QUEUES[queue];
+    const address = ['endpoint', 'app_endpoint'].filter((column) => typeof row[column] === 'string');
+    const params = query([
+      [receiver, `eq.${String(row[receiver])}`],
+      ['event_id', `eq.${String(row.event_id)}`],
+      ...address.map((column) => [column, `eq.${String(row[column])}`] as [string, string]),
+      ['select', 'event_id'],
+      ['limit', '1'],
+    ]);
+    return rows(await this.request(`/rest/v1/${queue}?${params}`)).length > 0;
+  }
+
   async recordPushDeliveries(subscriptionId: string, eventIds: string[]): Promise<void> {
     await this.recordScanReceipts('push_deliveries', 'subscription_id', subscriptionId, eventIds);
   }
@@ -1382,7 +1407,6 @@ export class SupabaseClient {
     });
   }
 
-  /** The devices among these whose sends were refused in a row: how many, and when the next may go (`retry_at`). */
   /** The refusals in a row of each device, until when its next send waits, and when it last registered (`since`). */
   async nativePushRetries(deviceIds: string[]): Promise<Map<string, NativePushRetry>> {
     const ids = [...new Set(deviceIds)];
@@ -1462,8 +1486,10 @@ export class SupabaseClient {
       .flatMap(({ notice }) => typeof notice === 'string' ? [notice] : []);
   }
 
-  async updateNativePushDevice(deviceId: string, values: JsonObject): Promise<void> {
-    await this.request(`/rest/v1/native_push_devices?${query({ id: `eq.${deviceId}` })}`, {
+  /** Changes a phone's registration, or, with `endpoint`, only while it still has that UnifiedPush address. */
+  async updateNativePushDevice(deviceId: string, values: JsonObject, endpoint?: string): Promise<void> {
+    const params = query({ id: `eq.${deviceId}`, ...endpoint ? { endpoint: `eq.${endpoint}` } : {} });
+    await this.request(`/rest/v1/native_push_devices?${params}`, {
       method: 'PATCH',
       body: { ...values, updated_at: new Date().toISOString() },
       prefer: 'return=minimal',
@@ -4044,8 +4070,10 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  async deleteParcelLinkAlert(alertId: string): Promise<void> {
-    await this.request(`/rest/v1/parcel_link_alerts?${query({ id: `eq.${alertId}` })}`, {
+  /** Ends a link's alert, or, with `endpoint`, only while its phone still has that UnifiedPush address. */
+  async deleteParcelLinkAlert(alertId: string, endpoint?: string): Promise<void> {
+    const params = query({ id: `eq.${alertId}`, ...endpoint ? { app_endpoint: `eq.${endpoint}` } : {} });
+    await this.request(`/rest/v1/parcel_link_alerts?${params}`, {
       method: 'DELETE', prefer: 'return=minimal',
     });
   }

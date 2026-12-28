@@ -8,6 +8,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseServiceClient.prototype, 'relayScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'providerCopyScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'archivedPackageIds').mockResolvedValue(new Set());
+  vi.spyOn(SupabaseServiceClient.prototype, 'stillPending').mockResolvedValue(true);
 });
 afterEach(() => vi.restoreAllMocks());
 

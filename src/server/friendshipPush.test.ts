@@ -63,7 +63,7 @@ describe('friendship receipts', () => {
   });
   it('sends through UnifiedPush or to the inbox by the device\'s transport, and retires only a gone endpoint', async () => {
     const { client } = fixture([
-      { ...row, id: 'up-receipt', subscription_id: null, device_id: 'up-phone', transport: 'unifiedpush' },
+      { ...row, id: 'up-receipt', subscription_id: null, device_id: 'up-phone', transport: 'unifiedpush', endpoint: 'https://push.example/up/phone' },
       { ...row, id: 'inbox-receipt', subscription_id: null, device_id: 'inbox-phone', transport: 'inbox' },
     ]);
     const unifiedpush = { send: vi.fn().mockRejectedValue(new Error('gone')), isExpired: vi.fn().mockReturnValue(true) };
@@ -75,7 +75,8 @@ describe('friendship receipts', () => {
       expect.objectContaining({ kind: 'friend_accepted', friend_id: friendID }));
     expect(inbox.send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ device_id: 'inbox-phone' }),
       expect.objectContaining({ kind: 'friend_accepted', friend_id: friendID }));
-    expect(client.updateNativePushDevice).toHaveBeenCalledExactlyOnceWith('up-phone', expect.objectContaining({ disabled_at: expect.any(String) }));
+    expect(client.updateNativePushDevice).toHaveBeenCalledExactlyOnceWith('up-phone',
+      expect.objectContaining({ disabled_at: expect.any(String) }), 'https://push.example/up/phone');
     expect(client.finishFriendshipPush).toHaveBeenCalledWith('inbox-receipt', 'lease', true);
     expect(client.finishFriendshipPush).toHaveBeenCalledWith('up-receipt', 'lease', false);
   });

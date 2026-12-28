@@ -56,10 +56,12 @@ export abstract class QueuedPushService {
         const status = typeof error === 'object' && error && 'statusCode' in error ? Number(error.statusCode) : 0;
         if (app ? app.isExpired(error) : status === 404 || status === 410) {
           const values = { disabled_at: new Date().toISOString(), last_error: 'Notification destination expired' };
+          // Gone is the address asked: a phone may have given another one meanwhile.
+          const asked = row.transport === 'unifiedpush' ? [String(row.endpoint)] : [];
           if (row.alert_id) {
-            await this.client.deleteParcelLinkAlert(String(row.alert_id));
+            await this.client.deleteParcelLinkAlert(String(row.alert_id), ...asked);
             recordParcelAlertRemoved('expired');
-          } else if (row.device_id) await this.client.updateNativePushDevice(String(row.device_id), values);
+          } else if (row.device_id) await this.client.updateNativePushDevice(String(row.device_id), values, ...asked);
           else await this.client.updatePushSubscription(String(row.subscription_id), values);
           summary.expired++;
         } else { summary.failed++; }

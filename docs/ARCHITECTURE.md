@@ -162,6 +162,10 @@ Key server modules:
   A batch whose newest scan is more than a day old is stored and shown without an alert.
   The queues of browsers and apps hold the scans stored in the last two days, so one still
   unsent by then goes without an alert.
+  A dispatch reads each queue once, then looks again just before each send: a browser, phone
+  or link alert that was signed out, turned off or given another address meanwhile is passed over.
+  UnifiedPush addresses are on hosts the phones chose, so they come after the other channels'
+  and get five seconds of a dispatch; what is left waits for the next one.
   A stored scan the carrier later restages, in place, into a delivery or a pickup
   readiness is announced again by the same rules, once, when it is from the last day and
   the parcel had shown that stage neither as its own nor in another scan.

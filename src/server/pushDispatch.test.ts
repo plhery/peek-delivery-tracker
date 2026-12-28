@@ -31,6 +31,7 @@ function database(rows: JsonObject[]) {
     }),
     updatePushSubscription: vi.fn().mockResolvedValue(undefined),
     archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
+    stillPending: vi.fn().mockResolvedValue(true),
     claimWorkerLease: vi.fn(async (name: string, owner: string, seconds: number) => {
       const held = leases.get(name);
       if (held && held.owner !== owner && held.until > clock) return false;
@@ -225,6 +226,7 @@ describe('a send that ends as the server stops', () => {
       recordNativePushDeliveries: vi.fn().mockResolvedValue(undefined),
       updateNativePushDevice: vi.fn().mockResolvedValue(undefined),
       archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
+      stillPending: vi.fn().mockResolvedValue(true),
     };
     const service = channel(client as never);
     const { signal, stop } = stopping();

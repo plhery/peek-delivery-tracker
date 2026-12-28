@@ -78,6 +78,7 @@ beforeEach(() => {
   vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
   vi.spyOn(client, 'recentScans').mockResolvedValue(new Map());
   vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
+  vi.spyOn(client, 'stillPending').mockResolvedValue(true);
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 });

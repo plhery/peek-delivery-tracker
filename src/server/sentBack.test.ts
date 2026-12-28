@@ -154,6 +154,7 @@ describe('what a notification says of it', () => {
     vi.spyOn(client, 'relayScans').mockResolvedValue([]);
     vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
     vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
+    vi.spyOn(client, 'stillPending').mockResolvedValue(true);
     vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
     vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
     vi.spyOn(console, 'log').mockImplementation(() => undefined);

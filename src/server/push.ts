@@ -921,7 +921,7 @@ function notificationPlace(row: JsonObject, locale: Locale): unknown {
   const read = location ? trackingPlace(location) : null;
   if (read?.country && !read.place) return countryName(read.country, languageTags[locale]);
   if (!romanisesPlace(location, locale)) return row.location;
-  const place = locatePlace(location, typeof row.carrier === 'string' ? { carriers: [row.carrier] } : undefined);
+  const place = locatePlace(location);
   if (!place) return row.location;
   const country = countryName(place.country, languageTags[locale]);
   return place.precision === 'city' ? `${place.name}, ${country}` : country;
@@ -1027,6 +1027,11 @@ interface ParcelTimes {
 /** A lookup that fails leaves its answer empty, and its rule then announces every batch as before. */
 async function orNone<T>(load: () => Promise<T>, none: T): Promise<T> {
   try { return await load(); } catch { return none; }
+}
+
+/** Notes that a notification went out. Without its note the next dispatch sends it again, so a database that misses one answer is asked once more. */
+async function noteSent(note: () => Promise<void>): Promise<void> {
+  try { await note(); } catch { await note(); }
 }
 
 const NO_BUGGY: ReadonlyMap<string, AppDeviceBuild> = new Map();
@@ -1555,30 +1560,22 @@ export class WebPushNotificationService {
       grouped.set(key, [...(grouped.get(key) ?? []), row]);
     }
     const summary = emptySummary();
+    const unnoted: unknown[] = [];
     const times = await parcelTimes(this.client, grouped.values(), this.now());
     for (const events of grouped.values()) {
       signal?.throwIfAborted();
       const newest = announcedScan(events, times);
       const subscriptionId = stringField(events[0]!, 'subscription_id');
+      const eventIds = events.map((event) => stringField(event, 'event_id')).filter(Boolean);
       if (!newest || putAway(newest, times) || isOldNews(newest, times, this.now())) {
-        await this.client.recordPushDeliveries(subscriptionId, events.map((event) => stringField(event, 'event_id')).filter(Boolean));
+        await this.client.recordPushDeliveries(subscriptionId, eventIds);
         recordAccountPushSent('skipped', 'webpush');
         continue;
       }
+      if (!await this.client.stillPending('pending_push_notifications', newest)) continue;
       summary.attempted += 1;
       try {
         await this.send(toldScan(newest, events, times));
-        // Sent is recorded, even while the server stops: the scan must not go out twice.
-        await this.client.recordPushDeliveries(
-          subscriptionId,
-          events.map((event) => stringField(event, 'event_id')).filter(Boolean),
-        );
-        await this.client.updatePushSubscription(subscriptionId, {
-          last_success_at: new Date().toISOString(),
-          last_error: null,
-        });
-        recordAccountPushSent('sent', 'webpush');
-        summary.sent += 1;
       } catch (error) {
         signal?.throwIfAborted();
         const status = typeof error === 'object' && error !== null && 'statusCode' in error
@@ -1599,8 +1596,22 @@ export class WebPushNotificationService {
           recordAccountPushSent('failed', 'webpush');
           summary.failed += 1;
         }
+        continue;
       }
+      recordAccountPushSent('sent', 'webpush');
+      summary.sent += 1;
+      // Sent is recorded, even while the server stops: the scan must not go out twice.
+      try {
+        await noteSent(() => this.client.recordPushDeliveries(subscriptionId, eventIds));
+      } catch (error) {
+        unnoted.push(error);
+      }
+      await orNone(() => this.client.updatePushSubscription(subscriptionId, {
+        last_success_at: new Date().toISOString(),
+        last_error: null,
+      }), undefined);
     }
+    if (unnoted.length > 0) throw new PushDispatchError(unnoted, summary);
     return summary;
   }
 
@@ -1721,7 +1732,7 @@ export class ParcelLinkAlertService {
     return { apns: this.native, fcm: this.fcm, unifiedpush: this.unifiedpush, inbox: this.inbox }[transport];
   }
 
-  async dispatch(signal?: AbortSignal): Promise<PushSummary> {
+  async dispatch(signal?: AbortSignal, unifiedPushTime = new UnifiedPushTime()): Promise<PushSummary> {
     signal?.throwIfAborted();
     const { client } = this;
     const grouped = new Map<string, JsonObject[]>();
@@ -1736,6 +1747,7 @@ export class ParcelLinkAlertService {
     const summary = emptySummary();
     let failed = 0;
     const sendErrors: string[] = [];
+    const errors: unknown[] = [];
     // Only an owner's own alerts are held back by the archive (`putAway`). When it cannot be read, theirs wait for
     // the next dispatch, which fails with the lookup, and the people the parcel was shared with are still told.
     const owned = batchParcels([...grouped.values()].filter((events) => events[0]!.owner === true));
@@ -1752,7 +1764,9 @@ export class ParcelLinkAlertService {
     const appleTokens = [...grouped.values()].filter((events) => linkAlertTransport(events[0]!) === 'apns')
       .map((events) => stringField(events[0]!, 'apns_token'));
     const buggy = this.native && appleTokens.length ? await orNone(() => buggyDevices(client, appleTokens), NO_BUGGY) : NO_BUGGY;
-    for (const [alertId, events] of grouped) {
+    // UnifiedPush last: its addresses are on hosts the phones chose, and a slow one is waited for (`UnifiedPushTime`).
+    const slow = (events: JsonObject[]) => Number(linkAlertTransport(events[0]!) === 'unifiedpush');
+    for (const [alertId, events] of [...grouped].sort(([, one], [, other]) => slow(one) - slow(other))) {
       signal?.throwIfAborted();
       const owner = events[0]!.owner === true;
       if (owner && !archive.ids) continue;
@@ -1769,7 +1783,9 @@ export class ParcelLinkAlertService {
       const failures = Number(events[0]!.failures ?? 0);
       const eventIds = events.map((event) => stringField(event, 'event_id')).filter(Boolean);
       const remove = async (reason: 'delivered' | 'expired' | 'failed') => {
-        await client.deleteParcelLinkAlert(alertId);
+        // A phone may have given a new address while the one read was asked: its alert goes on there.
+        const asked = transport === 'unifiedpush' && reason !== 'delivered' ? [stringField(events[0]!, 'app_endpoint')] : [];
+        await client.deleteParcelLinkAlert(alertId, ...asked);
         recordParcelAlertRemoved(reason);
       };
       /** The batch is handled, whatever became of it; a journey that is over needs no alert. */
@@ -1785,16 +1801,20 @@ export class ParcelLinkAlertService {
         recordParcelAlertSent('skipped', channel);
         continue;
       }
+      if (transport === 'unifiedpush' && unifiedPushTime.over) continue;
+      if (!await client.stillPending('pending_parcel_link_alerts', newest)) continue;
       summary.attempted += 1;
       const told = this.viewerScan(toldScan(newest, announced, times, events), hiding, recipients);
+      const send = async () => {
+        if (transport === 'web') return await this.web!.send(told, this.payload(told));
+        const device = this.appDevice(told);
+        const plain = transport === 'apns'
+          && await beforeParcelNotification(client, this.native!.appSend, buggy.get(stringField(device, 'token')));
+        const payload = this.appPayload(told);
+        await app!.send(device, plain ? withoutParcel(payload) : payload, `link-${stringField(told, 'link_id')}`);
+      };
       try {
-        if (transport !== 'web') {
-          const device = this.appDevice(told);
-          const plain = transport === 'apns'
-            && await beforeParcelNotification(client, this.native!.appSend, buggy.get(stringField(device, 'token')));
-          const payload = this.appPayload(told);
-          await app!.send(device, plain ? withoutParcel(payload) : payload, `link-${stringField(told, 'link_id')}`);
-        } else await this.web!.send(told, this.payload(told));
+        await (transport === 'unifiedpush' ? unifiedPushTime.spend(send) : send());
       } catch (error) {
         signal?.throwIfAborted();
         const status = typeof error === 'object' && error !== null && 'statusCode' in error ? Number(error.statusCode) : 0;
@@ -1818,13 +1838,18 @@ export class ParcelLinkAlertService {
         }
         continue;
       }
-      // Sent is recorded, even while the server stops: the alert must not go out twice.
-      await settle(0);
       recordParcelAlertSent('sent', channel);
       summary.sent += 1;
+      // Sent is recorded, even while the server stops: the alert must not go out twice.
+      try {
+        await noteSent(() => settle(0));
+      } catch (error) {
+        errors.push(error);
+      }
     }
     if (failed > 0) logOperationalEvent('parcel_link_alerts_failed', { failed, errors: countedFailures(sendErrors) }, 'error');
-    if ('error' in archive) throw new PushDispatchError([archive.error], summary);
+    if ('error' in archive) errors.push(archive.error);
+    if (errors.length > 0) throw new PushDispatchError(errors, summary);
     return summary;
   }
 
@@ -2081,6 +2106,23 @@ const UNIFIEDPUSH_RETRY_MAX_MS = 15 * 60_000;
  */
 const UNIFIEDPUSH_DEAD_FAILURES = 5;
 const UNIFIEDPUSH_DEAD_AFTER_MS = 12 * 60 * 60_000;
+/** A dispatch starts no UnifiedPush send once those before took this long together. */
+const UNIFIEDPUSH_DISPATCH_MS = 5_000;
+
+/**
+ * The time a dispatch's UnifiedPush sends take, accounts' and link alerts' together. Each waits for a host the phone
+ * chose, up to 15 seconds, and anyone with a link can name one: past `UNIFIEDPUSH_DISPATCH_MS` the notifications left
+ * stay pending for the next dispatch, so that everybody else's, and the delivery emails, don't wait for them.
+ */
+export class UnifiedPushTime {
+  #spent = 0;
+  get over(): boolean { return this.#spent >= UNIFIEDPUSH_DISPATCH_MS; }
+
+  async spend(send: () => Promise<void>): Promise<void> {
+    const start = performance.now();
+    try { await send(); } finally { this.#spent += performance.now() - start; }
+  }
+}
 
 abstract class AppPushNotificationService {
   /**
@@ -2114,7 +2156,7 @@ abstract class AppPushNotificationService {
     return { apns: 'APNs', fcm: 'FCM', unifiedpush: 'UnifiedPush', inbox: 'Inbox' }[this.transport];
   }
 
-  async dispatch(signal?: AbortSignal): Promise<PushSummary> {
+  async dispatch(signal?: AbortSignal, unifiedPushTime = new UnifiedPushTime()): Promise<PushSummary> {
     signal?.throwIfAborted();
     const grouped = new Map<string, JsonObject[]>();
     for (const row of await this.client.listPendingNativePushNotifications(this.transport)) {
@@ -2122,6 +2164,7 @@ abstract class AppPushNotificationService {
       grouped.set(key, [...(grouped.get(key) ?? []), row]);
     }
     const summary = emptySummary();
+    const unnoted: unknown[] = [];
     const times = await parcelTimes(this.client, grouped.values(), this.now() * 1_000);
     // The iPhones on an app build with a bug get its notice first, and a notification a tap of which opens the list.
     const buggy = this.transport === 'apns'
@@ -2145,35 +2188,27 @@ abstract class AppPushNotificationService {
       signal?.throwIfAborted();
       const newest = announcedScan(events, times);
       const deviceId = stringField(events[0]!, 'device_id');
+      const eventIds = events.map((event) => stringField(event, 'event_id')).filter(Boolean);
       if (!newest || putAway(newest, times)
         || isOldNews(newest, times, this.now() * 1_000)) {
-        await this.client.recordNativePushDeliveries(
-          deviceId,
-          events.map((event) => stringField(event, 'event_id')).filter(Boolean),
-        );
+        await this.client.recordNativePushDeliveries(deviceId, eventIds);
         recordAccountPushSent('skipped', this.transport);
         continue;
       }
       if ((this.#retries.get(deviceId)?.at ?? 0) > this.now() * 1_000) continue;
+      if (this.transport === 'unifiedpush' && unifiedPushTime.over) continue;
+      if (!await this.client.stillPending('pending_native_push_notifications', newest)) continue;
+      // What a refusal says is of the address asked: the phone may have given a new one meanwhile.
+      const asked = this.transport === 'unifiedpush' ? [stringField(newest, 'endpoint')] : [];
       summary.attempted += 1;
-      try {
+      const send = async () => {
         const told = toldScan(newest, events, times);
         const plain = await beforeParcelNotification(this.client, this.appSend, buggy.get(stringField(told, 'token')));
         if (plain) await this.send(told, withoutParcel(this.eventPayload(told)));
         else await this.send(told);
-        this.#retries.delete(deviceId);
-        // Sent is recorded, even while the server stops: the scan must not go out twice.
-        await this.client.recordNativePushDeliveries(
-          deviceId,
-          events.map((event) => stringField(event, 'event_id')).filter(Boolean),
-        );
-        await this.client.updateNativePushDevice(deviceId, {
-          last_success_at: new Date().toISOString(),
-          last_error: null,
-          ...this.transport === 'unifiedpush' ? { retry_failures: 0, retry_at: null } : {},
-        });
-        recordAccountPushSent('sent', this.transport);
-        summary.sent += 1;
+      };
+      try {
+        await (this.transport === 'unifiedpush' ? unifiedPushTime.spend(send) : send());
       } catch (error) {
         signal?.throwIfAborted();
         if (this.isExpired(error)) {
@@ -2181,7 +2216,7 @@ abstract class AppPushNotificationService {
           await this.client.updateNativePushDevice(deviceId, {
             disabled_at: new Date().toISOString(),
             last_error: `${this.serviceName} device token expired`,
-          });
+          }, ...asked);
           recordAccountPushSent('expired', this.transport);
           summary.expired += 1;
         } else {
@@ -2201,7 +2236,7 @@ abstract class AppPushNotificationService {
               await this.client.updateNativePushDevice(deviceId, {
                 disabled_at: new Date().toISOString(),
                 last_error: 'UnifiedPush distributor refused every send for half a day',
-              });
+              }, ...asked);
               recordAccountPushSent('expired', this.transport);
               summary.expired += 1;
               continue;
@@ -2212,12 +2247,28 @@ abstract class AppPushNotificationService {
           await this.client.updateNativePushDevice(deviceId, {
             last_error: `${this.serviceName} delivery failed`,
             ...retry ? { retry_failures: retry.failures, retry_at: new Date(retry.at).toISOString() } : {},
-          });
+          }, ...asked);
           recordAccountPushSent('failed', this.transport);
           summary.failed += 1;
         }
+        continue;
       }
+      this.#retries.delete(deviceId);
+      recordAccountPushSent('sent', this.transport);
+      summary.sent += 1;
+      // Sent is recorded, even while the server stops: the scan must not go out twice.
+      try {
+        await noteSent(() => this.client.recordNativePushDeliveries(deviceId, eventIds));
+      } catch (error) {
+        unnoted.push(error);
+      }
+      await orNone(() => this.client.updateNativePushDevice(deviceId, {
+        last_success_at: new Date().toISOString(),
+        last_error: null,
+        ...this.transport === 'unifiedpush' ? { retry_failures: 0, retry_at: null } : {},
+      }), undefined);
     }
+    if (unnoted.length > 0) throw new PushDispatchError(unnoted, summary);
     return summary;
   }
 
@@ -2599,9 +2650,10 @@ export class CompositePushNotificationService {
     // Accounts first: a parcel link's alerts come on top of its owner's notifications. The iPhone's
     // and Android's sends all count as native.
     const channels = [
-      ['web', this.web], ['native', this.native], ['native', this.fcm], ['native', this.unifiedpush], ['native', this.inbox],
+      ['web', this.web], ['native', this.native], ['native', this.fcm], ['native', this.inbox], ['native', this.unifiedpush],
       ['link_alert', this.linkAlerts],
     ] as const;
+    const unifiedPushTime = new UnifiedPushTime();
     const add = (channel: PushChannel, summary: PushSummary) => {
       combined.attempted += summary.attempted;
       combined.sent += summary.sent;
@@ -2613,7 +2665,7 @@ export class CompositePushNotificationService {
     for (const [channel, service] of channels) {
       if (!service) continue;
       try {
-        add(channel, await service.dispatch(signal));
+        add(channel, await service.dispatch(signal, unifiedPushTime));
       } catch (error) {
         signal?.throwIfAborted();
         // One channel's outage or schema drift must not hold back the others. What a channel sent before it

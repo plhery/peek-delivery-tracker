@@ -1206,6 +1206,7 @@ describe('native notification boundaries', () => {
       recordNativePushDeliveries: vi.fn().mockResolvedValue(undefined),
       updateNativePushDevice: vi.fn().mockResolvedValue(undefined),
       archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
+      stillPending: vi.fn().mockResolvedValue(true),
     };
     const native = new NativePushNotificationService(
       devices as never,
@@ -1228,6 +1229,7 @@ describe('native notification boundaries', () => {
       recordPushDeliveries: vi.fn().mockResolvedValue(undefined),
       updatePushSubscription: vi.fn().mockResolvedValue(undefined),
       archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
+      stillPending: vi.fn().mockResolvedValue(true),
     };
     const web = new WebPushNotificationService(subscriptions as never, 'public', 'private', 'mailto:test@example.com');
     vi.spyOn(web, 'send').mockRejectedValue(Object.assign(new Error('Received unexpected response code'), {

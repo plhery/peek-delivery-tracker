@@ -152,6 +152,7 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map());
     vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map());
     vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
+    vi.spyOn(client, 'stillPending').mockResolvedValue(true);
     vi.spyOn(client, 'nativePushRetries').mockResolvedValue(new Map());
     post = vi.spyOn(publicAddress, 'postToPublicEndpoint').mockResolvedValue(507);
   });
@@ -189,7 +190,7 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     expect(update).toHaveBeenLastCalledWith('device-1', {
       disabled_at: expect.any(String),
       last_error: 'UnifiedPush distributor refused every send for half a day',
-    });
+    }, endpoint);
     expect(delivered).not.toHaveBeenCalled();
   });
 
@@ -205,7 +206,7 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     await service.dispatch();
     expect(update).toHaveBeenLastCalledWith('device-1', expect.objectContaining({
       retry_failures: 1, retry_at: new Date(clock + 60_000).toISOString(),
-    }));
+    }), endpoint);
     // A deploy: the new server reads them.
     vi.mocked(client.nativePushRetries).mockResolvedValue(new Map([['device-1', { failures: 4, at: clock + 60_000 }]]));
     const started = () => new UnifiedPushNotificationService(client, vapid.publicKey, vapid.privateKey, 'https://delivery.example', () => clock / 1_000);
@@ -235,7 +236,7 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     expect(await service.dispatch()).toMatchObject({ attempted: 1, failed: 1 });
     expect(client.updateNativePushDevice).toHaveBeenLastCalledWith('device-1', expect.objectContaining({
       retry_failures: 1, retry_at: new Date(clock + 60_000).toISOString(),
-    }));
+    }), endpoint);
   });
 
   it('count a refusal of the server, as of its VAPID signature, as a failure of its own', async () => {
@@ -336,6 +337,7 @@ describe('a parcel link\'s alert in the Android app without Google\'s services',
     vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
     vi.spyOn(client, 'recentScans').mockResolvedValue(new Map());
     vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
+    vi.spyOn(client, 'stillPending').mockResolvedValue(true);
   });
 
   it('goes through UnifiedPush or to the inbox by the alert\'s transport, in the words FCM carries', async () => {
@@ -360,7 +362,7 @@ describe('a parcel link\'s alert in the Android app without Google\'s services',
     vi.spyOn(client, 'listPendingParcelLinkAlerts').mockResolvedValue([appRow()]);
     vi.spyOn(unifiedpush, 'send').mockRejectedValue(new UnifiedPushError(410));
     expect(await alerts.dispatch()).toEqual({ attempted: 1, sent: 0, failed: 0, expired: 1 });
-    expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1');
+    expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1', endpoint);
   });
 
   it.each([

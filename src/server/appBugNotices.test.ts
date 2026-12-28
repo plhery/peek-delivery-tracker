@@ -239,6 +239,7 @@ describe('a parcel notification to an iPhone on the build', () => {
       recordNativePushDeliveries: vi.fn().mockResolvedValue(undefined),
       updateNativePushDevice: vi.fn().mockResolvedValue(undefined),
       archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
+      stillPending: vi.fn().mockResolvedValue(true),
     };
     const now = Date.parse('2026-11-29T12:40:00Z');
     const native = new NativePushNotificationService(store as never, 'TEAM', 'KEY', apnsKey, 'com.example.delivery', () => now / 1_000);

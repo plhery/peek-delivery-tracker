@@ -3,7 +3,19 @@ import { useEffect, useLayoutEffect, useRef, type RefObject, type MouseEvent } f
 /** Safari leaves clicked buttons unfocused; preserve the actual modal launcher. */
 export function focusClickedButton(event: MouseEvent<HTMLElement>) {
   const target = event.target instanceof Element ? event.target.closest<HTMLElement>('button, summary') : null;
-  if (target && !target.matches(':disabled')) target.focus({ preventScroll: true });
+  if (!target || target.matches(':disabled')) return;
+  // Enter in a field presses its form's button: the keyboard stays in the field. A phone's own keyboard goes, for the answer to be seen.
+  if (event.detail === 0 && target instanceof HTMLButtonElement && target.type === 'submit' && target.form?.contains(document.activeElement)
+    && !window.matchMedia?.('(pointer: coarse)').matches) return;
+  target.focus({ preventScroll: true });
+}
+
+/**
+ * After a button in a field's label filled the field, and goes with its offer: a keyboard that pressed it stays with the
+ * field. A tap opens no keyboard.
+ */
+export function focusFilledField(event: MouseEvent<HTMLButtonElement>) {
+  if (event.detail === 0) event.currentTarget.closest('label')?.querySelector('input')?.focus();
 }
 
 /**
@@ -117,7 +129,10 @@ export function useModalDialog<T extends HTMLElement>(
   open: boolean,
   onClose: () => void,
   initialFocus?: RefObject<HTMLElement | null>,
-  /** What takes the focus back when the control that opened the dialog is gone by the time it closes: that control's place in the page as it is then. */
+  /**
+   * What takes the focus back when the control that opened the dialog is gone by the time it closes, or when nothing on
+   * the page opened it: that control's place in the page as it is then.
+   */
   openerNow?: () => HTMLElement | null,
 ): RefObject<T | null> {
   const dialog = useRef<T>(null);
@@ -133,7 +148,8 @@ export function useModalDialog<T extends HTMLElement>(
     if (!open || !dialog.current) return;
 
     const modal = dialog.current;
-    const returnFocus = document.activeElement instanceof HTMLElement
+    // Nothing on the page opened it when nothing has the focus, such as a parcel's page by its address.
+    const returnFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
       ? document.activeElement
       : null;
     // Where that control sat, in case the sheet takes it away (an estimate that ends, a switch turned off inside).
@@ -221,7 +237,8 @@ export function useModalDialog<T extends HTMLElement>(
       if (wasTopmost) {
         const opener = returnFocus?.isConnected ? returnFocus : openerNowRef.current?.() ?? null;
         if (opener && !opener.closest('[inert]')) opener.focus({ preventScroll: true });
-        else {
+        // Gone, or no longer to be focused, such as a card now in the closed archive: what stands nearest to it is.
+        if (!opener || opener.closest('[inert]') || document.activeElement === document.body) {
           for (const place of returnPlaces) {
             if (!place.isConnected || place.closest('[inert]')) continue;
             const near = focusableElements(place)[0];

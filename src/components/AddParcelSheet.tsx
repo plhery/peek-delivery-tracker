@@ -35,7 +35,7 @@ import {
   type CarrierId,
   type NewParcelInput,
 } from '../types';
-import { useSheetDialog } from '../lib/modal';
+import { focusFilledField, useSheetDialog } from '../lib/modal';
 import { useI18n } from '../i18n';
 import { Icon } from './Icon';
 import { CarrierTruck } from './CarrierMark';
@@ -991,11 +991,12 @@ export function AddParcelSheet({
                       <button
                         type="button"
                         className="field__suggestion"
-                        onClick={() => {
+                        onClick={(event) => {
                           setCarrierPostcodes((current) => ({ ...current, [inputsKey]: offeredPostcode.postcode }));
                           // The postcode goes with the country it was given from.
                           const { country } = offeredPostcode;
                           if (country) setPostcodeCountryChoices((current) => ({ ...current, [inputCarrier]: country }));
+                          focusFilledField(event);
                         }}
                       >
                         {t('add.usePostcode', { postcode: offeredPostcode.postcode })}

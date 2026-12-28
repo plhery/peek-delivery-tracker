@@ -23,7 +23,7 @@ import { countryOfPostcode, initialPostcodeCountry, postcodeCountries, postcodeF
 import { parcelRequirements, waitsForPickupPostcode } from '../lib/pickupPostcode';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { type MessageKey, useI18n } from '../i18n';
-import { useSheetDialog } from '../lib/modal';
+import { focusFilledField, useSheetDialog } from '../lib/modal';
 import { useNumberRefusal } from '../lib/numberRefusal';
 import { ownCarrierRefusedDigits, providerRequestText } from '../lib/parcelStatus';
 import type {
@@ -309,11 +309,12 @@ export function ChangeCarrierSheet({
                 />
               </PostcodeCountry>
               {requirement.field === 'dpdPostcode' && postcodeField.offered && (
-                <button type="button" className="field__suggestion" onClick={() => {
+                <button type="button" className="field__suggestion" onClick={(event) => {
                   const offered = postcodeField.offered!;
                   setDpdPostcode(offered.postcode);
                   // The postcode goes with the country it was given from.
                   if (offered.country) setChosenCountry(offered.country);
+                  focusFilledField(event);
                 }}>
                   {t('add.usePostcode', { postcode: postcodeField.offered.postcode })}
                 </button>

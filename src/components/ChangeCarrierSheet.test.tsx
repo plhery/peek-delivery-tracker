@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
@@ -452,7 +452,9 @@ describe('ChangeCarrierSheet', () => {
       const { unmount } = render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'spring-gds', trackingNumber: '3SABCD826405193' }}
         postcodes={postcodes} onChange={onChange} onClose={vi.fn()} />);
       const postnl = screen.getByRole('dialog', { name: 'Change carrier' });
-      await user.click(within(postnl).getByRole('button', { name: 'Use 1000' }));
+      act(() => within(postnl).getByRole('button', { name: 'Use 1000' }).focus());
+      await user.keyboard('{Enter}');
+      expect(within(postnl).getByRole('textbox', { name: /postcode/i })).toHaveFocus();
       expect(within(postnl).getByRole('combobox', { name: 'Delivery country' })).toHaveValue('BE');
       await user.click(save(postnl));
       expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'spring-gds', dpdPostcode: '1000', dpdPostcodeCountry: 'BE' }));

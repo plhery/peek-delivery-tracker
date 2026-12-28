@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -442,6 +442,11 @@ describe('a carrier that may have the number', () => {
     expect(add).toBeEnabled();
     await user.click(add);
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: number, carrier: 'unknown', dpdPostcode: undefined }));
+    // A key press on the offer, which goes once used, stays with the field it filled.
+    act(() => screen.getByRole('button', { name: 'Use 75001' }).focus());
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('textbox', { name: /^Delivery postcode/ })).toHaveValue('75001');
+    expect(screen.getByRole('textbox', { name: /^Delivery postcode/ })).toHaveFocus();
   });
 
   it('gives way to a carrier chosen by hand, and asks nothing without a suggestion', async () => {

@@ -596,6 +596,13 @@ describe('FrontDoor', () => {
     await user.click(screen.getByRole('button', { name: 'Use 8004' }));
     expect(postcode).toHaveValue('8004');
     expect(screen.queryByRole('button', { name: 'Use 8004' })).not.toBeInTheDocument();
+    // A tap opens no keyboard. A key press on the button, which goes with its offer, stays with the field it filled.
+    expect(postcode).not.toHaveFocus();
+    await user.clear(postcode);
+    act(() => screen.getByRole('button', { name: 'Use 8004' }).focus());
+    await user.keyboard('{Enter}');
+    expect(postcode).toHaveValue('8004');
+    expect(postcode).toHaveFocus();
   });
 
   it('forgets a postcode this device gave before, for every carrier', async () => {

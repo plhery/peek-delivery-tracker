@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useModalDialog, useQuestionDialog, useSheetDialog } from './modal';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { focusClickedButton, useModalDialog, useQuestionDialog, useSheetDialog } from './modal';
 
 function Sheet() {
   const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());
@@ -115,6 +115,62 @@ describe('useQuestionDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(document.querySelector('dialog')).toBeNull();
     expect(forget).toHaveFocus();
+  });
+});
+
+describe('a control that takes no focus any more', () => {
+  it('hands the focus to what stands nearest to it, as a card gone into the closed archive', () => {
+    function Page({ open, archived }: { open: boolean; archived: boolean }) {
+      return <main>
+        <button type="button">Add a parcel</button>
+        <section>
+          <button type="button">Another parcel</button>
+          <button type="button" disabled={archived}>This parcel</button>
+        </section>
+        {open && <Sheet />}
+      </main>;
+    }
+    const view = render(<Page open={false} archived={false} />);
+    screen.getByRole('button', { name: 'This parcel' }).focus();
+    view.rerender(<Page open archived={false} />);
+    view.rerender(<Page open={false} archived />);
+    expect(screen.getByRole('button', { name: 'Another parcel' })).toHaveFocus();
+  });
+
+  it('gives the focus to nothing when nothing on the page opened it, such as a parcel by its address', () => {
+    const view = render(<Screen open={false} />);
+    expect(document.body).toHaveFocus();
+    view.rerender(<Screen open />);
+    view.rerender(<Screen open={false} />);
+    expect(document.body).toHaveFocus();
+  });
+});
+
+describe('focusClickedButton', () => {
+  it('gives a pressed button the focus, but leaves it in a field whose Enter pressed its form’s button', () => {
+    render(<div onClickCapture={focusClickedButton}>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <input aria-label="Name" />
+        <button type="button">Paste</button>
+        <button type="submit">Save</button>
+      </form>
+    </div>);
+    const field = screen.getByLabelText('Name');
+    field.focus();
+    // As the browser presses it for Enter in the field.
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }), { detail: 0 });
+    expect(field).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }), { detail: 1 });
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
+    field.focus();
+    fireEvent.click(screen.getByRole('button', { name: 'Paste' }), { detail: 0 });
+    expect(screen.getByRole('button', { name: 'Paste' })).toHaveFocus();
+    // A phone's keyboard would stand over the answer: there the focus moves on.
+    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: query.includes('coarse') })));
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    field.focus();
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }), { detail: 0 });
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
   });
 });
 

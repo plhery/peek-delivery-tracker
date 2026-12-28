@@ -203,10 +203,12 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
             })} />
         </PostcodeCountry>
         {remembered && !value && requirement.optional && <button type="button" className="door-suggestion" disabled={Boolean(state.job)}
-          onClick={() => {
+          onClick={(event) => {
             send({ type: 'fill', carrier: found.inputCarrier, field: requirement.field, value: remembered.postcode });
             // The postcode goes with the country it was given from.
             if (remembered.country) send({ type: 'country', carrier: found.inputCarrier, country: remembered.country });
+            // The button goes with its offer: a keyboard that pressed it stays with the field it filled. A tap opens none.
+            if (event.detail === 0) document.getElementById(id)?.focus();
           }}>
           {t('add.usePostcode', { postcode: remembered.postcode })}
         </button>}

@@ -867,16 +867,18 @@ export function codeFollowsOtherLabel(text: string, normalized: string): boolean
 const SURE_LABEL = new RegExp(`${TRACKING_LABEL.source}|${TRACKING_NUMBER_WORDS}`, 'iu');
 
 /**
- * Whether a text gives a number as its order's or its customer's (`codeFollowsOtherLabel`) and only a word for a shipment
- * or a parcel labels it elsewhere, as a shop's subject does: "Shipment W4820175936" over "Order number: W4820175936". A
- * tracking number's own label (SURE_LABEL), wherever it stands, is believed.
+ * Which of a text's numbers it gives as its order's or its customer's (`codeFollowsOtherLabel`) while only a word for a
+ * shipment or a parcel labels them elsewhere, as a shop's subject does: "Shipment W4820175936" over "Order number:
+ * W4820175936". A tracking number's own label (SURE_LABEL), wherever it stands, is believed. The text's labels are read
+ * once for all of them.
  */
-export function shipmentWordsOrderNumber(text: string, normalized: string): boolean {
-  if (!codeFollowsOtherLabel(text, normalized)) return false;
+export function shipmentWordsOrderNumbers(text: string, normalized: readonly string[]): Set<string> {
+  const orders = new Set(normalized.filter((number) => codeFollowsOtherLabel(text, number)));
+  if (!orders.size) return orders;
   for (const { match, before } of labelReads(text)) {
-    if (normalizeTrackingNumber(match.trackingNumber) === normalized && SURE_LABEL.test(before.slice(-LABEL_REACH).replace(PHRASE_BREAK, ''))) return false;
+    if (SURE_LABEL.test(before.slice(-LABEL_REACH).replace(PHRASE_BREAK, ''))) orders.delete(normalizeTrackingNumber(match.trackingNumber));
   }
-  return true;
+  return orders;
 }
 
 /**

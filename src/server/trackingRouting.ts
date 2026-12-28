@@ -2,7 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, sharedQuotaRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
+import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, sharedQuotaRefusal, SUMMARY_ONLY, trackingFailureCode, undatedHistoryCarrier, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, postcodeInputs, unrecognizedTrackingNumber } from '../lib/carriers';
@@ -2014,7 +2014,9 @@ export class TrackingRouter {
       report('rate_limit_awaited', carrier, 'rate_limited');
       recordRateLimitAwaited(carrier, scheduled);
     };
-    const tryDirect = async (carrier: string, candidate = false, terminalStage?: string, probe = false, provider?: CarrierResult): Promise<RoutedResult | null> => {
+    // `strangers`: what tells an answer of another parcel's, for a carrier only a history without a date named.
+    const tryDirect = async (carrier: string, candidate = false, terminalStage?: string, probe = false, provider?: CarrierResult,
+      strangers?: (result: CarrierResult) => boolean): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (!(directCarrier(carrier) || (handedOver && carrier === declared)) || attemptedDirect.has(carrier)) return null;
       // Never borrow a postcode/capability from another carrier or guess missing
@@ -2085,7 +2087,7 @@ export class TrackingRouter {
         // The carrier's own copy of a reused number's earlier parcel answers without history for
         // this one: it neither confirms the carrier nor serves the parcel, on local clocks either.
         if (oldLabel(parcel.created_at, value.result, value.earlierResult)
-          || (candidate && !ownInputs && finishedBeforeLabel(value.result, carrier, provider))) {
+          || (candidate && !ownInputs && finishedBeforeLabel(value.result, carrier, provider)) || strangers?.(value.result)) {
           report('foreign_history_rejected', carrier);
           markLookup(carrier, 'older_parcel');
           throw new NoHistoryError(carrier, `${carrier} returned an older parcel for this number`);
@@ -2911,7 +2913,7 @@ export class TrackingRouter {
     // The time held for the next providers is also what a wait for one another check holds may take. A provider asked
     // alone gets as much again for it: with its own call's time only, the check left without asking anyone. The call
     // itself never runs longer than its budget.
-    const universalDeadline = performance.now()
+    let universalDeadline = performance.now()
       + sources.reduce((sum, source) => sum + universalSourceBudget(source) + 5_000, 0) * (sources.length === 1 ? 2 : 1);
     // A label without a local clock (asendia, unknown) defers to the carrier a
     // direct lookup confirmed for this same number.
@@ -2966,6 +2968,8 @@ export class TrackingRouter {
     const paused = new Set<UniversalSource>();
     const pausing = (source: UniversalSource) => paused.has(source)
       || (state.failures[source]?.kind === 'rate_limited' && millis(state.failures[source]?.retry_at) > now().getTime());
+    // The carrier the provider asked last names beside a history it could not date.
+    let undatedCarrier: string | undefined;
     // `patient`: asked for as long as the provider's patience, because others are left to ask and it reads on after
     // the call.
     const universal = async (source: UniversalSource, patient = false): Promise<RoutedResult | null> => {
@@ -3123,6 +3127,7 @@ export class TrackingRouter {
             ? new NoHistoryError(source, `${source} asked for a postcode for a number that no carrier issues`, { cause: caught }) : caught;
         const failure = fail(source, error, true);
         kind = failure.kind;
+        undatedCarrier = undatedHistoryCarrier(caught);
         if (kind === 'not_found' || kind === 'no_history') answeredEmpty.push(source);
         // The provider rests as long as its own answer (or its block's pause) says, not as long as this parcel waits
         // for it: a parcel's wait doubles with its own failures, up to 6 h.
@@ -3152,6 +3157,28 @@ export class TrackingRouter {
       }
     };
 
+    // A provider that could not date a number's scans still says who carries it: that carrier is asked for a parcel
+    // filed under none, as after an answer that names it, before the next providers are, whose time its lookup does not
+    // take. Its name is kept only with an answer of its own (on local clocks, set aside): a number the carrier does not know
+    // is still one nobody has answered for, and is asked of it again within hours, not after the day a carrier waits
+    // whose provider tracks the parcel.
+    const askUndated = async (): Promise<RoutedResult | null> => {
+      const carrier = undatedCarrier;
+      undatedCarrier = undefined;
+      if (!carrier || declared !== 'unknown' || universalNumber !== number || metadata.original_carrier || !directCarrier(carrier)
+        || carrier === state.confirmed_carrier || attemptedDirect.has(carrier) || await this.options.refuses?.(carrier, number)) return null;
+      const before = performance.now();
+      report('direct_carrier_discovered', carrier);
+      const direct = await tryDirect(carrier, true, undefined, false, undefined, anotherParcels).catch((error: unknown) => {
+        if (!(error instanceof RoutingDeferred)) throw error;
+        return null;
+      });
+      if (direct || state.set_aside?.[carrier]) state.discovered_carrier = carrier;
+      if (direct) return persistResult(direct, carrier);
+      universalDeadline += performance.now() - before;
+      return null;
+    };
+
     // A label-only answer must not stop discovery or displace a source that
     // supplied progress. Keep it only if no eligible provider has progress.
     const needsProgress = PROGRESS_STAGES.has(rereadStage(parcel));
@@ -3168,7 +3195,8 @@ export class TrackingRouter {
         throw error;
       });
       if (!value) {
-        if (visit === 'patient' && reading.has(source)) visits.push({ source, again: true });
+        const own = await askUndated();
+        if (own) return own;
         continue;
       }
       // A newly preferred fallback must not hide progress already held by another source.

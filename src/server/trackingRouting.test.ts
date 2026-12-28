@@ -5964,6 +5964,97 @@ describe('universal preflight and recipient input', () => {
     expect(result.result.routing).not.toHaveProperty('discovered_carrier');
     expect(result.result.routing).not.toHaveProperty('failures.poste-italiane');
   });
+  describe('a provider that could not date a number\'s scans', () => {
+    // The scraper names the carrier on the error from the release that adds `discoveredCarrier` on.
+    const undated = (carrier?: string) => Object.assign(new scraper.IndeterminateError('Ship24', 'No dated tracking events', { reason: 'undated_history' }),
+      carrier ? { discoveredCarrier: carrier } : {});
+    const asked = (direct: ReturnType<typeof setup>['direct']) => direct.mock.calls.map(([, carrier]) => carrier);
+
+    it('has the carrier it names asked for a parcel filed under none, before the next provider is', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockRejectedValue(new Error('Lookup failed', { cause: undated('ups') }));
+      direct.mockImplementation(async (_parcel, carrier) => directValue(carrier));
+      const result = await router.fetch(parcel(), false);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24']);
+      expect(result).toMatchObject({ sourceCarrierId: 'ups', correction: { carrier: 'ups' },
+        result: { routing: { confirmed_carrier: 'ups', confirmed_number: 'TEST1234' } } });
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('direct_carrier_discovered', expect.objectContaining({ provider: 'ups' }));
+    });
+
+    it('leaves the parcel to the next providers when that carrier has nothing for it', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockRejectedValueOnce(undated('ups')).mockResolvedValue({ ...history(), tracking_provider: '17TRACK' });
+      direct.mockRejectedValue(new NotFoundError('UPS'));
+      const result = await router.fetch(parcel(), false);
+      expect(asked(direct)).toEqual(['ups']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', routing: { failures: { ups: { kind: 'not_found' } } } });
+      expect((result.result.routing as JsonObject).discovered_carrier).toBeUndefined();
+      expect(result.correction).toBeUndefined();
+    });
+
+    it('has that carrier asked again within hours when it does not know the number yet', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockRejectedValueOnce(undated('ups')).mockRejectedValue(new NotFoundError('17TRACK'));
+      direct.mockRejectedValue(new NotFoundError('UPS'));
+      const { routing } = await router.fetch(parcel(), false).catch((error: unknown) => error) as RoutingDeferred;
+      expect(routing).not.toHaveProperty('discovered_carrier');
+      expect(Date.parse(routing.failures.ups!.retry_at) - time.getTime()).toBeLessThanOrEqual(2 * 3_600_000);
+    });
+
+    it('gives the next provider its whole time however long that carrier took', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      let clock = 0;
+      vi.spyOn(performance, 'now').mockImplementation(() => clock);
+      universal.mockRejectedValueOnce(undated('ups')).mockResolvedValue(history());
+      direct.mockImplementation(async () => { clock += 60_000; throw new NotFoundError('UPS'); });
+      await router.fetch(parcel(), false);
+      expect(universal.mock.calls.map(([source, , budget]) => [source, budget])[1]).toEqual(['17TRACK', scraper.universalSourceBudget('17TRACK')]);
+    });
+
+    it('keeps the name of a carrier that answers on local clocks alone, and files the parcel under it once nobody dates it', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockRejectedValueOnce(undated('ups')).mockRejectedValue(new NotFoundError('17TRACK'));
+      direct.mockResolvedValue({ ...directValue(), result: { status: 'in_transit', current_stage: 'in_transit', last_update: null,
+        events: [{ local_time: '2026-09-10T09:00:00', stage: 'in_transit', description: 'In transit' }] } });
+      const result = await router.fetch(parcel(), false);
+      expect(result).toMatchObject({ sourceCarrierId: 'ups', correction: { carrier: 'ups' }, result: { routing: { discovered_carrier: 'ups', confirmed_carrier: 'ups' } } });
+    });
+
+    it('files no earlier parcel of a short number that carrier still has', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      universal.mockRejectedValueOnce(undated('ups')).mockRejectedValue(new NotFoundError('17TRACK'));
+      direct.mockResolvedValue({ ...directValue(), result: { status: 'delivered', current_stage: 'delivered', last_update: '2026-08-20T10:00:00Z',
+        events: [{ time: '2026-08-20T10:00:00Z', stage: 'delivered', description: 'Delivered' }] } });
+      const failure = await router.fetch(parcel({ created_at: '2026-09-10T11:59:00Z' }), false).catch((error: unknown) => error);
+      expect(failure).toBeInstanceOf(RoutingDeferred);
+      expect((failure as RoutingDeferred).routing).toMatchObject({ failures: { ups: { kind: 'no_history' } } });
+      expect((failure as RoutingDeferred).routing).not.toHaveProperty('confirmed_carrier');
+    });
+
+    it('asks no carrier for a parcel filed under one, for a name it has no adapter of, or that refuses the number, or for none', async () => {
+      const check = async (error: Error, carrier = 'unknown', refuses = false) => {
+        fixedPlan('Ship24', '17TRACK');
+        const { router, direct, universal } = setup();
+        if (refuses) router.options.refuses = vi.fn(async () => true);
+        direct.mockRejectedValue(new ChallengeError('Carrier', 'Tracking challenged'));
+        universal.mockRejectedValueOnce(error).mockResolvedValue({ ...history(), tracking_provider: '17TRACK' });
+        const { result } = await router.fetch(parcel({ carrier }), false);
+        expect(result.tracking_provider).toBe('17TRACK');
+        expect(result.routing).not.toHaveProperty('discovered_carrier');
+        return asked(direct);
+      };
+      expect(await check(undated('ups'), 'fedex')).toEqual(['fedex']);
+      expect(await check(undated(universalOnlyCarrier().id))).toEqual([]);
+      expect(await check(undated('ups'), 'unknown', true)).toEqual([]);
+      expect(await check(undated())).toEqual([]);
+    });
+  });
   it('files an unknown parcel under the journey owner a provider names among several carriers', async () => {
     const value = setup();
     // A carrier tracked only through universal providers, whichever the installed release has.

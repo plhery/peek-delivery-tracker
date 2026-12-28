@@ -103,6 +103,24 @@ export function carrierErrorReason(error: unknown): string | undefined {
   return undefined;
 }
 
+/**
+ * The carrier a provider names for a number whose history it could not date, as an answer's `discovered_carrier` does:
+ * it read the carrier's scans, and the carrier may date them itself.
+ */
+export function undatedHistoryCarrier(error: unknown): string | undefined {
+  const seen = new Set<Error>();
+  let current = error;
+  for (let depth = 0; current instanceof Error && !seen.has(current) && depth < 8; depth += 1) {
+    seen.add(current);
+    if (current instanceof CarrierError && current.reason === 'undated_history') {
+      const { discoveredCarrier } = current as { discoveredCarrier?: unknown };
+      return typeof discoveredCarrier === 'string' ? discoveredCarrier : undefined;
+    }
+    current = current.cause;
+  }
+  return undefined;
+}
+
 /** A source's refusal of the number: one it does not issue, or a placeholder. A later release may take either. */
 export function refusedNumberCode(code: unknown): boolean {
   return code === 'carrier:invalid_input' || code === PLACEHOLDER_NUMBER;

@@ -121,6 +121,7 @@ import { capitalized, estimateLine, longWaitLine, returningSince } from '../peek
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
+import { noteDraft } from '../lib/noteDraft';
 import { hasNote } from '../lib/parcelNote';
 import { presetTitleKey } from './NotificationControl';
 import { ParcelAlertsSheet } from './ParcelAlertsSheet';
@@ -419,6 +420,8 @@ export function ParcelDetail({
     ...(onRemoveEmailNote ? { removeEmailNote: async (note) => { await onRemoveEmailNote(parcel, note); } } : {}),
   } : null, [parcel, onSaveNote, onAddNoteFile, onRemoveNoteFile, onRereadNote, onRemoveEmailNote]);
   const noteFiles = useMemo(() => noteFilesOf(parcel.files), [parcel.files]);
+  const reader = apiAuth?.userId;
+  const unsavedNote = useMemo(() => reader ? noteDraft(reader, parcel.id) : undefined, [reader, parcel.id]);
   // An email added the parcel from a code no carrier has confirmed yet: the note's card says so, counted once as it
   // shows for the parcel, and again as its reader archives, restores or deletes it from here.
   const toVerify = Boolean(parcel.toVerify && noteStore);
@@ -516,10 +519,10 @@ export function ParcelDetail({
       setKeptTitle(nextTitle);
       if (!titleField.current || titleField.current.value === title) setEditingTitle(false);
     } catch (error) {
+      setKeptTitle(null);
       setTitleError(userErrorMessage(error, t, 'detail.renameFailed'));
     } finally {
       setSavingTitle(false);
-      setKeptTitle(null);
     }
   }
 
@@ -1013,6 +1016,7 @@ export function ParcelDetail({
         emailNote={noteStore.removeEmailNote ? parcel.emailNote : undefined}
         toVerify={toVerify}
         store={noteStore}
+        draft={unsavedNote}
         name={parcel.label || t('common.parcel')}
         editing={editingNote}
         onEditing={setEditingNote}

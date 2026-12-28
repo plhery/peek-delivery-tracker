@@ -3,6 +3,7 @@
 import { startAnalytics } from './lib/analytics';
 import { catalogCode } from './lib/catalogCode';
 import { countEmailFollow } from './lib/emailFollow';
+import { forgetOldNoteDrafts } from './lib/noteDraft';
 import { countNotificationOpen } from './lib/notificationOpen';
 import { useCallback, useEffect } from 'react';
 import { accountCode } from './accountCode';
@@ -79,6 +80,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
     void startAnalytics();
     countNotificationOpen();
     countEmailFollow();
+    forgetOldNoteDrafts();
     const disableReload = enablePwaLiveReload();
     let disposed = false;
     let disableUpdateChecks = () => {};

@@ -3,8 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { useMemo, useRef, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as analytics from '../../lib/analytics';
+import type { NoteDraft } from '../../lib/noteDraft';
 import { NoteFileError, type PreparedFile } from '../../lib/parcelNote';
 import type { EmailNote } from '../../types';
+import { noteDraft } from '../../lib/noteDraft';
 import { noteFilesOf, ParcelNote, type NoteFile, type NoteStore } from './ParcelNote';
 
 const photo = (id: string, name = 'Box.jpg', expiresAt?: string): NoteFile => ({
@@ -24,6 +26,7 @@ interface Options {
   text?: string;
   files?: NoteFile[];
   editing?: boolean;
+  draft?: NoteDraft;
   saveText?: (text: string | null) => Promise<void>;
   addFile?: (file: PreparedFile) => Promise<void>;
   reread?: () => NoteFile[];
@@ -32,7 +35,7 @@ interface Options {
 }
 
 /** A parcel's page around the note: its ••• menu, and a store that keeps the note as the account would. */
-function setup({ text = '', files = [], editing = false, saveText, addFile, reread, emailNote, removeEmailNote }: Options = {}) {
+function setup({ text = '', files = [], editing = false, draft, saveText, addFile, reread, emailNote, removeEmailNote }: Options = {}) {
   const calls = {
     saveText: vi.fn<(text: string | null, keepalive?: boolean) => void>(),
     addFile: vi.fn<(name: string, size: number) => void>(),
@@ -78,7 +81,7 @@ function setup({ text = '', files = [], editing = false, saveText, addFile, rere
     return <>
       <button type="button" ref={menu}>Parcel actions</button>
       <button type="button" onClick={() => setOpen(true)}>Add a note</button>
-      <ParcelNote text={note} files={kept} emailNote={fromEmail} store={store} name="Kind of Blue" editing={open} onEditing={setOpen} fallbackFocus={menu} />
+      <ParcelNote text={note} files={kept} emailNote={fromEmail} store={store} draft={draft} name="Kind of Blue" editing={open} onEditing={setOpen} fallbackFocus={menu} />
     </>;
   }
   render(<Page />);
@@ -162,6 +165,65 @@ describe('a note whose save failed, its answer perhaps lost on the way', () => {
     await press('Save note');
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).not.toBeInTheDocument());
     expect(calls.saveText.mock.calls.map(([text]) => text)).toEqual(['Leave at the door', sent]);
+  });
+});
+
+describe('words typed in the sheet and not saved', () => {
+  const draft = noteDraft('reader-1', 'parcel-1');
+  const press = (name: string) => userEvent.click(within(sheet()).getByRole('button', { name }));
+  const open = (name = 'Edit note') => userEvent.click(screen.getByRole('button', { name }));
+  beforeEach(() => { draft.forget(); });
+
+  it('are back when it opens again, after its × as after the page went, and gone once saved', async () => {
+    const calls = setup({ text: 'Ring', editing: true, draft });
+    await userEvent.type(field(), ' twice');
+    await press('Close');
+    await open();
+    expect(field()).toHaveValue('Ring twice');
+    await userEvent.type(field(), ', then wait');
+    // The phone's Back takes the whole page, the sheet with it.
+    cleanup();
+    const again = setup({ text: 'Ring', editing: true, draft });
+    expect(field()).toHaveValue('Ring twice, then wait');
+    expect(calls.saveText).not.toHaveBeenCalled();
+    await press('Save note');
+    expect(again.saveText.mock.calls).toEqual([['Ring twice, then wait', undefined]]);
+    expect(draft.read('Ring')).toBeNull();
+    await open();
+    expect(field()).toHaveValue('Ring twice, then wait');
+    await press('Close');
+    cleanup();
+    setup({ text: 'Ring', editing: true, draft });
+    expect(field()).toHaveValue('Ring');
+  });
+
+  it.each([['Cancel', 'Edit note', 'Ring'], ['Delete note', 'Add a note', '']])('are given up with %s', async (button, reopen, left) => {
+    setup({ text: 'Ring', editing: true, draft });
+    await userEvent.type(field(), ' twice');
+    await press(button);
+    await open(reopen);
+    expect(field()).toHaveValue(left);
+  });
+
+  it('are none in an emptied field: the note is there when it opens again', async () => {
+    setup({ text: 'Ring', editing: true, draft });
+    await userEvent.clear(field());
+    await press('Close');
+    await open();
+    expect(field()).toHaveValue('Ring');
+  });
+
+  it('stay when they could not be saved, and those typed while the note was saved are over the new one', async () => {
+    let settle!: { resolve: () => void; reject: (reason: Error) => void };
+    setup({ text: 'Ring', editing: true, draft, saveText: () => new Promise<void>((resolve, reject) => { settle = { resolve, reject }; }) });
+    await userEvent.type(field(), ' twice');
+    await press('Save note');
+    await act(async () => { settle.reject(new Error('offline')); });
+    expect(draft.read('Ring')).toBe('Ring twice');
+    await press('Save note');
+    await userEvent.type(field(), ', then wait');
+    await act(async () => { settle.resolve(); });
+    expect(draft.read('Ring twice')).toBe('Ring twice, then wait');
   });
 });
 

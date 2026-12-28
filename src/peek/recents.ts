@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { markOvertaken, withDeliveryMark } from '../lib/markedDelivery';
+import { forgetNoteDrafts, GUEST, noteDraft } from '../lib/noteDraft';
 import { clipNote } from '../lib/parcelNote';
 import { shopName } from '../lib/shops';
 import { currentEvent, isFinal } from '../lib/stages';
@@ -416,11 +417,13 @@ export function forgetRecent(id: string): void {
     write(list.filter((recent) => recent.id !== id), stranded.filter((entry) => entry.id !== id));
   }
   forgetLinkNote(id);
+  noteDraft(GUEST, id).forget();
   void forgetDeviceNoteFiles(id);
 }
 
 export function forgetAllRecents(): void {
   write([], []);
   forgetAllLinkNotes();
+  forgetNoteDrafts();
   void forgetAllDeviceNoteFiles();
 }

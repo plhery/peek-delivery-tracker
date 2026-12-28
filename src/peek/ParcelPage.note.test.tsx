@@ -58,6 +58,24 @@ describe("a guest's note on its own lookup", () => {
     expect(document.title).not.toContain('Door code');
   });
 
+  it('keeps the words typed when the page is left before they are saved, and none once the browser forgets the parcel', async () => {
+    const user = userEvent.setup();
+    const field = async () => {
+      await user.click(await actions().findByRole('button', { name: 'Add a note' }));
+      return within(screen.getByRole('dialog', { name: 'Your note' })).getByRole('textbox', { name: /^Note for / });
+    };
+    const page = open();
+    await user.type(await field(), 'Door code 4812');
+    page.unmount();
+    const again = open();
+    expect(await field()).toHaveValue('Door code 4812');
+    expect(recentFor(LINK_ID)?.note).toBeUndefined();
+    again.unmount();
+    forgetAllRecents();
+    open();
+    expect(await field()).toHaveValue('');
+  });
+
   it('keeps its files in the browser’s IndexedDB', async () => {
     const user = userEvent.setup();
     open();

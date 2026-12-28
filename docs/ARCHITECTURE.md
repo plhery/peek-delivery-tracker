@@ -373,7 +373,10 @@ Key server modules:
     or its size or type is refused). One the account has no room for waits a day before it is
     offered again, then two, four, eight and sixteen, and leaves the device at the sixth
     refusal; any other failure, the next signed-in visit. A file waits for the account that
-    kept its parcel: another account signed in on the device leaves it alone. The apps do
+    kept its parcel: another account signed in on the device leaves it alone. Words typed in
+    the note's sheet and not saved, a guest's or an account's, wait in the browser
+    (`src/lib/noteDraft.ts`) under their reader and parcel: closing the sheet or the page loses
+    none, Cancel gives them up, and they go once saved, at a sign-out or after a day. The apps do
     the same.
     Forgetting the parcel deletes both; a frozen copy keeps them. Neither ever reaches a link.
   - A guest's orders without a tracking number stay in `localStorage` too

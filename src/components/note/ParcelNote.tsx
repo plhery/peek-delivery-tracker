@@ -11,6 +11,7 @@ import {
   clipNote, emailNoteLines, fileProblemLine, megabytes, NOTE_COUNT_FROM, NOTE_FILE_ACCEPT, NOTE_MAX_LENGTH, noteLength, notePieces,
   noteWithEmail, retriable,
 } from '../../lib/parcelNote';
+import type { NoteDraft } from '../../lib/noteDraft';
 import { Glyph } from '../../peek/parcel/glyphs';
 import { Toast } from '../../peek/parcel/Toast';
 import { ToastRegion } from '../ToastRegion';
@@ -269,8 +270,9 @@ function UndoToast({ note, undo, onGone }: { note: NoteController; undo: RefObje
 }
 
 /** The note's sheet: the parcel's name over "Your note", the field, the lock line, the files, and its buttons. */
-function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved, onDeleted, undo }: {
+function NoteSheet({ note, unsaved, name, lock, textOnly, existing, onDismissed, onSaved, onDeleted, undo }: {
   note: NoteController;
+  unsaved?: NoteDraft;
   name: string;
   lock: MessageKey;
   textOnly: boolean;
@@ -284,8 +286,9 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
   const field = useRef<HTMLTextAreaElement>(null);
   const chooser = useRef<HTMLInputElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
-  const [draft, setDraft] = useState(note.text);
-  // The words the field holds unchanged: those it opened with, then those it saved.
+  // Words typed here earlier and never saved are back in it.
+  const [draft, setDraft] = useState(() => unsaved?.read(note.text) ?? note.text);
+  // The words of the note as it is saved: what the sheet opened on, then what it saved.
   const [kept, setKept] = useState(note.text);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -319,6 +322,7 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
     setFailed(false);
     try {
       const result = await note.saveText(draft);
+      unsaved?.saved(draft);
       if (result === 'deleted') onDeleted();
       // Words typed while it was saved are not saved yet: the sheet stays with them.
       else if (field.current && field.current.value !== draft) {
@@ -392,7 +396,12 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
           aria-describedby={lockId}
           placeholder={t('note.placeholder')}
           enterKeyHint="enter"
-          onChange={(event) => { setDraft(clipNote(event.target.value)); setFailed(false); }}
+          onChange={(event) => {
+            const typed = clipNote(event.target.value);
+            setDraft(typed);
+            unsaved?.keep(typed, note.unanswered ? note.text : kept);
+            setFailed(false);
+          }}
           onKeyDown={keys}
         />
         <div className="note-sheet__lock">
@@ -422,11 +431,11 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
         </div>}
         {failed && <p className="sheet__error" role="alert">{t('note.failed')}</p>}
         <div className="sheet__actions">
-          <button type="button" className="button button--secondary" onClick={dismiss} disabled={saving}>{t('common.cancel')}</button>
+          <button type="button" className="button button--secondary" onClick={() => { unsaved?.forget(); dismiss(); }} disabled={saving}>{t('common.cancel')}</button>
           <button type="button" className="button button--primary" onClick={() => void save()} disabled={saving}>{t('note.save')}</button>
         </div>
         {existing && <button type="button" className="text-button note-sheet__delete" disabled={saving}
-          onClick={() => { note.deleteNote(); onDeleted(); }}>{t('note.delete')}</button>}
+          onClick={() => { unsaved?.forget(); note.deleteNote(); onDeleted(); }}>{t('note.delete')}</button>}
         {dropping && <div className="note-sheet__drop" aria-hidden="true"><Paperclip /><span>{t('note.files.drop')}</span></div>}
         {fileToast && <div className="note-sheet__toast" role="status">
           {/* An Undo that goes while it holds the keyboard hands it to the button that adds files. */}
@@ -486,7 +495,7 @@ function NoteFileViewer({ file, onClose, onRemove }: { file: NoteFile; onClose: 
  * A parcel's private note, where its page shows it: the card (when there is a note), its sheet, the full view of its
  * photos and the Undo of what was removed. Who keeps it is the store's business: the account, the demo or the browser.
  */
-export function ParcelNote({ text, files, emailNote, toVerify = false, store, name, lock = 'note.private', textOnly = false, editing, onEditing, fallbackFocus, onBusy }: {
+export function ParcelNote({ text, files, emailNote, toVerify = false, store, draft, name, lock = 'note.private', textOnly = false, editing, onEditing, fallbackFocus, onBusy }: {
   text: string;
   files: readonly NoteFile[];
   /** What the shop's email said, shown at the top of the card while the store can remove it. */
@@ -497,6 +506,8 @@ export function ParcelNote({ text, files, emailNote, toVerify = false, store, na
    */
   toVerify?: boolean;
   store: NoteStore;
+  /** Keeps what is typed in the sheet until it is saved, should it close first. */
+  draft?: NoteDraft;
   /** The parcel's name, over the sheet's title. */
   name: string;
   /** Who can see the note, and where it is kept. */
@@ -563,6 +574,7 @@ export function ParcelNote({ text, files, emailNote, toVerify = false, store, na
       onEdit={() => onEditing(true)} onPhoto={(file) => void openPhoto(file)} onPdf={openPdf} />}
     {editing && <NoteSheet
       note={note}
+      unsaved={draft}
       name={name}
       lock={lock}
       textOnly={textOnly}

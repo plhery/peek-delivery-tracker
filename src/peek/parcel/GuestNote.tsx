@@ -3,6 +3,7 @@ import { ParcelNote, type NoteFile, type NoteStore } from '../../components/note
 import {
   addDeviceNoteFile, deviceNoteFileBlob, deviceNoteFilesOf, removeDeviceNoteFile, useAllDeviceNoteFiles, type DeviceNoteFile,
 } from '../noteFiles';
+import { GUEST, noteDraft } from '../../lib/noteDraft';
 import { noteParcel } from '../recents';
 
 /** Addresses this page makes for the device's files: one per file, let go with the file or the page. */
@@ -63,6 +64,7 @@ export function GuestNote({ linkId, name, text, editing, onEditing, fallbackFocu
     },
     removeFile: (id) => removeDeviceNoteFile(id),
   }), [linkId]);
-  return <ParcelNote text={text} files={files} store={store} name={name} lock="note.guestWeb"
+  const draft = useMemo(() => noteDraft(GUEST, linkId), [linkId]);
+  return <ParcelNote text={text} files={files} store={store} draft={draft} name={name} lock="note.guestWeb"
     editing={editing} onEditing={onEditing} fallbackFocus={fallbackFocus} />;
 }

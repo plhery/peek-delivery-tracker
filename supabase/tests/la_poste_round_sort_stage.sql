@@ -19,7 +19,8 @@ from (values
 insert into public.tracking_events (id, package_id, stage, description, occurred_at, created_at, provider_event_id, raw_data)
 select ('91300000-0000-0000-0000-' || lpad(id::text, 12, '0'))::uuid,
   ('91300000-0000-0000-0000-' || lpad(package::text, 12, '0'))::uuid, stage, description,
-  occurred::timestamptz, occurred::timestamptz + interval '5 minutes', provider || ':' || id,
+  -- Scan 11 is stored now: the queues list the scans of the last two days.
+  occurred::timestamptz, case when id = 11 then now() else occurred::timestamptz + interval '5 minutes' end, provider || ':' || id,
   jsonb_strip_nulls(jsonb_build_object('description', coalesce(raw_description, description),
     'provider_code', code, 'stage', declared, 'stage_source', source))
 from (values

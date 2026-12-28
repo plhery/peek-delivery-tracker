@@ -135,18 +135,58 @@ begin
 end;
 $$;
 
--- The app queue reads the scans stored in the last two days: one still waiting after that is past announcing.
+-- Both queues read the scans stored in the last two days: one still waiting after that is past announcing.
 insert into public.tracking_events (package_id, stage, description, occurred_at, created_at, provider_event_id, raw_data)
 values ('97000000-0000-0000-0000-000000000002', 'out_for_delivery', 'stored-long-ago', '2026-09-07T12:32:00Z',
   now() - interval '3 days', 'stored-long-ago', '{"time":"2026-09-07"}');
 do $$
+declare
+  queue text;
+  long_ago integer;
+  today integer;
 begin
-  if exists (select 1 from public.pending_native_push_notifications where description = 'stored-long-ago') then
-    raise exception 'The app queue lists a scan stored three days ago';
+  foreach queue in array array['pending_push_notifications', 'pending_native_push_notifications'] loop
+    execute format('select count(*) filter (where description = ''stored-long-ago''),
+      count(*) filter (where description <> ''stored-long-ago'') from public.%I where package_id = %L',
+      queue, '97000000-0000-0000-0000-000000000002') into long_ago, today;
+    if long_ago <> 0 then raise exception '% lists a scan stored three days ago', queue; end if;
+    if today <> 5 then raise exception '% lost the scans stored today: % of 5', queue, today; end if;
+  end loop;
+end;
+$$;
+
+-- A browser registered again while its notifications are on keeps the scans that wait for it, as a phone does. One
+-- that was off, or that another account registers, starts from now.
+reset role;
+insert into auth.users (id, email)
+values ('97000000-0000-0000-0000-000000000003', 'notification-times-2@example.invalid');
+set local role service_role;
+create function pg_temp.register(account uuid) returns timestamptz language sql as $$
+  insert into public.push_subscriptions (user_id, endpoint, p256dh, auth, subscribed_at, disabled_at, last_error)
+  values (account, 'https://fcm.googleapis.com/fcm/send/notification-times', 'new-key', 'new-auth', now(), null, null)
+  on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth,
+    subscribed_at = excluded.subscribed_at, disabled_at = excluded.disabled_at, last_error = excluded.last_error
+  returning subscribed_at;
+$$;
+do $$
+begin
+  update public.push_subscriptions set last_error = 'Push delivery failed'
+  where user_id = '97000000-0000-0000-0000-000000000001';
+  if pg_temp.register('97000000-0000-0000-0000-000000000001') <> '2000-01-01'::timestamptz then
+    raise exception 'A browser registered again started from now';
   end if;
-  if (select count(*) from public.pending_native_push_notifications
-      where package_id = '97000000-0000-0000-0000-000000000002') <> 5 then
-    raise exception 'The app queue lost the scans stored today';
+  if (select count(*) from public.pending_push_notifications where package_id = '97000000-0000-0000-0000-000000000002') <> 5
+      or not exists (select 1 from public.push_subscriptions where user_id = '97000000-0000-0000-0000-000000000001' and p256dh = 'new-key') then
+    raise exception 'A browser registered again lost the scans that waited for it';
+  end if;
+  update public.push_subscriptions set disabled_at = now() where user_id = '97000000-0000-0000-0000-000000000001';
+  if pg_temp.register('97000000-0000-0000-0000-000000000001') <> now() then
+    raise exception 'A browser turned on again is told of the scans from while it was off';
+  end if;
+  update public.push_subscriptions set subscribed_at = '2000-01-01'
+  where user_id = '97000000-0000-0000-0000-000000000001';
+  if pg_temp.register('97000000-0000-0000-0000-000000000003') <> now() then
+    raise exception 'A browser another account registered kept the first one''s date';
   end if;
 end;
 $$;

@@ -14,7 +14,7 @@ import { isParcelLinkId, ownerKeyHash } from '../../../../src/server/publicParce
 import { shopName } from '../../../../src/lib/shops';
 import { SupabaseError, type SupabaseServiceClient } from '../../../../src/server/supabase';
 import { isRecord } from '../../../../src/server/types';
-import { packageLabel, packageNote } from '../../../../src/server/validation';
+import { packageNote } from '../../../../src/server/validation';
 import type { ApiClaimParcelResult, ApiClaimParcelsResponse } from '../../../../src/generated/apiContract';
 
 export const dynamic = 'force-dynamic';
@@ -45,14 +45,16 @@ export const POST = apiRoute(async (context) => {
   }
   const requested = links.map((link) => {
     if (!isRecord(link) || typeof link.id !== 'string' || (link.key != null && typeof link.key !== 'string')
-      || (link.note != null && typeof link.note !== 'string')
+      || (link.label != null && typeof link.label !== 'string') || (link.note != null && typeof link.note !== 'string')
       || (link.muted != null && typeof link.muted !== 'boolean') || (link.archived != null && typeof link.archived !== 'boolean')) {
       throw new HttpError(400, 'Send a valid parcel link');
     }
     return {
       id: link.id,
       keyHash: ownerKeyHash(link.key),
-      label: packageLabel({ label: link.label ?? '' }),
+      // The apps cut a name at 80 characters as a reader counts them: in Thai or with emoji that is more than the
+      // 80 code points a name holds. It is cut again, never a refused claim: a refusal leaves every link behind.
+      label: [...(link.label ?? '').trim()].slice(0, 80).join('').trim(),
       // The note the parcel had on the device; its files follow once it is kept.
       note: packageNote(link.note ?? null),
       // Quiet or archived on the device: kept so, in the claim itself, unless the account had the parcel already.

@@ -97,6 +97,18 @@ it('keeps the note each parcel had on the device with it, its lines kept and the
   expect(decide.mock.calls[2]![3]).toBe(note);
 });
 
+it('cuts a name longer than the account holds and keeps every parcel', async () => {
+  const decide = vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
+  // 80 characters as the apps count them, two code points each.
+  const response = await claim({ links: [
+    { id: 'keptLink2345', key: ownerKey, label: 'กี'.repeat(80) },
+    { id: 'ownedLink234', key: ownerKey, label: ` ${'👟'.repeat(81)}` },
+    { id: 'namedShoe234', key: ownerKey, label: 'Sneakers' },
+  ] });
+  expect(response.status).toBe(200);
+  expect(decide.mock.calls.map((call) => call[2])).toEqual(['กี'.repeat(40), '👟'.repeat(80), 'Sneakers']);
+});
+
 it('keeps a parcel quiet or archived on the device so, in the claim itself', async () => {
   const decide = vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
   const response = await claim({ links: [
@@ -179,7 +191,6 @@ it.each([
   [{ links: ['keptLink2345'] }],
   [{ links: [{ id: 42 }] }],
   [{ links: [{ id: 'keptLink2345', key: 42 }] }],
-  [{ links: [{ id: 'keptLink2345', label: 'n'.repeat(81) }] }],
   [{ links: [{ id: 'keptLink2345', label: 42 }] }],
 ])('rejects %j before asking the database', async (body) => {
   const decide = vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink');

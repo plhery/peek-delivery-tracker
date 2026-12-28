@@ -10,9 +10,11 @@ import 'server-only';
  * subject that also says the parcel shipped, arrives today or the order was confirmed ("Shipped – delivered by DPD",
  * "Arriving today – delivered by DPD"), or that names the courier it was delivered to ("consegnato al corriere"). A
  * subject that says less than that is read as on its way: adding a delivered parcel costs less than missing one. A
- * post's notice may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …"), and a
- * carrier may thank the reader for collecting it ("Thanks for collecting your parcel") or name the collection as done
- * ("Retrait effectué: colis de …").
+ * post's notice may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …").
+ *
+ * A parcel its reader collected is there too: a carrier may thank them for it ("Thanks for collecting your parcel"),
+ * name it as done ("Retrait effectué: colis de …") or say it of the parcel ("Votre colis a été retiré"). The pickup point
+ * such a subject names is where it was collected, not where it waits.
  *
  * Those other words are read in the language the subject says "delivered" in, and the names of pickup networks and
  * points in any: a shop called "Oficina" or "Collection" in a German subject is no pickup point.
@@ -21,6 +23,8 @@ import 'server-only';
 interface Wording {
   /** The words that say the parcel arrived. */
   done: string;
+  /** The words that say the reader collected it, where the language has some that can't be a courier's collection from the sender. */
+  collected?: string;
   /** Words before them, in the same part of the subject, that make them a future, a promise or a failure. */
   before: string;
   /** Words after them, in the same part of the subject, that do the same. */
@@ -43,8 +47,9 @@ const HANDED_IN_CYRILLIC = String.raw`курьеру|перевозчику|тр
 
 const WORDINGS: Record<string, Wording> = {
   en: {
-    // A parcel the reader collected is there too; "has been collected" alone may be a courier's collection from the sender.
-    done: String.raw`delivered|delivery\s+(?:completed|successful)|thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected`,
+    done: String.raw`delivered|delivery\s+(?:completed|successful)`,
+    // "Has been collected" alone may be a courier's collection from the sender.
+    collected: String.raw`thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected`,
     before: String.raw`will|would|shall|should|could|can|cannot|may|might|must|to|be|being|not|never|yet|soon|almost|\p{L}+n['’]t|expected|estimated|scheduled|get|gets|getting|want|wants|choose|how`,
     after: String.raw`in\s+\d+\p{L}*|within|between|before|by\s+\d+\p{L}*|tomorrow|next|free|fast|quickly|(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day|to\s+(?:(?:the|our|your|a)\s+)?(?:couriers?|carriers?|(?:delivery|shipping)\s+(?:partner|company|service)|${CARRIERS})`,
     pickup: String.raw`ready\s+to\s+collect|collection|post\s+office|depot`,
@@ -58,8 +63,10 @@ const WORDINGS: Record<string, Wording> = {
     transit: String.raw`unterwegs|versandt|verschickt|versendet|in\s+zustellung|auf\s+dem\s+weg|bestellbestätigung|bestellung\s+bestätigt|kommt\s+(?:heute|morgen)`,
   },
   fr: {
-    done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)|retrait\s+effectu[ée]e?`,
-    before: String.raw`sera|seront|serait|va|vont|être|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
+    done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)`,
+    // "Retiré" of a parcel or an order alone: a listing or an item that was "retiré" is withdrawn.
+    collected: String.raw`retrait\s+effectu[ée]e?|(?<=(?<!\p{L})(?:colis|paquets?|envois?|commandes?)(?!\p{L}).*)retirée?s?(?!\s+(?:de\s+(?:la\s+)?vente|par\s+(?:(?:le|la|notre|un)\s+)?(?:transporteur|coursier|livreur|poste|${CARRIERS})))`,
+    before: String.raw`sera|seront|serait|va|vont|être|non|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
     after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?|(?:au|à\s+(?:la|notre|votre))\s+(?:transporteur|coursier|poste)|(?:à|chez)\s+${CARRIERS}`,
     pickup: String.raw`relais|consigne|bureau\s+de\s+poste|casier|point\s+colis`,
     transit: String.raw`expédiée?s?|en\s+cours\s+de\s+livraison|en\s+cours\s+d['’]acheminement|en\s+route|en\s+chemin|commande\s+confirmée|confirmation\s+de\s+(?:votre\s+)?commande|arrive(?:nt)?\s+(?:aujourd['’]hui|demain)|arrivera|arriveront`,
@@ -138,8 +145,12 @@ const PICKUP_NAMED = words(PICKUP_NAMES);
 /** Whether a text in any language names a pickup network, its lockers or a pickup point (`PICKUP_NAMES`): "Zugestellt an Amazon Locker". */
 export const namesPickupNetwork = (text: string): boolean => PICKUP_NAMED.test(text);
 
+/** Every place a subject says one of the words, each a word of the list as above. */
+const everyWord = (list: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${list})(?![\p{L}\p{N}])`, 'giu');
+
 const READ = Object.values(WORDINGS).map((wording) => ({
-  done: new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${wording.done})(?![\p{L}\p{N}])`, 'giu'),
+  done: everyWord(wording.done),
+  collected: wording.collected ? everyWord(wording.collected) : null,
   before: words(wording.before),
   after: words(wording.after),
   pickup: words(wording.pickup),
@@ -153,13 +164,16 @@ const MOST_SUBJECT_LENGTH = 300;
 
 export function deliveredSubject(subject: string): boolean {
   const text = subject.slice(0, MOST_SUBJECT_LENGTH);
+  const parts = text.split(PARTS);
+  const says = (list: RegExp, { before, after }: (typeof READ)[number]) => parts.some((part) => [...part.matchAll(list)].some((found) =>
+    !before.test(part.slice(0, found.index)) && !after.test(part.slice(found.index + found[0].length))));
+  if (READ.some((wording) => wording.collected && !wording.transit.test(text) && says(wording.collected, wording))) return true;
+
   const written = READ.filter(({ done }) => text.search(done) >= 0);
   if (PICKUP_NAMED.test(text) || written.some(({ pickup, transit }) => pickup.test(text) || transit.test(text))) return false;
   if (CHINESE.pickup.test(text) || CHINESE.transit.test(text)) return false;
-  return text.split(PARTS).some((part) => {
+  return written.some((wording) => says(wording.done, wording)) || parts.some((part) => {
     const chinese = CHINESE.done.exec(part);
-    if (chinese && !CHINESE.before.test(part.slice(0, chinese.index))) return true;
-    return written.some(({ done, before, after }) => [...part.matchAll(done)].some((found) =>
-      !before.test(part.slice(0, found.index)) && !after.test(part.slice(found.index + found[0].length))));
+    return chinese !== null && !CHINESE.before.test(part.slice(0, chinese.index));
   });
 }

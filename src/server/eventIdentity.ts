@@ -1911,7 +1911,7 @@ export function sharedScans(
     const copied = copyRows.filter((row) => scans.some((scan) => copies(scan, row)));
     for (const scan of scans) {
       const id = identity(scan);
-      if (!waiting.has(id) || shared.reused.has(id)) continue;
+      if (!waiting.has(id) || shared.reused.has(id) || shared.skipped.has(id)) continue;
       const fit = copied.filter((row) => copies(scan, row));
       const row = fit.find((candidate) => stageOf(candidate) === stageOf(scan)) ?? fit[0];
       if (!row) continue;

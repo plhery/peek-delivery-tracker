@@ -1844,6 +1844,21 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(kept.reused.size + kept.absorbed.size).toBe(0);
   });
 
+  it('lets one provider\'s copy with the town tell a carrier\'s bare scan and absorbs another provider\'s', () => {
+    const at = '2026-12-24T07:00:00.000Z';
+    const bare = scan('ups:arrived', at, 'Arrived at facility', 'in_transit');
+    const worded = { ...row('unknown:worded', at, 'Arrived at facility', 'in_transit'), location: 'Example Town', universal_provider: '17TRACK' };
+    const other = { ...worded, provider_event_id: 'unknown:other', description: 'Arrival', universal_provider: 'Ship24' };
+    for (const second of [other, { ...other, location: '' }]) {
+      for (const stored of [[worded, second], [second, worded]]) {
+        const shared = sharedScans([bare], stored);
+        expect(pairs(shared.skipped)).toEqual([['ups:arrived', 'unknown:worded']]);
+        expect([...shared.absorbed]).toEqual(['unknown:other']);
+        expect(shared.reused.size).toBe(0);
+      }
+    }
+  });
+
   it('stores a carrier\'s bare scan where the page leaves its fuller copy out beside another of the carrier\'s scans', () => {
     // The carrier tells the delivery and the signature in one second, the signature without its place.
     const at = '2026-12-24T10:15:40.000Z';

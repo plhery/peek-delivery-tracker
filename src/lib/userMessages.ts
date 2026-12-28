@@ -28,6 +28,8 @@ export function userErrorKey(error: unknown): MessageKey | null {
   const status = Number(value.status ?? value.statusCode);
   // The server down for maintenance is said calmly, wherever an action failed for it; no answer at all, as the line's fault.
   if (value.name === 'ServerDownError') return value.unanswered ? 'error.connection' : 'maintenance.short';
+  // Auth refuses a wrong or old sign-in code with a 403, which is no lapsed session.
+  if (code === 'otp_expired') return 'error.invalidCode';
   if (value.name === 'ApiAuthenticationError' || status === 401 || status === 403) return 'error.signIn';
   // The day's allowance lasts until tomorrow, not a moment.
   if ((status === 429 && value.scope === 'daily') || /allowance is used up/.test(message)) return 'error.allowanceUsed';
@@ -36,7 +38,7 @@ export function userErrorKey(error: unknown): MessageKey | null {
   }
   // Auth could not send its email, such as when the mail service's allowance is used up: the address is not at fault.
   if (/error sending .*email/.test(message)) return 'auth.sendUnavailable';
-  if (/otp_expired|invalid.*(?:code|token)|(?:code|token).*expired/.test(message + code)) return 'error.invalidCode';
+  if (/invalid.*\b(?:code|token)|\b(?:code|token).*expired/.test(message)) return 'error.invalidCode';
   if (/email.*(?:invalid|valid)|invalid.*email/.test(message)) return 'error.invalidEmail';
   if (/amazon shipping could not be checked/.test(message)) return 'add.amazonCheckUnavailable';
   if (/amazon logistics.*amazon account/.test(message)) return 'add.amazonAccount';

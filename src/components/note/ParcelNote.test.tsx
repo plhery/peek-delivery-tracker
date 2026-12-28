@@ -106,6 +106,40 @@ afterEach(() => {
 const line = (text: string) => (_: string, element: Element | null) =>
   element?.tagName === 'SPAN' && element.parentElement?.classList.contains('note-sheet__problem') === true && element.textContent === text;
 
+describe('a note changed elsewhere or typed on while it is saved', () => {
+  it('leaves what another window saved when the field is saved as it opened', async () => {
+    const user = userEvent.setup();
+    const calls = { saveText: vi.fn(async () => undefined) };
+    const store = { saveText: calls.saveText, addFile: vi.fn(), removeFile: vi.fn() } as unknown as NoteStore;
+    const onEditing = vi.fn();
+    const page = (text: string) => <ParcelNote text={text} files={[]} store={store} name="Kind of Blue" editing onEditing={onEditing} fallbackFocus={{ current: null }} />;
+    for (const opened of ['Ring twice', '']) {
+      const view = render(page(opened));
+      view.rerender(page('Leave it with Ann'));
+      await user.click(within(sheet()).getByRole('button', { name: 'Save note' }));
+      expect(calls.saveText).not.toHaveBeenCalled();
+      expect(screen.queryByText('Note deleted')).not.toBeInTheDocument();
+      view.unmount();
+    }
+    expect(onEditing).toHaveBeenCalledWith(false);
+  });
+
+  it('stays open with the words typed while it was saved', async () => {
+    const user = userEvent.setup();
+    let saved!: () => void;
+    const calls = setup({ text: 'Ring', editing: true, saveText: () => new Promise((resolve) => { saved = resolve; }) });
+    await user.type(field(), ' twice');
+    await user.click(within(sheet()).getByRole('button', { name: 'Save note' }));
+    await user.type(field(), ', then wait');
+    await act(async () => { saved(); });
+    expect(field()).toHaveValue('Ring twice, then wait');
+    await user.click(within(sheet()).getByRole('button', { name: 'Save note' }));
+    await act(async () => { saved(); });
+    expect(calls.saveText.mock.calls.map(([text]) => text)).toEqual(['Ring twice', 'Ring twice, then wait']);
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).not.toBeInTheDocument());
+  });
+});
+
 describe("a parcel's note on its page", () => {
   it('shows nothing without a note, and the card with its words, links and files when there is one', () => {
     setup();

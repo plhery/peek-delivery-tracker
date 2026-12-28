@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
@@ -50,4 +50,33 @@ it('puts the keyboard back on the name once it is saved or left as it was', asyn
   await user.keyboard(' for Ann{Enter}');
   expect(await screen.findByRole('button', { name: 'New sneakers for Ann' })).toHaveFocus();
   expect(onRename).toHaveBeenCalledWith('New sneakers for Ann');
+});
+
+it('leaves a name given elsewhere when the field is saved as it opened, and stays with what was typed while it was saved', async () => {
+  const user = userEvent.setup();
+  const onRename = vi.fn<(name: string) => void>();
+  let saved!: () => void;
+  let elsewhere!: (label: string) => void;
+  function Page() {
+    const [parcel, setParcel] = useState(() => testParcel({ id: 'package-1', label: 'New sneakers' }));
+    elsewhere = (label) => setParcel((current) => ({ ...current, label }));
+    return <ParcelDetail parcel={parcel} onBack={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()}
+      onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()}
+      onRename={(_parcel, label) => { onRename(label); return new Promise<void>((resolve) => { saved = () => { setParcel((current) => ({ ...current, label })); resolve(); }; }); }} />;
+  }
+  renderOnPeek(<Page />);
+  await user.click(name('New sneakers'));
+  act(() => elsewhere('Shoes for Ann'));
+  await user.keyboard('{Enter}');
+  expect(onRename).not.toHaveBeenCalled();
+  await user.click(name('Shoes for Ann'));
+  await user.keyboard(' and Ben{Enter}');
+  await user.keyboard(', blue');
+  await act(async () => { saved(); });
+  const field = screen.getByRole('textbox', { name: 'Parcel name' });
+  expect(field).toHaveValue('Shoes for Ann and Ben, blue');
+  await user.keyboard('{Enter}');
+  await act(async () => { saved(); });
+  expect(onRename.mock.calls.map(([label]) => label)).toEqual(['Shoes for Ann and Ben', 'Shoes for Ann and Ben, blue']);
+  expect(await screen.findByRole('button', { name: 'Shoes for Ann and Ben, blue' })).toHaveFocus();
 });

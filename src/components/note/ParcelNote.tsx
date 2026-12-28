@@ -285,6 +285,8 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
   const chooser = useRef<HTMLInputElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
   const [draft, setDraft] = useState(note.text);
+  // The words the field holds unchanged: those it opened with, then those it saved.
+  const [kept, setKept] = useState(note.text);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [dropping, setDropping] = useState(false);
@@ -311,12 +313,18 @@ function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved,
 
   async function save() {
     if (saving) return;
+    // Nothing was written here: what another window or device saved meanwhile stays.
+    if (draft.trim() === kept.trim()) { onSaved(); return; }
     setSaving(true);
     setFailed(false);
     try {
       const result = await note.saveText(draft);
       if (result === 'deleted') onDeleted();
-      else onSaved();
+      // Words typed while it was saved are not saved yet: the sheet stays with them.
+      else if (field.current && field.current.value !== draft) {
+        setKept(draft);
+        setSaving(false);
+      } else onSaved();
     } catch {
       setFailed(true);
       setSaving(false);

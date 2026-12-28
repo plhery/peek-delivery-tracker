@@ -370,6 +370,9 @@ export function ParcelDetail({
   // What the button that opened it says, where it asks for a detail rather than another carrier.
   const [carrierSheetAsked, setCarrierSheetAsked] = useState<MessageKey>();
   const [title, setTitle] = useState(parcel.label);
+  // The name the field holds unchanged: the one it opened with, then the one it saved.
+  const [keptTitle, setKeptTitle] = useState(parcel.label);
+  const titleField = useRef<HTMLInputElement>(null);
   const [savingTitle, setSavingTitle] = useState(false);
   const [titleError, setTitleError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -485,6 +488,7 @@ export function ParcelDetail({
 
   function beginTitleEdit() {
     setTitle(parcel.label);
+    setKeptTitle(parcel.label);
     setTitleError(null);
     setEditingTitle(true);
   }
@@ -498,7 +502,8 @@ export function ParcelDetail({
     event.preventDefault();
     if (savingTitle) return;
     const nextTitle = title.trim();
-    if (nextTitle === parcel.label) {
+    // As the field opened with it: a name another window or device gave meanwhile stays.
+    if (nextTitle === parcel.label || nextTitle === keptTitle) {
       cancelTitleEdit();
       return;
     }
@@ -506,7 +511,9 @@ export function ParcelDetail({
     setTitleError(null);
     try {
       await onRename(parcel, nextTitle);
-      setEditingTitle(false);
+      // What was typed while it was saved is not saved yet: the field stays with it.
+      if (titleField.current && titleField.current.value !== title) setKeptTitle(nextTitle);
+      else setEditingTitle(false);
     } catch (error) {
       setTitleError(userErrorMessage(error, t, 'detail.renameFailed'));
     } finally {
@@ -889,6 +896,7 @@ export function ParcelDetail({
           <form className="detail__title-form" data-escape="own" onSubmit={handleTitleSubmit}
             onKeyDown={(event) => { if (event.key === 'Escape' && !savingTitle) cancelTitleEdit(); }}>
             <input
+              ref={titleField}
               className="detail__title-input"
               type="text"
               aria-label={t('detail.titleAria')}

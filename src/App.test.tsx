@@ -263,6 +263,39 @@ describe('App', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  it('opens the archive while a search or a filter finds something in it, then leaves it as it was', async () => {
+    const counted = vi.spyOn(await import('./lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const repo = createDemoRepo(window.localStorage);
+    const coffee = (await repo.list()).find((parcel) => parcel.label.startsWith('Coffee beans'))!;
+    await repo.remove(coffee.id);
+    const user = userEvent.setup();
+    renderApp(repo);
+    const archive = (await screen.findByRole('region', { name: 'Archived' })).querySelector('details')!;
+    expect(archive.open).toBe(false);
+    await user.click(screen.getByRole('button', { name: 'Search parcels' }));
+    const search = screen.getByRole('searchbox', { name: 'Search parcels' });
+    await user.type(search, 'coffee');
+    expect(archive.open).toBe(true);
+    expect(within(archive).getByText('Coffee', { selector: 'mark' })).toBeVisible();
+    expect(counted).not.toHaveBeenCalledWith('archive-open');
+    await user.clear(search);
+    expect(archive.open).toBe(false);
+    // The reader's own press opens it, counted once, and a search in between leaves it open.
+    await user.click(archive.querySelector('summary')!);
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('archive-open'));
+    await user.type(search, 'coffee');
+    await user.clear(search);
+    expect(archive.open).toBe(true);
+    expect(counted.mock.calls.filter(([name]) => name === 'archive-open')).toHaveLength(1);
+    // Closed by hand during a search, it is open again in the whole list, as the reader left it there.
+    await user.type(search, 'coffee');
+    await user.click(archive.querySelector('summary')!);
+    expect(archive.open).toBe(false);
+    await user.clear(search);
+    expect(archive.open).toBe(true);
+  });
+
   it('keeps keyboard focus in the carrier sheet and restores it to the detail dialog', async () => {
     const user = userEvent.setup();
     renderApp();

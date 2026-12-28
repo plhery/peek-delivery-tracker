@@ -216,6 +216,7 @@ export default function App({
   const [sort, setSort] = useState<ParcelSort>(DEFAULT_PARCEL_SORT);
   const [viewControlsOpen, setViewControlsOpen] = useState(false);
   const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
+  const [archiveOpen, setArchiveOpen] = useState(false);
   const searchToggle = useRef<HTMLButtonElement>(null);
   const filtersToggle = useRef<HTMLButtonElement>(null);
   const searchShell = useRef<HTMLDivElement>(null);
@@ -465,6 +466,11 @@ export default function App({
   const searched = query.trim().length > 0;
   const filtered = statusFilter !== 'all' || carrierFilter !== '' || sort !== DEFAULT_PARCEL_SORT;
   const hasCustomView = searched || filtered;
+  // A browser opens and closes the archive by itself on a press: each view starts with it as that view wants it.
+  const archiveShelf = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (archiveShelf.current) archiveShelf.current.open = hasCustomView || archiveOpen;
+  }, [hasCustomView, archiveOpen]);
   // A parcel delivered since the list was last shown keeps its place until its card leaves for the past deliveries,
   // even one delivered while the list was out of view, but for the demo's.
   const delivered = useDeliveredHold(parcels, tab === 'deliveries' && !loading && !openParcel && !adding && !hasCustomView, deliveriesPage,
@@ -916,7 +922,13 @@ export default function App({
             className="parcel-section archived-section"
             aria-labelledby="archived-parcels-title"
           >
-            <details onToggle={(event) => { if (event.currentTarget.open) trackAction('archive-open'); }}>
+            {/* A search or a filter shows the archived parcels it finds; without one, the archive is as the reader left it. */}
+            <details ref={archiveShelf} open={hasCustomView || archiveOpen} onToggle={(event) => {
+              const { open } = event.currentTarget;
+              if (hasCustomView || open === archiveOpen) return;
+              setArchiveOpen(open);
+              if (open) trackAction('archive-open');
+            }}>
               <summary>
                 <Icon name="archive" /><span id="archived-parcels-title">{t('app.archived')}</span>
                 <span className="archived-section__count">{archivedCount}</span>

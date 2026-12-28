@@ -427,6 +427,14 @@ describe('what the database enforces', () => {
       added: ['swiss-post: dpdPostcode once the parcel waits, validator swissPostcode, optional, pattern ^[0-9]{4}$'],
       removed: [],
     }]);
+
+    const replaced = release();
+    replaced.catalog.dpd.tracking.requirements = [{ ...postcode, replacedByUrl: 'exampleShopUrl' }];
+    assert.deepEqual(changesBetween(release(), replaced), [{
+      facet: 'inputs',
+      added: ['dpd: dpdPostcode, validator swissPostcode, required, pattern ^[0-9]{4}$, or its link exampleShopUrl'],
+      removed: ['dpd: dpdPostcode, validator swissPostcode, required, pattern ^[0-9]{4}$'],
+    }]);
   });
 
   it('reports stages and providers the database has never seen', () => {

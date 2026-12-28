@@ -328,6 +328,8 @@ function inputFacet(carrier, requirement, once = '') {
     requirement.optional ? 'optional' : 'required',
     ...(requirement.whenTrackingNumber ? [`for numbers matching ${requirement.whenTrackingNumber}`] : []),
     ...(requirement.pattern ? [`pattern ${requirement.pattern}`] : []),
+    // A link of the carrier's own that is kept in the input's place: the database takes it for that carrier too.
+    ...(requirement.replacedByUrl ? [`or its link ${requirement.replacedByUrl}`] : []),
   ].join(', ');
 }
 
@@ -404,6 +406,8 @@ export const INPUT_FIXTURES = [
   { carrier: 'maersk-ecommerce', number: 'TEST0001AB', link: 'https://www.trackyourparcel.eu/index.php?KC=Test-0001ab&AN=TESTSHOP01&utm_source=email' },
   { carrier: 'maersk-ecommerce', number: 'TEST0001AB', link: 'https://trackyourparcel.eu/?an=TESTSHOP01&kc=Test-0001ab&hash=0123456789abcdef0123456789abcdef01234567' },
   { carrier: 'maersk-ecommerce', number: 'TYPTESA00000001', link: 'https://www.trackyourparcel.eu/?country=GBR&postcode=zz99+9zz&orderref=TYPTESA00000001' },
+  { carrier: 'mondial-relay', number: '12345678', link: 'https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678&codeMarque=ZZ&utm_source=email' },
+  { carrier: 'mondial-relay', number: '12345678', link: 'https://www.mondialrelay.com/public/permanent/tracking.aspx?ens=ZZTEST11&exp=12345678&language=fr' },
   { carrier: 'mondial-relay', number: '12345678', postcode: 'f-75001' },
   { carrier: 'mondial-relay', number: '12345678', postcode: '1000' },
   { carrier: 'dpd', number: '05212345678901', postcode: 'sw1a 1aa' },

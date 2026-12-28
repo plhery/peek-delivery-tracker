@@ -4934,7 +4934,7 @@ export class TrackingSyncService {
         }
         // A parcel collected from its pickup point keeps the point once the carrier stops naming it.
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),
-          fetched.correction?.carrier ?? carrierId, [...stored, ...events]);
+          fetched.correction?.carrier ?? carrierId, stored, events);
         if (collectedAt) carrierData.pickup_point = collectedAt;
         // The last day to collect it, which the apps show and Peek reminds its reader of (collectBy.ts).
         const lastDay = lastDayKept(parcel, carrierData, String(values.current_stage ?? previousStage),

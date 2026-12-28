@@ -15435,6 +15435,50 @@ describe('the pickup point a parcel was collected from', () => {
     expect(checks.map((check) => (check.carrier_data as JsonObject).collect_by)).toEqual(['2026-10-16', '2026-10-19', '2026-10-19']);
   });
 
+  it('keeps it while a provider answers for the carrier in the same wait, and once collected after that', async () => {
+    const relayed = { tracking_provider: 'Ship24' };
+    const { point, checks } = await follow({ id: 'relayed', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('ready_for_pickup', [arrived, waiting, reminder], relayed),
+      answer('delivered', [arrived, waiting, reminder, collected]));
+    expect(checks.map((check) => check.current_stage)).toEqual(['ready_for_pickup', 'ready_for_pickup', 'delivered']);
+    expect([point(1), point(2)]).toEqual([POINT, POINT]);
+
+    // The carrier itself still has it wait and names no point any more; a provider has it move on.
+    const unnamed = await follow({ id: 'unnamed', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('ready_for_pickup', [arrived, waiting, reminder]));
+    expect(unnamed.point(1)).toBeUndefined();
+    const moved = await follow({ id: 'moved-on', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('in_transit', [arrived, waiting, scan('2026-10-04T09:00:00Z', 'in_transit', 'Left the pickup point')], relayed));
+    expect(moved.point(1)).toBeUndefined();
+  });
+
+  it('drops it when a provider has the parcel leave and wait again since the carrier named it', async () => {
+    const again = scan('2026-10-04T15:00:00Z', 'ready_for_pickup', 'Ready for pickup');
+    for (const stage of ['in_transit', 'out_for_delivery', 'returned']) {
+      const { checks, point } = await follow({ id: `left-${stage}`, carrier: 'la-poste' },
+        answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+        answer('ready_for_pickup', [arrived, waiting, scan('2026-10-04T09:00:00Z', stage), again], { tracking_provider: 'Ship24' }));
+      expect(checks[1].current_stage).toBe('ready_for_pickup');
+      expect(point(1)).toBeUndefined();
+    }
+    // The move may go untold: the place it waits in then says so, unless it is the first one in other letters.
+    const there = { ...waiting, location: 'Sampleville' };
+    for (const [location, kept] of [['Othertown', undefined], ['SAMPLEVILLE 9999', POINT]] as const) {
+      const { point } = await follow({ id: `elsewhere-${location}`, carrier: 'la-poste' },
+        answer('ready_for_pickup', [arrived, there], { pickup_point: POINT }),
+        answer('ready_for_pickup', [arrived, there, { ...again, location }], { tracking_provider: 'Ship24' }));
+      expect(point(1)).toBe(kept);
+    }
+    // The carrier answering beside the provider says itself whether the parcel has a point.
+    const beside = await follow({ id: 'beside', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT }),
+      answer('ready_for_pickup', [arrived, waiting, reminder], { tracking_provider: 'Ship24', carrier_answered: true }));
+    expect(beside.point(1)).toBeUndefined();
+  });
+
   it('takes a point the carrier names later instead', async () => {
     const moved = scan('2026-10-03T10:00:00Z', 'ready_for_pickup', 'Moved to another pickup point');
     const { point } = await follow({ id: 'moved', carrier: 'la-poste' },

@@ -2668,5 +2668,7 @@
 {"input":"Chronopost France tracking number: 00161403845251","trackingNumber":"00161403845251","carrier":"chronopost","confidence":"high","candidates":["chronopost"],"source":"text"},
 {"input":"Poste Italiane Italy tracking number: 000300341374","trackingNumber":"000300341374","carrier":"poste-italiane","confidence":"high","candidates":["poste-italiane"],"source":"text"},
 {"input":"GLS Belgium: 12345678901","trackingNumber":"12345678901","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch","gls-fr","gls-at","gls-pl"],"source":"text"},
-{"input":"CTT Spain: 12345678901","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"}
+{"input":"CTT Spain: 12345678901","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
+{"input":"AB12–CD34","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none","gap":"dashes and full-width digits"},
+{"input":"１２３４-ab12","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none","gap":"dashes and full-width digits"}
 ]

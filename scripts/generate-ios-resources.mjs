@@ -72,10 +72,11 @@ function worldDetailPack() {
 
 // Synthetic numbers with hyphens in the shapes that carriers' trackers need whole (a Tiui folio, a JRS Express
 // reference, the order references of IQ Fulfillment, ZMC Express, Pošta bez hranic and the NextSLS forwarders),
-// with spaces, dashes, case and length around them.
+// with spaces, case and length around them. Not with an en dash or full-width digits, which the scraper reads as plain
+// ones from 0.1942.0 on: that gap of the apps is listed with the parser's inputs, below.
 const HYPHENATED_INPUTS = [
-  '12-345-678901', ' 12 - 345-678901 ', '1234567-89', '000-12', 'ab12cd-1', 'AB12–CD34', '1234-ab12', '--ab12--cd--',
-  'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
+  '12-345-678901', ' 12 - 345-678901 ', '1234567-89', '000-12', 'ab12cd-1', '1234-ab12', '--ab12--cd--',
+  'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP',
   `1-${'2'.repeat(63)}`,
 ];
 // Synthetic typing slips that the scraper's normalizeTrackingNumber repairs: a number pasted twice (but not one character
@@ -279,6 +280,9 @@ const APP_PARSE_INPUTS = [
   'Poste Italiane Italy tracking number: 000300341374',
   'GLS Belgium: 12345678901',
   'CTT Spain: 12345678901',
+  // A number copied with an en dash or full-width digits.
+  'AB12–CD34',
+  '１２３４-ab12',
 ];
 
 // What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by

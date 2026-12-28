@@ -1,5 +1,9 @@
 {
   "letter slips": [
     "Parcel reference: XDOFR9999999999980HD"
+  ],
+  "dashes and full-width digits": [
+    "AB12–CD34",
+    "１２３４-ab12"
   ]
 }

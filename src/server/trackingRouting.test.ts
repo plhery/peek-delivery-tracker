@@ -1591,6 +1591,60 @@ describe('persistent tracking routing', () => {
         expect(await repeated(async () => { throw new NoHistoryError('Yusuda'); })).toEqual([['yusuda'], [], [], []]);
       });
 
+      it('looks a parcel booked without a scan up again a day apart, three times in all, and files it once it moves', async () => {
+        const listed = async () => { throw new NoHistoryError('Yusuda', 'No scan yet', { reason: 'listed' }); };
+        const planned = async () => { throw new NoHistoryError('Yusuda', 'No scan yet', { reason: 'written_ahead', writtenAhead: ['2026-09-10T19:00:00+08:00'] }); };
+        // A row that says no more than that it waits for the parcel.
+        const pending = async (): Promise<RoutedResult> => ({ ...directValue('yusuda'), result: { status: 'pending', current_stage: 'pending', last_update: null,
+          events: [{ time: '2026-09-10T08:07:41Z', description: 'Waiting for the parcel', stage: 'pending' }] } });
+        for (const direct of [listed, planned, pending]) {
+          let routing: JsonObject | undefined;
+          const lookups: number[] = [];
+          for (const hour of [0, 2, 23, 24, 30, 47, 49, 80, 200]) {
+            const run = await check({ yusuda: yes }, { routing, hour, direct });
+            expect(run).toMatchObject({ asked: hour ? [] : ['yusuda', 'ydh'], filed: undefined });
+            if (run.lookedUp.length) lookups.push(hour);
+            routing = run.routing;
+          }
+          expect(lookups).toEqual([0, 24, 49]);
+          // Handed over meanwhile, it is filed at the next of them.
+          const first = await check({ yusuda: yes }, { direct });
+          expect(await check({}, { routing: first.routing, hour: 24 })).toMatchObject({ asked: [], lookedUp: ['yusuda'], filed: 'yusuda' });
+        }
+      });
+
+      it('files a parcel whose label its forwarder shows at once', async () => {
+        const label = async (): Promise<RoutedResult> => ({ ...directValue('yusuda'), result: { status: 'pending', current_stage: 'registered',
+          last_update: '2026-09-10T08:07:41Z', events: [{ time: '2026-09-10T08:07:41Z', description: 'Order created', stage: 'registered' }] } });
+        expect(await check({ yusuda: yes }, { direct: label })).toMatchObject({ lookedUp: ['yusuda'], filed: 'yusuda' });
+      });
+
+      it('asks no more once the booking is gone, and an hour later once its lookup failed', async () => {
+        const booked = await check({ yusuda: yes }, { direct: async () => { throw new NoHistoryError('Yusuda', 'No scan yet', { reason: 'listed' }); } });
+        const gone = await check({}, { routing: booked.routing, hour: 24, direct: async () => { throw new NotFoundError('Yusuda'); } });
+        expect(gone.lookedUp).toEqual(['yusuda']);
+        expect((await check({}, { routing: gone.routing, hour: 80 })).lookedUp).toEqual([]);
+        const failed = await check({}, { routing: booked.routing, hour: 24, direct: async () => { throw new TransportError('Yusuda', 'Connection reset'); } });
+        expect((await check({}, { routing: failed.routing, hour: 26 })).lookedUp).toEqual(['yusuda']);
+        // Our own pacing refused the lookup: it was not asked.
+        const paced = await check({}, { routing: booked.routing, hour: 24,
+          direct: async () => { throw new RateLimitedError('Yusuda', 60_000, undefined, { reason: 'self_paced' }); } });
+        expect(paced.routing.letter_asks).toMatchObject({ carriers: { yusuda: { asks: 1 } } });
+        expect((await check({}, { routing: paced.routing, hour: 26 })).lookedUp).toEqual(['yusuda']);
+      });
+
+      it('asks no more about a parcel its forwarder has scans of that file nothing', async () => {
+        const booked = await check({ yusuda: yes }, { direct: async () => { throw new NoHistoryError('Yusuda', 'No scan yet', { reason: 'listed' }); } });
+        const scanned = (time: string, stage?: 'in_transit') => async (): Promise<RoutedResult> => ({ ...directValue('yusuda'), result: { status: stage ?? 'unknown',
+          last_update: time, events: [{ time, description: 'Sample status note', ...(stage ? { stage } : {}) }] } });
+        // Words no stage is known for, and an older parcel's.
+        for (const direct of [scanned('2026-09-10T08:07:41Z'), scanned('2026-01-05T08:07:41Z', 'in_transit')]) {
+          const run = await check({}, { routing: booked.routing, hour: 24, direct });
+          expect(run).toMatchObject({ lookedUp: ['yusuda'], filed: undefined });
+          expect((await check({}, { routing: run.routing, hour: 80 })).lookedUp).toEqual([]);
+        }
+      });
+
       it('sets aside an older shipment under the waybill', async () => {
         const first = await check({ yusuda: async () => ({ known: true, lastActivityAt: '2026-01-05T08:00:00Z' }) });
         expect(first).toMatchObject({ lookedUp: [], filed: undefined });

@@ -1899,6 +1899,8 @@ export class TrackingRouter {
     // and those whose probe failed on the way (a rate limit, a challenge): no answer about the number.
     const heldDirect = new Set<string>();
     const unsettledDirect = new Set<string>();
+    // The carriers a probe found holding the number without a scan yet: listed, or its label or a pending row alone.
+    const bookedDirect = new Set<string>();
     // Carriers our own pacing refused before any request (`self_paced`): asked, but nobody contacted.
     const pacedDirect = new Set<string>();
     // When a carrier the parcel is not filed under may next be asked about its number, as epoch milliseconds: once its
@@ -2153,6 +2155,7 @@ export class TrackingRouter {
         const notYet = probe || (candidate && progressed) ? ['pending', 'unknown', 'registered'] : ['pending', 'unknown'];
         const moved = [value.result.status, value.result.current_stage, ...(value.result.events ?? []).map((event) => event.stage)]
           .some((stage) => stage && !notYet.includes(stage));
+        if (probe && !moved && (value.result.events ?? []).every(({ stage }) => stage === 'pending' || stage === 'registered')) bookedDirect.add(carrier);
         const confirm = () => {
           // The carrier's own answer for this very number, the first time: count
           // the rules whose failed check digit kept it out of detection's
@@ -2309,6 +2312,7 @@ export class TrackingRouter {
         // A probe asks only a carrier that knows the number: wanting an input, it holds the parcel behind it.
         if (probe && failure.kind === 'input_required') heldDirect.add(carrier);
         if (probe && SERVICE_FAILURES.includes(failure.kind)) unsettledDirect.add(carrier);
+        if (probe && failure.listed) bookedDirect.add(carrier);
         // The carrier does not issue this number (a failed check digit): a
         // provider's name for it, saved by an older check, stops being asked.
         if (carrierErrorKind(error) === 'invalid_input' && state.discovered_carrier === carrier) delete state.discovered_carrier;
@@ -2786,7 +2790,8 @@ export class TrackingRouter {
           if (kept === undefined) delete state[key]; else state[key] = kept;
         }
         if (contacted && recalled.has(outcome.carrier)) guess.carriers[outcome.carrier]!.asks++;
-        if (contacted && !unsettledDirect.has(outcome.carrier)) guess.closed = true;
+        if (bookedDirect.has(outcome.carrier)) guess.booked = true;
+        else if (contacted && !unsettledDirect.has(outcome.carrier)) guess.closed = true;
       }
       // A carrier that knows the number but needs the user's input (GLS's
       // postcode) is offered to the user instead, as is one whose lookup found

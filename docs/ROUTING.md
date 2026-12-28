@@ -1387,10 +1387,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   that gave no answer, or whose lookup of the parcel it alone knows failed, is asked again at
   the parcel's usual checks, an hour apart at least and three times in all; the others'
   answers wait for it. An answer without history counts as none, unless it says that it holds
-  the waybill. What the lookup answers ends the asks, even when it files nothing: a waybill
-  booked but not yet scanned is not asked about again. These are guesses: they bring no check
-  forward, a release's included, a provider naming one gives no lead to follow, and no page or
-  carrier choice names them.
+  the waybill. A parcel booked with it but not scanned yet is looked up again a day apart at
+  least, inside the same three asks. Whatever else the lookup answers ends the asks, even when
+  it files nothing. These are guesses: they bring no check forward, a release's included, a
+  provider naming one gives no lead to follow, and no page or carrier choice names them.
 - **After a scraper release.** A parcel keeps a digest of the catalog that last routed it
   (`routing.rules`: the scraper release, each carrier's detection rules, names, whether it
   has an adapter of its own and whether that adapter's clocks are local), so every release

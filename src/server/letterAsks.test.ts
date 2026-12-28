@@ -29,6 +29,17 @@ it('asks none once the parcel of the only one that knows its own was set aside',
   expect(letterAsksDue(['yusuda', 'ydh'], { number: 'YD9999999970YQ', asked_at: '2026-09-01T10:00:00Z', closed: true, carriers: { yusuda: known } }, now)).toBe(false);
 });
 
+it('leaves a day between two lookups of a parcel booked without a scan', () => {
+  const booked = (asks: number, asked_at: string) => letterAsksDue(['yusuda', 'ydh'],
+    { number: 'YD9999999970YQ', asked_at, booked: true, carriers: { yusuda: { ...known, asks }, ydh: unknown } }, now);
+  expect(booked(1, '2026-09-09T12:00:01Z')).toBe(false);
+  expect(booked(1, '2026-09-09T12:00:00Z')).toBe(true);
+  expect(booked(2, '2026-09-09T12:00:00Z')).toBe(true);
+  expect(booked(3, '2026-09-01T12:00:00Z')).toBe(false);
+  // Nor beside a carrier a release added.
+  expect(due({ yusuda: { ...known, asks: 3 } })).toBe(false);
+});
+
 it('leaves an hour between two asks', () => {
   expect(due({ yusuda: known, ydh: { asks: 1 } }, '2026-09-10T11:00:01Z')).toBe(false);
   expect(due({ yusuda: known, ydh: { asks: 1 } }, '2026-09-10T11:00:00Z')).toBe(true);

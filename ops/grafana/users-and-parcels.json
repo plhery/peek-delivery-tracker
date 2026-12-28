@@ -11861,6 +11861,80 @@
     },
     {
       "type": "table",
+      "id": 1950,
+      "title": "The browser check on the website's front door: the wait, per week",
+      "description": "Web sessions whose number waited for the browser check, each week (from Monday, UTC). Told: after five seconds, or at once under a check that is shown, the front door says that the browser is being checked. Looked a parcel up after: a lookup later in the same session didn't fail. A session counts once per week. From Umami's door-verification-wait events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 753,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\ntold as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, min(e.created_at) as at\n  from website_event e\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'door-verification-wait'\n  group by 1, 2\n), ended as (\n  select t.week, exists (\n    select 1 from website_event l\n    where l.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and l.session_id = t.session_id and l.created_at >= t.at\n      and l.event_name in ('parcel-lookup', 'parcel-link-choose-carrier', 'parcel-lookup-existing')\n      and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success') <> 'error') as got_in\n  from told t\n)\nselect week as \"Week\", count(*) as \"Told that the browser is checked\",\n  count(*) filter (where got_in) as \"Looked a parcel up after\",\n  round(100.0 * count(*) filter (where got_in) / count(*), 1) as \"Share\"\nfrom ended group by week order by week desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
       "id": 193,
       "title": "How an opened Add ends, per week",
       "description": "Sessions that opened Add each week (from Monday, UTC), with an account on the web and in the apps, and without one in the apps: how many added a parcel or an order after it, how many tried and saw only failures, and how many closed it without trying. Without an account only from the app versions that count it. From Umami's add-parcel views and its parcel-add, parcel-lookup, order-number and order-add events.",

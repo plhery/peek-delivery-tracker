@@ -45,7 +45,7 @@ import { countdown } from './lookup/resting';
 import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
-import { canVerifyLookup, getLookupProof, LookupVerificationError } from './lookup/verification';
+import { canVerifyLookup, LookupVerificationError, watchLookupProof } from './lookup/verification';
 import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { askedAdd, onAskedAdd, takeAskedAdd } from './askedAdd';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
@@ -178,6 +178,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // The text is to be looked up as soon as it can be read: a carrier's page handed it over, or it was tracked before then.
   const pending = useDoorWaits();
   const [picking, setPicking] = useState(false);
+  // The number waits for the browser's check, long enough to say so.
+  const [verifying, setVerifying] = useState(false);
   // Each carrier chosen, in the picker or by a parcel's page, leads to the field it asks for (below).
   const [led, setLed] = useState(0);
   const hero = useRef<HTMLElement>(null);
@@ -384,7 +386,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     setLinked(text);
     // Robots and assistants open these addresses too: how the browser check the field just started ends tells them from people.
     if (link.address && canVerifyLookup()) {
-      void getLookupProof().then((proof) => { if (proof) trackAction('track-link-check', 'success', 'door', 'address'); }, (error: unknown) => {
+      void watchLookupProof().then((proof) => { if (proof) trackAction('track-link-check', 'success', 'door', 'address'); }, (error: unknown) => {
         const reason = error instanceof LookupVerificationError ? error.reason : 'other';
         if (reason !== 'other') trackAction('track-link-check', 'error', 'door', reason);
       });
@@ -482,7 +484,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     : found.several.length ? t('door.several.track')
       : found.onDevice ? t('link.open')
         : choosingCarrier && carrier && state.carrier !== 'auto' ? t('door.ambiguous.track', { carrier: carrier.name })
-          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' || state.trouble?.kind === 'unanswered' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
+          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' || state.trouble?.kind === 'unanswered' || state.trouble?.kind === 'verification' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
   // On a phone the button stands at the foot of the screen once there is something to track.
   const idle = !written || busy || found.need === 'number' || found.need === 'order' || found.need === 'code' || found.need === 'account';
   const invalid = found.nothing || Boolean(found.typo) || (state.trouble?.kind === 'validation' && !found.fields.length);
@@ -576,11 +578,11 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             <div className="door-says">
               {firstVisit && !written && !app && <SampleLine beat={beat} />}
               {/* An empty field's feedback is this box with nothing said, which the server draws too. */}
-              {works ? <works.LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor}
+              {works ? <works.LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} verifying={verifying} pointer={pointer} onUnlock={unlockFor}
                 onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} />
                 : <div className="door-feedback"><div className="door-said" aria-live="polite" aria-busy={false} /></div>}
               {shopLink.applies && <DoorShopLink reading={shopLink.reading} signedIn={Boolean(mine)} onWait={waitForShop} />}
-              <LookupVerification active={touched} />
+              <LookupVerification active={touched} onWait={setVerifying} />
             </div>
           </form>
           <p className="sr-only" role="status">{mayWait && <span className={unlessWaiting.trim() || undefined}>{t('door.opening')}</span>}</p>

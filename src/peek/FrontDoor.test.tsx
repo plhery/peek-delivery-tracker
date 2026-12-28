@@ -37,6 +37,7 @@ import { servingGuides } from '../test/guidePages';
 import { PLAIN_SITE, type Site } from '../lib/site';
 import { SiteProvider } from '../SiteContext';
 import type { ReactNode } from 'react';
+import type { mountLookupVerification } from './lookup/verification';
 
 const mocks = vi.hoisted(() => ({ lookup: vi.fn(), change: vi.fn(), detect: vi.fn(), read: vi.fn(), forget: vi.fn(), sample: vi.fn() }));
 vi.mock('./links', async (original) => ({
@@ -834,12 +835,50 @@ describe('FrontDoor', () => {
   it.each([
     ['script', 'A blocker or your network stopped the check: allow challenges.cloudflare.com or try another network'],
     ['widget-600010', 'The check didn’t recognize this browser: turn off any VPN or privacy extension'],
-    ['timeout', 'Verification couldn’t finish. Complete the check if it appears'],
+    ['timeout', 'The check couldn’t finish. Try again.'],
   ] as const)('says what a reader can do about a failed browser check: %s', async (reason, advice) => {
     mocks.lookup.mockRejectedValueOnce(new LookupVerificationError(reason));
     const { user, field } = door();
     await user.type(field, `${UPS}{Enter}`);
     expect(await screen.findByRole('alert')).toHaveTextContent(advice);
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
+  });
+
+  describe('while the browser is checked', () => {
+    type Told = Required<NonNullable<Parameters<typeof mountLookupVerification>[2]>>;
+    const checks = async () => {
+      const verification = await import('./lookup/verification');
+      const mounted = vi.spyOn(verification, 'mountLookupVerification');
+      onTestFinished(() => mounted.mockRestore());
+      return () => mounted.mock.lastCall![2] as Told;
+    };
+
+    it('says so to a number that has waited long for it, and stops once it is checked', async () => {
+      const told = await checks();
+      let answer!: (value: ParcelLookup) => void;
+      mocks.lookup.mockReturnValueOnce(new Promise<ParcelLookup>((resolve) => { answer = resolve; }));
+      const { user, field } = door();
+      await user.type(field, `${UPS}{Enter}`);
+      expect(screen.queryByText('Checking your browser…')).toBeNull();
+      act(() => told().onWait(true));
+      expect(screen.getByText('Checking your browser…')).toBeVisible();
+      expect(screen.getByText('Checking your browser…').closest('[aria-live]')).toHaveAttribute('aria-busy', 'false');
+      act(() => told().onWait(false));
+      expect(screen.queryByText('Checking your browser…')).toBeNull();
+      await act(async () => { answer(lookup); });
+      await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    });
+
+    it('says so instead of the carriers being asked', async () => {
+      const told = await checks();
+      mocks.detect.mockReturnValue(new Promise(() => undefined));
+      const { user, field } = door();
+      await user.type(field, `${SHARED}{Enter}`);
+      expect(screen.getByText('Checking tracking services…')).toBeVisible();
+      act(() => told().onWait(true));
+      expect(screen.getAllByText('Checking your browser…')).toHaveLength(1);
+      expect(screen.queryByText('Checking tracking services…')).toBeNull();
+    });
   });
 
   it('offers a phone the app under a failed browser check, and a computer nothing', async () => {
@@ -1205,7 +1244,7 @@ describe('FrontDoor', () => {
         onTestFinished(() => { takeTrackLink(); });
       };
       const checked = async (answer: () => Promise<string | null>) => {
-        const asked = vi.spyOn(await import('./lookup/verification'), 'getLookupProof').mockImplementation(answer);
+        const asked = vi.spyOn(await import('./lookup/verification'), 'watchLookupProof').mockImplementation(answer);
         const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
         onTestFinished(() => { asked.mockRestore(); counted.mockRestore(); });
         return { asked, links: () => counted.mock.calls.filter(([name]) => name.startsWith('track-link-')), counted };

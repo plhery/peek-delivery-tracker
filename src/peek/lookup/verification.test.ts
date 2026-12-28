@@ -1,7 +1,11 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as analytics from '../../lib/analytics';
 import { catalogCode } from '../../lib/catalogCode';
 import { createApiLinks } from '../links';
-import { canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError, mountLookupVerification, verifyLookupAhead } from './verification';
+import {
+  canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError, mountLookupVerification, verifyLookupAhead,
+  watchLookupProof,
+} from './verification';
 
 let options: Record<string, unknown>;
 let mounted: ReturnType<typeof mountLookupVerification>;
@@ -52,6 +56,14 @@ it('warms once, shares verification between requests, and reuses the resulting p
   expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
   expect(options).toMatchObject({ appearance: 'interaction-only', action: 'parcel_lookup', 'response-field': false });
   expect(JSON.parse(vi.mocked(fetch).mock.calls[1]![1]!.body as string)).toEqual({ token: 'single-use-token', screen: '0x0' });
+});
+
+it.each([['zh', 'zh-cn'], ['pt-br', 'pt-br']])('asks for the page\'s language %s as Cloudflare names it', async (locale, name) => {
+  mounted.dispose();
+  mounted = mountLookupVerification(document.createElement('div'), locale);
+  mounted.warm();
+  await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
+  expect(options.language).toBe(name);
 });
 
 it('says the screen\'s size with the token, and that software drives the browser when it does', async () => {
@@ -409,6 +421,74 @@ describe('why a check failed, in one word', () => {
   });
 });
 
+describe('a number that waits for the check', () => {
+  const onWait = vi.fn();
+  let counted: ReturnType<typeof vi.fn>;
+  const counts = () => counted.mock.calls.filter(([action]) => action === 'door-verification-wait');
+  const renders = (times: number) => vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(times));
+  beforeEach(() => {
+    mounted.dispose();
+    onWait.mockReset();
+    vi.useFakeTimers();
+    counted = vi.spyOn(analytics, 'trackAction') as unknown as typeof counted;
+    mounted = mountLookupVerification(document.createElement('div'), 'en', { onWait });
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('is told after five seconds what it waits for, once, and no longer once it has its proof', async () => {
+    const detection = getLookupProof();
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(4_000);
+    expect(onWait).not.toHaveBeenCalled();
+    const lookup = getLookupProof();
+    await vi.advanceTimersByTimeAsync(1_500);
+    expect(onWait.mock.calls).toEqual([[true]]);
+    await complete();
+    await Promise.all([detection, lookup]);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(onWait.mock.calls).toEqual([[true], [false]]);
+    expect(counts()).toHaveLength(1);
+  });
+
+  it('is told nothing of a check that ends within five seconds', async () => {
+    const waiting = getLookupProof();
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(3_000);
+    await complete();
+    await waiting;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(onWait).not.toHaveBeenCalled();
+    expect(counts()).toEqual([]);
+  });
+
+  it('is told at once when the reader has the check in view', async () => {
+    const first = getLookupProof();
+    const failure = expect(first).rejects.toMatchObject({ reason: 'widget-300030' });
+    await renders(1);
+    (options['before-interactive-callback'] as () => void)();
+    expect(onWait.mock.calls).toEqual([[true]]);
+    (options['error-callback'] as (code: string) => void)('300030');
+    await failure;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(onWait.mock.calls).toEqual([[true], [false]]);
+    // The next one is shown from its start.
+    const second = getLookupProof();
+    expect(onWait.mock.calls).toEqual([[true], [false], [true]]);
+    await renders(2);
+    await complete();
+    await expect(second).resolves.toBe('verified-proof');
+  });
+
+  it('is not one that only watches how the check ends', async () => {
+    const watched = watchLookupProof();
+    await renders(1);
+    await vi.advanceTimersByTimeAsync(10_000);
+    await complete();
+    await expect(watched).resolves.toBe('verified-proof');
+    expect(onWait).not.toHaveBeenCalled();
+  });
+});
+
 describe('a check ahead of the landing', () => {
   const frames = () => document.body.childElementCount;
   beforeEach(() => mounted.dispose());
@@ -439,7 +519,9 @@ describe('a check ahead of the landing', () => {
     mounted = mountLookupVerification(document.createElement('div'), 'en');
     mounted.warm();
     await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
-    expect(options).not.toHaveProperty('before-interactive-callback');
+    (options['before-interactive-callback'] as () => void)();
+    await complete();
+    await expect(watchLookupProof()).resolves.toBe('verified-proof');
   });
 
   it('contacts Cloudflare for no server that checks no one', async () => {

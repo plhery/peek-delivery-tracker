@@ -32,9 +32,19 @@ function widgetFailure(code: unknown): VerificationReason {
 
 const PROOF_KEY = 'sdt.lookup-proof.v1';
 
+/** A number that has waited this long for the check is told what it waits for. */
+const SAY_AFTER_MS = 5_000;
+
+/** The check a lookup form has mounted. */
+interface Checker {
+  run(refresh?: boolean): Promise<string | null>;
+  /** A number waits for the check, until the function this returns is called. */
+  wait(): () => void;
+}
+
 /** The tab's proof; undefined until session storage has been read. */
 let proof: Proof | null | undefined;
-let verify: ((refresh?: boolean) => Promise<string | null>) | null = null;
+let checker: Checker | null = null;
 let script: Promise<void> | null = null;
 
 function keep(next: Proof | null): void {
@@ -84,20 +94,33 @@ export function forgetLookupProof(rejected: string | null): void {
 
 /** Whether this page runs verification: a lookup form has mounted it. */
 export function canVerifyLookup(): boolean {
-  return verify !== null;
+  return checker !== null;
 }
 
+/** The proof a number waits for: its reader is told so when it takes long. */
 export async function getLookupProof(signal?: AbortSignal, refresh = false): Promise<string | null> {
   signal?.throwIfAborted();
   if (lookupProof()) return lookupProof();
-  if (!verify) throw new LookupVerificationError('other');
-  const pending = verify(refresh);
-  if (!signal) return pending;
-  return new Promise((resolve, reject) => {
-    const abort = () => reject(signal.reason);
-    signal.addEventListener('abort', abort, { once: true });
-    pending.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
-  });
+  if (!checker) throw new LookupVerificationError('other');
+  const over = checker.wait();
+  try {
+    const pending = checker.run(refresh);
+    if (!signal) return await pending;
+    return await new Promise((resolve, reject) => {
+      const abort = () => reject(signal.reason);
+      signal.addEventListener('abort', abort, { once: true });
+      pending.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+    });
+  } finally {
+    over();
+  }
+}
+
+/** How the check ends that started before any number waits for it: nothing is said of it. */
+export async function watchLookupProof(): Promise<string | null> {
+  if (lookupProof()) return lookupProof();
+  if (!checker) throw new LookupVerificationError('other');
+  return checker.run();
 }
 
 function loadScript(): Promise<void> {
@@ -138,10 +161,14 @@ const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || re
  * The widget stays in the form; Cloudflare shows it only when interaction is needed. Once the widget has failed or
  * timed out on this page, the next check is shown from the start, with Cloudflare's box to tick where it asks for one,
  * and counted (`door-verification-shown`). A token that comes after a check gave up, from Cloudflare's own retry or a
- * box ticked late, still gives the tab its proof for the next try. A `quiet` check never shows Cloudflare's box: where one
- * is asked for, it ends.
+ * box ticked late, still gives the tab its proof for the next try. `onWait` says when a number has waited long enough for
+ * the check to be told so, and when that wait is over. A `quiet` check never shows Cloudflare's box: where one is asked
+ * for, it ends.
  */
-export function mountLookupVerification(container: HTMLElement, language: string, { quiet = false } = {}) {
+export function mountLookupVerification(container: HTMLElement, language: string, { quiet = false, onWait }: {
+  quiet?: boolean;
+  onWait?: (waits: boolean) => void;
+} = {}) {
   let disposed = false;
   let widget: string | null = null;
   let pending: Promise<string | null> | null = null;
@@ -150,10 +177,50 @@ export function mountLookupVerification(container: HTMLElement, language: string
   let unprotected = false;
   /** The widget failed on this page: the next check is shown. */
   let shown = false;
+  /** The reader has the check that runs in view: it is shown, or Cloudflare showed its box. */
+  let seen = false;
+  /** How many requests wait for the check, and whether their reader was told. */
+  let waiting = 0;
+  let said = false;
+  let saying: ReturnType<typeof setTimeout> | undefined;
+  let resting: ReturnType<typeof setTimeout> | undefined;
+
+  function say(waits: boolean) {
+    if (said === waits) return;
+    said = waits;
+    if (waits) trackAction('door-verification-wait');
+    onWait?.(waits);
+  }
+
+  function wait() {
+    clearTimeout(resting);
+    waiting += 1;
+    if (pending && seen) say(true);
+    else saying ??= setTimeout(() => say(true), SAY_AFTER_MS);
+    return () => {
+      waiting -= 1;
+      // The carriers are asked about a number, then it is looked up: to its reader that is one wait.
+      if (!waiting) resting = setTimeout(rest, 50);
+    };
+  }
+
+  function rest() {
+    clearTimeout(saying);
+    saying = undefined;
+    say(false);
+  }
+
+  /** The reader has a check in view from now on. */
+  function show() {
+    seen = true;
+    if (waiting) say(true);
+  }
 
   async function start(): Promise<string | null> {
     if (lookupProof()) return lookupProof();
     if (unprotected) return null;
+    seen = false;
+    if (shown) show();
     let configuration: { siteKey?: unknown };
     try {
       const configResponse = await fetch('/api/public/verification', {
@@ -192,7 +259,8 @@ export function mountLookupVerification(container: HTMLElement, language: string
         action: 'parcel_lookup',
         appearance: visible ? 'always' : 'interaction-only',
         theme: 'auto',
-        language,
+        // Cloudflare draws "zh" in Traditional characters.
+        language: language === 'zh' ? 'zh-cn' : language,
         'response-field': false,
         callback: (token: string) => {
           if (exchanging || disposed) return;
@@ -216,7 +284,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
         'error-callback': (code: unknown) => { finish(widgetFailure(code)); return true; },
         'expired-callback': () => finish('timeout'),
         'timeout-callback': () => finish('timeout'),
-        ...(quiet ? { 'before-interactive-callback': () => finish('other') } : {}),
+        'before-interactive-callback': () => { if (quiet) finish('other'); else show(); },
       });
     });
   }
@@ -228,14 +296,17 @@ export function mountLookupVerification(container: HTMLElement, language: string
     }).finally(() => { pending = null; });
     return pending;
   }
-  verify = run;
+  const mounted: Checker = { run, wait };
+  checker = mounted;
   return {
     warm: () => { void run().catch(() => undefined); },
     dispose: () => {
       disposed = true;
       cancel?.();
+      clearTimeout(resting);
+      rest();
       if (widget !== null) window.turnstile?.remove(widget);
-      if (verify === run) verify = null;
+      if (checker === mounted) checker = null;
     },
   };
 }
@@ -252,5 +323,5 @@ export function verifyLookupAhead(language: string): void {
   container.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:0';
   document.body.append(container);
   const mounted = mountLookupVerification(container, language, { quiet: true });
-  void getLookupProof().catch(() => undefined).then(() => { mounted.dispose(); container.remove(); });
+  void watchLookupProof().catch(() => undefined).then(() => { mounted.dispose(); container.remove(); });
 }

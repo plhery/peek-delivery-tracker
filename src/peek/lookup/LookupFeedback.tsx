@@ -45,8 +45,10 @@ function around(sentence: (value: string) => string): [string, string] {
  * The carrier's line keeps its place and height from the moment a number is
  * read, whatever the carriers answer.
  */
-export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSuggestion, onKeepOrder }: {
+export function LookupFeedback({ lookup, verifying = false, pointer, onUnlock, onPickCarrier, onSuggestion, onKeepOrder }: {
   lookup: Lookup;
+  /** The number has waited for the browser's check long enough to say so. */
+  verifying?: boolean;
   /** How this visitor points, which decides how pasting by hand is explained. */
   pointer: 'touch' | 'keys';
   /** A visitor asked for what signing in unlocks: following several numbers together, or more lookups today. */
@@ -81,7 +83,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
     const said: { mark: ReactNode; strong: string; detail: string; attention?: boolean } | null =
       found.source === 'device' ? { mark: truck, strong: carrier.name, detail: t('door.line.onDevice') }
         : found.amazon ? { mark: truck, strong: carrier.name, detail: t('add.detectedCarrier') }
-          : check.status === 'asking' ? { mark: detect(true), strong: t('add.checkingServices'), detail: '' }
+          : check.status === 'asking' ? { mark: detect(true), strong: t(verifying ? 'door.verification.wait' : 'add.checkingServices'), detail: '' }
             : check.status === 'several' ? { mark: detect(), strong: t('door.line.several.many', { count: check.carriers.length }), detail: t('door.line.chooseYours'), attention: true }
               : refused ? { mark: truck, strong: carrier.name, detail: t('add.line.refused'), attention: true }
                 : found.source !== 'none' ? { mark: truck, strong: carrier.name, detail: t(found.source === 'chosen' ? 'add.line.chosen' : found.source === 'found' ? 'add.line.found' : 'add.detectedCarrier') }
@@ -117,11 +119,14 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
     {state.raised && message && say(message)}
     {/* What typing brings is read out as it settles: this part is on the page before it, as a screen reader may say
         nothing of one that arrives together with its words. */}
-    <div className="door-said" aria-live="polite" aria-busy={check.status === 'asking' || found.account === 'checking'}>
+    <div className="door-said" aria-live="polite" aria-busy={!verifying && (check.status === 'asking' || found.account === 'checking')}>
       {!state.raised && message && say(message)}
       {match && several.length === 0 && match.source !== 'number'
         && <FoundNumber className="door-found" number={formatTrackingNumber(match.trackingNumber, found.carrier)} source={match.source === 'link' ? 'link' : 'text'} />}
       {line}
+      {verifying && opening && <p className="door-line door-verifying">
+        <span className="door-line__detect is-busy"><Icon name="detect" /></span><strong>{t('door.verification.wait')}</strong>
+      </p>}
       {!state.raised && typoMessage && say(typoMessage)}
       {several.length > 0 && <p className="sr-only">{t('door.several.title.many', { count: several.length })}</p>}
     </div>

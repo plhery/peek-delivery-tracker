@@ -587,18 +587,18 @@ final class DeliveryAPIClient {
         try await request("/api/push/preferences")
     }
 
-    /// Saves the display choices that changed, and the phone's time zone, which the delivery email and the
-    /// notifications write their times in, as the web's and Android's saves do.
+    /// Saves the display choices that changed, and the device's time zone (`timezone`), which the delivery email, the
+    /// notifications and the reminders write their times in, where the account hasn't heard it from this device.
     func saveDisplayPreferences(
         markNewUpdates: Bool? = nil, showPeekAi: Bool? = nil, clock: NotificationPreferencesClock? = nil,
-        distance: NotificationPreferencesDistance? = nil, timezone: String = TimeZone.current.identifier
+        distance: NotificationPreferencesDistance? = nil, timezone: String? = nil
     ) async throws -> NotificationPreferences {
         struct Patch: Encodable {
             let markNewUpdates: Bool?
             let showPeekAi: Bool?
             let clock: NotificationPreferencesClock?
             let distance: NotificationPreferencesDistance?
-            let timezone: String
+            let timezone: String?
         }
         return try await request("/api/push/preferences", method: "PATCH",
                                  body: Patch(markNewUpdates: markNewUpdates, showPeekAi: showPeekAi, clock: clock, distance: distance,
@@ -607,20 +607,18 @@ final class DeliveryAPIClient {
 
     /// Saves the events alone, and clears the retired quiet hours: the delivery email and the display choices save
     /// on their own, so a change made to them elsewhere stays.
-    func saveNotificationEvents(_ stages: [NotificationStage], timezone: String) async throws -> NotificationPreferences {
+    func saveNotificationEvents(_ stages: [NotificationStage]) async throws -> NotificationPreferences {
         struct Patch: Encodable {
             let enabledStages: [NotificationStage]
-            let timezone: String
-            enum CodingKeys: String, CodingKey { case enabledStages, quietHoursStart, quietHoursEnd, timezone }
+            enum CodingKeys: String, CodingKey { case enabledStages, quietHoursStart, quietHoursEnd }
             func encode(to encoder: Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(enabledStages, forKey: .enabledStages)
                 try container.encodeNil(forKey: .quietHoursStart)
                 try container.encodeNil(forKey: .quietHoursEnd)
-                try container.encode(timezone, forKey: .timezone)
             }
         }
-        return try await request("/api/push/preferences", method: "PATCH", body: Patch(enabledStages: stages, timezone: timezone))
+        return try await request("/api/push/preferences", method: "PATCH", body: Patch(enabledStages: stages))
     }
 
     /// Saves the account's delivery postcode from Settings, or clears it (nil); the other preferences stay.
@@ -629,12 +627,11 @@ final class DeliveryAPIClient {
     }
 
     /// Switches the delivery email alone, so events chosen elsewhere stay.
-    func saveEmailOnDelivery(_ enabled: Bool, timezone: String) async throws -> NotificationPreferences {
+    func saveEmailOnDelivery(_ enabled: Bool) async throws -> NotificationPreferences {
         struct Patch: Encodable {
             let emailOnDelivery: Bool
-            let timezone: String
         }
-        return try await request("/api/push/preferences", method: "PATCH", body: Patch(emailOnDelivery: enabled, timezone: timezone))
+        return try await request("/api/push/preferences", method: "PATCH", body: Patch(emailOnDelivery: enabled))
     }
 
     /// The name the account's device list shows for this one.

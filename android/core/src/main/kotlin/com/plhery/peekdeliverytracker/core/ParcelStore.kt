@@ -333,10 +333,10 @@ class ParcelStore(
      * is signed up with; null until one is chosen there, and each parcel keeps the one it was first given.
      */
     val deviceAlertPresetFlow: StateFlow<ParcelAlertPreset?> = deviceAlertPresetState.asStateFlow()
-    private val markNewUpdates = AccountSwitch(MarkNewUpdatesChoice(defaults), { api.saveDisplayPreferences(markNewUpdates = it, timezone = ZoneId.systemDefault().id) }) {
+    private val markNewUpdates = AccountSwitch(MarkNewUpdatesChoice(defaults), { api.saveDisplayPreferences(markNewUpdates = it) }) {
         preferences, enabled -> preferences.copy(markNewUpdates = enabled)
     }
-    private val showPeekAi = AccountSwitch(ShowPeekAiChoice(defaults), { api.saveDisplayPreferences(showPeekAi = it, timezone = ZoneId.systemDefault().id) }) {
+    private val showPeekAi = AccountSwitch(ShowPeekAiChoice(defaults), { api.saveDisplayPreferences(showPeekAi = it) }) {
         preferences, enabled -> preferences.copy(showPeekAi = enabled)
     }
 
@@ -500,7 +500,7 @@ class ParcelStore(
             // An account's choices about the list's mark (#72) and Peek AI follow it here from its other devices.
             value?.markNewUpdates?.let(markNewUpdates::follow)
             value?.showPeekAi?.let(showPeekAi::follow)
-            saveShownUnits()
+            saveUnitsAndTimeZone()
         }
 
     var notificationError: String?
@@ -626,8 +626,8 @@ class ParcelStore(
     private var notificationPreferenceSaves = 0
 
     /**
-     * The clock and units sent with the account's preferences and not yet kept, so a server that does not keep them is
-     * not asked again and again.
+     * The clock, units and time zone sent with the account's preferences and not yet kept, so a server that does not keep
+     * them is not asked again and again.
      */
     private var unitsSent: String? = null
 
@@ -648,7 +648,7 @@ class ParcelStore(
         notificationInvitationDismissed = invitationDismissed()
         identityObservation = session.identityChanges.sink { resetForSessionChange() }
         // The delivery email writes a time and a distance as the app does: those chosen in Settings go to the account.
-        scope.launch { combine(localizer.use24HourTimeFlow, localizer.distanceUnitFlow) { _, _ -> }.drop(1).collect { saveShownUnits() } }
+        scope.launch { combine(localizer.use24HourTimeFlow, localizer.distanceUnitFlow) { _, _ -> }.drop(1).collect { saveUnitsAndTimeZone() } }
     }
 
     /** Whether the list was this phone's own before the session changed ([showsDeviceList]). */
@@ -689,6 +689,7 @@ class ParcelStore(
             ParcelFeedbackMemory(defaults, now).forgetAll()
             // The next sign-in hears again about the parcels its account had no room for.
             LeftOnDeviceMemory.forget(owner, defaults)
+            AccountTimeZone.forget(owner, defaults)
             keepNativePushTokenToRevoke()
             releaseDeviceNotifications(from = owner)
         }
@@ -783,7 +784,7 @@ class ParcelStore(
         }
         if (!hasAccount) return
         val generation = session.generation
-        val saved = api.saveDeliveryPostcode(postcode, timezone = ZoneId.systemDefault().id)
+        val saved = api.saveDeliveryPostcode(postcode)
         if (generation != session.generation) return
         settleNotificationPreferences(saved)
     }
@@ -2468,7 +2469,7 @@ class ParcelStore(
                 ),
             )
         } else {
-            api.saveNotificationEvents(value.enabledStages, timezone = value.timezone)
+            api.saveNotificationEvents(value.enabledStages)
         }
         settleNotificationPreferences(saved)
     }
@@ -2484,13 +2485,13 @@ class ParcelStore(
         get() = DeliveryEmail(isDemo = isDemo, preferences = notificationPreferences, address = session.user?.email)
 
     /**
-     * Switches the account's delivery email at once and apart from the preset: only the choice and this device's time
-     * zone are sent, so events chosen elsewhere stay, and the server's answer becomes the state.
+     * Switches the account's delivery email at once and apart from the preset: only the choice is sent, so events chosen
+     * elsewhere stay, and the server's answer becomes the state.
      */
     suspend fun setEmailOnDelivery(enabled: Boolean) {
         // Nothing to switch in the demo, or while the server cannot email the account.
         if (deliveryEmail == null) return
-        settleNotificationPreferences(api.saveEmailOnDelivery(enabled, timezone = ZoneId.systemDefault().id))
+        settleNotificationPreferences(api.saveEmailOnDelivery(enabled))
     }
 
     /**
@@ -2505,7 +2506,7 @@ class ParcelStore(
 
     /**
      * A display choice an account keeps with its preferences ([AccountChoice]), switched on this phone and saved with the
-     * account's preferences as stored and this phone's time zone (`save`); `taking` writes it into an answer.
+     * account's preferences as stored (`save`); `taking` writes it into an answer.
      */
     private inner class AccountSwitch(
         val choice: AccountChoice,
@@ -2583,27 +2584,36 @@ class ParcelStore(
 
     /**
      * The delivery email writes a time and a distance as the app last opened does: the account learns this phone's clock
-     * and units whenever its preferences, as read or saved, have others. The rest goes as stored, and the email choice
-     * is left out, so the server keeps it.
+     * and units whenever its preferences, as read or saved, have others. Its time zone, which the notifications and the
+     * reminders keep to as well, goes along, or alone, only once it isn't the one this phone last told the account
+     * ([AccountTimeZone]); no other save sends it. The rest goes as stored, and the email choice is left out, so the
+     * server keeps it.
      */
-    private fun saveShownUnits() {
+    private fun saveUnitsAndTimeZone() {
         if (!session.isAuthenticated || isDemo || isGuest) return
+        val account = session.user?.id ?: return
         val stored = notificationPreferences ?: return
         val clock = if (localizer.use24HourTime) NotificationPreferencesClock.TwentyFour else NotificationPreferencesClock.Twelve
         val distance = if (localizer.distanceUnit == DistanceUnit.Miles) NotificationPreferencesDistance.Mi else NotificationPreferencesDistance.Km
-        val sent = "${clock.rawValue} ${distance.rawValue}"
-        if ((stored.clock == clock && stored.distance == distance) || unitsSent == sent) return
+        val zone = ZoneId.systemDefault().id
+        val zoneIsNews = AccountTimeZone.isNews(zone, account, defaults)
+        val sent = "${clock.rawValue} ${distance.rawValue} $zone"
+        if ((stored.clock == clock && stored.distance == distance && !zoneIsNews) || unitsSent == sent) return
         unitsSent = sent
+        val saves = notificationPreferenceSaves
         val generation = session.generation
         scope.launch {
             try {
                 val saved = api.saveDisplayPreferences(
                     clock = clock.takeIf { it != stored.clock }, distance = distance.takeIf { it != stored.distance },
-                    timezone = ZoneId.systemDefault().id,
+                    timezone = zone.takeIf { zoneIsNews },
                 )
                 if (generation != session.generation) return@launch
+                if (zoneIsNews) AccountTimeZone.told(zone, account, defaults)
                 // Kept: should another device change them, the next difference read here is sent again.
                 if (unitsSent == sent && saved.clock == clock && saved.distance == distance) unitsSent = null
+                // A switch saved meanwhile stays as its own answer has it: this one may be older.
+                if (saves != notificationPreferenceSaves) return@launch
                 notificationPreferenceSaves += 1
                 notificationPreferences = saved
             } catch (error: Exception) {
@@ -2681,7 +2691,7 @@ class ParcelStore(
         }
     }
 
-    /** Reads the preferences again without a word when that fails: what is loaded stays. */
+    /** Reads the preferences again without a word when that fails: what is loaded stays. The phone may have moved meanwhile. */
     private suspend fun refreshNotificationPreferences() {
         val saves = notificationPreferenceSaves
         val loaded = try {
@@ -2690,8 +2700,8 @@ class ParcelStore(
             if (error is CancellationException) currentCoroutineContext().ensureActive()
             return
         }
-        if (saves != notificationPreferenceSaves || loaded == notificationPreferences) return
-        notificationPreferences = loaded
+        if (saves != notificationPreferenceSaves) return
+        if (loaded == notificationPreferences) saveUnitsAndTimeZone() else notificationPreferences = loaded
     }
 
     suspend fun forwardNativePushToken(token: String, language: AppLanguage): Boolean {
@@ -3389,6 +3399,25 @@ object LeftOnDeviceMemory {
         if (count == told) return false
         defaults.set(count.toString(), forKey = key)
         return true
+    }
+
+    fun forget(userId: UUID, defaults: UserDefaults) {
+        defaults.removeObject(forKey = key(userId))
+    }
+}
+
+/**
+ * The time zone this phone last told an account, which its notifications, its reminders and its delivery email are
+ * written in. The phone tells it again only once its own zone is another one, so that of two phones in two zones the
+ * account keeps the zone told last, whichever is opened. Signing out forgets it.
+ */
+object AccountTimeZone {
+    private fun key(userId: UUID): String = "sdt.accountTimeZone.v1.${userId.uuidString}"
+
+    fun isNews(zone: String, userId: UUID, defaults: UserDefaults): Boolean = defaults.string(forKey = key(userId)) != zone
+
+    fun told(zone: String, userId: UUID, defaults: UserDefaults) {
+        defaults.set(zone, forKey = key(userId))
     }
 
     fun forget(userId: UUID, defaults: UserDefaults) {

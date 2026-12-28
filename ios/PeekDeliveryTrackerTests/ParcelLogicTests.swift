@@ -5708,6 +5708,8 @@ final class SessionIsolationTests: XCTestCase {
         SessionTestURLProtocol.handler = { _, complete in complete(.failure(URLError(.notConnectedToInternet))) }
     }
     @MainActor private func authorize(_ session: SessionStore, id: UUID = UUID(), expired: Bool = false, email: String = "test@example.com") async throws {
+        // This device has told the account its time zone already, so reading the preferences sends nothing back.
+        AccountTimeZone.told(TimeZone.current.identifier, to: id)
         let value = AuthSession(accessToken: "token-" + id.uuidString, tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + (expired ? -120 : 3600), refreshToken: "refresh", user: AuthUser(id: id, email: email, isAnonymous: false))
         respond(try JSONEncoder.deliveryTracker.encode(value))
         try await session.verifyCode(email: email, code: "123456")
@@ -7366,7 +7368,6 @@ extension SessionIsolationTests {
     }
 }
 
-/// What the requests of a test carried, in the order they were made.
 /** A response held back until the test lets it go. */
 private final class LockedCompletion: @unchecked Sendable {
     private let lock = NSLock()
@@ -7375,10 +7376,13 @@ private final class LockedCompletion: @unchecked Sendable {
     func complete(_ result: Result<(Int, Data), Error>) { lock.withLock { completion }?(result) }
 }
 
+/// What the requests of a test carried, in the order they were made. Locked: a test may read it while one comes in.
 private final class RequestLog: @unchecked Sendable {
-    var requests: [(method: String, path: String, body: [String: Any])] = []
+    private let lock = NSLock()
+    private var recorded: [(method: String, path: String, body: [String: Any])] = []
+    var requests: [(method: String, path: String, body: [String: Any])] { lock.withLock { recorded } }
 
-    func record(_ request: URLRequest) {
+    @discardableResult func record(_ request: URLRequest) -> [String: Any] {
         var data = request.httpBody ?? Data()
         if let stream = request.httpBodyStream {
             stream.open()
@@ -7391,7 +7395,8 @@ private final class RequestLog: @unchecked Sendable {
             }
         }
         let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
-        requests.append((request.httpMethod ?? "", request.url?.path ?? "", body))
+        lock.withLock { recorded.append((request.httpMethod ?? "", request.url?.path ?? "", body)) }
+        return body
     }
 }
 
@@ -7446,10 +7451,9 @@ extension SessionIsolationTests {
         XCTAssertEqual(log.requests.map(\.method), ["PATCH"])
         XCTAssertEqual(log.requests.first?.path, "/api/push/preferences")
         let sent = try XCTUnwrap(log.requests.first?.body)
-        // Only the choice and the zone go: events chosen elsewhere since this device read them stay.
-        XCTAssertEqual(Set(sent.keys), ["timezone", "emailOnDelivery"])
+        // Only the choice goes: events chosen elsewhere since this device read them stay.
+        XCTAssertEqual(Set(sent.keys), ["emailOnDelivery"])
         XCTAssertEqual(sent["emailOnDelivery"] as? Bool, true)
-        XCTAssertEqual(sent["timezone"] as? String, TimeZone.current.identifier)
         XCTAssertEqual(store.deliveryEmail?.isOn, true)
 
         // Saving a preset afterwards sends the events alone and clears the retired quiet hours: an email switched off
@@ -7466,7 +7470,7 @@ extension SessionIsolationTests {
         respond(try JSONEncoder.deliveryTracker.encode(presetAnswer), recording: log)
         try await store.saveNotificationPreferences(draft.preferences(timezone: "Europe/Zurich"))
         let preset = try XCTUnwrap(log.requests.last?.body)
-        XCTAssertEqual(Set(preset.keys), ["enabledStages", "quietHoursStart", "quietHoursEnd", "timezone"])
+        XCTAssertEqual(Set(preset.keys), ["enabledStages", "quietHoursStart", "quietHoursEnd"])
         XCTAssertTrue(preset["quietHoursStart"] is NSNull)
         XCTAssertTrue(preset["quietHoursEnd"] is NSNull)
         XCTAssertEqual(store.notificationPreferences?.enabledStages, NotificationPreset.deliveryDay.stages)
@@ -7717,7 +7721,7 @@ extension SessionIsolationTests {
         XCTAssertEqual(log.requests.map(\.method), ["PATCH"])
         XCTAssertEqual(log.requests.first?.path, "/api/push/preferences")
         let sent = try XCTUnwrap(log.requests.first?.body)
-        XCTAssertEqual(Set(sent.keys), ["markNewUpdates", "timezone"])
+        XCTAssertEqual(Set(sent.keys), ["markNewUpdates"])
         XCTAssertEqual(sent["markNewUpdates"] as? Bool, false)
         // The next launch starts from it, before the account's preferences are read.
         XCTAssertFalse(self.store(session, transport).markNewUpdates)
@@ -7834,7 +7838,9 @@ extension SessionIsolationTests {
         defer { transport.invalidateAndCancel() }
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
-        try await authorize(session, email: "alex@example.com")
+        let account = UUID()
+        try await authorize(session, id: account, email: "alex@example.com")
+        AccountTimeZone.forget(account)
         let suite = "units-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -7861,6 +7867,7 @@ extension SessionIsolationTests {
         XCTAssertEqual(Set(sent.keys), ["clock", "distance", "timezone"])
         XCTAssertEqual(sent["clock"] as? String, "24")
         XCTAssertEqual(sent["distance"] as? String, "km")
+        XCTAssertEqual(sent["timezone"] as? String, TimeZone.current.identifier)
 
         // Chosen in Settings: sent at once, both in one save.
         var twelve = kept
@@ -7874,6 +7881,7 @@ extension SessionIsolationTests {
         XCTAssertEqual(log.requests.map(\.method), ["GET", "PATCH", "PATCH"])
         XCTAssertEqual(log.requests.last?.body["clock"] as? String, "12")
         XCTAssertEqual(log.requests.last?.body["distance"] as? String, "mi")
+        XCTAssertNil(log.requests.last?.body["timezone"], "The account has heard the time zone from this device")
 
         // Another save leaves them out, so the server keeps the account's.
         var emailed = twelve
@@ -7899,6 +7907,197 @@ extension SessionIsolationTests {
         await store.loadNotificationPreferences()
         try await Task.sleep(for: .milliseconds(300))
         XCTAssertEqual(log.requests.dropFirst(before).map(\.method), ["GET", "PATCH"])
+    }
+
+    /// The account's preferences as the server keeps them, the answers to `/api/push/preferences` and to the list.
+    private final class PreferencesServer: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stored: NotificationPreferences
+        private var refusing = false
+        let log = RequestLog()
+
+        init(_ stored: NotificationPreferences) { self.stored = stored }
+
+        var timezone: String {
+            get { lock.withLock { stored.timezone } }
+            set { lock.withLock { stored.timezone = newValue } }
+        }
+        var takesSaves: Bool {
+            get { lock.withLock { !refusing } }
+            set { lock.withLock { refusing = !newValue } }
+        }
+        /// What each save sent, in the order they came.
+        var saves: [[String: Any]] { log.requests.filter { $0.method == "PATCH" }.map(\.body) }
+        var reads: Int { log.requests.filter { $0.method == "GET" && $0.path == "/api/push/preferences" }.count }
+
+        func answer() {
+            SessionTestURLProtocol.handler = { [self] request, complete in
+                let sent = log.record(request)
+                guard request.url?.path == "/api/push/preferences" else {
+                    return complete(.success((200, try! JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [])))))
+                }
+                if request.httpMethod == "PATCH" {
+                    guard takesSaves else { return complete(.failure(URLError(.notConnectedToInternet))) }
+                    lock.withLock {
+                        if let zone = sent["timezone"] as? String { stored.timezone = zone }
+                        if let clock = sent["clock"] as? String { stored.clock = clock == "12" ? .twelve : .twentyFour }
+                        if let distance = sent["distance"] as? String { stored.distance = distance == "mi" ? .mi : .km }
+                        if let email = sent["emailOnDelivery"] as? Bool { stored.emailOnDelivery = email }
+                    }
+                }
+                complete(.success((200, lock.withLock { try! JSONEncoder.deliveryTracker.encode(stored) })))
+            }
+        }
+    }
+
+    /// Away and back, once the preferences have been read again and what the return sends has been answered.
+    @MainActor private func comesBackToTheFront(_ store: ParcelStore, _ server: PreferencesServer) async throws {
+        let reads = server.reads
+        store.setActive(false)
+        store.setActive(true)
+        for _ in 0..<300 where server.reads == reads { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(server.reads, reads + 1)
+        try await Task.sleep(for: .milliseconds(150))
+    }
+
+    @MainActor func testTheAccountHearsThisDevicesTimeZoneOnceAndAgainOnlyOnceTheDeviceHasMoved() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let account = UUID()
+        try await authorize(session, id: account, email: "alex@example.com")
+        AccountTimeZone.forget(account)
+        let store = store(session, transport)
+        let here = TimeZone.current.identifier
+        let elsewhere = here == "Asia/Tokyo" ? "America/Toronto" : "Asia/Tokyo"
+        // The clock and units are the account's already: the time zone goes alone, even where the account has the same
+        // one, which may only be the server's own guess.
+        let server = PreferencesServer(emailPreferences)
+        server.timezone = here
+        server.answer()
+        await store.loadNotificationPreferences()
+        for _ in 0..<300 where AccountTimeZone.isNews(here, for: account) { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(server.saves.map { Set($0.keys) }, [["timezone"]])
+        XCTAssertEqual(server.saves.last?["timezone"] as? String, here)
+
+        // Settings opened, a return to the front, the next launch: read, and nothing sent.
+        await store.loadNotificationPreferences()
+        try await comesBackToTheFront(store, server)
+        let relaunched = self.store(session, transport)
+        await relaunched.loadNotificationPreferences()
+        try await comesBackToTheFront(relaunched, server)
+        XCTAssertEqual(server.saves.count, 1)
+
+        // In another zone than the one it told last, while the server can't be told: the next return tells it, though
+        // what it reads hasn't changed, and once.
+        AccountTimeZone.told(elsewhere, to: account)
+        server.takesSaves = false
+        try await comesBackToTheFront(relaunched, server)
+        XCTAssertEqual(server.saves.count, 2)
+        XCTAssertTrue(AccountTimeZone.isNews(here, for: account))
+        server.takesSaves = true
+        try await comesBackToTheFront(relaunched, server)
+        XCTAssertEqual(server.saves.count, 3)
+        XCTAssertEqual(server.saves.last as? [String: String], ["timezone": here])
+        XCTAssertFalse(AccountTimeZone.isNews(here, for: account))
+        try await comesBackToTheFront(relaunched, server)
+        XCTAssertEqual(server.saves.count, 3)
+
+        // Signing out forgets it.
+        session.forceSignOut()
+        XCTAssertTrue(AccountTimeZone.isNews(here, for: account))
+    }
+
+    @MainActor func testATimeZoneAnsweredAfterSigningOutIsNotKeptAsTold() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let account = UUID()
+        try await authorize(session, id: account, email: "alex@example.com")
+        AccountTimeZone.forget(account)
+        let store = store(session, transport)
+        let stored = try JSONEncoder.deliveryTracker.encode(emailPreferences)
+        let held = LockedCompletion()
+        let sent = expectation(description: "The time zone was sent")
+        SessionTestURLProtocol.handler = { request, complete in
+            if request.httpMethod == "PATCH" { held.keep(complete); sent.fulfill() } else { complete(.success((200, stored))) }
+        }
+        await store.loadNotificationPreferences()
+        await fulfillment(of: [sent], timeout: 2)
+        session.forceSignOut()
+        held.complete(.success((200, stored)))
+        try await Task.sleep(for: .milliseconds(150))
+        XCTAssertTrue(AccountTimeZone.isNews(TimeZone.current.identifier, for: account))
+        XCTAssertNil(store.notificationPreferences)
+    }
+
+    @MainActor func testASwitchTappedWhileTheTimeZoneIsBeingToldStaysAsTapped() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let account = UUID()
+        try await authorize(session, id: account, email: "alex@example.com")
+        AccountTimeZone.forget(account)
+        let store = store(session, transport)
+        let stored = try JSONEncoder.deliveryTracker.encode(emailPreferences)
+        var choice = emailPreferences
+        choice.emailOnDelivery = true
+        let switched = try JSONEncoder.deliveryTracker.encode(choice)
+        let log = RequestLog()
+        let held = LockedCompletion()
+        let sent = expectation(description: "The time zone was sent")
+        SessionTestURLProtocol.handler = { request, complete in
+            guard request.httpMethod == "PATCH" else { return complete(.success((200, stored))) }
+            if log.record(request)["timezone"] != nil { held.keep(complete); sent.fulfill() } else { complete(.success((200, switched))) }
+        }
+        await store.loadNotificationPreferences()
+        await fulfillment(of: [sent], timeout: 2)
+        // The time zone's answer was written before the switch, and comes after the switch's own.
+        try await store.setEmailOnDelivery(true)
+        XCTAssertEqual(store.notificationPreferences?.emailOnDelivery, true)
+        held.complete(.success((200, stored)))
+        let here = TimeZone.current.identifier
+        for _ in 0..<300 where AccountTimeZone.isNews(here, for: account) { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertFalse(AccountTimeZone.isNews(here, for: account))
+        XCTAssertEqual(store.notificationPreferences?.emailOnDelivery, true)
+    }
+
+    @MainActor func testADeviceThatStaysPutLeavesTheAccountTheTimeZoneOfTheOneThatMoved() async throws {
+        forgetMarkNewUpdatesChoice()
+        forgetPeekAiChoice()
+        defer { forgetMarkNewUpdatesChoice(); forgetPeekAiChoice() }
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session, email: "alex@example.com")
+        let store = store(session, transport)
+        let elsewhere = TimeZone.current.identifier == "Asia/Tokyo" ? "America/Toronto" : "Asia/Tokyo"
+        let server = PreferencesServer(emailPreferences)
+        server.answer()
+        await store.loadNotificationPreferences()
+
+        // The account's other device tells it another zone: opening this one sends nothing.
+        server.timezone = elsewhere
+        try await comesBackToTheFront(store, server)
+        await store.loadNotificationPreferences()
+        XCTAssertTrue(server.saves.isEmpty)
+
+        // Nor does anything chosen on it bring its own zone back.
+        store.setMarkNewUpdates(!store.markNewUpdates)
+        store.setShowPeekAi(false)
+        try await store.setEmailOnDelivery(true)
+        var draft = NotificationPreferencesDraft(preferences: store.notificationPreferences)
+        draft.preset = .deliveryDay
+        try await store.saveNotificationPreferences(draft.preferences(timezone: TimeZone.current.identifier))
+        try await store.saveDeliveryPostcode(DeliveryPostcode(postcode: "8001", country: "CH"))
+        for _ in 0..<300 where server.saves.count < 5 { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(server.saves.count, 5)
+        XCTAssertTrue(server.saves.allSatisfy { $0["timezone"] == nil })
+        XCTAssertEqual(server.timezone, elsewhere)
     }
 
     @MainActor func testAMarkChoiceMadeWithoutAnAccountGoesToTheAccountSignedInTo() async throws {
@@ -8025,8 +8224,7 @@ extension SessionIsolationTests {
         XCTAssertEqual(log.requests.map(\.method), ["PATCH"])
         XCTAssertEqual(log.requests.first?.path, "/api/push/preferences")
         let sent = try XCTUnwrap(log.requests.first?.body)
-        XCTAssertEqual(Set(sent.keys), ["showPeekAi", "timezone"])
-        XCTAssertEqual(sent["timezone"] as? String, TimeZone.current.identifier)
+        XCTAssertEqual(Set(sent.keys), ["showPeekAi"])
         XCTAssertEqual(sent["showPeekAi"] as? Bool, false)
         // The next launch starts from it, before the account's preferences are read.
         XCTAssertFalse(self.store(session, transport).showPeekAi)

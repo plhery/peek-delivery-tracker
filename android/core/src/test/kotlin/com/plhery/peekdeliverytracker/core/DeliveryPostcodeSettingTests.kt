@@ -46,17 +46,16 @@ class DeliveryPostcodeSettingTests {
 
     @Test
     fun theSaveSendsThePostcodeOrNullToClearIt() {
-        val saved = DeliveryPostcodeSetting.patch(DeliveryPostcode("sw1a  1aa", "gb"), "Europe/London")
+        val saved = DeliveryPostcodeSetting.patch(DeliveryPostcode("sw1a  1aa", "gb"))
         val sent = saved["deliveryPostcode"]!!.jsonObject
         assertEquals("SW1A 1AA", sent["postcode"]!!.jsonPrimitive.content)
         assertEquals("GB", sent["country"]!!.jsonPrimitive.content)
-        assertEquals("Europe/London", saved["timezone"]!!.jsonPrimitive.content)
 
         // Clearing sends null, written out: a save that leaves the field out keeps the postcode.
-        val cleared = DeliveryPostcodeSetting.patch(null, "Europe/Zurich")
+        val cleared = DeliveryPostcodeSetting.patch(null)
         assertTrue("deliveryPostcode" in cleared)
         assertEquals(JsonNull, cleared["deliveryPostcode"])
-        assertEquals("""{"deliveryPostcode":null,"timezone":"Europe/Zurich"}""", cleared.toString())
+        assertEquals("""{"deliveryPostcode":null}""", cleared.toString())
     }
 
     @Test

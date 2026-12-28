@@ -39,6 +39,11 @@ struct AnalyticsCatalog: Decodable {
            let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any], value["from_device"] as? Bool == true {
             return nil
         }
+        // The device's time zone, which the app tells the account by itself, is no choice made in Settings.
+        if method == "PATCH", path == "/api/push/preferences", let body,
+           let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any], Set(value.keys) == ["timezone"] {
+            return nil
+        }
         return operations.first { $0.method == method && path.range(of: $0.path, options: .regularExpression) != nil }?.event
     }
 }

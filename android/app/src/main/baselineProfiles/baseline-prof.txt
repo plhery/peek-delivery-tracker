@@ -23741,7 +23741,7 @@ SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->refreshNotificationState(Lk
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->resetForSessionChange()V
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->resumeDeviceAlerts(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->retryDeviceAlerts(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->saveShownUnits()V
+SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->saveUnitsAndTimeZone()V
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->seenAsHere(Ljava/util/List;)Ljava/util/List;
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->setAuthenticationRequired(Z)V
 SPLcom/plhery/peekdeliverytracker/core/ParcelStore;->setErrorMessage(Ljava/lang/String;)V

@@ -2227,7 +2227,9 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   on or asked for again, which each request replaces (the web sends its zone again at each start once it differs
   from the one it noted, as it does the language); one without, or with a zone the server does not know, is worded
   as for an account without one. A save that sends no timezone saves none (`timezone_chosen`): the row's Zurich is
-  only the column's default.
+  only the column's default. The apps tell an account theirs by themselves, at a start or a return to the front, once it
+  is no longer the one that device told last (`AccountTimeZone`), and no other save of theirs carries it: with devices
+  in two zones the account keeps the zone told last, whichever app is opened.
   The website gives the account its browser's zone when the page starts or is come back to, once it differs from the
   one that browser last gave ([`toldZone.ts`](../src/lib/toldZone.ts)), and no switch or other setting carries it.
 - A link's alert never carries the parcel's name: a name given without an account stays on its

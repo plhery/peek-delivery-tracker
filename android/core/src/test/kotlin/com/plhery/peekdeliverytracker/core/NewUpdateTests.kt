@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
@@ -70,6 +71,7 @@ class NewUpdateTests {
         var clock: NotificationPreferencesClock? = NotificationPreferencesClock.TwentyFour
         var distance: NotificationPreferencesDistance? = NotificationPreferencesDistance.Km
         var keepsUnits = true
+        var timezone = "Europe/Paris"
         var emailOnDelivery: Boolean? = null
         var emailAvailable: Boolean? = null
 
@@ -79,6 +81,9 @@ class NewUpdateTests {
         /** Run before each call about the preferences is answered: it may hold the call, or fail it. */
         var beforePreferences: suspend (HttpRequest) -> Unit = {}
 
+        /** Run once such a call's answer is written: it may hold it on its way back. */
+        var afterPreferences: suspend (HttpRequest) -> Unit = {}
+
         fun parcel() = Parcel(
             id = parcelId, trackingNumber = "TESTPARCEL123789", label = "Synthetic parcel", carrier = CarrierId.Dhl,
             createdAt = "2026-09-07T08:00:00Z", syncStatus = SyncStatus.Ok, notificationsMuted = false, lastSyncedAt = "2026-09-08T10:16:00Z",
@@ -86,7 +91,7 @@ class NewUpdateTests {
         )
 
         private fun preferences() = NotificationPreferences(
-            enabledStages = NotificationPreset.Important.stages, timezone = "Europe/Paris", emailOnDelivery = emailOnDelivery,
+            enabledStages = NotificationPreset.Important.stages, timezone = timezone, emailOnDelivery = emailOnDelivery,
             emailAvailable = emailAvailable, markNewUpdates = markNewUpdates, clock = clock, distance = distance, showPeekAi = showPeekAi,
         )
 
@@ -115,12 +120,13 @@ class NewUpdateTests {
                 choice?.let { markNewUpdates = it }
                 sent?.get("showPeekAi")?.jsonPrimitive?.boolean?.let { showPeekAi = it }
                 sent?.get("emailOnDelivery")?.jsonPrimitive?.boolean?.let { emailOnDelivery = it }
+                sent?.get("timezone")?.jsonPrimitive?.content?.let { timezone = it }
                 if (keepsUnits) {
                     sent?.get("clock")?.jsonPrimitive?.content?.let { clock = NotificationPreferencesClock.fromRawValue(it) }
                     sent?.get("distance")?.jsonPrimitive?.content?.let { distance = NotificationPreferencesDistance.fromRawValue(it) }
                 }
             }
-            return preferenceJson()
+            return preferenceJson().also { afterPreferences(request) }
         }
 
         private fun json(list: PackageListResponse) =
@@ -130,11 +136,15 @@ class NewUpdateTests {
             jsonResponse(200, JsonEncoder.deliveryTracker.encode(NotificationPreferences.serializer(), preferences()).decodeToString())
     }
 
-    /** A device signed in to the account the server holds, with its own session, settings and cache. */
+    /**
+     * A device signed in to the account the server holds, with its own session, settings and cache. It has told the
+     * account its time zone already, unless a test says otherwise (`zoneTold`).
+     */
     private suspend fun TestScope.signedIn(
         server: Server, defaults: UserDefaults = MemoryDefaults(), localizer: Localizer = Localizer(AppLanguage.En), account: UUID = accountId,
-        widgetCenter: WidgetCenter = WidgetCenter {},
+        zoneTold: String? = ZoneId.systemDefault().id, widgetCenter: WidgetCenter = WidgetCenter {},
     ): ParcelStore {
+        zoneTold?.let { AccountTimeZone.told(it, account, defaults) }
         val transport = RecordingTransport()
         val session = testSessionStore(configuration, backgroundScope, transport = transport, now = { now })
         val user = AuthUser(id = account, email = "reader@example.com", isAnonymous = false)
@@ -546,7 +556,6 @@ class NewUpdateTests {
         runCurrent()
         assertEquals(listOf("GET", "PATCH"), server.preferenceCalls.map { it.first })
         assertEquals(false, server.preferenceCalls.last().second?.get("markNewUpdates")?.jsonPrimitive?.boolean)
-        assertEquals(ZoneId.systemDefault().id, server.preferenceCalls.last().second?.get("timezone")?.jsonPrimitive?.content)
         assertEquals(false, store.notificationPreferences?.markNewUpdates)
 
         // Saved, it follows the account again.
@@ -631,7 +640,7 @@ class NewUpdateTests {
         server.emailOnDelivery = true
         server.emailAvailable = true
         val localizer = Localizer(AppLanguage.En, systemUses24HourTime = true, systemDistanceUnit = DistanceUnit.Kilometres)
-        val store = signedIn(server, localizer = localizer)
+        val store = signedIn(server, localizer = localizer, zoneTold = null)
         fun methods() = server.preferenceCalls.map { it.first }
         fun lastSent(name: String) = server.preferenceCalls.last().second?.get(name)?.jsonPrimitive?.content
 
@@ -653,6 +662,7 @@ class NewUpdateTests {
         assertEquals(listOf("GET", "PATCH", "PATCH"), methods())
         assertEquals("12", lastSent("clock"))
         assertEquals("mi", lastSent("distance"))
+        assertNull("The account has heard the time zone from this phone", lastSent("timezone"))
         assertEquals(NotificationPreferencesDistance.Mi, store.notificationPreferences?.distance)
 
         // Another save leaves them out, so the server keeps the account's.
@@ -681,5 +691,126 @@ class NewUpdateTests {
         store.loadNotificationPreferences()
         runCurrent()
         assertEquals(listOf("GET", "PATCH", "GET"), methods().drop(before))
+    }
+
+    private val here = ZoneId.systemDefault().id
+    private val elsewhere = if (here == "Asia/Tokyo") "America/Toronto" else "Asia/Tokyo"
+
+    private fun TestScope.comesBackToTheFront(store: ParcelStore) {
+        store.setActive(false)
+        store.setActive(true)
+        runCurrent()
+    }
+
+    @Test
+    fun theAccountHearsThisPhonesTimeZoneOnceAndAgainOnlyOnceThePhoneHasMoved() = runTest {
+        val server = Server()
+        val defaults = MemoryDefaults()
+        val store = signedIn(server, defaults, zoneTold = null)
+        fun methods() = server.preferenceCalls.map { it.first }
+
+        // The clock and units are the account's already: the time zone goes alone, even where the account has the same
+        // one, which may only be the server's own guess.
+        server.timezone = here
+        store.loadNotificationPreferences()
+        runCurrent()
+        assertEquals(listOf("GET", "PATCH"), methods())
+        assertEquals(setOf("timezone"), server.preferenceCalls.last().second?.keys)
+        assertEquals(here, server.timezone)
+
+        // Settings opened, a return to the front, the next launch: read, and nothing sent.
+        server.preferenceCalls.clear()
+        store.loadNotificationPreferences()
+        comesBackToTheFront(store)
+        val relaunched = signedIn(server, defaults, zoneTold = null)
+        relaunched.loadNotificationPreferences()
+        runCurrent()
+        assertEquals(listOf("GET", "GET", "GET"), methods())
+
+        // In another zone than the one it told last: the return tells it, though what it reads hasn't changed, and once.
+        AccountTimeZone.told(elsewhere, accountId, defaults)
+        server.preferenceCalls.clear()
+        comesBackToTheFront(relaunched)
+        assertEquals(listOf("GET", "PATCH"), methods())
+        assertEquals("""{"timezone":"$here"}""", server.preferenceCalls.last().second.toString())
+        comesBackToTheFront(relaunched)
+        assertEquals(listOf("GET", "PATCH", "GET"), methods())
+    }
+
+    @Test
+    fun aPhoneThatStaysPutLeavesTheAccountTheTimeZoneOfTheDeviceThatMoved() = runTest {
+        val server = Server()
+        server.emailAvailable = true
+        val localizer = Localizer(AppLanguage.En, systemUses24HourTime = true, systemDistanceUnit = DistanceUnit.Kilometres)
+        val store = signedIn(server, localizer = localizer)
+        store.loadNotificationPreferences()
+        runCurrent()
+
+        // The account's other device tells it another zone.
+        server.timezone = elsewhere
+        server.preferenceCalls.clear()
+        comesBackToTheFront(store)
+        store.loadNotificationPreferences()
+        assertTrue("Opening this phone sends nothing", server.preferenceCalls.none { it.first == "PATCH" })
+
+        // Nor does anything chosen on it bring its own zone back.
+        store.setMarkNewUpdates(!store.markNewUpdatesFlow.value)
+        store.setShowPeekAi(false)
+        store.setEmailOnDelivery(true)
+        store.saveNotificationPreferences(NotificationPreferencesDraft(NotificationPreset.DeliveryDay).preferences(here))
+        store.saveDeliveryPostcode(DeliveryPostcode("8001", "CH"))
+        localizer.clockPreference = ClockPreference.TwelveHour
+        runCurrent()
+        assertEquals(6, server.preferenceCalls.count { it.first == "PATCH" })
+        assertEquals(elsewhere, server.timezone)
+        assertEquals(elsewhere, store.notificationPreferences?.timezone)
+    }
+
+    @Test
+    fun aSwitchTappedWhileTheTimeZoneIsBeingToldStaysAsTapped() = runTest {
+        val server = Server()
+        server.emailAvailable = true
+        server.emailOnDelivery = false
+        val defaults = MemoryDefaults()
+        val store = signedIn(server, defaults, zoneTold = elsewhere)
+        // The time zone's answer is written before the switch, and comes after the switch's own.
+        val held = CompletableDeferred<Unit>()
+        server.afterPreferences = { if (it.method == "PATCH" && server.preferenceCalls.last().second?.containsKey("timezone") == true) held.await() }
+        store.loadNotificationPreferences()
+        runCurrent()
+        assertEquals(here, server.timezone)
+        store.setEmailOnDelivery(true)
+        held.complete(Unit)
+        runCurrent()
+        assertFalse(AccountTimeZone.isNews(here, accountId, defaults))
+        assertEquals(true, server.emailOnDelivery)
+        assertEquals(true, store.notificationPreferences?.emailOnDelivery)
+    }
+
+    @Test
+    fun aTimeZoneTheServerCouldNotTakeGoesWithTheNextReturn() = runTest {
+        val server = Server()
+        val defaults = MemoryDefaults()
+        val store = signedIn(server, defaults, zoneTold = elsewhere)
+        server.timezone = elsewhere
+        server.beforePreferences = { if (it.method == "PATCH") throw IOException("The Internet connection appears to be offline.") }
+        store.loadNotificationPreferences()
+        runCurrent()
+        assertEquals(listOf("GET", "PATCH"), server.preferenceCalls.map { it.first })
+        assertEquals(elsewhere, server.timezone)
+        assertTrue(AccountTimeZone.isNews(here, accountId, defaults))
+
+        server.beforePreferences = {}
+        comesBackToTheFront(store)
+        assertEquals(here, server.timezone)
+        assertFalse(AccountTimeZone.isNews(here, accountId, defaults))
+
+        // Another account on this phone hears it as well.
+        val other = Server()
+        other.timezone = elsewhere
+        val second = signedIn(other, defaults, account = UUID.randomUUID(), zoneTold = null)
+        second.loadNotificationPreferences()
+        runCurrent()
+        assertEquals(here, other.timezone)
     }
 }

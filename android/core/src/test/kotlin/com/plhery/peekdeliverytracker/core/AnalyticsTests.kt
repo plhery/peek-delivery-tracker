@@ -65,6 +65,9 @@ class AnalyticsTests {
         )
         assertEquals("notifications-preferences", catalog.event("/api/push/preferences", "PATCH", "{\"emailOnDelivery\":true}".toByteArray()))
         assertNull(catalog.event("/api/push/preferences", "GET", null))
+        // The phone's time zone alone is told by the app itself, not chosen in Settings.
+        assertNull(catalog.event("/api/push/preferences", "PATCH", "{\"timezone\":\"Asia/Tokyo\"}".toByteArray()))
+        assertEquals("notifications-preferences", catalog.event("/api/push/preferences", "PATCH", "{\"clock\":\"12\",\"timezone\":\"Asia/Tokyo\"}".toByteArray()))
     }
 
     /** As the iPhone's and the web's widgets count: a tap by its spot, placements by the change, the days it drew once each. */

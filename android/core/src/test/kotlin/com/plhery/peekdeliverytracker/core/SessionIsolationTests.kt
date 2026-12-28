@@ -108,6 +108,8 @@ class SessionIsolationTests {
         email: String = "test@example.com",
     ) {
         val user = AuthUser(id = id, email = email, isAnonymous = false)
+        // This phone has told the account its time zone already, so reading the preferences sends nothing back.
+        AccountTimeZone.told(ZoneId.systemDefault().id, id, defaults)
         transport.respond(sessionJson(user, expired, accessToken = "token-${id.uuidString}"))
         session.verifyCode(email = email, code = "123456")
     }
@@ -1140,6 +1142,43 @@ class SessionIsolationTests {
     }
 
     @Test
+    fun signingOutForgetsTheTimeZoneTheAccountWasTold() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        val owner = UUID.randomUUID()
+        val here = ZoneId.systemDefault().id
+        store(session, transport)
+        authorize(session, transport, id = owner)
+        assertFalse(AccountTimeZone.isNews(here, owner, defaults))
+        session.forceSignOut()
+        assertTrue(AccountTimeZone.isNews(here, owner, defaults))
+    }
+
+    @Test
+    fun aTimeZoneAnsweredAfterSigningOutIsNotKeptAsTold() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        val owner = UUID.randomUUID()
+        val here = ZoneId.systemDefault().id
+        val store = store(session, transport)
+        authorize(session, transport, id = owner)
+        AccountTimeZone.forget(owner, defaults)
+        val preferences = json(NotificationPreferences.serializer(), emailPreferences)
+        val sent = CompletableDeferred<Unit>()
+        val answer = CompletableDeferred<HttpResponse>()
+        transport.handler = { request ->
+            if (request.method == "PATCH") { sent.complete(Unit); answer.await() } else jsonResponse(200, preferences)
+        }
+        store.loadNotificationPreferences()
+        sent.await()
+        session.forceSignOut()
+        answer.complete(jsonResponse(200, preferences))
+        runCurrent()
+        assertTrue(AccountTimeZone.isNews(here, owner, defaults))
+        assertNull(store.notificationPreferences)
+    }
+
+    @Test
     fun emailSwitchSendsOnlyTheChoiceAndShowsTheServersAnswer() = runTest {
         val transport = RecordingTransport()
         val session = sessionStore(transport)
@@ -1161,10 +1200,9 @@ class SessionIsolationTests {
         assertEquals(listOf("PATCH"), log.map { it.method })
         assertEquals("/api/push/preferences", log.first().path)
         val sent = body(log.first())
-        // Only the choice and the zone go: events chosen elsewhere since this phone read them stay.
-        assertEquals(setOf("timezone", "emailOnDelivery"), sent.keys)
+        // Only the choice goes: events chosen elsewhere since this phone read them stay.
+        assertEquals(setOf("emailOnDelivery"), sent.keys)
         assertEquals(true, sent["emailOnDelivery"]?.jsonPrimitive?.boolean)
-        assertEquals(ZoneId.systemDefault().id, sent["timezone"]?.jsonPrimitive?.content)
         assertEquals(true, store.deliveryEmail?.isOn)
 
         // Saving a preset afterwards sends the events alone and clears the retired quiet hours: an email switched off
@@ -1174,7 +1212,7 @@ class SessionIsolationTests {
         transport.respond(json(NotificationPreferences.serializer(), presetAnswer))
         store.saveNotificationPreferences(draft.preferences(timezone = "Europe/Zurich"))
         val preset = body(transport.requests.last())
-        assertEquals(setOf("enabledStages", "quietHoursStart", "quietHoursEnd", "timezone"), preset.keys)
+        assertEquals(setOf("enabledStages", "quietHoursStart", "quietHoursEnd"), preset.keys)
         assertEquals(JsonNull, preset["quietHoursStart"])
         assertEquals(JsonNull, preset["quietHoursEnd"])
         assertEquals(NotificationPreset.DeliveryDay.stages.map { it.rawValue }, preset["enabledStages"]?.jsonArray?.map { it.jsonPrimitive.content })

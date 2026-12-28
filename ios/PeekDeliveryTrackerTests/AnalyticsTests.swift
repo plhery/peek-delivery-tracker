@@ -24,6 +24,10 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(catalog.event(path: "/api/packages/private-id/notifications", method: "PATCH", body: Data("{\"emailMuted\":true}".utf8)), "parcel-notifications-change")
         XCTAssertEqual(catalog.event(path: "/api/push/preferences", method: "PATCH", body: Data("{\"emailOnDelivery\":true}".utf8)), "notifications-preferences")
         XCTAssertNil(catalog.event(path: "/api/push/preferences", method: "GET", body: nil))
+        // The device's time zone alone is told by the app itself, not chosen in Settings.
+        XCTAssertNil(catalog.event(path: "/api/push/preferences", method: "PATCH", body: Data("{\"timezone\":\"Asia/Tokyo\"}".utf8)))
+        XCTAssertEqual(catalog.event(path: "/api/push/preferences", method: "PATCH", body: Data("{\"clock\":\"12\",\"timezone\":\"Asia/Tokyo\"}".utf8)),
+                       "notifications-preferences")
     }
 
     func testCarrierLinksCountShownAndFollowedInTheSharedCatalog() throws {

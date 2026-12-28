@@ -38,10 +38,9 @@ object DeliveryPostcodeSetting {
 
     /**
      * The body of the save (`PATCH /api/push/preferences`): `deliveryPostcode` as `{ postcode, country }`, or null to
-     * clear it, and the phone's time zone (`timezone`), as every save sends it. A save of anything else leaves
-     * `deliveryPostcode` out, which keeps it.
+     * clear it. A save of anything else leaves `deliveryPostcode` out, which keeps it.
      */
-    fun patch(postcode: DeliveryPostcode?, timezone: String): JsonObject = buildJsonObject {
+    fun patch(postcode: DeliveryPostcode?): JsonObject = buildJsonObject {
         if (postcode == null) {
             put("deliveryPostcode", JsonNull)
         } else {
@@ -50,7 +49,6 @@ object DeliveryPostcodeSetting {
                 put("country", JsonPrimitive(postcode.country.uppercase()))
             })
         }
-        put("timezone", JsonPrimitive(timezone))
     }
 }
 

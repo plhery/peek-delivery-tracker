@@ -99,7 +99,7 @@ final class ParcelStore: ObservableObject {
             for choice in DisplayChoice.allCases {
                 if let chosen = notificationPreferences?[keyPath: choice.field] { follow(choice, chosen) }
             }
-            saveShownUnits()
+            saveUnitsAndTimeZone()
         }
     }
     /// A choice about what the list shows that follows the account. An account's choice is stored with its
@@ -270,8 +270,8 @@ final class ParcelStore: ObservableObject {
     private var displayChoiceSaves: [DisplayChoice: DisplayChoiceSaves] = [:]
     var markNewUpdatesSaving: Int { displayChoiceSaves[.markNewUpdates]?.saving ?? 0 }
     var showPeekAiSaving: Int { displayChoiceSaves[.showPeekAi]?.saving ?? 0 }
-    /// The clock and units sent with the account's preferences and not yet kept, so a server that does not keep them
-    /// is not asked again and again.
+    /// The clock, units and time zone sent with the account's preferences and not yet kept, so a server that does not
+    /// keep them is not asked again and again.
     private var unitsSent: String?
     private var unitsObservation: AnyCancellable?
     private let installationID: UUID
@@ -336,7 +336,7 @@ final class ParcelStore: ObservableObject {
         unitsObservation = localizer.$use24HourTime.map { _ in () }.merge(with: localizer.$distanceUnit.map { _ in () })
             .dropFirst(2)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] in MainActor.assumeIsolated { self?.saveShownUnits() } }
+            .sink { [weak self] in MainActor.assumeIsolated { self?.saveUnitsAndTimeZone() } }
         self.device.heard = { [weak self] notice in
             guard let self, self.isGuest else { return }
             self.heard(notice)
@@ -399,6 +399,7 @@ final class ParcelStore: ObservableObject {
             ParcelFeedbackMemory().forgetAll()
             // The next sign-in hears again about the parcels its account had no room for.
             LeftOnDeviceMemory.forget(cacheOwnerID)
+            AccountTimeZone.forget(cacheOwnerID)
             keepTokenLeftOnTheService()
             releaseDeviceNotifications(from: cacheOwnerID)
         }
@@ -606,23 +607,32 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The delivery email writes a time and a distance as the app last opened does: the account learns this device's
-    /// clock and units whenever its preferences, as read or saved, have others. The rest goes as stored, and the email
-    /// choice is left out, so the server keeps it.
-    private func saveShownUnits() {
-        guard session.isAuthenticated, !isDemo, !isGuest, let stored = notificationPreferences else { return }
+    /// clock and units whenever its preferences, as read or saved, have others. Its time zone, which the notifications
+    /// and the reminders keep to as well, goes along, or alone, only once it isn't the one this device last told the
+    /// account (`AccountTimeZone`); no other save sends it. The rest goes as stored, and the email choice is left out,
+    /// so the server keeps it.
+    private func saveUnitsAndTimeZone() {
+        guard session.isAuthenticated, !isDemo, !isGuest, let account = session.user?.id, let stored = notificationPreferences else { return }
         let clock: NotificationPreferencesClock = localizer.use24HourTime ? .twentyFour : .twelve
         let distance: NotificationPreferencesDistance = localizer.distanceUnit == .miles ? .mi : .km
-        let sent = "\(clock.rawValue) \(distance.rawValue)"
-        guard stored.clock != clock || stored.distance != distance, unitsSent != sent else { return }
+        let zone = TimeZone.current.identifier
+        let zoneIsNews = AccountTimeZone.isNews(zone, for: account)
+        let sent = "\(clock.rawValue) \(distance.rawValue) \(zone)"
+        guard stored.clock != clock || stored.distance != distance || zoneIsNews, unitsSent != sent else { return }
         unitsSent = sent
+        let saves = notificationPreferenceSaves
         let generation = session.generation
         Task {
             do {
                 let saved = try await api.saveDisplayPreferences(clock: stored.clock == clock ? nil : clock,
-                                                                 distance: stored.distance == distance ? nil : distance)
+                                                                 distance: stored.distance == distance ? nil : distance,
+                                                                 timezone: zoneIsNews ? zone : nil)
                 guard generation == session.generation else { return }
+                if zoneIsNews { AccountTimeZone.told(zone, to: account) }
                 // Kept: should another device change them, the next difference read here is sent again.
                 if unitsSent == sent, saved.clock == clock, saved.distance == distance { unitsSent = nil }
+                // A switch saved meanwhile stays as its own answer has it: this one may be older.
+                guard saves == notificationPreferenceSaves else { return }
                 notificationPreferenceSaves += 1
                 notificationPreferences = saved
             } catch {
@@ -2750,7 +2760,7 @@ final class ParcelStore: ObservableObject {
             stored.timezone = value.timezone
             saved = demo.saveNotificationPreferences(stored)
         } else {
-            saved = try await api.saveNotificationEvents(value.enabledStages, timezone: value.timezone)
+            saved = try await api.saveNotificationEvents(value.enabledStages)
         }
         settleNotificationPreferences(saved)
     }
@@ -2766,20 +2776,20 @@ final class ParcelStore: ObservableObject {
         DeliveryEmail(isDemo: isDemo, preferences: notificationPreferences, address: session.user?.email)
     }
 
-    /// Switches the account's delivery email at once and apart from the preset: only the choice and this device's
-    /// time zone are sent, so events chosen elsewhere stay, and the server's answer becomes the state.
+    /// Switches the account's delivery email at once and apart from the preset: only the choice is sent, so events
+    /// chosen elsewhere stay, and the server's answer becomes the state.
     func setEmailOnDelivery(_ enabled: Bool) async throws {
         // Nothing to switch in the demo, or while the server cannot email the account.
         guard deliveryEmail != nil else { return }
-        settleNotificationPreferences(try await api.saveEmailOnDelivery(enabled, timezone: TimeZone.current.identifier))
+        settleNotificationPreferences(try await api.saveEmailOnDelivery(enabled))
     }
 
-    /// Reads the preferences again without a word when that fails: what is loaded stays.
+    /// Reads the preferences again without a word when that fails: what is loaded stays. The device may have moved
+    /// meanwhile.
     private func refreshNotificationPreferences() async {
         let saves = notificationPreferenceSaves
-        guard let loaded = try? await api.notificationPreferences(),
-              saves == notificationPreferenceSaves, loaded != notificationPreferences else { return }
-        notificationPreferences = loaded
+        guard let loaded = try? await api.notificationPreferences(), saves == notificationPreferenceSaves else { return }
+        if loaded == notificationPreferences { saveUnitsAndTimeZone() } else { notificationPreferences = loaded }
     }
 
     func forwardNativePushToken(_ token: String, language: AppLanguage) async {
@@ -3577,6 +3587,25 @@ enum LeftOnDeviceMemory {
         guard count != told else { return false }
         defaults.set(count, forKey: key)
         return true
+    }
+
+    static func forget(_ userID: UUID, defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key(for: userID))
+    }
+}
+
+/// The time zone this device last told an account, which its notifications, its reminders and its delivery email are
+/// written in. The device tells it again only once its own zone is another one, so that of two devices in two zones the
+/// account keeps the zone told last, whichever is opened. Signing out forgets it.
+enum AccountTimeZone {
+    private static func key(for userID: UUID) -> String { "sdt.accountTimeZone.v1.\(userID.uuidString)" }
+
+    static func isNews(_ zone: String, for userID: UUID, defaults: UserDefaults = .standard) -> Bool {
+        defaults.string(forKey: key(for: userID)) != zone
+    }
+
+    static func told(_ zone: String, to userID: UUID, defaults: UserDefaults = .standard) {
+        defaults.set(zone, forKey: key(for: userID))
     }
 
     static func forget(_ userID: UUID, defaults: UserDefaults = .standard) {

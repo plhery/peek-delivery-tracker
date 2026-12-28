@@ -794,19 +794,19 @@ class DeliveryApiClient(
         request("/api/push/preferences", NotificationPreferences.serializer())
 
     /**
-     * Saves the display choices that changed, and the phone's time zone (`timezone`), which the delivery email and the
-     * notifications write their times in, as the web's saves do.
+     * Saves the display choices that changed, and the phone's time zone (`timezone`), which the delivery email, the
+     * notifications and the reminders write their times in, where the account hasn't heard it from this phone.
      */
     suspend fun saveDisplayPreferences(
         markNewUpdates: Boolean? = null, clock: NotificationPreferencesClock? = null, distance: NotificationPreferencesDistance? = null,
-        timezone: String, showPeekAi: Boolean? = null,
+        timezone: String? = null, showPeekAi: Boolean? = null,
     ): NotificationPreferences {
         val patch = kotlinx.serialization.json.buildJsonObject {
             markNewUpdates?.let { put("markNewUpdates", JsonPrimitive(it)) }
             showPeekAi?.let { put("showPeekAi", JsonPrimitive(it)) }
             clock?.let { put("clock", JsonPrimitive(it.rawValue)) }
             distance?.let { put("distance", JsonPrimitive(it.rawValue)) }
-            put("timezone", JsonPrimitive(timezone))
+            timezone?.let { put("timezone", JsonPrimitive(it)) }
         }
         return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
     }
@@ -815,12 +815,11 @@ class DeliveryApiClient(
      * Saves the events alone, and clears the retired quiet hours: the delivery email and the display choices save on
      * their own, so a change made to them elsewhere stays.
      */
-    suspend fun saveNotificationEvents(stages: List<NotificationStage>, timezone: String): NotificationPreferences {
+    suspend fun saveNotificationEvents(stages: List<NotificationStage>): NotificationPreferences {
         val patch = kotlinx.serialization.json.buildJsonObject {
             put("enabledStages", JsonArray(stages.map { JsonPrimitive(it.rawValue) }))
             put("quietHoursStart", JsonNull)
             put("quietHoursEnd", JsonNull)
-            put("timezone", JsonPrimitive(timezone))
         }
         return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
     }
@@ -829,16 +828,15 @@ class DeliveryApiClient(
      * Saves the delivery postcode alone ([DeliveryPostcodeSetting.patch]), or clears it (null), so the rest stays as
      * chosen elsewhere.
      */
-    suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?, timezone: String): NotificationPreferences {
-        val patch = DeliveryPostcodeSetting.patch(postcode, timezone)
+    suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?): NotificationPreferences {
+        val patch = DeliveryPostcodeSetting.patch(postcode)
         return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
     }
 
     /** Switches the delivery email alone, so events chosen elsewhere stay. */
-    suspend fun saveEmailOnDelivery(enabled: Boolean, timezone: String): NotificationPreferences {
+    suspend fun saveEmailOnDelivery(enabled: Boolean): NotificationPreferences {
         val patch = kotlinx.serialization.json.buildJsonObject {
             put("emailOnDelivery", JsonPrimitive(enabled))
-            put("timezone", JsonPrimitive(timezone))
         }
         return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
     }

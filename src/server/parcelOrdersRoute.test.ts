@@ -159,7 +159,10 @@ it('lists the archived orders only when asked, so an app that predates the archi
   expect(asked.has('archived_at')).toBe(false);
   expect(asked.get('limit')).toBe('500');
   await list('');
-  expect(new URLSearchParams(String(request.mock.calls[1]?.[0]).split('?')[1]).get('archived_at')).toBe('is.null');
+  const listed = new URLSearchParams(String(request.mock.calls[1]?.[0]).split('?')[1]);
+  expect(listed.get('archived_at')).toBe('is.null');
+  // As many as an account may have open.
+  expect(listed.get('limit')).toBe('100');
 });
 
 it('archives an order and brings it back while the account has room, and says when it has no such order', async () => {

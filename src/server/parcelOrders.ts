@@ -30,7 +30,7 @@ import { DELIVERIES_FULL_MESSAGE, packageLabel, packageNote } from './validation
 const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,shop_order,ordered_on,stage,stage_at,archived_at';
 export { ORDER_STAGES };
 /** As many as the account's open parcels can be, and as many as its parcels in all with the archived ones. */
-const MOST_ORDERS = 50;
+const MOST_ORDERS = 100;
 const MOST_ORDERS_ARCHIVED = 500;
 
 function orderRows(value: unknown): ApiParcelOrder[] {

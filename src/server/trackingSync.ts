@@ -86,7 +86,7 @@ import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, ha
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows, providerCopies } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
-import { recipientTold } from './recipientTold';
+import { partnerTold, recipientTold } from './recipientTold';
 import { remembered } from './remembered';
 import {
   type LastingDetail, lastingDetails, markedTexts, PRIVATE_PLACE, PRIVATE_WORDS, unmarkedPrivateScans, withPrivateMarks,
@@ -4231,7 +4231,7 @@ export class TrackingSyncService {
             sync_status: gaveUp ? 'error' : 'waiting',
             sync_error: gaveUp ? gaveUpCopy : null,
             ...(error instanceof RoutingDeferred || withdrawn ? { carrier_data: {
-              ...(isRecord(parcel.carrier_data) ? parcel.carrier_data : {}),
+              ...(error instanceof RoutingDeferred ? keptUnanswered(parcel) : isRecord(parcel.carrier_data) ? parcel.carrier_data : {}),
               ...(error instanceof RoutingDeferred ? { routing: error.routing } : {}),
               ...(withdrawn ? { scans_withdrawn: { ...withdrawals(parcel), ...Object.fromEntries(gone.map((source) => [source, now.toISOString()])) } } : {}),
             } } : {}),
@@ -4703,10 +4703,14 @@ export class TrackingSyncService {
       }
       // A carrier the router swapped to tracks another shipment, so it inherits nothing of this one. An earlier carrier
       // asked again after the handoff may tell its weight only then. A provider answering in the carrier's place keeps
-      // the recipient the carrier named.
+      // the recipient the carrier named and the partner that delivers, which the carrier answering beside it (the router
+      // keeps what it says) or a carrier chosen since does not take over.
       if (!fetched.correction) {
+        const filedCarrier = String(parcel.carrier);
+        const lastFiled = isRecord(previousData.routing) ? previousData.routing.configured_carrier : undefined;
         Object.assign(carrierData, fetched.earlierResult && toldBefore(fetched.earlierResult, result), toldBefore(previousData, result),
-          recipientTold(previousData, result));
+          recipientTold(previousData, result), directCarrier(filedCarrier) && result.carrier_answered !== true
+            && (lastFiled === undefined || lastFiled === filedCarrier) && partnerTold(previousData, result));
       }
       if (handoff) {
         carrierData.active_tracking_carrier = sourceCarrierId;
@@ -5170,7 +5174,7 @@ export class TrackingSyncService {
         const deferred = besideFailure({ last_synced_at: this.now().toISOString(),
           sync_status: failing || gaveUp ? 'error' : previousStage === 'pending' ? 'waiting' : 'ok',
           sync_error: syncError,
-          carrier_data: { ...(isRecord(parcel.carrier_data) ? parcel.carrier_data : {}), routing: error.routing },
+          carrier_data: { ...keptUnanswered(parcel), routing: error.routing },
         });
         try {
           await persist(deferred.values, deferred.added, [], deferred.absorbed);
@@ -6008,4 +6012,17 @@ export function fairSyncPackages(
     if (rows.length > 0 && count + 1 < perOwnerLimit) active.push(owner);
   }
   return ordered;
+}
+
+/**
+ * The saved answer kept by a check that found nobody. Its routing is saved under the parcel's carrier, so the partner named
+ * under the carrier the owner replaced goes: the next check would take it for the new one's.
+ */
+function keptUnanswered(parcel: JsonObject): JsonObject {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  const lastFiled = isRecord(data.routing) ? data.routing.configured_carrier : undefined;
+  if (lastFiled === undefined || lastFiled === parcel.carrier) return data;
+  const kept = { ...data };
+  for (const key of ['delivery_carrier', 'delivery_tracking_number', 'delivery_carrier_source']) delete kept[key];
+  return kept;
 }

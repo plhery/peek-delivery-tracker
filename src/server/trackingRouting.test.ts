@@ -3556,13 +3556,14 @@ describe('persistent tracking routing', () => {
     expect(fallback.result.tracking_provider).toBe('Ship24');
     expect(fallback.result).not.toHaveProperty('carrier_answered');
   });
-  it('keeps the recipient the carrier names beside the provider\'s history that serves the parcel', async () => {
+  it('keeps the recipient and the partner the carrier names beside the provider\'s history that serves the parcel', async () => {
     fixedPlan('Ship24', '17TRACK');
     const { router, direct } = setup();
     const told = yearlessYamato();
-    direct.mockResolvedValue({ ...told, result: { ...told.result, receiver_name: 'Robin Example', signed_by: 'Front desk' } });
+    direct.mockResolvedValue({ ...told, result: { ...told.result, receiver_name: 'Robin Example', signed_by: 'Front desk',
+      delivery_carrier: 'ups' } });
     const answered = await router.fetch(parcel({ carrier: 'yamato', tracking_number: '123456789012' }), false);
-    expect(answered.result).toMatchObject({ tracking_provider: 'Ship24', receiver_name: 'Robin Example' });
+    expect(answered.result).toMatchObject({ tracking_provider: 'Ship24', receiver_name: 'Robin Example', delivery_carrier: 'ups' });
     // Who took it goes with a delivery, which this history does not show.
     expect(answered.result).not.toHaveProperty('signed_by');
   });

@@ -8076,6 +8076,60 @@ describe('TrackingSyncService', () => {
     for (const key of Object.keys(told)) expect(own).not.toHaveProperty(key);
   });
 
+  it('keeps the partner its carrier named when a provider answers in its place, and asks it while the carrier fails', async () => {
+    const partner = { delivery_carrier: 'dpd-pl', delivery_tracking_number: '1000000000001U' };
+    const parcel = { id: 'partner', carrier: 'dpd-nl', tracking_number: 'TEST1234', current_stage: 'in_transit', carrier_data: partner };
+    const saved = async (result: CarrierResult, extra: JsonObject = {}) => {
+      const client = fakeClient();
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(result) }, null,
+        () => new Date('2026-09-10T12:00:00Z')).syncPackage({ ...parcel, ...extra });
+      return client.updatePackage.mock.calls.at(-1)![1].carrier_data;
+    };
+    const relayed = await saved({ status: 'in_transit', tracking_provider: 'Ship24' });
+    expect(relayed).toMatchObject(partner);
+    // A provider naming a partner says which, and the carrier's own answer whether there still is one.
+    expect(await saved({ status: 'in_transit', tracking_provider: 'Ship24', delivery_carrier: 'inpost' })).not.toHaveProperty('delivery_tracking_number');
+    expect(await saved({ status: 'in_transit' })).not.toHaveProperty('delivery_carrier');
+    // One read from copied scans alone stays marked as such, and is not asked under the parcel's own number.
+    const guessed = { delivery_carrier: 'royal-mail', delivery_carrier_source: 'scans' };
+    expect(await saved({ status: 'in_transit', tracking_provider: 'Ship24' }, { carrier: 'whistl', carrier_data: guessed })).toMatchObject(guessed);
+    // The carrier answering beside the provider says itself who delivers, and one chosen since has partners of its own.
+    expect(await saved({ status: 'in_transit', tracking_provider: 'Ship24', carrier_answered: true })).not.toHaveProperty('delivery_carrier');
+    expect(await saved({ status: 'in_transit', tracking_provider: 'Ship24' }, { carrier: 'gls-nl',
+      carrier_data: { ...partner, routing: { version: 1, configured_carrier: 'dpd-nl' } } })).not.toHaveProperty('delivery_carrier');
+    // Under no carrier, what one provider named is not another's to keep.
+    expect(await saved({ status: 'in_transit', tracking_provider: 'Ship24' }, { carrier: 'unknown' })).not.toHaveProperty('delivery_carrier');
+
+    const client = fakeClient();
+    const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier !== 'dpd-pl') throw Object.assign(new Error('Bad gateway'), { status: 502 });
+      return { status: 'delivered', current_stage: 'delivered', last_update: '2026-09-12T10:00:00Z',
+        events: [{ time: '2026-09-12T10:00:00Z', stage: 'delivered', description: 'Delivered' }] };
+    }) };
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-12T12:00:00Z'))
+      .syncPackage({ ...parcel, carrier_data: relayed });
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ current_stage: 'delivered',
+      carrier_data: { active_tracking_carrier: 'dpd-pl', original_carrier: 'dpd-nl' } });
+  });
+
+  it.each(['pending', 'in_transit'])('drops the partner of a replaced carrier with the first check of a %s parcel that finds nobody', async (stage) => {
+    const left = async (carrier: string) => {
+      const parcel = { id: 'partner', carrier, tracking_number: 'TEST1234', current_stage: stage, carrier_data: { delivery_carrier: 'dpd-pl',
+        delivery_tracking_number: '1000000000001U', routing: { version: 1, configured_carrier: 'dpd-nl' } } };
+      const failures = { [carrier]: { count: 1, kind: stage === 'pending' ? 'not_found' as const : 'transport' as const, retry_at: '2026-09-10T13:00:00Z' } };
+      vi.spyOn(TrackingRouter.prototype, 'fetch').mockRejectedValue(new RoutingDeferred({ ...routingState(parcel), failures }, stage !== 'pending', 1));
+      const client = fakeClient();
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn(), fetchUniversal: vi.fn() }, null,
+        () => new Date('2026-09-10T12:00:00Z')).syncPackage(parcel);
+      return client.updatePackage.mock.lastCall![1].carrier_data;
+    };
+    // The next check compares the routing saved now with the parcel's carrier, and would take the partner for the new one's.
+    const changed = await left('gls-nl');
+    expect(changed).toMatchObject({ routing: { configured_carrier: 'gls-nl' } });
+    for (const key of ['delivery_carrier', 'delivery_tracking_number']) expect(changed).not.toHaveProperty(key);
+    expect(await left('dpd-nl')).toMatchObject({ delivery_carrier: 'dpd-pl', delivery_tracking_number: '1000000000001U' });
+  });
+
   it('takes the destination from an older reply when the newer summary kept does not name one', async () => {
     const client = fakeClient();
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit',

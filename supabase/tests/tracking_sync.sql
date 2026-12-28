@@ -71,11 +71,37 @@ set local role service_role;
 do $$
 declare
   parcel public.packages;
+  told jsonb;
+  changed jsonb;
+  rows_before text[];
 begin
   select * into parcel from public.packages where id = '96000000-0000-0000-0000-000000000001';
   if not public.apply_tracking_sync(parcel.id, parcel.tracking_generation, '{"sync_status":"ok"}') then
     raise exception 'service role cannot persist a valid result';
   end if;
+  -- A check tells every scan again: one that says the same leaves its row alone, one that differs in anything rewrites it.
+  told := '[{"provider_event_id":"dhl:left","stage":"in_transit","description":"Left the depot","location":null,"occurred_at":"2026-09-07T10:00:00Z","raw_data":{"time":"2026-09-07T10:00:00Z","provider_code":"A1"}},
+    {"provider_event_id":"dhl:plain","stage":"in_transit","description":"In transit","occurred_at":"2026-09-07T09:00:00Z"}]';
+  perform public.apply_tracking_sync(parcel.id, parcel.tracking_generation, '{"sync_status":"ok"}', told);
+  select array_agg(ctid || ' ' || xmax order by provider_event_id) into rows_before from public.tracking_events where package_id = parcel.id;
+  perform public.apply_tracking_sync(parcel.id, parcel.tracking_generation, '{"sync_status":"ok"}', told);
+  if (select array_agg(ctid || ' ' || xmax order by provider_event_id) from public.tracking_events where package_id = parcel.id)
+      is distinct from rows_before then
+    raise exception 'a check without news wrote or locked its scans';
+  end if;
+  foreach changed in array array['{"stage":"customs"}', '{"description":"Left the hub"}', '{"location":"Example Town"}',
+      '{"occurred_at":"2026-09-07T11:00:00Z"}', '{"raw_data":{"time":"2026-09-07T11:00:00Z"}}']::jsonb[] loop
+    told := jsonb_set(told, '{0}', told->0 || changed);
+    perform public.apply_tracking_sync(parcel.id, parcel.tracking_generation, '{"sync_status":"ok"}', told);
+    if not exists (
+      select 1 from public.tracking_events event, jsonb_populate_record(null::public.tracking_events, told->0) said
+      where event.package_id = parcel.id and event.provider_event_id = 'dhl:left'
+        and (event.stage, event.description, event.location, event.occurred_at, event.raw_data)
+          is not distinct from (said.stage, said.description, said.location, said.occurred_at, said.raw_data)
+    ) then
+      raise exception 'a changed scan was not written: %', changed;
+    end if;
+  end loop;
   delete from public.packages where id = parcel.id;
   if public.apply_tracking_sync(parcel.id, parcel.tracking_generation, '{"sync_status":"error"}') then
     raise exception 'deleted parcel accepted a late check';

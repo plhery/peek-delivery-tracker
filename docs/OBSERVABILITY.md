@@ -1742,7 +1742,8 @@ panel shows how many it sets apart. They are only counted apart: what is refused
 `automated_browsers_refused_total`'s.
 
 A weekly table counts a session in each week it came, with what it did in that week. A test refuses
-one that counts it once in the range shown.
+one that counts it once in the range shown. A daily bar from Prometheus has a step of a day
+(`interval` 1d) and `offset -1d`, so that it stands on the day it counts: a test asks for both.
 
 - `metrics.daily`: accounts, accounts made, parcels added and parcels being tracked, with
   and without an account. The maintenance pass after each scheduled sync rewrites today's

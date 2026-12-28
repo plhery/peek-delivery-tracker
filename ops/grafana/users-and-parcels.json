@@ -1253,7 +1253,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (proof) (increase(lookup_proof_total{kind=\"lookup\",proof!=\"refused\"}[1d]))",
+          "expr": "sum by (proof) (increase(lookup_proof_total{kind=\"lookup\",proof!=\"refused\"}[1d] offset -1d))",
           "legendFormat": "{{proof}}",
           "range": true
         },
@@ -1263,7 +1263,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client!~\"agent|muse|linux_chrome\"}[1d]))",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client!~\"agent|muse|linux_chrome\"}[1d] offset -1d))",
           "legendFormat": "refused, others",
           "range": true
         },
@@ -1273,7 +1273,7 @@
             "uid": "${prometheus}"
           },
           "refId": "C",
-          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=~\"agent|muse|linux_chrome\"}[1d]))",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=~\"agent|muse|linux_chrome\"}[1d] offset -1d))",
           "legendFormat": "refused by automated browsers",
           "range": true
         }
@@ -1444,7 +1444,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (outcome) (increase(parcel_claim_total[1d]))",
+          "expr": "sum by (outcome) (increase(parcel_claim_total[1d] offset -1d))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
@@ -1552,7 +1552,7 @@
       "type": "timeseries",
       "id": 32,
       "title": "Guest networks per day",
-      "description": "Networks (hashed addresses) that made a lookup without an account, from Prometheus. Each day's bar counts the day before (UTC); a household or an office counts once, a phone moving between networks more than once.",
+      "description": "Networks (hashed addresses) that made a lookup without an account, from Prometheus. Each bar is one UTC day, and the last one is yesterday, as a day is counted once it is over; a household or an office counts once, a phone moving between networks more than once.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -1570,7 +1570,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "max(max_over_time(public_lookup_clients[1d]))",
+          "expr": "max(last_over_time(public_lookup_clients[1d] offset -2d))",
           "legendFormat": "Networks",
           "range": true
         }
@@ -2539,7 +2539,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (assistant) (increase(assistant_tool_calls_total[1d]))",
+          "expr": "sum by (assistant) (increase(assistant_tool_calls_total[1d] offset -1d))",
           "legendFormat": "{{assistant}}",
           "range": true
         }
@@ -2603,7 +2603,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (tool) (increase(assistant_tool_calls_total[1d]))",
+          "expr": "sum by (tool) (increase(assistant_tool_calls_total[1d] offset -1d))",
           "legendFormat": "{{tool}}",
           "range": true
         }
@@ -2667,7 +2667,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (via, reason) (increase(refresh_held_total[1d]))",
+          "expr": "sum by (via, reason) (increase(refresh_held_total[1d] offset -1d))",
           "legendFormat": "{{via}} {{reason}}",
           "range": true
         }
@@ -3607,7 +3607,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (shop) (increase(delivery_email_shop_total[1d]))",
+          "expr": "sum by (shop) (increase(delivery_email_shop_total[1d] offset -1d))",
           "legendFormat": "{{shop}}",
           "range": true
         }
@@ -4220,7 +4220,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (action, source) (increase(parcel_order_total[1d]))",
+          "expr": "sum by (action, source) (increase(parcel_order_total[1d] offset -1d))",
           "legendFormat": "account: {{action}} from {{source}}",
           "range": true
         },
@@ -4596,7 +4596,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (ending) (increase(inbound_email_total[1d]))",
+          "expr": "sum by (ending) (increase(inbound_email_total[1d] offset -1d))",
           "legendFormat": "{{ending}}",
           "range": true
         }
@@ -4802,7 +4802,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (outcome) (increase(inbound_email_next_link_total[1d]))",
+          "expr": "sum by (outcome) (increase(inbound_email_next_link_total[1d] offset -1d))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
@@ -4897,7 +4897,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (outcome) (increase(inbound_email_redirect_link_total[1d]))",
+          "expr": "sum by (outcome) (increase(inbound_email_redirect_link_total[1d] offset -1d))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
@@ -4992,7 +4992,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (row, outcome, reason) (increase(inbound_email_short_code_total[1d]))",
+          "expr": "sum by (row, outcome, reason) (increase(inbound_email_short_code_total[1d] offset -1d))",
           "legendFormat": "row {{row}} {{outcome}}: {{reason}}",
           "range": true
         }
@@ -5335,7 +5335,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (ending) (increase(inbound_email_deleted_number_total[1d]))",
+          "expr": "sum by (ending) (increase(inbound_email_deleted_number_total[1d] offset -1d))",
           "legendFormat": "{{ending}}",
           "range": true
         }
@@ -5457,7 +5457,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (platform, outcome) (increase(shop_link_total[1d]))",
+          "expr": "sum by (platform, outcome) (increase(shop_link_total[1d] offset -1d))",
           "legendFormat": "{{platform}} {{outcome}}",
           "range": true
         },
@@ -5467,7 +5467,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum by (via) (increase(shop_link_total[1d]))",
+          "expr": "sum by (via) (increase(shop_link_total[1d] offset -1d))",
           "legendFormat": "via {{via}}",
           "range": true
         }
@@ -5531,7 +5531,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (outcome) (increase(inbound_email_airmee_short_link_total[1d]))",
+          "expr": "sum by (outcome) (increase(inbound_email_airmee_short_link_total[1d] offset -1d))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
@@ -5626,7 +5626,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (use) (increase(inbound_email_parcel_delivery_total[1d]))",
+          "expr": "sum by (use) (increase(inbound_email_parcel_delivery_total[1d] offset -1d))",
           "legendFormat": "{{use}}",
           "range": true
         }
@@ -8585,7 +8585,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (platform, who) (increase(shop_import_settings_total[1d]))",
+          "expr": "sum by (platform, who) (increase(shop_import_settings_total[1d] offset -1d))",
           "legendFormat": "shown {{platform}} {{who}}",
           "range": true
         },
@@ -8595,7 +8595,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum by (platform, follow, who) (increase(shop_import_parcels_added_total[1d]))",
+          "expr": "sum by (platform, follow, who) (increase(shop_import_parcels_added_total[1d] offset -1d))",
           "legendFormat": "added {{platform}} {{follow}} {{who}}",
           "range": true
         },
@@ -8605,7 +8605,7 @@
             "uid": "${prometheus}"
           },
           "refId": "C",
-          "expr": "sum by (site) (increase(shop_import_parcels_added_total[1d]))",
+          "expr": "sum by (site) (increase(shop_import_parcels_added_total[1d] offset -1d))",
           "legendFormat": "added on {{site}}",
           "range": true
         }
@@ -8676,7 +8676,8 @@
           "mode": "multi",
           "sort": "none"
         }
-      }
+      },
+      "interval": "1d"
     },
     {
       "type": "timeseries",
@@ -8700,7 +8701,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (site, outcome, who) (increase(shop_import_reads_total[1d]))",
+          "expr": "sum by (site, outcome, who) (increase(shop_import_reads_total[1d] offset -1d))",
           "legendFormat": "read {{site}} {{outcome}} {{who}}",
           "range": true
         },
@@ -8710,7 +8711,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum by (follow, outcome, who) (increase(shop_import_readings_total[1d]))",
+          "expr": "sum by (follow, outcome, who) (increase(shop_import_readings_total[1d] offset -1d))",
           "legendFormat": "reading {{follow}} {{outcome}} {{who}}",
           "range": true
         },
@@ -8720,7 +8721,7 @@
             "uid": "${prometheus}"
           },
           "refId": "C",
-          "expr": "sum by (site, why, outcome) (increase(shop_import_samples_total[1d]))",
+          "expr": "sum by (site, why, outcome) (increase(shop_import_samples_total[1d] offset -1d))",
           "legendFormat": "page sent {{site}} {{why}} {{outcome}}",
           "range": true
         },
@@ -8730,7 +8731,7 @@
             "uid": "${prometheus}"
           },
           "refId": "D",
-          "expr": "sum by (site, step, who) (increase(shop_import_returns_total[1d]))",
+          "expr": "sum by (site, step, who) (increase(shop_import_returns_total[1d] offset -1d))",
           "legendFormat": "return {{site}} {{step}} {{who}}",
           "range": true
         },
@@ -8740,7 +8741,7 @@
             "uid": "${prometheus}"
           },
           "refId": "E",
-          "expr": "sum by (site, reason, platform) (increase(shop_import_read_failures_total[1d]))",
+          "expr": "sum by (site, reason, platform) (increase(shop_import_read_failures_total[1d] offset -1d))",
           "legendFormat": "failed {{site}} {{reason}} {{platform}}",
           "range": true
         }
@@ -8779,7 +8780,8 @@
           "mode": "multi",
           "sort": "none"
         }
-      }
+      },
+      "interval": "1d"
     },
     {
       "type": "table",
@@ -9457,7 +9459,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (source, reason) (increase(account_postcode_given_total[1d]))",
+          "expr": "sum by (source, reason) (increase(account_postcode_given_total[1d] offset -1d))",
           "legendFormat": "{{source}}, {{reason}}",
           "range": true
         }
@@ -9496,7 +9498,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "1d"
     },
     {
       "type": "stat",
@@ -11132,7 +11135,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum(increase(track_address_total[1d]))",
+          "expr": "sum(increase(track_address_total[1d] offset -1d))",
           "legendFormat": "Visits",
           "range": true
         }
@@ -12525,7 +12528,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (outcome) (increase(early_answers_total{shown=\"yes\"}[1d]))",
+          "expr": "sum by (outcome) (increase(early_answers_total{shown=\"yes\"}[1d] offset -1d))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
@@ -12931,7 +12934,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (rule) (increase(automated_browsers_refused_total[1d]))",
+          "expr": "sum by (rule) (increase(automated_browsers_refused_total[1d] offset -1d))",
           "legendFormat": "{{rule}}",
           "range": true
         }
@@ -12995,7 +12998,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum(increase(personal_agent_document_total{agent=\"muse\"}[1d]))",
+          "expr": "sum(increase(personal_agent_document_total{agent=\"muse\"}[1d] offset -1d))",
           "legendFormat": "poppy.json read by Muse",
           "range": true
         },
@@ -13005,7 +13008,7 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum(increase(personal_agent_document_total{agent=\"other\"}[1d]))",
+          "expr": "sum(increase(personal_agent_document_total{agent=\"other\"}[1d] offset -1d))",
           "legendFormat": "poppy.json read by others",
           "range": true
         },
@@ -13015,7 +13018,7 @@
             "uid": "${prometheus}"
           },
           "refId": "C",
-          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=\"muse\"}[1d]))",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=\"muse\"}[1d] offset -1d))",
           "legendFormat": "website lookups refused",
           "range": true
         },
@@ -13025,7 +13028,7 @@
             "uid": "${prometheus}"
           },
           "refId": "D",
-          "expr": "sum(increase(assistant_tool_calls_total{assistant=\"muse\"}[1d]))",
+          "expr": "sum(increase(assistant_tool_calls_total{assistant=\"muse\"}[1d] offset -1d))",
           "legendFormat": "tool calls",
           "range": true
         }
@@ -13089,7 +13092,7 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (agent, step) (increase(personal_agent_sign_ins_total[1d]))",
+          "expr": "sum by (agent, step) (increase(personal_agent_sign_ins_total[1d] offset -1d))",
           "legendFormat": "{{agent}}: {{step}}",
           "range": true
         }

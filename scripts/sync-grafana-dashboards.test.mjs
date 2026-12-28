@@ -64,6 +64,21 @@ describe('the panels from Umami', () => {
   });
 });
 
+describe('a daily bar from Prometheus', () => {
+  // An increase over a day at a step of a day: without the interval Grafana draws one event in many bars, and without
+  // the offset the bar stands on the day after. A stat reads the last 24 hours, and an hourly line slides over them.
+  const daily = dashboards.flatMap(({ dashboard }) => dashboard.panels.flatMap(panel => [panel, ...(panel.panels ?? [])]))
+    .filter(panel => panel.type === 'timeseries' && panel.interval !== '1h')
+    .flatMap(panel => (panel.targets ?? []).map(target => ({ panel, expr: target.expr ?? '' })))
+    .filter(({ expr }) => expr.includes('[1d]'));
+
+  it('stands on the day it counts, once', () => {
+    assert.ok(daily.length > 30);
+    assert.deepEqual(daily.filter(({ panel, expr }) => panel.interval !== '1d' || /\[1d\](?! offset -[12]d\b)/.test(expr))
+      .map(({ panel }) => panel.title), []);
+  });
+});
+
 describe('a sync', () => {
   const [{ dashboard }] = dashboards;
   const variable = dashboard.templating.list[0];

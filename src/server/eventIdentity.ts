@@ -523,10 +523,13 @@ const EXPLICIT_OFFSET = /(?:Z|[+-]\d{2}:?\d{2})$/i;
 /** A row's time as its source labelled it, when the label names an offset (UTC's included). */
 function labelledTime(row: JsonObject): DateTime | null {
   const time = timeOf(row);
-  if (!EXPLICIT_OFFSET.test(time)) return null;
+  return EXPLICIT_OFFSET.test(time) ? offsetTime(time) : null;
+}
+
+const offsetTime = remembered((time: string): DateTime | null => {
   const shown = DateTime.fromISO(time, { setZone: true });
   return shown.isValid ? shown : null;
-}
+});
 
 /**
  * One scan whose source's feeds label its wall clock with different offsets
@@ -999,7 +1002,12 @@ function withoutRegion(place: string, country: string | null): string {
  * A word with letters beyond a to z (Cyrillic, Chinese, ł) is left out.
  */
 export function placeWords(row: JsonObject): string[] {
-  const { place, country } = trackingPlace(String(row.location ?? ''));
+  return [...locationWords(String(row.location ?? ''))];
+}
+
+/** `placeWords` of a location: a check compares each scan's with every stored row's. */
+const locationWords = remembered((location: string): readonly string[] => {
+  const { place, country } = trackingPlace(location);
   const words = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
     .split(/[^\p{L}\p{N}]+/u);
   const stated = /^([^,]+?)(?:\s*,\s*|\s+)([A-Z]{2})\b/.exec(place);
@@ -1008,7 +1016,7 @@ export function placeWords(row: JsonObject): string[] {
   return words(withoutRegion(place, country))
     .filter((word) => /^[a-z0-9]+$/.test(word) && (named(word) === null || (town.has(word) && named(word) !== stated![2])))
     .map((word) => word.replace(/([aou])e/g, '$1'));
-}
+});
 
 /**
  * Two places named with no word in common. A place that names no more than a country or a state, or numbers alone (a

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { DateTime } from 'luxon';
+import { describe, expect, it, vi } from 'vitest';
 import type { JsonObject } from './types';
 import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 
@@ -3365,5 +3366,23 @@ describe('a status snapshot its carrier restates later', () => {
     expect(supersededSnapshots([again], [first], 'dhl').size).toBe(0);
     // Nor does an earlier snapshot take over a later row.
     expect(supersededSnapshots([first], [again], 'delhivery').size).toBe(0);
+  });
+});
+
+describe('matching a long history', () => {
+  const history = (source: string, provider?: string) => Array.from({ length: 40 }, (_, index) => {
+    const at = new Date(Date.parse('2026-12-01T06:13:00Z') + index * 3.1 * 3_600_000 + (provider ? 37 * 60_000 : 0)).toISOString();
+    return { provider_event_id: `${source}:${index}`, occurred_at: at, time: at, stage: 'in_transit', description: `Scan ${index}`,
+      location: ['Lyon, FR', 'Leipzig, DE', 'Madrid, ES'][index % 3], ...provider ? { universal_provider: provider } : {} };
+  });
+
+  it('reads each scan\'s time a time or two, not for every row it is compared with', () => {
+    const read = vi.spyOn(DateTime, 'fromISO');
+    try {
+      sharedScans(history('ups'), history('unknown', '17TRACK'));
+      expect(read.mock.calls.length).toBeLessThanOrEqual(160);
+    } finally {
+      read.mockRestore();
+    }
   });
 });

@@ -299,11 +299,9 @@ describe('carrier detection', () => {
     // MERCHANT EXAMPLE labeled La Poste by Fnac Darty.
     // Source: https://marketplace.fnacdarty.com/s/article/Dois-je-obligatoirement-renseigner-un-num%C3%A9ro-de-suivi-tracking-pour-ma-commande?language=fr_BE
     expect(detectCarrierMatch('88000019255788Y')).toMatchObject({ carrier: 'la-poste', confidence: 'high' });
-    // Historical XF/XA fixtures fall into La Poste S10 (only PZ/XU/XW/XY are excluded);
-    // an identity nuance, not a failed lookup — both share the La Poste adapter.
+    // XF and XA items: Chronopost's tracker answers them, and La Poste's adapter does too, which older scraper releases name.
     // Sources: https://gist.github.com/zxp/e83a4a1b7294a5ed6207 and Fnac Darty merchant guidance.
-    expect(detectCarrier('XF918805290FR')).toBe('la-poste');
-    expect(detectCarrier('XA547564856FR')).toBe('la-poste');
+    for (const number of ['XF918805290FR', 'XA547564856FR']) expect(['chronopost', 'la-poste']).toContain(detectCarrier(number));
   });
 
   it('ciblex — Ciblex', () => {

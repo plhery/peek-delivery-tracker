@@ -45,7 +45,7 @@ const WAIT: ApiShopWait = {
 };
 // Made-up numbers in their carriers' shapes.
 const SWISS_POST = '99.34.765432.10987654';
-const S10 = 'RR123436785FI';
+const S10 = 'CE123436785FI';
 
 /** An account's deliveries: the demo's parcels behind the API's interface. */
 function account() {

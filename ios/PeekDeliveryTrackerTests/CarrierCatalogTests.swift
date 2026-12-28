@@ -667,7 +667,7 @@ final class CarrierCatalogTests: XCTestCase {
     }
 
     func testRecognitionAsksDirectCandidatesForGenericPostalNumbers() {
-        let number = "RR123436785FI"
+        let number = "CE123436785FI"
         let input = catalog.parse(number)
         XCTAssertEqual(input.carrier, .internationalPost)
         XCTAssertEqual(input.confidence, .high)
@@ -677,7 +677,7 @@ final class CarrierCatalogTests: XCTestCase {
         let generic = catalog.recognitionCandidates(for: "RA123456785IR")
         XCTAssertTrue(generic.contains(.chronopost))
         XCTAssertFalse(generic.contains(.posti))
-        XCTAssertFalse(catalog.recognitionCandidates(for: "RR123456789FI").contains(.posti))
+        XCTAssertFalse(catalog.recognitionCandidates(for: "CE123456789FI").contains(.posti))
         XCTAssertTrue(CarrierRecognition.applies(to: input, amazon: false, demo: false))
         XCTAssertFalse(CarrierRecognition.applies(to: input, amazon: false, demo: true))
         XCTAssertFalse(CarrierRecognition.applies(to: input, amazon: true, demo: false))

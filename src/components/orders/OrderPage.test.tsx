@@ -12,7 +12,7 @@ vi.mock('../../lib/analytics', async (original) => ({ ...await original<typeof i
 
 const order: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from the shop', note: null, created_at: '2026-12-05T10:00:00Z' };
 // A made-up number with a valid check digit.
-const NUMBER = 'RR123436785FI';
+const NUMBER = 'CE123436785FI';
 
 /** The page over an order kept as its owner would keep it. */
 function open(values: Partial<ApiParcelOrder> = {}, props: Partial<Parameters<typeof OrderPage>[0]> = {}) {

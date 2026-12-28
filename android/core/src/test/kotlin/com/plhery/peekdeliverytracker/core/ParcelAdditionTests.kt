@@ -252,7 +252,7 @@ class ParcelAdditionTests {
 
     @Test
     fun aPostalNumberNamesTheCountryButAnAmazonOrAShapedOneDoesNot() {
-        val postal = "RR123436785FI"
+        val postal = "CE123436785FI"
         val form = addition(postal).copy(deviceLookupCountry = "CH").settling(postal)
         assertEquals(CarrierId.InternationalPost, form.lineCarrier)
         assertEquals("Switzerland: ${localizer.text("add.checkingServices")}", form.lineDetail(localizer))
@@ -785,7 +785,7 @@ class ParcelAdditionTests {
         val ups = addition("1Z999AA10123456784").settling("1Z999AA10123456784")
         assertEquals(CarrierId.Ups, ups.sentCarrier)
         assertEquals(CreatePackageRequestCarrierFrom.Format, ups.carrierFrom)
-        val postal = "RR123436785FI"
+        val postal = "CE123436785FI"
         val posted = addition(postal).settling(postal).answered(CarrierDetectionResponse(postal, carrier = CarrierId.Unknown))
         assertEquals(CarrierId.InternationalPost, posted.sentCarrier)
         assertEquals(CreatePackageRequestCarrierFrom.Format, posted.carrierFrom)

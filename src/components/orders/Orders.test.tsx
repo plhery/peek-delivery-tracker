@@ -16,7 +16,7 @@ afterEach(() => { vi.resetAllMocks(); localStorage.removeItem(SWIPE_ACTION_STORA
 const apiAuth = { userId: 'test-user', getAccessToken: async () => 'test-token' };
 const order = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from the shop', note: 'Size 42', created_at: '2026-12-05T10:00:00Z' };
 // A made-up number with a valid check digit.
-const NUMBER = 'RR123436785FI';
+const NUMBER = 'CE123436785FI';
 
 describe('an order without a number in Add', () => {
   it('says both fields are optional and keeps an order by its name alone, once Add has something to add', async () => {

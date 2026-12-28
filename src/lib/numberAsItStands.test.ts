@@ -3,7 +3,7 @@ import { numberAsItStands } from './numberAsItStands';
 
 // Made-up numbers in their carriers' shapes.
 const SWISS_POST = '99.34.123456.78901234';
-const S10 = 'RR123436785FI';
+const S10 = 'CE123436785FI';
 
 describe('numberAsItStands', () => {
   it('takes a number and nothing else, with the carrier its shape names', () => {

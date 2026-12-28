@@ -17,7 +17,7 @@ const carrierLine = (name: RegExp) => screen.getByRole('button', { name });
 
 describe('automatic unknown-carrier lookup', () => {
   it.each([
-    ['RR123436785FI', 'posti', 'Posti'],
+    ['CE123436785FI', 'posti', 'Posti'],
     ['RA123436785IR', 'chronopost', 'Chronopost'],
   ] as const)('confirms postal fallback %s with the direct carrier before saving', async (trackingNumber, carrier, name) => {
     vi.mocked(lookupCarrier).mockResolvedValue({ trackingNumber, carrier, asked: [carrier] });
@@ -31,7 +31,7 @@ describe('automatic unknown-carrier lookup', () => {
   });
 
   it('preserves the postal fallback when no direct carrier recognizes it', async () => {
-    const trackingNumber = 'RR123436785FI';
+    const trackingNumber = 'CE123436785FI';
     vi.mocked(lookupCarrier).mockResolvedValue({ trackingNumber, carrier: 'intl-post', asked: ['posti', 'chronopost'] });
     const onAdd = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();

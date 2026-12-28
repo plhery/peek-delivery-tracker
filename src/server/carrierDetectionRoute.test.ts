@@ -192,7 +192,7 @@ it('offers a carrier that needs a postcode so the sheet can ask for it', async (
 });
 
 it.each([
-  ['RR123456785FI', 'posti', ['posti', 'chronopost']],
+  ['CE123436785FI', 'posti', ['posti', 'chronopost']],
   ['RA123456785IR', 'chronopost', ['chronopost']],
   ['33879999999999980', 'dhl-ecommerce', ['dhl-ecommerce']],
 ])('confirms a direct carrier for %s instead of returning the generic shape', async (number, carrier, candidates) => {

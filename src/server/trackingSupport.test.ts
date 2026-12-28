@@ -231,24 +231,24 @@ describe('tracking support context', () => {
   });
 
   it('keeps a generic postal match unresolved without assigning its issuer to a carrier', () => {
-    expect(trackingSupportContext('RR123456785FI', 'intl-post')).toMatchObject({
+    expect(trackingSupportContext('CE123456785FI', 'intl-post')).toMatchObject({
       detection_carrier: 'intl-post', detection_confidence: 'high', reasons: ['generic_postal'],
     });
-    expect(trackingSupportContext('RR123456785FI', 'royal-mail').reasons)
+    expect(trackingSupportContext('CE123456785FI', 'royal-mail').reasons)
       .toEqual(['generic_postal']);
   });
 
   it('leaves no generic postal gap once the carrier the parcel is filed under tracked the number', () => {
     // The post its suffix names, or another carrier that carries S10 numbers.
-    expect(trackingSupportContext('RR123456785FI', 'posti', 'posti').reasons).toEqual([]);
-    expect(trackingSupportContext('RR123456785FI', 'royal-mail', 'royal-mail').reasons).toEqual([]);
+    expect(trackingSupportContext('CE123456785FI', 'posti', 'posti').reasons).toEqual([]);
+    expect(trackingSupportContext('CE123456785FI', 'royal-mail', 'royal-mail').reasons).toEqual([]);
     // Another carrier's confirmation leaves the filed one's gap.
-    expect(trackingSupportContext('RR123456785FI', 'royal-mail', 'posti').reasons).toEqual(['generic_postal']);
+    expect(trackingSupportContext('CE123456785FI', 'royal-mail', 'posti').reasons).toEqual(['generic_postal']);
     // A check settles it at its end, from the carrier it filed the parcel under and the one that confirmed the number.
-    expect(trackingSupportStart('RR123456785FI', 'posti', null).reasons).toEqual([]);
-    expect(trackingSupportGap('RR123456785FI', 'posti', 'posti')).toEqual({});
-    expect(trackingSupportGap('RR123456785FI', 'posti', null)).toEqual({ support_gap_reason: 'generic_postal' });
-    expect(trackingSupportGap('RR123456785FI', 'royal-mail', 'posti')).toEqual({ support_gap_reason: 'generic_postal' });
+    expect(trackingSupportStart('CE123456785FI', 'posti', null).reasons).toEqual([]);
+    expect(trackingSupportGap('CE123456785FI', 'posti', 'posti')).toEqual({});
+    expect(trackingSupportGap('CE123456785FI', 'posti', null)).toEqual({ support_gap_reason: 'generic_postal' });
+    expect(trackingSupportGap('CE123456785FI', 'royal-mail', 'posti')).toEqual({ support_gap_reason: 'generic_postal' });
   });
 
   it('leaves a generic postal gap undecided while the filed carrier\'s lookup failed', () => {

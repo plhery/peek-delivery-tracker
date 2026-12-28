@@ -110,10 +110,10 @@ describe('review queue replay', () => {
       .toBe('Replay found no gap: detection names royal-mail with high confidence.');
     expect(replaySupportCase('123456789012', 'fedex')).toBeNull();
     expect(replaySupportCase('ZZTEST1234', 'shipup')).toBeNull();
-    expect(replaySupportCase('RR123456785FI', null)).toBeNull();
+    expect(replaySupportCase('CE123456785FI', null)).toBeNull();
     // An S10 number the carrier it is filed under tracked directly, whichever post its suffix names.
-    expect(replaySupportCase('RR123456785FI', 'royal-mail')).toBeNull();
-    expect(replaySupportCase('RR123456785FI', 'royal-mail', 'royal-mail'))
+    expect(replaySupportCase('CE123456785FI', 'royal-mail')).toBeNull();
+    expect(replaySupportCase('CE123456785FI', 'royal-mail', 'royal-mail'))
       .toBe('Replay found no gap: royal-mail, the carrier it is filed under, tracks this S10 number directly.');
     // Filed under the origin, verified directly by the local carrier the number names.
     expect(replaySupportCase('CNPRT12345678901234567890', 'aliexpress')).toBeNull();

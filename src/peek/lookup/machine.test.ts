@@ -99,7 +99,7 @@ describe('going on', () => {
 
 describe('asking the carriers', () => {
   it.each([
-    ['RR123436785FI', 'posti', ['posti', 'chronopost']],
+    ['CE123436785FI', 'posti', ['posti', 'chronopost']],
     ['RA123436785IR', 'chronopost', ['chronopost']],
   ] as const)('confirms the postal fallback %s through its direct carrier before continuing a paste', (number, carrier, asked) => {
     const waiting = run([pasted(number)]);
@@ -111,7 +111,7 @@ describe('asking the carriers', () => {
   });
 
   it('keeps the postal fallback and manual choices when direct recognition finds nothing', () => {
-    const number = 'RR123436785FI';
+    const number = 'CE123436785FI';
     const waiting = run([pasted(number)]);
     const none = run([{ type: 'answer', answer: { trackingNumber: number, carrier: 'intl-post', asked: ['posti', 'chronopost'] } }], [], waiting);
     expect(none.job).toEqual({ type: 'lookup', carrier: 'intl-post', input: { trackingNumber: number, carrier: 'intl-post', carrierFrom: 'format' } });

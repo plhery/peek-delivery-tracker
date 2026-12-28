@@ -1717,7 +1717,7 @@ describe('persistent tracking routing', () => {
     });
 
     it.each([
-      ['RR123456785FI', 'posti', ['posti', 'chronopost']],
+      ['CE123456785FI', 'posti', ['posti', 'chronopost']],
       ['RA123456785IR', 'chronopost', ['chronopost']],
       ['33879999999999980', 'dhl-ecommerce', ['dhl-ecommerce']],
       // Other carriers whose numbers pass the same check are asked beside TNT.

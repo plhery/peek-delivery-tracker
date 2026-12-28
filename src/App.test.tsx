@@ -1717,7 +1717,7 @@ describe('App', () => {
       carrier: 'swiss-post',
       createdAt: '2026-07-15T08:00:00Z',
       syncStatus: 'ok',
-      mergedParcel: { id: 'former-parcel', trackingNumber: 'RR123436785FI', at: '2026-07-18T08:00:00Z', reason: 'carrier' },
+      mergedParcel: { id: 'former-parcel', trackingNumber: 'CE123436785FI', at: '2026-07-18T08:00:00Z', reason: 'carrier' },
       ...change === 'restore' && { archivedAt: '2026-07-20T08:00:00Z' },
       events: [],
     };

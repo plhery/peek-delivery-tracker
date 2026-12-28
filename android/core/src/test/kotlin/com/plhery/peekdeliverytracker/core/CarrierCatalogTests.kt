@@ -863,7 +863,7 @@ class CarrierCatalogTests {
 
     @Test
     fun recognitionAsksDirectCandidatesForGenericPostalNumbers() {
-        val number = "RR123436785FI"
+        val number = "CE123436785FI"
         val input = catalog.parse(number)
         assertEquals(CarrierId.InternationalPost, input.carrier)
         assertEquals(CarrierMatch.Confidence.High, input.confidence)
@@ -873,7 +873,7 @@ class CarrierCatalogTests {
         val generic = catalog.recognitionCandidates("RA123456785IR")
         assertTrue(generic.contains(CarrierId.Chronopost))
         assertFalse(generic.contains(CarrierId.Posti))
-        assertFalse(catalog.recognitionCandidates("RR123456789FI").contains(CarrierId.Posti))
+        assertFalse(catalog.recognitionCandidates("CE123456789FI").contains(CarrierId.Posti))
         assertTrue(CarrierRecognition.applies(input, amazon = false, demo = false))
         assertFalse(CarrierRecognition.applies(input, amazon = false, demo = true))
         assertFalse(CarrierRecognition.applies(input, amazon = true, demo = false))

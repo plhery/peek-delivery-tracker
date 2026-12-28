@@ -509,6 +509,8 @@ begin
   answer := public.create_one_off_parcel('ONEOFFKEEP0001', 'unknown', null, null, key_a);
   target_package := (answer#>>'{package,id}')::uuid;
   perform set_config('parcel_test.transfer_link', answer#>>'{link,id}', true);
+  -- Both kept lookups come from a device with a delivery postcode in Settings.
+  update public.parcel_links set delivery_postcode = '10115', delivery_postcode_country = 'DE' where id = answer#>>'{link,id}';
   perform set_config('parcel_test.transfer_package', target_package::text, true);
   insert into public.sync_jobs (package_id, kind, dedupe_key) values (target_package, 'package', 'package:' || target_package);
 
@@ -516,6 +518,7 @@ begin
   answer := public.create_one_off_parcel('ONEOFFKEEP0002', 'dpd', null, '8000', key_a);
   target_package := (answer#>>'{package,id}')::uuid;
   perform set_config('parcel_test.copy_link', answer#>>'{link,id}', true);
+  update public.parcel_links set delivery_postcode = '10115', delivery_postcode_country = 'DE' where id = answer#>>'{link,id}';
   perform set_config('parcel_test.copy_source', target_package::text, true);
   answer := public.create_one_off_parcel('ONEOFFKEEP0002', 'dpd', null, '8000', key_b);
   perform set_config('parcel_test.copy_other_link', answer#>>'{link,id}', true);
@@ -525,9 +528,12 @@ begin
   insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
   values (target_package, 'test:scan', 'in_transit', 'Synthetic scan', now() - interval '1 hour');
 
-  -- Already: the account has the number.
-  insert into public.packages (id, user_id, tracking_number, carrier)
-  values ('c2000000-0000-4000-8000-000000000003', keeper, 'ONEOFFKEEP0003', 'unknown');
+  -- Already: the account has the number, without a name, and another it named.
+  insert into public.packages (id, user_id, tracking_number, carrier, label)
+  values ('c2000000-0000-4000-8000-000000000003', keeper, 'ONEOFFKEEP0003', 'unknown', ''),
+    ('c2000000-0000-4000-8000-000000000008', keeper, 'ONEOFFKEEP0008', 'unknown', 'Mine');
+  answer := public.create_one_off_parcel('ONEOFFKEEP0008', 'unknown', null, null, key_a);
+  perform set_config('parcel_test.named_link', answer#>>'{link,id}', true);
   answer := public.create_one_off_parcel('ONEOFFKEEP0003', 'unknown', null, null, key_a);
   perform set_config('parcel_test.already_link', answer#>>'{link,id}', true);
   perform set_config('parcel_test.already_source', answer#>>'{package,id}', true);
@@ -630,9 +636,15 @@ begin
   end if;
   perform set_config('parcel_test.copy_package', answer->>'package_id', true);
 
-  answer := public.claim_parcel_link(current_setting('parcel_test.already_link'), key_a);
+  answer := public.claim_parcel_link(current_setting('parcel_test.already_link'), key_a, ' Boots ');
   if answer <> '{"outcome":"already","package_id":"c2000000-0000-4000-8000-000000000003"}' then
     raise exception 'A number already in the box was kept again: %', answer;
+  end if;
+  -- Its name on the device goes to the account's parcel when that one has none.
+  perform public.claim_parcel_link(current_setting('parcel_test.named_link'), key_a, 'Boots');
+  if (select array_agg(label order by tracking_number) from public.packages where tracking_number in ('ONEOFFKEEP0003', 'ONEOFFKEEP0008'))
+      <> array['Boots', 'Mine'] then
+    raise exception 'A parcel the account had already lost its name, or the device''s was lost';
   end if;
 
   -- A viewer's copy has the number and carrier, nothing the sharer entered and none of its history: the scans a
@@ -694,7 +706,7 @@ begin
       or not exists (
         select 1 from public.parcel_links
         where id = current_setting('parcel_test.transfer_link') and package_id = transfer_package
-          and created_by = keeper and owner_key_hash is null and not show_number
+          and created_by = keeper and owner_key_hash is null and not show_number and delivery_postcode is null
       )
       or exists (select 1 from public.sync_jobs where package_id = transfer_package and user_id is distinct from keeper) then
     raise exception 'A transferred parcel, its link or its queued refresh did not move to the account';
@@ -702,7 +714,7 @@ begin
   if not exists (
         select 1 from public.parcel_links
         where id = current_setting('parcel_test.copy_link') and package_id = copy_package
-          and created_by = keeper and owner_key_hash is null
+          and created_by = keeper and owner_key_hash is null and delivery_postcode is null
       )
       or not exists (
         select 1 from public.parcel_links

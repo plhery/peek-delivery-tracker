@@ -448,9 +448,9 @@ The delivery postcode you save in Settings, with its country, stays on the
 device too, and the postcode fields start from it. The device sends it with
 each lookup it makes and with each request it makes with a lookup's key. The
 service keeps it with each of those lookups' links until the lookup is
-forgotten, never shows it through a link, and gives it to the lookup's parcel
-as described above. When you forget it in Settings, the next of those requests
-removes it from the link.
+forgotten or kept in an account, never shows it through a link, and gives it to
+the lookup's parcel as described above. When you forget it in Settings, the
+next of those requests removes it from the link.
 
 To limit abuse, the service counts lookups, and numbers it asked carriers
 about, per day under a keyed hash of the network address and the date. The

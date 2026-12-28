@@ -46,6 +46,12 @@ begin
  perform public.friends_action('remove_friend', p_friend_id=>sender_card);
  result := public.friends_action('accept_invite', p_code=>key);
  if result->>'invitationState' <> 'already_accepted' or result#>'{snapshot,friends}' <> '[]' then raise exception 'Receipt recreated removed friendship'; end if;
+ foreach candidate in array array[key, invitation->>'inviteCode'] loop
+   begin
+     perform public.friends_action('preview_invite', p_code=>candidate);
+     raise exception 'A removed friend read the sender''s nickname';
+   exception when no_data_found then null; end;
+ end loop;
  perform public.friends_action('disable');
  if exists(select 1 from private.friend_invitation_receipts where recipient_id=recipient) then raise exception 'Disabled profile retained receipt'; end if;
  delete from auth.users where id=sender;

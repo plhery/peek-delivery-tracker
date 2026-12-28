@@ -344,7 +344,8 @@ Key server modules:
     The pages send `Referrer-Policy: no-referrer` and are never cached by the service worker.
   - The browser keeps the links it looked up or opened in `localStorage`, with their owner
     key, the name given on the device and the last answer. The name is never sent to the
-    public routes; it becomes the parcel's label only when the parcel is kept in an account.
+    public routes; it becomes the parcel's label only when the parcel is kept in an account,
+    or when the account had the parcel already without one.
     The shop the device keeps for the parcel goes with the claim the same way: the
     account's parcel names it, kept then or already there, unless it names a shop of its own.
     "Forget it now" deletes the link on the server and the device's copy; keeping a parcel

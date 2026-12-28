@@ -52,7 +52,8 @@ reader's side is worked out on the device from their own parcels, as their Passp
   UserDefaults on iOS, for up to seven days. Newcomers choose their sharing settings before
   accepting.
 - Reopening an accepted link shows `already_accepted` or `already_friends` to the account
-  that accepted it, and creates nothing new. Unavailable links stay closed.
+  that accepted it while the two are friends, and creates nothing new. Once either removed
+  the other, it is unavailable. Unavailable links stay closed.
 - Older link formats (`/i/key#token`, `/invite?preview=hash#token`) still work, and so do
   links on a host the site has left: they redirect to the same address.
 - With the iPhone app installed, a link opens in the app. Personal Team iOS builds can't

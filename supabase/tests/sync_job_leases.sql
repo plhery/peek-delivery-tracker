@@ -187,7 +187,10 @@ begin
     end if;
     if (select attempts from public.sync_jobs where id=job_id) <> 0 then raise exception 'deploy consumed a retry'; end if;
   end loop;
+  -- The run is timed from the server that takes it, not from the one a deploy stopped.
+  if (select started_at from public.sync_jobs where id=job_id) is not null then raise exception 'a handed over run kept its first start'; end if;
   perform public.claim_sync_job('replacement');
+  if (select started_at from public.sync_jobs where id=job_id) is null then raise exception 'the replacement''s run has no start'; end if;
   if (select check_in from public.sync_jobs where id=job_id) <> stored_check_in then raise exception 'check-in lost'; end if;
   if public.release_sync_job(job_id, 'old-worker') or public.renew_sync_job_lease(job_id, 'old-worker')
     or public.finish_sync_job(job_id, 'old-worker', '{}') then raise exception 'old worker retained ownership'; end if;
@@ -212,6 +215,13 @@ begin
   values ('10000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000005', 'package', 'reason-test', 'opened')
   returning id into job_id;
   if (select reason from public.claim_sync_job('reason-worker')) <> 'opened' then raise exception 'claim lost the reason'; end if;
+  -- Its reader sees since when it is checked, so a hand-over keeps that.
+  update public.sync_jobs set started_at = clock_timestamp() - interval '1 minute' where id = job_id;
+  if not public.release_sync_job(job_id, 'reason-worker') then raise exception 'handoff failed'; end if;
+  perform public.claim_sync_job('reason-worker');
+  if (select started_at > clock_timestamp() - interval '30 seconds' from public.sync_jobs where id = job_id) then
+    raise exception 'a parcel''s check started anew after a hand-over';
+  end if;
   if not public.start_leased_sync_attempt(gen_random_uuid(), job_id, 'reason-worker', jsonb_build_object(
     'package_id','97000000-0000-0000-0000-000000000005', 'trigger','opened',
     'configured_carrier','ups', 'previous_stage','in_transit', 'previous_expected_delivery','2026-11-08',

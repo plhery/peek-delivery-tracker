@@ -161,6 +161,28 @@ self.addEventListener('push', (event) => {
   event.waitUntil(Promise.all(tasks));
 });
 
+// How long an open window has to say that it opens a notification's address itself: under the second that Firefox leaves
+// a tap to show a window in.
+const ANSWER_MS = 500;
+
+/**
+ * Whether an open window opens the address itself, so that what is typed there stays (src/lib/notificationTap.ts). One
+ * that gives no answer, such as a guide's page, a page of an older build or one the phone has put to sleep, doesn't.
+ */
+function opensItself(client, url) {
+  return new Promise((resolve) => {
+    try {
+      const { port1, port2 } = new MessageChannel();
+      const answered = (answer) => { clearTimeout(timer); port1.close(); resolve(answer); };
+      const timer = setTimeout(answered, ANSWER_MS, false);
+      port1.onmessage = (event) => answered(event.data === true);
+      client.postMessage({ type: 'sdt:notification-ask', url }, [port2]);
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   if (self.navigator && typeof self.navigator.clearAppBadge === 'function') {
@@ -186,6 +208,20 @@ self.addEventListener('notificationclick', (event) => {
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clients) => {
+      const answers = clients.map((client) => opensItself(client, target.href));
+      for (const [index, client] of clients.entries()) {
+        if (!await answers[index]) continue;
+        try {
+          const shown = await client.focus();
+          // The news the notification tells is read again, as when it came: the window may have missed it then.
+          const link = /^\/p\/([^/]+)$/.exec(target.pathname)?.[1];
+          client.postMessage(link ? { type: 'sdt:server-update', linkId: decodeURIComponent(link) } : { type: 'sdt:server-update' });
+          client.postMessage({ type: 'sdt:notification-open', url: target.href });
+          return shown;
+        } catch {
+          break;
+        }
+      }
       for (const client of clients) {
         try {
           if ('navigate' in client) await client.navigate(target.href);

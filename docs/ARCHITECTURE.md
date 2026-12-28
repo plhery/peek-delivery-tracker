@@ -562,7 +562,10 @@ Key server modules:
     the push service dropped, the browser takes a new subscription and moves its link alerts
     there. On a push, the service worker tells the open windows (`sdt:server-update`), naming the
     link a link's alert is for: an open page of that parcel reads it at once, and so does the
-    device's list that holds it, fresh or not (`serverUpdates.ts`).
+    device's list that holds it, fresh or not (`serverUpdates.ts`). On a tap it asks them which
+    can open the address itself (`notificationTap.ts`): the account's deliveries do for a parcel
+    of theirs, over what is open there, and a link's own page for its link. Where none says so
+    within half a second, a window loads the address, or a new one does.
     The calendar file is made in the browser. A request the browser leaves unanswered
     says so. Desktop Edge may hold it behind a crossed-out bell at the left of its address bar
     instead of asking; when it stayed silent (`silentRequest.ts`), the page names that bell, as the

@@ -73,6 +73,7 @@ import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
 import { useShopWaits } from './components/shopLink/useShopWaits';
 import { OrderCards } from './components/orders/OrderCards';
 import { usePageStep } from './lib/pageStep';
+import { useTappedParcels } from './lib/notificationTap';
 import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
@@ -100,6 +101,10 @@ const KEEP_EMAIL_MESSAGES: Partial<Record<KeepOutcome['outcome'], MessageKey>> =
   kept: 'link.keptEmail',
   already: 'link.alreadyEmail',
 };
+
+/** The parcel an address or a notification names: by its own id, or by that of a leg it took in. */
+const parcelNamed = (parcels: readonly ParcelWithEvents[], id: string) =>
+  parcels.find((parcel) => parcel.id === id || parcel.originalParcelId === id || parcel.mergedParcel?.id === id);
 
 /** Why something shared to the installed app did not come through, as the add sheet says it. */
 const SHARE_FAILURE_MESSAGES = {
@@ -414,10 +419,12 @@ export default function App({
     setOpenParcelId(null);
   }
 
-  const openParcel = useMemo(
-    () => parcels.find((p) => p.id === openParcelId || p.originalParcelId === openParcelId || p.mergedParcel?.id === openParcelId) ?? null,
-    [parcels, openParcelId],
-  );
+  const openParcel = useMemo(() => openParcelId === null ? null : parcelNamed(parcels, openParcelId) ?? null, [parcels, openParcelId]);
+  // A tap on a notification opens its parcel over whatever is open here, a sheet with something typed included.
+  useTappedParcels(mode === 'api' ? {
+    lists: (id) => parcelNamed(currentParcels(), id) !== undefined,
+    open: (id) => { if (!openParcel || parcelNamed(currentParcels(), id)?.id !== openParcel.id) openParcelDetail(id); },
+  } : null);
   // An agent in the browser, such as Gemini in Chrome, reads the list and opens a parcel's page, or Add filled in with a
   // number, which the reader then adds or not (pageTools.ts). Add opens again with a new number.
   const [addSheet, setAddSheet] = useState(0);

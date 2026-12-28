@@ -388,7 +388,7 @@ are virtual names, never real URLs.
   `friend` for a friend's. The server puts the kind in each notification (`data.kind` for a
   browser, `push_kind` for a phone; [src/lib/pushKinds.ts](../src/lib/pushKinds.ts)). On the
   web the service worker marks the address it opens with it (`opened=push-<kind>`), and the
-  page counts the tap and drops the mark. The iPhone (`AppDelegate`) and Android (the window's
+  page counts the tap and drops the mark, whether it loads the address or opens it itself. The iPhone (`AppDelegate`) and Android (the window's
   inbox) count it where every tap arrives, the one that starts the app included. The test notification has no kind
   and counts nothing. The usage dashboard's "Notifications opened" row sets the taps beside the
   notifications sent ([OBSERVABILITY.md](OBSERVABILITY.md)).

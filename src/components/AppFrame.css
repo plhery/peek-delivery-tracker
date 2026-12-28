@@ -82,6 +82,8 @@
 
 /* Sheets use paper and clear hierarchy, with the same controls everywhere. */
 .sheet-backdrop { position: fixed; inset: 0; z-index: 60; background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 28px; overflow-y: auto; overscroll-behavior: contain; animation: backdrop-arrive .2s ease-out both; }
+/* Under the page that opened over it (`updateModalStack`), whatever layer its own kind takes. */
+.sheet-backdrop[data-behind][data-behind] { z-index: 39; }
 .sheet { --canvas: var(--sheet-canvas); --paper: var(--raised); --control: var(--sheet-control); --line: var(--sheet-line); width: 100%; max-width: 500px; max-height: calc(100dvh - 56px); overflow: auto; overscroll-behavior: contain; background: var(--canvas); color: var(--ink); border: 1px solid var(--sheet-border); border-radius: 30px; padding: 24px; box-shadow: var(--sheet-shadow); animation: sheet-arrive .32s var(--spring) both; scrollbar-width: thin; }
 .sheet__grabber { display: none; }
 .sheet__heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }

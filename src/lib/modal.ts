@@ -52,14 +52,20 @@ function restore(element: HTMLElement, state: HiddenState) {
   else element.setAttribute('aria-hidden', state.ariaHidden);
 }
 
+const isPage = (modal: HTMLElement) => modal.classList.contains('detail');
+
 function updateModalStack() {
-  for (const entry of modals) {
+  // A sheet lies over any page, until a page opens on top of it, as a parcel's does from its notification: it waits
+  // behind that page then (`data-behind`, AppFrame.css).
+  const topPage = modals.map(({ element }) => isPage(element)).lastIndexOf(true);
+  modals.forEach((entry, index) => {
     if (entry === modals.at(-1)) restore(entry.element, entry.original);
     else {
       entry.element.setAttribute('inert', '');
       entry.element.setAttribute('aria-hidden', 'true');
     }
-  }
+    entry.element.closest('.sheet-backdrop')?.toggleAttribute('data-behind', index < topPage && !isPage(entry.element));
+  });
 }
 
 /** Elements that hold nothing anyone reads or reaches. */

@@ -596,6 +596,72 @@ describe('service worker fallback copy', () => {
     await settled;
     expect(opened).toEqual([expected]);
   });
+
+  describe('a tap while windows are open', () => {
+    const address = 'https://delivery.example/?parcel=package-1&opened=push-delivery';
+    /** A window that answers the worker's question with `answer`, or not at all, and keeps what it was told and done to. */
+    const openWindow = (answer?: boolean, focus: () => Promise<void> = async () => undefined) => {
+      const did: unknown[] = [];
+      return {
+        did,
+        postMessage: (message: { type: string }, ports: MessagePort[] = []) => {
+          if (message.type !== 'sdt:notification-ask') { did.push(message); return; }
+          did.push('asked');
+          if (answer !== undefined) ports[0].postMessage(answer);
+        },
+        navigate: async (url: string) => { did.push(`loads ${url}`); },
+        focus: async () => { await focus(); did.push('comes to the front'); },
+      };
+    };
+    async function tap(windows: ReturnType<typeof openWindow>[], data = { url: '/?parcel=package-1', kind: 'delivery' }, browser: object = { MessageChannel, setTimeout, clearTimeout }) {
+      const listeners: Record<string, (event: unknown) => void> = {};
+      const opened: string[] = [];
+      let settled: Promise<unknown> = Promise.resolve();
+      runInNewContext(worker, {
+        URL,
+        ...browser,
+        caches: { delete: async () => true },
+        self: {
+          addEventListener: (type: string, listener: (event: unknown) => void) => { listeners[type] = listener; },
+          location: { origin: 'https://delivery.example' },
+          clients: { matchAll: async () => windows, openWindow: async (url: string) => { opened.push(url); } },
+        },
+      });
+      listeners.notificationclick!({ notification: { close: () => undefined, data }, waitUntil: (promise: Promise<unknown>) => { settled = promise; } });
+      await settled;
+      return opened;
+    }
+
+    it('is left to the first window that opens it itself, and loads nothing', async () => {
+      const [guide, list, other] = [openWindow(), openWindow(true), openWindow(true)];
+      expect(await tap([guide, list, other])).toEqual([]);
+      expect(guide.did).toEqual(['asked']);
+      expect(other.did).toEqual(['asked']);
+      expect(list.did).toEqual(['asked', 'comes to the front', { type: 'sdt:server-update' }, { type: 'sdt:notification-open', url: address }]);
+    });
+
+    it('names the link whose news the parcel’s page is to read again', async () => {
+      const page = openWindow(true);
+      await tap([page], { url: '/p/k7Qm2xHd9RtW', kind: 'link' });
+      expect(page.did).toEqual(['asked', 'comes to the front', { type: 'sdt:server-update', linkId: 'k7Qm2xHd9RtW' },
+        { type: 'sdt:notification-open', url: 'https://delivery.example/p/k7Qm2xHd9RtW?opened=push-link' }]);
+    });
+
+    it.each([['says no', false], ['gives no answer, as one of an older build', undefined]])('loads the address in the last used window when it %s', async (_, answer) => {
+      const [first, second] = [openWindow(answer), openWindow(answer)];
+      expect(await tap([first, second])).toEqual([]);
+      expect(first.did).toEqual(['asked', `loads ${address}`, 'comes to the front']);
+      expect(second.did).toEqual(['asked']);
+    });
+
+    it('loads the address where the worker can’t ask, or the window can’t come to the front', async () => {
+      const [unasked, stuck] = [openWindow(true), openWindow(true, async () => { throw new Error('gone'); })];
+      await tap([unasked], undefined, {});
+      expect(unasked.did).toEqual([`loads ${address}`, 'comes to the front']);
+      expect(await tap([stuck])).toEqual([address]);
+      expect(stuck.did).toEqual(['asked', `loads ${address}`]);
+    });
+  });
 });
 
 describe('push channel isolation', () => {

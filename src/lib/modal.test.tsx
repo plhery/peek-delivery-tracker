@@ -40,6 +40,40 @@ describe('useModalDialog', () => {
     outside.remove();
   });
 
+  // A parcel's page opened by its notification while a sheet has something typed.
+  it('puts a sheet behind the page that opens over it, and brings it back with the keyboard as the page goes', () => {
+    function Page() {
+      const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());
+      return createPortal(<div className="sheet-backdrop detail-backdrop" data-testid="page">
+        <div ref={dialog} className="detail" role="dialog" aria-label="A page" tabIndex={-1}><button type="button">Back</button></div>
+      </div>, document.body);
+    }
+    const view = render(<><Screen open /></>);
+    const sheet = document.querySelector('.sheet-backdrop')!;
+    screen.getByRole('button', { name: 'Done' }).focus();
+    expect(sheet).not.toHaveAttribute('data-behind');
+    view.rerender(<><Screen open /><Page /></>);
+    expect(screen.getByRole('dialog', { name: 'A page' })).toHaveFocus();
+    expect(sheet).toHaveAttribute('data-behind');
+    expect(screen.getByTestId('page')).not.toHaveAttribute('data-behind');
+    view.rerender(<><Screen open /></>);
+    expect(sheet).not.toHaveAttribute('data-behind');
+    expect(screen.getByRole('button', { name: 'Done' })).toHaveFocus();
+  });
+
+  it('keeps a sheet over the page it was opened from', () => {
+    function Page({ asking }: { asking: boolean }) {
+      const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());
+      return <>
+        <div className="sheet-backdrop detail-backdrop"><div ref={dialog} className="detail" role="dialog" aria-label="A page" tabIndex={-1} /></div>
+        {asking && <Sheet />}
+      </>;
+    }
+    const view = render(<Page asking={false} />);
+    view.rerender(<Page asking />);
+    expect(document.querySelectorAll('[data-behind]')).toHaveLength(0);
+  });
+
   it('shuts off what lies beside it at every level, and leaves a region that announces changes announcing', () => {
     function Inline() {
       const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());

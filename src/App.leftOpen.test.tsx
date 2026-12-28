@@ -1,7 +1,8 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import './test/accountScreens';
+import { answerNotificationTaps, NOTIFICATION_ASK, NOTIFICATION_OPEN } from './lib/notificationTap';
 import { ParcelsProvider } from './store/ParcelsContext';
 import { renderOnPeek } from './test/site';
 import type { ParcelRepo, ParcelWithEvents } from './types';
@@ -30,6 +31,69 @@ function accountRepo(more: Partial<ParcelRepo> = {}) {
 const page = (name: string) => screen.findByRole('dialog', { name });
 
 beforeEach(() => { window.history.replaceState(null, '', '/'); });
+
+describe('a notification tapped while something is open in the deliveries', () => {
+  let worker: EventTarget;
+  let stop: () => void;
+  beforeEach(() => {
+    worker = new EventTarget();
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: worker });
+    stop = answerNotificationTaps();
+  });
+  afterEach(() => {
+    stop();
+    delete (navigator as { serviceWorker?: unknown }).serviceWorker;
+  });
+
+  /** What public/push-sw.js does: asks, then tells the window that can. */
+  async function tap(id: string) {
+    const url = `${window.location.origin}/?parcel=${id}&opened=push-delivery`;
+    let answer: unknown;
+    const send = (type: string) => {
+      const event = new MessageEvent('message', { data: { type, url } });
+      Object.defineProperty(event, 'ports', { value: [{ postMessage: (given: unknown) => { answer = given; } }] });
+      worker.dispatchEvent(event);
+    };
+    await act(async () => { send(NOTIFICATION_ASK); });
+    if (answer) await act(async () => { send(NOTIFICATION_OPEN); });
+    return answer;
+  }
+
+  it('opens the parcel over Add, which waits behind it with what was typed', async () => {
+    renderOnPeek(<ParcelsProvider repo={accountRepo().repo}><App /></ParcelsProvider>);
+    await screen.findByRole('button', { name: /Running shoes/ });
+    fireEvent.click(screen.getAllByRole('button', { name: /^add( a)? parcel$/i })[0]);
+    const add = await page('Add a parcel');
+    const field = within(add).getByLabelText(/tracking number or link/i);
+    fireEvent.change(field, { target: { value: 'LX123456789CN' } });
+
+    expect(await tap(LAMP)).toBe(true);
+    const lamp = await page('Desk lamp');
+    expect(window.location.search).toBe(`?parcel=${LAMP}`);
+    expect(add.closest('.sheet-backdrop')).toHaveAttribute('data-behind');
+    expect(add).toHaveAttribute('inert');
+
+    fireEvent.click(within(lamp).getByRole('button', { name: /back/i }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Desk lamp' })).not.toBeInTheDocument());
+    expect(add.closest('.sheet-backdrop')).not.toHaveAttribute('data-behind');
+    expect(add).not.toHaveAttribute('inert');
+    expect(field).toHaveValue('LX123456789CN');
+  });
+
+  it('leaves the page of that parcel as it is, and the address of a parcel it doesn’t list to be loaded', async () => {
+    renderOnPeek(<ParcelsProvider repo={accountRepo().repo}><App /></ParcelsProvider>);
+    fireEvent.click(await screen.findByRole('button', { name: /Running shoes/ }));
+    const shoes = await page('Running shoes');
+    const steps = window.history.length;
+    expect(await tap(SHOES)).toBe(true);
+    expect(shoes).toBeInTheDocument();
+    expect(window.history.length).toBe(steps);
+    expect(await tap('0b6f0a52-6d1e-4c39-9d43-3f1c5a0e7a09')).toBe(false);
+    expect(await tap(LAMP)).toBe(true);
+    await page('Desk lamp');
+    expect(shoes).not.toBeInTheDocument();
+  });
+});
 
 describe('a parcel’s page left open', () => {
   it('has the words of a note not yet saved again after the browser’s Back, for that parcel alone', async () => {

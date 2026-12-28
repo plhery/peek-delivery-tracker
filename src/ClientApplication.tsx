@@ -5,6 +5,7 @@ import { catalogCode } from './lib/catalogCode';
 import { countEmailFollow } from './lib/emailFollow';
 import { forgetOldNoteDrafts } from './lib/noteDraft';
 import { countNotificationOpen } from './lib/notificationOpen';
+import { answerNotificationTaps } from './lib/notificationTap';
 import { useCallback, useEffect } from 'react';
 import { accountCode } from './accountCode';
 import { ApiApplication } from './ApiApplication';
@@ -79,8 +80,8 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   useEffect(() => {
     void startAnalytics();
     countNotificationOpen();
-    countEmailFollow();
     forgetOldNoteDrafts();
+    countEmailFollow();
     const disableReload = enablePwaLiveReload();
     let disposed = false;
     let disableUpdateChecks = () => {};
@@ -90,11 +91,13 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
       }).catch(() => undefined);
     }
     const disableBadgeClearing = enableAppBadgeClearing();
+    const stopAnswering = answerNotificationTaps();
     return () => {
       disposed = true;
       disableReload();
       disableUpdateChecks();
       disableBadgeClearing();
+      stopAnswering();
     };
   }, [legalPages]);
 

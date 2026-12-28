@@ -151,9 +151,15 @@ export interface StepBack { parcel: string; from: string; to: string; hold?: 're
  */
 const eventRevision = "md5(string_agg(e.id::text || ':' || coalesce(e.stage, '') || ':' || coalesce(extract(epoch from e.occurred_at)::text, ''), ',' order by e.id))";
 
-/** The read-only export the replay reads, one parcel a line. */
-
+/**
+ * The read-only export the replay reads, one parcel a line. The checks are read once for all parcels: looked up for each,
+ * they were most of its time.
+ */
 export const STORED_SCANS_QUERY = `set default_transaction_read_only = on;
+with answered as materialized (select a.package_id, json_object_agg(a.source_carrier, a.at) as sources
+  from (select package_id, source_carrier, max(completed_at) at from tracking_sync_attempts
+    where outcome in ('updated', 'unchanged') and source_carrier is not null and package_id is not null group by package_id, source_carrier) a
+  group by a.package_id)
 select json_build_object('id', p.id, 'destination', p.carrier_data->>'destination_country',
   'open', p.archived_at is null and (coalesce(p.current_stage, '') not in ('delivered', 'returned')
     or p.carrier_data->>'return_held' = 'true'), 'stage', p.current_stage,
@@ -161,13 +167,13 @@ select json_build_object('id', p.id, 'destination', p.carrier_data->>'destinatio
   'archived', p.archived_at is not null,
   'carriers', (select coalesce(json_agg(distinct c), '[]') from unnest(array[p.carrier, p.carrier_data->>'original_carrier', p.carrier_data->>'active_tracking_carrier']) c
     where c is not null and c <> 'unknown'),
-  'answered', (select json_object_agg(a.source_carrier, a.at) from (select source_carrier, max(completed_at) at from tracking_sync_attempts
-    where package_id = p.id and outcome in ('updated', 'unchanged') and source_carrier is not null group by source_carrier) a),
+  'answered', answered.sources,
   'written', case when p.carrier_data#>>'{routing,written_ahead,number}' = p.tracking_number then p.carrier_data#>'{routing,written_ahead,carriers}' end,
   'events', (select json_agg(json_build_object('id', e.id, 'providerEventId', e.provider_event_id, 'stage', e.stage,
     'occurredAt', e.occurred_at, 'description', e.description, 'location', e.location, 'raw', e.raw_data, 'createdAt', e.created_at))
     from tracking_events e where e.package_id = p.id))
-from packages p where exists (select 1 from tracking_events e where e.package_id = p.id);`;
+from packages p left join answered on answered.package_id = p.id
+where exists (select 1 from tracking_events e where e.package_id = p.id);`;
 
 /** The bases `dateLocalClocks` gives a zone it deduced; a stated offset has none of them. */
 const DEDUCED = new Set(['place', 'neighbour', 'destination', 'carrier']);

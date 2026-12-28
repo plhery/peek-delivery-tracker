@@ -49,7 +49,7 @@ const WORDINGS: Record<string, Wording> = {
   en: {
     done: String.raw`delivered|delivery\s+(?:completed|successful)`,
     // "Has been collected" alone may be a courier's collection from the sender.
-    collected: String.raw`thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected`,
+    collected: String.raw`thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected(?!\s+\d+\s+(?:points?|stamps?|coins?|rewards?))`,
     before: String.raw`will|would|shall|should|could|can|cannot|may|might|must|to|be|being|not|never|yet|soon|almost|\p{L}+n['’]t|expected|estimated|scheduled|get|gets|getting|want|wants|choose|how`,
     after: String.raw`in\s+\d+\p{L}*|within|between|before|by\s+\d+\p{L}*|tomorrow|next|free|fast|quickly|(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day|to\s+(?:(?:the|our|your|a)\s+)?(?:couriers?|carriers?|(?:delivery|shipping)\s+(?:partner|company|service)|${CARRIERS})`,
     pickup: String.raw`ready\s+to\s+collect|collection|post\s+office|depot`,
@@ -64,8 +64,9 @@ const WORDINGS: Record<string, Wording> = {
   },
   fr: {
     done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)`,
-    // "Retiré" of a parcel or an order alone: a listing or an item that was "retiré" is withdrawn.
-    collected: String.raw`retrait\s+effectu[ée]e?|(?<=(?<!\p{L})(?:colis|paquets?|envois?|commandes?)(?!\p{L}).*)retirée?s?(?!\s+(?:de\s+(?:la\s+)?vente|par\s+(?:(?:le|la|notre|un)\s+)?(?:transporteur|coursier|livreur|poste|${CARRIERS})))`,
+    // "Retiré" of a parcel or an order alone: a listing or an item that was "retiré" is withdrawn, and a parcel someone
+    // else than its reader "retiré", or at the sender's, is on its way.
+    collected: String.raw`retrait\s+effectu[ée]e?|(?<=(?<!\p{L})(?:colis|paquets?|envois?|commandes?)(?!\p{L}).*)(?<!(?<!\p{L})(?:articles?|produits?|références?|soi(?:t|ent)|aucune?|t-(?:il|elle)s?)(?!\p{L}).*)retirée?s?(?!.*(?<!\p{L})(?:(?:expéditeur|vendeu(?:r|se)|entrepôt|tournée|vente)(?!\p{L})|par\s+(?!vos\s+soins|vous(?!\p{L})|l['’]achet|l[ea]\s+destinataire)))`,
     before: String.raw`sera|seront|serait|va|vont|être|non|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
     after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?|(?:au|à\s+(?:la|notre|votre))\s+(?:transporteur|coursier|poste)|(?:à|chez)\s+${CARRIERS}`,
     pickup: String.raw`relais|consigne|bureau\s+de\s+poste|casier|point\s+colis`,

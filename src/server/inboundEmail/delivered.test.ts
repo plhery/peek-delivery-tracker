@@ -46,6 +46,7 @@ const DELIVERED: Record<string, string[]> = {
     'Votre colis a été retiré en point relais',
     'Commande 123456 retirée en magasin',
     'Vos colis ont été retirés au point Pickup',
+    'Votre colis a été retiré par vos soins',
   ],
   it: [
     'Il tuo pacco è stato consegnato',
@@ -102,6 +103,7 @@ const DELIVERED: Record<string, string[]> = {
 
 const ON_ITS_WAY: Record<string, string[]> = {
   en: [
+    "You've collected 50 points! Your parcel is ready at the Example ParcelShop",
     'Your package will be delivered today',
     'Out for delivery: your Example Shop order',
     'Your parcel could not be delivered',
@@ -169,6 +171,13 @@ const ON_ITS_WAY: Record<string, string[]> = {
     'Votre annonce a été retirée',
     'Un article a été retiré de votre commande',
     'Votre commande a changé : un article a été retiré',
+    'Votre commande a changé, un article a été retiré',
+    'Un article de votre commande a été retiré',
+    'Votre colis a été retiré par votre livreur',
+    'Votre colis a été retiré au point relais par le transporteur',
+    "Votre colis a été retiré chez l'expéditeur",
+    'Dernier jour pour que votre colis soit retiré',
+    'Votre colis a-t-il été retiré ?',
     "Votre colis est en cours de livraison - livré aujourd'hui",
     'Votre commande expédiée, livrée par Colissimo',
     'Votre colis a été livré au point Mondial Relay',

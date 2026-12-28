@@ -35,7 +35,7 @@ begin
 end;
 $$;
 
--- The owner deletes one parcel for good, one archived through the older delete, and archives a third.
+-- The owner deletes two parcels for good and archives a third.
 set local role authenticated;
 select set_config('request.jwt.claim.sub', 'e9200000-0000-4000-8000-000000000001', true);
 do $$
@@ -46,11 +46,8 @@ begin
   if not public.delete_owned_package('e9210000-0000-4000-8000-000000000001') then
     raise exception 'The owner could not delete a parcel for good';
   end if;
-  if public.delete_owned_archived_package('e9210000-0000-4000-8000-000000000003') then
-    raise exception 'The older delete took a parcel that is not archived';
-  end if;
-  if not public.delete_owned_archived_package('e9210000-0000-4000-8000-000000000002') then
-    raise exception 'The older delete did not delete an archived parcel';
+  if not public.delete_owned_package('e9210000-0000-4000-8000-000000000002') then
+    raise exception 'The owner could not delete an archived parcel for good';
   end if;
   if not public.set_owned_package_archived('e9210000-0000-4000-8000-000000000003', true) then
     raise exception 'The owner could not archive a parcel';

@@ -37,7 +37,7 @@ export const GET = apiRoute(async (context) => {
       enabled: typeof preferences.email_on_delivery === 'boolean' ? preferences.email_on_delivery : null,
       sent: await client.listDeliveryEmails(),
     },
-    // The address for adding parcels by email, and what its last email did; no email is kept.
+    // The address for adding parcels by email, and what its last email did; never an email itself.
     addByEmail: mailbox && (({ token, ...rest }) => ({ address: inboundEmail ? inboxAddress(inboundEmail, token) : token, ...rest }))(mailbox),
     // The assistants connected to the account and its personal tokens; their tokens are kept only as digests.
     assistants,

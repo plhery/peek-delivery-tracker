@@ -7,8 +7,7 @@ do $$
 declare role_name text;
 begin
   foreach role_name in array array['anon', 'authenticated'] loop
-    if has_function_privilege(role_name, 'public.claim_account_tracking(uuid,text,integer)', 'EXECUTE')
-        or has_function_privilege(role_name, 'public.claim_account_tracking(uuid,text,integer,integer)', 'EXECUTE')
+    if has_function_privilege(role_name, 'public.claim_account_tracking(uuid,text,integer,integer)', 'EXECUTE')
         or has_table_privilege(role_name, 'private.account_tracking_usage', 'SELECT,INSERT,UPDATE,DELETE')
         or has_table_privilege(role_name, 'private.account_tracking_hours', 'SELECT,INSERT,UPDATE,DELETE') then
       raise exception 'Tracking budgets must be server-only';
@@ -19,36 +18,8 @@ begin
   end if;
 end;
 $$;
-set local role service_role;
-do $$
-declare account_id constant uuid := 'e8000000-0000-4000-8000-000000000001';
-begin
-  if not public.claim_account_tracking(account_id, 'lookup', 2)
-      or not public.claim_account_tracking(account_id, 'lookup', 2)
-      or public.claim_account_tracking(account_id, 'lookup', 2)
-      or public.claim_account_tracking(account_id, 'lookup', 2) then
-    raise exception 'Lookup budget was not enforced';
-  end if;
-  if not public.claim_account_tracking(account_id, 'detection', 1)
-      or public.claim_account_tracking(account_id, 'detection', 1)
-      or not public.claim_account_tracking('e8000000-0000-4000-8000-000000000002', 'lookup', 2)
-      or public.claim_account_tracking(account_id, 'lookup', 0) then
-    raise exception 'Budgets must be independent and support disabling work';
-  end if;
-end;
-$$;
-reset role;
-update private.account_tracking_usage set day = day - 1;
-set local role service_role;
-select public.claim_account_tracking('e8000000-0000-4000-8000-000000000001', 'lookup', 1) as reset_allowed \gset
-\if :reset_allowed
-\else
-  \quit 1
-\endif
 
 -- Every account shares an hourly allowance, checked before the account's own.
-reset role;
-delete from private.account_tracking_usage;
 insert into private.account_tracking_hours (hour, kind, count)
 values (date_trunc('hour', now(), 'UTC') - interval '8 days', 'lookup', 5);
 insert into private.account_tracking_usage (user_id, day, kind, count)
@@ -109,6 +80,14 @@ do $$ begin
   if public.claim_account_tracking('e8000000-0000-4000-8000-000000000002', 'lookup', 2, 3)
       <> '{"allowed": true, "scope": null, "overall": 1}' then
     raise exception 'A new hour must start a new hourly count';
+  end if;
+end; $$;
+reset role;
+update private.account_tracking_usage set day = day - 1;
+set local role service_role;
+do $$ begin
+  if public.claim_account_tracking('e8000000-0000-4000-8000-000000000001', 'lookup', 2, 5) -> 'allowed' <> 'true' then
+    raise exception 'A new day must start a new count of the account';
   end if;
 end; $$;
 

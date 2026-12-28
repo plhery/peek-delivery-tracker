@@ -8,7 +8,7 @@ declare
   anon_functions constant text[] := array['missing_migrations'];
   authenticated_functions constant text[] := array[
     'add_package_file', 'change_owned_package_carrier', 'change_owned_package_carrier_with_digits', 'claim_parcel_link',
-    'delete_owned_archived_package', 'delete_owned_package', 'delete_package_file', 'dismiss_parcel_merge', 'friends_action',
+    'delete_owned_package', 'delete_package_file', 'dismiss_parcel_merge', 'friends_action',
     'friends_activity', 'friends_snapshot', 'keep_parcels_apart', 'mark_owned_package_seen', 'merge_suggested_parcel',
     'missing_migrations', 'owned_delivery_emails', 'owned_package_share',
     'record_account_opened', 'remove_package_email_note', 'rename_owned_package', 'set_owned_notification_preferences', 'patch_owned_notification_preferences',
@@ -98,7 +98,7 @@ begin
   perform public.rename_owned_package(parcel.id, 'Renamed');
   perform public.set_owned_package_notifications_muted(parcel.id, true);
   perform public.set_owned_package_archived(parcel.id, true);
-  perform public.delete_owned_archived_package(parcel.id);
+  perform public.delete_owned_package(parcel.id);
   if exists (select 1 from public.packages where id = parcel.id) then
     raise exception 'The owner could not delete the archived parcel';
   end if;

@@ -272,10 +272,6 @@ begin
     'EXECUTE'
   ) or not has_function_privilege(
     'authenticated',
-    'public.delete_owned_archived_package(uuid)',
-    'EXECUTE'
-  ) or not has_function_privilege(
-    'authenticated',
     'public.delete_owned_package(uuid)',
     'EXECUTE'
   ) then
@@ -1028,11 +1024,8 @@ begin
   select id into deletable_id
   from test_support.add_parcel('DELETEARCHIVE1', 'Delete test', 'unknown', null, null);
 
-  if public.delete_owned_archived_package(deletable_id) then
-    raise exception 'an active package was permanently deleted';
-  end if;
   perform public.set_owned_package_archived(deletable_id, true);
-  if not public.delete_owned_archived_package(deletable_id) then
+  if not public.delete_owned_package(deletable_id) then
     raise exception 'an owner could not permanently delete an archived package';
   end if;
   if exists (select 1 from public.packages where id = deletable_id)
@@ -1119,11 +1112,6 @@ begin
     null
   ) then
     raise exception 'second user changed a first-user package carrier through the RPC';
-  end if;
-  if public.delete_owned_archived_package(
-    '40000000-0000-0000-0000-000000000004'
-  ) then
-    raise exception 'second user deleted a first-user archived package through the RPC';
   end if;
   if public.delete_owned_package(
     '40000000-0000-0000-0000-000000000004'

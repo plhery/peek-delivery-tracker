@@ -25,3 +25,16 @@ it('shows a notice for a few seconds, and not later on a screen that opens after
   act(() => announceNotice('move.failed'));
   expect(screen.getByRole('status').firstElementChild).toHaveClass('peekp-toast--top');
 });
+
+it('waits in a window out of sight for the reader to be back, then goes after its few seconds', () => {
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  render(<NoticeToast />);
+  act(() => announceNotice('error.signIn'));
+  act(() => { vi.advanceTimersByTime(60_000); });
+  expect(screen.getByRole('status')).toHaveTextContent('Your session has expired.');
+  hidden.mockRestore();
+  act(() => { document.dispatchEvent(new Event('visibilitychange')); vi.advanceTimersByTime(3_900); });
+  expect(screen.getByRole('status')).toHaveTextContent('Your session has expired.');
+  act(() => { vi.advanceTimersByTime(200); });
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});

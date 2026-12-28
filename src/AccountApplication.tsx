@@ -25,7 +25,7 @@ import { FriendsActivityProvider } from './components/FriendsActivity';
 import type { ApiAuth } from './lib/apiClient';
 import { KeepPendingInDemo, KeepPendingParcel } from './peek/KeepPending';
 import { BringAlongInDemo, BringAlongParcels } from './peek/parcel/BringAlong';
-import { NoticeToast } from './peek/parcel/Toast';
+import { announceNotice, NoticeToast } from './peek/parcel/Toast';
 import { PeekRoot } from './peek/PeekRoot';
 import { clearPendingKeep, keepParcelLink } from './peek/pending';
 import { leaveParcelLink, openLanding } from './peek/route';
@@ -106,8 +106,11 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     userId: sessionAuth.userId, getAccessToken: async (refresh) => refresh ? null : token,
   }))), [leaveAccount, sessionAuth]);
   // A session the server refuses is not the reader's own sign-out: the account's alerts stop here too (`AuthProvider`),
-  // and come back when it signs in again.
-  const handleRefusedSession = useCallback(() => leaveAccount(), [leaveAccount]);
+  // and come back when it signs in again. The front door says why it is there.
+  const handleRefusedSession = useCallback(() => {
+    announceNotice('error.signIn', undefined, 'pending');
+    return leaveAccount();
+  }, [leaveAccount]);
   const apiAuth = useMemo(
     () => sessionAuth ? {
       ...sessionAuth,

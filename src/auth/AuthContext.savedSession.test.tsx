@@ -2,7 +2,9 @@ import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-libr
 import type { AuthChangeEvent, Session } from '@supabase/auth-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { accountsLeft, leftWithAlerts, noteSent } from '../lib/pushAccounts';
+import { announceNotice, NoticeToast } from '../peek/parcel/Toast';
 import { AuthProvider, useAuth } from './AuthContext';
+import { SessionStorage } from './sessionStorage';
 
 const client = vi.hoisted(() => ({
   options: [] as unknown[],
@@ -23,6 +25,11 @@ vi.mock('@supabase/auth-js', () => ({
     }
   },
 }));
+
+vi.mock('../peek/parcel/Toast', async (load) => {
+  const toast = await load<typeof import('../peek/parcel/Toast')>();
+  return { ...toast, announceNotice: vi.fn(toast.announceNotice) };
+});
 
 const CONFIG = {
   url: 'https://project.supabase.example',
@@ -103,9 +110,10 @@ it('keeps the saved account when its refresh fails offline', async () => {
   await act(async () => { emit('INITIAL_SESSION', null); });
 
   expect(screen.getByText('authenticated:user-1')).toBeInTheDocument();
+  expect(announceNotice).not.toHaveBeenCalled();
 });
 
-it('ends the account when Supabase discards the saved sign-in', async () => {
+it('ends the account when Supabase discards the saved sign-in, and says so once', async () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
   client.auth.getSession.mockReturnValue(new Promise(() => undefined));
 
@@ -117,6 +125,65 @@ it('ends the account when Supabase discards the saved sign-in', async () => {
   });
 
   expect(screen.getByText('anonymous:')).toBeInTheDocument();
+  await act(async () => { emit('SIGNED_OUT', null); });
+  expect(vi.mocked(announceNotice).mock.calls).toEqual([['error.signIn', undefined, 'pending']]);
+});
+
+it('says nothing of a sign-out the reader asked for, in this tab or in another', async () => {
+  client.auth.getSession.mockReturnValue(new Promise(() => undefined));
+  client.auth.signOut.mockImplementation(async () => { emit('SIGNED_OUT', null); return { error: null }; });
+  client.auth.admin.signOut.mockResolvedValue({ error: null });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+  const { result, unmount } = renderHook(useAuth, { wrapper: ({ children }) => <AuthProvider config={CONFIG}>{children}</AuthProvider> });
+  await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+  await act(async () => { await result.current.signOut(); });
+  expect(result.current.status).toBe('anonymous');
+  unmount();
+
+  localStorage.clear();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+  render(<AuthProvider config={CONFIG}><Status /></AuthProvider>);
+  await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalledTimes(2));
+  await act(async () => {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(`${STORAGE_KEY}.signed-out`, 'true');
+    emit('SIGNED_OUT', null);
+  });
+  expect(screen.getByText('anonymous:')).toBeInTheDocument();
+  expect(announceNotice).not.toHaveBeenCalled();
+});
+
+it('says nothing either in a tab that hears of the sign-out once another sign-in has begun', async () => {
+  client.auth.getSession.mockReturnValue(new Promise(() => undefined));
+  const held = { ...SAVED, access_token: `e30.${btoa(JSON.stringify({ session_id: 'session-1' }))}.x` };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(held));
+  render(<AuthProvider config={CONFIG}><Status /></AuthProvider>);
+  await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+  await act(async () => {
+    const other = new SessionStorage(STORAGE_KEY, localStorage);
+    other.signOut();
+    other.allowSignIn();
+    emit('SIGNED_OUT', null);
+  });
+  expect(screen.getByText('anonymous:')).toBeInTheDocument();
+  expect(announceNotice).not.toHaveBeenCalled();
+});
+
+it('takes the word back in a tab out of sight once the account is signed in again in another', async () => {
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+  client.auth.getSession.mockReturnValue(new Promise(() => undefined));
+  render(<AuthProvider config={CONFIG}><Status /><NoticeToast /></AuthProvider>);
+  await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+  await act(async () => {
+    localStorage.removeItem(STORAGE_KEY);
+    emit('SIGNED_OUT', null);
+  });
+  expect(screen.getByRole('status')).toHaveTextContent('Your session has expired.');
+  await act(async () => { emit('SIGNED_IN', SAVED); });
+  hidden.mockRestore();
+  expect(screen.getByText('authenticated:user-1')).toBeInTheDocument();
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
 });
 
 it('waits for a sign-in redirect instead of showing the previous account', async () => {

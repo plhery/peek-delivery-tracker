@@ -27,8 +27,13 @@ const ENDED_KEPT = 20;
 
 /** The session a saved sign-in belongs to, which its refreshes keep; null where it can't be told. */
 function sessionOf(saved: string | null): string | null {
+  try { return sessionOfToken((JSON.parse(saved ?? '') as { access_token: string }).access_token); }
+  catch { return null; }
+}
+
+function sessionOfToken(accessToken: string): string | null {
   try {
-    const payload = (JSON.parse(saved ?? '') as { access_token: string }).access_token.split('.')[1];
+    const payload = accessToken.split('.')[1];
     const { session_id: id } = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as { session_id?: unknown };
     return typeof id === 'string' && id ? id : null;
   } catch { return null; }
@@ -64,6 +69,11 @@ export class SessionStorage {
 
   get blocked(): boolean {
     return this.signedOut || this.read(`${this.key}.signed-out`) === 'true';
+  }
+
+  /** Whether the session of a token was signed out in this browser, in whichever tab and whatever was signed in since. */
+  signedOutHere(accessToken: string | null): boolean {
+    return this.blocked || (accessToken !== null && this.endedSessions.includes(sessionOfToken(accessToken) ?? ''));
   }
 
   getItem(key: string): string | null {

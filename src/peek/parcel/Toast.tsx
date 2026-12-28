@@ -1,13 +1,15 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from 'react';
 import { ToastMark } from '../../components/ToastMark';
 import { ToastRegion } from '../../components/ToastRegion';
 import { useI18n, type MessageKey } from '../../i18n';
+
+type ToastKind = ComponentProps<typeof ToastMark>['kind'];
 
 /** A short word at the edge of the screen, in a `ToastRegion`: read out, never focused. */
 export function Toast({ mark, kind = 'success', children, action, place = 'bottom', tone = false }: {
   mark?: ReactNode;
   /** The standard mark, when the toast has no mark of its own. */
-  kind?: 'success' | 'archive';
+  kind?: ToastKind;
   children: ReactNode;
   action?: ReactNode;
   place?: 'top' | 'bottom';
@@ -21,7 +23,7 @@ export function Toast({ mark, kind = 'success', children, action, place = 'botto
   </div>;
 }
 
-interface Notice { id: number; text: MessageKey; values?: Record<string, string | number>; kind?: 'success' | 'archive' }
+interface Notice { id: number; text: MessageKey; values?: Record<string, string | number>; kind?: ToastKind }
 
 const NOTICE_MS = 4_000;
 const listeners = new Set<() => void>();
@@ -29,17 +31,29 @@ let notice: Notice | null = null;
 let serial = 0;
 let ending: ReturnType<typeof setTimeout> | undefined;
 
+function endSoon() {
+  clearTimeout(ending);
+  ending = setTimeout(() => show(null), NOTICE_MS);
+}
+
 function show(next: Notice | null) {
   notice = next;
-  // A notice lasts its few seconds whether a screen shows it or not: it never turns up later, out of its moment.
+  // A notice lasts its few seconds whether a screen shows it or not: it never turns up later, out of its moment. In a
+  // window out of sight they begin once the reader is back at it.
   clearTimeout(ending);
-  if (next) ending = setTimeout(() => show(null), NOTICE_MS);
+  if (next && document.hidden) document.addEventListener('visibilitychange', endSoon, { once: true });
+  else if (next) endSoon();
   for (const listener of [...listeners]) listener();
 }
 
 /** Says something that outlives the screen it happened on: a parcel forgotten, then the front door. */
 export function announceNotice(text: MessageKey, values?: Notice['values'], kind?: Notice['kind']): void {
   show({ id: ++serial, text, values, kind });
+}
+
+/** Takes a notice back that is no longer true, so a window out of sight doesn't greet the reader with it. */
+export function withdrawNotice(text: MessageKey): void {
+  if (notice?.text === text) show(null);
 }
 
 function subscribe(listener: () => void) {

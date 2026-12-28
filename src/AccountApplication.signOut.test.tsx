@@ -26,6 +26,8 @@ const SESSION = {
   user: { id: '10000000-0000-0000-0000-000000000001', email: 'owner@example.test', user_metadata: { locale: 'en' } },
 } as unknown as Session;
 
+const EXPIRED = 'Your session has expired. Sign in again to continue.';
+
 const unsubscribe = vi.fn().mockResolvedValue(true);
 const asked = (address: string) => vi.mocked(fetch).mock.calls.filter(([path, init]) => path === address && init?.method === 'DELETE');
 const removals = () => asked('/api/push/subscriptions');
@@ -76,17 +78,19 @@ it('removes the browser’s push registration from the account when signing out,
   expect(new Headers(init!.headers).get('Authorization')).toBe('Bearer access-token');
   expect(init!.signal!.aborted).toBe(false);
   await waitFor(() => expect(unsubscribe).toHaveBeenCalledOnce());
+  expect(screen.queryByText(EXPIRED)).not.toBeInTheDocument();
   // The reader's own choice: nothing is noted to bring the alerts back.
   expect(leaves()).toHaveLength(0);
   expect(leftWithAlerts(SESSION.user.id)).toBe(false);
 });
 
-it('stops the account’s alerts here when the server refuses its session, and notes them for its return', async () => {
+it('says why and stops the account’s alerts here when the server refuses its session, and notes them for its return', async () => {
   noteSent(SESSION.user.id, { endpoint: ENDPOINT, locale: 'en' });
   exportStatus = 401;
   await signedIn();
   await userEvent.setup().click(screen.getByRole('button', { name: 'Export' }));
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull());
+  expect(await screen.findByText(EXPIRED)).toBeInTheDocument();
   await waitFor(() => expect(leftWithAlerts(SESSION.user.id)).toBe(true));
   expect(leaves()).toHaveLength(1);
   const [, init] = leaves()[0];

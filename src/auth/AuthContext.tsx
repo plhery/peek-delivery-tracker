@@ -18,6 +18,7 @@ import { leaveOtherAccounts } from '../lib/pushAccounts';
 import { rememberRequestedParcel } from '../lib/requestedParcel';
 import { signedInAs, signInBegins, signInCompletes } from '../lib/signInWish';
 import { doorCode } from '../peek/lookup/doorCode';
+import { announceNotice, withdrawNotice } from '../peek/parcel/Toast';
 import { browserStorage, clearApiCache } from '../store/apiRepo';
 import { clearWidgetBoard } from '../lib/widgetBoardCache';
 import { holdsSignIn } from './savedSignIn';
@@ -185,6 +186,8 @@ export function AuthProvider({
     () => ({ ...(configured ? { status: 'loading' as const, user: null, accessToken: null }
       : sessionState(false, null)), signal: initialController.signal }),
   );
+  const accessToken = useRef(state.accessToken);
+  useLayoutEffect(() => { accessToken.current = state.accessToken; }, [state.accessToken]);
   const acceptSession = useCallback((session: Session | null) => {
     if (storage?.blocked) session = null;
     const next = sessionState(configured, session);
@@ -235,7 +238,13 @@ export function AuthProvider({
     // A refresh that fails offline keeps the saved sign-in. Only an explicit
     // sign-out, or the SDK discarding a rejected session, ends the account view.
     const accept = (session: Session | null, event?: AuthChangeEvent) => {
-      acceptSession(session ?? (event === 'SIGNED_OUT' ? null : savedSession(storage)));
+      const kept = session ?? (event === 'SIGNED_OUT' ? null : savedSession(storage));
+      // The account's view ends on its own: the front door says why. A sign-out the reader asked for, here or in another
+      // tab, needs no word.
+      if (!kept && identity.current.userId && !storage?.signedOutHere(accessToken.current)) announceNotice('error.signIn', undefined, 'pending');
+      // Signed in again, perhaps in another tab, before this one could say it.
+      if (kept) withdrawNotice('error.signIn');
+      acceptSession(kept);
     };
     void client.auth.getSession().then(({ data, error }) => {
       if (!active || observedSession || logout.current) return;
@@ -352,8 +361,6 @@ export function AuthProvider({
 
   // The account's screens hold on to `signOut` and `getAccessToken`: they stay the same while the client arrives and the
   // token refreshes, or every screen would start again and ask the server twice.
-  const accessToken = useRef(state.accessToken);
-  useLayoutEffect(() => { accessToken.current = state.accessToken; }, [state.accessToken]);
   const signOut = useCallback(async (last?: (accessToken: string) => Promise<unknown>) => {
     if (!configured) return;
     if (logout.current) return logout.current;

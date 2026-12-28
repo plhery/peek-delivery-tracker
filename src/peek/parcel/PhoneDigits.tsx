@@ -69,7 +69,7 @@ export function PhoneDigitsSheet({ linkId, ownerKey, parcel, requirement, onChan
       <div className="peeks-gift">
         <label htmlFor={field}>{locale === 'en' ? requirement.label : t('add.requirement.phoneDigits')}</label>
         <input id={field} type="text" inputMode={requirement.inputMode} autoComplete="off" autoCorrect="off" spellCheck={false}
-          maxLength={requirement.maxLength} value={digits} disabled={working} aria-describedby={`${field}-help`} aria-invalid={error ? true : undefined}
+          maxLength={requirement.maxLength} value={digits} readOnly={working} aria-describedby={`${field}-help`} aria-invalid={error ? true : undefined}
           onChange={(event) => setDigits(typedRequirementValue(requirement, event.target.value))} />
         <small id={`${field}-help`}>{help && t(help, { carrier: name })}</small>
         <p className="door-private"><Icon name="lock" />{t('door.phoneDigits.private')}</p>

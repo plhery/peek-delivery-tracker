@@ -160,7 +160,7 @@ export function PostcodeSheet({ linkId, ownerKey, request, provider, trackingNum
         <PostcodeCountry carrier={carrier} countries={postcodeCountries(carrier, trackingNumber)} value={country} disabled={working}
           onChange={setCountry}>
           <input id={field} type="text" inputMode="text" autoComplete="postal-code" autoCapitalize="characters" spellCheck={false}
-            maxLength={MAX_POSTCODE_LENGTH} value={postcode} disabled={working} aria-describedby={`${field}-private`}
+            maxLength={MAX_POSTCODE_LENGTH} value={postcode} readOnly={working} aria-describedby={`${field}-private`}
             aria-invalid={error ? true : undefined} onChange={(event) => setPostcode(event.target.value)} />
         </PostcodeCountry>
         <small id={`${field}-private`}>{t('door.postcode.private', { carrier: name })}</small>

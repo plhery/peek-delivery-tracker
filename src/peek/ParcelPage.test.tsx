@@ -1921,6 +1921,31 @@ describe('ParcelPage actions', () => {
     return { ...lookup, link: { ...lookup.link, [field]: true, ...link } };
   };
 
+  it.each([
+    ['postcodeShowsMore', 'Add postcode', '10117', mocks.addPostcode],
+    ['phoneDigitsShowMore', 'Add the digits', '4567', mocks.changeCarrier],
+  ] as const)('keeps a keyboard in the field while Enter’s answer is awaited, and after a refusal (%s)', async (more, action, typed, send) => {
+    onTestFinished(() => window.localStorage.clear());
+    const lookup = showsMore(more);
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: lookup });
+    mocks.read.mockResolvedValue(lookup);
+    let refuse!: (reason: Error) => void;
+    send.mockReturnValueOnce(new Promise((_, reject) => { refuse = reject; }));
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole('button', { name: action }));
+    const field = within(await screen.findByRole('dialog', { name: action })).getByRole('textbox');
+    await user.type(field, `${typed}{Enter}`);
+    // A browser takes the focus from a field that is disabled.
+    expect(field).toBeEnabled();
+    expect(field).toHaveAttribute('readonly');
+    act(() => refuse(new ParcelLinkError('refused')));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(field).toHaveFocus();
+    expect(field).not.toHaveAttribute('readonly');
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
   it('asks the owner for the postcode the parcel’s carrier shows more with, and stays closed if that one is refused later', async () => {
     onTestFinished(() => window.localStorage.clear());
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');

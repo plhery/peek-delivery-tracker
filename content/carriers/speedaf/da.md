@@ -3,7 +3,7 @@ title: Speedaf Express sporing: numre, statusser og kontakter
 description: Spor en Speedaf Express (速达非)-pakke fra Kina til Nigeria, Kenya, Ghana, Pakistan eller UAE: NG/KE/PK-numre, pending Tax, 3 forsøg og hotlines.
 slug: speedaf-sporing
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, grundlagt i 2019 med ZTO blandt de oprindelige aktionærer) flyver e-handelspakker fra Kina til Afrika, Mellemøsten, Pakistan og dele af Europa og leverer dem gennem egne kurerer (5–10 hverdages vejledende tid på eParcel). Spor dit landekodede fragtbrev (`NG…`, `KE…`, `PK…`, `AE…`) med store bogstaver på [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), i Speedafs app eller i feltet ovenfor.
@@ -92,7 +92,7 @@ Som læst 28. oktober 2026 (Egypten og Marokko 8. november, Nigeria og Kina 14. 
 | Kenya | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Man–fre 8:00–18:00, lør 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Man–fre 9:00–17:00, lør 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Man–fre 7:45–17:15, lør 8:00–13:00 |
-| Sydafrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | ikke oplyst |
+| Sydafrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | ikke oplyst |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Man–søn 9:00–18:00 |
 | UAE | +971 800 178 | ae.info@speedaf.com | Man–lør 9:00–18:00 |
 | Saudi-Arabien | ikke angivet | sa.info@speedaf.com | ikke oplyst |

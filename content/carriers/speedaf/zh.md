@@ -3,7 +3,7 @@ title: 速达非（Speedaf Express）快递查询：单号、状态与客服
 description: 查询速达非（Speedaf Express）从中国发往尼日利亚、肯尼亚、加纳、巴基斯坦或阿联酋的包裹：单号格式、各状态含义、派送尝试与联系方式。
 slug: speedaf-tracking
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 速达非（Speedaf Express）成立于 2019 年，是一家从中国仓库空运包裹至非洲、中东、巴基斯坦及部分欧洲国家并自建尾程派送网络的快递公司。你可以在 [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) 的“Track”页面、速达非客户端 App 或上方查询框输入运单号查件。运单号可在商家的发货详情中找到。
@@ -92,7 +92,7 @@ updated: 2026-12-26
 | 肯尼亚 | +254 741 000 666、+254 741 000 888；WhatsApp +254 741000666 | kenya.info@speedaf.com | 周一至周五 8:00–18:00，周六 8:00–14:00 |
 | 乌干达 | +256 709 198 795 | ug.info@speedaf.com | 周一至周五 9:00–17:00，周六 9:00–14:00 |
 | 赞比亚 | +260 971269390 | zm.info@speedaf.com | 周一至周五 7:45–17:15，周六 8:00–13:00 |
-| 南非 | +27 108247184、+27 726393849；WhatsApp +27 664562613 | cs.southafrica@speedaf.com | 未公布 |
+| 南非 | +27 108247184、+27 726393849；WhatsApp +27 793516330 | cs.southafrica@speedaf.com | 未公布 |
 | 巴基斯坦 | +92 311 118 7654；WhatsApp +92 3450010817 | pk.info@speedaf.com | 周一至周日 9:00–18:00 |
 | 阿联酋 | +971 800 178 | ae.info@speedaf.com | 周一至周六 9:00–18:00 |
 | 沙特阿拉伯 | 未公布 | sa.info@speedaf.com | 未公布 |

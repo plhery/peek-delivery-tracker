@@ -3,7 +3,7 @@ title: Urmărire Speedaf Express: numere, statusuri și contacte
 description: Urmărește un colet Speedaf Express (速达非) din China spre Nigeria, Kenya, Ghana, Pakistan sau EAU: numere NG/KE/PK, pending Tax, 3 încercări și contact.
 slug: speedaf-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, fondată în 2019 cu ZTO printre acționarii inițiali) transportă pe calea aerului colete de comerț electronic din China spre Africa, Orientul Mijlociu, Pakistan și părți ale Europei, livrându-le prin curierii săi proprii (5–10 zile lucrătoare timp de referință la eParcel). Urmărește scrisoarea de transport cu cod de țară (`NG…`, `KE…`, `PK…`, `AE…`) cu majuscule pe [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), în aplicația Speedaf sau în câmpul de mai sus.
@@ -92,7 +92,7 @@ Conform datelor citite la 28 octombrie 2026 (Egipt și Maroc la 8 noiembrie, Nig
 | Kenya | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Lun–Vin 8:00–18:00, Sâm 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Lun–Vin 9:00–17:00, Sâm 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Lun–Vin 7:45–17:15, Sâm 8:00–13:00 |
-| Africa de Sud | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | neprecizat |
+| Africa de Sud | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | neprecizat |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Lun–Dum 9:00–18:00 |
 | EAU | +971 800 178 | ae.info@speedaf.com | Lun–Sâm 9:00–18:00 |
 | Arabia Saudită | niciunul listat | sa.info@speedaf.com | neprecizat |

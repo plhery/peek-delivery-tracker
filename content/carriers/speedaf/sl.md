@@ -3,7 +3,7 @@ title: Sledenje Speedaf Express: številke, statusi in kontakti
 description: Sledi paketu Speedaf Express (速达非) iz Kitajske v Nigerijo, Kenijo, Gano, Pakistan ali ZAE: številke NG/KE/PK, pending Tax, 3 poskusi in podpora.
 slug: speedaf-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, ustanovljen leta 2019 z ZTO med prvotnimi delničarji) po zraku prevaža pakete spletne trgovine iz Kitajske v Afriko, na Bližnji vzhod, v Pakistan in dele Evrope ter jih dostavlja z lastnimi kurirji (5–10 delovnih dni okvirni čas pri eParcel). Sledi svojemu tovornemu listu s kodo države (`NG…`, `KE…`, `PK…`, `AE…`) z velikimi črkami na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaciji Speedaf ali v zgornjem polju.
@@ -92,7 +92,7 @@ Kot prebrano 28. oktobra 2026 (Egipt in Maroko 8. novembra, Nigerija in Kitajska
 | Kenija | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Pon–Pet 8:00–18:00, Sob 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Pon–Pet 9:00–17:00, Sob 9:00–14:00 |
 | Zambija | +260 971269390 | zm.info@speedaf.com | Pon–Pet 7:45–17:15, Sob 8:00–13:00 |
-| Južna Afrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | ni navedeno |
+| Južna Afrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | ni navedeno |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Pon–Ned 9:00–18:00 |
 | ZAE | +971 800 178 | ae.info@speedaf.com | Pon–Sob 9:00–18:00 |
 | Savdska Arabija | ni naveden | sa.info@speedaf.com | ni navedeno |

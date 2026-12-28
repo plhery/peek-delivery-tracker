@@ -3,7 +3,7 @@ title: Seguimiento Speedaf Express: número, estados y ayuda
 description: Sigue un paquete de Speedaf Express desde China a Marruecos, Nigeria, Kenia o Emiratos: formato del número, estados, intentos de entrega y contactos.
 slug: seguimiento-speedaf
 published: 2026-11-18
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非) es una red de mensajería fundada en 2019 que envía paquetes en avión desde sus almacenes en China hacia África, Oriente Medio, Pakistán y algunos países europeos, donde reparte con mensajeros propios. Ni España ni ningún país hispanohablante de América Latina (ni Guinea Ecuatorial) figuran en la lista de países de Speedaf. Para seguir un envío, introduce el número en «Track» dentro de [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), en la aplicación para clientes de Speedaf o en el buscador de arriba. Encontrarás el número en los datos de envío de tu pedido.
@@ -93,7 +93,7 @@ Cada web nacional de Speedaf publica sus datos al pie de página o desde el sele
 | Kenia | +254 741 000 666, +254 741 000 888, WhatsApp +254 741000666 | kenya.info@speedaf.com | lun.-vie. 8:00-18:00, sáb. 8:00-14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | lun.-vie. 9:00-17:00, sáb. 9:00-14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | lun.-vie. 7:45-17:15, sáb. 8:00-13:00 |
-| Sudáfrica | +27 108247184, +27 726393849, WhatsApp +27 664562613 | cs.southafrica@speedaf.com | no indicado |
+| Sudáfrica | +27 108247184, +27 726393849, WhatsApp +27 793516330 | cs.southafrica@speedaf.com | no indicado |
 | Pakistán | +92 311 118 7654, WhatsApp +92 3450010817 | pk.info@speedaf.com | lun.-dom. 9:00-18:00 |
 | Emiratos Árabes Unidos | +971 800 178 | ae.info@speedaf.com | lun.-sáb. 9:00-18:00 |
 | Arabia Saudí | sin teléfono publicado | sa.info@speedaf.com | no indicado |

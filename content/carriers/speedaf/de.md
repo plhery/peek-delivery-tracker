@@ -3,7 +3,7 @@ title: Speedaf Express Sendungsverfolgung: Nummer und Status
 description: Speedaf-Express-Sendung aus China in die Schweiz, nach Afrika oder Nahost verfolgen: Nummernformate, Statusmeldungen, Zollgebühren und Kontakte.
 slug: speedaf-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非) ist ein 2019 gegründetes Zustellnetzwerk, das Pakete aus eigenen Lagern in China per Luftfracht nach Afrika, in den Nahen Osten, nach Pakistan und in einzelne europäische Länder fliegt und dort mit eigenen Fahrern zustellt. Im deutschsprachigen Raum steht nur die Schweiz auf der Länderliste von Speedaf – Deutschland, Österreich und Liechtenstein stehen nicht darauf. Um dein Paket zu verfolgen, gib die Sendungsnummer unter „Track“ auf [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in der Kunden-App von Speedaf oder oben ins Suchfeld ein. Die Nummer steht in den Versanddetails deiner Bestellung.
@@ -93,7 +93,7 @@ Jede Länderseite von Speedaf nennt ihre Kontaktdaten im Seitenfuß oder über d
 | Kenia | +254 741 000 666, +254 741 000 888, WhatsApp +254 741000666 | kenya.info@speedaf.com | Mo–Fr 8:00–18:00, Sa 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Mo–Fr 9:00–17:00, Sa 9:00–14:00 |
 | Sambia | +260 971269390 | zm.info@speedaf.com | Mo–Fr 7:45–17:15, Sa 8:00–13:00 |
-| Südafrika | +27 108247184, +27 726393849, WhatsApp +27 664562613 | cs.southafrica@speedaf.com | nicht angegeben |
+| Südafrika | +27 108247184, +27 726393849, WhatsApp +27 793516330 | cs.southafrica@speedaf.com | nicht angegeben |
 | Pakistan | +92 311 118 7654, WhatsApp +92 3450010817 | pk.info@speedaf.com | Mo–So 9:00–18:00 |
 | Vereinigte Arabische Emirate | +971 800 178 | ae.info@speedaf.com | Mo–Sa 9:00–18:00 |
 | Saudi-Arabien | keine Telefonnummer | sa.info@speedaf.com | nicht angegeben |

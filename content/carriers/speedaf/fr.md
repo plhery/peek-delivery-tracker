@@ -3,7 +3,7 @@ title: Suivi colis Speedaf Express : numéro, statuts et contacts
 description: Suivre un colis Speedaf Express envoyé de Chine au Maroc, au Nigeria, au Kenya ou aux Émirats : le numéro, chaque statut, les tentatives de livraison, les contacts.
 slug: speedaf-suivi
 published: 2026-11-01
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非) est un réseau de livraison fondé en 2019 qui envoie par avion les colis de ses entrepôts en Chine vers l'Afrique, le Moyen-Orient, le Pakistan et quelques pays d'Europe, puis les livre lui-même. Pour suivre ton colis, saisis son numéro sous « Track » sur [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) ou colle-le ci-dessus. Le numéro figure dans les détails d'expédition de ta commande.
@@ -92,7 +92,7 @@ Coordonnées relevées le 28 octobre 2026 (Égypte, Maroc et Chine le 14 novembr
 | Kenya | +254 741 000 666, +254 741 000 888, WhatsApp +254 741000666 | kenya.info@speedaf.com | lun.-ven. 8 h-18 h, sam. 8 h-14 h |
 | Ouganda | +256 709 198 795 | ug.info@speedaf.com | lun.-ven. 9 h-17 h, sam. 9 h-14 h |
 | Zambie | +260 971269390 | zm.info@speedaf.com | lun.-ven. 7 h 45-17 h 15, sam. 8 h-13 h |
-| Afrique du Sud | +27 108247184, +27 726393849, WhatsApp +27 664562613 | cs.southafrica@speedaf.com | non indiqués |
+| Afrique du Sud | +27 108247184, +27 726393849, WhatsApp +27 793516330 | cs.southafrica@speedaf.com | non indiqués |
 | Pakistan | +92 311 118 7654, WhatsApp +92 3450010817 | pk.info@speedaf.com | 7 j/7, 9 h-18 h |
 | Émirats | +971 800 178 | ae.info@speedaf.com | lun.-sam. 9 h-18 h |
 | Arabie saoudite | aucun | sa.info@speedaf.com | non indiqués |

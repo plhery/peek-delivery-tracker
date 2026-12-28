@@ -3,7 +3,7 @@ title: Spåra Speedaf Express: nummer, statusar och kontakter
 description: Spåra paket med Speedaf Express (速达非) från Kina till Nigeria, Kenya, Ghana, Pakistan eller UAE: NG/KE/PK-nummer, pending Tax, 3 försök och kundtjänst.
 slug: speedaf-spara-paket
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, grundat 2019 med ZTO bland ursprungsägarna) flyger e-handelspaket från Kina till Afrika, Mellanöstern, Pakistan och delar av Europa samt levererar via egna kurirer (5–10 arbetsdagar rikttid på eParcel). Spåra din fraktsedel med landskod (`NG…`, `KE…`, `PK…`, `AE…`) med versaler på [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), i Speedafs app eller i rutan ovan.
@@ -92,7 +92,7 @@ Läst den 28 oktober 2026 (Egypten och Marocko 8 november, Nigeria och Kina 14 n
 | Kenya | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Mån–fre 8:00–18:00, lör 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Mån–fre 9:00–17:00, lör 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Mån–fre 7:45–17:15, lör 8:00–13:00 |
-| Sydafrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | ej angivet |
+| Sydafrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | ej angivet |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Mån–sön 9:00–18:00 |
 | Förenade Arabemiraten | +971 800 178 | ae.info@speedaf.com | Mån–lör 9:00–18:00 |
 | Saudiarabien | ej angivet | sa.info@speedaf.com | ej angivet |

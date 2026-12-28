@@ -3,7 +3,7 @@ title: Sledovanie Speedaf Express: čísla, stavy a kontakty
 description: Sledujte balík Speedaf Express (速达非) z Číny do Nigérie, Kene, Ghany, Pakistanu či SAE: čísla NG/KE/PK, stav pending Tax, 3 pokusy a kontakty.
 slug: speedaf-sledovanie-zasielky
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, založená v roku 2019 so ZTO medzi pôvodnými akcionármi) letecky prepravuje e-commerce balíky z Číny do Afriky, na Blízky východ, do Pakistanu a častí Európy a doručuje ich vlastnými kuriérmi (orientačný čas pri eParcel 5–10 pracovných dní). Sledujte svoj nákladný list s kódom krajiny (`NG…`, `KE…`, `PK…`, `AE…`) veľkými písmenami na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikácii Speedaf alebo v poli vyššie.
@@ -92,7 +92,7 @@ Podľa stavu k 28. októbru 2026 (Egypt a Maroko k 8. novembru, Nigéria a Čín
 | Keňa | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Po–Pi 8:00–18:00, So 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Po–Pi 9:00–17:00, So 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Po–Pi 7:45–17:15, So 8:00–13:00 |
-| Juhoafrická republika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | neuvedené |
+| Juhoafrická republika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | neuvedené |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Po–Ne 9:00–18:00 |
 | SAE | +971 800 178 | ae.info@speedaf.com | Po–So 9:00–18:00 |
 | Saudská Arábia | neuvedené | sa.info@speedaf.com | neuvedené |

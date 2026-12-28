@@ -3,7 +3,7 @@ title: Speedaf Express -seuranta: numerot, tilat ja yhteystiedot
 description: Seuraa Speedaf Express (速达非) -pakettia Kiinasta Nigeriaan, Keniaan, Ghanaan, Pakistaniin tai Arabiemiraatteihin: NG/KE/PK-numerot, pending Tax ja tuki.
 slug: speedaf-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, perustettu 2019 ZTO yhtenä alkuperäisistä osakkeenomistajista) lennättää verkkokauppapaketteja Kiinasta Afrikkaan, Lähi-itään, Pakistaniin ja osaan Eurooppaa sekä toimittaa ne omien kuriiriensa kautta (5–10 arkipäivän ohjeellinen aika eParcel-palvelussa). Seuraa maakoodillista rahtikirjaasi (`NG…`, `KE…`, `PK…`, `AE…`) isoilla kirjaimilla sivulla [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), Speedafin sovelluksessa tai yllä olevassa kentässä.
@@ -92,7 +92,7 @@ Speedafin seurantasivu kertoo, kuka kuittasi paketin: tarkista se ensin. Lisää
 | Kenia | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Ma–pe 8:00–18:00, la 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Ma–pe 9:00–17:00, la 9:00–14:00 |
 | Sambia | +260 971269390 | zm.info@speedaf.com | Ma–pe 7:45–17:15, la 8:00–13:00 |
-| Etelä-Afrikka | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | ei ilmoitettu |
+| Etelä-Afrikka | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | ei ilmoitettu |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Ma–su 9:00–18:00 |
 | Arabiemiraatit | +971 800 178 | ae.info@speedaf.com | Ma–la 9:00–18:00 |
 | Saudi-Arabia | ei ilmoitettu | sa.info@speedaf.com | ei ilmoitettu |

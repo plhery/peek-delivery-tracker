@@ -3,7 +3,7 @@ title: Speedaf Express tracking: numbers, statuses and contacts
 description: Track a Speedaf Express (速达非) parcel from China to Nigeria, Kenya, Ghana, Pakistan or the UAE: NG/KE/PK numbers, pending Tax status, 3 attempts and hotlines.
 slug: speedaf-tracking
 published: 2026-10-28
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, founded in 2019 with ZTO among its original shareholders) flies e-commerce parcels from China to Africa, the Middle East, Pakistan and parts of Europe, delivering them through its own couriers (5–10 working days reference time on eParcel). Track your country-coded waybill (`NG…`, `KE…`, `PK…`, `AE…`) in capitals on [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in Speedaf's app or in the box above.
@@ -83,7 +83,7 @@ Speedaf's tracking page names who signed for the parcel: check it first. More in
 
 ## Speedaf contact number and customer service
 
-As read on speedaf.com on 17 December 2026, each Speedaf country site lists its own contacts at the foot of the page (Ireland's and Zambia's open from the country chooser: pick the country, then English):
+As read on speedaf.com on 28 December 2026, each Speedaf country site lists its own contacts at the foot of the page (Ireland's and Zambia's open from the country chooser: pick the country, then English):
 
 | Country | Phone | Email | Hours |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ As read on speedaf.com on 17 December 2026, each Speedaf country site lists its 
 | Kenya | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Mon-Fri 8:00am-6:00pm, Sat 8:00am-2:00pm |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Mon-Fri 9:00am-5:00pm, Sat 9:00am-2:00pm |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Mon-Fri 7:45am-5:15pm, Sat 8:00am-1:00pm |
-| South Africa | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | not given |
+| South Africa | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | not given |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Mon-Sun 9:00am-6:00pm |
 | UAE | +971 800 178 | ae.info@speedaf.com | Mon-Sat 9:00am-6:00pm |
 | Saudi Arabia | none listed | sa.info@speedaf.com | not given |

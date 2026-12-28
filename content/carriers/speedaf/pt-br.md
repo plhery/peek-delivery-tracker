@@ -3,7 +3,7 @@ title: Rastreamento Speedaf Express: códigos, status e contatos
 description: Rastreie um pacote da Speedaf Express da China para Nigéria, Quênia, Gana, Paquistão ou EAU: formatos de código, status, tentativas de entrega e contatos.
 slug: rastreamento-speedaf
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 A Speedaf Express (速达非) é uma rede de entregas fundada em 2019 que transporta encomendas por via aérea de seus armazéns na China para a África, o Oriente Médio, o Paquistão e alguns países europeus, fazendo ela mesma a entrega final. Rastreie uma encomenda em "Track" no site [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), no aplicativo de clientes da Speedaf ou na caixa acima. O código fica nos dados de envio da loja.
@@ -92,7 +92,7 @@ Cada site nacional da Speedaf lista seus próprios contatos no rodapé (os da Ir
 | Quênia | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Seg–Sex 8h–18h, Sáb 8h–14h |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | Seg–Sex 9h–17h, Sáb 9h–14h |
 | Zâmbia | +260 971269390 | zm.info@speedaf.com | Seg–Sex 7h45–17h15, Sáb 8h–13h |
-| África do Sul | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | não informado |
+| África do Sul | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | não informado |
 | Paquistão | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Seg–Dom 9h–18h |
 | EAU | +971 800 178 | ae.info@speedaf.com | Seg–Sáb 9h–18h |
 | Arábia Saudita | não listado | sa.info@speedaf.com | não informado |

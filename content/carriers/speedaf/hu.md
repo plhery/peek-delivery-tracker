@@ -3,7 +3,7 @@ title: Speedaf Express nyomkövetés: számok, állapotok, elérhetőség
 description: Kövesd Speedaf Express (速达非) csomagodat Kínából Nigériába, Kenyába, Ghánába, Pakisztánba vagy az EAE-be: NG/KE/PK számok, pending Tax és ügyfélszolgálat.
 slug: speedaf-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 A Speedaf Express (速达非, 2019-ben alapítva a ZTO részvételével az alapító részvényesek között) légi úton szállít e-kereskedelmi csomagokat Kínából Afrikába, a Közel-Keletre, Pakisztánba és Európa egyes részeire, saját futárokkal kézbesítve őket (az eParcel irányadó ideje 5–10 munkanap). Kövesd országkódos fuvarleveledet (`NG…`, `KE…`, `PK…`, `AE…`) nagybetűkkel a [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) oldalon, a Speedaf alkalmazásban vagy a fenti mezőben.
@@ -92,7 +92,7 @@ A 2026. október 28-i adatok szerint (Egyiptom és Marokkó november 8., Nigéri
 | Kenya | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | H–P 8:00–18:00, Szo 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | H–P 9:00–17:00, Szo 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | H–P 7:45–17:15, Szo 8:00–13:00 |
-| Dél-Afrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | nincs megadva |
+| Dél-Afrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | nincs megadva |
 | Pakisztán | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | H–V 9:00–18:00 |
 | EAE | +971 800 178 | ae.info@speedaf.com | H–Szo 9:00–18:00 |
 | Szaúd-Arábia | nincs megadva | sa.info@speedaf.com | nincs megadva |

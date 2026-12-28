@@ -3,7 +3,7 @@ title: Speedaf Express izsekošana: numuri, statusi un kontakti
 description: Seko Speedaf Express (速达非) pakai no Ķīnas uz Nigēriju, Keniju, Ganu, Pakistānu vai AAE: NG/KE/PK numuri, pending Tax, 3 mēģinājumi un līnijas.
 slug: speedaf-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, dibināts 2019. gadā ar ZTO starp sākotnējiem akcionāriem) gaisa pārvadājumos piegādā e-komercijas pakas no Ķīnas uz Āfriku, Tuvajiem Austrumiem, Pakistānu un daļu Eiropas, piegādājot tās ar saviem kurjeriem (5–10 darba dienas orientējošais laiks eParcel pakalpojumā). Seko savai pavadzīmei ar valsts kodu (`NG…`, `KE…`, `PK…`, `AE…`) ar lielajiem burtiem vietnē [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), Speedaf lietotnē vai augstāk esošajā laukā.
@@ -92,7 +92,7 @@ Kā lasīts 2026. gada 28. oktobrī (Ēģipte un Maroka 8. novembrī, Nigērija 
 | Kenija | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | P–Pk 8:00–18:00, S 8:00–14:00 |
 | Uganda | +256 709 198 795 | ug.info@speedaf.com | P–Pk 9:00–17:00, S 9:00–14:00 |
 | Zambija | +260 971269390 | zm.info@speedaf.com | P–Pk 7:45–17:15, S 8:00–13:00 |
-| Dienvidāfrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | nav norādīts |
+| Dienvidāfrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | nav norādīts |
 | Pakistāna | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | P–Sv 9:00–18:00 |
 | AAE | +971 800 178 | ae.info@speedaf.com | P–S 9:00–18:00 |
 | Saūda Arābija | nav norādīts | sa.info@speedaf.com | nav norādīts |

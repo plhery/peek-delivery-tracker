@@ -3,7 +3,7 @@ title: Speedaf Express volgen: nummers, statussen en contact
 description: Volg een Speedaf Express (速达非) pakket uit China naar Nigeria, Kenia, Ghana, Pakistan of de VAE: NG/KE/PK-nummers, pending Tax, 3 pogingen en hotlines.
 slug: speedaf-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 Speedaf Express (速达非, opgericht in 2019 met ZTO als een van de oorspronkelijke aandeelhouders) vliegt e-commercepakketten vanuit China naar Afrika, het Midden-Oosten, Pakistan en delen van Europa en bezorgt ze via eigen koeriers (5–10 werkdagen richtlooptijd bij eParcel). Volg je vrachtbrief met landcode (`NG…`, `KE…`, `PK…`, `AE…`) in hoofdletters op [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in de Speedaf-app of in het veld hierboven.
@@ -92,7 +92,7 @@ Zoals gelezen op 28 oktober 2026 (Egypte en Marokko op 8 november, Nigeria en Ch
 | Kenia | +254 741 000 666, +254 741 000 888; WhatsApp +254 741000666 | kenya.info@speedaf.com | Ma–vr 8:00–18:00, za 8:00–14:00 |
 | Oeganda | +256 709 198 795 | ug.info@speedaf.com | Ma–vr 9:00–17:00, za 9:00–14:00 |
 | Zambia | +260 971269390 | zm.info@speedaf.com | Ma–vr 7:45–17:15, za 8:00–13:00 |
-| Zuid-Afrika | +27 108247184, +27 726393849; WhatsApp +27 664562613 | cs.southafrica@speedaf.com | niet opgegeven |
+| Zuid-Afrika | +27 108247184, +27 726393849; WhatsApp +27 793516330 | cs.southafrica@speedaf.com | niet opgegeven |
 | Pakistan | +92 311 118 7654; WhatsApp +92 3450010817 | pk.info@speedaf.com | Ma–zo 9:00–18:00 |
 | VAE | +971 800 178 | ae.info@speedaf.com | Ma–za 9:00–18:00 |
 | Saoedi-Arabië | niet vermeld | sa.info@speedaf.com | niet opgegeven |

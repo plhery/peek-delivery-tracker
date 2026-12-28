@@ -16,7 +16,7 @@ import { afterDoor } from './lookup/doorCode';
 import { catalogParts, parcelCode, parcelStart } from './parcelCode';
 import { NoticeToast } from './parcel/Toast';
 import { forgetRecent, halfTypedLookups, noteParcel, recentFor, rememberParcel } from './recents';
-import { openParcelLink, parcelLinkPath, useParcelLinkRoute } from './route';
+import { openParcelLink, parcelLinkIdFromPath, parcelLinkPath, useParcelLinkRoute } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 
@@ -61,6 +61,11 @@ export function PeekRoot({ session, serverLinkId = null }: {
     // The address and the answer change in one render, so the page mounts with its answer.
     const handOver = () => flushSync(show);
     const open = () => {
+      // Another parcel's page was opened from the door meanwhile: it stays, and this parcel waits in the door's list.
+      if (parcelLinkIdFromPath(window.location.pathname)) {
+        setVisit((count) => count + 1);
+        return;
+      }
       const transitions = document as ViewTransitions;
       // A tab in the background has nothing to animate: the browser would skip the transition anyway.
       const still = document.visibilityState === 'hidden' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -120,8 +125,10 @@ export function PeekRoot({ session, serverLinkId = null }: {
   const landing = frontDoorCode.useCode(doorShows);
   return <PeekSessionProvider value={session}>
     {/* An address that became a parcel's before its page's code arrived keeps the door until it does. */}
-    {doorShows && (landing ? <landing.FrontDoor key={visit} onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered={Boolean(Page)} />
-      : <div className="auth-loading" role="status"><ParcelIllustration /><span>{t('auth.loading')}</span></div>)}
+    {/* This holder stays when the door starts over (`key`), and with it the `inert` an open page put on it (modal.ts). */}
+    {doorShows && <div style={{ display: 'contents' }}>{landing
+      ? <landing.FrontDoor key={visit} onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered={Boolean(Page)} />
+      : <div className="auth-loading" role="status"><ParcelIllustration /><span>{t('auth.loading')}</span></div>}</div>}
     {Page && linkId && <Page key={linkId} linkId={linkId} entrance={answer ? 'reveal' : 'direct'} initial={answer} over={door} />}
     {session.account === 'visitor' && <AlertEveryParcel />}
     {/* A word that outlives the page it was said on, such as a parcel forgotten. */}

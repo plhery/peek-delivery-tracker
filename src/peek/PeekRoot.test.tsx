@@ -73,6 +73,28 @@ describe('PeekRoot', () => {
     expect(screen.getByRole('dialog', { name: 'Parcel details' })).toContainElement(document.querySelector('.peekp-main'));
   });
 
+  it('leaves the page opened from the door while a lookup ran, and lists the parcel once it answers', async () => {
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: pendingView(OTHER_LINK_ID), name: 'Box' });
+    let answer!: () => void;
+    mocks.lookup.mockImplementation(() => new Promise((resolve) => { answer = () => resolve({ id: LINK_ID, key: OWNER_KEY, view: pendingView() }); }));
+    // The door is a child of the body itself, as on the site.
+    render(<PeekRoot session={visitor} />, { container: document.body });
+    await track();
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalled());
+    await userEvent.setup().click(screen.getByRole('link', { name: /Box/ }));
+    expect(location.pathname).toBe(`/p/${OTHER_LINK_ID}`);
+    const entries = history.length;
+    await act(async () => { answer(); });
+    await waitFor(() => expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY }));
+    const door = document.querySelector<HTMLElement>('.door')!;
+    await waitFor(() => expect(door.querySelector(`[data-parcel-link="${LINK_ID}"]`)).not.toBeNull());
+    expect(location.pathname).toBe(`/p/${OTHER_LINK_ID}`);
+    expect(history.length).toBe(entries);
+    // The door started over under the open page, and is still shut off.
+    expect(shutOff(door)).toBe(true);
+    expect(within(door).getByLabelText('Tracking number or link')).toHaveValue('');
+  });
+
   it('gives the parcel of an order’s number the order’s name and note, and lets the order go', async () => {
     keepDeviceOrder('Running shoes', 'Size 42');
     const user = userEvent.setup();

@@ -921,16 +921,17 @@ describe('one-off parcels and their links', () => {
 
   it('asks a queue whether one scan still waits for the receiver and the address it was read with', async () => {
     const client = service();
-    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ event_id: 'event-1' }]).mockResolvedValue([]);
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ event_id: 'event-1', endpoint: 'https://push.example/1' }]).mockResolvedValueOnce([])
+      .mockResolvedValue([{ event_id: 'event-1', app_endpoint: 'https://push.example/up?id=3' }]);
     const event = { event_id: 'event-1', package_id: 'package-1' };
     await expect(client.stillPending('pending_push_notifications', { ...event, subscription_id: 'browser-1', endpoint: 'https://push.example/1' })).resolves.toBe(true);
     await expect(client.stillPending('pending_native_push_notifications', { ...event, device_id: 'phone-1', endpoint: null })).resolves.toBe(false);
     await expect(client.stillPending('pending_parcel_link_alerts', { ...event, alert_id: 'alert-1', endpoint: null, app_endpoint: 'https://push.example/up?id=2' }))
       .resolves.toBe(false);
     expect(request.mock.calls.map(([path]) => [path.split('?')[0], Object.fromEntries(params(path))])).toEqual([
-      ['/rest/v1/pending_push_notifications', { subscription_id: 'eq.browser-1', event_id: 'eq.event-1', endpoint: 'eq.https://push.example/1', select: 'event_id', limit: '1' }],
+      ['/rest/v1/pending_push_notifications', { subscription_id: 'eq.browser-1', event_id: 'eq.event-1', select: 'event_id,endpoint', limit: '1' }],
       ['/rest/v1/pending_native_push_notifications', { device_id: 'eq.phone-1', event_id: 'eq.event-1', select: 'event_id', limit: '1' }],
-      ['/rest/v1/pending_parcel_link_alerts', { alert_id: 'eq.alert-1', event_id: 'eq.event-1', app_endpoint: 'eq.https://push.example/up?id=2', select: 'event_id', limit: '1' }],
+      ['/rest/v1/pending_parcel_link_alerts', { alert_id: 'eq.alert-1', event_id: 'eq.event-1', select: 'event_id,app_endpoint', limit: '1' }],
     ]);
   });
 

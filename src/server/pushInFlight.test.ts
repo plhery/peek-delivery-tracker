@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import webpush from 'web-push';
 import * as publicAddress from './publicAddress';
 import {
-  CompositePushNotificationService, NativePushNotificationService, ParcelLinkAlertService, PushDispatchError,
+  CompositePushNotificationService, InboxPushNotificationService, NativePushNotificationService, ParcelLinkAlertService, PushDispatchError,
   UnifiedPushNotificationService, WebPushNotificationService,
 } from './push';
 import { SupabaseServiceClient } from './supabase';
@@ -178,6 +178,20 @@ describe('a push host a phone chose', () => {
     await last;
     expect(order.at(-1)).toBe('viewer-0');
     expect(post).toHaveBeenCalledTimes(3);
+  });
+
+  it('is asked after the browsers among the alerts of links, and after the phones without a host', async () => {
+    const web = browsers();
+    const order: string[] = [];
+    vi.spyOn(web, 'send').mockImplementation(async (row) => { order.push(receiver(row)); });
+    vi.spyOn(client, 'putPushInbox').mockImplementation(async (_token, _key, _data, id) => { order.push(String(id)); });
+    vi.spyOn(publicAddress, 'postToPublicEndpoint').mockImplementation(async (address) => { order.push(String(address).slice(host.length)); return 201; });
+    const up = unifiedpush();
+    const inbox = new InboxPushNotificationService(client, () => now / 1_000);
+    wait(viewer('viewer-0'), alert('friend'), device('phone-one'), { ...phone('phone-two'), transport: 'inbox' });
+    const push = new CompositePushNotificationService(web, null, new ParcelLinkAlertService(web, null, null, up), null, null, up, inbox);
+    expect(await push.dispatch()).toMatchObject({ sent: 4, failed: 0 });
+    expect(order).toEqual(['phone-two', 'phone-one', 'friend', 'viewer-0']);
   });
 
   it('is asked for every phone in one dispatch while it answers fast', async () => {

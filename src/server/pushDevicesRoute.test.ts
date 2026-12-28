@@ -203,6 +203,7 @@ describe('an Android phone without Google\'s services', () => {
     ['an endpoint with credentials', { endpoint: 'https://user:secret@push.example.com/up' }, 'Send a valid UnifiedPush endpoint'],
     ['an endpoint with a fragment', { endpoint: 'https://push.example.com/up#x' }, 'Send a valid UnifiedPush endpoint'],
     ['an endpoint too long', { endpoint: `https://push.example.com/${'a'.repeat(4_096)}` }, 'Send a valid UnifiedPush endpoint'],
+    ['an endpoint too long in a URL', { endpoint: `https://push.example.com/${':'.repeat(3_000)}` }, 'Send a valid UnifiedPush endpoint'],
     ['no endpoint', { endpoint: undefined }, 'Send a valid UnifiedPush endpoint'],
     ['an endpoint on localhost', { endpoint: 'https://localhost/up' }, 'Send a UnifiedPush endpoint on a public host'],
     ['an endpoint in a private network', { endpoint: 'https://192.168.1.10/up' }, 'Send a UnifiedPush endpoint on a public host'],

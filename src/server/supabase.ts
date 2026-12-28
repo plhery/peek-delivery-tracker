@@ -1326,11 +1326,10 @@ export class SupabaseClient {
     const params = query([
       [receiver, `eq.${String(row[receiver])}`],
       ['event_id', `eq.${String(row.event_id)}`],
-      ...address.map((column) => [column, `eq.${String(row[column])}`] as [string, string]),
-      ['select', 'event_id'],
+      ['select', ['event_id', ...address].join(',')],
       ['limit', '1'],
     ]);
-    return rows(await this.request(`/rest/v1/${queue}?${params}`)).length > 0;
+    return rows(await this.request(`/rest/v1/${queue}?${params}`)).some((found) => address.every((column) => found[column] === row[column]));
   }
 
   async recordPushDeliveries(subscriptionId: string, eventIds: string[]): Promise<void> {

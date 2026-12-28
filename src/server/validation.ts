@@ -262,10 +262,21 @@ export function sameParcelAnswer(payload: JsonObject): SameParcelAnswer {
   throw new HttpError(400, 'Send merge, keep_both, undo or dismiss as the answer');
 }
 
+/**
+ * How long a push address may be once encoded in a URL. The database's filters name it there (`endpoint=eq.…`), and its
+ * gateway takes a request line of 8 KB: one that didn't fit would stop the queue everybody shares. Browsers' and
+ * distributors' addresses are a few hundred characters.
+ */
+const MAX_ENCODED_ENDPOINT = 6_000;
+
+/** An address as it was sent, if it is short enough to be kept and asked for. */
+function addressText(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= 4_096
+    && new URLSearchParams([['', value]]).toString().length <= MAX_ENCODED_ENDPOINT;
+}
+
 export function pushEndpoint(value: unknown): string {
-  if (typeof value !== 'string' || value.length < 1 || value.length > 4_096) {
-    throw new HttpError(400, 'Send a valid push endpoint');
-  }
+  if (!addressText(value)) throw new HttpError(400, 'Send a valid push endpoint');
   let url: URL;
   try {
     url = new URL(value);
@@ -380,16 +391,14 @@ function onCurve(p256dh: string): void {
  * and connects only to public addresses (`postToPublicEndpoint`).
  */
 export function unifiedPushEndpoint(value: unknown): string {
-  if (typeof value !== 'string' || value.length < 1 || value.length > 4_096) {
-    throw new HttpError(400, 'Send a valid UnifiedPush endpoint');
-  }
+  if (!addressText(value)) throw new HttpError(400, 'Send a valid UnifiedPush endpoint');
   let url: URL;
   try {
     url = new URL(value);
   } catch (error) {
     throw new HttpError(400, 'Send a valid UnifiedPush endpoint', undefined, { cause: error });
   }
-  if (url.protocol !== 'https:' || url.username || url.password || url.hash || url.href.length > 4_096) {
+  if (url.protocol !== 'https:' || url.username || url.password || url.hash || !addressText(url.href)) {
     throw new HttpError(400, 'Send a valid UnifiedPush endpoint');
   }
   if (!isPublicHost(urlHost(url))) throw new HttpError(400, 'Send a UnifiedPush endpoint on a public host');

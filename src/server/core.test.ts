@@ -986,7 +986,12 @@ describe('input validation', () => {
       'https://fcm.googleapis.com.evil.example/push',
       'https://user:password@fcm.googleapis.com/push',
       'https://fcm.googleapis.com:444/push',
+      // Three times as long in the URL of a database read, which the gateway would refuse.
+      `https://fcm.googleapis.com/fcm/send/${':'.repeat(4_000)}`,
+      `https://fcm.googleapis.com/fcm/send/${'é'.repeat(1_500)}`,
     ]) expect(() => pushEndpoint(endpoint)).toThrow('valid push endpoint');
+    const long = `https://region.notify.windows.com/w/?token=${'BQYAAAB%2f'.repeat(200)}`;
+    expect(pushEndpoint(long)).toBe(long);
   });
 
   it('validates Web Push key material and APNs registrations', () => {

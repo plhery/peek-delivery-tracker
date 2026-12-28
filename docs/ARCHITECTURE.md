@@ -200,8 +200,8 @@ Key server modules:
   The device keeps the failures and the wait (`retry_failures`, `retry_at`), so a server just
   deployed waits and counts on as the last one did; a device registered again starts over.
   Its notices stay pending until one goes through or they are a day old. A device refused
-  or left unanswered five times in a row while its oldest notice has waited half a day is
-  put away, until the app registers again at its next launch. Without a distributor, or with one whose endpoint is not
+  five times in a row while its oldest notice has waited half a day is put away, until the
+  app registers again at its next launch. Without a distributor, or with one whose endpoint is not
   HTTPS on a public host, the notices wait in its inbox, which the app empties
   about every quarter of an hour (`/api/public/push/inbox`): a later notice about the same
   thing replaces the waiting one, and none is kept more than a day, nor the reminder of a last

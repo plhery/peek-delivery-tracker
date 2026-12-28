@@ -1,7 +1,7 @@
 -- The browsers' push queue joined every scan stored since each browser subscribed, at every dispatch, to find nothing
 -- waiting, and had grown six selects deep, as the apps' queue had before 20261216120000_native_push_recent_scans and
--- 20261216140000_native_push_queue_in_one_select. It is now one select over the scans stored in the last two days, with
--- the same columns; one still unsent by then is past announcing. The time it gives is an expression no index orders, so
+-- 20261216140000_native_push_queue_in_one_select. It is now one select over the scans stored in the last two days, as the
+-- apps' is, with the same columns. The time it gives is an expression no index orders, so
 -- that a connection's generic plan doesn't walk every scan of the two days (20261219093000_faster_metrics_and_push_queue).
 create or replace view public.pending_push_notifications with (security_invoker = true) as
 select

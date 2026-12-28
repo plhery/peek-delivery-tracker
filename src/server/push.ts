@@ -1982,7 +1982,7 @@ function appSendFailedServerSide(error: unknown, transport: NativeTransport): bo
  * Whether a browser's send failed on the server's side, whatever the browser: the push service's outage or limit
  * (429, 5xx), a refusal of the server's own VAPID signature (401, 403) or of a notice too large for it (413), or no
  * answer at all: the network, or VAPID settings the request could not be signed with. Every endpoint is on a known
- * push service (`pushEndpoint`) and every key a point of the curve (`parcelAlert`), so only the push service's other
+ * push service (`pushEndpoint`) and every key a point of the curve (`pushSubscription`), so only the push service's other
  * answers, a malformed request (400) above all, are the alert's fault. A subscription made for another server's key
  * keeps failing with 403 until the journey ends: one request for each scan it would have announced.
  */
@@ -2102,9 +2102,10 @@ export function fcmData(payload: JsonObject): Record<string, string> {
 const UNIFIEDPUSH_RETRY_MS = 60_000;
 const UNIFIEDPUSH_RETRY_MAX_MS = 15 * 60_000;
 /**
- * A UnifiedPush device whose distributor refused this many sends in a row or left them unanswered, a quarter of an
- * hour, while its oldest notice has waited half a day, is put away: ntfy's 507 goes on until the phone's distributor app
- * subscribes again. The app registers again at its next launch, which enables it.
+ * A UnifiedPush device whose distributor refused this many sends in a row, a quarter of an hour, while its oldest
+ * notice has waited half a day, is put away: ntfy's 507 goes on until the phone's distributor app subscribes again. The
+ * app registers again at its next launch, which enables it. A send nobody answers counts for no refusal: this server's
+ * own network may be down, and every phone would fall silent.
  */
 const UNIFIEDPUSH_DEAD_FAILURES = 5;
 const UNIFIEDPUSH_DEAD_AFTER_MS = 12 * 60 * 60_000;
@@ -2232,12 +2233,12 @@ abstract class AppPushNotificationService {
               summary.distributorFailed = (summary.distributorFailed ?? 0) + 1;
             }
             const waiting = this.now() * 1_000 - Date.parse(stringField(events[0]!, 'event_created_at'));
-            if (failures >= UNIFIEDPUSH_DEAD_FAILURES && waiting >= UNIFIEDPUSH_DEAD_AFTER_MS) {
+            if (error instanceof UnifiedPushError && failures >= UNIFIEDPUSH_DEAD_FAILURES && waiting >= UNIFIEDPUSH_DEAD_AFTER_MS) {
               this.#retries.delete(deviceId);
               logDeliveryFailure('native', error, this.transport);
               await this.client.updateNativePushDevice(deviceId, {
                 disabled_at: new Date().toISOString(),
-                last_error: 'UnifiedPush distributor took no send for half a day',
+                last_error: 'UnifiedPush distributor refused every send for half a day',
               }, ...asked);
               recordAccountPushSent('expired', this.transport);
               summary.expired += 1;

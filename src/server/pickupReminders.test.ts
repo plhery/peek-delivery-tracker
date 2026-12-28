@@ -209,6 +209,17 @@ describe('the reminders of a parcel\'s last day to collect', () => {
     expect(gone.client.updateNativePushDevice).not.toHaveBeenCalled();
   });
 
+  it('removes a link\'s alert only while it has the UnifiedPush address that is gone', async () => {
+    const endpoint = 'https://push.example/up/phone';
+    const { client, native } = fixture([], '2026-12-27T09:01:00Z', { deliveries: [{ ...alert, token: 'token', transport: 'unifiedpush', endpoint }] });
+    native.send.mockRejectedValue(new Error('gone'));
+    native.isExpired.mockReturnValue(true);
+    const service = new PickupReminderService(client as never, null, null, null, native as never);
+    service.now = () => at('2026-12-27T09:01:00Z');
+    expect(await service.dispatch()).toMatchObject({ attempted: 1, expired: 1 });
+    expect(client.deleteParcelLinkAlert).toHaveBeenCalledExactlyOnceWith('alert', endpoint);
+  });
+
   it('looks every minute as its own background job', async () => {
     vi.useFakeTimers();
     vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);

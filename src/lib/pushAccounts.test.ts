@@ -66,6 +66,14 @@ it('says an account was replaced also once nobody is signed in any more, unless 
   await leaveOtherAccounts(() => 'user-1');
   await leaveOtherAccounts(() => null);
   expect(requests()).toEqual([leaving('user-1', ENDPOINT, true), leaving('user-1')]);
+
+  // Back, and registered here again before this page looked at who else was: no longer replaced.
+  noteSent('user-1', { endpoint: ENDPOINT, locale: 'fr' });
+  vi.mocked(fetch).mockClear().mockImplementationOnce(failed);
+  await leaveOtherAccounts(() => 'user-2');
+  noteSent('user-1', { endpoint: ENDPOINT, locale: 'fr' });
+  await leaveOtherAccounts(() => null);
+  expect(requests()).toEqual([leaving('user-1', ENDPOINT, true), leaving('user-1')]);
 });
 
 it.each([

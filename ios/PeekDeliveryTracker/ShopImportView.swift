@@ -233,6 +233,8 @@ struct ShopImportPage: View {
         let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
         guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client, account: read.account)) else { return }
         read.ended(outcome, connections: connections, client: client)
+        // Whom the read was for signed out in the middle: it added no more, and what it found was shown to no one.
+        guard ShopImportStore.account(parcels.shopImportOwner) == read.account else { return }
         if let failure = read.automaticFailure { read.failure = localizer.errorMessage(failure) }
         if !read.automatic.isEmpty { Haptics.success() }
         switch read.state {

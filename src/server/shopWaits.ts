@@ -66,6 +66,8 @@ const REFUSALS: ReadonlySet<ShopLinkFailure> = new Set(['refused', 'rate_limited
 const UNADDED: ReadonlySet<ParcelAddition['outcome']> = new Set(['limited', 'full', 'unavailable']);
 /** The shop's stages past which nothing is left to wait for. */
 const DONE: ReadonlySet<string> = new Set(['delivered', 'cancelled']);
+/** No order a shop's page tells of is older. */
+const EARLIEST_STAGE = Date.UTC(2000, 0, 1);
 
 const WAIT_COLUMNS = 'id,platform,shop,label,created_at,next_check_at,expires_at,expired_at,order_id,followed_at';
 
@@ -275,9 +277,14 @@ export async function keepShopWaits(
   return kept;
 }
 
+/** When a shop says a stage came, or null where no order can have come to it then: a page's empty or absurd date. */
+function saidAt(at: string | undefined): string | null {
+  return Date.parse(at ?? '') >= EARLIEST_STAGE ? at! : null;
+}
+
 /** The stage a parcel's shop gives it, and when, as a package keeps them. */
 function parcelStage(parcel: ShopLinkParcel | undefined): { shop_stage: ApiOrderStage; shop_stage_at: string | null } | null {
-  return parcel?.stage ? { shop_stage: parcel.stage, shop_stage_at: parcel.stageAt ?? null } : null;
+  return parcel?.stage ? { shop_stage: parcel.stage, shop_stage_at: saidAt(parcel.stageAt) } : null;
 }
 
 interface LinkedPackage {
@@ -374,6 +381,7 @@ export async function followShopLinks(
       continue;
     }
     const remembered = [...new Set([...kept?.numbers ?? [], ...linkNumbers(parcels, additions)])].slice(-MOST_NUMBERS);
+    // A new link whose parcels the account could add none of is as one its reader leaves out: they were told so.
     const numbers = remembered.length ? remembered : named;
     let row: { id: string; shop: string | null } | undefined;
     if (kept) {
@@ -461,7 +469,7 @@ async function updateLinkOrder(service: SupabaseServiceClient, userId: string, o
   if (!number && !stage) return;
   await service.request(`/rest/v1/parcel_orders?${new URLSearchParams({ id: `eq.${order.id}`, user_id: `eq.${userId}` })}`, {
     method: 'PATCH', prefer: 'return=minimal',
-    body: { ...number ? { shop_order: number } : {}, ...stage ? { stage, stage_at: said?.stageAt ?? new Date(now).toISOString() } : {} },
+    body: { ...number ? { shop_order: number } : {}, ...stage ? { stage, stage_at: saidAt(said?.stageAt) ?? new Date(now).toISOString() } : {} },
   });
 }
 
@@ -523,7 +531,7 @@ async function checkWait(service: SupabaseServiceClient, wait: DueRow, now: numb
     // no more than one the email itself names.
     const additions = await addNumbersToAccount(service, wait.user_id, parcelNumbers(resolution.parcels), label, {
       emailPostcode: null, ...email ? { skipDeleted: true } : {}, ...addedBy ? { addedBy } : {},
-      ...order ? { order: { id: order.id, keepTitle: true } } : {},
+      ...order ? { order: { id: order.id, keepTitle: true, only: true } } : {},
     });
     const outcomes = new Set(additions.map(({ outcome }) => outcome));
     // An order goes for a parcel in its place alone; a plain wait ends as well with parcels Peek can't add.

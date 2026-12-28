@@ -645,6 +645,14 @@ describe('an order without a number that a text\'s number fills', () => {
     expect(added).not.toHaveProperty('order');
     expect(create).toHaveBeenCalledExactlyOnceWith('user', UPS, 'Lamp', 'ups', null, null);
   });
+
+  it('adds nothing once the order it came for alone is gone', async () => {
+    const { service, create, fill } = database();
+    fill.mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (404)', 404, 'P0002'));
+    const added = await addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER, only: true } });
+    expect(added).toEqual([{ trackingNumber: UPS, carrier: 'ups', outcome: 'deleted' }]);
+    expect(create).not.toHaveBeenCalled();
+  });
 });
 
 describe('a parcel an email adds from a doubtful code', () => {

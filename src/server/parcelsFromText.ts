@@ -593,9 +593,9 @@ export interface AddingOptions {
    * the parcel takes the order's place, with its note, named `label`, or as the order when there is none or
    * `keepTitle` holds. Only a text that names one number fills it, and only with a number the account doesn't follow
    * yet: otherwise its numbers are added as any other's and the order stays. An order gone meanwhile leaves the number
-   * added as any other.
+   * added as any other, or `deleted` with the order where the number came for it alone (`only`).
    */
-  order?: { id: string; keepTitle?: boolean };
+  order?: { id: string; keepTitle?: boolean; only?: boolean };
   /**
    * For an email that adds a parcel from a doubtful code: what it says of it (toVerify.ts). Each parcel it adds, but
    * an order it fills, is marked to verify, and the carrier's first answer with scans is checked against it. One such
@@ -827,6 +827,10 @@ export async function addNumbersToAccount(
           filled = filling.id;
         } catch (error) {
           if (!(error instanceof SupabaseError && error.code === 'P0002')) throw error;
+          if (filling.only) {
+            additions.push({ trackingNumber, carrier: values.carrier, outcome: 'deleted' });
+            continue;
+          }
           packageId = await create();
         }
       } else {

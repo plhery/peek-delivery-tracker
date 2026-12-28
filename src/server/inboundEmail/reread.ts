@@ -107,7 +107,10 @@ export async function rereadKeptMail(
   if (ladder?.add) numbers.push(shortCodeNumber(ladder.add));
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
   const deleted = reading.delivered ? new Set<string>()
-    : await service.accountDeletedNumbers(kept.userId, numbers.flatMap(({ normalized }) => (followed.has(normalized) ? [] : [normalized])));
+    : await service.accountDeletedNumbers(kept.userId,
+      [...new Set([...numbers.flatMap(({ normalized }) => (followed.has(normalized) ? [] : [normalized])), ...pairs.flat()])]);
+  // A pair is one package: one of its numbers deleted is the other's too, as where it is added.
+  for (const both of pairs) if (both.some((number) => deleted.has(number))) for (const number of both) deleted.add(number);
   const doubtful = ladder?.add?.verify && !followed.has(ladder.add.normalized) ? [ladder.add.normalized] : [];
   const contradicted = await service.accountContradictedNumbers(kept.userId, doubtful);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';

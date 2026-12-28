@@ -7,9 +7,10 @@ describe('access values', () => {
       'client_assertion', 'code_verifier', 'p256dh', 'svix-signature', 'x-peek-recipient']) {
       expect(credentialName(name), name).toBe(true);
     }
-    for (const name of ['tracking_number', 'postcode', 'phone', 'keyword', 'monkey', 'state', 'code', 'number_pattern']) {
+    for (const name of ['tracking_number', 'postcode', 'phone', 'keyword', 'monkey', 'state', 'code', 'number_pattern', 'AssertionError']) {
       expect(credentialName(name), name).toBe(false);
     }
+    expect(withoutCredentials('AssertionError: expected 1 parcel')).toBe('AssertionError: expected 1 parcel');
   });
 
   it('are filtered out of a page\'s hidden fields and out of a query in any shape', () => {
@@ -57,12 +58,13 @@ describe('access values', () => {
     expect(shopPageAddress(order)).toBe(true);
     expect(scrubAddress('https://shopify.com/12345678901/account/oauth/token?resource_id=0123456789abcdef0123456789abcdef')).toBe('https://shopify.com/[Filtered]');
     expect(shopPageAddress('https://www.example-shop.it/collections/sale')).toBe(false);
-    // ParcelPanel's page on the shop's own domain, in the shop's language or not, names the buyer's email.
-    for (const page of ['apps/parcelpanel', 'en-us/apps/parcelpanel']) {
+    // ParcelPanel's page and Track123's on the shop's own domain, in the shop's language or not, name the buyer's email.
+    for (const page of ['apps/parcelpanel', 'en-us/apps/parcelpanel', 'apps/track123', 'en-us/apps/track123']) {
       const tracked = `https://www.example-shop.it/${page}?order=1001&token=x&email=alex%40example.com`;
       expect(scrubAddress(tracked)).toBe('https://www.example-shop.it/[Filtered]');
       expect(withoutCredentials(`GET ${tracked} answered 503`)).toBe('GET https://www.example-shop.it/[Filtered] answered 503');
     }
     expect(shopPageAddress('https://www.example-shop.it/apps/parcelpanels')).toBe(false);
+    expect(scrubAddress('https://pp-proxy.parcelpanel.com/track?order=1001&email=alex%40example.com')).toBe('https://pp-proxy.parcelpanel.com/[Filtered]');
   });
 });

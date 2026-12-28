@@ -242,11 +242,24 @@ describe('the scheduled check of waits', () => {
     const shipped = { platform: 'parcellab' as const, shop: 'hm', status: 'resolved' as const, parcels: [PARCEL] };
     await run(shipped, [due({ added_by: 'email' })]).result;
     expect(added.calls[0][4]).toEqual({ emailPostcode: null, skipDeleted: true, addedBy: { by: 'email' } });
-    // The wait ends there, and its order stays.
+    // The wait ends there.
     added.outcome = 'deleted';
     const ended = run(shipped, [due({ added_by: 'email' })]);
     await ended.result;
     expect(waitUpdate(ended.calls)).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z' });
+  });
+
+  it('keeps an order\'s stage and its parcels\' without a day no order can have come to it', async () => {
+    const order = { id: 'o1', label: 'Lamp', stage: 'ordered', shop_order: null, archived_at: null };
+    for (const stageAt of ['0000-01-01T00:00:00Z', '1970-01-01T00:00:00Z', 'soon']) {
+      const { result, calls } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', order: { stage: 'shipped', stageAt },
+        parcels: [{ ...PARCEL, stage: 'shipped', stageAt }] }, [due({ order_id: 'o1', expires_at: null })], { orders: [order],
+        packages: [{ id: 'new-1', tracking_number: PARCEL.trackingNumber, shop_stage: null, shop_stage_at: null }] });
+      await expect(result, stageAt).resolves.toMatchObject({ resolved: 1 });
+      const written = (table: string) => calls.filter(({ method, path }) => method === 'PATCH' && path.startsWith(`/rest/v1/${table}`)).map(({ body }) => body);
+      expect(written('parcel_orders'), stageAt).toEqual([{ stage: 'shipped', stage_at: '2026-11-26T01:00:00.000Z' }]);
+      expect(written('packages'), stageAt).toContainEqual({ shop_stage: 'shipped', shop_stage_at: null });
+    }
   });
 
   it('goes on with the links after one whose answer can\'t be kept, which is asked again in a few hours', async () => {
@@ -256,12 +269,12 @@ describe('the scheduled check of waits', () => {
         if (call.path.startsWith('/rest/v1/packages')) return [];
         return call.path.startsWith('/rest/v1/parcel_orders') ? orders : [due({ order_id: 'o1', expires_at: null }), due({ id: 'w2', link: OTHER })];
       }
-      // A day no calendar has, as a platform may give it.
+      // The database refuses what it is given.
       if (call.method === 'PATCH' && call.path.startsWith('/rest/v1/parcel_orders')) throw new SupabaseError('Supabase PATCH request failed (400)', 400, '22008');
       return null;
     });
     const resolve = vi.fn(async ({ url }: { url: string }): Promise<ShopLinkResolution> => (url === LINK
-      ? { platform: 'parcellab', status: 'unresolved', reason: 'no_tracking_yet', order: { stage: 'preparing', stageAt: '0000-01-01T00:00:00Z' } }
+      ? { platform: 'parcellab', status: 'unresolved', reason: 'no_tracking_yet', order: { stage: 'preparing' } }
       : { platform: 'parcellab', status: 'resolved', parcels: [PARCEL] }));
     await expect(checkShopWaits(client, { now: NOW, resolve })).resolves.toMatchObject({ checked: 2, resolved: 1 });
     expect(report).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseError), { component: 'shop_links', operation: 'check_wait' });
@@ -380,7 +393,7 @@ describe('the scheduled check of waits', () => {
       const shipped = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] }, [ordered()], { orders: [ORDER] });
       await expect(shipped.result).resolves.toMatchObject({ resolved: 1 });
       expect(added.calls[0][3]).toBe('Lamp');
-      expect(added.calls[0][4]).toEqual({ emailPostcode: null, order: { id: 'o1', keepTitle: true } });
+      expect(added.calls[0][4]).toEqual({ emailPostcode: null, order: { id: 'o1', keepTitle: true, only: true } });
       expect(waitUpdate(shipped.calls)).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', label: 'Lamp' });
       // Several parcels take its title and the order goes; numbered, it is gone already.
       expect(shipped.calls.some(({ method, path }) => method === 'DELETE' && path.startsWith('/rest/v1/parcel_orders') && path.includes('id=eq.o1'))).toBe(true);

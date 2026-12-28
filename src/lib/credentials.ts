@@ -10,14 +10,17 @@ export const FILTERED = '[Filtered]';
 const ADDRESS = /\b[a-z][a-z\d+.-]*:\/\/[^\s"'`<>\\)]+/gi;
 
 /** The words of a name that say its value is an access value. */
-const CREDENTIAL_WORD = /^(?:auth|authorization|bearer|jwt|token|tokens|secret|secrets|session|sessions|sessionid|sid|password|passwd|pwd|passcode|otp|csrf|xsrf|credential|credentials|cookie|cookies|key|keys|apikey|signature|sig|assertion|nonce|verifier|dsn|p256dh)$/;
+const CREDENTIAL_WORD = /^(?:auth|authorization|bearer|jwt|token|tokens|secret|secrets|session|sessions|sessionid|sid|password|passwd|pwd|passcode|otp|csrf|xsrf|credential|credentials|cookie|cookies|key|keys|apikey|signature|sig|nonce|verifier|dsn|p256dh)$/;
+
+/** Whole names whose words alone don't say it: a page's `AssertionError: …` is no client's assertion. */
+const CREDENTIAL_NAME = /^(?:x-peek-recipient|preview|client_?assertion)$/i;
 
 /**
  * Whether a field, header, query parameter or cookie named so holds an access value: a key, a token,
  * a password, a session, a signature or a cookie (`api_key`, `accessToken`, `set-cookie`).
  */
 export function credentialName(name: string): boolean {
-  if (name.toLowerCase() === 'x-peek-recipient' || name.toLowerCase() === 'preview') return true;
+  if (CREDENTIAL_NAME.test(name)) return true;
   return name.replace(/([a-z\d])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z\d]+/)
     .some((word) => CREDENTIAL_WORD.test(word));
 }
@@ -40,14 +43,15 @@ const CAPABILITY_QUERY = /^\/(?:api\/email\/unsubscribe|api\/friends\/invite-ima
 
 /**
  * A shop's tracking page, which opens on the reader's name and address: parcelLab's `<shop>.delivery-status.com` and
- * its portal, and Shopify's customer accounts on `shopify.com`. Its whole path and query are a capability.
+ * its portal, ParcelPanel's own addresses, and Shopify's customer accounts on `shopify.com`. Its whole path and query
+ * are a capability.
  */
-const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delivery-status\.com|parcellab\.com|shopify\.com)(?::\d+)?$/i;
+const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delivery-status\.com|parcellab\.com|parcelpanel\.com|shopify\.com)(?::\d+)?$/i;
 /**
  * An order's page on a Shopify shop's own domain: `/<shop id>/orders/<token>`, whose key opens the order, or
- * ParcelPanel's `/apps/parcelpanel`, whose query names the order and its buyer's email.
+ * ParcelPanel's `/apps/parcelpanel` and Track123's `/apps/track123`, whose query names the order and its buyer's email.
  */
-const SHOP_ORDER_PATH = /^\/(?:\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}|(?:[a-z]{2,3}(?:-[a-z\d]{2,4})?\/)?apps\/parcelpanel)(?:[/?#]|$)/i;
+const SHOP_ORDER_PATH = /^\/(?:\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}|(?:[a-z]{2,3}(?:-[a-z\d]{2,4})?\/)?apps\/(?:parcelpanel|track123))(?:[/?#]|$)/i;
 
 /** Whether an origin and the path after it are a shop's tracking page's. */
 const shopPage = (origin: string, rest: string) => SHOP_PAGE.test(origin) || SHOP_ORDER_PATH.test(rest);

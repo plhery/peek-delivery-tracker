@@ -2011,12 +2011,18 @@ describe('the MCP endpoint', () => {
       new Map(owner === userId && numbers.includes(UPS) ? [[UPS, parcel.id]] : [])
     ));
     const answered = vi.spyOn(service, 'answerAccountSameParcel').mockResolvedValue(kept.id);
-    const secret = connect(['parcels:edit']);
+    const secret = connect(['parcels:read', 'parcels:edit']);
 
     expect((await call(secret, 'answer_same_parcel', { parcel: UPS, answer: 'merge' })).result!.structuredContent).toEqual({
       id: parcel.id, answer: 'merge', kept: { id: kept.id, trackingNumber: kept.tracking_number, name: kept.label },
     });
     expect(answered).toHaveBeenLastCalledWith(userId, parcel.id, 'merge');
+    // One that may not read the parcels learns nothing of the other: its id alone.
+    const blind = connect(['parcels:edit']);
+    expect((await call(blind, 'answer_same_parcel', { parcel: UPS, answer: 'merge' })).result!.structuredContent)
+      .toEqual({ id: parcel.id, answer: 'merge', kept: { id: kept.id } });
+    expect((await call(blind, 'answer_same_parcel', { parcel: UPS, answer: 'undo' })).result!.structuredContent)
+      .toEqual({ id: parcel.id, answer: 'undo', putBack: { id: kept.id } });
     answered.mockResolvedValueOnce(true);
     expect((await call(secret, 'answer_same_parcel', { parcel: parcel.id, answer: 'keep_both' })).result!.structuredContent)
       .toEqual({ id: parcel.id, answer: 'keep_both' });
@@ -2033,7 +2039,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: expect.stringContaining('among the user\'s parcels again') }],
     });
     expect((await call(otherAccount(), 'answer_same_parcel', { parcel: parcel.id, answer: 'merge' })).result).toMatchObject({ isError: true });
-    expect(answered).toHaveBeenCalledTimes(5);
+    expect(answered).toHaveBeenCalledTimes(7);
   });
 
   it('deletes the caller\'s own parcel for good only when its tracking number confirms it, and gives what re-adds it', async () => {

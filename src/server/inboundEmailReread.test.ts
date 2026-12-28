@@ -130,6 +130,13 @@ describe('a kept email read again', () => {
     expect(db.record).not.toHaveBeenCalled();
   });
 
+  it('says so too of a number whose other number in the carrier\'s email was deleted', async () => {
+    const db = kept(mail('GLS <noreply@gls-pakete.de>', 'Dein Paket ist unterwegs',
+      'Dein GLS Paket ist unterwegs.\nSendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender\nExample Shop'), 2, [], ['Z7KQRT48']);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'gls-de', outcome: 'deleted' }] });
+    expect(db.create).not.toHaveBeenCalled();
+  });
+
   it('says a doubtful code whose carrier showed another shipment is not added again, and adds none', async () => {
     const db = kept(readFileSync(new URL('./fixtures/golden-emails/shop-carrier-line.eml', import.meta.url)), 2);
     expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'unknown', outcome: 'new', toVerify: true }] });

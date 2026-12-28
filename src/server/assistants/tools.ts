@@ -1445,7 +1445,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     // A merge keeps one of the two parcels, which may be the other; an undo gives the parcel it puts back.
     const other = typeof result === 'string' ? await ownedParcel(service, caller.userId, result) : null;
-    const brief = (found: ParcelWithEvents) => ({ id: found.id, trackingNumber: found.trackingNumber, name: found.label || null });
+    const brief = (found: ParcelWithEvents) => ({
+      id: found.id, ...caller.scopes.includes('parcels:read') ? { trackingNumber: found.trackingNumber, name: found.label || null } : {},
+    });
     const value = {
       id: parcel.id, answer: given,
       ...given === 'merge' && other ? { kept: brief(other) } : {},

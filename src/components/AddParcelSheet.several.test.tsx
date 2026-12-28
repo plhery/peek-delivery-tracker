@@ -359,7 +359,9 @@ describe('Add given several numbers', () => {
       await waitFor(() => expect(screen.getAllByRole('checkbox', { checked: true })).toHaveLength(1));
       await user.click(screen.getByRole('checkbox', { checked: true }));
       await user.click(screen.getByRole('button', { name: 'Add parcel' }));
-      await user.click(await screen.findByRole('button', { name: 'Add 2 parcels' }));
+      expect(await screen.findByRole('button', { name: 'Add 2 parcels' })).toBeVisible();
+      expect(screen.queryByRole('alert')).toBeNull();
+      await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
       await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
       expect(numbers(onAdd as never).slice(-2)).toEqual(MANY.slice(10));
     });

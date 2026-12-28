@@ -55,6 +55,18 @@ describe('a number the server says is tracked already', () => {
   });
 });
 
+describe('a number the server refuses', () => {
+  it('takes what was said of it away with the next number typed', async () => {
+    const user = userEvent.setup();
+    render(<AddParcelSheet onAdd={vi.fn().mockRejectedValue(new Error('That is not a real tracking number'))} onClose={vi.fn()}
+      initialTrackingInput="1Z999AA10123456784" />);
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: /tracking number/i }), '{Backspace}');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
 describe('parcelNumbers', () => {
   it('knows each parcel by all its numbers, the first parcel keeping a number two share', () => {
     const other = { id: '61000000-0000-4000-a000-000000000002', trackingNumber: '1Z999AA10123456784', activeTrackingNumber: 'fr9999999980' };

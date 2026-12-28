@@ -526,9 +526,8 @@ export function AddParcelSheet({
     revealFocusedField(fields.current);
   }
 
-  /** Another number takes "You're already tracking this parcel" away. */
-  function forgetExistingParcel() {
-    if (!existingParcelId) return;
+  /** What was said of a number goes with it. */
+  function forgetRefusal() {
     setExistingParcelId(null);
     setError(null);
   }
@@ -593,8 +592,7 @@ export function AddParcelSheet({
     setTrackingInputValue(text);
     setSettledTrackingInput(text);
     setRecognitionNumber(normalizeTrackingNumber(readNumber(text).trackingNumber));
-    if (keepingOrder) setError(null);
-    forgetExistingParcel();
+    forgetRefusal();
   }
 
   /** Once those offered are added, or none is left to add, the numbers past them stay in the field, as if just pasted, and nothing given before goes to them. */
@@ -605,6 +603,7 @@ export function AddParcelSheet({
     setChosenCarrier({ carrier: 'auto' });
     setTypedUrl('');
     setSaving(false);
+    forgetRefusal();
   }
 
   /**
@@ -813,13 +812,12 @@ export function AddParcelSheet({
                     keepWhatWasGiven();
                     setTrackingInputValue(e.target.value);
                     setPasteError(null);
-                    if (keepingOrder) setError(null);
                     if (pastingTrackingInput.current) {
                       setSettledTrackingInput(e.target.value);
                       setRecognitionNumber(normalizeTrackingNumber(readNumber(e.target.value).trackingNumber));
                     }
                     pastingTrackingInput.current = false;
-                    forgetExistingParcel();
+                    forgetRefusal();
                   }}
                   autoCapitalize="characters"
                   autoCorrect="off"

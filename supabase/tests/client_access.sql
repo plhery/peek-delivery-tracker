@@ -17,6 +17,12 @@ declare
     'set_owned_package_notifications_muted', 'set_owned_package_provider_postcode', 'set_package_note',
     'share_owned_package', 'stop_owned_package_share', 'undo_parcel_merge'
   ];
+  authenticated_tables constant text[] := array[
+    'advanced_switches', 'notification_preferences', 'package_email_notes', 'package_files', 'package_notes', 'packages', 'tracking_events'
+  ];
+  metrics_functions constant text[] := array['carrier_worse'];
+  -- Open to all, as they only reshape the text they are given.
+  text_functions constant text[] := array['tracking_number_pattern', 'tracking_number_shape'];
   found text;
 begin
   select string_agg(p.proname, ', ' order by p.proname) into found
@@ -49,15 +55,38 @@ begin
     raise exception 'Listed here and not callable by a signed-in user: %', found;
   end if;
 
-  select string_agg(c.relname, ', ' order by c.relname) into found
+  select string_agg(format('%s.%s', c.relnamespace::regnamespace, c.relname), ', ' order by c.relname) into found
   from pg_class c
-  where c.relnamespace = 'public'::regnamespace
+  where c.relnamespace in ('public'::regnamespace, 'metrics'::regnamespace, 'private'::regnamespace)
     and c.relkind in ('r', 'p', 'v', 'm')
-    and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('anon', c.oid, 'insert')
-      or has_table_privilege('anon', c.oid, 'update') or has_table_privilege('anon', c.oid, 'delete')
+    and (has_any_column_privilege('anon', c.oid, 'select') or has_any_column_privilege('anon', c.oid, 'insert')
+      or has_any_column_privilege('anon', c.oid, 'update') or has_table_privilege('anon', c.oid, 'delete')
       or has_table_privilege('anon', c.oid, 'truncate'));
   if found is not null then
     raise exception 'Readable or writable without signing in: %', found;
+  end if;
+
+  -- A signed-in reader reads these tables, each held to the account's own rows, and writes none.
+  select string_agg(format('%s.%s', c.relnamespace::regnamespace, c.relname), ', ' order by c.relname) into found
+  from pg_class c
+  where c.relnamespace in ('public'::regnamespace, 'metrics'::regnamespace, 'private'::regnamespace)
+    and c.relkind in ('r', 'p', 'v', 'm')
+    and (has_any_column_privilege('authenticated', c.oid, 'select') and (not c.relrowsecurity or c.relname <> all (authenticated_tables))
+      or has_any_column_privilege('authenticated', c.oid, 'insert') or has_any_column_privilege('authenticated', c.oid, 'update')
+      or has_table_privilege('authenticated', c.oid, 'delete') or has_table_privilege('authenticated', c.oid, 'truncate'));
+  if found is not null then
+    raise exception 'Readable or writable by any signed-in user: %. Revoke it from public, anon and authenticated in its migration, or give it row rules and list it here.', found;
+  end if;
+
+  -- What only the server or Grafana calls: a function in these schemas is open to everyone until its migration revokes it.
+  select string_agg(p.oid::regprocedure::text, ', ' order by p.oid::regprocedure::text) into found
+  from pg_proc p
+  where p.pronamespace in ('metrics'::regnamespace, 'private'::regnamespace)
+    and p.proname <> all (text_functions)
+    and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')
+      or has_function_privilege('metrics_reader', p.oid, 'execute') and p.proname <> all (metrics_functions));
+  if found is not null then
+    raise exception 'Callable from outside: %. Revoke it from public in its migration, or list it here.', found;
   end if;
 
   select string_agg(c.relname, ', ' order by c.relname) into found

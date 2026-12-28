@@ -1905,11 +1905,9 @@ export function sharedScans(
   const carrierScans = events.filter((event) => !['', 'app', UNIVERSAL].includes(sourceOf(identity(event))) && !observedOnly(event));
   const carrierDays = new Map<string, JsonObject[]>();
   for (const scan of carrierScans.filter(dayAlone)) carrierDays.set(dayOf(scan)!, [...carrierDays.get(dayOf(scan)!) ?? [], scan]);
-  for (const [at, scans] of [...byInstant(carrierScans.filter((scan) => !dayAlone(scan))), ...carrierDays]) {
-    const copied = rows.filter((row) => (
-      sourceOf(identity(row)) === UNIVERSAL && !kept.has(identity(row))
-      && scans.some((scan) => copies(scan, row))
-    ));
+  const copyRows = rows.filter((row) => sourceOf(identity(row)) === UNIVERSAL && !kept.has(identity(row)));
+  for (const [at, scans] of copyRows.length ? [...byInstant(carrierScans.filter((scan) => !dayAlone(scan))), ...carrierDays] : []) {
+    const copied = copyRows.filter((row) => scans.some((scan) => copies(scan, row)));
     for (const scan of scans) {
       const id = identity(scan);
       if (!waiting.has(id) || shared.reused.has(id)) continue;
@@ -1923,14 +1921,14 @@ export function sharedScans(
     // The provider of a copy of the one scan a carrier gives and holds at the instant tells it again in its other rows
     // there in a stage that agrees, from any place and in any words.
     const [only] = scans;
-    if (typeof at === 'number' && scans.length === 1 && only && stageOf(only) !== '' && ![...stored, ...events].some((row) => (
+    const there = copyRows.filter((row) => instantOf(row) === at);
+    if (typeof at === 'number' && there.length && scans.length === 1 && only && stageOf(only) !== '' && ![...stored, ...events].some((row) => (
       heldByCarrier(row) && !observedOnly(row) && ((instantOf(row) === at && identity(row) !== identity(only)) || laterIn(at, row))))) {
       const taken = storedById.get(shared.reused.get(identity(only)) ?? shared.skipped.get(identity(only)) ?? reused.get(identity(only)) ?? '');
       const told = [...copied, ...(taken && instantOf(taken) === at ? [taken] : [])];
       const providers = new Set(told.map(providerOf).filter(Boolean));
-      copied.push(...rows.filter((row) => (
-        instantOf(row) === at && sourceOf(identity(row)) === UNIVERSAL && !kept.has(identity(row)) && !told.includes(row)
-        && providers.has(providerOf(row)) && stagesAgree(stageOf(row), stageOf(only))
+      copied.push(...there.filter((row) => (
+        !told.includes(row) && providers.has(providerOf(row)) && stagesAgree(stageOf(row), stageOf(only))
       )));
     }
     for (const row of copied) shared.absorbed.add(identity(row));

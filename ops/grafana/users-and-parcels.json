@@ -11582,6 +11582,10 @@
               {
                 "id": "unit",
                 "value": "time:YYYY-MM-DD"
+              },
+              {
+                "id": "custom.width",
+                "value": 105
               }
             ]
           },
@@ -11598,6 +11602,166 @@
               {
                 "id": "decimals",
                 "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Platform"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 175
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Account"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Adds"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Failed"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Already followed"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "A limit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Number refused"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Check failed"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Signed out"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No answer"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server error"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Other"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Not said"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           }
@@ -13757,7 +13921,7 @@
               "editorMode": "code",
               "rawQuery": true,
               "format": "table",
-              "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-written-ahead-shown', 'parcel-written-ahead-step-shown', 'parcel-feedback-wrong', 'parcel-feedback-right', 'parcel-carrier-help', 'parcel-carrier-link', 'parcel-feedback-not-received', 'parcel-archive')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id,\n    case event_name when 'parcel-written-ahead-step-shown' then '1 Planned step past the scans' else '2 No planned step yet' end as line,\n    min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name in ('parcel-written-ahead-shown', 'parcel-written-ahead-step-shown')\n  group by platform, session_id, line\n), next as (\n  select sh.week, sh.platform, sh.line, sh.session_id, sh.parcels,\n    bool_or(e.event_name = 'parcel-feedback-wrong') as wrong,\n    bool_or(e.event_name = 'parcel-feedback-right') as right_answer,\n    bool_or(e.event_name in ('parcel-carrier-help', 'parcel-carrier-link')) as carrier,\n    bool_or(e.event_name = 'parcel-feedback-not-received') as not_received,\n    bool_or(e.event_name = 'parcel-archive') as archived\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name not in ('parcel-written-ahead-shown', 'parcel-written-ahead-step-shown')\n    and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4, 5\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(line, 3) as \"Line\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where wrong) / count(*), 1) as \"Then said wrong\",\n  round(100.0 * count(*) filter (where right_answer) / count(*), 1) as \"Then said right\",\n  round(100.0 * count(*) filter (where carrier) / count(*), 1) as \"Then the carrier\",\n  round(100.0 * count(*) filter (where not_received) / count(*), 1) as \"Then never came\",\n  round(100.0 * count(*) filter (where archived) / count(*), 1) as \"Then archived\"\nfrom next\ngroup by week, platform, line\norder by week desc, platform, line"
+              "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at,\n    min(e.created_at) filter (where e.event_name = 'parcel-written-ahead-step-shown') over visit as step_shown,\n    min(e.created_at) filter (where e.event_name = 'parcel-written-ahead-shown') over visit as plain_shown\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-written-ahead-shown', 'parcel-written-ahead-step-shown', 'parcel-feedback-wrong', 'parcel-feedback-right', 'parcel-carrier-help', 'parcel-carrier-link', 'parcel-feedback-not-received', 'parcel-archive')\n  window visit as (partition by s.platform, e.session_id)\n), next as (\n  -- One pass over each visit's events: joining them to themselves outgrew the 15 s a query may take.\n  select date_trunc('week', l.first_shown)::date as week, e.platform, l.line, e.session_id,\n    count(*) filter (where e.event_name = l.event) as parcels,\n    bool_or(e.event_name = 'parcel-feedback-wrong' and e.created_at >= l.first_shown) as wrong,\n    bool_or(e.event_name = 'parcel-feedback-right' and e.created_at >= l.first_shown) as right_answer,\n    bool_or(e.event_name in ('parcel-carrier-help', 'parcel-carrier-link') and e.created_at >= l.first_shown) as carrier,\n    bool_or(e.event_name = 'parcel-feedback-not-received' and e.created_at >= l.first_shown) as not_received,\n    bool_or(e.event_name = 'parcel-archive' and e.created_at >= l.first_shown) as archived\n  from events e\n  cross join lateral (values\n    ('1 Planned step past the scans', 'parcel-written-ahead-step-shown', e.step_shown),\n    ('2 No planned step yet', 'parcel-written-ahead-shown', e.plain_shown)\n  ) l(line, event, first_shown)\n  where l.first_shown is not null\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(line, 3) as \"Line\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where wrong) / count(*), 1) as \"Then said wrong\",\n  round(100.0 * count(*) filter (where right_answer) / count(*), 1) as \"Then said right\",\n  round(100.0 * count(*) filter (where carrier) / count(*), 1) as \"Then the carrier\",\n  round(100.0 * count(*) filter (where not_received) / count(*), 1) as \"Then never came\",\n  round(100.0 * count(*) filter (where archived) / count(*), 1) as \"Then archived\"\nfrom next\ngroup by week, platform, line\norder by week desc, platform, line"
             }
           ],
           "fieldConfig": {
@@ -13985,7 +14149,7 @@
               "editorMode": "code",
               "rawQuery": true,
               "format": "table",
-              "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('peek-ai-likely-shown', 'peek-ai-open')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'peek-ai-likely-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels, count(e.session_id) as opened\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name = 'peek-ai-open' and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  count(*) filter (where opened > 0) as \"Sessions that opened Peek AI\",\n  round(100.0 * count(*) filter (where opened > 0) / count(*), 1) as \"Then opened Peek AI\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+              "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at,\n    min(e.created_at) filter (where e.event_name = 'peek-ai-likely-shown') over visit as first_shown\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('peek-ai-likely-shown', 'peek-ai-open')\n  window visit as (partition by s.platform, e.session_id)\n), next as (\n  -- One pass over each visit's events: joining them to themselves would outgrow the 15 s a query may take.\n  select date_trunc('week', first_shown)::date as week, platform, session_id,\n    count(*) filter (where event_name = 'peek-ai-likely-shown') as parcels,\n    count(*) filter (where event_name = 'peek-ai-open' and created_at >= first_shown) as opened\n  from events\n  where first_shown is not null\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  count(*) filter (where opened > 0) as \"Sessions that opened Peek AI\",\n  round(100.0 * count(*) filter (where opened > 0) / count(*), 1) as \"Then opened Peek AI\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
             }
           ],
           "fieldConfig": {

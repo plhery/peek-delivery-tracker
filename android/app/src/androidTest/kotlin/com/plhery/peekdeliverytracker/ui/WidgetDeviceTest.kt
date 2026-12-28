@@ -11,8 +11,10 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Bundle
+import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.os.Process
+import android.util.DisplayMetrics
 import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
@@ -45,6 +47,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetCard
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetList
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetParcel
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPicture
+import com.plhery.peekdeliverytracker.core.DeliveryWidgetSelection
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSnapshot
 import com.plhery.peekdeliverytracker.platform.BuildSettings
@@ -59,6 +62,7 @@ import com.plhery.peekdeliverytracker.widget.LAUNCHER_ON_ITS_SIDE
 import com.plhery.peekdeliverytracker.widget.LAUNCHER_TABLET
 import com.plhery.peekdeliverytracker.widget.LAUNCHER_UPRIGHT
 import com.plhery.peekdeliverytracker.widget.LAUNCHER_UPRIGHT_WIDE
+import com.plhery.peekdeliverytracker.widget.LIST_LARGE
 import com.plhery.peekdeliverytracker.widget.NextDeliveryWidgetReceiver
 import com.plhery.peekdeliverytracker.widget.WidgetCardArt
 import com.plhery.peekdeliverytracker.widget.listIntent
@@ -72,6 +76,7 @@ import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -273,7 +278,7 @@ class WidgetDeviceTest {
 
     /** The pending intent that opens `parcel` on the deliveries, as the widget asked Glance for it; null if it never did. */
     private fun parcelTap(parcel: DeliveryWidgetParcel): PendingIntent? = PendingIntent.getActivity(
-        context, 0, Intent(Intent.ACTION_VIEW, parcel.deepLink.toUri(), context, MainActivity::class.java),
+        context, 0, Intent(Intent.ACTION_VIEW, parcel.widgetLink.toUri(), context, MainActivity::class.java),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_NO_CREATE,
     )
 
@@ -320,6 +325,28 @@ class WidgetDeviceTest {
         assertEquals(one.parcels.map { it.carrier }, described(oneRoot))
         assertEquals(two.cardOrder.map { it.carrier }, described(twoRoot))
         shootLight("C-G13-cards", oneViews, twoViews)
+    }
+
+    /**
+     * A full list goes to the launcher in one message, upright and on its side, on a phone and on a foldable's two
+     * screens: a launcher takes about half a megabyte at a time.
+     */
+    @Test
+    fun aFullListIsLightEnoughForALauncher() {
+        val dense = context.createConfigurationContext(Configuration(context.resources.configuration).apply { densityDpi = DisplayMetrics.DENSITY_XXHIGH })
+        val parcels = (1..DeliveryWidgetSelection.listLimit).map { widgetParcel(it).copy(carrierId = "dhl", section = "active") }
+        val list = DeliveryWidgetList(CAPTURED, "en", parcels)
+        val phone = listOf(LIST_LARGE, DpSize(640.dp, 280.dp))
+        for (sizes in listOf(phone, phone + listOf(DpSize(560.dp, 560.dp), DpSize(700.dp, 400.dp)))) {
+            val views = RemoteViews(sizes.associate { SizeF(it.width.value, it.height.value) to runBlocking { listViews(dense, it, list) } })
+            val message = Parcel.obtain()
+            try {
+                views.writeToParcel(message, 0)
+                assertTrue("${message.dataSize()} bytes for $sizes", message.dataSize() < 400_000)
+            } finally {
+                message.recycle()
+            }
+        }
     }
 
     /** What the pictures under `root` read as, in the order they stand: those that read as something. */

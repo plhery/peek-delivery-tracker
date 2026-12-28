@@ -472,7 +472,8 @@ internal const val NEW_UPDATE_OPACITY = 0.8f
 internal fun DayNightPicture(picture: Pair<Bitmap, Bitmap>, @LayoutRes layout: Int, modifier: GlanceModifier, description: String?) {
     val context = LocalContext.current
     val views = RemoteViews(context.packageName, layout).apply {
-        setIcon(R.id.widget_picture, "setImageIcon", Icon.createWithBitmap(picture.first), Icon.createWithBitmap(picture.second))
+        // Shared, as Android 13 does by itself: Android 12 writes small pictures into the message, which a full list's outgrow.
+        setIcon(R.id.widget_picture, "setImageIcon", Icon.createWithBitmap(picture.first.asShared()), Icon.createWithBitmap(picture.second.asShared()))
         setContentDescription(R.id.widget_picture, description)
     }
     AndroidRemoteViews(views, modifier)

@@ -93,10 +93,7 @@ class DeliveryWidgetSource(
     }
 }
 
-/**
- * The pictures the widget shows, decoded once and kept while the app runs: a picture's name changes with what it
- * shows, and the same picture is the same Bitmap in each size's layout, which the launcher then keeps once.
- */
+/** The pictures the widget shows, decoded once and kept while the app runs: a picture's name changes with what it shows. */
 internal object WidgetPictures {
     private val cache = object : LruCache<String, Bitmap>(16 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount

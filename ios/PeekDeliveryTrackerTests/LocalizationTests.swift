@@ -564,6 +564,13 @@ final class LocalizationTests: XCTestCase {
         }
     }
 
+    /// The next check's date is written on the Gregorian calendar, not on the device's: Thailand's is in 2569.
+    func testTheShortDayIsGregorianWhateverTheDeviceShows() {
+        let style = Localizer.shortDay(AppLanguage.en.locale)
+        XCTAssertNotEqual(style.calendar, .autoupdatingCurrent)
+        XCTAssertEqual(style.calendar.identifier, .gregorian)
+    }
+
     // As src/lib/format.test.ts: a short date gets its year only in another year and more than 31 days from today.
     func testAShortDateNamesItsYearOnlyInAnotherYearAndMoreThanAMonthAway() throws {
         let localizer = Localizer(systemUses24HourTime: { true })

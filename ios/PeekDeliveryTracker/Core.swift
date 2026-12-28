@@ -1047,8 +1047,13 @@ final class Localizer: ObservableObject {
     }
 
     func abbreviatedDateTime(_ date: Date) -> String {
-        let day = date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(language.locale))
+        let day = date.formatted(Self.shortDay(language.locale))
         return dayAndTime(LittleWords.firstOfMonth(day, languageCode: language.rawValue), clockTime(date))
+    }
+
+    /// A day in a language's short form, on the Gregorian calendar whatever the device's is.
+    static func shortDay(_ locale: Locale) -> Date.FormatStyle {
+        Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale, calendar: Calendar(identifier: .gregorian))
     }
 
     /// A carrier's wall clock ("16:00"), which has no zone, as the reader writes times.

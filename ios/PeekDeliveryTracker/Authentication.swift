@@ -560,10 +560,12 @@ final class SessionStore: ObservableObject {
         if !(200..<300).contains(http.statusCode) {
             if let down = Maintenance.serverDown(data, http) { throw down }
             let payload = (try? JSONDecoder.deliveryTracker.decode(AuthErrorPayload.self, from: data))
-            if path == "token?grant_type=refresh_token", Self.invalidRefresh(status: http.statusCode, code: payload?.code ?? payload?.error) {
+            let renewal = path == "token?grant_type=refresh_token"
+            if renewal, Self.invalidRefresh(status: http.statusCode, code: payload?.code ?? payload?.error) {
                 throw AuthenticationError.missingSession
             }
-            if let message = payload?.errorDescription ?? payload?.message ?? payload?.msg {
+            // The words of a refused renewal would have a reader who typed nothing check their code; a limit's say to wait.
+            if !renewal || http.statusCode == 429, let message = payload?.errorDescription ?? payload?.message ?? payload?.msg {
                 throw AuthenticationError.server(message, status: http.statusCode)
             }
             throw AuthenticationError.requestFailed(http.statusCode)
@@ -574,12 +576,11 @@ final class SessionStore: ObservableObject {
         return try JSONDecoder.deliveryTracker.decode(T.self, from: data)
     }
 
-    /// Whether Supabase Auth refused the refresh token itself. A 403 counts only with one of its codes: a firewall's page
-    /// in front of it says nothing about the session.
+    /// Whether Supabase Auth refused the refresh token itself, by one of its codes. Without one, a 401 is the gateway's in
+    /// front of it, refusing the app's public key, and a 403 a firewall's page: neither says a word of the session.
     private static func invalidRefresh(status: Int, code: String?) -> Bool {
-        if status == 401 { return true }
-        return (status == 400 || status == 403) && ["invalid_grant", "refresh_token_not_found", "refresh_token_already_used",
-                                 "session_not_found", "session_expired", "user_not_found", "user_banned"].contains(code ?? "")
+        [400, 401, 403].contains(status) && ["invalid_grant", "refresh_token_not_found", "refresh_token_already_used",
+                                             "session_not_found", "session_expired", "user_not_found", "user_banned"].contains(code ?? "")
     }
 
     private func startWebAuthentication(url: URL) async throws -> URL {

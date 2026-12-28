@@ -824,10 +824,12 @@ class SessionStore(
             } catch (_: Exception) {
                 null
             }
-            if (path == "token?grant_type=refresh_token" && invalidRefresh(http.statusCode, payload?.code ?: payload?.error)) {
-                throw AuthenticationError.MissingSession()
+            val renewal = path == "token?grant_type=refresh_token"
+            if (renewal && invalidRefresh(http.statusCode, payload?.code ?: payload?.error)) throw AuthenticationError.MissingSession()
+            // The words of a refused renewal would have a reader who typed nothing check their code; a limit's say to wait.
+            if (!renewal || http.statusCode == 429) {
+                (payload?.errorDescription ?: payload?.message ?: payload?.msg)?.let { throw AuthenticationError.Server(it) }
             }
-            (payload?.errorDescription ?: payload?.message ?: payload?.msg)?.let { throw AuthenticationError.Server(it) }
             throw AuthenticationError.RequestFailed(http.statusCode)
         }
         if (response === EmptyAuthResponse.serializer() && http.body.isEmpty()) {
@@ -848,16 +850,14 @@ class SessionStore(
 
     internal companion object {
         /**
-         * Whether Supabase Auth refused the refresh token itself. A 403 counts only with one of its codes: a firewall's
-         * page in front of it says nothing about the session.
+         * Whether Supabase Auth refused the refresh token itself, by one of its codes. Without one, a 401 is the gateway's
+         * in front of it, refusing the app's public key, and a 403 a firewall's page: neither says a word of the session.
          */
-        private fun invalidRefresh(status: Int, code: String?): Boolean {
-            if (status == 401) return true
-            return (status == 400 || status == 403) && (code ?: "") in listOf(
+        private fun invalidRefresh(status: Int, code: String?): Boolean =
+            status in listOf(400, 401, 403) && (code ?: "") in listOf(
                 "invalid_grant", "refresh_token_not_found", "refresh_token_already_used",
                 "session_not_found", "session_expired", "user_not_found", "user_banned",
             )
-        }
 
         /** The PKCE verifier, or the Apple nonce, that random bytes make. */
         fun verifier(bytes: ByteArray): String = bytes.base64UrlEncodedString()

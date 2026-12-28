@@ -281,7 +281,9 @@ in, then makes the token or allows the assistant; a deletion shows its confirmat
 Before a provider takes the page away, the tab's session storage notes the action and what
 was typed, and the page opens there again on the way back. When another account signs in
 instead, nothing is done for it: Settings say so, and the consent page shows the request to
-that account. The iPhone and Android apps answer any `401` alike: one refresh, then sign-out.
+that account. The iPhone and Android apps answer any `401` alike: one refresh, then sign-out if the
+new token gets a `401` too. They also sign out when Auth refuses the refresh with its own error code,
+never for the gateway's `401` or a firewall's `403`, which have none.
 
 Signing out ends the session in every tab of the browser: its id is noted beside the saved session,
 and no tab reads or saves that session again, a refresh under way included.

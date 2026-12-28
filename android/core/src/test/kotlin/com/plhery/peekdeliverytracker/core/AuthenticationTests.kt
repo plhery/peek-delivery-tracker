@@ -623,9 +623,14 @@ class AuthenticationTests {
             Triple(400, """{"code":"refresh_token_already_used"}""", "missingSession"),
             Triple(400, """{"code":"session_expired","error":"other"}""", "missingSession"),
             Triple(400, """{"error":"user_banned"}""", "missingSession"),
-            Triple(400, """{"code":"other","msg":"Nope"}""", "server(Nope)"),
+            // Any other refusal says its status, not its words, which are about a code; but for a limit's.
+            Triple(400, """{"code":"other","msg":"Nope"}""", "requestFailed(400)"),
+            Triple(429, """{"code":"over_request_rate_limit","msg":"Request rate limit reached"}""", "server(Request rate limit reached)"),
             Triple(400, """{"code":"","error":"invalid_grant"}""", "requestFailed(400)"),
-            Triple(401, "{}", "missingSession"),
+            // The gateway in front of Supabase Auth, refusing the app's public key, and Supabase Auth's own 401 for the session.
+            Triple(401, """{"message":"Invalid authentication credentials"}""", "requestFailed(401)"),
+            Triple(401, "{}", "requestFailed(401)"),
+            Triple(401, """{"code":"refresh_token_not_found","msg":"Invalid Refresh Token"}""", "missingSession"),
             // A firewall's page in front of Supabase Auth, and Supabase Auth's own 403 for the session.
             Triple(403, null, "requestFailed(403)"),
             Triple(403, "<html>Attention Required</html>", "requestFailed(403)"),
@@ -633,12 +638,11 @@ class AuthenticationTests {
             Triple(500, "", "requestFailed(500)"),
             // The sign-in server down, or the proxy in front of it: the session stays, and is asked again.
             Triple(503, """{"message":"Unavailable"}""", "serverDown"),
-            Triple(422, """{"error_description":"d","message":"m","msg":"g"}""", "server(d)"),
             // The older shape, whose `code` is the HTTP status: `error_code` is the code, and comes before `code`.
-            Triple(400, """{"code":400,"msg":"numeric code"}""", "server(numeric code)"),
+            Triple(400, """{"code":400,"msg":"numeric code"}""", "requestFailed(400)"),
             Triple(400, """{"code":400,"error_code":"invalid_grant","msg":"Invalid Refresh Token"}""", "missingSession"),
             Triple(400, """{"code":4e2,"error_code":"user_banned"}""", "missingSession"),
-            Triple(400, """{"code":400,"error_code":"other","msg":"Nope"}""", "server(Nope)"),
+            Triple(400, """{"code":400,"error_code":"other","msg":"Nope"}""", "requestFailed(400)"),
             Triple(400, """{"code":"other","error_code":"invalid_grant"}""", "missingSession"),
             Triple(400, """{"code":"invalid_grant","error_code":"other"}""", "requestFailed(400)"),
             Triple(400, """{"code":"invalid_grant","error_code":null}""", "missingSession"),
@@ -646,12 +650,8 @@ class AuthenticationTests {
             Triple(400, """{"code":null,"error_code":"session_expired","error":"other"}""", "missingSession"),
             // A field that is not a string reads as none, and leaves the others readable.
             Triple(400, """{"code":true,"error_code":"invalid_grant","msg":"Bool"}""", "missingSession"),
-            Triple(400, """{"code":[400],"msg":"List"}""", "server(List)"),
-            Triple(400, """{"code":400,"error_code":5,"msg":"Number"}""", "server(Number)"),
             Triple(400, """{"code":"refresh_token_not_found","error_code":{"a":1}}""", "missingSession"),
             Triple(400, """{"code":{"x":"invalid_grant"},"error":"user_not_found"}""", "missingSession"),
-            Triple(400, """{"error":5,"error_description":"Five"}""", "server(Five)"),
-            Triple(500, """{"error_description":5,"message":["m"],"msg":"g"}""", "server(g)"),
             Triple(500, """{"error_description":false,"message":null,"msg":0}""", "requestFailed(500)"),
             Triple(502, "garbage", "serverDown"),
             Triple(530, "error code: 1033", "serverDown"),
@@ -681,7 +681,7 @@ class AuthenticationTests {
     @Test
     fun onlyASessionTheServerRefusedSaysItExpiredUntilTheReaderGoesOn() = runTest {
         val defaults = MemoryDefaults()
-        val refusing = RecordingTransport { jsonResponse(401, "{}") }
+        val refusing = RecordingTransport { jsonResponse(400, """{"code":"session_not_found"}""") }
         suspend fun refused(): SessionStore {
             val session = store(refusing, saved(savedSession), defaults)
             session.bootstrap()
@@ -732,7 +732,12 @@ class AuthenticationTests {
             // The older shape, whose `code` is the HTTP status.
             Triple(429, """{"code":429,"msg":"Too many"}""", "server(Too many)"),
             Triple(429, """{"code":429,"error_code":"over_email_send_rate_limit","msg":"Too many"}""", "server(Too many)"),
+            Triple(422, """{"error_description":"d","message":"m","msg":"g"}""", "server(d)"),
             // A field that is not a string reads as none, and leaves the others readable.
+            Triple(400, """{"code":[400],"msg":"List"}""", "server(List)"),
+            Triple(400, """{"code":400,"error_code":5,"msg":"Number"}""", "server(Number)"),
+            Triple(400, """{"error":5,"error_description":"Five"}""", "server(Five)"),
+            Triple(500, """{"error_description":5,"message":["m"],"msg":"g"}""", "server(g)"),
             Triple(422, """{"error_description":{"a":"b"},"message":"m"}""", "server(m)"),
             Triple(422, """{"message":5}""", "requestFailed(422)"),
             Triple(422, """{"message":"\ud800","msg":"m"}""", "server(m)"),

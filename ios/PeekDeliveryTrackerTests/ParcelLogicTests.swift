@@ -6425,6 +6425,33 @@ final class SessionIsolationTests: XCTestCase {
         XCTAssertNil(persistence.data)
     }
 
+    /// A 401 of the gateway in front of Supabase Auth, which refuses the app's public key, says nothing of the session;
+    /// Supabase Auth's own code does, whatever its status.
+    @MainActor func testOnlySupabaseAuthsOwnCodeEndsASessionItRefusesToRenew() async throws {
+        for (body, ends) in [(#"{"message":"Invalid authentication credentials"}"#, false), ("{}", false), ("", false),
+                             (#"{"code":"refresh_token_not_found","msg":"Invalid Refresh Token"}"#, true)] {
+            let transport = transport()
+            defer { transport.invalidateAndCancel() }
+            let suite = "RenewalTests.\(UUID().uuidString)"
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+            defer { defaults.removePersistentDomain(forName: suite) }
+            let persistence = MemorySessionPersistence()
+            let session = SessionStore(configuration: configuration, defaults: defaults, persistence: persistence, transport: transport)
+            defer { session.forceSignOut() }
+            try await authorize(session, expired: true)
+            respond(Data(body.utf8), status: 401)
+            await store(session, transport).load()
+            XCTAssertEqual(session.user == nil, ends, body)
+            XCTAssertEqual(persistence.data == nil, ends, body)
+            XCTAssertEqual(session.signInExpired, ends, body)
+            guard !ends else { continue }
+            // Its words are about a code, and this reader typed none: the refusal says its status alone.
+            do { _ = try await session.accessToken(); XCTFail("Expected the refusal") } catch AuthenticationError.requestFailed(let status) {
+                XCTAssertEqual(status, 401, body)
+            }
+        }
+    }
+
     /// A session the server refuses, as its refresh is or with a new token refused too, ends at the sign-in screen,
     /// which says why, also in an app opened again. Offline, or signed out by hand, it never does.
     @MainActor func testOnlyARefusedSessionSaysItExpiredOnTheSignInScreen() async throws {

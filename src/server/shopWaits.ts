@@ -66,8 +66,8 @@ const REFUSALS: ReadonlySet<ShopLinkFailure> = new Set(['refused', 'rate_limited
 const UNADDED: ReadonlySet<ParcelAddition['outcome']> = new Set(['limited', 'full', 'unavailable']);
 /** The shop's stages past which nothing is left to wait for. */
 const DONE: ReadonlySet<string> = new Set(['delivered', 'cancelled']);
-/** No order a shop's page tells of is older. */
-const EARLIEST_STAGE = Date.UTC(2000, 0, 1);
+/** The years a shop's page can tell of; one outside them stands for no date. */
+const STAGE_YEARS = { from: Date.UTC(2000, 0, 1), to: Date.UTC(2100, 0, 1) };
 
 const WAIT_COLUMNS = 'id,platform,shop,label,created_at,next_check_at,expires_at,expired_at,order_id,followed_at';
 
@@ -279,7 +279,8 @@ export async function keepShopWaits(
 
 /** When a shop says a stage came, or null where no order can have come to it then: a page's empty or absurd date. */
 function saidAt(at: string | undefined): string | null {
-  return Date.parse(at ?? '') >= EARLIEST_STAGE ? at! : null;
+  const time = Date.parse(at ?? '');
+  return time >= STAGE_YEARS.from && time < STAGE_YEARS.to ? at! : null;
 }
 
 /** The stage a parcel's shop gives it, and when, as a package keeps them. */

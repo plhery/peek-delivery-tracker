@@ -1995,6 +1995,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // A link's name and shop ride in its address, as the share sheet puts them there; a gift's are kept with its words.
     const name = !share.gift && showName ? label : null;
     const linkShop = !share.gift && showShop ? shop : null;
+    const reads = caller.scopes.includes('parcels:read');
     const fragment = [name && `n=${encodeURIComponent(name)}`, linkShop && `s=${encodeURIComponent(linkShop)}`].filter(Boolean).join('&');
     const link = new URL(`/p/${encodeURIComponent(share.id)}`, linkOrigin).href + (fragment ? `#${fragment}` : '');
     const value = {
@@ -2004,9 +2005,10 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       showName: share.gift ? Boolean(share.giftWords?.name) : Boolean(name),
       showShop: share.gift ? Boolean(share.giftWords?.shop) : Boolean(linkShop),
       gift: share.gift,
+      // The words a gift held before, which its link keeps until delivery, are for one that may read.
       ...share.gift ? {
-        giftNote: share.giftWords?.note ?? null,
-        giftFrom: share.giftWords?.from ?? null,
+        ...reads || note !== undefined ? { giftNote: share.giftWords?.note ?? null } : {},
+        ...reads || from !== undefined ? { giftFrom: share.giftWords?.from ?? null } : {},
         giftNoteNow: share.giftWords?.early === true,
       } : {},
       created: share.created,

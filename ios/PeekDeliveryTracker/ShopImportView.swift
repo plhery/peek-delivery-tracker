@@ -233,8 +233,14 @@ struct ShopImportPage: View {
         let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
         guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client, account: read.account)) else { return }
         read.ended(outcome, connections: connections, client: client)
-        // Whom the read was for signed out in the middle: it added no more, and what it found was shown to no one.
-        guard ShopImportStore.account(parcels.shopImportOwner) == read.account else { return }
+        // Whom the read was for is no longer signed in: it added no more, and its sheet, which can add nothing, closes.
+        guard ShopImportStore.account(parcels.shopImportOwner) == read.account else {
+            if shown(read) {
+                queue = []
+                cover = nil
+            }
+            return
+        }
         if let failure = read.automaticFailure { read.failure = localizer.errorMessage(failure) }
         if !read.automatic.isEmpty { Haptics.success() }
         switch read.state {

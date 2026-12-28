@@ -12,8 +12,8 @@ const ADDRESS = /\b[a-z][a-z\d+.-]*:\/\/[^\s"'`<>\\)]+/gi;
 /** The words of a name that say its value is an access value. */
 const CREDENTIAL_WORD = /^(?:auth|authorization|bearer|jwt|token|tokens|secret|secrets|session|sessions|sessionid|sid|password|passwd|pwd|passcode|otp|csrf|xsrf|credential|credentials|cookie|cookies|key|keys|apikey|signature|sig|nonce|verifier|dsn|p256dh)$/;
 
-/** Whole names whose words alone don't say it: a page's `AssertionError: …` is no client's assertion. */
-const CREDENTIAL_NAME = /^(?:x-peek-recipient|preview|client_?assertion)$/i;
+/** Names told whole: Peek's own, and a signed assertion's by its end, as a page's `AssertionError: …` is none. */
+const CREDENTIAL_NAME = /^(?:x-peek-recipient|preview)$|assertion$/i;
 
 /**
  * Whether a field, header, query parameter or cookie named so holds an access value: a key, a token,

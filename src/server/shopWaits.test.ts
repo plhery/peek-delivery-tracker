@@ -251,7 +251,7 @@ describe('the scheduled check of waits', () => {
 
   it('keeps an order\'s stage and its parcels\' without a day no order can have come to it', async () => {
     const order = { id: 'o1', label: 'Lamp', stage: 'ordered', shop_order: null, archived_at: null };
-    for (const stageAt of ['0000-01-01T00:00:00Z', '1970-01-01T00:00:00Z', 'soon']) {
+    for (const stageAt of ['0000-01-01T00:00:00Z', '1970-01-01T00:00:00Z', '+010000-01-01T04:59:59.000Z', 'soon']) {
       const { result, calls } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', order: { stage: 'shipped', stageAt },
         parcels: [{ ...PARCEL, stage: 'shipped', stageAt }] }, [due({ order_id: 'o1', expires_at: null })], { orders: [order],
         packages: [{ id: 'new-1', tracking_number: PARCEL.trackingNumber, shop_stage: null, shop_stage_at: null }] });

@@ -2264,7 +2264,7 @@ describe('the MCP endpoint', () => {
       }
       throw new Error(`Unexpected request ${String(path)}`);
     });
-    const secret = connect(['parcels:edit']);
+    const secret = connect(['parcels:read', 'parcels:edit']);
     const share = async (args: Record<string, unknown>) => (await call(secret, 'share_parcel', { parcel: UPS, ...args })).result!;
 
     const made = await share({});
@@ -2294,6 +2294,14 @@ describe('the MCP endpoint', () => {
       { p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: true, p_gift_words: null },
       { p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: null, p_gift_words: { name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam' } },
     ]);
+    // One that may not read the parcels hears back only the words it gives.
+    const blind = async (args: Record<string, unknown>) => (await call(connect(['parcels:edit']), 'share_parcel', { parcel: UPS, ...args })).result!;
+    const unread = await blind({});
+    expect(unread.structuredContent).toMatchObject({ gift: true, giftNoteNow: false });
+    expect(JSON.stringify(unread)).not.toMatch(/Happy|Sam/);
+    const given = (await blind({ giftFrom: 'Sam' })).structuredContent;
+    expect(given).toMatchObject({ giftFrom: 'Sam' });
+    expect(given).not.toHaveProperty('giftNote');
     expect((await share({ giftNoteNow: true })).structuredContent).toMatchObject({ giftNote: 'Happy birthday!', giftFrom: 'Sam', giftNoteNow: true });
     expect(live!.gift_words).toEqual({ name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam', early: true });
     // A gift keeps its shop with its words, released with its name.
@@ -2311,10 +2319,10 @@ describe('the MCP endpoint', () => {
     const again = await call(secret, 'stop_sharing_parcel', { parcel: parcel.id });
     expect(again.result).toMatchObject({ structuredContent: { id: parcel.id, stopped: false }, content: [{ text: expect.stringContaining('was not shared') }] });
     expect(vi.mocked(recordParcelShare).mock.calls).toEqual([
-      ['account', 'started'], ...Array.from({ length: 7 }, () => ['account', 'changed']), ['account', 'stopped'],
+      ['account', 'started'], ...Array.from({ length: 9 }, () => ['account', 'changed']), ['account', 'stopped'],
     ]);
     // Sharing keeps a parcel an email added to verify, as the app's share does (toVerify.ts).
-    expect(service.clearToVerify).toHaveBeenCalledTimes(8);
+    expect(service.clearToVerify).toHaveBeenCalledTimes(10);
   });
 
   it('removes what an email listed for the caller\'s own parcel, and only a list there is', async () => {

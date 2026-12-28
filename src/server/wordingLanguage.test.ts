@@ -40,6 +40,12 @@ describe('wordingLanguage', () => {
     each(null, ['In transit', 'Transit', 'En transito', 'Import', 'Hub', 'Votre colis est livré / Your parcel was delivered', '航班落地，the flight landed']);
   });
 
+  it("passes over the English note a postal system adds to a line in another language", () => {
+    each(null, ['Envoyer vers le prochain point de traitement (outbound)', 'Zum Export bereit (Inbound)']);
+    each('fr', ['Votre envoi est en préparation (outbound)']);
+    each('en', ['Send item to the next processing point (Outbound)']);
+  });
+
   it('leaves a sentence its language beside a name or a place in other letters', () => {
     expect(wordingLanguage('The shipment has arrived at 深圳')).toBe('en');
     expect(wordingLanguage('Your parcel is being delivered by สมชาย')).toBe('en');

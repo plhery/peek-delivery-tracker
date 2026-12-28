@@ -18,7 +18,7 @@ import { scanAction } from './scanAction';
 import { laterLeads, lineLeads, readWords, repeatFolds, RUN_MS, scanSource, wordingTwins } from './scanRepeats';
 import { servedTemplate, STORED_WORDS, templateInCountry } from './scanTemplates';
 import { inCountry } from './mainland';
-import { latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
+import { keptStage, latestNotice, newestFirst, noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage, servedCarrierRefusal, servedPickupAsk } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
@@ -1335,7 +1335,8 @@ function placedEvents(row: JsonObject, events: readonly JsonObject[], copyScans:
     if (top && asking.has(String(event.id))) delete row.template;
     const teller = tellers.get(sourceOf(words));
     // The language of a carrier's words that no template turns into the reader's, for the apps to name the step above them.
-    const language = row.template || isOwnRow(event) ? null : wordingLanguage(row.description);
+    // A notice that keeps the stage of the scan before it ("Your address has been updated") tells no step to name.
+    const language = row.template || isOwnRow(event) || keptStage(event.kept_stage) ? null : wordingLanguage(row.description);
     return { ...row, ...language ? { wording_language: language } : {}, ...teller ? { carrier: teller } : {} };
   };
   // A map is a nice extra: the parcel still loads without one.

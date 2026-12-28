@@ -399,6 +399,14 @@ describe('withEventPlaces', () => {
     expect(languages(scan('1', 'app', 'Tracking added'))).toEqual({ 1: [undefined, false] });
   });
 
+  it('names no language on a notice that keeps the stage of the scan before it, whose step the apps would name above it', () => {
+    const scan = (id: string, stage: string, description: string, more = {}) => ({ ...event(id, null, `2026-01-0${id}T09:00:00+00:00`), stage,
+      provider_event_id: `wanbexpress:${id}`, description, ...more });
+    const served = (withEventPlaces({ id: 'parcel', carrier: 'wanbexpress', tracking_events: [scan('1', 'failed_attempt', 'The sample round found nobody at the address'),
+      scan('2', 'failed_attempt', 'The sample address has been updated', { stage_source: 'none', kept_stage: true })] }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map((row) => [row.id, row.wording_language]))).toEqual({ 1: 'en', 2: undefined });
+  });
+
   it("serves a scan's place among those its source dated alike, and nothing else in its stead", () => {
     const at = '2026-01-05T11:47:00+00:00';
     const row = {

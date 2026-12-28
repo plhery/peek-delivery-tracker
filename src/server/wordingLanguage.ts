@@ -98,8 +98,8 @@ function latinLanguage(text: string): string | null {
 }
 
 const read = remembered((words: string): string | null => {
-  // The place some carriers put first, in brackets.
-  const text = words.normalize('NFC').replace(/^\s*(?:\[[^\]]*\]|【[^】]*】)(?=.*\p{L})/u, '');
+  // The place some carriers put first, in brackets, and the note posts' system adds to a line in any language.
+  const text = words.normalize('NFC').replace(/^\s*(?:\[[^\]]*\]|【[^】]*】)(?=.*\p{L})/u, '').replace(/\((?:in|out)bound\)/giu, ' ');
   if (/\p{Script=Cyrillic}/u.test(text)) return STEMS.some(([, letters]) => letters.test(text)) || latinLanguage(text) ? null : cyrillicLanguage(text);
   const written = STEMS.filter(([, letters]) => letters.test(text));
   const said = written.filter(([, , stems]) => stems.test(text));

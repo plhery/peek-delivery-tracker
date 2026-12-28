@@ -111,7 +111,10 @@ function named(event: JsonObject): boolean {
   return providerName(event) !== '';
 }
 
-function storedHistory(data: unknown): { from: number; to: number; held: Set<string> } | null {
+/** The time a parcel's carriers' dated scans cover, and the identities of the universal rows they hold (`directHistory`). */
+interface DirectHistory { from: number; to: number; held: Set<string> }
+
+function storedHistory(data: unknown): DirectHistory | null {
   const history = isRecord(data) ? data : null;
   const from = Date.parse(String(history?.from ?? ''));
   const to = Date.parse(String(history?.to ?? ''));
@@ -235,7 +238,7 @@ function movedOn(copy: JsonObject, scan: JsonObject): boolean {
  * when it is not a minute's first, or at the wall clock itself, read as UTC, to the second, in its stage. A scan
  * dated by its day alone is repeated only in its words and stage at the start of that day on the copy's wall clock.
  */
-export function repeatsScan(copy: JsonObject, scan: JsonObject): boolean {
+function copies(copy: JsonObject, scan: JsonObject): boolean {
   if (firstGivenAt(copy, scan)) return true;
   const clock = wallClock(scan);
   if (Number.isFinite(clock)) {
@@ -266,7 +269,7 @@ function wordedAs(copy: JsonObject, scan: JsonObject): boolean {
 /** Whether `copy` may tell `scan`, dated when the scan reached the provider's source: later, in its stage and words. */
 export function toldLater(copy: JsonObject, scan: JsonObject): boolean {
   const behind = instant(copy) - instant(scan);
-  return !repeatsScan(copy, scan) && !Number.isFinite(wallClock(scan)) && dayAlone(scan) === null
+  return !copies(copy, scan) && !Number.isFinite(wallClock(scan)) && dayAlone(scan) === null
     && behind > 0 && behind <= (STAGE_TOLD_LATER_MS[String(scan.stage)] ?? TOLD_LATER_MS)
     && copy.stage === scan.stage && wordedAs(copy, scan);
 }
@@ -286,7 +289,7 @@ function wholeHours(shift: number): boolean {
  * the carrier first gave a scan it re-dated shows no zone.
  */
 function hoursAway(copy: JsonObject, scan: JsonObject): boolean {
-  return !Number.isFinite(wallClock(scan)) && !firstGivenAt(copy, scan) && repeatsScan(copy, scan)
+  return !Number.isFinite(wallClock(scan)) && !firstGivenAt(copy, scan) && copies(copy, scan)
     && wholeHours(minutesApart(copy, scan));
 }
 
@@ -310,20 +313,24 @@ function place(event: JsonObject): string {
 export function providerCopyScans(row: JsonObject): Map<string, Set<string>> {
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
   const routing = isRecord(data.routing) ? data.routing : {};
-  const copied = new Map<string, Set<string>>();
   if (typeof routing.confirmed_carrier !== 'string' || routing.confirmed_carrier === UNIVERSAL
-    || !Array.isArray(row.tracking_events)) return copied;
-  const history = storedHistory(data[DIRECT_HISTORY]);
-  const scans = row.tracking_events.filter(isRecord).filter((event) => !observed(event) && Number.isFinite(instant(event)));
+    || !Array.isArray(row.tracking_events)) return new Map();
+  return copiesAmong(row.tracking_events.filter(isRecord), storedHistory(data[DIRECT_HISTORY]));
+}
+
+/** `providerCopyScans` for the rows of a parcel whose carrier has answered: `history` is its `direct_history`. */
+export function copiesAmong(rows: readonly JsonObject[], history: DirectHistory | null): Map<string, Set<string>> {
+  const copied = new Map<string, Set<string>>();
+  const scans = rows.filter((event) => !observed(event) && Number.isFinite(instant(event)));
   const universal = (event: JsonObject) => source(event) === UNIVERSAL && !history?.held.has(identity(event));
   const own = scans.filter((event) => !['', 'app'].includes(source(event)) && !universal(event));
   const providerOnly = (event: JsonObject) => universal(event)
     && (named(event) || (history !== null && history.from <= instant(event) && instant(event) <= history.to));
   const minute = (event: JsonObject) => `${providerName(event)}@${Math.floor(instant(event) / MINUTE_MS)}`;
   const ids = (list: readonly JsonObject[]) => new Set(list.map((scan) => String(scan.id)));
-  const repeats = scans.filter((event) => providerOnly(event) && own.some((scan) => repeatsScan(event, scan)));
+  const repeats = scans.filter((event) => providerOnly(event) && own.some((scan) => copies(event, scan)));
   // A copy that only repeats scans whole hours away shows its provider read them a zone away.
-  const zoned = repeats.filter((event) => own.every((scan) => !repeatsScan(event, scan) || hoursAway(event, scan)));
+  const zoned = repeats.filter((event) => own.every((scan) => !copies(event, scan) || hoursAway(event, scan)));
   // That provider reads the carrier's other scans on the same clock: its row whole hours from a carrier's scan, by the
   // shift of such a copy, lands on that scan's minute once read on the carrier's clock. A provider can read each place
   // on its own clock, but a row of another step falls at the minute of that shift from one of the carrier's scans
@@ -333,7 +340,7 @@ export function providerCopyScans(row: JsonObject): Map<string, Set<string>> {
     .flatMap((event) => own.filter((scan) => hoursAway(event, scan)).map((scan) => clock(event, minutesApart(event, scan)))));
   const twin = (event: JsonObject, copy: JsonObject) => providerName(event) === providerName(copy) && wording(event) === wording(copy)
     && place(event) === place(copy) && event.stage === copy.stage && wholeHours(minutesApart(event, copy));
-  for (const event of repeats) copied.set(String(event.id), ids(own.filter((scan) => repeatsScan(event, scan))));
+  for (const event of repeats) copied.set(String(event.id), ids(own.filter((scan) => copies(event, scan))));
   for (const event of scans) {
     if (!providerOnly(event) || copied.has(String(event.id))) continue;
     // The provider's twin of a copy, in its words, place and stage whole hours away, is the same scan on another clock.

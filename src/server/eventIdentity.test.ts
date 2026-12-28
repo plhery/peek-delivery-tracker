@@ -1857,6 +1857,12 @@ describe('scans a carrier and a universal provider both report', () => {
         expect(shared.reused.size).toBe(0);
       }
     }
+    // Its copy in another stage stays: with no carrier's row at the instant, the provider's next answer would bring it back as news.
+    const round = { ...other, provider_event_id: 'unknown:round', description: 'With the courier', stage: 'out_for_delivery' };
+    const shared = sharedScans([bare], [worded, round]);
+    expect(pairs(shared.skipped)).toEqual([['ups:arrived', 'unknown:worded']]);
+    expect(shared.absorbed.size + shared.reused.size).toBe(0);
+    expect([...sharedScans([{ ...bare, location: 'Example Town' }], [worded, round]).absorbed]).toEqual(['unknown:round']);
   });
 
   it('stores a carrier\'s bare scan where the page leaves its fuller copy out beside another of the carrier\'s scans', () => {
@@ -1886,6 +1892,41 @@ describe('scans a carrier and a universal provider both report', () => {
     const chain = sharedScans([sent!, left!, sorted!], towns);
     expect(pairs(chain.reused)).toEqual([['ups:1', 'unknown:0'], ['ups:2', 'unknown:1']]);
     expect(chain.skipped.size).toBe(0);
+    // Once it holds its copy's row, the carrier's next scan in its words a day later stands to lose its own copy
+    // (`copiesAmong`), unless the two are in different towns.
+    const again = [scan('ups:first', '2026-12-23T15:14:05.000Z', 'Departed', 'in_transit'), scan('ups:loaded', '2026-12-23T15:14:50.000Z', 'Loaded', 'in_transit'),
+      scan('ups:next', '2026-12-24T13:03:36.000Z', 'Departed', 'in_transit')];
+    const departed = [again[0]!, again[2]!].map((event, index) => ({ ...copy, ...event, provider_event_id: `unknown:${index}`, location: `Town ${index}` }));
+    const days = sharedScans(again, departed);
+    expect(pairs(days.reused)).toEqual([['ups:first', 'unknown:0'], ['ups:next', 'unknown:1']]);
+    expect(days.skipped.size).toBe(0);
+    const named = [{ ...again[0]!, location: 'Example Town' }, again[2]!];
+    expect(pairs(sharedScans(named, [{ ...departed[1]!, location: 'Second Harbour' }]).skipped)).toEqual([['ups:next', 'unknown:1']]);
+    // A scan that names the country alone is in no other town, and the timeline leaves such a copy out only at the scan's place.
+    const abroad = again.map((event) => ({ ...event, location: 'FR' }));
+    expect(pairs(sharedScans(abroad, [{ ...departed[1]!, location: 'Lyon, FR' }]).skipped)).toEqual([['ups:next', 'unknown:1']]);
+    // Once a provider tells three of the carrier's scans later, the timeline leaves its copies out wherever they are.
+    const day = (id: string, date: string, location?: string) => ['Departed', 'Arrived', 'Sorted'].map((words, index) => (
+      { ...scan(`${id}:${index}`, `${date}T0${index + 2}:1${index}:2${index}.000Z`, words, 'in_transit'), location }));
+    const [first, next] = [day('ups:first', '2026-12-24', 'Paris'), day('ups:next', '2026-12-24')
+      .map((event, index) => ({ ...event, occurred_at: `2026-12-24T1${index}:2${index}:3${index}.000Z` }))];
+    const lyon = next.map((event, index) => ({ ...copy, ...event, provider_event_id: `unknown:${index}`, location: 'Lyon' }));
+    expect(pairs(sharedScans([...first, ...next], lyon).reused)).toEqual([0, 1, 2].map((index) => [`ups:next:${index}`, `unknown:${index}`]));
+    expect(pairs(sharedScans([...first.slice(1), ...next.slice(1)], lyon.slice(1)).skipped)).toEqual([1, 2].map((index) => [`ups:next:${index}`, `unknown:${index}`]));
+    // The timeline leaves out a copy at the minute the carrier first gave a scan it has re-dated since, too.
+    const loaded = { ...scan('ups:loaded', '2026-12-24T08:03:30.000Z', 'Loaded', 'in_transit'), raw_data: {} };
+    const moved = { ...scan('ups:moved', '2026-12-24T09:10:52.000Z', 'Departed', 'in_transit'), raw_data: {} };
+    const truck = { ...copy, occurred_at: loaded.occurred_at, provider_event_id: 'unknown:truck', description: 'On the truck', stage: 'in_transit' };
+    const redated = (first?: string) => sharedScans([moved, loaded], [{ ...moved, raw_data: { ...(first ? { retimed_from: first } : {}) } }, truck]);
+    expect(pairs(redated('2026-12-24T08:03:52.000Z').reused)).toEqual([['ups:loaded', 'unknown:truck']]);
+    expect(pairs(redated().skipped)).toEqual([['ups:loaded', 'unknown:truck']]);
+    // So it does where the scan takes over a row that keeps its time: one stored before the scan's misread clock, or one `heldClocks` names.
+    const kept = { ...moved, provider_event_id: 'ups:row', occurred_at: '2026-12-24T08:03:52.000Z' };
+    const taking = new Map([['ups:moved', 'ups:row']]);
+    const stood = (createdAt: string, held?: ReadonlyMap<string, string>) => sharedScans([moved, loaded], [{ ...kept, created_at: createdAt }, truck], taking, null, held);
+    expect(pairs(stood('2026-12-24T08:30:00.000Z').reused)).toEqual([['ups:loaded', 'unknown:truck']]);
+    expect(pairs(stood('2026-12-24T09:30:00.000Z', taking).reused)).toEqual([['ups:loaded', 'unknown:truck']]);
+    expect(pairs(stood('2026-12-24T09:30:00.000Z').skipped)).toEqual([['ups:loaded', 'unknown:truck']]);
     // Beside a scan of another stage minutes away, or another bare scan whose own copy stands, the copy keeps its row and its town.
     const later = { ...notice, occurred_at: '2026-12-24T10:16:02.000Z', stage: 'in_transit' };
     expect(pairs(sharedScans([signed, later], [worded]).skipped)).toEqual([['ups:signed', 'unknown:delivered']]);

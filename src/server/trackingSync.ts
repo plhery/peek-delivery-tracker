@@ -5833,7 +5833,7 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
     for (const [id, saved] of skipped) placeless.set(id, saved);
   }
   const shared = sharedScans(events.filter((event) => !relays.has(String(event.provider_event_id))
-    && !placeless.has(String(event.provider_event_id))), stored, reworded, relaying);
+    && !placeless.has(String(event.provider_event_id))), stored, reworded, relaying, held);
   for (const [id, saved] of placeless) shared.skipped.set(id, saved);
   const matched = new Map([...reworded, ...shared.reused, ...shared.skipped]);
   const retimed = retimeFor === null ? new Map<string, string>() : retimedScans(events, stored, retimeFor, matched);

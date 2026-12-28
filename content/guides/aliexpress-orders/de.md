@@ -4,7 +4,7 @@ description: Wo AliExpress deine Sendungsnummer zeigt, wer in Deutschland, Öste
 slug: aliexpress-sendungsverfolgung
 picture: Ein Paketanhänger mit Countdown-Uhr, darüber ein Flugzeug, und Pip, der mit einem Handy an der Tür wartet.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 Öffne bei AliExpress „Meine Bestellungen“, such die Bestellung und klick auf „Bestellung verfolgen“. Oder gib die Nummer bei Cainiao ein, der Logistiksparte der Alibaba Group, auf die die Hilfe von AliExpress verweist. Die letzte Etappe übernimmt ein Paketdienst in deinem Land. In den Bestelldetails läuft außerdem ein Countdown, die Frist deines Käuferschutzes: Kommt das Paket nicht, eröffne vor ihrem Ablauf einen Streitfall, und bestätige den Erhalt erst, wenn du das Paket in den Händen hältst.
@@ -69,7 +69,7 @@ Jede Bestellung hat ihre eigene Lieferzeit. Die Bestelldetails nennen ihr Ende i
 - eine Erstattung, wenn die Sendungsverfolgung „Unterwegs verloren“ zeigt; kommt das Paket später doch, behältst du es;
 - eine Erstattung, wenn das Paket nicht innerhalb von 30 Tagen ab Versand zugestellt ist, in allen drei Ländern; kommt es später doch, darfst du es behalten.
 
-Ohne diesen Hinweis gibt es eine Erstattung, wenn die Bestellung nicht innerhalb von 60, 75, 90 oder 120 Tagen ab Versand ankommt, je nach Lieferbedingungen, und du behältst den Artikel. Verzögerungen durch Zollabfertigung, Kontrollen, Streiks oder behördliche Maßnahmen verschieben diese Termine. Die Bedingungen zu höherer Gewalt schließen die Zusagen aus, wenn Katastrophen, Kriege, Streiks oder Probleme beim Zoll dazwischenkommen.
+Ohne diesen Hinweis gibt es eine Erstattung, wenn die Bestellung nicht innerhalb von 60, 75, 90 oder 120 Tagen ab Versand ankommt, je nach Lieferbedingungen, und du behältst den Artikel. Verzögerungen durch Zollabfertigung, Kontrollen, Streiks oder behördliche Maßnahmen verschieben diese Termine. Bei „Schnelle Lieferung“ gibt es keine Erstattung, wenn Naturkatastrophen, Krieg oder Streiks die Lieferung aufhalten.
 
 Steht die Sendungsverfolgung tagelang still, oder ändert sich die Nummer, wenn der Paketdienst vor Ort übernimmt, ist das auf dieser Strecke normal: [Paket aus China verfolgen](guide:tracking-from-china) erklärt beides und auch, was sich ändert, wenn ein Verkäufer aus einem Lager in deinem Land verschickt.
 
@@ -130,9 +130,8 @@ Peek zeigt, was die Paketdienste veröffentlichen. Käuferschutz, Streitfälle u
 - [AliExpress: What is Buyer Protection?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015100&language=en) – Beginn mit der Zahlung, Countdown, Nachricht an den Verkäufer
 - [AliExpress: How do I extend the Buyer Protection time?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015071&language=en) – Bedingungen, Antrag auf der Website, Zustimmung des Verkäufers, Verlängerung
 - [AliExpress: How do I confirm delivery?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015069&language=en) – Erhalt bestätigen, 15 Tage, automatische Schließung
-- [AliExpress: AliExpress-Verpflichtung](https://de.aliexpress.com/p/service-mindset/index.html) – je nach Lieferland: Choice in Deutschland und der Schweiz, DHL und Hermes, „Schnelle Lieferung“, Erstattung nach 30 Tagen, „Unterwegs verloren“, 60 bis 120 Tage, Zollverzögerungen, kostenlose Rückgabe (gelesen am 20. November 2026)
+- [AliExpress: AliExpress-Verpflichtung](https://de.aliexpress.com/p/service-mindset/index.html) – je nach Lieferland: Choice in Deutschland und der Schweiz, DHL und Hermes, „Schnelle Lieferung“, Erstattung nach 30 Tagen, „Unterwegs verloren“, 60 bis 120 Tage, Zollverzögerungen, keine Erstattung bei Naturkatastrophen, Krieg oder Streiks, kostenlose Rückgabe (gelesen am 28. Dezember 2026)
 - [AliExpress: Schnelle Lieferungsrichtlinie](https://helpcenter.aliexpress.com/s/BuyerHelp/knowledge?language=de_DE&m_station=BuyerHelp&questionId=k01000000000000000000000000014mi) – Entschädigungen bei „Schnelle Lieferung“
-- [AliExpress: Force Majeure](https://www.aliexpress.com/ssr/300000437/H7RW3zBTKC?disableNav=YES&pha_manifest=ssr&_immersiveMode=true) – Ausschlüsse
 - [AliExpress: How to open dispute?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015227&language=en) – Frist, Datum in PST, Streitfall eröffnen, Verhandeln während des Streitfalls, PayPal 180 Tage
 - [AliExpress: I have not received goods. What can I do?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015091&language=en) – wann ein Streitfall geht, Zahlung zurückgehalten, Zustellung läuft weiter, nach dem Käuferschutz
 - [AliExpress: I haven't received my parcel but it shows "Delivered"](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060071162&language=en) – Paketdienst vor Ort, Kontakt über global.cainiao.com

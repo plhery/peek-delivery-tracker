@@ -4,7 +4,7 @@ description: Dónde encontrar el número de seguimiento de un pedido y cómo loc
 slug: localizar-paquete-sin-numero-de-seguimiento
 picture: Un correo de envío con el número RR000000005CH resaltado en amarillo, una etiqueta con código de barras al lado y Pip sonriendo.
 published: 2026-10-09
-updated: 2026-11-17
+updated: 2026-12-28
 ---
 
 Lo normal es que el número de seguimiento esté en el correo o el SMS que te manda la tienda cuando envía el pedido, o en el propio pedido, en su web o su app, a un clic del número de pedido. Si el paquete lo has enviado tú, está en el recibo o el justificante que te dieron al dejarlo. Ni [Correos](carrier:correos-spain) ni GLS buscan envíos por nombre o DNI, pero aún puedes seguir el paquete con el aviso de llegada, con la cuenta de algunos transportistas o pidiéndole el número al remitente.
@@ -69,7 +69,7 @@ Algunos transportistas te enseñan los envíos que vienen hacia ti si te registr
 | App de GLS (My GLS) | Los envíos de GLS que llevan tu teléfono de registro | GLS pide que pongas bien el móvil al comprar online. Sin registrarte, necesitas el número y el código postal |
 | App de Correos | Envíos como remitente o destinatario, «sin necesidad de introducir ningún código de envío», también los de Vinted y Wallapop | Correos no explica con qué datos los relaciona. Correos ID usa tu correo o tu teléfono, verificados con un código |
 
-La app de InPost en España, en cambio, solo habla de seguir tus envíos introduciendo el número.
+En la app de InPost en España añades cada envío con su número. Según su ayuda, el PIN de recogida también aparece en la app si tu cuenta tiene el mismo correo y teléfono que diste como destinatario.
 
 ## ¿Se puede localizar un envío por nombre, DNI o teléfono?
 
@@ -136,8 +136,8 @@ Pasado ese plazo, revisa el número:
 - [App Store: Correos, Envío y seguimiento](https://apps.apple.com/es/app/correos-env%C3%ADo-y-seguimiento/id6478281790) – sin introducir el código, Vinted y Wallapop
 - [GLS: Preguntas frecuentes para recibir paquetes](https://gls-group.com/ES/es/faq/recibir-paquetes/) – número y código postal, nota de paso, proveedor
 - [App Store: GLS, Envía y recibe paquetes](https://apps.apple.com/es/app/gls-env%C3%ADa-y-recibe-paquetes/id1581091038) – My GLS, envíos con tu teléfono de registro, teléfono correcto al comprar online, número y código postal sin registrarte
-- [InPost: Atención al cliente, contacto y ayuda](https://inpost.es/contacta-con-nosotros) – número de expedición, remitente, prueba de admisión, Mis Envíos, PIN de 6 cifras por correo o SMS para abrir la taquilla (leído el 17 de noviembre de 2026)
-- [App Store: InPost, Rastrea tu pedido](https://apps.apple.com/es/app/inpost-rastrea-tu-pedido/id6748218565) – seguimiento introduciendo el número
+- [InPost: Atención al cliente, contacto y ayuda](https://inpost.es/contacta-con-nosotros) – número de expedición, remitente, prueba de admisión, Mis Envíos, PIN de 6 cifras por correo o SMS para abrir la taquilla, PIN en la app con el mismo correo y teléfono (leído el 28 de diciembre de 2026)
+- [InPost: App de InPost](https://www.inpost.es/consigue-la-app) – añadir un paquete con su número de seguimiento
 - [MRW: Seguimiento de envíos](https://www.mrw.es/seguimiento/) – «número de envío», en el justificante de la oficina
 - [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – números 1Z y su dígito de control
 - [DHL: Hilfe bei Problemen mit Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – el número de pedido lo asigna la tienda y no es un número de seguimiento (en alemán)

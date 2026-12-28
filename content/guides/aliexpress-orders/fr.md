@@ -4,7 +4,7 @@ description: Où AliExpress affiche ton numéro de suivi, qui livre en France, e
 slug: suivi-colis-aliexpress
 picture: Une étiquette de colis avec un compte à rebours, un avion au-dessus, et Pip qui attend à la porte, téléphone en main.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 Sur AliExpress, ouvre « Mes commandes », trouve la commande et clique sur « Suivre la commande ». Tu peux aussi taper le numéro sur le site de Cainiao, la branche logistique du groupe Alibaba, vers lequel renvoie l'aide d'AliExpress. Un transporteur de ton pays fait la dernière étape. Le détail de la commande affiche aussi un compte à rebours, celui de ta protection acheteur : si le colis n'arrive pas, ouvre un litige avant la fin, et ne confirme la réception qu'une fois le colis entre tes mains.
@@ -69,7 +69,7 @@ Chaque commande a son propre délai de livraison. Le détail de la commande en d
 - un remboursement si le suivi indique « perdu en transit », et tu gardes le colis s'il arrive plus tard ;
 - un remboursement si le colis n'est pas livré dans les 35 jours suivant l'expédition en France, ou 30 jours en Belgique et en Suisse, et là aussi tu le gardes s'il finit par arriver.
 
-Sans cette mention, tu peux demander un remboursement et garder l'article si la commande n'est pas livrée dans les 60, 75, 90 ou 120 jours suivant l'expédition, selon les conditions de livraison. Les retards de dédouanement, les inspections, les grèves et les mesures des autorités décalent ces dates. Les conditions de force majeure écartent ces promesses quand une catastrophe, une guerre, une grève ou un engorgement de la douane s'en mêle.
+Sans cette mention, tu peux demander un remboursement et garder l'article si la commande n'est pas livrée dans les 60, 75, 90 ou 120 jours suivant l'expédition, selon les conditions de livraison. Les retards de dédouanement, les inspections, les grèves et les mesures des autorités décalent ces dates. Avec « Livraison rapide », AliExpress ne rembourse pas quand une catastrophe naturelle, une guerre ou une grève est en cause.
 
 Un suivi qui ne bouge plus pendant des jours, ou un numéro qui change quand le transporteur local prend le relais, c'est normal sur ce trajet : le [suivi d'un colis venant de Chine](guide:tracking-from-china) explique les deux, et ce qui change quand un vendeur expédie depuis un entrepôt dans ton pays.
 
@@ -130,9 +130,8 @@ Peek montre ce que publient les transporteurs. La protection acheteur, les litig
 - [AliExpress : What is Buyer Protection? (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015100&language=en) – début au paiement, compte à rebours, message au vendeur
 - [AliExpress : How do I extend the Buyer Protection time? (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015071&language=en) – demande sur le site, accord du vendeur
 - [AliExpress : How do I confirm delivery? (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015069&language=en) – confirmation de réception, 15 jours, fermeture automatique
-- [AliExpress : L'engagement AliExpress](https://fr.aliexpress.com/p/service-mindset/index.html) – selon le pays de livraison : Choice en France et en Suisse (version suisse lue le 20 novembre 2026), Colissimo, Colis Privé et La Poste, « Livraison rapide », « perdu en transit », 60 à 120 jours, retards de dédouanement, retour gratuit
+- [AliExpress : L'engagement AliExpress](https://fr.aliexpress.com/p/service-mindset/index.html) – selon le pays de livraison : Choice en France et en Suisse (version suisse lue le 20 novembre 2026), Colissimo, Colis Privé et La Poste, « Livraison rapide », « perdu en transit », 60 à 120 jours, retards de dédouanement, pas de remboursement en cas de catastrophe naturelle, de guerre ou de grève, retour gratuit
 - [AliExpress : Politique de livraison rapide](https://helpcenter.aliexpress.com/s/BuyerHelp/knowledge?language=fr_FR&m_station=BuyerHelp&questionId=k01000000000000000000000000014mi) – selon le pays de livraison : remboursement après 35 ou 30 jours
-- [AliExpress : Force Majeure (en anglais)](https://www.aliexpress.com/ssr/300000437/H7RW3zBTKC?disableNav=YES&pha_manifest=ssr&_immersiveMode=true) – exclusions
 - [AliExpress : How to open dispute? (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015227&language=en) – délai, date en PST, ouverture du litige, PayPal 180 jours
 - [AliExpress : I have not received goods. What can I do? (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015091&language=en) – quand ouvrir un litige, paiement bloqué, livraison qui continue, après la protection
 - [AliExpress : I haven't received my parcel but it shows "Delivered" (en anglais)](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060071162&language=en) – transporteur local, coordonnées via global.cainiao.com

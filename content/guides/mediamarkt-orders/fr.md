@@ -4,16 +4,16 @@ description: Suivi de commande MediaMarkt (Belgique, Suisse, Luxembourg) : y a-t
 slug: suivi-commande-mediamarkt
 picture: Un carton plat de téléviseur et un petit colis à côté d'une camionnette de livraison, Pip tout joyeux et un magasin avec un panneau de retrait.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-28
 ---
 
-Il n'existe pas de magasin MediaMarkt en France (seul mediamarkt.lu livre certains articles « Livrable en France ») : en français, tu commandes sur mediamarkt.be (Belgique, petits colis via bpost ou PostNL), mediamarkt.lu (Luxembourg, via DPD) ou mediamarkt.ch (Suisse, via La Poste suisse), tandis que les gros appareils arrivent sur rendez-vous. En Belgique, tu suis ta commande dans ton compte et avec l'e-mail d'expédition ; en Suisse, le lien de suivi arrive dans la confirmation d'expédition ou par SMS ; au Luxembourg, ton compte garde l'historique de tes commandes.
+Il n'existe pas de magasin MediaMarkt en France (seul mediamarkt.lu livre « en France sous certaines conditions ») : en français, tu commandes sur mediamarkt.be (Belgique, petits colis via bpost ou PostNL), mediamarkt.lu (Luxembourg, via DPD) ou mediamarkt.ch (Suisse, via La Poste suisse), tandis que les gros appareils arrivent sur rendez-vous. En Belgique, tu suis ta commande dans ton compte et avec l'e-mail d'expédition ; en Suisse, le lien de suivi arrive dans la confirmation d'expédition ou par SMS ; au Luxembourg, ton compte garde l'historique de tes commandes.
 
 ## Y a-t-il un MediaMarkt en France ?
 
 Non. D'après Ceconomy, sa maison mère, MediaMarkt a des magasins dans 11 pays : Allemagne, Autriche, Suisse, Espagne, Pays-Bas, Belgique, Luxembourg, Pologne, Hongrie, Turquie et Italie, où l'enseigne s'appelle MediaWorld. La France n'en fait pas partie.
 
-Chaque boutique en ligne livre chez elle. Les commandes passées sur mediamarkt.be « ne peuvent être livrées qu'en Belgique », et mediamarkt.ch livre en Suisse et au Liechtenstein. Seul mediamarkt.lu passe la frontière : la boutique luxembourgeoise livre au Luxembourg et « en France sous certaines conditions », pour les produits de la catégorie « Faites-vous livrer en France », marqués « Livrable en France ».
+Chaque boutique en ligne livre chez elle. Les commandes passées sur mediamarkt.be « ne peuvent être livrées qu'en Belgique », et mediamarkt.ch livre en Suisse et au Liechtenstein. Seul mediamarkt.lu passe la frontière : la boutique luxembourgeoise livre au Luxembourg et « en France sous certaines conditions », pour les produits de la catégorie « Faites-vous livrer en France ». La page de cette catégorie ne s'ouvre plus : avant de commander, appelle le 266 566 566.
 
 La suite vaut pour la Belgique, le Luxembourg et la Suisse romande, avec les mots des sites mediamarkt.be/fr, mediamarkt.lu et mediamarkt.ch/fr.
 
@@ -158,7 +158,6 @@ Peek montre ce que publie le transporteur. Remboursements, retours et rendez-vou
 - [Ceconomy : Our Stores](https://www.ceconomy-mms.com/en/article/standorte) – 11 pays, le localisateur de magasins pour l'Italie mène à mediaworld.it, pas de France (lu le 9 novembre 2026)
 - [MediaWorld : Chi siamo](https://www.mediaworld.it/it/about-us/chi-siamo/storia) – « In Italia siamo MediaWorld », groupe MediaMarktSaturn (lu le 9 novembre 2026)
 - [MediaMarkt Luxembourg : Aide et questions](https://mediamarkt.lu/pages/aide-et-questions) – livraison au Luxembourg et en France sous conditions, DPD en deux à trois jours, appel pour les gros articles, gratuit dès 50 €, confirmation en 10 minutes, compte, Click & Collect en 30 minutes, confirmation d'enlèvement, carte d'identité, paiement en ligne, annulation jusqu'à l'expédition, 266 566 566 et horaires, retour en 30 jours au service après-vente, remboursement, reprise des gros appareils, bandeau « Commandez avant 15h, livré demain » (lu le 9 novembre 2026)
-- [MediaMarkt Luxembourg : Faites-vous livrer en France](https://mediamarkt.lu/pages/faites-vous-livrer-en-france) – produits « Livrable en France » (lu le 9 novembre 2026)
 - [MediaMarkt Luxembourg : Livraisons](https://mediamarkt.lu/pages/livraisons) – DPD sous 30 kg et 1,50 m, chauffeurs, rendez-vous, installation (lu le 9 novembre 2026)
 - [MediaMarkt Belgique : Livraison](https://www.mediamarkt.be/fr/service/service-clients/livraison) – bpost et PostNL, délais, rendez-vous, calendrier, dimanche, Belgique seulement, absence, 40 €, gratuit dès 50 €, installation dès 9,99 €, My bpack, 5 et 15 jours, suivi bpost, non-réception, remboursement ou nouvel article, bon de livraison, commandes du week-end, porte verrouillable du rez-de-chaussée, 3 étages sous 85 kg, colis non retiré renvoyé à l'entrepôt, défaut signalé au transporteur (lu le 9 novembre 2026)
 - [MediaMarkt Belgique : Commander et services](https://www.mediamarkt.be/fr/service/service-clients/commander-services) – aperçu du compte, e-mail Track & Trace la veille au soir, retrait en magasin, QR code, facture à la sortie de l'entrepôt, annulation et refus du colis, 14 jours au point Bpost, numéro de commande, chat en semaine de 10 h à 18 h (lu le 9 novembre 2026)

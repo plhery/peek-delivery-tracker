@@ -4,7 +4,7 @@ description: MediaMarkt order tracking across Europe: where to find your trackin
 slug: mediamarkt-order-tracking
 picture: A flat TV box and a small parcel beside a delivery van, a cheerful Pip and a shop with a pickup sign.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-28
 ---
 
 MediaMarkt sells online in 11 countries, each with its own shop (in Italy as MediaWorld; in Germany the group also runs Saturn). In Portugal it was rebranded Darty. Check your order status in your account or, as a guest, on the shop's order page. In Germany, Austria, Switzerland and Belgium the shipping email brings the tracking link, and in Spain it sends you to the carrier's website. Who delivers depends on country and item size: DHL, Hermes or DPD for parcels in Germany (plus freight carriers for large appliances), Paack, SEUR, Correos, TIPSA, InPost, Method, Ader or Citylogin in Spain, Austrian Post or GLS Austria in Austria, Swiss Post in Switzerland, and bpost or PostNL in Belgium.
@@ -13,7 +13,7 @@ MediaMarkt sells online in 11 countries, each with its own shop (in Italy as Med
 
 According to its parent company Ceconomy, MediaMarkt has stores in 11 countries: Germany, Austria, Switzerland, Spain, the Netherlands, Belgium, Luxembourg, Poland, Hungary, Türkiye and Italy, where the shop says "In Italia siamo MediaWorld" (in Italy we are MediaWorld) and sells on mediaworld.it. Each has its own site, such as mediamarkt.de, and in Germany the group also runs Saturn (saturn.de).
 
-There is no MediaMarkt in the UK, Ireland, the US, Canada, Australia or France. In Portugal, MediaMarkt was rebranded Darty in October 2025, and mediamarkt.pt now leads to darty.pt. The shops deliver at home: Germany and Austria say plainly they don't ship abroad, and the Swiss shop covers Switzerland and Liechtenstein. The Luxembourg shop also delivers products marked "Livrable en France" (deliverable to France).
+There is no MediaMarkt in the UK, Ireland, the US, Canada, Australia or France. In Portugal, MediaMarkt was rebranded Darty in October 2025, and mediamarkt.pt now leads to darty.pt. The shops deliver at home: Germany and Austria say plainly they don't ship abroad, and the Swiss shop covers Switzerland and Liechtenstein. The Luxembourg shop says it also delivers to France "sous certaines conditions" (under certain conditions).
 
 The rest of this guide uses Germany and Spain as worked examples, with the shop's labels and a translation.
 
@@ -163,7 +163,7 @@ Peek shows what the carrier publishes. Refunds, returns and appointments stay in
 - [Ceconomy: Our Stores](https://www.ceconomy-mms.com/en/article/standorte) – 11 countries, the store locator for Italy leads to mediaworld.it
 - [MediaWorld: Chi siamo](https://www.mediaworld.it/it/about-us/chi-siamo/storia) – "In Italia siamo MediaWorld", part of MediaMarktSaturn
 - [Darty: Sobre a Darty](https://darty.pt/pages/quem-somos) – Fnac Darty bought MediaMarkt Portugal, rebranded Darty in October 2025, orders moved to darty.pt
-- [MediaMarkt Luxembourg: Faites-vous livrer en France](https://mediamarkt.lu/pages/faites-vous-livrer-en-france) – delivery to France
+- [MediaMarkt Luxembourg: Aide et questions](https://mediamarkt.lu/pages/aide-et-questions) – delivery to France under conditions
 - [MediaMarkt Germany: Delivery](https://www.mediamarkt.de/de/service/lieferung) – carriers DHL, Hermes, DPD
 - [MediaMarkt Germany: Standard delivery](https://www.mediamarkt.de/de/service/lieferung/standardlieferung) – tracking link, longest time, costs, freight
 - [Saturn: Delivery](https://www.saturn.de/de/service/lieferung/standardlieferung) – same costs and carriers

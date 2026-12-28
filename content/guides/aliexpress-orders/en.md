@@ -4,7 +4,7 @@ description: Where AliExpress shows your tracking number, what its order statuse
 slug: aliexpress-order-tracking
 picture: A parcel tag with a countdown clock, a plane overhead, and Pip waiting by the door with a phone.
 published: 2026-10-17
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 Go to **My Orders** on AliExpress, find the order and click **Track Order**, or type the number into the site of Cainiao, Alibaba's logistics group, where AliExpress's help points you. A carrier in your country does the last leg. The order details also show a countdown clock, your Buyer Protection time: if the parcel doesn't come, open a dispute before it runs out, and don't confirm receipt until the parcel is in your hands.
@@ -67,7 +67,7 @@ Each order has its own delivery time. The order details give its deadline in Pac
 - a refund if the tracking says "lost in transit", and you keep the items if they turn up later;
 - a refund if the parcel isn't delivered within 30 days of shipping in the US and Ireland, 35 in Canada and Australia, or 40 in the UK, again keeping it if it comes.
 
-Without the label, you get a refund, and keep the item, if the order isn't delivered within 60, 75, 90 or 120 days of shipping, as the delivery terms state (the US page also gives 60 days on its own). Delays at customs, inspections or strikes move these dates. AliExpress's force majeure terms rule the promises out when disasters, wars, strikes or customs disruption get in the way.
+Without the label, you get a refund, and keep the item, if the order isn't delivered within 60, 75, 90 or 120 days of shipping, as the delivery terms state (the US page also gives 60 days on its own). Delays at customs, inspections or strikes move these dates. For "Fast Delivery" items, AliExpress gives no refund when natural disasters, war or strikes cause the delay.
 
 Tracking that sits still for days, or a number that changes when the local carrier takes over, is normal on this route: [tracking a parcel from China](guide:tracking-from-china) explains both, and what changes when a seller ships from a warehouse in your country.
 
@@ -130,9 +130,8 @@ Peek shows what the carriers publish. Buyer Protection, disputes and refunds sta
 - [AliExpress: What is Buyer Protection?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015100&language=en) – starts at payment, countdown clock, Contact the seller
 - [AliExpress: How do I extend the Buyer Protection time?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015071&language=en) – request on the website, seller's agreement; late order shipped, View Detail, Confirm (read 20 November 2026)
 - [AliExpress: How do I confirm delivery?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015069&language=en) – Confirm Goods Received, 15 days, closes by itself
-- [AliExpress: Commitment](https://www.aliexpress.com/p/service-mindset/index.html) – by delivery country: Choice in the US, Fast Delivery compensation, 60 to 120 days, free returns
+- [AliExpress: Commitment](https://www.aliexpress.com/p/service-mindset/index.html) – by delivery country: Choice in the US, Fast Delivery compensation, 60 to 120 days, no refund after disasters, war or strikes, free returns
 - [AliExpress: Fast Delivery Policy](https://helpcenter.aliexpress.com/s/BuyerHelp/knowledge?language=en_US&m_station=BuyerHelp&questionId=k01000000000000000000000000014mi) – by delivery country: refund after 30, 35 or 40 days, customs delays
-- [AliExpress: Force Majeure](https://www.aliexpress.com/ssr/300000437/H7RW3zBTKC?disableNav=YES&pha_manifest=ssr&_immersiveMode=true) – exclusions
 - [AliExpress: How to open dispute?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015227&language=en) – window, PST deadline, Open Dispute, questions on why, talking to the seller meanwhile, PayPal 180 days (read 20 November 2026)
 - [AliExpress: I have not received goods. What can I do?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060015091&language=en) – when to dispute, payment held, delivery unaffected, after protection
 - [AliExpress: I haven't received my parcel but it shows "Delivered"](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060071162&language=en) – local carrier, contact through global.cainiao.com, US post office number (read 20 November 2026)

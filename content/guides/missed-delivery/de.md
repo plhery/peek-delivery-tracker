@@ -4,7 +4,7 @@ description: Paket verpasst — was tun? Zweite Zustellung buchen, Lagerfrist be
 slug: paket-verpasst-was-tun
 picture: Eine Haustür mit einer Karte darunter, ein Lieferwagen schon in der Ferne, und Pip kommt außer Atem einen Moment zu spät.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-28
 ---
 
 Hast du ein Paket verpasst, zeigt dir die Benachrichtigung (Benachrichtigungskarte in Deutschland, gelber Zettel in Österreich, Abholungseinladung in der Schweiz, oft auch per SMS oder E-Mail), wo das Paket liegt und bis wann du es abholen kannst. Abholen geht meist mit Benachrichtigung und Lichtbildausweis erst ab dem angegebenen Zeitpunkt, selten noch am selben Tag. Hermes unternimmt von selbst drei Zustellversuche an aufeinanderfolgenden Werktagen, DHL bringt das Paket, wenn kein Nachbar es annimmt, in eine Filiale, einen Paketshop oder eine Packstation (für ausgewählte Pakete kannst du von dort einmal eine zweite Zustellung buchen), und die Schweizerische Post stellt auf Wunsch kostenlos ein zweites Mal zu.
@@ -118,7 +118,7 @@ Zuerst beim Paketdienst, und heb dir die Antwort oder Vorgangsnummer auf. Bei ei
 | Land | Nach dem Paketdienst |
 | --- | --- |
 | Deutschland | Die Bundesnetzagentur, wenn der Paketdienst auch nach mehreren Wochen nicht antwortet oder die Mängel anhalten, auch über den „Mängelmelder Post“. Die Reklamation selbst bleibt beim Paketdienst, aber häufen sich Beschwerden in einem Gebiet, fordert sie ihn auf, die Mängel abzustellen. Ist das Paket verloren gegangen, gestohlen oder beschädigt, schlichtet die Schlichtungsstelle Post gebührenfrei, nicht aber bei langen Laufzeiten oder unberechtigten Rücksendungen. Bei Sendungen großer Onlinehändler ist sie meist nicht zuständig, ebenso wenig bei Streitwerten unter 10 € oder über 2.500 € |
-| Österreich | Erst eine schriftliche Beschwerde beim Paketdienst, per Brief, Fax, E-Mail oder Webformular, dann die Schlichtungsstelle der RTR: innerhalb eines Jahres ab deiner Beschwerde, oder wenn nach vier Wochen keine schriftliche Antwort kam. Grundsätzlich kostenfrei |
+| Österreich | Erst eine schriftliche Beschwerde beim Paketdienst, etwa per Brief, E-Mail oder Webformular, dann die Schlichtungsstelle der RTR: innerhalb eines Jahres ab deiner Beschwerde, oder wenn nach vier Wochen keine schriftliche Antwort kam. Grundsätzlich kostenfrei |
 | Schweiz | Ombud-PostCom, die Schlichtungsstelle der PostCom, wenn du es vorher mit dem Anbieter versucht hast, etwa beim Kundendienst, und kein Gericht mit der Sache befasst ist. Das Gesuch reichst du online oder per Post ein. Bearbeitet wird es erst, wenn die Gebühr von CHF 20.– bezahlt ist |
 
 :::sources
@@ -137,7 +137,7 @@ Zuerst beim Paketdienst, und heb dir die Antwort oder Vorgangsnummer auf. Bei ei
 - [Österreichische Post: Postvollmacht](https://www.post.at/p/a/postvollmacht) – 5 Personen, 31,80 € für 2 Jahre (gelesen am 9. November 2026)
 - [Universal Parcel Scraper: Status der Österreichischen Post](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/austrian-post/statuses.json) – Empfänger nicht angetroffen, brieflich benachrichtigt
 - [GLS Österreich: Pakete empfangen](https://gls-group.com/AT/de/faq/pakete-empfangen/) – Benachrichtigungskarte oder E-Mail, Nachbar, PaketShop, Depot, 4 Arbeitstage, Abstellerlaubnis online oder auf der Karte, Vollmacht auf der Karte oder als PDF, Lichtbildausweis, Express- und Geschäftspakete am nächsten Werktag (gelesen am 9. November 2026)
-- [RTR: Verfahrensrichtlinien Schlichtung Post](https://www2.rtr.at/de/inf/Konsult_Verfahrensrichtlinien_Post/VerfahrensrichtlinienSV_Post.pdf) – schriftliche Beschwerde per Brief, Fax, E-Mail oder Webformular, ein Jahr, vier Wochen, kostenfrei (gelesen am 9. November 2026)
+- [RTR: Verfahrensrichtlinien Schlichtung Post](https://www.rtr.at/TKP/was_wir_tun/post/konsumentenservice/schlichtungsstelle/verfahrensrichtlinien_schlichtungsverfahren_post.pdf) – schriftliche Beschwerde, etwa per Brief, E-Mail oder Webformular, ein Jahr, vier Wochen, kostenfrei (gelesen am 28. Dezember 2026)
 - [Schweizerische Post: Abholungseinladung](https://www.post.ch/de/empfangen/abholungseinladung) – zweite Zustellung, Preise, Früh- oder Spätzustellung, My Post-Service-Stelle, 7 und 15 Tage, Verlängerung (gelesen am 9. November 2026)
 - [Schweizerische Post: Vollmachten bei der Post](https://www.post.ch/de/empfangen/vollmachten-bei-der-post) – Ausweise, Haushalt, Betreibungsurkunden, Einmal- und Dauervollmacht (gelesen am 9. November 2026)
 - [Ombud-PostCom: Vorgehen](https://www.ombud-postcom.ch/vorgehen-1) – Voraussetzungen, Kundendienst, kein Gericht, Formular online oder per Post, CHF 20.– (gelesen am 9. November 2026)

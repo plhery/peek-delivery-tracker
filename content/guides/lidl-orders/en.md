@@ -4,10 +4,10 @@ description: Lidl doesn't sell online in the UK. Where it does, as on lidl.de: w
 slug: lidl-order-tracking
 picture: A garden chair beside a crate of boxed tools and a delivery van, and Pip standing on the crate.
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
-Lidl has no online shop in the UK: its help centre says the only way to get its products is in a store. In Ireland you can order groceries for Click & Collect at four stores, in the US Lidl's promotional items are sold in store only, and Lidl has no stores in Canada or Australia. Lidl does run online shops elsewhere, among them Germany, France, Belgium and the Netherlands; in Germany, lidl.de ships with DHL, Hermes and DPD and emails you the tracking number.
+Lidl has no online shop in the UK: its help centre says the only way to get its products is in a store. In Ireland you can order groceries for Click & Collect at four stores, in the US Lidl doesn't sell online, and Lidl has no stores in Canada or Australia. Lidl does run online shops elsewhere, among them Germany, France, Belgium and the Netherlands; in Germany, lidl.de ships with DHL, Hermes and DPD and emails you the tracking number.
 
 ## Can I order from Lidl online in the UK, Ireland or the US?
 
@@ -15,7 +15,7 @@ Here's what Lidl's own pages offer:
 
 - **UK.** Lidl GB doesn't take online orders or deliver: "Currently, the only way to get your hands on our fantastic products is by popping into your local store." On some promotional dates, Click Reserve Collect in the Lidl Plus app lets you reserve selected Middle of Lidl items, then collect and pay for them at the till.
 - **Ireland.** Click & Collect: you order groceries in the Lidl app and collect them at the Tallaght Main Road, Portlaoise, Ballincollig or Dunshaughlin store. The minimum order is €30 and the service fee €4.99.
-- **US.** Lidl's help centre says promotional items "are available in store only" and can't be held.
+- **US.** "Lidl US does NOT sell products online", says its help centre, which warns about fake sites.
 - **Canada and Australia.** Lidl's list of the countries where it operates doesn't include them.
 
 Each of Lidl's online shops delivers in its own country only: lidl.de to German addresses, lidl.fr to mainland France and Corsica, lidl.be to Belgium. Lidl Belgium adds that the Netherlands has its own online shop. So from the UK, Ireland or the US, you buy in a Lidl store.
@@ -126,7 +126,7 @@ If a parcel changes carrier on the way and the first carrier names the one takin
 - [Lidl UK: Do you provide online orders or home delivery services?](https://customer.care.lidl.co.uk/SelfServiceUK/s/article/Do-you-provide-online-orders-or-home-delivery-services) – no online orders
 - [Lidl UK: Click Reserve Collect](https://www.lidl.co.uk/c/click-reserve-collect/s10106056) – reserving in the app, paying in store
 - [Lidl Ireland: Click & Collect FAQs](https://www.lidl.ie/c/click-collect-faqs/s10093377) – stores, minimum, fee
-- [Lidl US: Can I reserve promotions?](https://help.lidl.com/SelfServiceUS/s/article/Can-I-reserve-promotions) – in store only
+- [Lidl US: Help Page](https://help.lidl.com/SelfServiceUS/s/) – no online sales, fake sites (read 28 December 2026)
 - [Lidl: Countries](https://info.lidl/en/media-room/countries) – where Lidl operates
 - [Lidl France: Can my order be delivered abroad?](https://service-client.lidl.fr/SelfServiceFR/s/article/Ma-commande-peut-elle-%C3%AAtre-livr%C3%A9e-%C3%A0-l-%C3%A9tranger) – mainland France and Corsica only
 - [Lidl Belgium: Delivery to a neighbouring country](https://service.lidl.be/SelfServiceBE/s/article/Puis-je-faire-livrer-une-commande-de-www-lidl-be-dans-un-pays-voisin-de-la-Belgique?language=fr_BE) – Belgium only, shops in the Netherlands, France and Germany

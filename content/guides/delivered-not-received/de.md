@@ -4,7 +4,7 @@ description: Laut Sendungsverfolgung zugestellt, aber kein Paket da? Wo du suchs
 slug: paket-zugestellt-aber-nicht-erhalten
 picture: Eine geschlossene Haustür, eine Mitteilung mit grünem Haken, auf der Fußmatte der gestrichelte Umriss eines Pakets mit Fragezeichen und ein besorgter Pip.
 published: 2026-10-09
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 Die Sendungsverfolgung sagt „zugestellt“, aber bei dir ist kein Paket? Dann ist es noch lange nicht verloren: „Zugestellt“ ist nur ein Scan im Handgerät des Zustellers, kein Beweis, dass das Paket bei dir angekommen ist. Schau nach, an wen oder wohin es laut Sendungsverfolgung ging, such die üblichen Stellen ab und warte ein, zwei Tage. Fehlt es dann immer noch, wende dich an den Händler, nicht an den Paketdienst. Der Händler hat den Paketdienst beauftragt, und hast du bei einem Shop bestellt, trägt er in Deutschland und Österreich das Risiko, bis du das Paket wirklich in den Händen hältst.
@@ -148,7 +148,7 @@ Das kannst du, aber keine der Regeln oben verlangt eine Anzeige, bevor du dein G
 - [Internet Ombudsstelle: Wer haftet beim Privatkauf für Verlust der Ware am Transportweg?](https://www.ombudsstelle.at/probleme-beim-warenkauf/wer-haftet-fuer-einen-verlust-der-ware-beim-transport/) – § 905 ABGB, Abtretung
 - [Fedlex: Obligationenrecht, Art. 185](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_185) – Nutzen und Gefahr
 - [Bundesnetzagentur: FAQ Schlichtung Post](https://www.bundesnetzagentur.de/DE/Vportal/Schlichtung/Schlichtung_Post/_FAQ_Schlichtung/faqSchlichtung.html) – gebührenfrei, Empfänger, Sonderbedingungen, 10 bis 2.500 €
-- [RTR: Verfahrensrichtlinien Schlichtung Post](https://www2.rtr.at/de/inf/Konsult_Verfahrensrichtlinien_Post/VerfahrensrichtlinienSV_Post.pdf) – schriftliche Beschwerde, ein Jahr, kostenfrei
+- [RTR: Verfahrensrichtlinien Schlichtung Post](https://www.rtr.at/TKP/was_wir_tun/post/konsumentenservice/schlichtungsstelle/verfahrensrichtlinien_schlichtungsverfahren_post.pdf) – schriftliche Beschwerde, ein Jahr, kostenfrei
 - [Ombud-PostCom: Vorgehen](https://www.ombud-postcom.ch/vorgehen-1) – erst beim Anbieter, CHF 20, Verjährung
 - [About Amazon: Amazon-Lieferung: einfache Bestellung und Verfolgung](https://www.aboutamazon.de/news/amazon-prime-und-shopping/amazon-lieferoptionen-sendung-verfolgen) – Lieferung verfolgen, Zustellfoto bei manchen Lieferungen
 - [About Amazon: 5 praktische Tipps gegen Betrugsmaschen](https://www.aboutamazon.de/news/amazon-prime-und-shopping/5-praktische-tipps-die-dir-helfen-sicher-bei-amazon-einzukaufen-und-betrugsmaschen-zu-verhindern) – A-bis-Z-Garantie für jedes Produkt, pünktliche Lieferung, Ersatz oder Erstattung

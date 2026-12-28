@@ -4,7 +4,7 @@ description: Qué es un localizador universal de envíos, de dónde saca los dat
 slug: seguimiento-universal-de-paquetes
 picture: Cinco furgonetas de distintos colores cuyos caminos punteados llegan a una sola lista en un móvil, y Pip asoma radiante de una caja abierta.
 published: 2026-10-09
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 El seguimiento universal de paquetes reúne todos tus envíos en una sola web o app, sea cual sea el transportista: el localizador averigua de quién es cada número, recoge sus escaneos y los guarda en una lista. Solo enseña lo que el transportista ha registrado, así que nunca va por delante de él. Unos y otros se diferencian en lo que te piden a cambio: una cuenta, acceso a tu correo, una suscripción para las notificaciones o paciencia con los anuncios.
@@ -141,7 +141,7 @@ Sí, y suele traer un enlace. Correos cuenta que pedir un pago o completar la di
 - [Correos: App Correos](https://www.correos.es/es/es/herramientas/correos-app) – Correos ID, «Actividad»
 - [App Store: Correos](https://apps.apple.com/es/app/id6478281790) – modo invitado
 - [App Store: GLS](https://apps.apple.com/es/app/id1581091038) – My GLS, envíos ligados a tu teléfono
-- [App Store: InPost](https://apps.apple.com/es/app/id6748218565) – seguimiento y notificaciones
+- [InPost: App de InPost](https://www.inpost.es/consigue-la-app) – seguimiento y notificaciones
 - [Correos Express: Seguimiento y entrega](https://www.correosexpress.es/es/atencion-al-cliente/seguimiento-envio) – unas horas para aparecer
 - [Correos: Qué es el phishing](https://www.correos.es/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing) – excusas habituales, sin pagos por SMS
 - [Correos: Verificador de email](https://www.correos.es/es/es/atencion-al-cliente/seguridad-de-la-informacion/verificador-de-email) – código en cada correo

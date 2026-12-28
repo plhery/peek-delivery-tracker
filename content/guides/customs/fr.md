@@ -4,7 +4,7 @@ description: Colis retenu en douane : ce que ça veut dire, combien de temps ça
 slug: colis-bloque-en-douane
 picture: Un poste de douane avec une barrière rayée, un document tamponné et coché, et Pip qui attend sagement devant la barrière.
 published: 2026-10-09
-updated: 2026-11-20
+updated: 2026-12-28
 ---
 
 « Bloqué en douane » veut le plus souvent dire que ton colis passe les formalités habituelles d'importation, pas qu'il a été saisi. S'il reste bloqué, le transporteur attend peut-être que tu paies des frais ou que tu envoies une facture. Vérifie sur son site ou son app, en tapant toi-même l'adresse, jamais en suivant un lien reçu par SMS.
@@ -148,7 +148,8 @@ Remboursements et contestations :
 - [Arcep : Résoudre un litige avec un opérateur postal](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – réclamation à La Poste, 36 31
 - [Douane : Mesures e-commerce européennes](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € et 2 € par article, même avec IOSS
 - [Douane : Principales questions et réponses autour du droit de douane forfaitaire de 3 euros](https://www.douane.gouv.fr/fiche/principales-questions-et-reponses-autour-du-droit-de-douane-forfaitaire-de-3-euros) – par ligne d'article, IOSS, ventes aux particuliers, non remboursable
-- [Douane : Taxe sur les petits colis](https://www.douane.gouv.fr/actualites/taxe-sur-les-petits-colis-point-dinformation-sur-sa-mise-en-oeuvre) – abrogée, franchise de 45 €
+- [Economie.gouv.fr : Taxes sur les petits colis, comment ça marche ?](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/taxes-sur-les-petits-colis-comment-ca-marche) – taxe française abrogée au 1er juillet 2026
+- [Douane : Recevoir un colis envoyé par un particulier](https://www.douane.gouv.fr/fiche/recevoir-un-colis-envoye-par-un-particulier) – cadeaux jusqu'à 45 €
 - [Universal Parcel Scraper : La Poste / Colissimo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formalités en cours, terminées, suspendues faute de facture
 - [La Poste : Comment payer les frais de douane pour un colis de l'international](https://www.laposte.fr/conseils-pratiques/comment-payer-frais-de-douane-colis-international) – frais de traitement de 2 €, payés à la commande ou à l'arrivée, en ligne, au facteur ou au bureau de poste
 - [Cybermalveillance.gouv.fr : L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – opposition, preuves, Signal Spam, 33700, phishing@laposte.fr

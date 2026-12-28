@@ -4,7 +4,7 @@ description: O Lidl Portugal vende nas lojas. Onde vende online, como em lidl.es
 slug: seguimento-encomenda-lidl
 picture: Uma cadeira de jardim ao lado de uma caixa de madeira com ferramentas embaladas e de uma carrinha de entregas, e o Pip de pé em cima da caixa.
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 O Lidl Portugal vende nas lojas: a sua ajuda fala dos artigos «vendidos nas nossas lojas», os artigos não alimentares estão à venda durante um período determinado e o serviço de reserva está indisponível. Em Espanha, o Lidl tem uma loja online, lidl.es, mas só entrega em moradas espanholas. Lá, a SEUR, a GLS e a Rhenus entregam as encomendas, e o email de confirmação de envio diz qual leva a tua e dá o número de seguimento.
@@ -15,7 +15,7 @@ Eis o que dizem as páginas do Lidl Portugal:
 
 - **Artigos de ação.** Os artigos não alimentares «apenas estão disponíveis para venda durante um determinado período de tempo». Para não os perderes, o Lidl sugere a newsletter, a app Lidl Plus e os folhetos semanais.
 - **Sem reservas.** «O serviço de Reserva de artigos de campanha, de momento encontra-se indisponível.» Para saberes se a loja mais próxima tem o artigo, liga para o 210 207 000 (chamada para a rede fixa nacional) ou escreve no Facebook Messenger, de segunda a sábado, das 8:30 às 20:00. Na ajuda, a LiA, a assistente com IA do Lidl, também responde sobre a disponibilidade nas lojas e os pedidos de reparação em garantia.
-- **Trocas e devoluções.** Trocas ou devolves um artigo em qualquer loja Lidl, com o talão, nos 30 dias seguintes à compra. Se avariar, usa o formulário online com a opção «Garantias» ou liga para o 210 207 000: não precisas de ir à loja.
+- **Trocas e devoluções.** Trocas ou devolves um artigo em qualquer loja Lidl, com o talão, nos 30 dias seguintes à compra. Se avariar, pede a reparação à LiA em lidl.pt/lia ou pelo formulário online, com a opção «Garantias»: não precisas de ir à loja.
 
 **Espanha.** lidl.es vende só artigos de bazar, não alimentação. Aceita uma morada de faturação de um país europeu, mas a entrega tem de ser em Espanha: Península, Baleares ou Canárias, sem Ceuta nem Melilha. A partir de Portugal, só podes encomendar em lidl.es para uma morada em Espanha.
 
@@ -124,7 +124,8 @@ Se um pacote muda de transportadora pelo caminho e a primeira nomeia a que fica 
 - [Lidl Portugal: Disponibilidade de produto](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/disponibilidade-produto) – artigos de ação, período determinado
 - [Lidl Portugal: Promoções em vigor](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/Onde-posso-encontrar-as-promo%C3%A7%C3%B5es-em-vigor) – newsletter, Lidl Plus, folhetos
 - [Lidl Portugal: Posso reservar um artigo de campanha?](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/Posso-reservar-um-artigo-de-campanha) – reserva indisponível, telefone, Messenger, horário; rede fixa, LiA (lido a 18/11/2026)
-- [Lidl Portugal: Comprei um artigo nas vossas lojas, mas não funciona](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/Comprei-um-artigo-nas-vossas-Lojas-mas-nao-funciona-corretamente-o-que-devo-fazer) – trocas e devoluções em loja, Garantias
+- [Lidl Portugal: O meu produto tem defeito ou não funciona](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/garantias) – trocas e devoluções em loja até 30 dias, com talão; reparação pela LiA
+- [Lidl Portugal: Como ativar a garantia de um artigo?](https://apoio-ao-cliente.lidl.pt/SelfServicePT/s/article/Como-ativar-a-garantia-de-um-artigo) – formulário online, opção «Garantias»
 - [Lidl Espanha: Posso comprar alimentação em lidl.es?](https://atencion-al-cliente.lidl.es/SelfServiceES/s/article/Puedo-comprar-art%C3%ADculos-de-alimentaci%C3%B3n-en-lidl-es) – só bazar
 - [Lidl Espanha: Termos e condições de compra](https://www.lidl.es/c/terminos-y-condiciones-de-compra/s10076455) – envio grátis com conta, moradas, zona de entrega, prazos, cacifo, ponto de recolha (10 dias), Formentera, 48 horas, garantia, 14 mais 16 dias
 - [Lidl Espanha: Quem entrega a minha encomenda?](https://atencion-al-cliente.lidl.es/SelfServiceES/s/article/Qui%C3%A9n-entregar%C3%A1-mi-pedido) – SEUR, GLS, Rhenus, condições de entrega de cada uma (lido a 18/11/2026)

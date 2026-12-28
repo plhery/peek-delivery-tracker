@@ -12,17 +12,17 @@ declare
   parcel public.packages;
 begin
   -- An order holds a title and a note, and no parcel.
-  kept := public.create_account_order(owner, '  Shoes  ', ' Size 42 ');
+  kept := public.keep_account_order(owner, '  Shoes  ', ' Size 42 ');
   if kept.label <> 'Shoes' or kept.note <> 'Size 42' or exists (select from public.packages where user_id = owner) then
     raise exception 'The order was not kept as it was given';
   end if;
   begin
-    perform public.create_account_order(owner, '   ');
+    perform public.keep_account_order(owner, '   ');
     raise exception 'An order without a title was kept';
   exception when sqlstate '22023' then null;
   end;
   begin
-    perform public.create_account_order('19000000-0000-0000-0000-000000000072', 'Guest order');
+    perform public.keep_account_order('19000000-0000-0000-0000-000000000072', 'Guest order');
     raise exception 'A guest account kept an order';
   exception when sqlstate '42501' then null;
   end;
@@ -54,7 +54,7 @@ begin
   end if;
 
   -- A title given with the number names the parcel.
-  kept := public.create_account_order(owner, 'Lamp');
+  kept := public.keep_account_order(owner, 'Lamp');
   parcel := public.add_account_order_number(owner, kept.id, 'XD000000000023', 'Desk lamp', 'xdp', null, 'AB1 2CD');
   if parcel.label <> 'Desk lamp' then raise exception 'The title given with the number was not kept'; end if;
 
@@ -78,9 +78,9 @@ declare
   owner constant uuid := '19000000-0000-0000-0000-000000000073';
   kept public.parcel_orders;
 begin
-  kept := public.create_account_order(owner, 'Last one');
+  kept := public.keep_account_order(owner, 'Last one');
   begin
-    perform public.create_account_order(owner, 'One too many');
+    perform public.keep_account_order(owner, 'One too many');
     raise exception 'An order went past the parcel limit';
   exception when sqlstate 'P0001' then null;
   end;
@@ -158,8 +158,7 @@ do $$
 begin
   if has_table_privilege('anon', 'public.parcel_orders', 'SELECT')
       or has_table_privilege('authenticated', 'public.parcel_orders', 'SELECT')
-      or has_function_privilege('authenticated', 'public.create_account_order(uuid,text,text)', 'EXECUTE')
-      or has_function_privilege('anon', 'public.create_account_order(uuid,text,text)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.keep_account_order(uuid,text,text,text,date,text,boolean,text)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')
       or has_function_privilege('anon', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')
       or not has_function_privilege('service_role', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')

@@ -29,7 +29,7 @@ import type { ShopRules } from './rules';
 
 /** Updates a reading keeps, the newest. */
 export const MOST_SHOP_UPDATES = 50;
-/** How old a reading may be when it arrives: an app that read offline posts it on its next connection. */
+/** How far a reading's time may be from the server's: an app sends one as soon as it has read the page. */
 const OLDEST_READING_MS = 24 * 60 * 60 * 1000;
 const LATEST_READING_MS = 5 * 60 * 1000;
 const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 'accepted', 'in_transit', 'out_for_delivery',

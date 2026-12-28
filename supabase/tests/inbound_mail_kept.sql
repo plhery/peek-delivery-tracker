@@ -39,8 +39,8 @@ declare
   email constant text := encode(convert_to(E'From: shop@example.test\r\nSubject: Shipped\r\n\r\nTracking: 1Z999AA10123456784', 'UTF8'), 'base64');
   invalid text;
 begin
-  perform public.open_inbound_mailbox(one, 'ffffffffffffffff');
-  perform public.open_inbound_mailbox(two, 'gggggggggggggggg');
+  perform public.open_inbound_mailbox(one, 'ffffffffffffffff', true);
+  perform public.open_inbound_mailbox(two, 'gggggggggggggggg', true);
   if not public.keep_inbound_mail(one, email) or not public.keep_inbound_mail(one, email) or not public.keep_inbound_mail(two, email) then
     raise exception 'An email to an address was not kept';
   end if;

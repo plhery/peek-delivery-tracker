@@ -59,14 +59,14 @@ begin
   update public.packages set seen_at = now() where id = named;
 
   -- An address starts with the notification on, and its renewal keeps the choice.
-  mailbox := public.open_inbound_mailbox(alex, 'ffffffffffffffff');
+  mailbox := public.open_inbound_mailbox(alex, 'ffffffffffffffff', true);
   if (mailbox->>'notify_added')::boolean is not true then raise exception 'A new address starts silent: %', mailbox; end if;
   mailbox := public.set_inbound_mailbox_notify(alex, false);
   if (mailbox->>'notify_added')::boolean or mailbox->>'token' <> 'ffffffffffffffff'
       or (public.inbound_mailbox(alex)->>'notify_added')::boolean then
     raise exception 'The notification was not switched off: %', mailbox;
   end if;
-  mailbox := public.open_inbound_mailbox(alex, 'gggggggggggggggg');
+  mailbox := public.open_inbound_mailbox(alex, 'gggggggggggggggg', true);
   if (mailbox->>'notify_added')::boolean then
     raise exception 'A renewed address switched the notification back on: %', mailbox;
   end if;

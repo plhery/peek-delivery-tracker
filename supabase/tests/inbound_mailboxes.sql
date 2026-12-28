@@ -10,7 +10,7 @@ declare
 begin
   foreach role_name in array array['anon', 'authenticated'] loop
     foreach function_name in array array[
-      'public.inbound_mailbox(uuid)', 'public.open_inbound_mailbox(uuid,text)', 'public.close_inbound_mailbox(uuid)',
+      'public.inbound_mailbox(uuid)', 'public.open_inbound_mailbox(uuid,text,boolean)', 'public.close_inbound_mailbox(uuid)',
       'public.inbound_mailbox_owner(text)', 'public.claim_inbound_mail(uuid,integer,integer)',
       'public.claim_received_inbound_mail(uuid,integer)',
       'public.record_inbound_mail(uuid,text,integer,text,text,text)'
@@ -36,17 +36,17 @@ declare
   claim jsonb;
 begin
   if public.inbound_mailbox(one) is not null then raise exception 'An account starts without an address'; end if;
-  mailbox := public.open_inbound_mailbox(one, 'aaaaaaaaaaaaaaaa');
+  mailbox := public.open_inbound_mailbox(one, 'aaaaaaaaaaaaaaaa', true);
   if mailbox->>'token' <> 'aaaaaaaaaaaaaaaa' or (mailbox->>'used_today')::int <> 0 then
     raise exception 'The address was not opened: %', mailbox;
   end if;
   begin
-    perform public.open_inbound_mailbox(two, 'aaaaaaaaaaaaaaaa');
+    perform public.open_inbound_mailbox(two, 'aaaaaaaaaaaaaaaa', true);
     raise exception 'Two accounts got the same token';
   exception when unique_violation then null;
   end;
   begin
-    perform public.open_inbound_mailbox(two, 'NOT-A-TOKEN');
+    perform public.open_inbound_mailbox(two, 'NOT-A-TOKEN', true);
     raise exception 'A malformed token was taken';
   exception when invalid_parameter_value then null;
   end;
@@ -83,7 +83,7 @@ begin
   if mailbox->>'token' is distinct from 'aaaaaaaaaaaaaaaa' then raise exception 'Setup replaced the address'; end if;
 
   -- A new address drops the old one and keeps the day's count.
-  mailbox := public.open_inbound_mailbox(one, 'cccccccccccccccc');
+  mailbox := public.open_inbound_mailbox(one, 'cccccccccccccccc', true);
   if (mailbox->>'used_today')::int <> 2 or mailbox->>'last_result' is not null then
     raise exception 'A new address must keep the count and forget the last email: %', mailbox;
   end if;
@@ -92,7 +92,7 @@ begin
   end if;
 
   -- Every address shares the hour's allowance.
-  perform public.open_inbound_mailbox(two, 'dddddddddddddddd');
+  perform public.open_inbound_mailbox(two, 'dddddddddddddddd', true);
   claim := public.claim_inbound_mail(two, 5, 2);
   if (claim->>'allowed')::boolean or claim->>'scope' <> 'overall' then
     raise exception 'The hourly allowance was not enforced: %', claim;
@@ -125,7 +125,7 @@ begin
     raise exception 'A closed address must name nobody';
   end if;
   -- Turning the setting off and on again gives no new allowance.
-  mailbox := public.open_inbound_mailbox(one, 'eeeeeeeeeeeeeeee');
+  mailbox := public.open_inbound_mailbox(one, 'eeeeeeeeeeeeeeee', true);
   if (mailbox->>'used_today')::int <> 2 or (public.claim_inbound_mail(one, 2, 100)->>'allowed')::boolean then
     raise exception 'Turning the address off and on reset the day''s count: %', mailbox;
   end if;

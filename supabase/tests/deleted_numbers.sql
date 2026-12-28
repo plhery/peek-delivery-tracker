@@ -95,7 +95,7 @@ begin
   end if;
 
   -- An email that only named a deleted number is recorded as such.
-  perform public.open_inbound_mailbox(one, 'hhhhhhhhhhhhhhhh');
+  perform public.open_inbound_mailbox(one, 'hhhhhhhhhhhhhhhh', true);
   perform public.record_inbound_mail(one, 'deleted', 0, null, null, 'Example Shop');
   if public.inbound_mailbox(one)->>'last_result' <> 'deleted' or public.inbound_mailbox(one)->'recent'->0->>'result' <> 'deleted' then
     raise exception 'An email that named a deleted number was not recorded as deleted: %', public.inbound_mailbox(one);

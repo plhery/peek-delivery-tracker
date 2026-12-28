@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useModalDialog, useQuestionDialog } from './modal';
+import { useModalDialog, useQuestionDialog, useSheetDialog } from './modal';
 
 function Sheet() {
   const dialog = useModalDialog<HTMLDivElement>(true, vi.fn());
@@ -115,5 +115,53 @@ describe('useQuestionDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(document.querySelector('dialog')).toBeNull();
     expect(forget).toHaveFocus();
+  });
+});
+
+describe('useSheetDialog', () => {
+  function Opener() {
+    const [open, setOpen] = useState(false);
+    return <><button type="button" onClick={() => setOpen(true)}>Settings</button>{open && <Settings onClose={() => setOpen(false)} />}</>;
+  }
+  function Settings({ onClose }: { onClose: () => void }) {
+    const [dialog, dismiss] = useSheetDialog<HTMLDivElement>(true, onClose);
+    return createPortal(<div className="sheet-backdrop" data-testid="backdrop" onClick={dismiss}>
+      <div ref={dialog} role="dialog" aria-label="Settings" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
+        <button type="button" onClick={dismiss}>Done</button>
+      </div>
+    </div>, document.body);
+  }
+
+  it('stays when the second press of a double click falls on its backdrop, and closes on any other', () => {
+    let now = 1_000;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now);
+    const place = vi.spyOn(HTMLButtonElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(300, 10, 40, 40));
+    const press = (after: number, clientX: number, detail = 1) => {
+      now += after;
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY: 20, detail });
+      Object.defineProperty(click, 'timeStamp', { value: now });
+      fireEvent(screen.getByTestId('backdrop'), click);
+      return screen.queryByRole('dialog', { name: 'Settings' }) !== null;
+    };
+    const open = () => {
+      const button = screen.getByRole('button', { name: 'Settings' });
+      button.focus();
+      fireEvent.click(button);
+    };
+    render(<Opener />);
+    open();
+    // Where the button stands, or counted as a second press by the browser.
+    expect(press(200, 320)).toBe(true);
+    expect(press(100, 20, 2)).toBe(true);
+    // Later, the same place closes it.
+    expect(press(400, 320)).toBe(false);
+    // Beside it, at once.
+    open();
+    expect(press(50, 20)).toBe(false);
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    clock.mockRestore();
+    place.mockRestore();
   });
 });

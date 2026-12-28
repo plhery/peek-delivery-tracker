@@ -404,6 +404,18 @@ describe("a note's photo, full screen", () => {
     expect(calls.removeFile).not.toHaveBeenCalled();
   });
 
+  it('leaves aside the second press of a double click on the photo, wherever it falls on the viewer', async () => {
+    const user = userEvent.setup();
+    setup({ text: 'Door code', files: [photo('one')] });
+    await user.click(screen.getByRole('button', { name: 'Photo' }));
+    const beside = screen.getByRole('dialog', { name: 'Box' }).querySelector('.note-viewer__picture')!;
+    fireEvent.click(beside, { detail: 2 });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }), { detail: 2 });
+    expect(screen.getByRole('dialog', { name: 'Box' })).toBeVisible();
+    fireEvent.click(beside, { detail: 1 });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('reads the parcel again for a photo whose address has expired', async () => {
     const user = userEvent.setup();
     const calls = setup({

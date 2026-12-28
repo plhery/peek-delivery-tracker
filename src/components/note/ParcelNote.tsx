@@ -449,6 +449,10 @@ function NoteFileViewer({ file, onClose, onRemove }: { file: NoteFile; onClose: 
 
   return createPortal(
     <div ref={dialog} className="note-viewer" role="dialog" aria-modal="true" aria-labelledby={title} tabIndex={-1}
+      onClickCapture={(event) => {
+        // The second press of a double click on the photo's button falls on the viewer, and presses nothing there.
+        if (event.detail > 1) { event.preventDefault(); event.stopPropagation(); }
+      }}
       onClick={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()} onPointerUp={(event) => event.stopPropagation()}>
       <div className="note-viewer__top">
         <button ref={close} type="button" className="note-viewer__close" aria-label={t('common.close')} onClick={onClose}><Icon name="close" /></button>

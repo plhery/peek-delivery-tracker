@@ -86,6 +86,30 @@ function focusableElements(modal: HTMLElement): HTMLElement[] {
   });
 }
 
+/** As long as a double click may take. */
+const SECOND_PRESS_MS = 500;
+
+/**
+ * The second press of a double click on what opened a sheet falls on the sheet's backdrop, and closes nothing: one the
+ * browser counts as a second, or one where `opener` stands. Returns what ends it.
+ */
+function leaveSecondPress(modal: HTMLElement, opener: HTMLElement | null): () => void {
+  const backdrop = modal.closest<HTMLElement>('.sheet-backdrop');
+  const opened = performance.now();
+  const leave = (event: globalThis.MouseEvent) => {
+    if (event.target !== backdrop || event.timeStamp - opened > SECOND_PRESS_MS) return;
+    const place = opener?.getBoundingClientRect();
+    if (event.detail > 1 || (place && event.clientX >= place.left && event.clientX <= place.right
+      && event.clientY >= place.top && event.clientY <= place.bottom)) event.stopPropagation();
+  };
+  backdrop?.addEventListener('mousedown', leave);
+  backdrop?.addEventListener('click', leave);
+  return () => {
+    backdrop?.removeEventListener('mousedown', leave);
+    backdrop?.removeEventListener('click', leave);
+  };
+}
+
 let unlockBackground: (() => void) | null = null;
 
 /** Shared modal behavior for portal-rendered dialogs. */
@@ -181,7 +205,9 @@ export function useModalDialog<T extends HTMLElement>(
     };
     document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('focusin', onFocus);
+    const pressesLeft = leaveSecondPress(modal, returnFocus);
     return () => {
+      pressesLeft();
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('focusin', onFocus);
       const wasTopmost = modals.at(-1) === entry;

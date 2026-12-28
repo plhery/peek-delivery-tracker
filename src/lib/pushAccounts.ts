@@ -22,12 +22,16 @@ function stored<T>(work: (storage: Storage) => T, otherwise: T): T {
  */
 const SENT = 'deliveryTrackerPushLocale:';
 
+/** An account another one replaced here, until it is taken off: by the time the server can be asked, nobody may be signed in. */
+const REPLACED = 'deliveryTrackerPushReplaced:';
+
 export function wasSent(userId: string, endpoint: string, locale: Locale): boolean {
   return stored((storage) => storage.getItem(SENT + userId) === `${locale} ${endpoint}`, false);
 }
 
 export function noteSent(userId: string, sent: { endpoint?: string; locale: Locale } | null): void {
   stored((storage) => {
+    storage.removeItem(REPLACED + userId);
     if (sent?.endpoint) storage.setItem(SENT + userId, `${sent.locale} ${sent.endpoint}`);
     else storage.removeItem(SENT + userId);
   }, undefined);
@@ -85,27 +89,32 @@ export const accountsLeft = (): Promise<void> => leaving;
  * only this browser and the server know. The alerts this browser turned on for parcel links keep that address. Those on
  * parcels the account kept since go on too while nobody else signs in, if its own notifications never came here.
  * Turning alerts off and signing out in Settings tell the server themselves and leave no note. An account that can't
- * be taken off now keeps its note, for the next time the page learns who is signed in, and so does one that had only
- * such alerts, for when another account signs in.
+ * be taken off now keeps its note, for the next time the page learns who is signed in, and so does one whose
+ * notifications weren't on here, for when another account signs in.
  */
 export function leaveOtherAccounts(signedIn: () => string | null): Promise<void> {
   leaving = leaving.then(async () => {
     for (const { userId, endpoint } of notedAccounts()) {
       const now = signedIn();
-      if (userId === now) continue;
+      if (userId === now) {
+        stored((storage) => storage.removeItem(REPLACED + userId), undefined);
+        continue;
+      }
+      if (now !== null) stored((storage) => storage.setItem(REPLACED + userId, endpoint), undefined);
+      const replaced = now !== null || stored((storage) => storage.getItem(REPLACED + userId) !== null, false);
       // The answer may never be read, as when the page is left: the account's next start here asks how it stands.
       noteRenewalCheck(userId, null);
       try {
         const response = await authenticatedFetch('/api/public/push/subscriptions', undefined, {
           method: 'DELETE',
-          body: JSON.stringify({ userId, endpoint, replaced: now !== null }),
+          body: JSON.stringify({ userId, endpoint, replaced }),
           // Sent though the page is left right after, as to sign in with a provider.
           keepalive: true,
         });
         if (!response.ok) continue;
         const { had } = await response.json() as ApiLeavePushSubscriptionResponse;
         if (had) stored((storage) => storage.setItem(LEFT + userId, endpoint), undefined);
-        if (had || now !== null) noteSent(userId, null);
+        if (had || replaced) noteSent(userId, null);
       } catch { /* The next account is still taken off; this one at the page's next turn. */ }
     }
   });

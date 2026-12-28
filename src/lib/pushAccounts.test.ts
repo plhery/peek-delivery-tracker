@@ -52,6 +52,22 @@ it('has nothing to bring back for an account without notifications here, and tel
   expect(sentEndpoint('user-1')).toBeNull();
 });
 
+it('says an account was replaced also once nobody is signed in any more, unless it was itself signed in since', async () => {
+  const failed = async () => answer({ error: 'Unavailable' }, 503);
+  vi.mocked(fetch).mockImplementationOnce(failed).mockImplementation(async () => answer({ had: false }));
+  await leaveOtherAccounts(() => 'user-2');
+  await leaveOtherAccounts(() => null);
+  expect(requests()).toEqual([leaving('user-1', ENDPOINT, true), leaving('user-1', ENDPOINT, true)]);
+  expect(sentEndpoint('user-1')).toBeNull();
+
+  noteSent('user-1', { endpoint: ENDPOINT, locale: 'fr' });
+  vi.mocked(fetch).mockClear().mockImplementationOnce(failed);
+  await leaveOtherAccounts(() => 'user-2');
+  await leaveOtherAccounts(() => 'user-1');
+  await leaveOtherAccounts(() => null);
+  expect(requests()).toEqual([leaving('user-1', ENDPOINT, true), leaving('user-1')]);
+});
+
 it.each([
   ['the network is away', () => Promise.reject(new TypeError('Failed to fetch'))],
   ['the server refuses', async () => answer({ error: 'Too many requests' }, 429)],

@@ -11,7 +11,7 @@ function apart(left: number, right: number): boolean {
 }
 
 /**
- * Spreads the checks a carrier's own pacing deferred (`self_paced`: Correios's reads in ten minutes, Poste Italiane's
+ * Spreads the checks a carrier's own pacing deferred (`self_paced`: Correios's few reads in ten minutes, Poste Italiane's
  * searches an hour). Those of one busy minute would all come back when the carrier's next read frees up, where the
  * first takes it and the others are deferred again, and keep meeting there in later hours. Each comes back at a turn
  * of its own instead, a run apart from the others' minutes of the hour, and keeps that minute in later hours

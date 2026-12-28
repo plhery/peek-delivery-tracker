@@ -1529,7 +1529,7 @@ or a carrier's tracking that does not know the item or withholds its scans (`tra
 is `no_history` rather than `indeterminate`, as routing and health monitoring count it, and a carrier's status alone that
 the check set aside is `summary_only`. A step that hands the parcel to
 the group's unit abroad (DPD Germany placing it in France) is `handed_off`, and one our own pacing refused before any
-request (`reason` `self_paced`, Correios's seven reads in ten minutes) is `paced`, so `rate_limited` is the carrier's
+request (`reason` `self_paced`, Correios's few reads in ten minutes) is `paced`, so `rate_limited` is the carrier's
 own refusal. The dashboard's failure panels leave these answers out.
 
 | Series | Answers |

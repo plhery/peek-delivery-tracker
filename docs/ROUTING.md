@@ -586,7 +586,7 @@ minutes at least and 15 at most, as they leave USPS during a
 rest (below), and an answer meanwhile does not end that rest.
 
 A lookup our own pacing refuses before any request (`reason: 'self_paced'`: Poste Italiane's
-searches an hour or its pause after a CAPTCHA, Correios's reads in ten minutes through its
+searches an hour or its pause after a CAPTCHA, Correios's few reads in ten minutes through its
 browser, a DHL Express key's turn, USPS's pause while
 both its routes meet its outage page) is no failure and no 429 of the carrier's. For the
 parcel's own carrier, the check is deferred, with no provider asked meanwhile, and ends `skipped`.
@@ -628,8 +628,9 @@ reads it again: a refusal rests it again, and an answer ends the spell. A server
 count (`src/server/carrierRests.ts`). Royal Mail's rest after a 429 that names a wait (above) defers its parcels'
 scheduled checks the same way.
 
-Correios reads seven lookups in any ten minutes through its browser, and our pacing refuses the
-ones past them. A scheduled run that took every Correios parcel due would see all but the first
+Correios reads only a few lookups in ten minutes through its browser
+([README](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/correios-br/README.md)), and our
+pacing refuses the ones past them. A scheduled run that took every Correios parcel due would see all but the first
 few refused and each come back at its turn, asking the carrier twice as often as it reads. So once
 a Correios lookup is refused, whoever asked for the check, scheduled runs leave its parcels for a rest:
 

@@ -1,4 +1,4 @@
-// A carrier that reads only so many lookups in a while (Correios's seven browser reads in ten minutes) rests after a
+// A carrier that reads only so many lookups in a while (Correios's few browser reads in ten minutes) rests after a
 // refusal: our own pacing's until its reads free up, the carrier's own for a minute at least, then one parcel a run for an hour.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChallengeError, RateLimitedError, TransportError } from 'universal-parcel-scraper';
@@ -11,7 +11,7 @@ afterEach(() => vi.restoreAllMocks());
 
 const start = Date.parse('2026-09-10T12:00:00Z');
 const minutes = (count: number) => count * 60_000;
-const paced = (wait?: number) => new RateLimitedError('Correios', wait, 'Seven reads in ten minutes', { reason: 'self_paced' });
+const paced = (wait?: number) => new RateLimitedError('Correios', wait, 'No read free yet', { reason: 'self_paced' });
 /** How many of `count` parcels of the carrier a run at `now` takes. */
 const taken = (limits: CarrierLimits, now: number, count = 3, carrier = 'correios-br') => {
   const admits = limits.forRun(now);

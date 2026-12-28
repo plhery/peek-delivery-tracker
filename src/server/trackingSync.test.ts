@@ -5818,7 +5818,7 @@ describe('TrackingSyncService', () => {
     let refuse = true;
     const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
       if (carrier === 'correios-br' && refuse) {
-        throw ours ? new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' })
+        throw ours ? new RateLimitedError('Correios', 5 * 60_000, 'No read free yet', { reason: 'self_paced' })
           : new RateLimitedError('Correios', 5 * 60_000);
       }
       return { status: 'in_transit' };
@@ -6191,7 +6191,7 @@ describe('TrackingSyncService', () => {
       parcel('left', 'correios-br', '07:00:00', lookup), parcel('late', 'swiss-post', '09:40:00', lookup)]);
     let refuse = false;
     const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
-      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' });
+      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 5 * 60_000, 'No read free yet', { reason: 'self_paced' });
       return { status: 'in_transit' };
     });
     const backlog = vi.spyOn(metrics, 'recordScheduledBacklog');
@@ -6233,7 +6233,7 @@ describe('TrackingSyncService', () => {
   it('holds against the runs a wait its carrier\'s limits had no part in, and any unfollowed lookup\'s', async () => {
     // A day of its own: the rest is the server's, kept across runs. Correios rests until 10:05.
     const now = new Date('2025-03-11T10:00:00Z');
-    carrierLimits.noteLookup('correios-br', new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' }), now.getTime());
+    carrierLimits.noteLookup('correios-br', new RateLimitedError('Correios', 5 * 60_000, 'No read free yet', { reason: 'self_paced' }), now.getTime());
     const lookup = (id: string, checked: string, extra: JsonObject = {}): JsonObject => ({ id, user_id: null, one_off: true, carrier: 'correios-br',
       current_stage: 'in_transit', tracking_number: `QB${id.length}82039171BR`, sync_status: 'ok', last_synced_at: `2025-03-11T${checked}Z`, ...extra });
     const client = fakeClient([]);

@@ -157,7 +157,7 @@ describe('prometheus carrier metrics', () => {
   });
 
   it('counts a lookup our own pacing refused as paced, apart from the carrier\'s own refusals', async () => {
-    const paced = new RateLimitedError('Correios', 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' });
+    const paced = new RateLimitedError('Correios', 60_000, 'No read free yet', { reason: 'self_paced' });
     const step = { carrier: 'correios-br', step: 'trawl', attempt: 1, outcome: 'rate_limited', errorType: 'RateLimitedError',
       durationMs: 2, fallbackFrom: null, fallbackReason: null, fallbackErrorType: null } as const;
     metrics.prometheusStepRecorder.step({ ...step, error: paced });

@@ -3,7 +3,7 @@ import { logOperationalEvent } from './observability';
 import { carrierErrorReason, selfPacedRefusal } from './trackingFailure';
 
 /**
- * Carriers that read only so many lookups in a while: Correios's browser reads seven in any ten minutes and refuses the
+ * Carriers that read only so many lookups in a while: Correios's browser reads a few in ten minutes and refuses the
  * ones past them itself, before any request (`self_paced`); Correios answers too many with its own 429 or a challenge.
  */
 const LIMITED_CARRIERS: ReadonlySet<string> = new Set(['correios-br']);

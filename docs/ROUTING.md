@@ -189,8 +189,7 @@ through the same proxy host with another login, as the datacenter pool's, is not
      tracking (UPS, FedEx and La Poste among them). It answers over HTTP, but reads the
      carrier while the check waits unless it already holds the parcel, and goes on reading
      after the call ends. A check someone waits for, with other providers left to ask,
-     leaves it after 15 s, asks them, and asks it again when none of them had progress: its
-     answer is there by then, or it is waited for until its read ends. The Add preflight and
+     leaves it after 15 s and asks them; the next check has what it read. The Add preflight and
      discovery for a number with no carrier don't ask it.
    - Exception: checksum-valid China Post `C…CN` and `L…CN` numbers try 17TRACK first,
      because it returns much richer history for them (see
@@ -231,8 +230,7 @@ direct lookup follows the normal provider fallback route (see its
 
 In one check, every eligible universal provider is tried once, stopping at the first
 usable answer with movement if the parcel already has some. Ordertracker left while it
-reads the carriers (Source order) is the one asked twice, within its one budget. Left
-again, or not asked again because the check ran out of time, it keeps no failure and no
+reads the carriers (Source order) keeps no failure and no
 rest, and with no other answer the parcel is checked again 15 minutes later. Budgets per provider: 50 s
 for Ordertracker (up to 45 s
 before it says it has nothing), 30 s for the others, plus 5 s transport allowance each.
@@ -1977,9 +1975,7 @@ which parcel the carrier answered for. A link shows it only where it shows the p
   alone gets its budget once more for this wait); then it moves on
   to the next provider and records no cooldown, and with no other answer checks again
   15 minutes later. A cooldown is waited for only when it ends within 6 s (twice at most);
-  otherwise the check records it and moves on. The second ask of Ordertracker left while
-  it reads takes a lease of its own, counts in its hourly limit, and needs only the rest
-  of its read as budget;
+  otherwise the check records it and moves on;
 - an hourly limit per provider, stated with each lease
   ([providerPolicy.ts](../src/server/providerPolicy.ts)): Ship24's and 17TRACK's the highest,
   Ordertracker's and the other browser-service providers' by what their reads cost, none for UPU. The allowance fills at that rate and holds half an hour of
@@ -2029,7 +2025,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `provider_failed` | A provider failed for a parcel: `category` `rate_limited` needs less traffic, `schema` parser work, `invalid_input` a number the source refuses |
 | `provider_blocked` | A provider refuses this server whatever it is asked, and rests 30 minutes (Shared provider protection). A Sentry event when the block is found still in place after its pause: a first block only finds numbers the provider tracked, whose parcels keep that answer |
 | `provider_limited` | A provider had been sent its lookups for the hour (Shared provider protection), and the check asked the next one |
-| `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers and came back, or the next check does |
+| `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers, and the next check asks it again |
 | `paced_deferred` | Our own pacing refused the parcel's carrier (`self_paced`) and the check waits for its next search |
 | `paced_fallback` | Our own pacing refused the carrier of a parcel nothing has answered for an hour, or, without an account, whose checks it has deferred for an hour, and the check asks the providers meanwhile |
 | `carrier_rested` | A scheduled check left USPS resting after a spell of refusals, or Royal Mail after a 429 that names a wait: the parcel's own check waits for the rest's end, asking no provider (Rate limits, under When a source fails) |

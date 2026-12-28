@@ -2966,23 +2966,18 @@ export class TrackingRouter {
     const paused = new Set<UniversalSource>();
     const pausing = (source: UniversalSource) => paused.has(source)
       || (state.failures[source]?.kind === 'rate_limited' && millis(state.failures[source]?.retry_at) > now().getTime());
-    // Providers left while they read the carriers for the number, and when their read ends on the monotonic clock:
-    // the check asks the next providers meanwhile and comes back for the answer.
-    const reading = new Map<UniversalSource, number>();
     // `patient`: asked for as long as the provider's patience, because others are left to ask and it reads on after
-    // the call. `again`: the second ask of a provider left reading.
-    const universal = async (source: UniversalSource, visit?: 'patient' | 'again'): Promise<RoutedResult | null> => {
+    // the call.
+    const universal = async (source: UniversalSource, patient = false): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (late) return null;
       // Node's AbortSignal.timeout requires integer milliseconds.
       const remaining = Math.floor(universalDeadline - performance.now());
-      if ((visit !== 'again' && attemptedUniversal.has(source)) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
+      if (attemptedUniversal.has(source) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
         || (scheduled && awaitsInput(source)) || ((sparse || slowNaming) && attempts > 0) || namingRests) return null;
       if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
       if (besideLabel && attempts >= LABEL_ROUND.length) return null;
       attemptedUniversal.add(source);
-      // Asked now: what is recorded for it is what this ask finds.
-      if (visit === 'again') heldUntil.delete(source);
       const prefetched = prefetchedUniversal.get(source) ?? this.options.takePrefetchedUniversal?.(source, universalNumber, providerPostcode);
       if (prefetched) {
         const result = dueOnly(normalizeCarrierResult(prefetched));
@@ -3007,11 +3002,8 @@ export class TrackingRouter {
         const pause = this.options.wait ?? ((ms, abort) => sleep(ms, undefined, { signal: abort }));
         const since = performance.now();
         let waited = 0;
-        // A wait is taken only when the call still keeps its full lookup budget after it: for a second ask, the
-        // rest of the provider's read.
-        const needed = visit === 'again'
-          ? Math.min(universalSourceBudget(source), Math.max(0, (reading.get(source) ?? 0) - performance.now()) + 5_000)
-          : universalSourceBudget(source);
+        // A wait is taken only when the call still keeps its full lookup budget after it.
+        const needed = universalSourceBudget(source);
         const keepsBudget = (ms: number) =>
           universalDeadline - Math.max(performance.now(), since + waited) - Math.max(0, ms) - 5_000 >= needed;
         let lease = await acquire();
@@ -3073,7 +3065,7 @@ export class TrackingRouter {
       let pending = false;
       try {
         const answer = await (reused ?? this.options.universal(source, universalNumber,
-          Math.max(1, Math.min(visit === 'patient' ? universalSourcePatience(source) : universalSourceBudget(source),
+          Math.max(1, Math.min(patient ? universalSourcePatience(source) : universalSourceBudget(source),
             Math.floor(universalDeadline - performance.now()) - 5_000)), providerPostcode, zone, askedCarrier));
         answered = true;
         const result = dueOnly(normalizeCarrierResult(answer));
@@ -3098,13 +3090,12 @@ export class TrackingRouter {
         // A provider that refuses this server is asked less for a while (providerPolicy.ts).
         if (token !== null) providerRefused(source, caught);
         pending = carrierErrorReason(caught) === 'lookup_pending';
-        // The provider reads the carriers on after the call (Ordertracker) and has its answer for the next ask: it
-        // keeps no failure and no rest. The check comes back after the other providers, or the next check does.
+        // The provider reads the carriers on after the call (Ordertracker) and has its answer for the next check: it
+        // keeps no failure and no rest.
         const readsFor = stillReadingMs(caught);
         if (readsFor !== undefined) {
           left = true;
           report('provider_reading', source);
-          if (visit === 'patient') reading.set(source, performance.now() + readsFor);
           heldUntil.set(source, now().getTime() + readsFor);
           return null;
         }
@@ -3168,12 +3159,10 @@ export class TrackingRouter {
     let selected: { value: RoutedResult; source: UniversalSource } | undefined;
     // The most scans a provider held beside the carrier's partial answer or label.
     let fullest = 0;
-    // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
-    // over, asks the providers after it, and comes back for its answer when none of them had progress.
-    const visits: Array<{ source: UniversalSource; again?: true }> = ordered.map((source) => ({ source }));
-    for (const [index, { source, again }] of visits.entries()) {
-      const visit = again ? 'again' : !scheduled && index < visits.length - 1 ? 'patient' : undefined;
-      const value = await universal(source, visit).catch((error: unknown) => {
+    for (const [index, source] of ordered.entries()) {
+      // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
+      // over, and asks the providers after it.
+      const value = await universal(source, !scheduled && index < ordered.length - 1).catch((error: unknown) => {
         // A later cooldown cannot erase an answer already available to preserve.
         if (thinAnswer && error instanceof RoutingDeferred) return null;
         throw error;

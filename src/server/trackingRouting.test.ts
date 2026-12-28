@@ -2995,33 +2995,20 @@ describe('persistent tracking routing', () => {
     const finished = (health: ReturnType<typeof setup>['health']) => health.finishTrackingProvider.mock.calls
       .filter(([source]) => source === 'Ordertracker').map(([, , kind]) => kind);
 
-    it('is left after its patience by a check someone waits for, and asked again when no other provider has progress', async () => {
+    it('is left after its patience by a check someone waits for, which asks the others and not it again', async () => {
       fixedPlan('Ordertracker', 'Ship24', '17TRACK');
       const { router, health, universal } = setup();
-      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24'))
-        .mockRejectedValueOnce(new NotFoundError('17TRACK')).mockResolvedValueOnce(history());
+      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24')).mockResolvedValueOnce(history());
       const result = await router.fetch(parcel(), false);
       expect(asked(universal)).toEqual([['Ordertracker', scraper.universalSourcePatience('Ordertracker')],
-        ['Ship24', scraper.universalSourceBudget('Ship24')], ['17TRACK', scraper.universalSourceBudget('17TRACK')],
-        ['Ordertracker', scraper.universalSourceBudget('Ordertracker')]]);
+        ['Ship24', scraper.universalSourceBudget('Ship24')], ['17TRACK', scraper.universalSourceBudget('17TRACK')]]);
       expect(scraper.universalSourcePatience('Ordertracker')).toBeLessThan(scraper.universalSourceBudget('Ordertracker'));
-      expect(result.result).toMatchObject({ tracking_provider: 'Ordertracker', routing: { preferred_provider: 'Ordertracker' } });
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
       expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ordertracker');
-      // Its first call ends without an answer: spaced, with no failure counted, no rest and no run of failures ended.
-      expect(finished(health)).toEqual(['unanswered', null]);
+      // Its call ends without an answer: spaced, with no failure counted, no rest and no run of failures ended.
+      expect(finished(health)).toEqual(['unanswered']);
       expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_reading', expect.objectContaining({ provider: 'Ordertracker' }));
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_failed', expect.objectContaining({ provider: 'Ordertracker' }));
-    });
-
-    it('is not asked again once another provider has the parcel', async () => {
-      fixedPlan('Ordertracker', 'Ship24', '17TRACK');
-      const { router, health, universal } = setup();
-      universal.mockRejectedValueOnce(reads()).mockResolvedValueOnce(history());
-      const result = await router.fetch(parcel(), false);
-      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'Ship24']);
-      expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
-      expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ordertracker');
-      expect(finished(health)).toEqual(['unanswered']);
     });
 
     it('keeps its whole budget when nobody waits for the check, and when no other provider is left to ask', async () => {
@@ -3037,36 +3024,19 @@ describe('persistent tracking routing', () => {
         ['Ordertracker', scraper.universalSourceBudget('Ordertracker')]]);
     });
 
-    it('brings the next check 15 minutes on when its read outlasts the check, and keeps no failure', async () => {
+    it('brings the next check 15 minutes on when nobody else has the parcel, and keeps no failure', async () => {
       fixedPlan('Ordertracker', 'Ship24');
       const { router, health, universal } = setup();
-      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24')).mockRejectedValueOnce(reads(20_000));
+      universal.mockRejectedValueOnce(reads()).mockRejectedValueOnce(new NotFoundError('Ship24'));
       const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
       expect(deferred).toBeInstanceOf(RoutingDeferred);
-      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'Ship24', 'Ordertracker']);
+      expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'Ship24']);
       const routing = (deferred as RoutingDeferred).routing;
       expect(routing.failures).not.toHaveProperty('Ordertracker');
       // Ship24's "not found" holds a day: the check comes back for what Ordertracker read.
       expect(routing.failures).toHaveProperty('Ship24');
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
-      expect(finished(health)).toEqual(['unanswered', 'unanswered']);
-    });
-
-    it('is asked again within what its read still takes, not its whole budget, when the check waits for its spacing', async () => {
-      fixedPlan('Ordertracker', 'Ship24');
-      const { router, health, universal, wait } = setup();
-      let elapsed = 0;
-      vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
-      universal.mockImplementationOnce(async () => { elapsed += 15_000; throw reads(); })
-        .mockImplementationOnce(async () => { elapsed += 45_000; throw new NotFoundError('Ship24'); })
-        .mockResolvedValueOnce(history());
-      // The second ask finds the provider spaced after its own first call: 45 s of the check are left, less than its budget.
-      let leases = 0;
-      health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'Ordertracker' && ++leases === 2
-        ? { token: null, retry_at: '2026-09-10T12:00:05Z', held: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
-      const result = await router.fetch(parcel(), false);
-      expect(wait).toHaveBeenCalledOnce();
-      expect(result.result).toMatchObject({ tracking_provider: 'Ordertracker' });
+      expect(finished(health)).toEqual(['unanswered']);
     });
   });
   it('takes an answer another check of the run already has without contacting the provider', async () => {

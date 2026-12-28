@@ -222,6 +222,11 @@ change, the latest migration that names it decides. So a migration applied befor
 release lets the scheduled run adopt it. A line can be added to a migration after it is
 applied: it is a comment.
 
+A new carrier's id goes before `'intl-post'` in `create_owned_package`, `change_owned_package_carrier` and the short list
+of `packages_carrier_check`, as the latest `register_carrier` migration does. The carriers that list does not name are in
+`private.is_known_carrier`: Postgres reads the whole text of a check at every write of its table, and a function's once a
+connection.
+
 The run's summary lists each change with the constraints and functions that enforce it and
 the migration that made it. The first run a release stops fails, which notifies; later runs
 stop at the same release and link to that first run, found by the gate step's name, which

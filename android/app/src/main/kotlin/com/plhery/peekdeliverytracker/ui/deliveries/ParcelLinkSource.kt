@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.compose.runtime.compositionLocalOf
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackMemory
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
@@ -94,6 +95,9 @@ interface ParcelLinkSource {
     /** `DeliveryAnalytics.shared.action(_:reason:)`: the action, and why or for which shop. */
     fun action(name: String, reason: String?) = action(name)
 
+    /** `DeliveryAnalytics.shared.action(_:_:)`: the action, and how it went. */
+    fun action(name: String, outcome: DeliveryAnalytics.Outcome?) = action(name)
+
     /** `ParcelFeedbackModel()`: the question under the parcel's history, as a page's. */
     fun feedbackModel(): ParcelFeedbackModel
 
@@ -151,6 +155,8 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
     override fun action(name: String) = container.analytics.action(name)
 
     override fun action(name: String, reason: String?) = container.analytics.action(name, reason = reason)
+
+    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?) = container.analytics.action(name, outcome)
 
     override fun feedbackModel() = ParcelFeedbackModel(
         scope = container.scope, memory = ParcelFeedbackMemory(container.defaults),

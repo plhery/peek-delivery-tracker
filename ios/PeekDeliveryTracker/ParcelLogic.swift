@@ -339,8 +339,9 @@ extension Parcel {
     }
 
     var currentStage: TrackingStage? { currentEvent?.stage }
-    /// Where a parcel waiting for collection waits, for its status line.
-    var pickupPlace: String? { currentStage == .readyForPickup ? PickupPoint(carrierData?.pickupPoint)?.name : nil }
+    /// Where a parcel waiting for collection waits: its page gives the point a card, its status line the name alone.
+    var waitingAt: PickupPoint? { currentStage == .readyForPickup ? PickupPoint(carrierData?.pickupPoint) : nil }
+    var pickupPlace: String? { waitingAt?.name }
     var hasCarrierUpdate: Bool { currentEvent.map { $0.stage != .pending } ?? false }
     var isUnannounced: Bool { !hasCarrierUpdate && syncStatus == .waiting }
     var isArchived: Bool { archivedAt != nil }

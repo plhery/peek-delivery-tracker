@@ -153,7 +153,6 @@ import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.sharedReturnLines
 import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.core.troubleNote
-import com.plhery.peekdeliverytracker.core.waitingAt
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -564,10 +563,10 @@ private fun Centered(top: Dp, bottom: Dp, content: @Composable () -> Unit) {
 
 /**
  * `shared(_:)`: the parcel, its card, a later read's failure, a gift's surprise or note, the keeping block, the quiet
- * parcel's note (B-S76), then 6 in its number, its import charges, its journal and the question under it ([feedback]),
- * which hears of a visit to the carrier's page. A gift on its way tells its hidden beginning once (`collapsingGiftRows`)
- * and hides its number, in lilac. It scrolls at most 560 wide in the middle, and a pull from its top reads the link
- * again, pulling the content down under the refresh control (B-G12).
+ * parcel's note (B-S76), the card of the point it waits at, then 6 in its number, its import charges, its journal and the
+ * question under it ([feedback]), which hears of a visit to the carrier's page. A gift on its way tells its hidden
+ * beginning once (`collapsingGiftRows`) and hides its number, in lilac. It scrolls at most 560 wide in the middle, and a
+ * pull from its top reads the link again, pulling the content down under the refresh control (B-G12).
  */
 @Composable
 private fun LinkShared(
@@ -717,6 +716,8 @@ private fun LinkShared(
                 ) {
                     ParcelQuietNote(parcel, tint, onHelp = { source.action("parcel-carrier-help") })
                 }
+                // Where it waits, when that point is open and a way there, as on its own page. A wrapped gift tells none.
+                if (!wrapped) PickupPoint(parcel, source::action, rememberLinkCopy(announce))
                 Column(Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     // The number and the carrier's own page would tell where a gift comes from.
                     if (!wrapped) SharedParcelNumber(source, parcel, response.parcel.numberHint, tint, announce) { feedback?.visited(it.name) }
@@ -1060,7 +1061,6 @@ private fun SharedParcelCard(
     CollectByCounted(parcel, named = true, source::action)
     val longWait = if (gift) null else localizer.parcelLongWait(parcel, now())
     LongWaitCounted(parcel, named = longWait != null, source::action)
-    val hours = if (parcel.waitingAt == null) null else pickupHours(parcel, source::action)
     ReturningCounted(parcel, source::action)
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()
@@ -1196,10 +1196,6 @@ private fun SharedParcelCard(
                             it, Modifier.checkSweep(check.sweeping).testTag(LINK_LONG_WAIT),
                             color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign,
                         )
-                    }
-                    // When the point it waits at is open, as on its own page.
-                    if (hours != null) {
-                        Text(hours, Modifier.testTag(LINK_PICKUP_HOURS), color = colors.label, style = type.footnote.sfLines(), textAlign = textAlign)
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     if (checkLine != null && check != ParcelCheck.Checking) {
@@ -1713,8 +1709,7 @@ private fun SharedImportCharges(charges: ImportChargesLine, asksForNumber: Boole
  * SharedParcelNumber (B-S47, B-G04, B-H03): the number as the link shows it. Hidden, "detail.trackingNumber" over the
  * masked number, read as one, and the carrier's search page, which takes a number typed in. Whole, each number, which
  * a long press selects, with its copy and its carriers' pages ([ShipmentNumbers]); a copy puts the number on the
- * clipboard as its carrier's site takes it with the success tap, and says so on its row for two seconds and, before
- * Android 13, whose system shows no copy, to TalkBack ([announce], [Device.confirmsCopies]). A carrier's page opened is
+ * clipboard as its carrier's site takes it ([rememberLinkCopy]), and says so on its row for two seconds. A carrier's page opened is
  * counted and told ([onVisit]). Not padded as the page's: its numbers reach the sheet's sides, a copy stays at its
  * number's line's end at every size, and its carriers' pages are 44 tall, with none of the page's 10 above and below,
  * their arrows silent to TalkBack.
@@ -1729,7 +1724,6 @@ private fun SharedParcelNumber(
     onVisit: (ParcelTrackingLink) -> Unit,
 ) {
     val language = LocalLanguage.current
-    val localizer = LocalLocalizer.current
     val identities = LocalCarrierIdentities.current ?: return
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -1749,18 +1743,14 @@ private fun SharedParcelNumber(
         return
     }
     if (parcel.trackingNumber.isEmpty()) return
-    val context = LocalContext.current
-    val haptics = rememberHaptics()
+    val copy = rememberLinkCopy(announce)
     val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf<String?>(null) }
     ShipmentNumbers(
         parcel, parcel.linksBesideTrouble(identities.catalog.trackingLinks(parcel, language)), tint, copied,
         onCopy = { entry: ParcelTrackingNumber ->
             source.action("parcel-copy-tracking")
-            val text = TrackingNumberCopy.text(entry.number, entry.carrier)
-            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(text, text))
-            haptics.success()
-            if (!Device.confirmsCopies) announce(localizer.text("detail.copied"))
+            copy(TrackingNumberCopy.text(entry.number, entry.carrier))
             copied = entry.number
             scope.launch {
                 delay(COPIED_MILLIS)
@@ -1770,6 +1760,22 @@ private fun SharedParcelNumber(
         onLink = onLink,
         padded = false,
     )
+}
+
+/**
+ * Puts a text of the sheet on the clipboard with the success tap, and says so to TalkBack before Android 13, whose system
+ * shows no copy ([announce], [Device.confirmsCopies]).
+ */
+@Composable
+private fun rememberLinkCopy(announce: (String) -> Unit): (String) -> Unit {
+    val localizer = LocalLocalizer.current
+    val context = LocalContext.current
+    val haptics = rememberHaptics()
+    return { text ->
+        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(text, text))
+        haptics.success()
+        if (!Device.confirmsCopies) announce(localizer.text("detail.copied"))
+    }
 }
 
 private val CARD_RADIUS = 24.dp
@@ -1797,7 +1803,6 @@ const val LINK_CHECK = "parcelLink.check"
 const val LINK_FLAG = "parcelLink.flag"
 const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_LONG_WAIT = "parcelLink.longWait"
-const val LINK_PICKUP_HOURS = "parcelLink.pickupHours"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_CARRIER_SAYS = "parcelLink.carrierSays"

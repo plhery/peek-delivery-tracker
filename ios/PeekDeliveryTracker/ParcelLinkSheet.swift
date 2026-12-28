@@ -188,6 +188,10 @@ struct ParcelLinkSheet: View {
                 if !wrapped, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
                     ParcelQuietNote(parcel: parcel, tint: tint)
                 }
+                // Where it waits, when that point is open and a way there, as on its own page. A wrapped gift tells none.
+                if !wrapped, let point = parcel.waitingAt {
+                    PickupPointCard(point: point, parcel: parcel, identity: identity)
+                }
                 VStack(alignment: .leading, spacing: 20) {
                     // The number and the carrier's own page would tell where a gift comes from.
                     if !wrapped {
@@ -612,10 +616,6 @@ private struct SharedParcelCard: View {
                             .foregroundStyle(identity.ink)
                             .checkSweep(check?.sweeping == true)
                             .accessibilityIdentifier("link.longWait")
-                    }
-                    // When the point it waits at is open, as on its own page.
-                    if parcel.currentStage == .readyForPickup, parcel.pickupPlace != nil, parcel.pickupHours != nil {
-                        PickupHoursText(parcel: parcel)
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     // VoiceOver hears it from the status.

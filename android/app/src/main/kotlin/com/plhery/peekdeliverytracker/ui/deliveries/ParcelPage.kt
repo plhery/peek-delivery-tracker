@@ -513,7 +513,11 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
-        PickupPoint(state, parcel)
+        // The copy taps as a success does ([DeliveriesState.copy]), and is read out up to Android 12L ([DeliveriesState.announceCopy]).
+        PickupPoint(parcel, { name, outcome -> state.source.action(name, outcome) }) {
+            state.copy(it)
+            state.announceCopy()
+        }
         CarrierNotes(state, parcel, pageId)
         ParcelNoteCard(state, parcel, pageId)
         ShipmentIdentity(state, parcel, pageId)
@@ -584,36 +588,33 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
 }
 
 /**
- * [PickupPointCard] while the parcel waits at its pickup point ([waitingAt]); afterwards the point is one of its
- * facts. Under its address, when it is open ([pickupHours]). Its directions and its copy are counted, and the copy puts
- * the point's name and address on the clipboard with the success tap ([DeliveriesState.copy]), read out up to
- * Android 12L ([DeliveriesState.announceCopy]).
+ * [PickupPointCard] while the parcel waits at its pickup point ([waitingAt]), on its page and its link's sheet;
+ * afterwards the point is one of its facts. Under its address, when it is open ([pickupHours]). Its directions and its
+ * copy are counted ([action]), and [copy] puts the point's name and address on the clipboard.
  */
 @Composable
-private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
+internal fun PickupPoint(parcel: Parcel, action: (String, DeliveryAnalytics.Outcome?) -> Unit, copy: (String) -> Unit) {
     val point = parcel.waitingAt ?: return
     val localizer = LocalLocalizer.current
     val identity = shownCarrierIdentity(parcel, localizer, LocalLanguage.current) ?: return
     PickupPointCard(
         point, identity,
-        onDirections = { state.source.action("parcel-pickup-directions") },
+        onDirections = { action("parcel-pickup-directions", null) },
         onCopy = {
-            state.source.action("parcel-pickup-copy", DeliveryAnalytics.Outcome.Success)
-            state.copy(point.query)
-            state.announceCopy()
+            action("parcel-pickup-copy", DeliveryAnalytics.Outcome.Success)
+            copy(point.query)
         },
         Modifier.testTag(PAGE_PICKUP),
-        hours = pickupHours(parcel) { state.source.action(it) },
+        hours = pickupHours(parcel) { action(it, null) },
     )
 }
 
 /**
- * When the pickup point the parcel waits at is open ([pickupHoursLine]), as its page and its link's sheet say it: the
- * line follows the clock while it shows, as the app comes back to it and each minute, and is counted once a day
- * ([PickupHoursShown]).
+ * When the pickup point the parcel waits at is open ([pickupHoursLine]): the line follows the clock while it shows, as
+ * the app comes back to it and each minute, and is counted once a day ([PickupHoursShown]).
  */
 @Composable
-internal fun pickupHours(parcel: Parcel, action: (String) -> Unit): String? {
+private fun pickupHours(parcel: Parcel, action: (String) -> Unit): String? {
     val localizer = LocalLocalizer.current
     LocalUse24HourTime.current
     val now = LocalNow.current

@@ -151,7 +151,12 @@ class FakeParcelLinks(
         actions += name
     }
 
-    /** The outcome of each answer counted, by its place in [actions]; null for any other action. */
+    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?) {
+        outcome?.let { outcomes[actions.size] = it }
+        actions += name
+    }
+
+    /** The outcome of each action counted with one, by its place in [actions]; null for any other action. */
     val outcomes = mutableMapOf<Int, DeliveryAnalytics.Outcome>()
 
     /** What the questions remember, empty for each new source. */

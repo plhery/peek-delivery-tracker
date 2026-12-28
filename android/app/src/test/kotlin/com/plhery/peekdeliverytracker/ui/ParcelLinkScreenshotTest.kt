@@ -25,6 +25,7 @@ import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
+import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
@@ -240,6 +241,19 @@ class ParcelLinkScreenshotTest {
             }
         })
         compose.screenshot("link_long_wait_phone_light")
+    }
+
+    /** At its pickup point: where that is, when it is open and a way there, under the card. */
+    @Test
+    fun waitingAtItsPickupPoint() {
+        show({
+            LinkFixtures.keepable().last(TrackingStage.ReadyForPickup, "Ready for pickup").let { response ->
+                val parcel = response.parcel
+                val point = parcel.carrierData.copy(pickupPoint = "Kiosk im Hauptbahnhof\nBahnhofplatz 15, 8001 Zürich")
+                response.copy(parcel = parcel.copy(expectedDelivery = null, carrierData = point, pickupHours = DemoCards.pickupHours))
+            }
+        })
+        compose.screenshot("link_pickup_phone_light")
     }
 
     /** The parcel with its newest scan at `stage`, in `words`. */

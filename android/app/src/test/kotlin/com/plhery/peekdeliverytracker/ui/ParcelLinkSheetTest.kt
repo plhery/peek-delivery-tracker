@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui
 
+import android.app.Application
 import android.content.ClipboardManager
 import android.view.View
 import androidx.activity.ComponentActivity
@@ -47,6 +48,7 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -132,7 +134,6 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_NOTHING_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OPEN_EXISTING
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_OUTAGE_PAGE
-import com.plhery.peekdeliverytracker.ui.deliveries.LINK_PICKUP_HOURS
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REQUEST
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SCROLL
@@ -147,6 +148,10 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_COPY_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_NUMBER
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_PICKUP
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_PICKUP_COPY
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_PICKUP_DIRECTIONS
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_PICKUP_POINT
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_SHOP_BADGE
 import com.plhery.peekdeliverytracker.ui.deliveries.PAY_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_CARD
@@ -1344,41 +1349,75 @@ class ParcelLinkSheetTest {
         CollectByShown.reset()
     }
 
-    /** As its own page's card says it, kept true while the sheet is open; a wrapped gift tells no point. */
+    /** A link's parcel at the stage, of which its carrier names the pickup point and when it is open. */
+    private fun PublicParcelResponse.atItsPoint(stage: TrackingStage = TrackingStage.ReadyForPickup) = copy(
+        parcel = parcel.copy(
+            trackingEvents = listOf(parcel.trackingEvents.first().copy(stage = stage, occurredAt = "2026-10-29T08:00:00Z")),
+            carrierData = parcel.carrierData.copy(pickupPoint = "Kiosk im Hauptbahnhof\nBahnhofplatz 15, 8001 Zürich"),
+            pickupHours = DemoCards.pickupHours,
+        ),
+    )
+
+    private fun point() = compose.onNodeWithTag(PAGE_PICKUP_POINT).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
+
+    /** As its own page's card, kept true while the sheet is open; a wrapped gift tells no point. */
     @Test
-    fun aLinkSaysWhenThePointItWaitsAtIsOpenCountedOnceAndNotOnceCollected() {
+    fun aLinkGivesThePointItWaitsAtACardWithItsHoursCountedOnceAndNoneOnceCollected() {
         PickupHoursShown.reset()
         now = Instant.parse("2026-10-29T17:58:30Z")
-        fun PublicParcelResponse.at(stage: TrackingStage) = copy(
-            parcel = parcel.copy(
-                trackingEvents = listOf(parcel.trackingEvents.first().copy(stage = stage, occurredAt = "2026-10-29T08:00:00Z")),
-                carrierData = parcel.carrierData.copy(pickupPoint = "Kiosk im Hauptbahnhof\nBahnhofplatz 15, 8001 Zürich"),
-                pickupHours = DemoCards.pickupHours,
-            ),
-        )
         show(
             FakeParcelLinks().apply {
                 read = { id, _ ->
                     when (id) {
-                        giftId -> LinkFixtures.wrappedGift().at(TrackingStage.ReadyForPickup)
-                        viewerId -> LinkFixtures.viewer().at(TrackingStage.ReadyForPickup)
-                        else -> LinkFixtures.viewer().at(TrackingStage.Delivered)
+                        giftId -> LinkFixtures.wrappedGift().atItsPoint()
+                        viewerId -> LinkFixtures.viewer().atItsPoint()
+                        else -> LinkFixtures.viewer().atItsPoint(TrackingStage.Delivered)
                     }
                 }
             },
         )
         open()
-        compose.onNodeWithTag(LINK_PICKUP_HOURS, useUnmergedTree = true).assertTextEquals("Open today until 19:00")
+        val place = listOf("Pickup point", "Kiosk im Hauptbahnhof", "Bahnhofplatz 15, 8001 Zürich")
+        assertEquals(place + "Open today until 19:00", point())
         now = now.plusSeconds(120)
         compose.mainClock.advanceTimeBy(60_000)
         compose.waitForIdle()
-        compose.onNodeWithTag(LINK_PICKUP_HOURS, useUnmergedTree = true).assertTextEquals("Closed now, opens tomorrow at 08:00")
+        assertEquals(place + "Closed now, opens tomorrow at 08:00", point())
         open("collected")
-        assertFalse(exists(LINK_PICKUP_HOURS))
+        assertFalse(exists(PAGE_PICKUP))
         open(giftId)
-        assertFalse(exists(LINK_PICKUP_HOURS))
+        assertFalse(exists(PAGE_PICKUP))
         assertEquals(1, links.actions.count { it == "parcel-pickup-hours-shown" })
         PickupHoursShown.reset()
+    }
+
+    @Test
+    fun aLinksPointOpensItsDirectionsAndCopiesItsAddressEachCounted() {
+        show(FakeParcelLinks(LinkFixtures.viewer().atItsPoint()))
+        open()
+        compose.onNodeWithTag(PAGE_PICKUP_DIRECTIONS).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(
+            "https://www.google.com/maps/dir/?api=1&destination=Kiosk%20im%20Hauptbahnhof%2C%20Bahnhofplatz%2015%2C%208001%20Z%C3%BCrich",
+            shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity?.dataString,
+        )
+        val copy = compose.onNodeWithTag(PAGE_PICKUP_COPY).performScrollTo()
+        copy.performClick()
+        assertEquals("Kiosk im Hauptbahnhof, Bahnhofplatz 15, 8001 Zürich", clipboard())
+        assertEquals(hapticFeedbackConstant(SensoryFeedback.Success), shadowOf(rootView()).lastHapticFeedbackPerformed())
+        copy.assertContentDescriptionEquals(text("detail.copied"))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-pickup-directions"))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), counted("parcel-pickup-copy"))
+    }
+
+    /** Before Android 13 nothing of the system's says so: TalkBack is told, as with the number. */
+    @Test
+    @Config(sdk = [31])
+    fun beforeAndroid13TheCopyOfALinksPointIsReadOut() {
+        show(FakeParcelLinks(LinkFixtures.viewer().atItsPoint()))
+        open()
+        val copy = compose.onNodeWithTag(PAGE_PICKUP_COPY).performScrollTo()
+        compose.assertAnnounced(text("detail.copied"), LINK_ANNOUNCEMENT) { copy.performClick() }
     }
 
     /** A gift says no more than when it arrives: neither line, and nothing counted. */

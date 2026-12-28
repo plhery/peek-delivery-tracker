@@ -233,6 +233,28 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(parcel.inputNeededPrompt)
     }
 
+    /// The point a parcel waits at: its name and address while the parcel waits there, and none before, after or where the
+    /// carrier names none.
+    func testAParcelWaitsAtThePointItsCarrierNamesWhileItIsReadyForPickup() {
+        func waitingAt(_ stage: TrackingStage, _ point: String?) -> PickupPoint? {
+            let id = UUID()
+            let scan = TrackingEvent(id: UUID(), packageID: id, stage: stage, description: "Example", location: nil, occurredAt: "2026-10-02T08:05:00Z")
+            return Parcel(shared: PublicPackage(id: id, trackingNumber: "TESTPARCEL654321", label: "", carrier: .dpd,
+                                                createdAt: "2026-10-01T08:00:00Z", syncStatus: .ok,
+                                                carrierData: PublicPackageCarrierData(pickupPoint: point),
+                                                notificationsMuted: false, trackingEvents: [scan])).waitingAt
+        }
+        let point = waitingAt(.readyForPickup, "Example Kiosk\nBahnhofstrasse 1, 8000 Zürich")
+        XCTAssertEqual(point?.name, "Example Kiosk")
+        XCTAssertEqual(point?.address, "Bahnhofstrasse 1, 8000 Zürich")
+        XCTAssertEqual(point?.query, "Example Kiosk, Bahnhofstrasse 1, 8000 Zürich")
+        for stage in [TrackingStage.outForDelivery, .delivered, .returned] {
+            XCTAssertNil(waitingAt(stage, "Example Kiosk\nBahnhofstrasse 1, 8000 Zürich"))
+        }
+        XCTAssertNil(waitingAt(.readyForPickup, nil))
+        XCTAssertNil(waitingAt(.readyForPickup, " \n "))
+    }
+
     /// Who the parcel is for, who took it and where it was addressed to: the server sends them to the link's owner alone,
     /// and a viewer's parcel would not take them.
     @MainActor func testTheOwnersParcelNamesItsRecipientAndAViewersDoesNot() {

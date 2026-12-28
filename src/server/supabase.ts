@@ -3262,12 +3262,13 @@ export class SupabaseServiceClient extends SupabaseClient {
     if (!existing[0]) throw new SupabaseError('The durable sync job could not be queued');
     // Asking for a check already queued behind others, such as a release's re-check, moves it up.
     // A check someone asks for takes over one a link or a release queued: the link's is dropped once the parcel is not
-    // due, and a release's asks no carrier before its interval and shows no "checking" mark.
+    // due, and a release's asks no carrier before its interval and shows no "checking" mark. It is asked for now: a check
+    // made since the other was queued does not answer it.
     const yielding = ['opened', 'release'];
     const claims = reason !== null && !yielding.includes(reason) && yielding.includes(String(existing[0].reason));
     if (existing[0].state === 'queued' && (Number(existing[0].priority) < priority || claims)) {
       const raised = rows(await this.request(`/rest/v1/sync_jobs?${query({ id: `eq.${existing[0].id}`, state: 'eq.queued' })}`, {
-        method: 'PATCH', body: { priority: Math.max(priority, Number(existing[0].priority)), ...(claims ? { reason } : {}) },
+        method: 'PATCH', body: { priority: Math.max(priority, Number(existing[0].priority)), ...(claims ? { reason, requested_at: new Date().toISOString() } : {}) },
         prefer: 'return=representation',
       }));
       if (raised[0]) return { row: raised[0], queued: false };

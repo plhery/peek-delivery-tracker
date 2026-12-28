@@ -3268,8 +3268,12 @@ export class TrackingSyncService {
       if (account) context = { ...context, onSchedule: true };
     }
     const userId = typeof parcel.user_id === 'string' ? parcel.user_id : null;
+    // What the reader just changed, such as a postcode given to a provider, no check has asked with yet: the time of the
+    // last one, which spaces its carrier's, does not hold this one back.
+    const unasked = context.trigger === 'changed' && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(context.requestedAt ?? '');
     // A refresh by hand waits for the last check to be 2 minutes old, every other check for the persisted cooldown.
-    const due = context.trigger === 'refresh' ? isRefreshDue(parcel, this.now()) : isTrackingSyncDue(parcel, this.now())
+    const due = context.trigger === 'refresh' ? isRefreshDue(parcel, this.now())
+      : isTrackingSyncDue(unasked ? { ...parcel, last_synced_at: null } : parcel, this.now())
       || (context.trigger === 'opened' && carriersForReader(parcel, this.now().getTime()).length > 0);
     // A check of the same number under way, such as the scheduled run's: this one waits for it and takes its answers
     // rather than asking again. One of the same parcel stands in for this one, which only waits for it to end.

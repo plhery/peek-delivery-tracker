@@ -651,12 +651,14 @@ describe('one-off parcels and their links', () => {
       const columns = filters.get('select')!.split(',');
       return [Object.fromEntries(columns.filter((column) => Object.hasOwn(job, column)).map((column) => [column, job[column]]))];
     };
-    const release = { id: 'job', package_id: 'package-1', kind: 'package', state: 'queued', priority: -30, reason: 'release' };
+    vi.useFakeTimers({ now: new Date('2026-10-02T10:03:00Z'), toFake: ['Date'] });
+    const release = { id: 'job', package_id: 'package-1', kind: 'package', state: 'queued', priority: -30, reason: 'release',
+      requested_at: '2026-10-02T09:00:00+00:00' };
     const request = vi.spyOn(client, 'request').mockImplementation(table(release));
     await client.enqueueSyncJob({ packageId: 'package-1', reason: 'opened' });
     // A link opened moves a release's re-check up and leaves it the release's.
     expect(request.mock.calls[2][1]).toMatchObject({ method: 'PATCH', body: { priority: -5 } });
-    expect(request.mock.calls[2][1]!.body).not.toHaveProperty('reason');
+    expect(request.mock.calls[2][1]!.body).toEqual({ priority: -5 });
     const opened = { ...release, priority: -5, reason: 'opened' };
     for (const reason of ['added', 'changed', 'refresh'] as const) for (const queued of [opened, release]) {
       request.mockReset().mockImplementation(table(queued));
@@ -665,10 +667,11 @@ describe('one-off parcels and their links', () => {
       // the release's.
       const priority = reason === 'added' ? -4 : -5;
       await expect(client.enqueueSyncJob({ packageId: 'package-1', reason })).resolves
-        .toEqual({ row: { ...queued, priority, reason }, queued: false });
+        .toEqual({ row: { ...queued, priority, reason, requested_at: '2026-10-02T10:03:00.000Z' }, queued: false });
       const [path, options] = request.mock.calls[2]!;
       expect(Object.fromEntries(params(path))).toEqual({ id: 'eq.job', state: 'eq.queued' });
-      expect(options).toMatchObject({ method: 'PATCH', body: { priority, reason } });
+      // Asked for now: a check made since the other was queued doesn't answer it.
+      expect(options).toMatchObject({ method: 'PATCH', body: { priority, reason, requested_at: '2026-10-02T10:03:00.000Z' } });
     }
     request.mockReset().mockImplementation(table(opened));
     await client.enqueueSyncJob({ packageId: 'package-1', reason: 'opened' });
@@ -677,6 +680,7 @@ describe('one-off parcels and their links', () => {
     request.mockReset().mockImplementation(table({ ...opened, state: 'running' }));
     await client.enqueueSyncJob({ packageId: 'package-1', reason: 'changed' });
     expect(request).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
   });
 
   it('sends link ids and key hashes in request bodies, never in an address', async () => {

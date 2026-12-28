@@ -87,6 +87,8 @@ export interface SyncRunContext {
    * its trigger is `opened`, and it asks as the scheduled run's check would have.
    */
   onSchedule?: boolean;
+  /** When the check was queued, for one a reader's change queued. */
+  requestedAt?: string;
 }
 
 /**

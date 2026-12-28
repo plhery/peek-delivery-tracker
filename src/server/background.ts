@@ -364,7 +364,8 @@ export class SyncJobWorker {
         // scraper release's re-check, which nobody asked for.
         const trigger: SyncTrigger = typeof job.reason === 'string' ? job.reason as SyncReason
           : Number(job.priority) === BACKGROUND_SYNC_PRIORITY ? 'release' : 'package';
-        summary = await this.service.syncPackage(parcel, { ...context, trigger });
+        const requestedAt = trigger === 'changed' && typeof job.requested_at === 'string' ? { requestedAt: job.requested_at } : {};
+        summary = await this.service.syncPackage(parcel, { ...context, trigger, ...requestedAt });
       } else if (kind === 'scheduled') {
         const saved = job.check_in as Partial<ScheduledCheckIn> | null | undefined;
         const validSaved = saved && typeof saved.checkInId === 'string' && typeof saved.monitorSlug === 'string'

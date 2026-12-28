@@ -11144,6 +11144,21 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetch.mock.calls.filter(([carrier]) => carrier === 'spring-gds')).toHaveLength(2);
   });
 
+  it('checks a parcel its reader just changed at once, whatever its carrier\'s interval, unless a check ran since', async () => {
+    // What a postcode given to a provider leaves: the parcel pending, and the time of its last check.
+    const parcel: JsonObject = { id: 'changed', carrier: 'gls-fr', tracking_number: 'TEST1234', current_stage: 'in_transit',
+      last_synced_at: '2026-09-09T10:00:00Z', sync_status: 'pending', carrier_data: { universal_input: { number: 'TEST1234', postcode: '1000' } } };
+    const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
+    const service = new TrackingSyncService(fakeClient([parcel]) as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-09T10:03:10Z'));
+    const checked = async (row: JsonObject, requestedAt: string) => (await service.syncPackage(row, { trigger: 'changed', requestedAt })).checked;
+    await expect(checked({ ...parcel, last_synced_at: '2026-09-09T10:03:05Z' }, '2026-09-09T10:03:00Z')).resolves.toBe(0);
+    // A wait a carrier or a provider asked for still holds.
+    await expect(checked({ ...parcel, carrier_data: { routing: { version: 1, configured_carrier: 'gls-fr',
+      next_check_at: '2026-09-09T10:30:00Z' } } }, '2026-09-09T10:03:00Z')).resolves.toBe(0);
+    expect(adapter.fetch).not.toHaveBeenCalled();
+    await expect(checked(parcel, '2026-09-09T10:03:00Z')).resolves.toBe(1);
+  });
+
   it('filters cooldowns before the per-owner quota without delaying other carriers', async () => {
     const parcels = Array.from({ length: 5 }, (_, index) => ({
       id: `cooling-${index}`, user_id: 'owner', carrier: 'gls-de',

@@ -24,6 +24,7 @@ import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
 import com.plhery.peekdeliverytracker.core.LittleWords
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeRoute
+import com.plhery.peekdeliverytracker.core.NotificationDeviceKeys
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Date
@@ -78,6 +79,14 @@ class AppNotifications(
     private val linkArrived: (String) -> Unit = {},
     /** News of a parcel: its route, [NativeRoute.Parcel] or [NativeRoute.Link]. On the push's own thread. */
     private val parcelNews: (NativeRoute) -> Unit = {},
+    /**
+     * An account left this phone while the service couldn't be reached, so what comes for an account is still that
+     * one's, until its token is off (`ParcelStore.settleNativePushRevocation`).
+     */
+    private val accountLeft: () -> Boolean = {
+        val key = NotificationDeviceKeys.REVOCATION + BuildSettings.configuration.storageSuffix
+        PreferencesDefaults.standard(context).string(forKey = key) != null
+    },
 ) {
     private val manager = NotificationManagerCompat.from(context)
     private val main = Handler(Looper.getMainLooper())
@@ -94,8 +103,9 @@ class AppNotifications(
     }
 
     /**
-     * Posts the push with data `data`, on the thread it comes on: nothing without a title or a body, nor where the phone
-     * doesn't allow it, though a link's has its parcel read all the same ([linkArrived]); answers whether it was posted.
+     * Posts the push with data `data`, on the thread it comes on: nothing without a title or a body, nor for an account
+     * that has left ([accountLeft]), nor where the phone doesn't allow it, though a link's has its parcel read all the
+     * same ([linkArrived]); answers whether it was posted.
      * Its times are on the clock chosen in Settings, else the phone's as it is now ([Device.appUses24HourTime]). A link's
      * line leads with the name this phone gave its parcel ([named]). The channels are made first if the app never made
      * them, in the language last saved.
@@ -109,7 +119,10 @@ class AppNotifications(
         val title = data["title"].orEmpty()
         val told = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
         if (title.isEmpty() && told.isEmpty()) return false
-        if (!manager.areNotificationsEnabled()) return false
+        // A link's and a shop's are the phone's own, whoever is signed in.
+        if (route !is NativeRoute.Link && route !is NativeRoute.ShopFound && accountLeft()) return false
+        val friend = route is NativeRoute.Friend
+        if (!shows(context, if (friend) FRIENDS else PARCELS)) return false
         val name = data["link_id"]?.let { linkId -> runCatching { parcelName(linkId) }.getOrNull() }
         val body = named(told, name, lowercase = data["after_name"] == "lowercase")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -121,7 +134,6 @@ class AppNotifications(
             val defaults = PreferencesDefaults.standard(context)
             updateChannels(Localizer(AppLanguage.current(defaults.string(AppLanguage.storageKey), Device.preferredLanguages()), variant = "android"))
         }
-        val friend = route is NativeRoute.Friend
         val tag = tag(route) ?: "$OWN_TAG${UUID.randomUUID()}"
         val quiet = friend && onScreen()
         val notification = NotificationCompat.Builder(context, if (friend) FRIENDS else PARCELS)
@@ -192,6 +204,12 @@ class AppNotifications(
 
         /** The friends' channel: an invitation accepted. */
         const val FRIENDS = "friends"
+
+        /** Whether the phone shows what is posted in [channel]: the app's notifications are on there, and so is the channel. */
+        fun shows(context: Context, channel: String): Boolean {
+            val manager = NotificationManagerCompat.from(context)
+            return manager.areNotificationsEnabled() && manager.getNotificationChannel(channel)?.importance != NotificationManager.IMPORTANCE_NONE
+        }
 
         /** What a notification opens the window with ([payload]). */
         const val ACTION_OPEN = "com.plhery.peekdeliverytracker.action.OPEN_NOTIFICATION"

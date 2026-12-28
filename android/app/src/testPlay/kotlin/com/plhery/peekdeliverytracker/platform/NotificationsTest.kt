@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.Application
 import android.app.Notification
+import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -33,6 +34,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.JsonEncoder
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
+import com.plhery.peekdeliverytracker.core.NotificationDeviceKeys
 import java.io.IOException
 import java.security.Security
 import java.time.Duration
@@ -490,6 +492,66 @@ class NotificationsTest {
         val posted = requireNotNull(shade.getNotification("$parcel", AppNotifications.ID)) { "Nothing posted" }
         assertEquals("Books", posted.extras.getString(Notification.EXTRA_TITLE))
         assertEquals("Out for delivery", posted.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString())
+    }
+
+    /**
+     * Signed out while the service couldn't be reached, the phone's token is still the account's there: what comes for it
+     * isn't shown, whoever holds the phone. A parcel the phone follows through a link still is.
+     */
+    @Test
+    fun nothingForAnAccountThatLeftIsShownUntilItsTokenIsOff() {
+        allow()
+        val shade = shadowOf(context.getSystemService(NotificationManager::class.java))
+        val service = Robolectric.buildService(PeekMessagingService::class.java).create().get()
+        fun shown(tag: String, vararg data: Pair<String, String>): Boolean {
+            service.onMessageReceived(RemoteMessage.Builder("1@fcm.googleapis.com").setData(mapOf("title" to "Books", "body" to "Out for delivery", *data)).build())
+            return shade.getNotification(tag, AppNotifications.ID) != null
+        }
+        val defaults = PreferencesDefaults.standard(context)
+        val waiting = NotificationDeviceKeys.REVOCATION + BuildSettings.configuration.storageSuffix
+        val parcel = UUID(0, 45)
+        val friend = UUID(0, 46)
+        defaults.set("synthetic-token", forKey = waiting)
+        assertFalse(shown("$parcel", "parcel_id" to "$parcel"))
+        assertFalse(shown("friend-$friend", "kind" to "friend_accepted", "friend_id" to "$friend"))
+        assertFalse(app.posted.post(mapOf("title" to "Notifications are on", "body" to "Synthetic")))
+        assertTrue(shown("link-33333333333A", "link_id" to "33333333333A"))
+        defaults.removeObject(forKey = waiting)
+        assertTrue(shown("$parcel", "parcel_id" to "$parcel"))
+    }
+
+    private fun channels(parcels: Int, friends: Int) = context.getSystemService(NotificationManager::class.java).createNotificationChannels(
+        listOf(
+            NotificationChannel(AppNotifications.PARCELS, "Deliveries", parcels),
+            NotificationChannel(AppNotifications.FRIENDS, "Friends", friends),
+        ),
+    )
+
+    private fun parcelPosted() = AppNotifications(context).post(mapOf("title" to "Books", "body" to "Out for delivery", "parcel_id" to "${UUID(0, 47)}"))
+
+    private fun friendPosted() =
+        AppNotifications(context).post(mapOf("title" to "Sam", "body" to "Synthetic", "kind" to "friend_accepted", "friend_id" to "${UUID(0, 48)}"))
+
+    /** "Turn off" on a parcel's notification turns their channel off alone: no parcel is told of, so the phone counts as blocked. */
+    @Test
+    @Config(sdk = [QUESTION_SDK])
+    fun theParcelsChannelTurnedOffIsDenied() {
+        allow()
+        channels(parcels = NotificationManager.IMPORTANCE_NONE, friends = NotificationManager.IMPORTANCE_HIGH)
+        assertEquals(NotificationAuthorizationStatus.Denied, status())
+        assertFalse(runBlocking { notifications.requestAuthorization() })
+        assertFalse(parcelPosted())
+        assertTrue(friendPosted())
+    }
+
+    @Test
+    @Config(sdk = [QUESTION_SDK])
+    fun theFriendsChannelTurnedOffLeavesTheParcels() {
+        allow()
+        channels(parcels = NotificationManager.IMPORTANCE_HIGH, friends = NotificationManager.IMPORTANCE_NONE)
+        assertEquals(NotificationAuthorizationStatus.Authorized, status())
+        assertTrue(parcelPosted())
+        assertFalse(friendPosted())
     }
 
     @Test

@@ -4265,8 +4265,10 @@ final class DeviceParcelTests: XCTestCase {
         _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
         await store.askForDeviceAlerts(language: .en)
         await store.refreshNotificationState()
-        XCTAssertFalse(removals.isEmpty)
-        XCTAssertEqual(registered, 0, "Down, the service would go on sending the account's notifications")
+        status = 403
+        await store.refreshNotificationState()
+        XCTAssertGreaterThan(removals.count, 1)
+        XCTAssertEqual(registered, 0, "Down, or its guard in the way, the service would go on sending the account's notifications")
         XCTAssertEqual(alerts(), [])
         XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "left-token")
 

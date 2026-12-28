@@ -2481,12 +2481,12 @@ final class ParcelStore: ObservableObject {
 
     /// Takes off the service, with nobody signed in, the token an account left there. A server from before it could be
     /// asked that refuses, and the token waits for the next account; the parcels followed here still get their
-    /// notifications meanwhile. One out of reach, down or busy is asked again.
+    /// notifications meanwhile. One out of reach, down or busy, or whose guard turned the app away (403), is asked again.
     private func takeLeftTokenOff(_ token: String) async -> Bool {
         let removal = Task { [configuration, transport, nativePushRevocationKey] in
             do {
                 try await DeliveryAPIClient.forgetNativePushToken(token, configuration: configuration, transport: transport)
-            } catch DeliveryAPIError.serviceFailed(let status) where (400..<500).contains(status) {
+            } catch DeliveryAPIError.serviceFailed(let status) where (400..<500).contains(status) && status != 403 {
                 return true
             } catch {
                 return false

@@ -918,7 +918,10 @@ export function createApiRepo(
         `/api/packages/${encodeURIComponent(id)}/permanent`,
         auth,
         { method: 'DELETE' },
-      );
+      ).catch((error: unknown) => {
+        // Gone already, as when another device deleted it.
+        if (!(error instanceof ApiResponseError && error.status === 404)) throw error;
+      });
       const cached = cachedParcels(storage, cacheKey);
       if (cached) {
         saveCachedParcels(

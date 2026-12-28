@@ -647,8 +647,8 @@ describe('createApiRepo', () => {
     expect(fetch.mock.calls[1]?.[1]?.body).toBe(fetch.mock.calls[0]?.[1]?.body);
   });
 
-  it('permanently deletes a parcel through its guarded endpoint', async () => {
-    const fetch = vi.fn().mockResolvedValue(response({ ok: true }));
+  it.each([['through its guarded endpoint', { ok: true }, 200], ['that another device has deleted already', { error: 'Package not found' }, 404]])('permanently deletes a parcel %s', async (_, body, status) => {
+    const fetch = vi.fn().mockResolvedValue(response(body, status === 200, status));
     vi.stubGlobal('fetch', fetch);
     window.localStorage.setItem(API_CACHE_KEY, JSON.stringify([{
       id: packageRow.id,
@@ -667,6 +667,11 @@ describe('createApiRepo', () => {
       expect.objectContaining({ method: 'DELETE', cache: 'no-store', redirect: 'manual' }),
     );
     expect(JSON.parse(window.localStorage.getItem(API_CACHE_KEY) ?? 'null')).toEqual([]);
+  });
+
+  it('keeps a parcel the server could not delete', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ error: 'Broken' }, false, 500)));
+    await expect(createApiRepo().deletePermanently!(packageRow.id)).rejects.toMatchObject({ status: 500 });
   });
 
   it('mutes parcel notifications through the owner-scoped API', async () => {

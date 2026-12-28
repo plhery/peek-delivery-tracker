@@ -50,8 +50,10 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
+import com.plhery.peekdeliverytracker.core.NotificationDevicePolicy
 import com.plhery.peekdeliverytracker.core.NotificationPreferencesDraft
 import com.plhery.peekdeliverytracker.core.NotificationPreset
+import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.SitePage
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -97,8 +99,11 @@ internal fun DeliveryUpdatesPage(state: AccountHost, scroll: ScrollState, onBack
     val type = PeekTheme.type
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val status by source.notificationStatus.collectAsState()
-    val enabledOnDevice by source.notificationsEnabledOnDevice.collectAsState()
+    val allowed by source.notificationStatus.collectAsState()
+    val registered by source.notificationsEnabledOnDevice.collectAsState()
+    val parcelsOff = parcelsTurnedOff() && !source.isDemo
+    val status = if (parcelsOff && NotificationDevicePolicy.isAuthorized(allowed)) NotificationAuthorizationStatus.Denied else allowed
+    val enabledOnDevice = registered && !parcelsOff
     val preferences by source.notificationPreferences.collectAsState()
     val storeError by source.notificationError.collectAsState()
     val email by source.deliveryEmail.collectAsState()
@@ -255,6 +260,19 @@ internal fun DeliveryUpdatesPage(state: AccountHost, scroll: ScrollState, onBack
         }
         Text(localized("notifications.schedule"), color = colors.secondaryText, style = type.caption.sfLines())
     }
+}
+
+/**
+ * Whether Android shows nothing of a parcel: the app's notifications are off there, or the parcels' channel alone, as
+ * "Turn off" on one of them leaves it. The settings then count as blocked, while the phone stays registered: an
+ * account's friends have their own channel. Read again as the app comes back from Android's settings.
+ */
+@Composable
+internal fun parcelsTurnedOff(): Boolean {
+    val context = LocalContext.current
+    var off by remember { mutableStateOf(!AppNotifications.shows(context, AppNotifications.PARCELS)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { off = !AppNotifications.shows(context, AppNotifications.PARCELS) }
+    return off
 }
 
 /** `systemStatusText`: on, blocked, waiting for a choice, or still being read. */

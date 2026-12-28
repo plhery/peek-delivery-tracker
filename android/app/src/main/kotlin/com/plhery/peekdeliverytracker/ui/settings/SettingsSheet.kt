@@ -521,7 +521,8 @@ private fun SettingsRootPage(
     val uriHandler = LocalUriHandler.current
     val haptics = rememberHaptics()
     val session by source.session.collectAsState()
-    val enabledOnDevice by source.notificationsEnabledOnDevice.collectAsState()
+    val registered by source.notificationsEnabledOnDevice.collectAsState()
+    val enabledOnDevice = registered && (source.isDemo || !parcelsTurnedOff())
     val preferences by source.notificationPreferences.collectAsState()
     val deliveryEmail by source.deliveryEmail.collectAsState()
     val devicePreset by source.deviceAlertPreset.collectAsState()

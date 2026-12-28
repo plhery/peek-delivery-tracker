@@ -1,5 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -51,6 +53,7 @@ import androidx.core.content.IntentCompat
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -67,6 +70,7 @@ import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.PlayListing
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -1269,6 +1273,31 @@ class SettingsTest {
         val opened = started()!!
         assertEquals(Settings.ACTION_APP_NOTIFICATION_SETTINGS, opened.action)
         assertEquals(compose.activity.packageName, opened.getStringExtra(Settings.EXTRA_APP_PACKAGE))
+    }
+
+    /** The parcels' channel turned off alone in Android's settings: nothing of a parcel shows, so the way back is there. */
+    @Test
+    fun theParcelsChannelTurnedOffCountsAsBlocked() {
+        val manager = compose.activity.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(NotificationChannel(AppNotifications.PARCELS, "Deliveries", NotificationManager.IMPORTANCE_NONE))
+        show {
+            signedInWithEmail(choice = null)
+            notificationStatus.value = NotificationAuthorizationStatus.Authorized
+            notificationsEnabledOnDevice.value = true
+        }
+        open()
+        assertTrue(shows(text("settings.off")))
+        tap(SETTINGS_DELIVERY_UPDATES)
+        assertTrue(shows(text("notifications.state.blocked")))
+        assertFalse(exists(SETTINGS_DEVICE_SWITCH))
+        assertTrue(exists(SETTINGS_OPEN_SETTINGS))
+
+        // Back from Android's settings with the channel on again.
+        manager.deleteNotificationChannel(AppNotifications.PARCELS)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED).moveToState(Lifecycle.State.RESUMED)
+        settle()
+        assertTrue(shows(text("notifications.state.enabled")))
+        assertTrue(exists(SETTINGS_DEVICE_SWITCH))
     }
 
     /**

@@ -532,14 +532,14 @@ class NotificationsTest {
     private fun friendPosted() =
         AppNotifications(context).post(mapOf("title" to "Sam", "body" to "Synthetic", "kind" to "friend_accepted", "friend_id" to "${UUID(0, 48)}"))
 
-    /** "Turn off" on a parcel's notification turns their channel off alone: no parcel is told of, so the phone counts as blocked. */
+    /** "Turn off" on a parcel's notification turns their channel off alone: the phone stays registered, for the friends'. */
     @Test
     @Config(sdk = [QUESTION_SDK])
-    fun theParcelsChannelTurnedOffIsDenied() {
+    fun theParcelsChannelTurnedOffLeavesTheFriends() {
         allow()
         channels(parcels = NotificationManager.IMPORTANCE_NONE, friends = NotificationManager.IMPORTANCE_HIGH)
-        assertEquals(NotificationAuthorizationStatus.Denied, status())
-        assertFalse(runBlocking { notifications.requestAuthorization() })
+        assertEquals(NotificationAuthorizationStatus.Authorized, status())
+        assertTrue(runBlocking { notifications.requestAuthorization() })
         assertFalse(parcelPosted())
         assertTrue(friendPosted())
     }

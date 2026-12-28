@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -163,7 +164,7 @@ class NotificationPermission(context: Context) {
 /**
  * The phone's notifications (`PushNotifications`): Android's permission, and Firebase Cloud Messaging's token.
  *
- * What the phone allows is read from POST_NOTIFICATIONS and the app's notification setting, with the parcels' channel's
+ * What the phone allows is read from POST_NOTIFICATIONS and the app's notification setting
  * ([NotificationAuthorizationStatus.fromAndroid]): on Android 13 and later not asked, may ask again, or denied once the
  * system no longer asks; on Android 12 the setting alone. The question ([requestAuthorization]) is asked from the
  * window on screen ([NotificationPermission]), only where the permission isn't granted yet.
@@ -258,6 +259,5 @@ class AndroidPushNotifications(
     private fun granted(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    /** The parcels' channel turned off alone, as from one of its notifications, tells of no parcel either. */
-    private fun enabled(): Boolean = AppNotifications.shows(context, AppNotifications.PARCELS)
+    private fun enabled(): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 }

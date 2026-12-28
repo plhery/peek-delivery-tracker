@@ -359,6 +359,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^AETH\\d{10}(?:DDP|DY)$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^MGR[A-Z]{2}\\d{10}YQ$",
         "confidence": "low"
       },
@@ -807,21 +811,6 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "dhl",
-      "requirements": [
-        {
-          "field": "dpdPostcode",
-          "whenTrackingNumber": "^[0-9]{12}$",
-          "validator": "internationalPostcode",
-          "optional": true,
-          "label": "Delivery postcode",
-          "type": "text",
-          "help": "Optional. DHL asks for it when several shipments share the number.",
-          "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
-          "maxLength": 12,
-          "inputMode": "text",
-          "autoComplete": "postal-code"
-        }
-      ],
       "pickupInput": {
         "field": "dpdPostcode",
         "validator": "internationalPostcode",
@@ -2925,6 +2914,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?=[A-F0-9]*[A-F])(?=[A-F0-9]*\\d)[A-F0-9]{16}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^[01]\\d0(?=\\d*[A-F])[A-F0-9]{8}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingUrlTemplate": "https://www.royalmail.com/portal/rm/track?trackNumber={trackingNumber}",
@@ -4986,6 +4980,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^LP1\\d{12}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^EM\\d{16}CA$",
         "confidence": "low"
       },
@@ -5042,7 +5040,17 @@ export const CARRIER_CAPABILITIES = {
       "递四方速递",
       "递四方"
     ],
-    "helpUrl": "https://track.4px.com/#/help/contact"
+    "helpUrl": "https://track.4px.com/#/help/contact",
+    "trackingUrlForms": [
+      {
+        "pattern": "^LP(1\\d{12})$",
+        "number": "LP$1CN"
+      },
+      {
+        "pattern": "^4XP(\\d{13}CN)$",
+        "number": "4PX$1"
+      }
+    ]
   },
   "blue-dart": {
     "displayName": "Blue Dart",
@@ -39823,7 +39831,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "piggy-express"
     },
     "linkRules": [
       {
@@ -39844,11 +39852,24 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "tracking"
         ]
+      },
+      {
+        "domains": [
+          "piggyship.com",
+          "www.piggyship.com"
+        ],
+        "path": "^/tracking/q/([A-Za-z0-9]{8,30})(?:\\+\\d{5})?/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^PG\\d{2}(?:00[1-9]|0[1-9]\\d|[12]\\d{2}|3[0-5]\\d|36[0-6])\\d{11}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://piggyexp.com/track",
-    "helpUrl": "https://piggyexp.com/contact"
+    "helpUrl": "https://piggyexp.com/contact",
+    "trackingUrlTemplate": "https://piggyexp.com/track"
   },
   "trans-ontario": {
     "displayName": "Trans-Ontario Express",
@@ -44290,7 +44311,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "tuodatong"
+      "adapter": "tuodatong",
+      "recognitionRank": 185
     },
     "linkRules": [
       {
@@ -44306,12 +44328,19 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^TDT\\d{10}CN$",
+        "pattern": "^TDT\\d{10}(?:CN)?$",
         "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.tuodatong56.com/tms/trackIndex.htm",
-    "helpUrl": "https://www.tuodatong56.com/lxwm.html"
+    "helpUrl": "https://www.tuodatong56.com/lxwm.html",
+    "trackingUrlTemplate": "https://www.tuodatong56.com/tms/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingUrlForms": [
+      {
+        "pattern": "^(TDT\\d{10})$",
+        "number": "$1CN"
+      }
+    ]
   },
   "turkmenpost": {
     "displayName": "Turkmenpost",
@@ -160350,6 +160379,42 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://tms.qiaojiexp.net/outtrack?companyId=34&companyNo=QIL"
+  },
+  "shippit": {
+    "displayName": "Shippit",
+    "aliases": [
+      "Shippit Pty Ltd"
+    ],
+    "countries": [
+      "AU",
+      "NZ",
+      "SG"
+    ],
+    "color": "#6322e5",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "shippit",
+      "recognitionRank": 797
+    },
+    "trackingUrlTemplate": "https://app.shippit.com/tracking/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.shippit.com"
+        ],
+        "path": "^/track(?:ing)?/([A-Za-z0-9]{13})(?:-\\d{1,3})?/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^PP(?!\\d{9})[A-Z0-9]{11}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.shippit.com/track-your-package",
+    "helpUrl": "https://packagehelp.shippit.com/en/"
   }
 } as const;
 
@@ -165957,7 +166022,8 @@ export const CARRIER_IDS = [
   "go21",
   "spaceship",
   "j-and-t-my",
-  "qiaojie-international"
+  "qiaojie-international",
+  "shippit"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

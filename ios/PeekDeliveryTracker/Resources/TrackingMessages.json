@@ -364,7 +364,7 @@
       "pt-br": "Dados do envio recebidos pela transportadora",
       "pl": "Przewoźnik otrzymał dane przesyłki",
       "ru": "Данные об отправлении получены службой доставки",
-      "zh": "承运商已收到货件数据",
+      "zh": "快递公司已收到货件数据",
       "uk": "Дані про відправлення отримано службою доставки"
     },
     "order_confirmed": {
@@ -373,7 +373,7 @@
       "fr": "Commande confirmée",
       "it": "Ordine confermato",
       "es": "Pedido confirmado",
-      "pt": "Encomenda confirmada",
+      "pt": "Pedido confirmado",
       "pt-br": "Pedido confirmado",
       "pl": "Zamówienie potwierdzone",
       "ru": "Заказ подтверждён",
@@ -400,11 +400,11 @@
       "it": "Numero di tracciamento cambiato",
       "es": "Número de seguimiento cambiado",
       "pt": "Número de seguimento alterado",
-      "pt-br": "Número de rastreamento alterado",
+      "pt-br": "Código de rastreamento alterado",
       "pl": "Zmieniono numer przesyłki",
-      "ru": "Номер отслеживания изменён",
+      "ru": "Трек-номер изменён",
       "zh": "运单号已更换",
-      "uk": "Номер відстеження змінено"
+      "uk": "Трек-номер змінено"
     },
     "label_created": {
       "en": "Shipping label created",
@@ -507,7 +507,7 @@
       "pt-br": "Não aceita pela transportadora",
       "pl": "Nieprzyjęta przez przewoźnika",
       "ru": "Не принята службой доставки",
-      "zh": "承运商未收件",
+      "zh": "快递公司未收件",
       "uk": "Не прийнята службою доставки"
     },
     "picked_up": {
@@ -559,7 +559,7 @@
       "pt-br": "Com a transportadora, aguardando a primeira leitura",
       "pl": "Przekazana przewoźnikowi, czeka na pierwszy skan",
       "ru": "Передана службе доставки, ожидает первого сканирования",
-      "zh": "已交给承运商，等待首次扫描",
+      "zh": "已交给快递公司，等待首次扫描",
       "uk": "Передана службі доставки, очікує першого сканування"
     },
     "being_processed": {
@@ -611,7 +611,7 @@
       "pt-br": "Postada em um ponto de coleta",
       "pl": "Nadana w punkcie",
       "ru": "Сдана в пункт приёма посылок",
-      "zh": "已在包裹代办点交寄",
+      "zh": "已在包裹寄取点交寄",
       "uk": "Здана в пункт приймання посилок"
     },
     "collected_from_shop": {
@@ -624,7 +624,7 @@
       "pt-br": "Coletada pela transportadora no ponto de postagem",
       "pl": "Odebrana przez kuriera z punktu nadania",
       "ru": "Забрана курьером из пункта приёма",
-      "zh": "承运商已从寄件点取走",
+      "zh": "快递公司已从寄件点取走",
       "uk": "Забрана кур’єром із пункту приймання"
     },
     "at_sorting_center": {
@@ -754,7 +754,7 @@
       "pt-br": "Reembalada pela transportadora",
       "pl": "Przepakowana przez przewoźnika",
       "ru": "Переупакована службой доставки",
-      "zh": "承运商已重新包装",
+      "zh": "快递公司已重新包装",
       "uk": "Перепакована службою доставки"
     },
     "departed_facility": {
@@ -919,7 +919,7 @@
       "fr": "Données de l’envoi transmises à la douane",
       "it": "Dati della spedizione inviati alla dogana",
       "es": "Datos del envío enviados a la aduana",
-      "pt": "Dados do envio enviados à alfândega",
+      "pt": "Dados do envio transmitidos à alfândega",
       "pt-br": "Dados do envio enviados à alfândega",
       "pl": "Dane przesyłki przekazano do urzędu celnego",
       "ru": "Данные об отправлении переданы таможне",
@@ -1318,7 +1318,7 @@
     },
     "handed_to_local_carrier": {
       "en": "Handed over to the local delivery company",
-      "de": "An den Zusteller vor Ort übergeben",
+      "de": "An den örtlichen Zustelldienst übergeben",
       "fr": "Remis au transporteur local",
       "it": "Affidato al corriere locale",
       "es": "Traspasado al transportista local",
@@ -1476,7 +1476,7 @@
       "en": "A delivery driver has been assigned",
       "de": "Ein Zusteller wurde zugewiesen",
       "fr": "Un livreur a été attribué",
-      "it": "È stato assegnato un corriere",
+      "it": "È stato assegnato un autista",
       "es": "Se ha asignado un repartidor",
       "pt": "Foi atribuído um estafeta",
       "pt-br": "Um entregador foi designado",
@@ -1500,7 +1500,7 @@
     },
     "to_pickup_point": {
       "en": "On its way to the pickup point",
-      "de": "Unterwegs zum Abholort",
+      "de": "Unterwegs zur Abholstelle",
       "fr": "En route vers le point de retrait",
       "it": "In viaggio verso il punto di ritiro",
       "es": "En camino al punto de recogida",
@@ -1513,11 +1513,11 @@
     },
     "redirected_to_pickup_point": {
       "en": "Delivery changed to a pickup point",
-      "de": "Zustellung geändert: an einen Abholort",
+      "de": "Zustellung geändert: an eine Abholstelle",
       "fr": "Livraison modifiée : vers un point de retrait",
       "it": "Consegna modificata: in un punto di ritiro",
       "es": "Entrega cambiada a un punto de recogida",
-      "pt": "Entrega alterada para um ponto de recolha",
+      "pt": "Entrega alterada para um ponto de levantamento",
       "pt-br": "Entrega alterada para um ponto de retirada",
       "pl": "Zmieniono miejsce dostawy na punkt odbioru",
       "ru": "Место доставки изменено на пункт выдачи",
@@ -1539,11 +1539,11 @@
     },
     "other_pickup_point": {
       "en": "Delivery changed to another pickup point",
-      "de": "Zustellung geändert: an einen anderen Abholort",
+      "de": "Zustellung geändert: an eine andere Abholstelle",
       "fr": "Livraison modifiée : vers un autre point de retrait",
       "it": "Consegna modificata: in un altro punto di ritiro",
       "es": "Entrega cambiada a otro punto de recogida",
-      "pt": "Entrega alterada para outro ponto de recolha",
+      "pt": "Entrega alterada para outro ponto de levantamento",
       "pt-br": "Entrega alterada para outro ponto de retirada",
       "pl": "Zmieniono miejsce dostawy na inny punkt odbioru",
       "ru": "Место доставки изменено на другой пункт выдачи",
@@ -1565,11 +1565,11 @@
     },
     "pickup_ready_soon": {
       "en": "At the pickup point, ready for pickup soon",
-      "de": "Am Abholort angekommen, bald abholbereit",
+      "de": "An der Abholstelle angekommen, bald abholbereit",
       "fr": "Arrivé au point de retrait, bientôt disponible",
       "it": "Arrivato al punto di ritiro, presto disponibile",
       "es": "En el punto de recogida, pronto disponible",
-      "pt": "No ponto de recolha, em breve disponível",
+      "pt": "No ponto de levantamento, em breve disponível",
       "pt-br": "No ponto de retirada, em breve disponível",
       "pl": "Dotarła do punktu odbioru, wkrótce gotowa do odbioru",
       "ru": "Прибыла в пункт выдачи, скоро можно будет забрать",
@@ -1585,7 +1585,7 @@
       "pt": "Levantamento previsto a partir do dia útil seguinte",
       "pt-br": "Retirada prevista a partir do próximo dia útil",
       "pl": "Odbiór przewidywany od następnego dnia roboczego",
-      "ru": "Ожидается, что можно будет забрать на следующий рабочий день",
+      "ru": "Ожидается к выдаче на следующий рабочий день",
       "zh": "预计下一个工作日可取件",
       "uk": "Очікується, що можна буде забрати наступного робочого дня"
     },
@@ -1643,15 +1643,15 @@
     },
     "next_stop": {
       "en": "Your delivery is next",
-      "de": "Ihre Zustellung ist die nächste",
-      "fr": "Votre livraison est la prochaine",
+      "de": "Deine Zustellung ist die nächste",
+      "fr": "Ta livraison est la prochaine",
       "it": "La tua consegna è la prossima",
       "es": "Tu entrega es la siguiente",
-      "pt": "A sua entrega é a próxima",
+      "pt": "A tua entrega é a próxima",
       "pt-br": "Sua entrega é a próxima",
       "pl": "Twoje doręczenie jest następne w kolejności",
       "ru": "Ваша доставка следующая",
-      "zh": "下一单即为您派送",
+      "zh": "下一单即为你派送",
       "uk": "Ваша доставка наступна"
     },
     "round_ended": {
@@ -1721,11 +1721,11 @@
     },
     "failed_to_pickup_point": {
       "en": "Not delivered, going to a pickup point",
-      "de": "Nicht zugestellt, wird zu einem Abholort gebracht",
+      "de": "Nicht zugestellt, wird zu einer Abholstelle gebracht",
       "fr": "Non livré, envoyé vers un point de retrait",
       "it": "Non consegnato, diretto a un punto di ritiro",
       "es": "No entregado, se llevará a un punto de recogida",
-      "pt": "Não entregue, segue para um ponto de recolha",
+      "pt": "Não entregue, segue para um ponto de levantamento",
       "pt-br": "Não entregue, segue para um ponto de retirada",
       "pl": "Niedoręczona, trafi do punktu odbioru",
       "ru": "Не доставлена, направлена в пункт выдачи",
@@ -1783,6 +1783,71 @@
       "ru": "Адрес доставки неполный или неверный",
       "zh": "派送地址不完整或有误",
       "uk": "Адреса доставки неповна або неправильна"
+    },
+    "day_to_arrange": {
+      "en": "The recipient needs to arrange a day with the carrier",
+      "de": "Der Empfänger muss mit dem Paketdienst einen Termin vereinbaren",
+      "fr": "Le destinataire doit prendre rendez-vous avec le transporteur",
+      "it": "Il destinatario deve concordare un giorno con il corriere",
+      "es": "El destinatario debe acordar un día con el transportista",
+      "pt": "O destinatário tem de combinar um dia com a transportadora",
+      "pt-br": "O destinatário precisa combinar um dia com a transportadora",
+      "pl": "Adresat musi ustalić termin z przewoźnikiem",
+      "ru": "Получателю нужно согласовать дату со службой доставки",
+      "zh": "收件人需与承运商约定日期",
+      "uk": "Отримувачу потрібно узгодити дату зі службою доставки"
+    },
+    "recipient_absent_rebook": {
+      "en": "Recipient absent: a new delivery has to be booked",
+      "de": "Empfänger nicht angetroffen: erneute Zustellung muss beauftragt werden",
+      "fr": "Destinataire absent : une nouvelle livraison doit être programmée",
+      "it": "Destinatario assente: occorre prenotare una nuova consegna",
+      "es": "Destinatario ausente: hay que programar una nueva entrega",
+      "pt": "Destinatário ausente: é preciso marcar uma nova entrega",
+      "pt-br": "Destinatário ausente: é preciso agendar uma nova entrega",
+      "pl": "Adresat nieobecny: trzeba zlecić ponowne doręczenie",
+      "ru": "Получателя не было на месте: нужно заказать повторную доставку",
+      "zh": "收件人不在：需重新预约派送",
+      "uk": "Отримувача не було на місці: потрібно замовити повторну доставку"
+    },
+    "contact_details_to_correct": {
+      "en": "Not delivered: contact details need correcting, see the carrier’s email",
+      "de": "Nicht zugestellt: Kontaktdaten bitte korrigieren, siehe E-Mail des Paketdienstes",
+      "fr": "Non livré : coordonnées à corriger, voir l’e-mail du transporteur",
+      "it": "Non consegnato: dati di contatto da correggere, vedere l’e-mail del corriere",
+      "es": "No entregado: hay que corregir los datos de contacto, ver el e-mail del transportista",
+      "pt": "Não entregue: é preciso corrigir os contactos, ver o e-mail da transportadora",
+      "pt-br": "Não entregue: é preciso corrigir os dados de contato, ver o e-mail da transportadora",
+      "pl": "Niedoręczona: trzeba poprawić dane kontaktowe, szczegóły w e-mailu od przewoźnika",
+      "ru": "Не доставлена: нужно исправить контактные данные, см. электронное письмо от службы доставки",
+      "zh": "派送未成功：需更正联系方式，请查看承运商的电子邮件",
+      "uk": "Не доставлена: потрібно виправити контактні дані, див. електронний лист від служби доставки"
+    },
+    "contact_details_wrong": {
+      "en": "Not delivered: the recipient’s contact details are wrong",
+      "de": "Nicht zugestellt: Kontaktdaten des Empfängers falsch",
+      "fr": "Non livré : coordonnées du destinataire erronées",
+      "it": "Non consegnato: dati di contatto del destinatario errati",
+      "es": "No entregado: datos de contacto del destinatario incorrectos",
+      "pt": "Não entregue: contactos do destinatário incorretos",
+      "pt-br": "Não entregue: dados de contato do destinatário incorretos",
+      "pl": "Niedoręczona: błędne dane kontaktowe adresata",
+      "ru": "Не доставлена: неверные контактные данные получателя",
+      "zh": "派送未成功：收件人联系方式有误",
+      "uk": "Не доставлена: неправильні контактні дані отримувача"
+    },
+    "phone_number_wrong": {
+      "en": "Not delivered: the recipient’s phone number is wrong",
+      "de": "Nicht zugestellt: Telefonnummer des Empfängers falsch",
+      "fr": "Non livré : numéro de téléphone du destinataire erroné",
+      "it": "Non consegnato: numero di telefono del destinatario errato",
+      "es": "No entregado: número de teléfono del destinatario incorrecto",
+      "pt": "Não entregue: número de telefone do destinatário incorreto",
+      "pt-br": "Não entregue: telefone do destinatário incorreto",
+      "pl": "Niedoręczona: błędny numer telefonu adresata",
+      "ru": "Не доставлена: неверный номер телефона получателя",
+      "zh": "派送未成功：收件人电话号码有误",
+      "uk": "Не доставлена: неправильний номер телефону отримувача"
     },
     "ready_for_pickup": {
       "en": "Ready for pickup",
@@ -1842,7 +1907,7 @@
       "fr": "À retirer sans tarder : le délai de retrait se termine bientôt",
       "it": "Da ritirare presto: il termine per il ritiro sta per scadere",
       "es": "Recógelo pronto: el plazo de recogida está a punto de terminar",
-      "pt": "Levante em breve: o prazo de levantamento está a terminar",
+      "pt": "Levanta-a em breve: o prazo de levantamento está a terminar",
       "pt-br": "Retire logo: o prazo de retirada está acabando",
       "pl": "Odbierz jak najszybciej: kończy się termin odbioru",
       "ru": "Заберите поскорее: срок хранения скоро истечёт",
@@ -1935,10 +2000,10 @@
       "es": "Entregado en un locker",
       "pt": "Entregue num cacifo",
       "pt-br": "Entregue em um locker",
-      "pl": "Dostarczona do skrytki na paczki",
-      "ru": "Доставлена в ячейку для посылок",
+      "pl": "Dostarczona do automatu paczkowego",
+      "ru": "Доставлена в постамат",
       "zh": "已投递至快递柜",
-      "uk": "Доставлена в комірку для посилок"
+      "uk": "Доставлена в поштомат"
     },
     "delivered_reception": {
       "en": "Delivered to reception or the mailroom",
@@ -2089,7 +2154,7 @@
       "fr": "Envoi mis en attente",
       "it": "Spedizione sospesa",
       "es": "Envío retenido",
-      "pt": "Envio retido",
+      "pt": "Encomenda retida",
       "pt-br": "Envio retido",
       "pl": "Przesyłka wstrzymana",
       "ru": "Отправление задержано",
@@ -2219,7 +2284,7 @@
       "fr": "Dans un point de retrait, en retour vers l’expéditeur",
       "it": "In un punto di ritiro, in restituzione al mittente",
       "es": "En un punto de recogida, en devolución al remitente",
-      "pt": "Num ponto de recolha, em devolução ao remetente",
+      "pt": "Num ponto de levantamento, em devolução ao remetente",
       "pt-br": "Em um ponto de retirada, em devolução ao remetente",
       "pl": "W punkcie odbioru, w drodze powrotnej do nadawcy",
       "ru": "В пункте выдачи, возвращается отправителю",
@@ -2249,7 +2314,7 @@
       "pt-br": "Conferida pela transportadora",
       "pl": "Sprawdzona przez przewoźnika",
       "ru": "Проверена службой доставки",
-      "zh": "承运商已核验",
+      "zh": "快递公司已核验",
       "uk": "Перевірена службою доставки"
     },
     "received_too_late": {
@@ -2275,7 +2340,7 @@
       "pt-br": "No ponto de postagem e retirada, aguardando a coleta pela transportadora",
       "pl": "W punkcie nadań i odbioru, czeka na odbiór przez kuriera",
       "ru": "В пункте приёма и выдачи посылок, ожидает курьера",
-      "zh": "在包裹寄取点，等待承运商取走",
+      "zh": "在包裹寄取点，等待快递公司取走",
       "uk": "У пункті приймання й видачі посилок, очікує на кур’єра"
     },
     "collection_not_ready": {
@@ -2301,7 +2366,7 @@
       "pt-br": "A caminho do centro de processamento da transportadora",
       "pl": "W drodze do centrum obsługi przesyłek przewoźnika",
       "ru": "Направляется в центр обработки посылок службы доставки",
-      "zh": "正在运往承运商处理中心",
+      "zh": "正在运往快递公司处理中心",
       "uk": "Прямує до центру обробки посилок служби доставки"
     },
     "not_accepted_sorting_center": {
@@ -2362,8 +2427,8 @@
       "fr": "Transbordé pour la suite de l’acheminement",
       "it": "Trasbordato per proseguire il viaggio",
       "es": "Transbordado para seguir su camino",
-      "pt": "Transbordada para seguir viagem",
-      "pt-br": "Transbordada para seguir viagem",
+      "pt": "Transferida para seguir viagem",
+      "pt-br": "Transferida para seguir viagem",
       "pl": "Przeładowana do dalszego transportu",
       "ru": "Перегружена на другой транспорт для дальнейшей перевозки",
       "zh": "已中转，继续运输",
@@ -2540,7 +2605,7 @@
     },
     "ready_for_local_carrier": {
       "en": "Ready to be handed over to the local delivery company",
-      "de": "Bereit zur Übergabe an den Zusteller vor Ort",
+      "de": "Bereit zur Übergabe an den örtlichen Zustelldienst",
       "fr": "Prêt à être remis au transporteur local",
       "it": "Pronto per essere affidato al corriere locale",
       "es": "Listo para su traspaso al transportista local",

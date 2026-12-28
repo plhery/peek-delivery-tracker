@@ -2,8 +2,8 @@
 
 Carrier and provider outages open a single Sentry issue; their recovery is a review signal,
 logged and counted but not sent to Sentry. Postgres (`record_tracking_health`) decides when, from scheduled refreshes only. Manual
-refreshes, unsupported carriers and superseded work don't count. Samples last 24 hours and
-hold only provider ids, outcome categories, HTTP statuses and opaque ids. A sample's
+refreshes, unsupported carriers and superseded work don't count. Samples are kept for 7 days,
+the rules read the last 24 hours, and a sample holds only provider ids, outcome categories, HTTP statuses and opaque ids. A sample's
 `http_status` is one a provider answered with; a carrier error the adapter raised on its
 own, such as not-found, has none. A failed refresh's sample also names the check's anomaly
 codes (`progress_disappeared` when an answer lost the saved progress without an error) and
@@ -19,12 +19,18 @@ failure that recovers never opens an issue. See [OBSERVABILITY.md](../../docs/OB
 | Incident | Opens when | Recovers when |
 | --- | --- | --- |
 | Shipment refresh | The 3 latest scheduled checks of two parcels failed, the last within the hour, or of one parcel, unless another parcel's latest check that hour, or the newest check of any other since the first of the three, answered; or ≥ 5 failures and > 20 % of checks in one hour | The 3 latest checks succeed and no threshold is still breached |
-| Provider lookup | > 50 % of ≥ 10 lookups failed in 24 h | The 3 latest lookups succeed and no more than half of the 24 h's failed |
+| Provider lookup | > 50 % of ≥ 10 lookups failed in 24 h; or every lookup since its last answer failed, ≥ 4 of them over 2 h or more, for two parcels or more | The 3 latest lookups succeed and no more than half of the 24 h's failed |
 | Direct transport (no issue) | ≥ 10 direct probes in 24 h failed in checks that went unanswered, and they are ≥ 20 % of the day's direct probes | The 3 latest direct probes succeed, the unanswered ones are under the threshold and none came in 2 h |
 
 While a threshold is still breached and the 3 latest samples are healthy, an incident
 waits: no recovery and no reminder. It recovers once enough later checks succeed or its
 failures age out of the window; a new failure meanwhile reminds as usual.
+
+Notices of one incident are six hours apart, a recovery included. A run of failures within six
+hours of a recovery, every lookup since the last answer or three checks in a row while no other
+parcel's answered, opens the incident again at once, so the readers of its parcels are told and
+Grafana counts it. Its recovery leaves the six hours running, and Sentry hears of the outage
+there is once they are over.
 
 An incident whose latest failure is the tracking proxy refusing its account, a 402 (out of
 credit or traffic) or a 407 (its credentials no longer accepted), joins one issue for every
@@ -56,8 +62,7 @@ provider lookup incident, which counts each lookup by its final outcome, is the 
   reason `status_api_not_found` or `portal_not_found`: routing files it as `no_history`,
   and the hand-off probes of mail bound for Ukraine can't open an incident either. So is
   Track718 still fetching the carrier's history or turning lookups away while busy, filed as
-  not-found with the reason `lookup_pending` or `provider_busy`: the scraper words these
-  answers without a reason, so health reads its wording, and a run of them opens no incident.
+  not-found with the reason `lookup_pending` or `provider_busy`: a run of them opens no incident.
   So is Ordertracker left while it reads the carriers (`still_reading`), as a check someone
   waits for leaves it.
 - A confirmation asks a carrier whether it holds a parcel that is not its own yet: a
@@ -114,6 +119,8 @@ provider lookup incident, which counts each lookup by its final outcome, is the 
 - If a tier stops being probed (no parcels left), its incident closes once its last sample
   ages out, with a `closed` notice instead of a recovery: none was observed. A new outage
   of that tier notifies at once.
+- A provider or refresh incident with too few checks for three answers in a row closes with the reason `quiet`
+  once its latest sample answered, nothing failed for six hours and a provider's day is no longer over half failures.
 - A direct incident whose carrier stopped running its direct step (an adapter that goes
   straight to its browser step) closes once the carrier's three latest lookups, all after
   its last direct attempt, answered and that attempt is six hours old: a `closed` notice

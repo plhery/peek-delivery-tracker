@@ -466,7 +466,8 @@ where i.kind <> 'direct'
   and ((i.last_notified_at >= :since and i.last_notified_at < :upto) or i.active or i.pending is not null)
 group by i.kind, i.subject, i.active, i.last_notified_at, i.pending is not null
 -- An open incident whose checks answered in the window, or that nothing checked, is not listed again
--- until it fails, its six-hourly reminder goes out, or it recovers or closes.
+-- until it fails, its six-hourly reminder goes out, or it recovers or closes. An outage that opened again within
+-- those six hours (`opened_again`) sends no notice, so its recovery lists nothing.
 having (i.last_notified_at >= :since and i.last_notified_at < :upto) or i.pending is not null or count(s.healthy) filter (where not s.healthy) > 0
 order by i.active desc, i.last_notified_at desc;
 

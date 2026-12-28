@@ -171,13 +171,6 @@ export function confirmationLookup<T>(operation: () => Promise<T>): Promise<T> {
 }
 
 /**
- * A recovery, a closing, or a direct step's incident: logged and counted, never sent to Sentry. A
- * direct step failing says little while its browser or proxy step answers, as Mail Americas'
- * firewall and Australia Post's refusals do on every check; the carrier's own lookup, counted by
- * its final outcome, has the incident that tells an outage. Sentry gets the lookups and refreshes
- * that went unanswered, once per outage.
- */
-/**
  * The tracking proxy's status when an incident's latest failure is the proxy refusing its account, every tunnel of
  * every carrier it routes alike: 402 (out of credit or traffic) or 407 (credentials no longer accepted). Null otherwise,
  * as for a gateway error, which is the proxy's exit failing to reach one carrier.
@@ -187,8 +180,16 @@ export function proxyAccountRefusal(incident: JsonObject): number | null {
   return status === 402 || status === 407 ? status : null;
 }
 
+/**
+ * A recovery, a closing, or a direct step's incident: logged and counted, never sent to Sentry. A
+ * direct step failing says little while its browser or proxy step answers, as Mail Americas'
+ * firewall and Australia Post's refusals do on every check; the carrier's own lookup, counted by
+ * its final outcome, has the incident that tells an outage. Sentry gets the lookups and refreshes
+ * that went unanswered, once per outage. One that opened `again` within six hours of its recovery
+ * is told to Sentry only if it outlasts them.
+ */
 export function healthReviewSignal(incident: JsonObject): boolean {
-  return incident.state === 'recovered' || incident.state === 'closed' || incident.kind === 'direct';
+  return incident.state === 'recovered' || incident.state === 'closed' || incident.kind === 'direct' || incident.again === true;
 }
 
 export function healthMessage(incident: JsonObject): { title: string; nextSteps: string; impact: string } {

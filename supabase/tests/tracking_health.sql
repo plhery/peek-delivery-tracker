@@ -654,4 +654,74 @@ begin
   assert pg_temp.health_sample('quiet-rare',false)='[]', 'One failure after the answer opens nothing again';
 end;
 $$;
+-- A provider that goes down again within six hours of its recovery opens at once, marked `again` as no notice goes out
+-- for it; the six hours run on from the recovery, and an outage that outlasts them is notified. One that fails half its
+-- lookups again waits for them, as does a carrier with two parcels that never answer beside others that do.
+do $$
+declare result jsonb;
+begin
+  insert into public.tracking_health_incidents(kind, subject, active, last_notified_at)
+    values ('provider','again-down',false,now() - interval '3 hours'), ('provider','again-half',false,now() - interval '3 hours'),
+      ('refresh','again-two',false,now() - interval '3 hours'), ('refresh','again-all',false,now() - interval '3 hours');
+  insert into public.tracking_health_samples(attempt_id, kind, subject, healthy, details, observed_at)
+    select gen_random_uuid(), 'provider', subject, true, '{"category":"ok"}'::jsonb, now() - interval '3 hours' - make_interval(mins => m)
+    from (values ('again-down', 20), ('again-half', 3)) answered(subject, answers), generate_series(1, answers) m
+    union all
+    select gen_random_uuid(), 'provider', 'again-down', false, '{"error_type":"TransportError"}'::jsonb, now() - make_interval(mins => 60 * h - 30)
+    from generate_series(1, 3) h
+    union all
+    select gen_random_uuid(), 'provider', 'again-half', m = 5, '{"category":"transport"}'::jsonb, now() - make_interval(mins => 10 * m)
+    from generate_series(1, 12) m;
+  insert into public.tracking_health_samples(attempt_id, kind, subject, package_id, healthy, details, observed_at)
+    select gen_random_uuid(), 'refresh', subject, ('a9000000-0000-4000-8000-00000000000' || parcel)::uuid, parcel = 3, '{"category":"transport"}'::jsonb,
+      now() - make_interval(mins => 50 * h - 20 - parcel)
+    from (values ('again-two', 1), ('again-two', 2), ('again-two', 3), ('again-all', 1), ('again-all', 2)) checked(subject, parcel), generate_series(1, 3) h;
+  result := pg_temp.health_sample('again-down',false);
+  assert result->0->>'state'='open' and (result->0->>'again')::boolean, 'A second outage must open within six hours of the recovery';
+  perform public.ack_tracking_health(array[(result->0->>'id')::uuid]);
+  assert (select active and last_notified_at = now() - interval '3 hours' from public.tracking_health_incidents where subject='again-down'),
+    'The second outage is open, and its notice still counts from the recovery';
+  assert pg_temp.health_sample('again-down',false)='[]', 'An open incident says nothing more within the six hours';
+  update public.tracking_health_incidents set last_notified_at = now() - interval '7 hours' where subject='again-down';
+  result := pg_temp.health_sample('again-down',false);
+  assert result->0->>'state'='open' and result->0->'again' is null, 'A second outage that lasts is notified once the six hours are over';
+  assert pg_temp.health_sample('again-half',false)='[]', 'A provider failing most lookups, with answers between, waits for the six hours';
+  assert pg_temp.health_sample('again-two',false,'refresh','a9000000-0000-4000-8000-000000000001')='[]', 'Two parcels that never answer beside one that does wait for the six hours';
+  result := pg_temp.health_sample('again-all',false,'refresh','a9000000-0000-4000-8000-000000000001');
+  assert result->0->>'state'='open' and (result->0->>'again')::boolean, 'Two parcels that stopped answering with no other that does open at once';
+end;
+$$;
+-- The recovery of an outage opened without a notice leaves the six hours running; that of one Sentry heard of starts them.
+do $$
+declare result jsonb; name text;
+begin
+  insert into public.tracking_health_incidents(kind, subject, active, opened_again, last_notified_at)
+    values ('provider','again-back',true,true,now() - interval '5 hours'), ('provider','told-back',true,false,now() - interval '5 hours');
+  insert into public.tracking_health_samples(attempt_id, kind, subject, healthy, details, observed_at)
+    select gen_random_uuid(), 'provider', subject, false, '{"category":"transport"}'::jsonb, now() - interval '1 hour'
+    from unnest(array['again-back', 'told-back']) subject;
+  foreach name in array array['again-back', 'told-back'] loop
+    for i in 1..3 loop result := pg_temp.health_sample(name,true); end loop;
+    assert result->0->>'state'='recovered', 'Three answers must end the outage of ' || name;
+    perform public.ack_tracking_health(array[(result->0->>'id')::uuid]);
+  end loop;
+  assert (select not active and not opened_again and last_notified_at = now() - interval '5 hours' from public.tracking_health_incidents where subject='again-back'),
+    'An outage without a notice leaves the clock of the one before it';
+  assert (select not active and last_notified_at = now() from public.tracking_health_incidents where subject='told-back'), 'A notified outage starts the six hours at its recovery';
+end;
+$$;
+-- An answer opens nothing, even with the six hours just over and most of the day's lookups failed: the next failure does.
+do $$
+declare result jsonb;
+begin
+  insert into public.tracking_health_incidents(kind, subject, active, last_notified_at)
+    values ('provider','answer-first',false,now() - interval '6 hours 1 minute');
+  insert into public.tracking_health_samples(attempt_id, kind, subject, healthy, details, observed_at)
+    select gen_random_uuid(), 'provider', 'answer-first', m % 4 = 0, '{"category":"transport"}'::jsonb, now() - make_interval(mins => 5 * m)
+    from generate_series(1, 20) m;
+  assert pg_temp.health_sample('answer-first',true)='[]', 'An answer must not open an outage';
+  result := pg_temp.health_sample('answer-first',false);
+  assert result->0->>'state'='open' and (result->0->>'attempts')::integer=22, 'The next failure opens it, with the answer counted';
+end;
+$$;
 rollback;

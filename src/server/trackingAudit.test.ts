@@ -816,4 +816,16 @@ describe('review signals', () => {
     await next.finish({ outcome: 'unchanged', sourceCarrier: 'dpd' });
     expect(client.ackTrackingHealth).toHaveBeenCalledExactlyOnceWith(['recovered-incident', 'closed-incident']);
   });
+
+  it('opens an outage that came back within six hours of its recovery without telling Sentry', async () => {
+    const again = { id: 'again-incident', kind: 'provider', subject: 'dpd', state: 'open', again: true, attempts: 30, failures: 9, window_hours: 24 };
+    const client = { completeSyncAttempt: vi.fn().mockResolvedValue(true),
+      recordTrackingHealth: vi.fn().mockResolvedValue([again]), ackTrackingHealth: vi.fn() };
+    const audit = new TrackingSyncAudit(client as unknown as SupabaseServiceClient,
+      'synthetic-package', 'TEST1234', 'dpd', 'in_transit', { trigger: 'scheduled' });
+    await audit.finish({ outcome: 'unchanged', sourceCarrier: 'dpd' });
+    expect(captureTrackingHealth).not.toHaveBeenCalled();
+    expect(client.ackTrackingHealth).toHaveBeenCalledExactlyOnceWith(['again-incident']);
+    expect(vi.mocked(recordHealthIncident).mock.calls).toEqual([['provider', 'dpd', 'open']]);
+  });
 });

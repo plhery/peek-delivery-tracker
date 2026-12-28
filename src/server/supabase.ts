@@ -961,6 +961,20 @@ export class SupabaseClient {
   }
 
   /**
+   * Takes a browser off the notifications of an account that is no longer signed in there, and answers whether it had
+   * them. The row stays, off as one the push service dropped: nobody turned the alerts off, and the browser registers
+   * again once the account is back.
+   */
+  async leavePushSubscription(userId: string, endpoint: string): Promise<boolean> {
+    await this.endKeptParcelAlerts('endpoint', endpoint, userId);
+    const now = new Date().toISOString();
+    const params = query({ user_id: `eq.${userId}`, endpoint: `eq.${endpoint}`, select: 'id' });
+    return rows(await this.request(`/rest/v1/push_subscriptions?${params}`, {
+      method: 'PATCH', body: { disabled_at: now, last_error: EXPIRED_PUSH_ENDPOINT, updated_at: now }, prefer: 'return=representation',
+    })).length > 0;
+  }
+
+  /**
    * Ends the alerts a browser or a phone had turned on for parcels it followed without an account, and which are in an
    * account since: in `userId`'s, or in any. While the account's notifications go there, they stand in for those alerts
    * (`pending_parcel_link_alerts`); once they no longer do, the device must not go on hearing of the account's parcels.

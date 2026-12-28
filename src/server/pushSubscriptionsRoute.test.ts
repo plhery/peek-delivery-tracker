@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DELETE as LEAVE } from '../../app/api/public/push/subscriptions/route';
 import { DELETE, PATCH } from '../../app/api/push/subscriptions/route';
 import { POST as status } from '../../app/api/push/subscriptions/status/route';
 import { SupabaseAuthenticator } from './auth';
@@ -106,4 +107,68 @@ it('turns the account’s notifications off here with the alerts it had turned o
     ['DELETE', 'parcel_link_alerts', 100], ['DELETE', 'parcel_link_alerts', 1],
   ]);
   expect(registration).toEqual({ method: 'DELETE', table: 'push_subscriptions', where: { user_id: `eq.${owner}`, endpoint: `eq.${endpoint}` }, body: undefined });
+});
+
+describe('a browser whose account is no longer signed in there', () => {
+  let address = 0;
+  const leave = (body: unknown, headers: Record<string, string> = {}) => LEAVE(new NextRequest('https://delivery.example/api/public/push/subscriptions', {
+    method: 'DELETE',
+    headers: { 'content-type': 'application/json', 'x-real-ip': `192.0.2.${++address}`, ...headers },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  /** The account has a registration here, and one alert on a parcel of its own. */
+  const stored = (registrations: unknown[] = [{ id: 'subscription-1' }]) => vi.spyOn(SupabaseServiceClient.prototype, 'request')
+    .mockImplementation(async (path, options) => path.includes('push_subscriptions') ? registrations : options?.method === 'DELETE' ? null : [{ id: 'alert-1' }]);
+
+  beforeEach(() => {
+    vi.stubEnv('TRUST_PROXY_HEADERS', 'true');
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  it('leaves the account’s notifications by its subscription’s address, off but not turned off', async () => {
+    const database = stored();
+    const response = await leave({ userId: owner, endpoint });
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(await response.json()).toEqual({ had: true });
+    expect(SupabaseAuthenticator.prototype.validate).not.toHaveBeenCalled();
+    const [alerts, gone, registration] = asked(database);
+    expect(alerts).toEqual(KEPT_ALERTS);
+    expect(gone).toMatchObject({ method: 'DELETE', table: 'parcel_link_alerts', where: { id: 'in.(alert-1)' } });
+    // As one the push service dropped, so the account's next start here takes it up again.
+    expect(registration).toMatchObject({
+      method: 'PATCH', table: 'push_subscriptions', where: { user_id: `eq.${owner}`, endpoint: `eq.${endpoint}` },
+      body: { disabled_at: expect.any(String), last_error: 'Push endpoint expired' },
+    });
+    expect(database).toHaveBeenCalledTimes(3);
+  });
+
+  it('is told when the account had none there', async () => {
+    stored([]);
+    expect(await (await leave({ userId: owner, endpoint })).json()).toEqual({ had: false });
+  });
+
+  it.each([
+    ['no account', { endpoint }],
+    ['an account that is no id', { userId: 'someone', endpoint }],
+    ['no address', { userId: owner }],
+    ['an address of no push service', { userId: owner, endpoint: 'https://elsewhere.example/push' }],
+    ['a list of addresses', { userId: owner, endpoint: [endpoint] }],
+  ])('changes nothing for %s', async (_name, body) => {
+    const database = stored();
+    expect((await leave(body)).status).toBe(400);
+    expect(database).not.toHaveBeenCalled();
+  });
+
+  it('is limited by address, refuses another site’s page, and never logs the subscription’s address', async () => {
+    const database = stored();
+    expect((await leave({ userId: owner, endpoint }, { origin: 'https://elsewhere.example', 'sec-fetch-site': 'cross-site' })).status).toBe(403);
+    expect(database).not.toHaveBeenCalled();
+    const statuses = [];
+    for (let attempt = 0; attempt < 21; attempt += 1) statuses.push((await leave({ userId: owner, endpoint }, { 'x-real-ip': '203.0.113.9' })).status);
+    expect(statuses).toEqual([...Array<number>(20).fill(200), 429]);
+    const lines = [...vi.mocked(console.log).mock.calls, ...vi.mocked(console.error).mock.calls].map((line) => line.map(String).join(' '));
+    expect(lines.some((line) => line.includes('/api/public/push/subscriptions'))).toBe(true);
+    for (const line of lines) expect(line).not.toContain('test-locale');
+  });
 });

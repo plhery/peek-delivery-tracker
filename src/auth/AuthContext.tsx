@@ -14,6 +14,7 @@ import {
 import { useI18n } from '../i18n';
 import { abortable } from '../lib/apiClient';
 import { whenIdle } from '../lib/idle';
+import { leaveOtherAccounts } from '../lib/pushAccounts';
 import { rememberRequestedParcel } from '../lib/requestedParcel';
 import { signedInAs, signInBegins, signInCompletes } from '../lib/signInWish';
 import { doorCode } from '../peek/lookup/doorCode';
@@ -256,6 +257,14 @@ export function AuthProvider({
     };
   }, [client, storage, acceptSession]);
 
+  // Token refreshes replace the user object; consumers stay bound to the account.
+  const userId = state.user?.id ?? null;
+  // However an account left this browser, its alerts stop here: they name its parcels. Another tab's sign-in counts.
+  const settled = state.status === 'anonymous' || state.status === 'authenticated';
+  useEffect(() => {
+    if (settled) void leaveOtherAccounts(() => savedSession(storage)?.user.id ?? identity.current.userId);
+  }, [settled, userId, storage]);
+
   const sendCode = useCallback(async (email: string) => {
     trackAction('sign-in-code-send', 'started');
     const { auth } = client ?? await requestClient();
@@ -368,8 +377,6 @@ export function AuthProvider({
     try { await operation; } finally { logout.current = null; }
   }, [configured, requestClient, acceptSession, storage]);
 
-  // Token refreshes replace the user object; consumers stay bound to the account.
-  const userId = state.user?.id ?? null;
   const getAccessToken = useCallback(async (refresh = false) => {
     state.signal.throwIfAborted();
     if (!configured || !userId) return null;

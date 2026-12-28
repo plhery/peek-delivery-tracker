@@ -680,7 +680,7 @@ describe('ApiApplication', () => {
       expect.objectContaining({ userId: USER.id }),
       USER.email,
     ));
-    expect(mocks.releasePushSubscription).toHaveBeenCalled();
+    expect(mocks.releasePushSubscription).toHaveBeenCalledWith(USER.id);
 
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
     await waitFor(() => expect(mocks.disablePushNotifications).toHaveBeenCalled());

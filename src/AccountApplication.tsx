@@ -95,27 +95,31 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     } : undefined,
     [userId, auth.getAccessToken, auth.signal],
   );
-  const handleSignOut = useCallback(async () => {
+  const leaveAccount = useCallback(async (last?: (accessToken: string) => Promise<unknown>) => {
     if (sessionAuth) clearApiCache(storage, sessionAuth.userId);
     forgetWishes();
-    // The session's requests end as it does: the one that takes this browser's push registration off the account has
-    // its token, which can't be refreshed any more.
-    const completion = signOut(sessionAuth && ((token) => disablePushNotifications({
-      userId: sessionAuth.userId, getAccessToken: async (refresh) => refresh ? null : token,
-    })));
+    const completion = signOut(last);
     navigate('welcome');
     await completion;
   }, [sessionAuth, signOut, storage, navigate]);
+  // The session's requests end as it does: the one that takes this browser's push registration off the account has its
+  // token, which can't be refreshed any more.
+  const handleSignOut = useCallback(() => leaveAccount(sessionAuth && ((token) => disablePushNotifications({
+    userId: sessionAuth.userId, getAccessToken: async (refresh) => refresh ? null : token,
+  }))), [leaveAccount, sessionAuth]);
+  // A session the server refuses is not the reader's own sign-out: the account's alerts stop here too (`AuthProvider`),
+  // and come back when it signs in again.
+  const handleRefusedSession = useCallback(() => leaveAccount(), [leaveAccount]);
   const apiAuth = useMemo(
     () => sessionAuth ? {
       ...sessionAuth,
-      onAuthenticationFailure: handleSignOut,
+      onAuthenticationFailure: handleRefusedSession,
     } : undefined,
-    [sessionAuth, handleSignOut],
+    [sessionAuth, handleRefusedSession],
   );
   // The account's alerts on this browser are written in the app's language, on whichever of its screens it is open.
-  // First they come back if the push service dropped this browser's subscription: following the language would
-  // otherwise record the browser's new address in place of the dropped one.
+  // First they come back if the push service dropped this browser's subscription, or the account had left the browser:
+  // following the language would otherwise record the browser's new address in place of the dropped one.
   const followLanguage = useMemo(
     () => apiAuth && (async (locale: Locale) => {
       await renewPushSubscription(locale, apiAuth).catch(() => false);
@@ -135,7 +139,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     await deleteAccount(apiAuth, confirmation);
     apiAuth.signal?.throwIfAborted();
     // The account's push rows went with it; alerts on parcel links keep the browser's subscription.
-    void releasePushSubscription().catch(() => undefined);
+    void releasePushSubscription(apiAuth.userId).catch(() => undefined);
     clearApiCache(storage, apiAuth.userId);
     forgetWishes();
     await signOut();

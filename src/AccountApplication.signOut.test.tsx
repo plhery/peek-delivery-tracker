@@ -5,11 +5,15 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ApiApplication } from './ApiApplication';
 import { AuthProvider } from './auth/AuthContext';
+import { leftWithAlerts, noteSent } from './lib/pushAccounts';
 import './test/accountCode';
 import './test/frontDoor';
 
 vi.mock('./App', () => ({
-  default: ({ onSignOut }: { onSignOut: () => Promise<void> }) => <button type="button" onClick={() => void onSignOut()}>Sign out</button>,
+  default: ({ onSignOut, onExportAccount }: { onSignOut: () => Promise<void>; onExportAccount: () => Promise<void> }) => <>
+    <button type="button" onClick={() => void onSignOut()}>Sign out</button>
+    <button type="button" onClick={() => void onExportAccount().catch(() => undefined)}>Export</button>
+  </>,
 }));
 vi.mock('./store/ParcelsContext', () => ({
   ParcelsProvider: ({ children }: { children: ReactNode }) => children,
@@ -23,15 +27,23 @@ const SESSION = {
 } as unknown as Session;
 
 const unsubscribe = vi.fn().mockResolvedValue(true);
-const removals = () => vi.mocked(fetch).mock.calls.filter(([path, init]) => path === '/api/push/subscriptions' && init?.method === 'DELETE');
+const asked = (address: string) => vi.mocked(fetch).mock.calls.filter(([path, init]) => path === address && init?.method === 'DELETE');
+const removals = () => asked('/api/push/subscriptions');
+/** Requests that take the account off this browser without its sign-in. */
+const leaves = () => asked('/api/public/push/subscriptions');
 /** How the server answers the removal of the browser's push registration. */
 let removal: (init: RequestInit) => Promise<Response>;
+/** How it answers the account's export, a request of the session. */
+let exportStatus = 404;
 
 beforeEach(() => {
   unsubscribe.mockClear();
   removal = async () => new Response('{"ok":true}');
+  exportStatus = 404;
   vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>(async (path, init) => path === '/api/push/subscriptions' && init?.method === 'DELETE'
-    ? removal(init) : new Response('{}', { status: 404 })));
+    ? removal(init)
+    : path === '/api/public/push/subscriptions' ? new Response('{"had":true}')
+      : new Response('{}', { status: path === '/api/account/export' ? exportStatus : 404 })));
   vi.stubGlobal('Notification', { permission: 'default' });
   Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: {
     getRegistration: async () => ({ pushManager: { getSubscription: async () => ({ endpoint: ENDPOINT, unsubscribe }) } }),
@@ -46,6 +58,7 @@ afterEach(() => {
 async function signedIn() {
   const auth = {
     getSession: vi.fn().mockResolvedValue({ data: { session: SESSION }, error: null }),
+    refreshSession: vi.fn().mockResolvedValue({ data: { session: SESSION }, error: null }),
     onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
   };
@@ -54,6 +67,7 @@ async function signedIn() {
 }
 
 it('removes the browser’s push registration from the account when signing out, though the session has ended', async () => {
+  noteSent(SESSION.user.id, { endpoint: ENDPOINT, locale: 'en' });
   await signedIn();
   await userEvent.setup().click(screen.getByRole('button', { name: 'Sign out' }));
   await waitFor(() => expect(removals()).toHaveLength(1));
@@ -62,6 +76,35 @@ it('removes the browser’s push registration from the account when signing out,
   expect(new Headers(init!.headers).get('Authorization')).toBe('Bearer access-token');
   expect(init!.signal!.aborted).toBe(false);
   await waitFor(() => expect(unsubscribe).toHaveBeenCalledOnce());
+  // The reader's own choice: nothing is noted to bring the alerts back.
+  expect(leaves()).toHaveLength(0);
+  expect(leftWithAlerts(SESSION.user.id)).toBe(false);
+});
+
+it('stops the account’s alerts here when the server refuses its session, and notes them for its return', async () => {
+  noteSent(SESSION.user.id, { endpoint: ENDPOINT, locale: 'en' });
+  exportStatus = 401;
+  await signedIn();
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Export' }));
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull());
+  await waitFor(() => expect(leftWithAlerts(SESSION.user.id)).toBe(true));
+  expect(leaves()).toHaveLength(1);
+  const [, init] = leaves()[0];
+  expect(JSON.parse(String(init!.body))).toEqual({ userId: SESSION.user.id, endpoint: ENDPOINT });
+  expect(removals()).toHaveLength(0);
+  // The browser's subscription also carries the alerts it turned on for parcel links.
+  expect(unsubscribe).not.toHaveBeenCalled();
+});
+
+it.each([['a refusal of another kind', 403], ['too many requests', 429], ['a fault of the server', 503]])('keeps the account and its alerts after %s', async (_case, status) => {
+  noteSent(SESSION.user.id, { endpoint: ENDPOINT, locale: 'en' });
+  exportStatus = status;
+  await signedIn();
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Export' }));
+  await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([path]) => path === '/api/account/export')).toBe(true));
+  await act(async () => { await new Promise((resolve) => { setTimeout(resolve, 20); }); });
+  expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
+  expect([...leaves(), ...removals()]).toHaveLength(0);
 });
 
 it.each(['away', 'silent'])('leaves the account at once with the network %s', async (network) => {

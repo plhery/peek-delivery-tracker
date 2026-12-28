@@ -12308,6 +12308,20 @@ struct DeletePushSubscriptionRequest: Codable, Equatable, Hashable, Sendable {
     var endpoint: String
 }
 
+struct LeavePushSubscriptionRequest: Codable, Equatable, Hashable, Sendable {
+    var userID: UUID
+    var endpoint: String
+
+    private enum CodingKeys: String, CodingKey {
+        case userID = "userId"
+        case endpoint
+    }
+}
+
+struct LeavePushSubscriptionResponse: Codable, Equatable, Hashable, Sendable {
+    var had: Bool
+}
+
 struct PushSubscriptionResponse: Codable, Equatable, Hashable, Sendable {
     var ok: Bool
     var testSent: Bool

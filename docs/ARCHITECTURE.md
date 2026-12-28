@@ -205,6 +205,9 @@ Key server modules:
   between the two keeps its registration and its link alerts.
   A phone that signed out while the server could not be reached takes itself off that account's
   notifications later without a sign-in, by its token alone (`DELETE /api/public/push/devices`).
+  A browser whose sign-in expired, or was replaced by another account's, does so by its
+  subscription's address (`DELETE /api/public/push/subscriptions`, `src/lib/pushAccounts.ts`),
+  and tries again on its next page when the server can't be reached.
   A browser or phone taken off an account's notifications, whichever way, keeps its link alerts,
   except those it had turned on for parcels that are in that account since.
 - `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
@@ -2234,7 +2237,9 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   turned on again. When the push service drops the subscription, the web app subscribes
   again at its next start, checking at most once a day and only with the permission already
   given, and the welcome notification says they are back. Turning them off or signing out
-  deletes the account's row instead, so they stay off.
+  deletes the account's row instead, so they stay off. When its sign-in expires, or another
+  account signs in there, the account's notifications stop in that browser, and come back the
+  same way once it signs in there again.
 - The delivery email is apart from notifications: off until the account switches it on,
   and switched off per parcel. A visitor who signs in from the email row of a parcel
   link's notifications gets it switched on once that parcel is in the account. A parcel

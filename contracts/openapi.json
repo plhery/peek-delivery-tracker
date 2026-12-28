@@ -163090,6 +163090,51 @@
         }
       }
     },
+    "/api/public/push/subscriptions": {
+      "delete": {
+        "operationId": "leavePushSubscription",
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Take a browser off the notifications of an account no longer signed in there, without a sign-in",
+        "description": "For a browser whose sign-in expired or was replaced by another account's. Knowing the push subscription's address is the right to it. The browser's alerts on parcel links stay, except those on parcels now in the account.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeavePushSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The account's notifications no longer go to this browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeavePushSubscriptionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/public/push/inbox": {
       "post": {
         "operationId": "takePushInbox",
@@ -174156,6 +174201,39 @@
             "format": "uri",
             "pattern": "^https://",
             "maxLength": 4096
+          }
+        }
+      },
+      "LeavePushSubscriptionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "endpoint"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 4096
+          }
+        }
+      },
+      "LeavePushSubscriptionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "had"
+        ],
+        "properties": {
+          "had": {
+            "type": "boolean",
+            "description": "Whether the browser was registered for the account's notifications."
           }
         }
       },

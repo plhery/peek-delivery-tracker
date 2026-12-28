@@ -11854,6 +11854,17 @@ data class DeletePushSubscriptionRequest(
 )
 
 @Serializable
+data class LeavePushSubscriptionRequest(
+    val userId: UUID,
+    val endpoint: String,
+)
+
+@Serializable
+data class LeavePushSubscriptionResponse(
+    val had: Boolean,
+)
+
+@Serializable
 data class PushSubscriptionResponse(
     val ok: Boolean,
     val testSent: Boolean,

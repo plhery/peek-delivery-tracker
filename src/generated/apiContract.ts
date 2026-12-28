@@ -166700,6 +166700,15 @@ export interface ApiDeletePushSubscriptionRequest {
   "endpoint": string;
 }
 
+export interface ApiLeavePushSubscriptionRequest {
+  "userId": string;
+  "endpoint": string;
+}
+
+export interface ApiLeavePushSubscriptionResponse {
+  "had": boolean;
+}
+
 export interface ApiPushSubscriptionResponse {
   "ok": boolean;
   "testSent": boolean;

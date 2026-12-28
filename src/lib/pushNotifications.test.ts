@@ -5,6 +5,7 @@ import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks
 import { deviceAlert, followAlertLanguage } from '../peek/alerts';
 import { ParcelLinkError } from '../peek/linkModel';
 import { stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
+import { leaveOtherAccounts } from './pushAccounts';
 import { decodePublicKey } from './pushKey';
 import {
   disablePushNotifications,
@@ -575,6 +576,90 @@ describe('renewing a subscription the push service dropped', () => {
     ]);
     expect(subscribe).not.toHaveBeenCalled();
     expect(Notification.requestPermission).not.toHaveBeenCalled();
+  });
+});
+
+describe('an account back in a browser it had left', () => {
+  const NOW = Date.parse('2026-12-02T08:00:00Z');
+  const ENDPOINT = 'https://push.example/token';
+  const auth = { userId: 'user-1', getAccessToken: vi.fn().mockResolvedValue('token') };
+  const subscription = {
+    endpoint: ENDPOINT, toJSON: () => ({ endpoint: ENDPOINT, keys: { p256dh: 'p', auth: 'a' } }), unsubscribe: vi.fn().mockResolvedValue(true),
+  };
+  const asked = () => vi.mocked(fetch).mock.calls.map(([path, init]) => `${init?.method ?? 'GET'} ${String(path)}`);
+  /** How the server answers each request, by its method and address. */
+  let answers: Record<string, () => Response | Promise<Response>>;
+
+  beforeEach(async () => {
+    localStorage.clear();
+    vi.stubGlobal('Notification', { permission: 'granted', requestPermission: vi.fn() });
+    getSubscription.mockResolvedValue(subscription);
+    subscription.unsubscribe.mockClear();
+    answers = {
+      'POST /api/push/subscriptions/status': () => response({ active: true, expired: false }),
+      'GET /api/push/config': () => response({ available: true, publicKey: 'AQID' }),
+      'POST /api/push/subscriptions': () => response({ ok: true, testSent: true }),
+      'DELETE /api/push/subscriptions': () => response({ ok: true }),
+      'DELETE /api/public/push/subscriptions': () => response({ had: true }),
+    };
+    vi.mocked(fetch).mockReset().mockImplementation(async (path, init) => answers[`${init?.method ?? 'GET'} ${String(path)}`]());
+    await enablePushNotifications('AQID', auth, 'fr');
+    // The day's check of the subscription is made.
+    await renewPushSubscription('fr', auth, NOW);
+    vi.mocked(fetch).mockClear();
+  });
+
+  it('gets its alerts back by itself at once, without a new question', async () => {
+    await leaveOtherAccounts(() => null);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(true);
+    expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'GET /api/push/config', 'POST /api/push/subscriptions']);
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls[2][1]?.body))).toMatchObject({ endpoint: ENDPOINT, locale: 'fr' });
+    expect(Notification.requestPermission).not.toHaveBeenCalled();
+
+    // Once: later starts of the same sign-in ask nothing.
+    vi.mocked(fetch).mockClear();
+    await expect(renewPushSubscription('fr', auth, NOW + 120_000)).resolves.toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('waits until the browser took it off, so the alerts it gets back stay', async () => {
+    let taken: (answer: Response) => void = () => undefined;
+    answers['DELETE /api/public/push/subscriptions'] = () => new Promise((resolve) => { taken = resolve; });
+    void leaveOtherAccounts(() => null);
+    const back = renewPushSubscription('fr', auth, NOW + 60_000);
+    await vi.waitFor(() => expect(asked()).toEqual(['DELETE /api/public/push/subscriptions']));
+    taken(response({ had: true }));
+    await expect(back).resolves.toBe(true);
+    expect(asked()).toEqual(['DELETE /api/public/push/subscriptions', 'GET /api/push/config', 'POST /api/push/subscriptions']);
+  });
+
+  it('gets them back at its next start when the server could not take them now', async () => {
+    await leaveOtherAccounts(() => null);
+    answers['POST /api/push/subscriptions'] = () => response({ error: 'offline' }, false);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).rejects.toThrow('offline');
+    answers['POST /api/push/subscriptions'] = () => response({ ok: true, testSent: true });
+    await expect(renewPushSubscription('fr', auth, NOW + 120_000)).resolves.toBe(true);
+  });
+
+  it('keeps them off once they were turned off, by signing out in Settings too, and after the account was deleted', async () => {
+    await disablePushNotifications(auth);
+    await leaveOtherAccounts(() => null);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(false);
+    expect(asked()).toEqual(['DELETE /api/push/subscriptions']);
+
+    await enablePushNotifications('AQID', auth, 'fr');
+    vi.mocked(fetch).mockClear();
+    await releasePushSubscription(auth.userId);
+    await leaveOtherAccounts(() => null);
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('leaves the alerts of a browser that no longer allows them off', async () => {
+    await leaveOtherAccounts(() => null);
+    vi.stubGlobal('Notification', { permission: 'denied', requestPermission: vi.fn() });
+    await expect(renewPushSubscription('fr', auth, NOW + 60_000)).resolves.toBe(false);
+    expect(asked()).toEqual(['DELETE /api/public/push/subscriptions']);
   });
 });
 

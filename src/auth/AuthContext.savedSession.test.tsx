@@ -1,6 +1,7 @@
-import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import type { AuthChangeEvent, Session } from '@supabase/auth-js';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { accountsLeft, leftWithAlerts, noteSent } from '../lib/pushAccounts';
 import { AuthProvider, useAuth } from './AuthContext';
 
 const client = vi.hoisted(() => ({
@@ -198,3 +199,89 @@ it.each([['once the last request has used it', 0], ['after 3 seconds without its
     }
   },
 );
+
+describe('the notifications of an account this browser had signed in', () => {
+  const ENDPOINT = 'https://push.example/this-browser';
+  const OTHER = { ...SAVED, access_token: 'other-access-token', user: { ...SAVED.user, id: 'user-2' } } as unknown as Session;
+  /** The accounts taken off this browser's subscription, without a sign-in. */
+  const taken = async () => {
+    await accountsLeft();
+    return vi.mocked(fetch).mock.calls.map(([path, init]) => {
+      expect([init?.method, path]).toEqual(['DELETE', '/api/public/push/subscriptions']);
+      return (JSON.parse(String(init?.body)) as { userId: string }).userId;
+    });
+  };
+  const start = () => renderHook(() => useAuth(), { wrapper: ({ children }) => <AuthProvider config={CONFIG}>{children}</AuthProvider> }).result;
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>(async () => new Response('{"had":true}')));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+    noteSent('user-1', { endpoint: ENDPOINT, locale: 'en' });
+    client.auth.getSession.mockReturnValue(new Promise(() => undefined));
+  });
+  // A visitor's page stops waiting for an idle moment while the stand-ins for it are still there.
+  afterEach(cleanup);
+
+  it('stop here once the server ended its sign-in, and are remembered for its return', async () => {
+    start();
+    await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+    expect(await taken()).toEqual([]);
+    await act(async () => {
+      localStorage.removeItem(STORAGE_KEY);
+      emit('SIGNED_OUT', null);
+    });
+    expect(await taken()).toEqual(['user-1']);
+    expect(leftWithAlerts('user-1')).toBe(true);
+  });
+
+  it('stop at the next page, when the sign-in ended while Peek was closed', async () => {
+    localStorage.removeItem(STORAGE_KEY);
+    start();
+    expect(await taken()).toEqual(['user-1']);
+  });
+
+  it('go on while its sign-in can’t be refreshed for a fault on the way', async () => {
+    client.auth.getSession.mockResolvedValue({ data: { session: null }, error: new Error('Failed to fetch') });
+    const auth = start();
+    await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+    await act(async () => { emit('INITIAL_SESSION', null); });
+    expect(auth.current.status).toBe('authenticated');
+    expect(await taken()).toEqual([]);
+    expect(leftWithAlerts('user-1')).toBe(false);
+  });
+
+  it('stop when another account signs in over it, here or in another tab, whose own go on', async () => {
+    noteSent('user-2', { endpoint: ENDPOINT, locale: 'en' });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(OTHER));
+    const auth = start();
+    expect(await taken()).toEqual(['user-1']);
+
+    noteSent('user-1', { endpoint: ENDPOINT, locale: 'en' });
+    vi.mocked(fetch).mockClear();
+    await waitFor(() => expect(client.auth.onAuthStateChange).toHaveBeenCalled());
+    await act(async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+      emit('SIGNED_IN', SAVED);
+    });
+    expect(auth.current.user?.id).toBe('user-1');
+    expect(await taken()).toEqual(['user-2']);
+  });
+
+  it('are left to the page a sign-in returns to until it knows who signed in', async () => {
+    localStorage.removeItem(STORAGE_KEY);
+    window.history.replaceState(null, '', '/?code=callback-code');
+    let finish!: (value: unknown) => void;
+    client.auth.getSession.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+    start();
+    expect(await taken()).toEqual([]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(SAVED));
+    await act(async () => { finish({ data: { session: SAVED }, error: null }); });
+    expect(await taken()).toEqual([]);
+  });
+
+  it('ask nothing for a visitor', async () => {
+    localStorage.clear();
+    start();
+    expect(await taken()).toEqual([]);
+  });
+});

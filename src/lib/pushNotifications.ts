@@ -2,6 +2,7 @@ import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
 import { activeWorker } from './pwaUpdates';
+import { accountsLeft, forgetLeft, leftWithAlerts, noteSent, sentEndpoint, wasSent } from './pushAccounts';
 import { decodePublicKey } from './pushKey';
 import { askForNotifications, SilentRequestError } from './silentRequest';
 import type {
@@ -66,39 +67,6 @@ function supported(): boolean {
     typeof window.PushManager !== 'undefined' &&
     typeof window.Notification !== 'undefined'
   );
-}
-
-/**
- * The language this browser's push subscription last gave an account, with the
- * subscription's address, so a start that changes nothing asks the server nothing.
- */
-const sentLocaleKey = (userId: string) => `deliveryTrackerPushLocale:${userId}`;
-
-function wasSent(userId: string, endpoint: string, locale: Locale): boolean {
-  try {
-    return localStorage.getItem(sentLocaleKey(userId)) === `${locale} ${endpoint}`;
-  } catch {
-    return false;
-  }
-}
-
-function noteSent(userId: string, sent: { endpoint?: string; locale: Locale } | null): void {
-  try {
-    if (sent?.endpoint) localStorage.setItem(sentLocaleKey(userId), `${sent.locale} ${sent.endpoint}`);
-    else localStorage.removeItem(sentLocaleKey(userId));
-  } catch {
-    // Without storage the language is sent again on the next start.
-  }
-}
-
-/** The subscription address this browser last gave the account, which the browser may since have let go of. */
-function sentEndpoint(userId: string): string | null {
-  try {
-    const sent = localStorage.getItem(sentLocaleKey(userId));
-    return sent?.slice(sent.indexOf(' ') + 1) || null;
-  } catch {
-    return null;
-  }
 }
 
 /** When this browser last asked whether the push service dropped the account's subscription: once a day is enough. */
@@ -170,6 +138,8 @@ export async function enablePushNotifications(
   const { permission, silent } = await askForNotifications();
   if (silent) throw new SilentRequestError();
   if (permission !== 'granted') throw new Error('Notifications were not allowed');
+  // An account that just left this browser goes off the subscription before this one goes on it.
+  await accountsLeft();
   const registration = await activeWorker();
   if (!registration) throw new Error('This browser could not install Peek');
   const subscribe = () => registration.pushManager.subscribe({
@@ -182,7 +152,10 @@ export async function enablePushNotifications(
         method: 'POST',
         body: JSON.stringify({ ...subscription.toJSON(), locale }),
       });
-      if (auth) noteSent(auth.userId, { endpoint: subscription.endpoint, locale });
+      if (auth) {
+        noteSent(auth.userId, { endpoint: subscription.endpoint, locale });
+        forgetLeft(auth.userId);
+      }
       return result.testSent;
     } catch (error) {
       // An alert on a parcel link, turned on meanwhile, keeps it.
@@ -227,31 +200,39 @@ export async function followPushNotificationLocale(locale: Locale, auth: ApiAuth
 }
 
 /**
- * Subscribes this browser again when the push service dropped the subscription that carried the account's alerts:
- * it answered that the address is gone, and the server turned the account's row off. Turning alerts off and signing
- * out delete that row instead, so an expired one is a subscription the reader still wants. It asks about the
- * subscription the browser holds and the one this browser last gave the account, at most once a day, and uses only
- * a permission already granted. A new subscription gets the welcome notification, which says alerts reach this
- * device again. Resolves whether it subscribed again.
+ * Brings the account's alerts back to this browser when it lost them without anybody turning them off.
+ *
+ * - The push service dropped the subscription that carried them: it answered that the address is gone, and the server
+ *   turned the account's row off. Turning alerts off and signing out in Settings delete that row instead, so an expired
+ *   one is a subscription the reader still wants. It asks about the subscription the browser holds and the one this
+ *   browser last gave the account, at most once a day.
+ * - The account left this browser, as when its sign-in expired, and is back (`leaveOtherAccounts`).
+ *
+ * It uses only a permission already granted. The welcome notification says alerts reach this device again. Resolves
+ * whether they do.
  */
 export async function renewPushSubscription(locale: Locale, auth: ApiAuth, now = Date.now()): Promise<boolean> {
-  if (!supported() || Notification.permission !== 'granted' || !renewalCheckDue(auth.userId, now)) return false;
-  const registration = await navigator.serviceWorker.getRegistration();
-  if (!registration) return false;
-  const subscription = await registration.pushManager.getSubscription();
-  const endpoints = [...new Set([subscription?.endpoint, sentEndpoint(auth.userId)])]
-    .filter((endpoint): endpoint is string => Boolean(endpoint));
-  let expired = false;
-  for (const endpoint of endpoints) {
-    const state = await request<ApiPushSubscriptionStatusResponse>('/api/push/subscriptions/status', auth, {
-      method: 'POST', body: JSON.stringify({ endpoint }),
-    });
-    // Alerts still reach the subscription the browser holds, whatever became of an older one.
-    if (state.active && endpoint === subscription?.endpoint) break;
-    expired ||= state.expired;
+  if (!supported() || Notification.permission !== 'granted') return false;
+  await accountsLeft();
+  let lost = leftWithAlerts(auth.userId);
+  if (!lost) {
+    if (!renewalCheckDue(auth.userId, now)) return false;
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) return false;
+    const subscription = await registration.pushManager.getSubscription();
+    const endpoints = [...new Set([subscription?.endpoint, sentEndpoint(auth.userId)])]
+      .filter((endpoint): endpoint is string => Boolean(endpoint));
+    for (const endpoint of endpoints) {
+      const state = await request<ApiPushSubscriptionStatusResponse>('/api/push/subscriptions/status', auth, {
+        method: 'POST', body: JSON.stringify({ endpoint }),
+      });
+      // Alerts still reach the subscription the browser holds, whatever became of an older one.
+      if (state.active && endpoint === subscription?.endpoint) break;
+      lost ||= state.expired;
+    }
+    if (endpoints.length) noteRenewalCheck(auth.userId, now);
   }
-  if (endpoints.length) noteRenewalCheck(auth.userId, now);
-  if (!expired) return false;
+  if (!lost) return false;
   const config = await request<ApiPushConfigResponse>('/api/push/config', auth);
   if (!config.available || !config.publicKey) return false;
   return enablePushNotifications(config.publicKey, auth, locale);
@@ -274,6 +255,12 @@ async function replaceSubscription(registration: ServiceWorkerRegistration, old:
   if (!linkAlertsUse(replacement.endpoint)) await replacement.unsubscribe();
 }
 
+/** Alerts turned off, or an account deleted, leave nothing to follow, renew or bring back here. */
+function forgetAccount(userId: string): void {
+  noteSent(userId, null);
+  forgetLeft(userId);
+}
+
 /**
  * Stops the account's alerts on this browser: the toggle in its settings, and
  * signing out. The browser's push subscription also carries the alerts it
@@ -282,7 +269,7 @@ async function replaceSubscription(registration: ServiceWorkerRegistration, old:
  * told, the subscription is replaced instead, and the error is the caller's.
  */
 export async function disablePushNotifications(auth?: ApiAuth): Promise<void> {
-  if (auth) noteSent(auth.userId, null);
+  if (auth) forgetAccount(auth.userId);
   if (!('serviceWorker' in navigator)) return;
   const registration = await navigator.serviceWorker.getRegistration();
   const subscription = await registration?.pushManager.getSubscription();
@@ -306,7 +293,8 @@ export async function disablePushNotifications(auth?: ApiAuth): Promise<void> {
  * the account's for it, as after the account was deleted. It stays while
  * alerts this browser turned on for parcel links use it.
  */
-export async function releasePushSubscription(): Promise<void> {
+export async function releasePushSubscription(userId?: string): Promise<void> {
+  if (userId) forgetAccount(userId);
   if (!('serviceWorker' in navigator)) return;
   const registration = await navigator.serviceWorker.getRegistration();
   const subscription = await registration?.pushManager.getSubscription();

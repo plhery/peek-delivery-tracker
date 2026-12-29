@@ -11,9 +11,8 @@ insert into auth.users (id, email, is_anonymous) values
 
 do $$
 begin
-  -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo, but Peek AI's estimates, the
-  -- reminders of a last day to collect, which stay with no parcel when it goes, and a lookup's early answer, which no
-  -- account's parcel has.
+  -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo, but Peek AI's estimates, which stay
+  -- with no parcel when it goes, and a lookup's early answer, which no account's parcel has.
   if (select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f')
     <> array['assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
@@ -310,6 +309,100 @@ begin
   end if;
 end;
 $$;
+
+-- Whoever was reminded of the last day to collect the other parcel was reminded of the joined one: a merge moves those
+-- reminders, but one to a reader the kept parcel has reminded, and Undo gives them all back. A leg link moves them too.
+-- One not sent yet goes along only to a parcel that waits until the same day.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000201', '5a000000-0000-4000-8000-000000000001', '1000000000000000000201', 'planzer', '',
+    now() - interval '2 days', '{"shipment_number":"7300000201","piece_numbers":["1000000000000000000201"]}'),
+  ('5a000000-0000-4000-8000-000000000202', '5a000000-0000-4000-8000-000000000001', '427307300000201', 'planzer', '',
+    now() - interval '1 day', '{"shipment_number":"7300000201","piece_numbers":["1000000000000000000201"]}'),
+  ('5a000000-0000-4000-8000-000000000203', '5a000000-0000-4000-8000-000000000001', '990000000000000203', 'swiss-post', '',
+    now() - interval '1 day', '{}');
+-- `one` and `two` follow the parcels' links.
+insert into public.pickup_reminders (package_id, user_id, alert_id, last_day, channel, expires_at, sent_at)
+select ('5a000000-0000-4000-8000-000000000' || parcel)::uuid,
+  case when reader = 'owner' then '5a000000-0000-4000-8000-000000000001'::uuid end,
+  case reader when 'one' then '5a000000-0000-4000-8000-0000000002a1'::uuid when 'two' then '5a000000-0000-4000-8000-0000000002a2'::uuid end,
+  current_date + 1, 'push', now() + interval '6 hours', now()
+from (values ('201', 'two'), ('202', 'owner'), ('202', 'one'), ('202', 'two'), ('203', 'one')) as told (parcel, reader);
+create function pg_temp.reminders()
+returns text
+language sql
+as $$
+  select string_agg(coalesce(right(package_id::text, 3), 'none') || ':'
+    || case when alert_id is null then 'owner' when right(alert_id::text, 1) = '1' then 'one' else 'two' end, ' '
+    order by package_id nulls last, alert_id nulls first)
+  from public.pickup_reminders
+$$;
+do $$
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'The box and its shipment did not merge';
+  end if;
+  if pg_temp.reminders() is distinct from '201:owner 201:one 201:two 203:one none:two' then
+    raise exception 'The merge left the reminders at %', pg_temp.reminders();
+  end if;
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000201') is distinct from '5a000000-0000-4000-8000-000000000202' then
+    raise exception 'Undo failed';
+  end if;
+  if pg_temp.reminders() is distinct from '201:two 202:owner 202:one 202:two 203:one' then
+    raise exception 'Undo left the reminders at %', pg_temp.reminders();
+  end if;
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000202', '5a000000-0000-4000-8000-000000000203');
+  if pg_temp.reminders() is distinct from '201:two 203:owner 203:one 203:two none:one' then
+    raise exception 'The leg link left the reminders at %', pg_temp.reminders();
+  end if;
+end;
+$$;
+delete from public.packages where id in ('5a000000-0000-4000-8000-000000000201', '5a000000-0000-4000-8000-000000000203');
+delete from public.pickup_reminders;
+
+-- The box waits a day longer than its shipment, whose owner's reminder is queued: it stays behind, so that the owner is
+-- reminded of the box's own day.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, current_stage, carrier_data)
+select ('5a000000-0000-4000-8000-000000000' || parcel)::uuid, '5a000000-0000-4000-8000-000000000001', number, carrier, '',
+  now() - age, 'ready_for_pickup', data || jsonb_build_object('collect_by', (current_date + days)::text)
+from (values
+  ('211', '1000000000000000000211', 'planzer', interval '2 days', 2, '{"shipment_number":"7300000211","piece_numbers":["1000000000000000000211"]}'::jsonb),
+  ('212', '427307300000211', 'planzer', interval '1 day', 1, '{"shipment_number":"7300000211","piece_numbers":["1000000000000000000211"]}'),
+  ('213', '990000000000000213', 'swiss-post', interval '1 day', 1, '{}'),
+  ('214', '990000000000000214', 'swiss-post', interval '1 day', 1, '{}')) as waits (parcel, number, carrier, age, days, data);
+insert into public.pickup_reminders (package_id, user_id, alert_id, last_day, channel, expires_at, sent_at) values
+  ('5a000000-0000-4000-8000-000000000212', '5a000000-0000-4000-8000-000000000001', null, current_date + 1, 'push', now() + interval '6 hours', null),
+  ('5a000000-0000-4000-8000-000000000212', null, '5a000000-0000-4000-8000-0000000002a1', current_date + 1, 'push', now() + interval '6 hours', now()),
+  ('5a000000-0000-4000-8000-000000000214', '5a000000-0000-4000-8000-000000000001', null, current_date + 1, 'push', now() + interval '6 hours', null);
+do $$
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'The waiting box and its shipment did not merge';
+  end if;
+  if pg_temp.reminders() is distinct from '211:one 214:owner none:owner' then
+    raise exception 'The merge of another last day left the reminders at %', pg_temp.reminders();
+  end if;
+  if not exists (select 1 from public.pickup_reminder_readers(false)
+      where package_id = '5a000000-0000-4000-8000-000000000211' and user_id = '5a000000-0000-4000-8000-000000000001') then
+    raise exception 'A reminder never sent keeps the owner from the joined parcel''s own';
+  end if;
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000211') is distinct from '5a000000-0000-4000-8000-000000000212' then
+    raise exception 'Undo failed';
+  end if;
+  if pg_temp.reminders() is distinct from '212:owner 212:one 214:owner' then
+    raise exception 'Undo of another last day left the reminders at %', pg_temp.reminders();
+  end if;
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000212', '5a000000-0000-4000-8000-000000000213');
+  if pg_temp.reminders() is distinct from '213:owner 213:one 214:owner' then
+    raise exception 'The leg link to the same last day left the reminders at %', pg_temp.reminders();
+  end if;
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000214', '5a000000-0000-4000-8000-000000000211');
+  if pg_temp.reminders() is distinct from '213:owner 213:one none:owner' then
+    raise exception 'The leg link to another last day left the reminders at %', pg_temp.reminders();
+  end if;
+end;
+$$;
+delete from public.packages where id in ('5a000000-0000-4000-8000-000000000211', '5a000000-0000-4000-8000-000000000213');
+delete from public.pickup_reminders;
 
 -- Scans alone: two parcels with the same three scans are suggested to each other; one whose four scans overlap
 -- another's by three only is not; one whose three scans are all among another's five is.

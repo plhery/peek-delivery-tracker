@@ -2299,6 +2299,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
     answer for three hours.
   - A parcel its carrier gave a day or less to collect gets none, nor one added once the reminder
     was due. `pickup_reminders` keeps who was reminded: a last day that changes later brings no second one.
+    Its rows go with a parcel joined to another. A deleted parcel's count only against one added since, so the same
+    parcel added again brings no second reminder and another one that waits keeps its own.
   - A reminder held by quiet hours, or by a phone that is off, is dropped when the last day begins.
 
 ## Copy and languages

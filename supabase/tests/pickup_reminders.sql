@@ -52,6 +52,7 @@ declare
   lamp constant uuid := '43200000-0000-4000-8000-000000000012';
   silent constant uuid := '43200000-0000-4000-8000-000000000013';
   lookup constant uuid := '43200000-0000-4000-8000-000000000014';
+  mirror constant uuid := '43200000-0000-4000-8000-000000000018';
   viewer constant uuid := '43200000-0000-4000-8000-000000000041';
   owner constant uuid := '43200000-0000-4000-8000-000000000042';
   tomorrow constant date := (now() at time zone 'UTC')::date + 1;
@@ -239,8 +240,15 @@ begin
     raise exception 'The account''s allowance was not kept';
   end if;
 
-  -- Reminded, the parcel deleted and added again (or merged into another) is not reminded of the same day.
+  -- Reminded and deleted, a parcel leaves another that waits until the same day to its own reminder; added again, it is
+  -- not reminded of that day again.
+  insert into public.packages (id, user_id, tracking_number, carrier, current_stage, carrier_data)
+  values (mirror, '43200000-0000-4000-8000-000000000002', 'REMINDERTEST7', 'dhl', 'ready_for_pickup', jsonb_build_object('collect_by', tomorrow::text));
+  update public.packages set owned_since = now() - interval '2 days' where id = mirror;
   delete from public.packages where id = lamp;
+  if not exists (select 1 from public.pickup_reminder_readers(true) r where r.package_id = mirror) then
+    raise exception 'A deleted parcel''s reminder silenced another parcel''s';
+  end if;
   insert into public.packages (id, user_id, tracking_number, carrier, current_stage, carrier_data)
   values (lamp, '43200000-0000-4000-8000-000000000002', 'REMINDERTEST2', 'dhl', 'ready_for_pickup', jsonb_build_object('collect_by', tomorrow::text));
   if exists (select 1 from public.pickup_reminder_readers(true) r where r.package_id = lamp) then

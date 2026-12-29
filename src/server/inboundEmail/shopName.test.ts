@@ -333,6 +333,12 @@ describe('a shop that signs as its team', () => {
     ['Kundenbetreuung Example-Shop', 'service@example-shop.de', 'Example-Shop'],
     ['Example Customer Service', 'help@example.com', 'Example'],
     ['Service client de Exemple', 'contact@exemple.fr', 'Exemple'],
+    // Without the mark between the two.
+    ['Kundenservice | Example', 'info@example.de', 'Example'],
+    ['Kundenservice: Example', 'info@example.de', 'Example'],
+    ['Example Shop - Customer Service', 'help@example-shop.com', 'Example Shop'],
+    ['Exemple | Service client', 'contact@exemple.fr', 'Exemple'],
+    ['Example – Shipping Notifications', 'transaction@example.com', 'Example'],
     // Its service desk, after the name.
     ['Example Service', 'service@mail.example.de', 'Example'],
     ['Example-Support', 'help@example.com', 'Example'],
@@ -358,6 +364,7 @@ describe('a shop that signs as its team', () => {
     // A domain that is not the shop's, or none: nothing says the rest is the shop.
     ['Team Example', 'news@mailer.invalid'],
     ['Kundenservice Example', 'news@mailer.invalid'],
+    ['Kundenservice | Example', 'news@mailer.invalid'],
     ['Example Service', 'news@mailer.invalid'],
     ['Example Shipping Notifications', 'news@mailer.invalid'],
     ['example-shop.ch customer service', 'news@mailer.invalid'],

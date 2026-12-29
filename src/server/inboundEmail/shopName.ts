@@ -455,11 +455,14 @@ const NOTICE_NAMES = String.raw`(?:(?:shipping|shipment|delivery|dispatch|order|
 const TEAM_NAMES = [
   /^(?:(?:the|your|dein|ihr|euer|das|het|jouw|uw)\s+)?(.+?)(?:\s+|-)team$/iu,
   /^(?:team|l['’]\s?[ée]quipe(?:\s+de)?|[ée]quipe|equipa|el\s+equipo\s+de|equipo|il\s+team\s+di|zesp[oó][lł])\s+(.+)$/iu,
-  new RegExp(String.raw`^(?:${CUSTOMER_SERVICE})(?:\s+(?:von|de|du|di|of))?\s+(.+)$`, 'iu'),
+  new RegExp(String.raw`^(?:${CUSTOMER_SERVICE})(?:\s+(?:von|de|du|di|of))?(?=[\s|:])(.+)$`, 'iu'),
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${CUSTOMER_SERVICE})$`, 'iu'),
   /^(.+?)(?:\s+|-)(?:service|support)$/iu,
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${NOTICE_NAMES})$`, 'iu'),
 ];
+
+/** What stands between a shop's name and those words ("Kundenservice | Example", "Example - Customer Service"). */
+const NAME_SEPARATORS = /^[\s|:·•,/–—-]+|[\s|:·•,/–—-]+$/gu;
 
 /** A sender's name that is only its mailbox's part: "Customer Support", "Kundenservice", "Order Updates". */
 const ROLE_NAME = new RegExp(String.raw`^(?:(?:the|our|your|unser|dein|ihr|notre|votre)\s+)?`
@@ -491,7 +494,7 @@ function withoutTeam(sender: string, origin: string): string {
   const whole = compact(sender);
   if (whole && parts.some((part) => part.includes(whole))) return sender;
   for (const pattern of TEAM_NAMES) {
-    const rest = pattern.exec(sender.trim())?.[1]?.trim() ?? '';
+    const rest = pattern.exec(sender.trim())?.[1]?.replace(NAME_SEPARATORS, '') ?? '';
     // A shop that signs with its web address ("example-shop.ch Customer Service") is named by it as written, without
     // "www.": the domain it writes from holds the address's name, whatever its ending.
     const site = WEB_ADDRESS.exec(rest)?.[1];

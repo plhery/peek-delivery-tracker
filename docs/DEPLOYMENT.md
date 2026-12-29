@@ -331,7 +331,7 @@ app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked
 - **Failures**: the Worker refuses an email over 1 MiB with a permanent error. When the app
   answers any other error, such as during a deploy, the Worker throws, and Email Routing's
   activity log shows the delivery as failed.
-- **Reading a kept email again**: once a fix reads parcels an email missed, `node
+- **Reading a kept email again**, an ignored one too: once a fix reads parcels an email missed, `node
   scripts/reread-kept-email.mjs <kept id> | docker exec -i <app container> node --input-type=module -`
   says what the email would add now, by carrier and outcome, without its numbers. With `--apply`
   it adds them, as the email would have when it came, only for an email under 24 hours old. It

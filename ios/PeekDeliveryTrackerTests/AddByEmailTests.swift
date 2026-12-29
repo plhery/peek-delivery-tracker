@@ -117,7 +117,7 @@ final class AddByEmailFilterTests: XCTestCase {
             "inbox.gmail.settings", "inbox.gmail.noButton", "inbox.gmail.confirm", "inbox.gmail.search", "inbox.gmail.filter",
             "inbox.outlook.rule", "inbox.outlook.work",
             "inbox.outlook.condition", "inbox.outlook.action", "inbox.icloud.rule", "inbox.icloud.noMail", "inbox.icloud.words",
-            "inbox.icloud.more", "inbox.other.rule",
+            "inbox.icloud.code", "inbox.icloud.more", "inbox.other.rule",
         ]
         for language in AppLanguage.allCases {
             localizer.language = language
@@ -156,6 +156,26 @@ final class AddByEmailDecodingTests: XCTestCase {
         XCTAssertEqual(inbox.recent[2].added, 2)
         XCTAssertEqual(inbox.confirmation?.code, "123456789")
         XCTAssertEqual(inbox.confirmation?.link, "https://mail-settings.google.com/mail/vf-test")
+        XCTAssertEqual(inbox.confirmation?.mailService, .gmail, "A confirmation that doesn't say whose it is is Gmail's")
+    }
+
+    func testReadsTheCodeICloudAsksForWithWhatItsEmailSays() throws {
+        func confirmation(_ fields: String) throws -> ForwardingConfirmation {
+            let value = try offer("""
+            {"inbox":{"address":"test@in.example.test","createdAt":"2026-12-29T09:00:00Z","usedToday":0,"lastMailAt":null,"lastResult":null,
+            "lastAdded":null,"recent":[],"confirmation":{\(fields),"link":null,"receivedAt":"2026-12-29T09:05:00Z"}},"dailyLimit":50}
+            """)
+            return try XCTUnwrap(value.inbox?.confirmation)
+        }
+        let whole = try confirmation(#""service":"icloud","code":"246810","text":"Your code\n246810""#)
+        XCTAssertEqual(whole.mailService, .icloud)
+        XCTAssertEqual(whole.code, "246810")
+        XCTAssertEqual(whole.text, "Your code\n246810")
+        let alone = try confirmation(#""service":"icloud","code":null,"text":"Your code is one two three""#)
+        XCTAssertNil(alone.code)
+        XCTAssertEqual(alone.text, "Your code is one two three")
+        // Another mail service, from a newer server, is read rather than dropped.
+        XCTAssertEqual(try confirmation(#""service":"elsewhere","code":"246810""#).mailService, .gmail)
     }
 
     func testAResultFromANewerServerDropsOutRatherThanFailTheWholePage() throws {

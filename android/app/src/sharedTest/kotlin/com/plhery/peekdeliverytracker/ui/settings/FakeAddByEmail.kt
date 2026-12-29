@@ -96,5 +96,11 @@ object AddByEmailFixtures {
     /** Gmail's confirmation, come in while the reader was in Gmail. */
     val confirmation = ForwardingConfirmation(code = "123456789", link = "https://mail.google.com/mail/vf-synthetic", receivedAt = "2026-10-29T10:09:00.000Z")
 
+    /** iCloud's code, with what Apple's email says, as the server gives it while the email's wording is being learnt. */
+    val icloudCode = ForwardingConfirmation(
+        service = "icloud", code = "246810", link = null, receivedAt = "2026-10-29T10:09:00.000Z",
+        text = "Synthetic email\nEnter this code to forward your mail:\n246810",
+    )
+
     fun offer(inbox: AddByEmail? = mailbox(), dailyLimit: Int = DAILY_LIMIT) = AddByEmailResponse(inbox = inbox, dailyLimit = dailyLimit)
 }

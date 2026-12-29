@@ -1979,6 +1979,35 @@ describe('emails to a forwarding address', () => {
   });
 });
 
+describe('an ignored email and a mail service\'s confirmation', () => {
+  it('keeps the ignored email apart, with why it was ignored', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce(true);
+    const raw = new TextEncoder().encode('Subject: Our offers\r\n\r\nHello');
+    await expect(client.keepIgnoredInboundMail('owner', raw, 'subject')).resolves.toBe(true);
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/keep_ignored_inbound_mail', {
+      method: 'POST', body: { p_user_id: 'owner', p_raw: Buffer.from(raw).toString('base64'), p_reason: 'subject' },
+    });
+  });
+
+  it('notes iCloud\'s code with its text, and reads whose a confirmation is, Gmail\'s when it doesn\'t say', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const row = { token: 'abcdefghijklmnop', created_at: '2026-12-29T10:00:00Z', recent: [], confirmation_at: '2026-12-29T11:00:00Z', confirmation_link: null };
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ ...row, confirmation_code: '246810', confirmation_service: 'icloud', confirmation_text: 'Your code: 246810' })
+      .mockResolvedValueOnce({ ...row, confirmation_code: '123456789' });
+    await client.recordInboundMail('owner', 'confirmation', 0, { service: 'icloud', code: '246810', link: null, text: 'Your code: 246810' }, 'Apple');
+    expect(request.mock.calls[0]).toEqual(['/rest/v1/rpc/record_inbound_mail', { method: 'POST', body: {
+      p_user_id: 'owner', p_result: 'confirmation', p_added: 0, p_confirmation_code: '246810', p_confirmation_link: null, p_sender: 'Apple',
+      p_confirmation_service: 'icloud', p_confirmation_text: 'Your code: 246810',
+    } }]);
+    expect((await client.inboundMailbox('owner'))?.confirmation).toEqual(
+      { service: 'icloud', code: '246810', link: null, text: 'Your code: 246810', receivedAt: '2026-12-29T11:00:00Z' });
+    expect((await client.inboundMailbox('owner'))?.confirmation).toEqual(
+      { service: 'gmail', code: '123456789', link: null, text: null, receivedAt: '2026-12-29T11:00:00Z' });
+  });
+});
+
 describe('how a parcel came in', () => {
   it('reads the kind of assistant from the grant\'s redirect host, and names a personal token so', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');

@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -719,6 +720,20 @@ class SettingsScreenshotTest {
         compose.onNodeWithTag(ADD_BY_EMAIL_FILTER).performScrollTo()
         settle()
         compose.screenshot("settings_inbox_gmail_light")
+    }
+
+    /** iCloud's code come in: the steps open on iCloud, scrolled down to the code and what Apple's email says. */
+    @Test
+    fun addByEmailICloudsCode() {
+        show {
+            addByEmailClient.offer = AddByEmailFixtures.offer(
+                AddByEmailFixtures.mailbox(recent = AddByEmailFixtures.recent.take(1), confirmation = AddByEmailFixtures.icloudCode),
+            )
+        }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        compose.onNodeWithText(AddByEmailFixtures.icloudCode.text!!).performScrollTo()
+        settle()
+        compose.screenshot("settings_inbox_icloud_light")
     }
 
     /** Server's sheet, half the height, on Peek's server: its card, and the address's field with the intro under it. */

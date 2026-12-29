@@ -284,6 +284,10 @@ enum class MailService(val rawValue: String) {
         }
 }
 
+/** The mail service that sent it, whose steps are the ones to finish. A server from before it said so sent Gmail's. */
+fun ForwardingConfirmation.mailService(): MailService =
+    if (service == MailService.Icloud.rawValue) MailService.Icloud else MailService.Gmail
+
 /**
  * src/lib/emailFilter.ts: the words a shipping email's subject uses, by the language it is written in, from
  * shared/email-filter.json (EmailFilter.json), which the web and the iPhone read too; and the mail filter and the

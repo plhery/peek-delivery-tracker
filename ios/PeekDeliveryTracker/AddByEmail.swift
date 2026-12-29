@@ -51,6 +51,11 @@ struct AddByEmailOffer: Decodable {
     }
 }
 
+extension ForwardingConfirmation {
+    /// The mail service that sent it, whose steps are the ones to finish. A server from before it said so sent Gmail's.
+    var mailService: MailService { service == MailService.icloud.rawValue ? .icloud : .gmail }
+}
+
 extension AddByEmail {
     /// How many of the last emails the page lists.
     static let emailsShown = 5
@@ -184,7 +189,7 @@ final class AddByEmailModel: ObservableObject {
         await load(now: now)
     }
 
-    /// Back in Peek: Gmail's confirmation, sent while the reader was in Gmail, shows without opening Settings again.
+    /// Back in Peek: a mail service's confirmation, sent while the reader was there, shows without opening Settings again.
     func reloadOnReturn(now: Date = .now) async {
         guard let readAt, now.timeIntervalSince(readAt) >= Self.rereadAfter else { return }
         await load(now: now)

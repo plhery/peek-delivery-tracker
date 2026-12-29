@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 28 December 2026
+Effective: 29 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -63,13 +63,14 @@ What the service processes depends on the features you use:
   and whether sending worked.
 - When you turn on adding parcels by email: your forwarding address, how many
   emails reached it today, and for its last twenty emails when each came, the
-  sender's name and what it did. Each email the service reads is kept as it
-  came for 30 days, to learn to read such emails better and, on its first day,
-  to add parcels it missed. An email with nothing of a parcel in its sender,
-  subject or links, such as a newsletter, is not kept, and neither is one over
-  Peek's limits. The code and link of Gmail's forwarding confirmation are shown
-  to you for three days, then deleted with the next email or the forwarding
-  address.
+  sender's name and what it did. Each email is kept as it came for 30 days, to
+  learn to read such emails better and, on its first day, to add parcels it
+  missed. This includes an email that has nothing to do with a parcel, such as
+  a newsletter or a personal message, if your mail service forwards it: forward
+  only what you want Peek to keep. An email over Peek's limits is not kept. When
+  your mail service, such as Gmail or iCloud, asks you to confirm the
+  forwarding, what its email says is shown to you for three days, then deleted
+  with the next email or the forwarding address.
 - What an email says about a parcel of yours, beyond what the lines above name,
   such as its items, the day it is expected, a pickup or return code and the
   days to return it. Peek's rules read it, and are made to leave names,
@@ -619,7 +620,7 @@ loaded your parcels go with the account. The rest is deleted:
   good, combined with your account's id, after 90 days or with the account. It
   stops an email you forward from adding the parcel again.
 - A kept email, 30 days after it came, or sooner once the account has 100 newer
-  ones. The count of emails forwarded each day, after seven days. Turning off
+  ones of its kind, about a parcel or not. The count of emails forwarded each day, after seven days. Turning off
   adding parcels by email deletes the forwarding address, what it recorded and
   the emails kept from it; a new address replaces the old one, which then takes
   no more email.

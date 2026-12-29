@@ -13,7 +13,7 @@ begin
       'public.inbound_mailbox(uuid)', 'public.open_inbound_mailbox(uuid,text,boolean)', 'public.close_inbound_mailbox(uuid)',
       'public.inbound_mailbox_owner(text)', 'public.claim_inbound_mail(uuid,integer,integer)',
       'public.claim_received_inbound_mail(uuid,integer)',
-      'public.record_inbound_mail(uuid,text,integer,text,text,text)'
+      'public.record_inbound_mail(uuid,text,integer,text,text,text,text,text)'
     ] loop
       if has_function_privilege(role_name, function_name, 'EXECUTE') then
         raise exception '% must be server-only', function_name;
@@ -73,6 +73,24 @@ begin
   if mailbox->>'confirmation_code' is distinct from '123456789' or (mailbox->>'last_added')::int <> 2 then
     raise exception 'A later email must keep a recent confirmation: %', mailbox;
   end if;
+  -- iCloud's code replaces Gmail's, with the mail service it comes from and what the email says.
+  perform public.record_inbound_mail(one, 'confirmation', 0, '246810', null, 'Apple', 'icloud', E'Verification code\n246810');
+  perform public.record_inbound_mail(one, 'added', 2);
+  mailbox := public.inbound_mailbox(one);
+  if mailbox->>'confirmation_code' <> '246810' or mailbox->>'confirmation_link' is not null
+      or mailbox->>'confirmation_service' is distinct from 'icloud' or mailbox->>'confirmation_text' not like 'Verification code%' then
+    raise exception 'iCloud''s code was not kept whole: %', mailbox;
+  end if;
+  begin
+    perform public.record_inbound_mail(one, 'confirmation', 0, '246810', null, 'Apple', 'elsewhere', null);
+    raise exception 'A confirmation of an unknown mail service was kept';
+  exception when check_violation then null;
+  end;
+  begin
+    perform public.record_inbound_mail(one, 'confirmation', 0, '246810', null, 'Apple', 'icloud', repeat('a', 4001));
+    raise exception 'A confirmation of any length was kept';
+  exception when check_violation then null;
+  end;
   begin
     perform public.record_inbound_mail(one, 'confirmation', 0, null, 'https://example.test/phish');
     raise exception 'A link off Google was kept';
@@ -86,6 +104,9 @@ begin
   mailbox := public.open_inbound_mailbox(one, 'cccccccccccccccc', true);
   if (mailbox->>'used_today')::int <> 2 or mailbox->>'last_result' is not null then
     raise exception 'A new address must keep the count and forget the last email: %', mailbox;
+  end if;
+  if mailbox->>'confirmation_code' is not null or mailbox->>'confirmation_service' is not null or mailbox->>'confirmation_text' is not null then
+    raise exception 'A new address must forget the old one''s confirmation: %', mailbox;
   end if;
   if public.inbound_mailbox_owner('aaaaaaaaaaaaaaaa') is not null then
     raise exception 'The old address still names the account';
@@ -145,11 +166,12 @@ do $$
 declare
   one constant uuid := 'e9000000-0000-4000-8000-000000000001';
 begin
-  perform public.record_inbound_mail(one, 'confirmation', 0, '123456789', 'https://mail-settings.google.com/mail/vf-example');
+  perform public.record_inbound_mail(one, 'confirmation', 0, '123456789', 'https://mail-settings.google.com/mail/vf-example', '', 'gmail', 'Said');
   update private.inbound_mailboxes set confirmation_at = now() - interval '4 days' where user_id = one;
   perform public.record_inbound_mail(one, 'none', 0);
   if exists (select 1 from private.inbound_mailboxes where user_id = one
-      and (confirmation_code is not null or confirmation_link is not null or confirmation_at is not null)) then
+      and (confirmation_code is not null or confirmation_link is not null or confirmation_service is not null
+        or confirmation_text is not null or confirmation_at is not null)) then
     raise exception 'A later email must clear a confirmation older than three days';
   end if;
 end;

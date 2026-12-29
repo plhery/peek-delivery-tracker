@@ -293,13 +293,15 @@ describe('emails in the shapes readers forward', () => {
     expect(db.record).toHaveBeenCalledWith(userId, 'none', 0, null, 'Example Market');
   });
 
-  it('ignores an email whose subject is about no parcel, unread and unkept, though it holds a tracking number', async () => {
+  it('ignores an email whose subject is about no parcel, unread and kept apart, though it holds a tracking number', async () => {
     const db = account();
-    for (const subject of ['Our autumn collection is here', 'Votre facture de novembre', 'Willkommen in der Community']) {
-      await posted(mail('"Example Shop™" <news@example-shop.com>', subject, `Tracking: ${UPS}`));
-    }
+    const raws = ['Our autumn collection is here', 'Votre facture de novembre', 'Willkommen in der Community']
+      .map((subject) => mail('"Example Shop™" <news@example-shop.com>', subject, `Tracking: ${UPS}`));
+    for (const raw of raws) await posted(raw);
     expect(db.create).not.toHaveBeenCalled();
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored.mock.calls.map(([owner, , reason]) => [owner, reason])).toEqual(Array.from({ length: 3 }, () => [userId, 'subject']));
+    expect(Buffer.from(db.keepIgnored.mock.calls[0]![1]).equals(Buffer.from(raws[0]!))).toBe(true);
     expect(db.record.mock.calls).toEqual(Array.from({ length: 3 }, () => [userId, 'ignored', 0, null, 'Example Shop']));
     // They count only as received: the allowance of emails read stays for the shipping ones.
     expect(db.claimReceived).toHaveBeenCalledTimes(3);
@@ -322,6 +324,7 @@ describe('emails in the shapes readers forward', () => {
     expect(read).not.toHaveBeenCalled();
     expect(db.create).not.toHaveBeenCalled();
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored.mock.calls.map(([, , reason]) => reason)).toEqual(['sender', 'sender', 'sender']);
     expect(db.record.mock.calls.map(([, result]) => result)).toEqual(['ignored', 'ignored', 'ignored']);
     expect(db.claimMail).not.toHaveBeenCalled();
     // A bakery whose courier is Uber Direct sends from its own domain: read as any shop's shipping email.
@@ -329,7 +332,7 @@ describe('emails in the shapes readers forward', () => {
     expect(db.create.mock.calls.map(([, number]) => number)).toEqual([UPS]);
   });
 
-  it('reads only the links to a carrier\'s site of an email whose subject names no shipping word, kept once they add a parcel', async () => {
+  it('reads only the links to a carrier\'s site of an email whose subject names no shipping word, kept with the shipping emails once they add a parcel', async () => {
     const db = account();
     const read = vi.spyOn(parcels, 'addParcelsFromText');
     const link = `https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=${DHL}`;
@@ -340,14 +343,16 @@ describe('emails in the shapes readers forward', () => {
     expect(db.create.mock.calls.map(([, number]) => number)).toEqual([DHL]);
     expect(db.record).toHaveBeenLastCalledWith(userId, 'added', 1, null, 'Example Shop');
     expect(db.keep).toHaveBeenCalledTimes(1);
-    // Links that name no parcel leave it ignored and unkept, though it was read.
+    expect(db.keepIgnored).not.toHaveBeenCalled();
+    // Links that name no parcel leave it ignored, though it was read.
     await posted(mail('"Example Shop" <news@example-shop.com>', 'Thanks for shopping with us', 'We ship with https://www.dhl.de/de/privatkunden.html'));
     expect(db.record).toHaveBeenLastCalledWith(userId, 'ignored', 0, null, 'Example Shop');
     expect(db.keep).toHaveBeenCalledTimes(1);
+    expect(db.keepIgnored).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Uint8Array), 'links');
     expect(db.claimMail).toHaveBeenCalledTimes(2);
   });
 
-  it('waits for the shop a tracking-platform link names in an email whose subject names no shipping word, unkept', async () => {
+  it('waits for the shop a tracking-platform link names in an email whose subject names no shipping word, kept apart', async () => {
     const db = account();
     const link = 'https://example.delivery-status.com/fr/?orderNo=1&s=x';
     const read = vi.spyOn(parcels, 'addParcelsFromText').mockImplementationOnce(async (_service, _user, _text, _label, _carriers, options) => {
@@ -359,6 +364,7 @@ describe('emails in the shapes readers forward', () => {
     expect(read.mock.calls[0]![2]).toBe(link);
     expect(db.record).toHaveBeenCalledWith(userId, 'waiting', 0, null, 'Example Shop');
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Uint8Array), 'links');
   });
 
   it('reads a shipping subject in any language, a carrier\'s email whatever its subject, and a delivered one', async () => {
@@ -536,6 +542,7 @@ function account(options: { known?: string[]; deleted?: string[]; allowance?: nu
     settle: vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0),
     queue: vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true })),
     keep: vi.spyOn(service, 'keepInboundMail').mockResolvedValue(true),
+    keepIgnored: vi.spyOn(service, 'keepIgnoredInboundMail').mockResolvedValue(true),
     // A followed parcel has a name unless a test says otherwise.
     name: vi.spyOn(service, 'nameUnnamedPackage').mockResolvedValue(false),
     announce: vi.spyOn(service, 'parcelsAddedByEmail').mockResolvedValue(0),
@@ -1132,7 +1139,7 @@ describe('an email to a forwarding address', () => {
     expect(db.record).toHaveBeenLastCalledWith(userId, 'added', 1, null, 'Example Shop');
   });
 
-  it('keeps the email it read, as it came, and none it ignored, an allowance stopped, Gmail\'s request or an unknown address', async () => {
+  it('keeps the email it read, as it came, one it ignored apart, and none an allowance stopped, Gmail\'s request or to an unknown address', async () => {
     let db = account({ known: [DHL] });
     const raw = mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS}`);
     await posted(raw);
@@ -1140,6 +1147,7 @@ describe('an email to a forwarding address', () => {
     await posted(mail('"Example Shop" <orders@example-shop.com>', 'Your parcel', 'Nothing to track.'));
     await posted(mail('"Example Shop" <orders@example-shop.com>', 'Thanks', 'Nothing to track.'));
     expect(db.keep).toHaveBeenCalledTimes(3);
+    expect(db.keepIgnored).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Uint8Array), 'subject');
     expect(db.keep.mock.calls[0]![0]).toBe(userId);
     expect(Buffer.from(db.keep.mock.calls[0]![1]).equals(Buffer.from(raw))).toBe(true);
     expect(db.record.mock.calls.map(([, result]) => result)).toEqual(['added', 'known', 'none', 'ignored']);
@@ -1160,6 +1168,7 @@ describe('an email to a forwarding address', () => {
     await posted(mail('Shop <a@example.com>', 'Shipped', UPS));
     expect(db.record.mock.calls.map(([, result]) => result)).toEqual(['limited', 'limited', 'full', 'confirmation']);
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored).not.toHaveBeenCalled();
   });
 
   it('adds the parcels and notes the email when keeping it fails, and reports it', async () => {
@@ -1242,6 +1251,7 @@ describe('an email to a forwarding address', () => {
     expect(db.claimMail).not.toHaveBeenCalled();
     expect(db.create).not.toHaveBeenCalled();
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored).not.toHaveBeenCalled();
   });
 
   it('ignores a reader\'s reply to one of its own delivery emails, whose subject says the parcel was delivered', async () => {
@@ -1253,6 +1263,7 @@ describe('an email to a forwarding address', () => {
     expect(db.record).toHaveBeenCalledExactlyOnceWith(userId, 'ignored', 0, null, expect.any(String));
     expect(db.claimMail).not.toHaveBeenCalled();
     expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Uint8Array), 'reply');
     // A reply in a shop's own thread is read as before.
     await posted(reply('Your order 1001'));
     expect(db.record).toHaveBeenLastCalledWith(userId, 'delivered', 0, null, expect.any(String));
@@ -1283,9 +1294,25 @@ describe('an email to a forwarding address', () => {
     const fetcher = vi.spyOn(globalThis, 'fetch');
     await posted(mail('Gmail Team <forwarding-noreply@google.com>', '(#123456789) Gmail Forwarding Confirmation - Receive Mail from alex@example.com',
       'Confirmation code: 123456789\nhttps://mail-settings.google.com/mail/vf-example'));
-    expect(db.record).toHaveBeenCalledWith(userId, 'confirmation', 0, { code: '123456789', link: 'https://mail-settings.google.com/mail/vf-example' }, 'Gmail Team');
+    expect(db.record).toHaveBeenCalledWith(userId, 'confirmation', 0,
+      { service: 'gmail', code: '123456789', link: 'https://mail-settings.google.com/mail/vf-example', text: null }, 'Gmail Team');
     expect(fetcher).not.toHaveBeenCalled();
     expect(db.create).not.toHaveBeenCalled();
+  });
+
+  it('keeps the code iCloud asks for with what the email says, for the owner, and counts one it found no code in apart', async () => {
+    const db = account();
+    const counted = vi.spyOn(metrics, 'recordInboundEmail');
+    const asked = (body: string) => new TextEncoder().encode(['Authentication-Results: mx.cloudflare.net; dkim=pass header.d=apple.com; dmarc=pass header.from=apple.com policy.dmarc=quarantine; spf=pass',
+      'From: Apple <noreply@apple.com>', `To: ${recipient}`, 'Subject: Verification Code', '', body].join('\r\n'));
+    await posted(asked('Your code: 246810'));
+    expect(db.record).toHaveBeenLastCalledWith(userId, 'confirmation', 0, { service: 'icloud', code: '246810', link: null, text: 'Your code: 246810' }, 'Apple');
+    await posted(asked('Your code is one two three'));
+    expect(db.record).toHaveBeenLastCalledWith(userId, 'confirmation', 0, { service: 'icloud', code: null, link: null, text: 'Your code is one two three' }, 'Apple');
+    expect(counted.mock.calls).toEqual([['confirmation', 'icloud'], ['confirmation', 'icloud_unread']]);
+    expect(db.claimMail).not.toHaveBeenCalled();
+    expect(db.keep).not.toHaveBeenCalled();
+    expect(db.keepIgnored).not.toHaveBeenCalled();
   });
 
   it('is dropped, with the same answer, when its address names nobody or an allowance is used up', async () => {

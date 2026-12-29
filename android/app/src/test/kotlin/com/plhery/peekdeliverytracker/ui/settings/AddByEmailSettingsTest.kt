@@ -517,6 +517,37 @@ class AddByEmailSettingsTest {
         assertTrue(exists("$ADD_BY_EMAIL_TAG.word.shipped"))
     }
 
+    /** iCloud's code opens the steps on iCloud, whatever the reader's address; a tap copies it; each is counted. */
+    @Test
+    fun iCloudsCodeOpensTheStepsOnICloudAndIsCopied() {
+        show { addByEmailClient.offer = offer(mailbox(confirmation = AddByEmailFixtures.icloudCode)) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        settle()
+        assertFalse(exists(ADD_BY_EMAIL_FILTER))
+        assertTrue(shows(AddByEmailFixtures.icloudCode.text!!))
+        tap(ADD_BY_EMAIL_ICLOUD_CODE)
+        val clip = compose.activity.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text?.toString()
+        assertEquals("246810", clip)
+        // Gmail's steps show no confirmation of another service, and coming back to iCloud's counts nothing more.
+        tap("$ADD_BY_EMAIL_TAG.service.gmail")
+        assertFalse(exists(ADD_BY_EMAIL_CONFIRMATION))
+        assertFalse(exists(ADD_BY_EMAIL_ICLOUD_CODE))
+        tap("$ADD_BY_EMAIL_TAG.service.icloud")
+        assertTrue(exists(ADD_BY_EMAIL_ICLOUD_CODE))
+        settle()
+        assertEquals(listOf("inbox-icloud-code-shown", "inbox-icloud-code-copy"), source.actions.filter { "icloud" in it })
+    }
+
+    /** No code found in Apple's email: what it says shows, for the reader to find it. */
+    @Test
+    fun anICloudEmailWithNoCodeFoundShowsWhatItSays() {
+        val unread = AddByEmailFixtures.icloudCode.copy(code = null, text = "Synthetic code: two four six")
+        show { addByEmailClient.offer = offer(mailbox(confirmation = unread)) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertFalse(exists(ADD_BY_EMAIL_ICLOUD_CODE))
+        assertTrue(shows("Synthetic code: two four six"))
+    }
+
     @Test
     fun theStepsOpenAndFoldAndTheFilterKeepsALanguage() {
         show { addByEmailClient.offer = offer() }

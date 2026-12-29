@@ -594,7 +594,7 @@ describe('Gmail\'s request to confirm forwarding', () => {
 
   it('keeps its code and its link on Google', async () => {
     const mail = await readInboundMail(confirmation('forwarding-noreply@google.com', 'https://mail-settings.google.com/mail/vf-%5Bexample%5D-example'));
-    expect(mail.confirmation).toEqual({ code: '123456789', link: 'https://mail-settings.google.com/mail/vf-%5Bexample%5D-example' });
+    expect(mail.confirmation).toEqual({ service: 'gmail', code: '123456789', link: 'https://mail-settings.google.com/mail/vf-%5Bexample%5D-example', text: null });
   });
 
   it('keeps the link written as the database takes it, and none with a user or a port', async () => {
@@ -608,12 +608,60 @@ describe('Gmail\'s request to confirm forwarding', () => {
 
   it('never keeps a link that leads off Google', async () => {
     const mail = await readInboundMail(confirmation('forwarding-noreply@google.com', 'https://mail-settings.google.com.example.net/vf'));
-    expect(mail.confirmation).toEqual({ code: '123456789', link: null });
+    expect(mail.confirmation).toEqual({ service: 'gmail', code: '123456789', link: null, text: null });
   });
 
   it('is only Gmail\'s own', async () => {
     const mail = await readInboundMail(confirmation('forwarding-noreply@example.com', 'https://mail-settings.google.com/mail/vf-x'));
     expect(mail.confirmation).toBeNull();
+  });
+});
+
+describe('the code iCloud asks for before a rule forwards', () => {
+  const verified = 'mx.cloudflare.net; dkim=pass header.d=apple.com header.s=s1 header.b=abc; dmarc=pass header.from=apple.com policy.dmarc=quarantine; spf=pass smtp.mailfrom=noreply@apple.com';
+  const asked = (body: string, headers: Record<string, string> = {}) => readInboundMail(mime({
+    'Authentication-Results': verified, From: 'Apple <noreply@apple.com>', To: 'add+abc@in.example.com', Subject: 'Verification Code', ...headers,
+  }, body), (address) => address === 'add+abc@in.example.com');
+
+  it('keeps the one six-digit number, and what the email says without its links', async () => {
+    const said = 'Alex Example wants to forward mail to this address. Enter this code on iCloud.com:\n\n246810\n\nIt expires on 29/12/2026.\nApple Park, Cupertino, CA 95014';
+    const { confirmation } = await asked(`${said}\nhttps://support.example.com/legal/123456`);
+    expect(confirmation).toEqual({ service: 'icloud', code: '246810', link: null, text: said });
+    for (const written of ['Code: 246 810', 'Code: 246-810', '246810.', '(246810)', 'Repeat it: 246810, 246810']) {
+      expect((await asked(written)).confirmation?.code, written).toBe('246810');
+    }
+  });
+
+  it('reads it from an email with no text part', async () => {
+    const mail = await readInboundMail(alternative(
+      { 'Authentication-Results': verified, From: 'Apple <noreply@apple.com>', To: 'add+abc@in.example.com', Subject: 'Verification Code' },
+      null, '<html><head><style>.a{color:#135790}</style></head><body><p>Your code</p><div class="a"><b>246810</b></div></body></html>',
+    ));
+    expect(mail.confirmation).toEqual({ service: 'icloud', code: '246810', link: null, text: 'Your code\n246810' });
+  });
+
+  it('gives the text alone when it holds no such number, or several, and no more than a few lines of it', async () => {
+    for (const text of ['Your code is one two three.', 'Either 246810 or 135790', 'Call 1-800-555-1234', 'Order 12345678']) {
+      expect((await asked(text)).confirmation, text).toEqual({ service: 'icloud', code: null, link: null, text });
+    }
+    expect((await asked('word '.repeat(2_000))).confirmation?.text).toHaveLength(2_000);
+    // One without a code that was not written to a Peek address is another of Apple's emails, forwarded there.
+    expect((await asked('Thank you.', { To: 'alex@example.com' })).confirmation).toBeNull();
+  });
+
+  it('is only Apple\'s own, as the mail server that received it found', async () => {
+    const results = [
+      'mx.cloudflare.net; dkim=none; dmarc=fail header.from=apple.com policy.dmarc=quarantine; spf=none',
+      'mx.cloudflare.net; dkim=pass header.d=example.com; dmarc=pass header.from=example.com; spf=pass',
+      'mx.example.com; dkim=pass header.d=apple.com; dmarc=pass header.from=apple.com',
+      '',
+    ];
+    for (const result of results) expect((await asked('246810', { 'Authentication-Results': result })).confirmation, result).toBeNull();
+    expect((await asked('246810', { From: 'Apple <noreply@apple.com.example.net>' })).confirmation).toBeNull();
+    // A sender's own copy of the verdict comes under the server's.
+    const forged = new TextEncoder().encode(`Authentication-Results: ${results[0]}\r\nAuthentication-Results: ${verified}\r\n`
+      + 'From: Apple <noreply@apple.com>\r\nTo: add+abc@in.example.com\r\nSubject: Verification Code\r\n\r\n246810');
+    expect((await readInboundMail(forged, () => true)).confirmation).toBeNull();
   });
 });
 

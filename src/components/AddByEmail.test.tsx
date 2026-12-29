@@ -223,6 +223,7 @@ describe('adding parcels by email in Settings', () => {
     expect(screen.getByRole('link', { name: /Open iCloud Mail/ })).toHaveAttribute('href', 'https://www.icloud.com/mail');
     expect(screen.getByText('Allow Data Access').tagName).toBe('STRONG');
     expect(screen.getByText(/Each rule looks for one word/)).toBeInTheDocument();
+    expect(screen.getByText(/When iCloud asks for a code/).closest('li')!.querySelector('.settings-box')).toBeNull();
 
     // Yahoo forwards no chosen email: it says so and asks for nothing else.
     await user.click(within(services).getByRole('button', { name: 'Yahoo' }));
@@ -278,6 +279,39 @@ describe('adding parcels by email in Settings', () => {
     await user.click(screen.getByRole('button', { name: 'Turn off' }));
     expect(closeAddByEmail).toHaveBeenCalledWith(apiAuth);
     expect(onChange).toHaveBeenLastCalledWith(offer(null));
+  });
+
+  it('shows the code iCloud asks for in its step, with what Apple\'s email says when the server gives it', async () => {
+    const shownAction = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
+    const copy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+    const user = userEvent.setup();
+    const asked = (confirmation: Partial<NonNullable<ApiAddByEmail['confirmation']>>): ApiAddByEmailResponse => offer({
+      ...inbox, confirmation: { code: null, link: null, service: 'icloud', receivedAt: new Date().toISOString(), ...confirmation },
+    });
+    // The steps open by themselves, on iCloud whatever the account's address.
+    const { rerender } = render(<AddByEmailPage apiAuth={apiAuth} email="owner@gmail.com" offer={asked({ code: '246810', text: 'Verification code\n246810' })} onChange={vi.fn()} />, { wrapper: servingGuides });
+    const steps = screen.getByText('Forward automatically').closest('details')!;
+    expect(steps).toHaveAttribute('open');
+    expect(within(screen.getByRole('group', { name: 'Your mail service' })).getByRole('button', { pressed: true })).toHaveTextContent('iCloud');
+    const step = within(steps).getAllByRole('listitem')[2]!;
+    expect(step).toHaveTextContent(/When iCloud asks for a code, Apple sends it to your Peek address/);
+    expect(within(step).getByText('Apple’s email').nextElementSibling?.textContent).toBe('Verification code\n246810');
+    await user.click(within(step).getByRole('button', { name: '246810' }));
+    expect(copy).toHaveBeenCalledWith('246810');
+    expect(within(steps).getByRole('status')).toHaveTextContent('Copied');
+    expect(shownAction.mock.calls.map(([action]) => action).filter((action) => action.startsWith('inbox-icloud'))).toEqual(['inbox-icloud-code-shown', 'inbox-icloud-code-copy']);
+
+    // The code alone, then a text no code was found in.
+    rerender(<AddByEmailPage apiAuth={apiAuth} email="owner@gmail.com" offer={asked({ code: '135790' })} onChange={vi.fn()} />);
+    expect(within(step).getByRole('button', { name: '135790' })).toBeInTheDocument();
+    expect(within(step).queryByText('Apple’s email')).not.toBeInTheDocument();
+    rerender(<AddByEmailPage apiAuth={apiAuth} email="owner@gmail.com" offer={asked({ text: 'Your code is one two three' })} onChange={vi.fn()} />);
+    expect(within(step).queryByRole('button')).not.toBeInTheDocument();
+    expect(within(step).getByText('Your code is one two three')).toBeInTheDocument();
+
+    // Gmail's step shows no code of iCloud's.
+    await user.click(screen.getByRole('button', { name: 'Gmail' }));
+    expect(screen.queryByText(/If Gmail asks for a code/)).not.toBeInTheDocument();
   });
 
   it('says Peek waits for a shop whose email linked a page that names no parcel yet', () => {

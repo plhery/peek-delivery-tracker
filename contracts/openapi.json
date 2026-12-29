@@ -176506,7 +176506,7 @@
       "ForwardingConfirmation": {
         "type": "object",
         "additionalProperties": false,
-        "description": "What Gmail sent to confirm forwarding to the address, for the owner to finish Gmail's setup. Shown for three days, or until the next email.",
+        "description": "What a mail service sent to confirm forwarding to the address, for the owner to finish the setup there: Gmail a code and a link, iCloud a code. Shown for three days.",
         "required": [
           "code",
           "link",
@@ -176527,6 +176527,18 @@
             ],
             "format": "uri",
             "description": "Always on a google.com host."
+          },
+          "service": {
+            "type": "string",
+            "description": "The mail service that sent it, `gmail` or `icloud`: its steps are the ones to finish. Missing means Gmail."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "What iCloud's email says, to show as plain text: always when no code was found in it. Missing or null otherwise."
           },
           "receivedAt": {
             "type": "string",

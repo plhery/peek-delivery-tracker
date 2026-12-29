@@ -167222,6 +167222,8 @@ export interface ApiAddByEmailEntry {
 export interface ApiForwardingConfirmation {
   "code": string | null;
   "link": string | null;
+  "service"?: string;
+  "text"?: string | null;
   "receivedAt": string;
 }
 

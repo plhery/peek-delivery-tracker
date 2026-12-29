@@ -309,6 +309,11 @@ function rows(value: unknown): JsonObject[] {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 }
 
+/** An email's own bytes, which may be a view into a larger buffer. */
+function base64(raw: Uint8Array): string {
+  return Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength).toString('base64');
+}
+
 const INBOUND_MAIL_RESULTS = new Set(['added', 'known', 'named', 'delivered', 'none', 'limited', 'full', 'confirmation', 'ignored', 'waiting', 'deleted', 'forwarding']);
 
 function inboundMailbox(value: unknown): InboundMailbox | null {
@@ -327,7 +332,10 @@ function inboundMailbox(value: unknown): InboundMailbox | null {
       ? [{ at: entry.at, sender: text(entry.sender) ?? '', result: entry.result as InboundMailResult, added: Number(entry.added) || 0 }]
       : [])),
     confirmation: confirmedAt
-      ? { code: text(row.confirmation_code), link: text(row.confirmation_link), receivedAt: confirmedAt }
+      ? {
+        service: row.confirmation_service === 'icloud' ? 'icloud' : 'gmail',
+        code: text(row.confirmation_code), link: text(row.confirmation_link), text: text(row.confirmation_text), receivedAt: confirmedAt,
+      }
       : null,
     notify: row.notify_added !== false,
     emailNotes: row.email_notes !== false,
@@ -593,13 +601,26 @@ export interface InboundMailbox {
   lastAdded: number | null;
   /** What the last emails did, newest first, twenty at most. */
   recent: InboundMailEntry[];
-  /** What Gmail sent to confirm forwarding, for the owner to finish its setup. */
-  confirmation: { code: string | null; link: string | null; receivedAt: string } | null;
+  /** What a mail service sent to confirm forwarding, for the owner to finish its setup. */
+  confirmation: InboundConfirmation & { receivedAt: string } | null;
   /** Whether each parcel an email adds is notified to the account's browsers and phones. */
   notify: boolean;
   /** Whether what an email says about its parcel (items, a pickup code, a return) goes on the parcel's page. */
   emailNotes: boolean;
 }
+
+/** What a mail service sent to the address to confirm that it may forward there. */
+export interface InboundConfirmation {
+  /** Who sent it: Gmail a code and a link, iCloud a code alone. */
+  service: 'gmail' | 'icloud';
+  code: string | null;
+  link: string | null;
+  /** iCloud's: what the email says, as text. */
+  text: string | null;
+}
+
+/** Why an email was ignored, as `inbound_email` logs it: `links` for one read for its links alone. */
+export type IgnoredMailReason = 'subject' | 'sender' | 'reply' | 'links';
 
 /**
  * `waiting`: the email's shop link named no parcel yet, and the account waits for the shop (shop_waits). `deleted`: it
@@ -2257,14 +2278,14 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
-   * Notes what an email to the account's address did and who sent it, and what Gmail sent to confirm forwarding
-   * when it was that.
+   * Notes what an email to the account's address did and who sent it, and what a mail service sent to confirm
+   * forwarding when it was that.
    */
   async recordInboundMail(
     userId: string,
     result: InboundMailResult,
     added: number,
-    confirmation: { code: string | null; link: string | null } | null = null,
+    confirmation: InboundConfirmation | null = null,
     sender = '',
   ): Promise<void> {
     await this.request('/rest/v1/rpc/record_inbound_mail', {
@@ -2276,6 +2297,8 @@ export class SupabaseServiceClient extends SupabaseClient {
         p_confirmation_code: confirmation?.code ?? null,
         p_confirmation_link: confirmation?.link ?? null,
         p_sender: sender,
+        p_confirmation_service: confirmation?.service ?? null,
+        p_confirmation_text: confirmation?.text ?? null,
       },
     });
   }
@@ -2287,18 +2310,29 @@ export class SupabaseServiceClient extends SupabaseClient {
   async keepInboundMail(userId: string, raw: Uint8Array): Promise<boolean> {
     return await this.request('/rest/v1/rpc/keep_inbound_mail', {
       method: 'POST',
-      body: { p_user_id: userId, p_raw: Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength).toString('base64') },
+      body: { p_user_id: userId, p_raw: base64(raw) },
     }) === true;
   }
 
-  /** A kept email by its id, as it came, with its account and when it came: null when none has that id. */
+  /**
+   * Keeps an email the server ignored, or read for its links alone, as received and apart from those it read, for 30
+   * days (forgetOldInboundMail). False when the account has no address any more.
+   */
+  async keepIgnoredInboundMail(userId: string, raw: Uint8Array, reason: IgnoredMailReason): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/keep_ignored_inbound_mail', {
+      method: 'POST',
+      body: { p_user_id: userId, p_raw: base64(raw), p_reason: reason },
+    }) === true;
+  }
+
+  /** A kept email by its id, read or ignored, as it came, with its account and when it came: null when none has that id. */
   async keptInboundMail(id: number): Promise<{ userId: string; receivedAt: string; raw: Uint8Array } | null> {
     const kept = await this.request('/rest/v1/rpc/kept_inbound_mail', { method: 'POST', body: { p_id: id } });
     if (!isRecord(kept) || typeof kept.user_id !== 'string' || typeof kept.received_at !== 'string' || typeof kept.raw !== 'string') return null;
     return { userId: kept.user_id, receivedAt: kept.received_at, raw: new Uint8Array(Buffer.from(kept.raw, 'base64')) };
   }
 
-  /** Deletes the emails kept over 30 days ago; returns how many. */
+  /** Deletes the emails kept over 30 days ago, read or ignored; returns how many. */
   async forgetOldInboundMail(): Promise<number> {
     return Number(await this.request('/rest/v1/rpc/forget_old_inbound_mail', { method: 'POST', body: {} }) ?? 0);
   }

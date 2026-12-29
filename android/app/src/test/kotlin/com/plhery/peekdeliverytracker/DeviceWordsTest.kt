@@ -17,7 +17,7 @@ class DeviceWordsTest {
 
     // Copy about iCloud Mail, the mail service, which an Android reader may use too: its link opens it on the web, and
     // the setting it lacks there is in iCloud's settings on an Apple device, whichever phone reads the steps.
-    private val mailServiceKeys = setOf("inbox.icloud.link", "inbox.icloud.noMail")
+    private val mailServiceKeys = setOf("inbox.icloud.link", "inbox.icloud.noMail", "inbox.icloud.code")
 
     // iOS's accessibility identifiers, which the app's test tags carry: hooks for tests, not copy. The iOS generator
     // skips `.accessibilityIdentifier` for the same reason.

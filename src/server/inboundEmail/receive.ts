@@ -15,7 +15,7 @@ import {
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
-import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
+import type { IgnoredMailReason, InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { isTrackingSyncDue } from '../trackingSync';
 import { carrierNames, carriersOfAddress, carriersSigning, helpDeskAddress, helpDeskShop, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
@@ -214,10 +214,14 @@ async function noteFromEmail(
   }
 }
 
-/** Keeps the email 30 days, to learn to read emails better. A failure is reported, and the email's parcels stay. */
-async function keep(service: SupabaseServiceClient, userId: string, raw: Uint8Array): Promise<void> {
+/**
+ * Keeps the email 30 days, to learn to read emails better: apart from the others when it was ignored, or read for its
+ * links alone. A failure is reported, and the email's parcels stay.
+ */
+async function keep(service: SupabaseServiceClient, userId: string, raw: Uint8Array, ignored?: IgnoredMailReason): Promise<void> {
   try {
-    await service.keepInboundMail(userId, raw);
+    if (ignored) await service.keepIgnoredInboundMail(userId, raw, ignored);
+    else await service.keepInboundMail(userId, raw);
   } catch (error) {
     logOperationalEvent('inbound_email_keep_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'keep' });
@@ -426,14 +430,14 @@ export async function addFromMail(
  * counts it against the address's allowance of emails received, then adds the numbers it holds, labelled with its
  * sender, or with the shop a carrier's email names, once it is counted against the allowances of emails read. A
  * followed parcel without a name takes that name. An email that says its parcel was delivered adds none. Gmail's
- * request to confirm forwarding is kept for the owner instead, and the server's own emails are dropped. An email
- * whose subject and sender are about no parcel is read for its links to a carrier's site or a shop's tracking platform
+ * request to confirm forwarding and iCloud's code are kept for the owner instead, and the server's own emails are
+ * dropped. An email whose subject and sender are about no parcel is read for its links to a carrier's site or a shop's tracking platform
  * alone, and is ignored, unread, counting only as received, when it has none or they name no parcel; one from a sender
  * whose emails are never about a parcel (senders.ts, Uber's receipts) is ignored unread, as is a reply to one of the
  * server's own delivery emails. A mail service's notice that it now forwards is logged as that. What an email did
- * is noted with its sender's name, and the email itself is kept 30 days, but for one ignored, one an allowance or the
- * parcel limit stopped, one read for its links that added no parcel, a notice of forwarding, and Gmail's request, which
- * holds a code.
+ * is noted with its sender's name, and the email itself is kept 30 days, one ignored or read for its links to no new
+ * parcel apart from the others, but for one an allowance or the parcel limit stopped, a notice of forwarding, and a
+ * request to confirm it, which holds a code.
  */
 export async function receiveInboundMail(
   service: SupabaseServiceClient,
@@ -466,14 +470,15 @@ export async function receiveInboundMail(
   if (mail.from && mail.from === own) return finish('dropped', 'own');
   if (mail.confirmation) {
     await service.recordInboundMail(userId, 'confirmation', 0, mail.confirmation, mail.sender);
-    return finish('confirmation');
+    return finish('confirmation', mail.confirmation.code || mail.confirmation.link ? mail.confirmation.service : `${mail.confirmation.service}_unread`);
   }
   if (mail.forwarding) {
     await service.recordInboundMail(userId, 'forwarding', 0, null, mail.sender);
     return finish('forwarding');
   }
-  const ignored = async (reason: string) => {
+  const ignored = async (reason: IgnoredMailReason) => {
     await service.recordInboundMail(userId, 'ignored', 0, null, loggedSender(mail, senderShop(mail)));
+    await keep(service, userId, raw, reason);
     return finish('ignored', reason);
   };
   // A ride or meal receipt is about no parcel, whatever its subject: its links' tokens are never read as numbers.
@@ -500,7 +505,7 @@ export async function receiveInboundMail(
   recordInboundEmailDeletedNumbers(result, deleted);
   if (linksOnly && result === 'none') return ignored('links');
   await service.recordInboundMail(userId, result, added, null, loggedSender(mail, label));
-  if (linksOnly ? added > 0 : result !== 'limited' && result !== 'full') await keep(service, userId, raw);
+  if (result !== 'limited' && result !== 'full') await keep(service, userId, raw, linksOnly && !added ? 'links' : undefined);
   return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted, checked, deleted);
 }
 

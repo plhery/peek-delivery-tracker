@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.core.api.AddByEmailResponse
 import com.plhery.peekdeliverytracker.core.api.ForwardingConfirmation
 import com.plhery.peekdeliverytracker.core.heldNoNumberUnexplained
 import com.plhery.peekdeliverytracker.core.heldNumberInAmazonAccount
+import com.plhery.peekdeliverytracker.core.mailService
 import com.plhery.peekdeliverytracker.core.namedOnlyDeletedParcels
 import com.plhery.peekdeliverytracker.core.addsEmailNotes
 import com.plhery.peekdeliverytracker.core.notifies
@@ -128,7 +129,7 @@ import kotlin.math.max
  * "inbox.start" while the account has no address yet. Forwarding one email by hand is all it asks then: the address to
  * copy or share, and what the last emails did, with what a few of them call for; then whether each parcel an email adds
  * is notified, and whether what an email says goes on its parcel's note, each on unless switched off; having the mail
- * service forward by itself, with its steps ([ForwardingSteps]), stays folded away until wanted, or until Gmail's
+ * service forward by itself, with its steps ([ForwardingSteps]), stays folded away until wanted, or until a mail service's
  * confirmation is waiting; last, a new address, which asks first, and the address turned off. What it asks runs in the
  * app's scope ([ADD_BY_EMAIL_PAGE]); while it waits, a spinner stands at the bar's trailing end and nothing on the page,
  * the back or the sheet's close can be pressed. Why it failed shows under the intro, and TalkBack says it.
@@ -208,7 +209,7 @@ internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollSta
                 copied = true
             }
             RecentEmails(inbox, offer, source.linkBaseUrl)
-            AutomaticForwarding(inbox, email, copy)
+            AutomaticForwarding(inbox, email, copy) { source.action(it) }
             SettingsGroup {
                 if (confirmingRenew) {
                     RenewConfirmation(onCancel = { confirmingRenew = false }) { run { store.open(account, renew = true) } }
@@ -345,11 +346,11 @@ internal fun Note(text: String) {
 
 /**
  * "inbox.auto.title" in a group of its own, with the gear, and a chevron that turns down as its steps open under it;
- * TalkBack reads it as one button that expands and collapses. It opens by itself while Gmail's confirmation waits,
- * here or on coming back from Gmail.
+ * TalkBack reads it as one button that expands and collapses. It opens by itself while a mail service's
+ * confirmation waits, here or on coming back from its page.
  */
 @Composable
-private fun AutomaticForwarding(inbox: AddByEmail, email: String?, copy: (String) -> Unit) {
+private fun AutomaticForwarding(inbox: AddByEmail, email: String?, copy: (String) -> Unit, count: (String) -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val reduceMotion = PeekTheme.reduceMotion
@@ -391,7 +392,7 @@ private fun AutomaticForwarding(inbox: AddByEmail, email: String?, copy: (String
         ) {
             Column {
                 SettingsDivider()
-                Box(Modifier.padding(ROW_PADDING)) { ForwardingSteps(email, inbox.confirmation, copy) }
+                Box(Modifier.padding(ROW_PADDING)) { ForwardingSteps(email, inbox.confirmation, copy, count) }
             }
         }
     }
@@ -400,24 +401,28 @@ private fun AutomaticForwarding(inbox: AddByEmail, email: String?, copy: (String
 /**
  * How to have a mail service forward shipping emails by itself (`ForwardingSteps`), each service's steps in the order
  * it asks for them, numbered, with its own names for its buttons in bold. The reader names their service, which
- * starts on the one their account's address belongs to, or Gmail while its confirmation waits; and the languages their
+ * starts on the one their account's address belongs to, or the one whose confirmation waits; and the languages their
  * shops and carriers write in, which start with the language Peek shows, the phone's and English, the last one chosen
  * staying so.
  * - Each service's first step links to its settings and says what to check when they don't show what it speaks of.
  * - Gmail forwards only to an address it has confirmed, and then only the emails a filter picks: the address is added
  *   and confirmed first (Gmail's confirmation shows in the step), then the filter is made from a search to copy.
  * - A service whose rule takes words one at a time is given the main ones, each copied by a tap.
+ * - iCloud may ask for a code before a rule forwards to an address, and emails it there: it shows in the step
+ *   ([ICloudCode]).
  * - Yahoo, whose filters only move emails and whose forwarding takes every email, says so.
  */
 @Composable
-private fun ForwardingSteps(email: String?, confirmation: ForwardingConfirmation?, copy: (String) -> Unit) {
+private fun ForwardingSteps(email: String?, confirmation: ForwardingConfirmation?, copy: (String) -> Unit, count: (String) -> Unit) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val haptics = rememberHaptics()
-    var service by rememberSaveable { mutableStateOf(if (confirmation != null) MailService.Gmail else EmailFilter.mailServiceOf(email)) }
+    var service by rememberSaveable { mutableStateOf(confirmation?.mailService() ?: EmailFilter.mailServiceOf(email)) }
     // The languages chosen, or none until one is: those the reader's language and phone start with.
     var languages by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
     var copied by rememberSaveable { mutableStateOf<String?>(null) }
+    // Whether iCloud's code was counted as shown.
+    var codeCounted by rememberSaveable { mutableStateOf(false) }
     val chosen = languages ?: remember(language) { EmailFilter.languagesFor(listOf(language.rawValue) + Device.preferredLanguages()) }
     val copying = { text: String ->
         copy(text)
@@ -452,7 +457,7 @@ private fun ForwardingSteps(email: String?, confirmation: ForwardingConfirmation
                     StepLink(EmailFilter.GMAIL_SETTINGS_LINK, "inbox.gmail.settingsLink")
                     Missing("inbox.gmail.noButton")
                 }
-                Step(2, "inbox.gmail.confirm") { if (confirmation != null) Confirmation(confirmation) }
+                Step(2, "inbox.gmail.confirm") { if (confirmation?.mailService() == MailService.Gmail) Confirmation(confirmation) }
                 Step(3, "inbox.gmail.search") {
                     val search = EmailFilter.gmailFilter(chosen)
                     StepBox(padded = true) {
@@ -478,7 +483,19 @@ private fun ForwardingSteps(email: String?, confirmation: ForwardingConfirmation
                     Missing("inbox.icloud.noMail")
                 }
                 Step(2, "inbox.icloud.words") { words() }
-                Step(3, "inbox.icloud.more")
+                Step(3, "inbox.icloud.code") {
+                    if (confirmation?.mailService() == MailService.Icloud && (confirmation.code ?: confirmation.text) != null) {
+                        LaunchedEffect(Unit) {
+                            if (!codeCounted) count("inbox-icloud-code-shown")
+                            codeCounted = true
+                        }
+                        ICloudCode(confirmation, copied) { code ->
+                            copying(code)
+                            count("inbox-icloud-code-copy")
+                        }
+                    }
+                }
+                Step(4, "inbox.icloud.more")
             }
             MailService.Yahoo -> Text(localizer.text("inbox.yahoo"), color = PeekTheme.colors.ink, style = PeekTheme.type.subheadline.sfLines())
             MailService.Other -> {
@@ -633,6 +650,50 @@ private fun Confirmation(confirmation: ForwardingConfirmation) {
                         localizer.text("inbox.confirm.code", mapOf("code" to code)), Modifier.fillMaxWidth().padding(ROW_PADDING),
                         color = PeekTheme.colors.ink, style = PeekTheme.type.subheadline.sfLines(),
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The code iCloud asks for in its step (`icloudCode`): in title3 semibold monospaced, copied by a tap, over what Apple's
+ * email says when the server gives it, which it always does when no code was found in it.
+ */
+@Composable
+private fun ICloudCode(confirmation: ForwardingConfirmation, copied: String?, copy: (String) -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val done = localized("inbox.copied")
+    val code = confirmation.code
+    val text = confirmation.text
+    StepBox {
+        Column {
+            if (code != null) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .testTag(ADD_BY_EMAIL_ICLOUD_CODE)
+                        .button(interactionSource = null, indication = PlainPress, role = Role.Button) { copy(code) }
+                        .semantics(mergeDescendants = true) { if (copied == code) stateDescription = done }
+                        .padding(ROW_PADDING),
+                    horizontalArrangement = Arrangement.spacedBy(11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        code, Modifier.weight(1f), color = colors.ink,
+                        style = type.style(IosTextStyle.Title3, FontWeight.SemiBold, FontDesign.Monospaced).sfLines(),
+                    )
+                    PeekSymbol(if (copied == code) "checkmark" else "doc.on.doc", font = type.footnote, tint = colors.secondaryText)
+                }
+                if (text != null) SettingsDivider()
+            }
+            if (text != null) {
+                Column(Modifier.fillMaxWidth().padding(ROW_PADDING), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Label(localized("inbox.icloud.email"))
+                    SelectionContainer {
+                        Text(text, color = colors.ink, style = type.style(IosTextStyle.Footnote).sfLines())
+                    }
                 }
             }
         }
@@ -836,3 +897,4 @@ internal const val ADD_BY_EMAIL_LOADING = "$ADD_BY_EMAIL_TAG.loading"
 internal const val ADD_BY_EMAIL_FILTER = "$ADD_BY_EMAIL_TAG.filter"
 internal const val ADD_BY_EMAIL_FILTER_COPY = "$ADD_BY_EMAIL_FILTER.copy"
 internal const val ADD_BY_EMAIL_CONFIRMATION = "$ADD_BY_EMAIL_TAG.confirmation"
+internal const val ADD_BY_EMAIL_ICLOUD_CODE = "$ADD_BY_EMAIL_TAG.icloudCode"

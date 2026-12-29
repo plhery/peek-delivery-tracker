@@ -6,6 +6,7 @@ import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-
 import { isDeliveryEmailLink } from '../email/config';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
+import type { InboundConfirmation } from '../supabase';
 import { carrierLink, site } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
 import { parseHtml } from './parseHtml';
@@ -45,8 +46,8 @@ export interface InboundMail {
    * to a carrier's site or a shop's tracking platform of its own: Peek follows them to that link (`shopTrackingLink`).
    */
   redirectLinks: ShopTrackingLink[];
-  /** Gmail asking to confirm that it may forward to the address, with its code and link when they are there. */
-  confirmation: { code: string | null; link: string | null } | null;
+  /** Gmail or iCloud asking to confirm that it may forward to the address, with its code and link when they are there. */
+  confirmation: InboundConfirmation | null;
   /** A mail service's notice that a rule now forwards the reader's emails (`forwardingNotice`): the forwarding works. */
   forwarding: boolean;
   /**
@@ -84,6 +85,10 @@ const MOST_LINK_WORDS = 120;
 const BODY_SHARE = 12_000;
 const LINKS_SHARE = 3_000;
 const GMAIL_FORWARDING = 'forwarding-noreply@google.com';
+/** Who sends the code iCloud asks for before a rule may forward to an address. */
+const ICLOUD_CODE_SENDER = 'noreply@apple.com';
+/** How much of iCloud's email is kept to show: it holds a code and a few lines. */
+const MOST_CONFIRMATION_TEXT = 2_000;
 /** Who writes iCloud's notices: Apple itself, not a reader at icloud.com. */
 const FORWARDING_SERVICE = /^[^@]+@(?:[a-z0-9-]+\.)*apple\.com$/;
 const ADDRESS = /[^\s<>()@“”"]{1,64}@[^\s<>()@“”"]{1,255}/g;
@@ -407,7 +412,7 @@ function googleLink(candidate: string): string | null {
 }
 
 /** Gmail's request to confirm forwarding: its code, from the subject or the body, and its link, if on Google. */
-function gmailConfirmation(email: Email, text: string, links: string[]): InboundMail['confirmation'] {
+function gmailConfirmation(email: Email, text: string, links: string[]): InboundConfirmation | null {
   if (mailbox(email.from)?.address.toLowerCase() !== GMAIL_FORWARDING) return null;
   const code = /\(#(\d{6,12})\)/.exec((email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH))?.[1] ?? /(?:^|\D)(\d{9})(?:\D|$)/.exec(text)?.[1] ?? null;
   const candidates = [...links, ...(text.match(/https:\/\/[^\s<>"')]{1,2000}/g) ?? [])];
@@ -416,7 +421,40 @@ function gmailConfirmation(email: Email, text: string, links: string[]): Inbound
     link = googleLink(candidate);
     if (link) break;
   }
-  return code || link ? { code, link } : null;
+  return code || link ? { service: 'gmail', code, link, text: null } : null;
+}
+
+/**
+ * Whether Cloudflare, which receives the emails, found that the domain in its From header sent it: the verdict it writes
+ * above every other header, where a sender's own copy can't come first. What such an email says may be shown as that
+ * sender's word.
+ */
+function sentByDomain(email: Email, domain: string): boolean {
+  const verdict = email.headers.find(({ key }) => key === 'authentication-results')?.value ?? '';
+  const [server = '', ...results] = verdict.slice(0, 4_000).split(';').map((result) => result.trim().toLowerCase());
+  const dmarc = results.find((result) => result.startsWith('dmarc='))?.split(/\s+/) ?? [];
+  return server === 'mx.cloudflare.net' && dmarc[0] === 'dmarc=pass' && dmarc.includes(`header.from=${domain}`);
+}
+
+/** The one six-digit code a text gives, written together or in two halves ("246 810"); null for none, or for several. */
+function sixDigits(text: string): string | null {
+  for (const written of [/(?<![\d.,/-])\d{6}(?![\d/-]|[.,]\d)/g, /(?<!\d|\d[ -])\d{3}[ -]\d{3}(?!\d|[ -]\d)/g]) {
+    const codes = new Set((text.match(written) ?? []).map((code) => code.replace(/\D/g, '')));
+    if (codes.size) return codes.size === 1 ? [...codes][0]! : null;
+  }
+  return null;
+}
+
+/**
+ * The code iCloud emails to an address before a rule may forward to it, for the owner to enter on iCloud.com, with what
+ * the email says: its words are the reader's only way to the code when it isn't the one six-digit number there.
+ */
+function icloudConfirmation(email: Email, from: string, text: string, inbox: (address: string) => boolean): InboundConfirmation | null {
+  if (from !== ICLOUD_CODE_SENDER || !sentByDomain(email, 'apple.com')) return null;
+  const said = text.replace(TEXT_LINK, ' ').trim();
+  const code = sixDigits(said);
+  if (!said || (!code && !recipients(email).some(inbox))) return null;
+  return { service: 'icloud', code, link: null, text: said.slice(0, MOST_CONFIRMATION_TEXT) };
 }
 
 /**
@@ -552,7 +590,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     parcelDelivery: parcelDeliveryData(html.slice(0, MOST_HTML_LENGTH)),
     trackingLinks: read.filter((link) => carriers.has(link)),
     redirectLinks: redirects,
-    confirmation: gmailConfirmation(email, body, links),
+    confirmation: gmailConfirmation(email, body, links) ?? icloudConfirmation(email, from, body, inbox),
     forwarding: forwardingNotice(from, subject),
     ownReply: Boolean(email.inReplyTo || email.references) && !FORWARDED_SUBJECT.test(subject) && links.some((link) => isDeliveryEmailLink(link)),
     byReader,

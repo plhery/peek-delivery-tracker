@@ -193,6 +193,22 @@ class AddByEmailTests {
         val read = client(serving(jsonResponse(200, inbox(extra = extra)))).readAddByEmail()?.inbox?.confirmation
         assertEquals("123456789", read?.code)
         assertEquals("https://mail.google.com/synthetic", read?.link)
+        // One that doesn't say whose it is comes from a server that knew only Gmail's.
+        assertEquals(MailService.Gmail, read?.mailService())
+    }
+
+    @Test
+    fun iCloudsCodeIsReadWithWhatItsEmailSays() = runTest {
+        suspend fun read(fields: String) = client(serving(jsonResponse(200, inbox(
+            extra = """"lastMailAt":null,"lastResult":null,"lastAdded":null,"confirmation":{$fields,"link":null,"receivedAt":"2026-10-28T09:00:00.000Z"}""",
+        )))).readAddByEmail()?.inbox?.confirmation
+        val whole = read(""""service":"icloud","code":"246810","text":"Your code\n246810"""")
+        assertEquals(MailService.Icloud, whole?.mailService())
+        assertEquals("246810", whole?.code)
+        assertEquals("Your code\n246810", whole?.text)
+        assertNull(read(""""service":"icloud","code":null,"text":"Your code is one two three"""")?.code)
+        // Another mail service, from a newer server, is read rather than dropped.
+        assertEquals(MailService.Gmail, read(""""service":"elsewhere","code":"246810"""")?.mailService())
     }
 
     // What Settings shows of it

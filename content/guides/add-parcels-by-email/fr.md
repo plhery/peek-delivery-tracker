@@ -4,7 +4,7 @@ description: Transfère un e-mail d'expédition à ton adresse Peek et Peek ajou
 slug: suivre-colis-depuis-e-mail
 picture: Une enveloppe glisse d'une boîte de réception vers une liste de colis sur un téléphone, et Pip, le colis avec un visage, fait coucou en haut de la liste.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 Transfère l'e-mail d'expédition à ta propre adresse e-mail Peek, et Peek ajoute le colis à tes livraisons. Tu trouves cette adresse dans « Réglages » → « Livraisons » → « Ajouter des colis par e-mail », et tu peux transférer un e-mail à la main ou laisser ta messagerie transférer d'elle-même les e-mails d'expédition.
@@ -44,7 +44,7 @@ Crée dans ta messagerie une règle qui transfère un e-mail à ton adresse Peek
 - Crée la règle | Suis les étapes que Peek affiche pour ta messagerie, avec ton adresse Peek comme destination du transfert. Pour Gmail, Outlook et iCloud, elles se font sur un ordinateur.
 :::
 
-En français, les mots comprennent colis, livraison, expédié et expédition. La recherche Gmail laisse exprès de côté « livré » : un colis ajouté une fois arrivé, c'est trop tard pour être utile. Les étapes de Peek pour Gmail comprennent la confirmation du transfert : le lien que Gmail envoie s'affiche sur la page de Peek, sous la forme « Ouvrir le lien de confirmation de Gmail », en général en moins d'une minute.
+En français, les mots comprennent colis, livraison, expédié et expédition. La recherche Gmail laisse exprès de côté « livré » : un colis ajouté une fois arrivé, c'est trop tard pour être utile. Les étapes de Peek pour Gmail comprennent la confirmation du transfert : le lien que Gmail envoie s'affiche sur la page de Peek, sous la forme « Ouvrir le lien de confirmation de Gmail », en général en moins d'une minute. iCloud demande parfois un code à six chiffres avant que sa règle transfère : Apple l'envoie à ton adresse Peek, et Peek l'affiche dans ses étapes pour iCloud.
 
 Pour Yahoo Mail, Peek explique que les filtres de Yahoo peuvent seulement déplacer des e-mails dans des dossiers : « Transfère plutôt tes e-mails d’expédition à la main. » Sous « Autre », il prévient que les messageries qui envoient d'abord à l'adresse une invitation à accepter, comme Proton, ne marchent pas.
 
@@ -52,7 +52,7 @@ Tu as déjà un e-mail d'expédition dans ta boîte de réception ? Transfère-l
 
 ## Que lit Peek dans mes e-mails, et que garde-t-il ?
 
-Peek lit les e-mails qui parlent d'un colis : ceux dont l'objet contient un mot d'expédition, dans l'une des langues de Peek, ou qui viennent d'un transporteur. De tout autre e-mail, comme une newsletter, il ne lit que les liens vers le site d'un transporteur ou la page de suivi d'une boutique, jamais le texte, et ne le garde que si ces liens ajoutent un colis ; sinon, l'e-mail est ignoré.
+Peek lit les e-mails qui parlent d'un colis : ceux dont l'objet contient un mot d'expédition, dans l'une des langues de Peek, ou qui viennent d'un transporteur. De tout autre e-mail, comme une newsletter, il ne lit que les liens vers le site d'un transporteur ou la page de suivi d'une boutique, jamais le texte ; s'ils n'ajoutent aucun colis, l'e-mail est ignoré.
 
 Peek lit l'objet, le texte et les liens d'un e-mail, jamais ses pièces jointes. Il prend les numéros de suivi dont la forme appartient clairement à un transporteur, comme quand tu colles du texte, et tout numéro que l'e-mail présente comme un numéro de suivi, jamais un numéro de commande : 20 au maximum par e-mail. Un lien vers la page de suivi d'une boutique, comme « Follow package » de H&M sur parcelLab, ajoute les colis que cette page nomme ; si la boutique n'a pas encore expédié, Peek l'attend et vérifie plusieurs fois par jour, puis une fois par jour après 14 jours. Pour un transporteur qui ne trouve un colis qu'avec le code postal de livraison, comme GLS en Allemagne, Peek prend aussi le code postal de l'adresse de livraison donnée par l'e-mail et le garde avec ce colis ; s'il n'y en a pas, il te le demande.
 
@@ -60,9 +60,9 @@ Son [avis de confidentialité](https://peektracker.com/privacy.html) liste ce qu
 
 - Ton adresse, si tu veux la notification, et combien d'e-mails sont arrivés chaque jour (gardé sept jours).
 - Pour les vingt derniers e-mails : quand chacun est arrivé, le nom de l'expéditeur et ce qu'il a donné.
-- Chaque e-mail qu'il lit, avec l'identifiant de ton compte et l'heure d'arrivée, pour apprendre à mieux lire ce genre d'e-mails : pendant 30 jours, ou jusqu'à l'arrivée de 100 e-mails plus récents. Dans la journée qui suit son arrivée, une fois que Peek lit mieux ce genre d'e-mails, il peut le relire pour ajouter les colis qu'il avait manqués.
+- Chaque e-mail, avec l'identifiant de ton compte et l'heure d'arrivée, pour apprendre à mieux lire ce genre d'e-mails : pendant 30 jours, ou jusqu'à l'arrivée de 100 e-mails plus récents. Dans la journée qui suit son arrivée, une fois que Peek lit mieux ce genre d'e-mails, il peut le relire pour ajouter les colis qu'il avait manqués.
 
-Un e-mail ignoré n'est pas gardé, pas plus qu'un e-mail retenu par une limite ou la confirmation de Gmail. Peek peut envoyer certains e-mails gardés à Anthropic, aux États-Unis, dont le modèle d'IA Claude les lit pour vérifier et améliorer la lecture ; Anthropic les garde environ 30 jours.
+Les e-mails ignorés sont gardés aussi, à part et aussi longtemps : ne transfère que ce que tu veux bien que Peek garde. Un e-mail retenu par une limite n'est pas gardé, et une confirmation de Gmail ou d'iCloud s'affiche pendant trois jours. Peek peut envoyer certains e-mails gardés à Anthropic, aux États-Unis, dont le modèle d'IA Claude les lit pour vérifier et améliorer la lecture ; Anthropic les garde environ 30 jours.
 
 ## Pourquoi mon colis n'a-t-il pas été ajouté ?
 
@@ -76,7 +76,7 @@ Regarde sous « Derniers e-mails » : chaque e-mail indique ce qu'il a donné.
 | « Déjà dans tes livraisons : nom de la boutique ajouté » | Pareil, et le colis sans nom a pris celui de la boutique. Un nom que tu as donné reste |
 | « Déjà livré : pas ajouté » | L'objet dit qu'il a été livré. Une livraison ratée, ou une livraison en point de retrait ou en consigne, compte comme en route |
 | « En attente de l’expédition par la boutique » | Son lien vers la page de suivi de la boutique ne nomme encore aucun colis. Peek ajoute le colis dès que la boutique l'expédie |
-| « Pas un e-mail d’expédition : non lu » | Son objet ne contient de mot d'expédition dans aucune langue, il ne vient pas d'un transporteur, et aucun lien ne nomme un colis : une newsletter, une facture. Peek ne lit que ses liens et n'en garde rien. Plusieurs à la suite tiennent sur une ligne |
+| « Pas un e-mail d’expédition : non lu » | Son objet ne contient de mot d'expédition dans aucune langue, il ne vient pas d'un transporteur, et aucun lien ne nomme un colis : une newsletter, une facture. Peek ne lit que ses liens. Plusieurs à la suite tiennent sur une ligne |
 | « Non lu : limite du jour atteinte » | Une limite quotidienne est atteinte : sur les e-mails envoyés à ton adresse (par jour UTC), ou sur les colis que ton compte ajoute, par e-mail ou à la main. À partir de la moitié de la limite d'e-mails, la page affiche combien tu en as utilisé |
 | « Non ajouté : ta liste de livraisons est pleine » | Ton compte contient 100 colis actifs, 500 avec les colis archivés |
 

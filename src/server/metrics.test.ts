@@ -494,11 +494,11 @@ describe('prometheus carrier metrics', () => {
     metrics.recordInboundEmail('added', 'carrier');
     metrics.recordInboundEmail('added', 'carrier');
     metrics.recordInboundEmail('ignored', 'subject');
-    metrics.recordInboundEmail('confirmation');
+    metrics.recordInboundEmail('confirmation', 'icloud');
     const text = await scraped();
     expect(text).toContain('inbound_email_total{ending="added",reason="carrier"} 2');
     expect(text).toContain('inbound_email_total{ending="ignored",reason="subject"} 1');
-    expect(text).toContain('inbound_email_total{ending="confirmation",reason="none"} 1');
+    expect(text).toContain('inbound_email_total{ending="confirmation",reason="icloud"} 1');
   });
 
   it('counts emails whose links were followed on after one named a parcel, by whether another parcel came', async () => {

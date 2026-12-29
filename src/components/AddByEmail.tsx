@@ -23,7 +23,7 @@ const REREAD_AFTER_MS = 2_000;
 
 /**
  * The account's forwarding address, read each time Settings opens, and again each time the reader comes back to Peek's
- * tab or window: Gmail's confirmation, sent while they were in Gmail, then shows without a reload. `offer` is undefined
+ * tab or window: Gmail's confirmation or iCloud's code, sent while they were there, then shows without a reload. `offer` is undefined
  * until the server answers, and null where it takes no email (404). A failed read leaves what was read before, and
  * until there is something, says so (`failed`) until `retry` reads again.
  */
@@ -131,6 +131,22 @@ function StepText({ text }: { text: string }) {
 }
 
 /**
+ * The code iCloud asks for, copied by a tap (the line under the words says so), and what Apple's email says when the
+ * server gives it: always when no code was found in it.
+ */
+function ICloudCode({ code, text, copied, onCopy }: { code: string | null; text: string | null; copied: string | null; onCopy: (code: string) => Promise<void> }) {
+  const { t } = useI18n();
+  const shown = Boolean(code || text);
+  useEffect(() => { if (shown) trackAction('inbox-icloud-code-shown'); }, [shown]);
+  if (!shown) return null;
+  return <div className="settings-box add-by-email__step-box add-by-email__confirmation">
+    {code && <button className="settings-row add-by-email__icloud-code" type="button" translate="no"
+      onClick={() => { trackAction('inbox-icloud-code-copy'); void onCopy(code); }}>{code}<Icon name={copied === code ? 'check' : 'copy'} /></button>}
+    {text && <div className="add-by-email__said"><p className="add-by-email__note">{t('inbox.icloud.email')}</p><p dir="auto">{text}</p></div>}
+  </div>;
+}
+
+/**
  * How to have a mail service forward shipping emails by itself, each service's steps in the order it asks for them,
  * with its own names for its buttons. The reader names their service, which starts on the one their account's address
  * belongs to, and the languages their shops and carriers write in, which start with the language Peek shows, the
@@ -144,12 +160,14 @@ function StepText({ text }: { text: string }) {
  *   Its forwarding settings also offer to forward every email, which the confirmation's step says to leave off. Four
  *   steps, each one screen of Gmail's.
  * - A service whose rule takes words one at a time is given the main ones, each copied by a tap.
+ * - iCloud may ask for a code before a rule forwards to an address, and emails it there: Peek shows it in the step.
  * - Yahoo, whose filters only move emails and whose forwarding takes every email, says so.
  */
 function ForwardingSteps({ email, confirmation }: { email?: string; confirmation: ApiAddByEmail['confirmation'] }) {
   const { t, locale, languageTag } = useI18n();
-  // Gmail is the one service whose confirmation Peek shows: while one waits, its steps are the ones to follow.
-  const [service, setService] = useState<MailService>(() => confirmation ? 'gmail' : mailServiceOf(email));
+  // While a mail service's confirmation waits, its steps are the ones to follow.
+  const fromICloud = confirmation?.service === 'icloud';
+  const [service, setService] = useState<MailService>(() => fromICloud ? 'icloud' : confirmation ? 'gmail' : mailServiceOf(email));
   const [languages, setLanguages] = useState(() => filterLanguagesFor([locale, ...(typeof navigator === 'undefined' ? [] : navigator.languages ?? [])]));
   const [copied, setCopied] = useState<string | null>(null);
   const names = useMemo(() => languageNames(languageTag), [languageTag]);
@@ -193,7 +211,7 @@ function ForwardingSteps({ email, confirmation }: { email?: string; confirmation
       {service === 'gmail' && <>
         <li>{step('inbox.gmail.settings')}<StepLink href={GMAIL_SETTINGS_LINK}>{t('inbox.gmail.settingsLink')}</StepLink>{missing('inbox.gmail.noButton')}</li>
         <li>{step('inbox.gmail.confirm')}
-          {confirmation && <div className="settings-box add-by-email__step-box add-by-email__confirmation">
+          {confirmation && !fromICloud && <div className="settings-box add-by-email__step-box add-by-email__confirmation">
             {confirmation.link && <a className="settings-row" href={confirmation.link} target="_blank" rel="noopener noreferrer"><Icon name="mail" />{t('inbox.confirm.link')}<span className="settings-chevron" aria-hidden="true">›</span></a>}
             {confirmation.code && <p className="add-by-email__code">{t('inbox.confirm.code', { code: confirmation.code })}</p>}
           </div>}
@@ -217,6 +235,7 @@ function ForwardingSteps({ email, confirmation }: { email?: string; confirmation
       {service === 'icloud' && <>
         <li>{step('inbox.icloud.rule')}<StepLink href={ICLOUD_MAIL_LINK}>{t('inbox.icloud.link')}</StepLink>{missing('inbox.icloud.noMail')}</li>
         <li>{step('inbox.icloud.words')}{words}</li>
+        <li>{step('inbox.icloud.code')}{fromICloud && <ICloudCode code={confirmation.code} text={confirmation.text ?? null} copied={copied} onCopy={copy} />}</li>
         <li>{step('inbox.icloud.more')}</li>
       </>}
       {service === 'other' && <li>{step('inbox.other.rule')}{words}</li>}
@@ -228,7 +247,8 @@ function ForwardingSteps({ email, confirmation }: { email?: string; confirmation
 /**
  * The forwarding address's page in Settings. Forwarding one email by hand is all it asks: the address to copy, then
  * what the last emails did, and whether each parcel an email adds is notified (on unless switched off). Having the mail
- * service forward by itself, with its steps, stays folded away until wanted, or until Gmail's confirmation is waiting.
+ * service forward by itself, with its steps, stays folded away until wanted, or until a mail service's confirmation is
+ * waiting.
  * Until the server answers (no `offer`), a placeholder stands under the intro, or the failed read and its retry.
  */
 export function AddByEmailPage({ apiAuth, email, offer, failed = false, onRetry, onChange, onBusy }: {

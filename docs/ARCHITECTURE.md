@@ -637,8 +637,11 @@ Key server modules:
       the emails with those languages' shipping words in the subject.
     - Outlook, iCloud and any other service whose rules forward get each language's main
       words, copied one at a time, since their rules take them so.
+    - iCloud may ask for a six-digit code before a rule forwards, and emails it to the
+      address: the code shows in iCloud's step as Gmail's confirmation does in Gmail's, with
+      what Apple's email says.
     - Yahoo forwards no chosen email, and a service that emails the address an invitation
-      to accept (Proton) cannot be set up: only Gmail's confirmation is shown.
+      to accept (Proton) cannot be set up: only Gmail's and iCloud's confirmations are shown.
   - A Cloudflare Email Worker (`ops/cloudflare/inbound-email-worker.js`) posts each email to
     `POST /api/inbound/email`, signed with a secret it shares with the server: an HMAC over
     the time, the recipient and the raw mail, valid for five minutes. An unsigned or stale
@@ -653,7 +656,7 @@ Key server modules:
     a shop's tracking platform alone (parcelLab's delivery-status.com, as H&M's "Follow
     package"), never its text: a reader may forward all their mail, and a newsletter's codes
     and encoded links read as tracking numbers. With no such link, or links that name no
-    parcel, it is ignored and unkept (`ignored`). An email written at a domain whose emails are
+    parcel, it is ignored (`ignored`). An email written at a domain whose emails are
     never about a parcel (`ignore` in `shared/email-senders.json`: Uber's ride, Uber Eats and Uber One
     receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
     subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
@@ -924,12 +927,21 @@ Key server modules:
     note itself for Keep in my note) keeps an empty row, so a later email writes nothing. It
     follows the delivery leg when two legs join, and goes with the parcel.
   - Each email read is kept as it came for 30 days (`private.inbound_mail_kept`), the
-    account's newest 100 at most, to learn to read emails better; not one ignored, nor one an allowance or the parcel
-    limit stopped, nor one read for its links alone that added no parcel, nor Gmail's request, which holds a code. The scheduled upkeep deletes older ones, and turning
-    the address off or deleting the account deletes the account's. A failure to keep one is
-    reported and changes nothing else.
+    account's newest 100 at most, to learn to read emails better; not one an allowance or the
+    parcel limit stopped, nor a mail service's request to confirm forwarding, which holds a
+    code. One ignored, or read for its links alone that added no parcel, is kept as long in
+    `private.inbound_mail_ignored`, with why (`subject`, `sender`, `reply` or `links`) and its
+    own newest 100, so that a reader who forwards all their mail never pushes out the
+    shipping emails; both tables take their ids from one sequence. The scheduled upkeep
+    deletes older ones, and turning the address off or deleting the account deletes the
+    account's. A failure to keep one is reported and changes nothing else.
   - Gmail's request to confirm forwarding is kept for three days for the owner to finish in
     Gmail, never followed by the server: its code and a link only to Google's own hosts.
+    iCloud's is kept as long: the one six-digit number in Apple's email, and the email's text
+    without its links, 2,000 characters at most, which is the way to the code when there is no
+    such number. It is taken only from Apple's address with DMARC passed, as Cloudflare writes
+    in the first `Authentication-Results` header, since Peek shows its words as Apple's. The API
+    says whose it is in `service`; an app that doesn't read it shows the code in Gmail's steps.
   - The server's own emails (`EMAIL_FROM`) are dropped, read from their From header before
     they count against the allowances: a delivery email that a filter sends back names a
     parcel the account follows already.
@@ -2070,9 +2082,9 @@ number, which no carrier tracks.
 - **A delivery email** leaves one row per parcel and stage in `delivery_emails`: sent,
   failed or skipped, with a reason code and none of its content. The row outlives its
   parcel, so nothing is told twice.
-- **An email to a forwarding address** is read in memory and dropped. Its mailbox keeps
-  when the last email came and what it did (the result and how many parcels it added), and
-  a Gmail confirmation for three days. A new address replaces the old one; turning
+- **An email to a forwarding address** is kept 30 days, the account's newest 100 read and
+  newest 100 ignored. Its mailbox keeps when the last email came and what it did (the result
+  and how many parcels it added), and Gmail's or iCloud's confirmation for three days. A new address replaces the old one; turning
   the setting off deletes the mailbox. Each day's count of emails is kept apart for seven
   days, so neither gives a new allowance.
 - **A parcel deleted for good** (`delete_owned_package`) leaves, in `private.deleted_numbers`, a

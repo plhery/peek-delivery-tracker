@@ -10,21 +10,25 @@ declare
   function_name text;
 begin
   foreach role_name in array array['anon', 'authenticated'] loop
-    foreach function_name in array array['public.keep_inbound_mail(uuid,text)', 'public.forget_old_inbound_mail()', 'public.kept_inbound_mail(bigint)'] loop
+    foreach function_name in array array['public.keep_inbound_mail(uuid,text)', 'public.keep_ignored_inbound_mail(uuid,text,text)',
+        'public.forget_old_inbound_mail()', 'public.kept_inbound_mail(bigint)'] loop
       if has_function_privilege(role_name, function_name, 'EXECUTE') then
         raise exception '% must be server-only', function_name;
       end if;
     end loop;
-    if has_table_privilege(role_name, 'private.inbound_mail_kept', 'SELECT,INSERT,UPDATE,DELETE') then
+    if has_table_privilege(role_name, 'private.inbound_mail_kept', 'SELECT,INSERT,UPDATE,DELETE')
+        or has_table_privilege(role_name, 'private.inbound_mail_ignored', 'SELECT,INSERT,UPDATE,DELETE') then
       raise exception 'Kept emails must be server-only';
     end if;
   end loop;
   if not has_function_privilege('service_role', 'public.keep_inbound_mail(uuid,text)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.keep_ignored_inbound_mail(uuid,text,text)', 'EXECUTE')
       or not has_function_privilege('service_role', 'public.forget_old_inbound_mail()', 'EXECUTE')
       or not has_function_privilege('service_role', 'public.kept_inbound_mail(bigint)', 'EXECUTE') then
     raise exception 'The server must reach the kept emails';
   end if;
-  if not (select relrowsecurity from pg_class where oid = 'private.inbound_mail_kept'::regclass) then
+  if not (select bool_and(relrowsecurity) from pg_class
+      where oid in ('private.inbound_mail_kept'::regclass, 'private.inbound_mail_ignored'::regclass)) then
     raise exception 'Kept emails must have row level security on';
   end if;
 end;
@@ -148,6 +152,71 @@ begin
 end;
 $$;
 
+-- Ignored emails are kept apart, under the same rules: they never push out a shipping email, an id names one email
+-- across both, and they go with the address.
+set local role service_role;
+do $$
+declare
+  one constant uuid := 'e9100000-0000-4000-8000-000000000001';
+  three constant uuid := 'e9100000-0000-4000-8000-000000000003';
+  email constant text := encode(convert_to(E'From: news@example.test\r\nSubject: This week''s offers\r\n\r\nHello', 'UTF8'), 'base64');
+  invalid text;
+begin
+  if public.keep_ignored_inbound_mail(three, email, 'subject') then
+    raise exception 'An ignored email was kept for an account without an address';
+  end if;
+  for i in 1..101 loop
+    if not public.keep_ignored_inbound_mail(one, email, 'subject') then raise exception 'An ignored email was not kept'; end if;
+  end loop;
+  foreach invalid in array array['', '!!!not base64!!!', repeat('A', 1398108)] loop
+    begin
+      perform public.keep_ignored_inbound_mail(one, invalid, 'subject');
+      raise exception 'An invalid ignored email was kept: % characters', char_length(invalid);
+    exception when invalid_parameter_value then null;
+    end;
+  end loop;
+  begin
+    perform public.keep_ignored_inbound_mail(one, email, 'whim');
+    raise exception 'An email ignored for no known reason was kept';
+  exception when invalid_parameter_value then null;
+  end;
+end;
+$$;
+reset role;
+do $$
+declare
+  one constant uuid := 'e9100000-0000-4000-8000-000000000001';
+begin
+  if (select count(*) from private.inbound_mail_ignored where user_id = one) <> 100 then
+    raise exception 'An account kept more than its newest 100 ignored emails';
+  end if;
+  if (select count(*) from private.inbound_mail_kept where user_id = one) <> 1 then
+    raise exception 'An ignored email pushed out a shipping one';
+  end if;
+  if exists (select 1 from private.inbound_mail_ignored join private.inbound_mail_kept using (id)) then
+    raise exception 'One id names two emails';
+  end if;
+  update private.inbound_mail_ignored set received_at = now() - interval '30 days 1 minute'
+  where id = (select min(id) from private.inbound_mail_ignored);
+  perform set_config('kept.ignored', (select max(id) from private.inbound_mail_ignored)::text, true);
+end;
+$$;
+set local role service_role;
+do $$
+declare
+  kept jsonb := public.kept_inbound_mail(current_setting('kept.ignored')::bigint);
+begin
+  if kept->>'user_id' is distinct from 'e9100000-0000-4000-8000-000000000001'
+      or convert_from(decode(kept->>'raw', 'base64'), 'UTF8') not like 'From: news@example.test%' then
+    raise exception 'An ignored email was not read as it came: %', kept - 'raw';
+  end if;
+  if public.forget_old_inbound_mail() <> 1 or public.forget_old_inbound_mail() <> 0 then
+    raise exception 'The sweep did not delete exactly the ignored email over 30 days old';
+  end if;
+end;
+$$;
+reset role;
+
 -- Turning the address off deletes its emails, and only its own; deleting the account deletes the rest.
 set local role service_role;
 do $$
@@ -171,6 +240,9 @@ do $$
 begin
   if exists (select 1 from private.inbound_mail_kept where user_id = 'e9100000-0000-4000-8000-000000000001') then
     raise exception 'Turning the address off kept its emails';
+  end if;
+  if exists (select 1 from private.inbound_mail_ignored) then
+    raise exception 'Turning the address off kept its ignored emails';
   end if;
   if not exists (select 1 from private.inbound_mail_kept where user_id = 'e9100000-0000-4000-8000-000000000002') then
     raise exception 'Turning one address off deleted another''s emails';

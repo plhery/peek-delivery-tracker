@@ -13034,6 +13034,8 @@ struct AddByEmailEntry: Codable, Equatable, Hashable, Sendable {
 struct ForwardingConfirmation: Codable, Equatable, Hashable, Sendable {
     var code: String? = nil
     var link: String? = nil
+    var service: String? = nil
+    var text: String? = nil
     var receivedAt: String
 }
 

@@ -3,7 +3,7 @@ import SwiftUI
 /// The forwarding address's page in Settings. Forwarding one email by hand is all it asks: the address to copy, then
 /// what the last emails did, whether each parcel an email adds is notified and whether what the email lists goes on its
 /// parcel's note (each on unless switched off). Having the mail service forward by itself, with its steps, stays folded
-/// away until wanted, or until Gmail's confirmation is waiting. Opened before the server's answer, it waits for it under
+/// away until wanted, or until a mail service's confirmation is waiting. Opened before the server's answer, it waits for it under
 /// its first lines.
 struct AddByEmailPage: View {
     @ObservedObject var model: AddByEmailModel
@@ -81,7 +81,7 @@ struct AddByEmailPage: View {
         // A server not set up for adding parcels by email takes the row away, and the page with it. A Mac's tab goes.
         .onChange(of: model.unavailable) { _, gone in if gone { dismiss() } }
         #endif
-        // Gmail's confirmation waits in its steps: they open to it, here or on coming back from Gmail.
+        // A mail service's confirmation waits in its steps: they open to it, here or on coming back from its page.
         .onChange(of: model.offer?.inbox?.confirmation != nil, initial: true) { _, waiting in
             if waiting { forwarding = true }
         }
@@ -317,6 +317,7 @@ private struct AddByEmailRow: View {
 /// - Gmail forwards only to an address it has confirmed, and then only the emails a filter picks: the address is added
 ///   and confirmed first (Peek shows Gmail's confirmation in the step), then the filter is made from a search to copy.
 /// - A service whose rule takes words one at a time is given the main ones, each copied by a tap.
+/// - iCloud may ask for a code before a rule forwards to an address, and emails it there: Peek shows it in the step.
 /// - Yahoo, whose filters only move emails and whose forwarding takes every email, says so.
 private struct ForwardingSteps: View {
     let confirmation: ForwardingConfirmation?
@@ -326,12 +327,14 @@ private struct ForwardingSteps: View {
     /// The languages chosen, or nil until one is: those the reader's language and device start with.
     @State private var languages: [String]?
     @State private var copied: String?
+    /// Whether iCloud's code was counted as shown (`inbox-icloud-code-shown`): once each time the steps open.
+    @State private var codeCounted = false
     private let filter = EmailFilter.bundled
 
     init(email: String?, confirmation: ForwardingConfirmation?) {
         self.confirmation = confirmation
-        // Gmail is the one service whose confirmation Peek shows: while one waits, its steps are the ones to follow.
-        _service = State(initialValue: confirmation != nil ? .gmail : MailService.of(email))
+        // While a mail service's confirmation waits, its steps are the ones to follow.
+        _service = State(initialValue: confirmation?.mailService ?? MailService.of(email))
     }
 
     private var chosen: [String] {
@@ -367,7 +370,10 @@ private struct ForwardingSteps: View {
                     missing("inbox.icloud.noMail")
                 }
                 step(2, "inbox.icloud.words") { words }
-                step(3, "inbox.icloud.more")
+                step(3, "inbox.icloud.code") {
+                    if let confirmation, confirmation.mailService == .icloud { icloudCode(confirmation) }
+                }
+                step(4, "inbox.icloud.more")
             case .yahoo:
                 Text(localizer.text("inbox.yahoo")).font(.subheadline).foregroundStyle(Brand.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -385,7 +391,7 @@ private struct ForwardingSteps: View {
             missing("inbox.gmail.noButton")
         }
         step(2, "inbox.gmail.confirm") {
-            if let confirmation, confirmationLink(confirmation) != nil || confirmation.code != nil {
+            if let confirmation, confirmation.mailService == .gmail, confirmationLink(confirmation) != nil || confirmation.code != nil {
                 VStack(alignment: .leading, spacing: 0) {
                     if let link = confirmationLink(confirmation) {
                         Link(destination: link) {
@@ -437,6 +443,51 @@ private struct ForwardingSteps: View {
     /// Gmail's confirmation link, which the server takes only from a google.com host: opened only over https.
     private func confirmationLink(_ confirmation: ForwardingConfirmation) -> URL? {
         confirmation.link.flatMap(URL.init(string:)).flatMap { $0.scheme == "https" ? $0 : nil }
+    }
+
+    /// The code iCloud asks for, copied by a tap, over what Apple's email says when the server gives it: always when no
+    /// code was found in it.
+    @ViewBuilder private func icloudCode(_ confirmation: ForwardingConfirmation) -> some View {
+        if confirmation.code != nil || confirmation.text != nil {
+            VStack(alignment: .leading, spacing: 0) {
+                if let code = confirmation.code {
+                    Button {
+                        copy(code)
+                        DeliveryAnalytics.shared.action("inbox-icloud-code-copy")
+                    } label: {
+                        HStack(spacing: 11) {
+                            Text(verbatim: code).font(.title3.monospaced().weight(.semibold)).foregroundStyle(Brand.ink)
+                            Spacer(minLength: 4)
+                            Image(systemName: copied == code ? "checkmark" : "doc.on.doc").font(.footnote)
+                                .foregroundStyle(Brand.secondaryText)
+                                .accessibilityHidden(true)
+                        }
+                        .padding(15)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityValue(copied == code ? localizer.text("inbox.copied") : "")
+                    .accessibilityIdentifier("addByEmail.icloudCode")
+                    if confirmation.text != nil { settingsDivider }
+                }
+                if let text = confirmation.text {
+                    VStack(alignment: .leading, spacing: 6) {
+                        label(localizer.text("inbox.icloud.email"))
+                        Text(verbatim: text).font(.footnote).foregroundStyle(Brand.ink)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(15)
+                }
+            }
+            .stepBox()
+            .onAppear {
+                guard !codeCounted else { return }
+                codeCounted = true
+                DeliveryAnalytics.shared.action("inbox-icloud-code-shown")
+            }
+        }
     }
 
     private var languagePicker: some View {

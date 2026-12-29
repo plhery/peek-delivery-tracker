@@ -4,7 +4,7 @@ description: Przekaż e-mail o wysyłce na swój własny adres Peek, a Peek doda
 slug: sledzenie-przesylek-z-e-maila
 picture: Koperta wysuwa się ze skrzynki odbiorczej prosto na listę przesyłek w telefonie, a Pip, paczka z buzią, macha ze szczytu listy.
 published: 2026-11-19
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 Przekaż e-mail o wysyłce na swój własny adres e-mail w Peek, a Peek doda przesyłkę do twoich dostaw. Ten adres znajdziesz w menu „Ustawienia” → „Dostawy” → „Dodawaj przesyłki e-mailem”. Możesz przekazać jeden e-mail ręcznie albo ustawić aplikację pocztową tak, żeby sama przekazywała e-maile o wysyłce.
@@ -44,7 +44,7 @@ Ustaw w aplikacji pocztowej regułę, która przekaże e-mail na twój adres Pee
 - Utwórz regułę | Wykonaj kroki, które Peek pokazuje dla twojej poczty, z przekazywaniem na twój adres Peek. W Gmailu, Outlooku i iCloud robi się to na komputerze.
 :::
 
-Po polsku wśród tych słów są przesyłka, paczka, dostawa i wysłane. Wyszukiwanie dla Gmaila celowo pomija słowo „doręczona”: przesyłka dodana dopiero po dotarciu na nic się już nie przyda. Kroki Peek dla Gmaila obejmują potwierdzenie przekazywania: link, który wysyła Gmail, pojawia się na stronie Peek jako „Otwórz link potwierdzający od Gmaila”, zwykle w ciągu minuty.
+Po polsku wśród tych słów są przesyłka, paczka, dostawa i wysłane. Wyszukiwanie dla Gmaila celowo pomija słowo „doręczona”: przesyłka dodana dopiero po dotarciu na nic się już nie przyda. Kroki Peek dla Gmaila obejmują potwierdzenie przekazywania: link, który wysyła Gmail, pojawia się na stronie Peek jako „Otwórz link potwierdzający od Gmaila”, zwykle w ciągu minuty. iCloud może poprosić o sześciocyfrowy kod, zanim reguła zacznie przekazywać: Apple wysyła go na twój adres Peek, a Peek pokazuje go w krokach dla iCloud.
 
 Peek wyjaśnia, że filtry Yahoo Mail mogą tylko przenosić e-maile do folderów: „Zamiast tego przekazuj e-maile o wysyłce ręcznie”. Przy opcji „Inna” ostrzega, że usługi, które najpierw wysyłają na adres zaproszenie do przyjęcia, takie jak Proton, nie działają.
 
@@ -52,7 +52,7 @@ Masz już e-mail o wysyłce w skrzynce odbiorczej? Przekaż go ręcznie.
 
 ## Co Peek czyta w moich e-mailach i co przechowuje?
 
-Peek czyta e-maile o przesyłce: takie, które mają w temacie słowo o wysyłce w którymś z języków Peek, albo takie od przewoźnika. Z każdego innego e-maila, na przykład newslettera, czyta tylko linki do strony przewoźnika albo do strony śledzenia sklepu, nigdy treść, i przechowuje go tylko wtedy, gdy te linki dodadzą przesyłkę; w przeciwnym razie e-mail jest pomijany.
+Peek czyta e-maile o przesyłce: takie, które mają w temacie słowo o wysyłce w którymś z języków Peek, albo takie od przewoźnika. Z każdego innego e-maila, na przykład newslettera, czyta tylko linki do strony przewoźnika albo do strony śledzenia sklepu, nigdy treść; jeśli nie dodadzą przesyłki, e-mail jest pomijany.
 
 Peek czyta temat, treść i linki e-maila, nigdy załączniki. Bierze numery przesyłek, których format wyraźnie należy do przewoźnika, tak jak przy wklejaniu tekstu, oraz każdy numer, który e-mail sam opisuje jako numer przesyłki, nigdy numer zamówienia: najwyżej 20 z jednego e-maila. Link do własnej strony śledzenia sklepu, na przykład „Follow package” H&M w parcelLab, dodaje przesyłki, które ta strona wymienia; jeśli sklep jeszcze nic nie wysłał, Peek na to czeka i sprawdza co kilka godzin, a po 14 dniach raz dziennie. Przy przewoźniku, który znajduje przesyłkę tylko z kodem pocztowym doręczenia, takim jak GLS w Niemczech, Peek bierze też kod pocztowy z adresu doręczenia podanego w e-mailu i zapisuje go przy tej przesyłce; jeśli go nie ma, prosi cię o niego.
 
@@ -60,9 +60,9 @@ Jego [informacja o prywatności](https://peektracker.com/privacy.html) wymienia,
 
 - Twój adres, to, czy chcesz dostawać powiadomienie, i liczbę e-maili z każdego dnia (przez siedem dni).
 - Dla ostatnich dwudziestu e-maili: kiedy przyszedł każdy z nich, nazwę nadawcy i to, z jakim skutkiem.
-- Każdy przeczytany e-mail, z identyfikatorem twojego konta i godziną nadejścia, żeby uczyć się lepiej czytać takie e-maile: przez 30 dni albo do nadejścia 100 nowszych. W ciągu doby od nadejścia, gdy Peek nauczy się lepiej czytać takie e-maile, może przeczytać go ponownie, żeby dodać przesyłki, które wcześniej pominął.
+- Każdy e-mail, z identyfikatorem twojego konta i godziną nadejścia, żeby uczyć się lepiej czytać takie e-maile: przez 30 dni albo do nadejścia 100 nowszych. W ciągu doby od nadejścia, gdy Peek nauczy się lepiej czytać takie e-maile, może przeczytać go ponownie, żeby dodać przesyłki, które wcześniej pominął.
 
-Pominiętego e-maila Peek nie przechowuje, tak samo jak e-maila zatrzymanego przez limit i potwierdzenia z Gmaila. Peek może wysłać część przechowywanych e-maili do firmy Anthropic w Stanach Zjednoczonych, której model AI Claude czyta je, żeby sprawdzić i poprawić odczytywanie; Anthropic przechowuje je około 30 dni.
+Pominięte e-maile też są przechowywane, osobno i tak samo długo: przekazuj tylko to, co Peek może przechowywać. E-maila zatrzymanego przez limit Peek nie przechowuje, a potwierdzenie z Gmaila lub iCloud widać przez trzy dni. Peek może wysłać część przechowywanych e-maili do firmy Anthropic w Stanach Zjednoczonych, której model AI Claude czyta je, żeby sprawdzić i poprawić odczytywanie; Anthropic przechowuje je około 30 dni.
 
 ## Dlaczego moja przesyłka nie została dodana?
 
@@ -76,7 +76,7 @@ Zajrzyj do sekcji „Ostatnie e-maile”: przy każdym e-mailu widać, z jakim s
 | „Już w twoich dostawach: dodano nazwę sklepu” | To samo, a przesyłka bez nazwy dostała nazwę sklepu. Nazwa nadana przez ciebie zostaje |
 | „Już dostarczona: nie dodano” | Temat mówi, że przesyłka została doręczona. Nieudane doręczenie albo doręczenie do punktu odbioru czy automatu paczkowego liczy się jako przesyłka w drodze |
 | „Oczekiwanie na wysyłkę ze sklepu” | Link do strony śledzenia sklepu nie wymienia jeszcze żadnej przesyłki. Peek doda przesyłkę, gdy sklep ją wyśle |
-| „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, e-mail nie pochodzi od przewoźnika i żaden link w nim nie wskazuje przesyłki: newsletter, rachunek. Peek czyta tylko jego linki i niczego z niego nie przechowuje. Kilka z rzędu zajmuje jeden wiersz |
+| „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, e-mail nie pochodzi od przewoźnika i żaden link w nim nie wskazuje przesyłki: newsletter, rachunek. Peek czyta tylko jego linki. Kilka z rzędu zajmuje jeden wiersz |
 | „Nie przeczytano: dzisiejszy limit wyczerpany” | Osiągnięto dzienny limit: e-maili na twój adres (według doby UTC) albo przesyłek dodawanych przez twoje konto, e-mailem lub ręcznie. Od połowy limitu e-maili strona pokazuje, ile już wykorzystano |
 | „Nie dodano: lista dostaw jest pełna” | Twoje konto ma 100 aktywnych przesyłek, 500 razem z zarchiwizowanymi |
 

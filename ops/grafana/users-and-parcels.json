@@ -4578,7 +4578,7 @@
       "type": "timeseries",
       "id": 50,
       "title": "Emails received per day, by how they ended",
-      "description": "Emails that reached accounts' forwarding addresses each day, by how each ended (inbound_email_total, as its inbound_email log line's outcome): added a parcel; could not for the parcel limit (full) or an allowance (limited); named a followed parcel; only told of parcels already followed (known); a shop link waiting for its parcel; told of a delivery nobody follows; nothing found (none); ignored by subject or sender; a forwarding confirmation; or dropped for an address that takes no email. From Prometheus; the counters restart with each deploy.",
+      "description": "Emails that reached accounts' forwarding addresses each day, by how each ended (inbound_email_total, as its inbound_email log line's outcome): added a parcel; could not for the parcel limit (full) or an allowance (limited); named a followed parcel; only told of parcels already followed (known); a shop link waiting for its parcel; told of a delivery nobody follows; nothing found (none); ignored by subject or sender; a forwarding confirmation, Gmail's or iCloud's; or dropped for an address that takes no email. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -5694,6 +5694,64 @@
           "rawQuery": true,
           "format": "table",
           "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id, count(*) as shown\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'parcel-email-note-day-shown'\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(shown) as \"Times shown\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 1939,
+      "title": "iCloud's forwarding code: shown and copied, per platform",
+      "description": "The code iCloud asks for before a rule may forward to an address, which Apple emails there and Peek shows in iCloud's steps, in Settings' Add parcels by email page: how many sessions it showed in, how many times, and how many of those sessions copied it, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app. Sessions shown counts each session once a week; times shown counts each opening of the steps that showed it. A reader can type the code without copying it. Released apps from before show the code in Gmail's steps and count nothing. How many came, and how many Peek found no code in, are the reasons icloud and icloud_unread of inbound_email_total's confirmation ending. From Umami's inbox-icloud-code-shown and inbox-icloud-code-copy events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 247,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id, count(*) filter (where e.event_name = 'inbox-icloud-code-shown') as shown,\n    bool_or(e.event_name = 'inbox-icloud-code-copy') as copied\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name in ('inbox-icloud-code-shown', 'inbox-icloud-code-copy')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(shown) as \"Times shown\",\n  count(*) filter (where copied) as \"Sessions copied\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
         }
       ],
       "fieldConfig": {

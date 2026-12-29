@@ -12522,6 +12522,8 @@ data class AddByEmailEntry(
 data class ForwardingConfirmation(
     val code: String? = null,
     val link: String? = null,
+    val service: String? = null,
+    val text: String? = null,
     val receivedAt: String,
 )
 

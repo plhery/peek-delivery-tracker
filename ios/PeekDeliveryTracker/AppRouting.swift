@@ -438,10 +438,12 @@ enum NativeRoute: Equatable {
 
     /// Whether a notification is the account's, which signing out or deleting the account takes off the device: its
     /// parcels', its friends', and the service's welcome, which names nothing and only an account gets. One about a
-    /// parcel followed through its link is the device's own; one from Peek's relay that nothing here could open
-    /// (`SealedPush`) may be either. Both stay.
+    /// parcel followed through its link is the device's own, told by its thread where the service named no link, as it
+    /// does to a build that can't open one (`withoutParcel`, src/server/appBugNotices.ts); one from Peek's relay that
+    /// nothing here could open (`SealedPush`) may be either. Both stay.
     static func isAccounts(remoteNotification payload: [AnyHashable: Any]) -> Bool {
-        payload["link_id"] == nil && payload["sealed"] == nil
+        let thread = (payload["aps"] as? [AnyHashable: Any])?["thread-id"] as? String
+        return payload["link_id"] == nil && payload["sealed"] == nil && thread?.hasPrefix("link-") != true
     }
 }
 

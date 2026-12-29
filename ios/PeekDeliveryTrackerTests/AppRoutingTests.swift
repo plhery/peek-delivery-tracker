@@ -493,9 +493,12 @@ final class AppRoutingTests: XCTestCase {
             ["aps": aps, "parcel_id": id, "push_kind": "email-added"],
             ["aps": aps, "kind": "friend_accepted", "friend_id": id, "push_kind": "friend"],
             ["aps": aps],
+            ["aps": ["alert": ["title": "Out for delivery"], "thread-id": id] as [AnyHashable: Any]],
         ] { XCTAssertTrue(NativeRoute.isAccounts(remoteNotification: payload), "\(payload)") }
         for payload: [AnyHashable: Any] in [
             ["aps": aps, "link_id": "k7Qm2xHd9RtW", "push_kind": "link"],
+            // To a build that can't open a parcel, which the service names no link.
+            ["aps": ["alert": ["title": "Out for delivery"], "thread-id": "link-k7Qm2xHd9RtW"] as [AnyHashable: Any]],
             // From a server through Peek's relay, and not opened.
             ["aps": aps, "sealed": "c2VhbGVk"],
         ] { XCTAssertFalse(NativeRoute.isAccounts(remoteNotification: payload), "\(payload)") }

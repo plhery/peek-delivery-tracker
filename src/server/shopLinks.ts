@@ -50,6 +50,11 @@ export interface ShopLinkReading {
    * the numbers only those later redirects named.
    */
   nextLinks?: string[];
+  /**
+   * The values the platforms' own links hold that are none of their parcels' numbers, where the platform answered for
+   * the order: a text that prints one after "Tracking ID" names the order, not a parcel.
+   */
+  orderIds?: string[];
   /** The redirects followed, each one click at the shop's mailing tool; absent when none was. */
   clicks?: number;
 }
@@ -61,6 +66,24 @@ export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal;
  * brings may name any host, and none in the server's own network is asked.
  */
 export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingLink(link, { ...options, fetcher: publicFetch });
+
+/** A key under which a link holds a parcel's number, as Shipup's `trackingNumber`: a return's, which its page leaves out, is one too. */
+const PARCEL_KEY = /^tracking[-_]?(?:no|numbers?|id)$/i;
+
+/** The values a link's address holds, in the parts of its path and its query's but a parcel's number, as numbers are compared. */
+function addressValues(address: string): string[] {
+  const url = URL.parse(address);
+  if (!url) return [];
+  const parts = url.pathname.split('/').map((part) => {
+    try {
+      return decodeURIComponent(part);
+    } catch {
+      return part;
+    }
+  });
+  const values = [...url.searchParams].flatMap(([key, value]) => (PARCEL_KEY.test(key) ? [] : [value]));
+  return [...parts, ...values].flatMap((value) => normalizeTrackingNumber(value) ?? []);
+}
 
 /** The longest number of no courier's that an email's shop link leaves out: a shop's own shipment or order number is that short. */
 const MOST_SHORT_NUMBER = 8;
@@ -112,8 +135,12 @@ export async function shopLinkNumbers(
   const numbers: ShopLinkParcel[] = [];
   const unresolved: UnresolvedShopLink[] = [];
   const resolved: ResolvedShopLink[] = [];
+  const orderIds = new Set<string>();
   const read = (link: ShopTrackingLink, resolution: ShopLinkResolution) => {
     if (via) recordShopLink(resolution.platform ?? link.platform, via, resolution.status === 'resolved' ? 'resolved' : resolution.reason);
+    const page = (resolution.status === 'unresolved' ? resolution.link : undefined) ?? link;
+    const answered = resolution.status === 'resolved' ? resolution.parcels.length > 0 : resolution.reason === 'no_tracking_yet';
+    if (answered && page.platform !== 'redirect') for (const value of addressValues(page.url)) orderIds.add(value);
     if (resolution.status === 'resolved') {
       numbers.push(...resolution.parcels);
       if (link.platform !== 'redirect' && resolution.parcels.length) {
@@ -142,7 +169,8 @@ export async function shopLinkNumbers(
     if (read(link, await resolveSafely(link, resolve, left))) named ??= numbers.length;
   }
   const found = parcelNumbers(numbers);
-  const clicked = { ...clicks ? { clicks } : {}, ...resolved.length ? { resolved } : {} };
+  for (const { normalized } of found) orderIds.delete(normalized);
+  const clicked = { ...clicks ? { clicks } : {}, ...resolved.length ? { resolved } : {}, ...orderIds.size ? { orderIds: [...orderIds] } : {} };
   if (!next) return { numbers: found, unresolved, ...clicked };
   const earlier = new Set(parcelNumbers(numbers.slice(0, named)).map(({ normalized }) => normalized));
   return { numbers: found, unresolved, nextLinks: found.map(({ normalized }) => normalized).filter((number) => !earlier.has(number)), ...clicked };
@@ -193,9 +221,11 @@ export function parcelNumbers(parcels: readonly ShopLinkParcel[]): NumberInText[
 
 /**
  * A text's numbers with its shop links' parcels: a number the text names itself keeps its place, and takes the
- * carrier the shop's platform names when the text's own reading was less sure; the links' other parcels follow.
+ * carrier the shop's platform names when the text's own reading was less sure; the links' other parcels follow. One of
+ * `orderIds` (ShopLinkReading.orderIds) that no carrier's certain shape or link makes a parcel's is left out.
  */
-export function withShopLinkNumbers(numbers: readonly NumberInText[], fromLinks: readonly NumberInText[]): NumberInText[] {
+export function withShopLinkNumbers(all: readonly NumberInText[], fromLinks: readonly NumberInText[], orderIds: readonly string[] = []): NumberInText[] {
+  const numbers = all.filter(({ normalized, match }) => match.confidence === 'high' || !orderIds.includes(normalized));
   const linked = new Map(fromLinks.map((number) => [number.normalized, number]));
   const merged = numbers.map((number) => {
     const link = linked.get(number.normalized);

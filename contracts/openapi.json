@@ -177308,7 +177308,8 @@
           "shipup",
           "karla",
           "track123",
-          "shipstation"
+          "shipstation",
+          "sevensenders"
         ],
         "description": "The platform that runs a shop's tracking page: `shopify` is a Shopify shop's order page, `amazon` Amazon's short link to a Share tracking page (`a.co/d/…`), which no wait keeps, nor `shipstation`'s, which holds its parcel's number itself. An app that knows no such platform leaves the wait out."
       },

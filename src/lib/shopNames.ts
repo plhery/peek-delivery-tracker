@@ -30,6 +30,7 @@ const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   karla: 'Karla',
   track123: 'Track123',
   shipstation: 'ShipStation',
+  sevensenders: 'Seven Senders',
 };
 
 /** The shop's name from its address's word (`hm`, `new-yorker`), or null without one. */

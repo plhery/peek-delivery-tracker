@@ -741,6 +741,8 @@ Key server modules:
     carrier it names, after the text's own numbers; a number the text names itself keeps its place. An email's link adds
     no number of eight characters or fewer that the platform files under no carrier it knows (Shopify's "Other"), as the
     email's own text adds none: the link waits for a better one with its order, or is left when the page gives none.
+    A number in the text that the link holds as the order's own id is no parcel's, even after "Tracking ID", unless a
+    carrier's certain shape or the page says so.
     Amazon's short link
     (`a.co/d/…`, `amzn.eu/d/…`, as its app's Share tracking button hands out) is one of them: one request, its body
     unread, gives the redirect, and only a Share tracking link is taken from it, with the link (`tracking_url`), which

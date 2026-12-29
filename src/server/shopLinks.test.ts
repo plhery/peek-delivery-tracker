@@ -1,3 +1,4 @@
+import type { ShopLinkResolution } from 'universal-parcel-scraper';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readInboundMail } from './inboundEmail/mail';
 import { nextLinkOutcome, shopLinkNumbers, unattended, withShopLinkNumbers } from './shopLinks';
@@ -52,6 +53,39 @@ describe('shop tracking-page links in a text', () => {
     const merged = withShopLinkNumbers(text, linked);
     expect(merged.map(({ normalized, match }) => `${normalized} ${match.carrier}`)).toEqual([`${UPS} ups`, `${DHL} dhl`]);
     expect(withShopLinkNumbers([], linked)).toEqual(linked);
+  });
+
+  it('takes the order\'s own id, which the shop\'s link holds, for no parcel even after a tracking label', async () => {
+    const id = '9900000000001';
+    const text = `Tracking number: ${id}\nTrack your parcel: ${ORDER}`;
+    const read = async (resolution: ShopLinkResolution, written = text) => {
+      const links = await shopLinkNumbers(written, async () => resolution);
+      return withShopLinkNumbers(trackingNumbersInText(written), links.numbers, links.orderIds).map(({ normalized }) => normalized);
+    };
+    const named = (trackingNumber: string) => ({
+      platform: 'parcellab' as const, status: 'resolved' as const, parcels: [{ trackingNumber, carrier: 'dhl' as const, confidence: 'high' as const }],
+    });
+    // The page names the order's parcel, or says that the shop hasn't shipped it.
+    await expect(read(named(DHL))).resolves.toEqual([DHL]);
+    await expect(read({ platform: 'parcellab', status: 'unresolved', reason: 'no_tracking_yet' })).resolves.toEqual([]);
+    // It stays when the page names it as the parcel, or says nothing of the order.
+    await expect(read(named(id))).resolves.toEqual([id]);
+    await expect(read({ platform: 'parcellab', status: 'unresolved', reason: 'not_found' })).resolves.toEqual([id]);
+    // A number in a carrier's certain shape is a parcel's, and so is one the link doesn't hold.
+    await expect(read(named(DHL), text.replaceAll(id, UPS))).resolves.toEqual([UPS, DHL]);
+    await expect(read(named(DHL), text.replace(id, '9900000000002'))).resolves.toEqual(['9900000000002', DHL]);
+  });
+
+  it('keeps a return\'s number, which the shop\'s link holds as a parcel\'s while its page leaves returns out', async () => {
+    const number = '6A00000000001';
+    const text = `Numéro de suivi : ${number}\nSuivre mon retour : https://example.shipup.co/?trackingNumber=${number}`;
+    const read = async (resolution: ShopLinkResolution) => {
+      const links = await shopLinkNumbers(text, async () => resolution);
+      return withShopLinkNumbers(trackingNumbersInText(text), links.numbers, links.orderIds).map(({ normalized }) => normalized);
+    };
+    await expect(read({ platform: 'shipup', status: 'unresolved', reason: 'no_tracking_yet' })).resolves.toEqual([number]);
+    await expect(read({ platform: 'shipup', status: 'resolved', parcels: [{ trackingNumber: DHL, carrier: 'dhl', confidence: 'high' }] }))
+      .resolves.toEqual([number, DHL]);
   });
 
   it('reads an HTML email\'s shop link before its other links', async () => {

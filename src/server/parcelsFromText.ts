@@ -939,7 +939,7 @@ export async function parcelNumbersInText(
   const followed = { outcome: orderConfirmation ? 'followed_order_confirmation' as const : 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   let hinted = false;
-  const resolved = withShopLinkNumbers(read, linked).map((number) => {
+  const resolved = withShopLinkNumbers(read, linked, links.orderIds).map((number) => {
     const carrier = parcelCarriers?.get(number.normalized);
     if (!carrier || number.match.carrier !== 'unknown') return number;
     hinted = true;

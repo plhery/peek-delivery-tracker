@@ -167472,7 +167472,7 @@ export interface ApiShopWait {
   "order_id"?: string;
 }
 
-export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon" | "shipup" | "karla" | "track123" | "shipstation";
+export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon" | "shipup" | "karla" | "track123" | "shipstation" | "sevensenders";
 
 export type ApiShopLinkFailure = "not_found" | "no_tracking_yet" | "refused" | "rate_limited" | "unavailable" | "unsupported";
 

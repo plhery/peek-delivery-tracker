@@ -4246,6 +4246,19 @@ extension CarrierCatalogTests {
     }
 
     // Synthetic numbers.
+    func testANumberReadsInsideThePunctuationItWasCopiedWith() {
+        for text in ["1234567891,", "(1234567891)", "\"1234567891\"", "„1234567891“", "• 1234567891", "#1234567891", "[1234567891];"] {
+            let read = catalog.readTrackingInput(text)
+            XCTAssertEqual(read.trackingNumber, "1234567891", text)
+            XCTAssertEqual(read.source, .number, text)
+        }
+        // A shop's order, brackets that are part of a number, and marks alone.
+        for (text, number) in [("#1234", ""), ("123456789012(8)", "123456789012(8)"), ("()", ""), ("\"1\"", "")] {
+            XCTAssertEqual(catalog.readTrackingInput(text).trackingNumber, number, text)
+        }
+    }
+
+    // Synthetic numbers.
     func testAPhoneNumberOrYearsBehindALongDashAreNoParcel() {
         for dash in ["–", "—"] {
             for behind in [

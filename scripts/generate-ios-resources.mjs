@@ -320,6 +320,22 @@ const APP_PARSE_INPUTS = [
   '1Z999AA1\u20110123456784',
   '１Ｚ９９９ＡＡ１０１２３４５６７８４',
   '追跡番号：810-12345675　１２月２４日お届け',
+  // The punctuation a number was copied with, as the scraper's detection.test.ts has it: a comma, quotes, a bullet, a pair
+  // of brackets. A shop's order, brackets that are part of a number and a measure stay what they are.
+  '1234567891,',
+  '(1234567891)',
+  '"1234567891"',
+  '„1234567891“',
+  '• 1234567891',
+  '#1234567891',
+  '[1234567891];',
+  '#1234',
+  '123456789012(8)',
+  '()',
+  '"1"',
+  '(75 cm),',
+  '«1Z999AA10123456784».',
+  '(Tracking number: 1234567891)',
   // A phone's number or years behind a long dash.
   'Tracking number: 1234567891 – Tel. 030 12345678',
   'Sendungsnummer 1234567891 – Kundenservice 0800–1234567',

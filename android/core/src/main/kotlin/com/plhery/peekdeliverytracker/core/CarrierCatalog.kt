@@ -1850,7 +1850,10 @@ class CarrierCatalog private constructor(
      * confidently claims the two together. Nor is any other word: a sentence holds no number whole, nor does a bank
      * account, and short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
      */
-    private fun numberEnteredWhole(input: String): TrackingInputMatch? {
+    private fun numberEnteredWhole(entered: String): TrackingInputMatch? {
+        // A carrier has to know the number without its punctuation: "(75 cm)," stays what it was.
+        val bare = withoutEdgePunctuation(entered)
+        val input = if (bare != entered && detect(bare).confidence == CarrierMatch.Confidence.None) entered else bare
         if (input.contains("://") || readsAsHostName(input) || matches(input, LABELLED_ACCOUNT, caseInsensitive = true)) return null
         val alternatives = mutableListOf("")
         for (word in input.splitOnWhitespace()) {
@@ -2602,6 +2605,23 @@ class CarrierCatalog private constructor(
         private const val copiedPattern =
             "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
 
+        /** Longer than this, a text is a message, whose marks are its sentences'. */
+        private const val longestEntry = 200
+        private val brackets = mapOf('(' to ')', '[' to ']', '{' to '}', '<' to '>')
+
+        /**
+         * An entry without what stands around a number copied out of a sentence, a list or a table: quotes, a bullet, a
+         * comma, or a pair of brackets around the whole of it, "(1234567891)". The shared engine takes the same away
+         * (`withoutEdgePunctuation`). One without a digit is a word.
+         */
+        private fun withoutEdgePunctuation(entry: String): String {
+            if (entry.length > longestEntry || !matches(entry, "[0-9]")) return entry
+            val bare = CatalogExpressions.replacing(edgePunctuation, entry, "", caseInsensitive = true) ?: entry
+            if (brackets[bare.first()] != bare.last()) return bare
+            val inner = bare.substring(1, bare.length - 1)
+            return if (matches(inner, "[()\\[\\]{}<>]")) bare else withoutEdgePunctuation(inner)
+        }
+
         /** A word among the groups of an entry. The letters a number prints apart are fewer, "RR 123 456 789 FR",
          * and GLS's lettered Track IDs stand alone. */
         private fun holdsWord(entry: String): Boolean =
@@ -2615,6 +2635,11 @@ class CarrierCatalog private constructor(
         private const val whitespace =
             "\\t\\n\\x{0B}\\f\\r\\x{20}\\x{A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}"
         private const val separatorPattern = "[$whitespace.-]"
+
+        /** A number sign is an order's, so it goes from a number of eight characters or more alone. */
+        private const val edgePunctuation =
+            "^(?:[\"'“”„‟‘’«»‹›•·*,;:$whitespace]|#(?=[$whitespace]*(?:[A-Z0-9][$whitespace.-]?){8}))+" +
+                "|[\"'“”„‟‘’«»‹›•·*,;:!?$whitespace]+$"
 
         /** Capitals without separators. A label prints its SSCC behind the bracketed GS1 identifier,
          * "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets; other

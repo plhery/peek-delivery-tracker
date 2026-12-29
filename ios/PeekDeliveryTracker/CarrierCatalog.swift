@@ -2600,7 +2600,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
     /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole, nor does a
     /// bank account, and short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
-    private func numberEnteredWhole(_ input: String) -> TrackingInputMatch? {
+    private func numberEnteredWhole(_ entered: String) -> TrackingInputMatch? {
+        // A carrier has to know the number without its punctuation: "(75 cm)," stays what it was.
+        let bare = Self.withoutEdgePunctuation(entered)
+        let input = bare != entered && detect(bare).confidence == .none ? entered : bare
         guard !input.contains("://"), !Self.readsAsHostName(input),
               !Self.matches(input, pattern: Self.labelledAccountPattern, caseInsensitive: true) else { return nil }
         var alternatives = [""]
@@ -2728,6 +2731,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// What a page's copy button says once pressed, selected with the number beside it: "01234567890128Copied!".
     private static let copiedPattern =
         "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
+
+    /// A number sign is an order's, so it goes from a number of eight characters or more alone.
+    private static let edgePunctuation =
+        "^(?:[\"'“”„‟‘’«»‹›•·*,;:\(whitespace)]|#(?=[\(whitespace)]*(?:[A-Z0-9][\(whitespace).-]?){8}))+"
+            + "|[\"'“”„‟‘’«»‹›•·*,;:!?\(whitespace)]+$"
+
+    /// Longer than this, a text is a message, whose marks are its sentences'.
+    private static let longestEntry = 200
+    private static let brackets: [Unicode.Scalar: Unicode.Scalar] = ["(": ")", "[": "]", "{": "}", "<": ">"]
+
+    /// An entry without what stands around a number copied out of a sentence, a list or a table: quotes, a bullet, a
+    /// comma, or a pair of brackets around the whole of it, "(1234567891)". The shared engine takes the same away
+    /// (`withoutEdgePunctuation`). One without a digit is a word.
+    private static func withoutEdgePunctuation(_ entry: String) -> String {
+        guard entry.utf16.count <= longestEntry, matches(entry, pattern: "[0-9]") else { return entry }
+        let bare = replacing(edgePunctuation, in: entry, with: "", caseInsensitive: true)
+        let scalars = bare.unicodeScalars
+        guard let first = scalars.first, let close = brackets[first], scalars.last == close else { return bare }
+        let inner = String(scalars.dropFirst().dropLast())
+        return matches(inner, pattern: "[()\\[\\]{}<>]") ? bare : withoutEdgePunctuation(inner)
+    }
 
     /// A word among the groups of an entry. The letters a number prints apart are fewer,
     /// "RR 123 456 789 FR", and GLS's lettered Track IDs stand alone.

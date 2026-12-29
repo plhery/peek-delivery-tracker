@@ -3130,6 +3130,20 @@ class CarrierCatalogTests {
 
     // Synthetic numbers.
     @Test
+    fun aNumberReadsInsideThePunctuationItWasCopiedWith() {
+        for (text in listOf("1234567891,", "(1234567891)", "\"1234567891\"", "„1234567891“", "• 1234567891", "#1234567891", "[1234567891];")) {
+            val read = catalog.readTrackingInput(text)
+            assertEquals(text, "1234567891", read.trackingNumber)
+            assertEquals(text, TrackingInputMatch.Source.Number, read.source)
+        }
+        // A shop's order, brackets that are part of a number, and marks alone.
+        for ((text, number) in listOf("#1234" to "", "123456789012(8)" to "123456789012(8)", "()" to "", "\"1\"" to "")) {
+            assertEquals(text, number, catalog.readTrackingInput(text).trackingNumber)
+        }
+    }
+
+    // Synthetic numbers.
+    @Test
     fun aPhoneNumberOrYearsBehindALongDashAreNoParcel() {
         for (dash in listOf("–", "—")) {
             for (behind in listOf("030 12345678", "0800 1234567", "06 12 34 56 78", "+49 30 12345678", "Tel. 030 12345678", "2025${dash}2026", "2026")) {

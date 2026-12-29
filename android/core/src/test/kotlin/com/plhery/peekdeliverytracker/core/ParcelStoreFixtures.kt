@@ -90,6 +90,10 @@ internal class StubPushNotifications(
         calls += "clear"
         currentDeviceToken = null
     }
+
+    override fun clearAccountNotifications() {
+        calls += "clearAccount"
+    }
 }
 
 /** A NativeVerification on a phone without App Attest, which no test expects to show the browser check. */

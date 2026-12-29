@@ -435,6 +435,14 @@ enum NativeRoute: Equatable {
               let parcelID = UUID(uuidString: raw) else { return nil }
         self = .parcel(parcelID)
     }
+
+    /// Whether a notification is the account's, which signing out or deleting the account takes off the device: its
+    /// parcels', its friends', and the service's welcome, which names nothing and only an account gets. One about a
+    /// parcel followed through its link is the device's own; one from Peek's relay that nothing here could open
+    /// (`SealedPush`) may be either. Both stay.
+    static func isAccounts(remoteNotification payload: [AnyHashable: Any]) -> Bool {
+        payload["link_id"] == nil && payload["sealed"] == nil
+    }
 }
 
 /// What a notification was about, as the server names it (`push_kind`, src/lib/pushKinds.ts): a parcel's news to its

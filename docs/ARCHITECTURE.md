@@ -221,6 +221,9 @@ Key server modules:
   keeps its link alerts, except those it had turned on for parcels that are in the first account
   since. In a browser that never had the
   account's notifications, those go on after its sign-in expired, until another account signs in.
+  In the apps, signing out or deleting the account also takes that account's notifications off
+  the phone. Those of the parcels it follows without an account stay, and a session that ends on
+  its own leaves them all.
 - `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),
   `deliveryEmails.ts` writes the email and sends it through any SMTP service, and

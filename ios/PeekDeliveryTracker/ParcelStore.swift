@@ -2322,6 +2322,7 @@ final class ParcelStore: ObservableObject {
         jobMonitoringTask = nil
         pendingJobIDs.removeAll()
         try await api.deleteAccount(confirmation: confirmation, appleAuthorizationCode: appleAuthorizationCode)
+        await deviceNotifications.clearAccount()
         try session.checkGeneration(generation)
         releaseDeviceNotifications(from: session.user?.id)
         notificationsEnabledOnDevice = false
@@ -2361,6 +2362,8 @@ final class ParcelStore: ObservableObject {
         clearDeliverySurfaces()
     }
 
+    /// Sign out: the account's notifications go with it, those the device shows included. A session that ends without
+    /// the person asking, expired or refused, leaves the ones shown.
     func signOut() async throws {
         let generation = session.generation
         nativePushGeneration += 1
@@ -2370,6 +2373,8 @@ final class ParcelStore: ObservableObject {
         if let token = AppDelegate.currentDeviceToken ?? UserDefaults.standard.string(forKey: forwardedTokenKey), !isDemo {
             await revokeNativePushToken(token)
         }
+        // Once no more are sent, and even where the service refused the session just now, which ends this sign-out here.
+        if !isDemo { await deviceNotifications.clearAccount() }
         try session.checkGeneration(generation)
         releaseDeviceNotifications(from: session.user?.id)
         notificationsEnabledOnDevice = false
@@ -3542,12 +3547,22 @@ struct DeviceNotificationAccess {
     var request: @MainActor () async -> Void
     var register: @MainActor () -> Void
     var token: @MainActor () -> String?
+    /// Takes the notifications of the account signed in off the device, and leaves those of the parcels it follows
+    /// without one (`NativeRoute.isAccounts`).
+    var clearAccount: @MainActor () async -> Void = {}
 
     static let system = DeviceNotificationAccess(
         status: { await UNUserNotificationCenter.current().notificationSettings().authorizationStatus },
         request: { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) },
         register: { PlatformApplication.shared.registerForRemoteNotifications() },
-        token: { AppDelegate.currentDeviceToken }
+        token: { AppDelegate.currentDeviceToken },
+        clearAccount: {
+            let center = UNUserNotificationCenter.current()
+            let delivered = await center.deliveredNotifications()
+            center.removeDeliveredNotifications(withIdentifiers: delivered.filter {
+                NativeRoute.isAccounts(remoteNotification: $0.request.content.userInfo)
+            }.map { $0.request.identifier })
+        }
     )
 }
 

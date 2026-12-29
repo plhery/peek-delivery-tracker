@@ -484,6 +484,23 @@ final class AppRoutingTests: XCTestCase {
         XCTAssertNil(NativeRoute(remoteNotification: ["link_id": 12]))
     }
 
+    /// What signing out takes off the device: the account's, and nothing that may be the device's own.
+    func testAnAccountsNotificationsAreToldFromTheDevicesOwn() {
+        let aps: [AnyHashable: Any] = ["alert": ["title": "Out for delivery"]]
+        let id = UUID().uuidString
+        for payload: [AnyHashable: Any] in [
+            ["aps": aps, "parcel_id": id, "push_kind": "delivery"],
+            ["aps": aps, "parcel_id": id, "push_kind": "email-added"],
+            ["aps": aps, "kind": "friend_accepted", "friend_id": id, "push_kind": "friend"],
+            ["aps": aps],
+        ] { XCTAssertTrue(NativeRoute.isAccounts(remoteNotification: payload), "\(payload)") }
+        for payload: [AnyHashable: Any] in [
+            ["aps": aps, "link_id": "k7Qm2xHd9RtW", "push_kind": "link"],
+            // From a server through Peek's relay, and not opened.
+            ["aps": aps, "sealed": "c2VhbGVk"],
+        ] { XCTAssertFalse(NativeRoute.isAccounts(remoteNotification: payload), "\(payload)") }
+    }
+
     func testGoogleAuthorizationURLReturnsToNativeAppWithPKCE() throws {
         let url = try XCTUnwrap(OAuthFlow.authorizationURL(
             baseURL: URL(string: "https://example.supabase.co")!,

@@ -129,6 +129,7 @@ open class PeekApplication : Application(), Configuration.Provider {
             friendActivity = { container.value?.friendActivity() },
             linkArrived = { container.value?.linkNotified(it) },
             parcelNews = { ShopBackgroundReads.nudge(this, it) },
+            signedIn = { container.value?.session?.user != null },
         )
     }
 

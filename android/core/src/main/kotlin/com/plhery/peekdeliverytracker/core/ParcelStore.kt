@@ -131,6 +131,12 @@ interface PushNotifications {
 
     /** AppDelegate's `clearDeviceToken()`: forgets `currentDeviceToken`. */
     fun clearDeviceToken()
+
+    /**
+     * `DeviceNotificationAccess.clearAccount`: takes the notifications of the account signed in off the phone, and
+     * leaves those of the parcels it follows without one.
+     */
+    fun clearAccountNotifications()
 }
 
 /**
@@ -2110,6 +2116,7 @@ class ParcelStore(
         jobMonitoringTask = null
         pendingJobIds.clear()
         api.deleteAccount(confirmation, appleAuthorizationCode)
+        notifications.clearAccountNotifications()
         session.checkGeneration(generation)
         releaseDeviceNotifications(from = session.user?.id)
         notificationsEnabledOnDevice = false
@@ -2137,6 +2144,10 @@ class ParcelStore(
         clearDeliverySurfaces()
     }
 
+    /**
+     * Sign out: the account's notifications go with it, those the phone shows included. A session that ends without
+     * the person asking, expired or refused, leaves the ones shown.
+     */
     suspend fun signOut() {
         val generation = session.generation
         nativePushGeneration += 1
@@ -2145,6 +2156,8 @@ class ParcelStore(
         pendingJobIds.clear()
         val token = notifications.savedDeviceToken
         if (token != null && !isDemo) revokeNativePushToken(token)
+        // Once no more are sent, and even where the service refused the session just now, which ends this sign-out here.
+        if (!isDemo) notifications.clearAccountNotifications()
         session.checkGeneration(generation)
         releaseDeviceNotifications(from = session.user?.id)
         notificationsEnabledOnDevice = false

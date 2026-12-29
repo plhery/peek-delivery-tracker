@@ -189,6 +189,8 @@ class AndroidPushNotifications(
     private val received: (String) -> Unit = {},
     /** Told when no token comes, as AppDelegate posts `.didFailToReceiveAPNSToken`: `ParcelStore.nativePushTokenFailed`. */
     private val failed: () -> Unit = {},
+    /** Takes the account's notifications off the phone: [AppNotifications.removeAccount]. */
+    private val removeAccount: () -> Unit = {},
 ) : PushNotifications {
     private var token: String? = null
 
@@ -255,6 +257,9 @@ class AndroidPushNotifications(
     override fun clearDeviceToken() {
         token = null
     }
+
+    /** In a build without pushes too: a shop's read posts its own. */
+    override fun clearAccountNotifications() = removeAccount()
 
     private fun granted(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

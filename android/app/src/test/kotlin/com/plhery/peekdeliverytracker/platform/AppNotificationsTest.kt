@@ -455,6 +455,35 @@ class AppNotificationsTest {
         assertNotNull(shade.getNotification("$parcel", AppNotifications.ID))
     }
 
+    /** What a shop's read added while the app was closed, as the app posts it itself. */
+    private fun shopPush(site: String) = mapOf("title" to "Kettle is on its way", "body" to "From a shop.", "kind" to NativeRoute.SHOP_FOUND, "shop_site" to site)
+
+    @Test
+    fun anAccountThatLeavesTakesItsNotificationsAlongAndNothingElse() {
+        var signedIn = false
+        val posting = AppNotifications(context, signedIn = { signedIn })
+        // This phone's own: a parcel followed through its link, and a guest's shop.
+        posting.post(mapOf("title" to "Books", "body" to "Delivered", "link_id" to link))
+        posting.post(shopPush("guest.example"))
+        manager.notify("another", 7, NotificationCompat.Builder(context, AppNotifications.PARCELS).setSmallIcon(R.drawable.ic_notification).build())
+        signedIn = true
+        posting.post(parcelPush())
+        posting.post(friendPush())
+        posting.post(friendPush(UUID(0, 203)))
+        posting.post(mapOf("title" to "Peek", "body" to "Welcome to Peek"))
+        posting.post(shopPush("account.example"))
+        // A link's that comes meanwhile is still this phone's.
+        posting.post(mapOf("title" to "Shoes", "body" to "Delivered", "link_id" to "44444444444A"))
+        assertEquals(10, shade.size())
+
+        // Another process, once the app is opened again.
+        AppNotifications(context).removeAccount()
+        assertEquals(
+            setOf("link-$link", "link-44444444444A", "shop-guest.example", "another"),
+            manager.activeNotifications.map { it.tag }.toSet(),
+        )
+    }
+
     @Test
     fun nothingIsPostedWithoutWordsOrPermission() {
         notifications.post(mapOf("parcel_id" to "$parcel"))

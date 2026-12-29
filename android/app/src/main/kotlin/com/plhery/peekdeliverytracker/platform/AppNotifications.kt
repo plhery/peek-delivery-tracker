@@ -59,6 +59,8 @@ import java.util.UUID
  * alias's intent reaches the window already open (`onNewIntent`), as Android matches `FLAG_ACTIVITY_CLEAR_TOP` and
  * `singleTop` on the activity an alias stands for.
  *
+ * An account that signs out, or is deleted in the app, takes its notifications along ([removeAccount]).
+ *
  * The iPhone's badge, which the service sets to 1 and the app clears at launch and on coming back: Android's launcher
  * shows a dot for the notifications in the shade, which opening one or clearing it takes away, and the app sets no count.
  */
@@ -75,6 +77,8 @@ class AppNotifications(
     private val parcelName: (String) -> String? = { linkId ->
         DeviceParcelFiles.name(DeviceParcelsFile.of(context, BuildSettings.configuration.storageSuffix).read(), linkId)
     },
+    /** Whether an account is signed in, whose packages a shop's read then adds ([NativeRoute.ShopFound]). On the thread that posts. */
+    private val signedIn: () -> Boolean = { false },
     /** `.didReceiveLinkNotification`: news of the parcel behind a link, with the link's id. On the main thread. */
     private val linkArrived: (String) -> Unit = {},
     /** News of a parcel: its route, [NativeRoute.Parcel] or [NativeRoute.Link]. On the push's own thread. */
@@ -146,6 +150,7 @@ class AppNotifications(
             .setGroup(group(route))
             .setSilent(quiet)
             .setContentIntent(opening(data, tag))
+            .apply { if (route is NativeRoute.ShopFound && signedIn()) addExtras(Bundle().apply { putBoolean(OF_ACCOUNT, true) }) }
             .build()
         manager.notify(tag, ID, notification)
         if (friend) manager.notify(FRIENDS_SUMMARY, ID, friendsSummary())
@@ -165,6 +170,23 @@ class AppNotifications(
         manager.cancel(tag, ID)
         val shown = context.getSystemService(NotificationManager::class.java).activeNotifications
         if (shown.none { it.tag != FRIENDS_SUMMARY && it.tag != tag && it.notification.group == FRIENDS_GROUP }) manager.cancel(FRIENDS_SUMMARY, ID)
+    }
+
+    /**
+     * An account signed out or deleted here takes its notifications off the phone: its parcels', its friends' with
+     * their summary, the service's welcome, which only an account gets, and those of the packages a shop's read added to
+     * it. Those of the parcels this phone follows without an account stay, as do a guest's shop's.
+     */
+    fun removeAccount() {
+        context.getSystemService(NotificationManager::class.java).activeNotifications
+            .filter { it.id == ID && ofAccount(it.tag.orEmpty(), it.notification) }
+            .forEach { manager.cancel(it.tag, it.id) }
+    }
+
+    private fun ofAccount(tag: String, notification: Notification): Boolean = when {
+        tag == FRIENDS_SUMMARY || tag.startsWith(FRIEND_TAG) || tag.startsWith(OWN_TAG) -> true
+        tag.startsWith(SHOP_TAG) -> notification.extras.getBoolean(OF_ACCOUNT)
+        else -> runCatching { UUID.fromString(tag) }.isSuccess
     }
 
     /**
@@ -236,6 +258,13 @@ class AppNotifications(
         /** How the tag of a notification without a collapse id begins, a random UUID after it. */
         private const val OWN_TAG = "push-"
 
+        private const val FRIEND_TAG = "friend-"
+
+        private const val SHOP_TAG = "shop-"
+
+        /** The extra of a shop's notification whose packages went to the account signed in, not to a guest's phone. */
+        private const val OF_ACCOUNT = "com.plhery.peekdeliverytracker.extra.OF_ACCOUNT"
+
         private const val FRIENDS_GROUP = "friends"
 
         /**
@@ -267,9 +296,9 @@ class AppNotifications(
         }
 
         /** A site's notification of packages a read added while the app was closed: the next one replaces it. */
-        private fun shopFoundTag(site: String): String = "shop-$site"
+        private fun shopFoundTag(site: String): String = "$SHOP_TAG$site"
 
-        private fun friendTag(friendId: UUID): String = "friend-$friendId"
+        private fun friendTag(friendId: UUID): String = "$FRIEND_TAG$friendId"
 
         /**
          * A delivery's time on the phone's clock, wherever it is now: the service sends the scan's instant (`scan_at`)

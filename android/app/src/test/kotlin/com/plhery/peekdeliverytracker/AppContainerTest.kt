@@ -1,6 +1,8 @@
 package com.plhery.peekdeliverytracker
 
+import android.Manifest
 import android.app.Application
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.os.LocaleList
@@ -514,6 +516,9 @@ class AppContainerTest {
             idleUntil("the session") { app.session.state != AuthenticationState.Loading }
             app.scope.launch { app.session.verifyCode(email = "relay@example.com", code = "123456") }
             idleUntil("the sign-in") { app.session.state is AuthenticationState.SignedIn }
+            shadowOf(context as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+            app.posted.post(mapOf("title" to "Books", "body" to "Delivered", "parcel_id" to "${UUID(0, 101)}"))
+            app.posted.post(mapOf("title" to "Shoes", "body" to "Delivered", "link_id" to "33333333333A"))
 
             var deleted: Result<Unit>? = null
             app.scope.launch { deleted = runCatching { app.parcels.deleteAccount(confirmation = "relay@example.com") } }
@@ -521,6 +526,8 @@ class AppContainerTest {
             deleted!!.getOrThrow()
             assertEquals(listOf("""{"confirmation":"relay@example.com"}"""), synchronized(deletions) { deletions.toList() })
             assertTrue(app.session.state !is AuthenticationState.SignedIn)
+            val shown = context.getSystemService(NotificationManager::class.java).activeNotifications.map { it.tag }
+            assertEquals("Its notifications go with it, not those of a parcel this phone follows itself", listOf("link-33333333333A"), shown)
         } finally {
             KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.auth").delete()
             Security.removeProvider("AndroidKeyStore")

@@ -330,6 +330,7 @@ class AppContainer(
 
     private val pushes = AndroidPushNotifications(
         context, notificationPermission, pushTokens, received = { forwardPushToken(it) }, failed = { parcels.nativePushTokenFailed() },
+        removeAccount = posted::removeAccount,
     )
 
     val notifications: PushNotifications = pushes

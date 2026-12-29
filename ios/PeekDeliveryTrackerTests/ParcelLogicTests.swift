@@ -8535,11 +8535,95 @@ extension SessionIsolationTests {
 
     /// A store whose parcels followed without an account are none, and whose iOS notifications are off, so that only
     /// the account's tokens reach the service.
-    @MainActor private func accountOnlyStore(_ session: SessionStore, _ transport: URLSession, _ configuration: AppConfiguration) -> ParcelStore {
+    @MainActor private func accountOnlyStore(_ session: SessionStore, _ transport: URLSession, _ configuration: AppConfiguration,
+                                             clearAccount: @escaping @MainActor () async -> Void = {}) -> ParcelStore {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: nil, storage: DeviceParcelFiles(suffix: "-none.session.test")),
-                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil },
+                                                                              clearAccount: clearAccount))
         return store
+    }
+
+    /// The account's notifications leave the device with it: at Sign out, once the service sends no more, on leaving the
+    /// server and once the account is deleted. A session that ends without the person asking leaves them.
+    @MainActor func testTheAccountsNotificationsGoWithSignOutAndStayWhenItsSessionEnds() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let keys = ["sdt.notificationsDeviceOptOut", "sdt.notificationsOwner.v1", "sdt.notificationsRevocationPending.v1",
+                    "sdt.notificationsForwardedToken.v1", "sdt.notificationsNativePushRegistered.v1"]
+        for key in keys { UserDefaults.standard.removeObject(forKey: key) }
+        defer { for key in keys { UserDefaults.standard.removeObject(forKey: key) } }
+        // An account without Apple deletes without signing in again.
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false, identities: [.init(provider: "email")])
+        nonisolated(unsafe) var calls: [String] = []
+        nonisolated(unsafe) var refused = false
+        nonisolated(unsafe) var deletes = false
+        let answer: (URLRequest, @escaping (Result<(Int, Data), Error>) -> Void) -> Void = { request, complete in
+            let path = request.url?.path
+            if refused, path == "/auth/v1/token" {
+                complete(.success((400, Data(#"{"code":"session_not_found","message":"Session not found"}"#.utf8))))
+            } else if refused {
+                complete(.success((401, Data(#"{"error":"Unauthorized"}"#.utf8))))
+            } else if path == "/api/account", !deletes {
+                complete(.success((500, Data(#"{"error":"Unavailable"}"#.utf8))))
+            } else {
+                if path == "/api/push/devices" { calls.append(request.httpMethod ?? "") }
+                complete(.success((200, Data(#"{"ok":true,"testSent":false}"#.utf8))))
+            }
+        }
+        func signedIn() async throws -> ParcelStore {
+            refused = false
+            respond(try JSONEncoder.deliveryTracker.encode(AuthSession(accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+                expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user)))
+            try await session.verifyCode(email: "test@example.com", code: "123456")
+            let store = accountOnlyStore(session, transport, configuration, clearAccount: { calls.append("clear") })
+            SessionTestURLProtocol.handler = answer
+            await store.forwardNativePushToken("synthetic-token", language: .en)
+            calls = []
+            return store
+        }
+
+        var store = try await signedIn()
+        try await store.signOut()
+        XCTAssertEqual(calls, ["DELETE", "clear"])
+
+        store = try await signedIn()
+        try await store.leaveServer()
+        XCTAssertFalse(session.isAuthenticated)
+        XCTAssertEqual(calls.filter { $0 == "clear" }, ["clear"])
+
+        // Refused, the session ends on its own.
+        store = try await signedIn()
+        refused = true
+        await store.load()
+        XCTAssertNil(session.user)
+        XCTAssertEqual(calls, [])
+
+        // Refused as Sign out takes the token off: the person asked for it, so they go all the same.
+        store = try await signedIn()
+        refused = true
+        try? await store.signOut()
+        XCTAssertNil(session.user)
+        XCTAssertEqual(calls, ["clear"])
+
+        // An account the service fails to delete keeps its notifications.
+        store = try await signedIn()
+        do { try await store.deleteAccount(confirmation: "test@example.com"); XCTFail("Expected the refusal") } catch {}
+        XCTAssertNotNil(session.user)
+        XCTAssertEqual(calls, [])
+        deletes = true
+        try await store.deleteAccount(confirmation: "test@example.com")
+        XCTAssertNil(session.user)
+        XCTAssertEqual(calls, ["clear"])
+
+        // The demo has none, and leaves those of the parcels the device follows itself.
+        calls = []
+        session.enterDemo()
+        store = accountOnlyStore(session, transport, configuration, clearAccount: { calls.append("clear") })
+        try await store.signOut()
+        XCTAssertEqual(calls, [])
     }
 
     /// Leaving the server (`AppStores.switchServer`) takes the device's tokens off the account before signing out: its

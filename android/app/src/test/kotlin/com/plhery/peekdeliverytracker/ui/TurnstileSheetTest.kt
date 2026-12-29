@@ -29,6 +29,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -132,8 +133,12 @@ class TurnstileSheetTest {
         return asked.getCompleted()
     }
 
-    private fun assertFailed(asked: Deferred<Result<String>>) =
-        assertTrue(outcome(asked).exceptionOrNull().toString(), outcome(asked).exceptionOrNull() is NativeVerificationFailed)
+    /** The check failed, for want of a window in front where [notInFront]. */
+    private fun assertFailed(asked: Deferred<Result<String>>, notInFront: Boolean = false) {
+        val error = outcome(asked).exceptionOrNull()
+        assertTrue(error.toString(), error is NativeVerificationFailed)
+        assertEquals(notInFront, (error as NativeVerificationFailed).notInFront)
+    }
 
     private fun assertCancelled(asked: Deferred<Result<String>>) =
         assertTrue(outcome(asked).exceptionOrNull().toString(), outcome(asked).exceptionOrNull() is CancellationException)
@@ -466,8 +471,22 @@ class TurnstileSheetTest {
         show()
         val asked = ask()
         settle()
-        assertFailed(asked)
+        assertFailed(asked, notInFront = true)
         assertTrue(pages.made.isEmpty())
+    }
+
+    /** The app left while the check is up: it goes on, and says that it wasn't in front once its 90 seconds are over. */
+    @Test
+    fun aCheckLeftUnansweredWithTheAppAwayFailsForWantOfAWindowInFront() {
+        show()
+        val asked = ask()
+        settle()
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.mainClock.advanceTimeBy(90_000)
+        assertFailed(asked, notInFront = true)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        settle()
+        assertGone()
     }
 
     @Test
@@ -479,7 +498,7 @@ class TurnstileSheetTest {
         // The tabs leave this window for good, not made again.
         session = AuthenticationState.SignedOut
         settle()
-        assertFailed(asked)
+        assertFailed(asked, notInFront = true)
         assertGone()
     }
 

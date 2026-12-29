@@ -565,6 +565,7 @@ class FakeDeliveries(
         onPostcodeKept: () -> Unit,
     ) {
         changing?.await()
+        if (isGuest) verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
         if (trackingUrl != null) linkFailure?.let { throw it }
         if (postcodeKept) onPostcodeKept()
@@ -595,7 +596,7 @@ class FakeDeliveries(
     /** Holds an addition until completed; `failure` fails it. */
     var adding: CompletableDeferred<Unit>? = null
 
-    /** The browser check each addition asks for first, where a test gives one, as a lookup the server refuses does. */
+    /** The browser check each addition, and a guest's change of carrier, asks for first where a test gives one, as a lookup the server refuses does. */
     var verification: TurnstilePresenter? = null
 
     /** The id the next parcel added takes, else a random one. */

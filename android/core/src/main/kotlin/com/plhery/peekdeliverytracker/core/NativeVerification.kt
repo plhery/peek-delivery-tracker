@@ -35,7 +35,11 @@ import kotlinx.serialization.json.JsonPrimitive
 // order, is here. Android keys register under `androidAttestation.appId` and sign only under `androidAttestAppId`
 // (the server's enforce mode), never under App Attest's `appAttestAppId`.
 
-class NativeVerificationFailed : Exception()
+/**
+ * The verification failed. [notInFront] where the app wasn't in front to show the browser check, as while a shop is read
+ * with the app closed: the same lookup may pass once it is.
+ */
+class NativeVerificationFailed(val notInFront: Boolean = false) : Exception()
 
 /**
  * The device's attestation service, which keeps the private key on the device: DCAppAttestService on the iPhone, the

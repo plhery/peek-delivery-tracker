@@ -62,9 +62,10 @@ import kotlinx.coroutines.launch
  * By NativeTurnstilePresenter's rules (core/NativeVerification.kt), one check at a time and only at an https page:
  * [token] gives the token the page posts. It throws NativeVerificationFailed where the page posts an error, doesn't load
  * or loses its renderer, after 90 seconds, and at once where another check is up, no window is in front (the iPhone's
- * foreground active scene) or this device's WebView can't hold the check ([TurnstilePages.supported]). Cancel, the
- * sheet sent away and the caller's own cancellation end it in a CancellationException. Either way the sheet goes, and
- * the page is torn down once it has left it.
+ * foreground active scene) or this device's WebView can't hold the check ([TurnstilePages.supported]); it says where it
+ * was for want of a window in front ([NativeVerificationFailed.notInFront]). Cancel, the sheet sent away and the
+ * caller's own cancellation end it in a CancellationException. Either way the sheet goes, and the page is torn down
+ * once it has left it.
  *
  * A window made again (a rotation, a change of theme) keeps the sheet up and loads the page afresh in it: the iPhone's
  * scene lives through a rotation with its sheet and its page, while Android's WebView goes with its window, so the check
@@ -82,20 +83,23 @@ class TurnstileSheet(internal val pages: TurnstilePages) : TurnstilePresenter {
     /** The windows that can show the sheet, which a lookup reads from its own thread. */
     private val windows = mutableListOf<TurnstileWindow>()
 
+    /** No window is in front. */
+    private val away: Boolean get() = windows.none { it.active }
+
     override suspend fun token(url: String): String {
         currentCoroutineContext().ensureActive()
         val made = TurnstileCheck(url)
         synchronized(windows) {
-            if (check != null || !NativeTurnstilePresenter.opens(url) || windows.none { it.active } || !pages.supported()) {
-                throw NativeVerificationFailed()
-            }
+            if (check != null || !NativeTurnstilePresenter.opens(url)) throw NativeVerificationFailed()
+            if (away) throw NativeVerificationFailed(notInFront = true)
+            if (!pages.supported()) throw NativeVerificationFailed()
             check = made
         }
         try {
             return coroutineScope {
                 val timeout = launch {
                     delay(NativeTurnstilePresenter.timeoutSeconds.seconds)
-                    made.failed()
+                    made.failed(notInFront = synchronized(windows) { away })
                 }
                 try {
                     made.answer.await()
@@ -117,7 +121,7 @@ class TurnstileSheet(internal val pages: TurnstilePages) : TurnstilePresenter {
             windows -= window
             check.takeIf { !remains && windows.isEmpty() }
         }
-        ended?.failed()
+        ended?.failed(notInFront = true)
     }
 }
 
@@ -134,8 +138,10 @@ internal class TurnstileCheck(val url: String) : TurnstileEvents {
         answer.complete(token)
     }
 
-    override fun failed() {
-        answer.completeExceptionally(NativeVerificationFailed())
+    override fun failed() = failed(notInFront = false)
+
+    fun failed(notInFront: Boolean) {
+        answer.completeExceptionally(NativeVerificationFailed(notInFront))
     }
 
     /** Cancel, or the sheet sent away (`cancel()`, `presentationControllerDidDismiss`). */

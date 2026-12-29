@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.PeekApplication
@@ -22,12 +23,14 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.NativeVerificationFailed
 import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickOrder
+import com.plhery.peekdeliverytracker.core.TurnstilePresenter
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -65,7 +68,10 @@ import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
+import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -86,7 +92,8 @@ import org.robolectric.annotation.GraphicsMode
  * which one line at the top of the list tells of, counted as it shows; Review opens the read's list, counted, and the
  * line goes. Where it couldn't add them, the line tells of the packages waiting. The lines shown are kept, so a later
  * read doesn't add them. A site read lately isn't read. While the app is closed, a read tells of what it added in a
- * notification, which opens the site's list.
+ * notification, which opens the site's list; what a guest's read couldn't add then, for want of the app in front to show
+ * the browser check, is added once it is.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -130,7 +137,13 @@ class ShopOpeningReadsTest {
             shopPages.shop = { pages[it] }
             prepare()
         }
+        show(inbox)
+    }
+
+    /** Peek opened on [source]'s parcel list. */
+    private fun show(inbox: DeliveriesInbox? = null) {
         compose.waitsForMaps()
+        val state = source.session.value
         compose.setContent { RootHost(state = state, dark = false, source = source, inbox = inbox) }
         // Each page loads and is read on the main thread's next turns.
         repeat(10) { settle() }
@@ -169,11 +182,18 @@ class ShopOpeningReadsTest {
 
     /**
      * amazon.fr connected [ago] ago and not read since, read in the background where [allowed], its pages the fake
-     * shop's, with the app closed: nothing is composed. The parcels read where [listed].
+     * shop's, with the app closed: nothing is composed. The parcels read where [listed]. For the reader's account, or this
+     * phone's [guest].
      */
-    private fun closed(ago: Duration, allowed: Boolean = true, listed: Boolean = true, prepare: FakeDeliveries.() -> Unit = {}) {
-        ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(account, "amazon", "amazon.fr", background = allowed)
-        source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
+    private fun closed(ago: Duration, allowed: Boolean = true, listed: Boolean = true, guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(if (guest) GUEST_SHOP_OWNER else account, "amazon", "amazon.fr", background = allowed)
+        started(listed, guest, prepare)
+    }
+
+    /** Peek's process as it starts, the app closed: what the last one kept on this device is there, its parcels are [DemoCards]'. */
+    private fun started(listed: Boolean = true, guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        source = FakeDeliveries(DemoCards.parcels(), if (guest) AuthenticationState.Welcome else reader, shopImportDefaults = defaults).apply {
+            isGuest = guest
             shopImportFake.offer = offer()
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             val pages = FakeShop.pages()
@@ -198,7 +218,7 @@ class ShopOpeningReadsTest {
         var done = false
         shadowOf(app as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         source.scope.launch {
-            source.shopFinds.readInBackground(source, account, compose.activity, news) { read, lines ->
+            source.shopFinds.readInBackground(source, if (source.isGuest) GUEST_SHOP_OWNER else account, compose.activity, news) { read, lines ->
                 told += read.site.site to lines.map { it.first.key }.toSet()
                 ShopBackgroundReads.tell(app, source, localizer, read, lines)
             }
@@ -327,6 +347,321 @@ class ShopOpeningReadsTest {
         assertTrue(ShopImports(defaults).told(account, "amazon.fr").isEmpty())
         assertEquals(0, source.shopFinds.added)
         assertEquals(3, source.shopFinds.fresh)
+    }
+
+    /**
+     * The browser check a guest's lookups take, which shows with the app in front alone ([front]), as [TurnstileSheet]
+     * says: it passes there, unless the reader sends it away ([sentAway]).
+     */
+    private class BrowserCheck(var front: () -> Boolean = { false }) : TurnstilePresenter {
+        var refused = 0
+        var passed = 0
+        var sentAway = 0
+        var cancels = false
+
+        override suspend fun token(url: String): String {
+            if (!front()) {
+                refused++
+                throw NativeVerificationFailed(notInFront = true)
+            }
+            if (cancels) {
+                sentAway++
+                throw CancellationException("The browser check was cancelled.")
+            }
+            passed++
+            return "synthetic-token"
+        }
+    }
+
+    /** The reader leaves Peek, and comes back. */
+    private fun comeBack() {
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        repeat(10) { settle() }
+    }
+
+    /** The activity is resumed, as [TurnstileSheet] asks of a window in front. */
+    private fun inFront() = compose.activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+
+    private fun waits() = ShopImports(defaults).waitsForFront(GUEST_SHOP_OWNER, "amazon.fr")
+
+    /**
+     * A guest's read while the app is closed asks for the first package alone, refused for want of a window to show the
+     * browser check in: the order not shipped is kept, the packages wait without a word, and no later read asks for them
+     * in vain again.
+     */
+    @Test
+    fun aGuestsReadWhileTheAppIsClosedAsksOnceForWhatTakesTheBrowserCheck() {
+        val check = BrowserCheck()
+        closed(ago = Duration.ofHours(25), guest = true) { verification = check }
+        assertEquals(listOf("amazon.fr" to setOf("$NOTEBOOK/")), readInBackground())
+        assertEquals(listOf<String?>("read"), counted("shop-import-bg-read"))
+        assertEquals(1, check.refused)
+        assertTrue(source.additions.isEmpty())
+        assertEquals(listOf("Paperback notebook"), source.parcelOrders.orders(OrdersOwner.Device).map { it.label })
+        assertTrue(waits())
+        assertNull(notification())
+        assertEquals(1, source.shopFinds.added)
+        assertEquals(0, source.shopFinds.fresh)
+        assertNull(source.shopFinds.found.single().read.failure)
+
+        val later = AppClock.now().plus(Duration.ofHours(25))
+        AppClock.source = { later }
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(listOf<String?>("read", "read"), counted("shop-import-bg-read"))
+        assertEquals(1, check.refused)
+        assertTrue(source.additions.isEmpty())
+        assertTrue(waits())
+        assertTrue(source.shopFinds.found.isEmpty())
+    }
+
+    /** They are added as Peek comes to the front, from what the read kept: the shop isn't read again, and the line counts them. */
+    @Test
+    fun whatAGuestsReadFoundWhileTheAppWasClosedIsAddedOnOpening() {
+        val check = BrowserCheck()
+        closed(ago = Duration.ofHours(25), guest = true) { verification = check }
+        // Peek was open before in this process.
+        source.shopFinds.forAccount(GUEST_SHOP_OWNER)
+        readInBackground()
+        check.front = ::inFront
+        show()
+        assertEquals(1, source.shopPages.made.size)
+        assertEquals(1, check.refused)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
+        assertEquals("Peek added 3 parcels from Amazon", words(LIST_SHOP_FOUND))
+        assertFalse(waits())
+
+        // Review shows them, as any the reads added.
+        tap(LIST_SHOP_FOUND)
+        assertTrue(shows("3 Amazon parcels added"))
+        press(SHOP_READ_DONE)
+        assertFalse(exists(LIST_SHOP_FOUND))
+        assertEquals(2, check.passed)
+    }
+
+    /** So they are where the process that read the shop has gone since, and where the shop can't be read as Peek opens. */
+    @Test
+    fun whatAGuestsReadFoundIsAddedOnOpeningByAnotherProcessThoughTheShopCantBeRead() {
+        closed(ago = Duration.ofHours(25), guest = true) { verification = BrowserCheck() }
+        readInBackground()
+        val later = AppClock.now().plus(Duration.ofHours(2))
+        AppClock.source = { later }
+        started(guest = true) {
+            verification = BrowserCheck(::inFront)
+            shopPages.shop = { null }
+        }
+        show()
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals("Peek added 2 parcels from Amazon", words(LIST_SHOP_FOUND))
+        assertFalse(waits())
+        // The shop's page has 30 seconds to load. The line stands, and Review opens the list it tells of.
+        repeat(30) { settle() }
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Failed), source.shopImportFake.results)
+        tap(LIST_SHOP_FOUND)
+        assertTrue(shows("2 Amazon parcels added"))
+    }
+
+    /** A site due is read again once they are added, once each: the line still tells of them. */
+    @Test
+    fun whatAGuestsReadFoundIsAddedOnceWhereTheSiteIsReadOnOpening() {
+        closed(ago = Duration.ofHours(25), guest = true) { verification = BrowserCheck() }
+        readInBackground()
+        val later = AppClock.now().plus(Duration.ofHours(2))
+        AppClock.source = { later }
+        val check = BrowserCheck(::inFront)
+        source.verification = check
+        show()
+        assertEquals(2, source.shopPages.made.size)
+        assertEquals(2, check.passed)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals("Peek added 2 parcels from Amazon", words(LIST_SHOP_FOUND))
+        assertFalse(waits())
+    }
+
+    /** A reader who leaves Peek during a read on opening has it finished as they come back, the shop not read again. */
+    @Test
+    fun aReadOnOpeningTheReaderLeftIsFinishedAsTheyComeBack() {
+        var left = false
+        val check = BrowserCheck { !left }
+        open(guest = true) {
+            verification = check
+            val pages = FakeShop.pages()
+            shopPages.shop = { url ->
+                left = true
+                pages[url]
+            }
+        }
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertEquals(1, check.refused)
+        assertTrue(source.additions.isEmpty())
+        assertTrue(waits())
+
+        left = false
+        comeBack()
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(1, check.refused)
+        assertEquals(1, source.shopPages.made.size)
+        assertEquals("Peek added 3 parcels from Amazon", words(LIST_SHOP_FOUND))
+        assertFalse(waits())
+    }
+
+    /**
+     * The check the reader sends away is a no for that read: it opens no other for the packages left, which wait in the
+     * list's line, and the site is read again on a later opening as ever.
+     */
+    @Test
+    fun aBrowserCheckSentAwayOpensNoOtherAndLeavesTheNextReads() {
+        val check = BrowserCheck(::inFront).apply { cancels = true }
+        open(guest = true) { verification = check }
+        assertEquals(1, check.sentAway)
+        assertTrue(source.additions.isEmpty())
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        val find = source.shopFinds.found.single()
+        assertEquals(2, find.fresh)
+        assertNull(find.read.failure)
+        assertFalse(waits())
+
+        val later = AppClock.now().plus(Duration.ofHours(1))
+        AppClock.source = { later }
+        check.cancels = false
+        comeBack()
+        assertEquals(2, source.shopImportFake.results.size)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+    }
+
+    /** Sent away over what a read found while the app was closed, it doesn't come back with the read of now. */
+    @Test
+    fun aBrowserCheckSentAwayDoesntComeBackWithTheReadOfNow() {
+        closed(ago = Duration.ofHours(25), guest = true) { verification = BrowserCheck() }
+        readInBackground()
+        val later = AppClock.now().plus(Duration.ofHours(2))
+        AppClock.source = { later }
+        val check = BrowserCheck(::inFront).apply { cancels = true }
+        source.verification = check
+        show()
+        assertEquals(2, source.shopImportFake.results.size)
+        assertEquals(1, check.sentAway)
+        assertTrue(source.additions.isEmpty())
+        assertEquals("2 new Amazon parcels, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+    }
+
+    /** Nor for another site: one check sent away is a no for this opening. */
+    @Test
+    fun aBrowserCheckSentAwayDoesntComeBackForAnotherSite() {
+        ShopConnections(defaults) { AppClock.now().minus(Duration.ofHours(25)) }.connected(GUEST_SHOP_OWNER, "amazon", "amazon.de", background = true)
+        closed(ago = Duration.ofHours(25), guest = true) {
+            verification = BrowserCheck()
+            shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de")))
+            val pages = FakeShop.pages()
+            shopPages.shop = { url -> pages[url.replace("amazon.de", "amazon.fr")] }
+        }
+        readInBackground()
+        assertTrue(ShopImports(defaults).waitsForFront(GUEST_SHOP_OWNER, "amazon.de"))
+        val check = BrowserCheck(::inFront).apply { cancels = true }
+        source.verification = check
+        show()
+        assertEquals(1, check.sentAway)
+        assertEquals("4 new Amazon parcels, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+    }
+
+    /** A check that fails in front, as where its page doesn't load, would fail for the next package too: it opens once, and its failure shows. */
+    @Test
+    fun aBrowserCheckThatFailsInFrontOpensOnce() {
+        var asked = 0
+        val failing = object : TurnstilePresenter {
+            override suspend fun token(url: String): String {
+                asked++
+                throw NativeVerificationFailed()
+            }
+        }
+        closed(ago = Duration.ofHours(25), guest = true) { verification = BrowserCheck() }
+        readInBackground()
+        val later = AppClock.now().plus(Duration.ofHours(2))
+        AppClock.source = { later }
+        source.verification = failing
+        show()
+        assertEquals(2, source.shopImportFake.results.size)
+        assertEquals(1, asked)
+        assertNotNull(source.shopFinds.found.single().read.failure)
+        assertFalse(waits())
+    }
+
+    /** An order kept without a number that shipped since takes its number then too, rather than a parcel beside it. */
+    @Test
+    fun aGuestsOrderThatShippedWhileTheAppWasClosedTakesItsNumberOnOpening() {
+        val check = BrowserCheck()
+        val pages = FakeShop.pages().toMutableMap()
+        closed(ago = Duration.ofHours(25), guest = true) {
+            verification = check
+            shopPages.shop = { pages[it] }
+        }
+        readInBackground()
+        val notebook = source.parcelOrders.orders(OrdersOwner.Device).single()
+
+        // The notebook's box is as the kettle's first, under its own order.
+        val listed = JSONObject(pages.getValue(ORDERS))
+        val orders = listed.getJSONArray("orders")
+        val box = orders.getJSONObject(0).getJSONArray("packages").getJSONObject(0).toString()
+        fun String.asNotebooks() = replace(KETTLE, NOTEBOOK).replace("S1", "S3").replace(CARRIER_NUMBER, "6A00000000015")
+        orders.getJSONObject(1).put("packages", JSONArray(listOf(JSONObject(box.asNotebooks()))))
+        pages[ORDERS] = listed.toString()
+        pages[track(NOTEBOOK, "S3")] = pages.getValue(track(KETTLE, "S1")).asNotebooks()
+        val later = AppClock.now().plus(Duration.ofHours(25))
+        AppClock.source = { later }
+        readInBackground()
+        assertEquals(1, check.refused)
+        assertTrue(source.additions.isEmpty())
+
+        check.front = ::inFront
+        show()
+        assertEquals(listOf("6A00000000015", CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf(notebook.id, null, null), source.additions.map { it.order })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-numbered"))
+        assertEquals("Peek added 2 parcels from Amazon", words(LIST_SHOP_FOUND))
+        assertFalse(waits())
+    }
+
+    /** The share links a shop gave for a guest's parcels take the check too: they wait with the rest, not asked for in vain. */
+    @Test
+    fun aGuestsShareLinksWaitForTheAppInFrontToo() {
+        ShopRead.links.clear()
+        val lamp = DemoCards.parcels().first().copy(
+            id = UUID(0, 99), trackingNumber = LAMP_NUMBER, carrier = CarrierId("speedaf"), trackingUrl = null, carrierData = null,
+            markedDeliveredAt = null, archivedAt = null, trackingEvents = emptyList(),
+        )
+        val packages = listOf(Triple(KETTLE, "S1", "NG020000006117"), Triple(LAMP, "S4", LAMP_NUMBER))
+        val orders = packages.joinToString(",", """{"schema":1,"page":"orders","understood":true,"orders":[""", "]}") { (order, shipment, number) ->
+            """{"order":"$order","placed":"2026-12-10","items":["Wool socks"],"nothing":false,"packages":[{"order":"$order",""" +
+                """"shipment":"$shipment","items":["Wool socks"],"status":"In transit","number":"$number","carrier":"Speedaf"}]}"""
+        }
+        val check = BrowserCheck()
+        closed(ago = Duration.ofHours(25), guest = true) {
+            verification = check
+            parcels.value = parcels.value + lamp
+            shopImportFake.offer = offer(amazon().copy(shareCarrier = "temu-order"))
+            shopPages.shop = { url -> orders.takeIf { url == ORDERS } }
+            shopPages.sharing = { """{"schema":1,"page":"orders","understood":true,"share":true}""" }
+            shopPages.shared = {
+                val asked = shopPages.made.last().scripts.last { it.contains(""",{"share":{""") }
+                """{"link":"https://share.temu.com/synthSocks${if (asked.contains(""""shipment":"S1"""")) 1 else 4}"}"""
+            }
+        }
+        readInBackground()
+        assertEquals(1, check.refused)
+        assertTrue(source.carrierRequests.isEmpty())
+        // Nothing says the link failed: it is asked for again within the day.
+        assertTrue(counted("shop-import-share-failed").isEmpty())
+
+        check.front = ::inFront
+        show()
+        assertEquals("https://share.temu.com/synthSocks1", source.additions.single().trackingUrl)
+        val moved = source.carrierRequests.single()
+        assertEquals(lamp.id, moved.parcelId)
+        assertEquals("https://share.temu.com/synthSocks4", moved.trackingUrl)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-linked"))
+        assertEquals(1, source.shopPages.made.size)
+        assertFalse(waits())
     }
 
     /**

@@ -1235,7 +1235,10 @@ Key server modules:
     a read adds shows in the list's line, and the packages on their way it added make a
     notification that opens its list: one names its parcel ("Loop ear plugs is on its way",
     "From Amazon, with DPD."), several say how many ("2 new parcels from Amazon") with their
-    names under it. An order not shipped yet notifies nothing. The iPhone reads only in front.
+    names under it. An order not shipped yet notifies nothing. A guest's lookup may take the
+    browser check, which shows only in front: once one is refused for it, the reads ask for no
+    other, and what they found is added from the device as Peek next comes to the front. The
+    iPhone reads only in front.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it has a share link
     (`amazon-order`, `temu-order`), and otherwise by the phone, the only one that can read Amazon's own

@@ -186,6 +186,30 @@ class ShopImports(private val defaults: UserDefaults) {
     /** A read described the parcel of the line [key] of [site]: kept, the latest [MOST_SEEN] of each site. */
     fun describe(account: UUID, site: String, key: String) = add(describedKey(account), site, listOf(key))
 
+    /**
+     * Whether what the last read of [site] found for [account] waits for the app to be in front to be added: a guest's
+     * lookups may take the browser check, which shows nowhere else.
+     */
+    fun waitsForFront(account: UUID, site: String): Boolean = site in readWaiting(account)
+
+    /** What the last read of [site] found for [account] waits for the app to be in front ([on]), or no longer does. */
+    fun waitForFront(account: UUID, site: String, on: Boolean) {
+        val all = readWaiting(account)
+        if (on == site in all) return
+        writeWaiting(account, if (on) all + site else all - site)
+    }
+
+    private fun readWaiting(account: UUID): Set<String> = try {
+        defaults.string(forKey = waitingKey(account))?.let { ApiJson.decodeFromString(WAITING, it) }.orEmpty().toSet()
+    } catch (_: Exception) {
+        emptySet()
+    }
+
+    private fun writeWaiting(account: UUID, sites: Set<String>) {
+        if (sites.isEmpty()) defaults.removeObject(forKey = waitingKey(account))
+        else defaults.set(ApiJson.encodeToString(WAITING, sites.toList()), forKey = waitingKey(account))
+    }
+
     /** What the last read of [site] found for [account], if one kept it here. */
     fun kept(account: UUID, site: String): ShopReadKept? = readKept(account)[site]
 
@@ -196,6 +220,7 @@ class ShopImports(private val defaults: UserDefaults) {
 
     /** [site] was disconnected: its last read is no longer shown. */
     fun forget(account: UUID, site: String) {
+        waitForFront(account, site, false)
         val all = readKept(account)
         if (site !in all) return
         defaults.set(ApiJson.encodeToString(KEPT, all - site), forKey = keptKey(account))
@@ -211,8 +236,9 @@ class ShopImports(private val defaults: UserDefaults) {
 
     /**
      * [from]'s lines join [to]'s, a line [to] has already keeping what it became there, and [from]'s lines seen, told and
-     * described, and its sites' last reads, join [to]'s, [to]'s own read kept where both have one: a guest's, as someone
-     * signs in, whose parcels and orders the account takes. [from] is left with none.
+     * described, and its sites' last reads and those that wait for the app in front, join [to]'s, [to]'s own read kept
+     * where both have one: a guest's, as someone signs in, whose parcels and orders the account takes. [from] is left with
+     * none.
      */
     fun handOver(from: UUID, to: UUID) {
         val lines = read(from)
@@ -241,6 +267,11 @@ class ShopImports(private val defaults: UserDefaults) {
         if (reads.isNotEmpty()) {
             defaults.set(ApiJson.encodeToString(KEPT, reads + readKept(to)), forKey = keptKey(to))
             defaults.removeObject(forKey = keptKey(from))
+        }
+        val waiting = readWaiting(from)
+        if (waiting.isNotEmpty()) {
+            writeWaiting(to, readWaiting(to) + waiting)
+            writeWaiting(from, emptySet())
         }
     }
 
@@ -272,6 +303,7 @@ class ShopImports(private val defaults: UserDefaults) {
         val SEEN = MapSerializer(String.serializer(), ListSerializer(String.serializer()))
         val MOVED = MapSerializer(String.serializer(), String.serializer())
         val KEPT = MapSerializer(String.serializer(), ShopReadKept.serializer())
+        val WAITING = ListSerializer(String.serializer())
 
         /** The guest's orders whose ids in the account are kept: a guest keeps a hundred things at most. */
         const val MOST_MOVED = 200
@@ -291,5 +323,7 @@ class ShopImports(private val defaults: UserDefaults) {
         fun describedKey(account: UUID) = "sdt.shopImportsDescribed.v1.$account"
 
         fun keptKey(account: UUID) = "sdt.shopReadKept.v1.$account"
+
+        fun waitingKey(account: UUID) = "sdt.shopImportsWaiting.v1.$account"
     }
 }

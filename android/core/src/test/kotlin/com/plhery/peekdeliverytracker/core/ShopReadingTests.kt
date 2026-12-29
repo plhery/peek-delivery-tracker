@@ -1084,6 +1084,34 @@ class ShopReadingTests {
     }
 
     @Test
+    fun aSiteWaitsForTheAppInFrontUntilItIsAddedOrForgottenAndMovesWithTheAccount() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val two = UUID.fromString("00000000-0000-4000-8000-000000000002")
+        val imports = ShopImports(defaults)
+        assertFalse(imports.waitsForFront(one, "amazon.fr"))
+        for (site in listOf("amazon.fr", "amazon.fr", "amazon.de", "amazon.it")) imports.waitForFront(one, site, true)
+        assertTrue(ShopImports(defaults).waitsForFront(one, "amazon.fr"))
+        assertFalse(imports.waitsForFront(two, "amazon.fr"))
+        imports.waitForFront(one, "amazon.fr", false)
+        assertFalse(imports.waitsForFront(one, "amazon.fr"))
+        assertTrue(imports.waitsForFront(one, "amazon.de"))
+
+        // A guest's join the account's.
+        imports.waitForFront(two, "amazon.es", true)
+        imports.handOver(one, two)
+        assertEquals(listOf("amazon.de", "amazon.es", "amazon.it"), listOf("amazon.de", "amazon.es", "amazon.fr", "amazon.it").filter { imports.waitsForFront(two, it) })
+        assertFalse(imports.waitsForFront(one, "amazon.de"))
+
+        // A site disconnected has nothing left to add; what can't be read is none.
+        imports.forget(two, "amazon.de")
+        assertFalse(imports.waitsForFront(two, "amazon.de"))
+        assertTrue(imports.waitsForFront(two, "amazon.it"))
+        defaults.set("[\"amazon.it", forKey = "sdt.shopImportsWaiting.v1.$two")
+        assertFalse(imports.waitsForFront(two, "amazon.it"))
+    }
+
+    @Test
     fun whatAReadDescribedAndFoundIsKeptBySiteUntilItIsForgottenAndMovesWithTheAccount() {
         val defaults = MemoryDefaults()
         val one = UUID.fromString("00000000-0000-4000-8000-000000000001")

@@ -46,7 +46,9 @@ import kotlinx.coroutines.withContext
  * tells of the packages on their way among it ("Kettle is on its way", "3 new parcels from Amazon"), which opens the
  * site's list ([NativeRoute.ShopFound]), counted as it is posted ("shop-import-bg-added-shown", by site); the orders not
  * shipped yet it kept make none. The lines it couldn't add wait in the parcel list's
- * line alone, for the next read to try again. The check is scheduled while a site of whom Peek reads for (the account
+ * line alone, for the next read to try again; those a guest's lookup takes the browser check for are added as the app
+ * comes to the front, without a word until then ([com.plhery.peekdeliverytracker.ui.settings.ShopFinds.finish]). The
+ * check is scheduled while a site of whom Peek reads for (the account
  * signed in, or this phone's guest) allows it ([sync]).
  *
  * A parcel's push also starts one ([nudge]), on a network: where the parcel came from a shop's share link and has just

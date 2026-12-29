@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.LISTED_SHARE_PAUSE
 import com.plhery.peekdeliverytracker.core.MOST_ORDERS_PAGES
 import com.plhery.peekdeliverytracker.core.MOST_SHARES
 import com.plhery.peekdeliverytracker.core.MOST_SHOP_SAMPLE_PICTURE
+import com.plhery.peekdeliverytracker.core.NativeVerificationFailed
 import com.plhery.peekdeliverytracker.core.SHARE_TIMEOUT
 import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
 import com.plhery.peekdeliverytracker.core.SHOP_SHARED
@@ -110,7 +111,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -296,6 +299,22 @@ internal class ShopRead(
      * next read, and isn't added by itself in the order's place.
      */
     private val numbering = mutableSetOf<String>()
+
+    /**
+     * What the read found waits for the app to be in front, for a guest's lookups: the first one asked with the app away
+     * took the browser check, which shows nowhere else. The next ones aren't asked ([finish] does, in front); this device
+     * keeps that they wait ([ShopImports.waitsForFront]).
+     */
+    var waits = false
+        private set
+
+    /** The reader sent the browser check away, or it failed in front, as it would again: the read opens no other. */
+    var declined = false
+        private set
+
+    /** The read that added what the site's last one had found, right before this one ([finish]). */
+    var finished: ShopRead? = null
+        private set
 
     /** Why a line couldn't be added, by the read or from the reader's ticks, under the list, until the next Add. */
     var failure by mutableStateOf<String?>(null)
@@ -505,10 +524,12 @@ internal class ShopRead(
     /**
      * Reads the site against what [source] holds: the numbers in Peek, the lines added from earlier lists and the
      * orders still waiting for a number, which take theirs from the packages found; then adds the lines new to the
-     * reader on their way ([addAutomatic]). Answers the outcome.
+     * reader on their way ([addAutomatic]). With the app closed ([away]), it asks for no guest's lookup while those of the
+     * site's last read still wait for the app in front ([waits]). Answers the outcome.
      */
-    suspend fun run(source: DeliveriesSource): ShopReadResultRequestOutcome {
+    suspend fun run(source: DeliveriesSource, away: Boolean = false): ShopReadResultRequestOutcome {
         val began = now()
+        waits = away && source.isGuest && imports.waitsForFront(account, site.site)
         // What the site's last read found here: Amazon's reads don't do again what it settles.
         val before = imports.kept(account, site.site)
         val earlier = before?.takeIf { amazon }
@@ -627,25 +648,7 @@ internal class ShopRead(
         )
         told.keep()
         val list = told.list()
-        val waiting = waiting(source)
-        // The orders this device kept from a list, then those kept elsewhere (the assistant, another device) under the
-        // shop's order number of one of the list's: the package shipped gives each its number, not a parcel beside it.
-        val kept = shopKeptByNumber(
-            list, waiting, rules.name,
-            added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap(),
-        )
-        for ((pick, order, id) in shopNumbering(list, kept)) {
-            numbering += pick.key
-            try {
-                addOne(source, pick, order, waiting.firstOrNull { it.id == id }?.label, id)
-                done += pick.key
-                source.action("shop-import-numbered", reason = site.site)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                // The order waits for the next read.
-            }
-        }
+        numberOrders(source, list, added)
         // What the parcels in Peek hear is what this read's pages said, those off the orders pages too.
         val unlisted = plan.unlisted.map { ShopReaderOrder(order = it.order, packages = listOf(it)) }
         val said = shopPickList(orders + unlisted, told.readings, inPeek, rules.name, added, shares)
@@ -658,9 +661,62 @@ internal class ShopRead(
         val found = listed(list) is ShopReadState.Picking
         addAutomatic(source, list)
         if (carrier != null) link(source, asking, shares, carrier)
+        if (!waits) imports.waitForFront(account, site.site, false)
         if (told.later.isNotEmpty()) left = told
         hasRest = left != null
         return end(listed(list), if (found) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
+    }
+
+    /**
+     * Gives the orders kept without a number theirs, from the packages of [list] that shipped: those this device kept from
+     * a list ([added]), then those kept elsewhere (the assistant, another device) under the shop's order number of one of
+     * the list's. The package gives each its number, not a parcel beside it; one that can't waits for the next read.
+     */
+    private suspend fun numberOrders(source: DeliveriesSource, list: ShopPickList, added: Map<String, ShopImport>) {
+        val waiting = waiting(source)
+        val kept = shopKeptByNumber(
+            list, waiting, rules.name,
+            added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap(),
+        )
+        for ((pick, order, id) in shopNumbering(list, kept)) {
+            numbering += pick.key
+            if (heldBack) continue
+            try {
+                addOne(source, pick, order, waiting.firstOrNull { it.id == id }?.label, id)
+                done += pick.key
+                source.action("shop-import-numbered", reason = site.site)
+            } catch (error: Exception) {
+                holds(source, error)
+            }
+        }
+    }
+
+    /** Whether the read asks for no other lookup: those left would meet the same browser check ([waits], [declined]). */
+    private val heldBack: Boolean get() = waits || declined
+
+    /**
+     * Whether [error], a lookup's, only holds back the read's next ones, with no failure to show: the browser check it takes
+     * had no window in front to show in, or the reader sent it away, which is a no to the check alone. One that failed in
+     * front holds them back too, and is a failure to show. What ends the read itself is thrown on.
+     */
+    private suspend fun holds(source: DeliveriesSource, error: Exception): Boolean {
+        when {
+            error is CancellationException -> {
+                currentCoroutineContext().ensureActive()
+                if (!source.isShopOwner(account)) throw error
+                declined = true
+            }
+            error is NativeVerificationFailed && error.notInFront -> {
+                waits = true
+                imports.waitForFront(account, site.site, true)
+            }
+            else -> {
+                // One that failed in front shows why, as any other failure.
+                if (error is NativeVerificationFailed) declined = true
+                return false
+            }
+        }
+        return true
     }
 
     /** Whether the read is Amazon's, which the rules of [trackPlan] and [shopOlder] were made for. */
@@ -692,19 +748,21 @@ internal class ShopRead(
      * Adds by itself the lines of [list] the reader was never shown that are on their way or not shipped yet ([pending]),
      * each as Add adds it ([addOne]), kept as added by itself ([automatic]) and counted ("shop-import-auto-add", by site).
      * One that can't be added stays in the list, ticked, and the first failure shows under it ([failure]); the day's
-     * lookups spent stop the rest, which would fail alike.
+     * lookups spent stop the rest, which would fail alike, and so does a browser check that can't show or that the reader
+     * sent away ([heldBack]), for the lines that take a lookup, without a failure to show.
      */
     private suspend fun addAutomatic(source: DeliveriesSource, list: ShopPickList) {
         var failed: Exception? = null
         for ((pick, order) in pending(list, imports.seen(account, site.site))) {
+            // An order kept without a number takes no lookup.
+            if (heldBack && (pick.number != null || pick.share != null)) continue
             try {
                 addOne(source, pick, order)
                 done += pick.key
                 automatic += pick.key
                 source.action("shop-import-auto-add", reason = site.site)
-            } catch (error: CancellationException) {
-                throw error
             } catch (error: Exception) {
+                if (holds(source, error)) continue
                 if (failed == null) failed = error
                 if (error is DeviceLookupsSpent) break
             }
@@ -741,6 +799,44 @@ internal class ShopRead(
         progress = 1f
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares, gone, on = readDay()))
+    }
+
+    /**
+     * Adds, now that the app is in front, what the site's last read found ([kept]) and couldn't add while it was away
+     * ([waits]): the numbers of the orders kept without one, the lines it adds by itself ([addAutomatic]), then the share
+     * links of parcels in Peek. No page is read. The lines that read added by itself ([before]) count with these.
+     */
+    suspend fun finish(kept: ShopReadKept, source: DeliveriesSource, before: List<String> = emptyList()) {
+        show(kept, source)
+        val list = pickList ?: return imports.waitForFront(account, site.site, false)
+        automatic += before
+        numberOrders(source, list, became.toMap())
+        addAutomatic(source, list)
+        val carrier = rules.shareCarrier?.let(::CarrierId)
+        if (carrier != null) {
+            val asking = shopListedShares(
+                kept.orders, carrier, became.toMap(), source.parcels.value, readAt, imports.seen(account, site.site) + gone, source.isGuest,
+            )
+            // Those the shop gave no link for are asked for with the next read.
+            link(source, asking.filter { it.listed.key in kept.shares }, kept.shares, carrier)
+        }
+        if (!waits) imports.waitForFront(account, site.site, false)
+        state = listed(list)
+    }
+
+    /**
+     * This read comes right after [finished]: what that one added counts with this one's where the list still tells of it
+     * ([told]), and why its browser check failed shows here too, where none opens again ([decline]).
+     */
+    fun follow(finished: ShopRead, told: Boolean) {
+        this.finished = finished
+        if (finished.declined) failure = finished.failure
+        if (told) automatic += finished.automatic
+    }
+
+    /** The browser check was sent away, or failed, on this opening of the app: the read opens none. */
+    fun decline() {
+        declined = true
     }
 
     /**
@@ -871,15 +967,16 @@ internal class ShopRead(
         for ((wanted, parcel) in asking) {
             if (parcel == null) continue
             val link = shares[wanted.key]
+            // Not asked for in vain: the link the shop gave waits with the rest.
+            if (heldBack && link != null) continue
             val given = link != null && try {
                 paced(source) { source.changeCarrier(parcel, carrier, trackingUrl = link) }
                 true
-            } catch (error: CancellationException) {
-                throw error
             } catch (_: DeviceLookupsSpent) {
                 // The rest would fail alike: the next read gives them theirs.
                 return
-            } catch (_: Exception) {
+            } catch (error: Exception) {
+                if (holds(source, error)) continue
                 source.action("shop-import-share-failed", reason = "unresolved")
                 false
             }

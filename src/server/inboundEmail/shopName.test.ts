@@ -244,7 +244,10 @@ describe('the shop a carrier\'s email names', () => {
     expect(read('Onze klant Example Shop heeft een pakket aangemeld.')).toBe('Example Shop');
     // The carrier's own service desk, a customer without a name and the carrier itself name nobody.
     for (const line of ['Our customer service has your parcel.', 'Unser Kundenservice hat Ihre Anfrage erhalten.', 'Unser Kunde hat uns ein Paket übergeben.',
-      'Our customer Sample Express has given us a parcel.']) expect(read(line), line).toBe('');
+      'Our customer Sample Express has given us a parcel.', 'Our Customer Service has your parcel.', 'Our Customer Support Team has news for you.',
+      'Our Customer Service has asked us to tell you.', 'Our Customer Portal has moved.', 'Our Customer Privacy Policy has been updated.',
+      'OUR CUSTOMER SERVICE HAS MOVED']) expect(read(line), line).toBe('');
+    expect(read('Our Customer Service has news.\nSender: Example Shop')).toBe('Example Shop');
   });
 
   it('reads a shop the text names by its web address, as it writes it', () => {

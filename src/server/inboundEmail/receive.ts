@@ -26,7 +26,7 @@ import { fromNoParcelSender } from './senders';
 import { orderConfirmationSubject } from './orderConfirmation';
 import { parcelDeliveryCarriers, parcelDeliveryShop } from './parcelDelivery';
 import { sentByReader, sentName } from './sentByReader';
-import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { domainOnly, fromMemberRelay, isRoleName, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shortCodeNumber, shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
 import { shippingSubject } from './shippingSubject';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
@@ -302,7 +302,9 @@ export function loggedSender(mail: InboundMail, label: string): string {
  */
 function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly CarrierId[] {
   const signing = carriersSigning(mail.sender);
-  const named = signing.length ? signing : carriersOfDomainName(mail.origin);
+  // A shop that signs with its own name is that shop, whatever carrier its domain sounds like.
+  const unnamed = domainOnly(mail.sender, mail.origin) || isRoleName(mail.sender);
+  const named = signing.length || !unnamed ? signing : carriersOfDomainName(mail.origin);
   if (!named.length) return [];
   const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
   if (!numbers.length) return [];

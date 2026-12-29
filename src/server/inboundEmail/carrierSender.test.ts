@@ -138,6 +138,11 @@ describe('the carriers that go by the name of an address\'s domain', () => {
     };
     const theirs = 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=1234567890&zip=10115&streetno=1';
     expect(await reading('noreply@tof.de', theirs)).toMatchObject({ carriers: ['trans-o-flex'], label: 'Example Shop' });
+    expect(await reading('Kundenservice <info@tof.de>', theirs)).toMatchObject({ carriers: ['trans-o-flex'], label: 'Example Shop' });
+    // A shop on such a domain that signs with its own name keeps it, also for the parcels that carrier brings.
+    const shipped = await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8',
+      'From: Example Shop <orders@tof.example>', 'Subject: Your order has shipped', '', theirs].join('\r\n')));
+    expect(mailReading(shipped)).toMatchObject({ carriers: [], label: 'Example Shop' });
     // Another company on such a domain keeps its name for the parcels other carriers bring.
     expect(await reading('TOF Example <orders@tof.example>', 'https://www.ups.com/track?tracknum=1Z999AA10123456784'))
       .toMatchObject({ carriers: [], label: 'TOF Example' });

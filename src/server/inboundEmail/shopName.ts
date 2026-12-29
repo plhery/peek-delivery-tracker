@@ -51,10 +51,12 @@ const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(
   + String.raw`${SAME_PARAGRAPH}(?:est|sera|a|n['’]a|arrive|arrivera|is|was|will|has|ist|wird|wurde|kommt|hat|è|sarà|ha|está|será|foi|wordt|komt)(?![\p{L}])`, 'giu');
 /**
  * "Unser Kunde X hat uns einen Transport angekündigt", "Our customer X has given us a parcel for you": the shipper, whom
- * the carrier calls its customer.
+ * the carrier calls its customer. English writes its service desk and its own pages so too ("Our Customer Service has
+ * your parcel"), so there the customer has to have given or told the carrier something.
  */
-const OUR_CUSTOMER = new RegExp(String.raw`(?<![\p{L}])(?:unsere?\s+kund(?:e|in)|our\s+customer|notre\s+cliente?|onze\s+klant|nostro\s+cliente|nuestro\s+cliente)`
-  + String.raw`${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}(?:hat|has|nous|heeft|ci|nos)(?![\p{L}])`, 'giu');
+const OUR_CUSTOMER = new RegExp(String.raw`(?<![\p{L}])(?:(?:unsere?\s+kund(?:e|in)|notre\s+cliente?|onze\s+klant|nostro\s+cliente|nuestro\s+cliente)`
+  + String.raw`${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}(?:hat|nous|heeft|ci|nos)`
+  + String.raw`|our\s+customer${SAME_PARAGRAPH}(?!\s|(?:service|support|care)(?![\p{L}]))(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}has\s+\p{L}+\s+us)(?![\p{L}])`, 'giu');
 /** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
 const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
   + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
@@ -331,7 +333,7 @@ function named(pattern: RegExp, text: string, whole = false, trim = (name: strin
   let tries = 0;
   for (const found of text.matchAll(pattern)) {
     if ((tries += 1) > MOST_TRIES) break;
-    const rest = found[1]!.replace(EMPHASIS, '$1');
+    const rest = (found[1] ?? found[2])!.replace(EMPHASIS, '$1');
     const name = trim(whole ? nameBetween(rest) : nameAtStart(rest));
     if (!name || !/\p{L}/u.test(name)) continue;
     return tidy(name);
@@ -435,7 +437,7 @@ const MAIL_SERVICE_DOMAIN = new RegExp(String.raw`^(?:(?:gmail|googlemail|hotmai
 export const personalAddress = (address: string): boolean => MAIL_SERVICE_DOMAIN.test(address.split('@')[1] ?? '');
 
 /** Whether the sender's name is only the domain of its address, as an address without a name is called. */
-function domainOnly(sender: string, origin: string): boolean {
+export function domainOnly(sender: string, origin: string): boolean {
   const domain = sender.trim().toLowerCase();
   const address = origin.trim().toLowerCase();
   return /^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u.test(domain) && (address.endsWith(`@${domain}`) || address.endsWith(`.${domain}`));

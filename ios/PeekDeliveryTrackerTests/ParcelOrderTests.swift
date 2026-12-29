@@ -1290,6 +1290,44 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertFalse(store.keepsOrders)
     }
 
+    /// Two reads at once: the first one's answer comes last, and doesn't undo the second one's.
+    func testAnOlderReadOfTheOrdersDoesNotReplaceANewerOne() async throws {
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel(); ParcelOrderTestURLProtocol.delay = nil }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh",
+            user: AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        ))
+        nonisolated(unsafe) var reads = 0
+        ParcelOrderTestURLProtocol.handler = { request in
+            switch request.url?.path {
+            case "/auth/v1/verify": return (200, signedIn)
+            case "/api/orders":
+                reads += 1
+                let listed = reads == 1 ? "" : Self.json(Self.first, label: "Desk lamp")
+                return (200, Data(#"{"orders":[\#(listed)]}"#.utf8))
+            default: return (404, Data(#"{"error":"Not found"}"#.utf8))
+            }
+        }
+        ParcelOrderTestURLProtocol.delay = { $0.url?.path == "/api/orders" && reads == 1 ? 0.5 : 0 }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        try await session.verifyCode(email: "test@example.test", code: "123456")
+
+        let older = Task { await store.loadOrders() }
+        for _ in 0..<100 where reads == 0 { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(reads, 1)
+        await store.loadOrders()
+        XCTAssertEqual(store.orders.map(\.id), [Self.first])
+        await older.value
+        XCTAssertEqual(store.orders.map(\.id), [Self.first])
+    }
+
     /// An account's order is archived, restored and deleted as a parcel is: the list reads the archived ones too, an
     /// archive shows at once and comes back if the service refuses, the toast's Undo restores it, a restore past the
     /// account's room is refused in the order's words, and a delete is for good.
@@ -1861,6 +1899,8 @@ final class AddWaysTests: XCTestCase {
 
 final class ParcelOrderTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
+    /// Seconds an answer takes to arrive, asked once the handler gave it; none when nil.
+    nonisolated(unsafe) static var delay: ((URLRequest) -> TimeInterval)?
 
     @MainActor static var configuration: AppConfiguration {
         AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://parcel-orders.test")!, supabaseURL: URL(string: "https://parcel-orders.test")!,
@@ -1896,6 +1936,12 @@ final class ParcelOrderTestURLProtocol: URLProtocol {
         let (status, data) = Self.handler?(request) ?? (500, Data())
         // A request that never gets its answer.
         guard status != 0 else { return }
+        let delay = Self.delay?(request) ?? 0
+        guard delay > 0 else { return answer(status, data) }
+        nonisolated(unsafe) let loading = self
+        DispatchQueue.global().asyncAfter(deadline: .now() + delay) { loading.answer(status, data) }
+    }
+    private func answer(_ status: Int, _ data: Data) {
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
                                                               headerFields: ["Content-Type": "application/json"])!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)

@@ -51,6 +51,8 @@ final class ParcelStore: ObservableObject {
     @Published private(set) var orders: [ParcelOrder] = []
     /// Counts the changes made to the account's orders: a read that began before one is set aside.
     private var orderChanges = 0
+    /// Counts the reads of the account's orders: one that answers after a newer one began is set aside.
+    private var orderReads = 0
     /// The account's orders were read since it opened.
     private var ordersRead = false
     /// The ids an account gave the orders it took from this iPhone, by their ids here: Add open for one as the guest signs
@@ -918,7 +920,10 @@ final class ParcelStore: ObservableObject {
         guard keepsAccountOrders else { return }
         let generation = session.generation
         let changes = orderChanges
-        guard let read = try? await api.orders(), generation == session.generation, changes == orderChanges else { return }
+        orderReads += 1
+        let turn = orderReads
+        guard let read = try? await api.orders(), generation == session.generation, changes == orderChanges,
+              turn == orderReads else { return }
         ordersRead = true
         if orders != read { orders = read }
     }

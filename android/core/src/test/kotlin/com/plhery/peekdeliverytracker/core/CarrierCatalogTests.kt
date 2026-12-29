@@ -3144,6 +3144,52 @@ class CarrierCatalogTests {
 
     // Synthetic numbers.
     @Test
+    fun theGroupsAfterALabelReadTogetherWhereACarrierSurelyClaimsThem() {
+        for ((groups, carrier) in listOf(
+            "Z 123 4567 890" to "packeta",
+            "RA 00012345678" to "poste-italiane",
+            "YT 2512 3456 7890 1234" to "yunexpress",
+            "3S ABCD 123456789" to "spring-gds",
+            "6A 12345 67890 5" to "la-poste",
+            "9400 1112 0255 5500 0000 08" to "usps",
+            "4209 0210 9400 1112 0255 5500 0000 08" to "usps",
+        )) {
+            for (text in listOf("Tracking number: $groups", "Hello,\nTracking number: $groups for your 2 orders", "Tracking number: $groups 12 boxes")) {
+                val read = catalog.readTrackingInput(text)
+                assertEquals(text, groups.replace(" ", ""), read.trackingNumber.replace(" ", ""))
+                assertEquals(text, CarrierId(carrier), read.carrier)
+            }
+        }
+        // A count, a phone's number or a later label's groups are no part of it.
+        for ((text, number) in listOf(
+            "Tracking number: CC10 0001 234 2 boxes" to "CC100001234",
+            "Tracking number: AB12345678\nPaket DE89 3704 0044 0532 0130 00" to "AB12345678",
+            "Tracking: H1234567 030 12345678" to "H1234567",
+        )) assertEquals(text, number, catalog.readTrackingInput(text).trackingNumber)
+    }
+
+    // Synthetic numbers.
+    @Test
+    fun aPostalNumberKeepsASmallWordAsItsCountryOnlyWhereNothingElseIsRead() {
+        for ((text, number) in listOf(
+            "Your parcel RR123456785 is on its way." to "RR123456785",
+            "RR123456785 de ist unterwegs" to "RR123456785 de",
+            "Paket RR 123 456 785 de ist da" to "RR 123 456 785 de",
+        )) assertEquals(text, number, catalog.readTrackingInput(text).trackingNumber)
+    }
+
+    // Synthetic numbers.
+    @Test
+    fun aCopyButtonsWordIsNoPartOfTheNumberBesideIt() {
+        for (word in listOf("Copied!", " Copy", " kopieren", " 复制")) {
+            val read = catalog.readTrackingInput("01234567890128$word")
+            assertEquals(word, "01234567890128", read.trackingNumber)
+            assertEquals(word, TrackingInputMatch.Source.Number, read.source)
+        }
+    }
+
+    // Synthetic numbers.
+    @Test
     fun aPhoneNumberOrYearsBehindALongDashAreNoParcel() {
         for (dash in listOf("–", "—")) {
             for (behind in listOf("030 12345678", "0800 1234567", "06 12 34 56 78", "+49 30 12345678", "Tel. 030 12345678", "2025${dash}2026", "2026")) {

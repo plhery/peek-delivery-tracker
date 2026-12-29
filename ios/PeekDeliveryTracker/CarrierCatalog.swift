@@ -1965,7 +1965,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if let whole = numberEnteredWhole(text), !(dashesApart && PlainText.holdsLongDash(whole.trackingNumber)) { return whole }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
         if let labelled = labelledTrackingNumber(text) { return namedDetection(labelled.number, carriers: labelled.carriers) }
-        return Self.emptyMatch
+        return postalNumberBeforeWord(text).map { makeMatch($0, source: .text) } ?? Self.emptyMatch
+    }
+
+    /// A postal number with the small word behind it as its country, for a text nothing else is read from, as the shared
+    /// engine reads it (`postalNumberBeforeWord`): "RR 123 456 785 de ist unterwegs".
+    private func postalNumberBeforeWord(_ text: String) -> String? {
+        Self.hits(in: text, pattern: Self.postalNumberBeforeWordPattern).first {
+            !Self.followsTaxLabel(text, at: $0.range.location) && detect($0.text).confidence == .high
+        }?.text
     }
 
     /// How deep carried addresses are read: a redirect's own, and one that address carries in turn.
@@ -2223,8 +2231,68 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// 123456789012".
     private func labelledTrackingNumber(_ text: String) -> LabelledNumber? {
         let raw = withoutDaysBeforeNumbers(Self.withoutLabelledDates(text))
-        guard let labelled = labelledNumberInText(raw) else { return namedNumberInText(raw) ?? namedLineNumberInText(raw) }
-        return labelled.number.isEmpty ? nil : labelled
+        let labelled = labelledNumberInText(raw)
+        if let labelled {
+            if labelled.number.isEmpty { return nil }
+            if detect(labelled.number).confidence == .high { return labelled }
+        }
+        return labelledGroups(raw, cut: labelled?.number ?? "") ?? labelled ?? namedNumberInText(raw) ?? namedLineNumberInText(raw)
+    }
+
+    /// The number a label introduces in groups of any length, as the shared engine reads it (`labelledGroups`), only when a
+    /// carrier surely claims the groups together: the most of them that one does. Letters alone are capitals, four at most,
+    /// as "YT 2512 3456 7890 1234" and "3S ABCD 123456789" print them, and ten digits or more after other digits are another
+    /// number. None is read where fewer groups can be the number: a carrier may claim the most of them, or the last stands
+    /// before more words as a count or a postcode does, "JJD 0003 9000 0012 3456 7890 2 boxes". Where such a last group makes
+    /// the number one carrier's, only its check digit says that it belongs to it: "6A 12345 67890 5 12 boxes". `cut` is the
+    /// start of the number a first look read, which the groups complete and no later label's replace.
+    private func labelledGroups(_ raw: String, cut: String) -> LabelledNumber? {
+        let units = raw as NSString
+        var from = 0
+        while let match = Self.namedMatch(in: raw, pattern: Self.labelledGroupsPattern, from: from, names: ["wide", "carrier", "bracketed", "groups"], caseInsensitive: true) {
+            from = match.range.location + 1
+            guard let groups = match.groups["groups"] else { return nil }
+            let name = match.groups["carrier"] ?? match.groups["bracketed"].flatMap {
+                Self.matches($0, pattern: Self.bracketedLabelPattern, caseInsensitive: true) ? nil : $0
+            }
+            let printed = groups.components(separatedBy: " ")
+            if match.groups["wide"] != nil || name.map({ !isKnownCarrierName($0) }) == true
+                || !Self.matches(printed[0], pattern: Self.firstGroupPattern) { continue }
+            let other = printed.indices.first { index in
+                !Self.matches(printed[index], pattern: "[0-9]|^[A-Z]{1,4}$")
+                    || (printed[index].utf16.count >= 10 && index > 0 && Self.matches(printed[index - 1], pattern: "[0-9]"))
+            } ?? printed.count
+            for count in stride(from: other, to: 1, by: -1) {
+                let number = printed[..<count].joined()
+                if number.utf16.count < 10 || !(cut.isEmpty || number.hasPrefix(cut)) { continue }
+                let last = printed[count - 1]
+                let countOrPostcode = Self.matches(last, pattern: Self.countOrPostcodePattern)
+                let claimed = detect(number)
+                if claimed.confidence == .none || (claimed.confidence != .high && countOrPostcode) { continue }
+                if claimed.confidence != .high || !Self.matches(last, pattern: "[0-9]") { return nil }
+                let end = NSMaxRange(match.range) - (groups as NSString).length + (printed[..<count].joined(separator: " ") as NSString).length
+                let after = units.substring(from: end)
+                if last.utf16.count != printed[count - 2].utf16.count, Self.matches(after, pattern: "^ [A-Z0-9]", caseInsensitive: true) {
+                    let fewer = detect(printed[..<(count - 1)].joined()).confidence
+                    if fewer == .high || (fewer != .none && countOrPostcode && claimed.carrier != .unknown
+                        && !claimsByCheckDigit(claimed.carrier, number.uppercased())) { return nil }
+                }
+                let newline = units.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: match.range.location))
+                let lineStart = newline.location == NSNotFound ? 0 : newline.location + 1
+                let before = units.substring(with: NSRange(location: lineStart, length: match.range.location - lineStart))
+                let carriers = name.map { namedCarriers($0) } ?? carriersNamedLast(before)
+                return LabelledNumber(number: number, carriers: carriers.isEmpty ? carriersNamedAfter(after) : carriers)
+            }
+        }
+        return nil
+    }
+
+    /// Whether a rule of the carrier with a check digit claims the normalized number, and the digit is right.
+    private func claimsByCheckDigit(_ carrier: CarrierID, _ number: String) -> Bool {
+        (definitions[carrier]?.detectionRules ?? []).contains { rule in
+            rule.checksum.flatMap { Self.checksumPasses($0, number) } == true && Self.matches(number, pattern: rule.pattern)
+                && (rule.rawPattern.map { Self.matches(number, pattern: $0) } ?? true)
+        }
     }
 
     /// Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
@@ -2728,9 +2796,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The number before the same word, as a shop's "Tracking" link beside it copies: "YWE…Tracking".
     private static let trailingTrackingWordPattern = "^([\\s\\S]+?)[.:#_-]*(?:\(trackedWords))$"
 
-    /// What a page's copy button says once pressed, selected with the number beside it: "01234567890128Copied!".
-    private static let copiedPattern =
-        "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
+    /// What a page's copy button says, before or after it is pressed, selected with the number beside it: "01234567890128Copied!".
+    private static let copiedPattern = "(?<=[0-9]\\s?[A-Z]{0,3}|[0-9][A-Z-]{0,15}\\s)\\s*(?:cop(?:y|ied|ier|ié|iar|iado|ia|iato)"
+        + "|kopier(?:en|t)|kopi(?:ëren|uj)|gekopieerd|skopiowano|复制|複製|コピー)!?$"
+
+    /// A postal number in capitals, then a small word that is a country's code too, then another word.
+    private static let postalNumberBeforeWordPattern = "\\b[A-Z]{2}\\s*[0-9](?:[\\s.-]?[0-9]){8}\\s+"
+        + "(?:al|am|ao|as|at|au|be|by|de|do|er|es|et|il|in|is|it|je|la|me|my|na|ne|no|nu|pm|se|so|to|va|ve|za)"
+        + "(?= +[A-Za-z])"
+
+    /// The first group after a label: not a number of its own ("AB12345678 2 boxes") nor a count ("Parcel 1 2").
+    private static let firstGroupPattern = "^(?:[A-Z]{1,4}|(?=[A-Za-z]*[0-9])(?![0-9]{1,3}$)[A-Za-z0-9]{2,7})$"
+    private static let countOrPostcodePattern = "^(?:[0-9]{1,2}|[0-9]{5})$"
 
     /// A number sign is an order's, so it goes from a number of eight characters or more alone.
     private static let edgePunctuation =
@@ -4822,7 +4899,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return readings.filter { matches($0, pattern: "^(?:91[0-9]{2}9|92[0-9]{3}9|93[0-9]{3}[0-8]|9[45])") }.count == 1
     }
 
-    /// A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+    /// A label, and what can stand between it and its number, as the shared engine reads it (`LABEL`). "No" and "ID" also start
     /// numbers, so they belong to the label only when they stand apart from what follows. A tracking label can name
     /// its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it only
     /// after "tracking". Other languages name the parcel or its tracking, with a word for its number before or after,
@@ -4830,9 +4907,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер отправления", "почтовый
     /// идентификатор", "ШПИ". Chinese has no space between words, so its label needs none, and never a bare "单号",
     /// which ends "订单号", an order number. An email's template can print its separator twice, and Chinese and
-    /// Japanese text a full-width colon. The token holds a digit, so a label followed by a plain word does not end
-    /// the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784".
-    private static let labelledNumberPattern: String = {
+    /// Japanese text a full-width colon.
+    private static let labelPattern: String = {
         let suffix = "(?:numbers?(?:\\s?\\(s\\))?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
         let trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
         let parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete"
@@ -4884,9 +4960,19 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             // A label can add in brackets what else its number is called, or whose it is: "Tracking Number (AWB):".
             + "(?:\\s*[(\\[](?<bracketed>\(nameWordPattern)(?:\\s\(nameWordPattern)){0,2})[)\\]])?"
             + "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}"
-            + "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))"
-            + "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
     }()
+
+    /// A number a label introduces (`LABELLED_NUMBER`). The token holds a digit, so a label followed by a plain word does
+    /// not end the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784".
+    private static let labelledNumberPattern = labelPattern
+        + "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))"
+        + "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
+
+    /// The groups a label's number can be printed in when letters stand apart from it, or its last groups are of one
+    /// character or of many (`LABELLED_GROUPS`): "Z 123 4567 890", "6A 12345 67890 5". `labelledGroups` says which make a
+    /// number.
+    private static let labelledGroupsPattern = labelPattern
+        + "(?<groups>[A-Z0-9]{1,14}(?: [A-Z0-9]{1,14}){1,8})(?![\\p{L}0-9]|[.,:/-][0-9])"
 
     /// A waybill's names, which a label's brackets can add and the search reads past, as it does a carrier's name the
     /// catalog knows: "(order)" makes it another number's label.

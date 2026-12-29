@@ -1239,8 +1239,16 @@ class CarrierCatalog private constructor(
         numberEnteredWhole(text)?.let { if (!(dashesApart && PlainText.holdsLongDash(it.trackingNumber))) return it }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
         labelledTrackingNumber(text)?.let { return namedDetection(it.number, it.carriers) }
-        return emptyMatch
+        return postalNumberBeforeWord(text)?.let { makeMatch(it, TrackingInputMatch.Source.Text) } ?: emptyMatch
     }
+
+    /**
+     * A postal number with the small word behind it as its country, for a text nothing else is read from, as the shared
+     * engine reads it (`postalNumberBeforeWord`): "RR 123 456 785 de ist unterwegs".
+     */
+    private fun postalNumberBeforeWord(text: String): String? = hits(text, POSTAL_NUMBER_BEFORE_WORD).firstOrNull {
+        !followsTaxLabel(text, it.start) && detect(it.text).confidence == CarrierMatch.Confidence.High
+    }?.text
 
     /** A pasted link without the spaces, brackets and punctuation around it. */
     private fun trimmedLink(pasted: String): String = pasted.trimmingScalars { isWhitespaceOrNewline(it) || it in linkPunctuation }
@@ -1460,8 +1468,64 @@ class CarrierCatalog private constructor(
      */
     private fun labelledTrackingNumber(text: String): LabelledNumber? {
         val raw = withoutDaysBeforeNumbers(withoutLabelledDates(text))
-        val labelled = labelledNumberInText(raw) ?: return namedNumberInText(raw) ?: namedLineNumberInText(raw)
-        return labelled.takeIf { it.number.isNotEmpty() }
+        val labelled = labelledNumberInText(raw)
+        if (labelled != null) {
+            if (labelled.number.isEmpty()) return null
+            if (detect(labelled.number).confidence == CarrierMatch.Confidence.High) return labelled
+        }
+        return labelledGroups(raw, labelled?.number.orEmpty()) ?: labelled ?: namedNumberInText(raw) ?: namedLineNumberInText(raw)
+    }
+
+    /**
+     * The number a label introduces in groups of any length, as the shared engine reads it (`labelledGroups`), only when a
+     * carrier surely claims the groups together: the most of them that one does. Letters alone are capitals, four at most,
+     * as "YT 2512 3456 7890 1234" and "3S ABCD 123456789" print them, and ten digits or more after other digits are another
+     * number. None is read where fewer groups can be the number: a carrier may claim the most of them, or the last stands
+     * before more words as a count or a postcode does, "JJD 0003 9000 0012 3456 7890 2 boxes". Where such a last group makes
+     * the number one carrier's, only its check digit says that it belongs to it: "6A 12345 67890 5 12 boxes". [cut] is the
+     * start of the number a first look read, which the groups complete and no later label's replace.
+     */
+    private fun labelledGroups(raw: String, cut: String): LabelledNumber? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, labelledGroupsPattern, from, listOf("wide", "carrier", "bracketed", "groups"), caseInsensitive = true) ?: return null
+            from = match.start + 1
+            val groups = match["groups"] ?: return null
+            val name = match["carrier"] ?: match["bracketed"]?.takeUnless { matches(it, bracketedLabelPattern, caseInsensitive = true) }
+            val printed = groups.split(' ')
+            if (match["wide"] != null || (name != null && !isKnownCarrierName(name)) || !matches(printed[0], FIRST_GROUP)) continue
+            val other = printed.indices.firstOrNull { index ->
+                !matches(printed[index], "[0-9]|^[A-Z]{1,4}$") ||
+                    (printed[index].length >= 10 && index > 0 && matches(printed[index - 1], "[0-9]"))
+            } ?: printed.size
+            for (count in other downTo 2) {
+                val number = printed.take(count).joinToString("")
+                if (number.length < 10 || !number.startsWith(cut)) continue
+                val last = printed[count - 1]
+                val countOrPostcode = matches(last, COUNT_OR_POSTCODE)
+                val claimed = detect(number)
+                if (claimed.confidence == CarrierMatch.Confidence.None) continue
+                val sure = claimed.confidence == CarrierMatch.Confidence.High
+                if (!sure && countOrPostcode) continue
+                if (!sure || !matches(last, "[0-9]")) return null
+                val end = match.end - groups.length + printed.take(count).joinToString(" ").length
+                if (last.length != printed[count - 2].length && matches(raw.substring(end), "^ [A-Z0-9]", caseInsensitive = true)) {
+                    val fewer = detect(number.dropLast(last.length)).confidence
+                    if (fewer == CarrierMatch.Confidence.High || (fewer != CarrierMatch.Confidence.None && countOrPostcode &&
+                            claimed.carrier != CarrierId.Unknown && !claimsByCheckDigit(claimed.carrier, number.uppercase()))
+                    ) return null
+                }
+                val lineStart = raw.lastIndexOf('\n', match.start - 1) + 1
+                val before = if (name != null) namedCarriers(name) else carriersNamedLast(raw.substring(lineStart, match.start))
+                return LabelledNumber(number, before.ifEmpty { carriersNamedAfter(raw.substring(end)) })
+            }
+        }
+    }
+
+    /** Whether a rule of the carrier with a check digit claims the normalized number, and the digit is right. */
+    private fun claimsByCheckDigit(carrier: CarrierId, number: String): Boolean = definitions[carrier]?.detectionRules.orEmpty().any { rule ->
+        rule.checksum?.let { checksumPasses(it, number) } == true && matches(number, rule.pattern) &&
+            (rule.rawPattern?.let { matches(number, it) } ?: true)
     }
 
     /**
@@ -2601,9 +2665,18 @@ class CarrierCatalog private constructor(
         /** The number before the same word, as a shop's "Tracking" link beside it copies: "YWE…Tracking". */
         private const val trailingTrackingWordPattern = "^([\\s\\S]+?)[.:#_-]*(?:$trackedWords)$"
 
-        /** What a page's copy button says once pressed, selected with the number beside it: "01234567890128Copied!". */
-        private const val copiedPattern =
-            "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
+        /** What a page's copy button says, before or after it is pressed, selected with the number beside it: "01234567890128Copied!". */
+        private const val copiedPattern = "(?<=[0-9]\\s?[A-Z]{0,3}|[0-9][A-Z-]{0,15}\\s)\\s*(?:cop(?:y|ied|ier|ié|iar|iado|ia|iato)" +
+            "|kopier(?:en|t)|kopi(?:ëren|uj)|gekopieerd|skopiowano|复制|複製|コピー)!?$"
+
+        /** A postal number in capitals, then a small word that is a country's code too, then another word. */
+        private const val POSTAL_NUMBER_BEFORE_WORD = "\\b[A-Z]{2}\\s*[0-9](?:[\\s.-]?[0-9]){8}\\s+" +
+            "(?:al|am|ao|as|at|au|be|by|de|do|er|es|et|il|in|is|it|je|la|me|my|na|ne|no|nu|pm|se|so|to|va|ve|za)" +
+            "(?= +[A-Za-z])"
+
+        /** The first group after a label: not a number of its own ("AB12345678 2 boxes") nor a count ("Parcel 1 2"). */
+        private const val FIRST_GROUP = "^(?:[A-Z]{1,4}|(?=[A-Za-z]*[0-9])(?![0-9]{1,3}$)[A-Za-z0-9]{2,7})$"
+        private const val COUNT_OR_POSTCODE = "^(?:[0-9]{1,2}|[0-9]{5})$"
 
         /** Longer than this, a text is a message, whose marks are its sentences'. */
         private const val longestEntry = 200
@@ -3655,7 +3728,7 @@ class CarrierCatalog private constructor(
             return value
         }
 
-        /** A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+        /** A label, and what can stand between it and its number, as the shared engine reads it (`LABEL`). "No" and "ID" also start
          * numbers, so they belong to the label only when they stand apart from what follows. A tracking label can
          * name its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it
          * only after "tracking". Other languages name the parcel or its tracking, with a word for its number before
@@ -3663,9 +3736,8 @@ class CarrierCatalog private constructor(
          * customer service line is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер
          * отправления", "почтовый идентификатор", "ШПИ". Chinese has no space between words, so its label needs none,
          * and never a bare "单号", which ends "订单号", an order number. An email's template can print its separator
-         * twice, and Chinese and Japanese text a full-width colon. The token holds a digit, so a label followed by a
-         * plain word does not end the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784". */
-        private val labelledNumberPattern: String = run {
+         * twice, and Chinese and Japanese text a full-width colon. */
+        private val labelPattern: String = run {
             val suffix = "(?:numbers?(?:\\s?\\(s\\))?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
             val trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
             val parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete" +
@@ -3717,10 +3789,20 @@ class CarrierCatalog private constructor(
                 "(?:\\s+(?<carrier>$nameWord(?:\\s+$nameWord){0,2}?)(?:\\s*(?:$numberWords))?)??" +
                 // A label can add in brackets what else its number is called, or whose it is: "Tracking Number (AWB):".
                 "(?:\\s*[(\\[](?<bracketed>$nameWord(?:\\s$nameWord){0,2})[)\\]])?" +
-                "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}" +
-                "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
-                "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
+                "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}"
         }
+
+        /** A number a label introduces (`LABELLED_NUMBER`). The token holds a digit, so a label followed by a plain word
+         * does not end the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784". */
+        private val labelledNumberPattern: String = labelPattern +
+            "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
+            "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
+
+        /** The groups a label's number can be printed in when letters stand apart from it, or its last groups are of one
+         * character or of many (`LABELLED_GROUPS`): "Z 123 4567 890", "6A 12345 67890 5". `labelledGroups` says which make
+         * a number. */
+        private val labelledGroupsPattern: String =
+            labelPattern + "(?<groups>[A-Z0-9]{1,14}(?: [A-Z0-9]{1,14}){1,8})(?![\\p{L}0-9]|[.,:/-][0-9])"
 
         /** A waybill's names, which a label's brackets can add and the search reads past, as it does a carrier's name the
          * catalog knows: "(order)" makes it another number's label. */

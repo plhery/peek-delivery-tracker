@@ -4259,6 +4259,53 @@ extension CarrierCatalogTests {
     }
 
     // Synthetic numbers.
+    func testTheGroupsAfterALabelReadTogetherWhereACarrierSurelyClaimsThem() {
+        for (groups, carrier) in [
+            ("Z 123 4567 890", "packeta"),
+            ("RA 00012345678", "poste-italiane"),
+            ("YT 2512 3456 7890 1234", "yunexpress"),
+            ("3S ABCD 123456789", "spring-gds"),
+            ("6A 12345 67890 5", "la-poste"),
+            ("9400 1112 0255 5500 0000 08", "usps"),
+            ("4209 0210 9400 1112 0255 5500 0000 08", "usps"),
+        ] {
+            for text in ["Tracking number: \(groups)", "Hello,\nTracking number: \(groups) for your 2 orders", "Tracking number: \(groups) 12 boxes"] {
+                let read = catalog.readTrackingInput(text)
+                XCTAssertEqual(read.trackingNumber.filter { $0 != " " }, groups.filter { $0 != " " }, text)
+                XCTAssertEqual(read.carrier, CarrierID(rawValue: carrier), text)
+            }
+        }
+        // A count, a phone's number or a later label's groups are no part of it.
+        for (text, number) in [
+            ("Tracking number: CC10 0001 234 2 boxes", "CC100001234"),
+            ("Tracking number: AB12345678\nPaket DE89 3704 0044 0532 0130 00", "AB12345678"),
+            ("Tracking: H1234567 030 12345678", "H1234567"),
+        ] {
+            XCTAssertEqual(catalog.readTrackingInput(text).trackingNumber, number, text)
+        }
+    }
+
+    // Synthetic numbers.
+    func testAPostalNumberKeepsASmallWordAsItsCountryOnlyWhereNothingElseIsRead() {
+        for (text, number) in [
+            ("Your parcel RR123456785 is on its way.", "RR123456785"),
+            ("RR123456785 de ist unterwegs", "RR123456785 de"),
+            ("Paket RR 123 456 785 de ist da", "RR 123 456 785 de"),
+        ] {
+            XCTAssertEqual(catalog.readTrackingInput(text).trackingNumber, number, text)
+        }
+    }
+
+    // Synthetic numbers.
+    func testACopyButtonsWordIsNoPartOfTheNumberBesideIt() {
+        for word in ["Copied!", " Copy", " kopieren", " 复制"] {
+            let read = catalog.readTrackingInput("01234567890128\(word)")
+            XCTAssertEqual(read.trackingNumber, "01234567890128", word)
+            XCTAssertEqual(read.source, .number, word)
+        }
+    }
+
+    // Synthetic numbers.
     func testAPhoneNumberOrYearsBehindALongDashAreNoParcel() {
         for dash in ["–", "—"] {
             for behind in [

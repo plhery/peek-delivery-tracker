@@ -1258,6 +1258,32 @@ class ShopReadTest {
         assertEquals(listOf(ShopReadResultRequestOutcome.Check, ShopReadResultRequestOutcome.Failed), source.shopImportFake.reports.map { it.outcome })
     }
 
+    /**
+     * A check the rules know that comes back right after the frame showed the orders without it fails the read too:
+     * nothing opens or is read again until the reader asks.
+     */
+    @Test
+    fun aCheckTheFrameNeverShowsFailsTheNextRead() {
+        read({ url -> if (url != ORDERS) null else if (source.shopPages.made.size == 2) FakeShop.NO_ORDERS else FakeShop.CHECK })
+        assertTheCheckIsntAnsweredAgain()
+    }
+
+    /** So does one on a Track page, which the frame never opens: it starts at the orders. */
+    @Test
+    fun aCheckOnATrackPageFailsTheNextRead() {
+        val pages = FakeShop.pages()
+        read({ url -> if (url == ORDERS) pages[url] else FakeShop.CHECK })
+        assertTheCheckIsntAnsweredAgain()
+    }
+
+    private fun assertTheCheckIsntAnsweredAgain() {
+        repeat(10) { settle() }
+        assertEquals(3, source.shopPages.made.size)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertEquals(listOf(ShopReadResultRequestOutcome.Check, ShopReadResultRequestOutcome.Failed), source.shopImportFake.reports.map { it.outcome })
+    }
+
     /** What the shop's pages answer in the tests of a refusal, from the reader's answer on. */
     private var answered: Map<String, String> = emptyMap()
 

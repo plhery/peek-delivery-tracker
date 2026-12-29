@@ -126,11 +126,12 @@ final class ShopReadTests: XCTestCase {
 
     private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), slow: Duration = ShopReading.slowPage,
                       served: String = ShopReadTests.served,
-                      imports: ShopImports? = nil, asksCheck: Bool = true, now: @escaping () -> Date = Date.init) -> ShopRead {
+                      imports: ShopImports? = nil, asksCheck: Bool = true, checked: Bool = false,
+                      now: @escaping () -> Date = Date.init) -> ShopRead {
         let rules = Self.rules(served)
         let site = rules.sites.first { $0.site == "amazon.fr" }!
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: "(function () { return {}; })",
-                            imports: imports, pageTimeout: timeout, slowPage: slow, asksCheck: asksCheck, now: now)
+                            imports: imports, pageTimeout: timeout, slowPage: slow, asksCheck: asksCheck, checked: checked, now: now)
         (page as? AnswerPage)?.owner = read
         read.page = page
         return read
@@ -586,15 +587,15 @@ final class ShopReadTests: XCTestCase {
     /// right after they did, or with no screen to show it on, the read failed, with the refusal.
     func testOrdersTheShopRefusesAreItsCheckForTheReaderToAnswer() async throws {
         let refused = ShopReadFailure(reason: .http, status: 403)
-        for (asksCheck, expected) in [(true, ShopReadResultRequestOutcome.check), (false, .failed)] {
+        for (asksCheck, checked, expected) in [(true, false, ShopReadResultRequestOutcome.check), (true, true, .failed), (false, false, .failed)] {
             let page = AnswerPage { _ in Self.refusal }
-            let read = read(page, asksCheck: asksCheck)
+            let read = read(page, asksCheck: asksCheck, checked: checked)
             page.failures = [try XCTUnwrap(read.start): refused]
             let outcome = await read.run(inPeek: [])
             XCTAssertEqual(outcome, expected)
-            XCTAssertEqual(read.state, asksCheck ? .check : .failed)
+            XCTAssertEqual(read.state, expected == .check ? .check : .failed)
             XCTAssertEqual(page.loads.count, 1)
-            XCTAssertEqual(read.report(expected).failure, asksCheck ? nil : refused)
+            XCTAssertEqual(read.report(expected).failure, expected == .check ? nil : refused)
         }
         // The shop's sign-in is still its sign-in, refused or not.
         let page = AnswerPage { _ in #"{"schema":1,"page":"signIn","understood":true}"# }
@@ -630,6 +631,25 @@ final class ShopReadTests: XCTestCase {
         let checkOutcome = await check.run(inPeek: [])
         XCTAssertEqual(checkOutcome, .check)
         XCTAssertEqual(check.state, .check)
+    }
+
+    /// A check met again right after the reader answered the shop's, on the orders or on a Track page, which the sign-in
+    /// frame never opens, failed: it would open the frame again and again, without a tap. A sign-in is still one.
+    func testACheckMetAgainRightAfterTheReadersAnswerFails() async {
+        let asked = #"{"schema":1,"page":"check","understood":true}"#
+        let pages = Self.pages()
+        for answer in [{ _ in asked }, { url in url.path.hasPrefix("/progress-tracker") ? asked : pages(url) }] as [(URL) -> String?] {
+            let first = read(AnswerPage(answer))
+            let firstOutcome = await first.run(inPeek: [])
+            XCTAssertEqual(firstOutcome, .check)
+            let again = read(AnswerPage(answer), checked: true)
+            let againOutcome = await again.run(inPeek: [])
+            XCTAssertEqual(againOutcome, .failed)
+            XCTAssertEqual(again.state, .failed)
+        }
+        let signIn = read(AnswerPage { _ in #"{"schema":1,"page":"signIn","understood":true}"# }, checked: true)
+        let signInOutcome = await signIn.run(inPeek: [])
+        XCTAssertEqual(signInOutcome, .signedOut)
     }
 
     func testAReadGivenUpEndsWithNoOutcome() async {

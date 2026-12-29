@@ -1069,10 +1069,14 @@ internal class ShopRead(
         page.evaluate(SHOP_SHARED) { json -> if (going.isActive) going.resume(ShopShared.of(json)) }
     }
 
-    /** The end of a read that a sign-in or check page stops, else null. */
-    private fun stopped(answer: ShopReaderAnswer): ShopReadResultRequestOutcome? = when (answer.page) {
-        SIGN_IN -> end(ShopReadState.SignedOut, ShopReadResultRequestOutcome.SignedOut)
-        CHECK -> end(ShopReadState.Check, ShopReadResultRequestOutcome.Check)
+    /**
+     * The end of a read that a sign-in or check page stops, else null. A check met again right after the reader answered
+     * the shop's ([checked]) failed: the frame, which starts at the orders, may never be shown it, and would open again.
+     */
+    private fun stopped(answer: ShopReaderAnswer): ShopReadResultRequestOutcome? = when {
+        answer.page == SIGN_IN -> end(ShopReadState.SignedOut, ShopReadResultRequestOutcome.SignedOut)
+        answer.page == CHECK && checked -> end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
+        answer.page == CHECK -> end(ShopReadState.Check, ShopReadResultRequestOutcome.Check)
         else -> null
     }
 

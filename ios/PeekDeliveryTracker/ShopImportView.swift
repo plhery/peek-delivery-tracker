@@ -175,7 +175,7 @@ struct ShopImportPage: View {
     private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite, checked: Bool = false) -> Bool {
         guard let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else { return false }
         cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
-                               sendsPages: parcels.sendsShopPages, asksCheck: !checked))
+                               sendsPages: parcels.sendsShopPages, checked: checked))
         return true
     }
 

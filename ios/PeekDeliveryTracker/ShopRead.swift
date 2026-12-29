@@ -112,6 +112,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private let now: () -> Date
     /// Orders the shop refuses are its check, for the reader to answer; else the read failed.
     private let asksCheck: Bool
+    /// The reader has just answered the shop's check in the sign-in frame: one met again at once failed.
+    private let checked: Bool
     /// Whether the read may offer to send Peek a page: an account's (`ParcelStore.sendsShopPages`).
     private let sendsPages: Bool
     /// When the Track pages were read, which the readings sent say, and a list shown again says ("Read 2 hours ago").
@@ -160,7 +162,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
          imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), slowPage: Duration = ShopReading.slowPage,
-         sendsPages: Bool = true, asksCheck: Bool = true,
+         sendsPages: Bool = true, asksCheck: Bool = true, checked: Bool = false,
          now: @escaping () -> Date = Date.init) {
         self.rules = rules
         self.site = site
@@ -168,6 +170,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         store = shopDataStore(account: account, site: site.site, defaults: imports?.defaults ?? .standard)
         self.sendsPages = sendsPages
         self.asksCheck = asksCheck
+        self.checked = checked
         start = rules.ordersURL(site)
         self.served = served
         self.reader = reader
@@ -344,7 +347,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             if cancelled { return nil }
             // The shop's error may be its sign-in or its check.
             if errorPage, let last, let stop = stopped(last) { return stop }
-            if asksCheck, pageFailure?.isRefusal == true { return end(.check, .check) }
+            if asksCheck, !checked, pageFailure?.isRefusal == true { return end(.check, .check) }
             return end(.failed, .failed)
         }
         if let stop = stopped(first) { return stop }
@@ -783,11 +786,12 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// Whether the read is Amazon's, which the rules of `ShopReading.trackPlan` and `older` were made for.
     private var amazon: Bool { rules.shop == "amazon" }
 
-    /// The end of a read that a sign-in or check page stops, else nil.
+    /// The end of a read that a sign-in or check page stops, else nil. A check met again right after the reader answered
+    /// the shop's (`checked`) failed: the frame, which starts at the orders, may never be shown it, and would open again.
     private func stopped(_ answer: ShopReaderAnswer) -> ShopReadResultRequestOutcome? {
         switch answer.page {
         case Self.signIn: end(.signedOut, .signedOut)
-        case Self.check: end(.check, .check)
+        case Self.check: checked ? end(.failed, .failed) : end(.check, .check)
         default: nil
         }
     }

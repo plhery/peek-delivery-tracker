@@ -286,6 +286,10 @@ begin
   insert into public.tracking_events (package_id, provider_event_id, stage, description, location, occurred_at, raw_data)
   values (target_package, 'test:news', 'out_for_delivery', 'Synthetic scan', 'Example Town', now(), '{"time":"2026-10-02T08:00:00+02:00"}')
   returning id into new_event;
+  update public.packages set expected_delivery = '2026-10-02' where id = target_package;
+  if (select bool_or(expected_delivery_changed) from public.pending_parcel_link_alerts) is distinct from false then
+    raise exception 'A first expected day is told as a change';
+  end if;
   update public.packages set expected_delivery = '2026-10-03' where id = target_package;
 
   if (select count(*) from public.pending_parcel_link_alerts) <> 2 then

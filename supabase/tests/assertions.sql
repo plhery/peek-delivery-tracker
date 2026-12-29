@@ -1227,6 +1227,30 @@ begin
 end;
 $$;
 
+-- The first day a carrier names is no change, nor is one named again after an answer without a day: only a day already
+-- known that changes, or its hours, is told as one.
+update public.packages
+set expected_delivery = '2099-01-01'
+where id = '70000000-0000-0000-0000-000000000007';
+update public.packages
+set expected_delivery = null
+where id = '70000000-0000-0000-0000-000000000007';
+update public.packages
+set expected_delivery = '2099-01-03'
+where id = '70000000-0000-0000-0000-000000000007';
+
+do $$
+begin
+  if (
+    select expected_delivery_changed_at is null or expected_delivery_moved_at is not null
+    from public.packages
+    where id = '70000000-0000-0000-0000-000000000007'
+  ) then
+    raise exception 'a first delivery estimate was marked as moved';
+  end if;
+end;
+$$;
+
 update public.packages
 set expected_delivery = '2099-01-02'
 where id = '70000000-0000-0000-0000-000000000007';
@@ -1235,6 +1259,14 @@ do $$
 declare
   changed_at timestamptz;
 begin
+  if (
+    select expected_delivery_moved_at
+    from public.packages
+    where id = '70000000-0000-0000-0000-000000000007'
+  ) is null then
+    raise exception 'a moved delivery estimate was not marked as moved';
+  end if;
+
   select expected_delivery_changed_at into changed_at
   from public.packages
   where id = '70000000-0000-0000-0000-000000000007';
@@ -1381,6 +1413,22 @@ begin
       and package_id = '70000000-0000-0000-0000-000000000007'
   ) then
     raise exception 'first user received a second-user native push event';
+  end if;
+
+  -- The same day as the first its carrier named: both queues list it, as no change.
+  update public.packages set expected_delivery_moved_at = null
+  where id = '70000000-0000-0000-0000-000000000007';
+  if (
+    select array_agg(expected_delivery_changed)
+    from (
+      select expected_delivery_changed from public.pending_push_notifications
+      where subscription_id = '60000000-0000-0000-0000-000000000006'
+      union all
+      select expected_delivery_changed from public.pending_native_push_notifications
+      where device_id = 'a0000000-0000-0000-0000-000000000001'
+    ) as queued
+  ) is distinct from array[false, false] then
+    raise exception 'a first delivery estimate is told as a change';
   end if;
 end;
 $$;

@@ -2244,6 +2244,10 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   lines and notifications give its last day ("by Fri 6 Nov"), since the parcel may come
   any day until then, and the parcel's own page keeps the whole window. The notification
   queues carry `expected_delivery_from` for this.
+- A notification tells an estimate as a change ("now arriving Friday") only when a day its carrier had already named, or
+  that day's hours, changed since the scan was stored (`expected_delivery_moved_at`, which the queues compare). Hours
+  first given for a known day count as a change. The first day a carrier names, and one named again after an answer
+  without any, are told plainly ("arriving Friday").
 - An `exception` means the carrier reported a problem that is neither a missed delivery
   nor a return. The parcel keeps its place and keeps refreshing.
 - An archived parcel is never announced to its owner. Its new scans are recorded as

@@ -236,6 +236,17 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Die Zustellung von Paketen erfolgt werktags.')).toBe('');
   });
 
+  it('reads the shop a carrier calls its customer', () => {
+    const read = (text: string) => shopNamedIn('Info', `Guten Tag,\n\n${text}`, ['Sample Express']);
+    expect(read('unser Kunde *Example N.V. Versandapotheke* hat uns einen Transport\nfolgender Sendung angekündigt:')).toBe('Example');
+    expect(read('Our customer Example Shop has given us a parcel for you.')).toBe('Example Shop');
+    expect(read('Notre client Example Shop nous a confié un colis.')).toBe('Example Shop');
+    expect(read('Onze klant Example Shop heeft een pakket aangemeld.')).toBe('Example Shop');
+    // The carrier's own service desk, a customer without a name and the carrier itself name nobody.
+    for (const line of ['Our customer service has your parcel.', 'Unser Kundenservice hat Ihre Anfrage erhalten.', 'Unser Kunde hat uns ein Paket übergeben.',
+      'Our customer Sample Express has given us a parcel.']) expect(read(line), line).toBe('');
+  });
+
   it('reads a shop the text names by its web address, as it writes it', () => {
     const notice = (from: string) => `Your shipment is on the way 401234567890\nHi, Alex\nYour shipment from ${from} is on the way.\nEstimated delivery date`;
     expect(shopNamedIn('Your shipment is on the way 401234567890', notice('www.ExampleShop.com'), ['FedEx'])).toBe('ExampleShop.com');

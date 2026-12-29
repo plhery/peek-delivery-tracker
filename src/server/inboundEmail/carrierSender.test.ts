@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
-import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, carriersSigning, helpDeskShop, shortCodeCarriersNamed } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, carriersOfDomainName, carriersOfLink, carriersSigning, helpDeskShop, shortCodeCarriersNamed } from './carrierSender';
 import { readInboundMail } from './mail';
 import { loggedSender, mailReading, readText } from './receive';
 import { shopNamedIn } from './shopName';
@@ -116,6 +116,31 @@ describe('the carriers an email address writes for', () => {
 
   it('names the carriers as their emails do', () => {
     expect(carrierNames(['dhl-express'])).toContain('DHL Express');
+  });
+});
+
+describe('the carriers that go by the name of an address\'s domain', () => {
+  it('knows a carrier by its other name, and takes no common word, person or shop for one', () => {
+    expect(carriersOfAddress('noreply@tof.de')).toEqual([]);
+    expect(carriersOfDomainName('noreply@tof.de')).toEqual(['trans-o-flex']);
+    expect(carriersOfDomainName('noreply@mail.tof.de')).toEqual(['trans-o-flex']);
+    for (const address of ['x@express.com', 'x@web.app', 'x@skynet.be', 'orders@example-shop.com', 'alex@gmail.com', 'nobody', '']) {
+      expect(carriersOfDomainName(address), address).toEqual([]);
+    }
+  });
+
+  it('names the parcel after the shop the carrier calls its customer, once the numbers are the carrier\'s', async () => {
+    const reading = async (from: string, link: string) => {
+      const mail = await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8',
+        `From: ${from}`, 'Subject: Ihre Sendung ist unterwegs', '', 'Guten Tag,', '',
+        'unser Kunde *Example Shop* hat uns einen Transport folgender Sendung an Sie angekündigt:', '', link].join('\r\n')));
+      return mailReading(mail);
+    };
+    const theirs = 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=1234567890&zip=10115&streetno=1';
+    expect(await reading('noreply@tof.de', theirs)).toMatchObject({ carriers: ['trans-o-flex'], label: 'Example Shop' });
+    // Another company on such a domain keeps its name for the parcels other carriers bring.
+    expect(await reading('TOF Example <orders@tof.example>', 'https://www.ups.com/track?tracknum=1Z999AA10123456784'))
+      .toMatchObject({ carriers: [], label: 'TOF Example' });
   });
 });
 

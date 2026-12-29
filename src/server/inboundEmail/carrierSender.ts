@@ -156,6 +156,18 @@ export function carriersNamed(name: string): readonly CarrierId[] {
   return carriersByName.get(compactName(name)) ?? [];
 }
 
+/**
+ * The carriers that go by the name of an address's domain where the catalogue has no site of theirs: trans-o-flex, also
+ * "TOF", writes from tof.de. Another company may have the same name, so the email has to prove it is theirs.
+ */
+export function carriersOfDomainName(address: string): readonly CarrierId[] {
+  const domain = (address.split('@')[1] ?? '').toLowerCase();
+  const found = site(domain);
+  if (!found || found.name.length < SHORTEST_SHARED_NAME || COMMON_NAMES.has(found.name)
+    || PLATFORMS.has(found.domain) || PEOPLES_MAIL.has(domain)) return [];
+  return carriersNamed(found.name);
+}
+
 /** Words a carrier's sender puts after the carrier's name for the part of it that writes ("Example Post Pickup"). */
 const SERVICE_WORDS = new Set(['pickup', 'relais', 'parcel', 'parcels', 'paket', 'colis', 'delivery', 'livraison', 'tracking', 'suivi',
   'notification', 'notifications', 'alerts', 'updates', 'service', 'info']);

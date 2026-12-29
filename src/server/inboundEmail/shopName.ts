@@ -49,6 +49,12 @@ const YOUR_PARCEL_NUMBER = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s
  */
 const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})${SAME_PARAGRAPH}(?!\s)([^\d\n]{1,${MOST_NAME_LENGTH}}?)`
   + String.raw`${SAME_PARAGRAPH}(?:est|sera|a|n['’]a|arrive|arrivera|is|was|will|has|ist|wird|wurde|kommt|hat|è|sarà|ha|está|será|foi|wordt|komt)(?![\p{L}])`, 'giu');
+/**
+ * "Unser Kunde X hat uns einen Transport angekündigt", "Our customer X has given us a parcel for you": the shipper, whom
+ * the carrier calls its customer.
+ */
+const OUR_CUSTOMER = new RegExp(String.raw`(?<![\p{L}])(?:unsere?\s+kund(?:e|in)|our\s+customer|notre\s+cliente?|onze\s+klant|nostro\s+cliente|nuestro\s+cliente)`
+  + String.raw`${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}(?:hat|has|nous|heeft|ci|nos)(?![\p{L}])`, 'giu');
 /** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
 const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
   + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
@@ -559,6 +565,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL_FROM, body),
     () => named(YOUR_PARCEL_NUMBER, body, true),
     () => named(YOUR_PARCEL_DOES, body, true),
+    () => named(OUR_CUSTOMER, body, true),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
     () => named(SENDER_AND_NUMBER_LABEL, body),

@@ -17,7 +17,7 @@ import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type Pa
 import { nextLinkOutcome } from '../shopLinks';
 import type { IgnoredMailReason, InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { isTrackingSyncDue } from '../trackingSync';
-import { carrierNames, carriersOfAddress, carriersSigning, helpDeskAddress, helpDeskShop, site } from './carrierSender';
+import { carrierNames, carriersOfAddress, carriersOfDomainName, carriersSigning, helpDeskAddress, helpDeskShop, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -295,12 +295,14 @@ export function loggedSender(mail: InboundMail, label: string): string {
 }
 
 /**
- * The carriers an email from none of their sites writes for: those it goes by the name of, once its numbers are all
- * theirs. A group's name ("DPD", as a marketplace relays the carrier's email) stands for its units whose numbers the
- * email gives (DPD Germany's). A shop that shares a carrier's name keeps it for the parcels other carriers bring.
+ * The carriers an email from none of their sites writes for: those its sender or its domain goes by the name of, once
+ * its numbers are all theirs. A group's name ("DPD", as a marketplace relays the carrier's email) stands for its units
+ * whose numbers the email gives (DPD Germany's). A shop that shares a carrier's name keeps it for the parcels other
+ * carriers bring.
  */
 function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly CarrierId[] {
-  const named = carriersSigning(mail.sender);
+  const signing = carriersSigning(mail.sender);
+  const named = signing.length ? signing : carriersOfDomainName(mail.origin);
   if (!named.length) return [];
   const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
   if (!numbers.length) return [];

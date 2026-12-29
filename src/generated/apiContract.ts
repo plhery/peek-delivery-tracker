@@ -8737,6 +8737,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^DSV\\d{7}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^4025714595\\d{10}$",
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://www.dsv.com/mydsv/tracking-public",
@@ -14047,6 +14052,12 @@ export const CARRIER_CAPABILITIES = {
           "valuePackageField",
           "valueShipmentOrderField"
         ]
+      },
+      {
+        "domains": [
+          "hamta.dhl.com"
+        ],
+        "path": "^/(\\d{10})/?$"
       }
     ],
     "detectionRules": [
@@ -43323,6 +43334,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^\\d{16}$",
         "confidence": "low",
         "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^26\\d{14}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://x-cargo.co/",
@@ -79576,7 +79591,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hellmann-pl"
     },
     "trackingUrlTemplate": "https://info.hwl.pl/tt/?searchKey={trackingNumber}",
     "linkRules": [

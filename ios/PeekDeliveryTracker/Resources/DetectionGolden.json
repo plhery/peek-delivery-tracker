@@ -45093,6 +45093,21 @@
     ]
   },
   {
+    "input": "2600000000000001",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "tnt",
+      "xcargo"
+    ],
+    "asked": [
+      "tnt",
+      "dhl-ecommerce",
+      "xcargo"
+    ]
+  },
+  {
     "input": "2600002952",
     "carrier": "unknown",
     "confidence": "low",
@@ -45502,7 +45517,8 @@
     "asked": [
       "tnt",
       "correos-express",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -45656,7 +45672,8 @@
     "asked": [
       "tnt",
       "correos-express",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -45701,7 +45718,8 @@
     "asked": [
       "tnt",
       "correos-express",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -46121,7 +46139,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -59903,8 +59922,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "dsv",
       "usps",
       "nz-post"
+    ],
+    "preferred": [
+      "dsv"
+    ],
+    "asked": [
+      "dsv"
     ]
   },
   {

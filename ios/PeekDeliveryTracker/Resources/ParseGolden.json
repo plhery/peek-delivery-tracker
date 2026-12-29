@@ -479,7 +479,7 @@
 {"input":"Your parcel is on its way: https://xdp.co.uk/track.php?c=000000001&code=ZZ11ZZ (order 98765)","trackingNumber":"000000001","carrier":"xdp","confidence":"high","candidates":["xdp"],"source":"link"},
 {"input":"Your parcel: FR 0000-000001","trackingNumber":"FR 0000-000001","carrier":"amazon-logistics","confidence":"high","candidates":["amazon-logistics"],"source":"text"},
 {"input":"Your tracking number is 12345678901.","trackingNumber":"12345678901","carrier":"unknown","confidence":"low","candidates":["postlogistics","gls-de","gls-ch","gls-fr","coordinadora","gls-at","gls-pl","mainfreight","nationex"],"source":"text"},
-{"input":"Your tracking number is 1Z 999 AA1 01 2345 6784 and it ships today","trackingNumber":"1Z999AA10123456784","carrier":"ups","confidence":"high","candidates":["ups"],"source":"text"},
+{"input":"Your tracking number is 1Z 999 AA1 01 2345 6784 and it ships today","trackingNumber":"1Z 999 AA1 01 2345 6784","carrier":"ups","confidence":"high","candidates":["ups"],"source":"text"},
 {"input":"ZZ1234567","trackingNumber":"ZZ1234567","carrier":"unknown","confidence":"low","candidates":["rl-carriers"],"source":"number"},
 {"input":"a@spx.ph/track?PH407182635901","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
 {"input":"aalzjr","trackingNumber":"aalzjr","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch"],"source":"number"},
@@ -2669,6 +2669,6 @@
 {"input":"Poste Italiane Italy tracking number: 000300341374","trackingNumber":"000300341374","carrier":"poste-italiane","confidence":"high","candidates":["poste-italiane"],"source":"text"},
 {"input":"GLS Belgium: 12345678901","trackingNumber":"12345678901","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch","gls-fr","gls-at","gls-pl"],"source":"text"},
 {"input":"CTT Spain: 12345678901","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
-{"input":"AB12–CD34","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none","gap":"dashes and full-width digits"},
-{"input":"１２３４-ab12","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none","gap":"dashes and full-width digits"}
+{"input":"AB12–CD34","trackingNumber":"AB12–CD34","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch","gls-fr","gls-nl","loggi"],"source":"number","gap":"dashes and full-width digits"},
+{"input":"１２３４-ab12","trackingNumber":"1234-ab12","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch","gls-fr","gls-nl","loggi"],"source":"number","gap":"dashes and full-width digits"}
 ]

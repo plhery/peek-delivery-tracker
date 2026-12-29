@@ -4,7 +4,7 @@ Colle un numéro de suivi, un lien de transporteur ou tout un e-mail d’expédi
 
 Pas besoin de compte. Pas de pub.
 
-Est-ce que je saurai quand il bouge ? Oui, avec ou sans compte. Cette version ne contient aucune bibliothèque Google : avec une app UnifiedPush comme ntfy sur le téléphone, les notifications passent par elle ; sans elle, Peek vérifie les nouvelles environ toutes les 15 minutes. Réglages › Notifications indique ce qui est utilisé. Connecte-toi avec Google ou un code reçu par e-mail pour choisir quand Peek te prévient, et pour recevoir un e-mail à son arrivée.
+Est-ce que je saurai quand il bouge ? Oui, avec ou sans compte. Cette version ne contient aucune bibliothèque Google : avec une app UnifiedPush comme ntfy sur le téléphone, les notifications passent par elle ; sans elle, Peek vérifie les nouvelles environ toutes les 15 minutes. Réglages › Notifications indique ce qui est utilisé. Tu choisis quand Peek te prévient. Connecte-toi avec Google ou un code reçu par e-mail pour recevoir aussi un e-mail à son arrivée.
 
 Quand arrivera-t-il vraiment ? Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou « pas aujourd’hui ».
 

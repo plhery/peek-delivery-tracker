@@ -28,7 +28,7 @@ Gdzie jest moja paczka?
 Bez konta. Bez reklam.
 
 CZY DOWIEM SIĘ, GDY RUSZY?
-Tak, z kontem i bez. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko te w dniu doręczenia), i dostać e-mail, gdy paczka dotrze.
+Tak, z kontem i bez. To ty wybierasz, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko te w dniu doręczenia). Zaloguj się, żeby dostać też e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
 Przewoźnicy podają datę albo nie podają żadnej. Gdy ma mocną wskazówkę, Peek AI dodaje własną prognozę: godzinę, bardziej prawdopodobny dzień albo to, że dziś paczka nie dotrze.

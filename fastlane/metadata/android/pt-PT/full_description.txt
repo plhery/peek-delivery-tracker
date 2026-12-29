@@ -4,7 +4,7 @@ Cola um número de seguimento, uma ligação da transportadora ou um e-mail de e
 
 Não precisas de conta. Sem anúncios.
 
-Vou saber quando se mexer? Sim, com ou sem conta. Esta versão não tem bibliotecas da Google: com uma app UnifiedPush como o ntfy no telemóvel, as notificações chegam através dela; sem ela, o Peek procura novidades mais ou menos de 15 em 15 minutos. Em Definições › Notificações vês qual das duas formas está a ser usada. Inicia sessão com o Google ou com um código enviado por e-mail para escolheres quando o Peek te avisa e para receberes um e-mail quando chegar.
+Vou saber quando se mexer? Sim, com ou sem conta. Esta versão não tem bibliotecas da Google: com uma app UnifiedPush como o ntfy no telemóvel, as notificações chegam através dela; sem ela, o Peek procura novidades mais ou menos de 15 em 15 minutos. Em Definições › Notificações vês qual das duas formas está a ser usada. Tu escolhes quando o Peek te avisa. Inicia sessão com o Google ou com um código enviado por e-mail para receberes também um e-mail quando chegar.
 
 Quando chega mesmo? As transportadoras dão uma data, ou nenhuma. O Peek IA acrescenta a sua própria estimativa quando tem uma pista forte: uma hora, um dia mais provável ou que hoje não chega.
 

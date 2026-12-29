@@ -4,7 +4,7 @@ Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmai
 
 Kein Konto nötig. Keine Werbung.
 
-Erfahre ich, wenn sich etwas tut? Ja, mit oder ohne Konto. Diese Version kommt ohne Google-Bibliotheken aus: Mit einer UnifiedPush-App wie ntfy auf dem Handy kommen die Mitteilungen über diese App; ohne sie sieht Peek etwa alle 15 Minuten nach Neuigkeiten. Unter Einstellungen › Mitteilungen steht, welcher Weg gerade genutzt wird. Melde dich mit Google oder einem Code per E-Mail an, um zu wählen, wie viel Peek dir meldet, und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+Erfahre ich, wenn sich etwas tut? Ja, mit oder ohne Konto. Diese Version kommt ohne Google-Bibliotheken aus: Mit einer UnifiedPush-App wie ntfy auf dem Handy kommen die Mitteilungen über diese App; ohne sie sieht Peek etwa alle 15 Minuten nach Neuigkeiten. Unter Einstellungen › Mitteilungen steht, welcher Weg gerade genutzt wird. Du wählst, wie viel Peek dir meldet. Melde dich mit Google oder einem Code per E-Mail an, um auch eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 Wann kommt es wirklich an? Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
 

@@ -4,7 +4,7 @@ Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce. Peek 
 
 Bez konta. Bez reklam.
 
-Czy dowiem się, gdy ruszy? Tak, z kontem i bez. Ta wersja nie zawiera bibliotek Google: jeśli masz na telefonie aplikację UnifiedPush, taką jak ntfy, powiadomienia przychodzą przez nią; bez niej Peek sprawdza nowości mniej więcej co 15 minut. W sekcji Ustawienia › Powiadomienia widać, który sposób jest używany. Zaloguj się przez Google albo kodem wysłanym e-mailem, żeby wybrać, o czym Peek cię powiadamia, i dostać e-mail, gdy paczka dotrze.
+Czy dowiem się, gdy ruszy? Tak, z kontem i bez. Ta wersja nie zawiera bibliotek Google: jeśli masz na telefonie aplikację UnifiedPush, taką jak ntfy, powiadomienia przychodzą przez nią; bez niej Peek sprawdza nowości mniej więcej co 15 minut. W sekcji Ustawienia › Powiadomienia widać, który sposób jest używany. To ty wybierasz, o czym Peek cię powiadamia. Zaloguj się przez Google albo kodem wysłanym e-mailem, żeby dostać też e-mail, gdy paczka dotrze.
 
 Kiedy naprawdę dotrze? Przewoźnicy podają datę albo nie podają żadnej. Gdy ma mocną wskazówkę, Peek AI dodaje własną prognozę: godzinę, bardziej prawdopodobny dzień albo to, że dziś paczka nie dotrze.
 

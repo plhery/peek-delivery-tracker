@@ -53,6 +53,16 @@ object ParcelNotes {
     /** The note as it is saved: without space around it, within the limit; null when nothing is left, which deletes it. */
     fun saved(text: String?): String? = text?.trimmingWhitespacesAndNewlines()?.let(::clip)?.nonEmpty
 
+    /**
+     * [own] with [other] below it, as the service joins an order's note to the parcel that takes its place: [own] alone
+     * where it says [other] already, null where the two are longer than a note can be.
+     */
+    fun joined(own: String?, other: String): String? {
+        val kept = own?.nonEmpty ?: return other
+        if ("\n\n$other\n\n" in "\n\n$kept\n\n") return kept
+        return "$kept\n\n$other".takeIf { length(it) <= MAX_LENGTH }
+    }
+
     /** What the sheet says under the field once a hundred or fewer are left ("note.left.many"), null before. */
     fun leftText(text: String, localizer: Localizer): String? {
         val left = MAX_LENGTH - length(text)

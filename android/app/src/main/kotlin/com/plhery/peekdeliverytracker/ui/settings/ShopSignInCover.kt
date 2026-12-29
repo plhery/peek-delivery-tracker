@@ -54,6 +54,7 @@ import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.isRefusal
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.page
@@ -160,9 +161,10 @@ interface ShopWebPages {
 
 /**
  * One sign-in to [site] of a shop: its page in [profile], starting at the site's orders, which the shop sends to its
- * sign-in while the reader isn't signed in. The frame follows where the page is by the shop's rules: a check counts
- * once ([count] "shop-import-check-shown"), and the orders reached mean the reader is signed in ([connected], once),
- * unless the shop answered them with an error (its robot page among them) or they didn't load.
+ * sign-in while the reader isn't signed in. The frame follows where the page is by the shop's rules: a check, or a page
+ * the shop refuses (403, its check at the page's own address), counts once ([count] "shop-import-check-shown"), and the
+ * orders reached mean the reader is signed in ([connected], once, with whether they answered a check here), unless the
+ * shop answered them with an error (its robot page among them) or they didn't load.
  * [checking] where it opened for a check a read ran into, which its line says.
  *
  * Some shops (Temu, AliExpress) serve their orders page to a reader who isn't signed in, and only then do its scripts
@@ -183,7 +185,7 @@ internal class ShopFrame(
     val checking: Boolean,
     private val count: (String) -> Unit,
     private val open: (String) -> Unit,
-    private val connected: () -> Unit,
+    private val connected: (checked: Boolean) -> Unit,
     private val script: String? = null,
     private val scope: CoroutineScope? = null,
     private val patience: Long = ShopRead.PAGE_TIMEOUT,
@@ -214,7 +216,8 @@ internal class ShopFrame(
     /** The page the frame shows, while it shows one. */
     internal var page: ShopWebPage? = null
 
-    private var checkCounted = false
+    /** The shop asked its check in the frame. */
+    private var metCheck = false
     private var signedIn = false
 
     /** The orders page being read until the reader understands it, while the frame is at it. */
@@ -239,8 +242,8 @@ internal class ShopFrame(
         this.url = url
         canGoBack = page?.canGoBack() == true
         val here = rules.page(site, url)
-        if (here == ShopPage.Check && !checkCounted) {
-            checkCounted = true
+        if ((here == ShopPage.Check || error && here != ShopPage.SignIn && page?.failure?.isRefusal == true) && !metCheck) {
+            metCheck = true
             count("shop-import-check-shown")
         }
         if (here == ShopPage.Orders && !error) watchOrders() else stopWatching()
@@ -282,7 +285,7 @@ internal class ShopFrame(
         stopWatching()
         if (signedIn || gone) return
         signedIn = true
-        connected()
+        connected(checking || metCheck)
     }
 
     /** The frame has gone, closed: an orders page it was reading connects nothing. */

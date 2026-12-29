@@ -850,13 +850,27 @@ enum ShopReading {
 
     /// The packages of `list` that give an order Peek keeps without a number (`kept`, the order's id by the key of the
     /// line it was kept from, for the orders still waiting) its number: in each order, the first package with a number,
-    /// on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
-    static func numbering(_ list: ShopPickList, kept: [String: UUID]) -> [(pick: ShopPick, order: ShopPickOrder, id: UUID)] {
+    /// on its way or delivered, whose own line was kept, or whose order's was. Without one, the first in Peek already
+    /// (the reader added its number, or another device did) whose parcel can take the order's place (`joins`, nil where the
+    /// package is no parcel in Peek), whether or not this read saw its number. Where only the order's line was kept, that
+    /// waits while another of its packages has no number yet or wasn't read, which the kept order may still stand for.
+    /// Each order is given one number.
+    static func numbering(_ list: ShopPickList, kept: [String: UUID],
+                          joins: (_ pick: ShopPick, _ id: UUID) -> Bool? = { _, _ in nil }) -> [(pick: ShopPick, order: ShopPickOrder, id: UUID)] {
         var given: Set<UUID> = []
-        return list.orders.flatMap { order in
-            order.picks.compactMap { pick -> (pick: ShopPick, order: ShopPickOrder, id: UUID)? in
-                guard pick.number != nil || pick.share != nil, pick.kind == .onTheWay || pick.kind == .delivered,
-                      let id = kept[pick.key] ?? kept[orderKey(order.order)], given.insert(id).inserted else { return nil }
+        return list.orders.flatMap { order -> [(pick: ShopPick, order: ShopPickOrder, id: UUID)] in
+            let whole = kept[orderKey(order.order)]
+            let numbered = { (pick: ShopPick) in pick.number != nil || pick.share != nil }
+            let waits = order.picks.count < order.picks.first?.of ?? 0 || order.picks.contains { pick in
+                !numbered(pick) && (pick.kind == .notShipped || pick.kind == .inPeek && whole.flatMap { joins(pick, $0) } == nil)
+            }
+            let new = order.picks.filter { numbered($0) && ($0.kind == .onTheWay || $0.kind == .delivered) }
+                .map { (pick: $0, id: kept[$0.key] ?? whole) }
+            let here = order.picks.filter { $0.kind == .inPeek }
+                .map { (pick: $0, id: kept[$0.key] ?? (waits ? nil : whole)) }
+                .filter { pick, id in id.flatMap { joins(pick, $0) } == true }
+            return (new + here).compactMap { pick, id in
+                guard let id, given.insert(id).inserted else { return nil }
                 return (pick, order, id)
             }
         }

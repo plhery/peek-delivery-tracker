@@ -1000,8 +1000,8 @@ class DeviceParcels(
         val superseded = supersede(response.parcel, request.trackingNumber)
         superseded.name?.let { name -> if (entry.label.isEmpty()) entry = entry.copy(label = name) }
         entry = carryOver(superseded, entry)
-        // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place.
-        val keyless = entries.any { it.parcel.id == response.parcel.id && waitsForKey(it) }
+        // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place,
+        // and its name unless it was given one.
         removeTwin(response.parcel.id, besides = null, client)?.let { old ->
             // The parcel being replaced came back unchanged: only its link is new.
             if (old.parcel.id == replacing) {
@@ -1012,8 +1012,7 @@ class DeviceParcels(
             } else {
                 // Followed here through another link: its note and files come along, as on the iPhone, and its shop.
                 entry = carryOver(Superseded(true, null, noted(old), old.shop), entry)
-                // Added again as it could no longer be refreshed, it keeps its name.
-                if (keyless && entry.label.isEmpty()) entry = entry.copy(label = old.label)
+                if (entry.label.isEmpty()) entry = entry.copy(label = old.label)
             }
         }
         // The start of this number, looked up here minutes before and with no scan yet, was the number half typed: this

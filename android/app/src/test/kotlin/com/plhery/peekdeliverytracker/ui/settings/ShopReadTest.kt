@@ -25,6 +25,8 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.OrdersOwner
+import com.plhery.peekdeliverytracker.core.ParcelNotes
+import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.api.OrderStage
@@ -573,6 +575,72 @@ class ShopReadTest {
         assertEquals(List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
     }
 
+    /** The lamp's order, kept in Peek before it shipped. */
+    private val keptLamp = ParcelOrder(
+        id = UUID(0, 50), label = "Lamp for the office", createdAt = ParcelOrderFixtures.CREATED_AT,
+        fromShop = FromShop(id = ShopId.Amazon, name = "Amazon"), shopOrder = "171 0000004 0000004",
+    )
+
+    /**
+     * The lamp's number was added by hand while its order waited in Peek: the read gives the order that parcel, counted,
+     * with no other lookup or parcel made of it and none added in its place.
+     */
+    @Test
+    fun anOrderKeptWhosePackageIsInPeekJoinsItsParcel() {
+        val mine = DemoCards.parcels().first().copy(id = UUID(0, 98), trackingNumber = LAMP_NUMBER)
+        read(FakeShop.pages()) {
+            parcelOrdersClient.orders = listOf(keptLamp)
+            parcels.value = parcels.value + mine
+        }
+        assertEquals(listOf(Triple(keptLamp.id, mine.id, "amazon.fr")), source.joins)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertTrue(source.parcelOrdersClient.orders.none { it.id == keptLamp.id })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-numbered"))
+        assertEquals(mine.id.toString(), ShopImports(defaults).of(account, "amazon.fr")[key(LAMP, "S4")]?.parcel)
+    }
+
+    /** The lamp in Peek is followed by its share link, not by the number its Track page shows: the order joins it as it is. */
+    @Test
+    fun anOrderKeptWhosePackageIsFollowedByItsLinkJoinsItsParcel() {
+        val mine = DemoCards.parcels().first().copy(id = UUID(0, 98), trackingNumber = "SYNTHLINK98")
+        ShopImports(defaults).parcel(account, "amazon.fr", key(LAMP, "S4"), mine.id)
+        read(FakeShop.pages()) {
+            parcelOrdersClient.orders = listOf(keptLamp)
+            parcels.value = parcels.value + mine
+        }
+        assertEquals(listOf(Triple(keptLamp.id, mine.id, "amazon.fr")), source.joins)
+        assertTrue(source.additions.none { it.trackingNumber == LAMP_NUMBER || it.order != null })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-numbered"))
+    }
+
+    /** A parcel whose copy is no longer updated can't take the order's place, nor one whose note leaves no room for its. */
+    @Test
+    fun anOrderKeptWaitsWhereItsParcelCantTakeItsPlace() {
+        val full = "x".repeat(ParcelNotes.MAX_LENGTH)
+        val mine = DemoCards.parcels().first().copy(id = UUID(0, 98), trackingNumber = LAMP_NUMBER, note = full)
+        read(FakeShop.pages()) {
+            parcelOrdersClient.orders = listOf(keptLamp.copy(note = "Second floor"))
+            parcels.value = parcels.value + mine
+        }
+        assertTrue(source.joins.isEmpty())
+        assertTrue(source.additions.none { it.trackingNumber == LAMP_NUMBER || it.order != null })
+        assertEquals(1, source.parcelOrdersClient.orders.count { it.id == keptLamp.id })
+        assertTrue(counted("shop-import-numbered").isEmpty())
+    }
+
+    @Test
+    fun anOrderKeptWaitsWhereItsParcelsCopyIsFrozen() {
+        val mine = DemoCards.parcels().first().copy(id = UUID(0, 98), trackingNumber = LAMP_NUMBER)
+        read(FakeShop.pages()) {
+            parcelOrdersClient.orders = listOf(keptLamp)
+            parcels.value = parcels.value + mine
+            frozen = setOf(mine.id)
+        }
+        assertTrue(source.joins.isEmpty())
+        assertTrue(source.additions.none { it.trackingNumber == LAMP_NUMBER || it.order != null })
+        assertEquals(1, source.parcelOrdersClient.orders.count { it.id == keptLamp.id })
+    }
+
     /** The shop gives no link: counted, and the read adds the tea by its number, followed from the phone. */
     @Test
     fun aShareLinkTheShopDoesntGiveIsCountedAndTheParcelAddedByItsNumber() {
@@ -1098,11 +1166,11 @@ class ShopReadTest {
     /** A page the shop answers with an error fails, with its status and how it is built. */
     @Test
     fun anErrorPageSaysHowItIsBuilt() {
-        val refused = ShopReadFailure(ShopReadFailureReason.Http, status = 403)
-        read(mapOf(ORDERS to OTHER_PAGE)) { shopPages.failures = mapOf(ORDERS to refused) }
+        val broken = ShopReadFailure(ShopReadFailureReason.Http, status = 503)
+        read(mapOf(ORDERS to OTHER_PAGE)) { shopPages.failures = mapOf(ORDERS to broken) }
         assertTrue(exists(SHOP_READ_FAILED))
         val report = source.shopImportFake.reports.single()
-        assertEquals(refused, report.failure)
+        assertEquals(broken, report.failure)
         assertEquals(43, report.census?.elements)
     }
 
@@ -1110,12 +1178,102 @@ class ShopReadTest {
     @Test
     fun anErrorPageThatIsACheckHandsOverToTheSignInFrame() {
         read({ url -> if (source.shopPages.made.size == 1 && url == ORDERS) FakeShop.CHECK else null }) {
-            shopPages.failures = mapOf(ORDERS to ShopReadFailure(ShopReadFailureReason.Http, status = 403))
+            shopPages.failures = mapOf(ORDERS to ShopReadFailure(ShopReadFailureReason.Http, status = 503))
         }
         val report = source.shopImportFake.reports.single()
         assertEquals(ShopReadResultRequestOutcome.Check, report.outcome)
         assertNull(report.failure)
         assertTrue(exists(SHOP_SIGN_IN))
+    }
+
+    /**
+     * Orders the shop refuses (403) are its check, for the reader alone to answer: the sign-in frame opens on the shop's
+     * own page with the check's line, counted once as a check, and connects nothing while it is refused. Answered, the
+     * site is read again.
+     */
+    @Test
+    fun ordersTheShopRefusesOpenItsOwnPageForTheReaderToAnswer() {
+        refusedAtFirst()
+        assertEquals(1, source.shopImportFake.reports.size)
+        val report = source.shopImportFake.reports.single()
+        assertEquals(ShopReadResultRequestOutcome.Check, report.outcome)
+        assertNull(report.failure)
+        assertFalse(exists(SHOP_READ_FAILED))
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals(localizer.text("shopImport.checkLine", mapOf("shop" to "Amazon")), words(SHOP_SIGN_IN_LINE))
+        val frame = source.shopPages.made.last()
+        assertEquals(listOf(ORDERS), frame.loads)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-check-shown"))
+        compose.runOnUiThread { frame.events.at(ORDERS, error = true) }
+        settle()
+        assertEquals(1, counted("shop-import-check-shown").size)
+        assertTrue(counted("shop-import-connected").isEmpty())
+        assertEquals(ShopConnection.State.Check, ShopConnections(defaults).connections(account).single().state)
+
+        answer(frame, FakeShop.pages())
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+        assertTrue(exists(SHOP_READ_PICK))
+        assertEquals(ShopConnection.State.Connected, ShopConnections(defaults).connections(account).single().state)
+        assertEquals(listOf(ShopReadResultRequestOutcome.Check, ShopReadResultRequestOutcome.Read), source.shopImportFake.reports.map { it.outcome })
+    }
+
+    /**
+     * Refused again right after the reader answered it, the read says it failed, with the refusal, rather than show the
+     * same page again and again; Try again is the reader's to ask for it.
+     */
+    @Test
+    fun ordersRefusedAgainAfterTheReadersAnswerFail() {
+        refusedAtFirst()
+        val refused = source.shopPages.failures
+        answer(source.shopPages.made.last(), FakeShop.pages(), then = refused)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertEquals(3, source.shopPages.made.size)
+        val report = source.shopImportFake.reports.last()
+        assertEquals(ShopReadResultRequestOutcome.Failed, report.outcome)
+        assertEquals(refused[ORDERS], report.failure)
+
+        press(SHOP_READ_AGAIN)
+        repeat(3) { settle() }
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals(ShopReadResultRequestOutcome.Check, source.shopImportFake.reports.last().outcome)
+    }
+
+    /** Opened for the check a read ran into, the frame's orders shown at once answered it: refused again, the read fails. */
+    @Test
+    fun ordersRefusedAgainFailWhereTheFrameMetNoRefusal() {
+        val refused = mapOf(ORDERS to ShopReadFailure(ShopReadFailureReason.Http, status = 403))
+        answered = mapOf(ORDERS to FakeShop.NO_ORDERS)
+        read({ answered[it] }) {
+            shopPages.failures = refused
+            // The frame's page is the second made, the only one the shop doesn't refuse.
+            shopPages.refuses = { it != 2 }
+        }
+        repeat(10) { settle() }
+        assertEquals(3, source.shopPages.made.size)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertTrue(counted("shop-import-check-shown").isEmpty())
+        assertEquals(listOf(ShopReadResultRequestOutcome.Check, ShopReadResultRequestOutcome.Failed), source.shopImportFake.reports.map { it.outcome })
+    }
+
+    /** What the shop's pages answer in the tests of a refusal, from the reader's answer on. */
+    private var answered: Map<String, String> = emptyMap()
+
+    /** Amazon's orders refused (403), on a page the shop reader doesn't know. */
+    private fun refusedAtFirst() {
+        answered = mapOf(ORDERS to OTHER_PAGE)
+        read({ answered[it] }) { shopPages.failures = mapOf(ORDERS to ShopReadFailure(ShopReadFailureReason.Http, status = 403)) }
+    }
+
+    /** The reader answers the shop's check in [frame], whose orders then load as [pages] says; the next page made meets [then]. */
+    private fun answer(frame: FakeShopWebPage, pages: Map<String, String>, then: Map<String, ShopReadFailure> = emptyMap()) {
+        answered = if (then.isEmpty()) pages else pages + (ORDERS to FakeShop.NO_ORDERS)
+        frame.failure = null
+        source.shopPages.failures = then
+        compose.runOnUiThread { frame.events.at(ORDERS, error = false) }
+        repeat(10) { settle() }
     }
 
     /**

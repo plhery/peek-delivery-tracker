@@ -57,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.isRefusal
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.ordersUrl
@@ -214,8 +215,10 @@ internal sealed interface ShopSendState {
  * packages it lists with their numbers (at most ten, [shopListedShares]), which tell the shop's own steps before the
  * carrier's first scan, for a package to add and for a parcel already in Peek. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
- * sign-in or check page stops it. The Track pages of packages delivered already, which are only listed for the reader to
- * add, come once the list shows ([rest]). A read adds by itself the packages on their way and the orders not shipped yet that
+ * sign-in or check page stops it, and so does the shop's refusal of the orders (403), its check, which only the reader can
+ * pass, on the shop's own page. One refused again right after the reader did ([checked]), or with the app closed, where
+ * no page can show, failed. The Track pages of packages delivered already, which are only listed for the reader to add,
+ * come once the list shows ([rest]). A read adds by itself the packages on their way and the orders not shipped yet that
  * this device never showed the reader ([automatic]), but none the reader deleted from Peek since it was added, which the
  * list offers again ([ShopPick.deleted]). It ends with the list of what it found, or why there is none
  * ([state]), and what the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone
@@ -245,6 +248,7 @@ internal class ShopRead(
     private val imports: ShopImports,
     private val pace: ShopAddPace,
     private val now: () -> Instant = AppClock::now,
+    private val checked: Boolean = false,
 ) : ShopWebEvents {
     var state by mutableStateOf<ShopReadState>(ShopReadState.Reading)
         private set
@@ -541,6 +545,7 @@ internal class ShopRead(
         val first = open(page, start) ?: run {
             // The shop's error may be its sign-in or its check.
             if (errorPage) last?.let(::stopped)?.let { return it }
+            if (pageFailure?.isRefusal == true && !checked && !away) return end(ShopReadState.Check, ShopReadResultRequestOutcome.Check)
             return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
         }
         stopped(first)?.let { return it }
@@ -670,7 +675,8 @@ internal class ShopRead(
     /**
      * Gives the orders kept without a number theirs, from the packages of [list] that shipped: those this device kept from
      * a list ([added]), then those kept elsewhere (the assistant, another device) under the shop's order number of one of
-     * the list's. The package gives each its number, not a parcel beside it; one that can't waits for the next read.
+     * the list's. The package gives each its number, not a parcel beside it. Where it is a parcel in Peek already, that one
+     * takes the order's place, if it can ([DeliveriesSource.joins]). An order that can't be numbered waits for the next read.
      */
     private suspend fun numberOrders(source: DeliveriesSource, list: ShopPickList, added: Map<String, ShopImport>) {
         val waiting = waiting(source)
@@ -678,12 +684,26 @@ internal class ShopRead(
             list, waiting, rules.name,
             added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap(),
         )
-        for ((pick, order, id) in shopNumbering(list, kept)) {
+        fun inPeek(pick: ShopPick): Parcel? = shopParcel(pick, added, source.parcels.value)
+        val numbered = shopNumbering(list, kept) { pick, id ->
+            inPeek(pick)?.let { parcel -> waiting.firstOrNull { it.id == id }?.let { source.joins(parcel, it) } == true }
+        }
+        for ((pick, order, id) in numbered) {
             numbering += pick.key
             if (heldBack) continue
             try {
-                addOne(source, pick, order, waiting.firstOrNull { it.id == id }?.label, id)
-                done += pick.key
+                val waits = waiting.firstOrNull { it.id == id }
+                if (pick.kind == ShopPick.Kind.InPeek) {
+                    val parcel = inPeek(pick)
+                    if (parcel == null || waits == null || !source.joins(parcel, waits)) continue
+                    checkOwner(source)
+                    val joined = source.join(parcel, waits, site.site)
+                    if (became[pick.key]?.parcel == null) keep(pick.key, joined.id)
+                    source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, id) }
+                } else {
+                    addOne(source, pick, order, waits?.label, id)
+                    done += pick.key
+                }
                 source.action("shop-import-numbered", reason = site.site)
             } catch (error: Exception) {
                 holds(source, error)

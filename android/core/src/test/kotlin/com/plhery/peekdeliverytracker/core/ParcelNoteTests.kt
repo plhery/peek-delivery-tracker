@@ -56,6 +56,19 @@ class ParcelNoteTests {
         assertEquals(1_000, ParcelNotes.length(ParcelNotes.saved("x".repeat(1_200))!!))
     }
 
+    /** As `join_account_order`: an order's note goes below the parcel's own, once, or not at all where the two are too long. */
+    @Test
+    fun anOrdersNoteGoesBelowTheParcelsOwn() {
+        assertEquals("Size 42", ParcelNotes.joined(null, "Size 42"))
+        assertEquals("Size 42", ParcelNotes.joined("", "Size 42"))
+        assertEquals("Gift\n\nSize 42", ParcelNotes.joined("Gift", "Size 42"))
+        assertEquals("Gift\n\nSize 42", ParcelNotes.joined("Gift\n\nSize 42", "Size 42"))
+        assertEquals("Size 42, not 4\n\nSize 42", ParcelNotes.joined("Size 42, not 4", "Size 42"))
+        val emoji = "😀".repeat(499)
+        assertEquals(ParcelNotes.MAX_LENGTH, ParcelNotes.length(ParcelNotes.joined(emoji, "x".repeat(499))!!))
+        assertNull(ParcelNotes.joined(emoji, "x".repeat(500)))
+    }
+
     private val said = EmailNote(
         items = listOf(EmailNoteItemsItem("Wool socks", 2, "Green"), EmailNoteItemsItem("Gift card", 1), EmailNoteItemsItem("Mug", 1, "")),
         order = "SYN-1042", pickupCode = "4471", returnDays = 30, returnCode = "RX-88",

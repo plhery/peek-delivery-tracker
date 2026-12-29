@@ -536,6 +536,56 @@ class ShopReadingTests {
         assertEquals(emptyList<Triple<ShopPick, ShopPickOrder, UUID>>(), shopNumbering(list, emptyMap()))
     }
 
+    /**
+     * A package in Peek already, its number added by hand or from another device, takes the place of the order kept for
+     * it: after a new one of the order, and where only the order's own line was kept, once none of its other packages
+     * waits for its number.
+     */
+    @Test
+    fun aPackageInPeekAlreadyTakesTheKeptOrdersPlace() {
+        val order = UUID.fromString("00000000-0000-4000-8000-0000000000b1")
+        val kettle = "402-0000000-0000001/SynthShip01/0"
+        val filters = "402-0000000-0000001/SynthShip02/0"
+        val whole = shopOrderKey("402-0000000-0000001")
+        val both = trackPages(orders).mapNotNull { read[it.key]?.number }.map(::shopNumber).toSet()
+        fun numbered(
+            kept: String, inPeek: Set<String>, from: List<ShopReaderOrder> = orders, pages: Map<String, ShopReaderParcel> = read,
+            added: Map<String, ShopImport> = emptyMap(), joins: Set<String> = setOf(kettle, filters),
+        ) = shopNumbering(shopPickList(from, pages, inPeek, "Amazon", added), mapOf(kept to order)) { pick, _ -> if (added[pick.key]?.order != null) null else pick.key in joins }
+            .map { it.first.key to it.third }
+
+        // Kept from the package's own line, or from the order's.
+        assertEquals(listOf(kettle to order), numbered(kettle, both))
+        assertEquals(listOf(filters to order), numbered(filters, both))
+        assertEquals(listOf(kettle to order), numbered(whole, both))
+        // A package of the order not in Peek yet comes first.
+        assertEquals(listOf(filters to order), numbered(whole, setOf(shopNumber(read.getValue(kettle).number!!))))
+        // Another package of the order without a number yet: the order's card may stand for that one, and stays. Kept
+        // from the package's own line, it goes.
+        val cord = ShopReaderPackage(order = "402-0000000-0000001", shipment = "SynthShip04", index = "0")
+        val more = listOf(orders[0].copy(packages = orders[0].packages!! + cord)) + orders.drop(1)
+        val pages = read + (cord.key to ShopReaderParcel(order = cord.order, shipment = cord.shipment, index = "0", stage = "ordered"))
+        assertEquals(emptyList<Pair<String, UUID>>(), numbered(whole, both, more, pages))
+        assertEquals(listOf(kettle to order), numbered(kettle, both, more, pages))
+        // In Peek as an order of its own, or its Track page not read this time, that other package waits the same.
+        val own = mapOf(cord.key to ShopImport(order = UUID.randomUUID().toString()))
+        assertEquals(emptyList<Pair<String, UUID>>(), numbered(whole, both, more, pages, own))
+        assertEquals(emptyList<Pair<String, UUID>>(), numbered(whole, both, more))
+        // A parcel in Peek takes the order's place whether or not this read saw its number, and where the first one can't
+        // take it, the next does.
+        val here = mapOf(kettle to ShopImport(parcel = UUID.randomUUID().toString()))
+        assertEquals(listOf(kettle to order), numbered(kettle, emptySet(), pages = read - kettle, added = here))
+        assertEquals(listOf(kettle to order), numbered(whole, setOf(shopNumber(read.getValue(filters).number!!)), pages = read - kettle, added = here))
+        assertEquals(listOf(filters to order), numbered(whole, both, joins = setOf(filters)))
+        assertEquals(emptyList<Pair<String, UUID>>(), numbered(whole, both, joins = emptySet()))
+        assertEquals(emptyList<Pair<String, UUID>>(), numbered(kettle, both, joins = setOf(filters)))
+        // The first one, a parcel all the same, isn't waited for either where this read didn't see its number.
+        assertEquals(
+            listOf(filters to order),
+            numbered(whole, setOf(shopNumber(read.getValue(filters).number!!)), pages = read - kettle, added = here, joins = setOf(filters)),
+        )
+    }
+
     @Test
     fun aReadAddsByItselfWhatIsOnItsWayOrNotShippedYetThatTheReaderWasntShown() {
         val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")

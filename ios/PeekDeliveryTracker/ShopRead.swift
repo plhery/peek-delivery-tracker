@@ -36,8 +36,11 @@ enum ShopReadState: Equatable {
 /// that an outside carrier has now has its Track page read again, and the server is given the carrier's number it shows.
 /// An orders or Track page the reader doesn't understand
 /// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
-/// after they have loaded. A page still loading after `slowPage` is read as it stands. A sign-in or check page stops it. The Track pages of packages delivered already, which are only
-/// listed for the reader to add, come once the list shows (`rest`). A read that may add (`run(_:with:)`) adds by itself the
+/// after they have loaded. A page still loading after `slowPage` is read as it stands. A sign-in or check page stops it,
+/// and so does the shop's refusal of the orders (403), its check, which only the reader can pass, on the shop's own page.
+/// One refused again right after the reader did, or with no screen to show the page on (not `asksCheck`), failed. The
+/// Track pages of packages delivered already, which are only listed for the reader to add, come once the list shows
+/// (`rest`). A read that may add (`run(_:with:)`) adds by itself the
 /// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`), but none
 /// the reader deleted from Peek since it was added, which the list offers again (`ShopPick.deleted`). It ends
 /// with the list of what it found, or why there is none (`state`), and what the server is told (`outcome`), with the
@@ -107,6 +110,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private let pageTimeout: Duration
     private let slowPage: Duration
     private let now: () -> Date
+    /// Orders the shop refuses are its check, for the reader to answer; else the read failed.
+    private let asksCheck: Bool
     /// Whether the read may offer to send Peek a page: an account's (`ParcelStore.sendsShopPages`).
     private let sendsPages: Bool
     /// When the Track pages were read, which the readings sent say, and a list shown again says ("Read 2 hours ago").
@@ -155,13 +160,14 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
          imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), slowPage: Duration = ShopReading.slowPage,
-         sendsPages: Bool = true,
+         sendsPages: Bool = true, asksCheck: Bool = true,
          now: @escaping () -> Date = Date.init) {
         self.rules = rules
         self.site = site
         self.account = account
         store = shopDataStore(account: account, site: site.site, defaults: imports?.defaults ?? .standard)
         self.sendsPages = sendsPages
+        self.asksCheck = asksCheck
         start = rules.ordersURL(site)
         self.served = served
         self.reader = reader
@@ -338,6 +344,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             if cancelled { return nil }
             // The shop's error may be its sign-in or its check.
             if errorPage, let last, let stop = stopped(last) { return stop }
+            if asksCheck, pageFailure?.isRefusal == true { return end(.check, .check) }
             return end(.failed, .failed)
         }
         if let stop = stopped(first) { return stop }
@@ -611,7 +618,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// Gives the orders kept without a number from earlier lists, or kept elsewhere under the shop's number for the
     /// order (`ShopReading.keptByNumber`), and still waiting, the first number their packages show
     /// (`ShopReading.numbering`): each becomes that parcel, counted (`shop-import-numbered`, by site), and leaves the
-    /// list as Already in Peek. One that can't be numbered waits for the next read.
+    /// list as Already in Peek. Where the package is a parcel in Peek already, that one takes the order's place, if it can
+    /// (`ParcelStore.joins`). One that can't be numbered waits for the next read.
     private func number(_ list: ShopPickList, _ holding: Holding, _ adder: Adder) async {
         var kept: [String: UUID] = [:]
         for (key, line) in holding.added {
@@ -621,11 +629,22 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         where kept[key] == nil && !kept.values.contains(id) {
             kept[key] = id
         }
-        for (pick, order, id) in ShopReading.numbering(list, kept: kept) {
+        func inPeek(_ pick: ShopPick) -> Parcel? { ShopReading.parcel(pick, added: holding.added, parcels: holding.parcels) }
+        func waits(_ id: UUID) -> ParcelOrder? { holding.waiting.first { $0.id == id } }
+        let numbered = ShopReading.numbering(list, kept: kept) { pick, id in
+            inPeek(pick).map { parcel in waits(id).map { adder.joins(parcel, $0) } ?? false }
+        }
+        for (pick, order, id) in numbered {
             numbering.insert(pick.key)
             do {
-                try await addOne(pick, order, adder, label: holding.waiting.first { $0.id == id }?.label, kept: id)
-                done.insert(pick.key)
+                if pick.kind == .inPeek {
+                    guard let parcel = inPeek(pick), let kept = waits(id) else { continue }
+                    let joined = try await adder.join(parcel, kept, site.site)
+                    if became[pick.key]?.parcel == nil { keep(pick.key, joined.id) }
+                } else {
+                    try await addOne(pick, order, adder, label: waits(id)?.label, kept: id)
+                    done.insert(pick.key)
+                }
                 adder.numbered(site.site)
             } catch {}
         }
@@ -1036,6 +1055,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         /// order's; saved as delivered where the shop says it arrived (`delivered`).
         var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?,
                              _ trackingURL: String?, _ delivered: Bool) async throws -> Parcel
+        /// Whether a parcel in Peek can take the place of an order kept without a number (`ParcelStore.joins`).
+        var joins: @MainActor (_ parcel: Parcel, _ order: ParcelOrder) -> Bool
+        /// Gives that order the parcel its package is already, on a site (`ParcelStore.join`).
+        var join: @MainActor (_ parcel: Parcel, _ order: ParcelOrder, _ site: String) async throws -> Parcel
         /// Keeps an order without a number yet, by its name, with its shop, day and stage, and answers it.
         var keepOrder: @MainActor (_ label: String, _ details: ShopOrderDetails) async throws -> ParcelOrder
         /// What the phone read on the Track page of a parcel the server can't follow, or the carrier's number of one it
@@ -1096,6 +1119,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                                                  dpdPostcode: nil, orderID: order, shopSite: site, delivered: delivered)
                 }
                 return parcels.isGuest ? try await pace.run(add) : try await add()
+            },
+            joins: { [parcels] parcel, order in parcels.joins(parcel, order) },
+            join: { [parcels] parcel, order, site in
+                try checkOwner()
+                return try await parcels.join(parcel, order, shopSite: site)
             },
             keepOrder: { [parcels] label, details in
                 try checkOwner()
@@ -1483,7 +1511,8 @@ final class ShopFinds: ObservableObject {
     /// Reads `account`'s sites due on opening one after another, against what `parcels` holds, with the rules the server
     /// offers now: none where no site is due, nor where it no longer offers the site. A read given up, as Peek leaves the
     /// front, stops them; that site is read again the next time. So does someone else signing in, or `account` signing out.
-    /// `attach` gives a read its page where no screen does: the menu bar's.
+    /// `attach` gives a read its page where no screen does: the menu bar's, where a shop's refusal of the orders can't be
+    /// answered either, so that the site is read again as Peek next comes to the front.
     func readDue(_ account: UUID, parcels: ParcelStore, store: ShopImportStore? = nil,
                  connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports(),
                  attach: ((ShopRead) -> Void)? = nil) async {
@@ -1503,7 +1532,7 @@ final class ShopFinds: ObservableObject {
                   due(connections.connections(account).first { $0.site == site.site }),
                   let served = store.served(for: account, shop: rules.shop) else { continue }
             let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
-                                sendsPages: client?.sample != nil)
+                                sendsPages: client?.sample != nil, asksCheck: attach == nil)
             tried[site.site] = millis()
             going = read
             attach?(read)
@@ -1515,6 +1544,7 @@ final class ShopFinds: ObservableObject {
                 return
             }
             read.ended(outcome, connections: connections, client: client)
+            if attach != nil, read.pageFailure?.isRefusal == true { tried[site.site] = nil }
             // Someone else signed in meanwhile, or no one: the read's list isn't theirs, nor are the sites left.
             guard isOwner() else {
                 going = nil

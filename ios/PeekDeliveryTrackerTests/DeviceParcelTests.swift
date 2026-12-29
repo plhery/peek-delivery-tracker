@@ -5324,17 +5324,31 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(DeviceOrders(defaults: defaults).load().map(\.label), ["Desk lamp"])
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }, ["lookup TESTPARCEL123789 dhl"])
 
-        // A number followed here already: that parcel takes the order's name, keeps the note it has, with no lookup.
+        // A number followed here already: that parcel takes the order's place, keeping its name, with the order's note
+        // below its own and no lookup.
         let lamp = try XCTUnwrap(store.orders.first)
         try await store.changeOrder(lamp.id, label: "Desk lamp", note: "Nordic store")
         let same = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl, trackingURL: nil,
                                        dpdPostcode: nil, orderID: lamp.id)
         XCTAssertEqual(same.id, parcelID)
-        XCTAssertEqual(same.label, "Desk lamp")
-        XCTAssertEqual(same.note, "Size M", "The note it has stays")
-        XCTAssertEqual(store.parcels.map(\.label), ["Desk lamp"])
+        XCTAssertEqual(same.label, "Rain jacket, blue")
+        XCTAssertEqual(same.note, "Size M\n\nNordic store")
+        XCTAssertEqual(store.parcels.map(\.label), ["Rain jacket, blue"])
         XCTAssertEqual(store.orders, [])
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }.count, 1)
+        // Two notes too long for one keep the order, and the parcel as it was.
+        let long = ParcelOrder(id: UUID(), label: "Tent", note: String(repeating: "x", count: ParcelNoteLimits.maxLength),
+                               createdAt: "2026-12-11T09:00:00Z")
+        DeviceOrders(defaults: defaults).save([long])
+        await store.loadOrders()
+        do {
+            _ = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Tent", carrier: .dhl, trackingURL: nil, dpdPostcode: nil,
+                                    orderID: long.id)
+            XCTFail("No room for its note")
+        } catch DeliveryAPIError.duplicateTracking(let id) { XCTAssertEqual(id, parcelID) }
+        XCTAssertEqual(store.orders, [long])
+        XCTAssertEqual(store.parcels.first?.note, "Size M\n\nNordic store")
+        await store.removeOrder(long.id)
         // Without an order, the same number is still one followed already.
         do {
             _ = try await store.add(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
@@ -5488,12 +5502,199 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(device.claims, [ClaimParcelLink(id: "22222222222A", key: key, label: "Desk lamp, green", note: "Spare bulb",
                                                        shop: "Amazon")])
 
+        // Another shop's order joining it leaves it the shop it has.
+        let again = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Rug", carrier: .dhl, trackingURL: nil,
+                                        dpdPostcode: nil, orderID: rug.id)
+        XCTAssertEqual(again.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(again.label, "Desk lamp, green")
+        XCTAssertEqual(store.orders.map(\.label), ["Tent"])
+
         // An order without a shop names none.
         _ = try device.setShop(id: parcelID, shop: nil)
         XCTAssertNil(device.list().first?.fromShop)
         XCTAssertNil(device.claims.first?.shop)
         XCTAssertEqual(String(decoding: try JSONEncoder.deliveryTracker.encode(ClaimParcelLink(id: "22222222222A", shop: "Amazon")), as: UTF8.self),
                        #"{"id":"22222222222A","shop":"Amazon"}"#)
+    }
+
+    /// The new lookup of a parcel followed here, whose copy was no longer updated or had another number, loses nothing either:
+    /// its name, shop and note come first, and with no room for the order's note below, the order stays.
+    func testALookupInPlaceOfAFrozenCopyLosesNothingOfAGuestsOrder() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let lamp = ParcelOrder(id: UUID(), label: "Desk lamp", note: "Nordic store", createdAt: "2026-12-10T10:00:00Z",
+                               fromShop: FromShop(id: nil, name: "Nordic Lamps"))
+        let long = ParcelOrder(id: UUID(), label: "Tent", note: String(repeating: "x", count: ParcelNoteLimits.maxLength),
+                               createdAt: "2026-12-10T11:00:00Z")
+        DeviceOrders(defaults: defaults).save([lamp, long])
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let parcel = UUID()
+        var copy = ownLookup("22222222222B", UUID(), label: "Lamp", checkedAt: Date())
+        copy.frozen = DateParser.isoString(Date())
+        var noted = copy
+        noted.note = "Ring twice"
+        noted.shop = "Amazon"
+        // The same parcel, followed under another number.
+        var twin = ownLookup("22222222222B", parcel, label: "Lamp", checkedAt: Date())
+        twin.parcel.trackingNumber = "TESTPARCEL987321"
+        func number(_ order: ParcelOrder, in place: DeviceParcel) async throws -> (store: ParcelStore, joined: Parcel?) {
+            DeviceOrders(defaults: defaults).save([lamp, long])
+            let storage = Memory()
+            storage.parcels = [place]
+            let found = PublicLookupResponse(link: link("22222222222A"), key: key, package: package(parcel))
+            let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                    device: DeviceParcels(client: client(Calls(), lookup: found), storage: storage),
+                                    deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
+            await store.loadOrders()
+            do {
+                // Under the order's name, as Add starts from it.
+                return (store, try await store.add(trackingNumber: "TESTPARCEL123789", label: order.label, carrier: .dhl, trackingURL: nil,
+                                                   dpdPostcode: nil, orderID: order.id))
+            } catch DeliveryAPIError.duplicateTracking { return (store, nil) }
+        }
+
+        let full = try await number(long, in: noted)
+        XCTAssertNil(full.joined)
+        XCTAssertEqual(full.store.orders, [lamp, long])
+        XCTAssertEqual(full.store.parcels.map(\.note), ["Ring twice"])
+
+        let joined = try await number(lamp, in: noted)
+        XCTAssertEqual(joined.joined?.label, "Lamp")
+        XCTAssertEqual(joined.joined?.note, "Ring twice\n\nNordic store")
+        XCTAssertEqual(joined.joined?.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(joined.store.orders, [long])
+
+        for place in [copy, twin] {
+            let named = try await number(lamp, in: place)
+            XCTAssertEqual(named.store.parcels.map(\.label), ["Lamp"])
+            XCTAssertEqual(named.joined?.note, "Nordic store")
+            XCTAssertEqual(named.joined?.fromShop?.name, "Nordic Lamps")
+            XCTAssertEqual(named.store.orders, [long])
+        }
+    }
+
+    /// The order whose package a guest's parcel is already gives it its place on this iPhone, asking nothing of the service:
+    /// the parcel keeps its name, and takes the order's shop and note. A copy no longer updated can't take one, nor a
+    /// parcel gone meanwhile, nor someone else's, which keeps no note here, where the order has one: the order stays.
+    func testAGuestsParcelTakesAnOrdersPlaceWithoutALookup() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var asked: [String] = []
+        PostcodeTestURLProtocol.handler = { request in
+            asked.append(request.url?.path ?? "")
+            return (404, Data())
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let shoes = ParcelOrder(id: UUID(), label: "Running shoes", note: "Size 42", createdAt: "2026-12-10T09:00:00Z",
+                                fromShop: FromShop(id: .amazon, name: "Amazon"))
+        let lamp = ParcelOrder(id: UUID(), label: "Desk lamp", createdAt: "2026-12-10T10:00:00Z")
+        let tent = ParcelOrder(id: UUID(), label: "Tent", note: "Green", createdAt: "2026-12-10T11:00:00Z")
+        DeviceOrders(defaults: defaults).save([shoes, lamp, tent])
+        let mine = UUID(), frozen = UUID(), theirs = UUID(), calls = Calls(), storage = Memory()
+        var copy = ownLookup("22222222222B", frozen, label: "Lamp", number: "TESTPARCEL999999", checkedAt: Date())
+        copy.frozen = DateParser.isoString(Date())
+        var shared = ownLookup("33333333333A", theirs, label: "Ana's tent", number: "TESTPARCEL555555", checkedAt: Date())
+        shared.viewer = true
+        storage.parcels = [ownLookup("22222222222A", mine, label: "Trainers", checkedAt: Date()), copy, shared]
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(calls), storage: storage), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications())
+        await store.loadOrders()
+        func parcel(_ id: UUID) -> Parcel {
+            Parcel(id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-12-10T09:00:00Z", syncStatus: .ok,
+                   notificationsMuted: false)
+        }
+
+        let joined = try await store.join(parcel(mine), shoes, shopSite: "amazon.fr")
+        XCTAssertEqual(joined.id, mine)
+        XCTAssertEqual(joined.label, "Trainers")
+        XCTAssertEqual(joined.note, "Size 42")
+        XCTAssertEqual(joined.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(store.parcels.first { $0.id == mine }?.note, "Size 42")
+        XCTAssertEqual(store.orders, [lamp, tent])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [lamp, tent])
+
+        XCTAssertTrue(store.joins(parcel(theirs), lamp))
+        for (id, order) in [(frozen, lamp), (UUID(), lamp), (theirs, tent)] {
+            XCTAssertFalse(store.joins(parcel(id), order))
+            do {
+                _ = try await store.join(parcel(id), order, shopSite: "amazon.fr")
+                XCTFail("The order stays")
+            } catch DeliveryAPIError.duplicateTracking(let refused) { XCTAssertEqual(refused, id) }
+        }
+        XCTAssertEqual(store.orders, [lamp, tent])
+        XCTAssertEqual(calls.all, [])
+        XCTAssertEqual(asked, [])
+    }
+
+    /// An account's goes through the service, told the number, carrier, link and postcode its parcel is followed by; one no
+    /// longer in Peek, deleted meanwhile, isn't brought back.
+    func testAnAccountsParcelTakesAnOrdersPlaceThroughTheService() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        let mine = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Trainers", carrier: .dpd, createdAt: "2026-12-11T09:00:00Z",
+                          syncStatus: .ok, trackingURL: "https://example.com/follow/synthetic", dpdPostcode: "75001", notificationsMuted: false)
+        let created = try JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: mine, jobIDs: []))
+        let order = ParcelOrder(id: UUID(), label: "Running shoes", createdAt: "2026-12-10T09:00:00Z")
+        let listed = try JSONEncoder.deliveryTracker.encode(ParcelOrdersResponse(orders: [order]))
+        nonisolated(unsafe) var sent: [(path: String, body: Data)] = []
+        PostcodeTestURLProtocol.handler = { request in
+            switch (request.httpMethod, request.url?.path ?? "") {
+            case ("POST", "/auth/v1/verify"): return (200, signedIn)
+            case ("GET", "/api/orders"): return (200, listed)
+            case ("POST", "/api/packages"): return (201, created)
+            case ("POST", let path) where path.hasSuffix("/number"):
+                sent.append((path, PostcodeTestURLProtocol.body(of: request)))
+                return (201, created)
+            default: return (404, Data())
+            }
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(Calls()), storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+
+        await store.loadOrders()
+        XCTAssertEqual(store.orders.map(\.id), [order.id])
+
+        do {
+            _ = try await store.join(mine, order, shopSite: "amazon.fr")
+            XCTFail("The parcel isn't in Peek")
+        } catch DeliveryAPIError.duplicateTracking {}
+        XCTAssertTrue(sent.isEmpty)
+
+        try await store.add(trackingNumber: mine.trackingNumber, label: mine.label, carrier: mine.carrier, trackingURL: nil, dpdPostcode: nil)
+        let joined = try await store.join(mine, order, shopSite: "amazon.fr")
+        XCTAssertEqual(joined.id, mine.id)
+        XCTAssertEqual(sent.map(\.path), ["/api/orders/\(order.id.uuidString.lowercased())/number"])
+        let body = try XCTUnwrap(try JSONSerialization.jsonObject(with: XCTUnwrap(sent.first?.body)) as? [String: Any])
+        XCTAssertEqual(body["trackingNumber"] as? String, mine.trackingNumber)
+        XCTAssertEqual(body["carrier"] as? String, "dpd")
+        XCTAssertEqual(body["trackingUrl"] as? String, mine.trackingURL)
+        XCTAssertEqual(body["dpdPostcode"] as? String, "75001")
+        XCTAssertEqual(body["shopSite"] as? String, "amazon.fr")
     }
 
     // MARK: - Import from shops without an account
@@ -5770,6 +5971,69 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(connections.connections(owner).first?.state, .signedOut)
         for _ in 0..<50 where reads.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertEqual(reads.map(\.outcome), [.signedOut])
+        XCTAssertNil(finds.going)
+    }
+
+    /// A page the shop refuses (403).
+    @MainActor
+    private final class RefusedShopPage: ShopWebPage {
+        weak var owner: ShopRead?
+        let failure: ShopReadFailure? = ShopReadFailure(reason: .http, status: 403)
+        func load(_ url: URL) {
+            Task { @MainActor [weak self] in self?.owner?.at(url, error: true) }
+        }
+        func reload() {}
+        func evaluate(_ script: String) async -> String? { #"{"schema":1,"page":"other","understood":true}"# }
+    }
+
+    /// Orders a shop refuses while the Mac's menu bar reads them, where no page can show, are a read that failed: the
+    /// site stays connected and is read again as Peek next comes to the front, however soon, where the refusal is the
+    /// shop's check and waits for the reader.
+    func testOrdersRefusedInTheMenuBarAreReadAgainAsPeekComesToTheFront() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let rules = ShopImportRules(
+            shop: "amazon", name: "Amazon", schema: 1, version: "test.1", enabled: true,
+            paths: ShopImportRulesPaths(signIn: ["/ap/signin"], checks: [], orders: "/your-orders/orders",
+                                        track: "/progress-tracker/package", share: "/progress-tracker/package/share"),
+            codes: [:], sites: [ShopImportSite(site: "amazon.fr", hosts: ["www.amazon.fr"], enabled: true)])
+        nonisolated(unsafe) var reads: [ShopReadResultRequest] = []
+        var links = client(Calls())
+        links.shopImport = { _ in .rules(ShopImportResponse(schema: 1, shops: [rules]), tag: nil, served: ["amazon": "{}"]) }
+        links.shopRead = { reads.append($0) }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: links, storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+        let owner = try XCTUnwrap(store.shopImportOwner)
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        let connections = ShopConnections(defaults: defaults, now: { clock })
+        connections.connected(owner, shop: "amazon", site: "amazon.fr")
+        clock += 60 * 60
+        let finds = ShopFinds(now: { clock })
+        let page = RefusedShopPage()
+        let give = { (read: ShopRead) in
+            page.owner = read
+            read.page = page
+        }
+        let rulesStore = ShopImportStore(), imports = ShopImports(defaults: defaults)
+
+        await finds.readDueFromMenuBar(store, store: rulesStore, connections: connections, imports: imports, attach: give)
+        XCTAssertEqual(connections.connections(owner).first?.state, .connected)
+
+        let screen = finds.$going.sink { read in read.map(give) }
+        defer { screen.cancel() }
+        await finds.readDue(owner, parcels: store, store: rulesStore, connections: connections, imports: imports)
+        XCTAssertEqual(connections.connections(owner).first?.state, .check)
+        for _ in 0..<50 where reads.count < 2 { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(reads.map(\.outcome), [.failed, .check])
+        XCTAssertEqual(reads.map(\.failure?.status), [403, nil])
         XCTAssertNil(finds.going)
     }
 

@@ -72,6 +72,7 @@ import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
@@ -314,6 +315,12 @@ interface DeliveriesSource {
         deliveryAddress: DeliveryAddress? = null,
         delivered: Boolean = false,
     ): Parcel
+
+    /** `store.joins(parcel:order:)`: whether [parcel] can take the place of [order], whose package it is. */
+    fun joins(parcel: Parcel, order: ParcelOrder): Boolean
+
+    /** `store.join(parcel:order:shopSite:)`: that order gives [parcel] its place. */
+    suspend fun join(parcel: Parcel, order: ParcelOrder, shopSite: String): Parcel
 
     /**
      * `store.detectCarrier(trackingNumber:)`: which carrier knows the number, the account's or this phone's lookup.
@@ -848,6 +855,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom, asTyped,
         shopSite, deliveryAddress, delivered,
     )
+
+    override fun joins(parcel: Parcel, order: ParcelOrder): Boolean = container.parcels.joins(parcel, order)
+
+    override suspend fun join(parcel: Parcel, order: ParcelOrder, shopSite: String): Parcel = container.parcels.join(parcel, order, shopSite)
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =
         container.parcels.detectCarrier(trackingNumber, typed, country)

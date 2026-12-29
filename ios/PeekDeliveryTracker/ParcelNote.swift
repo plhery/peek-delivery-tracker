@@ -44,6 +44,15 @@ enum ParcelNoteText {
         return kept
     }
 
+    /// `own` with `other` below it, as the service joins an order's note to the parcel that takes its place: `own` alone
+    /// where it says `other` already, nil where the two are longer than a note can be.
+    static func joined(_ own: String?, _ other: String) -> String? {
+        guard let own = own?.nonEmpty else { return other }
+        if "\n\n\(own)\n\n".contains("\n\n\(other)\n\n") { return own }
+        let both = "\(own)\n\n\(other)"
+        return length(both) <= ParcelNoteLimits.maxLength ? both : nil
+    }
+
     /// A run of a note's text: plain, or a web or e-mail address to follow.
     struct Piece: Equatable {
         let text: String

@@ -1021,18 +1021,31 @@ fun shopAddedNames(names: List<String>, localizer: Localizer): String {
 /**
  * The packages of [list] that give an order Peek keeps without a number ([kept], the order's id by the key of the line
  * it was kept from, for the orders still waiting) its number: in each order, the first package with a number or a share
- * link, on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
+ * link, on its way or delivered, whose own line was kept, or whose order's was. Without one, the first in Peek already
+ * (the reader added its number, or another device did) whose parcel can take the order's place ([joins], null where the
+ * package is no parcel in Peek), whether or not this read saw its number. Where only the order's line was kept, that waits
+ * while another of its packages has no number yet or wasn't read, which the kept order may still stand for. Each order is
+ * given one number.
  */
-fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<ShopPick, ShopPickOrder, UUID>> {
+fun shopNumbering(
+    list: ShopPickList,
+    kept: Map<String, UUID>,
+    joins: (pick: ShopPick, id: UUID) -> Boolean? = { _, _ -> null },
+): List<Triple<ShopPick, ShopPickOrder, UUID>> {
     val given = mutableSetOf<UUID>()
     return list.orders.flatMap { order ->
-        order.picks.mapNotNull { pick ->
-            if (pick.number == null && pick.share == null) return@mapNotNull null
-            if (pick.kind != ShopPick.Kind.OnTheWay && pick.kind != ShopPick.Kind.Delivered) return@mapNotNull null
-            val id = kept[pick.key] ?: kept[shopOrderKey(order.order)] ?: return@mapNotNull null
-            if (!given.add(id)) return@mapNotNull null
-            Triple(pick, order, id)
+        val whole = kept[shopOrderKey(order.order)]
+        val numbered = { pick: ShopPick -> pick.number != null || pick.share != null }
+        val waits = order.picks.size < (order.picks.firstOrNull()?.of ?: 0) || order.picks.any { pick ->
+            !numbered(pick) &&
+                (pick.kind == ShopPick.Kind.NotShipped || pick.kind == ShopPick.Kind.InPeek && whole?.let { joins(pick, it) } == null)
         }
+        val new = order.picks.filter { numbered(it) && (it.kind == ShopPick.Kind.OnTheWay || it.kind == ShopPick.Kind.Delivered) }
+            .map { it to (kept[it.key] ?: whole) }
+        val here = order.picks.filter { it.kind == ShopPick.Kind.InPeek }
+            .map { it to (kept[it.key] ?: whole.takeUnless { waits }) }
+            .filter { (pick, id) -> id != null && joins(pick, id) == true }
+        (new + here).mapNotNull { (pick, id) -> if (id != null && given.add(id)) Triple(pick, order, id) else null }
     }
 }
 

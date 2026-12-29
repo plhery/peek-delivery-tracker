@@ -362,6 +362,12 @@ extension ShopWebPage {
     var failure: ShopReadFailure? { nil }
 }
 
+extension ShopReadFailure {
+    /// The shop refused the page (HTTP 403): the reader's orders answered so are the shop's own check, at the orders'
+    /// address and not at one the rules know as a check (Shein), which only the reader passes, on the shop's own page.
+    var isRefusal: Bool { reason == .http && status == 403 }
+}
+
 /// Where a navigation of the shop's page may go.
 enum ShopNavigation: Equatable {
     /// It loads in the frame.
@@ -386,9 +392,10 @@ extension ShopImportRules {
 
 /// One sign-in to `site` of a shop: its page in the site's own data store, starting at the site's orders, which the
 /// shop sends to its sign-in while the reader isn't signed in, or to the check a read ran into (`checking`, which the
-/// frame's line says). The frame follows where the page is by the shop's rules:
-/// a check counts once (`count` "shop-import-check-shown"), and the orders reached mean the reader is signed in
-/// (`connected`, once), unless the shop answered them with an error (its robot page among them).
+/// frame's line says). The frame follows where the page is by the shop's rules: a check, or a page the shop refuses
+/// (403, its check at the page's own address), counts once (`count` "shop-import-check-shown"), and the orders reached
+/// mean the reader is signed in (`connected`, once, with whether they answered a check here), unless the shop answered
+/// them with an error (its robot page among them).
 ///
 /// Some shops (Temu, AliExpress) serve their orders page to a reader who isn't signed in, and only then do its scripts
 /// send them to the sign-in: the orders' address alone isn't a sign-in. So the shop reader (`script`) reads the orders
@@ -428,8 +435,9 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     private let patience: Duration
     private let count: (String) -> Void
     private let open: (URL) -> Void
-    private let connected: () -> Void
-    private var checkCounted = false
+    private let connected: (_ checked: Bool) -> Void
+    /// The shop asked its check in the frame.
+    private var metCheck = false
     /// The orders page being read until the reader understands it, while the frame is at it.
     private var watch: Task<Void, Never>?
     /// The page the main frame asked for, until it comes or `patience` has passed.
@@ -444,7 +452,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     /// `script`: the shop reader on the site (`ShopReading.script`), which tells whether the orders are the reader's.
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, checking: Bool = false, script: String? = nil,
          patience: Duration = .seconds(30), count: @escaping (String) -> Void, open: @escaping (URL) -> Void,
-         connected: @escaping () -> Void) {
+         connected: @escaping (_ checked: Bool) -> Void) {
         self.rules = rules
         self.site = site
         self.checking = checking
@@ -468,8 +476,8 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     func at(_ url: URL, error: Bool) {
         self.url = url
         let here = rules.page(site, url: url)
-        if here == .check && !checkCounted {
-            checkCounted = true
+        if here == .check || error && here != .signIn && page?.failure?.isRefusal == true, !metCheck {
+            metCheck = true
             count("shop-import-check-shown")
         }
         if here == .orders && !error { watchOrders() } else { stopWatching() }
@@ -510,7 +518,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
         stopWatching()
         guard !signedIn, !gone else { return }
         signedIn = true
-        connected()
+        connected(checking || metCheck)
     }
 
     /// How long an orders page the reader doesn't understand yet waits before it is read again.

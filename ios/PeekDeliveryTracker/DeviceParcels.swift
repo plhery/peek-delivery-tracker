@@ -697,9 +697,11 @@ final class DeviceParcels {
             if entry.label.isEmpty, let name = superseded.lazy.compactMap(\.label.nonEmpty).first { entry.label = name }
             for old in superseded { inherit(old, into: &entry) }
         }
-        // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place.
+        // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place,
+        // and its name unless it was given one.
         if let old = removeTwin(of: response.package.id, besides: entry.linkID, client) {
             inherit(old, into: &entry)
+            if entry.label.isEmpty { entry.label = old.label }
             // The parcel being replaced came back unchanged: only its link is new.
             if old.parcel.id == id {
                 entry.label = old.label

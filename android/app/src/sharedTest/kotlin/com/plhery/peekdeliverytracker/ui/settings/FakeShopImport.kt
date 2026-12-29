@@ -116,7 +116,7 @@ object ShopImportFixtures {
  * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, whether a masked page
  * is still all masked as [masked] says, asked each time in turn, what [sharing] gives where it is asked for a share
  * link, and the shop's answer to it as [shared] gives it. An address in [unfinished] comes and never loads to its end, and
- * one in [failures] fails as they say. Without [shop], the reader answers [reading] wherever it is
+ * one in [failures] fails as they say, on the pages [refuses] says, by their place among those made. Without [shop], the reader answers [reading] wherever it is
  * asked, as on the sign-in frame's page: by default the orders of a reader signed in, so a frame told it is at the
  * orders connects.
  */
@@ -131,10 +131,12 @@ class FakeShopWebPages : ShopWebPages {
     var shared: ((String) -> String?)? = null
     var unfinished: Set<String> = emptySet()
     var failures: Map<String, ShopReadFailure> = emptyMap()
+    var refuses: (Int) -> Boolean = { true }
 
     override fun page(context: Context, profile: String, computer: Boolean, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared, computer, failures) { reading }
+        val fails = if (refuses(made.size + 1)) failures else emptyMap()
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared, computer, fails) { reading }
             .also { it.unfinished = unfinished }.also { made += it }
     }
 

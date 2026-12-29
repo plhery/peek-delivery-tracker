@@ -980,6 +980,49 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(ShopReading.numbering(all, kept: [:]).isEmpty)
     }
 
+    /// A package in Peek already takes the place of the order kept for it, after a new one of the order; where only the
+    /// order's own line was kept, once none of its other packages waits for its number or for its Track page to be read.
+    func testAPackageInPeekAlreadyTakesTheKeptOrdersPlace() throws {
+        let id = UUID()
+        let whole = ShopReading.orderKey("402-0000000-0000001")
+        let (kettle, filters) = ("402-0000000-0000001/SynthShip01/0", "402-0000000-0000001/SynthShip02/0")
+        let both: Set<String> = ["TBA312345678901", "1Z999AA10123456784"]
+        func numbered(_ kept: String, inPeek: Set<String>, readings: [String: ShopReaderParcel]? = nil,
+                      added: [String: ShopImport] = [:], joins: Set<String>? = nil) -> [String] {
+            let list = ShopReading.pickList(orders, readings: readings ?? read, inPeek: inPeek, shop: "Amazon", added: added)
+            return ShopReading.numbering(list, kept: [kept: id]) { pick, _ in
+                added[pick.key]?.order == nil ? (joins ?? [kettle, filters]).contains(pick.key) : nil
+            }.map(\.pick.key)
+        }
+        XCTAssertEqual(numbered(kettle, inPeek: both), [kettle])
+        XCTAssertEqual(numbered(filters, inPeek: both), [filters])
+        XCTAssertEqual(numbered(whole, inPeek: both), [kettle])
+        XCTAssertEqual(numbered(whole, inPeek: ["TBA312345678901"]), [filters])
+
+        // The filters' package without a number yet, kept as an order or not, or its Track page not read this time.
+        var waiting = read
+        waiting[filters]?.number = nil
+        waiting[filters]?.stage = "ordered"
+        XCTAssertEqual(numbered(whole, inPeek: both, readings: waiting), [])
+        XCTAssertEqual(numbered(whole, inPeek: both, readings: waiting, added: [filters: ShopImport(order: UUID())]), [])
+        XCTAssertEqual(numbered(kettle, inPeek: both, readings: waiting), [kettle])
+        waiting[filters] = nil
+        XCTAssertEqual(numbered(whole, inPeek: both, readings: waiting), [])
+
+        // A parcel in Peek takes the order's place whether or not this read saw its number, and where the first one can't
+        // take it, the next does.
+        var unread = read
+        unread[kettle] = nil
+        let here = [kettle: ShopImport(parcel: UUID())]
+        XCTAssertEqual(numbered(kettle, inPeek: [], readings: unread, added: here), [kettle])
+        XCTAssertEqual(numbered(whole, inPeek: ["1Z999AA10123456784"], readings: unread, added: here), [kettle])
+        XCTAssertEqual(numbered(whole, inPeek: both, joins: [filters]), [filters])
+        XCTAssertEqual(numbered(whole, inPeek: both, joins: []), [])
+        XCTAssertEqual(numbered(kettle, inPeek: both, joins: [filters]), [])
+        // The first one, a parcel all the same, isn't waited for either where this read didn't see its number.
+        XCTAssertEqual(numbered(whole, inPeek: ["1Z999AA10123456784"], readings: unread, added: here, joins: [filters]), [filters])
+    }
+
     /// A read adds by itself the lines on their way or not shipped yet that the reader was never shown: not the
     /// delivered kettle, a package in Peek already, nor the e-book with nothing to track; not a line the reader was
     /// shown, nor the packages of an order whose own line was shown before it shipped.

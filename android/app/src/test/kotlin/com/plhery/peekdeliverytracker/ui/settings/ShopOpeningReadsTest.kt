@@ -25,6 +25,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeVerificationFailed
 import com.plhery.peekdeliverytracker.core.OrdersOwner
+import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopImports
@@ -35,6 +36,8 @@ import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.isDelivered
@@ -905,6 +908,49 @@ class ShopOpeningReadsTest {
         assertTrue(counted("shop-import-found-shown").isEmpty())
         assertTrue(counted("shop-import-added-shown").isEmpty())
     }
+
+    /**
+     * Orders the shop refuses (403) on opening are its check, which waits for the reader: the site says so in Settings
+     * and isn't read again by itself, and nothing opens over what they are doing.
+     */
+    @Test
+    fun ordersRefusedOnOpeningWaitForTheReader() {
+        open {
+            shopPages.shop = { null }
+            shopPages.failures = mapOf(ORDERS to refusal)
+        }
+        assertEquals(1, source.shopPages.made.size)
+        assertEquals(listOf(ShopReadResultRequestOutcome.Check to null), source.shopImportFake.reports.map { it.outcome to it.failure })
+        assertEquals(ShopConnection.State.Check, ShopConnections(defaults).connections(account).single().state)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertFalse(exists(SHOP_READ))
+        assertTrue(counted("shop-import-check-shown").isEmpty())
+    }
+
+    /**
+     * With the app closed no page can show: orders refused there are a read that failed, which tells the reader nothing
+     * and leaves the site connected, so that it is read again as the app opens.
+     */
+    @Test
+    fun ordersRefusedWithTheAppClosedAreReadAgainOnOpening() {
+        closed(ago = Duration.ofHours(25)) {
+            shopPages.shop = { null }
+            shopPages.failures = mapOf(ORDERS to refusal)
+        }
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(listOf(ShopReadResultRequestOutcome.Failed to refusal), source.shopImportFake.reports.map { it.outcome to it.failure })
+        assertEquals(ShopConnection.State.Connected, ShopConnections(defaults).connections(account).single().state)
+        assertNull(notification())
+
+        val pages = FakeShop.pages()
+        source.shopPages.failures = emptyMap()
+        source.shopPages.shop = { pages[it] }
+        show()
+        assertEquals(ShopReadResultRequestOutcome.Read, source.shopImportFake.reports.last().outcome)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+    }
+
+    private val refusal = ShopReadFailure(ShopReadFailureReason.Http, status = 403)
 
     @Test
     fun aSiteReadLatelyIsNotRead() {

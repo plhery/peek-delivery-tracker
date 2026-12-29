@@ -3,6 +3,8 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import java.net.URI
 import java.time.Instant
@@ -63,6 +65,12 @@ fun ShopImportRules.ordersUrl(site: ShopImportSite): String? {
     return "https://$host$orders"
 }
 
+/**
+ * Whether the shop refused the page (HTTP 403): the reader's orders answered so are the shop's own check, at the orders'
+ * address and not at one the rules know as a check (Shein), which only the reader passes, on the shop's own page.
+ */
+val ShopReadFailure.isRefusal: Boolean get() = reason == ShopReadFailureReason.Http && status == HTTP_FORBIDDEN
+
 /** [url] where it is https on one of [site]'s hosts, at https' own port. */
 private fun siteAddress(site: ShopImportSite, url: String): URI? {
     val address = try {
@@ -90,6 +98,7 @@ private fun under(path: String, prefix: String): Boolean =
     prefix.isNotEmpty() && (path == prefix || path.startsWith(if (prefix.endsWith("/")) prefix else "$prefix/"))
 
 private const val HTTPS_PORT = 443
+private const val HTTP_FORBIDDEN = 403
 
 /**
  * The web view data of [account]'s sign-in to [site]: a WebView profile of its own, so that nothing of it is shared with

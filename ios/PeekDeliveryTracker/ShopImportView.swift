@@ -170,12 +170,12 @@ struct ShopImportPage: View {
     }
 
     /// Reads `site` of `rules`' shop in the sheet, with the rules as the server serves them; answers false where it
-    /// serves none.
+    /// serves none. `checked`: the reader has just answered the shop's check for it, which isn't shown again at once.
     @discardableResult
-    private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite) -> Bool {
+    private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite, checked: Bool = false) -> Bool {
         guard let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else { return false }
         cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
-                               sendsPages: parcels.sendsShopPages))
+                               sendsPages: parcels.sendsShopPages, asksCheck: !checked))
         return true
     }
 
@@ -344,14 +344,14 @@ struct ShopImportPage: View {
             rules: rules, site: site, account: account, checking: checking, script: script,
             count: { DeliveryAnalytics.shared.action($0, reason: name) },
             open: { openURL($0) },
-            connected: { [connections, account, localizer] in
+            connected: { [connections, account, localizer] checked in
                 connections.connected(account, shop: rules.shop, site: name)
                 DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
                 Haptics.success()
                 reload()
                 if adding { offering = rules.shop }
                 AccessibilityNotification.Announcement(localizer.text("shopImport.connected")).post()
-                if !startRead(rules, site) { cover = nil }
+                if !startRead(rules, site, checked: checked) { cover = nil }
             }
         ))
     }

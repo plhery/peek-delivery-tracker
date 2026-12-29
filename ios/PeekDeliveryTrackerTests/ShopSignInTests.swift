@@ -294,6 +294,7 @@ final class ShopSignInTests: XCTestCase {
         /// What the shop reader answers, in turn, the last one again once they run out; how often it was asked.
         var answers: [String?] = []
         var reads = 0
+        var failure: ShopReadFailure?
         func load(_ url: URL) { loads.append(url) }
         func reload() { reloads += 1 }
         func evaluate(_ script: String) async -> String? {
@@ -309,7 +310,7 @@ final class ShopSignInTests: XCTestCase {
 
     private func readingFrame(patience: Duration = .seconds(30)) -> ShopFrame {
         ShopFrame(rules: amazon, site: fr, account: one, script: "reader", patience: patience, count: { _ in },
-                  open: { _ in }, connected: { [unowned self] in connected += 1 })
+                  open: { _ in }, connected: { [unowned self] in connected += 1; checked = $0 })
     }
 
     private func waitUntil(_ done: () -> Bool, within: Duration = .seconds(10)) async throws {
@@ -322,10 +323,12 @@ final class ShopSignInTests: XCTestCase {
     private var counted: [String] = []
     private var opened: [URL] = []
     private var connected = 0
+    /// Whether the reader answered the shop's check in the frame, as it connected.
+    private var checked: Bool?
 
-    private func frame() -> ShopFrame {
-        ShopFrame(rules: amazon, site: fr, account: one, count: { [unowned self] in counted.append($0) },
-                  open: { [unowned self] in opened.append($0) }, connected: { [unowned self] in connected += 1 })
+    private func frame(checking: Bool = false) -> ShopFrame {
+        ShopFrame(rules: amazon, site: fr, account: one, checking: checking, count: { [unowned self] in counted.append($0) },
+                  open: { [unowned self] in opened.append($0) }, connected: { [unowned self] in connected += 1; checked = $0 })
     }
 
     func testTheFrameOpensTheSitesOrdersInItsOwnDataStore() {
@@ -354,6 +357,38 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connected, 1)
         XCTAssertTrue(frame.signedIn)
         XCTAssertEqual(counted, ["shop-import-check-shown"])
+    }
+
+    /// Orders the shop refuses (403) show its check at their own address: it counts once, as a check, and the orders
+    /// connect once the reader passed it, saying so. Another error isn't one, nor a sign-in answered so.
+    func testOrdersTheShopRefusesCountAsItsCheck() {
+        let frame = frame()
+        let page = FakePage()
+        frame.page = page
+        page.failure = ShopReadFailure(reason: .http, status: 503)
+        frame.at(orders, error: true)
+        XCTAssertEqual(counted, [])
+        page.failure = ShopReadFailure(reason: .http, status: 403)
+        frame.at(URL(string: "https://www.amazon.fr/ap/signin")!, error: true)
+        XCTAssertEqual(counted, [])
+        frame.at(orders, error: true)
+        frame.at(orders, error: true)
+        XCTAssertEqual(counted, ["shop-import-check-shown"])
+        XCTAssertEqual(connected, 0)
+        page.failure = nil
+        frame.at(orders, error: false)
+        XCTAssertEqual(connected, 1)
+        XCTAssertEqual(checked, true)
+        XCTAssertEqual(counted, ["shop-import-check-shown"])
+
+        let plain = self.frame()
+        plain.at(orders, error: false)
+        XCTAssertEqual(connected, 2)
+        XCTAssertEqual(checked, false)
+        // Opened for the check a read ran into, it was answered even where the shop shows the orders at once.
+        self.frame(checking: true).at(orders, error: false)
+        XCTAssertEqual(connected, 3)
+        XCTAssertEqual(checked, true)
     }
 
     /// A sign-in that lands on the orders in a language other than the site's own connects it.
@@ -427,7 +462,7 @@ final class ShopSignInTests: XCTestCase {
         let site = try XCTUnwrap(rules.sites.first { $0.site == "temu.com" })
         let script = ShopReading.script(source: try XCTUnwrap(ShopReading.reader), rules: Self.temu, site: site.site)
         let frame = ShopFrame(rules: rules, site: site, account: two, script: script, count: { _ in }, open: { _ in },
-                              connected: { [unowned self] in connected += 1 })
+                              connected: { [unowned self] in connected += 1; checked = $0 })
         let page = WebKitShopPage(owner: frame)
         frame.page = page
         let start = try XCTUnwrap(frame.start)
@@ -526,7 +561,7 @@ final class ShopSignInTests: XCTestCase {
         var local = fr
         local.hosts = ["localhost"]
         let frame = ShopFrame(rules: amazon, site: local, account: two, count: { _ in },
-                              open: { _ in }, connected: { [unowned self] in connected += 1 })
+                              open: { _ in }, connected: { [unowned self] in connected += 1; checked = $0 })
         let page = WebKitShopPage(owner: frame)
         frame.page = page
         await startWebKit(on: page)
@@ -580,7 +615,7 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(aliexpress.computer, true)
         XCTAssertNil(amazon.computer)
         let site = try XCTUnwrap(aliexpress.sites.first)
-        let frame = ShopFrame(rules: aliexpress, site: site, account: one, count: { _ in }, open: { _ in }, connected: {})
+        let frame = ShopFrame(rules: aliexpress, site: site, account: one, count: { _ in }, open: { _ in }, connected: { _ in })
         for asPhone in [true, false] {
             let page = WebKitShopPage(owner: frame, asPhone: asPhone)
             XCTAssertEqual(page.web.customUserAgent, ShopWebLook.computerUserAgent)

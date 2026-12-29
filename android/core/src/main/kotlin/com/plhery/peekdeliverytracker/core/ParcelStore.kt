@@ -1071,7 +1071,7 @@ class ParcelStore(
     /**
      * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
      * `order`: the order the number is for, which the parcel takes the place of ([ParcelOrdersStore]): the account's,
-     * through the service; a guest's on this phone, whose name and shop the parcel takes, and its note where it has none.
+     * through the service; a guest's on this phone, whose name, shop and note the parcel takes ([numbered]).
      * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
      * `asTyped`: an ID no carrier's rule recognises ([CarrierCatalog.readTrackingInput]) goes as typed, trimmed, its case
      * kept, as the web sends every number: the server reads its case.
@@ -1118,9 +1118,10 @@ class ParcelStore(
         } else if (isGuest) {
             val taken = order?.let { orders?.onDevice(it) }
             var added = try {
-                device.add(request)
+                // An order names its parcel once it is found ([numbered]): one the lookup took the place of leaves it its name.
+                device.add(if (taken == null) request else request.copy(label = null))
             } catch (error: DeliveryApiError.DuplicateTracking) {
-                // An order's number this phone follows already: that parcel takes the order's place, as a lookup's would.
+                // An order's number this phone follows already: that parcel takes the order's place.
                 if (taken == null) {
                     if (shopSite == null) countFailure("parcel-lookup", AddFailure.of(error).word)
                     throw error
@@ -1138,6 +1139,11 @@ class ParcelStore(
             if (shopSite == null && taken == null) analytics("parcel-lookup", DeliveryAnalytics.Outcome.Success)
             session.checkGeneration(generation)
             if (taken != null) {
+                // Two notes that don't fit in one keep the order.
+                if (!takesNote(added, taken)) {
+                    parcels = deviceList()
+                    throw DeliveryApiError.DuplicateTracking(added.id)
+                }
                 added = numbered(added, taken)
             } else if (shopSite != null) {
                 // Imported from the guest's shop account: the parcel names its shop, as an order's number gives it its
@@ -1230,24 +1236,63 @@ class ParcelStore(
     }
 
     /**
-     * The parcel a guest's order's number led to takes the order's name and shop, as the service gives an account's
-     * parcel its order's, and its note when it has none and is this phone's own; the order goes.
+     * Whether [parcel] can take the place of [order], whose package it is ([join]): it is still in Peek, a guest's copy is
+     * still updated, and their notes fit in one.
+     */
+    fun joins(parcel: Parcel, order: ParcelOrder): Boolean {
+        val held = (if (isGuest) device.list() else parcels).firstOrNull { it.id == parcel.id } ?: return false
+        return !(isGuest && device.isFrozen(held.id)) && takesNote(held, order)
+    }
+
+    /**
+     * Gives [order] the parcel its package is already ([parcel]), which the reader follows: the parcel takes the order's
+     * place where it can ([joins]). A guest's does so on this phone, without a lookup; an account's through the service,
+     * told all the parcel is followed by, as a number given on [shopSite].
+     */
+    suspend fun join(parcel: Parcel, order: ParcelOrder, shopSite: String): Parcel {
+        val taken = if (isGuest) orders?.onDevice(order.id) else order
+        if (taken == null || !joins(parcel, taken)) throw DeliveryApiError.DuplicateTracking(parcel.id)
+        if (!isGuest) {
+            return add(
+                parcel.trackingNumber, "", parcel.carrier, parcel.trackingUrl, parcel.dpdPostcode, phoneDigits = parcel.phoneDigits,
+                order = taken.id, asTyped = true, shopSite = shopSite,
+            )
+        }
+        val held = device.list().firstOrNull { it.id == parcel.id } ?: throw DeliveryApiError.DuplicateTracking(parcel.id)
+        val joined = numbered(held, taken)
+        parcels = deviceList()
+        return joined
+    }
+
+    /** Whether [parcel] can keep what [order]'s note says beside its own: always where the order has none. */
+    private fun takesNote(parcel: Parcel, order: ParcelOrder): Boolean {
+        val note = order.note?.nonEmpty ?: return true
+        return (!isGuest || device.takesNote(parcel.id)) && ParcelNotes.joined(parcel.note, note) != null
+    }
+
+    /**
+     * The parcel a guest's order's number led to takes the order's name and shop where it has none, as one this phone
+     * followed already may, and its note, below its own, when it is this phone's own, as an account's does on the
+     * service; the order goes.
      */
     private suspend fun numbered(parcel: Parcel, order: ParcelOrder): Parcel {
-        var taken = try {
-            device.rename(parcel.id, order.label)
-        } catch (_: Exception) {
-            parcel
+        var taken = parcel
+        if (parcel.label.isBlank()) {
+            taken = try {
+                device.rename(parcel.id, order.label)
+            } catch (_: Exception) {
+                taken
+            }
         }
-        order.fromShop?.let { shop ->
+        order.fromShop?.takeIf { parcel.fromShop == null }?.let { shop ->
             taken = try {
                 device.setShop(parcel.id, shop.name)
             } catch (_: Exception) {
                 taken
             }
         }
-        val note = order.note
-        if (note != null && taken.note?.nonEmpty == null && device.takesNote(parcel.id)) {
+        val note = order.note?.nonEmpty?.let { ParcelNotes.joined(taken.note, it) }
+        if (note != null && note != taken.note && device.takesNote(parcel.id)) {
             taken = try {
                 device.setNote(parcel.id, note)
             } catch (_: Exception) {

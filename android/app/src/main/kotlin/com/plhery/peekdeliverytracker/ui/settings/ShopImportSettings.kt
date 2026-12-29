@@ -168,15 +168,16 @@ internal fun ShopImportPages(
     var reading by remember(account) { mutableStateOf<ShopRead?>(null) }
     // The sites Read now reads after the one under way, of the same shop.
     val queue = remember(account) { mutableStateListOf<ShopImportSite>() }
-    val make = { rules: ShopImportRules, site: ShopImportSite ->
+    // [checked]: the reader has just answered the shop's check for it.
+    val make = { rules: ShopImportRules, site: ShopImportSite, checked: Boolean ->
         source.shopImport.served(account, rules.shop)?.let { served ->
-            ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
+            ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace, checked = checked)
         }
     }
-    val read = { rules: ShopImportRules, sites: List<ShopImportSite> ->
+    val read = { rules: ShopImportRules, sites: List<ShopImportSite>, checked: Boolean ->
         queue.clear()
         queue.addAll(sites.drop(1))
-        reading = sites.firstOrNull()?.let { make(rules, it) }
+        reading = sites.firstOrNull()?.let { make(rules, it, checked) }
         if (reading == null) queue.clear()
     }
     // A site's row: the list its last read found on this device, shown again against what Peek holds now; a site with
@@ -186,12 +187,12 @@ internal fun ShopImportPages(
         queue.clear()
         val kept = source.shopImports.kept(account, site.site)
         val misses = kept?.misses(source.shopLinesLeft(account, site.site).gone.keys, rules.name) == true
-        val shown = kept?.takeIf { !misses }?.let { make(rules, site) }?.also { it.show(kept, source) }
-        if (shown == null || shown.state == ShopReadState.Nothing) read(rules, listOf(site)) else reading = shown
+        val shown = kept?.takeIf { !misses }?.let { make(rules, site, false) }?.also { it.show(kept, source) }
+        if (shown == null || shown.state == ShopReadState.Nothing) read(rules, listOf(site), false) else reading = shown
     }
     val next = {
         val going = reading
-        reading = if (going != null && queue.isNotEmpty()) make(going.rules, queue.removeAt(0)) else null
+        reading = if (going != null && queue.isNotEmpty()) make(going.rules, queue.removeAt(0), false) else null
         if (reading == null) queue.clear()
     }
     // Signed in again, a site keeps its background reading as it was; one added takes the shop's.
@@ -223,9 +224,9 @@ internal fun ShopImportPages(
     // The shop whose site a sign-in just connected for the first time: once its read is over, its other open sites are
     // offered while one isn't connected, so several sites' sign-ins follow one another.
     var offerSites by rememberSaveable(account) { mutableStateOf<String?>(null) }
-    val frame = shopFrame(state, account, offer, nav, signIn) { rules, site, added ->
+    val frame = shopFrame(state, account, offer, nav, signIn) { rules, site, added, checked ->
         if (added) offerSites = rules.shop
-        read(rules, listOf(site))
+        read(rules, listOf(site), checked)
     }
     LaunchedEffect(offerSites, reading, signIn.asked, page, connections) {
         val shop = offerSites ?: return@LaunchedEffect
@@ -305,7 +306,7 @@ internal fun ShopImportPages(
                         onOpen = { site -> openSite(shown.rules, site) },
                         onRead = { sites, all ->
                             source.action("shop-import-read-now", reason = if (all) shown.rules.shop else sites.firstOrNull()?.site)
-                            read(shown.rules, sites)
+                            read(shown.rules, sites, false)
                         },
                         onSignIn = { trouble ->
                             source.action("shop-import-sign-in-again", reason = trouble.site)
@@ -355,7 +356,7 @@ internal fun ShopImportPages(
     }
     ShopSignInCover(frame, source.shopPages, onClose = signIn::close)
     ShopReading(
-        state, account, reading, again = { rules, site -> reading = make(rules, site) },
+        state, account, reading, again = { rules, site -> reading = make(rules, site, false) },
         hasNext = { queue.isNotEmpty() },
         signInAgain = { going, checking ->
             queue.clear()
@@ -504,7 +505,8 @@ private fun ShopReading(
  * sign-in ends where it no longer does. The orders reached connect the site on this device, by account, with whether
  * Peek may read it while the app is closed; it counts once ("shop-import-connected", by site), the frame closes, the
  * sites to add go back to the shop's screen, which the page to connect becomes, TalkBack hears "Connected", and the
- * site is read ([read], with whether the site wasn't connected on this device before).
+ * site is read ([read], with whether the site wasn't connected on this device before, and whether the reader answered its
+ * check in the frame).
  */
 @Composable
 private fun shopFrame(
@@ -513,7 +515,7 @@ private fun shopFrame(
     offer: ShopImportResponse?,
     nav: SettingsNav,
     signIn: ShopSignIn,
-    read: (ShopImportRules, ShopImportSite, added: Boolean) -> Unit,
+    read: (ShopImportRules, ShopImportSite, added: Boolean, checked: Boolean) -> Unit,
 ): ShopFrame? {
     val source = state.source
     val localizer = LocalLocalizer.current
@@ -532,7 +534,7 @@ private fun shopFrame(
             scope = scope,
             count = { source.action(it, reason = site.site) },
             open = { links.openUri(it) },
-            connected = {
+            connected = { checked ->
                 val added = source.shopConnections.connections(account).none { it.site == site.site }
                 source.shopConnections.connected(account, rules.shop, site.site, ask.background)
                 source.action("shop-import-connected", reason = site.site)
@@ -540,7 +542,7 @@ private fun shopFrame(
                 state.announce(localizer.text("shopImport.connected"))
                 signIn.close()
                 nav.addSite.value = false
-                read(rules, site, added)
+                read(rules, site, added, checked)
             },
         )
     }

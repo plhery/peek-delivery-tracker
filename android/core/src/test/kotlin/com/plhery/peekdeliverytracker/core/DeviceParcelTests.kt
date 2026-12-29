@@ -84,6 +84,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -2922,7 +2923,7 @@ class DeviceParcelTests {
     /**
      * ParcelStoreTests.swift's guest orders: the number added to an order a guest keeps here becomes a parcel with the
      * order's name and note, and the order goes, counted once. A number this phone follows already takes the order's
-     * place, keeping the note it has; one it can't find keeps the order. Forget all takes the orders left.
+     * place, keeping its own name; one it can't find keeps the order. Forget all takes the orders left.
      */
     @Test
     fun aGuestsOrderGivesItsNumberItsNameAndNoteAndForgetAllTakesTheRest() = runTest {
@@ -2948,10 +2949,10 @@ class DeviceParcelTests {
         assertEquals(listOf(lampOrder), DeviceOrders(defaults).load())
         assertEquals(listOf("order-number success"), counted)
 
-        // The same number for the lamp: the parcel followed already takes its name, and keeps its note.
+        // The same number for the lamp: the parcel followed already takes its place, and keeps its own name and note.
         val again = store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = lampOrder.id)
         assertEquals(added.id, again.id)
-        assertEquals("Desk lamp", again.label)
+        assertEquals("Running shoes", again.label)
         assertEquals("Size 42", again.note)
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
         assertEquals(listOf("order-number success", "order-number success"), counted)
@@ -2970,6 +2971,186 @@ class DeviceParcelTests {
         assertEquals(emptyList<ParcelOrder>(), orders.deviceFlow.value)
         // None of it reached the account's orders.
         assertEquals(emptyList<String>(), account.requests)
+    }
+
+    /**
+     * As the service joins an account's: the parcel a guest's order's number led to, followed here already, keeps its own
+     * name and shop, and the order's note goes below its own. Two notes too long for one keep the order, untouched.
+     */
+    @Test
+    fun aParcelFollowedAlreadyTakesAGuestsOrdersPlaceAndLosesNothing() = runTest {
+        val defaults = MemoryDefaults()
+        val amazon = FromShop(ShopId.Amazon, "Amazon")
+        val lamp = lampOrder.copy(note = "Nordic store", fromShop = FromShop(name = "Nordic Lamps"))
+        val long = ParcelOrder(UUID(0, 3), "Tent", "x".repeat(ParcelNotes.MAX_LENGTH), "2026-10-28T11:00:00.000Z")
+        DeviceOrders(defaults).save(listOf(shoesOrder.copy(fromShop = amazon), lamp, long))
+        val orders = ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults))
+        val found = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(UUID.randomUUID()))
+        val transport = RecordingTransport { jsonResponse(404) }
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device(client(Calls(), lookup = found), Memory(), backgroundScope),
+            deviceNotifications = quietNotifications(), orders = orders,
+        )
+        suspend fun number(order: ParcelOrder) =
+            store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = order.id)
+        number(shoesOrder)
+
+        val joined = number(lamp)
+        assertEquals("Running shoes", joined.label)
+        assertEquals("Size 42\n\nNordic store", joined.note)
+        assertEquals(amazon, joined.fromShop)
+        assertEquals(listOf(joined), store.parcels)
+        assertEquals(listOf(long), DeviceOrders(defaults).load())
+
+        assertThrows { number(long) }
+        assertEquals(listOf(long), DeviceOrders(defaults).load())
+        assertEquals("Size 42\n\nNordic store", store.parcels.single().note)
+    }
+
+    /**
+     * So does the new lookup of a parcel followed here, whose copy was no longer updated or had another number: its name,
+     * shop and note come first.
+     */
+    @Test
+    fun aLookupInPlaceOfAFrozenCopyLosesNothingOfAGuestsOrder() = runTest {
+        val defaults = MemoryDefaults()
+        val lamp = lampOrder.copy(note = "Nordic store", fromShop = FromShop(name = "Nordic Lamps"))
+        val long = ParcelOrder(UUID(0, 3), "Tent", "x".repeat(ParcelNotes.MAX_LENGTH), "2026-10-28T11:00:00.000Z")
+        DeviceOrders(defaults).save(listOf(lamp, long))
+        val old = UUID.randomUUID()
+        val new = UUID.randomUUID()
+        val copy = parcel("22222222222B", "Lamp", old, pkg = pkg(old, number = "TESTPARCEL123789")).copy(frozen = "2026-11-01T08:00:00Z")
+        val noted = copy.copy(note = "Ring twice", shop = "Amazon")
+        // The same parcel, followed under another number.
+        val twin = parcel("22222222222B", "Lamp", new, pkg = pkg(new, number = "TESTPARCEL987321"))
+        val storage = Memory()
+        fun follow(parcel: DeviceParcel) {
+            storage.parcels = listOf(parcel)
+            storage.keys = mapOf("22222222222B" to key)
+            DeviceOrders(defaults).save(listOf(lamp, long))
+        }
+        follow(noted)
+        val transport = RecordingTransport { jsonResponse(404) }
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        fun store(orders: ParcelOrdersStore): ParcelStore {
+            val found = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(new, number = "TESTPARCEL123789"))
+            return testParcelStore(
+                postcodeConfiguration, session, transport, backgroundScope, device = device(client(Calls(), lookup = found), storage, backgroundScope),
+                deviceNotifications = quietNotifications(), orders = orders,
+            )
+        }
+        // Under the order's name, as Add starts from it.
+        suspend fun ParcelStore.number(order: ParcelOrder) =
+            add(trackingNumber = "TESTPARCEL123789", label = order.label, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = order.id)
+
+        // No room for its note beside the copy's: the order stays, and the parcel is updated again.
+        val full = store(ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults)))
+        assertThrows { full.number(long) }
+        assertEquals(listOf(lamp, long), DeviceOrders(defaults).load())
+        assertEquals("Ring twice", full.parcels.single().note)
+        assertTrue(full.parcels.single().id != old)
+
+        follow(noted)
+        val joined = store(ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults))).number(lamp)
+        assertEquals("Lamp", joined.label)
+        assertEquals("Ring twice\n\nNordic store", joined.note)
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), joined.fromShop)
+        assertEquals(listOf(long), DeviceOrders(defaults).load())
+
+        for (place in listOf(copy, twin)) {
+            follow(place)
+            val named = store(ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults)))
+            named.number(lamp)
+            assertEquals(listOf("Lamp" to "Nordic store"), named.parcels.map { it.label to it.note })
+            assertEquals("Nordic Lamps", named.parcels.single().fromShop?.name)
+            assertEquals(listOf(long), DeviceOrders(defaults).load())
+        }
+    }
+
+    /**
+     * The order whose package a guest's parcel is already gives it its place on this phone, asking nothing of the service:
+     * the parcel keeps its name, and takes the order's shop and note. A copy no longer updated can't take one, nor a
+     * parcel gone meanwhile, nor someone else's, which keeps no note here, where the order has one: the order stays.
+     */
+    @Test
+    fun aGuestsParcelTakesAnOrdersPlaceWithoutALookup() = runTest {
+        val defaults = MemoryDefaults()
+        val shoes = shoesOrder.copy(fromShop = FromShop(ShopId.Amazon, "Amazon"))
+        val tent = ParcelOrder(UUID(0, 3), "Tent", "Green", "2026-10-28T11:00:00.000Z")
+        DeviceOrders(defaults).save(listOf(shoes, lampOrder, tent))
+        val calls = Calls()
+        val storage = Memory()
+        val mine = UUID.randomUUID()
+        val frozen = UUID.randomUUID()
+        val theirs = UUID.randomUUID()
+        storage.parcels = listOf(
+            parcel("22222222222A", "Trainers", mine),
+            parcel("22222222222B", "Lamp", frozen, pkg = pkg(frozen, number = "TESTPARCEL999999")).copy(frozen = "2026-11-01T08:00:00Z"),
+            parcel("33333333333A", "Ana's tent", theirs, pkg = pkg(theirs, number = "TESTPARCEL555555")).copy(viewer = true),
+        )
+        val transport = RecordingTransport { jsonResponse(404) }
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val counted = mutableListOf<String>()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device(client(calls), storage, backgroundScope),
+            deviceNotifications = quietNotifications(),
+            orders = ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults), analytics = { event, outcome -> counted += listOfNotNull(event, outcome?.rawValue).joinToString(" ") }),
+        )
+
+        val joined = store.join(ParcelLogicTestFixtures.makeParcel(id = mine), shoes, "amazon.fr")
+        assertEquals(mine, joined.id)
+        assertEquals("Trainers", joined.label)
+        assertEquals("Size 42", joined.note)
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), joined.fromShop)
+        assertEquals("Size 42", store.parcels.first { it.id == mine }.note)
+        assertEquals(listOf(lampOrder, tent), DeviceOrders(defaults).load())
+        assertEquals(listOf("order-number success"), counted)
+
+        assertTrue(store.joins(ParcelLogicTestFixtures.makeParcel(id = theirs), lampOrder))
+        for ((id, order) in listOf(frozen to lampOrder, UUID.randomUUID() to lampOrder, theirs to tent)) {
+            assertFalse(store.joins(ParcelLogicTestFixtures.makeParcel(id = id), order))
+            assertThrows { store.join(ParcelLogicTestFixtures.makeParcel(id = id), order, "amazon.fr") }
+        }
+        assertEquals(listOf(lampOrder, tent), DeviceOrders(defaults).load())
+        assertEquals(emptyList<String>(), calls.all)
+        assertEquals(emptyList<HttpRequest>(), transport.requests)
+    }
+
+    /**
+     * An account's goes through the service, told the number, carrier, link and postcode its parcel is followed by; one no
+     * longer in Peek, deleted meanwhile, isn't brought back.
+     */
+    @Test
+    fun anAccountsParcelTakesAnOrdersPlaceThroughTheService() = runTest {
+        val mine = ParcelLogicTestFixtures.makeParcel().copy(trackingUrl = "https://example.com/follow/synthetic", dpdPostcode = "75001")
+        val answer = ApiJson.encodeToString(CreatePackageResponse.serializer(), CreatePackageResponse(jobIds = emptyList(), parcel = mine))
+        val phone = signingIn(emptyList(), AccountRoom(0), backgroundScope, adds = { jsonResponse(201, answer) })
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope, ParcelOrdersStore(AccountOrders(), DeviceOrders(phone.defaults)))
+        session.verifyCode(email = "test@example.com", code = "123456")
+
+        assertThrows { store.join(mine, shoesOrder, "amazon.fr") }
+        assertTrue(phone.transport.requests.none { it.addsANumber })
+
+        store.add(mine.trackingNumber, mine.label, mine.carrier, null, null)
+        val joined = store.join(mine, shoesOrder, "amazon.fr")
+        assertEquals(mine.id, joined.id)
+        val sent = phone.transport.requests.last { it.addsANumber }
+        assertEquals("/api/orders/${shoesOrder.id}/number", sent.path)
+        val body = ApiJson.parseToJsonElement(sent.body!!.decodeToString()).jsonObject
+        fun said(key: String) = body[key]?.jsonPrimitive?.contentOrNull
+        assertEquals(mine.trackingNumber, said("trackingNumber"))
+        assertEquals(mine.carrier.rawValue, said("carrier"))
+        assertEquals("", said("label").orEmpty())
+        assertEquals(mine.trackingUrl, said("trackingUrl"))
+        assertEquals(mine.dpdPostcode, said("dpdPostcode"))
+        assertEquals("amazon.fr", said("shopSite"))
+        session.forceSignOut()
     }
 
     /**

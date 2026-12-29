@@ -126,11 +126,11 @@ final class ShopReadTests: XCTestCase {
 
     private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), slow: Duration = ShopReading.slowPage,
                       served: String = ShopReadTests.served,
-                      imports: ShopImports? = nil, now: @escaping () -> Date = Date.init) -> ShopRead {
+                      imports: ShopImports? = nil, asksCheck: Bool = true, now: @escaping () -> Date = Date.init) -> ShopRead {
         let rules = Self.rules(served)
         let site = rules.sites.first { $0.site == "amazon.fr" }!
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: "(function () { return {}; })",
-                            imports: imports, pageTimeout: timeout, slowPage: slow, now: now)
+                            imports: imports, pageTimeout: timeout, slowPage: slow, asksCheck: asksCheck, now: now)
         (page as? AnswerPage)?.owner = read
         read.page = page
         return read
@@ -149,6 +149,9 @@ final class ShopReadTests: XCTestCase {
     private final class Added {
         var parcels: [(number: String, label: String, site: String, order: UUID?, url: String?, delivered: Bool, parcel: Parcel)] = []
         var orders: [ParcelOrder] = []
+        /// The orders given a parcel in Peek already, with the shop's site; the parcels that can take no order's place.
+        var joins: [(parcel: Parcel, order: UUID, site: String)] = []
+        var refused: Set<UUID> = []
         var orderDetails: [ShopOrderDetails] = []
         var readings: [(UUID, ShopReadingRequest)] = []
         var numbered: [String] = []
@@ -186,6 +189,11 @@ final class ShopReadTests: XCTestCase {
                                         syncStatus: unsupported.contains(number) ? .unsupported : .pending,
                                         notificationsMuted: false)
                     parcels.append((number, label, site, order, url, delivered, parcel))
+                    return parcel
+                },
+                joins: { [self] parcel, _ in !refused.contains(parcel.id) },
+                join: { [self] parcel, order, site in
+                    joins.append((parcel, order.id, site))
                     return parcel
                 },
                 keepOrder: { [self] label, details in
@@ -560,18 +568,40 @@ final class ShopReadTests: XCTestCase {
     /// A page the shop answers with an error fails, with its status and how it is built; one that is the shop's check or
     /// its sign-in stops the read as any does.
     func testAnErrorPageSaysWhatItIs() async throws {
-        let refused = ShopReadFailure(reason: .http, status: 403)
+        let broken = ShopReadFailure(reason: .http, status: 503)
         for (answer, expected) in [(Self.refusal, ShopReadResultRequestOutcome.failed),
                                    (#"{"schema":1,"page":"check","understood":true}"#, .check),
                                    (#"{"schema":1,"page":"signIn","understood":true}"#, .signedOut)] {
             let page = AnswerPage { _ in answer }
             let read = read(page)
+            page.failures = [try XCTUnwrap(read.start): broken]
+            let outcome = await read.run(inPeek: [])
+            XCTAssertEqual(outcome, expected)
+            XCTAssertEqual(read.report(expected).failure, expected == .failed ? broken : nil)
+            XCTAssertEqual(read.report(expected).census?.elements, expected == .failed ? 43 : nil)
+        }
+    }
+
+    /// Orders the shop refuses (403) are its check, which only the reader answers on the shop's own page; refused again
+    /// right after they did, or with no screen to show it on, the read failed, with the refusal.
+    func testOrdersTheShopRefusesAreItsCheckForTheReaderToAnswer() async throws {
+        let refused = ShopReadFailure(reason: .http, status: 403)
+        for (asksCheck, expected) in [(true, ShopReadResultRequestOutcome.check), (false, .failed)] {
+            let page = AnswerPage { _ in Self.refusal }
+            let read = read(page, asksCheck: asksCheck)
             page.failures = [try XCTUnwrap(read.start): refused]
             let outcome = await read.run(inPeek: [])
             XCTAssertEqual(outcome, expected)
-            XCTAssertEqual(read.report(expected).failure, expected == .failed ? refused : nil)
-            XCTAssertEqual(read.report(expected).census?.elements, expected == .failed ? 43 : nil)
+            XCTAssertEqual(read.state, asksCheck ? .check : .failed)
+            XCTAssertEqual(page.loads.count, 1)
+            XCTAssertEqual(read.report(expected).failure, asksCheck ? nil : refused)
         }
+        // The shop's sign-in is still its sign-in, refused or not.
+        let page = AnswerPage { _ in #"{"schema":1,"page":"signIn","understood":true}"# }
+        let read = read(page)
+        page.failures = [try XCTUnwrap(read.start): refused]
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .signedOut)
     }
 
     /// A page that isn't the orders', such as the shop's error page: how it is built, made up.
@@ -767,6 +797,46 @@ final class ShopReadTests: XCTestCase {
         // Once shown, its lines are seen.
         ShopFinds(now: { Date() }).shown(read, imports: imports)
         XCTAssertEqual(imports.seen(account, site: "amazon.fr"), Set(list.picks.filter(\.pickable).map(\.key)))
+    }
+
+    /// A parcel in Peek already takes the place of the order kept for its package, counted, with no other parcel or lookup
+    /// made of it: one followed by its number, or by its share link. Where neither package of the order can, both in Peek,
+    /// the order waits, and their numbers still make no other parcel.
+    func testAnOrderKeptWhosePackageIsInPeekJoinsItsParcel() async throws {
+        let kettle = "402-0000000-0000001/SynthShip01/0"
+        let waiting = ParcelOrder(id: UUID(), label: "Bouilloire", note: "Second floor", createdAt: "2026-12-08T10:00:00Z")
+        func parcel(_ number: String) -> Parcel {
+            Parcel(id: UUID(), trackingNumber: number, label: "Kettle", carrier: .amazonLogistics,
+                   createdAt: "2026-12-08T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        }
+        let filters = parcel("1Z999AA10123456784")
+        func reading(_ mine: Parcel, _ line: ShopImport, refused: Bool = false) async -> (added: Added, kept: ShopImport?, done: Bool) {
+            let imports = ShopImports(defaults: defaults())
+            let read = self.read(AnswerPage(Self.pages()), imports: imports)
+            let added = Added()
+            if refused { added.refused = [mine.id, filters.id] }
+            _ = await read.run(ShopRead.Holding(
+                inPeek: [mine.trackingNumber, filters.trackingNumber],
+                added: [kettle: line, ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: waiting.id)],
+                waiting: [waiting], parcels: [mine, filters]
+            ), with: added.adder)
+            return (added, imports.of(account, site: "amazon.fr")[kettle], read.done.contains(kettle))
+        }
+        let typed = parcel("TBA312345678901"), link = parcel("SYNTHLINK98")
+        for (mine, line) in [(typed, ShopImport(order: waiting.id)), (link, ShopImport(parcel: link.id))] {
+            let read = await reading(mine, line)
+            XCTAssertEqual(read.added.joins.map(\.parcel.id), [mine.id])
+            XCTAssertEqual(read.added.joins.map(\.order), [waiting.id])
+            XCTAssertEqual(read.added.joins.map(\.site), ["amazon.fr"])
+            XCTAssertTrue(read.added.parcels.isEmpty)
+            XCTAssertEqual(read.added.numbered, ["amazon.fr"])
+            XCTAssertFalse(read.done)
+            if mine.id == typed.id { XCTAssertEqual(read.kept?.parcel, mine.id) }
+        }
+        let left = await reading(typed, ShopImport(order: waiting.id), refused: true)
+        XCTAssertTrue(left.added.joins.isEmpty)
+        XCTAssertTrue(left.added.parcels.isEmpty)
+        XCTAssertEqual(left.added.numbered, [])
     }
 
     /// The lamp, added by its share link, which Amazon's shared page says La Poste has now with no number yet, has its

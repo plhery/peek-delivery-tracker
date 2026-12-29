@@ -1238,7 +1238,7 @@ final class ParcelStore: ObservableObject {
         delivered: Bool = false
     ) async throws -> Parcel {
         let generation = session.generation
-        let request = CreatePackageRequest(
+        var request = CreatePackageRequest(
             trackingNumber: asTyped
                 ? trackingNumber.trimmingCharacters(in: .whitespacesAndNewlines)
                 : CarrierCatalog.carrierTrackingNumber(trackingNumber, carrier: carrier),
@@ -1261,11 +1261,13 @@ final class ParcelStore: ObservableObject {
             parcel = delivered ? await arrived(added) : added
         } else if isGuest {
             let order = orderID.flatMap { id in orders.first { $0.id == id } }
+            // The order names its parcel once it is found (`numbered`): one the lookup took the place of leaves it its name.
+            if order != nil { request.label = nil }
             var added: Parcel
             do {
                 added = try await device.add(request)
             } catch DeliveryAPIError.duplicateTracking(let existing) where order != nil {
-                // An order's number this iPhone follows already: that parcel takes the order's place, as a lookup's would.
+                // An order's number this iPhone follows already: that parcel takes the order's place.
                 try session.checkGeneration(generation)
                 guard let followed = device.list().first(where: { $0.id == existing }) else { throw DeliveryAPIError.duplicateTracking(existing) }
                 added = followed
@@ -1279,8 +1281,14 @@ final class ParcelStore: ObservableObject {
             // An order's number is counted as the order takes it (`numbered`).
             if shopSite == nil, order == nil { DeliveryAnalytics.shared.action("parcel-lookup", .success) }
             try session.checkGeneration(generation)
+            // Two notes that don't fit in one keep the order.
+            if let order, !takesNote(added, of: order) {
+                parcels = deviceList()
+                throw DeliveryAPIError.duplicateTracking(added.id)
+            }
             // A package read on a shop's site is that shop's, as the server files an account's.
-            if let shopSite, added.fromShop == nil, let taken = try? device.setShop(id: added.id, shop: shopSite) { added = taken }
+            if let shopSite, order?.fromShop == nil, added.fromShop == nil,
+               let taken = try? device.setShop(id: added.id, shop: shopSite) { added = taken }
             if let order { added = numbered(added, from: order) }
             parcel = delivered ? await arrived(added) : added
             // A lookup can take others' places, such as the start of its number looked up a minute before.
@@ -1332,12 +1340,48 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// The parcel a guest's order's number led to takes the order's name, its shop, and its note when it has none, as an
-    /// account's does on the service; the order goes.
+    /// Whether `parcel` can take the place of `order`, whose package it is (`join`): it is still in Peek, a guest's copy
+    /// is still updated, and their notes fit in one.
+    func joins(_ parcel: Parcel, _ order: ParcelOrder) -> Bool {
+        guard let held = (isGuest ? device.list() : parcels).first(where: { $0.id == parcel.id }) else { return false }
+        return !(isGuest && device.isFrozen(id: held.id)) && takesNote(held, of: order)
+    }
+
+    /// Gives `order` the parcel its package is already (`parcel`), which the reader follows: the parcel takes the order's
+    /// place where it can (`joins`). A guest's does so on this iPhone, without a lookup; an account's through the service,
+    /// told all the parcel is followed by, as a number given on `shopSite`.
+    func join(_ parcel: Parcel, _ order: ParcelOrder, shopSite: String) async throws -> Parcel {
+        guard let order = orders.first(where: { $0.id == order.id }), joins(parcel, order)
+        else { throw DeliveryAPIError.duplicateTracking(parcel.id) }
+        guard isGuest else {
+            return try await add(trackingNumber: parcel.trackingNumber, label: "", carrier: parcel.carrier,
+                                 trackingURL: parcel.trackingURL, dpdPostcode: parcel.dpdPostcode, phoneDigits: parcel.phoneDigits,
+                                 orderID: order.id, asTyped: true, shopSite: shopSite)
+        }
+        guard let held = device.list().first(where: { $0.id == parcel.id }) else { throw DeliveryAPIError.duplicateTracking(parcel.id) }
+        let joined = numbered(held, from: order)
+        parcels = deviceList()
+        return joined
+    }
+
+    /// Whether `parcel` can keep what `order`'s note says beside its own: always where the order has none.
+    private func takesNote(_ parcel: Parcel, of order: ParcelOrder) -> Bool {
+        guard let note = order.note?.nonEmpty else { return true }
+        return (!isGuest || device.takesNote(id: parcel.id)) && ParcelNoteText.joined(parcel.note, note) != nil
+    }
+
+    /// The parcel a guest's order's number led to takes the order's name and shop where it has none, as one this iPhone
+    /// followed already may, and its note below its own, as an account's does on the service; the order goes.
     private func numbered(_ parcel: Parcel, from order: ParcelOrder) -> Parcel {
-        var taken = (try? device.rename(id: parcel.id, label: order.label)) ?? parcel
-        if let shop = order.fromShop { taken = (try? device.setShop(id: parcel.id, shop: shop.name)) ?? taken }
-        if let note = order.note, taken.note?.nonEmpty == nil, device.takesNote(id: parcel.id) {
+        var taken = parcel
+        if parcel.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            taken = (try? device.rename(id: parcel.id, label: order.label)) ?? taken
+        }
+        if let shop = order.fromShop, parcel.fromShop == nil {
+            taken = (try? device.setShop(id: parcel.id, shop: shop.name)) ?? taken
+        }
+        if let note = order.note?.nonEmpty.flatMap({ ParcelNoteText.joined(taken.note, $0) }), note != taken.note,
+           device.takesNote(id: parcel.id) {
             taken = (try? device.setNote(id: parcel.id, note: note)) ?? taken
         }
         mutationRevision += 1

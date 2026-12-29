@@ -2,6 +2,8 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import java.io.File
 import java.time.Instant
@@ -68,6 +70,15 @@ class ShopSignInTests {
         assertEquals(ShopPage.Elsewhere, amazon.page(fr, "not a url"))
         assertTrue(amazon.keeps(fr, "https://amazon.fr/ap/signin"))
         assertFalse(amazon.keeps(fr, "https://www.amazon.com/ap/signin"))
+    }
+
+    /** Only the shop's own refusal (403) of a page is its check: not another error, nor a page that didn't come. */
+    @Test
+    fun aRefusedPageIsTheShopsCheck() {
+        assertTrue(ShopReadFailure(ShopReadFailureReason.Http, status = 403).isRefusal)
+        assertFalse(ShopReadFailure(ShopReadFailureReason.Http, status = 503).isRefusal)
+        assertFalse(ShopReadFailure(ShopReadFailureReason.Http).isRefusal)
+        assertFalse(ShopReadFailure(ShopReadFailureReason.Network, status = 403).isRefusal)
     }
 
     @Test

@@ -29,6 +29,8 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.UserDefaults
@@ -517,6 +519,33 @@ class ShopImportSettingsTest {
         assertTrue(exists(SHOP_READ_READING))
         assertEquals(2, source.shopPages.made.size)
         assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), source.shopPages.made.last().profile)
+    }
+
+    /**
+     * Orders the shop refuses (403) in the frame are its check, counted once, but not the sign-in it answers so. The
+     * reader having passed it, orders refused again right after say they failed, rather than show the same page again.
+     */
+    @Test
+    fun ordersRefusedInTheFrameAreTheShopsCheck() {
+        val page = signIn()
+        val refused = ShopReadFailure(ShopReadFailureReason.Http, status = 403)
+        page.failure = refused
+        page.at("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup", error = true)
+        assertTrue(counted("shop-import-check-shown").isEmpty())
+        page.at(FakeShop.ORDERS, error = true)
+        page.at(FakeShop.ORDERS, error = true)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-check-shown"))
+        assertTrue(counted("shop-import-connected").isEmpty())
+
+        page.failure = null
+        source.shopPages.shop = { null }
+        source.shopPages.failures = mapOf(FakeShop.ORDERS to refused)
+        page.at(FakeShop.ORDERS)
+        repeat(3) { settle() }
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertEquals(1, counted("shop-import-check-shown").size)
     }
 
     /**

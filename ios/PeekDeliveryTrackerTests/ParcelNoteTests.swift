@@ -60,6 +60,19 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertEqual(ParcelNoteText.clip("short"), "short")
     }
 
+    /// As `join_account_order`: an order's note goes below the parcel's own, once, or not at all where the two are too long.
+    func testAnOrdersNoteGoesBelowTheParcelsOwn() throws {
+        XCTAssertEqual(ParcelNoteText.joined(nil, "Size 42"), "Size 42")
+        XCTAssertEqual(ParcelNoteText.joined("", "Size 42"), "Size 42")
+        XCTAssertEqual(ParcelNoteText.joined("Gift", "Size 42"), "Gift\n\nSize 42")
+        XCTAssertEqual(ParcelNoteText.joined("Gift\n\nSize 42", "Size 42"), "Gift\n\nSize 42")
+        XCTAssertEqual(ParcelNoteText.joined("Size 42, not 4", "Size 42"), "Size 42, not 4\n\nSize 42")
+        let emoji = String(repeating: "😀", count: 499)
+        let longest = try XCTUnwrap(ParcelNoteText.joined(emoji, String(repeating: "x", count: 499)))
+        XCTAssertEqual(ParcelNoteText.length(longest), ParcelNoteLimits.maxLength)
+        XCTAssertNil(ParcelNoteText.joined(emoji, String(repeating: "x", count: 500)))
+    }
+
     func testWebAndEmailAddressesBecomeLinksAndNothingElse() {
         let pieces = ParcelNoteText.pieces("Order RM-48213. Returns at round-midnight.example/returns, or write to help@shop.example.")
         XCTAssertEqual(pieces.compactMap(\.link?.absoluteString), ["https://round-midnight.example/returns", "mailto:help@shop.example"])

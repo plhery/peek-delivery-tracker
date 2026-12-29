@@ -1109,6 +1109,10 @@ Key server modules:
     8 seconds on as it stands, where it shows orders, a parcel's updates, a sign-in or a check
     while still loading. A sign-in or check page, even one the shop serves as an HTTP error,
     stops it and opens the sign-in frame on it; a page sent off the shop's site ends it at once.
+    Orders the shop refuses (403, as Shein does) are its check at the orders' own address: the frame
+    opens on the shop's page, where only the reader can pass it, and the read starts again once the
+    orders show. Refused again right then, it failed. With the app closed or from the Mac's menu bar,
+    where no page can show, a refusal is a failed read, made again as Peek comes to the front.
   - A read of Amazon goes by the site's last read, which the device keeps (`ShopReadKept`), so
     a later one opens only what may have news (`ShopReading.trackPlan`, `trackPlan` on
     Android). The next orders page stays closed once the pages read join the last list and
@@ -1212,7 +1216,9 @@ Key server modules:
     tapping a site's row on the shop's screen shows the list its last read found at once,
     against what Peek holds now, with when it was read and Read again (a site with nothing
     kept is read instead); a line added is never offered again, and an order kept without a number takes the first number its
-    packages show at a later read, in place of the order. Once a site connects, the shop's
+    packages show at a later read, in place of the order; where that package is in Peek already, its
+    parcel takes the order's place (above, `/api/orders/{id}/number`), unless another package of the
+    order may still be the one it waits for. Once a site connects, the shop's
     other open sites are offered next, so they are signed in to one after another. The shop's
     screen shows the shop as its cards draw it, whether it is connected or why not, when it
     was read with Read now, then its parcels in Peek still on their way, each opening its page
@@ -1225,7 +1231,8 @@ Key server modules:
     screen. What a read added shows in one line at the top of the parcel list ("Peek added 2
     parcels from Amazon"), which opens its list and whose × puts it away
     (`shop-import-added-close`); where it couldn't add a package, the line says "1 new Amazon
-    package" with Review instead. Nothing opens by itself. On the Mac the same sites due
+    package" with Review instead. Nothing opens by itself: a check met then waits as "Confirm
+    it's you" on the site's row for the reader's tap. On the Mac the same sites due
     are read every hour while Peek runs in the menu bar, unless a read is under way or the
     reader is in an import sheet.
   - On Android a shop's sites are also read while Peek is closed, once the reader allows it:

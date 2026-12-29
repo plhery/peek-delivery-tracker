@@ -69,6 +69,7 @@ import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationStage
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
@@ -674,6 +675,18 @@ class FakeDeliveries(
             shop = shopSite?.let { ParcelShop(site = it) },
         )
         parcels.value = parcels.value + parcel
+        return parcel
+    }
+
+    /** The orders given a parcel in Peek already, by the order, with that parcel and the shop's site. */
+    val joins = mutableListOf<Triple<UUID, UUID, String>>()
+
+    override fun joins(parcel: Parcel, order: ParcelOrder): Boolean =
+        !isFrozen(parcel) && order.note.orEmpty().let { it.isEmpty() || ParcelNotes.joined(parcel.note, it) != null }
+
+    override suspend fun join(parcel: Parcel, order: ParcelOrder, shopSite: String): Parcel {
+        joins += Triple(order.id, parcel.id, shopSite)
+        parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order.id }
         return parcel
     }
 

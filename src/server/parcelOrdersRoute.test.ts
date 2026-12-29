@@ -237,13 +237,14 @@ it('turns an order into a parcel with its number, as Add adds one, and checks it
   expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['numbered', 'web']]);
 });
 
-it('keeps the order when its number is refused: no such order, a number already followed, or the limit', async () => {
+it('keeps the order when its number is refused: no such order, a number followed by a parcel it can\'t join, or the limit', async () => {
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
   vi.spyOn(SupabaseServiceClient.prototype, 'addAccountOrderNumber')
     .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (404)', 404, 'P0002'))
     .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (409)', 409, '23505'))
     .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (400)', 400, 'P0001'));
   vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
+  vi.spyOn(SupabaseServiceClient.prototype, 'joinAccountOrder').mockResolvedValue(false);
   const queue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob');
   const missing = await addNumber();
   expect(missing.status).toBe(404);
@@ -256,6 +257,26 @@ it('keeps the order when its number is refused: no such order, a number already 
   expect((await full.json()).error).toBe('Your delivery box has reached its parcel limit');
   expect(queue).not.toHaveBeenCalled();
   expect(recordParcelOrder).not.toHaveBeenCalled();
+});
+
+it('gives the order to the parcel that follows its number already, and answers with that parcel', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+  vi.spyOn(SupabaseServiceClient.prototype, 'addAccountOrderNumber')
+    .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
+  const joined = { ...parcel, label: 'Boots' };
+  const reload = vi.spyOn(SupabaseClient.prototype, 'getPackage').mockResolvedValue(joined);
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(true);
+  const queue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob');
+  const response = await addNumber({ trackingNumber: parcel.tracking_number, carrier: 'swiss-post', label: ' Boots ' });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ package: { id: parcel.id, label: 'Boots' }, jobIds: [] });
+  expect(request).toHaveBeenCalledWith('/rest/v1/rpc/join_account_order', {
+    method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_package_id: parcel.id, p_label: 'Boots' },
+  });
+  expect(reload).toHaveBeenCalledWith(parcel.id);
+  expect(queue).not.toHaveBeenCalled();
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['joined', 'web']]);
 });
 
 it('asks for a number when the body names none', async () => {

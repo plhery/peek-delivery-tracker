@@ -2,18 +2,26 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ShopLinkResolution } from 'universal-parcel-scraper';
 
 /** What becomes of each number asked for: `outcome`, or its own in `of`. */
-const added = vi.hoisted(() => ({ outcome: 'added' as string, of: {} as Record<string, string>, calls: [] as unknown[][] }));
+const added = vi.hoisted(() => ({
+  outcome: 'added' as string, of: {} as Record<string, string>, packageId: 'p' as string | null, order: undefined as string | undefined, calls: [] as unknown[][],
+}));
 vi.mock('./parcelsFromText', () => ({
   addNumbersToAccount: vi.fn(async (...args: unknown[]) => {
     added.calls.push(args);
     return (args[2] as { normalized: string }[]).map(({ normalized }) => (
-      { trackingNumber: normalized, carrier: 'dhl', outcome: added.of[normalized] ?? added.outcome, packageId: 'p', jobId: null }));
+      {
+        trackingNumber: normalized, carrier: 'dhl', outcome: added.of[normalized] ?? added.outcome, packageId: added.packageId, jobId: null,
+        ...added.order ? { order: added.order } : {},
+      }));
   }),
 }));
 const report = vi.hoisted(() => vi.fn());
 vi.mock('./observability', async (original) => ({ ...await original<typeof import('./observability')>(), captureOperationalError: report }));
 
-import { SupabaseError, type SupabaseServiceClient } from './supabase';
+vi.mock('./metrics', async (original) => ({ ...await original<typeof import('./metrics')>(), recordParcelOrder: vi.fn() }));
+
+import { recordParcelOrder } from './metrics';
+import { SupabaseError, SupabaseServiceClient } from './supabase';
 import { checkShopWaits, followShopLinks, keepShopWaits, resetShopWaitPauses, shopPageLink, shopWaitResponse, waitableLinks, waitsFor } from './shopWaits';
 
 // Made-up order keys.
@@ -28,6 +36,7 @@ interface Call { path: string; method: string; body?: Record<string, unknown> }
 function service(answer: (call: Call) => unknown) {
   const calls: Call[] = [];
   const client = {
+    joinAccountOrder: SupabaseServiceClient.prototype.joinAccountOrder,
     request: vi.fn(async (path: string, options: { method?: string; body?: Record<string, unknown> } = {}) => {
       const call = { path: decodeURIComponent(path), method: options.method ?? 'GET', body: options.body };
       calls.push(call);
@@ -44,12 +53,18 @@ const row = (id: string, extra: Record<string, unknown> = {}) => ({
 
 /** The parcel limit, as keep_account_order answers it. */
 const limit = () => { throw new SupabaseError('Supabase POST request failed (400)', 400, 'P0001'); };
+/** The parcels the order was given to, so that its note stays with one. */
+const joins = (calls: Call[]) => calls.filter(({ path }) => path === '/rest/v1/rpc/join_account_order').map(({ body }) => body);
+const orderDeleted = (calls: Call[]) => calls.some(({ method, path }) => method === 'DELETE' && path.startsWith('/rest/v1/parcel_orders'));
 const insertOf = (calls: Call[]) => calls.find(({ method, path }) => method === 'POST' && path.startsWith('/rest/v1/shop_waits'));
 
 beforeEach(() => {
   added.outcome = 'added';
   added.of = {};
+  added.packageId = 'p';
+  added.order = undefined;
   added.calls = [];
+  vi.mocked(recordParcelOrder).mockClear();
   report.mockClear();
   resetShopWaitPauses();
 });
@@ -193,7 +208,7 @@ describe('the scheduled check of waits', () => {
   const due = (extra: Record<string, unknown> = {}) => ({ ...row('w1'), user_id: USER, link: LINK, checks: 2, ...extra });
   const PARCEL = { trackingNumber: '00340000000000000001', carrier: 'dhl' as const, confidence: 'high' as const };
 
-  function run(resolution: ShopLinkResolution, rows = [due()], { packages = [] as unknown[], orders = [] as unknown[] } = {}) {
+  function run(resolution: ShopLinkResolution, rows = [due()], { packages = [] as unknown[], orders = [] as unknown[], joins = true } = {}) {
     const { client, calls } = service((call) => {
       if (call.method === 'GET') {
         if (call.path.startsWith('/rest/v1/packages')) return packages;
@@ -201,6 +216,7 @@ describe('the scheduled check of waits', () => {
         return rows;
       }
       if (call.method === 'PATCH' && call.body?.expired_at && !call.path.includes('id=eq.')) return [{ id: 'old' }];
+      if (call.path === '/rest/v1/rpc/join_account_order') return joins;
       return null;
     });
     const resolve = vi.fn(async () => resolution);
@@ -395,12 +411,36 @@ describe('the scheduled check of waits', () => {
       expect(added.calls[0][3]).toBe('Lamp');
       expect(added.calls[0][4]).toEqual({ emailPostcode: null, order: { id: 'o1', keepTitle: true, only: true } });
       expect(waitUpdate(shipped.calls)).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', label: 'Lamp' });
-      // Several parcels take its title and the order goes; numbered, it is gone already.
-      expect(shipped.calls.some(({ method, path }) => method === 'DELETE' && path.startsWith('/rest/v1/parcel_orders') && path.includes('id=eq.o1'))).toBe(true);
+      // Several parcels take its title and the first its note; numbered, the order is gone already.
+      expect(joins(shipped.calls)).toEqual([{ p_user_id: USER, p_order_id: 'o1', p_package_id: 'p', p_label: '' }]);
+      expect(orderDeleted(shipped.calls)).toBe(false);
+    });
+
+    it('counts the order as numbered by a new parcel, or joined to one its reader followed, only once it is gone', async () => {
+      const counted = async (given: Partial<typeof added>, joins = true) => {
+        Object.assign(added, { outcome: 'added', packageId: 'p', order: undefined }, given);
+        vi.mocked(recordParcelOrder).mockClear();
+        const read = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] }, [ordered()], { orders: [ORDER], joins });
+        await read.result;
+        return { counts: vi.mocked(recordParcelOrder).mock.calls, read };
+      };
+      expect((await counted({ order: 'o1' })).counts).toEqual([['numbered', 'shop_link']]);
+      expect((await counted({ outcome: 'known', order: 'o1' })).counts).toEqual([['joined', 'shop_link']]);
+      const found = await counted({ outcome: 'known' });
+      expect(found.counts).toEqual([['joined', 'shop_link']]);
+      expect(joins(found.read.calls)).toHaveLength(1);
+      // Its note doesn't fit in the parcel's, or the parcel is gone again: the order stays, and nothing deletes it.
+      const full = await counted({ outcome: 'known' }, false);
+      const gone = await counted({ outcome: 'known', packageId: null });
+      for (const kept of [full, gone]) {
+        expect(kept.counts).toEqual([]);
+        expect(orderDeleted(kept.read.calls)).toBe(false);
+      }
+      expect(waitUpdate(gone.read.calls)).not.toHaveProperty('followed_at');
     });
 
     it('keeps the order while none of the parcels could take its place', async () => {
-      const orderGone = (calls: Call[]) => calls.some(({ method, path }) => method === 'DELETE' && path.startsWith('/rest/v1/parcel_orders'));
+      const orderGone = (calls: Call[]) => orderDeleted(calls) || joins(calls).length > 0;
       for (const outcome of ['refused', 'deleted']) {
         added.outcome = outcome;
         const refused = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] }, [ordered()], { orders: [ORDER] });
@@ -499,7 +539,8 @@ describe('a link that named parcels', () => {
     await followShopLinks(client, USER, [{ link: { platform: 'parcellab', url: LINK }, parcels: [PARCEL] }],
       [{ trackingNumber: PARCEL.trackingNumber, carrier: 'dhl', outcome: 'known', packageId: 'p2' }], '', { now: NOW });
     expect(calls.find(({ method, path }) => method === 'PATCH' && path.includes('id=eq.w9'))?.body).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', numbers: [PARCEL.trackingNumber] });
-    expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('parcel_orders') && path.includes('id=eq.o9'))).toBe(true);
+    expect(joins(calls)).toEqual([{ p_user_id: USER, p_order_id: 'o9', p_package_id: 'p2', p_label: '' }]);
+    expect(orderDeleted(calls)).toBe(false);
   });
 
   it('keeps the order until one of its parcels is in the account, as when its reader only pastes the link again', async () => {

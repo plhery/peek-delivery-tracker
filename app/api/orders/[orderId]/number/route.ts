@@ -22,8 +22,9 @@ function text(body: JsonObject, field: string): string | undefined {
 }
 
 /**
- * Gives an order its tracking number: the order becomes a parcel, added as Add adds one, with its title and note. A
- * Peek token that may add parcels gives it as add_parcels adds a number sent alone (numberOrder).
+ * Gives an order its tracking number: the order becomes a parcel, added as Add adds one, with its title and note, or
+ * joins the parcel that follows the number already (200). A Peek token that may add parcels gives it as add_parcels adds
+ * a number sent alone (numberOrder).
  */
 export const POST = withPeekToken(apiRoute<OrderParameters>(async (context) => {
   const id = parseUuid((await context.route.params).orderId, 'order id');
@@ -45,7 +46,7 @@ export const POST = withPeekToken(apiRoute<OrderParameters>(async (context) => {
   if ('refusal' in addition) throw new HttpError(400, addition.refusal);
   switch (addition.outcome) {
     case 'added': return json({ packageId: addition.packageId }, 201);
-    case 'known': return json({
+    case 'known': return addition.order ? json({ packageId: addition.packageId }) : json({
       error: 'This tracking number is already in your delivery box', ...addition.packageId ? { packageId: addition.packageId } : {},
     }, 409);
     case 'refused': throw new HttpError(400, addition.reason);

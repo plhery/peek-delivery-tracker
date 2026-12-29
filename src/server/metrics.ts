@@ -1151,12 +1151,12 @@ export function recordInboundEmailDeletedNumbers(ending: string, numbers: number
 export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email' | 'shop_link';
 
 /**
- * An order kept without a tracking number, one given its number later, one a guest kept on its device brought into
- * the account on signing in (`moved`), or a keep the shop's number for the order answered with one the account kept
- * already (`matched`), by where it came from. A guest's own keeps and numbers never reach the server:
- * its analytics events count them.
+ * An order kept without a tracking number, one given its number later, one whose number the account followed already
+ * (`joined`), one a guest kept on its device brought into the account on signing in (`moved`), or a keep the shop's
+ * number for the order answered with one the account kept already (`matched`), by where it came from. A guest's own keeps
+ * and numbers never reach the server: its analytics events count them.
  */
-export function recordParcelOrder(action: 'kept' | 'numbered' | 'moved' | 'matched', source: ParcelOrderSource): void {
+export function recordParcelOrder(action: 'kept' | 'numbered' | 'joined' | 'moved' | 'matched', source: ParcelOrderSource): void {
   count(runtime.parcelOrderTotal, 'parcel_order_total', { action, source });
 }
 

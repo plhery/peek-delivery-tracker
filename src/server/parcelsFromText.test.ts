@@ -628,7 +628,8 @@ describe('an order without a number that a text\'s number fills', () => {
     vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
     vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
     vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
-    return { service, create, fill };
+    const join = vi.spyOn(service, 'joinAccountOrder').mockResolvedValue(true);
+    return { service, create, fill, join };
   }
 
   it('takes the order\'s place with the text\'s one number, named as the caller says or as the order', async () => {
@@ -641,8 +642,8 @@ describe('an order without a number that a text\'s number fills', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
-  it('is never filled on a guess: a text of two numbers, or one the account follows, leaves it as it is', async () => {
-    const { service, create, fill } = database();
+  it('is never filled on a guess: a text of two numbers leaves it as it is, followed ones included', async () => {
+    const { service, create, fill, join } = database();
     const two = await addParcelsFromText(service, 'user', `DPD tracking number: ${DPD}\nUPS tracking number: ${UPS}`, 'Example Shop', ['dpd-de'], {
       trust: 'named', order: { id: ORDER },
     });
@@ -650,9 +651,42 @@ describe('an order without a number that a text\'s number fills', () => {
     expect(two.some((addition) => 'order' in addition)).toBe(false);
     expect(create).toHaveBeenCalledTimes(2);
     vi.mocked(service.accountTrackingNumbers).mockImplementation(async () => new Map([[UPS, 'followed']]));
-    const [known] = await addParcelsFromText(service, 'user', UPS, '', [], { trust: 'sent', order: { id: ORDER } });
-    expect(known).toEqual({ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: 'followed' });
+    const known = await addParcelsFromText(service, 'user', `DPD tracking number: ${DPD}\nUPS tracking number: ${UPS}`, '', ['dpd-de'], {
+      trust: 'named', order: { id: ORDER },
+    });
+    expect(known.map(({ outcome }) => outcome).sort()).toEqual(['added', 'known']);
+    expect(known.some((addition) => 'order' in addition)).toBe(false);
     expect(fill).not.toHaveBeenCalled();
+    expect(join).not.toHaveBeenCalled();
+  });
+
+  it('joins the parcel that follows its number already, and stays when it can\'t', async () => {
+    const { service, create, fill, join } = database();
+    vi.mocked(service.accountTrackingNumbers).mockImplementation(async () => new Map([[UPS, 'followed']]));
+    const known = { trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: 'followed' };
+    const send = () => addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER } });
+    expect(await send()).toEqual([{ ...known, order: ORDER }]);
+    expect(join).toHaveBeenCalledExactlyOnceWith('user', ORDER, 'followed', 'Lamp');
+    join.mockResolvedValueOnce(false);
+    expect(await send()).toEqual([known]);
+    await addParcelsFromText(service, 'user', UPS, 'Example Shop', [], { trust: 'sent', order: { id: ORDER, keepTitle: true } });
+    expect(join).toHaveBeenLastCalledWith('user', ORDER, 'followed', '');
+    await addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent' });
+    expect(join).toHaveBeenCalledTimes(3);
+    expect(create).not.toHaveBeenCalled();
+    expect(fill).not.toHaveBeenCalled();
+  });
+
+  it('joins the parcel added elsewhere while its number was read, and stays when that one is gone again', async () => {
+    const { service, fill, join } = database();
+    const taken = new SupabaseError('Supabase POST request failed (409)', 409, '23505');
+    fill.mockRejectedValue(taken);
+    const send = () => addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER } });
+    vi.mocked(service.accountTrackingNumbers).mockResolvedValueOnce(new Map()).mockResolvedValueOnce(new Map([[UPS, 'elsewhere']]));
+    expect(await send()).toEqual([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: 'elsewhere', order: ORDER }]);
+    expect(join).toHaveBeenCalledExactlyOnceWith('user', ORDER, 'elsewhere', 'Lamp');
+    expect(await send()).toEqual([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: null }]);
+    expect(join).toHaveBeenCalledTimes(1);
   });
 
   it('adds the number as any other once the order is gone', async () => {

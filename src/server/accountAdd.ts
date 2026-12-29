@@ -27,7 +27,8 @@ import { DELIVERIES_FULL_MESSAGE, newPackageValues } from './validation';
  * Adds the parcel a request's body names to the signed-in account, as Add does: the browser check, the daily
  * allowance, the account's checks, its duplicate rule and its limit, then the first check. With `orderId`, the parcel
  * takes the place of that order without a number (parcel_orders), with its title unless the body names one, and its
- * note; a refused number keeps the order.
+ * note; a number the account already follows gives the order to that parcel (joinAccountOrder), which is the answer, and
+ * any other refused number keeps the order.
  */
 export async function addAccountParcel(context: ApiContext, orderId?: string): Promise<Response> {
   const { raw, value: body } = await readJsonBody(context.request);
@@ -72,6 +73,12 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
       const existing = await client.getPackageByTrackingNumber(values.trackingNumber);
       // One an email added in doubt: its owner gives the same number, so it is a parcel of theirs.
       if (existing) await keptByOwner(service, userId, existing);
+      if (orderId && typeof existing?.id === 'string' && await service.joinAccountOrder(userId, orderId, existing.id, values.label)) {
+        recordParcelOrder('joined', sessionSource(context.request));
+        const parcel = await client.getPackage(existing.id);
+        if (!parcel) throw new SupabaseError('The parcel could not be reloaded');
+        return json({ package: await servedOwnParcel(client, parcel, clientInputs(context.request)), jobIds: [] });
+      }
       return json({
         error: 'This tracking number is already in your delivery box',
         ...(typeof existing?.id === 'string' ? { packageId: existing.id } : {}),

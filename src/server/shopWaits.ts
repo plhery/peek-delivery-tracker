@@ -212,6 +212,17 @@ async function deleteOrder(service: SupabaseServiceClient, userId: string, id: s
   });
 }
 
+/**
+ * The order goes, its parcels in its place: the one its number made or found already, else the first, which takes its
+ * note, below its own, and what else it lacks (joinAccountOrder). An order whose note doesn't fit there stays.
+ */
+async function giveOrder(service: SupabaseServiceClient, userId: string, id: string, additions: readonly ParcelAddition[]): Promise<void> {
+  const [first] = addedPackages(additions);
+  const gone = additions.some((addition) => 'order' in addition && addition.order === id)
+    || Boolean(first) && await service.joinAccountOrder(userId, id, first!);
+  if (gone) recordParcelOrder(additions.some(({ outcome }) => outcome === 'added') ? 'numbered' : 'joined', 'shop_link');
+}
+
 export interface KeptWaits {
   waits: ApiShopWait[];
   /** The orders that stand for the links, which the apps list with the account's other orders. */
@@ -370,7 +381,8 @@ export async function followShopLinks(
   for (const { link, parcels, session } of links.slice(0, MOST_SHOP_LINKS)) {
     const named = linkNumbers(parcels, []);
     if (!named.length) continue;
-    const packageIds = addedPackages(additions.filter(({ trackingNumber }) => named.includes(normalizeTrackingNumber(trackingNumber) ?? trackingNumber)));
+    const ofLink = additions.filter(({ trackingNumber }) => named.includes(normalizeTrackingNumber(trackingNumber) ?? trackingNumber));
+    const packageIds = addedPackages(ofLink);
     const kept = byLink.get(link.url);
     const sessionColumn = session && session.length <= MOST_SESSION ? { session } : {};
     // None of its parcels is in the account yet, which could not add them, or whose reader has only pasted the link
@@ -394,9 +406,7 @@ export async function followShopLinks(
         },
       });
       // The order the link stood for is its parcels now; the followed link stays (forget_order_shop_waits).
-      if (!kept.followed_at && kept.order_id) {
-        await deleteOrder(service, userId, kept.order_id);
-      }
+      if (!kept.followed_at && kept.order_id) await giveOrder(service, userId, kept.order_id, ofLink);
       row = kept;
     } else {
       try {
@@ -535,16 +545,17 @@ async function checkWait(service: SupabaseServiceClient, wait: DueRow, now: numb
       ...order ? { order: { id: order.id, keepTitle: true, only: true } } : {},
     });
     const outcomes = new Set(additions.map(({ outcome }) => outcome));
+    const packageIds = addedPackages(additions);
     // An order goes for a parcel in its place alone; a plain wait ends as well with parcels Peek can't add.
-    if (outcomes.has('added') || outcomes.has('known') || !order && (outcomes.has('refused') || outcomes.has('deleted'))) {
+    if (packageIds.length || !order && (outcomes.has('known') || outcomes.has('refused') || outcomes.has('deleted'))) {
       const numbers = linkNumbers(resolution.parcels, additions);
       await update({
         followed_at: at, expires_at: null, label, last_reason: null, next_check_at: new Date(now + FOLLOW_EVERY_MS).toISOString(),
         ...numbers.length ? { numbers, numbers_at: at } : {},
       });
       // Several parcels take the order's title, and the order goes; its link stays with them.
-      if (order) await deleteOrder(service, wait.user_id, order.id);
-      await pointParcels(service, wait.user_id, wait, addedPackages(additions), resolution.parcels);
+      if (order) await giveOrder(service, wait.user_id, order.id, additions);
+      await pointParcels(service, wait.user_id, wait, packageIds, resolution.parcels);
       return true;
     }
     if (!order || additions.some(({ outcome }) => UNADDED.has(outcome))) {

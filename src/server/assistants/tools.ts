@@ -699,8 +699,9 @@ export interface OrderNumberInput {
 /**
  * Gives one of the caller's orders without a number (parcelOrders.ts) its tracking number, for an assistant's tool or a
  * script's token: the number is read as add_parcels reads a number sent alone, and the parcel takes the order's place
- * (AddingOptions.order) and is announced as the assistant's. A text with no number, or more than one, adds nothing and
- * says why, as does a carrier id Peek doesn't know. The number counts as given to an order only once it is.
+ * (AddingOptions.order) and is announced as the assistant's; one the account follows already takes it unannounced. A text
+ * with no number, or more than one, adds nothing and says why, as does a carrier id Peek doesn't know. The number counts
+ * as given to an order only once it is.
  */
 export async function numberOrder(
   service: SupabaseServiceClient,
@@ -730,7 +731,7 @@ export async function numberOrder(
   await announce(service, caller, additions);
   const [addition] = additions;
   if (!addition) return { refusal: 'No tracking number found: give the number the shop or the carrier sent. An order number is never one.' };
-  if (addition.outcome === 'added' && addition.order) recordParcelOrder('numbered', source);
+  if ('order' in addition && addition.order) recordParcelOrder(addition.outcome === 'added' ? 'numbered' : 'joined', source);
   return addition;
 }
 
@@ -1226,8 +1227,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'number once the shop or the carrier sends it: Peek follows the parcel in the order\'s place, named as the '
       + 'order unless you give a name, with its note, and the order goes. order is the id keep_order gave, or the '
       + 'order\'s title; when Peek finds no such order, the answer lists the user\'s orders. Send one number a call, '
-      + 'alone or in the text or link that holds it, as add_parcels reads it. A number the user already follows is left '
-      + 'as it is, and so is the order.',
+      + 'alone or in the text or link that holds it, as add_parcels reads it. When the user already follows the number, '
+      + 'its parcel keeps its name and takes the order\'s place, with the order\'s note below its own.',
     inputSchema: z.object({
       order: z.string().min(1).max(100).describe('The order\'s id from keep_order, or its title'),
       trackingNumber: z.string().min(1).max(500).describe('The tracking number, or the text or link that holds it'),
@@ -1251,7 +1252,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if ('refusal' in addition) return refusal(addition.refusal);
     const summary = additionSummary(addition);
     const parcel = summary.reason ? { ...summary, reason: await withAmazonGuide(summary.reason) } : summary;
-    const filled = addition.outcome === 'added' && addition.order === order.id;
+    const filled = 'order' in addition && addition.order === order.id;
     const value = { parcel, order: { ...saidOrder(order), filled } };
     const outcome = `${displayReference(addition)} (${carrierInfo(addition.carrier as Parameters<typeof carrierInfo>[0]).name}): `
       + `${OUTCOME_TEXT[addition.outcome]}${addition.outcome === 'added' && addition.postcode ? ', with the delivery postcode' : ''}`;

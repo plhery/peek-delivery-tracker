@@ -62,17 +62,19 @@ Key server modules:
   filters take the orders and the waits for a shop with the parcels, on the web and in the apps
   (`src/lib/orderView.ts`): a search looks in the name, note, shop and the shop's number; Active, Delivered and
   Archived go by the order's stage; a carrier, "Arriving today" and "Needs attention" leave none. Its number, added at `/api/orders/{id}/number`, goes through Add's
-  own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
-  a refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
+  own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note. A number the account
+  follows already gives the order to that parcel (`join_account_order`): its note goes below the parcel's own, its
+  name, shop and shop's link only where the parcel has none, and the order stays when the two notes don't fit in one. Any other
+  refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
   and an assistant keeps and numbers orders with `keep_order` and `add_order_number`; their
-  numbers go through the step email uses (`addParcelsFromText` with `order`), which fills an
-  order only from a text that names one number the account doesn't follow yet.
+  numbers go through the step email uses (`addParcelsFromText` with `order`), which gives an
+  order's place only to the number of a text that names one.
   An order may carry the shop's own number for it (`shop_order`, such as Amazon's `402-…`; a digit and at least four
   letters or digits): Import from shops sends it, and an assistant gives it to `keep_order` as `orderNumber`. Keeping
   an order under a number the account keeps already for that shop (or for none), written with or without its dashes
   and spaces, answers that order instead, with the shop, day and stage it lacked filled in (`keep_account_order`,
   under the account's lock), so an import and an assistant reading the same order keep it once.
-  `parcel_order_total` counts orders kept, matched and numbered by where they came from.
+  `parcel_order_total` counts orders kept, matched, numbered and joined by where they came from.
 - A parcel or an order names the shop it was bought from (`shop_name`, served as `from_shop`; `src/lib/shops.ts`):
   any name, a known shop's (Amazon, Temu, AliExpress, Shein, eBay, Vinted) in its own spelling and with its id.
   Import from shops names it, an assistant gives it to `add_parcels` and `keep_order` and changes it with `update_order`, an email from a

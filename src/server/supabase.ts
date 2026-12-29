@@ -1643,7 +1643,8 @@ export class SupabaseServiceClient extends SupabaseClient {
   /**
    * Gives one of the account's orders without a number its number, as createAccountPackage adds a parcel: the order
    * goes and the parcel takes its place, its title (unless `label` names one) and its note. A refused number keeps the
-   * order. Returns the new parcel's id; the account having no such order raises P0002.
+   * order, but for one the account follows already (joinAccountOrder). Returns the new parcel's id; the account having no
+   * such order raises P0002.
    */
   async addAccountOrderNumber(
     userId: string,
@@ -1673,6 +1674,17 @@ export class SupabaseServiceClient extends SupabaseClient {
       throw new SupabaseError('Supabase did not return the new package');
     }
     return result.id;
+  }
+
+  /**
+   * Gives one of the account's orders without a number to the parcel that already follows its number: its note goes below
+   * the parcel's own, its name (`label`, else its title), shop and shop's link where the parcel has none, and the order
+   * goes. False, with nothing changed, when the account has no such order or parcel, or the notes don't fit in one.
+   */
+  async joinAccountOrder(userId: string, orderId: string, packageId: string, label = ''): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/join_account_order', {
+      method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_package_id: packageId, p_label: label },
+    }) === true;
   }
 
   /** Notes the sign-in an account's parcel was added from with Add. */

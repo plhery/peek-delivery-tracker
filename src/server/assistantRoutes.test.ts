@@ -1551,6 +1551,13 @@ describe('the MCP endpoint', () => {
     expect(vi.mocked(addParcelsFromText).mock.lastCall?.[5]).toMatchObject({ trust: 'named', order: { id: SHOES.id } });
     expect(known.result!.content![0]!.text).toContain('already followed; the order "Shoes from Example Shop" stays.');
     expect(recordParcelOrder).toHaveBeenCalledTimes(1);
+
+    vi.mocked(addParcelsFromText).mockResolvedValue([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: ADDED_ID, order: SHOES.id }]);
+    const joined = await call(writer, 'add_order_number', { order: SHOES.id, trackingNumber: UPS });
+    expect(joined.result!.structuredContent).toMatchObject({ parcel: { outcome: 'known', id: ADDED_ID }, order: { id: SHOES.id, filled: true } });
+    expect(joined.result!.content![0]!.text).toContain('already followed, in the place of the order "Shoes from Example Shop".');
+    expect(vi.mocked(recordParcelOrder).mock.lastCall).toEqual(['joined', 'assistant']);
+    expect(service.parcelsAddedByAssistant).toHaveBeenCalledTimes(1);
   });
 
   it('tells a grant that may not read nothing an order or a parcel holds that it did not say itself', async () => {
@@ -2848,11 +2855,16 @@ describe('the order routes, for a Peek token', () => {
     const twice = await numbered(secret, { trackingNumber: UPS });
     expect(twice.status).toBe(409);
     expect(await twice.json()).toEqual({ error: 'This tracking number is already in your delivery box', packageId: ADDED_ID });
+    vi.mocked(addParcelsFromText).mockResolvedValue([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: ADDED_ID, order: SHOES.id }]);
+    const joined = await numbered(secret, { trackingNumber: UPS });
+    expect(joined.status).toBe(200);
+    expect(await joined.json()).toEqual({ packageId: ADDED_ID });
+    expect(vi.mocked(recordParcelOrder).mock.lastCall).toEqual(['joined', 'api']);
     const elsewhere = await numbered(secret, { trackingNumber: UPS }, '7e000000-0000-4000-a000-0000000000ff');
     expect(elsewhere.status).toBe(404);
     expect((await numbered(secret, { trackingNumber: `${UPS} 1Z999AA10123456793` })).status).toBe(400);
     expect((await numbered(secret, {})).status).toBe(400);
-    expect(addParcelsFromText).toHaveBeenCalledTimes(2);
+    expect(addParcelsFromText).toHaveBeenCalledTimes(3);
   });
 
   it('lets a token that may only read list the orders and nothing more, and takes no personal token while those are off', async () => {

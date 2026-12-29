@@ -4,6 +4,7 @@ insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000071
 insert into auth.users (id, email, is_anonymous) values ('19000000-0000-0000-0000-000000000072', null, true);
 insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000073', 'order-limit-test@example.test');
 insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000074', 'order-archive-test@example.test');
+insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000075', 'order-other-test@example.test');
 set local role service_role;
 do $$
 declare
@@ -64,6 +65,107 @@ begin
     raise exception 'An order was found for another account';
   exception when no_data_found then null;
   end;
+end;
+$$;
+reset role;
+
+-- An order whose number the account follows already joins that parcel: its note goes below the parcel's own, the parcel
+-- keeps its name and shop, and takes the order's where it has none.
+set local role service_role;
+do $$
+declare
+  owner constant uuid := '19000000-0000-0000-0000-000000000071';
+  other constant uuid := '19000000-0000-0000-0000-000000000075';
+  kept public.parcel_orders;
+  parcel public.packages;
+  foreign_parcel public.packages;
+  wait_id uuid;
+  later_id uuid;
+begin
+  parcel := public.create_account_package(owner, 'XD000000000031', '', 'xdp', null, 'AB1 2CD');
+  foreign_parcel := public.create_account_package(other, 'XD000000000031', '', 'xdp', null, 'AB1 2CD');
+
+  -- Another account's parcel or order is not joined, and changes nothing.
+  kept := public.keep_account_order(owner, 'Mug', 'Blue', 'Example shop');
+  if public.join_account_order(owner, kept.id, foreign_parcel.id) or public.join_account_order(other, kept.id, foreign_parcel.id)
+      or exists (select from public.package_notes where package_id in (parcel.id, foreign_parcel.id))
+      or not exists (select from public.parcel_orders where id = kept.id) then
+    raise exception 'An order joined across accounts';
+  end if;
+
+  -- A parcel without a name, note or shop takes the order's.
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'The order did not join its parcel'; end if;
+  if exists (select from public.parcel_orders where id = kept.id) then raise exception 'The order did not make room for its parcel'; end if;
+  select * into parcel from public.packages where id = parcel.id;
+  if parcel.label is distinct from 'Mug' or parcel.shop_name is distinct from 'Example shop'
+      or (select body from public.package_notes where package_id = parcel.id) is distinct from 'Blue' then
+    raise exception 'The parcel did not take what the order said';
+  end if;
+  if public.join_account_order(owner, kept.id, parcel.id) then raise exception 'An order that is gone joined again'; end if;
+
+  -- The next one of the same package adds its note below, and changes neither name nor shop; a note said already isn't repeated.
+  kept := public.keep_account_order(owner, 'Plate', 'Green', 'Another shop');
+  if not public.join_account_order(owner, kept.id, parcel.id, 'Saucer') then raise exception 'The second order did not join'; end if;
+  kept := public.keep_account_order(owner, 'Bowl', 'Blue');
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'The third order did not join'; end if;
+  kept := public.keep_account_order(owner, 'Spoon');
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'An order without a note did not join'; end if;
+  select * into parcel from public.packages where id = parcel.id;
+  if parcel.label is distinct from 'Mug' or parcel.shop_name is distinct from 'Example shop'
+      or (select body from public.package_notes where package_id = parcel.id) is distinct from E'Blue\n\nGreen' then
+    raise exception 'An order changed what the parcel had: % %', parcel.label, (select body from public.package_notes where package_id = parcel.id);
+  end if;
+
+  -- Two notes too long for one: nothing is cut, and the order stays.
+  kept := public.keep_account_order(owner, 'Kettle', repeat('k', 990));
+  if public.join_account_order(owner, kept.id, parcel.id) then raise exception 'A note that does not fit joined'; end if;
+  if (select body from public.package_notes where package_id = parcel.id) is distinct from E'Blue\n\nGreen'
+      or not exists (select from public.parcel_orders where id = kept.id and char_length(note) = 990) then
+    raise exception 'A note was cut or lost';
+  end if;
+
+  -- The shop's link the order waited on follows the parcel, with the stage the shop gave.
+  kept := public.keep_account_order(owner, 'Fork', null, null, null, 'shipped');
+  insert into public.shop_waits (user_id, platform, link, label, next_check_at, order_id)
+    values (owner, 'aftership', 'https://example.aftership.com/orders/1', 'Fork', now(), kept.id) returning id into wait_id;
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'An order with a link did not join'; end if;
+  select * into parcel from public.packages where id = parcel.id;
+  if parcel.label is distinct from 'Mug' or parcel.shop_wait_id is distinct from wait_id or parcel.shop_stage is distinct from 'shipped'
+      or not exists (select from public.shop_waits where id = wait_id and followed_at is not null and order_id is null) then
+    raise exception 'The shop''s link did not follow the parcel';
+  end if;
+  -- A second order's link stays too, still read for its later parcels, and the parcel keeps the first.
+  kept := public.keep_account_order(owner, 'Knife', null, null, null, 'preparing');
+  insert into public.shop_waits (user_id, platform, link, label, next_check_at, order_id)
+    values (owner, 'aftership', 'https://example.aftership.com/orders/2', 'Knife', now(), kept.id) returning id into later_id;
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'An order with a second link did not join'; end if;
+  perform public.attach_shop_link_parcels();
+  select * into parcel from public.packages where id = parcel.id;
+  if parcel.shop_wait_id is distinct from wait_id or parcel.shop_stage is distinct from 'shipped' then
+    raise exception 'A second order''s link took the place of the parcel''s own';
+  end if;
+  if not exists (select from public.shop_waits where id = later_id and followed_at is not null and order_id is null
+      and next_check_at is not null and numbers = array['XD000000000031']) then
+    raise exception 'A second order''s link was forgotten';
+  end if;
+
+  -- The name given with the number is the parcel's when it had none; its title goes for it. In the archive as in the list.
+  parcel := public.create_account_package(owner, 'XD000000000048', '', 'xdp', null, 'AB1 2CD');
+  update public.packages set archived_at = now() where id = parcel.id;
+  kept := public.keep_account_order(owner, 'Shoes', repeat('n', 498));
+  perform public.set_account_order_archived(owner, kept.id, true);
+  if not public.join_account_order(owner, kept.id, parcel.id, ' Red shoes ') then raise exception 'An archived order did not join'; end if;
+  select * into parcel from public.packages where id = parcel.id;
+  if parcel.label is distinct from 'Red shoes' or parcel.archived_at is null then raise exception 'The name given with the number was lost'; end if;
+
+  -- A note may be 1,000 characters long, with the empty line between the two.
+  kept := public.keep_account_order(owner, 'Laces', repeat('l', 501));
+  if public.join_account_order(owner, kept.id, parcel.id) then raise exception 'A note of 1,001 characters joined'; end if;
+  kept := public.keep_account_order(owner, 'Laces', repeat('m', 500));
+  if not public.join_account_order(owner, kept.id, parcel.id) then raise exception 'A note of 1,000 characters did not join'; end if;
+  if (select char_length(body) from public.package_notes where package_id = parcel.id) is distinct from 1000 then
+    raise exception 'The two notes are not one of 1,000 characters';
+  end if;
 end;
 $$;
 reset role;

@@ -56,7 +56,11 @@ export type ParcelAddition =
     /** The order without a number (AddingOptions.order) whose place the parcel took. */
     order?: string;
   }
-  | { trackingNumber: string; carrier: string; outcome: 'known'; packageId: string | null }
+  | {
+    trackingNumber: string; carrier: string; outcome: 'known'; packageId: string | null;
+    /** The order without a number (AddingOptions.order) that parcel took the place of. */
+    order?: string;
+  }
   /**
    * Not a number the account can follow, such as an Amazon number only Amazon's own account tracks, or a doubtful code
    * whose carrier already showed another shipment under it (AddingOptions.verify).
@@ -595,9 +599,10 @@ export interface AddingOptions {
   /**
    * An order without a number (parcelOrders.ts) that the text's number fills, as the number the reader gives it later:
    * the parcel takes the order's place, with its note, named `label`, or as the order when there is none or
-   * `keepTitle` holds. Only a text that names one number fills it, and only with a number the account doesn't follow
-   * yet: otherwise its numbers are added as any other's and the order stays. An order gone meanwhile leaves the number
-   * added as any other, or `deleted` with the order where the number came for it alone (`only`).
+   * `keepTitle` holds. Only a text that names one number fills it: the numbers of any other are added as they are and the
+   * order stays. A number the account follows already gives the order to that parcel (joinAccountOrder). An order gone
+   * meanwhile leaves the number added as any other, or `deleted` with the order where the number came for it alone
+   * (`only`).
    */
   order?: { id: string; keepTitle?: boolean; only?: boolean };
   /**
@@ -737,6 +742,11 @@ export async function addNumbersToAccount(
     ? await service.accountContradictedNumbers(userId, unfollowed)
     : new Set<string>();
   const additions: ParcelAddition[] = [];
+  /** The answer for a number the account follows as this parcel, which takes the place of the order it was given to. */
+  const followed = async (trackingNumber: string, carrier: string, packageId: string | null): Promise<ParcelAddition> => {
+    const joined = filling && packageId && await service.joinAccountOrder(userId, filling.id, packageId, filling.keepTitle ? '' : label);
+    return { trackingNumber, carrier, outcome: 'known', packageId, ...joined ? { order: filling.id } : {} };
+  };
   let stopped: ParcelAddition | null = null;
   // Read once, for the first number to add.
   let country: Promise<string | null> | undefined;
@@ -749,7 +759,7 @@ export async function addNumbersToAccount(
     const amazon = !demo && isAmazonTrackingNumber(normalized);
     const carrier = demo ?? (amazon ? 'amazon-shipping' : match.carrier);
     if (known.has(normalized)) {
-      additions.push({ trackingNumber: normalized, carrier, outcome: 'known', packageId: known.get(normalized) ?? null });
+      additions.push(await followed(normalized, carrier, known.get(normalized) ?? null));
       continue;
     }
     if (twin) {
@@ -847,7 +857,9 @@ export async function addNumbersToAccount(
         continue;
       }
       if (error instanceof SupabaseError && error.status === 409) {
-        additions.push({ trackingNumber, carrier: values.carrier, outcome: 'known', packageId: null });
+        // Added elsewhere since the numbers were read.
+        const parcels = await service.accountTrackingNumbers(userId, [normalized]);
+        additions.push(await followed(trackingNumber, values.carrier, parcels.get(normalized) ?? null));
         continue;
       }
       throw error;

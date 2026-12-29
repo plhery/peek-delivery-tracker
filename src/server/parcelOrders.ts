@@ -16,7 +16,8 @@ import { DELIVERIES_FULL_MESSAGE, packageLabel, packageNote } from './validation
  * import, an assistant or the reader knows them; nothing to check. Kept again under a number it has, from the same shop
  * or one not named, it is the same order: an import and an assistant that both keep it make one. It is not a parcel, so nothing that reads parcels sees it: it is never checked, counted, announced, shared
  * or exported with them. It counts against the account's parcel limit. Its number, added later through
- * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, and the order goes.
+ * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, or gives both to the parcel
+ * that follows it already (joinAccountOrder), and the order goes.
  * Only the server reads the table (parcel_orders). The app's session keeps and numbers them, and so do a Peek token
  * (a script's, or an integration's, on the same routes) and an assistant's tools; each is counted by where it came
  * from (recordParcelOrder). A guest keeps its orders on its device, as it keeps its parcels, and signing in brings them

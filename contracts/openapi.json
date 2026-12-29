@@ -165322,7 +165322,7 @@
       ],
       "post": {
         "operationId": "addParcelOrderNumber",
-        "description": "Gives an order its tracking number: Peek adds the parcel as `createPackage` does, with the same checks, allowance, duplicate rule and first check, named as the order unless `label` names it, with the order's note; the order goes. A refused number keeps the order: 409 when the account already follows the number, with that parcel's `packageId`. A Peek token that may add parcels (`parcels:write`) gives the number as an assistant's `add_parcels` reads a number sent alone: from `trackingNumber`, with `carrier` (an id) when given, `label`, and `dpdPostcode` with `dpdPostcodeCountry`; 400 when it holds no number or more than one. Its answer is the new parcel's id (`OrderNumberTokenResponse`).",
+        "description": "Gives an order its tracking number: Peek adds the parcel as `createPackage` does, with the same checks, allowance, duplicate rule and first check, named as the order unless `label` names it, with the order's note; the order goes. When the account already follows the number, that parcel takes the order's place and is the answer (200): it keeps its name, shop and note, with the order's note below its own; without a name it takes `label`, else the order's title, and without a shop the order's. A refused number keeps the order, as does one already followed whose note has no room for the order's (409, with that parcel's `packageId`). A Peek token that may add parcels (`parcels:write`) gives the number as an assistant's `add_parcels` reads a number sent alone: from `trackingNumber`, with `carrier` (an id) when given, `label`, and `dpdPostcode` with `dpdPostcodeCountry`; 400 when it holds no number or more than one. Its answer is the new parcel's id (`OrderNumberTokenResponse`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -165334,6 +165334,23 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "The parcel that already followed the number, now in the order's place: as the app shows it for a session, its id for a Peek token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/CreatePackageResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OrderNumberTokenResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "201": {
             "description": "The parcel: as the app shows it for a session, its id for a Peek token",
             "content": {

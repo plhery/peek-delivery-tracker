@@ -144,7 +144,8 @@ begin
   if public.assistant_token(repeat('9', 64))->'scopes' <> '["parcels:read"]'::jsonb then
     raise exception 'The new access token lost its scopes';
   end if;
-  -- At once, the replaced token is refused without ending anything (a retry).
+  -- Once a token given since is used, the replaced one is refused: at first without ending anything (a retry that came
+  -- late), after two minutes ending the grant (a copy).
   if public.refresh_assistant_tokens(repeat('8', 64), 'peek_c_aaaaaaaaaaaaaaaaaaaaaa', repeat('ac', 32), later,
       repeat('ad', 32), much_later) is not null or public.assistant_token(repeat('9', 64)) is null then
     raise exception 'A retried refresh ended the grant or issued tokens';

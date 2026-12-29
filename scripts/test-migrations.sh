@@ -370,6 +370,9 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/assistant_access.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
+  -f "$repo_root/supabase/tests/assistant_refresh_lost.sql"
+
+psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/assistant_added_push.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
@@ -850,6 +853,42 @@ if [[ "$listed" != "59000000-0000-4000-8000-000000000001|not_received|adapters" 
   echo "reader feedback: parcels not received listed '$listed', counts '$(grep 'answers given' <<< "$feedback")'" >&2
   exit 1
 fi
+
+# An assistant's refresh sent again waits for a first use of the new access token under way, and then finds it used; that
+# first use waits for the refresh, and then finds its token gone; two refreshes go one after the other. Each first call
+# sleeps before it commits.
+refreshed() {
+  echo "public.refresh_assistant_tokens(repeat('$1', 32), 'peek_c_aaaaaaaaaaaaaaaaaaaaaa', repeat('$2', 32), now() + interval '1 hour', repeat('$3', 32), now() + interval '60 days') is not null"
+}
+new_access="public.assistant_token(repeat('a2', 32)) is not null"
+for race in "$new_access|$(refreshed e1 a3 e3)|t|f" "$(refreshed e1 a3 e3)|$new_access|t|f" "$(refreshed e2 a3 e3)|$(refreshed e2 a4 e4)|t|t"; do
+  IFS='|' read -r first_call second_call first_expected second_expected <<< "$race"
+  psql "$database_url" -X -q -v ON_ERROR_STOP=1 -o /dev/null -c "
+    delete from private.assistant_grants where user_id = '10000000-0000-0000-0000-000000000001';
+    select public.open_assistant_code('10000000-0000-0000-0000-000000000001', 'peek_c_aaaaaaaaaaaaaaaaaaaaaa', 'Example assistant',
+      'assistant.example.test', true, array['parcels:read'], repeat('c1', 32), 'https://assistant.example.test/callback', repeat('c', 43));
+    select public.redeem_assistant_code(repeat('c1', 32), 'peek_c_aaaaaaaaaaaaaaaaaaaaaa', 'https://assistant.example.test/callback',
+      repeat('c', 43), repeat('a1', 32), now() + interval '1 hour', repeat('e1', 32), now() + interval '60 days')"
+  psql "$database_url" -X -q -v ON_ERROR_STOP=1 -o /dev/null -c "select $(refreshed e1 a2 e2)"
+  first_answer=$(mktemp)
+  psql "$database_url" -X -q -At -v ON_ERROR_STOP=1 -c "begin; select $first_call; select pg_sleep(1); commit" > "$first_answer" &
+  first_session=$!
+  for _ in {1..100}; do
+    [[ $(psql "$database_url" -X -At -c "select count(*) from pg_stat_activity where wait_event = 'PgSleep'") == 0 ]] || break
+    sleep 0.05
+  done
+  second=$(psql "$database_url" -X -At -v ON_ERROR_STOP=1 -c "select $second_call")
+  wait "$first_session"
+  first=$(head -1 "$first_answer")
+  rm -f "$first_answer"
+  going_on=$(psql "$database_url" -X -At -c "select count(*) from private.assistant_tokens where kind = 'refresh' and replaced_at is null
+    and grant_id in (select id from private.assistant_grants where user_id = '10000000-0000-0000-0000-000000000001')")
+  if [[ "$first|$second|$going_on" != "$first_expected|$second_expected|1" ]]; then
+    echo "two calls at once on an assistant's tokens: $first_call, then $second_call: $first|$second with $going_on refresh tokens going on" >&2
+    exit 1
+  fi
+done
+psql "$database_url" -X -q -c "delete from private.assistant_grants where user_id = '10000000-0000-0000-0000-000000000001'"
 
 # A worker claims no reader's job of an account, or of a carrier, whose other job this process has under way, and two workers
 # woken at once don't take one each: the second claim waits for the first to commit (it sleeps here) and then sees it.

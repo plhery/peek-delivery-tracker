@@ -1368,8 +1368,11 @@ Key server modules:
     `_meta.securitySchemes`, as ChatGPT reads it. A call outside the grant's scopes answers
     an error result whose `_meta["mcp/www_authenticate"]` holds an `insufficient_scope`
     challenge, which ChatGPT turns into a new sign-in.
-  - Access tokens last an hour. A refresh token lasts 60 days and is replaced at each use;
-    a replaced one used again after two minutes ends the grant. A refresh may ask for fewer
+  - Access tokens last an hour. A refresh token lasts 60 days and is replaced at each use.
+    For ten minutes a replaced one still gives new tokens while none given since has been used
+    (`used_at`), as when the answer that carried them was lost; those stop. Any other replaced
+    one is refused, and after two minutes ends the grant; a refresh token stopped that way ends it
+    at once when it comes after the newer ones were used. A refresh may ask for fewer
     scopes: the access token gets those, and the refresh token keeps the grant's; one that asks
     for more gets `invalid_scope`. Google's assistants keep
     theirs, as they require. A personal token lasts until it is deleted. Allowing an

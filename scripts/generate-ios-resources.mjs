@@ -72,11 +72,12 @@ function worldDetailPack() {
 
 // Synthetic numbers with hyphens in the shapes that carriers' trackers need whole (a Tiui folio, a JRS Express
 // reference, the order references of IQ Fulfillment, ZMC Express, Pošta bez hranic and the NextSLS forwarders),
-// with spaces, case and length around them. Not with an en dash or full-width digits, which the scraper reads as plain
-// ones from 0.1942.0 on: that gap of the apps is listed with the parser's inputs, below.
+// with spaces, dashes, unseen marks, full-width characters, case and length around them.
 const HYPHENATED_INPUTS = [
-  '12-345-678901', ' 12 - 345-678901 ', '1234567-89', '000-12', 'ab12cd-1', '1234-ab12', '--ab12--cd--',
-  'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP',
+  '12-345-678901', ' 12 - 345-678901 ', '1234567-89', '000-12', 'ab12cd-1', 'AB12–CD34', '1234-ab12', '--ab12--cd--',
+  'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
+  '12–345－678901', 'ＳＦ１２３４－５６７８', '1234ー5678', '1234\u20115678\u201391', '1234\u00a05678\u202f91', '12345\u00ad67891',
+  '\u202a1234567891\u202c', '1234567891\u200b', '1Z999AA1–0123—4567−84',
   `1-${'2'.repeat(63)}`,
 ];
 // Synthetic typing slips that the scraper's normalizeTrackingNumber repairs: a number pasted twice (but not one character
@@ -280,9 +281,56 @@ const APP_PARSE_INPUTS = [
   'Poste Italiane Italy tracking number: 000300341374',
   'GLS Belgium: 12345678901',
   'CTT Spain: 12345678901',
-  // A number copied with an en dash or full-width digits.
+  // Numbers with a long dash, a mark no reader sees or full-width characters in them or beside them, as the scraper's
+  // plainText.test.ts has them.
   'AB12–CD34',
   '１２３４-ab12',
+  'Your tracking number is 1234567891—keep it.',
+  'Sendungsnummer 1234567891–Zustellung morgen',
+  'Sendungsnummer 1234567891–24.12.2026',
+  'Tracking number 1234567891—2 boxes',
+  'Tracking numbers 1234567891–1234567809',
+  'Tracking number: 1234567891\u200bDelivered',
+  'Tracking number: 1234567891\u200bTRACK PARCEL',
+  'Tracking number: 1234567891\ufeff2 items',
+  'Your parcel\u200bRR123456785DE has left',
+  'Tracking number: 1234\u200b5678\u200b91',
+  'Tracking number: 1Z999AA1–0123–4567–84',
+  'Air waybill 810–12345675',
+  '1234–5678–91',
+  'Tracking number: 1234567891 Mo–Fr 9–17 Uhr',
+  'Mo–Fr 9–17 Uhr. Sendungsnummer 1234567891',
+  'Tracking number: 1234567891 2–4 days',
+  'Tracking number: 1234567891 – 24.12.2026',
+  'Sendungsnummer 1234567891 24–26.12.2026',
+  '1Z999AA10123456784 9–17 Uhr',
+  '1Z999AA10123456784–24.12.2026',
+  '1Z999AA10123456784 24–26.12.2026',
+  '1Z999AA10123456784–2026-12-24',
+  '123456789012–24.12.2026',
+  '123456789012–2026-12-24',
+  '123456789012 24–26.12.2026',
+  '123456789012–12月24日',
+  'Tracking number: 2150 0000 0123 4567 24–26.12.2026',
+  '2150000001234567 24–26.12.2026',
+  '24–26.12.2026 2150000001234567',
+  '24–26.12.2026\n2150000001234567',
+  '1Z999AA10123456784\u200b',
+  '\u200e1Z999AA10123456784',
+  '1Z999AA1\u20110123456784',
+  '１Ｚ９９９ＡＡ１０１２３４５６７８４',
+  '追跡番号：810-12345675　１２月２４日お届け',
+  // A phone's number or years behind a long dash.
+  'Tracking number: 1234567891 – Tel. 030 12345678',
+  'Sendungsnummer 1234567891 – Kundenservice 0800–1234567',
+  'Tracking number: 1234567891 – 030 12345678',
+  '1Z999AA10123456784–030 12345678',
+  '1Z999AA10123456784–2025–2026',
+  'Order 2025–2026, tracking number 1234567891',
+  'Garantie 2025–2026',
+  '© 2019–2026 Shop GmbH',
+  'Fragen? Tel. 0151–23456789',
+  'Kundenservice – 0800 1234567',
 ];
 
 // What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by

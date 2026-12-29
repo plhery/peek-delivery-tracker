@@ -270,7 +270,7 @@ class CarrierCatalog private constructor(
         var candidates = match.candidates
         var preferred = match.preferred
         val number = normalize(raw)
-        val printed = raw.trimmingWhitespacesAndNewlines().uppercase()
+        val printed = PlainText.number(raw).trimmingWhitespacesAndNewlines().uppercase()
         if (unknownPostalCarrier || untrackedIssuer) {
             // The generic postal match already checked S10. Recover low rules it hid; each carrier still has
             // to confirm the whole identity. A rule gated by another check, known to this build or not, stays
@@ -659,7 +659,7 @@ class CarrierCatalog private constructor(
     fun detect(raw: String, inText: Boolean = false): CarrierMatch {
         val number = normalize(raw)
         if (number.isEmpty()) return CarrierMatch(CarrierId.Unknown, CarrierMatch.Confidence.None, emptyList())
-        val printed = raw.trimmingWhitespacesAndNewlines().uppercase()
+        val printed = PlainText.number(raw).trimmingWhitespacesAndNewlines().uppercase()
         return memos.detections.getOrPut(if (inText) "\n$printed" else printed) { detectNormalized(number, printed, inText) }
     }
 
@@ -820,11 +820,45 @@ class CarrierCatalog private constructor(
         )
     }
 
+    /**
+     * What the shared engine's `parseTrackingInput` reads in a text or a link. A long dash parts a number from what
+     * follows it, unless a carrier knows only the two together, or knows them better.
+     */
     fun parse(raw: String): TrackingInputMatch {
-        val trimmed = raw.trimmingWhitespacesAndNewlines()
+        val read = readDashes(PlainText.text(raw))
+        val joined = if (read.confidence == CarrierMatch.Confidence.High) null else PlainText.withoutMarksInNumbers(raw)
+        if (joined == null) return read
+        val whole = readDashes(PlainText.text(joined))
+        return if (whole.confidence == CarrierMatch.Confidence.High || read.trackingNumber.isEmpty()) whole else read
+    }
+
+    /** A dash that doesn't stand beside the number is another thing's: hours, days, a price, a phone's number. */
+    private fun readDashes(text: String): TrackingInputMatch {
+        val readings = PlainText.dashReadings(text) ?: return readPlainText(text, dashesApart = PlainText.holdsDashApart(text))
+        val standing = readPlainText(text, dashesApart = true)
+        val apart = standing.trackingNumber.isNotEmpty() && !PlainText.besideDash(text, standing.trackingNumber)
+        if (apart && standing.confidence == CarrierMatch.Confidence.High) return standing
+        val dashed = readBothWays(readings)
+        val another = dashed.confidence == CarrierMatch.Confidence.High && normalize(standing.trackingNumber) !in normalize(dashed.trackingNumber)
+        return if (apart && !another) standing else dashed
+    }
+
+    private fun readBothWays(readings: PlainText.DashReadings): TrackingInputMatch {
+        val parted = readPlainText(readings.parted)
+        val holdsDash = '\n' in parted.trackingNumber
+        if (parted.confidence == CarrierMatch.Confidence.High && !holdsDash) return parted
+        val joined = readPlainText(readings.joined)
+        val better = joined.confidence == CarrierMatch.Confidence.High ||
+            (joined.confidence == CarrierMatch.Confidence.Low && parted.confidence == CarrierMatch.Confidence.None)
+        return if (parted.trackingNumber.isEmpty() || holdsDash || better) joined else parted
+    }
+
+    /** With [dashesApart], an entry is no number whole that holds a long dash. */
+    private fun readPlainText(plain: String, dashesApart: Boolean = false): TrackingInputMatch {
+        val trimmed = plain.trimmingWhitespacesAndNewlines()
         val input = CatalogExpressions.replacing(copiedPattern, trimmed, "", caseInsensitive = true) ?: trimmed
         if (input.isEmpty()) return emptyMatch
-        return memos.parsedInputs.getOrPut(input) { parseTrimmed(input) }
+        return memos.parsedInputs.getOrPut(if (dashesApart) "\n$input" else input) { parseTrimmed(input, dashesApart) }
     }
 
     /**
@@ -1178,7 +1212,7 @@ class CarrierCatalog private constructor(
         return if (two) halves + both else listOf(both) + halves
     }
 
-    private fun parseTrimmed(input: String): TrackingInputMatch {
+    private fun parseTrimmed(input: String, dashesApart: Boolean): TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         val setAside = mutableSetOf<String>()
         // A link met again reads as it did the first time; the links past the most a paste reads are read as text.
@@ -1202,7 +1236,7 @@ class CarrierCatalog private constructor(
 
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890"
         // stays whole.
-        numberEnteredWhole(text)?.let { return it }
+        numberEnteredWhole(text)?.let { if (!(dashesApart && PlainText.holdsLongDash(it.trackingNumber))) return it }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
         labelledTrackingNumber(text)?.let { return namedDetection(it.number, it.carriers) }
         return emptyMatch
@@ -1497,7 +1531,7 @@ class CarrierCatalog private constructor(
     /** The carriers among [carriers] that give a number of this shape only beside their name (`namedOnlyCarriers`). */
     private fun namedOnlyCarriers(raw: String, carriers: List<CarrierId>): List<CarrierId> {
         val number = normalize(raw)
-        val printed = raw.trimmingWhitespacesAndNewlines().uppercase()
+        val printed = PlainText.number(raw).trimmingWhitespacesAndNewlines().uppercase()
         return carriers.filter { carrier ->
             definitions[carrier]?.namedOnlyRules.orEmpty().any { rule ->
                 matches(number, rule.pattern) &&
@@ -2616,7 +2650,7 @@ class CarrierCatalog private constructor(
          * country's second letter typed as the digit it looks like, reads as the item printed, unless a carrier issues
          * the number as typed ([slipRead]). */
         fun normalize(raw: String): String {
-            val value = raw.uppercase()
+            val value = PlainText.number(raw).uppercase()
             val entered = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
             // What a page's copy button said beside the number: "01234567890128COPIED".
             val typed = if (matches(entered, "^[A-Z0-9]*[0-9]{6}[A-Z]{0,3}COPIED$")) entered.dropLast(6) else entered
@@ -2962,12 +2996,12 @@ class CarrierCatalog private constructor(
          * client's id, a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker.
          * A DPD Germany shipment id reads as the fourteen-digit parcel number it holds. Mirrors `carrierTrackingNumber`
          * in the shared engine, and its tests replay the engine's answers (CarrierNumbers.json). */
-        fun carrierTrackingNumber(raw: String, carrier: CarrierId): String {
+        fun carrierTrackingNumber(entered: String, carrier: CarrierId): String {
+            val raw = PlainText.number(entered)
             val kept = if (raw.length > 64) null else when (carrier.rawValue) {
                 "tiui" -> tiuiFolio(raw)
                 "jrs-express" -> jrsReference(raw)
-                "iqfulfillment" -> partedReference(raw, dashes = false)
-                "zmc-express" -> partedReference(raw, dashes = true)
+                "iqfulfillment", "zmc-express" -> partedReference(raw)
                 "posta-bez-hranic" -> postaBezHranicReference(raw)
                 in nextSlsCarriers -> nextSlsReference(raw)
                 else -> null
@@ -2987,10 +3021,6 @@ class CarrierCatalog private constructor(
         /** JavaScript's `raw.replace(/\s/g, '')`. */
         private fun withoutSpaces(raw: String): String = CatalogExpressions.replacing("[$whitespace]", raw, "") ?: raw
 
-        /** A dash typed or pasted from a document, such as an en dash, read as the reference's hyphen. */
-        private fun withHyphens(value: String): String =
-            CatalogExpressions.replacing("[\\x{2010}-\\x{2015}\\x{2212}]", value, "-") ?: value
-
         private fun tiuiFolio(raw: String): String? =
             withoutSpaces(raw).takeIf { matches(it, "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$") }
 
@@ -2999,17 +3029,16 @@ class CarrierCatalog private constructor(
             withoutSpaces(raw).takeIf { matches(it, "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(it, "(^|-)0+(-|$)") }
 
         /** An IQ Fulfillment or ZMC Express reference that holds a hyphen: capitals and digits, one hyphen between its
-         * parts, 5 to 40 characters with a digit. ZMC Express also reads another dash as the hyphen. */
-        private fun partedReference(raw: String, dashes: Boolean): String? {
-            val typed = withoutSpaces(raw)
-            val joined = CatalogExpressions.replacing("-+", (if (dashes) withHyphens(typed) else typed).uppercase(), "-") ?: return null
+         * parts, 5 to 40 characters with a digit. */
+        private fun partedReference(raw: String): String? {
+            val joined = CatalogExpressions.replacing("-+", withoutSpaces(raw).uppercase(), "-") ?: return null
             val reference = CatalogExpressions.replacing("^-|-$", joined, "") ?: return null
             return reference.takeIf { '-' in it && it.length in 5..40 && matches(it, "^(?=[A-Z-]*[0-9])[A-Z0-9]+(?:-[A-Z0-9]+)*$") }
         }
 
         /** A Pošta bez hranic package number: 3 to 5 digits, a hyphen and 3 to 15 capitals and digits, at most 20 in all. */
         private fun postaBezHranicReference(raw: String): String? =
-            withHyphens(withoutSpaces(raw)).uppercase().takeIf { it.length <= 20 && matches(it, "^[0-9]{3,5}-[A-Z0-9]{3,15}$") }
+            withoutSpaces(raw).uppercase().takeIf { it.length <= 20 && matches(it, "^[0-9]{3,5}-[A-Z0-9]{3,15}$") }
 
         /** A NextSLS reference that holds a hyphen: 3 to 40 capitals, digits, hyphens and underscores, with a digit. */
         private fun nextSlsReference(raw: String): String? =

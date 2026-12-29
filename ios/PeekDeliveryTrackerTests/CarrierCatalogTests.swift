@@ -4232,6 +4232,39 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.carrierTrackingNumber("9999990-9990", carrier: CarrierID(rawValue: "lbc-express")), "99999909990")
     }
 
+    // Synthetic numbers.
+    func testANumberReadsWholeHoweverItWasCopied() {
+        for typed in [
+            "1Z999AA1–0123–4567–84", "1Z999AA1—0123—4567—84", "１Ｚ９９９ＡＡ１０１２３４５６７８４",
+            "1Z999AA10123456784\u{200B}", "\u{200E}1Z999AA10123456784",
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), "1Z999AA10123456784", typed)
+            XCTAssertEqual(catalog.detect(typed).carrier, .ups, typed)
+            XCTAssertEqual(CarrierCatalog.normalize(catalog.readTrackingInput(typed).trackingNumber), "1Z999AA10123456784", typed)
+        }
+        XCTAssertEqual(CarrierCatalog.carrierTrackingNumber("ＡＢ１２–ＣＤ３４", carrier: CarrierID(rawValue: "iqfulfillment")), "AB12-CD34")
+    }
+
+    // Synthetic numbers.
+    func testAPhoneNumberOrYearsBehindALongDashAreNoParcel() {
+        for dash in ["–", "—"] {
+            for behind in [
+                "030 12345678", "0800 1234567", "06 12 34 56 78", "+49 30 12345678", "Tel. 030 12345678", "2025\(dash)2026", "2026",
+            ] {
+                for text in [
+                    "Tracking number: 1234567891 \(dash) \(behind)", "1Z999AA10123456784 \(dash) \(behind)", "1Z999AA10123456784\(dash)\(behind)",
+                ] {
+                    let number = text.contains("1Z") ? "1Z999AA10123456784" : "1234567891"
+                    XCTAssertEqual(CarrierCatalog.normalize(catalog.readTrackingInput(text).trackingNumber), number, text)
+                    XCTAssertEqual(catalog.severalNumbers(in: text, country: "DE").map(\.normalized), [], text)
+                }
+            }
+            for text in ["Garantie 2025\(dash)2026", "© 2019\(dash)2026 Shop GmbH", "Kundenservice \(dash) 0800 1234567"] {
+                XCTAssertEqual(catalog.readTrackingInput(text).trackingNumber, "", text)
+            }
+        }
+    }
+
     /// Every carrier of the catalog keeps the hyphens the scraper's `carrierTrackingNumber` keeps, and no other: the
     /// numbers it gives for hyphenated inputs, typing slips and DPD shipment ids (CarrierNumbers.json, generated from
     /// the installed scraper) replay here.

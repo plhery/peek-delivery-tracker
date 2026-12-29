@@ -3117,6 +3117,34 @@ class CarrierCatalogTests {
         assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)
     }
 
+    // Synthetic numbers.
+    @Test
+    fun aNumberReadsWholeHoweverItWasCopied() {
+        for (typed in listOf("1Z999AA1–0123–4567–84", "1Z999AA1—0123—4567—84", "１Ｚ９９９ＡＡ１０１２３４５６７８４", "1Z999AA10123456784\u200B", "\u200E1Z999AA10123456784")) {
+            assertEquals(typed, "1Z999AA10123456784", CarrierCatalog.normalize(typed))
+            assertEquals(typed, CarrierId.Ups, catalog.detect(typed).carrier)
+            assertEquals(typed, "1Z999AA10123456784", CarrierCatalog.normalize(catalog.readTrackingInput(typed).trackingNumber))
+        }
+        assertEquals("AB12-CD34", CarrierCatalog.carrierTrackingNumber("ＡＢ１２–ＣＤ３４", CarrierId("iqfulfillment")))
+    }
+
+    // Synthetic numbers.
+    @Test
+    fun aPhoneNumberOrYearsBehindALongDashAreNoParcel() {
+        for (dash in listOf("–", "—")) {
+            for (behind in listOf("030 12345678", "0800 1234567", "06 12 34 56 78", "+49 30 12345678", "Tel. 030 12345678", "2025${dash}2026", "2026")) {
+                for (text in listOf("Tracking number: 1234567891 $dash $behind", "1Z999AA10123456784 $dash $behind", "1Z999AA10123456784$dash$behind")) {
+                    val number = if ("1Z" in text) "1Z999AA10123456784" else "1234567891"
+                    assertEquals(text, number, CarrierCatalog.normalize(catalog.readTrackingInput(text).trackingNumber))
+                    assertEquals(text, emptyList<String>(), catalog.severalNumbers(text, "DE").map { it.normalized })
+                }
+            }
+            for (text in listOf("Garantie 2025${dash}2026", "© 2019${dash}2026 Shop GmbH", "Kundenservice $dash 0800 1234567")) {
+                assertEquals(text, "", catalog.readTrackingInput(text).trackingNumber)
+            }
+        }
+    }
+
     /**
      * The scraper's published checksum vectors record what each TypeScript validator answers for synthetic inputs;
      * the checksum of the same id must agree.

@@ -950,7 +950,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         var candidates = match.candidates
         var preferred = match.preferred
         let number = Self.normalize(raw)
-        let printed = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let printed = PlainText.number(raw).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         if unknownPostalCarrier || untrackedIssuer {
             // The generic postal match already checked S10. Recover low rules
             // it hid; each carrier still has to confirm the whole identity. A rule
@@ -1418,7 +1418,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard !number.isEmpty else {
             return CarrierMatch(carrier: .unknown, confidence: .none, candidates: [])
         }
-        let printed = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let printed = PlainText.number(raw).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let key = (inText ? "\n" + printed : printed) as NSString
         if let memo = detections.object(forKey: key) { return memo.value }
         let match = detectNormalized(number, printed: printed, inText: inText)
@@ -1484,12 +1484,46 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         )
     }
 
+    /// What the shared engine's `parseTrackingInput` reads in a text or a link. A long dash parts a number from what
+    /// follows it, unless a carrier knows only the two together, or knows them better.
     func parse(_ raw: String) -> TrackingInputMatch {
-        let input = Self.replacing(Self.copiedPattern, in: raw.trimmingCharacters(in: .whitespacesAndNewlines), with: "", caseInsensitive: true)
+        let read = readDashes(PlainText.text(raw))
+        guard read.confidence != .high, let joined = PlainText.withoutMarksInNumbers(raw) else { return read }
+        let whole = readDashes(PlainText.text(joined))
+        return whole.confidence == .high || read.trackingNumber.isEmpty ? whole : read
+    }
+
+    /// A dash that doesn't stand beside the number is another thing's: hours, days, a price, a phone's number.
+    private func readDashes(_ text: String) -> TrackingInputMatch {
+        guard let readings = PlainText.dashReadings(text) else {
+            return readPlainText(text, dashesApart: PlainText.holdsDashApart(text))
+        }
+        let standing = readPlainText(text, dashesApart: true)
+        let apart = !standing.trackingNumber.isEmpty && !PlainText.besideDash(text, number: standing.trackingNumber)
+        if apart, standing.confidence == .high { return standing }
+        let dashed = readBothWays(parted: readings.parted, joined: readings.joined)
+        let another = dashed.confidence == .high
+            && !Self.normalize(dashed.trackingNumber).contains(Self.normalize(standing.trackingNumber))
+        return apart && !another ? standing : dashed
+    }
+
+    private func readBothWays(parted text: String, joined whole: String) -> TrackingInputMatch {
+        let parted = readPlainText(text)
+        let holdsDash = parted.trackingNumber.unicodeScalars.contains("\n")
+        if parted.confidence == .high, !holdsDash { return parted }
+        let joined = readPlainText(whole)
+        let better = joined.confidence == .high || (joined.confidence == .low && parted.confidence == .none)
+        return parted.trackingNumber.isEmpty || holdsDash || better ? joined : parted
+    }
+
+    /// With `dashesApart`, an entry is no number whole that holds a long dash.
+    private func readPlainText(_ plain: String, dashesApart: Bool = false) -> TrackingInputMatch {
+        let input = Self.replacing(Self.copiedPattern, in: plain.trimmingCharacters(in: .whitespacesAndNewlines), with: "", caseInsensitive: true)
         guard !input.isEmpty else { return Self.emptyMatch }
-        if let memo = parsedInputs.object(forKey: input as NSString) { return memo.value }
-        let match = parseTrimmed(input)
-        parsedInputs.setObject(Memo(match), forKey: input as NSString)
+        let key = (dashesApart ? "\n" + input : input) as NSString
+        if let memo = parsedInputs.object(forKey: key) { return memo.value }
+        let match = parseTrimmed(input, dashesApart: dashesApart)
+        parsedInputs.setObject(Memo(match), forKey: key)
         return match
     }
 
@@ -1903,7 +1937,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private static let listSeparatorPattern =
         "\\s*(?:[,;/&+](?:\\s*(?:and|und|et|y|e|en|i|и|та)(?=\\s))?|(?<=\\s)(?:and|und|et|y|e|en|i|и|та)(?=\\s))\\s*"
 
-    private func parseTrimmed(_ input: String) -> TrackingInputMatch {
+    private func parseTrimmed(_ input: String, dashesApart: Bool) -> TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         var setAside = Set<String>()
         // A link met again reads as it did the first time; the links past the most a paste reads are read as text. The
@@ -1928,7 +1962,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         // A carrier's name typed beside a number no carrier claims names its carrier: "01234567890128DPD".
         if let named = numberBesideName(text) { return named }
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
-        if let whole = numberEnteredWhole(text) { return whole }
+        if let whole = numberEnteredWhole(text), !(dashesApart && PlainText.holdsLongDash(whole.trackingNumber)) { return whole }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
         if let labelled = labelledTrackingNumber(text) { return namedDetection(labelled.number, carriers: labelled.carriers) }
         return Self.emptyMatch
@@ -2234,7 +2268,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The carriers among `carriers` that give a number of this shape only beside their name (`namedOnlyCarriers`).
     private func namedOnlyCarriers(_ raw: String, _ carriers: [CarrierID]) -> [CarrierID] {
         let number = Self.normalize(raw)
-        let printed = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let printed = PlainText.number(raw).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         return carriers.filter { carrier in
             (definitions[carrier]?.namedOnlyRules ?? []).contains { rule in
                 Self.matches(number, pattern: rule.pattern)
@@ -3069,7 +3103,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }()
 
     private static func normalized(_ raw: String) -> String {
-        let value = raw.uppercased()
+        let value = PlainText.number(raw).uppercased()
         guard let separators = expression(separatorPattern) else { return value }
         let entered = separators.stringByReplacingMatches(
             in: value,
@@ -3435,7 +3469,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker. A DPD Germany
     /// shipment id reads as the fourteen-digit parcel number it holds. Mirrors `carrierTrackingNumber` in the shared
     /// engine, and its tests replay the engine's answers (CarrierNumbers.json).
-    static func carrierTrackingNumber(_ raw: String, carrier: CarrierID) -> String {
+    static func carrierTrackingNumber(_ entered: String, carrier: CarrierID) -> String {
+        let raw = PlainText.number(entered)
         let number = keptReference(raw, carrier: carrier) ?? normalize(raw)
         return carrier.rawValue == "dpd-de" ? dpdShipmentParcel(number) ?? number : number
     }
@@ -3446,8 +3481,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         switch carrier.rawValue {
         case "tiui": return tiuiFolio(raw)
         case "jrs-express": return jrsReference(raw)
-        case "iqfulfillment": return partedReference(raw, dashes: false)
-        case "zmc-express": return partedReference(raw, dashes: true)
+        case "iqfulfillment", "zmc-express": return partedReference(raw)
         case "posta-bez-hranic": return postaBezHranicReference(raw)
         case let id where nextSlsCarriers.contains(id): return nextSlsReference(raw)
         default: return nil
@@ -3470,11 +3504,6 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return spaces.stringByReplacingMatches(in: raw, range: NSRange(raw.startIndex..., in: raw), withTemplate: "")
     }
 
-    /// A dash typed or pasted from a document, such as an en dash, read as the reference's hyphen.
-    private static func withHyphens(_ value: String) -> String {
-        value.replacingOccurrences(of: "[\\x{2010}-\\x{2015}\\x{2212}]", with: "-", options: .regularExpression)
-    }
-
     private static func tiuiFolio(_ raw: String) -> String? {
         let folio = withoutSpaces(raw)
         return matches(folio, pattern: "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$") ? folio : nil
@@ -3488,10 +3517,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// An IQ Fulfillment or ZMC Express reference that holds a hyphen: capitals and digits, one hyphen between its
-    /// parts, 5 to 40 characters with a digit. ZMC Express also reads another dash as the hyphen.
-    private static func partedReference(_ raw: String, dashes: Bool) -> String? {
-        let typed = withoutSpaces(raw)
-        let reference = (dashes ? withHyphens(typed) : typed).uppercased()
+    /// parts, 5 to 40 characters with a digit.
+    private static func partedReference(_ raw: String) -> String? {
+        let reference = withoutSpaces(raw).uppercased()
             .replacingOccurrences(of: "-+", with: "-", options: .regularExpression)
             .replacingOccurrences(of: "^-|-$", with: "", options: .regularExpression)
         return reference.contains("-") && (5...40).contains(reference.utf16.count)
@@ -3500,7 +3528,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// A Pošta bez hranic package number: 3 to 5 digits, a hyphen and 3 to 15 capitals and digits, at most 20 in all.
     private static func postaBezHranicReference(_ raw: String) -> String? {
-        let reference = withHyphens(withoutSpaces(raw)).uppercased()
+        let reference = withoutSpaces(raw).uppercased()
         return reference.utf16.count <= 20 && matches(reference, pattern: "^[0-9]{3,5}-[A-Z0-9]{3,15}$") ? reference : nil
     }
 

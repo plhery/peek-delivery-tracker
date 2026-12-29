@@ -294,6 +294,8 @@ tracking number ([ROUTING.md](ROUTING.md)). Nor does a shop's order number that 
 for, filed under no carrier or under the shop itself (AliExpress), or an order reference no shop is
 named for (`unansweredOrderNumber`): its parcel says where the tracking number is. Filed under another
 carrier, or recognized by one, it counts like any other.
+Nor do four or five digits filed under no carrier that no carrier answered for or recognized
+(`unansweredShortNumber`): too short a number for detection to learn its shape. Peek takes no shorter one.
 
 Unresolved detection requests also retain their normalized number in this backlog,
 including cached answers and choices between carriers, before any parcel is saved.
@@ -356,10 +358,10 @@ the carrier's shape fits, such as a Hermes Germany order number: every check kee
 reference's reasons. So is a case whose parcels are all filed under the carrier that tracked
 the number when the shape alone keeps a reason: an S10 number detection leaves to
 international post. So is a case on a pickup code filed under no carrier or on a shop's order
-number, which was never a tracking number. A case only the
-Add sheet's recognition saw stays open, since detection could still learn its shape. A case
-is marked `ignored` only while it holds what the replay read of it: a check that changed it
-since leaves it open for the next replay.
+number, which was never a tracking number, and one on four or five digits filed under none.
+A case only the Add sheet's recognition saw stays open, since detection could still learn its
+shape. A case is marked `ignored` only while it holds what the replay read of it: a check that
+changed it since leaves it open for the next replay.
 `tracking_review_runs` keeps one row per version, so restarts and other servers do not
 replay it again; another server takes over a replay left unfinished for ten minutes.
 

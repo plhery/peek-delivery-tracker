@@ -170,6 +170,22 @@ describe('review queue replay', () => {
       { id: 'case-order', note, revision: expect.any(Object) }, { id: 'case-shop', note, revision: expect.any(Object) }]);
   });
 
+  it('ignores four or five digits filed under no carrier that no carrier answered for', async () => {
+    const client = fakeClient();
+    client.listOpenTrackingSupportCases.mockResolvedValue([
+      { id: 'case-four', tracking_number: '4821', configured_carrier: 'unknown', reasons: ['unknown_shape'] },
+      { id: 'case-five', tracking_number: '48213', configured_carrier: null, reasons: ['recognition_unknown', 'unknown_shape'] },
+      { id: 'case-picked', tracking_number: '48214', configured_carrier: 'pannon-xp', reasons: ['unknown_shape'] },
+      { id: 'case-answered', tracking_number: '48215', configured_carrier: 'unknown', direct_verified_carrier: 'pannon-xp', reasons: ['unknown_shape'] },
+    ]);
+    await expect(replayReviewQueues(client as unknown as SupabaseServiceClient, 'v1'))
+      .resolves.toMatchObject({ cases_replayed: 4, cases_fixed: 0, cases_ignored: 2 });
+    expect(client.fixReplayedTrackingSupportCases).not.toHaveBeenCalled();
+    const note = 'Four or five digits filed under no carrier, which no carrier answered for: too short a number for detection to learn its shape.';
+    expect(client.ignoreReplayedTrackingSupportCases).toHaveBeenCalledExactlyOnceWith('v1', [
+      { id: 'case-four', note, revision: expect.any(Object) }, { id: 'case-five', note, revision: expect.any(Object) }]);
+  });
+
   it('closes a case only as replay read it', async () => {
     const client = fakeClient();
     const read = { configured_carrier: 'unknown', direct_verified_carrier: null, last_outcome: 'waiting', reasons: ['unknown_shape'],

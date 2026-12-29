@@ -38,6 +38,15 @@ export function unansweredOrderNumber(trackingNumber: string, configuredCarrier:
 }
 
 /**
+ * Whether a number is four or five digits and nothing else, filed under no carrier and answered for by none: no
+ * carrier's detection claims so short a number, so it leaves no shape to learn. Under a carrier picked by hand it is
+ * that carrier's number, and counts like any other.
+ */
+export function unansweredShortNumber(trackingNumber: string, configuredCarrier: string, answeredBy: string | null = null): boolean {
+  return !answeredBy && configuredCarrier === 'unknown' && /^\d{4,5}$/.test(normalizeTrackingNumber(trackingNumber));
+}
+
+/**
  * Capture a detection gap before a successful provider can hide it.
  * `answeredBy` is the carrier that tracked this number directly: the parcel's
  * own carrier, or the local carrier its origin handed the parcel to. Either
@@ -82,8 +91,9 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     detection_carrier: detection.carrier,
     detection_confidence: detection.confidence,
     detection_candidates: detection.candidates.slice(0, 32),
-    // An order number leaves detection nothing to learn, whatever carriers its digits fit.
-    reasons: unansweredOrderNumber(number, configuredCarrier, answeredBy) ? [] : reasons,
+    // An order number leaves detection nothing to learn, whatever carriers its digits fit, nor do four or five digits.
+    reasons: unansweredOrderNumber(number, configuredCarrier, answeredBy) || unansweredShortNumber(number, configuredCarrier, answeredBy)
+      ? [] : reasons,
     ...(process.env.IMAGE_COMMIT ? { app_version: process.env.IMAGE_COMMIT.slice(0, 100) } : {}),
   };
 }
@@ -150,8 +160,9 @@ export async function retainDetectionSupport(
   userId?: string,
 ): Promise<void> {
   if (answer.carrier !== 'unknown' || isPickupCode(answer.trackingNumber) || spanishPersonalId(answer.trackingNumber)) return;
-  // Nor is a shop's order number a case, unless carriers recognized it.
-  if (!answer.recognized?.length && unansweredOrderNumber(answer.trackingNumber, answer.carrier)) return;
+  // Nor is a shop's order number a case, or a number of four or five digits, unless carriers recognized it.
+  if (!answer.recognized?.length
+    && (unansweredOrderNumber(answer.trackingNumber, answer.carrier) || unansweredShortNumber(answer.trackingNumber, answer.carrier))) return;
   // The start of a number the account saved is that number still being typed, not a case.
   // When the check fails, the case opens as before.
   if (userId && await client.savedLongerTrackingNumber(userId, answer.trackingNumber).catch(() => false)) return;

@@ -6,7 +6,7 @@ import manifest from '../../package.json';
 import { isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
 import { captureOperationalError, databaseUnavailable, errorType, inBackgroundScope, logOperationalEvent } from './observability';
 import { SUPPORT_CASE_REVISION, type SupabaseServiceClient } from './supabase';
-import { detectionOffers, trackingSupportContext, unansweredOrderNumber } from './trackingSupport';
+import { detectionOffers, trackingSupportContext, unansweredOrderNumber, unansweredShortNumber } from './trackingSupport';
 import { isRecord, type JsonObject } from './types';
 import { routingState } from './trackingRouting';
 import { leftScheduleUnseen, linkAlertOn } from './unseenLookup';
@@ -69,6 +69,15 @@ export function orderNumberNote(supportCase: JsonObject): string | null {
   const verified = typeof supportCase.direct_verified_carrier === 'string' ? supportCase.direct_verified_carrier : null;
   return unansweredOrderNumber(String(supportCase.tracking_number ?? ''), configured, verified)
     ? 'A shop’s order number that no carrier answered for, not a tracking number. Its parcel says where the tracking number is.'
+    : null;
+}
+
+/** Four or five digits no carrier answered for leave detection no shape to learn, unless a carrier was picked for them. */
+export function shortNumberNote(supportCase: JsonObject): string | null {
+  const configured = String(supportCase.configured_carrier ?? 'unknown');
+  const verified = typeof supportCase.direct_verified_carrier === 'string' ? supportCase.direct_verified_carrier : null;
+  return unansweredShortNumber(String(supportCase.tracking_number ?? ''), configured, verified)
+    ? 'Four or five digits filed under no carrier, which no carrier answered for: too short a number for detection to learn its shape.'
     : null;
 }
 
@@ -393,9 +402,9 @@ async function replayCases(
 ): Promise<{ fixed: number; ignored: number }> {
   // A case is closed only as replay read it: a check since may have found a gap the note does not explain.
   const revision = (supportCase: JsonObject) => Object.fromEntries(SUPPORT_CASE_REVISION.map((field) => [field, supportCase[field] ?? null]));
-  // No replay fixes a pickup code or a shop's order number: it was never a number to track.
+  // No replay fixes a pickup code, a shop's order number or a number too short to name a carrier: none is a shape to learn.
   const untracked = cases.flatMap((supportCase) => {
-    const note = pickupCodeNote(supportCase) ?? orderNumberNote(supportCase);
+    const note = pickupCodeNote(supportCase) ?? orderNumberNote(supportCase) ?? shortNumberNote(supportCase);
     return note ? [{ id: String(supportCase.id), note, revision: revision(supportCase) }] : [];
   });
   const untrackedIds = new Set(untracked.map(({ id }) => id));

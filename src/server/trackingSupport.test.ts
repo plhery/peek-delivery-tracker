@@ -65,6 +65,18 @@ describe('detection support retention', () => {
     expect(retain).toHaveBeenCalledOnce();
   });
 
+  it('skips four or five digits unless carriers recognized them', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
+    await retainDetectionSupport(client, { trackingNumber: '4821', carrier: 'unknown' });
+    await retainDetectionSupport(client, { trackingNumber: '48213', carrier: 'unknown', recognized: [] });
+    expect(retain).not.toHaveBeenCalled();
+    await retainDetectionSupport(client, { trackingNumber: '48213', carrier: 'unknown', recognized: ['dpd', 'hermes-de'] });
+    await retainDetectionSupport(client, { trackingNumber: '4821A', carrier: 'unknown' });
+    expect(retain).toHaveBeenCalledTimes(2);
+  });
+
   it('skips a Spanish DNI, a person\'s id no carrier issues', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
@@ -143,6 +155,17 @@ describe('tracking support context', () => {
     // A carrier picked by hand takes them as its number.
     expect(trackingSupportContext('204617', 'pannon-xp').reasons).toContain('unknown_shape');
     expect(trackingSupportContext('2046170', 'unknown').reasons).not.toEqual([]);
+  });
+
+  it('gives four or five digits filed under no carrier no reason, until a carrier is picked or answers for them', () => {
+    for (const short of ['4821', '48 213']) {
+      expect(trackingSupportContext(short, 'unknown')).toMatchObject({ detection_carrier: 'unknown', reasons: [] });
+      expect(trackingSupportContext(short, 'pannon-xp').reasons).toContain('unknown_shape');
+      expect(trackingSupportContext(short, 'unknown', 'pannon-xp').reasons).toEqual(['unknown_shape']);
+    }
+    // A letter makes a shape detection could learn, and so does a seventh digit.
+    expect(trackingSupportContext('4821A', 'unknown').reasons).toEqual(['unknown_shape']);
+    expect(trackingSupportContext('4821305', 'unknown').reasons).not.toEqual([]);
   });
 
   it('gives a shop\'s order number no reason, filed under no carrier or under the shop, until a carrier answers for it', () => {

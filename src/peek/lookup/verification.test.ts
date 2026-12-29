@@ -418,6 +418,20 @@ describe('why a check failed, in one word', () => {
     await complete();
     await expect(refusedProof).resolves.toBe('proof');
   });
+
+  it('looks up with the proof of a check that failed and passed while Peek refused the request sent without one', async () => {
+    const answered = Response.json({ trackingNumber: 'TEST123456', carrier: 'ups' });
+    const request = vi.fn().mockImplementationOnce(async () => {
+      await complete();
+      await vi.waitFor(() => expect(lookupProof()).toBe('verified-proof'));
+      return required();
+    }).mockResolvedValueOnce(answered);
+    const answer = createApiLinks(request).detectCarrierPublic('TEST123456');
+    await rendered();
+    (options['error-callback'] as (code: string) => void)('600010');
+    await expect(answer).resolves.toMatchObject({ carrier: 'ups' });
+    expect(request.mock.calls.map(([, init]) => (init as { headers: Record<string, string> }).headers['X-Lookup-Proof'])).toEqual([undefined, 'verified-proof']);
+  });
 });
 
 describe('a number that waits for the check', () => {
@@ -649,6 +663,17 @@ describe('a number that waits for the check', () => {
       vi.mocked(fetch).mockResolvedValueOnce(proof('second-proof'));
       token(2, 'second-token');
       await expect(waiting).resolves.toBe('second-proof');
+    });
+
+    it('sees the first one\'s box once the shown one has failed', async () => {
+      const { waiting } = await both();
+      error(2, '300030');
+      (made[0]!['before-interactive-callback'] as () => void)();
+      await vi.advanceTimersByTimeAsync(10);
+      expect(removed()).toEqual(['check-2']);
+      vi.mocked(fetch).mockResolvedValueOnce(proof('first-proof'));
+      token(1, 'ticked-token');
+      await expect(waiting).resolves.toBe('first-proof');
     });
 
     it('hears of either one that passes after both gave up', async () => {

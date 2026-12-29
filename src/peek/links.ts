@@ -182,8 +182,9 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     const response = await call(current);
     if (response.status !== 403 || response.headers.get('X-Lookup-Verification') !== 'required') return response;
     forgetLookupProof(current);
-    // Verification said it verifies no one, yet the server asks for it: the setup disagrees.
-    if (verifiedFirst && (first.failure || current)) throw first.failure ?? new LookupVerificationError('proof');
+    // Verification said it verifies no one, yet the server asks for it: the setup disagrees. A check that failed may
+    // have passed by Cloudflare's own retry while the refusal was on its way: its proof is sent.
+    if (verifiedFirst && (first.failure ? !lookupProof() : current)) throw first.failure ?? new LookupVerificationError('proof');
     const verified = await getLookupProof(signal, true);
     if (!verified) throw new LookupVerificationError('setup');
     const retried = await call(verified);

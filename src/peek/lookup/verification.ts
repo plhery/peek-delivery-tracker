@@ -372,8 +372,10 @@ export function mountLookupVerification(container: HTMLElement, language: string
         'before-interactive-callback': () => {
           if (quiet) return fail('other');
           if (visible) return;
-          // The shown one is in view already: one box is enough.
-          if (checks.size > 1) return queueMicrotask(check.remove);
+          const others = [...checks].filter((other) => other !== check);
+          // The shown one is in view already: one box is enough. One that has failed makes room for this one.
+          if (others.length && (check.over || others.some((other) => !other.over))) return queueMicrotask(check.remove);
+          for (const other of others) queueMicrotask(other.remove);
           // The reader has the box in view: it stays for as long as any check may take.
           clearTimeout(unseen);
           hurry = null;

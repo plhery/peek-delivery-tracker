@@ -404,6 +404,31 @@ $$;
 delete from public.packages where id in ('5a000000-0000-4000-8000-000000000211', '5a000000-0000-4000-8000-000000000213');
 delete from public.pickup_reminders;
 
+-- One queued for the same last day goes with the merge, and Undo gives it back.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, current_stage, carrier_data)
+select ('5a000000-0000-4000-8000-000000000' || parcel)::uuid, '5a000000-0000-4000-8000-000000000001', number, 'planzer', '',
+  now() - age, 'ready_for_pickup', jsonb_build_object('shipment_number', '7300000221',
+    'piece_numbers', jsonb_build_array('1000000000000000000221'), 'collect_by', (current_date + 1)::text)
+from (values ('221', '1000000000000000000221', interval '2 days'), ('222', '427307300000221', interval '1 day')) as waits (parcel, number, age);
+insert into public.pickup_reminders (package_id, user_id, alert_id, last_day, channel, expires_at, sent_at) values
+  ('5a000000-0000-4000-8000-000000000222', '5a000000-0000-4000-8000-000000000001', null, current_date + 1, 'push', now() + interval '6 hours', null);
+do $$
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'The two numbers that wait until one day did not merge';
+  end if;
+  if pg_temp.reminders() is distinct from '221:owner' then
+    raise exception 'The merge of one last day left the reminders at %', pg_temp.reminders();
+  end if;
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000221') is distinct from '5a000000-0000-4000-8000-000000000222'
+      or pg_temp.reminders() is distinct from '222:owner' then
+    raise exception 'Undo of one last day left the reminders at %', pg_temp.reminders();
+  end if;
+end;
+$$;
+delete from public.packages where id in ('5a000000-0000-4000-8000-000000000221', '5a000000-0000-4000-8000-000000000222');
+delete from public.pickup_reminders;
+
 -- Scans alone: two parcels with the same three scans are suggested to each other; one whose four scans overlap
 -- another's by three only is not; one whose three scans are all among another's five is.
 insert into public.packages (id, user_id, tracking_number, carrier, created_at) values

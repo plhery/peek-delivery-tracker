@@ -96,10 +96,11 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
       : asNewAs(Date.parse(aside?.newest ?? ''), Date.parse(routing.last_event_at ?? ''));
   };
   // The carrier answered about the number without tracking it: not found, no history, an input it
-  // wants. A failure of its service (an outage page, a lost connection, a bot check, an answer its
-  // adapter could not read) is no answer: a later release asks it again once its wait is over.
+  // wants, the recipient's phone digits among them (`phone_asked`). A failure of its service (an outage page, a
+  // lost connection, a bot check, an answer its adapter could not read) is no answer: a later release asks it
+  // again once its wait is over.
   const answeredWithout = (carrier: string) => Boolean(routing.failures[carrier]) && !refusedBefore(carrier)
-    && !serviceFailure(routing.failures[carrier]);
+    && (routing.failures[carrier].phone_asked === true || !serviceFailure(routing.failures[carrier]));
   const asked = (carrier: string) => carrier === routing.confirmed_carrier || Boolean(routing.set_aside?.[carrier])
     || answeredWithout(carrier) || Boolean(routing.candidate_probes?.[carrier]);
   const checkedRecently = now - Date.parse(String(parcel.last_synced_at ?? '')) < RELEASE_REASK_MS;

@@ -167,6 +167,21 @@ it('asks the detected carrier of a parcel filed under another again after a rele
   expect(rerouteCarrier(failed('no_history'), 'newer', now)).toBeNull();
 });
 
+it('leaves a carrier that says nothing without the phone digits to the parcel\'s schedule, not to every release', () => {
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  const failure = { kind: 'transport', count: 20, retry_at: '2026-09-10T11:00:00Z' };
+  const filed = (failed: object) => parcel({ carrier: 'jd-logistics', tracking_number: 'JDVA00000000001' }, { routing: { failures: { 'jd-logistics': failed } } });
+  expect(rerouteCarrier(filed(failure), 'newer', now)).toBe('jd-logistics');
+  expect(rerouteCarrier(filed({ ...failure, phone_asked: true }), 'newer', now)).toBeNull();
+  // Filed under no carrier, its check asks the carrier detection names again: no release queues one for it.
+  const unfiled = (failed: object) => rerouteAskable(parcel({ carrier: 'unknown', tracking_number: 'JDVA00000000001', current_stage: 'pending' },
+    { tracking_provider: undefined, routing: { detected: 'jd-logistics', failures: { 'jd-logistics': failed } } }), 'newer', now, async () => false);
+  return Promise.all([
+    expect(unfiled(failure)).resolves.toEqual({ carrier: 'jd-logistics', rank: 1 }),
+    expect(unfiled({ ...failure, phone_asked: true })).resolves.toEqual({ carrier: 'jd-logistics', rank: 2 }),
+  ]);
+});
+
 it('points a parcel a provider tracks back to its own carrier when that carrier was never asked', () => {
   const filed = { carrier: 'royal-mail', tracking_number: 'RR123456785GB' };
   expect(rerouteCarrier(parcel(filed))).toBe('royal-mail');

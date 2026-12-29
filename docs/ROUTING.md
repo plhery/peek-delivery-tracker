@@ -1431,7 +1431,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   asked, the filed carrier and a provider's name the parcel already holds included. So does one
   whose service failed (a maintenance page, a lost connection, a bot check, a rate limit, an
   answer its adapter could not read), once that failure's wait is over; for a delivered or
-  returned parcel, only within 7 days of its newest scan. A carrier that shows the number only
+  returned parcel, only within 7 days of its newest scan. One that says nothing about the number without the
+  recipient's phone digits (J&T, JD Logistics) was asked: every release would hear the same. A carrier that shows the number only
   with an input the parcel does not hold for it, such as a postcode, is passed over: the check
   would not ask it. One whose
   answer was set aside counts as asked. A carrier the parcel already asked whose lookup can open

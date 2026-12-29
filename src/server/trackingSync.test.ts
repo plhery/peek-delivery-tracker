@@ -6271,6 +6271,46 @@ describe('TrackingSyncService', () => {
     expect(heldBack).toHaveBeenCalledExactlyOnceWith(new Map());
   });
 
+  it('names the followed parcels late by two hours of their own cadence, the longest first, for the review', async () => {
+    // A day of its own: the rest is the server's, kept across runs. Correios rests until 10:30.
+    const now = new Date('2025-03-12T10:00:00Z');
+    carrierLimits.noteLookup('correios-br', new RateLimitedError('Correios', 30 * 60_000, 'No read free yet', { reason: 'self_paced' }), now.getTime());
+    vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
+    onTestFinished(() => { vi.unstubAllEnvs(); });
+    const parcel = (id: string, checked: string, extra: JsonObject = {}): JsonObject => ({ id, user_id: null, one_off: true, carrier: 'swiss-post',
+      current_stage: 'in_transit', tracking_number: `TEST${id.length}234`, sync_status: 'ok', last_synced_at: `2025-03-12T${checked}Z`, ...extra });
+    const account = (id: string) => ({ user_id: id, one_off: false });
+    const owned = [
+      // Checked every 10 minutes: due since 06:10, and since 08:40.
+      parcel('account late', '06:00:00', account('a')), parcel('account soon', '08:30:00', account('b')),
+      // Its number unanswered since it was added a day and ten hours ago: its recheck, due since midnight, waits for every other.
+      parcel('recheck', '00:00:00', { ...account('c'), carrier: 'unknown', current_stage: 'pending', sync_status: 'waiting',
+        created_at: '2025-03-11T00:00:00Z', last_synced_at: '2025-03-11T05:00:00Z',
+        carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0 } } }),
+    ];
+    const client = fakeClient(structuredClone(owned));
+    client.listActivePackages.mockImplementation(async () => structuredClone(owned));
+    client.listFollowedOneOffPackages.mockResolvedValue([
+      parcel('lookup late', '05:00:00'),
+      // Held back by its carrier's rest, and nobody reads the other: every 6 hours.
+      parcel('resting', '05:00:00', { carrier: 'correios-br', tracking_number: 'QB273182659BR' }), parcel('unread', '05:30:00'),
+    ]);
+    // Late for hours too, but nobody follows it.
+    client.listUnfiledOneOffPackages.mockResolvedValue([parcel('unfollowed', '01:00:00', { last_synced_at: '2025-03-10T01:00:00Z' })]);
+    client.listWaitingPackages.mockResolvedValue(onScreenBut('unread', 'unfollowed'));
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
+    // The server's first run can't tell a cadence that just quickened from a late check.
+    expect(await service.sync()).not.toHaveProperty('late_parcels');
+    now.setTime(Date.parse('2025-03-12T10:02:00Z'));
+    expect((await service.sync()).late_parcels).toEqual(['lookup late', 'account late']);
+    client.listFollowedOneOffPackages.mockResolvedValue(Array.from({ length: 30 }, (_, i) => parcel(`l${i}`, '05:00:00')));
+    now.setTime(Date.parse('2025-03-12T13:00:00Z'));
+    await service.sync();
+    now.setTime(Date.parse('2025-03-12T15:02:00Z'));
+    expect((await service.sync()).late_parcels).toHaveLength(20);
+  });
+
   it('counts each kind of lookup from its own last list, whichever of the lists fail', async () => {
     const now = new Date('2026-09-09T10:12:00Z');
     const lookup = (id: string, checked: string): JsonObject => ({ carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: `TEST${id}`,

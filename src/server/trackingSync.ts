@@ -154,6 +154,9 @@ export const MAX_SPARE_LOOKUPS_PER_SYNC = 40;
  * parcels this much less.
  */
 const ACCOUNT_HEAD_START_MS = 30 * 60_000;
+/** Past its turn by this long, a followed parcel's check is late: the run names it for the review (`late_parcels`), up to MAX_LATE_NAMED. */
+const LATE_CHECK_MS = 2 * 60 * 60_000;
+const MAX_LATE_NAMED = 20;
 /** How far into a scheduled run its checks may land: a carrier's refresh limit counts from that run. */
 const RUN_SPREAD_MS = 5 * 60_000;
 /** A scheduled run rechecks at most this many accounts' parcels whose number nobody has answered (unseenRecheckDue). */
@@ -1732,8 +1735,9 @@ interface DueRecord {
  * check, over hours nobody waited for it. It counts from there in the runs after it too, until its check: `found` has
  * each one's instant for the next. `late` keeps those hours, so the run's order is the same. One its carrier's limits
  * held back since it came due (carrierLimits.ts) is measured apart, in `heldBack`, by carrier: hours of them would hide
- * a run's delay. Without `heldBack` it is measured with the others.
- * The wait is `null` at the kind's first run since the server's start: a cadence that quickened meanwhile would read as
+ * a run's delay. Without `heldBack` it is measured with the others. `tooLate` has the others due for LATE_CHECK_MS or
+ * more, by id, with how long.
+ * The wait is `null`, and `tooLate` empty, at the kind's first run since the server's start: a cadence that quickened meanwhile would read as
  * hours late. One that run leaves unchecked still reads so at the next, as a parcel really late since before the start does.
  */
 async function measureOverdue(
@@ -1745,8 +1749,9 @@ async function measureOverdue(
   lastDue: DueRecord | undefined,
   headStart = 0,
   heldBack?: Map<string, number>,
-): Promise<{ longest: number | null; found: DueRecord }> {
+): Promise<{ longest: number | null; found: DueRecord; tooLate: Array<[id: string, waited: number]> }> {
   let longest = 0;
+  const tooLate: Array<[id: string, waited: number]> = [];
   const found: DueRecord = { at: now.getTime(), since: new Map() };
   await inTurns(parcels, (parcel) => {
     const overdue = overdueMs(parcel, dueAt, now, startedAt);
@@ -1758,9 +1763,12 @@ async function measureOverdue(
     const carrier = heldBack ? limitedBy(parcel, now) : undefined;
     if (heldBack && carrier !== undefined && carrierLimits.heldBackSince(carrier, from)) {
       heldBack.set(carrier, Math.max(heldBack.get(carrier) ?? 0, waited));
-    } else longest = Math.max(longest, waited);
+      return;
+    }
+    longest = Math.max(longest, waited);
+    if (waited >= LATE_CHECK_MS) tooLate.push([id, waited]);
   });
-  return { longest: lastDue ? longest : null, found };
+  return lastDue ? { longest, found, tooLate } : { longest: null, found, tooLate: [] };
 }
 
 /**
@@ -1898,6 +1906,13 @@ export interface SyncSummary extends JsonObject {
    */
   lookups_due?: number;
   lookup_overdue_s?: number;
+  /**
+   * The followed parcels a scheduled run found due for LATE_CHECK_MS or more by their own cadence when it started, by id,
+   * accounts' and lookups', the longest waiting first, up to MAX_LATE_NAMED: the review lists those still unchecked. Not one
+   * a carrier's limits held back, nor an account's number nobody has answered, whose rechecks wait for every other
+   * parcel. Unset when there is none, and at the first run to list a kind since the server's start.
+   */
+  late_parcels?: string[];
 }
 
 /** Adds what a push dispatch did to the job's counts, each channel's sends beside the total. */
@@ -3051,6 +3066,10 @@ export class TrackingSyncService {
         summary.lookups_due = oneOff.backlog.due;
         if (oneOff.backlog.overdueMs !== null) summary.lookup_overdue_s = Math.round(oneOff.backlog.overdueMs / 1_000);
       }
+      const recheckIds = new Set([...rechecks].map((parcel) => String(parcel.id)));
+      const tooLate = [...accounts.tooLate.filter(([id]) => !recheckIds.has(id)), ...oneOff.tooLate]
+        .sort(([, left], [, right]) => right - left).slice(0, MAX_LATE_NAMED);
+      if (tooLate.length) summary.late_parcels = tooLate.map(([id]) => id);
       const followed = new Set(lookupLists.followed.map((parcel) => String(parcel.id)));
       const owners = [...shares.filter((parcel) => !rechecks.has(parcel)),
         ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)];
@@ -3512,7 +3531,8 @@ export class TrackingSyncService {
    * that delivers them. They count as one owner, `limit` a run, the longest due
    * first, so lookups cannot starve accounts. Nor can they stop them: when a list
    * cannot be read, the others are still checked. Sets in `late`, by id, how long
-   * each due one has been due, and says whether more were due than the run takes.
+   * each due one has been due, and says whether more were due than the run takes, and
+   * which followed ones are late by LATE_CHECK_MS (`tooLate`, measureOverdue).
    */
   private async oneOffPackages(
     { followed, unfiled, failed }: OneOffLists,
@@ -3523,7 +3543,8 @@ export class TrackingSyncService {
     late: Map<string, number>,
     heldBack: Map<string, number>,
     admit: (parcels: JsonObject[], limit: number) => JsonObject[] = (parcels) => parcels,
-  ): Promise<{ parcels: JsonObject[]; spare: JsonObject[]; left: number; backlog?: { due: number; overdueMs: number | null } }> {
+  ): Promise<{ parcels: JsonObject[]; spare: JsonObject[]; left: number; tooLate: Array<[id: string, waited: number]>;
+    backlog?: { due: number; overdueMs: number | null } }> {
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
     const unfollowed = new Set(await keptInTurns(unfiled, (parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
     const followedNow = await keptInTurns(followed, (parcel) => followedDue(parcel, now));
@@ -3531,7 +3552,7 @@ export class TrackingSyncService {
     // read leaves its kind unknown, not empty; the unfollowed ones are those the followed list
     // leaves out, so they need both.
     const followedRead = !failed.has('list_one_off_packages');
-    const { longest: overdue, found } = await measureOverdue(followedNow, followedDue, now, this.#startedAt, late, this.#lastDue.lookup, 0, heldBack);
+    const { longest: overdue, found, tooLate } = await measureOverdue(followedNow, followedDue, now, this.#startedAt, late, this.#lastDue.lookup, 0, heldBack);
     if (followedRead) this.#lastDue.lookup = found;
     recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
     recordChecksStopped('lookup', followedRead ? (await keptInTurns(followed, (parcel) => checksStopped(parcel, now))).length : null);
@@ -3544,7 +3565,7 @@ export class TrackingSyncService {
     const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);
     const past = due.slice(limit).filter((parcel) => refreshLimit(parcel) === undefined).slice(0, MAX_SPARE_LOOKUPS_PER_SYNC);
-    return { left: due.length - taken.length, parcels: taken, spare: past,
+    return { left: due.length - taken.length, parcels: taken, spare: past, tooLate,
       ...followedRead ? { backlog: { due: followedNow.length, overdueMs: overdue } } : {} };
   }
 

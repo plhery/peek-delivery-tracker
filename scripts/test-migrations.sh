@@ -731,14 +731,15 @@ fi
 
 # A delivered parcel a hand fix reopened in the last hour waits for the check the schedule brings; one still unchecked
 # an hour after its fix, like one never reopened, is a scheduler fault. So is a daily check over two hours late, and
-# not one an hour late.
+# not one an hour late, and a check the scheduled runs find two hours late by the parcel's own cadence.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_reopened_unchecked.sql"
 unchecked=$(psql "$database_url" -X -A -F '|' -v hours=24 -f "$repo_root/ops/review/signals.sql" \
-  | awk '/^== Followed parcels not checked for 24 h/ { section = 1; next } /^== / { section = 0 } section' \
-  | awk '/^account\|speedx\|/' | cut -d '|' -f 6)
-psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from auth.users where id = '19000000-0000-0000-0000-000000000062'"
-if [[ "$unchecked" != "4" ]]; then
-  echo "followed parcels not checked for 24 h: parcels = '$unchecked' (4: a parcel a hand fix reopened 10 minutes ago waits for its check, one Peek stopped checking 30 days past its written delivery is left out, and so is one checked 25 h ago)" >&2
+  | awk '/^== Followed parcels not checked two hours past their turn/ { section = 1; next } /^== / { section = 0 } section' \
+  | awk '/^account\|speedx\|/' | cut -d '|' -f 6,8 | tr '\n' ' ')
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from auth.users where id = '19000000-0000-0000-0000-000000000062'" \
+  -c "delete from public.sync_jobs where kind = 'scheduled' and result ? 'late_parcels'"
+if [[ "$unchecked" != "7|over 26 h 1|due " ]]; then
+  echo "followed parcels not checked two hours past their turn: parcels and why = '$unchecked' (7|over 26 h 1|due: a parcel a hand fix reopened 10 minutes ago waits for its check, those Peek stopped checking 30 days past their written delivery are left out, and so are one checked 25 h ago, one the last run found late and checked, one only the runs before found late, and one only the last two did)" >&2
   exit 1
 fi
 
@@ -760,13 +761,13 @@ fi
 # hours after it was, is listed.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_opened_release_check.sql"
 review=$(psql "$database_url" -X -A -F '|' -v hours=24 -f "$repo_root/ops/review/signals.sql")
-unchecked=$(awk '/^== Followed parcels not checked for 24 h/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
+unchecked=$(awk '/^== Followed parcels not checked two hours past their turn/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
   | awk '/^lookup\|mrw\|/' | cut -d '|' -f 6)
 late=$(awk '/^== Followed lookups not checked for 8 h to 24 h/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
   | awk '/^mrw\|ok\|/' | cut -d '|' -f 4)
 psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.packages where tracking_number like 'EXAMPLEOPENED0_'"
 if [[ "$unchecked|$late" != "2|1" ]]; then
-  echo "lookups whose re-check an opening moved up: not checked for 24 h = '$unchecked' (2), for 8 h = '$late' (1)" >&2
+  echo "lookups whose re-check an opening moved up: not checked past their turn = '$unchecked' (2), for 8 h = '$late' (1)" >&2
   exit 1
 fi
 

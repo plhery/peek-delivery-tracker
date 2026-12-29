@@ -692,9 +692,10 @@ step refused or not asked, so providers served them or nothing did), the carrier
 carriers with the most parcels touched by one measure in the week, as one line: a carrier as bad as ever never got worse
 (what touched nobody on the last day it was counted is over; failed checks under 2 % are any site's everyday share, which
 the other measures, mistakes of Peek's own, have none of; what a lane judged fine goes into `judged` there, with its day and the reason), the unfinished parcels a provider tracks, grouped by type, carrier and
-provider, with `why` they stay with it, followed parcels not checked for 24 h (a scheduler fault: an
-account's parcel with a scan, or a lookup with an alert or a link opened in 24 h, listed at 26 h since one checked once a
-day falls due at 24 h and a busy run takes it up to an hour late; one whose check was queued in the last
+provider, with `why` they stay with it, followed parcels not checked two hours past their turn (a scheduler fault: `due`, the last
+scheduled run and one 20 minutes before it named it among those two hours late by their own cadence, and no check has
+come since; `over 26 h`, an account's parcel with a scan, or a lookup with an alert or a link opened in 24 h, last checked
+that long ago though the slowest cadence is a day, which those runs don't name; one whose check was queued in the last
 hour, as reopening a dormant lookup's link queues one or moves up a release's, waits unlisted for it, and so does a delivered one that a hand fix
 reopened in the last hour with its old check, as the stored-scan replay does when it reads a delivery as a shop arrival,
 until the schedule checks it; one its owner marked as delivered has left the schedule and is not listed), lookups behind schedule (every scheduled run of the last 30 minutes found a followed
@@ -1038,7 +1039,9 @@ Key JSON events:
   limit (`limit_left`), `upkeep` when it did its upkeep
   ([ROUTING.md](ROUTING.md) says when), and the followed lookups it found due (`lookups_due`) with how long, in
   seconds, the longest-waiting of them had been due (`lookup_overdue_s`; not those a carrier's limits held back, and
-  absent at the first run to list them since a server's start), as its job's result keeps them for the review's lookups behind schedule;
+  absent at the first run to list them since a server's start), as its job's result keeps them for the review's lookups behind schedule.
+  The result alone also names the followed parcels, accounts' and lookups', the run found two hours late or more
+  (`late_parcels`, up to 20 ids, the longest waiting first), for the review's parcels past their turn;
 - `sync_job_completed` (by `job_id`): the job's `SyncSummary` counts
   ([contracts/openapi.json](../contracts/openapi.json)), with what each push channel sent
   (`web`, `native` for the iPhone and Android apps, `link_alert`) beside the

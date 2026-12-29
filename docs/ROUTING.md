@@ -565,7 +565,8 @@ Royal Mail and Poczta Polska deliver, ePost Global for some of USPS's items, Mai
 Emirates Post's, CACESA for Ecoscooting's references and Lingdong International for some of Australia
 Post's articles. The scraper's `core/catalog/origins.ts` lists them. These origins are asked beside the filed
 carrier's label alone too, and that carrier stays filed: Australia Post can show its label for weeks
-while Lingdong follows the parcel to it.
+while Lingdong follows the parcel to it. A postal item's destination post, proposed for its country alone,
+is no carrier such an origin names beside that label: DHL stays filed for an item 4PX follows to Italy.
 
 **Rate limits (429).** If the last successful retrieval is recent (under 1 h), the parcel keeps its progress and skips fallback until that window or the
 retry time runs out, unless its own carrier has just answered in part or on local clocks: that answer is

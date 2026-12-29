@@ -1740,7 +1740,10 @@ export class TrackingRouter {
       if (carrier === declared) return false;
       const partner = deliveryHandoff(carrier, number, value.result);
       return value.sourceCarrierId === declared || (partner?.carrier === declared && partner.number === number)
-        || (carrier === originBeforeIssuer && value.sourceCarrierId === carrier && !partner && !value.result.delivery_carrier)
+        // The post of the country a postal item goes to is proposed for any of them, not named: beside the filed carrier's
+        // own label for the number, that carrier stays.
+        || (carrier === originBeforeIssuer && value.sourceCarrierId === carrier && !value.result.delivery_carrier
+          && (!partner || (partner.basis === 'destination' && partner.number === number && partialDirect?.label === true)))
         || (value.result.delivery_tracking_number === number && !value.result.delivery_carrier && !partner
           && (detectCarrierMatch(number).candidates as readonly string[]).includes(declared));
     };

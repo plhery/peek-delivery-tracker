@@ -4575,6 +4575,53 @@ describe('persistent tracking routing', () => {
         expect(universal).not.toHaveBeenCalled();
       });
 
+      describe('a DHL item to Italy that 4PX follows, whose post Peek can ask', () => {
+        // A made-up item number with a passing check digit.
+        const NUMBER = 'CM999999995DE';
+        const item = (overrides: JsonObject = {}) => parcel({ carrier: 'dhl', tracking_number: NUMBER, created_at: '2026-09-07T09:00:00Z', ...overrides });
+        const leg = (extra: CarrierResult = {}): RoutedResult => ({ ...cainiao({ destination_country_name: 'Italy', ...extra }), sourceCarrierId: 'four-px' });
+        const registered = (): RoutedResult => ({ sourceCarrierId: 'dhl', swissPostReady: null, handoffFallbackErrorType: null,
+          result: { status: 'pending', current_stage: 'registered', last_update: '2026-09-07T10:00:00Z',
+            events: [{ time: '2026-09-07T10:00:00Z', description: 'Shipping information received', stage: 'registered' }] } });
+        const unknown = (): RoutedResult => { throw new NotFoundError('dhl'); };
+        async function check(own: () => RoutedResult, theirs: RoutedResult, input = item(), now?: Date) {
+          fixedPlan('Ship24');
+          const detection = scraper.detectCarrierMatch(NUMBER);
+          expect(detection).toMatchObject({ carrier: 'dhl', confidence: 'high' });
+          vi.spyOn(scraper, 'detectCarrierMatch').mockReturnValue({ ...detection, origins: ['four-px'] });
+          const { router, direct, universal } = setup(now);
+          direct.mockImplementation(async (_parcel, carrier) => carrier === 'four-px' ? theirs : own());
+          const result = await router.fetch(input, false);
+          expect(asked(direct)).toEqual(['dhl', 'four-px']);
+          expect(result.sourceCarrierId).toBe('four-px');
+          expect(universal).not.toHaveBeenCalled();
+          vi.restoreAllMocks();
+          return result;
+        }
+
+        it('stays DHL\'s beside DHL\'s own label, on the next check too', async () => {
+          expect(scraper.deliveryHandoff('four-px', NUMBER, leg().result)).toMatchObject({ carrier: 'poste-italiane', number: NUMBER, basis: 'destination' });
+          const first = await check(registered, leg());
+          const next = await check(registered, leg(), item({ current_stage: 'in_transit',
+            carrier_data: { active_tracking_carrier: 'four-px', routing: routingOf(first) } }), new Date('2026-09-10T18:00:00Z'));
+          for (const result of [first, next]) {
+            expect(result).not.toHaveProperty('correction');
+            expect(routingOf(result)).toMatchObject({ configured_carrier: 'dhl' });
+            expect(routingOf(result).confirmed_carrier).not.toBe('four-px');
+          }
+        });
+
+        it.each([
+          ['DHL does not know it', unknown, {}],
+          ['4PX gives another number for the last leg', registered, { delivery_tracking_number: 'RR999999995IT' }],
+          ['4PX\'s scans name the carrier of the last leg', registered, { delivery_carrier: 'poste-italiane', delivery_carrier_source: 'scans' }],
+          ['a scan links to the carrier of the last leg', registered,
+            { events: [{ time: '2026-09-10T09:00:00Z', description: 'Handed over: https://www.poste.it/cerca', stage: 'in_transit' }] }],
+        ] as [string, () => RoutedResult, CarrierResult][])('is filed under 4PX when %s', async (_case, own, extra) => {
+          expect(await check(own, leg(extra))).toMatchObject({ correction: { carrier: 'four-px' } });
+        });
+      });
+
       describe('an Australia Post article Lingdong flies over', () => {
         // A made-up article id with a passing check digit.
         const NUMBER = '39BRK999999999000000002';

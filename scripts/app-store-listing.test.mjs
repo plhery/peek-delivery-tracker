@@ -61,8 +61,9 @@ describe('the listing files', () => {
     assert.throws(() => parseListing('## Name\n\n```text\nPeek\n```\n', 'xx.md'), /xx\.md: no ```text block under "## Subtitle"/);
   });
 
-  it('come with review notes that end on the demo and real tracking numbers', () => {
-    assert.match(notes, /^Peek follows parcels[\s\S]+\nDemo mode: [^\n]+Any real tracking number also works\.$/);
+  it('come with review notes that fit and say how to try Peek, the demo and Import from shops', () => {
+    assert.match(notes, /^Peek follows parcels[\s\S]+\nDEMO MODE\n[\s\S]+\nIMPORT FROM SHOPS \(optional\)\n[\s\S]+ open in the app\.$/);
+    assert.ok(notes.length <= 4000, `${notes.length} characters`);
   });
 });
 

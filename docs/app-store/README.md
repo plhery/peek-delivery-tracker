@@ -65,18 +65,32 @@ Review notes, in English:
 ```text
 Peek follows parcels from more than 5,500 carriers. It is free and sells nothing.
 
-Without an account: paste or type a tracking number on the first screen. Peek finds the carrier and shows the parcel's journey. The server keeps these parcels without an account, and only that iPhone lists them.
+ADVERTISING: Peek contains no advertising: no ads, no ad SDK and no advertising identifier. Import from shops opens the shops' own sign-in and order pages at the user's request; what a shop shows there is its own content.
 
-Notifications work without an account. An account adds the choice of which ones to get, sync with the web app, adding parcels by forwarding a shipping email or through an assistant, and Friends. Sign in with Apple creates one in a step, so no demo account is needed. Google and a one-time email code are also offered.
+WITHOUT AN ACCOUNT
+Paste or type a tracking number on the first screen, for example 00340435061352161527 (DHL, delivered). Peek finds the carrier and shows the parcel's journey. Other real tracking numbers work too; some carriers also ask for a postcode. The server keeps these parcels without an account, and only that iPhone lists them. Notifications, and the choice of how many to get, work without an account.
 
-Deleting an account: Account, then Delete account, then type the account's email. An account that uses Sign in with Apple is asked to sign in with Apple once more, and the server revokes its Apple tokens before deleting it.
+DEMO MODE
+On the first screen, tap Sign in, then Explore the demo at the bottom. It shows the list, the parcel pages with their maps, the Passport and Friends with made-up parcels and friends, without an account. The bar at the top leaves it. Import from shops isn't in the demo, because it opens the real shops' pages.
 
+WITH AN ACCOUNT
+An account adds sync with the web app, adding parcels by forwarding a shipping email or through an assistant, and Friends. Sign in with Apple creates one in a step. Google and a one-time email code are also offered. To delete it: Settings > Account & data > Delete account, type the account's email, then tap Permanently delete. An account that uses Sign in with Apple is asked to sign in with Apple once more, and the server revokes its Apple tokens before deleting it.
+
+IMPORT FROM SHOPS (optional)
+Settings > Import from shops, or Shops on the first screen. It adds the parcels of the user's own orders at shops such as Amazon, AliExpress, Temu and eBay. No Peek account is needed.
+- Tap Connect, then Continue. The shop's own sign-in page opens in a web view, with its address above it. The user types their password there. Peek reads nothing on a page with a password field.
+- Once signed in, the iPhone opens the user's own order pages. It reads each order's date, items, number and stage, and each parcel's tracking number, carrier and updates. It may ask the shop for the parcel's share link. It reads only while Peek is open.
+- The shop session stays on this iPhone, apart from everything else and out of its backups. Peek's server never signs in to a shop, and receives no password and no cookie of that session.
+- To follow a parcel, Peek's server receives details such as its number, carrier, link, status and updates, and the shop's site. It is also told whether a read worked and, if not, how the page is built, without its words. Without a Peek account, item names stay on the iPhone, and so does an order that has no tracking number or share link yet. With one, they are saved in the account, with the shop, order number and date.
+- Disconnect, on the shop's page in Peek, deletes the shop's web data from the iPhone.
+To try it without a shop account: Settings > Import from shops > eBay > Continue to eBay shows eBay's sign-in page, and Cancel comes back. The next step needs a shop account with an order. The parcels it adds look like those added by hand.
+
+OTHER
 Anonymous lookups are checked with App Attest, or with a short Cloudflare Turnstile check when App Attest isn't available. Links to peektracker.com/p/ and /i/ open in the app.
-
-Demo mode: on the first screen, tap Sign in, then Explore the demo at the bottom. It shows every feature with made-up parcels and friends, without an account; the bar at the top leaves it. Any real tracking number also works.
 ```
 
-A parcel of your own can follow the last line when submitting. Keep it out of the repository.
+The DHL number is from [a public review](https://de.trustpilot.com/review/www.dhl.de). A parcel of your own
+can take its place when submitting. Keep that one out of the repository.
 
 ## Screenshots
 

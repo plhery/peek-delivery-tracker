@@ -36,7 +36,7 @@ Colle un numéro de suivi : parmi plus de 5 500 transporteurs, Peek trouve c
 Pas besoin de compte. Pas de pub.
 
 EST-CE QUE JE SAURAI QUAND IL BOUGE ?
-Oui, avec ou sans compte. Connecte-toi pour choisir quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement le jour de livraison) et pour recevoir un e-mail à son arrivée.
+Oui, avec ou sans compte. Tu choisis quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement le jour de livraison). Connecte-toi pour recevoir aussi un e-mail à son arrivée.
 
 QUAND ARRIVERA-T-IL VRAIMENT ?
 Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou « pas aujourd’hui ».

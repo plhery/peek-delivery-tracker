@@ -34,7 +34,7 @@ Cola um número de seguimento e o Peek diz-te qual das mais de 5500 transportado
 Não precisas de conta. Sem anúncios.
 
 VOU SABER QUANDO SE MEXER?
-Sim, com ou sem conta. Inicia sessão para escolheres quando o Peek te avisa (em todos os registos, nos passos importantes ou só no dia da entrega) e para receberes um e-mail quando chegar.
+Sim, com ou sem conta. Tu escolhes quando o Peek te avisa (em todos os registos, nos passos importantes ou só no dia da entrega). Inicia sessão para receberes também um e-mail quando chegar.
 
 QUANDO CHEGA MESMO?
 As transportadoras dão uma data, ou nenhuma. O Peek IA acrescenta a sua própria estimativa quando tem uma pista forte: uma hora, um dia mais provável ou que hoje não chega.

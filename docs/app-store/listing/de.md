@@ -34,7 +34,7 @@ Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketd
 Kein Konto nötig. Keine Werbung.
 
 ERFAHRE ICH, WENN SICH ETWAS TUT?
-Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur am Zustelltag), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+Ja, mit oder ohne Konto. Du wählst, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur am Zustelltag). Melde dich an, um auch eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.

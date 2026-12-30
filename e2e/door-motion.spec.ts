@@ -67,8 +67,9 @@ test('a parcel of this device opens out of its card over the door, and closes ba
   const over = page.getByRole('dialog', { name: 'Parcel details' });
   await expect(over).toBeVisible();
   await expect(page).toHaveURL(/\/p\//);
-  // The door waits underneath, out of reach.
-  await expect(page.locator('.door')).toHaveAttribute('inert');
+  // The door waits underneath, out of reach: what holds it is (PeekRoot.tsx).
+  const outOfReach = page.locator('[inert] .door');
+  await expect(outOfReach).toHaveCount(1);
   expectSameBox(await shown(over), original);
   await finish(over);
   await expect(over).toHaveCSS('transform', 'none');
@@ -79,7 +80,7 @@ test('a parcel of this device opens out of its card over the door, and closes ba
   await over.getByRole('button', { name: 'Peek', exact: true }).click();
   await expect(over).toHaveCount(0);
   await expect(page).not.toHaveURL(/\/p\//);
-  await expect(page.locator('.door')).not.toHaveAttribute('inert');
+  await expect(outOfReach).toHaveCount(0);
   await expect(card).toBeFocused();
   await expect.poll(() => page.title()).toBe(title);
   // Forward opens it again, without the card's flight; Escape closes it.

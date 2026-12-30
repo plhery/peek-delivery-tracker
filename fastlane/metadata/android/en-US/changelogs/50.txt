@@ -1,0 +1,5 @@
+On Android 17, Peek now asks for permission to reach your own server on your local network.
+When a carrier’s update is in another language, Peek names the step in yours.
+If DHL only shows your pickup point with the delivery postal code, the parcel’s page asks for it.
+If a shop runs a security check before showing your orders, you can now pass it in Peek.
+Signing out also clears your account’s notifications from your phone.

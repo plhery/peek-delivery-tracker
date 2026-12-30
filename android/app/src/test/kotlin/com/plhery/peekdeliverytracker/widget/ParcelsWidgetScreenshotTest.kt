@@ -311,6 +311,25 @@ class ParcelsWidgetScreenshotTest {
     fun narrowAtTheLargestText() = narrow("narrow_largest_text", dark = false)
 
     /**
+     * Three parcels in the shortest large widgets three cells wide, at larger text: the list's cards where they hold
+     * their words, else rows.
+     */
+    private fun short(name: String) = shoot(
+        name, dark = false,
+        listOf(listOf(276 to 280, 276 to 292), listOf(250 to 280, 312 to 280)).map { row ->
+            row.map { (width, height) -> listOf(demo(DpSize(width.dp, height.dp), 3)) }
+        },
+    )
+
+    @Test
+    @Config(qualifiers = "w800dp-h740dp-xhdpi", fontScale = 1.15f)
+    fun shortAtLargerText() = short("short_text_115")
+
+    @Test
+    @Config(qualifiers = "w800dp-h740dp-xhdpi", fontScale = 1.3f)
+    fun shortAtLargestText() = short("short_text_130")
+
+    /**
      * Between the three: three cells by two (two columns), two by three and two by four (one column of two-line rows),
      * four by three (one-line rows); and the widget's first look until it has drawn (parcels_widget_preview).
      */

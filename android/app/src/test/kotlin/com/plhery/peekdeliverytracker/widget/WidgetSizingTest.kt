@@ -282,6 +282,55 @@ class WidgetSizingTest {
     @Config(fontScale = 2.0f)
     fun narrowCardsKeepTheirWordsAndPicturesApartAtTheLargestText() = narrowCardsKeepWordsAndPicturesApart()
 
+    /**
+     * Two and three parcels in a large widget three cells wide, the shortest ones too: no line is cut at its foot, by its
+     * own view or by one around it. A dp is rounding, which cuts no letter.
+     */
+    private fun narrowWidgetsCutNoLine() = runBlocking {
+        val folder = files.newFolder("WidgetCards")
+        val store = DeliveryWidgetSharedStore(MemoryDefaults())
+        val source = widgetSource(app, folder, store)
+        publishDemo(app, store, folder, scale = density.toDouble(), drawn = DeliveryWidgetSelection.limit)
+        val demo = source.list(CAPTURED)
+        val cut = mutableListOf<String>()
+        for (width in listOf(250, 276, 312)) for (height in listOf(280, 292, 305, 319)) for (count in 2..3) {
+            val size = DpSize(width.dp, height.dp)
+            val host = laidOut(listViews(app, size, demo.copy(parcels = demo.parcels.take(count)), source::read), size)
+            val lines = views(host).filterIsInstance<TextView>().filter { it.text.isNotBlank() }
+            assertTrue("$count in $width × $height: ${lines.size} lines", lines.size >= count * 2)
+            for (line in lines) {
+                val hidden = hiddenFoot(line, host) / density
+                if (hidden > 1f) cut += "$count in $width × $height: ${line.text} by $hidden dp"
+            }
+        }
+        assertEquals(emptyList<String>(), cut)
+    }
+
+    @Test
+    fun aNarrowWidgetCutsNoLine() = narrowWidgetsCutNoLine()
+
+    @Test
+    @Config(fontScale = 1.15f)
+    fun aNarrowWidgetCutsNoLineAtLargerText() = narrowWidgetsCutNoLine()
+
+    @Test
+    @Config(fontScale = 1.3f)
+    fun aNarrowWidgetCutsNoLineAtTheLargestText() = narrowWidgetsCutNoLine()
+
+    /** How many pixels of `text`'s foot its own view, or one around it in `root`, leaves undrawn. */
+    private fun hiddenFoot(text: TextView, root: View): Int {
+        var foot = text.totalPaddingTop + text.layout.height
+        var hidden = maxOf(0, foot - text.height)
+        var at: View = text
+        while (at !== root) {
+            foot += at.top
+            at = at.parent as View
+            val padding = if (at is ViewGroup && at.clipToPadding) at.paddingBottom else 0
+            hidden = maxOf(hidden, foot - (at.height - padding))
+        }
+        return hidden
+    }
+
     /** `views` applied on a host `size` big and laid out, as a launcher's cell holds them. */
     private fun laidOut(views: android.widget.RemoteViews, size: DpSize): FrameLayout {
         val host = FrameLayout(app)

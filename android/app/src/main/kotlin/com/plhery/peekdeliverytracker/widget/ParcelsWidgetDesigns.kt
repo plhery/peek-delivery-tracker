@@ -99,7 +99,7 @@ internal fun cardArt(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParce
     }
     return when {
         offMark && hold(art) -> art
-        size.width >= WIDE_WIDTH || hold(bare) -> bare
+        (count == 3 && listCardsHold(list, parcels, bare, size, type)) || hold(bare) -> bare
         else -> null
     }
 }
@@ -119,17 +119,21 @@ internal fun ListCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetPar
             OneOrTwoCards(list.languageCode, cards, size, type, listIntent(context))
         }
         parcels.size == 1 -> CardAndSteps(list, parcels.single(), art.single(), size, type)
-        size.width < CARDS_WIDTH && !(parcels.size == 3 && dayBesideMark(list, parcels, art, size, type)) -> NarrowCards(list, parcels, art, size, type)
+        size.width < CARDS_WIDTH && !(parcels.size == 3 && listCardsHold(list, parcels, art, size, type)) -> NarrowCards(list, parcels, art, size, type)
         parcels.size == 2 -> WideCards(list, parcels, art, size, type)
         else -> ThreeCards(list, parcels, art, size, type)
     }
 }
 
-/** Whether the list's cards, without routes, hold every parcel's day beside its mark in a widget `size` big, too narrow for them with routes. */
-private fun dayBesideMark(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText): Boolean {
+/**
+ * Whether the list's cards, without routes, hold every parcel's day beside its mark, and their words under it, in a
+ * widget `size` big, too narrow for them with routes. A dp more is rounding, which cuts no letter.
+ */
+private fun listCardsHold(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText): Boolean {
     val locale = ExtensionLocalizer.locale(list.languageCode)
     val inner = size.width - PAGE_MARGIN * 2 - LIST_CARD_PADDING * 2
-    return size.width >= WIDE_WIDTH && parcels.zip(art).all { (parcel, pictures) ->
+    val height = LIST_CARD_LEAST_PADDING * 2 + maxOf(type.lineHeight(type.points(IosTextStyle.Caption), FontWeight.Medium), LIST_CARD_MARK) + listCardWords(type)
+    return size.width >= WIDE_WIDTH && height <= stackedCard(size, parcels.size).height + 1.dp && parcels.zip(art).all { (parcel, pictures) ->
         val day = listCardDay(parcel, locale, inner, type)?.let { type.width(it.text, it.points, FontWeight.Medium) + LIST_CARD_GAP } ?: 0.dp
         pictures.route == null && inner - day >= markWidth(pictures, LIST_CARD_MARK) * LIST_CARD_MARK_SHARE
     }
@@ -296,7 +300,7 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
     val inner = width - LIST_CARD_PADDING * 2
     val day = listCardDay(parcel, locale, inner, type)
     val dayHeight = if (day != null) type.lineHeight(caption, FontWeight.Medium) else 0.dp
-    val bottom = type.lineHeight(type.points(IosTextStyle.Headline), FontWeight.Medium) + 2.dp + type.lineHeight(caption, FontWeight.Normal)
+    val bottom = listCardWords(type)
     val vertical = ((size.height - maxOf(dayHeight, LIST_CARD_MARK) - bottom) / 2).coerceIn(LIST_CARD_LEAST_PADDING, LIST_CARD_PADDING_VERTICAL)
     val peekAi = type.peekAiFit(parcel, languageCode, caption, inner - markWidth(art, LIST_CARD_MARK) - PEEK_AI_GAP)
         ?.takeIf { LIST_CARD_PADDING_VERTICAL * 2 + dayHeight + (if (day != null) 2.dp else 0.dp) + it.height + bottom <= size.height }
@@ -337,6 +341,10 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
         }
     }
 }
+
+/** The height of the name and the status at the bottom of a [ListCard]. */
+private fun listCardWords(type: WidgetText): Dp =
+    type.lineHeight(type.points(IosTextStyle.Headline), FontWeight.Medium) + 2.dp + type.lineHeight(type.points(IosTextStyle.Caption), FontWeight.Normal)
 
 /** The day at the top of a [ListCard] with `inner` between its paddings. */
 private fun listCardDay(parcel: DeliveryWidgetParcel, locale: Locale, inner: Dp, type: WidgetText): FittedLine? =

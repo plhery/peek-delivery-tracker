@@ -391,15 +391,6 @@ describe('one-off parcels and their links', () => {
     expect(params(request.mock.calls[1][0]).getAll('created_at')).toEqual(['lt.2026-09-20T08:00:00.123456+00:00']);
   });
 
-  it('tells whether a check of any of the given parcels is still queued or running', async () => {
-    const client = service();
-    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'job' }]).mockResolvedValueOnce([]);
-    await expect(client.packageSyncJobsPending(['a', 'b'])).resolves.toBe(true);
-    await expect(client.packageSyncJobsPending(['a', 'b'])).resolves.toBe(false);
-    expect(Object.fromEntries(params(request.mock.calls[0][0])))
-      .toEqual({ select: 'id', package_id: 'in.(a,b)', state: 'in.(queued,running)', limit: '1' });
-  });
-
   it('lists the one-off parcels a scheduled run follows in the shape of the other candidates', async () => {
     const client = service();
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'one-off', one_off: true }]).mockResolvedValue([]);
@@ -604,16 +595,18 @@ describe('one-off parcels and their links', () => {
 
   it('reads the release re-checks still behind every other job, and closes those nobody asked for meanwhile', async () => {
     const client = service();
-    const parcel = { id: 'package-1', carrier: 'evri', current_stage: 'pending', created_at: '2026-10-01T09:00:00+00:00', last_synced_at: null };
+    const parcel = { id: 'package-1', carrier: 'evri', current_stage: 'pending', created_at: '2026-10-01T09:00:00+00:00', last_synced_at: null,
+      carrier_data: { original_carrier: 'evri', active_tracking_carrier: 'usps' } };
+    const moved = { ...parcel, id: 'package-2', current_stage: 'in_transit', last_synced_at: '2026-10-02T10:00:01+00:00' };
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([
       { id: 'job-1', requested_at: '2026-10-02T10:00:00+00:00', packages: parcel },
-      { id: 'job-2', requested_at: '2026-10-02T10:00:00+00:00',
-        packages: { ...parcel, id: 'package-2', current_stage: 'in_transit', last_synced_at: '2026-10-02T10:00:01+00:00' } },
+      { id: 'job-2', requested_at: '2026-10-02T10:00:00+00:00', packages: moved },
     ]).mockResolvedValue(null);
-    const first = { jobId: 'job-1', packageId: 'package-1', carrier: 'evri', unseen: true, addedAt: Date.parse('2026-10-01T09:00:00Z'), checkedSince: false };
+    const first = { jobId: 'job-1', packageId: 'package-1', parcel, unseen: true, addedAt: Date.parse('2026-10-01T09:00:00Z'), checkedSince: false };
     await expect(client.waitingReleaseChecks()).resolves.toEqual([first,
-      { ...first, jobId: 'job-2', packageId: 'package-2', unseen: false, checkedSince: true }]);
-    expect(Object.fromEntries(params(request.mock.calls[0][0]))).toMatchObject({ kind: 'eq.package', state: 'eq.queued', priority: 'eq.-30' });
+      { ...first, jobId: 'job-2', packageId: 'package-2', parcel: moved, unseen: false, checkedSince: true }]);
+    expect(Object.fromEntries(params(request.mock.calls[0][0]))).toMatchObject({ kind: 'eq.package', state: 'eq.queued', priority: 'eq.-30',
+      select: expect.stringContaining('carrier_data') });
     await client.finishReleaseChecks(['job-1', 'job-2'], { checked: 1 });
     const [path, options] = request.mock.calls[1];
     // One moved up for a reader, or claimed, is no longer among them.

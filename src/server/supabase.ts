@@ -220,7 +220,8 @@ export interface ReaderCheck extends UnderWay {
 export interface WaitingReleaseCheck {
   jobId: string;
   packageId: string;
-  carrier: string;
+  /** Its parcel, with what says which carrier spaces its checks out. */
+  parcel: JsonObject;
   /** Whether no scan of the parcel was ever read. */
   unseen: boolean;
   /** When the parcel was added, as epoch milliseconds. */
@@ -3333,10 +3334,10 @@ export class SupabaseServiceClient extends SupabaseClient {
   async waitingReleaseChecks(): Promise<WaitingReleaseCheck[]> {
     const instant = (value: unknown) => Date.parse(String(value ?? '')) || 0;
     return rows(await this.request(`/rest/v1/sync_jobs?${query({
-      select: 'id,requested_at,packages!sync_jobs_package_id_fkey!inner(id,carrier,current_stage,created_at,last_synced_at)', kind: 'eq.package',
+      select: 'id,requested_at,packages!sync_jobs_package_id_fkey!inner(id,carrier,current_stage,created_at,last_synced_at,carrier_data)', kind: 'eq.package',
       state: 'eq.queued', priority: `eq.${BACKGROUND_SYNC_PRIORITY}`, order: 'requested_at.desc', limit: '1000',
     })}`)).flatMap(({ id, requested_at: requestedAt, packages: parcel }) => isRecord(parcel) ? [{
-      jobId: String(id), packageId: String(parcel.id), carrier: String(parcel.carrier ?? ''), unseen: parcel.current_stage === 'pending',
+      jobId: String(id), packageId: String(parcel.id), parcel, unseen: parcel.current_stage === 'pending',
       addedAt: instant(parcel.created_at), checkedSince: instant(parcel.last_synced_at) > instant(requestedAt),
     }] : []);
   }
@@ -4354,12 +4355,6 @@ export class SupabaseServiceClient extends SupabaseClient {
     };
     if (userId) params.user_id = `eq.${userId}`;
     return rows(await this.request(`/rest/v1/sync_jobs?${query(params)}`)).length;
-  }
-
-  /** Whether a check of any of these parcels is still queued or running. */
-  async packageSyncJobsPending(packageIds: string[]): Promise<boolean> {
-    const params = { select: 'id', package_id: `in.(${packageIds.join(',')})`, state: 'in.(queued,running)', limit: '1' };
-    return rows(await this.request(`/rest/v1/sync_jobs?${query(params)}`)).length > 0;
   }
 
   /** A file of a parcel's note: whose it is, its name, type and size; never its bytes. */

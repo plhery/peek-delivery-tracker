@@ -1109,8 +1109,9 @@ Key JSON events:
 - `tracking_redetections_queued`: how many parcels were queued for
   a check because a scraper release's catalog now points them to a carrier they never asked
   (`queued`, at most 50 a batch), how many of them for a delivery partner (`handoffs`) and how many
-  because they have been filed under no carrier for over 30 days (`late`), and how many wait for a
-  later batch or their cooldown to end (`waiting`) ([ROUTING.md](ROUTING.md)). The carriers a
+  because they have been filed under no carrier for over 30 days (`late`), how many wait for a
+  later batch or their cooldown to end (`waiting`), and how many checks of carriers that space theirs out still held a
+  place of the 50 (`paced`) ([ROUTING.md](ROUTING.md)). The carriers a
   `late` check asked stay in the parcel's `routing.late_asks`: one of them found it when the parcel is
   now filed under it;
 - `parcel_links_forgotten`: how many expired lookups, and parcels with them, a maintenance

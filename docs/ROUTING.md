@@ -1463,14 +1463,15 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   come back to, or one on local clocks the catalog now dates, doesn't wait. The checks most
   likely to change the answer go first (a carrier's answer the catalog now dates, a number it
   refused under an older release, or a set-aside answer that would now be taken, then a
-  carrier never asked or newly recognizing the number, then one asked again), 50 at a time: the next batch goes once the last
-  one's checks are done. One still in its cooldown is queued by the first scheduled run after
+  carrier never asked or newly recognizing the number, then one asked again), and at most 50 wait in the queue at once: the
+  next batch goes once a scheduled run can make none of those that wait. Those of a carrier the catalog spaces out hold no
+  other back, but keep their places of the 50, whichever release queued them. One still in its cooldown is queued by the first scheduled run after
   the cooldown ends. These checks wait behind every other job, a lookup's own check too, and
   keep the scheduled cadence; they are recorded with the `release` trigger. So that they don't wait for a
   gap between runs, a scheduled run makes up to `MAX_RELEASE_CHECKS_PER_SYNC` of them itself: parcels
   without a scan first, then the newest added. They count in its share of lookups and take the first places of its lookups, but
   for those out for delivery, so no account's parcel starts later for them. One of a carrier the
-  catalog spaces out (`tracking.refresh`) stays with the queue, and a run closes the job of a parcel
+  catalog spaces out (`tracking.refresh`), the partner it was handed to included, stays with the queue, and a run closes the job of a parcel
   checked since it was queued. Asking for the
   parcel's check moves a queued one up. Only parcels filed under no carrier, or showing a
   provider's history, are looked at. A lookup nobody follows any more gets this one check,

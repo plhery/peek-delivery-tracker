@@ -165,7 +165,7 @@ const RUN_SPREAD_MS = 5 * 60_000;
 const MAX_UNSEEN_RECHECKS_PER_SYNC = 3;
 /** A one-off parcel stays on the schedule this long after one of its links was last opened. */
 const ONE_OFF_FOLLOWED_MS = 24 * 60 * 60 * 1_000;
-/** A catalog queues the checks of parcels its rules point to another carrier this many at a time. */
+/** At most this many checks of parcels a catalog's rules point to another carrier wait in the queue at once. */
 const MAX_REDETECTIONS = 50;
 /** A release has at most this many parcels past recognition's month ask one carrier; the next releases take the others. */
 const MAX_LATE_ASKS_PER_CARRIER = 50;
@@ -2982,11 +2982,11 @@ export class TrackingSyncService {
   #pushFailureStreak = 0;
   /**
    * The catalog rules this process looked for redetections with, whether it has
-   * listed them yet, the parcels still to check, the most likely to change first,
-   * with when each one's cooldown ends, and the batch queued last.
+   * listed them yet and the parcels still to check, the most likely to change first,
+   * with when each one's cooldown ends.
    */
   #redetections: { rules: string; listed: boolean;
-    waiting: Array<{ packageId: string; userId: string | null; dueAt: number; partner: string | null; late: boolean }>; batch: string[] } | null = null;
+    waiting: Array<{ packageId: string; userId: string | null; dueAt: number; partner: string | null; late: boolean }> } | null = null;
   /**
    * The lookups of the scheduled run that last stopped for another check, and when its time is up
    * (performance.now()): the run queued again, when this process runs it, takes them over until then.
@@ -3506,20 +3506,22 @@ export class TrackingSyncService {
    * release hands over to a delivery partner it never asked, once per parcel and partner (newDeliveryPartner),
    * however long ago anyone waited for it, and each open one filed under no carrier for more than a month, for the
    * carriers it never asked that can now answer for its number, once each (lateCarriers). The checks
-   * most likely to change the parcel's answer go first, 50 at a time: the next batch
-   * waits until the last one's checks are done. A parcel still in its cooldown is queued by the first run after it ends.
+   * most likely to change the parcel's answer go first, 50 waiting at most: the next batch goes once a scheduled run
+   * can make none of the last one's (releaseChecks). Those of a carrier that spaces its checks out stay with the queue
+   * and keep their places of the 50. A parcel still in its cooldown is queued by the first run after it ends.
    * Returns how many checks were queued; they wait behind every other job, a lookup's
    * check too.
    */
   async queueRedetections(signal?: AbortSignal): Promise<number> {
     const rules = catalogRules();
-    if (this.#redetections?.rules !== rules) this.#redetections = { rules, listed: false, waiting: [], batch: [] };
+    if (this.#redetections?.rules !== rules) this.#redetections = { rules, listed: false, waiting: [] };
     const redetections = this.#redetections;
     if (redetections.listed && !redetections.waiting.length) return 0;
     const now = this.now().getTime();
     let queued = 0;
     let handoffs = 0;
     let late = 0;
+    let paced = 0;
     try {
       if (!redetections.listed) {
         const leads: Array<{ packageId: string; userId: string | null; dueAt: number; rank: number; partner: string | null }> = [];
@@ -3559,10 +3561,15 @@ export class TrackingSyncService {
           .map(({ packageId, userId, dueAt, rank, partner }) => ({ packageId, userId, dueAt, partner, late: rank === LATE_RANK }));
         redetections.listed = true;
       }
-      if (redetections.batch.length && await this.client.packageSyncJobsPending(redetections.batch)) return 0;
-      redetections.batch = [];
+      // Read from the queue, so that those an earlier server or release left count too: such a check is the parcel's own.
+      const jobs = await this.client.waitingReleaseChecks();
+      const inQueue = new Set(jobs.map((job) => job.packageId));
+      redetections.waiting = redetections.waiting.filter((parcel) => !inQueue.has(parcel.packageId));
+      const held = jobs.filter((job) => !job.checkedSince);
+      if (held.some((job) => refreshLimit(job.parcel) === undefined)) return 0;
+      paced = held.length;
       for (const parcel of [...redetections.waiting]) {
-        if (queued >= MAX_REDETECTIONS) break;
+        if (paced + queued >= MAX_REDETECTIONS) break;
         if (parcel.dueAt > now) continue;
         redetections.waiting.splice(redetections.waiting.indexOf(parcel), 1);
         try {
@@ -3574,7 +3581,6 @@ export class TrackingSyncService {
           if (error instanceof SupabaseError && error.code === '23503') continue;
           throw error;
         }
-        redetections.batch.push(parcel.packageId);
         queued += 1;
         if (parcel.partner) handoffs += 1;
         if (parcel.late) late += 1;
@@ -3583,7 +3589,7 @@ export class TrackingSyncService {
       signal?.throwIfAborted();
       captureOperationalError(error, { component: 'tracking', operation: 'queue_redetections' });
     }
-    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, late, waiting: redetections.waiting.length });
+    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, late, waiting: redetections.waiting.length, paced });
     return queued;
   }
 
@@ -3597,7 +3603,7 @@ export class TrackingSyncService {
     try {
       const waiting = await this.client.waitingReleaseChecks();
       await this.client.finishReleaseChecks(waiting.filter((job) => job.checkedSince).map((job) => job.jobId), emptySyncSummary());
-      const next = waiting.filter((job) => !job.checkedSince && refreshLimit({ carrier: job.carrier }) === undefined)
+      const next = waiting.filter((job) => !job.checkedSince && refreshLimit(job.parcel) === undefined)
         .sort((a, b) => Number(b.unseen) - Number(a.unseen) || b.addedAt - a.addedAt).slice(0, RELEASE_CHECKS_READ);
       if (!next.length) return new Map();
       const stored = new Map((await this.client.listSyncCandidates(next.map((job) => job.packageId))).map((parcel) => [String(parcel.id), parcel]));

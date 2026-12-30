@@ -5360,7 +5360,7 @@ describe('TrackingSyncService', () => {
     });
 
     describe('the re-checks a scraper release queued', () => {
-      const job = (id: string, extra: Partial<WaitingReleaseCheck> = {}): WaitingReleaseCheck => ({ jobId: `job-${id}`, packageId: id, carrier: 'evri',
+      const job = (id: string, extra: Partial<WaitingReleaseCheck> = {}): WaitingReleaseCheck => ({ jobId: `job-${id}`, packageId: id, parcel: { id, carrier: 'evri' },
         unseen: false, addedAt: Date.parse('2026-09-01T09:00:00Z'), checkedSince: false, ...extra });
       const setUp = (owned: JsonObject[], lookups: JsonObject[], jobs: WaitingReleaseCheck[], stored: JsonObject[]) => {
         const asked: string[] = [];
@@ -5409,12 +5409,22 @@ describe('TrackingSyncService', () => {
         const paced = parcel('paced', null, 'poste-italiane', 'PACED');
         const recent = { ...parcel('recent', null, 'evri', 'RECENT'), carrier_data: { routing: { version: 1, configured_carrier: 'evri', next_check_at: '2026-09-04T10:20:00Z' } } };
         const { client, asked, run } = setUp([due], [lookup], [job('answered', { checkedSince: true }), job('due'), job('lookup'),
-          job('paced', { carrier: 'poste-italiane' }), job('recent')], [due, lookup, paced, recent, parcel('answered', null, 'evri', 'ANSWERED')]);
+          job('paced', { parcel: { id: 'paced', carrier: 'poste-italiane' } }), job('recent')], [due, lookup, paced, recent, parcel('answered', null, 'evri', 'ANSWERED')]);
         const summary = await run();
         expect([...asked].sort()).toEqual(['DUE', 'LOOKUP']);
         expect(summary).not.toHaveProperty('release_checks');
         // The one checked since is closed without a check; the others keep their jobs.
         expect(client.finishReleaseChecks.mock.calls.map(([ids]) => ids)).toEqual([['job-answered']]);
+      });
+
+      it('are made however many of a carrier that spaces its checks out wait before them, a partner\'s included', async () => {
+        // Synthetic: filed under a carrier without an interval, handed over to USPS, which has one, and added last.
+        const handed = Array.from({ length: 20 }, (_, index): JsonObject => ({ ...parcel(`handed-${index}`, null, 'evri', `HANDED${index}`),
+          carrier_data: { original_carrier: 'evri', active_tracking_carrier: 'usps' } }));
+        const { asked, run } = setUp([], [], [...handed.map((row, index) => job(String(row.id), { parcel: row, addedAt: 100 + index })), job('r', { addedAt: 1 })],
+          [...handed, parcel('r', null, 'evri', 'RELEASE')]);
+        await expect(run()).resolves.toMatchObject({ checked: 1, release_checks: 1 });
+        expect(asked).toEqual(['RELEASE']);
       });
 
       it('are left out when a check took the parcel since the run listed it, or when they cannot be read', async () => {
@@ -7426,7 +7436,7 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(2);
     expect(client.listRedetectionCandidates).toHaveBeenCalledExactlyOnceWith(new Date('2026-08-10T10:00:00Z'), catalogRules(), undefined);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'owned', userId: 'a', background: true }], [{ packageId: 'lookup', userId: null, background: true }]]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, handoffs: 0, late: 0, waiting: 0 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, handoffs: 0, late: 0, waiting: 0, paced: 0 });
     // The same catalog is not looked at twice.
     await expect(service.queueRedetections()).resolves.toBe(0);
     expect(client.listRedetectionCandidates).toHaveBeenCalledOnce();
@@ -7451,7 +7461,7 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(1);
     expect(client.claimHandoffRecheck.mock.calls).toEqual([['quiet', 'algerie-poste'], ['noted', 'algerie-poste']]);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'quiet', userId: null, background: true }]]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, late: 0, waiting: 0 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, late: 0, waiting: 0, paced: 0 });
   });
 
   it('skips a parcel deleted after the release listed it and queues the rest', async () => {
@@ -7484,23 +7494,69 @@ describe('TrackingSyncService', () => {
       ...Array.from({ length: 51 }, (_, index) => parcel(`due-${index}`)),
       parcel('refused', failure('schema', { user_error: 'carrier:invalid_input' }))];
     const client = { ...fakeClient(), listRedetectionCandidates: vi.fn().mockResolvedValue(candidates),
-      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }), packageSyncJobsPending: vi.fn().mockResolvedValue(true) };
+      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
+    const held = (id: string, values: Partial<WaitingReleaseCheck> = {}): WaitingReleaseCheck => ({ jobId: `job-${id}`, packageId: id,
+      parcel: { id, carrier: 'unknown' }, unseen: false, addedAt: 0, checkedSince: false, ...values });
     const logged = vi.spyOn(observability, 'logOperationalEvent');
     let now = new Date('2026-09-09T10:00:00Z');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null, () => now);
     const queued = () => client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId);
     await expect(service.queueRedetections()).resolves.toBe(50);
     expect(queued()).toEqual(['refused', ...Array.from({ length: 49 }, (_, index) => `due-${index}`)]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, handoffs: 0, late: 0, waiting: 3 });
-    // The rest wait until that batch's checks are done.
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, handoffs: 0, late: 0, waiting: 3, paced: 0 });
+    // The rest wait until that batch's checks are done; the next run closes the job of one checked since.
     now = new Date('2026-09-09T10:30:00Z');
+    client.waitingReleaseChecks.mockResolvedValue([held('due-0'), held('due-1', { checkedSince: true })]);
     await expect(service.queueRedetections()).resolves.toBe(0);
-    expect(client.packageSyncJobsPending).toHaveBeenLastCalledWith(queued());
-    client.packageSyncJobsPending.mockResolvedValue(false);
+    client.waitingReleaseChecks.mockResolvedValue([held('due-1', { checkedSince: true })]);
     await expect(service.queueRedetections()).resolves.toBe(3);
     expect(queued().slice(50)).toEqual(['deferred', 'due-49', 'due-50']);
     await expect(service.queueRedetections()).resolves.toBe(0);
     expect(client.listRedetectionCandidates).toHaveBeenCalledOnce();
+  });
+
+  it('goes on past the checks a slow carrier holds, 50 waiting at most, whichever server or release queued them', async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+    const candidates = Array.from({ length: 200 }, (_, index) => ({ id: `p${index}`, user_id: 'a', carrier: 'unknown', tracking_number: '1Z999AA10123456784',
+      current_stage: 'in_transit', carrier_data: { tracking_provider: 'Ship24', routing: { version: 1, configured_carrier: 'unknown',
+        failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' } } }));
+    // The queue: one check an earlier release left, and every fifth of this one's, are of a carrier that spaces
+    // its checks out and never has its turn.
+    const queue = new Map<string, { slow: boolean }>([['left', { slow: true }]]);
+    const client = { ...fakeClient(), listRedetectionCandidates: vi.fn().mockResolvedValue(candidates),
+      waitingReleaseChecks: vi.fn(async () => [...queue].map(([id, { slow }]): WaitingReleaseCheck => ({ jobId: `job-${id}`, packageId: id,
+        unseen: false, addedAt: 0, checkedSince: false, parcel: { id, carrier: slow ? 'poste-italiane' : 'unknown' } }))),
+      enqueueSyncJob: vi.fn(async ({ packageId }: { packageId: string }) => {
+        queue.set(packageId, { slow: Number(packageId.slice(1)) % 5 === 0 });
+        return { id: 'job' };
+      }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null, () => new Date('2026-09-09T10:00:00Z'));
+    const batches: number[] = [];
+    for (let queued = await service.queueRedetections(); queued > 0; queued = await service.queueRedetections()) {
+      batches.push(queued);
+      expect(queue.size).toBeLessThanOrEqual(50);
+      const fast = [...queue].filter(([, { slow }]) => !slow).map(([id]) => id);
+      // While one a scheduled run can make is left, no other goes in.
+      for (const id of fast) {
+        await expect(service.queueRedetections()).resolves.toBe(0);
+        queue.delete(id);
+      }
+    }
+    expect(batches.slice(0, 3)).toEqual([49, 39, 31]);
+    expect(client.enqueueSyncJob.mock.calls.map(([{ packageId }]) => packageId)).toEqual(candidates.map(({ id }) => id));
+    // The slow ones keep their places: 1 and a fifth of 200.
+    expect(queue.size).toBe(41);
+    expect(logged).toHaveBeenLastCalledWith('tracking_redetections_queued', expect.objectContaining({ waiting: 0 }));
+    // Once they fill all 50, nothing goes in.
+    for (let index = queue.size; index < 50; index += 1) queue.set(`slow-${index}`, { slow: true });
+    client.enqueueSyncJob.mockClear();
+    const next = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null, () => new Date('2026-09-09T10:00:00Z'));
+    await expect(next.queueRedetections()).resolves.toBe(0);
+    // The parcels in the queue when a new server lists them, p0 among them, are not queued again once their checks are done.
+    queue.delete('left');
+    queue.delete('p0');
+    await expect(next.queueRedetections()).resolves.toBe(2);
+    expect(client.enqueueSyncJob.mock.calls.map(([{ packageId }]) => packageId)).toEqual(['p1', 'p2']);
   });
 
   it('checks a parcel filed under no carrier after a release only for a carrier it never asked, or one the release taught its number', async () => {
@@ -7511,7 +7567,7 @@ describe('TrackingSyncService', () => {
     const asked = (carrier: string) => ({ candidate_probes: { [carrier]: { count: 6, retry_at: '2026-09-09T09:00:00Z' } } });
     // A ten-digit DHL Express waybill, whose recognition asks DHL Express first, then other carriers.
     const waybill = '1234067892';
-    const client = { ...fakeClient(), packageSyncJobsPending: vi.fn().mockResolvedValue(false),
+    const client = { ...fakeClient(),
       listRedetectionCandidates: vi.fn().mockResolvedValue([
         // UPS asked already, a day or a week ago: their own cadence asks it again.
         parcel('checked-yesterday', '1Z999AA10123456784', '2026-09-08T12:00:15Z', asked('ups')),
@@ -7538,7 +7594,7 @@ describe('TrackingSyncService', () => {
       tracking_number: '1Z999AA10123456784', current_stage: 'pending', created_at, last_synced_at: '2026-08-20T09:00:15Z', sync_status: 'waiting',
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older', ...routing } } });
     const july = '2026-07-20T09:00:00Z';
-    const client = { ...fakeClient(), packageSyncJobsPending: vi.fn().mockResolvedValue(false),
+    const client = { ...fakeClient(),
       listRedetectionCandidates: vi.fn().mockResolvedValue([parcel('asked-late', july, { late_asks: ['ups'] }),
         ...Array.from({ length: 52 }, (_, index) => parcel(`old-${index}`, july)), parcel('recent', '2026-09-01T09:00:00Z')]),
       enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
@@ -7550,7 +7606,7 @@ describe('TrackingSyncService', () => {
     expect(client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId))
       .toEqual(['recent', ...Array.from({ length: 50 }, (_, index) => `old-${index}`)]);
     expect(logged.mock.calls.filter(([event]) => event === 'tracking_redetections_queued').map(([, values]) => values))
-      .toEqual([{ queued: 50, handoffs: 0, late: 49, waiting: 1 }, { queued: 1, handoffs: 0, late: 1, waiting: 0 }]);
+      .toEqual([{ queued: 50, handoffs: 0, late: 49, waiting: 1, paced: 0 }, { queued: 1, handoffs: 0, late: 1, waiting: 0, paced: 0 }]);
   });
 
   it('lists every page of the parcels the catalog may point elsewhere', async () => {
@@ -7559,7 +7615,7 @@ describe('TrackingSyncService', () => {
         routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' } } });
     // A full page of parcels it leaves alone, then the last page.
     const full = Array.from({ length: 500 }, (_, index) => parcel(`left-${index}`, `2026-09-09T09:${String(index % 60).padStart(2, '0')}:00Z`, 'delivered'));
-    const client = { ...fakeClient(), packageSyncJobsPending: vi.fn().mockResolvedValue(false),
+    const client = { ...fakeClient(),
       listRedetectionCandidates: vi.fn().mockResolvedValueOnce(full).mockResolvedValueOnce([parcel('older', '2026-09-01T08:00:00Z')]),
       enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,

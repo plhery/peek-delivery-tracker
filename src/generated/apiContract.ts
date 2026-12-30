@@ -1919,6 +1919,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^MP\\d{9}FR$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^HY\\d{9}FR$",
+        "confidence": "low"
       }
     ],
     "aliases": [
@@ -12500,6 +12504,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^AJ\\d{15}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^KW\\d{13}BR$",
         "confidence": "low"
       }
@@ -15081,6 +15089,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^TKP\\d{10}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^CM\\d{11}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.jne.co.id/tracking-package",
@@ -15581,7 +15593,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 589,
-      "recognitionPattern": "^NZC\\d{9}$"
+      "recognitionPattern": "^NZC\\d{9}(?:0[1-9]|[1-9]\\d)?$"
     },
     "trackingUrlTemplate": "https://nzcouriers.co.nz/track?query={trackingNumber}",
     "linkRules": [
@@ -15634,10 +15646,20 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^NZC\\d{9}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^NZC\\d{9}(?:0[1-9]|[1-9]\\d)$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://nzcouriers.co.nz/tools/track-a-parcel/",
-    "helpUrl": "https://help.nzcouriers.co.nz/receiving-parcels"
+    "helpUrl": "https://help.nzcouriers.co.nz/receiving-parcels",
+    "trackingUrlForms": [
+      {
+        "pattern": "^(NZC\\d{9})(?:0[1-9]|[1-9]\\d)$",
+        "number": "$1"
+      }
+    ]
   },
   "oca": {
     "displayName": "OCA",
@@ -16049,7 +16071,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 692,
-      "recognitionPattern": "^(?:[A-Z]{3}[A-IK-TV-Y]\\d{7}|PHC\\d{9})$"
+      "recognitionPattern": "^(?:[A-Z]{3}[A-IK-TV-Y]\\d{7}|PHC\\d{9}(?:0[1-9]|[1-9]\\d)?)$"
     },
     "trackingUrlTemplate": "https://posthaste.co.nz/track?query={trackingNumber}",
     "linkRules": [
@@ -16109,10 +16131,20 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^PHC\\d{9}$",
         "confidence": "low",
         "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^PHC\\d{9}(?:0[1-9]|[1-9]\\d)$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://posthaste.co.nz/tools/track/",
-    "helpUrl": "https://help.posthaste.co.nz/category/receiving-parcels/"
+    "helpUrl": "https://help.posthaste.co.nz/category/receiving-parcels/",
+    "trackingUrlForms": [
+      {
+        "pattern": "^(PHC\\d{9})(?:0[1-9]|[1-9]\\d)$",
+        "number": "$1"
+      }
+    ]
   },
   "posta-moldovei": {
     "displayName": "Poșta Moldovei",
@@ -26162,7 +26194,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Sao_Paulo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "mandae"
+      "adapter": "mandae",
+      "browserRecognitionRank": 126
     },
     "trackingUrlTemplate": "https://rastreae.com.br/resultado/{trackingNumber}",
     "linkRules": [
@@ -26170,7 +26203,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "rastreae.com.br"
         ],
-        "path": "^/resultado/([A-Za-z0-9]+)/?$"
+        "path": "^/(?:resultado/)?((?=[A-Za-z-]*\\d)[A-Za-z0-9-]+)/?$"
       },
       {
         "domains": [
@@ -26179,9 +26212,31 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/rastreamento/([A-Za-z0-9]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:ARLSG|CREMO|FABR|FAUNA|GMGDC|NRSND|PUMA|UICA)\\d{9}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^(?:BDDRB|BZTP|DSDRK|DXMDC|EDCSO|HARTS|KONJC|MIOCA|PDISE|SESTN|THERA|TRAX)\\d{5,8}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^BTON2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{10}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://rastreae.com.br/busca",
-    "helpUrl": "https://mandaenuvemenvio.zendesk.com/hc/pt-br/sections/34305957068180-Informa%C3%A7%C3%B5es-para-o-destinat%C3%A1rio"
+    "helpUrl": "https://mandaenuvemenvio.zendesk.com/hc/pt-br/sections/34305957068180-Informa%C3%A7%C3%B5es-para-o-destinat%C3%A1rio",
+    "trackingUrlForms": [
+      {
+        "pattern": "^([A-Z]{4,5})(2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{10})$",
+        "number": "$1-$2"
+      }
+    ]
   },
   "messenger-cz": {
     "displayName": "Messenger",
@@ -28273,7 +28328,8 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "liccardi",
-      "recognitionRank": 704
+      "recognitionRank": 704,
+      "browserRecognitionRank": 704
     },
     "trackingUrlTemplate": "https://my.liccarditrasporti.com/segui?ldv={trackingNumber}",
     "linkRules": [
@@ -30406,6 +30462,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^F(?:OAESH\\d{7}|ONSP\\d{11}|DAV\\d{16}|DYNS[0-9A-Z]{11}|CLR\\d{12}|SLS\\d{15}|EPO\\d{15})$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^F[A-Z]{3}2\\d(?:0[1-9]|1[0-2])0000\\d{7,8}$",
         "confidence": "high"
       }
     ],
@@ -35847,7 +35907,8 @@ export const CARRIER_CAPABILITIES = {
           "help": "Optional. With your address's postcode, J&T also names the pickup point where the parcel waits.",
           "validator": "germanyPostcode"
         }
-      ]
+      ],
+      "recognitionRank": 549
     },
     "trackingUrlTemplate": "https://www.jtexpress.de/tracking?q={trackingNumber}",
     "linkRules": [
@@ -35872,6 +35933,12 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JTDE(?!\\d{2}00)\\d{12}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^(?:D?E)?\\d{2}00\\d{8}$",
+        "confidence": "low",
+        "checksum": "j-and-t-de-digits",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.jtexpress.de/tracking",
@@ -35880,6 +35947,12 @@ export const CARRIER_CAPABILITIES = {
       {
         "de": "/tracking?q=",
         "en": "/tracking?lang=EN&q="
+      }
+    ],
+    "trackingUrlForms": [
+      {
+        "pattern": "^(?:D?E)?(\\d{12})$",
+        "number": "JTDE$1"
       }
     ]
   },
@@ -38129,6 +38202,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^REI\\d{13}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^(?=(?:\\d*[A-F]){4})(?!.*\\d{10})[0-9A-F]{17}$",
         "confidence": "low"
       }
     ],
@@ -41783,14 +41860,16 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "shipter",
       "recognitionRank": 727
     },
-    "trackingUrlTemplate": "https://www.shipter.kr/tracking/{trackingNumber}",
+    "trackingUrlTemplate": "https://www.shipter.kr/tracking/?lang=en#track={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "www.shipter.kr",
           "shipter.kr"
         ],
-        "path": "^/tracking/([A-Za-z0-9]+)/?$"
+        "pathPattern": "^/tracking(?:/[A-Za-z0-9]+)?/?$",
+        "path": "^/tracking/([A-Za-z0-9]+)/?$",
+        "fragment": "^track=([A-Za-z0-9]+)$"
       },
       {
         "domains": [
@@ -41805,7 +41884,15 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.shipter.kr/tracking"
+    "trackingSearchUrl": "https://www.shipter.kr/tracking/?lang=en",
+    "pageLanguages": [
+      {
+        "en": "?lang=en",
+        "ko": "?lang=ko",
+        "ru": "?lang=ru",
+        "zh": "?lang=zh"
+      }
+    ]
   },
   "tonda-global": {
     "displayName": "Tonda Global",
@@ -43811,7 +43898,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "freightways-global",
       "recognitionRank": 668,
-      "recognitionPattern": "^(?:\\d{0,12}PHC\\d{9}|GSS\\d{14})$"
+      "recognitionPattern": "^(?:\\d{0,12}PHC\\d{9}|(?:NZC|PHC)\\d{9}(?:0[1-9]|[1-9]\\d)|GSS\\d{14})$"
     },
     "trackingUrlTemplate": "https://track.fgmailconnect.co.nz/?id={trackingNumber}",
     "linkRules": [
@@ -43843,13 +43930,23 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       },
       {
+        "pattern": "^(?:NZC|PHC)\\d{9}(?:0[1-9]|[1-9]\\d)$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^GSS\\d{14}$",
         "confidence": "low",
         "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://track.fgmailconnect.co.nz/",
-    "helpUrl": "https://freightwaysglobal.co.nz/contact/"
+    "helpUrl": "https://freightwaysglobal.co.nz/contact/",
+    "trackingUrlForms": [
+      {
+        "pattern": "^((?:NZC|PHC)\\d{9})(?:0[1-9]|[1-9]\\d)$",
+        "number": "$1"
+      }
+    ]
   },
   "hitch": {
     "displayName": "Hitch",
@@ -59999,7 +60096,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://post.magnit.ru/tracking/",
+    "trackingSearchUrl": "https://post.magnit.ru/c2c/#tracking",
     "helpUrl": "https://post.magnit.ru/"
   },
   "night-star-express": {
@@ -66807,11 +66904,27 @@ export const CARRIER_CAPABILITIES = {
           "public.tracking.hellmann.net"
         ],
         "path": "^/search/([^/?#]+)/?$"
+      },
+      {
+        "domains": [
+          "public-road.tracking.hellmann.net",
+          "public.tracking.hellmann.net"
+        ],
+        "pathPattern": "^/search/road/?$",
+        "params": [
+          "hps.collino"
+        ]
       }
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.hellmann.com/en/track-trace",
-    "helpUrl": "https://www.hellmann.com/en/contact"
+    "helpUrl": "https://www.hellmann.com/en/contact",
+    "trackingUrlForms": [
+      {
+        "pattern": "^00\\d{18}$",
+        "url": "https://public-road.tracking.hellmann.net/search/road?hps.collino={trackingNumber}"
+      }
+    ]
   },
   "hintzen": {
     "displayName": "Hintzen Logistik",
@@ -128566,6 +128679,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{14}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^\\d{14}[0-9A-Z]$",
+        "confidence": "low",
+        "checksum": "dpd"
       }
     ],
     "trackingSearchUrl": "https://www.dpd.com/be/en/receiving/track-trace/",

@@ -7218,6 +7218,7 @@
       "dpd-fr",
       "chronopost",
       "dpd-at",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -7228,6 +7229,7 @@
       "dpd-de",
       "dpd",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -7783,6 +7785,7 @@
       "dpd-fr",
       "chronopost",
       "dpd-at",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -7793,6 +7796,7 @@
       "dpd-de",
       "dpd",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -8170,6 +8174,7 @@
       "brt",
       "yunda",
       "dpd-at",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk",
       "ozon-logistics"
@@ -8181,6 +8186,7 @@
       "dpd-de",
       "dpd",
       "chronopost",
+      "dpd-group",
       "brt"
     ]
   },
@@ -11963,6 +11969,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk",
       "ozon-logistics"
@@ -11971,6 +11978,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "brt"
     ]
   },
@@ -12500,6 +12508,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -12507,6 +12516,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -12689,6 +12699,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -12696,6 +12707,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -15513,6 +15525,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -15520,6 +15533,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -15583,6 +15597,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15593,7 +15608,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15607,6 +15622,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15617,7 +15633,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15631,6 +15647,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15641,7 +15658,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15655,6 +15672,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15665,7 +15683,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15679,6 +15697,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15689,7 +15708,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15705,6 +15724,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk",
       "ozon-logistics"
     ],
@@ -15716,7 +15736,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "brt"
+      "dpd-group"
     ]
   },
   {
@@ -15771,6 +15791,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15781,7 +15802,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15795,6 +15816,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15805,7 +15827,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15891,6 +15913,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15901,7 +15924,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15915,6 +15938,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-uk"
     ],
     "preferred": [
@@ -15925,7 +15949,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -15966,6 +15990,14 @@
     "confidence": "high",
     "candidates": [
       "zeleris"
+    ]
+  },
+  {
+    "input": "0FA0000CE0000B00D",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "veho"
     ]
   },
   {
@@ -21667,6 +21699,7 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sagawa",
@@ -21677,6 +21710,7 @@
       "fedex"
     ],
     "asked": [
+      "j-and-t-de",
       "japan-post",
       "brt"
     ]
@@ -21790,6 +21824,7 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sagawa",
@@ -21797,6 +21832,7 @@
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "japan-post",
       "brt"
     ]
@@ -25816,6 +25852,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -25827,7 +25864,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -28321,6 +28358,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "ozon-logistics"
     ],
@@ -28332,7 +28370,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "brt"
+      "dpd-group"
     ]
   },
   {
@@ -28350,6 +28388,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "ozon-logistics"
     ],
@@ -28361,7 +28400,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "brt"
+      "dpd-group"
     ]
   },
   {
@@ -28375,6 +28414,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt"
     ],
     "preferred": [
@@ -28385,7 +28425,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-fr"
+      "dpd-group"
     ]
   },
   {
@@ -34123,6 +34163,7 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
@@ -34130,6 +34171,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "dpd-fr"
     ]
   },
@@ -48893,6 +48935,7 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sending",
@@ -48900,6 +48943,7 @@
     ],
     "asked": [
       "purolator",
+      "j-and-t-de",
       "brt"
     ]
   },
@@ -48966,12 +49010,14 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sending",
       "smsa-express"
     ],
     "asked": [
+      "j-and-t-de",
       "brt"
     ]
   },
@@ -61882,6 +61928,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk",
       "ozon-logistics"
@@ -61890,6 +61937,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "brt"
     ]
   },
@@ -71800,12 +71848,14 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sagawa",
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "japan-post",
       "brt"
     ]
@@ -73741,12 +73791,14 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sagawa",
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "japan-post",
       "brt"
     ]
@@ -81640,6 +81692,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk",
       "j-and-t-my",
@@ -81649,6 +81702,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "brt"
     ]
   },
@@ -82799,11 +82853,13 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "brt"
     ]
   },
@@ -83301,11 +83357,13 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "brt"
     ]
   },
@@ -94586,12 +94644,14 @@
       "j-and-t",
       "chilexpress",
       "interrapidisimo",
+      "j-and-t-de",
       "lbc-express",
       "paquetexpress",
       "sagawa",
       "sending"
     ],
     "asked": [
+      "j-and-t-de",
       "japan-post",
       "brt"
     ]
@@ -101641,6 +101701,31 @@
     ]
   },
   {
+    "input": "990099999995",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "j-and-t-de",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "j-and-t-de",
+      "brt"
+    ]
+  },
+  {
     "input": "990101028967342",
     "carrier": "unknown",
     "confidence": "low",
@@ -102278,6 +102363,7 @@
       "yunda",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk",
       "ozon-logistics"
@@ -102286,6 +102372,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
+      "dpd-group",
       "brt"
     ]
   },
@@ -103398,13 +103485,15 @@
       "chronopost",
       "dpd-at",
       "dpd-de",
+      "dpd-group",
       "dpd-pt",
       "dpd-uk"
     ],
     "asked": [
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-group"
     ]
   },
   {
@@ -104713,6 +104802,17 @@
     ]
   },
   {
+    "input": "AJ269900000000901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "anjun"
+    ],
+    "asked": [
+      "anjun"
+    ]
+  },
+  {
     "input": "AJA100000009286",
     "carrier": "ajex",
     "confidence": "high",
@@ -105706,6 +105806,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "ARLSG112881115",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "ARM0493138536",
@@ -107437,6 +107545,14 @@
     ]
   },
   {
+    "input": "BDDRB145960",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
     "input": "BDM000134200008479236",
     "carrier": "cst-italia",
     "confidence": "high",
@@ -108232,6 +108348,30 @@
     "candidates": []
   },
   {
+    "input": "BTON-2612080000002915",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
+    "input": "BTON-2612110000002969",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
+    "input": "BTON-2612170000003116",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
     "input": "BTPA00190F5N15U",
     "carrier": "unknown",
     "confidence": "low",
@@ -108618,6 +108758,18 @@
     "asked": [
       "china-post",
       "chronopost"
+    ]
+  },
+  {
+    "input": "BZTP026585",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
     ]
   },
   {
@@ -111024,6 +111176,19 @@
     ]
   },
   {
+    "input": "CM99999999901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste",
+      "jne"
+    ],
+    "asked": [
+      "la-poste",
+      "jne"
+    ]
+  },
+  {
     "input": "CMT123456789012",
     "carrier": "unknown",
     "confidence": "low",
@@ -112648,6 +112813,14 @@
     ]
   },
   {
+    "input": "CREMO754251960",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
     "input": "CRIN26062320118472",
     "carrier": "unknown",
     "confidence": "low",
@@ -114015,6 +114188,19 @@
     ]
   },
   {
+    "input": "DE990099999982",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "e24metro-ca",
+      "j-and-t-de"
+    ],
+    "asked": [
+      "j-and-t-de",
+      "e24metro-ca"
+    ]
+  },
+  {
     "input": "DE99999990",
     "carrier": "unknown",
     "confidence": "low",
@@ -114708,8 +114894,10 @@
   {
     "input": "DSDRK1126971",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "DSLAF1021401768YQ",
@@ -114876,8 +115064,10 @@
   {
     "input": "DXMDC12010277",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "DY0100067710244",
@@ -115585,8 +115775,10 @@
   {
     "input": "EDCSO02740934",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "EE 40002887 0 MZ",
@@ -118370,8 +118562,10 @@
   {
     "input": "FABR365422991",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "FAH2258122",
@@ -118431,6 +118625,14 @@
     "asked": [
       "team-global-express",
       "post-haste"
+    ]
+  },
+  {
+    "input": "FAUNA999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
     ]
   },
   {
@@ -118505,6 +118707,14 @@
   },
   {
     "input": "FCLR000000169086",
+    "carrier": "fleetoptics",
+    "confidence": "high",
+    "candidates": [
+      "fleetoptics"
+    ]
+  },
+  {
+    "input": "FCMP261200002191801",
     "carrier": "fleetoptics",
     "confidence": "high",
     "candidates": [
@@ -118613,6 +118823,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "FDYN261100002133437",
+    "carrier": "fleetoptics",
+    "confidence": "high",
+    "candidates": [
+      "fleetoptics"
+    ]
   },
   {
     "input": "FDYNS00000003ZY5",
@@ -119069,6 +119287,14 @@
   },
   {
     "input": "FONSP00001696441",
+    "carrier": "fleetoptics",
+    "confidence": "high",
+    "candidates": [
+      "fleetoptics"
+    ]
+  },
+  {
+    "input": "FPRD2611000001204854",
     "carrier": "fleetoptics",
     "confidence": "high",
     "candidates": [
@@ -120562,8 +120788,10 @@
   {
     "input": "GMGDC797353612",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "GO2S221596",
@@ -122305,8 +122533,10 @@
   {
     "input": "HARTS000924",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "HASLS21241201659",
@@ -123209,6 +123439,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "HY999999998FR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
   },
   {
     "input": "HY9999999999980YQ",
@@ -127269,8 +127510,10 @@
   {
     "input": "KONJC085348",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "KORPNBO9596683",
@@ -131659,6 +131902,14 @@
     "candidates": []
   },
   {
+    "input": "MIOCA082096",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
     "input": "MK999999998FR",
     "carrier": "unknown",
     "confidence": "low",
@@ -133748,8 +133999,10 @@
   {
     "input": "NRSND591835040",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "NRT032506030001",
@@ -134081,6 +134334,19 @@
     ]
   },
   {
+    "input": "NZC97468251101",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "freightways-global",
+      "nz-couriers"
+    ],
+    "asked": [
+      "freightways-global",
+      "nz-couriers"
+    ]
+  },
+  {
     "input": "NZC999999980",
     "carrier": "unknown",
     "confidence": "low",
@@ -134109,6 +134375,19 @@
     ],
     "asked": [
       "dai-post",
+      "nz-couriers"
+    ]
+  },
+  {
+    "input": "NZC99999999801",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "freightways-global",
+      "nz-couriers"
+    ],
+    "asked": [
+      "freightways-global",
       "nz-couriers"
     ]
   },
@@ -135469,8 +135748,10 @@
   {
     "input": "PDISE011983",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "PDN0013911461",
@@ -136263,6 +136544,19 @@
       "freightways-global",
       "tnt-au",
       "purolator"
+    ]
+  },
+  {
+    "input": "PHC99999999801",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "freightways-global",
+      "post-haste"
+    ],
+    "asked": [
+      "post-haste",
+      "freightways-global"
     ]
   },
   {
@@ -137550,6 +137844,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "PUMA999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "PWB999999970CN",
@@ -142937,6 +143239,14 @@
     ]
   },
   {
+    "input": "SESTN85586",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
+  },
+  {
     "input": "SEZZ9999999901YQ",
     "carrier": "unknown",
     "confidence": "low",
@@ -147284,8 +147594,10 @@
   {
     "input": "THERA047817",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "THG0012GB00602247001",
@@ -147621,6 +147933,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "TRAX999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "TRF0000009876543",
@@ -148663,8 +148983,10 @@
   {
     "input": "UICA000669563",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "mandae"
+    ]
   },
   {
     "input": "UJ173293206CN",

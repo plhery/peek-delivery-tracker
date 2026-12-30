@@ -300,7 +300,7 @@ export const COMMON_CARRIER_PAGES: Readonly<Partial<Record<string, readonly [sea
   "shengao": ["http://www.shengaoguojiwuliu.com:8082/trackIndex.htm","http://www.shengaoguojiwuliu.com/contact.html"],
   "shipentegra": ["https://track.shipentegra.com/","https://www.shipentegra.com/iletisim"],
   "shiprocket": ["https://www.shiprocket.in/shipment-tracking/","https://www.shiprocket.in/contact/"],
-  "shipter": ["https://www.shipter.kr/tracking",""],
+  "shipter": ["https://www.shipter.kr/tracking/?lang=en",""],
   "shouwu": ["https://admin.shshouwu.com/track.html",""],
   "singapore-post": ["https://www.singpost.com/track-items","https://www.singpost.com/support"],
   "siuntos-autobusais": ["https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/","https://www.siuntosautobusais.lt/kontaktai/siuntos-autobusais-terminalai-lietuvoje/"],

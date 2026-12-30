@@ -190,6 +190,17 @@ export function carriersSigning(sender: string): readonly CarrierId[] {
   return carriersNamed(words.join(' '));
 }
 
+/**
+ * Whether a name is a carrier's, or starts as one: with a service after it ("UPS Standard"), or without its country
+ * ("Evri" for "Evri UK").
+ */
+export function namesCarrier(name: string): boolean {
+  const words = name.trim().split(/\s+/);
+  if (words.some((_, index) => carriersSigning(words.slice(0, index + 1).join(' ')).length)) return true;
+  const short = compactName(name);
+  return short.length >= SHORTEST_SHARED_NAME && [...carriersByName!.keys()].some((key) => key.startsWith(short));
+}
+
 /** The names the carriers go by, which their emails write where a shop's would stand. */
 export function carrierNames(carriers: readonly CarrierId[]): string[] {
   return carriers.flatMap((carrier) => {

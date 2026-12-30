@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { relayedShopName, shopNameOf, shopNamedIn, shopSentFrom } from './shopName';
 
 // Made-up shops only.
 describe('the shop a carrier\'s email names', () => {
@@ -155,8 +155,44 @@ describe('the shop a carrier\'s email names', () => {
 
   it.each(['\u2007', '\u3000', '\r', ' \n'])('reads a long run of %j after the parcel in bounded time', (space) => {
     const started = performance.now();
-    for (const words of ['Your parcel', 'Your parcel from', '1234567890 from']) shopNamedIn('Your parcel', `${words}${space.repeat(6_000)}x`, ['DHL']);
+    for (const words of ['Your parcel', 'Your parcel from', '1234567890 from', 'You receive', 'You receive this', 'You receive this parcel from', 'You receive this parcel from:']) shopNamedIn('Your parcel', `${words}${space.repeat(6_000)}x`, ['DHL']);
     expect(performance.now() - started).toBeLessThan(1_000);
+  });
+
+  it.each([
+    ['U ontvangt deze zending van:\nExample-shop.com\nSamplestraat 1\n1234 AB', 'Example-shop.com'],
+    ['Je krijgt dit pakket van: Example Shop B.V.', 'Example Shop'],
+    ['Je ontvangt je pakket van: Example Shop', 'Example Shop'],
+    ['Receberá a sua encomenda de: Example Shop', 'Example Shop'],
+    ['Otrzymasz swoją paczkę od: Example Shop', 'Example Shop'],
+    ['Du får ditt paket från: Example Shop', 'Example Shop'],
+    ['Hiermit erhalten Sie eine Sendung von: Example Shop GmbH', 'Example Shop'],
+    ['Du bekommst dein Paket von: EXAMPLE SHOP', 'Example Shop'],
+    ['You are receiving this shipment from:\n*Example Shop*\nSample Street 1', 'Example Shop'],
+    ['You’ll receive your parcel from: Example Shop', 'Example Shop'],
+    ['Vous recevez ce colis de la part de :\nExample Shop', 'Example Shop'],
+    ['Riceverai questo pacco da: Example Shop S.r.l.', 'Example Shop'],
+    ['Recibirás este paquete de: Example Shop', 'Example Shop'],
+    ['Receberá esta encomenda de: Example Shop', 'Example Shop'],
+    ['Otrzymujesz paczkę od: Example Shop', 'Example Shop'],
+    ['Du får denna leverans från: Example Shop', 'Example Shop'],
+  ])('reads the shop the text says its reader receives the parcel from: %j', (text, shop) => {
+    expect(shopSentFrom(`Hello Alex,\n\n${text}\n\nTrack it here.`)).toBe(shop);
+    expect(shopNamedIn('Info', text)).toBe(shop);
+  });
+
+  it.each([
+    // No colon: the sentence goes on with a time or a place.
+    'You will receive your parcel from Monday.',
+    'You will receive your parcel from Example Point',
+    'U ontvangt deze zending van maandag tot vrijdag.',
+    // Nothing after it but another paragraph, a number or a word that names nobody.
+    'You receive this parcel from:\n\nTrack your parcel',
+    'You receive this parcel from: 9:00',
+    'You receive this parcel from: your shop',
+    'You receive this parcel from: Auctane ShipStation',
+  ])('reads no shop there: %j', (text) => {
+    expect(shopSentFrom(text)).toBe('');
   });
 
   it('reads a name on the next line where the text wraps, and none past a blank line or from a question', () => {

@@ -17,7 +17,7 @@ import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type Pa
 import { nextLinkOutcome } from '../shopLinks';
 import type { IgnoredMailReason, InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { isTrackingSyncDue } from '../trackingSync';
-import { carrierNames, carriersOfAddress, carriersOfDomainName, carriersSigning, helpDeskAddress, helpDeskShop, site } from './carrierSender';
+import { carrierNames, carriersOfAddress, carriersOfDomainName, carriersSigning, helpDeskAddress, helpDeskShop, namesCarrier, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -26,7 +26,7 @@ import { fromNoParcelSender } from './senders';
 import { orderConfirmationSubject } from './orderConfirmation';
 import { parcelDeliveryCarriers, parcelDeliveryShop } from './parcelDelivery';
 import { sentByReader, sentName } from './sentByReader';
-import { domainOnly, fromMemberRelay, isRoleName, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { domainOnly, fromMemberRelay, isRoleName, relayedShopName, shopNameOf, shopNamedIn, shopSentFrom } from './shopName';
 import { shortCodeNumber, shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
 import { shippingSubject } from './shippingSubject';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
@@ -281,9 +281,18 @@ export function mailReading(mail: InboundMail): MailReading {
   };
 }
 
-/** The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), else its own name. */
+/**
+ * The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), the shop a
+ * shipping tool says it sends for (`shopSentFrom`), else its own name. A shop Peek knows goes by its own name whoever
+ * its seller is, and a carrier is no shop.
+ */
 function senderShop(mail: InboundMail): string {
-  return relayedShopName(mail.origin, mail.subject, mail.text) ?? shopNameOf(mail.sender, mail.origin, mail.text);
+  const relayed = relayedShopName(mail.origin, mail.subject, mail.text);
+  if (relayed !== null) return relayed;
+  const own = shopNameOf(mail.sender, mail.origin, mail.text);
+  if (shopId(own) || shopId(site(mail.origin.split('@')[1] ?? '')?.name)) return own;
+  const told = shopSentFrom(mail.text);
+  return told && !namesCarrier(told) ? told : own;
 }
 
 /**

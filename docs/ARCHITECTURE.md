@@ -748,7 +748,9 @@ Key server modules:
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its
     address for one, is called by its domain (one of a mail service's, as a person writes from Gmail or GMX, names no shop), unless the shop's thanks for the order name it ("Thank you for shopping
     at Example Shop", in the eight languages it reads) or, for an address without a name, its text writes the domain's
-    name as a word with capitals ("Your Example order" from example.co is "Example"). The reader's own message to a Peek address, written in a mail
+    name as a word with capitals ("Your Example order" from example.co is "Example"). An email a shipping tool sends for a shop
+    is named after that shop when its text says so ("You receive this shipment from: Example Shop"), except a carrier's name
+    there, or one from a shop Peek knows. The reader's own message to a Peek address, written in a mail
     app (its X-Mailer or User-Agent, or Gmail's Message-ID host, which its web page and apps give) or marked as a forward with no other sender found in it, names no shop: its
     sender is the reader. A forward's sender is its forwarded From line (less the stars Gmail's plain text sets a bold name in), or the quote line it opens with when it forwards as a reply does ("On <date> at <time>, Example Shop <…> wrote:"). So does a message the mailbox that forwards to Peek by a rule wrote itself (first in Gmail's X-Forwarded-For), as a reply its owner copies to themselves. One the account follows already costs nothing, takes that name when it has none, and, while it is on its way, keeps the carrier's
     private link the email gives and is checked with it (`keepCarrierLink`). A name
@@ -889,7 +891,7 @@ Key server modules:
     When no number was read, the one number in that carrier's shape that stands without a
     label is taken, unless a phone number's line holds it. The parcel is named after the
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop", "leverans från Example Shop",
-    "Votre colis EXAMPLE SHOP n° …", "Votre colis Example est en chemin", "Versender & Paketnummer: Example Shop" up to the number after it, `inboundEmail/shopName.ts`; a sender's reference or number, such as
+    "Votre colis EXAMPLE SHOP n° …", "Votre colis Example est en chemin", "You receive this shipment from: Example Shop", "Versender & Paketnummer: Example Shop" up to the number after it, `inboundEmail/shopName.ts`; a sender's reference or number, such as
     "Référence expéditeur", names nobody, and neither does a line past a blank one or a question, as a help section asks "When will my parcel arrive?" under "Questions about your parcel"), without its legal form and any slogan after it, a short title before a seller's name ("Dr.") or a sole trader's owner after it ("Inh."), as written when a legal form shows a name that starts in small letters is a company's, with its "!" when a word that follows names comes right after it ("Paket von Example mal! ist unterwegs"), or by its web address without "www." when the email names it
     so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or, when no words name it, after the first line of the sender's address
     between a line that says only "From" and one that says only "To" ("De", "À"), never a street, or the shipper in capitals

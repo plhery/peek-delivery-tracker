@@ -137,6 +137,26 @@ describe('an email whose one code the doubt ladder takes', () => {
   });
 });
 
+describe('an email a shipping tool sends for a shop', () => {
+  const sent = (from: string, shop: string) => readInboundMail(new TextEncoder().encode([
+    `From: ${from}`, 'To: alex@example.org', 'Subject: Your shipment is on its way', 'Content-Type: text/plain; charset=utf-8', '',
+    'Hello Alex,', '', 'You receive this shipment from:', shop, 'Sample Street 1', '',
+  ].join('\r\n')), inbox);
+
+  it('names its parcels after the shop its text says they come from', async () => {
+    expect(mailReading(await sent('Example Labels <noreply@example-labels.test>', 'Example Shop Ltd')).label).toBe('Example Shop');
+  });
+
+  it('keeps the sender\'s name where the text names a carrier, or the sender is a shop Peek knows', async () => {
+    expect(mailReading(await sent('Example Labels <noreply@example-labels.test>', 'DHL Express')).label).toBe('Example Labels');
+    // A shop's own email, which says who brings its parcel.
+    for (const carrier of ['Evri', 'UPS Standard', 'PostNL Pakketten']) {
+      expect(mailReading(await sent('Example Store <hello@example-store.test>', carrier)).label).toBe('Example Store');
+    }
+    expect(mailReading(await sent('Temu <orders@temu.com>', 'Example Shop Ltd'))).toMatchObject({ label: 'Temu', shop: 'Temu' });
+  });
+});
+
 describe('an email from a shop Peek knows', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', async () => { throw new Error('An email is read here without the network'); });

@@ -57,6 +57,16 @@ const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(
 const OUR_CUSTOMER = new RegExp(String.raw`(?<![\p{L}])(?:(?:unsere?\s+kund(?:e|in)|notre\s+cliente?|onze\s+klant|nostro\s+cliente|nuestro\s+cliente)`
   + String.raw`${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}(?:hat|nous|heeft|ci|nos)`
   + String.raw`|our\s+customer${SAME_PARAGRAPH}(?!\s|(?:service|support|care)(?![\p{L}]))(.{1,${MOST_NAME_LENGTH}}?)${SAME_PARAGRAPH}has\s+\p{L}+\s+us)(?![\p{L}])`, 'giu');
+/**
+ * "You receive this shipment from:", "U ontvangt deze zending van:", with the shop after the colon or on the next line:
+ * a shipping tool's email says so for the shop it sends for. The colon makes it a label: without one, the sentence may
+ * go on with anything ("You will receive your parcel from Monday").
+ */
+const RECEIVED_FROM = new RegExp(String.raw`(?<![\p{L}])(?:you(?:['’]re|\s+are)\s+(?:receiving|getting)|you(?:['’]ll|\s+will)?\s+(?:receive|get)`
+  + String.raw`|(?:u|je|jij)\s+(?:ontvangt|krijgt)|(?:ontvangt|krijgt)\s+u|(?:ontvang|krijg)\s+je|(?:sie|du)\s+(?:erhalten|erhältst|bekommen|bekommst)|(?:erhalten|bekommen)\s+sie|vous\s+(?:recevez|recevrez|allez\s+recevoir)`
+  + String.raw`|ricev(?:i|e|erai|erà)|recib(?:es?|irás?)|receb(?:es?|erás?)|otrzym(?:ujesz|asz)|du\s+(?:får|kommer\s+att\s+få))`
+  + String.raw`\s+(?:(?:this|the|an?|deze|dit|een|het|diese|dieses|eine?|ce|cet|cette|une?|quest[oa]|il|la|le|el|est[ea]|o|a|tę|den|denna|det|detta|je|jouw|ditt|din|a\s+sua|o\s+seu|sua|seu|swoj[ąe]|${YOUR_WORDS})\s+)?`
+  + String.raw`(?:${PARCEL_WORDS}|paczk[eę]|przesy[lł]k[eę])\s+(?:${FROM_WORDS})\s*:${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
 const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
   + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
@@ -530,6 +540,12 @@ export function fromMemberRelay(origin: string): boolean {
 
 const MEMBER_RELAY = /^members\.ebay\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
 
+/** The shop an email's text says its reader receives the parcel from (RECEIVED_FROM), or empty. */
+export function shopSentFrom(text: string): string {
+  const name = named(RECEIVED_FROM, text.slice(0, MOST_TEXT_LENGTH));
+  return POSTAGE_SERVICE.test(name) ? '' : name;
+}
+
 /**
  * The shop a carrier's subject says chose the carrier (SHOP_CHOSE), as the subject writes it, small letters too: it
  * stands between the subject's start and the carrier's own name, so all of it is the name.
@@ -568,6 +584,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL_NUMBER, body, true),
     () => named(YOUR_PARCEL_DOES, body, true),
     () => named(OUR_CUSTOMER, body, true),
+    () => shopSentFrom(body),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
     () => named(SENDER_AND_NUMBER_LABEL, body),

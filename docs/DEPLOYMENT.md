@@ -568,7 +568,8 @@ opens (`src/lib/laterCode.ts`), for a language file, and for a script the page i
 names, which React would otherwise answer with the error screen
 (`src/components/ErrorScreen.tsx`). A page that lost its words asks for them
 at another address first, as Safari hands the page a reload brings the same 404 (`src/PageWords.tsx`). Where it may not reload again, the error screen's
-button reloads the page. Umami counts these reloads and screens (`code-reload`,
+button reloads the page. After any other error the page never reloads by itself, and that button first waits, up to 5 s,
+for an update on its way (`src/lib/newestBuild.ts`). Umami counts these reloads and screens (`code-reload`,
 `code-error-shown`, [ANALYTICS.md](ANALYTICS.md)).
 
 `npm run test:deployment` (run in CI after the build) stops the built server during a job

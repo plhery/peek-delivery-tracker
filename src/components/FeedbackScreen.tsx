@@ -33,12 +33,12 @@ function useServerDown(asks: boolean): boolean {
   return asks && down;
 }
 
-type FeedbackProps = { title: MessageKey; description: MessageKey; retry?: () => void };
+type FeedbackProps = { title: MessageKey; description: MessageKey; retry?: () => void; retrying?: boolean };
 /** `initialWords` holds every word the screen can show in the page's language (`FEEDBACK_WORDS`): a message added below goes there too. None means English. */
 export function FeedbackScreen({ initialLocale, initialWords = ENGLISH_FEEDBACK_WORDS, ...props }: FeedbackProps & { initialLocale?: Locale; initialWords?: Partial<Messages> }) {
   return <I18nProvider initialLocale={initialLocale} initialWords={initialWords}><AppearanceProvider><FeedbackContent {...props} /></AppearanceProvider></I18nProvider>;
 }
-function FeedbackContent({ title, description, retry }: FeedbackProps) {
+function FeedbackContent({ title, description, retry, retrying }: FeedbackProps) {
   const { t } = useI18n();
   // The offline page on a device that says it is online: its line failed, or the server is down for maintenance.
   const online = useOnline();
@@ -49,7 +49,7 @@ function FeedbackContent({ title, description, retry }: FeedbackProps) {
       <ParcelArt />
       <p className="auth-card__eyebrow"><PeekLockup /></p>
       <h1 id="feedback-title">{t(down ? 'maintenance.title' : title)}</h1><p className="auth-card__intro">{t(down ? 'maintenance.description' : description)}</p>
-      {retry ? <button type="button" className="button button--primary" onClick={retry}>{t('app.tryAgain')}</button>
+      {retry ? <button type="button" className="button button--primary" disabled={retrying} onClick={retry}>{t('app.tryAgain')}</button>
         // A page the server could not answer for maintenance is asked for again as it is.
         : title === 'maintenance.title' ? <button type="button" className="button button--primary" onClick={() => window.location.reload()}>{t('app.tryAgain')}</button>
         // A document navigation also retries connectivity from the offline fallback. It stands at the address asked for

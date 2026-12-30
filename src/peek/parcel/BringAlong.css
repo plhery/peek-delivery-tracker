@@ -16,3 +16,8 @@
 .peekp-bring__row--order small { color: var(--ink-soft); }
 .peekp-bring__actions { display: grid; gap: 6px; margin-top: 16px; }
 .peekp-bring__actions .text-button { color: var(--ink-soft); font-size: 13px; }
+/* On a zoomed phone (AppFrame.css) the words get the room, and a status longer than it breaks. */
+@media (max-width: 300px) {
+  .peekp-bring__row { gap: 8px; padding: 10px; }
+  .peekp-bring__row small { overflow-wrap: anywhere; }
+}

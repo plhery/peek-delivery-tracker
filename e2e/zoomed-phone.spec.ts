@@ -65,3 +65,31 @@ test('keeps a parcel link’s page inside an enlarged screen, down to its way to
     expect(await broken(page, '.peekp-card h1, .peekp-card .carrier-mark__name'), zoom).toEqual([]);
   }
 });
+
+// The longest way out of the demo, and the longest heading of the parcels a reader brings along.
+for (const locale of ['pt-PT', 'de-DE']) test.describe(locale, () => {
+  test.use({ locale });
+  test('keeps the demo’s banner and the parcels brought along inside an enlarged screen', async ({ page }) => {
+    await page.addInitScript(() => {
+      const at = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+      localStorage.setItem('sdt.peek.demo.v1', JSON.stringify({ ZoomedPhone2: {
+        key: null, createdAt: at(80), openedAt: at(1), showNumber: true,
+        parcel: { id: 'zoomed', label: '', carrier: 'dpd', trackingNumber: '12345678901234', createdAt: at(80), syncStatus: 'idle', lastSyncedAt: at(.05),
+          events: [{ id: 'zoomed-1', parcelId: 'zoomed', stage: 'exception', occurredAt: at(4), description: 'Scan' }] },
+      } }));
+    });
+    await page.goto('/p/ZoomedPhone2');
+    await expect(page.locator('.peekp-card h1')).toBeVisible();
+    await page.evaluate(() => localStorage.setItem('sdt.web.experience.v1', 'demo'));
+    for (const [zoom, width] of ZOOMS) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      const sheet = page.locator('.peekp-bring');
+      await expect(sheet).toBeVisible();
+      expect(await fits(page), `the list at ${zoom}`).toBe(true);
+      expect(await inside(page, '.demo-banner button'), `the way out of the demo at ${zoom}`).toBe(true);
+      expect(await sheet.evaluate((element) => element.scrollWidth <= element.clientWidth), `the sheet at ${zoom}`).toBe(true);
+      expect(await inside(page, '.peekp-bring .sheet__close'), `the sheet’s close at ${zoom}`).toBe(true);
+    }
+  });
+});

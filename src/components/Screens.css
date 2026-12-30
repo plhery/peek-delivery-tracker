@@ -553,7 +553,8 @@ button.friend-card:focus-visible .friend-avatar .postage-stamp { scale: 1.035; }
   .parcel-card__marks > .carrier-mark { flex: 0 1 auto; }
   .parcel-card__marks > .carrier-mark .carrier-mark__name { white-space: normal; overflow-wrap: break-word; }
   .parcel-card__next-label { flex-shrink: 1; }
+  .demo-banner { flex-wrap: wrap; gap: 0 16px; }
 }
-@media (max-width: 240px) {
+@media (max-width: 250px) {
   .detail__header > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

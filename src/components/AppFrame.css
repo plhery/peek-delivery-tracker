@@ -165,6 +165,8 @@
   .app__navigation button { flex: 1 1 auto; padding-left: 2px; padding-right: 2px; }
   .app--deliveries .delivery-overview { flex-wrap: wrap; }
   .parcel-card .parcel-stamp { width: 38px; height: 48px; }
+  .sheet__title { min-width: 0; font-size: 21px; }
+  .sheet__close { flex-shrink: 0; }
 }
 @media (max-width: 240px) {
   .app__masthead { padding: 8px 0 4px; }

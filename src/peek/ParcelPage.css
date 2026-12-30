@@ -178,6 +178,17 @@
   .peekp-card--map.peekp-card--rows2 .peekp-map--card { height: 248px; }
   .peekp-card--map .peekp-card__top { top: 12px; right: 12px; left: 16px; }
 }
+/* On a zoomed phone (AppFrame.css) the header's controls take a second line rather than leave the screen. */
+@media (max-width: 300px) {
+  .peekp-header { align-items: flex-start; gap: 4px; padding-left: 12px; padding-right: 8px; }
+  .peekp-header__controls { flex-wrap: wrap; justify-content: flex-end; }
+  .peekp-columns, .peekp-column { grid-template-columns: minmax(0, 1fr); }
+  /* On the card Pip and the bell go under the words as soon as the longest one has no room beside them. */
+  .peekp-card__top, .peekp-card__body { flex-wrap: wrap; }
+  .peekp-card__top > :is(.carrier-mark, .peekp-card__marks, .peekp-card__nocarrier), .peekp-card__text { flex: 1 1 min-content; }
+  .peekp-card h1, .peekp-card__top .carrier-mark__name { overflow-wrap: break-word; }
+  .peekp-pip:not(.peekp-pip--hero) { margin-inline-start: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   .peekp-pip .parcel-illustration__ribbon { transition: none; }
   .peekp-card[data-settled] .progress-track__dot--current, .peekp-pip .parcel-illustration__body, .peekp-pip .parcel-illustration__eye, .peekp-pip--open .parcel-illustration__light, .peekp-pip--open .parcel-illustration__sparkle { animation: none !important; }

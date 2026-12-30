@@ -547,3 +547,13 @@ button.friend-card:focus-visible .friend-avatar .postage-stamp { scale: 1.035; }
 @keyframes friends-control-breathe { 0%, 62%, 100% { scale: 1; } 31% { scale: var(--attention-scale); } }
 @keyframes friendship-stamp-land { 0%, 25% { opacity: 0; transform: translateY(-80px) scale(1.8) rotate(-23deg); } 65% { opacity: 1; transform: translateY(3px) scale(.94) rotate(-8deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(-9deg); } }
 @keyframes friend-notice-enter { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* On a zoomed phone (AppFrame.css) a card's date goes under the carrier's mark, whose name wraps between its words. */
+@media (max-width: 300px) {
+  .parcel-card__top, .parcel-card__hero-top { flex-wrap: wrap; gap: 4px 12px; }
+  .parcel-card__marks > .carrier-mark { flex: 0 1 auto; }
+  .parcel-card__marks > .carrier-mark .carrier-mark__name { white-space: normal; overflow-wrap: break-word; }
+  .parcel-card__next-label { flex-shrink: 1; }
+}
+@media (max-width: 240px) {
+  .detail__header > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

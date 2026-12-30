@@ -47,6 +47,16 @@
 }
 .detail--postcard .detail__map-button svg { width: 18px; height: 18px; stroke-width: 1.2; }
 .detail__hero-actions { display: inline-flex; align-items: center; }
+/* On a zoomed phone (AppFrame.css) a card's words take the room of its small route. On the parcel's card the buttons stand
+   under the carrier's name, and the map starts that much lower. */
+@media (max-width: 300px) {
+  .card-route { display: none; }
+  .parcel-card--route > :is(.parcel-card__label, .parcel-card__sender, .parcel-card__state, .parcel-card__notice) { max-width: 100%; }
+  .detail__hero--map .detail__marks { flex-basis: 100%; }
+  .detail__hero--map .detail__hero-actions { margin-top: -8px; }
+  .detail__hero--map .detail__engraving { top: 52px; }
+  .detail--postcard .detail__hero .detail__engraving-map { --map-mask: linear-gradient(transparent, black 26%, black 78%, transparent); }
+}
 @keyframes parcel-engraving-in { from { opacity: 0; } }
 
 /* The whole map, over the parcel. */

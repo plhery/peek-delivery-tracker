@@ -155,6 +155,22 @@
   .passport-seal { width: 48px; height: 60px; }
   .sheet { padding-left: 18px; padding-right: 18px; }
 }
+/* A zoomed phone: one of 390 px is 260 px wide at 150 % and 195 px at 200 %. The header stays inside the screen in every
+   language, and a card's words come before its drawings. */
+@media (max-width: 300px) {
+  .app__header, .app__content { padding-left: 12px; padding-right: 12px; }
+  .app__masthead { gap: 6px; }
+  .app__title { font-size: 19px; letter-spacing: -.6px; }
+  .app__navigation { max-width: calc(100% - 16px); gap: 0; }
+  .app__navigation button { flex: 1 1 auto; padding-left: 2px; padding-right: 2px; }
+  .app--deliveries .delivery-overview { flex-wrap: wrap; }
+  .parcel-card .parcel-stamp { width: 38px; height: 48px; }
+}
+@media (max-width: 240px) {
+  .app__masthead { padding: 8px 0 4px; }
+  .app__title { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .parcel-card .parcel-stamp { display: none; }
+}
 @media (forced-colors: active) {
   .parcel-card, .passport-cover, .app__navigation, .sheet, .settings-row { border: 1px solid ButtonText; }
   .app__navigation-selection { outline: 2px solid Highlight; outline-offset: -2px; }

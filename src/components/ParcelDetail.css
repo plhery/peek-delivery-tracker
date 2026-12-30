@@ -220,3 +220,22 @@
 /* A carrier waiting on the reader: the flag under the status, its words under the card. */
 .detail__flag { margin-top: 10px; }
 .detail__carrier-says, .detail__quiet { margin: 12px 24px 0; }
+
+/* On a zoomed phone (AppFrame.css) the carrier's name keeps its words whole: the buttons beside it go under it as soon as
+   its longest word has no room. */
+@media (max-width: 300px) {
+  .detail__hero-meta { flex-wrap: wrap; }
+  .detail__marks { flex: 1 1 min-content; }
+  .detail__marks .carrier-mark__name { overflow-wrap: break-word; }
+  .detail__delivery-mark .carrier-mark__name { white-space: normal; }
+  .detail__hero-meta > .detail__hero-actions { margin-inline-start: auto; }
+  .detail--postcard .detail__title-row { gap: 12px; }
+  .detail--postcard .detail__title { font-size: 22px; letter-spacing: -.6px; }
+  .detail--postcard .detail__title-row .parcel-stamp { width: 38px; height: 48px; }
+  .tracking-journal summary { flex-wrap: wrap; gap: 0 12px; }
+}
+@media (max-width: 240px) {
+  .detail--postcard .detail__hero { margin: 12px 12px 0; padding: 14px; }
+  .detail--postcard .detail__title { font-size: 19px; }
+  .detail--postcard .detail__title-row .parcel-stamp { display: none; }
+}

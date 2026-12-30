@@ -221,6 +221,12 @@
 @media (max-width: 340px) {
   .peekp-header:has(.peekp-header__signin) .peek-lockup__text { display: none; }
 }
+/* On a zoomed phone (AppFrame.css) the account's words go under its picture once the longest has no room beside it. */
+@media (max-width: 300px) {
+  .peekp-header__signin { margin-inline-start: 0; }
+  .peekp-account { flex-wrap: wrap; }
+  .peekp-account > span:last-child { flex-basis: min-content; }
+}
 @media (prefers-reduced-motion: reduce) {
   .peekp-main[data-entrance=reveal] .tracking-journal__events > li { animation: none !important; }
 }

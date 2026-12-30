@@ -67,6 +67,12 @@
 .detail--postcard .peekfb { position: relative; margin-top: -28px; padding: 52px 24px 8px; background: var(--canvas); box-shadow: 0 50vh 0 50vh var(--canvas); }
 .detail--postcard .peekfb::before { content: ''; position: absolute; inset: 0 0 auto; height: 26px; border-radius: 0 0 26px 26px; background: var(--paper); }
 @media (max-width: 480px) { .detail--postcard .peekfb { padding-inline: 16px; } }
+/* On a zoomed phone (AppFrame.css) the answers wrap, and Pip leaves them room. */
+@media (max-width: 300px) {
+  .peekfb-pip .small-pip { width: 36px; }
+  .peekfb-answers { flex: 0 1 auto; flex-wrap: wrap; }
+  .peekfb-bubble .peekfb-pill { white-space: normal; }
+}
 
 /* Asked on the way back from the carrier's page: Pip asks this one too, with the same answers. */
 .peekp-toast__mark:has(> .small-pip) { width: 34px; height: auto; flex-basis: 34px; border-radius: 0; background: none; }

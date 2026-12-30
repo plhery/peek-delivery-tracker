@@ -75,3 +75,9 @@
 @keyframes postmark-land { 0% { opacity: 0; transform: scale(2.6) rotate(16deg); } 55% { opacity: 1; transform: scale(1.5) rotate(7deg); } 82% { transform: scale(.9) rotate(-2deg); } }
 @keyframes delivered-press { 30% { scale: .982; } 62% { scale: 1.004; } }
 @keyframes delivered-pulse { 40% { scale: 1.022; } }
+/* On a zoomed phone (AppFrame.css) a heading keeps its words on one line, and the buttons go under it. */
+@media (max-width: 300px) {
+  .app--deliveries .delivery-overview > .parcel-section__heading { flex: 1 1 auto; }
+  .app--deliveries .parcel-card__hero-main { gap: 12px; }
+  .app--deliveries .parcel-card--hero .parcel-card__label { font-size: 20px; }
+}

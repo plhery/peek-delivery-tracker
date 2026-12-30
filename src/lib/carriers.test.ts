@@ -4,6 +4,7 @@ import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import {
   addressForm,
   askableRequirements,
+  catalogCarrier,
   selectableCarriers,
   carrierClaimingNumber,
   carrierInfo,
@@ -38,7 +39,9 @@ import {
   typedInputsKey,
   writtenDelivery,
 } from './carriers';
+import { givenPostcodeCountry, takesAnyPostcode } from './postcodeCountry';
 import { DEFAULT_CARRIER_COLOR } from './carrierBrand';
+import type { CarrierId } from '../types';
 import rules from '../../shared/reading.json';
 
 /**
@@ -2507,5 +2510,25 @@ describe('addressForm', () => {
     expect(postcodeInputs('gls-de', '12345678901')).toEqual(activeRequirements('gls-de', '12345678901'));
     expect(postcodeInputs('yunexpress', 'YT2412345678901234')).toEqual([]);
     expect(postcodeInputs('unknown', '123456789016')).toEqual([]);
+  });
+});
+
+describe('a carrier added since the page was built', () => {
+  const newer = 'added-since' as CarrierId;
+
+  it('is read as the unknown carrier wherever a parcel names it', () => {
+    expect(catalogCarrier(newer)).toBe('unknown');
+    expect(catalogCarrier('constructor' as CarrierId)).toBe('unknown');
+    expect(catalogCarrier('dhl')).toBe('dhl');
+    expect(carrierInfo(newer)).toBe(carrierInfo('unknown'));
+    expect(tracksAutomatically(newer)).toBe(true);
+    expect(carrierRequirements(newer, '12345678')).toEqual([]);
+    expect(pickupPostcodeField(newer, '12345678')).toBeUndefined();
+    expect(addressForm(newer, '12345678', undefined, {})).toBeNull();
+    expect(parcelTrackingLinks({ carrier: newer, trackingNumber: '12345678' }))
+      .toEqual(parcelTrackingLinks({ carrier: 'unknown', trackingNumber: '12345678' }));
+    expect(formatTrackingNumber('12345678', newer)).toBe('12345678');
+    expect(takesAnyPostcode(newer, '12345678')).toBe(false);
+    expect(givenPostcodeCountry(newer, null)).toBeNull();
   });
 });

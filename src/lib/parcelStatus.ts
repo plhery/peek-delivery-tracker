@@ -2,7 +2,7 @@ import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, type MessageKey, type Translate } from './messages';
 import type { CarrierId, Parcel, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, goesToPickupPoint, latestUpdate, returnInProgress, stageMeta, wasSentBack } from './stages';
-import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carrierAnswers';
+import { activeTrackingCarrierId, carrierInfo, isCarrier, tracksAutomatically } from './carrierAnswers';
 import { openDeliveryRequest } from './deliveryRequest';
 import type { ParcelAttention } from './parcelPriority';
 
@@ -385,6 +385,8 @@ export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale
   const roundDay = over && languageTag ? roundOverDay(parcel, now) : null;
   if (over && roundDay) return t(over, { when: localizedDatePhrase(localizedDeliveryDate(roundDay, t, languageTag!, now), t) });
   const named = key === 'status.waitingFor' ? awaitedCarrier(parcel) : null;
+  // One added since the page was built has no name here.
+  if (named && !isCarrier(named)) return t('status.unannounced');
   return named ? t(key, { carrier: carrierInfo(named, locale).name }) : t(key);
 }
 

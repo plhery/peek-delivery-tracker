@@ -19,7 +19,7 @@ import {
   parseTrackingInput as scraperParseTrackingInput,
   pickupRequirement,
   requiresAmazonAccount,
-  tracksAutomatically,
+  tracksAutomatically as scraperTracksAutomatically,
   type TrackingInputMatch,
   validTrackingNumber,
 } from 'universal-parcel-scraper';
@@ -49,7 +49,6 @@ export type { ParcelTrackingLink } from 'universal-parcel-scraper/app';
 export {
   MAX_RECOGNITIONS,
   requirementSatisfied,
-  tracksAutomatically,
 } from 'universal-parcel-scraper';
 export {
   activeTrackingCarrierId,
@@ -64,6 +63,15 @@ export { trackingLinkNote, trackingLinksByNumber } from './trackingRows';
 export function isCatalogCarrier(id: string): id is CarrierId {
   return Object.hasOwn(CARRIER_DEFINITIONS, id);
 }
+
+/**
+ * The carrier as this catalog has it: `unknown` for one added since the page was built, which a tab left open, or a first
+ * visit after an update, meets in a reader's parcels.
+ */
+export const catalogCarrier = (id: CarrierId): CarrierId => (isCatalogCarrier(id) ? id : 'unknown');
+
+/** Whether Peek follows the carrier's parcels by itself, and doesn't only link to its site. */
+export const tracksAutomatically = (id: CarrierId): boolean => scraperTracksAutomatically(catalogCarrier(id));
 
 /**
  * The carriers a reader can choose from. The app asks this function and `isCatalogCarrier`, not the scraper's `CARRIERS`
@@ -169,7 +177,7 @@ const appRequirements = new WeakMap<ScraperInputRequirement, CarrierInputRequire
  * with the number: an input it stands for is not asked, as the postcode beside a Mondial Relay link that names the shop.
  */
 export function carrierRequirements(carrierId: CarrierId, trackingNumber: string, link?: string): CarrierInputRequirement[] {
-  return askableRequirements(scraperRequirements(carrierId, trackingNumber, link)).map(named);
+  return askableRequirements(scraperRequirements(catalogCarrier(carrierId), trackingNumber, link)).map(named);
 }
 
 function named(requirement: ScraperInputRequirement): CarrierInputRequirement {
@@ -187,7 +195,7 @@ function named(requirement: ScraperInputRequirement): CarrierInputRequirement {
  * out: a form asks for it once the parcel waits (`pickupPostcode.ts`), never as it is added.
  */
 export function pickupPostcodeField(carrierId: CarrierId, trackingNumber: string): CarrierInputRequirement | undefined {
-  const requirement = pickupRequirement(carrierId, normalizeTrackingNumber(trackingNumber));
+  const requirement = pickupRequirement(catalogCarrier(carrierId), normalizeTrackingNumber(trackingNumber));
   return requirement?.field === 'postcode' ? named(requirement) : undefined;
 }
 

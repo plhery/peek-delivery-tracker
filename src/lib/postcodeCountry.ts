@@ -1,6 +1,6 @@
 import { activeRequirements, carrierDefinition, carrierInfo, normalizeTrackingNumber } from 'universal-parcel-scraper';
 import postcodes from '../../shared/postcode-examples.json';
-import { carrierRequirements, pickupPostcodeField, type CarrierInputRequirement, type FormRequirement } from './carriers';
+import { carrierRequirements, catalogCarrier, pickupPostcodeField, type CarrierInputRequirement, type FormRequirement } from './carriers';
 import type { CarrierId } from '../types';
 
 /**
@@ -46,7 +46,7 @@ export function homePostcodeCountry(carrierId: CarrierId): string | null {
 
 /** Whether the carrier's lookup takes any country's postcode for this number, not only the shapes of its own countries. */
 export function takesAnyPostcode(carrierId: CarrierId, trackingNumber: string): boolean {
-  return activeRequirements(carrierId, normalizeTrackingNumber(trackingNumber))
+  return activeRequirements(catalogCarrier(carrierId), normalizeTrackingNumber(trackingNumber))
     .some(({ field, validator }) => field === 'postcode' && validator === 'internationalPostcode');
 }
 
@@ -64,7 +64,7 @@ export function mayReadPostcodeCountry(carrierId: CarrierId): boolean {
 export function givenPostcodeCountry(carrierId: CarrierId, country: string | null | undefined, homeUnrecorded = true): string | null {
   if (country) return country;
   if (mayReadPostcodeCountry(carrierId)) return homeUnrecorded ? homePostcodeCountry(carrierId) : null;
-  const { requirements = [], pickupInput } = carrierDefinition(carrierId).tracking;
+  const { requirements = [], pickupInput } = carrierDefinition(catalogCarrier(carrierId)).tracking;
   const anyCountry = [...requirements, ...pickupInput ? [pickupInput] : []]
     .some(({ field, validator }) => field === 'postcode' && validator === 'internationalPostcode');
   return anyCountry ? null : homePostcodeCountry(carrierId);

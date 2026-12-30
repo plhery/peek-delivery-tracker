@@ -2,6 +2,7 @@
 import type { ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import ParcelLinkPage, { generateMetadata } from '../../app/p/[id]/page';
+import * as sentCards from '../peek/parcel/sentCard';
 import type { SentCard } from '../peek/parcel/sentCard';
 import { stubPeekEnv } from '../test/peekEnv';
 import * as observability from './observability';
@@ -189,10 +190,11 @@ describe('the card a parcel’s page is sent with', () => {
 
   it('is left out, and reported, when it can’t be drawn', async () => {
     const reported = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
-    found.mockResolvedValue({ link: { id: LINK }, package: { id: 'p' } });
+    vi.spyOn(sentCards, 'sentCard').mockImplementation(() => { throw new Error('no card'); });
     expect(await card()).toBeNull();
     expect(reported).toHaveBeenCalledExactlyOnceWith(expect.any(Error), { component: 'parcel-links', operation: 'sent-card' });
     from();
+    found.mockResolvedValue({ link: { id: LINK }, package: null } as never);
     expect((await generateMetadata({ params: Promise.resolve({ id: LINK }) })).title).toBe('Peek — Universal Parcel Tracker');
   });
 });

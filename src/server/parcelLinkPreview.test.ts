@@ -202,7 +202,7 @@ describe('parcelLinkPreview', () => {
     const reported = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     const found = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockRejectedValue(new SupabaseError('database down', 503));
     expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toBeNull();
-    found.mockResolvedValue({ link: { id: linkId }, package: { id: 'p' } });
+    found.mockResolvedValue({ link: { id: linkId }, package: null } as never);
     expect(await parcelLinkPreview(linkId, new Headers(), 'en')).toBeNull();
     expect(reported).toHaveBeenCalledTimes(2);
     expect(reported).toHaveBeenLastCalledWith(expect.anything(), { component: 'parcel-links', operation: 'link-preview' });

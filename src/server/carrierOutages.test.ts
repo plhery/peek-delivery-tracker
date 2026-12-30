@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetCarrierOutages, loadCarrierOutages } from './carrierOutages';
+import { carrierUnavailable, forgetCarrierOutages, loadCarrierOutages } from './carrierOutages';
 import { withEventPlaces } from './eventPlaces';
 import { publicParcelResponse } from './publicParcels';
 import type { JsonObject } from './types';
@@ -278,5 +278,24 @@ describe('the postcode that names where a DHL parcel waits', () => {
       expect(answer.link).not.toHaveProperty('postcodeShowsMore');
       expect(answer.package).not.toHaveProperty('pickup_postcode_asked');
     }
+  });
+});
+
+describe('an extra ask of a carrier', () => {
+  it('waits for a carrier on either list, and for lists older than a minute to be read again', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(NOW);
+    const lists = client({ 'colis-prive': SINCE }, { posti: SINCE });
+    expect(await carrierUnavailable(lists, 'colis-prive')).toBe(true);
+    expect(await carrierUnavailable(lists, 'posti')).toBe(true);
+    expect(await carrierUnavailable(lists, 'la-poste')).toBe(false);
+    expect(lists.carrierRefusals).toHaveBeenCalledTimes(1);
+    vi.mocked(Date.now).mockReturnValue(NOW + 3_600_000);
+    expect(await carrierUnavailable(client({}, { 'la-poste': SINCE }), 'la-poste')).toBe(true);
+    expect(await carrierUnavailable(client({}), 'posti')).toBe(false);
+  });
+
+  it('waits while the lists cannot be read', async () => {
+    const failing = { ...client({}), carrierRefusals: vi.fn(async () => { throw new Error('down'); }) };
+    expect(await carrierUnavailable(failing, 'la-poste')).toBe(true);
   });
 });

@@ -57,6 +57,9 @@ import type { JsonObject } from './types';
 import * as observability from './observability';
 import { carrierLimits } from './carrierLimits';
 import * as metrics from './metrics';
+import * as carrierOutages from './carrierOutages';
+import { forgetCarrierOutages } from './carrierOutages';
+import { carrierRests } from './carrierRests';
 import { catalogRules, minimumInterval, recognizers, routingFailure, routingState, RoutingDeferred, TrackingRouter, type RoutedResult, type RoutingFailureKind } from './trackingRouting';
 import { TrackingSyncAudit, WorkerShutdown } from './trackingAudit';
 import { UniversalTrackingError } from 'universal-parcel-scraper/node';
@@ -9116,6 +9119,170 @@ describe('TrackingSyncService', () => {
     expect(await sync('2026-01-13T18:30:00Z')).toEqual(['posti']);
   });
 
+  describe('once the delivery carrier has shown no scan for five days', () => {
+    const scan = (time: string, description: string, stage = 'in_transit') => ({ time, description, stage });
+    const answer = (...events: ReturnType<typeof scan>[]): CarrierResult => ({
+      status: events[0]!.stage === 'delivered' ? 'delivered' : 'in_transit', current_stage: events[0]!.stage,
+      last_update: events[0]!.time, events });
+    const exported = scan('2026-01-11T10:00:00Z', 'In transport');
+    const arrived = scan('2026-01-12T10:00:00Z', 'Arrived at the sorting centre');
+    const left = scan('2026-01-12T12:00:00Z', 'Left the sorting centre');
+    beforeEach(() => forgetCarrierOutages());
+    afterEach(() => { forgetCarrierOutages(); vi.restoreAllMocks(); });
+
+    /** A parcel handed over on 12 January, whose delivery carrier scans it that day and tells nothing more. */
+    const silent = async (universal?: () => Promise<CarrierResult>) => {
+      const store = eventStore();
+      const lists = { outages: new Map<string, string>(), refusals: new Map<string, string>() };
+      const client = { ...store.client, acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: null }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+        carrierOutages: vi.fn(async () => lists.outages), carrierRefusals: vi.fn(async () => lists.refusals), adapterHoldRuns: vi.fn(async () => false) };
+      const answers: { origin: CarrierResult | Error; delivery: CarrierResult | Error } = {
+        origin: { ...answer(exported), destination_country: 'FI', delivery_carrier: 'posti' }, delivery: answer(arrived) };
+      const adapter = { fetch: vi.fn(async (carrier: string) => {
+        const given = carrier === 'la-poste' ? answers.origin : answers.delivery;
+        if (given instanceof Error) throw given;
+        return given;
+      }), ...(universal ? { fetchUniversal: vi.fn(universal) } : {}) };
+      let now = new Date('2026-01-12T10:30:00Z');
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+      const state = { parcel: { id: 'gone-quiet', carrier: 'la-poste', tracking_number: 'CW123456785FR' } as JsonObject };
+      const sync = async (at: string) => {
+        now = new Date(at);
+        adapter.fetch.mockClear();
+        await service.syncPackage({ ...state.parcel, [STORED_EVENT_IDENTITIES]: store.identities() });
+        state.parcel = { ...state.parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+        return adapter.fetch.mock.calls.map((call) => call[0]);
+      };
+      const recorded = vi.spyOn(metrics, 'recordSilentPartnerAsk');
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      answers.delivery = answer(left, arrived);
+      expect(await sync('2026-01-13T09:30:00Z')).toEqual(['posti', 'la-poste']);
+      /** As if another carrier had taken the parcel over and given those scans. */
+      const handedTo = (carrier: string) => {
+        state.parcel = { ...state.parcel, carrier_data: { ...state.parcel.carrier_data as JsonObject, active_tracking_carrier: carrier } };
+        for (const row of store.rows.values()) row.provider_event_id = String(row.provider_event_id).replace(/^posti:/, `${carrier}:`);
+      };
+      return { answers, handedTo, lists, state, sync, recorded };
+    };
+
+    it('asks the earlier carrier once a day, for as long as the parcel is checked, until it is delivered', async () => {
+      const { answers, state, sync, recorded } = await silent();
+      expect(await sync('2026-01-15T10:30:00Z')).toEqual(['posti']);
+      expect(await sync('2026-01-17T11:59:00Z')).toEqual(['posti']);
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded.mock.calls).toEqual([['la-poste', 'posti', 'nothing']]);
+      expect(state.parcel.carrier_data).toMatchObject({ earlier_checked_at: '2026-01-17T12:00:00.000Z' });
+      expect(await sync('2026-01-18T11:00:00Z')).toEqual(['posti']);
+      // The parcel went on abroad: the earlier carrier tells where it is, and its scan stands over the delivery carrier's old one.
+      const abroad = scan('2026-01-18T08:00:00Z', 'Held at customs', 'customs');
+      answers.origin = answer(abroad, exported);
+      expect(await sync('2026-01-18T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded).toHaveBeenLastCalledWith('la-poste', 'posti', 'news');
+      expect(state.parcel).toMatchObject({ current_stage: 'customs', sync_status: 'ok', carrier_data: { active_tracking_carrier: 'posti' } });
+      expect(await sync('2026-01-18T14:00:00Z')).toEqual(['posti']);
+      expect(state.parcel).toMatchObject({ current_stage: 'customs', sync_status: 'ok' });
+      // Past the 14 days of an announced parcel too.
+      expect(await sync('2026-02-02T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded).toHaveBeenLastCalledWith('la-poste', 'posti', 'nothing');
+      answers.origin = answer(scan('2026-02-02T15:00:00Z', 'Delivered', 'delivered'), abroad, exported);
+      expect(await sync('2026-02-03T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded).toHaveBeenLastCalledWith('la-poste', 'posti', 'delivered');
+      expect(state.parcel.current_stage).toBe('delivered');
+      expect(await sync('2026-02-04T12:00:00Z')).toEqual(['posti']);
+      expect(state.parcel.current_stage).toBe('delivered');
+    });
+
+    it('leaves it alone once the delivery carrier scans the parcel again, or its reader has it', async () => {
+      const { answers, state, sync } = await silent();
+      state.parcel = { ...state.parcel, marked_delivered_at: '2026-01-17T09:00:00Z' };
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti']);
+      state.parcel = { ...state.parcel, marked_delivered_at: null };
+      // A scan told by its day alone counts too.
+      answers.delivery = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-14',
+        events: [{ time: '2026-01-14', description: 'On its way to the depot', stage: 'in_transit' }, left, arrived] };
+      expect(await sync('2026-01-18T12:00:00Z')).toEqual(['posti']);
+      expect(await sync('2026-01-20T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      answers.delivery = answer(scan('2026-01-21T08:00:00Z', 'Out for delivery', 'out_for_delivery'), left, arrived);
+      expect(await sync('2026-01-21T14:00:00Z')).toEqual(['posti']);
+    });
+
+    it.each(['refusals', 'outages'] as const)('waits while the earlier carrier is on the list of %s', async (list) => {
+      const { lists, state, sync, recorded } = await silent();
+      const asked = (state.parcel.carrier_data as JsonObject).earlier_checked_at;
+      lists[list].set('la-poste', '2026-01-16T10:00:00Z');
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti']);
+      expect(recorded).not.toHaveBeenCalled();
+      expect(state.parcel.carrier_data).toMatchObject({ earlier_checked_at: asked });
+      // Asked at the first check after it answers again.
+      lists[list].clear();
+      forgetCarrierOutages();
+      expect(await sync('2026-01-17T14:00:00Z')).toEqual(['posti', 'la-poste']);
+    });
+
+    it('waits while the earlier carrier rests, keeps to one parcel a run, or cannot be looked up on the lists', async () => {
+      const { sync } = await silent();
+      const rests = vi.spyOn(carrierRests, 'rests').mockReturnValue(true);
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti']);
+      rests.mockRestore();
+      const limited = vi.spyOn(carrierLimits, 'oneARun').mockReturnValue(true);
+      expect(await sync('2026-01-17T14:00:00Z')).toEqual(['posti']);
+      limited.mockRestore();
+      vi.spyOn(carrierOutages, 'carrierUnavailable').mockResolvedValue(true);
+      expect(await sync('2026-01-17T16:00:00Z')).toEqual(['posti']);
+    });
+
+    it('waits a day after an ask the earlier carrier did not answer', async () => {
+      const { answers, sync, recorded } = await silent();
+      answers.origin = Object.assign(new Error('Forbidden'), { status: 403 });
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded.mock.calls).toEqual([['la-poste', 'posti', 'failed']]);
+      expect(await sync('2026-01-18T11:00:00Z')).toEqual(['posti']);
+      expect(await sync('2026-01-18T12:00:00Z')).toEqual(['posti', 'la-poste']);
+    });
+
+    it('asks it beside a failed lookup of the delivery carrier too, and takes the delivery it tells', async () => {
+      const { answers, state, sync, recorded } = await silent(() => Promise.reject(new NoHistoryError('17TRACK', 'No history')));
+      answers.delivery = Object.assign(new Error('Bad gateway'), { status: 502 });
+      expect(await sync('2026-01-16T12:00:00Z')).toEqual(['posti']);
+      answers.origin = answer(scan('2026-01-15T09:00:00Z', 'Delivered', 'delivered'), exported);
+      expect(await sync('2026-01-17T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded.mock.calls).toEqual([['la-poste', 'posti', 'delivered']]);
+      expect(state.parcel).toMatchObject({ current_stage: 'delivered', carrier_data: { earlier_checked_at: '2026-01-17T12:00:00.000Z' } });
+      expect(await sync('2026-01-18T13:00:00Z')).toEqual(['posti']);
+    });
+
+    it.each([
+      ['a part of its history', (): CarrierResult => ({ ...answer(left), history_truncated: true })],
+      ['no scan', (): CarrierResult => ({ status: 'pending', events: [] })],
+    ])('keeps what it told, and the day between two asks, when the delivery carrier gives %s and a provider serves the parcel', async (_, partial) => {
+      const { answers, handedTo, state, sync, recorded } = await silent(async () => ({
+        ...answer(scan('2026-01-13T08:00:00Z', 'Arrived at the depot'), left, arrived), tracking_provider: '17TRACK' }));
+      handedTo('speedx');
+      answers.delivery = partial();
+      expect(await sync('2026-02-01T12:00:00Z')).toEqual(['speedx', 'la-poste']);
+      expect(state.parcel.carrier_data).toMatchObject({ tracking_provider: '17TRACK', earlier_checked_at: '2026-02-01T12:00:00.000Z' });
+      expect(await sync('2026-02-01T18:00:00Z')).toEqual(['speedx']);
+      answers.origin = answer(scan('2026-02-01T20:00:00Z', 'Delivered', 'delivered'), exported);
+      expect(await sync('2026-02-02T12:00:00Z')).toEqual(['speedx', 'la-poste']);
+      expect(state.parcel).toMatchObject({ current_stage: 'delivered', carrier_data: { earlier_checked_at: '2026-02-02T12:00:00.000Z' } });
+      expect(await sync('2026-02-03T13:00:00Z')).toEqual(['speedx']);
+      expect(state.parcel.current_stage).toBe('delivered');
+      expect(recorded.mock.calls.map((call) => call[2])).toEqual(['nothing', 'delivered']);
+    });
+
+    it('is not asked for a delivery carrier whose newest scan is on its local clock alone', async () => {
+      const { answers, handedTo, sync, recorded } = await silent();
+      handedTo('israel-post');
+      answers.delivery = { status: 'in_transit', current_stage: 'in_transit', events: [
+        { local_time: '2026-01-12T14:00:00', description: 'Left the sorting centre', stage: 'in_transit' },
+        { local_time: '2026-01-12T12:00:00', description: 'Arrived at the sorting centre', stage: 'in_transit' }] };
+      expect(await sync('2026-02-01T12:00:00Z')).toEqual(['israel-post']);
+      expect(await sync('2026-02-02T13:00:00Z')).toEqual(['israel-post']);
+      expect(recorded).not.toHaveBeenCalled();
+    });
+  });
+
   describe('while the delivery carrier’s lookup fails', () => {
     const origin0: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti',
       last_update: '2026-01-11T10:00:00Z', events: [{ time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] };
@@ -9169,6 +9336,21 @@ describe('TrackingSyncService', () => {
       expect(await sync('2026-01-13T15:00:00Z')).toEqual(['posti', 'la-poste']);
       expect(descriptions().filter((description) => description === late.description)).toHaveLength(1);
       expect(parcel()).toMatchObject({ sync_status: 'ok', carrier_data: { earlier_checked_at: '2026-01-13T15:00:00.000Z' } });
+    });
+
+    it('keeps the earlier carrier’s late scans, and its follow-up every 3 h, when the delivery carrier has no scan and a provider serves the parcel', async () => {
+      const served: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-12T10:00:00Z', events: announced,
+        tracking_provider: '17TRACK' };
+      const { answers, sync, descriptions, parcel } = handedOver(async () => served);
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      answers.delivery = { status: 'pending', events: [] };
+      answers.origin = { ...origin0, last_update: late.time, events: [...origin0.events!, late] };
+      expect(await sync('2026-01-13T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(descriptions()).toContain(late.description);
+      expect(parcel()).toMatchObject({ sync_status: 'ok', carrier_data: { earlier_checked_at: '2026-01-13T12:00:00.000Z' } });
+      for (const at of ['2026-01-13T13:00:00Z', '2026-01-13T14:00:00Z']) expect(await sync(at)).not.toContain('la-poste');
+      expect(await sync('2026-01-13T15:00:00Z')).toContain('la-poste');
+      expect(descriptions().filter((description) => description === late.description)).toHaveLength(1);
     });
 
     it('stores the scans the earlier carrier gave alongside within the day, with no provider to fall back on', async () => {

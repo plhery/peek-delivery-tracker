@@ -51,6 +51,22 @@ export async function loadCarrierOutages(client: Client, now = Date.now()): Prom
   clearTimeout(timer);
 }
 
+/**
+ * Whether a carrier's site is down or refuses every check of Peek's now: an extra ask of it waits. Unlike the served
+ * parcels, which take the lists as they stand, it waits for lists older than a minute to be read again. True while they
+ * can't be read.
+ */
+export async function carrierUnavailable(client: Client, carrier: string): Promise<boolean> {
+  try {
+    const now = Date.now();
+    await loadCarrierOutages(client, now);
+    if (known && now - known.at >= FRESH_MS) await reading;
+    return !known || now - known.at >= KEPT_MS || known.outages.has(carrier) || known.refusals.has(carrier);
+  } catch {
+    return true;
+  }
+}
+
 /** Whether the server has a browser to ask DHL's page where a parcel waits, which the page isn't refusing now. */
 async function readsPickupPlaces(client: Client): Promise<boolean> {
   return Boolean(process.env.DHL_DEVTOOLS_WS_ENDPOINT?.trim()) && !await client.adapterHoldRuns(DHL_POINT_REFUSED);

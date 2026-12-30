@@ -1605,7 +1605,14 @@ A parcel often changes carrier at the border. The origin history is always kept.
   partner's answer every 3 h, for up to 14 days after the handoff. Within those 14 days it is also
   asked once more when the partner's answer first reads the parcel delivered or returned, at most every
   55 min or its own minimum interval: an origin that tells the partner's scans in its own words publishes
-  some late, some that only it tells too (JS Express's arrival at J&T Germany's delivery depot). When the partner's identity
+  some late, some that only it tells too (JS Express's arrival at J&T Germany's delivery depot). A day or more after
+  the handoff, once the partner has shown no scan for 5 days, the origin is asked after its answer once a day for as
+  long as the parcel is checked, until it is delivered or returned: a partner that sent the parcel on abroad tells
+  nothing more, and the origin may tell its delivery. This ask waits while the origin rests after refusals, refuses
+  every check, or has its site down ([`carrierOutages.ts`](../src/server/carrierOutages.ts)), and none is made for a
+  partner whose newest scan has only its wall clock; `silent_partner_asks_total` counts what it brings. Whenever the
+  origin is asked beside its partner, its scans and the hour of the ask are kept also when a provider answers in the
+  partner's place. When the partner's identity
   policy reads the origin's rows as its own (Royal Mail's tracker answers for Parcelforce), the
   origin's scans that the partner lists at the same instant, matching by the policy, are left out
   of the check, so each scan is stored once (`sharedNetworkCopies`). Whatever the policies, an origin's

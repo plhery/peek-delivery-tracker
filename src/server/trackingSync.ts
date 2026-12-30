@@ -35,11 +35,12 @@ import { refusesNumber } from './numberRefusal';
 import { recognizeBrowser, takeBrowserHistory } from './browserRecognition';
 import { requireRoyalBrowser, royalBrowserAllowed, usesRoyalBrowser, withRoyalBrowserAdmission } from './royalBrowserAdmission';
 import { carrierLimits } from './carrierLimits';
+import { carrierUnavailable } from './carrierOutages';
 import { parcelLink } from './carrierLink';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordAccountPostcodeGiven, recordChecksStopped, recordEarlyAnswer, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledHeldBack, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordAccountPostcodeGiven, recordChecksStopped, recordEarlyAnswer, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledHeldBack, recordScheduledRunGaveWay, recordSilentPartnerAsk, recordStatusMapping, withLookupPurpose } from './metrics';
 import { SHOWS_EARLY_ANSWER, earlyOutcome, type EarlyAnswer } from './earlyAnswer';
 import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
@@ -370,6 +371,14 @@ const EARLIER_FOLLOW_UP_MS = 24 * 60 * 60 * 1_000;
  */
 const EARLIER_ANNOUNCED_FOLLOW_UP_MS = 14 * 24 * 60 * 60 * 1_000;
 const EARLIER_ANNOUNCED_INTERVAL_MS = 3 * 60 * 60 * 1_000;
+/**
+ * A delivery carrier whose newest scan is this old may no longer be the one telling where the parcel is: a post that
+ * sends it on abroad shows nothing more, while the post it came from still tells its delivery. The earlier carrier is
+ * then asked after its answer, once every EARLIER_SILENT_INTERVAL_MS, for as long as the parcel is checked and until a
+ * carrier reads it delivered or returned.
+ */
+const PARTNER_SILENT_MS = 5 * 24 * 60 * 60 * 1_000;
+const EARLIER_SILENT_INTERVAL_MS = 24 * 60 * 60 * 1_000;
 
 interface DeliveryProbe extends JsonObject {
   at: string;
@@ -412,6 +421,42 @@ function earlierFollowUp(metadata: JsonObject, now: Date): 'alongside' | 'announ
   const waited = now.getTime() - asked;
   return waited >= Math.max(EARLIER_ANNOUNCED_INTERVAL_MS, minimum) ? 'announced'
     : waited >= Math.max(DELIVERY_PROBE_INTERVAL_MS, minimum) ? 'closing' : null;
+}
+
+/** Whether a day has passed since the handoff and since the earlier carrier was last asked, for a parcel still on its way. */
+function silentAskDue(parcel: JsonObject, metadata: JsonObject, now: Date): boolean {
+  const handedOver = Date.parse(String(metadata.handed_over_at ?? ''));
+  const asked = Math.max(handedOver, Date.parse(String(metadata.earlier_checked_at ?? '')) || 0);
+  return now.getTime() - handedOver >= EARLIER_FOLLOW_UP_MS
+    && now.getTime() - asked >= Math.max(EARLIER_SILENT_INTERVAL_MS, minimumInterval(String(metadata.original_carrier ?? '')))
+    && !['delivered', 'returned'].includes(String(parcel.current_stage)) && parcel.marked_delivered_at == null;
+}
+
+/**
+ * Whether the delivery carrier has shown no scan for PARTNER_SILENT_MS, in its answer (none when its lookup failed) or
+ * its stored rows, counted from the handoff when it never showed one. A scan told by its day alone counts to that
+ * day's end. False once its answer reads the parcel delivered or returned.
+ */
+function partnerSilent(parcel: JsonObject, activeCarrier: string, metadata: JsonObject, now: Date, answer?: CarrierResult): boolean {
+  if (answer && ['delivered', 'returned'].includes(partnerStage(answer, activeCarrier) ?? '')) return false;
+  const zone = answer ? resultTimezone(activeCarrier, answer) : 'UTC';
+  const day = answer ? newestScanDay(answer, DateTime.fromJSDate(now, { zone }).toISODate() ?? '') : '';
+  const newest = Math.max(answer ? latestResultTime(answer, activeCarrier) : 0,
+    day ? DateTime.fromISO(day, { zone }).endOf('day').toMillis() : 0,
+    ...storedEventIdentities(parcel).filter((row) => String(row.provider_event_id).startsWith(`${activeCarrier}:`)
+      && row.observed_without_provider_timestamp !== true).map((row) => Date.parse(String(row.occurred_at)) || 0));
+  return now.getTime() - (newest || Date.parse(String(metadata.handed_over_at ?? ''))) >= PARTNER_SILENT_MS;
+}
+
+/** What the earlier carrier, asked for a silent delivery carrier, told past everything the parcel holds (`recordSilentPartnerAsk`). */
+function silentAskOutcome(parcel: JsonObject, carrier: string, answer: CarrierResult | null, now: Date): Parameters<typeof recordSilentPartnerAsk>[2] {
+  if (!answer) return 'failed';
+  const held = Math.max(0, ...storedEventIdentities(parcel).filter((row) => !ownRow(row) && row.observed_without_provider_timestamp !== true)
+    .map((row) => Date.parse(String(row.occurred_at)) || 0));
+  const later = unstoredScans(parcel, buildEvents(parcel, answer, carrier)).filter((event) => event.stage !== 'pending'
+    && Date.parse(String(event.occurred_at)) > held && !datedAfterCheck(event.occurred_at, 'UTC', now));
+  return (['delivered', 'returned'] as const).find((stage) => later.some((event) => event.stage === stage))
+    ?? (later.length ? 'news' : 'nothing');
 }
 
 /** Whether the delivery carrier's answer reads the parcel delivered or returned, and the parcel was not stored so. */
@@ -5381,6 +5426,16 @@ export class TrackingSyncService {
   }
 
   /**
+   * Whether a carrier takes an ask beside its own parcels' checks: not while it rests after refusals or keeps to one
+   * parcel a run (carrierRests.ts, carrierLimits.ts), nor while its site is down or refuses every check (carrierOutages.ts).
+   */
+  private async takesExtraAsk(carrier: string): Promise<boolean> {
+    const now = this.now().getTime();
+    return !carrierRests.rests(carrier, now) && !carrierLimits.rests(carrier, now) && !carrierLimits.oneARun(carrier, now)
+      && await royalBrowserAllowed(carrier, 'handoff') && !await carrierUnavailable(this.client, carrier);
+  }
+
+  /**
    * The lookup of the carrier a parcel is handed to: with the parcel's postcode when that carrier is the filed
    * one or a unit of the filed carrier's brand (handoffPostcode), else, for an account's parcel at PostNL, with the one its
    * owner typed for it or the account's, and for a guest's, the one they typed or their device's (accountPostcode.ts). Whether that postcode found the parcel goes to
@@ -5490,8 +5545,10 @@ export class TrackingSyncService {
       && await royalBrowserAllowed(activeCarrier, 'handoff')) {
       // The earlier carrier still publishes late scans: ask it too, as at the handoff, for a while.
       // One with no adapter of its own has none to ask.
-      const followUp = metadata.original_carrier === carrierId && carrierId !== activeCarrier && directCarrier(carrierId)
-        && metadata.original_tracking_number === trackingNumber ? earlierFollowUp(metadata, this.now()) : null;
+      const hasEarlier = metadata.original_carrier === carrierId && carrierId !== activeCarrier && directCarrier(carrierId)
+        && metadata.original_tracking_number === trackingNumber;
+      const followUp = hasEarlier ? earlierFollowUp(metadata, this.now()) : null;
+      const silentDue = hasEarlier && silentAskDue(parcel, metadata, this.now());
       const askEarlier = () => this.fetchCarrier(checks, carrierId, trackingNumber,
         parcelLink(parcel, carrierId),
         typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null, language, metadata, parcelPhoneDigits(parcel, carrierId),
@@ -5504,6 +5561,16 @@ export class TrackingSyncService {
         });
         return null;
       });
+      // The delivery carrier silent for days: the earlier one is asked too, unless it rests, refuses checks or is down.
+      const asksForSilent = async (answered?: CarrierResult) => silentDue
+        && partnerSilent(parcel, activeCarrier, metadata, this.now(), answered) && await this.takesExtraAsk(carrierId);
+      const askForSilent = async () => {
+        const told = await askEarlier();
+        const outcome = silentAskOutcome(parcel, carrierId, told, this.now());
+        recordSilentPartnerAsk(carrierId, activeCarrier, outcome);
+        logOperationalEvent('silent_partner_ask', { carrier: carrierId, partner: activeCarrier, outcome });
+        return told;
+      };
       const alongside = followUp === 'alongside' && await royalBrowserAllowed(carrierId, 'handoff');
       const delivery = this.fetchHandoff(checks, parcel, carrierId, activeCarrier, activeNumber, language, metadata, keep);
       const alongsideAnswer = alongside ? askEarlier() : null;
@@ -5517,8 +5584,9 @@ export class TrackingSyncService {
         // that carrier's new scans beside the failure.
         const announced = followUp === 'announced' && storedAnnouncedOnly(parcel, activeCarrier, metadata)
           && await royalBrowserAllowed(carrierId, 'handoff');
-        if (alongsideAnswer || announced) {
-          keep.earlier?.({ answer: await (alongsideAnswer ?? askEarlier()), carrier: carrierId, at: this.now().toISOString() });
+        const forSilent = !alongsideAnswer && !announced && await asksForSilent();
+        if (alongsideAnswer || announced || forSilent) {
+          keep.earlier?.({ answer: await (alongsideAnswer ?? (forSilent ? askForSilent() : askEarlier())), carrier: carrierId, at: this.now().toISOString() });
         }
         throw error;
       }
@@ -5526,7 +5594,10 @@ export class TrackingSyncService {
       const afterAnnouncement = (followUp === 'announced' && announcedOnly(result, activeCarrier, metadata)
         || (followUp === 'announced' || followUp === 'closing') && closesParcel(result, activeCarrier, parcel))
         && await royalBrowserAllowed(carrierId, 'handoff');
-      const earlier = afterAnnouncement ? await askEarlier() : await alongsideAnswer;
+      // Scans on the partner's wall clock alone can't be weighed against the earlier carrier's: it isn't asked for them.
+      const forSilent = !alongside && !afterAnnouncement && !hasUnresolvedDirectCurrent(activeCarrier, result, this.now())
+        && await asksForSilent(result);
+      const earlier = afterAnnouncement ? await askEarlier() : forSilent ? await askForSilent() : await alongsideAnswer;
       // The earlier carrier asked again reads the parcel delivered or returned, and the delivery carrier does not: DHL's
       // return of a parcel it had handed to bpost before bpost scanned it. A delivery carrier with no row of the parcel,
       // stored or in this answer, never held it: the earlier carrier answers for it again, and a later probe may hand it
@@ -5540,8 +5611,13 @@ export class TrackingSyncService {
         logOperationalEvent('handover_origin_final', { carrier: carrierId, partner: activeCarrier, stage: final, outcome });
         if (!held) return { result: earlier, sourceCarrierId: carrierId, swissPostReady: null, handoffFallbackErrorType: null, handedBack: true };
       }
+      // Another source may serve the check in the partner's place (its answer is a part of its history, or holds no scan):
+      // the earlier carrier's answer, and when it was asked, then join that source's, as they do when the partner fails.
+      if (alongside || afterAnnouncement || forSilent) {
+        keep.earlier?.({ answer: earlier, carrier: carrierId, at: this.now().toISOString() });
+      }
       return {
-        result: { ...result, ...(alongside || afterAnnouncement ? { earlier_checked_at: this.now().toISOString() } : {}) },
+        result: { ...result, ...(alongside || afterAnnouncement || forSilent ? { earlier_checked_at: this.now().toISOString() } : {}) },
         sourceCarrierId: activeCarrier, swissPostReady: activeCarrier === 'swiss-post' ? true : null, handoffFallbackErrorType: null,
         ...(earlier ? { earlierResult: earlier, earlierCarrierId: carrierId, earlierFollowUp: true } : {}),
       };

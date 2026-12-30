@@ -77,6 +77,7 @@ interface PrometheusRuntime {
   earlyAnswerTotal: Counter<'outcome' | 'shown'>;
   earlyAnswerLead: Histogram;
   handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
+  silentPartnerAskTotal: Counter<'carrier' | 'partner' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
   parcelShareTotal: Counter<'kind' | 'change'>;
@@ -313,6 +314,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'handover_origin_final_total',
       help: 'Checks of a handed-over parcel whose earlier carrier read it delivered or returned and its delivery carrier did not, by carrier, partner, stage and outcome (handed_back, kept).',
       labelNames: ['carrier', 'partner', 'stage', 'outcome'] as const,
+      registers: [registry],
+    }),
+    silentPartnerAskTotal: new Counter({
+      name: 'silent_partner_asks_total',
+      help: 'Asks of a handed-over parcel\'s earlier carrier because its delivery carrier has shown no scan for five days, by carrier, partner and what came of them (delivered, returned, news, nothing, failed).',
+      labelNames: ['carrier', 'partner', 'outcome'] as const,
       registers: [registry],
     }),
     parcelClaimTotal: new Counter({
@@ -964,6 +971,15 @@ export function recordEarlyAnswer(outcome: EarlyOutcome, shown: boolean, seconds
  */
 export function recordHandoverOriginFinal(carrier: string, partner: string, stage: string, outcome: 'handed_back' | 'kept'): void {
   count(runtime.handoverOriginFinalTotal, 'handover_origin_final_total', { carrier, partner, stage, outcome });
+}
+
+/**
+ * A handed-over parcel's earlier carrier asked because its delivery carrier has shown no scan for five days
+ * (trackingSync.ts): it told a delivery, a return or another scan later than all the parcel holds (`news`), nothing
+ * later, or did not answer.
+ */
+export function recordSilentPartnerAsk(carrier: string, partner: string, outcome: 'delivered' | 'returned' | 'news' | 'nothing' | 'failed'): void {
+  count(runtime.silentPartnerAskTotal, 'silent_partner_asks_total', { carrier, partner, outcome });
 }
 
 /**

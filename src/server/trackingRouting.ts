@@ -62,8 +62,11 @@ const FIRST_RETRIES_MS: readonly number[] = [10, 20, 30, 60].map((minutes) => mi
  */
 const FIRST_REST_MARGIN_MS = 60_000;
 const FIRST_REST_CHECKS = 4;
-/** Those that refuse Peek as a rule: ten minutes later they mostly refuse again, so a failure of theirs brings no check forward. */
-const REFUSING_CARRIERS: ReadonlySet<string> = new Set(['fedex', 'pasarex', 'royal-mail']);
+/**
+ * Those that refuse Peek as a rule: ten minutes later they mostly refuse again, so a failure of theirs brings no check forward.
+ * Poste Italiane is one only while its site refuses every read: take it out once it answers again.
+ */
+const REFUSING_CARRIERS: ReadonlySet<string> = new Set(['fedex', 'pasarex', 'poste-italiane', 'royal-mail']);
 /**
  * A carrier's failure that names the carrier holding the number's record, which is asked under the
  * same number: DHL's tracking holding only DHL Paket's record of a piece in DHL Express's range.

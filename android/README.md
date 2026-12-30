@@ -196,6 +196,10 @@ size it gives, and the launcher shows the closest layout that fits the frame, wh
 screen's. It draws one widget at a time: Glance ends a widget's composition with an exception when another for the same
 widget starts, and the launcher's update and the app's own reload can come together.
 
+On Android 12 and 12L each size is drawn in a frame that empties itself first (`ParcelsWidget.views`). The launcher
+would otherwise fill the views it already shows again, and Glance leaves those of a parcel gone from the list among
+them.
+
 Cards and passes use the pictures the app draws for the first 8 parcels (`WidgetCardPictures`); until those are drawn,
 the widget shows rows. Each card, pass or row opens its parcel; the rest of the widget opens the list
 (`peekdeliverytracker://parcels`).

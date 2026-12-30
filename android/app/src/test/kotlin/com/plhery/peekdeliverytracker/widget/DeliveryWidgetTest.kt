@@ -14,10 +14,14 @@ import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
 import android.util.SizeF
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.RemoteViews
 import android.widget.TextView
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.testing.unit.hasStartActivityClickAction
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
 import androidx.glance.testing.unit.hasAnyDescendant
@@ -245,6 +249,54 @@ class DeliveryWidgetTest {
         publish(three[1])
         app.sendBroadcast(Intent(app, NextDeliveryWidgetReceiver::class.java).setAction(DeliveryWidgetUpdates.REFRESH))
         showing("Trail weekend kit")
+    }
+
+    /** What AppWidgetHostView does with an update, which Robolectric's doesn't: fills the views shown again where it can. */
+    private fun FrameLayout.update(views: RemoteViews) {
+        val shown = getChildAt(0)
+        if (shown != null && RemoteViews::class.java.getMethod("canRecycleView", View::class.java).invoke(views, shown) == true) {
+            views.reapply(context, shown)
+        } else {
+            removeAllViews()
+            addView(views.apply(context, this))
+        }
+    }
+
+    /**
+     * A launcher keeps the widget's views from one drawing to the next, and a parcel gone from the list leaves them, at
+     * the launcher's one size or two or, where it gives none, its least and most width and height. On Android 12 Glance
+     * would leave the last row in place, one parcel shown twice.
+     */
+    @Test
+    @Config(sdk = [31, 33, 37])
+    fun aParcelGoneFromTheListLeavesTheLauncher() = runBlocking<Unit> {
+        val store = DeliveryWidgetSharedStore(PreferencesDefaults.appGroup(app, BuildSettings.configuration.appGroupIdentifier))
+        val component = ComponentName(app, NextDeliveryWidgetReceiver::class.java)
+        val info = AppWidgetProviderInfo().apply { provider = component }
+        val widgets = shadowOf(AppWidgetManager.getInstance(app))
+        widgets.addInstalledProvider(info)
+        val parcels = (1..5).map { widgetParcel(it) }
+        val (width, height) = LIST_SMALL.width.value to LIST_SMALL.height.value
+        // Never laid out, the launcher's view shows the smallest.
+        val (upright, onItsSide) = SizeF(width, height) to SizeF(2 * width, height)
+        fun sizes(vararg sizes: SizeF) = Bundle().apply { putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, arrayListOf(*sizes)) }
+        val between = Bundle().apply {
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, upright.width.toInt())
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, onItsSide.width.toInt())
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, onItsSide.height.toInt())
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, upright.height.toInt())
+        }
+        for ((index, options) in listOf(sizes(upright), sizes(upright, onItsSide), between).withIndex()) {
+            val id = index + 1
+            widgets.bindAppWidgetId(id, component)
+            val launcher = FrameLayout(app)
+            for (shown in listOf(parcels.take(4), parcels.drop(1).take(3), parcels.takeLast(2), parcels.take(4))) {
+                check(store.save(DeliveryWidgetSnapshot(CAPTURED, "en", shown)))
+                launcher.update(ParcelsWidget.views(app, GlanceAppWidgetManager(app).getGlanceIdBy(id), options))
+                val names = viewsUnder(launcher).mapNotNull { (it as? TextView)?.text?.toString() }.filter { it.startsWith("Parcel ") }
+                assertEquals(shown.map { it.label }, names)
+            }
+        }
     }
 
     /**

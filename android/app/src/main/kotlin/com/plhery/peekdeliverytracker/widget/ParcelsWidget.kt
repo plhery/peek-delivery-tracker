@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.util.SizeF
 import android.widget.RemoteViews
@@ -19,6 +20,7 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
+import com.plhery.peekdeliverytracker.R
 import com.plhery.peekdeliverytracker.core.AppClock
 import kotlin.math.floor
 import kotlinx.coroutines.CoroutineScope
@@ -88,12 +90,46 @@ class ParcelsWidget : GlanceAppWidget() {
                 return
             }
             drawing.withLock {
-                val views = composed(ParcelsWidget(), context, glanceId, fitting(options))
+                val views = views(context, glanceId, fitting(options))
                 AppWidgetManager.getInstance(context).updateAppWidget(id, views)
             }
         }
 
         private val drawing = Mutex()
+
+        /**
+         * What the launcher shows of the list at `options`' sizes: [composed], and on Android 12 and 12L each size in a
+         * frame ([framed]). There, a launcher fills again the views it already shows when a drawing has the same layout,
+         * and Glance takes no view out of them: it means a widget whose parts change to have another layout, by a number
+         * it saves only as its session ends, which [compose] ends sooner. A parcel gone from the list would stay under
+         * the others.
+         */
+        internal suspend fun views(context: Context, id: GlanceId, options: Bundle): RemoteViews {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return composed(ParcelsWidget(), context, id, options)
+            // One size at a time: a view inside another has one layout.
+            val each = sizes(options).associateWith { size ->
+                val alone = Bundle(options).apply { putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, arrayListOf(size)) }
+                framed(context, composed(ParcelsWidget(), context, id, alone))
+            }
+            return if (each.isEmpty()) framed(context, composed(ParcelsWidget(), context, id, options)) else RemoteViews(each)
+        }
+
+        /** `views` in a frame which empties itself of the last drawing's: the launcher draws them from nothing. */
+        private fun framed(context: Context, views: RemoteViews): RemoteViews = RemoteViews(context.packageName, R.layout.widget_frame).apply {
+            removeAllViews(R.id.widget_frame)
+            addView(R.id.widget_frame, views)
+        }
+
+        /** The sizes in `options`, as Glance reads them: the launcher's own, else upright and on its side; none where it gives neither. */
+        private fun sizes(options: Bundle): List<SizeF> {
+            @Suppress("DEPRECATION")
+            options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)?.takeIf { it.isNotEmpty() }?.let { return it.distinct() }
+            val (narrow, tall, wide, low) = listOf(
+                AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+                AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,
+            ).map { options.getInt(it).toFloat() }
+            return if (minOf(narrow, tall, wide, low) > 0) listOf(SizeF(narrow, tall), SizeF(wide, low)).distinct() else emptyList()
+        }
 
         /**
          * `widget`'s [compose], its parts one at a time ([composing]), as Glance runs its own sessions on the main thread:

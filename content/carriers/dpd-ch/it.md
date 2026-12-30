@@ -3,7 +3,7 @@ title: DPD Svizzera tracking: stati, giacenza e contatti
 description: Segui un pacco DPD in Ticino e nel resto della Svizzera: il numero di 14 cifre, cosa vogliono dire gli stati, la giacenza, la consegna mancata e i contatti.
 slug: dpd-svizzera-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-31
 ---
 
 DPD Svizzera è DPD (Schweiz) AG di Buchs ZH, un corriere pacchi della rete Geopost con oltre 1'000 DPD Pickup Location in tutta la Svizzera. Per seguire un pacco inserisci il suo numero di 14 cifre su [myDPD](https://www.dpdgroup.com/ch/mydpd/), il portale di DPD che esiste anche in italiano, oppure incollalo nel box qui sopra. Di solito il numero arriva per e-mail, e se DPD non ti trova è anche sulla cartolina informativa che lascia nella bucalettere.
@@ -68,7 +68,7 @@ Il contratto con DPD ce l'ha il mittente, quindi per un pacco danneggiato o mai 
 
 DPD ha gli stessi canali per tutta la Svizzera, Ticino compreso. Come risultavano sulle sue pagine il 10 ottobre 2026:
 
-- **Telefono:** 058 311 13 13, dal lunedì al venerdì dalle 8.00 alle 18.00, al massimo CHF 0.08 al minuto a seconda dell'operatore. Dall'estero si compone +41 58 311 13 13. Il 24 e il 31 dicembre 2026 il servizio clienti per chi riceve risponde dalle 8.00 alle 12.00.
+- **Telefono:** 058 311 13 13, dal lunedì al venerdì dalle 8.00 alle 18.00, al massimo CHF 0.08 al minuto a seconda dell'operatore. Dall'estero si compone +41 58 311 13 13.
 - **Modulo di contatto:** il pulsante «Contattare DPD» sulla [pagina di supporto](https://www.dpd.com/ch/it/centro-supporto/la-richiesta/). Tieni pronto il numero del pacco.
 - **E-mail:** nessuna per i destinatari. Per le domande su invio e ricezione di pacchi DPD chiede di usare solo il modulo.
 - **Online:** myDPD e l'app myDPD.
@@ -77,13 +77,13 @@ DPD ha gli stessi canali per tutta la Svizzera, Ticino compreso. Come risultavan
 
 ## Seguire un pacco DPD Svizzera con Peek
 
-[Peek](/) accetta le 14 cifre, con o senza carattere di controllo (se è quello giusto), e chiede ai corrieri probabili, di solito per primo a DPD Switzerland. DPD Switzerland risponde solo quando il tracking di DPD colloca il pacco in Svizzera: vedi «DPD Switzerland ha questo pacco.» oppure lo scegli tu con «Cambia», come devi fare per i numeri di 14 cifre che iniziano con 10, per i quali Peek non interroga DPD Switzerland. Per quelli che iniziano con 1550 Peek interroga per primo DPD UK e, nello stesso primo giro, DPD Switzerland. Funziona anche un link di dpd.com o dpdgroup.com con `parcelNumber=`, come quello di myDPD: se il percorso inizia con `/ch/` viene letto come DPD Switzerland, se inizia con un altro paese, come `/de/`, come il DPD di quel paese, quando Peek lo segue.
+[Peek](/) accetta le 14 cifre, con o senza carattere di controllo (se è quello giusto), e chiede a DPD Switzerland insieme ad altri corrieri possibili. DPD Switzerland risponde solo quando il tracking di DPD colloca il pacco in Svizzera: vedi «DPD Switzerland ha questo pacco.» oppure lo scegli tu con «Cambia», come devi fare per i numeri di 14 cifre che iniziano con 10, per i quali Peek non interroga DPD Switzerland. Per quelli che iniziano con 1550 Peek interroga insieme DPD UK e DPD Switzerland. Funziona anche un link di dpd.com o dpdgroup.com con `parcelNumber=`, come quello di myDPD: se il percorso inizia con `/ch/` viene letto come DPD Switzerland, se inizia con un altro paese, come `/de/`, come il DPD di quel paese, quando Peek lo segue.
 
 Il campo «Codice postale di consegna» è facoltativo e accetta il formato di qualsiasi paese. L'NPA va a DPD e, se serve, a servizi di tracciamento. Senza, vedi una riga per passaggio, senza luoghi, e il giorno previsto quando DPD lo indica. Con l'NPA, che DPD confronta con l'indirizzo, vedi le scansioni di DPD con città e paese, anche sulla mappa, i suoi avvisi in inglese nella cronologia (`Your parcel will be delivered to a safe place according to your instructions` vuol dire che vale la tua autorizzazione al deposito), il giorno e la fascia oraria di consegna (in ora svizzera), il nome del mittente e il peso. Se DPD non accetta l'NPA, la pagina del pacco te lo dice e propone «Modifica codice postale».
 
 Quando il pacco è `Ready for collection`, il negozio viene nominato se DPD lo indica, con l'indirizzo di solito solo se hai dato l'NPA.
 
-Peek controlla il pacco fino a ogni 10 minuti, fino a ogni 2 quando è in consegna (ogni 5 se deve aprire il tracking di DPD in un browser), e può mandarti notifiche per ogni scansione, solo per i passaggi importanti o «Solo la consegna». I controlli più fitti valgono solo il giorno in cui DPD mette il pacco in consegna, dalle 6.00 ora locale (se DPD indica una fascia oraria, da mezz'ora prima che inizi), e finché risponde il tracking di DPD; quando rispondono solo i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno. Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Non segue il pacco presso un altro corriere e non può contattare DPD al posto tuo.
+Peek controlla il pacco fino a ogni 10 minuti, fino a ogni 2 quando è in consegna (ogni 5 se deve aprire il tracking di DPD in un browser), e può mandarti notifiche per ogni scansione, solo per i passaggi importanti o «Solo la consegna». I controlli più fitti valgono solo il giorno in cui DPD mette il pacco in consegna, dalle 6.00 ora locale (se DPD indica una fascia oraria, da mezz'ora prima che inizi), e finché risponde il tracking di DPD; quando rispondono solo i servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno. Nel giorno della consegna, dopo qualche ora senza novità, Peek controlla meno spesso, a meno che non sia indicata una fascia oraria. Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Non segue il pacco presso un altro corriere e non può contattare DPD al posto tuo.
 
 ## Domande sul tracking DPD Svizzera
 

@@ -3,7 +3,7 @@ title: Nova Global 快递追踪：NPG 与 NGUS 单号、清关状态与客服
 description: 追踪 Nova Global 跨境包裹：NPG 与 NGUS 运单号格式、数字状态码含义、海关清关、本地合作快递公司交接及客服联系方式。
 slug: nova-global-tracking
 published: 2026-11-26
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Nova Global（法定名称 *LLC "Nova Poshta Global"* / *LLC NP GLOBAL*，隶属 Nova Poshta 集团）是一家国际快递与跨境电商物流承运商，在基辅和新泽西设有办事处，网络覆盖全球 160 多个国家和地区，并连接全球 506,690 个包裹自提点。通过 *Global E-Commerce*、*Global Forwarding*（在包括美国、英国和意大利在内的 16 个国家提供虚拟收货地址）、*Global Sellers* 及 *Global Freight* 四大板块，该公司承运往返乌克兰、美国、加拿大、欧盟及亚洲的国际包裹。你可以在 [Nova Global 追踪页面](https://nova.global/track/) 查询运单，或将单号粘贴到上方输入框中。
@@ -40,7 +40,7 @@ Nova Global 追踪器使用统一的数字状态代码，搭配英文或乌克�
 
 [nova.global](https://nova.global/) 介绍了四大业务板块：*Global E-Commerce*（覆盖北美/拉美、欧洲/中东/非洲及亚太的跨境零售配送）、*Global Forwarding*（16 国虚拟购物地址直邮转运到门）、*Global Sellers*（通过 Etsy、Amazon、eBay、Vinted、StockX、Depop 与 TikTok Shop 面向 160 多个国家和地区的跨境卖家出口）以及 *Global Freight*（空运、陆运与海运货运）。
 
-**清关与单证要求。** 进入乌克兰、欧盟、美国或加拿大的国际货件需经海关查验（代码 `20`、`400`、`402`）。Nova Global 的[隐私政策与公开合同](https://nova.global/public-contract/)说明，如寄件国或收件国海关要求，公司可能会请你提供货件相关扫描文件（例如货值证明及其他清关单证）。关于常见海关费用规则（包括欧盟进口增值税、150 欧元以下每件 3 欧元关税及非欧盟订单每件 2 欧元欧盟处理费），请参阅[包裹滞留海关指南](guide:customs)（英文）。
+**清关与单证要求。** 进入乌克兰、欧盟、美国或加拿大的国际货件需经海关查验（代码 `20`、`400`、`402`）。Nova Global 的[隐私政策与公开合同](https://nova.global/public-contract/)说明，如寄件国或收件国海关要求，公司可能会请你提供货件相关扫描文件（例如货值证明及其他清关单证）。关于常见海关费用规则（包括欧盟进口增值税、150 欧元以下每类商品 3 欧元关税及非欧盟订单每类商品 2 欧元欧盟处理费），请参阅[包裹滞留海关指南](guide:customs)（英文）。
 
 **本地派送规则。** 当 Nova Global 将包裹移交 Nova Poshta 或其他本地承运商时，派送尝试次数、网点保管天数及营业时间均以该本地承运商的规定为准。
 

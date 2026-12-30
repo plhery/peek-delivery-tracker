@@ -564,88 +564,10 @@
     "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
   },
   {
-    "page": "carriers/dpd-ch/en.md",
-    "line": "On 24 and 31 December 2026, 8 am to noon (Swiss time).",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/de.md",
-    "line": "Am 24. und 31. Dezember 2026 nur 8 bis 12 Uhr.",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/es.md",
-    "line": "El 24 y el 31 de diciembre de 2026",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/fr.md",
-    "line": "Les 24 et 31 décembre 2026, de 8 h à 12 h.",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/hr.md",
-    "line": "Dana 24. i 31. prosinca 2026.",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/it.md",
-    "line": "Il 24 e il 31 dicembre 2026",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/pl.md",
-    "line": "W dniach 24 i 31 grudnia 2026 r.",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/pt-br.md",
-    "line": "Em 24 e 31 de dezembro de 2026",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/pt.md",
-    "line": "A 24 e 31 de dezembro de 2026",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/sr.md",
-    "line": "Dana 24. i 31. decembra 2026.",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "carriers/dpd-ch/zh.md",
-    "line": "2026 年 12 月 24 日与 31 日服务时间为",
-    "until": "2026-12-31",
-    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
-  },
-  {
     "page": "carriers/dpd-ch/it.md",
     "line": "il 6 gennaio è chiuso il deposito di Giubiasco (TI)",
     "until": "2027-01-06",
     "then": "Drop the paragraph „Feste“, or give the closed days DPD's Swiss home page lists for the next season."
-  },
-  {
-    "page": "guides/mediamarkt-orders/en.md",
-    "line": "can go back until 31 December 2026",
-    "until": "2026-12-31",
-    "then": "Drop MediaMarkt's longer autumn returns, unless its returns page gives a new season's window; also drop them from the source line on MediaMarkt Germany: Returns."
-  },
-  {
-    "page": "guides/mediamarkt-orders/de.md",
-    "line": "bis einschließlich 31. Dezember 2026 zurückgeben",
-    "until": "2026-12-31",
-    "then": "Drop MediaMarkt's longer autumn returns, unless its returns page gives a new season's window."
   },
   {
     "page": "guides/customs/it.md",

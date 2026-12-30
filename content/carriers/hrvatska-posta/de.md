@@ -3,7 +3,7 @@ title: Hrvatska pošta Sendungsverfolgung: Status, Locker & Kontakt
 description: Hrvatska pošta (Kroatische Post) verfolgen: HR-Sendungsnummer, englische Status, Paketomat-Lagerfrist von 3 Tagen, Zollgebühren (3 € / 2 €) und Kontakt.
 slug: hrvatska-posta-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Hrvatska pošta (Kroatische Post) ist die nationale Post Kroatiens und betreibt auch den Paketdienst Paket24. Um dein Paket zu verfolgen, füg deine Sendungsnummer (meist 13 Zeichen mit Endung `HR` oder eine internationale Postnummer) oben ins Feld ein oder nutze die [englische Tracking-Seite](https://posiljka.posta.hr/en/tracking) — die reine Adresse posiljka.posta.hr öffnet auf Kroatisch. Die Nummer findest du in der Versandmail des Shops sowie in SMS- und E-Mail-Hinweisen von Hrvatska pošta.
@@ -69,7 +69,7 @@ Die Karte nennt das genaue Fristende ab dem aufgedruckten Datum. Bist du länger
 
 Hrvatska pošta strebt an, 85 % der schnellsten Inlandssendungen am nächsten Werktag zuzustellen; Paket 24 dauert ein bis drei Werktage (drei für Inseln). Tut sich tagelang nichts, lies [wenn sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
 
-**Zoll.** Bei Waren aus Nicht-EU-Ländern vertritt dich Hrvatska pošta beim Zoll und zieht Einfuhrumsatzsteuer (und ggf. Zoll) samt eigener Gebühr bei Übergabe ein: 2,46 € bis 150 € ohne IOSS-Nummer, 4,91 € zwischen 150 und 1.000 €. Mit IOSS-Nummer hat der Shop die Mehrwertsteuer schon erhoben, sodass weder sie noch die Gebühr von Hrvatska pošta erneut anfallen. Seit dem 1. Juli 2026 fällt jedoch auf jeden Artikel in einem Paket bis 150 € ein pauschaler Zoll von 3 € an (mit oder ohne IOSS), und seit dem 1. November 2026 kommt bei Online-Käufen unabhängig vom Warenwert eine EU-Bearbeitungsgebühr von 2 € je Warenart hinzu. Mehr unter [Pakete beim Zoll](guide:customs). Wurde bereits bezahlte MwSt. doppelt berechnet, stell in der Filiale oder per Webformular eine Erstattungsanfrage mit Zahlungsnachweis, Quittung von Hrvatska pošta und Bestellrechnung; das Kontaktzentrum antwortet binnen 15 Tagen.
+**Zoll.** Bei Waren aus Nicht-EU-Ländern vertritt dich Hrvatska pošta beim Zoll und zieht Einfuhrumsatzsteuer (und ggf. Zoll) samt eigener Gebühr bei Übergabe ein: 2,46 € bis 150 € ohne IOSS-Nummer, 4,91 € zwischen 150 und 1.000 €. Mit IOSS-Nummer hat der Shop die Mehrwertsteuer schon erhoben, sodass weder sie noch die Gebühr von Hrvatska pošta erneut anfallen. Seit dem 1. Juli 2026 fällt jedoch auf jede Warenart in einem Paket bis 150 € ein pauschaler Zoll von 3 € an (mit oder ohne IOSS), und seit dem 1. November 2026 kommt bei Online-Käufen unabhängig vom Warenwert eine EU-Bearbeitungsgebühr von 2 € je Warenart hinzu. Mehr unter [Pakete beim Zoll](guide:customs). Wurde bereits bezahlte MwSt. doppelt berechnet, stell in der Filiale oder per Webformular eine Erstattungsanfrage mit Zahlungsnachweis, Quittung von Hrvatska pošta und Bestellrechnung; das Kontaktzentrum antwortet binnen 15 Tagen.
 
 **Reklamationen** (Verlust, Verspätung, Schaden, fehlender Inhalt): binnen 3 Monaten nach Einlieferung im Inland und 6 Monaten international, in der Postfiliale oder über das Webformular. Melde Schäden direkt bei Übergabe für ein Protokoll; bei Locker-Sendungen binnen einer Stunde nach Abholung. Hrvatska pošta antwortet binnen 30 Tagen (60 international); danach folgen der Verbraucherbeschwerdeausschuss und die Regulierungsbehörde HAKOM. Entschädigung erhält der Absender – bei Onlinebestellungen reklamiert der Shop.
 

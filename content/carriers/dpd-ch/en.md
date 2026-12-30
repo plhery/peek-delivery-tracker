@@ -3,7 +3,7 @@ title: DPD Switzerland tracking: statuses, delivery and contact
 description: Track a DPD Switzerland parcel: 14-digit 060 numbers, myDPD statuses, Predict 1-hour slots, 7-day Pickup Locations, missed deliveries and contact phone.
 slug: dpd-switzerland-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-31
 ---
 
 DPD Switzerland (DPD (Schweiz) AG in Buchs ZH, part of Geopost) delivers parcels across Switzerland with over 1,000 DPD Pickup Locations. Track your shipment on [myDPD](https://www.dpdgroup.com/ch/mydpd/) with its 14-digit parcel number (Swiss shipments start with 060), or paste it in the box above. The number usually arrives in the shop's shipping email or on DPD's missed-delivery notification card.
@@ -64,7 +64,7 @@ The sender holds the contract with DPD, so DPD sends you to the sender for damag
 
 As read on dpd.com/ch on 15 December 2026:
 
-- **Phone:** 058 311 13 13, Monday to Friday 8 am to 6 pm (Swiss time), at most CHF 0.08 a minute. On 24 and 31 December 2026, 8 am to noon (Swiss time).
+- **Phone:** 058 311 13 13, Monday to Friday 8 am to 6 pm (Swiss time), at most CHF 0.08 a minute.
 - **Contact form:** the "Contact DPD" button on DPD's [support page](https://www.dpd.com/ch/en/support-centre/your-request/).
 - **Email:** none listed for recipients on DPD Switzerland's contact pages.
 - **Self-service:** myDPD and the myDPD app.

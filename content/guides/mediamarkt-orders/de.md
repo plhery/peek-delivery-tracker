@@ -4,7 +4,7 @@ description: MediaMarkt-Bestellung verfolgen (im Konto unter „Meine Käufe“ 
 slug: mediamarkt-sendungsverfolgung
 picture: Ein flacher Fernseher-Karton und ein kleines Paket neben einem Lieferwagen, ein fröhlicher Pip und ein Markt mit Abholschild.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-31
 ---
 
 Den Bestellstatus deiner MediaMarkt-Bestellung prüfst du im Kundenkonto unter „Meine Käufe“ – oder ohne Konto als Gast auf der Seite für Gastbestellungen und im Chatbot (mit Bestellnummer, E-Mail-Adresse und Postleitzahl der Rechnungsanschrift). Mit der Versandbestätigung per E-Mail kommt der Link zur Sendungsverfolgung: In Deutschland liefern DHL, Hermes oder DPD die Pakete und Speditionen die Großgeräte, in Österreich die Post oder GLS, in der Schweiz die Post. Steht am Artikel „Verkauf und Versand durch …“, verschickt ihn ein Marketplace-Händler selbst.
@@ -138,7 +138,7 @@ Mehr dazu: [Zugestellt, aber nicht erhalten](guide:delivered-not-received), [Pak
 
 ## MediaMarkt-Bestellung zurücksenden
 
-In Deutschland hast du ab Erhalt 30 Tage, freiwillig zusätzlich zum gesetzlichen Widerrufsrecht von 14 Tagen. Was du zwischen dem 27. Oktober und dem 1. Dezember 2026 kaufst, kannst du bis einschließlich 31. Dezember 2026 zurückgeben, außer Marketplace-Artikeln. Das Retourenlabel holst du kostenlos in deinem Konto, als Gast mit Mailadresse und Bestellnummer, oder du gibst die Ware in jedem MediaMarkt oder Saturn in Deutschland ab. Speditionsware holt MediaMarkt ab, wenn du dich über das Kontaktformular meldest.
+In Deutschland hast du ab Erhalt 30 Tage, freiwillig zusätzlich zum gesetzlichen Widerrufsrecht von 14 Tagen. Das Retourenlabel holst du kostenlos in deinem Konto, als Gast mit Mailadresse und Bestellnummer, oder du gibst die Ware in jedem MediaMarkt oder Saturn in Deutschland ab. Speditionsware holt MediaMarkt ab, wenn du dich über das Kontaktformular meldest.
 
 In Österreich gibt dir MediaMarkt ebenfalls 30 Tage, neben dem gesetzlichen Rücktrittsrecht bei Online-Käufen: Das kostenlose Retourenlabel ist in der Versandbestätigung verlinkt, eine Abholung von Großgeräten kostet 59,40 €. In der Schweiz sind es auch 30 Tage, im Markt oder per Post mit dem Retourenformular, und per Post erstattet MediaMarkt nur, ohne Umtausch. Für Marketplace-Artikel gelten die Rückgabebedingungen des Händlers; in Österreich nimmt sie kein Markt zurück. Wo du die Nummer der Retoure findest: [Retoure verfolgen](guide:returns-tracking).
 
@@ -146,7 +146,7 @@ In Österreich gibt dir MediaMarkt ebenfalls 30 Tage, neben dem gesetzlichen Rü
 
 Ja, mit der Sendungsnummer des Paketdienstes. Kopiere sie aus der Sendungsverfolgung und füge sie in [Peek](/) ein. Hermes-Nummern aus `H` und 16 bis 19 Ziffern erkennt Peek allein an der Form, ebenso die meisten DHL-Nummern aus `JJD` und 18 Ziffern, Nummern der Österreichischen Post aus zwei Buchstaben, 9 Ziffern und `AT` und Nummern der Schweizerischen Post aus 18 Ziffern ab `98` oder `99`. Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei Hermes und DPD, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, lässt Peek dich wählen; zeigt es den falschen, tippst du auf „Ändern“ und wählst den Paketdienst aus der Versandbestätigung.
 
-Nummern von GLS Austria und dem Hermes Einrichtungs-Service haben Formen, die auch andere Dienste nutzen: Passt eine Nummer dazu, fragt Peek auch bei ihnen nach (GLS Austria nur aus Österreich). Zeigt Peek einen anderen Dienst oder keinen, wähl den richtigen mit „Ändern“. Nikos, ZAC, Power Service und die Fahrer von Uber und Wolt kennt Peek nicht, für sie bleibt der Link aus der E-Mail oder SMS.
+Nummern von GLS Austria und dem Hermes Einrichtungs-Service haben Formen, die auch andere Dienste nutzen: Passt eine Nummer dazu, fragt Peek auch bei ihnen nach (außerhalb Österreichs bei GLS Austria zuletzt). Zeigt Peek einen anderen Dienst oder keinen, wähl den richtigen mit „Ändern“. Nikos, ZAC, Power Service und die Fahrer von Uber und Wolt kennt Peek nicht, für sie bleibt der Link aus der E-Mail oder SMS.
 
 Peek zeigt, was der Paketdienst veröffentlicht. Erstattungen, Retouren und Abholtermine bleiben in deinem MediaMarkt-Konto.
 

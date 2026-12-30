@@ -3,7 +3,7 @@ title: Bulgarian Posts Sendungsverfolgung: PS/BG, Zoll & Hilfe
 description: Bulgarian-Posts-Paket verfolgen: PS- und S10-BG-Nummern, englische und bulgarische Status, 20 Tage Lagerfrist, EU-Zollgebühren und Kontakt.
 slug: bulgarian-posts-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) ist Bulgariens nationaler Universaldienst-Postbetreiber für inländische Briefe, E-Pakete und Pakete sowie internationale Weltpostverein-Sendungen (UPU) und EMS-/Bulpost-Kurierzustellungen. Du kannst eine Sendung auf der [Tracking-Seite von Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package) prüfen oder die Sendungsnummer oben einfügen.
@@ -52,7 +52,7 @@ Gemäß den [Allgemeinen Geschäftsbedingungen von Bulgarian Posts (ОУ 2023)](
 
 Sendungen innerhalb der EU durchlaufen keinen Zoll. Für Onlinekäufe und Geschenke aus Ländern außerhalb der EU nach Bulgarien erläutern [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) und die [Europäische Kommission](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) die geltenden Abgaben:
 
-- **Fester EU-Zoll und Bearbeitungsgebühr:** Für B2C-Onlinekäufe bis 150 € Warenwert gilt ein pauschaler **Zoll von 3 € pro Artikel** (in Kraft seit 1. Juli 2026), und für Onlinekäufe außerhalb der EU gilt unabhängig vom Warenwert eine **EU-Bearbeitungsgebühr (UHF) von 2 € pro einzelnem Artikel** (in Kraft seit 1. November 2026; sie zählt zur Bemessungsgrundlage der Einfuhrumsatzsteuer; private C2C-Geschenke sind befreit). Sowohl der 3-€-Zoll (bis 150 €) als auch die 2-€-Gebühr sind **nicht erstattungsfähig**, selbst bei Rücksendung mangelhafter Ware.
+- **Fester EU-Zoll und Bearbeitungsgebühr:** Für B2C-Onlinekäufe bis 150 € Warenwert gilt ein pauschaler **Zoll von 3 € pro Warenart** (in Kraft seit 1. Juli 2026), und für Onlinekäufe außerhalb der EU gilt unabhängig vom Warenwert eine **EU-Bearbeitungsgebühr (UHF) von 2 € pro Warenart** (in Kraft seit 1. November 2026; sie zählt zur Bemessungsgrundlage der Einfuhrumsatzsteuer; private C2C-Geschenke sind befreit). Sowohl der 3-€-Zoll (bis 150 €) als auch die 2-€-Gebühr sind **nicht erstattungsfähig**, selbst bei Rücksendung mangelhafter Ware.
 - **Zollvertretungsgebühren von Bulgarian Posts (inkl. MwSt., gültig ab 2. November 2026):**
   - B2C bis 150 € mit IOSS (H7-Anmeldung): **2,70 €** (zuzüglich Zoll, falls der Shop ihn nicht beim Kauf erhoben hat).
   - B2C bis 150 € ohne IOSS (Sonderregelung, H7): **3,80 €** (zuzüglich MwSt. und Zoll).

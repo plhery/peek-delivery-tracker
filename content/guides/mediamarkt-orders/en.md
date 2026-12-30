@@ -4,7 +4,7 @@ description: MediaMarkt order tracking across Europe: where to find your trackin
 slug: mediamarkt-order-tracking
 picture: A flat TV box and a small parcel beside a delivery van, a cheerful Pip and a shop with a pickup sign.
 published: 2026-10-17
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 MediaMarkt sells online in 11 countries, each with its own shop (in Italy as MediaWorld; in Germany the group also runs Saturn). In Portugal it was rebranded Darty. Check your order status in your account or, as a guest, on the shop's order page. In Germany, Austria, Switzerland and Belgium the shipping email brings the tracking link, and in Spain it sends you to the carrier's website. Who delivers depends on country and item size: DHL, Hermes or DPD for parcels in Germany (plus freight carriers for large appliances), Paack, SEUR, Correos, TIPSA, InPost, Method, Ader or Citylogin in Spain, Austrian Post or GLS Austria in Austria, Swiss Post in Switzerland, and bpost or PostNL in Belgium.
@@ -138,7 +138,7 @@ More help: [delivered but not received](guide:delivered-not-received), [lost par
 
 ## How do I return a MediaMarkt order?
 
-In Germany you have 30 days from receipt, a voluntary right on top of the 14-day legal one. What you buy between 27 October and 1 December 2026 can go back until 31 December 2026, except marketplace items. Print a free return label from your account, or as a guest with your email and order number, or bring the item to any MediaMarkt or Saturn in Germany. For freight items, MediaMarkt arranges a pickup.
+In Germany you have 30 days from receipt, a voluntary right on top of the 14-day legal one. Print a free return label from your account, or as a guest with your email and order number, or bring the item to any MediaMarkt or Saturn in Germany. For freight items, MediaMarkt arranges a pickup.
 
 In Spain you have up to 60 days, well beyond the 14 days EU law requires. Return it in any store with the invoice and your DNI or NIE, or request a pickup online, in which case the return cost comes off your refund. Marketplace items follow the seller's conditions, with 30 days in Spain. Where the return's tracking number is: [returns tracking](guide:returns-tracking).
 
@@ -155,7 +155,7 @@ Yes, with the carrier's tracking number. Copy it from the tracking page and past
 
 When several carriers share a shape, such as 14 digits for Hermes, DPD and SEUR, Peek asks the likely carriers and shows the one that knows the number. If more than one does, Peek lets you choose. If it shows the wrong one, tap "Change" and pick the carrier from your shipping email.
 
-GLS Austria and Hermes Einrichtungs-Service numbers share their shapes with other carriers: when a number fits, Peek asks them too (GLS Austria only from Austria). If it shows another carrier or none, pick the right one with "Change". For Nikos, ZAC, Power Service, Uber, Wolt and Glovo, which Peek doesn't cover, use the link from the email or text.
+GLS Austria and Hermes Einrichtungs-Service numbers share their shapes with other carriers: when a number fits, Peek asks them too (outside Austria, GLS Austria last). If it shows another carrier or none, pick the right one with "Change". For Nikos, ZAC, Power Service, Uber, Wolt and Glovo, which Peek doesn't cover, use the link from the email or text.
 
 Peek shows what the carrier publishes. Refunds, returns and appointments stay in your MediaMarkt account.
 
@@ -169,7 +169,7 @@ Peek shows what the carrier publishes. Refunds, returns and appointments stay in
 - [Saturn: Delivery](https://www.saturn.de/de/service/lieferung/standardlieferung) – same costs and carriers
 - [MediaMarkt Germany: Click & Collect](https://www.mediamarkt.de/de/service/lieferung/abholung-markt) – 30 minutes, ID, pickup slip
 - [MediaMarkt Germany: Instant delivery](https://www.mediamarkt.de/de/service/lieferung/sofort-lieferung) – Uber, live link
-- [MediaMarkt Germany: Returns](https://www.mediamarkt.de/de/service/umtausch-rueckgabe) – 30 days, free label, stores, freight pickup, purchases from 27 October to 1 December 2026 returnable until 31 December (read 9 November 2026)
+- [MediaMarkt Germany: Returns](https://www.mediamarkt.de/de/service/umtausch-rueckgabe) – 30 days, free label, stores, freight pickup (read 9 November 2026)
 - [MediaMarkt Germany FAQ: Order status](https://faq.mediamarkt.de/app/answers/detail/a_id/7365) – "Meine Käufe", guests, chatbot, freight companies, "Warensendung"
 - [MediaMarkt Germany FAQ: Delivery time](https://faq.mediamarkt.de/app/answers/detail/a_id/7368) – 1 to 2 working days, separate parcels
 - [MediaMarkt Germany FAQ: Delivery in Germany](https://faq.mediamarkt.de/app/answers/detail/a_id/7367) – Monday to Friday, no delivery abroad

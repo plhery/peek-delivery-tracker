@@ -3,7 +3,7 @@ title: Rastreio Bulgarian Posts: códigos PS/BG, alfândega e ajuda
 description: Segue uma encomenda Bulgarian Posts: códigos PS e S10 BG, estados em inglês e búlgaro, guarda 20 dias, taxas alfandegárias UE e contactos.
 slug: rastreio-bulgarian-posts
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 A Bulgarian Posts (*Български пощи ЕАД*) é o operador postal universal nacional da Bulgária, gerindo correio nacional, e-encomendas e volumes postais, bem como envios internacionais da União Postal Universal (UPU) e entregas expresso EMS / Bulpost. Podes acompanhar um envio na [página de rastreio da Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), ou colar o código de rastreio na caixa acima.
@@ -52,7 +52,7 @@ De acordo com as [Condições Gerais da Bulgarian Posts (ОУ 2023)](https://www
 
 Os envios que circulam dentro da UE não passam pela alfândega. Para compras online e presentes chegados à Bulgária de fora da UE, [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) e a [Comissão Europeia](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) detalham os encargos em vigor:
 
-- **Direito aduaneiro fixo e taxa de processamento da UE:** aplica-se um **direito aduaneiro fixo de 3 € por artigo** a compras online B2C até 150 € (em vigor desde 1 de julho de 2026) e uma **taxa de processamento da União (UHF) de 2 € por artigo individual** a compras online fora da UE qualquer que seja o valor (em vigor desde 1 de novembro de 2026; incluída no valor aduaneiro para cálculo do IVA; isenta para presentes privados C2C). Tanto os 3 € (até 150 €) como a taxa UHF de 2 € **não são reembolsáveis**, mesmo em caso de devolução de artigos defeituosos.
+- **Direito aduaneiro fixo e taxa de processamento da UE:** aplica-se um **direito aduaneiro fixo de 3 € por tipo de produto** a compras online B2C até 150 € (em vigor desde 1 de julho de 2026) e uma **taxa de processamento da União (UHF) de 2 € por tipo de produto** a compras online fora da UE qualquer que seja o valor (em vigor desde 1 de novembro de 2026; incluída no valor aduaneiro para cálculo do IVA; isenta para presentes privados C2C). Tanto os 3 € (até 150 €) como a taxa UHF de 2 € **não são reembolsáveis**, mesmo em caso de devolução de artigos defeituosos.
 - **Taxas de representação aduaneira da Bulgarian Posts (IVA incluído, em vigor desde 2 de novembro de 2026):**
   - B2C até 150 € com IOSS (declaração H7): **2,70 €** (mais direito aduaneiro se a loja não o cobrou no pagamento).
   - B2C até 150 € sem IOSS (Regime Especial, H7): **3,80 €** (mais IVA e direito aduaneiro).

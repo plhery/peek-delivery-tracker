@@ -3,7 +3,7 @@ title: Seguimiento Bulgarian Posts: códigos PS/BG y aduanas
 description: Rastrea un paquete de Bulgarian Posts: códigos PS y S10 BG, estados en inglés y búlgaro, custodia de 20 días, tasas aduaneras UE y contacto.
 slug: seguimiento-bulgarian-posts
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) es el operador postal universal nacional de Bulgaria, encargado de cartas, e-paquetes y paquetería nacional, así como de envíos internacionales de la Unión Postal Universal (UPU) y entregas urgentes EMS / Bulpost. Puedes rastrear un envío en la [página de seguimiento de Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), o pegar el número de seguimiento en el cuadro superior.
@@ -52,7 +52,7 @@ Según las [Condiciones Generales de Bulgarian Posts (ОУ 2023)](https://www.bg
 
 Los envíos que viajan dentro de la UE no pasan aduanas. Para compras online y regalos que llegan a Bulgaria desde fuera de la UE, [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) y la [Comisión Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) detallan los cargos vigentes:
 
-- **Arancel fijo y tasa de tramitación de la UE:** se aplica un **arancel aduanero fijo de 3 € por artículo** a compras online B2C de hasta 150 € (en vigor desde el 1 de julio de 2026) y una **tasa de tramitación de la Unión (UHF) de 2 € por artículo individual** a compras online fuera de la UE sea cual sea su valor (en vigor desde el 1 de noviembre de 2026; incluida en el valor en aduana a efectos de IVA; exenta para regalos privados C2C). Tanto el arancel de 3 € (hasta 150 €) como la tasa UHF de 2 € **no son reembolsables** aunque devuelvas productos defectuosos.
+- **Arancel fijo y tasa de tramitación de la UE:** se aplica un **arancel aduanero fijo de 3 € por tipo de producto** a compras online B2C de hasta 150 € (en vigor desde el 1 de julio de 2026) y una **tasa de tramitación de la Unión (UHF) de 2 € por tipo de producto** a compras online fuera de la UE sea cual sea su valor (en vigor desde el 1 de noviembre de 2026; incluida en el valor en aduana a efectos de IVA; exenta para regalos privados C2C). Tanto el arancel de 3 € (hasta 150 €) como la tasa UHF de 2 € **no son reembolsables** aunque devuelvas productos defectuosos.
 - **Tarifas de representación aduanera de Bulgarian Posts (IVA incluido, en vigor desde el 2 de noviembre de 2026):**
   - B2C hasta 150 € con IOSS (declaración H7): **2,70 €** (más arancel si la tienda no lo cobró en el pago).
   - B2C hasta 150 € sin IOSS (Régimen Especial, H7): **3,80 €** (más IVA y arancel).

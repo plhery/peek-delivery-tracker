@@ -3,7 +3,7 @@ title: Rastreamento DPD Suíça: status, entrega e contato
 description: Rastreie encomendas DPD na Suíça: código de 14 dígitos, status do myDPD em inglês, pontos Pickup Location, entregas não realizadas e atendimento ao cliente.
 slug: rastreamento-dpd-suica
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-31
 ---
 
 A DPD Suíça é a DPD (Schweiz) AG, sediada em Buchs ZH, transportadora da rede Geopost com mais de 1.000 DPD Pickup Locations. Rastreie uma encomenda no [myDPD](https://www.dpdgroup.com/ch/mydpd/) com o número de 14 dígitos ou cole-o na caixa acima. Ele costuma chegar por e-mail e também aparece no cartão deixado pela DPD quando não há ninguém.
@@ -64,7 +64,7 @@ Quem detém o contrato com a DPD é o remetente, portanto a DPD orienta procurar
 
 Canais listados nas páginas suíças da DPD para todo o país:
 
-- **Telefone:** 058 311 13 13, segunda a sexta das 8h às 18h, no máximo CHF 0,08 por minuto; do exterior, +41 58 311 13 13. Em 24 e 31 de dezembro de 2026, das 8h às 12h.
+- **Telefone:** 058 311 13 13, segunda a sexta das 8h às 18h, no máximo CHF 0,08 por minuto; do exterior, +41 58 311 13 13.
 - **Formulário de contato:** botão "Contact DPD" na [página de ajuda](https://www.dpd.com/ch/en/support-centre/your-request/) da DPD.
 - **E-mail:** não há endereço de e-mail para destinatários.
 - **Autoatendimento:** myDPD e aplicativo myDPD.
@@ -73,11 +73,11 @@ Canais listados nas páginas suíças da DPD para todo o país:
 
 ## Rastrear uma encomenda DPD Suíça com o Peek
 
-O [Peek](/) aceita os 14 dígitos, com ou sem caractere verificador, e consulta as transportadoras prováveis, geralmente começando pela DPD Suíça. Ela responde apenas para pacotes alocados na Suíça: você verá "DPD Switzerland está com esta encomenda." ou poderá escolhê-la em "Trocar" — obrigatório para códigos de 14 dígitos iniciados por 10, sobre os quais o Peek não consulta a DPD Suíça. Para códigos começados por 1550, consulta primeiro a DPD UK, e a DPD Suíça na mesma primeira rodada. Links de dpd.com ou dpdgroup.com com `parcelNumber=` também funcionam: caminhos iniciados por `/ch/` são lidos como DPD Suíça, e outros países como `/de/` como a DPD daquele país quando acompanhada pelo Peek.
+O [Peek](/) aceita os 14 dígitos, com ou sem caractere verificador, e consulta a DPD Suíça junto com outras transportadoras possíveis. Ela responde apenas para pacotes alocados na Suíça: você verá "DPD Switzerland está com esta encomenda." ou poderá escolhê-la em "Trocar" — obrigatório para códigos de 14 dígitos iniciados por 10, sobre os quais o Peek não consulta a DPD Suíça. Para códigos começados por 1550, consulta a DPD UK e a DPD Suíça ao mesmo tempo. Links de dpd.com ou dpdgroup.com com `parcelNumber=` também funcionam: caminhos iniciados por `/ch/` são lidos como DPD Suíça, e outros países como `/de/` como a DPD daquele país quando acompanhada pelo Peek.
 
 O campo opcional "Código postal de entrega" aceita qualquer formato nacional e é enviado à DPD e, quando necessário, a serviços de rastreamento. Sem ele, você vê uma linha por etapa e o dia previsto quando informado. Com ele, as movimentações aparecem no mapa com cidade e país, mais avisos, janela de entrega (no horário suíço), nome do remetente e peso. Se a DPD recusar o código postal, a página informa e oferece "Alterar código postal".
 
-Em Pickup Locations, o estabelecimento aparece quando a DPD o informa, e o endereço geralmente apenas com o código postal. O Peek verifica até a cada 10 minutos (até a cada 2 minutos ao sair para entrega, ou a cada 5 quando precisa abrir o rastreador no navegador) e pode notificar cada movimentação, etapas importantes ou só no dia da entrega. As verificações rápidas rodam no dia em que a DPD registra saída para entrega a partir das 6h locais (ou meia hora antes da janela horária quando informada), somente enquanto o próprio rastreador da DPD responde; por serviços de rastreamento, consulta a cada hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Não transfere para outra transportadora.
+Em Pickup Locations, o estabelecimento aparece quando a DPD o informa, e o endereço geralmente apenas com o código postal. O Peek verifica até a cada 10 minutos (até a cada 2 minutos ao sair para entrega, ou a cada 5 quando precisa abrir o rastreador no navegador) e pode notificar cada movimentação, etapas importantes ou só no dia da entrega. As verificações rápidas rodam no dia em que a DPD registra saída para entrega a partir das 6h locais (ou meia hora antes da janela horária quando informada), somente enquanto o próprio rastreador da DPD responde; por serviços de rastreamento, consulta a cada hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados. No dia da entrega, após algumas horas sem novidades, o Peek verifica com menos frequência, a não ser que haja uma janela de entrega. Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Não transfere para outra transportadora.
 
 ## Perguntas frequentes sobre o rastreamento DPD Suíça
 

@@ -3,7 +3,7 @@ title: Tracciamento Bulgarian Posts: codici PS/BG, dogana e aiuto
 description: Traccia un pacco Bulgarian Posts: codici PS e S10 BG, stati in inglese e bulgaro, giacenza 20 giorni, tariffe doganali UE, reclami e contatti.
 slug: tracciamento-bulgarian-posts
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) è l’operatore postale universale nazionale della Bulgaria, responsabile di lettere nazionali, e-package e pacchi, nonché della posta internazionale dell’Unione Postale Universale (UPU) e delle consegne corriere EMS / Bulpost. Puoi controllare una spedizione sulla [pagina di tracciamento di Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), oppure incollare il codice nel campo qui sopra.
@@ -52,7 +52,7 @@ Secondo le [Condizioni Generali di Bulgarian Posts (ОУ 2023)](https://www.bgpo
 
 Le spedizioni all’interno dell’UE non fanno dogana. Per acquisti online e regali che arrivano in Bulgaria da fuori UE, [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) e la [Commissione Europea](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) illustrano gli oneri in vigore:
 
-- **Dazio fisso e commissione di gestione UE:** un **dazio doganale fisso di 3 € per articolo** si applica agli acquisti online B2C fino a 150 € (in vigore dal 1° luglio 2026) e una **Union Handling Fee (UHF) di 2 € per singolo articolo** si applica agli acquisti online extra-UE qualunque sia il valore (in vigore dal 1° novembre 2026; inclusa nel valore doganale ai fini IVA; esente per regali privati C2C). Sia il dazio da 3 € (fino a 150 €) sia la commissione UHF da 2 € **non sono rimborsabili**, anche in caso di reso di merce difettosa.
+- **Dazio fisso e commissione di gestione UE:** un **dazio doganale fisso di 3 € per tipo di prodotto** si applica agli acquisti online B2C fino a 150 € (in vigore dal 1° luglio 2026) e una **Union Handling Fee (UHF) di 2 € per tipo di prodotto** si applica agli acquisti online extra-UE qualunque sia il valore (in vigore dal 1° novembre 2026; inclusa nel valore doganale ai fini IVA; esente per regali privati C2C). Sia il dazio da 3 € (fino a 150 €) sia la commissione UHF da 2 € **non sono rimborsabili**, anche in caso di reso di merce difettosa.
 - **Tariffe di rappresentanza doganale Bulgarian Posts (IVA inclusa, in vigore dal 2 novembre 2026):**
   - B2C fino a 150 € con IOSS (dichiarazione H7): **2,70 €** (più dazio se non riscosso dal negozio al checkout).
   - B2C fino a 150 € senza IOSS (Regime Speciale, H7): **3,80 €** (più IVA e dazio).

@@ -3,7 +3,7 @@ title: Bulgarian Posts tracking: PS and BG codes, customs, claims
 description: Track Bulgarian Posts (Български пощи) by PS or BG S10 code: status meanings, 20-day/45-day post office holds, €2.70–€20 customs fees, claims and *7678.
 slug: bulgarian-posts-tracking
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) is Bulgaria's national postal operator for domestic parcels (`PS` codes), international UPU S10 mail (`…BG`) and EMS / Bulpost deliveries. Track your item on [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package) or paste the 13-character barcode above — below you'll find English and Bulgarian status meanings (including `Второ посещение`), 20-day/45-day post office holding rules, EU customs fees and contacts (`*7678`).
@@ -52,7 +52,7 @@ Under Bulgarian Posts' [General Terms and Conditions (ОУ 2023)](https://www.bg
 
 Shipments sent inside the EU clear no customs. For online purchases and gifts arriving in Bulgaria from outside the EU, [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) and the [European Commission](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) set out the charges currently in force:
 
-- **EU fixed duty and handling fee:** a flat **€3 customs duty per article** applies to online B2C consignments worth up to €150 (in force since 1 July 2026), and a **€2 Union Handling Fee (UHF) per individual article** applies to online purchases from outside the EU regardless of value (in force since 1 November 2026; included in the customs value used for VAT; exempt for private C2C gifts). The €3 duty applies until 1 July 2028. Both the €3 duty (on B2C items up to €150) and the €2 UHF are **non-refundable** even if you return defective goods.
+- **EU fixed duty and handling fee:** a flat **€3 customs duty per kind of product** applies to online B2C consignments worth up to €150 (in force since 1 July 2026), and a **€2 Union Handling Fee (UHF) per kind of product** applies to online purchases from outside the EU regardless of value (in force since 1 November 2026; included in the customs value used for VAT; exempt for private C2C gifts). The €3 duty applies until 1 July 2028. Both the €3 duty (on B2C items up to €150) and the €2 UHF are **non-refundable** even if you return defective goods.
 - **Bulgarian Posts customs representation fees (VAT included, effective 2 November 2026):**
   - B2C up to €150 with IOSS (H7 declaration): **€2.70** (plus customs duty if the shop did not collect it at checkout).
   - B2C up to €150 without IOSS (Special Arrangement, H7): **€3.80** (plus VAT and customs duty).

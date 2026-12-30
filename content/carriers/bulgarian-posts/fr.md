@@ -3,7 +3,7 @@ title: Suivi Bulgarian Posts : codes PS et BG, douane et aide
 description: Suis un colis Bulgarian Posts : codes PS et S10 BG, statuts anglais et bulgares, garde 20 jours, frais douaniers UE, réclamations et contacts.
 slug: suivi-bulgarian-posts
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) est l’opérateur postal universel national de la Bulgarie, qui gère le courrier intérieur, les e-paquets et les colis ainsi que les envois internationaux de l’Union postale universelle (UPU) et les livraisons express EMS / Bulpost. Tu peux suivre un envoi sur [la page de suivi de Bulgarian Posts](https://www.bgpost.bg/en/postal-services/track-package), ou coller le numéro de suivi dans le champ ci-dessus.
@@ -52,7 +52,7 @@ Selon les [Conditions générales de Bulgarian Posts (ОУ 2023)](https://www.bg
 
 Les envois circulant à l’intérieur de l’UE ne passent pas en douane. Pour les achats en ligne et cadeaux arrivant en Bulgarie depuis un pays hors UE, [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs) et la [Commission européenne](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) précisent les frais en vigueur :
 
-- **Droit fixe et taxe de traitement UE :** un droit de douane forfaitaire de **3 € par article** s’applique aux achats B2C en ligne d’une valeur jusqu’à 150 € (en vigueur depuis le 1er juillet 2026), et une **taxe de traitement de l’Union (UHF) de 2 € par article individuel** s’applique aux achats en ligne hors UE quelle que soit la valeur (en vigueur depuis le 1er novembre 2026 ; incluse dans la valeur en douane pour le calcul de la TVA ; exonérée pour les cadeaux privés C2C). Le droit de 3 € (jusqu’à 150 €) comme la taxe UHF de 2 € sont **non remboursables** même en cas de retour d’article défectueux.
+- **Droit fixe et taxe de traitement UE :** un droit de douane forfaitaire de **3 € par type de produit** s’applique aux achats B2C en ligne d’une valeur jusqu’à 150 € (en vigueur depuis le 1er juillet 2026), et une **taxe de traitement de l’Union (UHF) de 2 € par type de produit** s’applique aux achats en ligne hors UE quelle que soit la valeur (en vigueur depuis le 1er novembre 2026 ; incluse dans la valeur en douane pour le calcul de la TVA ; exonérée pour les cadeaux privés C2C). Le droit de 3 € (jusqu’à 150 €) comme la taxe UHF de 2 € sont **non remboursables** même en cas de retour d’article défectueux.
 - **Frais de représentation douanière de Bulgarian Posts (TVA incluse, en vigueur depuis le 2 novembre 2026) :**
   - B2C jusqu’à 150 € avec IOSS (déclaration H7) : **2,70 €** (plus droits de douane si la boutique ne les a pas perçus au paiement).
   - B2C jusqu’à 150 € sans IOSS (régime spécial, H7) : **3,80 €** (plus TVA et droits de douane).

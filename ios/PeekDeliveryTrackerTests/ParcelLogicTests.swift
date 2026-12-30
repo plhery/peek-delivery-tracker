@@ -8505,7 +8505,7 @@ extension SessionIsolationTests {
             complete(.success((200, Data(#"{"ok":true,"testSent":false}"#.utf8))))
         }
         try await authorize(session, id: owner)
-        let store = store(session, transport)
+        let store = accountOnlyStore(session, transport, configuration)
         SessionTestURLProtocol.handler = answer
         await store.forwardNativePushToken("synthetic-token", language: .en)
 

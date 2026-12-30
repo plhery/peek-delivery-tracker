@@ -102,7 +102,7 @@ const ADDRESS = /[^\s<>()@“”"]{1,64}@[^\s<>()@“”"]{1,255}/g;
 /** Hosts Gmail's confirmation link may lead to: a link to anywhere else is never shown. */
 const GMAIL_CONFIRMATION_HOSTS = new Set(['mail-settings.google.com', 'mail.google.com', 'isolated.mail.google.com']);
 /** Subject prefixes a mail app puts on a message forwarded by hand, in the languages Peek speaks and a few more. */
-const FORWARDED_SUBJECT = /^\s*(?:fwd?|fw|tr|wg|rv|enc|i|vs|doorst|pd|пер|переслать|转发|轉寄)\s*:/i;
+const FORWARDED_SUBJECT = /^\s*(?:fwd?|fw|tr|wg|rv|enc|i|vs|vb|vl|doorst|pd|пер|переслать|转发|轉寄)\s*:/i;
 /** The marks before a subject, a forward's or a reply's in any language ("Fwd:", "VB:", "Re: Fwd:"). */
 const SUBJECT_MARKS = /^(?:\s*\p{L}{1,12}\s*[:：])+/u;
 /** What a mail app writes for a subject left empty, in the languages Peek speaks and a few more. */

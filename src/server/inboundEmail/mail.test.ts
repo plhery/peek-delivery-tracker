@@ -100,6 +100,8 @@ describe('reading a forwarded shipping email', () => {
     ['Apple Mail', 'Fwd: Shipped', 'Begin forwarded message:\n\nFrom: "Example Shop" <orders@example-shop.com>\nSubject: Shipped'],
     ['Outlook in French', 'TR: Expédié', '________________________________\nDe : Example Shop <orders@example-shop.com>\nEnvoyé : lundi'],
     ['Outlook in German', 'WG: Versendet', 'Von: Example Shop [mailto:orders@example-shop.com]\nGesendet: Montag'],
+    ['Outlook in Swedish', 'VB: Skickat', '________________________________\nFrån: Example Shop <orders@example-shop.com>\nSkickat: måndag 2 november 2026 10:00\nTill: alex@example.com <alex@example.com>\nÄmne: Skickat'],
+    ['Outlook in Finnish', 'VL: Lähetetty', '________________________________\nLähettäjä: Example Shop <orders@example-shop.com>\nLähetetty: maanantai 2. marraskuuta 2026 10.00\nVastaanottaja: alex@example.com <alex@example.com>\nAihe: Lähetetty'],
   ])('labels a message forwarded by hand in %s with the shop that wrote it', async (_, subject, block) => {
     const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `See below\n\n${block}\n\nTracking: ${UPS}`));
     expect(mail.sender).toBe('Example Shop');

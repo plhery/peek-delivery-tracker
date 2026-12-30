@@ -173306,7 +173306,7 @@
                     }
                   },
                   "postcode_refused": {
-                    "description": "The parcel's own carrier refused the delivery postcode stored for it on its last answer: it asked for it again, or found no parcel with it while the parcel was moving. Mondial Relay, GLS Spain and Paack answer a wrong postcode as an unknown number: said of them too when they have found nothing two days after the parcel was added. Gone once that carrier answers.",
+                    "description": "The parcel's own carrier refused the delivery postcode stored for it on its last answer: it asked for it again, or found no parcel with it while the parcel was moving, or still none hours later with one Peek gave it. Mondial Relay, GLS Spain and Paack answer a wrong postcode as an unknown number: said of them too when they have found nothing two days after the parcel was added. Gone once that carrier answers.",
                     "type": "object",
                     "additionalProperties": false,
                     "required": [

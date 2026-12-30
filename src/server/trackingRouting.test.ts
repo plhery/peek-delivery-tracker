@@ -2644,6 +2644,78 @@ describe('persistent tracking routing', () => {
         else expect(routing).not.toHaveProperty('postcode_refused');
       }
     });
+    it('tells the owner before the first scan when the filed carrier keeps finding nothing with a postcode Peek gave it', async () => {
+      const given = { carrier: 'mondial-relay', postcode: '75001' };
+      const waiting = (routing: JsonObject, values: JsonObject = {}) => parcel({ carrier: 'mondial-relay', tracking_number: '40283715',
+        dpd_postcode: '75001', current_stage: 'pending', last_synced_at: '2026-09-10T08:00:00Z',
+        carrier_data: { account_postcode: true, routing: { version: 1, configured_carrier: 'mondial-relay', ...routing } }, ...values });
+      const missed = async (at: string, stored: JsonObject, error: Error = new NotFoundError('Mondial Relay', 'No parcel')) => {
+        const asked = setup(new Date(at));
+        asked.direct.mockRejectedValue(error);
+        asked.universal.mockRejectedValue(new NoHistoryError('Ship24'));
+        const value = await asked.router.fetch(stored, false).catch((deferred: RoutingDeferred) => deferred);
+        expect(asked.direct).toHaveBeenCalled();
+        return (value instanceof RoutingDeferred ? value.routing : value.result.routing) as JsonObject;
+      };
+      const first = await missed('2026-09-10T09:00:00Z', waiting({ given_postcode: given }, { last_synced_at: null }));
+      expect(first).toMatchObject({ given_postcode: { ...given, missed_at: '2026-09-10T09:00:00.000Z' } });
+      expect(first).not.toHaveProperty('postcode_refused');
+      // It may not know the parcel yet: a miss some hours after the first tells its owner.
+      const again = (routing: JsonObject) => waiting({ ...routing, failures: {} });
+      const soon = await missed('2026-09-10T12:00:00Z', again(first));
+      expect(soon).toMatchObject({ given_postcode: { missed_at: '2026-09-10T09:00:00.000Z' } });
+      expect(soon).not.toHaveProperty('postcode_refused');
+      const later = await missed('2026-09-10T15:00:00Z', again(soon));
+      expect(later).toMatchObject({ postcode_refused: { carrier: 'mondial-relay' }, given_postcode: { missed_at: '2026-09-10T09:00:00.000Z' } });
+      // One it says is wrong, or misses once the parcel moves, is refused as one the owner typed is.
+      const wrong = await missed('2026-09-10T12:00:00Z', again(first), new InputRequiredError('Mondial Relay', 'postcode'));
+      expect(wrong).toMatchObject({ postcode_refused: { carrier: 'mondial-relay' } });
+      expect(wrong).not.toHaveProperty('given_postcode');
+      expect(await missed('2026-09-10T20:00:00Z', again(wrong))).toMatchObject({ postcode_refused: { carrier: 'mondial-relay' } });
+      // A tracker that says it finds none is a miss too; one that lists the parcel without scans found it.
+      expect(await missed('2026-09-10T15:00:00Z', again(first), new IndeterminateError('Mondial Relay', 'No parcel', { reason: 'portal_not_found' })))
+        .toMatchObject({ postcode_refused: { carrier: 'mondial-relay' } });
+      // So did one whose answer says nothing Peek can read.
+      const empty: CarrierResult = { status: 'pending', status_text: '', events: [] };
+      for (const from of [first, later]) {
+        const listed = await missed('2026-09-10T18:00:00Z', again(from), new NoHistoryError('Mondial Relay', 'Listed without scans', { reason: 'listed' }));
+        const unread = setup(new Date('2026-09-10T18:00:00Z'));
+        unread.direct.mockResolvedValue({ ...directValue('mondial-relay'), result: empty });
+        unread.universal.mockRejectedValue(new NoHistoryError('Ship24'));
+        const value = await unread.router.fetch(again(from), false).catch((deferred: RoutingDeferred) => deferred);
+        for (const routing of [listed, value instanceof RoutingDeferred ? value.routing : value.result.routing as JsonObject]) {
+          expect(routing.given_postcode).toEqual(given);
+          expect(routing).not.toHaveProperty('postcode_refused');
+        }
+      }
+      // Its answer ends both: the postcode is the parcel's, whatever it misses afterwards.
+      const found = setup(new Date('2026-09-10T16:00:00Z'));
+      found.direct.mockResolvedValue(directValue('mondial-relay'));
+      const answered = (await found.router.fetch(again(later), false)).result.routing as JsonObject;
+      expect(answered).not.toHaveProperty('postcode_refused');
+      expect(answered).not.toHaveProperty('given_postcode');
+      // So does a label beside which a provider's scans are served, as in the checks before.
+      fixedPlan('Ship24');
+      const beside = setup(new Date('2026-09-14T16:00:00Z'));
+      const label = { time: '2026-09-10T10:00:00Z', stage: 'registered' as const, description: 'En préparation' };
+      beside.direct.mockResolvedValue({ ...directValue('mondial-relay'),
+        result: { status: 'pending', current_stage: 'registered', last_update: label.time, events: [label] } });
+      const moved = history('2026-09-14T11:00:00Z');
+      beside.universal.mockResolvedValue({ ...moved, events: [...moved.events!, label] });
+      const served = await beside.router.fetch(again({ ...later, label_rounds: { empty: 0, served: 'Ship24' } }), false);
+      expect(served.result.tracking_provider).toBe('Ship24');
+      expect(served.result.routing).not.toHaveProperty('postcode_refused');
+      expect(served.result.routing).not.toHaveProperty('given_postcode');
+      // A postcode its owner typed in its place, the same one saved again, or one typed for the parcel itself waits for
+      // the parcel's first scan.
+      for (const saved of ['69001', '75001']) {
+        const typed = await missed('2026-09-10T18:00:00Z', { ...again(later), dpd_postcode: saved, last_synced_at: null });
+        expect(typed).not.toHaveProperty('given_postcode');
+        expect(typed).not.toHaveProperty('postcode_refused');
+      }
+      const own = await missed('2026-09-10T18:00:00Z', waiting({ failures: { 'mondial-relay': { count: 5, kind: 'not_found', retry_at: '2026-09-10T17:00:00Z' } } }));
+      expect(own).not.toHaveProperty('postcode_refused');
+    });
     it('tells the owner when the filed carrier refuses the phone digits stored for it, until it answers', async () => {
       const filed = parcel({ carrier: 'j-and-t-cn', tracking_number: 'JT0000000000001', phone_digits: '1234', last_synced_at: '2026-09-10T13:10:00Z' });
       const mismatch = () => new InputRequiredError('J&T Express China', 'phoneDigits', 'J&T Express China shows this waybill for other digits',

@@ -242,6 +242,12 @@ export interface RoutingState extends JsonObject {
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
   postcode_refused?: { carrier: string };
+  /**
+   * The postcode Peek gave the parcel itself for its carrier (accountPostcode.ts), until that carrier answers with it or
+   * refuses it, or its owner saves another, or the same one after a miss; and when the carrier first found no parcel
+   * with it before the parcel's first scan (`missed_at`).
+   */
+  given_postcode?: { carrier: string; postcode: string; missed_at?: string };
   /** The filed carrier refused the phone digits stored for it, until it answers. */
   phone_digits_refused?: { carrier: string };
   /** A carrier the number of a parcel filed under no carrier points to, which needs the user's input before it can be asked (suggestedInput). */
@@ -527,6 +533,8 @@ export function clearConfirmation(routing: JsonObject): void {
   delete routing.confirmed_tracking_url; delete routing.confirmed_postcode;
 }
 
+/** How long after a carrier first found no parcel with a postcode Peek gave it, before the first scan, a miss tells the owner. */
+const GIVEN_POSTCODE_MISS_MS = 6 * HOUR;
 /** How recent the last successful check is while it still stands for the parcel's progress, around the clock. */
 export const FRESHNESS_WINDOW_MS = HOUR;
 /** How old the last answer is when a parcel's first missed check brings its next check forward (`early_recheck`). */
@@ -1432,6 +1440,8 @@ export class TrackingRouter {
     const postcode = String(parcel.dpd_postcode ?? '').trim();
     // The owner changing the postcode clears the parcel's last check: the refusal was of the old one.
     if (state.postcode_refused?.carrier !== declared || !postcode || parcel.last_synced_at == null) delete state.postcode_refused;
+    if (state.given_postcode?.carrier !== declared || state.given_postcode.postcode !== postcode
+      || parcel.last_synced_at == null && state.given_postcode.missed_at) delete state.given_postcode;
     // And so for the phone digits.
     if (state.phone_digits_refused?.carrier !== declared || !parcelPhoneDigits(parcel, declared) || parcel.last_synced_at == null) {
       delete state.phone_digits_refused;
@@ -1735,12 +1745,26 @@ export class TrackingRouter {
       // with it while the parcel is moving (PostNL's domestic tracker answers a wrong postcode as an unknown
       // barcode). A carrier that finds the parcel by its number alone and only shows more with the postcode
       // (DPD) has lost the number, not refused the postcode. The owner is told, as DPD's own flag tells them.
+      // Before the first scan it may only not know the parcel yet. A postcode Peek gave itself may be another
+      // address's all the same, and nobody typed it for this parcel: its owner is told once it finds no parcel with it
+      // again GIVEN_POSTCODE_MISS_MS after the first time. One it lists without scans, it does not say it is `unknown`.
       const postcodeAsked = filedAnswered && postcode ? postcodeInputs(provider, number) : [];
-      if (postcodeAsked.length > 0 && !passing
-        && (kind === 'input_required' || kind === 'invalid_input'
-          || ((kind === 'not_found' || kind === 'no_history') && !postcodeAsked.some((rule) => 'showsMore' in rule && rule.showsMore === true)
-            && !['pending', 'registered'].includes(String(parcel.current_stage ?? 'pending'))))) {
-        state.postcode_refused = { carrier: provider };
+      if (postcodeAsked.length > 0 && !passing) {
+        const given = state.given_postcode;
+        const unknown = carrierErrorKind(error) === 'not_found' || carrierErrorReason(error) === 'portal_not_found';
+        const missed = (kind === 'not_found' || kind === 'no_history')
+          && !postcodeAsked.some((rule) => 'showsMore' in rule && rule.showsMore === true);
+        if (kind === 'input_required' || kind === 'invalid_input'
+          || missed && !['pending', 'registered'].includes(String(parcel.current_stage ?? 'pending'))) {
+          state.postcode_refused = { carrier: provider };
+          delete state.given_postcode;
+        } else if (missed && given?.missed_at && !unknown) {
+          delete given.missed_at;
+          delete state.postcode_refused;
+        } else if (missed && given && unknown) {
+          given.missed_at ??= now().toISOString();
+          if (now().getTime() - millis(given.missed_at) >= GIVEN_POSTCODE_MISS_MS) state.postcode_refused = { carrier: provider };
+        }
       }
       // Or it says that the phone digits stored for it are not the parcel's (J&T China and Mexico), or finds nothing
       // with them (JD): its owner is told in the same way. One that only asks for digits refused none.
@@ -1818,6 +1842,7 @@ export class TrackingRouter {
       if (directCarrier(provider)) delete state.input_needed;
       if (provider === declared) {
         delete state.postcode_refused;
+        delete state.given_postcode;
         delete state.phone_digits_refused;
       }
       if (!withoutProgress) delete state.provider_input_needed;
@@ -2164,9 +2189,12 @@ export class TrackingRouter {
         }
         keepAnswer(value.sourceCarrierId, value.result);
         // The parcel's own carrier refused the postcode and gave the status it shows anyone (GLS): its owner is told,
-        // whichever source's scans this check keeps.
-        if (carrier === declared && value.sourceCarrierId === carrier && postcode && value.result.summary_only === true
-          && value.result.dpd_postcode_verified === false) state.postcode_refused = { carrier };
+        // whichever source's scans this check keeps. Any other answer of its own ends a refusal.
+        if (carrier === declared && value.sourceCarrierId === carrier) {
+          delete state.postcode_refused;
+          delete state.given_postcode;
+          if (postcode && value.result.summary_only === true && value.result.dpd_postcode_verified === false) state.postcode_refused = { carrier };
+        }
         // Estimate fields the adapter does not read yet that this answer fills: the review keeps
         // the number, so a capture of the reply can teach the adapter their shape, and each scalar
         // value, so a countdown filled only in the last minutes before delivery can be learnt.

@@ -6781,6 +6781,11 @@ describe('TrackingSyncService', () => {
       .resolves.toEqual([]);
     await expect(check('2026-09-09T12:00:00Z', [routed({ ...refused, last_synced_at: null }, { ...refusal, ...unanswered })]))
       .resolves.toEqual(['refused']);
+    // One Peek gave, which the carrier only finds no parcel with yet, can still be right: it is asked as before.
+    const given_postcode = { carrier: 'dhl', postcode: '8001' };
+    await expect(check('2026-09-09T12:00:00Z', [routed(refused, { ...refusal, ...unanswered, given_postcode: { ...given_postcode, missed_at: '2026-09-08T12:00:00Z' } })]))
+      .resolves.toEqual(['refused']);
+    await expect(check('2026-09-09T12:00:00Z', [routed(refused, { ...refusal, ...unanswered, given_postcode })])).resolves.toEqual([]);
     await expect(check('2026-09-09T12:00:00Z', [owned('link', {}, { carrier: 'dhl', field: 'trackingUrl' })])).resolves.toEqual(['link']);
     // So it goes while a provider waits for the postcode: one that never answers is not asked hourly for days.
     const asked = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode' } };

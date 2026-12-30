@@ -199,6 +199,58 @@ describe('account postcode', () => {
       { carrier: 'gls-de', dpd_postcode: '10115' },
     ])).toMatchObject({ dpd_postcode: '8001' });
   });
+
+  it('gives none of several to a carrier that does not say when one is wrong, but the one saved in Settings', () => {
+    const asked = (carrier: string, number: string) => parcel({ carrier, tracking_number: number, current_stage: 'pending',
+      carrier_data: { routing: { version: 1, input_needed: { carrier, field: 'dpdPostcode' } } } });
+    // Mondial Relay finds no parcel with a wrong postcode. The one it is given is noted.
+    const relay = asked('mondial-relay', '40283715');
+    const france = (postcode: string, more: JsonObject = {}) => ({ carrier: 'mondial-relay', dpd_postcode: postcode, ...more });
+    const others = [{ carrier: 'dpd', dpd_postcode: '8000' }, { carrier: 'gls-de', dpd_postcode: '10115' }];
+    expect(askedPostcodeWrite(relay, [...others, france('75001'), france('75001')])).toMatchObject({ dpd_postcode: '75001',
+      carrier_data: { account_postcode: true, routing: { given_postcode: { carrier: 'mondial-relay', postcode: '75001' } } } });
+    expect(askedPostcodeWrite(relay, [france('75001'), france('69001')])).toBeNull();
+    // One it refused was given it all the same: it may only not have known that parcel yet.
+    expect(askedPostcodeWrite(relay, [france('75001'), france('69001', { postcode_refused: { carrier: 'mondial-relay' } })])).toBeNull();
+    const settings = { settings: true, dpd_postcode: '13001', postcode_country: 'FR' };
+    expect(askedPostcodeWrite(relay, [settings, france('75001'), france('69001')])).toMatchObject({ dpd_postcode: '13001',
+      carrier_data: { routing: { given_postcode: { postcode: '13001' } } } });
+    // GLS Germany says so: it is given the last one, as before, and nothing is noted.
+    const german = askedPostcodeWrite(asked('gls-de', '123459999981'), [{ carrier: 'gls-de', dpd_postcode: '10115' }, { carrier: 'gls-de', dpd_postcode: '20095' }]);
+    expect(german).toMatchObject({ dpd_postcode: '10115' });
+    expect((german!.carrier_data as JsonObject).routing).not.toHaveProperty('given_postcode');
+  });
+
+  it('leaves out a postcode that cannot be from the country stored with it', () => {
+    const stored = (postcode: string, country: string, carrier = 'spring-gds') => (
+      { carrier, dpd_postcode: postcode, postcode_country: { postcode, country } });
+    const number = '3SABCD000000001';
+    // Four digits are no German postcode: its field had started on Germany.
+    expect(accountPostcodeFor('spring-gds', number, [stored('0150', 'DE')])).toBeNull();
+    expect(accountPostcodeFor('dpd', '06080000000001', [stored('0150', 'DE')])).toBeNull();
+    expect(accountPostcodeFor('spring-gds', number, [stored('0150', 'DE'), stored('0150', 'NO')])).toEqual({ postcode: '0150', country: 'NO' });
+    // PostNL's own without a country is Dutch.
+    expect(accountPostcodeFor('spring-gds', number, [{ carrier: 'spring-gds', dpd_postcode: '10115' }])).toBeNull();
+    expect(accountPostcodeFor('spring-gds', number, [{ carrier: 'spring-gds', dpd_postcode: '1011' }])).toEqual({ postcode: '1011', country: null });
+    // Heppner reads the postcode alone, French or Swiss, and Paack a Spanish or Portuguese one: each is given its own
+    // again, and PostNL only the one whose form names its country.
+    expect(accountPostcodeFor('heppner', '40283715', [{ carrier: 'heppner', dpd_postcode: '8000' }])).toMatchObject({ postcode: '8000' });
+    expect(accountPostcodeFor('spring-gds', number, [{ carrier: 'heppner', dpd_postcode: '8000' }])).toBeNull();
+    expect(accountPostcodeFor('spring-gds', number, [{ carrier: 'paack', dpd_postcode: '1000-001' }])).toEqual({ postcode: '1000-001', country: 'PT' });
+  });
+
+  it('leaves out the postcode of a parcel that goes to another country', () => {
+    const to = (country: string | null) => parcel(country ? { carrier_data: { destination_country: country } } : {});
+    const given = [{ carrier: 'dpd', dpd_postcode: '8000', destination_country: 'CH' }, { carrier: 'dpd', dpd_postcode: '1010', destination_country: 'AT' }];
+    expect(accountPostcodeWrite(to('CH'), given)).toMatchObject({ dpd_postcode: '8000' });
+    expect(accountPostcodeWrite(to('AT'), given)).toMatchObject({ dpd_postcode: '1010' });
+    expect(accountPostcodeWrite(to('DE'), given)).toBeNull();
+    // Either country unknown, nothing speaks against it.
+    expect(accountPostcodeWrite(to(null), given)).toMatchObject({ dpd_postcode: '8000' });
+    expect(accountPostcodeWrite(to('DE'), [{ carrier: 'dpd', dpd_postcode: '8000', destination_country: null }])).toMatchObject({ dpd_postcode: '8000' });
+    // The one saved in Settings is no parcel's.
+    expect(accountPostcodeWrite(to('DE'), [{ settings: true, dpd_postcode: '8001', postcode_country: 'CH' }, ...given])).toMatchObject({ dpd_postcode: '8001' });
+  });
 });
 
 describe('postcode that names where a parcel waits', () => {

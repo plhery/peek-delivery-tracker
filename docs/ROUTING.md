@@ -708,7 +708,7 @@ today (below): carriers and providers scan parcels across every time zone.
 | Followed without an account, no link opened for an hour and no alert on | every 6 h; opening a link queues a check at once |
 | Without an account, filed under no carrier or one with no adapter of its own, added in the last 30 days, no link opened for a day and no alert on, once a carrier or provider answered for its number | every 6 h |
 | Without an account, filed under no carrier or one with no adapter of its own, newest scan over 14 days old, no link opened for an hour and no alert on | daily; opening a link queues a check at once |
-| A carrier waits for the delivery postcode (`routing.input_needed`): one that knows the number, whether the parcel is filed under it yet or not, or its own; or its own refuses the one stored (`routing.postcode_refused`); or a provider asks for it (`routing.provider_input_needed`); and nothing has answered for the parcel for a day since it was added | daily; adding or changing the postcode checks it at once |
+| A carrier waits for the delivery postcode (`routing.input_needed`): one that knows the number, whether the parcel is filed under it yet or not, or its own; or its own refuses the one stored (`routing.postcode_refused`), unless it only finds no parcel yet with one Peek gave it; or a provider asks for it (`routing.provider_input_needed`); and nothing has answered for the parcel for a day since it was added | daily; adding or changing the postcode checks it at once |
 | Its own carrier, which answered for its number, says at its last check that it holds no such parcel, nothing else answering either, 7 days or more after its newest scan: carriers drop a parcel some days after it stops moving, as SEUR does for one left at its pickup point (`droppedByCarrier`) | daily around the clock; opening a link checks it at its own cadence; manual refresh still allowed. Such a check's refresh sample is healthy, `not_found`, as the carrier's own not-found is: it got its answer. Within the week, the carrier fails the refresh |
 | Number no carrier or provider has seen (no carrier identified, no history, no input asked), or whose own carrier has not known or shown it for two days (`carrier:number_unknown`, `carrier:tracking_withheld`) | hourly for 6 h after it was added, then every 6 h, daily after 48 h, weekly after 7 days, around the clock; manual refresh still allowed. An account's parcel, with its rechecks on, as in production: 1, 3 and 7 days after it was added, then no more after 14 days (below). An account's parcel whose number points to a carrier (`routing.likely_carrier`, Carrier recognition, below): hourly, as a parcel waiting for its carrier's first scan, for 30 days after it was added |
 | Archived, with a new event in the last 30 days (from when it was added), and no alert on a link shared with someone | daily around the clock; manual refresh still allowed |
@@ -1172,7 +1172,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   A postcode stored for it that it refuses, asking for it again or finding it invalid, or
   finding no parcel with it while the parcel is past its label, or answering with only the status it
   shows anyone (GLS), is flagged to the owner as DPD's own refusal is, until the carrier answers or
-  the owner changes the postcode (`routing.postcode_refused`). Phone digits stored for it that it says are not the
+  the owner changes the postcode (`routing.postcode_refused`). Up to its label, a parcel the carrier finds
+  nothing for may only not be known yet: a postcode the owner typed is not flagged then, and one Peek gave it
+  (`routing.given_postcode`, below) is once a miss comes 6 h or more after the first (`missed_at`), without its
+  checks slowing down. One the carrier lists without scans, or answered for once, is no miss. Phone digits stored for it that it says are not the
   parcel's are flagged in the same way (`routing.phone_digits_refused`).
   Its first refusal in a row of the postcode it answered with for the number is a passing one: it is
   asked again in 15 minutes and nothing is flagged. A second in a row is flagged.
@@ -1255,6 +1258,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   the database when the postcode is emptied under the same carrier and number). The next check
   asks the carrier with it as with one the owner typed. With none to
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
+  A parcel whose carrier asks for the postcode (`routing.input_needed`) is filed under it in the same way, with the
+  one saved in Settings or the last one given that same carrier. One that finds a parcel only with its postcode
+  (no `showsMore`) may answer a wrong one as an unknown number, as Mondial Relay does: it is given none once its owner
+  gave it several, only the one saved in Settings. A postcode an earlier parcel was given is left out when it cannot be from the country stored with it (four
+  digits from Germany), and when that parcel goes to another country than this one.
   DHL shows more with it only while a parcel waits: the name and address of its branch or Packstation (the catalog's
   `pickupInput`). Such a parcel, waiting without a pickup point, is given one the same way, of those from Germany, and
   its page asks for one when there is none ([`pickupPostcode.ts`](../src/lib/pickupPostcode.ts)). One that DHL handed

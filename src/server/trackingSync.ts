@@ -107,7 +107,7 @@ import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, ty
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
   accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, devicePostcodes, HANDOFF_POSTCODE,
-  postcodeGiver, refusedPostcodeWrite, settingsPostcodeChosen, waitsAtUnnamedPlace, waitsForPickupPostcode,
+  parcelDestination, postcodeGiver, refusedPostcodeWrite, settingsPostcodeChosen, waitsAtUnnamedPlace, waitsForPickupPostcode,
   handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
   type FittingPostcode, type HandoffPostcodeMark,
 } from './accountPostcode';
@@ -1645,7 +1645,8 @@ function standsStill(parcel: JsonObject, now: Date): boolean {
 /**
  * A carrier asks for the delivery postcode (`routing.input_needed`): one that knows the number,
  * whether the parcel is filed under it yet or not, or the parcel's own while the parcel has none; or
- * the parcel's own refuses the one stored (`routing.postcode_refused`); or a provider asks for it
+ * the parcel's own refuses the one stored (`routing.postcode_refused`), unless it only finds no parcel yet with one
+ * Peek gave it (`given_postcode.missed_at`), which can still be right; or a provider asks for it
  * (`routing.provider_input_needed`, which a check keeps only while the parcel holds no postcode or the one it refused).
  * It counts only once no source has answered for the parcel for POSTCODE_UNANSWERED_MS since it was added, as a
  * provider may track it without one.
@@ -1656,7 +1657,7 @@ function waitsForPostcode(parcel: JsonObject, now: Date): boolean {
   const neededBy = isRecord(needed) && needed.field === 'dpdPostcode' && typeof needed.carrier === 'string' ? needed.carrier : null;
   const postcode = typeof parcel.dpd_postcode === 'string' && parcel.dpd_postcode.trim() !== '';
   const waits = (neededBy !== null && neededBy !== parcel.carrier)
-    || (postcode ? routing.postcode_refused?.carrier === parcel.carrier : neededBy === parcel.carrier)
+    || (postcode ? routing.postcode_refused?.carrier === parcel.carrier && !routing.given_postcode?.missed_at : neededBy === parcel.carrier)
     || routing.provider_input_needed?.field === 'dpdPostcode';
   const answered = Math.max(Date.parse(String(routing.last_success_at ?? '')) || 0, Date.parse(String(parcel.created_at ?? '')) || 0);
   return waits && !(now.getTime() - answered < POSTCODE_UNANSWERED_MS);
@@ -5531,7 +5532,7 @@ export class TrackingSyncService {
     let chosen = mark?.found && !cleared ? { postcode: mark.postcode, country: mark.country } : null;
     if (!chosen && !cleared) {
       try {
-        chosen = accountPostcodeFor(partner, number, await this.client.accountPostcodes(String(parcel.user_id)));
+        chosen = accountPostcodeFor(partner, number, await this.client.accountPostcodes(String(parcel.user_id)), parcelDestination(parcel));
       } catch (error) {
         captureOperationalError(error, { component: 'tracking', operation: 'handoff_postcode', carrier: partner });
         return null;

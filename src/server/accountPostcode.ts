@@ -1,7 +1,9 @@
 import 'server-only';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import { carrierInfo, carrierRequirements, isCatalogCarrier, normalizeTrackingNumber, pickupPostcodeField, requirementSatisfied } from '../lib/carriers';
-import { givenPostcodeCountry, namedPostcodeGoesTo, readsPostcodeCountry, storedPostcodeCountry } from '../lib/postcodeCountry';
+import {
+  givenPostcodeCountry, mayReadPostcodeCountry, namedPostcodeGoesTo, postcodeFormCountry, postcodeMayBeFrom, readsPostcodeCountry, storedPostcodeCountry,
+} from '../lib/postcodeCountry';
 import { stepOutcome } from './metrics';
 import { withPostcodeCountry } from './postcodeCountry';
 import type { CarrierId } from '../types';
@@ -23,6 +25,13 @@ import { packageCarrierValues } from './validation';
  * `input_needed`: GLS Germany's), is filed under that carrier with the postcode its owner last gave that same carrier, as
  * their answer to the ask would file it, when it is filed under no carrier or under that one and holds no postcode, link
  * or phone digits. Only that carrier's: a postcode given another may be another address. Given once and kept as above.
+ * A carrier that finds a parcel only with its postcode (no `showsMore`) may answer a wrong one as a number it does not
+ * know (Mondial Relay). It is given none once the owner gave it several, as the last one may be another address's, and
+ * the one it is given is noted (`routing.given_postcode`): when it still finds no parcel with it hours later, the parcel
+ * page says so (trackingRouting.ts).
+ *
+ * Whatever the carrier, a postcode their parcels were given is left out when it cannot be from the country stored with
+ * it, and when its parcel goes to another country than this one, where both are known.
  *
  * The delivery postcode the owner saved in Settings comes first in both, for any carrier that takes it: it is the
  * address they named. The postcodes their parcels were given come after it.
@@ -135,9 +144,11 @@ function fitting(carrier: string, number: string, postcode: string, country: str
  * carrier, otherwise the latest this carrier takes, as the Add sheet offers it (src/lib/postcodeMemory.ts). A postcode a
  * carrier refused is left out. Each is checked as from the country it was given from (`givenPostcodeCountry`; the one
  * saved in Settings, from its own, which the carrier must serve: `namedPostcodeGoesTo`); a carrier whose lookup reads the
- * country takes none whose country is not known.
+ * country takes none whose country is not known. One that cannot be from the country it was given with is left out, and
+ * so is one of a parcel to another country than `destination`, where this parcel goes, when both are known.
  */
-export function accountPostcodeFor(carrier: string, number: string, given: readonly JsonObject[]): FittingPostcode | null {
+export function accountPostcodeFor(carrier: string, number: string, given: readonly JsonObject[],
+  destination: string | null = null): FittingPostcode | null {
   const saved = given.find(savedInSettings);
   const postcode = typeof saved?.dpd_postcode === 'string' ? saved.dpd_postcode : '';
   const country = typeof saved?.postcode_country === 'string' ? saved.postcode_country : null;
@@ -151,7 +162,14 @@ export function accountPostcodeFor(carrier: string, number: string, given: reado
     const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
     const refused = row.dpd_postcode_verified === false || (isRecord(row.postcode_refused) && row.postcode_refused.carrier === from);
     if (!postcode || refused || !isCatalogCarrier(from)) return [];
-    const country = givenPostcodeCountry(from, storedPostcodeCountry({ postcode_country: row.postcode_country }, postcode));
+    if (destination && typeof row.destination_country === 'string' && row.destination_country !== destination) return [];
+    const named = storedPostcodeCountry({ postcode_country: row.postcode_country }, postcode);
+    let country = givenPostcodeCountry(from, named);
+    if (country && !postcodeMayBeFrom(postcode, country)) {
+      if (named || mayReadPostcodeCountry(from)) return [];
+      // Its carrier reads the postcode alone and serves other countries than its home (Paack: Portugal).
+      country = postcodeFormCountry(postcode);
+    }
     if (!country && readsCountry) return [];
     // An account's parcels often repeat one address: each is checked once, at its newest.
     const key = JSON.stringify([from, postcode, country]);
@@ -162,6 +180,18 @@ export function accountPostcodeFor(carrier: string, number: string, given: reado
   });
   const chosen = fits.find(({ from }) => from === carrier) ?? fits[0];
   return chosen ? { postcode: chosen.postcode, country: chosen.country } : null;
+}
+
+/** The country a parcel goes to, as its carrier says, or null when it is not known. */
+export function parcelDestination(parcel: JsonObject): string | null {
+  const country = isRecord(parcel.carrier_data) ? parcel.carrier_data.destination_country : null;
+  return typeof country === 'string' && country ? country : null;
+}
+
+/** Whether the owner gave `carrier` more than one postcode, in `given`, whatever it made of them. */
+function gaveSeveral(carrier: string, given: readonly JsonObject[]): boolean {
+  return new Set(given.filter((row) => !savedInSettings(row) && row.carrier === carrier)
+    .map((row) => String(row.dpd_postcode ?? '').toUpperCase().replace(/[ -]/g, '')).filter(Boolean)).size > 1;
 }
 
 /** Whether the postcode `accountPostcodeFor` chooses for `carrier` and `number` from `given` is the one saved in Settings. */
@@ -179,7 +209,8 @@ export function accountPostcodeWrite(parcel: JsonObject, given: readonly JsonObj
   const carrier = String(parcel.carrier);
   if (!wantsAccountPostcode(parcel, carrier)) return null;
   const number = String(parcel.tracking_number ?? '');
-  const chosen = accountPostcodeFor(carrier, number, showsMorePostcode(carrier, number) ? given : pickupPostcodes(carrier, number, given));
+  const chosen = accountPostcodeFor(carrier, number,
+    showsMorePostcode(carrier, number) ? given : pickupPostcodes(carrier, number, given), parcelDestination(parcel));
   return chosen ? givenPostcodeWrite(parcel, carrier, chosen) : null;
 }
 
@@ -224,18 +255,24 @@ const CHANGED_CARRIER_FORGETS = ['active_tracking_carrier', 'active_tracking_num
 
 /**
  * The write that files the parcel its check asked the postcode for under the asking carrier, with the postcode its
- * owner last gave that carrier, from `given` as above, or null when they gave it none that fits.
+ * owner last gave that carrier, from `given` as above, or null when they gave it none that fits, or several and it
+ * finds a parcel only with its postcode.
  */
 export function askedPostcodeWrite(parcel: JsonObject, given: readonly JsonObject[]): JsonObject | null {
   const carrier = askedPostcodeCarrier(parcel);
   if (!carrier) return null;
-  const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''),
-    given.filter((row) => savedInSettings(row) || row.carrier === carrier));
+  const number = String(parcel.tracking_number ?? '');
+  const showsMore = showsMorePostcode(carrier, number);
+  const lastOne = showsMore || !gaveSeveral(carrier, given);
+  const chosen = accountPostcodeFor(carrier, number,
+    given.filter((row) => savedInSettings(row) || lastOne && row.carrier === carrier), parcelDestination(parcel));
   if (!chosen) return null;
   const write = givenPostcodeWrite(parcel, carrier, chosen);
-  if (parcel.carrier === carrier) return write;
-  // As a carrier change files it: what an earlier leg left goes.
   const data = { ...write.carrier_data as JsonObject };
+  // The router tells the owner sooner when such a carrier finds no parcel with a postcode nobody typed.
+  if (!showsMore) data.routing = { ...data.routing as JsonObject, given_postcode: { carrier, postcode: chosen.postcode } };
+  if (parcel.carrier === carrier) return { ...write, carrier_data: data };
+  // As a carrier change files it: what an earlier leg left goes.
   for (const key of CHANGED_CARRIER_FORGETS) delete data[key];
   return { ...write, carrier, carrier_data: data };
 }

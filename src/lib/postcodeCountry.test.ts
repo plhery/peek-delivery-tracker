@@ -7,6 +7,7 @@ import {
   postcodeCountries,
   postcodeFieldFor,
   postcodeFormCountry,
+  postcodeMayBeFrom,
   readsPostcodeCountry,
   sentPostcodeCountry,
   storedPostcodeCountry,
@@ -48,6 +49,18 @@ describe('postcode countries', () => {
     // A carrier whose lookup reads the postcode alone, or offers no such country, keeps the one named.
     expect(countryOfPostcode('dpd', DPD, '1234-567', 'CH')).toBe('CH');
     expect(countryOfPostcode('gls-ch', '12345678901', '1012 AB', 'LI')).toBe('LI');
+  });
+
+  it('says whether a postcode can be one of a country', () => {
+    for (const [postcode, country] of [['10115', 'DE'], ['D-10115', 'DE'], ['0150', 'NO'], ['111 20', 'SE'], ['11120', 'SE'], ['75001', 'FR'],
+      ['1012 AB', 'NL'], ['1012', 'NL'], ['1000-001', 'PT'], ['1000', 'PT'], ['00001', 'PL'], ['1050', 'LV'], ['LV-1050', 'LV'], ['L-1009', 'LU'],
+      ['10001', 'US'], ['10001-1234', 'US'], ['SW1A 1AA', 'GB'], ['GY1 1AA', 'GB'], ['A65 F4E2', 'IE'],
+      // Peek has no example of these.
+      ['01310100', 'BR'], ['123', 'MX']]) expect([postcode, country, postcodeMayBeFrom(postcode!, country!)]).toEqual([postcode, country, true]);
+    for (const [postcode, country] of [['0150', 'DE'], ['1012 AB', 'DE'], ['1012 AB', 'BE'], ['75001', 'NL'], ['75001', 'CH'], ['8000', 'FR'],
+      ['SW1A 1AA', 'FR'], ['10115', 'GB'], ['A1B 2C3', 'US'], ['1000-001', 'ES'], ['12AB', 'IT']]) {
+      expect([postcode, country, postcodeMayBeFrom(postcode!, country!)]).toEqual([postcode, country, false]);
+    }
   });
 
   it('sends a country only when it is not the carrier’s home', () => {

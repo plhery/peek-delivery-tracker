@@ -115,6 +115,26 @@ export function postcodeFormCountry(postcode: string | null | undefined): string
   return FORMS.find(({ form }) => form.test(printed))?.country ?? null;
 }
 
+/** The digits a country's postcodes are also written with, beside its example's: the US ZIP+4, Portugal's and the Netherlands' first four. */
+const OTHER_DIGITS: Readonly<Record<string, number>> = { US: 9, PT: 4, NL: 4 };
+/** A postcode's letters and digits, without the letters of its country some write before the digits (D-10115, LV-1050). */
+const postcodeSigns = (postcode: string) => printedPostcode(postcode).replace(/[ -]/g, '').replace(/^[A-Z]{1,3}(?=\d+$)/, '');
+
+/**
+ * Whether a postcode can be one of `country`: not when its form is another country's alone, nor when it has not the
+ * digits of the country's example, or has none of its letters. Four digits are no German postcode. True for a country
+ * without an example.
+ */
+export function postcodeMayBeFrom(postcode: string, country: string): boolean {
+  const own = postcodeFormCountry(postcode);
+  if (own) return own === country;
+  if (!Object.hasOwn(EXAMPLES, country)) return true;
+  const signs = postcodeSigns(postcode), example = postcodeSigns(EXAMPLES[country]!);
+  const digits = /^\d+$/.test(signs);
+  if (digits && signs.length === OTHER_DIGITS[country]) return true;
+  return /^\d+$/.test(example) ? digits && signs.length === example.length : !digits;
+}
+
 /**
  * The country of a postcode given for this number: the one whose form it has, where the field can name it, as no other
  * country's lookup finds it; otherwise `named`, the reader's choice or the one the field started on.

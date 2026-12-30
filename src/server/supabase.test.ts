@@ -1839,6 +1839,8 @@ describe('account postcodes', () => {
     expect(params.get('order')).toBe('created_at.desc,id.desc');
     // An account holds at most 500 parcels: the one given the same carrier is never cut off.
     expect(params.get('limit')).toBe('500');
+    // Where each parcel goes, which another parcel's may not share.
+    expect(params.get('select')).toContain('destination_country:carrier_data->destination_country');
   });
 
   it('puts the delivery postcode saved in Settings first, marked as such', async () => {

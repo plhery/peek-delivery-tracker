@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.util.SizeF
@@ -499,6 +500,76 @@ class ParcelsWidgetTest {
         assertTrue(DeliveryWidgetList.fits(DeliveryWidgetList.Design.Sections, 4, DeliveryWidgetList.Size.Medium).none {
             it is DeliveryWidgetList.Fit.Rows && it.layout.oneColumn
         })
+    }
+
+    /**
+     * A large widget too narrow for words beside a route: every card's words stand under its route, or no card has one,
+     * and the day shows whole under the name, in every language, at the usual text and the largest; where even that takes
+     * more than the cards' height, rows. (On the narrowest, some languages' longest days are wider than two lines.) No
+     * route lies under its carrier's mark. The usual large sizes keep theirs.
+     */
+    @Test
+    fun aNarrowLargeWidgetsWordsKeepOffTheRoutes() {
+        val route = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).let { it to it }
+        val mark = Bitmap.createBitmap(92, 14, Bitmap.Config.ARGB_8888).let { it to it }
+        val wrong = mutableListOf<String>()
+        val seen = mutableSetOf<String>()
+        for (scale in listOf(1f, 1.3f)) {
+            val type = WidgetText(fontScaled(scale))
+            for (language in AppLanguage.entries) {
+                for (parcel in widestDays(language, type)) {
+                    for (size in listOf(LIST_NARROWEST, LIST_TWO_BY_THREE, LIST_TWO_BY_FOUR, LIST_THREE_BY_THREE, LIST_THREE_BY_FOUR)) {
+                        for (count in 2..3) {
+                            val parcels = List(count) { parcel }
+                            val art = List(count) { WidgetCardArt(mark, route) }
+                            val shown = cardArt(sampleList(language).copy(parcels = parcels), parcels, art, size, type)
+                            val where = "${language.rawValue} at $scale, $count in $size"
+                            if (shown == null) {
+                                seen += "rows"
+                                if (size != LIST_NARROWEST) wrong += "$where: rows"
+                                continue
+                            }
+                            val routes = shown.count { it.route != null }
+                            seen += if (routes == 0) "no routes" else "routes"
+                            if (routes != 0 && routes != count) wrong += "$where: $routes routes"
+                            val card = DpSize(size.width - 32.dp, (size.height - 32.dp - 8.dp * (count - 1)) / count)
+                            val words = halfCardWords(parcel, requireNotNull(parcel.card), shown.first(), card, type, language.rawValue)
+                            if (words.heightUnderPip > card.height) wrong += "$where: ${words.heightUnderPip} of ${card.height}"
+                            val line = words.lines.last()
+                            if (type.lines(line.text, line.points, FontWeight.Normal, words.markRoom) > line.lines && size != LIST_NARROWEST) wrong += "$where: ${line.text}"
+                        }
+                    }
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+        assertEquals(setOf("rows", "no routes", "routes"), seen)
+
+        val type = WidgetText(app)
+        val three = sample.parcels.take(3)
+        val art = List(3) { WidgetCardArt(mark, route) }
+        assertEquals(art.take(1), cardArt(sample, three.take(1), art.take(1), LIST_TWO_BY_THREE, type))
+        assertEquals(null, cardArt(sample, three.take(1), art.take(1), LIST_NARROWEST, type)?.single()?.route)
+        for (count in 1..3) assertEquals(art.take(count), cardArt(sample, three.take(count), art.take(count), LIST_LARGE, type))
+    }
+
+    /** Four parcels in a narrow large widget: passes with the day under the name where they fit, else rows. */
+    @Test
+    fun aNarrowLargeWidgetsPassesHaveTheDayUnderTheName() {
+        val type = WidgetText(app)
+        val four = sample.copy(parcels = sample.parcels.take(4))
+        val largest = WidgetText(fontScaled(2f))
+        assertTrue(passesFit(four, LIST_TWO_BY_FOUR, type))
+        assertFalse(passesFit(four, LIST_TWO_BY_THREE, largest))
+        assertEquals(four.parcels.size, sections(four, LIST_TWO_BY_FOUR, largest, DeliveryWidgetList.Design.Passes).rows.size)
+        val art = Bitmap.createBitmap(92, 14, Bitmap.Config.ARGB_8888).let { WidgetCardArt(it to it, null) }
+        val drawn = four.copy(parcels = four.parcels.map { it.copy(card = DeliveryWidgetCard(listOf("#e6deef", "#292235"), listOf("#23093f", "#c1add7"), it.listStatus, "card", 2.0)) })
+        show(drawn, LIST_TWO_BY_FOUR, { _, _ -> art }) {
+            for (parcel in drawn.parcels) onNode(opens(parcel) and hasContentDescriptionEqualTo(said(parcel))).assertExists()
+            for (day in drawn.parcels.mapNotNull { it.listDay }.filter { day -> drawn.parcels.any { it.dayAlone == true && it.listDay == day } }) {
+                onAllNodes(hasTextEqualTo(day.openingLine(Locale.ENGLISH)))[0].assertExists()
+            }
+        }
     }
 
     /**

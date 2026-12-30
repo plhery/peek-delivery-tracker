@@ -67,10 +67,12 @@ import kotlin.math.floor
 
 /**
  * The pictures `count` cards show at the widget's size: one alone fills a small or medium widget as the iPhone's does,
- * two stand side by side; at the large size one or two are wide cards, three the app list's cards with half routes.
+ * two stand side by side; at the large size one or two are wide cards, three the app list's cards with half routes, and
+ * in a widget too narrow for those one is the small widget's card, two or three the pair's ([NarrowCards]).
  */
 internal fun cardShape(listSize: DeliveryWidgetList.Size, count: Int, size: DpSize): DeliveryWidgetPicture = when {
-    listSize == DeliveryWidgetList.Size.Large -> if (count >= 3) DeliveryWidgetPicture.Half else DeliveryWidgetPicture.Wide
+    listSize == DeliveryWidgetList.Size.Large && count == 1 -> if (size.width >= WIDE_WIDTH) DeliveryWidgetPicture.Wide else DeliveryWidgetPicture.Small
+    listSize == DeliveryWidgetList.Size.Large && count == 2 && size.width >= CARDS_WIDTH -> DeliveryWidgetPicture.Wide
     count >= 2 -> DeliveryWidgetPicture.Half
     isMedium(size) -> DeliveryWidgetPicture.Wide
     else -> DeliveryWidgetPicture.Small
@@ -79,9 +81,34 @@ internal fun cardShape(listSize: DeliveryWidgetList.Size, count: Int, size: DpSi
 // Cards.
 
 /**
- * The parcels as cards, the app list's Next up first ([DeliveryWidgetList.cardOrder]), each with its pictures `art`:
- * in a small or medium widget one, or two side by side ([OneOrTwoCards]); in a large one a card over the parcel's last
- * steps, two wide cards one above the other, or three of the app list's cards.
+ * The cards' pictures `art` as a widget `size` big shows them. A large one too narrow for a card's words beside its route
+ * has them under it, and where one card has no height for that, or its route would lie under its mark, no card has a
+ * route. Null where a narrow widget's cards can't hold their words without it either, for rows to stand in for them.
+ */
+internal fun cardArt(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText): List<WidgetCardArt>? {
+    val count = parcels.size
+    if (listSize(size) != DeliveryWidgetList.Size.Large || size.width >= (if (count == 1) WIDE_WIDTH else CARDS_WIDTH)) return art
+    val shape = cardShape(DeliveryWidgetList.Size.Large, count, size)
+    val each = if (count == 1) size else stackedCard(size, count)
+    val offMark = routeKeepsOffMark(shape, each)
+    val bare = art.map { WidgetCardArt(it.mark, route = null) }
+    if (count == 1) return if (offMark) art else bare
+
+    fun hold(pictures: List<WidgetCardArt>) = parcels.zip(pictures).all { (parcel, its) ->
+        parcel.card?.let { halfCardWords(parcel, it, its, each, type, list.languageCode).heightUnderPip <= each.height } ?: true
+    }
+    return when {
+        offMark && hold(art) -> art
+        size.width >= WIDE_WIDTH || hold(bare) -> bare
+        else -> null
+    }
+}
+
+/**
+ * The parcels as cards, the app list's Next up first ([DeliveryWidgetList.cardOrder]), each with its pictures `art`
+ * ([cardArt]): in a small or medium widget one, or two side by side ([OneOrTwoCards]); in a large one a card over the
+ * parcel's last steps, two wide cards one above the other, or three of the app list's cards. One too narrow for words
+ * beside a route has the pair's cards instead ([NarrowCards]), unless three without routes fit as the list's.
  */
 @Composable
 internal fun ListCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText) {
@@ -92,29 +119,47 @@ internal fun ListCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetPar
             OneOrTwoCards(list.languageCode, cards, size, type, listIntent(context))
         }
         parcels.size == 1 -> CardAndSteps(list, parcels.single(), art.single(), size, type)
+        size.width < CARDS_WIDTH && !(parcels.size == 3 && dayBesideMark(list, parcels, art, size, type)) -> NarrowCards(list, parcels, art, size, type)
         parcels.size == 2 -> WideCards(list, parcels, art, size, type)
         else -> ThreeCards(list, parcels, art, size, type)
     }
 }
 
+/** Whether the list's cards, without routes, hold every parcel's day beside its mark in a widget `size` big, too narrow for them with routes. */
+private fun dayBesideMark(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText): Boolean {
+    val locale = ExtensionLocalizer.locale(list.languageCode)
+    val inner = size.width - PAGE_MARGIN * 2 - LIST_CARD_PADDING * 2
+    return size.width >= WIDE_WIDTH && parcels.zip(art).all { (parcel, pictures) ->
+        val day = listCardDay(parcel, locale, inner, type)?.let { type.width(it.text, it.points, FontWeight.Medium) + LIST_CARD_GAP } ?: 0.dp
+        pictures.route == null && inner - day >= markWidth(pictures, LIST_CARD_MARK) * LIST_CARD_MARK_SHARE
+    }
+}
+
+/** The size of each of `count` cards one above another in a large widget `size` big. */
+private fun stackedCard(size: DpSize, count: Int) = DpSize(size.width - PAGE_MARGIN * 2, (size.height - PAGE_MARGIN * 2 - CARD_GAP * (count - 1)) / count)
+
 /**
- * One parcel in a large widget: its wide card across the top third, taller where its words would stand on Pip
- * ([CardWords.heightUnderPip]), and under it, on the card's colour, as many of its last steps as fit, latest first,
- * joined by a thread, the latest always; its card alone where it has no steps.
+ * One parcel in a large widget: its card across the top third, wide or, in a narrow widget, the small widget's
+ * ([cardShape]), taller where its words would stand on Pip ([CardWords.heightUnderPip]), and under it, on the card's
+ * colour, as many of its last steps as fit, latest first, joined by a thread, the latest always; its card alone where it
+ * has no steps.
  */
 @Composable
 private fun CardAndSteps(list: DeliveryWidgetList, parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpSize, type: WidgetText) {
     val context = LocalContext.current
     val card = parcel.card ?: return
     val steps = parcel.steps.orEmpty()
+    val shape = cardShape(DeliveryWidgetList.Size.Large, 1, size)
     val third = DpSize(size.width, if (steps.isEmpty()) size.height else size.height / 3)
-    val words = CardWords(parcel, card, DeliveryWidgetPicture.Wide, room = third.inside(PAGE_MARGIN), type, list.languageCode, hasRoute = art.route != null)
+    // A small card's words stand under its route, not beside it: they have half the widget to choose from.
+    val room = if (shape == DeliveryWidgetPicture.Wide || steps.isEmpty()) third else DpSize(size.width, size.height / 2)
+    val words = CardWords(parcel, card, shape, room = room.inside(PAGE_MARGIN), type, list.languageCode, hasRoute = art.route != null)
     val latest = STEP_TOP + stepHeight(type) + PAGE_MARGIN
     val top = if (steps.isEmpty()) third else DpSize(size.width, maxOf(third.height, minOf(words.heightUnderPip, size.height - latest)))
     Box(root().background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))) {
         Column(GlanceModifier.fillMaxSize()) {
             Box(GlanceModifier.fillMaxWidth().height(top.height)) {
-                CardBackground(art, DeliveryWidgetPicture.Wide, top)
+                CardBackground(art, shape, top)
                 Box(GlanceModifier.fillMaxSize().padding(PAGE_MARGIN)) { CardView(parcel, card, art, words) }
             }
             if (steps.isNotEmpty()) Steps(list, steps, card, size.height - top.height - PAGE_MARGIN, type)
@@ -179,7 +224,7 @@ private fun Steps(list: DeliveryWidgetList, steps: List<DeliveryWidgetStep>, car
 @Composable
 private fun WideCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText) {
     val context = LocalContext.current
-    val each = DpSize(size.width - PAGE_MARGIN * 2, (size.height - PAGE_MARGIN * 2 - CARD_GAP) / 2)
+    val each = stackedCard(size, parcels.size)
     Box(root().background(WidgetCardColors.page)) {
         PageTap(listIntent(context))
         Column(GlanceModifier.fillMaxSize().padding(PAGE_MARGIN)) {
@@ -208,8 +253,27 @@ private fun ThreeCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetPar
         Column(GlanceModifier.fillMaxSize().padding(PAGE_MARGIN)) {
             parcels.zip(art).forEachIndexed { index, (parcel, pictures) ->
                 if (index > 0) Spacer(GlanceModifier.height(CARD_GAP))
-                val height = (size.height - PAGE_MARGIN * 2 - CARD_GAP * (parcels.size - 1)) / parcels.size
-                Box(GlanceModifier.fillMaxWidth().defaultWeight()) { ListCard(parcel, pictures, DpSize(size.width - PAGE_MARGIN * 2, height), type, list.languageCode) }
+                Box(GlanceModifier.fillMaxWidth().defaultWeight()) { ListCard(parcel, pictures, stackedCard(size, parcels.size), type, list.languageCode) }
+            }
+        }
+    }
+}
+
+/**
+ * Two or three parcels in a large widget too narrow for the cards above, where the words would lie on the route and the
+ * day squeeze the carrier's mark: the medium widget's cards ([HalfCard]) one above another, sharing the height, the day
+ * under the name.
+ */
+@Composable
+private fun NarrowCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetParcel>, art: List<WidgetCardArt>, size: DpSize, type: WidgetText) {
+    val context = LocalContext.current
+    Box(root().background(WidgetCardColors.page)) {
+        PageTap(listIntent(context))
+        Column(GlanceModifier.fillMaxSize().padding(PAGE_MARGIN)) {
+            parcels.zip(art).forEachIndexed { index, (parcel, pictures) ->
+                if (index > 0) Spacer(GlanceModifier.height(CARD_GAP))
+                val card = parcel.card ?: return@forEachIndexed
+                HalfCard(parcel, card, pictures, stackedCard(size, parcels.size), type, list.languageCode, GlanceModifier.fillMaxWidth().defaultWeight())
             }
         }
     }
@@ -218,7 +282,8 @@ private fun ThreeCards(list: DeliveryWidgetList, parcels: List<DeliveryWidgetPar
 /**
  * `ParcelPassCard` made small, `size` big: the carrier's mark and the day at the top, Peek AI's phrase under the day,
  * or in its place, where the card holds it beside the whole mark; the name and the status at the bottom, the status
- * after the new-update dot where the parcel has one (#72), the half route at the end.
+ * after the new-update dot where the parcel has one (#72), the half route at the end. Larger text takes from the padding
+ * over and under it.
  */
 @Composable
 private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpSize, type: WidgetText, languageCode: String) {
@@ -229,12 +294,13 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
     val ink = WidgetCardColors.pair(card.ink)
     val caption = type.points(IosTextStyle.Caption)
     val inner = width - LIST_CARD_PADDING * 2
-    val day = dayLine(parcel, locale, IosTextStyle.Caption, FontWeight.Medium, inner - 8.dp, type)
+    val day = listCardDay(parcel, locale, inner, type)
     val dayHeight = if (day != null) type.lineHeight(caption, FontWeight.Medium) else 0.dp
     val bottom = type.lineHeight(type.points(IosTextStyle.Headline), FontWeight.Medium) + 2.dp + type.lineHeight(caption, FontWeight.Normal)
+    val vertical = ((size.height - maxOf(dayHeight, LIST_CARD_MARK) - bottom) / 2).coerceIn(LIST_CARD_LEAST_PADDING, LIST_CARD_PADDING_VERTICAL)
     val peekAi = type.peekAiFit(parcel, languageCode, caption, inner - markWidth(art, LIST_CARD_MARK) - PEEK_AI_GAP)
         ?.takeIf { LIST_CARD_PADDING_VERTICAL * 2 + dayHeight + (if (day != null) 2.dp else 0.dp) + it.height + bottom <= size.height }
-    val dayWidth = maxOf(day?.let { type.width(it.text, it.points, FontWeight.Medium) } ?: 0.dp, peekAi?.width ?: 0.dp).let { if (it > 0.dp) it + 8.dp else it }
+    val dayWidth = maxOf(day?.let { type.width(it.text, it.points, FontWeight.Medium) } ?: 0.dp, peekAi?.width ?: 0.dp).let { if (it > 0.dp) it + LIST_CARD_GAP else it }
     Box(
         GlanceModifier.fillMaxSize().cornerRadius(16.dp).background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))
             .semantics { contentDescription = spokenRow(parcel, languageCode) },
@@ -246,7 +312,7 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
                 DayNightPicture(faded, R.layout.widget_route, GlanceModifier.width(frame.size.width.dp).height(frame.size.height.dp), description = null)
             }
         }
-        Column(GlanceModifier.fillMaxSize().padding(horizontal = LIST_CARD_PADDING, vertical = LIST_CARD_PADDING_VERTICAL)) {
+        Column(GlanceModifier.fillMaxSize().padding(horizontal = LIST_CARD_PADDING, vertical = vertical)) {
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = if (peekAi != null) Alignment.Top else Alignment.CenterVertically) {
                 DayNightPicture(art.mark, R.layout.widget_mark, markSize(art, LIST_CARD_MARK, inner - dayWidth), description = parcel.carrier)
                 Spacer(GlanceModifier.defaultWeight())
@@ -271,6 +337,10 @@ private fun ListCard(parcel: DeliveryWidgetParcel, art: WidgetCardArt, size: DpS
         }
     }
 }
+
+/** The day at the top of a [ListCard] with `inner` between its paddings. */
+private fun listCardDay(parcel: DeliveryWidgetParcel, locale: Locale, inner: Dp, type: WidgetText): FittedLine? =
+    dayLine(parcel, locale, IosTextStyle.Caption, FontWeight.Medium, inner - LIST_CARD_GAP, type)
 
 /** The day at the top of a card or a large widget's pass, `room` wide with the carrier's mark, which shrinks for it; without its hours where they don't fit. */
 private fun dayLine(parcel: DeliveryWidgetParcel, locale: Locale, style: IosTextStyle, weight: FontWeight, room: Dp, type: WidgetText): FittedLine? =
@@ -303,7 +373,8 @@ private fun PassMetrics.line(parcel: DeliveryWidgetParcel, languageCode: String,
 /** One column of passes in a small or large widget, two in a medium one. */
 private fun passColumns(listSize: DeliveryWidgetList.Size): Int = if (listSize == DeliveryWidgetList.Size.Medium) 2 else 1
 
-private fun passMetrics(listSize: DeliveryWidgetList.Size, type: WidgetText) = PassMetrics(type, oneLine = listSize == DeliveryWidgetList.Size.Large)
+/** A large widget's passes take one line under the mark where it is wide enough, as its rows do ([ListLayout.lineRows]). */
+private fun passMetrics(size: DpSize, type: WidgetText) = PassMetrics(type, oneLine = listSize(size) == DeliveryWidgetList.Size.Large && size.width >= WIDE_WIDTH)
 
 /** The passes' columns, the first holding the fewer, so that three put the first parcel alone, each with its passes' size. */
 private fun <T> passColumns(parcels: List<T>, size: DpSize): List<Pair<List<T>, DpSize>> {
@@ -319,7 +390,7 @@ private fun <T> passColumns(parcels: List<T>, size: DpSize): List<Pair<List<T>, 
  * ([DeliveryWidgetList.fits], [SectionsLayout]).
  */
 internal fun passesFit(list: DeliveryWidgetList, size: DpSize, type: WidgetText): Boolean {
-    val metrics = passMetrics(listSize(size), type)
+    val metrics = passMetrics(size, type)
     return passColumns(list.parcels, size).all { (column, pass) ->
         column.all { metrics.height(metrics.line(it, list.languageCode, pass, type)) <= pass.height }
     }
@@ -332,7 +403,7 @@ internal fun passesFit(list: DeliveryWidgetList, size: DpSize, type: WidgetText)
 @Composable
 internal fun Passes(list: DeliveryWidgetList, art: List<WidgetCardArt>, size: DpSize, type: WidgetText) {
     val context = LocalContext.current
-    val metrics = passMetrics(listSize(size), type)
+    val metrics = passMetrics(size, type)
     Box(root().background(ListColors.page)) {
         PageTap(listIntent(context))
         // Each pass stands in half the gap above and below it, the page's margins less as much.
@@ -351,8 +422,8 @@ internal fun Passes(list: DeliveryWidgetList, art: List<WidgetCardArt>, size: Dp
 
 /**
  * A parcel's pass, `size` big, in its carrier's colours: the mark at the top, then the name, over the day, or the stage
- * and day where both fit ([statusLine]); in a large widget the day at the top's end, then the name and the stage on one
- * line. The stage or day starts with the new-update dot where the parcel has one (#72), and keeps to the room left to
+ * and day where both fit ([statusLine]); in a wide large widget the day at the top's end, then the name and the stage on
+ * one line. The stage or day starts with the new-update dot where the parcel has one (#72), and keeps to the room left to
  * it. Peek AI's phrase follows the day where the room left holds it.
  */
 @Composable
@@ -607,12 +678,22 @@ private fun fitting(height: Dp, item: Dp, gap: Dp): Int = if (height < item) 0 e
 
 private fun DpSize.inside(padding: Dp) = DpSize(width - padding * 2, height - padding * 2)
 
+/** The narrowest large widget whose two or three cards have their words beside the route: four cells across on a narrow phone. */
+private val CARDS_WIDTH = 313.dp
+
 private val PAGE_MARGIN = 16.dp
 private val CARD_GAP = 8.dp
 private val WIDE_CARD_PADDING = 14.dp
 private val LIST_CARD_PADDING = 14.dp
 private val LIST_CARD_PADDING_VERTICAL = 12.dp
+private val LIST_CARD_LEAST_PADDING = 4.dp
 private val LIST_CARD_MARK = 14.dp
+
+/** The least a mark shows of its width beside the day in a widget too narrow for routes. */
+private const val LIST_CARD_MARK_SHARE = 0.75f
+
+/** Between the mark and the day. */
+private val LIST_CARD_GAP = 8.dp
 private val LIST_CARD_CLEARANCE = 147.dp
 private val LIST_CARD_LEAST_WORDS = 160.dp
 private val LEAST_MARK = 24.dp

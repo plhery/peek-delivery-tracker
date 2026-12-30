@@ -21,6 +21,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetCard
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetList
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPicture
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetPictures
+import com.plhery.peekdeliverytracker.core.DeliveryWidgetSelection
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSnapshot
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
@@ -187,7 +188,8 @@ class WidgetSizingTest {
     /**
      * One parcel over its last steps in a large widget: from the shortest to a whole screen and as narrow and as wide as
      * they come, with a short name, a long one and one read from the right, with Peek AI's phrase and without, the name
-     * starts under Pip, who stands on the route down to its `floor`, and the latest step shows whole under the card.
+     * starts under Pip, who stands on the route down to its `floor`, and the latest step shows whole under the card. The
+     * narrowest has no route, which would lie under the mark.
      */
     private fun theNameStartsUnderPip(language: AppLanguage) = runBlocking {
         val folder = files.newFolder("WidgetCards")
@@ -196,23 +198,26 @@ class WidgetSizingTest {
         publishDemo(app, store, folder, scale = density.toDouble(), language = language, drawn = 1)
         val demo = source.list(CAPTURED).let { list -> list.copy(parcels = list.parcels.take(1)) }
         val latest = requireNotNull(demo.parcels.single().steps).first()
-        val frame = DeliveryWidgetPictures.frame(DeliveryWidgetPicture.Wide)
         for (width in listOf(110, 179, 250, 373, 900)) for (height in listOf(280, 319, 429, 760)) {
             val size = DpSize(width.dp, height.dp)
             assertEquals(DeliveryWidgetList.Size.Large, listSize(size))
+            val frame = DeliveryWidgetPictures.frame(cardShape(DeliveryWidgetList.Size.Large, 1, size))
             for (name in listOf("Mug", LONG_NAME, ARABIC_NAME)) for (peekAi in listOf(null, "today or tomorrow")) {
                 val list = demo.copy(parcels = demo.parcels.map { it.copy(label = name, peekAi = peekAi) })
                 val where = "$name, Peek AI $peekAi, $width × $height, ${language.rawValue}"
                 val host = laidOut(listViews(app, size, list, source::read), size)
-                val route = views(host).filterIsInstance<ImageView>().single { view ->
+                val route = views(host).filterIsInstance<ImageView>().singleOrNull { view ->
                     view.drawable?.let { abs(it.intrinsicWidth * frame.size.height - it.intrinsicHeight * frame.size.width) <= it.intrinsicWidth } == true
                 }
                 val texts = views(host).filterIsInstance<TextView>()
                 val label = bounds(texts.single { it.text.toString() == name }, host)
-                val drawn = RectF(route.drawable.bounds).also { route.imageMatrix.mapRect(it) }
-                val pip = bounds(route, host).top + drawn.top + drawn.height() * (frame.floor / frame.size.height).toFloat()
-                // A line has 3 dp of its own over its letters.
-                assertTrue("$where: the name from ${label.top / density} dp, Pip down to ${pip / density}", label.top + 3 * density >= pip - 1)
+                assertEquals("$where: a route", width > 110, route != null)
+                if (route != null) {
+                    val drawn = RectF(route.drawable.bounds).also { route.imageMatrix.mapRect(it) }
+                    val pip = bounds(route, host).top + drawn.top + drawn.height() * (frame.floor / frame.size.height).toFloat()
+                    // A line has 3 dp of its own over its letters.
+                    assertTrue("$where: the name from ${label.top / density} dp, Pip down to ${pip / density}", label.top + 3 * density >= pip - 1)
+                }
                 val step = texts.single { it.text.toString() == latest.text }
                 val words = bounds(step, host)
                 val place = latest.place?.let { place -> bounds(texts.first { it.text.toString() == place }, host) } ?: words
@@ -233,6 +238,49 @@ class WidgetSizingTest {
     @Test
     @Config(fontScale = 2.0f)
     fun theNameStartsUnderPipOverTheStepsInRussianAtTheLargestText() = theNameStartsUnderPip(AppLanguage.Ru)
+
+    /**
+     * Two and three parcels in a large widget too narrow for words beside a route: every card's words stand under its
+     * route, down to Pip's `floor`, and its mark keeps three quarters of its size at least, whatever the day beside it.
+     */
+    private fun narrowCardsKeepWordsAndPicturesApart() = runBlocking {
+        val folder = files.newFolder("WidgetCards")
+        val store = DeliveryWidgetSharedStore(MemoryDefaults())
+        val source = widgetSource(app, folder, store)
+        publishDemo(app, store, folder, scale = density.toDouble(), drawn = DeliveryWidgetSelection.limit)
+        val demo = source.list(CAPTURED)
+        val frame = DeliveryWidgetPictures.frame(DeliveryWidgetPicture.Half)
+        var routes = 0
+        for (width in listOf(126, 150, 179, 203, 252, 276, 312)) for (height in listOf(280, 319, 429, 640)) for (count in 2..3) {
+            val size = DpSize(width.dp, height.dp)
+            val list = demo.copy(parcels = demo.parcels.take(count))
+            val host = laidOut(listViews(app, size, list, source::read), size)
+            val words = views(host).filterIsInstance<TextView>().filter { it.text.isNotBlank() }
+            for (view in views(host).filterIsInstance<ImageView>()) {
+                val picture = view.drawable ?: continue
+                val where = "$count in $width × $height"
+                val drawn = RectF(picture.bounds).also { view.imageMatrix.mapRect(it) }
+                if (abs(picture.intrinsicWidth * frame.size.height - picture.intrinsicHeight * frame.size.width) <= picture.intrinsicWidth) {
+                    routes += 1
+                    val card = clickableAncestor(view, host)
+                    val pip = bounds(view, host).top + drawn.top + drawn.height() * (frame.floor / frame.size.height).toFloat()
+                    for (text in words.filter { clickableAncestor(it, host) === card }) {
+                        assertTrue("$where: ${text.text} from ${bounds(text, host).top / density} dp, Pip down to ${pip / density}", bounds(text, host).top + 3 * density >= pip - 1)
+                    }
+                } else if (view.contentDescription?.toString() in list.parcels.map { it.carrier }) {
+                    assertTrue("$where: ${view.contentDescription}'s mark ${drawn.height() / density} dp tall", drawn.height() >= 0.75f * 13 * density - 1)
+                }
+            }
+        }
+        assertTrue(routes > 0)
+    }
+
+    @Test
+    fun narrowCardsKeepTheirWordsAndPicturesApart() = narrowCardsKeepWordsAndPicturesApart()
+
+    @Test
+    @Config(fontScale = 2.0f)
+    fun narrowCardsKeepTheirWordsAndPicturesApartAtTheLargestText() = narrowCardsKeepWordsAndPicturesApart()
 
     /** `views` applied on a host `size` big and laid out, as a launcher's cell holds them. */
     private fun laidOut(views: android.widget.RemoteViews, size: DpSize): FrameLayout {

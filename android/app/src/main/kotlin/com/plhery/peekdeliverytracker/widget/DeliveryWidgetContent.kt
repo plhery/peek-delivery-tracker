@@ -153,19 +153,34 @@ internal fun OneOrTwoCards(
             Row(GlanceModifier.fillMaxSize().padding(MARGIN)) {
                 cards.forEachIndexed { index, (parcel, card, art) ->
                     if (index > 0) Spacer(GlanceModifier.width(CARD_SPACING))
-                    val words = CardWords(parcel, card, DeliveryWidgetPicture.Half, room = half.inside(CARD_PADDING), type, languageCode, hasRoute = art.route != null)
-                    Box(
-                        GlanceModifier.defaultWeight().fillMaxHeight().cornerRadius(14.dp).background(WidgetCardColors.pair(card.surface))
-                            .clickable(openParcel(context, parcel)),
-                    ) {
-                        CardBackground(art, DeliveryWidgetPicture.Half, half)
-                        Box(GlanceModifier.fillMaxSize().padding(CARD_PADDING)) { CardView(parcel, card, art, words) }
-                    }
+                    HalfCard(parcel, card, art, half, type, languageCode, GlanceModifier.defaultWeight().fillMaxHeight())
                 }
             }
         }
     }
 }
+
+/** A card `size` big, about half a medium widget wide: one of two side by side, or of two or three down a narrow large widget. */
+@Composable
+internal fun HalfCard(
+    parcel: DeliveryWidgetParcel,
+    card: DeliveryWidgetCard,
+    art: WidgetCardArt,
+    size: DpSize,
+    type: WidgetText,
+    languageCode: String,
+    modifier: GlanceModifier,
+) {
+    val context = LocalContext.current
+    Box(modifier.cornerRadius(14.dp).background(WidgetCardColors.pair(card.surface)).clickable(openParcel(context, parcel))) {
+        CardBackground(art, DeliveryWidgetPicture.Half, size)
+        Box(GlanceModifier.fillMaxSize().padding(CARD_PADDING)) { CardView(parcel, card, art, halfCardWords(parcel, card, art, size, type, languageCode)) }
+    }
+}
+
+/** The words of a [HalfCard] `size` big. */
+internal fun halfCardWords(parcel: DeliveryWidgetParcel, card: DeliveryWidgetCard, art: WidgetCardArt, size: DpSize, type: WidgetText, languageCode: String) =
+    CardWords(parcel, card, DeliveryWidgetPicture.Half, room = size.inside(CARD_PADDING), type, languageCode, hasRoute = art.route != null)
 
 /**
  * A card's words as they fit `room`, the card inside its padding: the name on two lines where the card is tall enough
@@ -300,6 +315,16 @@ internal fun CardBackground(art: WidgetCardArt, shape: DeliveryWidgetPicture, ca
 private fun routeScale(shape: DeliveryWidgetPicture, card: DpSize): Double {
     val drawn = DeliveryWidgetPictures.frame(shape).size
     return minOf(1.0, card.width.value / drawn.width, card.height.value / drawn.height)
+}
+
+/**
+ * Whether a card's route keeps off its mark: it fades in from the mark's foot at the size it was drawn at, behind the
+ * mark on a narrower card, where it is to be still half faded at the foot.
+ */
+internal fun routeKeepsOffMark(shape: DeliveryWidgetPicture, card: DpSize): Boolean {
+    val foot = (if (shape == DeliveryWidgetPicture.Half) CARD_PADDING else MARGIN) + markHeight(shape)
+    val fade = DeliveryWidgetPictures.frame(shape).fade
+    return (fade.start + fade.endInclusive) / 2 * routeScale(shape, card) >= foot.value
 }
 
 /** A copy of `picture`, drawn `points` wide, fading out over its outer [SIDE_FADE] on each side. */

@@ -170,8 +170,9 @@ internal fun listSize(size: DpSize): DeliveryWidgetList.Size = when {
 /**
  * The list at the widget's `size`, in the design its number of parcels takes there ([DeliveryWidgetList.design]):
  * cards, passes, or rows under the app list's sections, which it also shows until the cards' pictures `art` reads are
- * drawn, and where the passes don't all fit ([passesFit], [DeliveryWidgetList.fits]). Each parcel opens itself, and the rest of the widget the app's list ([DeliveryWidgetList.link]). Or why there
- * are none, in the existing widget's words.
+ * drawn, and where the cards or the passes don't all fit ([cardArt], [passesFit], [DeliveryWidgetList.fits]). Each parcel
+ * opens itself, and the rest of the widget the app's list ([DeliveryWidgetList.link]). Or why there are none, in the
+ * existing widget's words.
  */
 @Composable
 fun ParcelsWidgetContent(
@@ -187,9 +188,10 @@ fun ParcelsWidgetContent(
     val shape = if (design == DeliveryWidgetList.Design.Cards) cardShape(listSize(size), shown.size, size) else DeliveryWidgetPicture.Half
     val drawn = if (design == DeliveryWidgetList.Design.Sections) emptyList() else shown.map { parcel -> parcel.card?.let { art(it, shape) } }
     val drawnAll = drawn.isNotEmpty() && drawn.all { it != null }
+    val cards = if (drawnAll && design == DeliveryWidgetList.Design.Cards) cardArt(list, shown, drawn.filterNotNull(), size, type) else null
     val passes = drawnAll && design == DeliveryWidgetList.Design.Passes
     when {
-        drawnAll && design == DeliveryWidgetList.Design.Cards -> ListCards(list, shown, drawn.filterNotNull(), size, type)
+        cards != null -> ListCards(list, shown, cards, size, type)
         passes && passesFit(list, size, type) -> Passes(list, drawn.filterNotNull(), size, type)
         else -> Box(root().background(ListColors.page)) {
             PageTap(listIntent(context))
@@ -362,7 +364,7 @@ private fun ListState(symbol: String, title: String, description: String, size: 
 }
 
 /** The narrowest list that stands for the iPhone's medium or large widget: four cells across on a phone. */
-private val WIDE_WIDTH = 250.dp
+internal val WIDE_WIDTH = 250.dp
 
 /** The shortest list that stands for the iPhone's large widget: three cells down on a phone. */
 private val TALL_HEIGHT = 280.dp

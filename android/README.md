@@ -168,8 +168,12 @@ parcels it shows (`DeliveryWidgetList.design`), with `k` = 1, 2 or 3 for the sma
 - up to `k`, cards, the app list's Next up first: one card, or two side by side, as the iPhone's
   (`DeliveryWidgetContent.kt`); in a large widget one wide card, tall enough for the name to start under Pip, over as many
   of the parcel's last four steps as fit, worded as its page words them, a step dated by its day alone naming that day
-  and no time, two wide cards, or three of the app list's cards;
-- up to `2k`, passes in each carrier's colours, in two columns in a medium widget, only where every one fits
+  and no time, two wide cards, or three of the app list's cards. A large widget too narrow for words beside a route
+  (under 313 dp, or 250 dp for one card) has them under it, in the small widget's card or in the medium one's, one above
+  another; where the cards are too short for that they lose their routes, and where they can't hold their words either
+  the parcels are rows (`cardArt`);
+- up to `2k`, passes in each carrier's colours, in two columns in a medium widget, the day beside the mark in a large one
+  250 dp wide and under the name elsewhere, only where every one fits
   (`passesFit`): where two can't stand one above the other, in a shorter widget or at larger text, the parcels are
   rows, in a medium widget down one column without headings before one is left out (`DeliveryWidgetList.fits`);
 - more, rows under the app list's sections, each marked by its carrier's truck, then a line counting the rest at the

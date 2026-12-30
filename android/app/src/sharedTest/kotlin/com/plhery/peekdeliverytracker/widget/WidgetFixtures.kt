@@ -63,6 +63,11 @@ val LIST_TWO_BY_THREE = DpSize(179.dp, 319.dp)
 val LIST_FOUR_BY_THREE = DpSize(373.dp, 319.dp)
 val LIST_TWO_BY_FOUR = DpSize(179.dp, 429.dp)
 
+/** Three cells by three and by four there, and two by three on a phone of five columns: the narrowest, on a small phone. */
+val LIST_THREE_BY_THREE = DpSize(276.dp, 319.dp)
+val LIST_THREE_BY_FOUR = DpSize(276.dp, 429.dp)
+val LIST_NARROWEST = DpSize(126.dp, 292.dp)
+
 /** The shortest widget whose look is the large one, and one down a phone's whole screen. */
 val LIST_LARGE_SHORTEST = DpSize(373.dp, 280.dp)
 val LIST_LARGE_TALLEST = DpSize(373.dp, 640.dp)

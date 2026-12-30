@@ -289,6 +289,28 @@ class ParcelsWidgetScreenshotTest {
     fun overStepsFromTheRight() = overSteps("over_steps_rtl", dark = false, long = ARABIC_NAME)
 
     /**
+     * Large, but too narrow for words beside a route: three parcels, one, two and four, two cells by three and by four;
+     * then three and two parcels three cells by three, three by four, and three on a small phone of five columns.
+     */
+    private fun narrow(name: String, dark: Boolean) = shoot(
+        name, dark,
+        listOf(LIST_TWO_BY_THREE, LIST_TWO_BY_FOUR).map { size -> listOf(3, 1, 2, 4).map { listOf(demo(size, it)) } } +
+            listOf(listOf(listOf(demo(LIST_THREE_BY_THREE, 3)), listOf(demo(LIST_THREE_BY_THREE, 2)), listOf(demo(LIST_NARROWEST, 3))), listOf(listOf(demo(LIST_THREE_BY_FOUR, 3)))),
+    )
+
+    @Test
+    @Config(qualifiers = "w800dp-h1640dp-xhdpi")
+    fun narrowLight() = narrow("narrow_light", dark = false)
+
+    @Test
+    @Config(qualifiers = "w800dp-h1640dp-night-xhdpi")
+    fun narrowDark() = narrow("narrow_dark", dark = true)
+
+    @Test
+    @Config(qualifiers = "w800dp-h1640dp-xhdpi", fontScale = 2.0f)
+    fun narrowAtTheLargestText() = narrow("narrow_largest_text", dark = false)
+
+    /**
      * Between the three: three cells by two (two columns), two by three and two by four (one column of two-line rows),
      * four by three (one-line rows); and the widget's first look until it has drawn (parcels_widget_preview).
      */

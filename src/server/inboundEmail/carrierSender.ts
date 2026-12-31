@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
+import { parseTrackingInput } from '../../lib/carriers';
 import type { CarrierId } from '../../types';
 
 /**
@@ -13,7 +14,8 @@ const SECOND_LEVELS = new Set(['co', 'com', 'org', 'net', 'gov', 'gob', 'go', 'g
  * Shops that also deliver. The catalogue lists their delivery arm on their own domain, but their emails are a
  * shop's: they name the shop's parcels, carried by anyone.
  */
-const SHOPS = new Set(['amazon', 'ebay', 'aliexpress', 'allegro', 'ozon', 'wildberries', 'shopee', 'lazada', 'mercadolibre', 'mercadolivre', 'temu', 'shein']);
+const SHOPS = new Set(['amazon', 'ebay', 'aliexpress', 'allegro', 'ozon', 'wildberries', 'shopee', 'lazada', 'mercadolibre', 'mercadolivre', 'temu', 'shein',
+  'walmart', 'costco', 'trendyol', 'joom', 'konga']);
 /** A name short enough to be another company's in another country is not taken across endings. */
 const SHORTEST_SHARED_NAME = 3;
 /**
@@ -123,13 +125,19 @@ export function helpDeskShop(address: string): string | null {
   return domain.slice(0, -site(domain)!.domain.length - 1).split('.').at(-1) || domain;
 }
 
-/** The carriers whose own site a link leads to, as their emails' addresses do (carriersOfAddress): a parcel's page there. */
+/**
+ * The carriers whose own site a link leads to, as their emails' addresses do (carriersOfAddress): a parcel's page there.
+ * On the site of a shop that also delivers (SHOPS), only a link that names a parcel, never one to an article or an order.
+ */
 export function carriersOfLink(link: string): readonly CarrierId[] {
   const name = host(link);
-  return name ? carriersOfAddress(`@${name}`) : [];
+  if (!name) return [];
+  if (!SHOPS.has(site(name)?.name ?? '')) return carriersOfAddress(`@${name}`);
+  const { carrier, confidence } = parseTrackingInput(link);
+  return confidence === 'high' && carrier !== 'unknown' ? [carrier] : [];
 }
 
-/** Whether a link leads to a carrier's own site (carriersOfLink). */
+/** Whether a link leads to a carrier's own site, or names a parcel on a shop's (carriersOfLink). */
 export const carrierLink = (link: string): boolean => carriersOfLink(link).length > 0;
 
 /** A name however it is written: "La Poste - Colissimo" is "La Poste / Colissimo". */

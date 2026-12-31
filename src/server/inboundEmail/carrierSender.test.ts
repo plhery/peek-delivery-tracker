@@ -65,6 +65,43 @@ describe('the carriers an email address writes for', () => {
     expect(carriersOfAddress('nobody')).toEqual([]);
   });
 
+  it('names a shop\'s parcel after the shop where the catalogue lists its own deliveries on its domain', async () => {
+    for (const domain of ['walmart.com', 'em.walmart.com', 'costco.com', 'trendyol.com', 'joom.com', 'konga.com']) {
+      expect(carriersOfAddress(`help@${domain}`), domain).toEqual([]);
+    }
+    expect(carriersNamed('Walmart')).toEqual([]);
+    // Its delivery arm on a site of its own still writes as the carrier.
+    expect(carriersOfAddress('noreply@trendyolexpress.com')).toEqual(['trendyol-express']);
+    const read = async (line: string) => {
+      const mail = await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8',
+        'From: Walmart <help@walmart.com>', 'Subject: Shipped: your order', '', line].join('\r\n')));
+      const reading = mailReading(mail);
+      return { label: reading.label, numbers: trackingNumbersInText(readText(mail, reading), reading.carriers).map(({ normalized, match }) => `${normalized} ${match.carrier}`) };
+    };
+    expect(await read('Tracking number: 1Z999AA10123456784')).toEqual({ label: 'Walmart', numbers: ['1Z999AA10123456784 ups'] });
+    // Its own delivery is read from the link it gives.
+    expect(await read('Track it: https://www.walmart.com/tracking?tracking_id=55512345678901234567'))
+      .toEqual({ label: 'Walmart', numbers: ['55512345678901234567 walmart'] });
+  });
+
+  it('reads a parcel from the tracking link on a shop\'s own site, whatever the email\'s subject says, and none from its other links', async () => {
+    const read = async (from: string, subject: string, link: string) => {
+      const mail = await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8',
+        `From: ${from}`, `Subject: ${subject}`, '', `See it here: ${link}`].join('\r\n')));
+      const reading = mailReading(mail);
+      return { label: reading.label, numbers: trackingNumbersInText(readText(mail, reading), reading.carriers).map(({ normalized, match }) => `${normalized} ${match.carrier}`) };
+    };
+    // Subjects with no word for a parcel: such an email is read for its tracking links alone.
+    expect(await read('Walmart <help@walmart.com>', 'Arrives today: household items', 'https://www.walmart.com/tracking?tracking_id=55512345678901234567'))
+      .toEqual({ label: 'Walmart', numbers: ['55512345678901234567 walmart'] });
+    expect(await read('Trendyol <siparis@trendyol.com>', 'Kargon bugun geliyor', 'https://kargotakip.trendyol.com/?orderNumber=7330012345678901'))
+      .toEqual({ label: 'Trendyol', numbers: ['7330012345678901 trendyol-express'] });
+    for (const link of ['https://www.walmart.com/ip/Example-Item/55512345678901234567', 'https://www.walmart.com/orders/200012345678901']) {
+      expect(carriersOfLink(link), link).toEqual([]);
+      expect(await read('Walmart <help@walmart.com>', 'Rollbacks of the week', link), link).toEqual({ label: 'Walmart', numbers: [] });
+    }
+  });
+
   it('takes a person writing from free mail that shares a carrier\'s domain or name for no carrier', async () => {
     for (const domain of ['web.de', 'yandex.ru', 'laposte.net', 'post.cz', 'post.sk', 'post.com', 'skynet.be']) {
       expect(carriersOfAddress(`alex@${domain}`)).toEqual([]);

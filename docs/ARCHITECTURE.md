@@ -867,7 +867,7 @@ Key server modules:
   - A carrier's own email is read with what its sender says. The sender is a carrier when
     its domain is one of the carrier's sites in the catalogue, or has that site's name under
     another country's ending when the name is one company's, not a word several posts or
-    other sites use ("courier", "app") (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop, and so does a
+    other sites use ("courier", "app") (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop (on its site only a link that names a parcel is a carrier's), and so does a
     person writing from free mail on a carrier's domain or name ("yandex.ru", "skynet.be").
     A page on a hosting platform or a help desk (Zendesk) is not a carrier's site, and a shop's support reply from a
     help desk takes no name from its sender, who is the person answering. An email from another domain is the

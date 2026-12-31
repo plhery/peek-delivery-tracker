@@ -8,7 +8,7 @@ interface OrderParameters extends RouteParameters {
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** Brings an archived order back to the list, while the account has room for another open parcel. */
+/** Brings an archived order back to the list. */
 export const POST = apiRoute<OrderParameters>(async (context) => {
   const id = parseUuid((await context.route.params).orderId, 'order id');
   const order = await setOrderArchived(requireService(context), requireUser(context).id, id, false);

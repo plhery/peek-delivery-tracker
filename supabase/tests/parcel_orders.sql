@@ -170,87 +170,76 @@ end;
 $$;
 reset role;
 
--- Orders count against the parcels' limit (100 open): an account with 99 open parcels keeps one order, then neither
--- another order nor another parcel; the order's number then takes its place.
+-- Orders take no place among the 100 parcels on their way: an account with 100 keeps orders, archives one and brings it
+-- back. A number waits for a place, and its order stays until then.
 insert into public.packages (user_id, tracking_number, carrier)
-select '19000000-0000-0000-0000-000000000073', 'XF' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 99) as n;
+select '19000000-0000-0000-0000-000000000073', 'XF' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 100) as n;
 set local role service_role;
 do $$
 declare
   owner constant uuid := '19000000-0000-0000-0000-000000000073';
   kept public.parcel_orders;
+  archived_on timestamptz;
 begin
-  kept := public.keep_account_order(owner, 'Last one');
+  kept := public.keep_account_order(owner, 'Kept with 100 on their way');
+  if kept.archived_at is not null then raise exception 'A new order was kept archived'; end if;
   begin
-    perform public.keep_account_order(owner, 'One too many');
-    raise exception 'An order went past the parcel limit';
+    perform public.add_account_order_number(owner, kept.id, 'XD000000000025', '', 'xdp', null, 'AB1 2CD');
+    raise exception 'An order''s number went past the parcel limit';
   exception when sqlstate 'P0001' then null;
   end;
-  begin
-    perform public.create_account_package(owner, 'XD000000000025', '', 'xdp', null, 'AB1 2CD');
-    raise exception 'A parcel went past the parcel limit its orders reach';
-  exception when sqlstate 'P0001' then null;
-  end;
+  if not exists (select from public.parcel_orders where id = kept.id) then
+    raise exception 'The refused number took its order away';
+  end if;
+
+  archived_on := (public.set_account_order_archived(owner, kept.id, true)).archived_at;
+  if archived_on is null then raise exception 'The order was not archived'; end if;
+  if (public.set_account_order_archived(owner, kept.id, true)).archived_at <> archived_on then
+    raise exception 'Archiving an archived order moved its date';
+  end if;
+  if (public.set_account_order_archived('19000000-0000-0000-0000-000000000074', kept.id, false)).id is not null
+      or (select archived_at from public.parcel_orders where id = kept.id) is null then
+    raise exception 'Another account restored the order';
+  end if;
+  if (public.set_account_order_archived(owner, kept.id, false)).archived_at is not null then
+    raise exception 'The order was not restored';
+  end if;
+
+  update public.packages set current_stage = 'delivered' where tracking_number = 'XF000000000001';
   perform public.add_account_order_number(owner, kept.id, 'XD000000000025', '', 'xdp', null, 'AB1 2CD');
-  if (select count(*) from public.packages where user_id = owner and archived_at is null) <> 100 then
-    raise exception 'The order''s number did not take its place in the limit';
+  if not exists (select from public.packages where user_id = owner and tracking_number = 'XD000000000025')
+      or exists (select from public.parcel_orders where id = kept.id) then
+    raise exception 'The order''s number did not take the place a delivery freed';
   end if;
 end;
 $$;
 reset role;
 
--- An archived order leaves the 100 open parcels and stays in the 500 in all: an account with 99 open parcels archives
--- its order and keeps another; the first can't come back until a place is free, and an archived one is kept at 100.
-insert into public.packages (user_id, tracking_number, carrier)
-select '19000000-0000-0000-0000-000000000074', 'XG' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 99) as n;
+-- With 498 parcels and 2 orders, one of them archived, the account holds its 500: no other order, archived or not, and
+-- no other parcel, while an order's number takes its order's place.
+insert into public.packages (user_id, tracking_number, carrier, archived_at)
+select '19000000-0000-0000-0000-000000000074', 'XH' || lpad(n::text, 12, '0'), 'xdp', now() from generate_series(1, 498) as n;
 set local role service_role;
 do $$
 declare
   owner constant uuid := '19000000-0000-0000-0000-000000000074';
-  first public.parcel_orders;
-  second public.parcel_orders;
   kept public.parcel_orders;
-  archived_on timestamptz;
 begin
-  first := public.keep_account_order(p_user_id => owner, p_label => 'First', p_note => null, p_shop_name => null,
-    p_ordered_on => null, p_stage => null);
-  if first.archived_at is not null then raise exception 'A new order was kept archived'; end if;
-  first := public.set_account_order_archived(owner, first.id, true);
-  archived_on := first.archived_at;
-  if archived_on is null then raise exception 'The order was not archived'; end if;
-  if (public.set_account_order_archived(owner, first.id, true)).archived_at <> archived_on then
-    raise exception 'Archiving an archived order moved its date';
+  kept := public.keep_account_order(owner, 'On the list');
+  if (public.keep_account_order(owner, 'Kept archived', p_archived => true)).archived_at is null then
+    raise exception 'The order was not kept archived';
   end if;
-  if (public.set_account_order_archived('19000000-0000-0000-0000-000000000073', first.id, false)).id is not null
-      or (select archived_at from public.parcel_orders where id = first.id) is null then
-    raise exception 'Another account restored the order';
-  end if;
-
-  second := public.keep_account_order(owner, 'Second');
   begin
-    perform public.set_account_order_archived(owner, first.id, false);
-    raise exception 'An order came back past the parcel limit';
+    perform public.keep_account_order(owner, 'Past the total', p_archived => true);
+    raise exception 'An archived order went past the 500 in all';
   exception when sqlstate 'P0001' then null;
   end;
-  kept := public.keep_account_order(owner, 'Kept archived', p_archived => true);
-  if kept.archived_at is null then raise exception 'The order was not kept archived'; end if;
-
-  perform public.set_account_order_archived(owner, second.id, true);
-  first := public.set_account_order_archived(owner, first.id, false);
-  if first.archived_at is not null then raise exception 'The order was not restored'; end if;
-end;
-$$;
-reset role;
-
--- With 497 parcels and 3 orders, one of them archived, the account holds its 500: no order, archived or not.
-insert into public.packages (user_id, tracking_number, carrier, archived_at)
-select '19000000-0000-0000-0000-000000000074', 'XH' || lpad(n::text, 12, '0'), 'xdp', now() from generate_series(1, 398) as n;
-set local role service_role;
-do $$
-begin
-  perform public.keep_account_order('19000000-0000-0000-0000-000000000074', 'Past the total', p_archived => true);
-  raise exception 'An archived order went past the 500 in all';
-exception when sqlstate 'P0001' then null;
+  begin
+    perform public.create_account_package(owner, 'XD000000000026', '', 'xdp', null, 'AB1 2CD');
+    raise exception 'A parcel went past the 500 in all its orders reach';
+  exception when sqlstate 'P0001' then null;
+  end;
+  perform public.add_account_order_number(owner, kept.id, 'XD000000000026', '', 'xdp', null, 'AB1 2CD');
 end;
 $$;
 reset role;

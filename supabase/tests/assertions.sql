@@ -1699,6 +1699,54 @@ begin
 end;
 $$;
 
+-- Delivered, returned and marked as delivered, a parcel takes no place: three
+-- more fit, and no fourth. Each comes back from the archive at the limit; one
+-- still on its way doesn't.
+reset role;
+update public.packages set current_stage = 'delivered' where tracking_number = 'QUOTA0002';
+update public.packages set current_stage = 'returned' where tracking_number = 'QUOTA0003';
+update public.packages set marked_delivered_at = now() where tracking_number = 'QUOTA0004';
+set role authenticated;
+
+do $$
+declare
+  arrived text;
+  quota_blocked boolean := false;
+  restore_blocked boolean := false;
+begin
+  perform test_support.add_parcel('QUOTA0201', '', 'unknown', null, null);
+  perform test_support.add_parcel('QUOTA0202', '', 'unknown', null, null);
+  perform test_support.add_parcel('QUOTA0203', '', 'unknown', null, null);
+  begin
+    perform test_support.add_parcel('QUOTA0204', '', 'unknown', null, null);
+  exception when sqlstate 'P0001' then
+    quota_blocked := true;
+  end;
+  if not quota_blocked then
+    raise exception 'the limit counts something else than the parcels on their way' using errcode = 'P0002';
+  end if;
+
+  foreach arrived in array array['QUOTA0002', 'QUOTA0003', 'QUOTA0004'] loop
+    perform public.set_owned_package_archived((select id from public.packages where tracking_number = arrived), true);
+    perform public.set_owned_package_archived((select id from public.packages where tracking_number = arrived), false);
+    if exists (select from public.packages where tracking_number = arrived and archived_at is not null) then
+      raise exception '% did not come back from the archive', arrived using errcode = 'P0002';
+    end if;
+  end loop;
+
+  perform public.set_owned_package_archived((select id from public.packages where tracking_number = 'QUOTA0005'), true);
+  perform test_support.add_parcel('QUOTA0204', '', 'unknown', null, null);
+  begin
+    perform public.set_owned_package_archived((select id from public.packages where tracking_number = 'QUOTA0005'), false);
+  exception when sqlstate 'P0001' then
+    restore_blocked := true;
+  end;
+  if not restore_blocked then
+    raise exception 'a parcel on its way came back past the limit' using errcode = 'P0002';
+  end if;
+end;
+$$;
+
 reset role;
 delete from auth.users where id = '90000000-0000-0000-0000-000000000009';
 

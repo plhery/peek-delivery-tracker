@@ -62,7 +62,7 @@ export async function archiveOrder(id: string, auth: ApiAuth): Promise<ApiParcel
   return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}/archive`, auth, { method: 'POST' }));
 }
 
-/** Brings an archived order back to the list; refused with 409 while the account follows as many parcels as it can. */
+/** Brings an archived order back to the list. */
 export async function restoreOrder(id: string, auth: ApiAuth): Promise<ApiParcelOrder> {
   return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}/restore`, auth, { method: 'POST' }));
 }

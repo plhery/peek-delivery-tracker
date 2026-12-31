@@ -1025,8 +1025,8 @@ final class ParcelStore: ObservableObject {
         undoOrder = order
     }
 
-    /// Brings an archived order back to the list: the archive's Restore, and the Undo of its toast. An account at its
-    /// limit of open parcels is refused, which is thrown with the service's words.
+    /// Brings an archived order back to the list: the archive's Restore, and the Undo of its toast. A refusal
+    /// is thrown with the service's words.
     func restoreOrder(_ id: UUID) async throws {
         guard let index = orders.firstIndex(where: { $0.id == id }) else { return }
         if orders[index].isArchived {

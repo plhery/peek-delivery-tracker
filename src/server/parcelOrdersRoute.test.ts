@@ -161,16 +161,14 @@ it('lists the archived orders only when asked, so an app that predates the archi
   await list('');
   const listed = new URLSearchParams(String(request.mock.calls[1]?.[0]).split('?')[1]);
   expect(listed.get('archived_at')).toBe('is.null');
-  // As many as an account may have open.
-  expect(listed.get('limit')).toBe('100');
+  expect(listed.get('limit')).toBe('500');
 });
 
-it('archives an order and brings it back while the account has room, and says when it has no such order', async () => {
+it('archives an order and brings it back, and says when it has no such order', async () => {
   const archived = { ...order, archived_at: '2026-12-06T10:00:00+00:00' };
   const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
     .mockResolvedValueOnce(archived)
     .mockResolvedValueOnce(order)
-    .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (400)', 400, 'P0001'))
     // A function that returns no row answers its columns, all null.
     .mockResolvedValueOnce({ id: null, label: null, note: null, created_at: null });
   const put = await call(ARCHIVE, `/api/orders/${orderId}/archive`, 'POST');
@@ -184,12 +182,9 @@ it('archives an order and brings it back while the account has room, and says wh
   expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/set_account_order_archived', {
     method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_archived: false },
   });
-  const full = await call(RESTORE, `/api/orders/${orderId}/restore`, 'POST');
-  expect(full.status).toBe(409);
-  expect((await full.json()).error).toBe('Your delivery box has reached its parcel limit');
   expect((await call(ARCHIVE, `/api/orders/${orderId}/archive`, 'POST')).status).toBe(404);
   expect((await call(ARCHIVE, '/api/orders/nope/archive', 'POST', undefined, 'nope')).status).toBe(400);
-  expect(request).toHaveBeenCalledTimes(4);
+  expect(request).toHaveBeenCalledTimes(3);
 });
 
 it('keeps an order a guest\'s device brings archived, archived', async () => {

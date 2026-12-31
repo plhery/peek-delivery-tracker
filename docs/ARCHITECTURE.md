@@ -55,8 +55,8 @@ Key server modules:
   gives them. An order is not a parcel,
   so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
   exported with them, the apps read it from `/api/orders` alone, and an assistant's
-  `list_parcels` lists it apart, as `orders`. It counts against the
-  account's parcel limit: an open one among the 100 open parcels, an archived one only among the 500 in all.
+  `list_parcels` lists it apart, as `orders`. It counts in the account's 500 parcels in all, not among
+  the 100 on their way.
   It is archived, restored and deleted as a parcel is (`/api/orders/{id}/archive`, `/restore`, `DELETE`); an
   archived one (`archived_at`) leaves `/api/orders` unless `include=archived` asks for it. The list's search and
   filters take the orders and the waits for a shop with the parcels, on the web and in the apps
@@ -722,7 +722,7 @@ Key server modules:
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding and the "> " marks a quoted plain-text part opens
     its lines with are dropped before the reading. It reads at most 16,000 characters, with patterns that stay linear on any
-    input, and its HTML up to 1,000 tags open in one another, so no email holds the server up, and adds at most 50 numbers, as many as an account follows at once. Each is added as the Add sheet adds it, with the same daily allowance and
+    input, and its HTML up to 1,000 tags open in one another, so no email holds the server up, and adds at most 50 numbers. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop", and an alias service's "Example Shop - orders(a)example-shop.com", "Example Shop 'orders at example-shop.com'" or "Example Shop <orders@example-shop.com> [via Relay]" is "Example Shop" writing from example-shop.com), without a "(Do Not Reply)", trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its
@@ -1432,7 +1432,7 @@ Key server modules:
     app uses. A carrier change, an archive and a restore run the owner's own database
     functions for the token's account (`change_account_package_carrier`,
     `set_account_package_archived`, `set_account_package_provider_postcode`), so the carrier list, each carrier's inputs and the
-    active-parcel limit hold as in the app, and a carrier change queues the check the edit
+    limit of parcels on their way hold as in the app, and a carrier change queues the check the edit
     sheet's change does (`src/server/carrierCheck.ts`). `change_carrier` keeps the parcel's
     postcode, with its country, and its phone digits for a carrier that takes them unless
     given others; a call that changes nothing queues no check. A parcel whose lookup asks for

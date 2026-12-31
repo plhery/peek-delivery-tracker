@@ -568,7 +568,7 @@ class DeliveryApiClient(
     suspend fun archiveOrder(id: UUID): ParcelOrder =
         request("$ORDERS/${id.toString().lowercase()}/archive", ParcelOrder.serializer(), "POST")
 
-    /** Brings an archived order back to the list: refused (409) when the account has no room for it. */
+    /** Brings an archived order back to the list. */
     suspend fun restoreOrder(id: UUID): ParcelOrder =
         request("$ORDERS/${id.toString().lowercase()}/restore", ParcelOrder.serializer(), "POST")
 

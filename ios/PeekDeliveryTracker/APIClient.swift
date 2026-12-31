@@ -850,7 +850,7 @@ final class DeliveryAPIClient {
         try await request("/api/orders/\(id.uuidString.lowercased())/archive", method: "POST")
     }
 
-    /// Brings an archived order back to the list; refused (409) while the account follows as many open parcels as it may.
+    /// Brings an archived order back to the list.
     func restoreOrder(id: UUID) async throws -> ParcelOrder {
         try await request("/api/orders/\(id.uuidString.lowercased())/restore", method: "POST")
     }

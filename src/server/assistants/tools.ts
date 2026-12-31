@@ -1200,7 +1200,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       }, 'assistant'));
     } catch (error) {
       if (!(error instanceof HttpError) || error.status >= 500) throw error;
-      return refusal(error.status === 409 ? 'Not kept: the account follows as many parcels as it may.' : `Not kept: ${toolWords(error.message)}.`);
+      return refusal(error.status === 409 ? 'Not kept: the account holds as many parcels and orders as it may, archived ones included.' : `Not kept: ${toolWords(error.message)}.`);
     }
     if (matched) {
       // Kept already under its number, as an import keeps the orders it reads: it took what it lacked, kept its title.
@@ -1382,15 +1382,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (!parcel) {
       const order = await findOrder(service, caller.userId, named);
       if (!order) return await noParcel(named, { orders: true });
-      let restored: ApiParcelOrder | null;
-      try {
-        restored = await setOrderArchived(service, caller.userId, order.id, false);
-      } catch (error) {
-        if (error instanceof HttpError && error.status === 409) {
-          return refusal('The account follows as many parcels as it may. Archive one before restoring another.');
-        }
-        throw error;
-      }
+      const restored = await setOrderArchived(service, caller.userId, order.id, false);
       return restored ? answer({ order: saidOrder(restored) }) : refusal(NO_PARCEL_OR_ORDER);
     }
     if (parcel.archivedAt) {
@@ -1398,7 +1390,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         if (!await service.setAccountPackageArchived(caller.userId, parcel.id, false)) return refusal(NO_PARCEL);
       } catch (error) {
         if (error instanceof SupabaseError && error.code === 'P0001') {
-          return refusal('The account follows as many parcels as it may. Archive one before restoring another.');
+          return refusal('The account follows as many parcels as it may. Archive one on its way before restoring another.');
         }
         throw error;
       }

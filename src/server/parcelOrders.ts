@@ -15,24 +15,23 @@ import { DELIVERIES_FULL_MESSAGE, packageLabel, packageNote } from './validation
  * it comes from, the shop's own number for it, the day it was ordered and how far it has gone (its stage) when an app's
  * import, an assistant or the reader knows them; nothing to check. Kept again under a number it has, from the same shop
  * or one not named, it is the same order: an import and an assistant that both keep it make one. It is not a parcel, so nothing that reads parcels sees it: it is never checked, counted, announced, shared
- * or exported with them. It counts against the account's parcel limit. Its number, added later through
- * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, or gives both to the parcel
- * that follows it already (joinAccountOrder), and the order goes.
+ * or exported with them. It counts in the account's 500 parcels in all, not among the 100 on their way. Its number,
+ * added later through /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, or gives
+ * both to the parcel that follows it already (joinAccountOrder), and the order goes.
  * Only the server reads the table (parcel_orders). The app's session keeps and numbers them, and so do a Peek token
  * (a script's, or an integration's, on the same routes) and an assistant's tools; each is counted by where it came
  * from (recordParcelOrder). A guest keeps its orders on its device, as it keeps its parcels, and signing in brings them
  * here with `from_device`, counted as moved rather than kept. Its number gives the parcel its shop.
- * An order is archived as a parcel is (setOrderArchived): off the list, no longer an open parcel against the limit,
- * listed again only when asked for (`archived`), and brought back while there is room. A shop's order link that names
- * no parcel yet stands for an order of its own (shopWaits.ts), which shows the stage the shop gives it and takes the
- * link's parcels; deleting the order forgets the link (forget_order_shop_waits).
+ * An order is archived as a parcel is (setOrderArchived): off the list, and listed again only when asked for
+ * (`archived`). A shop's order link that names no parcel yet stands for an order of its own (shopWaits.ts), which
+ * shows the stage the shop gives it and takes the link's parcels; deleting the order forgets the link
+ * (forget_order_shop_waits).
  */
 
 const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,shop_order,ordered_on,stage,stage_at,archived_at';
 export { ORDER_STAGES };
-/** As many as the account's open parcels can be, and as many as its parcels in all with the archived ones. */
-const MOST_ORDERS = 100;
-const MOST_ORDERS_ARCHIVED = 500;
+/** As many as an account's parcels and orders in all. */
+const MOST_ORDERS = 500;
 
 function orderRows(value: unknown): ApiParcelOrder[] {
   if (!Array.isArray(value)) return [];
@@ -108,7 +107,7 @@ export async function accountOrders(
   // With the shop's order link that stands for an order (shopWaits.ts), which its owner opens (`shop_page`).
   const params = new URLSearchParams({
     select: `${ORDER_COLUMNS},shop_waits(id)`, user_id: `eq.${userId}`, ...archived ? {} : { archived_at: 'is.null' }, order: 'created_at.asc',
-    limit: String(archived ? MOST_ORDERS_ARCHIVED : MOST_ORDERS),
+    limit: String(MOST_ORDERS),
   });
   return orderRows(await service.request(`/rest/v1/parcel_orders?${params}`));
 }
@@ -239,18 +238,10 @@ export async function setOrderArchived(
   id: string,
   archived: boolean,
 ): Promise<ApiParcelOrder | null> {
-  let changed: unknown;
-  try {
-    changed = await service.request('/rest/v1/rpc/set_account_order_archived', {
-      method: 'POST',
-      body: { p_user_id: userId, p_order_id: id, p_archived: archived },
-    });
-  } catch (error) {
-    if (error instanceof SupabaseError && error.code === 'P0001') {
-      throw new HttpError(409, DELIVERIES_FULL_MESSAGE, undefined, { cause: error });
-    }
-    throw error;
-  }
+  const changed = await service.request('/rest/v1/rpc/set_account_order_archived', {
+    method: 'POST',
+    body: { p_user_id: userId, p_order_id: id, p_archived: archived },
+  });
   // A function returning a row answers its columns, all null, when it returns null.
   const [order] = orderRows(Array.isArray(changed) ? changed : [changed]);
   return order ?? null;

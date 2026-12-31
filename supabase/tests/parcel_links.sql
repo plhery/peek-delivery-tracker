@@ -554,6 +554,17 @@ begin
   from generate_series(1, 100) as n;
   answer := public.create_one_off_parcel('ONEOFFKEEP0004', 'unknown', null, null, key_a);
   perform set_config('parcel_test.quota_link', answer#>>'{link,id}', true);
+  -- Three more for it: one its device archived, one delivered, and a delivered one another account shares.
+  answer := public.create_one_off_parcel('ONEOFFKEEP0009', 'unknown', null, null, key_a);
+  perform set_config('parcel_test.quota_archived_link', answer#>>'{link,id}', true);
+  answer := public.create_one_off_parcel('ONEOFFKEEP0010', 'unknown', null, null, key_a);
+  perform set_config('parcel_test.quota_delivered_link', answer#>>'{link,id}', true);
+  update public.packages set current_stage = 'delivered' where id = (answer#>>'{package,id}')::uuid;
+  insert into public.packages (id, user_id, tracking_number, carrier, current_stage)
+  values ('c2000000-0000-4000-8000-000000000011', sharer, 'ONEOFFKEEP0011', 'unknown', 'delivered');
+  insert into public.parcel_links (package_id, created_by, show_number)
+  values ('c2000000-0000-4000-8000-000000000011', sharer, true) returning id into link_id;
+  perform set_config('parcel_test.quota_shared_link', link_id, true);
 
   -- Viewer: a parcel shared from an account, with and without its number shown.
   insert into public.packages (id, user_id, tracking_number, label, carrier, dpd_postcode, current_stage, carrier_data)
@@ -697,6 +708,19 @@ begin
   answer := public.claim_parcel_link(current_setting('parcel_test.quota_link'), key_a);
   if answer <> '{"outcome":"quota","package_id":null}' then
     raise exception 'A full box kept another parcel: %', answer;
+  end if;
+  -- Archived on its device, or delivered, it takes no place. A viewer's copy starts as a new lookup, so it needs one.
+  answer := public.claim_parcel_link(current_setting('parcel_test.quota_archived_link'), key_a, p_archived => true);
+  if answer->>'outcome' <> 'kept' then
+    raise exception 'A full box refused an archived parcel: %', answer;
+  end if;
+  answer := public.claim_parcel_link(current_setting('parcel_test.quota_delivered_link'), key_a);
+  if answer->>'outcome' <> 'kept' then
+    raise exception 'A full box refused a delivered parcel: %', answer;
+  end if;
+  answer := public.claim_parcel_link(current_setting('parcel_test.quota_shared_link'), null);
+  if answer->>'outcome' <> 'quota' then
+    raise exception 'A full box kept a copy of a shared parcel: %', answer;
   end if;
 end;
 $$;

@@ -49,7 +49,7 @@ interface ParcelOrdersClient {
     /** Archives an order, and answers it with its `archived_at`. */
     suspend fun archive(id: UUID): ParcelOrder
 
-    /** Brings an archived order back: refused (409) when the account follows all the parcels it can. */
+    /** Brings an archived order back. */
     suspend fun restore(id: UUID): ParcelOrder
 
     /**
@@ -559,8 +559,8 @@ class ParcelOrdersStore(
     }
 
     /**
-     * Brings the archived [id] back to the list once the server has: throws where it can't, a full account's 409 among
-     * them, for the page or the toast to say. A guest's is restored on this phone at once.
+     * Brings the archived [id] back to the list once the server has: throws where it can't, for the page or the toast
+     * to say. A guest's is restored on this phone at once.
      */
     suspend fun restore(owner: OrdersOwner?, id: UUID) {
         val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return

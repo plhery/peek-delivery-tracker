@@ -30,14 +30,14 @@ const minutes = (count: number) => new Date(start.getTime() + count * 60_000);
 const nanoseconds = (time: Date) => String(BigInt(time.getTime()) * 1_000_000n);
 const sends = (passedAt: Date | null, deliverySent = 70, signInCodes = 11): OutgoingEmailsToday => ({ deliverySent, signInCodes, passedAt });
 
-/** Loki's answer to the failed sends' query: one stream per set of fields, each line a failed send. */
-function lokiAnswer(streams: { error: string; lines: number }[]) {
+/** Loki's answer to the failed sends' query: one stream per set of fields, each line a failed send of a code to `reader`. */
+function lokiAnswer(streams: { error: string; lines: number; reader?: string }[]) {
   return vi.fn<typeof fetch>(async () => Response.json({
     status: 'success',
     data: {
       resultType: 'streams',
-      result: streams.map(({ error, lines }) => ({
-        stream: { app: 'delivery-tracker-auth', path: '/otp', status: '500', error, remote_addr: '192.0.2.7' },
+      result: streams.map(({ error, lines, reader = 'sam.reader@example.com' }) => ({
+        stream: { app: 'delivery-tracker-auth', path: '/otp', status: '500', error, auth_event_actor_username: reader, remote_addr: '192.0.2.7' },
         values: Array.from({ length: lines }, (_, index) => [nanoseconds(new Date(start.getTime() + index)), '{"msg":"request completed"}']),
       })),
     },
@@ -191,6 +191,43 @@ describe('the watch on sign-in codes Auth could not send', () => {
       failed_sends: 2,
       errors: '500: Error sending magic link email: 550 5.1.8 Bad sender address',
     }));
+  });
+
+  it("counts an address Auth's own mailer cannot read as the sender's typo, unless it is Peek's own", async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const unreadable = (address: string, why: string) =>
+      `gomail: could not send email 1: gomail: invalid address "${address}": mail: ${why}`;
+    const typos = lokiAnswer([
+      { error: unreadable('.sam.reader@mailprovider', "missing '@' or angle-addr"), lines: 1, reader: '.sam.reader@mailprovider' },
+      { error: unreadable('sam..reader@example.com', 'double dot in atom'), lines: 2, reader: 'sam..reader@example.com' },
+    ]);
+    clock = minutes(10);
+    await watch(typos).look();
+    expect(reported).not.toHaveBeenCalled();
+    expect(logged).toHaveBeenCalledExactlyOnceWith('sign_in_sends_address_refused', { refused: 3 }, 'info');
+
+    // The address the emails come from, mistyped in Auth's settings: no code goes out until it is mended.
+    const sender = lokiAnswer([{ error: unreadable('codes.@peek.example', 'trailing dot in atom'), lines: 4 }]);
+    await watch(sender).look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('sign_in_send', expect.objectContaining({ failed_sends: 4 }));
+  });
+
+  it('leaves out every address that Auth or the mail service quotes', async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const fetcher = lokiAnswer([
+      { error: 'gomail: could not send email 1: 552 5.2.2 <sam.reader@example.com>: mailbox full', lines: 1 },
+      { error: "gomail: could not send email 1: 552 5.2.2 <pat.o'reader@example.com>: mailbox full", lines: 1, reader: "pat.o'reader@example.com" },
+      { error: 'gomail: could not send email 1: 451 "robin+peek@example.com" deferred, ask postmaster@mail.example', lines: 1, reader: 'robin+peek@example.com' },
+      // Longer than the report keeps, with the address where it is cut.
+      { error: `${'deferred '.repeat(21)}for alex.reader@example.com`, lines: 1, reader: 'alex.reader@example.com' },
+    ]);
+    clock = minutes(10);
+    await watch(fetcher).look();
+    const errors = 'gomail: could not send email 1: 552 5.2.2 <(address)>: mailbox full'
+      + ' | gomail: could not send email 1: 451 "(address)" deferred, ask (address)'
+      + ` | ${'deferred '.repeat(21)}for (addres`;
+    expect(reported).toHaveBeenCalledExactlyOnceWith('sign_in_send', expect.objectContaining({ failed_sends: 4, errors }));
+    expect(logged).toHaveBeenCalledExactlyOnceWith('sign_in_sends_failed', { failed: 4, errors }, 'error');
   });
 
   it('looks for nothing without Loki, and one failing part does not stop the other', async () => {

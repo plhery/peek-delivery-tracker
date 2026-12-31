@@ -39,6 +39,27 @@ export const FAILED_SENDS_QUERY = '{app="delivery-tracker-auth"} |= "request com
  */
 const REFUSED_ADDRESS = /invalid [`'"]?to[`'"]? field|invalid recipient address|\b5\.1\.(?:1|2|3|10)\b/i;
 
+/** One of Auth's failed sends, by the fields of its log line that Loki gives back. */
+type FailedSend = { stream?: Record<string, string>; values?: unknown[] };
+
+/**
+ * Whether a send failed for the reader's address. Auth's own mailer refuses some addresses too, before the mail service
+ * sees them, such as one that starts with a dot. It says the same of a sender address it cannot read, which stops every
+ * email: only the address the code was asked for is the reader's typo.
+ */
+function refusedAddress({ stream }: FailedSend): boolean {
+  const error = stream?.error ?? '';
+  const reader = stream?.auth_event_actor_username;
+  return REFUSED_ADDRESS.test(error) || Boolean(reader && error.includes(`invalid address "${reader}"`));
+}
+
+/** Auth's words for why a send failed, without the addresses they quote: the reader's as Auth has it, and any other. */
+function wordsOf({ stream }: FailedSend): string {
+  const error = stream?.error ?? '';
+  const reader = stream?.auth_event_actor_username;
+  return (reader ? error.replaceAll(reader, '(address)') : error).replace(/[^\s"'`<>()]+@[^\s"'`<>()]+/g, '(address)');
+}
+
 const reportedAt = new Map<OutgoingEmailLimit, number>();
 
 /** Reports a limit to Sentry, unless this server reported its kind in the last hour. True when it did. */
@@ -166,10 +187,9 @@ export class OutgoingEmailWatch {
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`Loki answered ${response.status}`);
-    const body = await response.json() as { data?: { result?: { stream?: Record<string, string>; values?: unknown[] }[] } };
+    const body = await response.json() as { data?: { result?: FailedSend[] } };
     const results = body.data?.result ?? [];
-    const lines = (streams: typeof results) => streams.reduce((total, stream) => total + (stream.values?.length ?? 0), 0);
-    const refusedAddress = (stream: (typeof results)[number]) => REFUSED_ADDRESS.test(stream.stream?.error ?? '');
+    const lines = (streams: FailedSend[]) => streams.reduce((total, stream) => total + (stream.values?.length ?? 0), 0);
     const read = lines(results);
     const refused = lines(results.filter(refusedAddress));
     if (refused > 0) logOperationalEvent('sign_in_sends_address_refused', { refused }, 'info');
@@ -177,7 +197,7 @@ export class OutgoingEmailWatch {
     const failed = lines(streams);
     if (failed === 0) return;
     // Auth's words for why, such as "500: Error sending magic link email": never the reader's address or network.
-    const errors = [...new Set(streams.map((stream) => stream.stream?.error ?? '').filter(Boolean))]
+    const errors = [...new Set(streams.map(wordsOf).filter(Boolean))]
       .slice(0, 3).map((error) => error.slice(0, 200));
     logOperationalEvent('sign_in_sends_failed', { failed, errors: errors.join(' | ') }, 'error');
     reportEmailLimit('sign_in_send', {

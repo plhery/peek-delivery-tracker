@@ -21,6 +21,8 @@ it.each([
   [Object.assign(new Error('Error sending magic link email'), { status: 500, code: 'unexpected_failure' }), 'auth.sendUnavailable'],
   [Object.assign(new Error('Error sending confirmation email'), { status: 500 }), 'auth.sendUnavailable'],
   [new Error('Unable to validate email address: invalid format'), 'error.invalidEmail'],
+  // Auth's own check before it sends: an address that starts with a dot, or whose domain takes no mail.
+  [Object.assign(new Error('Email address ".sam.reader@mailprovider" is invalid'), { status: 400, code: 'email_address_invalid' }), 'error.invalidEmail'],
   [new Error('Failed to fetch'), 'error.connection'],
   [new Error('Delivery postcode required'), 'error.postcode'],
   [new Error('Parcel names can be at most 80 characters'), 'error.nameTooLong'],

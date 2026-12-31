@@ -161,9 +161,19 @@ with Auth's own `signup_disabled` answer. Accounts start from an email code, Goo
 or OIDC, and Auth has no setting that closes password sign-up alone:
 `GOTRUE_DISABLE_SIGNUP` also stops those first sign-ins.
 
+Auth takes any address shaped like one, such as one that starts with a dot or whose domain has
+no ending, and then fails to send to it: the reader reads that codes can't be sent right now, not
+that the address is wrong. Set `GOTRUE_MAILER_EMAIL_VALIDATION_EXTENDED=true` so Auth checks an
+address before each email, and answers `email_address_invalid`, which the web and the apps show as
+"Enter a valid email address." (`error.invalidEmail`). It refuses what a mailer can't read, a domain
+the DNS doesn't know, domains kept for examples or private networks (`example.com`, `.local`), a few
+others by name (typos such as `gamil.com`, but also `email.com`, which has real mailboxes), and Gmail
+names under six letters. When the DNS doesn't answer, the address passes.
+Leave it off on a server whose readers have addresses on a private domain, such as `.local`.
+
 When Auth cannot send the code ("Error sending … email", such as when the SMTP service's
 allowance is used up), the web and the apps say the code can't be sent right now and offer
-Google or Apple sign-in, or a later try (`auth.sendUnavailable`); a refused address keeps its
+Google or Apple sign-in, or a later try (`auth.sendUnavailable`); an address Auth refuses keeps its
 own message. The server reports these failures to Sentry
 ([OBSERVABILITY.md](OBSERVABILITY.md)).
 

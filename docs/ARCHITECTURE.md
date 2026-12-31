@@ -1502,23 +1502,23 @@ Key server modules:
     connected assistants turns it off for the account (`PATCH /api/account/assistants`,
     `private.assistant_preferences`).
   - Amazon shows a parcel's carrier and tracking ID only in the buyer's signed-in account, and
-    its emails hold no tracking number. So an import takes a browser the assistant can open
-    pages and click in, where the user is signed in to Amazon or can sign in themselves: one
-    on the user's own computer, such as Claude in Chrome or a Work chat in the ChatGPT desktop
-    app, or the assistant's own in a cloud when the user can sign in to it, as a ChatGPT dot
-    asks them to. Amazon turns some cloud browsers away, and the assistant then stops rather
-    than work around it. Reading the user's open tabs, web search and the user's emails
-    can't, and an assistant without such a browser doesn't try: it tells the user why, and to
-    copy the tracking IDs themselves or to ask again where it has one. The server's
+    its emails hold no tracking number. So the assistant suggests the app's Import from shops
+    first. Doing it itself takes a browser it can open pages and click in, where the user is
+    signed in to Amazon or can sign in themselves, at best one on the user's own computer.
+    Amazon often turns cloud browsers away, and the assistant then stops rather than work
+    around it. Which ones pass changes, so the words name no product and rule none out.
+    Reading the user's open tabs, web search and the user's emails can't, and an assistant
+    without such a browser doesn't try: it tells the user why, and to import in the app or
+    copy the tracking IDs themselves. The server's
     instructions say this in short, as a client may keep only their start, and
     `amazon_import_steps` answers the whole, with the steps, the same on every Amazon site
     (amazon.de serves as the example): Your Orders, then Track package on each package on its
     way or just delivered (older orders have no such button), and add the "Tracking ID",
     never the order number, with the carrier named after "Delivery By" when `find_carriers`
     knows it. It only reads there, never types the user's password, and says when Amazon
-    tracks a parcel it delivers itself in the account alone. `add_parcels`' description sends
-    the assistant to `amazon_import_steps`, and `add_parcels`' answer to a text about Amazon
-    that holds no number says what the import takes. That answer and an Amazon refusal link
+    tracks a parcel it delivers itself in the account alone, which Import from shops follows.
+    `add_parcels`' description sends the assistant to `amazon_import_steps`, and
+    `add_parcels`' answer to a text about Amazon that holds no number says all but the steps. That answer and an Amazon refusal link
     Peek's Amazon guide in the language the account last used.
     The tools' answers leave out the receiver's name and postcode, mask the postcode a
     C Chez Vous reference ends with, and read the scans as a

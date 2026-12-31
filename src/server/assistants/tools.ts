@@ -565,20 +565,15 @@ function missingScope(scope: Scope, resourceMetadata: string) {
  * What an assistant must know before it tries to add a user's Amazon parcels. Amazon's shipping emails hold no
  * tracking number, and its order number is none: the carrier and tracking ID are on each package's Track package page,
  * in the user's signed-in account, as Amazon's help ("Track Your Package", "Carrier Contact Information") tells its
- * customers. Reaching that page takes two things, wherever the browser runs: the assistant opens pages and clicks in
- * it, and the user is signed in to Amazon there. A browser on the user's own computer is the surest: Claude in Chrome,
- * a Work chat in the ChatGPT desktop app with its browser extension or built-in browser, a coding assistant's browser
- * window. An assistant's own browser in a cloud fits when the user can sign in to it themselves, as ChatGPT's dots
- * and its Work chats on the web ask them to (https://learn.chatgpt.com/docs/dots, https://learn.chatgpt.com/docs/browser);
- * Amazon turns some of those away, and the assistant then stops rather than work around it. Reading the open tabs
- * isn't enough, which is all ChatGPT's extension does outside its desktop app; a chat or a terminal without a browser
- * (https://learn.chatgpt.com/docs/browser names Codex CLI), web search and page fetching reach nothing. Each rule
- * comes with its reason, so that an assistant judges by what its own tools can do, not by the examples. So the words
- * say what the import takes, what to tell the user when the assistant can't (copying the tracking IDs themselves
- * first, as the quickest), and only then the steps: the page names the carrier after "Delivery By", by a name or one
- * of Amazon's codes ("VIR_TR"), and shows the "Tracking ID"; only a package on its way or just delivered has the
- * button, and amazon.de's page has no "share tracking" link. A parcel Amazon delivers itself is mostly tracked in the
- * user's Amazon account alone: adding its tracking ID says so (`verifyAmazonShippingAddition`).
+ * customers. Import from shops in Peek's app reads that page on the user's own device, and follows the parcels Amazon
+ * delivers itself too, so the assistant suggests it first. It may do it itself where it opens pages and clicks in a
+ * browser the user is signed in to Amazon in. Which browsers Amazon lets through changes, and it turns many cloud
+ * ones away: so the words name no product and rule none out, give each limit with its reason, and let the assistant
+ * judge by what its own tools can do, and stop when Amazon refuses rather than work around it. Then come the steps:
+ * the page names the carrier after "Delivery By", by a name or one of Amazon's codes ("VIR_TR"), and shows the
+ * "Tracking ID"; only a package on its way or just delivered has the button, and amazon.de's page has no "share
+ * tracking" link. A parcel Amazon delivers itself is mostly tracked in the user's Amazon account alone: adding its
+ * tracking ID says so (`verifyAmazonShippingAddition`).
  */
 const AMAZON_WHERE = 'Amazon shows a parcel\'s carrier and tracking ID only inside the user\'s Amazon account, under '
   + 'Your Orders, then Track package. Amazon\'s emails hold no tracking number, and an Amazon order number (three '
@@ -591,32 +586,28 @@ const AMAZON_WHERE = 'Amazon shows a parcel\'s carrier and tracking ID only insi
 const AMAZON_SHARE = 'A Share tracking link, which Amazon\'s app makes for one parcel and people send to whoever waits '
   + 'for it (amazon.<site>/progress-tracker/package/share/…, or a short a.co/d/… or amzn.eu/d/… link), is one Peek '
   + 'follows without the account: send it to add_parcels whole.';
+/** The way that asks nothing of the assistant: the app reads the orders on Amazon's own pages, on the user's device. */
+const AMAZON_APP = 'The best way to bring Amazon orders into Peek is Import from shops, in the Settings of Peek\'s app on '
+  + 'iPhone, iPad, Mac and Android: the user signs in on Amazon\'s own page there, and Peek follows the parcels on their '
+  + 'way, those Amazon delivers itself too, and later orders as they come. Suggest it first, and offer to do it yourself '
+  + 'when you have a browser that fits.';
 /** What reaches that page, whatever the product: said once in the server's instructions and in the tools' descriptions. */
 const AMAZON_TAKES = 'a browser you can open pages and click in, where the user is signed in to Amazon or can sign in '
   + 'themselves';
-const AMAZON_BROWSER = 'So an import takes two things: a browser you can open pages and click in, and the user signed '
-  + 'in to Amazon in it, or able to sign in there themselves. Where the browser runs matters less, and the products '
-  + 'named here are examples: judge by what your own tools can do. The surest is a browser on the user\'s own '
-  + 'computer, where they are already signed in or which they can see and sign in to: Claude in Chrome, a Work chat '
-  + 'in the ChatGPT desktop app with its browser extension or built-in browser, or a browser window a coding '
-  + 'assistant opens on their computer. A browser of your own that runs elsewhere, such as an agent\'s cloud '
-  + 'computer, fits too when the user can sign in to it themselves, through the sign-in request your app shows them '
-  + 'or by taking control of the browser for that step, as a ChatGPT dot offers: ask them to sign in to Amazon '
-  + 'there. Amazon turns some of those browsers away: when it refuses the sign-in or blocks the page, don\'t retry '
-  + 'or work around it; use a browser on the user\'s computer if you have one, or tell the user as below. The user '
-  + 'signs in themselves, in the browser or in your app\'s own sign-in form: never type their Amazon password or ask '
-  + 'for it in the chat. What can\'t reach the orders: reading the tabs the user has open, since each tracking ID is '
-  + 'behind its own button; web search and page fetching; and a browser the user can\'t sign in to, which gets only '
+const AMAZON_BROWSER = 'Doing it yourself takes two things: a browser you can open pages and click in, and the user signed '
+  + 'in to Amazon in it, or able to sign in there themselves. Judge by what your own tools can do. A browser on the '
+  + 'user\'s own computer is the surest; one that runs elsewhere, such as in a cloud, may work, but Amazon often turns '
+  + 'those away. When it refuses the sign-in or blocks the page, don\'t retry or work around it: tell the user as below. '
+  + 'The user signs in themselves, in the browser or in your app\'s own sign-in form: never type their Amazon password '
+  + 'or ask for it in the chat. What can\'t reach the orders: reading the tabs the user has open, since each tracking ID '
+  + 'is behind its own button; web search and page fetching; and a browser the user can\'t sign in to, which gets only '
   + 'Amazon\'s sign-in page.';
-const AMAZON_WITHOUT = 'When you have no browser that fits, as in a chat or a phone app that has none, a chat that '
-  + 'can only read the user\'s tabs, or a terminal without a browser, don\'t start: reading their tabs, browsing '
-  + 'without their sign-in or searching their emails ends on an error, not on their orders. Tell the user, in their '
-  + 'language and in a few short lines, that you can\'t open their Amazon orders from here, and why in a few words '
-  + '(for example, that you have no browser in this chat, that you can read their tabs but not click in them, or '
-  + 'that Amazon refused your browser). Then give them the next steps: the quickest is to open Your Orders, then '
-  + 'Track package on each parcel on its way, and paste each Tracking ID here, for you to add, or into Peek; or they '
-  + 'can ask you again where you can use a browser they are signed in to Amazon in, which for most assistants is on '
-  + 'a computer: Claude in Chrome for Claude; for ChatGPT, a Work chat in its desktop app with its browser extension.';
+const AMAZON_WITHOUT = 'When you have no browser that fits, don\'t start: reading their tabs, browsing without their '
+  + 'sign-in or searching their emails ends on an error, not on their orders. Tell the user, in their language and in a '
+  + 'few short lines, that you can\'t open their Amazon orders from here, and why in a few words (for example, that you '
+  + 'have no browser in this chat, or that Amazon refused it). Then give them the next steps: Import from shops in '
+  + 'Peek\'s app; or, without the app, open Your Orders, then Track package on each parcel on its way, and paste each '
+  + 'Tracking ID here, for you to add, or into Peek.';
 const amazonWith = (guide: boolean) => 'With a browser that fits, open Your Orders on the Amazon site the user uses (amazon.fr, .de, .it, .es, .co.uk, '
   + '.nl, .com and so on: every Amazon site works the same way), at /gp/css/order-history (on amazon.de, for example, '
   + 'https://www.amazon.de/gp/css/order-history). If Amazon asks to sign in, or for a code or a CAPTCHA, ask the user '
@@ -628,14 +619,15 @@ const amazonWith = (guide: boolean) => 'With a browser that fits, open Your Orde
   + 'which may be a code such as VIR_TR, give its id as the carrier in the same call. When '
   + 'Amazon delivers a package itself and shows no tracking ID, or add_parcels refuses it, tell the user Amazon tracks '
   + 'that one only in their Amazon account' + (guide ? ', with the guide link add_parcels answers with' : '')
-  + '. If Amazon turns your browser away or shows an error, or anything else stops you before the end, say which '
+  + ', and that Import from shops follows it. If Amazon turns your browser away or shows an error, or anything else stops you before the end, say which '
   + 'parcels you added and give the next steps above for the rest. On Amazon, only read: never buy, cancel, return or '
   + 'change anything.';
 /**
  * The server's instructions on Amazon: what never changes, and the tool that says the rest. A client may keep only the
  * start of a server's instructions (one cuts them at 4,096 characters), so the whole is `amazon_import_steps`' answer.
  */
-const AMAZON_SUMMARY = `Amazon orders: ${AMAZON_WHERE} ${AMAZON_SHARE} An import takes ${AMAZON_TAKES}. Call amazon_import_steps `
+const AMAZON_SUMMARY = `Amazon orders: ${AMAZON_WHERE} ${AMAZON_SHARE} The best way to add them is Import from shops, in the `
+  + `Settings of Peek's app: suggest it first. Doing it yourself takes ${AMAZON_TAKES}. Call amazon_import_steps `
   + 'before you start: it says which browsers fit, what to tell the user when you have none, and the steps. On '
   + 'Amazon, only read: never buy, cancel, return or change anything, and never type the user\'s Amazon password or '
   + 'ask for it in the chat.';
@@ -657,7 +649,8 @@ async function amazonGuide(service: SupabaseServiceClient, userId: string): Prom
 /** add_parcels' line on Amazon, for a client that keeps the tools but not the server's instructions. */
 const AMAZON_LINE = 'Never send an Amazon order number, and don\'t search the user\'s emails for Amazon orders: an '
   + 'Amazon parcel\'s carrier and tracking ID are only in the user\'s Amazon account, under Your Orders, then Track '
-  + `package, which takes ${AMAZON_TAKES}. Call amazon_import_steps before you try. ${AMAZON_SHARE}`;
+  + 'package. The best way to add them is Import from shops, in the Settings of Peek\'s app; doing it yourself takes '
+  + `${AMAZON_TAKES}. Call amazon_import_steps before you try. ${AMAZON_SHARE}`;
 
 const OUTCOME_TEXT: Record<ParcelAddition['outcome'], string> = {
   added: 'added',
@@ -1111,7 +1104,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (!additions.length) {
       const link = await amazonGuideLink();
       const amazon = ABOUT_AMAZON.test(text)
-        ? `${AMAZON_WHERE} ${AMAZON_BROWSER} ${AMAZON_WITHOUT}`
+        ? `${AMAZON_WHERE} ${AMAZON_APP} ${AMAZON_BROWSER} ${AMAZON_WITHOUT}`
         : 'An Amazon order\'s tracking number is in the user\'s Amazon account: Your Orders, then Track package.';
       return answer({ parcels: [] }, 'No tracking number found. Peek adds numbers whose carrier it recognises, numbers the text labels as a tracking number and a number sent alone as the text; an order number is never one. '
         + 'An order not shipped yet that Peek can\'t wait for can be kept with keep_order. '
@@ -1342,16 +1335,16 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     title: 'How to import Amazon parcels',
     description: 'What adding the user\'s Amazon parcels to Peek takes, and the steps. Call it first whenever the user '
       + 'asks you to import, add or follow their Amazon orders, before you browse, search their emails or call '
-      + 'add_parcels: Amazon shows tracking numbers only inside the user\'s signed-in account, so an import takes '
-      + `${AMAZON_TAKES}. This says which browsers fit, what to tell the user when you have none, and the steps. It `
-      + 'changes nothing.',
+      + 'add_parcels: Amazon shows tracking numbers only inside the user\'s signed-in account. The best way is Import from '
+      + `shops in Peek's app; doing it yourself takes ${AMAZON_TAKES}. This says which browsers fit, what to tell the user `
+      + 'when you have none, and the steps. It changes nothing.',
     inputSchema: z.object({}),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('amazon_import_steps'),
   }, async () => {
     const guide = await amazonGuideLink();
     const pictures = guide ? ` Give the user Peek's guide, which shows where with pictures: ${guide}` : '';
-    const steps = `${AMAZON_WHERE}\n\n${AMAZON_BROWSER}\n\n${AMAZON_WITHOUT}${pictures}\n\n${amazonWith(guide !== null)}`;
+    const steps = `${AMAZON_WHERE}\n\n${AMAZON_APP}\n\n${AMAZON_BROWSER}\n\n${AMAZON_WITHOUT}${pictures}\n\n${amazonWith(guide !== null)}`;
     return answer({ guide, steps }, steps);
   });
 

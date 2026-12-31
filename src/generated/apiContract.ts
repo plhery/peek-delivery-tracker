@@ -659,7 +659,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^181\\d{15}$",
-        "confidence": "low"
+        "confidence": "low",
+        "preferred": true
       },
       {
         "pattern": "^78\\d{20}$",
@@ -1922,6 +1923,14 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^HY\\d{9}FR$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^MC\\d{9}FR$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^SA\\d{9}FR$",
         "confidence": "low"
       }
     ],
@@ -3231,10 +3240,6 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
-        "pattern": "^\\d{18}$",
-        "confidence": "low"
-      },
-      {
         "pattern": "^\\d{24}$",
         "confidence": "low"
       },
@@ -3604,7 +3609,7 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       },
       {
-        "pattern": "^\\d{21}$",
+        "pattern": "^0\\d{12}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])$",
         "confidence": "low"
       },
       {
@@ -3991,6 +3996,12 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^EOB\\d{17}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^(?!\\d{5}0000)[0-2]\\d{17}$",
+        "confidence": "low",
+        "rawPattern": "^\\d{18}$",
+        "checksum": "luhn"
       }
     ],
     "trackingUrlTemplate": "https://vas.brt.it/vas/sped_det_new.htm?brtCode={trackingNumber}&lang=en",
@@ -4014,6 +4025,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^(?:\\d{15}|EOB\\d{17})$",
+        "url": "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm&ChiSono={trackingNumber}&RicercaChiSono=Ricerca&lang=en"
+      },
+      {
+        "pattern": "^(\\d{15})\\d{3}$",
+        "number": "$1",
         "url": "https://vas.brt.it/vas/sped_det_show.hsm?referer=sped_numspe_par.htm&ChiSono={trackingNumber}&RicercaChiSono=Ricerca&lang=en"
       }
     ],
@@ -4057,10 +4073,6 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^35\\d{3}0000\\d{9}$",
-        "confidence": "low"
-      },
-      {
-        "pattern": "^\\d{18}$",
         "confidence": "low"
       },
       {
@@ -5193,6 +5205,12 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10"
       },
       {
+        "pattern": "^00\\d94[0-2]\\d{14}$",
+        "confidence": "low",
+        "checksum": "sscc",
+        "preferred": true
+      },
+      {
         "pattern": "^\\d{20}$",
         "confidence": "low",
         "servedCountryLookupsOnly": true
@@ -5782,7 +5800,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "dtdc",
       "browserRecognitionRank": 600,
-      "browserRecognitionPattern": "^(?:[ABCDHMPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
+      "browserRecognitionPattern": "^(?:[ABCDHMPRTUVX]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
     },
     "linkRules": [
       {
@@ -5805,7 +5823,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^[ABCDHMPRTUV]\\d{10}$",
+        "pattern": "^[ABCDHMPRTUVX]\\d{10}$",
         "confidence": "low"
       },
       {
@@ -5992,7 +6010,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://tracking.pos.com.my/tracking/{trackingNumber}",
     "aliases": [
       "Pos Laju",
-      "Pos Malaysia Berhad"
+      "Pos Malaysia Berhad",
+      "Pos Malaysia / Pos Laju"
     ],
     "countries": [
       "MY"
@@ -7661,7 +7680,7 @@ export const CARRIER_CAPABILITIES = {
         "lastResort": true
       },
       {
-        "pattern": "^[A-Z]{2}\\d{7}0$",
+        "pattern": "^(?:[A-Z]{2}\\d{7}0|DE\\d{8})$",
         "confidence": "low"
       },
       {
@@ -8897,7 +8916,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "epgtrack.com"
         ],
-        "path": "^/(EPG\\d{10,15})/?$"
+        "path": "^/(EPG\\d{10,15}|RRD\\d{15})/?$"
       },
       {
         "domains": [
@@ -8923,13 +8942,17 @@ export const CARRIER_CAPABILITIES = {
           "ppxtrack.com",
           "www.ppxtrack.com"
         ],
-        "path": "^/t/[^/?#]+/(EPG\\d{10,15})/?$"
+        "path": "^/t/[^/?#]+/(EPG\\d{10,15}|RRD\\d{15})/?$"
       }
     ],
     "detectionRules": [
       {
         "pattern": "^EPG\\d{10,15}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^RRD\\d{15}$",
+        "confidence": "low"
       },
       {
         "pattern": "^(?:LV|RL|UM)\\d{9}US$",
@@ -9201,8 +9224,9 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^\\d{18}$",
-        "confidence": "low"
+        "pattern": "^(?:31|61)\\d{12}0\\d{3}$",
+        "confidence": "low",
+        "checksum": "gs1"
       },
       {
         "pattern": "^61\\d{12}$",
@@ -10033,7 +10057,7 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^[1-46]\\d{13}$",
         "confidence": "low",
         "checksum": "gs1",
-        "servedCountryLookupsOnly": true
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^[CELR][A-Z]\\d{9}RU$",
@@ -12267,9 +12291,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^0039358094\\d{10}$",
-        "confidence": "low",
-        "checksum": "sscc",
-        "preferred": true
+        "confidence": "high",
+        "checksum": "sscc"
       }
     ],
     "trackingSearchUrl": "https://daipost.com/track",
@@ -13505,7 +13528,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.cjlogistics.com/ko/tool/parcel/tracking",
     "helpUrl": "https://www.cjlogistics.com/ko/support/faq"
   },
@@ -13720,7 +13749,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^013\\d{9}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.courier.gr/",
     "helpUrl": "https://www.courier.gr/contact"
   },
@@ -14589,7 +14624,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillSch.do",
     "helpUrl": "https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN062"
   },
@@ -14623,6 +14665,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^(?:CPR\\d{11,13}|ITX\\d{15})$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^6275\\d{10}$",
         "confidence": "low"
       }
     ],
@@ -15303,7 +15349,7 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       },
       {
-        "pattern": "^[A-Z]{4}\\d[A-Z]{7}\\d$",
+        "pattern": "^SLG(?=[A-Z]*\\d)(?=\\d*[A-Z])[A-Z0-9]{10}$",
         "confidence": "low"
       },
       {
@@ -15336,7 +15382,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lotte-global"
+      "adapter": "lotte-global",
+      "recognitionRank": 548
     },
     "trackingUrlTemplate": "https://www.lotteglogis.com/home/reservation/tracking/linkView?InvNo={trackingNumber}",
     "linkRules": [
@@ -15359,7 +15406,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.lotteglogis.com/home/reservation/tracking/index",
     "helpUrl": "https://www.lotteglogis.com/home/customs/faq"
   },
@@ -17053,7 +17107,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "skynet-worldwide"
+      "adapter": "skynet-worldwide",
+      "recognitionRank": 876
     },
     "trackingUrlTemplate": "https://tracking.skynetexpress.com/go/plm-tracking?stid=skynet&cn={trackingNumber}",
     "linkRules": [
@@ -17074,7 +17129,14 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?=(?:[^&]*&)*stid=skynet(?:&|$))(?:[^&]*&)*?cn=([^&]+)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^714\\d{9}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "lastResort": true
+      }
+    ],
     "trackingSearchUrl": "https://tracking.skynetexpress.com/go/plm-tracking_search?stid=skynet",
     "helpUrl": "https://www.skynetexpress.com/contactus"
   },
@@ -17256,7 +17318,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:0[145]|70)\\d{10}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.speedex.gr/isapohi.asp",
     "helpUrl": "https://www.speedex.gr/content.asp?id=27"
   },
@@ -19233,7 +19301,8 @@ export const CARRIER_CAPABILITIES = {
       "AL",
       "ME",
       "RS",
-      "AO"
+      "AO",
+      "TZ"
     ],
     "color": "#ff8300",
     "selectable": true,
@@ -19266,7 +19335,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^(?:AE|AO|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{9}[ER]$",
+        "pattern": "^(?:AE|AL|AO|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|TZ|UG|ZA|ZM)\\d{9}[ER]$",
         "confidence": "high"
       }
     ],
@@ -20902,7 +20971,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:RGL|PAR)\\d{8}$",
+        "pattern": "^(?:RGL\\d{8,9}|PAR\\d{8})$",
         "confidence": "low"
       },
       {
@@ -29017,7 +29086,7 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "hermes-at",
-      "recognitionRank": 876
+      "recognitionRank": 547
     },
     "trackingUrlTemplate": "https://www.myhermes.at/sendungsverfolgung/trackingnummer/{trackingNumber}/",
     "linkRules": [
@@ -29028,7 +29097,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:sendungsverfolgung|en/tracking)/trackingnummer/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{14}$",
+        "confidence": "low",
+        "checksum": "hermes"
+      }
+    ],
     "trackingSearchUrl": "https://www.myhermes.at/sendungsverfolgung/",
     "helpUrl": "https://www.myhermes.at/privatkunden/service/hilfefaq/"
   },
@@ -34562,7 +34637,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/track/(\\d{12})/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://my.amazing.today/track",
     "helpUrl": "https://amazing.today/help"
   },
@@ -34772,7 +34853,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^B[RS]\\d{9}MG$",
+        "pattern": "^(?:B[RS]|PR)\\d{9}MG$",
         "confidence": "low"
       },
       {
@@ -140415,10 +140496,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cntoin",
+      "recognitionRank": 538
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^B\\d{9,10}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "http://www.cntoin.com/"
   },
   "condor-cargo": {
@@ -160633,6 +160721,127 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://track.shipbob.com/"
+  },
+  "jinyuxiang": {
+    "displayName": "Jin Yu Xiang Logistics",
+    "aliases": [
+      "JYX",
+      "Jinyuxiang",
+      "金羽翔",
+      "广州金羽翔货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1c5a94",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jinyuxiang",
+      "recognitionRank": 511
+    },
+    "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "134.175.243.207"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ],
+        "ownNumbersOnly": true
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^JYX\\d{10}YQ$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm",
+    "helpUrl": "http://www.jinyuxiang.cn/contact.html"
+  },
+  "safe-move-express": {
+    "displayName": "Safe Move Express",
+    "aliases": [
+      "SMXpress",
+      "SMX",
+      "SMXCC",
+      "Safe Move Express Couriers"
+    ],
+    "countries": [
+      "AE",
+      "LK",
+      "BD"
+    ],
+    "color": "#2e3192",
+    "selectable": true,
+    "timezone": "Asia/Dubai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "safe-move-express",
+      "recognitionRank": 543
+    },
+    "linkRules": [
+      {
+        "domains": [
+          "smxcc.com"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "track_id"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^LK\\d{6}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
+    "trackingSearchUrl": "https://smxcc.com/tracking",
+    "helpUrl": "https://smxcc.com/contact-us"
+  },
+  "walmart": {
+    "displayName": "Walmart",
+    "aliases": [
+      "Walmart.com",
+      "Walmart Delivery"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#0053e2",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "walmart",
+      "recognitionRank": 544
+    },
+    "trackingUrlTemplate": "https://www.walmart.com/tracking?tracking_id={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "walmart.com"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "tracking_id"
+        ],
+        "ownNumbersOnly": true
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^555\\d{17}$",
+        "confidence": "low"
+      }
+    ],
+    "helpUrl": "https://www.walmart.com/help/article/track-your-order/143cf6e1d8cb48e6a1ed840409881235"
   }
 } as const;
 
@@ -166242,7 +166451,10 @@ export const CARRIER_IDS = [
   "j-and-t-my",
   "qiaojie-international",
   "shippit",
-  "shipbob"
+  "shipbob",
+  "jinyuxiang",
+  "safe-move-express",
+  "walmart"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -165,7 +165,8 @@ through the same proxy host with another login, as the datacenter pool's, is not
    - Each provider is also told the carrier a direct lookup confirmed for the number, else
      the one the lookup is for, none for `unknown`: a hint for one that can be asked about a
      given carrier when its own detection misses (17TRACK), never proof of the carrier. A
-     carrier a provider named is never sent back.
+     carrier a provider named is never sent back. When the parcel gets another carrier, what
+     Ship24 and 17TRACK did not find before no longer holds them back.
    - UPU is only for checksum-valid postal S10 numbers, always last, never remembered as
      the preferred source and never used for shadow checks.
    - Postal Ninja is off by default. `TRACKING_ENABLE_POSTAL_NINJA=true` adds it after the

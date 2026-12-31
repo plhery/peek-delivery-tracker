@@ -2354,7 +2354,14 @@ export class TrackingRouter {
     // Try a new manual selection first; revalidate earlier confirmed corrections.
     const old = isRecord(parcel.carrier_data) && isRecord(parcel.carrier_data.routing) ? parcel.carrier_data.routing : {};
     const changed = old.configured_carrier !== undefined && old.configured_carrier !== declared;
-    if (changed) { delete state.failures[declared]; report('manual_carrier_change', declared); }
+    if (changed) {
+      delete state.failures[declared];
+      // Ship24 and 17TRACK are told the carrier: what they did not find before the parcel had this one says nothing about it.
+      for (const source of declared === 'unknown' ? [] : ['Ship24', '17TRACK'] as const) {
+        if (['not_found', 'no_history'].includes(state.failures[source]?.kind ?? '')) delete state.failures[source];
+      }
+      report('manual_carrier_change', declared);
+    }
     const primary = !changed && state.confirmed_number === number && state.confirmed_carrier
       ? state.confirmed_carrier : declared;
     // Nothing has answered for the parcel, and its own carrier has not failed for it yet.

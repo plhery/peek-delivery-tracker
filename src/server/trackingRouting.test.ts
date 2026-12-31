@@ -3765,6 +3765,24 @@ describe('persistent tracking routing', () => {
     expect(result.correction?.carrier).toBe('ups');
     expect(result.result.routing).toMatchObject({ configured_carrier: 'ups', confirmed_carrier: 'ups' });
   });
+  it('asks Ship24 and 17TRACK again once the parcel has a carrier they can be told', async () => {
+    const missed = () => state({ failures: {
+      Ship24: { count: 1, kind: 'not_found', retry_at: '2026-09-11T11:52:47Z' }, '17TRACK': { count: 1, kind: 'no_history', retry_at: '2026-09-10T12:41:13Z' },
+    } });
+    const { router, direct, universal } = setup();
+    direct.mockRejectedValue(new ChallengeError('Nationex', 'Tracking challenged'));
+    universal.mockImplementation(async source => { throw new NotFoundError(source); });
+    await router.fetch(parcel({ carrier: 'nationex', tracking_number: '123400018', carrier_data: { routing: missed() } }), false).catch(() => undefined);
+    const told = universal.mock.calls.filter(([source]) => ['Ship24', '17TRACK'].includes(source));
+    expect(told.map(([source]) => source).sort()).toEqual(['17TRACK', 'Ship24']);
+    expect(told.every((call) => call.at(-1) === 'nationex')).toBe(true);
+    // Under the same carrier, both wait their turn.
+    const waiting = setup();
+    waiting.direct.mockRejectedValue(new ChallengeError('Nationex', 'Tracking challenged'));
+    await waiting.router.fetch(parcel({ carrier: 'nationex', tracking_number: '123400018',
+      carrier_data: { routing: { ...missed(), configured_carrier: 'nationex' } } }), false).catch(() => undefined);
+    expect(waiting.universal.mock.calls.map(([source]) => source)).not.toEqual(expect.arrayContaining(['Ship24']));
+  });
   it('does not adopt an old route for a different tracking number', async () => {
     const { router, direct } = setup();
     await router.fetch(parcel({ carrier_data: { routing: state({ confirmed_carrier: 'ups', confirmed_number: 'OTHER123' }) } }), false);

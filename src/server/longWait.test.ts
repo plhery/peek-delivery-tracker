@@ -29,6 +29,12 @@ describe('waiting_scan', () => {
     expect(waitingSince([waits[0]!, ...[-35, -34, -33].map((days) => scan(`same${days}`, 'ready_for_pickup', days, { description: 'Waiting for you' }))])).toBe('same-35');
   });
 
+  it('names the scan that told the point first, minutes before the one its line shows', () => {
+    const minutes = (count: number) => -30 + count / 1_440;
+    const shop = (id: string, days: number, description: string) => scan(id, 'ready_for_pickup', days, { description, location: 'SAMPLEVILLE' });
+    expect(waitingSince([waits[0]!, shop('shop', minutes(0), 'Ready for pickup'), shop('told', minutes(6), 'Your parcel is ready for pickup')])).toBe('shop');
+  });
+
   it('starts again at a second point', () => {
     expect(waitingSince([scan('first', 'ready_for_pickup', -60), scan('moved', 'in_transit', -55), scan('second', 'ready_for_pickup', -40)])).toBe('second');
   });

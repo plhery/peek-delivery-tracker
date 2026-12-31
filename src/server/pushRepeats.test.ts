@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { WebPushNotificationService } from './push';
+import { laterLeads } from './scanRepeats';
 import { SupabaseServiceClient } from './supabase';
 
 // A copy the carrier sends later stamped earlier repeats the scan already told (scanRepeats.ts). What counts as told
@@ -129,4 +130,29 @@ it('the very same update told again days later, nothing between, tells nothing n
   expect(await toldAgain({})).toEqual([]);
   expect(await toldAgain({ location: 'OTHER HUB' })).toEqual(['again']);
   expect(await toldAgain({ stage: 'out_for_delivery' })).toEqual(['again']);
+});
+
+// One step told twice within minutes is one line of the timeline (`laterLeads`), but each telling was news as it came.
+it('one step the page shows as one line is told each time its carrier tells it, as before', async () => {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-12-03T06:35:00Z'));
+  const sent: string[] = [];
+  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(String(row.event_id)); });
+  vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
+  const step = { stage: 'in_transit' as const, location: 'SAMPLE TOWN, ST' };
+  const office = { id: 'office', occurredAt: '2026-12-03T06:13:00Z', description: 'Arrived at Post Office', ...step };
+  const hub = { id: 'hub', occurredAt: '2026-12-03T06:02:00Z', description: 'Arrived at USPS Facility', ...step };
+  expect(Object.fromEntries(laterLeads([office, hub].map(({ occurredAt, ...scan }) =>
+    ({ ...scan, occurred_at: occurredAt, provider_event_id: `usps:${scan.id}` })), new Set(), 'usps'))).toEqual({ hub: 'office' });
+  const pending = vi.spyOn(client, 'listPendingPushNotifications');
+  for (const [scan, stored, created] of [[hub, [hub], '2026-12-03T06:05:00Z'], [office, [office, hub], '2026-12-03T06:20:00Z']] as const) {
+    vi.mocked(client.recentScans).mockResolvedValue(new Map([['pkg', stored.map((row) => ({ ...row, source: 'usps', stageSource: 'carrier_map', template: 'arrived_facility' }))]]));
+    vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', scan.occurredAt]]));
+    pending.mockResolvedValueOnce([{ subscription_id: 'sub1', package_id: 'pkg', event_id: scan.id, stage: scan.stage,
+      occurred_at: scan.occurredAt, event_created_at: created }]);
+    await service.dispatch();
+  }
+  expect(sent).toEqual(['hub', 'office']);
 });

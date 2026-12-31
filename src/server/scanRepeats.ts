@@ -21,7 +21,8 @@
  * one instant, each time with another delivery window in its words, is a run too (`oneRound`). Two rows of one minute
  * and place that read alike, a scan told under two codes or in two languages, are one line whatever lies between them
  * (`oneLine`): the newest is shown, and the first announces. So are a parcel's announcements before anyone has it, from
- * any source, and a common scan the next moves on seconds later (`laterLeads`), each of which announces.
+ * any source, a common scan the next moves on seconds later, and one step told twice within minutes (`laterLeads`), each
+ * of which announces.
  */
 import { stepRank } from '../lib/stages';
 import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture, UNWORDED_STEP } from './eventIdentity';
@@ -250,18 +251,52 @@ const oneArrival = (first: RepeatScan, scan: RepeatScan) => scan.stage !== first
   && readWords(scan.location) === readWords(first.location) && onward(first, scan);
 
 /**
+ * The common scans a carrier can tell twice as it does one step: its hub and the post office there each take the parcel in,
+ * a depot weighs it and packs it, a courier takes it and goes out, a shop has it and tells the recipient. Not a departure,
+ * whose words can name another centre each time, nor a customs step, a hand-over, a reminder or a delay.
+ */
+const TOLD_TWICE: ReadonlySet<string> = new Set([
+  'arrived_facility', 'processing_at_facility', 'processed_sorting_center', 'being_processed', 'on_the_way', 'picked_up',
+  'out_for_delivery', 'ready_for_pickup', 'ready_at_shop', 'ready_at_locker',
+]);
+
+/** Stages such a step can be in: an attempt that failed, a problem and an end are each told for themselves. */
+const UNDER_WAY: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'out_for_delivery', 'ready_for_pickup']);
+
+/** How long after a step's first scan another can tell it again. */
+export const TOLD_AGAIN_MS = 15 * 60_000;
+
+/** The centre's code in a scan's words: Ekart names each hub a parcel goes through in one city ("Received at MotherHub_XYZ_RTM"). */
+const centreIn = (scan: RepeatScan) => /[\p{L}\d]+(?:_[\p{L}\d]+)+/u.exec(scan.description)?.[0];
+
+/**
+ * Two scans in a row that tell one step: of one source, in one stage, as one common scan and at one place, minutes after
+ * the first scan of their line, `from` (USPS's "Arrived at USPS Facility" and "Arrived at Post Office"). Scans that name no
+ * place can be two places', but for a round: the parcel goes out once.
+ */
+const oneStep = (first: RepeatScan, scan: RepeatScan, from: number) => scan.stage === first.stage && UNDER_WAY.has(scan.stage)
+  && scan.at - from <= TOLD_AGAIN_MS && first.template !== undefined && scan.template === first.template
+  && TOLD_TWICE.has(first.template) && sameSource(first, scan) && readWords(scan.location) === readWords(first.location)
+  && centreIn(scan) === centreIn(first)
+  && (first.location !== '' || scan.stage === 'out_for_delivery');
+
+/**
  * Each row shown under a newer one that tells the same common scan, with that one's id: an announcement told again
- * (`announcements`), or a scan the next moves on (`oneArrival`). Unlike a repeat's, each such row was news as it came:
- * it announces (`repeatedScans` leaves it), and the line keeps the newest's time and says since when it was told.
+ * (`announcements`), a scan the next moves on (`oneArrival`), or a step told twice (`oneStep`). Unlike a repeat's, each
+ * such row was news as it came: it announces (`repeatedScans` leaves it), and the line keeps the newest's time and says
+ * since when it was told, over more than an hour.
  * `events` are the rows the apps show, newest first, without those `lineLeads` puts under another; `held` as in `repeatFolds`.
  */
 export function laterLeads(events: readonly JsonObject[], held: ReadonlySet<string> = new Set(), parcelCarrier?: unknown): Map<string, string> {
   const scans = events.map((event) => repeatScan(event, held, parcelCarrier)).reverse()
     .filter((scan) => scan.source !== '' && scan.source !== 'app' && Number.isFinite(scan.at));
   const leads = new Map<string, string>();
+  let from: number | undefined;
   scans.forEach((scan, index) => {
     const next = scans[index + 1];
-    if (next && oneArrival(scan, next)) leads.set(scan.id, next.id);
+    from ??= scan.at;
+    if (next && (oneArrival(scan, next) || oneStep(scan, next, from))) leads.set(scan.id, next.id);
+    else from = undefined;
   });
   for (const line of announcements(scans)) for (const { id } of line.slice(0, -1)) leads.set(id, line.at(-1)!.id);
   const top = (id: string): string => leads.has(id) ? top(leads.get(id)!) : id;

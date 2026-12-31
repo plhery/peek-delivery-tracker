@@ -204,3 +204,64 @@ describe('a scan told as one common scan in two stages', () => {
     expect(repeatedScans([scan('received', 'accepted', '10:15:10'), scan('arrived', 'in_transit', '10:15:40')])).toEqual([]);
   });
 });
+
+describe('one step a carrier tells twice within minutes', () => {
+  // USPS's own words: its hub and the post office there each take the parcel in, and both are the common "Arrived at facility".
+  const usps = (id: string, time: string, words: string, stage = 'in_transit', extra: JsonObject = {}): Row =>
+    [id, time, stage, words, { provider_event_id: `usps:${id}`, ...extra }];
+  const hub = usps('hub', '06:02:00', 'Arrived at USPS Facility');
+  const office = usps('office', '06:13:00', 'Arrived at Post Office');
+
+  it('shows the first under the one right after it, up to a quarter of an hour on', () => {
+    expect(under([hub, office])).toEqual({ hub: 'office', office: null });
+    expect(under([hub, usps('office', '06:17:00', 'Arrived at Post Office')])).toEqual({ hub: 'office', office: null });
+    expect(under([hub, usps('office', '06:17:01', 'Arrived at Post Office')])).toEqual({ hub: null, office: null });
+    // Its own words stay under the line, which says nothing of an hour that did not pass.
+    expect(served([hub, office]).map(({ description, first_of_run }) => [description, first_of_run ?? null]))
+      .toEqual([['Arrived at USPS Facility', null], ['Arrived at Post Office', null]]);
+  });
+
+  it('starts a line again a quarter of an hour after its first scan, however close the next ones come', () => {
+    const later = usps('later', '06:24:00', 'Arrived at Hub');
+    const last = usps('last', '06:33:00', 'Arrived at Post Office');
+    expect(under([hub, office, later, last])).toEqual({ hub: 'office', office: null, later: 'last', last: null });
+  });
+
+  it('keeps two that another scan parts, at two places or none, or of two sources', () => {
+    expect(under([hub, usps('between', '06:08:00', 'Example words no rule reads'), office])).toEqual({ hub: null, between: null, office: null });
+    expect(under([hub, usps('between', '06:08:00', 'Example of a missed delivery', 'failed_attempt'), office])).toEqual({ hub: null, between: null, office: null });
+    expect(under([hub, usps('office', '06:13:00', 'Arrived at Post Office', 'in_transit', { location: 'Other Depot' })])).toEqual({ hub: null, office: null });
+    const nowhere = { location: null };
+    expect(under([usps('hub', '06:02:00', 'Arrived at USPS Facility', 'in_transit', nowhere), usps('office', '06:13:00', 'Arrived at Post Office', 'in_transit', nowhere)]))
+      .toEqual({ hub: null, office: null });
+    expect(under([hub, usps('office', '06:13:00', 'Arrived at Post Office', 'in_transit', { provider_event_id: 'yunexpress:office' })])).toEqual({ hub: null, office: null });
+  });
+
+  it('keeps two hubs of one city, each named by its code', () => {
+    const ekart = (id: string, time: string, words: string): Row => [id, time, 'in_transit', words, { provider_event_id: `ekart:${id}` }];
+    const mother = ekart('mother', '06:02:00', 'Received at MotherHub_XYZ_RTM');
+    expect(under([mother, ekart('local', '06:13:00', 'Received at SampleHub_XYZ_PL')])).toEqual({ mother: null, local: null });
+    expect(under([mother, ekart('again', '06:13:00', 'Received at the MotherHub_XYZ_RTM')])).toEqual({ mother: 'again', again: null });
+  });
+
+  it('keeps two departures, attempts, customs steps, problems and deliveries', () => {
+    for (const [stage, words] of [['in_transit', 'Departed USPS Facility'], ['failed_attempt', 'Notice Left'], ['customs', 'Inbound Into Customs'],
+      ['exception', 'Held in Customs'], ['delivered', 'Delivered']] as const) {
+      expect(under([usps('one', '06:02:00', words, stage), usps('two', '06:13:00', `${words}.`, stage)]), words).toEqual({ one: null, two: null });
+    }
+  });
+
+  it('shows a round told again as one, with no place named', () => {
+    const round = (id: string, time: string, words: string): Row => [id, time, 'out_for_delivery', words, { provider_event_id: `dhl-ecommerce-nl:${id}`, location: null }];
+    expect(under([round('handed', '09:01:00', 'Handed over to the courier'), round('out', '09:04:00', 'Out for delivery with the courier')]))
+      .toEqual({ handed: 'out', out: null });
+  });
+
+  it('announces each and marks the parcel\'s news as the later arrives', () => {
+    const stored = (row: Row, stored_at: string): Row => [row[0], row[1], row[2], row[3], { ...row[4], stored_at }];
+    expect(parcel([stored(hub, '2026-12-20T06:05:00Z'), stored(office, '2026-12-20T06:20:00Z')]).news_at).toBe('2026-12-20T06:20:00Z');
+    const scan = (id: string, at: string): RepeatScan => ({ id, source: 'usps', stage: 'in_transit', description: id, location: 'Example Depot',
+      at: Date.parse(`2026-12-20T${at}Z`), template: 'arrived_facility' });
+    expect(repeatedScans([scan('hub', '06:02:00'), scan('office', '06:13:00')])).toEqual([]);
+  });
+});

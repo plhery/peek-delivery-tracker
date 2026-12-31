@@ -57,7 +57,7 @@ import { LIST_REFRESH_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED
 import { askedProviders, providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, type SharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, placesNewestScanOnly, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, type SharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -5991,25 +5991,34 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
     for (const [id, saved] of matches) if (!reworded.has(id) && !taken.has(saved)) reworded.set(id, saved);
   };
   const held = new Map<string, string>();
-  adopt(sameDayScans(events, stored, held));
-  adopt(filledPlaceholders(events, stored));
-  adopt(requalifiedPlaces(events, stored));
-  adopt(strippedMarkup(events, stored));
-  adopt(restatedMinutes(events, stored));
-  for (const policyCarrier of policyCarriers) adopt(sameInstantIdentities(events, stored, policyCarrier, held));
-  // Whatever the policy, the delivery carrier's scan takes over the earlier carrier's row that tells it to the letter.
-  adopt(handedOverTwins(events, stored, policyCarriers[0]!, relaying));
-  // Whatever the policy, a carrier's scan a release reads on another clock takes over the row of its old offset.
-  for (const policyCarrier of policyCarriers) adopt(rezonedScans(events, stored, policyCarrier, reworded, held));
-  // Last, a scan its source reworded takes over the row of its old words once the source no longer lists them.
-  adopt(rewordedScans(events, stored, reworded));
-  // Then one its carrier told with its place in one answer and without it in another: the row with the place stays.
+  // A scan its carrier told with its place in one answer and without it in another: the row with the place stays.
   const placeless = new Map<string, string>();
-  for (const policyCarrier of policyCarriers) {
-    const { reused, skipped } = placelessScans(events, stored, policyCarrier, new Map([...reworded, ...placeless]));
-    adopt(reused);
-    for (const [id, saved] of skipped) placeless.set(id, saved);
-  }
+  const keepPlaces = (carriers: readonly string[]) => {
+    for (const policyCarrier of carriers) {
+      const { reused, skipped } = placelessScans(events, stored, policyCarrier, new Map([...reworded, ...placeless]));
+      adopt(reused);
+      for (const [id, saved] of skipped) placeless.set(id, saved);
+    }
+  };
+  // Before every rule that takes a scan without its place for a new reading of its row, at a carrier that places its
+  // newest scan alone: its older scans are bare in each answer. At any other, after them all.
+  keepPlaces(policyCarriers.filter(placesNewestScanOnly));
+  const kept = new Set(placeless.values());
+  const scans = kept.size ? events.filter((event) => !placeless.has(String(event.provider_event_id))) : events;
+  const rows = kept.size ? stored.filter((row) => !kept.has(String(row.provider_event_id))) : stored;
+  adopt(sameDayScans(scans, rows, held));
+  adopt(filledPlaceholders(scans, rows));
+  adopt(requalifiedPlaces(scans, rows));
+  adopt(strippedMarkup(scans, rows));
+  adopt(restatedMinutes(scans, rows));
+  for (const policyCarrier of policyCarriers) adopt(sameInstantIdentities(scans, rows, policyCarrier, held));
+  // Whatever the policy, the delivery carrier's scan takes over the earlier carrier's row that tells it to the letter.
+  adopt(handedOverTwins(scans, rows, policyCarriers[0]!, relaying));
+  // Whatever the policy, a carrier's scan a release reads on another clock takes over the row of its old offset.
+  for (const policyCarrier of policyCarriers) adopt(rezonedScans(scans, rows, policyCarrier, reworded, held));
+  // Last, a scan its source reworded takes over the row of its old words once the source no longer lists them.
+  adopt(rewordedScans(scans, rows, reworded));
+  keepPlaces(policyCarriers.filter((carrier) => !placesNewestScanOnly(carrier)));
   const shared = sharedScans(events.filter((event) => !relays.has(String(event.provider_event_id))
     && !placeless.has(String(event.provider_event_id))), stored, reworded, relaying, held);
   for (const [id, saved] of placeless) shared.skipped.set(id, saved);

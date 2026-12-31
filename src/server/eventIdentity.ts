@@ -31,7 +31,8 @@
  *   to 14 h where it moved two scans or more by as much (`shiftedTogether`).
  *   A scan of one code its carrier tells with its place in one answer and
  *   without it in another, in the same minute of the wall clock, is one row,
- *   the one with the place (`placelessScans`).
+ *   the one with the place (`placelessScans`), before any other rule at a
+ *   carrier that places its newest scan alone (`placesNewestScanOnly`).
  *   No scan that takes a row over, by any rule here, moves the row later than
  *   it was first stored: it keeps the row's time (`heldPastFirstStored`,
  *   `withHeldClocks`), but for a scan the carrier re-dated (below).
@@ -511,6 +512,15 @@ function matchesWallClock(policy: SameInstantIdentityPolicy): boolean {
 /** Whether a policy's source dates one scan apart in two feeds, to the minute and to the second. Policies from scraper releases before the field say nothing. */
 function matchesWithinMinute(policy: SameInstantIdentityPolicy): boolean {
   return (policy as { matchWithinMinute?: unknown }).matchWithinMinute === true;
+}
+
+/**
+ * Whether a carrier tells the place of its newest scan alone, so the next answer lists that scan bare: Correos. Policies
+ * from scraper releases before the field say nothing.
+ */
+export function placesNewestScanOnly(carrier: string): boolean {
+  const policy = sameInstantIdentityPolicy(carrier, { supportsScanMatching: true });
+  return (policy as { placesNewestScanOnly?: unknown } | null)?.placesNewestScanOnly === true;
 }
 
 /** Two instants less than a minute apart. */

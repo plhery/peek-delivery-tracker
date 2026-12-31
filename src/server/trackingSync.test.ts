@@ -71,6 +71,7 @@ import { RoyalBrowserPaused, withRoyalBrowserAdmission } from './royalBrowserAdm
 import { leftScheduleUnseen, unseenFor } from './unseenLookup';
 import { BudgetExceededError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
+import * as scraperApp from 'universal-parcel-scraper/app';
 import { lookupPostcode } from '../test/lookupPostcode';
 import { doubled, s10 } from '../test/trackingNumbers';
 import { withEventPlaces } from './eventPlaces';
@@ -86,6 +87,9 @@ vi.mock(import('universal-parcel-scraper'), async importOriginal => {
   return { ...scraper, CARRIER_DEFINITIONS: { ...scraper.CARRIER_DEFINITIONS, 'poste-italiane': { ...poste,
     tracking: { ...poste.tracking, refresh: { ...poste.tracking.refresh, minMinutes: 60 } } } } };
 });
+
+// A test can give a carrier the identity policy of a release Peek has yet to adopt.
+vi.mock(import('universal-parcel-scraper/app'), async (importOriginal) => ({ ...await importOriginal() }));
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -2880,6 +2884,7 @@ describe('TrackingSyncService', () => {
         const attempt = client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject;
         const rows = [...store.rows.values()];
         return { ...saved, stages: rows.map((row) => row.stage), anomalies: attempt.anomaly_codes,
+          locations: rows.map((row) => String(row.location ?? '')),
           places: rows.filter((row) => row.stage === 'delivered').map((row) => row.location) } as JsonObject;
       };
     };
@@ -2942,6 +2947,26 @@ describe('TrackingSyncService', () => {
         const again = await check('2026-10-02T10:10:00Z', then);
         expect(again.places).toEqual(['Example Town']);
       }
+    });
+
+    it('keeps the place of a scan its carrier placed while it was the newest, when the next answer lists it bare', async () => {
+      const scan = (time: string, code: string, stage: string, location = '') =>
+        ({ time: `2026-10-0${time}+02:00`, description: `Escaneo ${code}`, stage, provider_code: code, location });
+      const told = (...events: ReturnType<typeof scan>[]): CarrierResult =>
+        ({ status: 'in_transit', current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events });
+      const sorted = '1T11:40:00', round = '2T08:10:00';
+      const places = async (placesNewestScanOnly: boolean) => {
+        vi.spyOn(scraperApp, 'sameInstantIdentityPolicy').mockReturnValue({ sourceCarrierId: 'poste-italiane', storedSources: ['poste-italiane'],
+          requireProviderCode: true, placesNewestScanOnly, matches: (scan, row) => !row.location || Boolean(scan.location) } as scraperApp.SameInstantIdentityPolicy);
+        const check = parcel();
+        await check('2026-10-01T10:00:00Z', told(scan(sorted, 'P04', 'in_transit', 'EXAMPLE TOWN, ES')));
+        await check('2026-10-02T10:10:00Z', told(scan(round, 'R02', 'out_for_delivery', 'SAMPLE TOWN, ES'), scan(sorted, 'P04', 'in_transit')));
+        return (await check('2026-10-03T10:20:00Z', told(scan('3T09:00:00', 'P04', 'in_transit'), scan(round, 'R02', 'out_for_delivery'),
+          scan(sorted, 'P04', 'in_transit')))).locations;
+      };
+      expect(await places(true)).toEqual(['EXAMPLE TOWN, ES', 'SAMPLE TOWN, ES', '']);
+      // Any other carrier's bare scan is a new reading of it: a release that finds a place was wrong drops it.
+      expect(await places(false)).toEqual(['', '', '']);
     });
 
     it('asks again within the hour for the time of a delivery read without one, then daily', async () => {

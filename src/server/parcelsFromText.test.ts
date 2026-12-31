@@ -110,6 +110,36 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read(notice('par Mondial Relay.'), ['colisweb'])).toEqual(['48371926 colisweb']);
   });
 
+  it('names the carrier a label for the delivery names, among those a number\'s shape fits', () => {
+    // Twelve digits with FedEx's check digit, which other carriers' numbers can hold too.
+    const number = '482917305160';
+    const parcel = (...lines: string[]) => [...lines, `Tracking #: ${number}`].join('\n');
+    expect(read(parcel(''))).toEqual([`${number} unknown`]);
+    for (const line of ['Delivery by: FedEx', '> **Delivery by:** FedEx', '*Shipped with*: FedEx', 'Ship via: FedEx Ground', 'Versand mit: FedEx',
+      'Livraison par : FedEx', 'Livraison par\u00a0: FedEx', 'Livraison par\u202f: FedEx', '- Consegna tramite: FedEx', 'Delivery company: FedEx', '• Courier service: FedEx']) {
+      expect(read(parcel(line)), line).toEqual([`${number} fedex`]);
+    }
+    // Several carriers, a day, a return's label, a sentence about any delivery or a list under the label name none.
+    for (const line of ['Delivery by: FedEx or UPS', 'We can send it to you.\nShip with: FedEx, DHL, UPS', 'Delivery by: Friday', 'Return shipping by: FedEx',
+      'Free delivery by FedEx over 50', 'Versand mit:\nFedEx\nMondial Relay']) expect(read(parcel(line)), line).toEqual([`${number} unknown`]);
+    // A carrier line or a sentence goes before such a label, whatever it holds.
+    for (const line of ['Shipping by: Mondial Relay', 'Delivery by: Sat, 3 Jan', 'Sent by:\nExample']) {
+      expect(read(parcel('Carrier: FedEx', line)), line).toEqual([`${number} fedex`]);
+      expect(read(parcel(line, 'Your order was shipped with FedEx.')), line).toEqual([`${number} fedex`]);
+    }
+    // A group's name or a pair of carriers there leaves the number to neither.
+    for (const line of ['Your order was shipped with DHL.', 'Carrier: Colissimo or UPS']) {
+      expect(read(parcel(line, 'Ship with: FedEx')), line).toEqual([`${number} unknown`]);
+    }
+    // A number whose shape proves its carrier keeps it, and one no carrier is known to write so needs a carrier line.
+    expect(read(`Delivery by: FedEx\nTracking #: ${UPS}`)).toEqual([`${UPS} ups`]);
+    for (const line of ['Delivery by: Sat 3 Jan', 'Delivery service: Home Delivery', 'Delivery by: Veho']) {
+      expect(read(`${line}\nTracking number: XQZ0483920175536`), line).toEqual([]);
+      expect(read(`${line}\nTracking number: XQZ0483920175536`, [], 'sent'), line).toEqual(['XQZ0483920175536 unknown']);
+    }
+    expect(read('Carrier: Veho\nDelivery by: Sat, 3 Jan\nTracking number: XQZ0483920175536')).toEqual(['XQZ0483920175536 veho']);
+  });
+
   it('reads a labelled number no carrier is known to write so as the one carrier\'s the text names or comes from', () => {
     // A sender's own barcode, which Veho's tracker takes: three letters and thirteen digits fit no carrier's shape.
     const number = 'XQZ0483920175536';

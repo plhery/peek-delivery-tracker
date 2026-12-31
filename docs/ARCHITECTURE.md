@@ -707,7 +707,7 @@ Key server modules:
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
     or order number is that short. A number it also gives as its order's is none when only a word for a shipment stands
     before it elsewhere ("Your shipment W4820175936" in the subject). A line or a sentence that names the carrier ("Transporteur : Mondial Relay", "Carrier:
-    DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
+    DHL eCommerce", "expédiée par Mondial Relay", or, when neither names one, "Delivery by: FedEx") files a number under it when its shape fits that carrier among others
     and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number of
     letters and digits right after a carrier's name ("View details on Speedaf PK482917305164") is read without a label
     when it fits that carrier's shape, whatever the line says before the name. When nothing else was read, a number of ten

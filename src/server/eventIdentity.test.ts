@@ -1236,6 +1236,24 @@ describe('a scan a release reads on another clock', () => {
     expect([...held]).toEqual([['postnord:held-later', 'postnord:held'], ['postnord:customs-later', 'postnord:customs']]);
   });
 
+  it('takes over the rows of two scans or more a carrier moved by as many hours when it dropped their place', () => {
+    // MailAmericas' origin warehouse, on China's clock with its place, then on the destination's without one (synthetic times).
+    const warehouse = (time: string, id: string, description: string, location: string | null, code: string) =>
+      at(time, `mailamericas:${id}`, { description, location, raw_data: { time, provider_code: code } });
+    const stored = [warehouse('2026-11-04T18:20:00+08:00', 'in', 'Origin warehouse: Received', 'CHN', 'WH-1'),
+      warehouse('2026-11-04T18:27:00+08:00', 'out', 'Origin warehouse: Left', 'CHN', 'WH-3')];
+    const read = [warehouse('2026-11-04T05:20:00+08:00', 'in-again', 'Origin warehouse: Received', null, 'WH-1'),
+      warehouse('2026-11-04T05:27:00+08:00', 'out-again', 'Origin warehouse: Left', null, 'WH-3')];
+    const taken = [['mailamericas:in-again', 'mailamericas:in'], ['mailamericas:out-again', 'mailamericas:out']];
+    expect([...rezonedScans(read, stored, 'mailamericas')]).toEqual(taken);
+    // One alone is the carrier's next scan, and so are two that did not move alike.
+    expect(rezonedScans(read.slice(0, 1), stored, 'mailamericas').size).toBe(0);
+    expect(rezonedScans([read[0]!, warehouse('2026-11-04T06:27:00+08:00', 'out-again', 'Origin warehouse: Left', null, 'WH-3')],
+      stored, 'mailamericas').size).toBe(0);
+    // Another place is another scan.
+    expect(rezonedScans(read.map((scan) => ({ ...scan, location: 'ESP' })), stored, 'mailamericas').size).toBe(0);
+  });
+
   it('leaves a later scan told in two languages at one instant', () => {
     const told = (time: string, id: string, description: string) => at(time, `jrt:${id}`, { description, location: 'Guangzhou, CN' });
     const both = (time: string, id: string) => [told(time, `${id}-en`, 'On the way'), told(time, `${id}-zh`, '途中')];

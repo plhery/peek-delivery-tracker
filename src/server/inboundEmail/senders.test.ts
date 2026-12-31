@@ -63,6 +63,7 @@ interface Golden {
 }
 const GOLDEN: Record<string, Golden> = {
   'uber-receipt.eml': { backs: 'uber', read: 'ignored', numbers: [], ladder: null },
+  'nextdoor-digest.eml': { backs: 'nextdoor', read: 'ignored', numbers: [], ladder: null },
   'amazon-shipped.eml': { backs: 'amazon', read: 'read', numbers: [], ladder: '0 refused sender' },
   'shop-carrier-line.eml': { backs: 'row 3', read: 'read', numbers: [], ladder: '3 added tracking_label' },
   'shop-carrier-slot.eml': { backs: 'row 2', read: 'read', numbers: [], ladder: '2 added label_line' },

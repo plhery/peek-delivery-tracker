@@ -486,7 +486,7 @@ export async function receiveInboundMail(
     await keep(service, userId, raw, reason);
     return finish('ignored', reason);
   };
-  // A ride or meal receipt is about no parcel, whatever its subject: its links' tokens are never read as numbers.
+  // A ride's receipt or a neighbours' digest is about no parcel of the reader's, whatever its subject: nothing in it is read.
   if (fromNoParcelSender(mail)) return ignored('sender');
   // A reader's reply to a delivery email Peek sent, forwarded with the site's mail: a message, not a shop's word that
   // its parcel was delivered.

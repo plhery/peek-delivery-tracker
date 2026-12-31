@@ -681,7 +681,7 @@ Key server modules:
     before its subject. With no such link, or links that name no
     parcel, it is ignored (`ignored`). An email written at a domain whose emails are
     never about a parcel (`ignore` in `shared/email-senders.json`: Uber's ride, Uber Eats and Uber One
-    receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
+    receipts, whose links' tokens read as tracking numbers, and Nextdoor's digests of neighbours' posts) is ignored unread, whatever its
     subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
     domain and is read. So is a reply that quotes one of Peek's own delivery emails, by the link that email opens
     its parcel with (`isDeliveryEmailLink`): its subject says "delivered", but it is a reader's message. A run of

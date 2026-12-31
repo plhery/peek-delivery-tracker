@@ -9,6 +9,14 @@
       "golden": ["uber-receipt.eml"]
     },
     {
+      "id": "nextdoor",
+      "domains": ["nextdoor.com"],
+      "verdict": "ignore",
+      "why": "Digests of what neighbours post, the first post's title as their subject: \"Package delivered to the wrong address\" is a neighbour's parcel, and read as the reader's own it was logged as delivered.",
+      "evidence": "10 kept emails from 4 accounts, none with a tracking number.",
+      "golden": ["nextdoor-digest.eml"]
+    },
+    {
       "id": "amazon",
       "names": ["amazon"],
       "verdict": "never",

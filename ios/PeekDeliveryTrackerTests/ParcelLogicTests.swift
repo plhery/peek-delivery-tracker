@@ -4673,6 +4673,27 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(ParcelStore.widgetDeliveries(of: old + [quiet, arrived, busy, courier] + others, localizer: localizer, now: now), published)
     }
 
+    /// A widget's step without a place has the name of its town on the map, and no country: the map's line ends there, the
+    /// carrier named none.
+    @MainActor
+    func testAWidgetsStepWithoutAPlaceNamesItsTownOnTheMapAndNoCountry() throws {
+        let localizer = Localizer()
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-11-12T12:00:00Z"))
+        let id = UUID()
+        func place(_ location: String?, _ place: EventPlace) -> String? {
+            var scan = event(id, .inTransit, "2026-11-12T08:00:00Z")
+            scan.location = location
+            scan.place = place
+            return ParcelStore.widgetDeliveries(of: [makeParcel(id: id, events: [scan])], localizer: localizer, now: now).first?.steps?.first?.place
+        }
+        let zurich = EventPlace(latitude: 47.367, longitude: 8.55, precision: .city, country: "CH", name: "Zürich")
+        let china = EventPlace(latitude: 35, longitude: 105, precision: .country, country: "CN", name: "China")
+        XCTAssertEqual(place(nil, zurich), "Zürich")
+        XCTAssertNil(place(nil, china))
+        XCTAssertEqual(place("China", china), "China")
+    }
+
     /// A large widget's last steps are the first rows of the parcel's page: another carrier's copy of a scan is none of
     /// them unless its scan is missing, two scans of one minute stand in the page's order, and the owner's mark leads.
     @MainActor

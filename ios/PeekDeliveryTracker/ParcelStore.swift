@@ -3153,8 +3153,9 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The parcel's last steps, latest first: the first rows of its page's history (`Parcel.journalEntries`), so another
-    /// carrier's copy of a scan is none, as that history words them: when, the carrier's words, the place, else its name on
-    /// the map, and the time. A delivery its owner marked is in its own words.
+    /// carrier's copy of a scan is none, as that history words them: when, the carrier's words, the place, else its town on
+    /// the map, and the time. A country alone on the map is the end of a line drawn there, which its carrier never wrote.
+    /// A delivery its owner marked is in its own words.
     private static func widgetSteps(_ parcel: Parcel, localizer: Localizer) -> [DeliveryWidgetStep]? {
         let steps = Array(parcel.journalEntries.lazy.compactMap { entry -> DeliveryWidgetStep? in
             let event = entry.event
@@ -3164,7 +3165,8 @@ final class ParcelStore: ObservableObject {
             return DeliveryWidgetStep(
                 at: at,
                 text: event.isMarked ? localizer.text("parcel.markedByYou") : localizer.eventWording(event, sentBack: parcel.wasSentBack),
-                place: location.map { EventLocation.spoken($0, placed: event.place, written: event.writtenPlace, language: localizer.language) } ?? event.place?.name,
+                place: location.map { EventLocation.spoken($0, placed: event.place, written: event.writtenPlace, language: localizer.language) }
+                    ?? event.place.flatMap { $0.precision == .city ? $0.name : nil },
                 clock: event.showsTime ? localizer.clockTime(at) : ""
             )
         }.prefix(DeliveryWidgetSelection.steps))

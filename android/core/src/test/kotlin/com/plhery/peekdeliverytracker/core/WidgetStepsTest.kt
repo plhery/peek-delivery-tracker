@@ -2,6 +2,8 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
+import com.plhery.peekdeliverytracker.core.api.EventPlace
+import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
@@ -102,6 +104,17 @@ class WidgetStepsTest {
         assertEquals(TrackingLocation.spoken("Zürich, CH", null, AppLanguage.En), step(scan.copy(location = " Zürich, CH ")).place)
         assertEquals("Zürich, Switzerland", step(scan.copy(location = "Zürich, CH")).place)
         assertEquals(null, step(scan.copy(location = "  ")).place)
+    }
+
+    /** A scan without a place has the name of its town on the map, and no country: the map's line ends there, the carrier named none. */
+    @Test
+    fun aStepWithoutAPlaceNamesItsTownOnTheMapAndNoCountry() {
+        val scan = event(id, TrackingStage.InTransit, "2026-11-12T20:00:00Z").copy(location = null)
+        val zurich = EventPlace(47.367, 8.55, EventPlacePrecision.City, "CH", "Zürich")
+        val china = EventPlace(35.0, 105.0, EventPlacePrecision.Country, "CN", "China")
+        assertEquals("Zürich", step(scan.copy(place = zurich)).place)
+        assertEquals(null, step(scan.copy(place = china)).place)
+        assertEquals("China", step(scan.copy(location = "China", place = china)).place)
     }
 
     /** `events`' words as the widget lists them, and as the parcel's page does, whatever order the answer gives them in. */

@@ -11,6 +11,7 @@ import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
+import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
@@ -3312,7 +3313,8 @@ class ParcelStore(
         /**
          * The parcel's last steps, the first rows of its page's journal ([journalEntries]), so another carrier's copy of a
          * scan is no step of its own; as the page words them: when, the carrier's words (else its stage's), the place, else
-         * its name on the map, and the time.
+         * its town on the map, and the time. A country alone on the map is the end of a line drawn there, which its carrier
+         * never wrote.
          */
         private fun widgetSteps(parcel: Parcel, localizer: Localizer): List<DeliveryWidgetStep> = parcel.journalEntries
             .mapNotNull { (event) -> DateParser.date(event.occurredAt)?.let { event to it } }
@@ -3323,7 +3325,8 @@ class ParcelStore(
                     // A step dated by its day alone is on that day where the reader is, and has no time.
                     at = day ?: at,
                     text = localizer.journalWording(event, parcel.wasSentBack),
-                    place = event.journalLocation?.let { TrackingLocation.spoken(it, event.place, localizer.language, event.writtenPlace) } ?: event.place?.name,
+                    place = event.journalLocation?.let { TrackingLocation.spoken(it, event.place, localizer.language, event.writtenPlace) }
+                        ?: event.place?.takeIf { it.precision == EventPlacePrecision.City }?.name,
                     clock = if (day == null) localizer.clockTime(at) else "",
                 )
             }

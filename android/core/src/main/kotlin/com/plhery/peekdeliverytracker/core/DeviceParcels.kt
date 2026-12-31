@@ -40,6 +40,9 @@ import java.util.TimeZone
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerialName
@@ -849,6 +852,9 @@ class DeviceParcels(
     /** How often each link was filed again here, by its id ([refiled]): a read sent before is older than its answer. */
     private var refilings: Map<String, Int> = emptyMap()
 
+    /** Whether the last round met trouble: the next one reads one parcel at a time until the service answers. */
+    private var troubled = false
+
     private class CheckUnderWay(val since: String, val reason: CheckingReason?, val queued: Boolean?)
 
     /**
@@ -1035,11 +1041,13 @@ class DeviceParcels(
     /**
      * Reads every parcel whose answer has gone stale, or every one when `all`. A parcel the service no longer has leaves
      * the list, unless it is this phone's own lookup: its last answer stays, no longer updated ([DeviceParcel.frozen]).
-     * The first trouble ends the round and is thrown; the list keeps what the device has. A parcel whose check is on
-     * its way is stale after [waitingFresh]. `check` is the reader's refresh by hand, of one parcel or the list: this
-     * phone's own lookups ask for a check before one is due ([DeviceParcelClient.check]); someone else's parcel is read
-     * as on screen. `hidden`: read out of sight ([DeviceParcelClient.hiddenRead]), for a notification that came in while
-     * the app is away.
+     * A few are read at once ([readsAtOnce]), and each answer goes to its parcel's place in the list. One parcel that
+     * can't be read doesn't hold the others back; a second one ends the round, and so does the line or the service being
+     * down. The first trouble is thrown once the round is over, and the list keeps what the device has. A parcel whose
+     * check is on its way is stale after [waitingFresh].
+     * `check` is the reader's refresh by hand, of one parcel or the list: this phone's own lookups ask for a check before
+     * one is due ([DeviceParcelClient.check]); someone else's parcel is read as on screen. `hidden`: read out of sight
+     * ([DeviceParcelClient.hiddenRead]), for a notification that came in while the app is away.
      *
      * First the service is told again of the links forgotten here that it could not be told about, and, unless `only`
      * one parcel is read, the keys whose parcels were lost on this phone (a file this build could not read, say) read
@@ -1063,10 +1071,54 @@ class DeviceParcels(
         }
         val recovered = recovery.read
         var contacted = told || recovered.isNotEmpty()
+        val round = Round(
+            entries.filter { entry -> (only == null || entry.parcel.id == only) && recovered.none { it.equalsCanonically(entry.linkId) } },
+            all = all || only != null, check = check, hidden = hidden,
+        )
+        try {
+            // A service that is down is asked for one parcel each time the app tries again, not for four.
+            while (troubled && !round.answered && readNext(round, client)) {}
+            coroutineScope {
+                repeat(minOf(readsAtOnce, round.left)) { launch { while (readNext(round, client)) {} } }
+            }
+        } catch (cancellation: CancellationException) {
+            // What was read stays so on file.
+            round.met(cancellation)
+        }
+        if (round.answered) contacted = true
+        troubled = round.trouble != null && round.trouble !is CancellationException
+        save()
+        (round.trouble ?: recovery.trouble)?.let { throw it }
+        return contacted
+    }
+
+    /** A round of [refresh]: its readers each take the next parcel, until none is left or trouble ends it. */
+    private class Round(entries: List<DeviceParcel>, val all: Boolean, val check: Boolean, val hidden: Boolean) {
+        private val waiting = ArrayDeque(entries)
+        var answered = false
         var trouble: Exception? = null
-        for (entry in entries) {
-            if (only != null && entry.parcel.id != only) continue
-            if (recovered.any { it.equalsCanonically(entry.linkId) }) continue
+            private set
+        val left: Int get() = waiting.size
+
+        fun next(): DeviceParcel? = waiting.removeFirstOrNull()
+
+        fun met(error: Exception) {
+            if (trouble != null || !isOneParcels(error)) waiting.clear()
+            trouble = trouble ?: error
+        }
+
+        /**
+         * Whether the service answered, of this parcel. The next would meet the rest too: no line, the service down, too
+         * many requests, a round cut short.
+         */
+        private fun isOneParcels(error: Exception) =
+            error is DeliveryApiError.ServiceFailed || error is DeliveryApiError.Service || error is DeliveryApiError.InvalidResponse
+    }
+
+    /** Reads the round's next parcel whose answer has gone stale. False once there is none. */
+    private suspend fun readNext(round: Round, client: DeviceParcelClient): Boolean {
+        while (true) {
+            val entry = round.next() ?: return false
             // A copy the service forgot is never read again.
             if (entry.isFrozen) continue
             val key = keys.keyOf(entry.linkId)
@@ -1074,51 +1126,52 @@ class DeviceParcels(
             val age = now().timeIntervalSinceReferenceDate - entry.checkedAt
             val settled = entry.parcel.isOver(now())
             val fresh = if (waiting(entry.parcel) || awaitsCheck(entry.linkId) || checkUnderWay(entry.linkId)) waitingFresh else if (settled) settledFresh else fresh
-            if (!(all || only != null || age < 0 || age >= fresh)) continue
-            val asked = entries.firstOrNull { it.linkId.equalsCanonically(entry.linkId) }?.parcel
-            val filed = refilings.keyOf(entry.linkId)
+            if (!(round.all || age < 0 || age >= fresh)) continue
             try {
-                val forced = client.check.takeIf { check && !entry.isViewer }
-                // A parcel its reader marked delivered is read out of sight: its link is left as it was, and no check queued.
-                val read = client.hiddenRead.takeIf { hidden || entry.markedDelivered != null } ?: client.read
-                val response = if (forced != null && key != null) forced(entry.linkId, key) else read(entry.linkId, key)
-                contacted = true
-                val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
-                if (index < 0) continue
-                // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is
-                // the newer one.
-                val shown = entries[index].parcel
-                if (refilings.keyOf(entry.linkId) != filed || asked != null && (shown.id != asked.id || shown.carrier != asked.carrier)) continue
-                // A check asked for by hand is waited for a minute of its own.
-                if (forced != null && key != null) queued = queued.setting(entry.linkId, null)
-                if (response != null) {
-                    noteCheck(entry.linkId, response)
-                } else {
-                    queued = queued.setting(entry.linkId, null)
-                    checkingSince = checkingSince.setting(entry.linkId, null)
-                }
-                if (response != null) {
-                    change(index) {
-                        it.taking(Parcel(shared = response.parcel, link = response.link)).copy(
-                            checkedAt = now().timeIntervalSinceReferenceDate,
-                            canKeep = if (entry.isViewer) response.link.canKeep else it.canKeep,
-                        )
-                    }
-                } else if (entry.isViewer) {
-                    // Someone else's link goes: its 404 doesn't say why it ended.
-                    entries = entries.filterIndexed { position, _ -> position != index }
-                    keys = keys.setting(entry.linkId, null)
-                } else {
-                    freezeAt(index)
-                }
+                currentCoroutineContext().ensureActive()
+                read(entry, key, round, client)
             } catch (error: Exception) {
-                trouble = error
-                break
+                round.met(error)
             }
+            return true
         }
-        save()
-        (trouble ?: recovery.trouble)?.let { throw it }
-        return contacted
+    }
+
+    private suspend fun read(entry: DeviceParcel, key: String?, round: Round, client: DeviceParcelClient) {
+        val asked = entries.firstOrNull { it.linkId.equalsCanonically(entry.linkId) }?.parcel
+        val filed = refilings.keyOf(entry.linkId)
+        val forced = client.check.takeIf { round.check && !entry.isViewer }
+        // A parcel its reader marked delivered is read out of sight: its link is left as it was, and no check queued.
+        val read = client.hiddenRead.takeIf { round.hidden || entry.markedDelivered != null } ?: client.read
+        val response = if (forced != null && key != null) forced(entry.linkId, key) else read(entry.linkId, key)
+        round.answered = true
+        val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
+        if (index < 0) return
+        // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is the newer
+        // one.
+        val shown = entries[index].parcel
+        if (refilings.keyOf(entry.linkId) != filed || asked != null && (shown.id != asked.id || shown.carrier != asked.carrier)) return
+        // A check asked for by hand is waited for a minute of its own.
+        if (forced != null && key != null) queued = queued.setting(entry.linkId, null)
+        if (response != null) {
+            noteCheck(entry.linkId, response)
+            change(index) {
+                it.taking(Parcel(shared = response.parcel, link = response.link)).copy(
+                    checkedAt = now().timeIntervalSinceReferenceDate,
+                    canKeep = if (entry.isViewer) response.link.canKeep else it.canKeep,
+                )
+            }
+            return
+        }
+        queued = queued.setting(entry.linkId, null)
+        checkingSince = checkingSince.setting(entry.linkId, null)
+        if (entry.isViewer) {
+            // Someone else's link goes: its 404 doesn't say why it ended.
+            entries = entries.filterIndexed { position, _ -> position != index }
+            keys = keys.setting(entry.linkId, null)
+        } else {
+            freezeAt(index)
+        }
     }
 
     /** The service forgot this phone's own lookup, and its notifications with it: its last answer stays, no longer updated. */
@@ -2046,6 +2099,9 @@ class DeviceParcels(
         const val fresh: Double = 5.0 * 60
         const val settledFresh: Double = 12.0 * 60 * 60
         const val waitingFresh: Double = 0.8
+
+        /** How many parcels a round reads at once: one after the other, ten parcels take ten trips to the service and back. */
+        const val readsAtOnce = 4
 
         /** How long a check said to be on its way is waited for, in seconds, as the website does. */
         const val checkReadFor: Double = 60.0

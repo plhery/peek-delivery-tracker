@@ -522,6 +522,8 @@ final class DeviceParcels {
     static let fresh: TimeInterval = 5 * 60
     static let settledFresh: TimeInterval = 12 * 60 * 60
     static let waitingFresh: TimeInterval = 0.8
+    /// How many parcels a round reads at once: one after the other, ten parcels take ten trips to the service and back.
+    static let readsAtOnce = 4
     /// How many parcels one round asks notifications for; the rest wait for the next round, which starts as the list
     /// next refreshes.
     static let alertsPerRound = 25
@@ -561,6 +563,8 @@ final class DeviceParcels {
     private var checkingQueued: Set<String> = []
     /// How often each link was filed again here, by its id (`refiled`): a read sent before is older than its answer.
     private var refilings: [String: Int] = [:]
+    /// Whether the last round met trouble: the next one reads one parcel at a time until the service answers.
+    private var troubled = false
     private var savedForgetting: [String: String]
     private var unqueuedForgetIDs: Set<String>
     /// The tokens and languages rounds of notification requests are under way for.
@@ -765,61 +769,115 @@ final class DeviceParcels {
     /// Reads every parcel whose answer has gone stale, or every one when `all`, and brings back
     /// the ones whose last answer was lost. A lookup of this iPhone's own that the service no longer has stays as it was
     /// last shown, no longer updated (`freeze`); someone else's parcel it no longer has leaves the list, as the answer
-    /// doesn't say why its link ended. A copy no longer updated is never read again. The first trouble ends the round and is thrown; the list keeps what the device has. A parcel whose
-    /// answer says a check is queued or under way (`checkQueued`, `checking_since`) is read again as soon as one waiting
-    /// for its first answer (`isWaiting`). Returns whether the service answered anything, a forget included.
+    /// doesn't say why its link ended. A copy no longer updated is never read again. A few are read at once
+    /// (`readsAtOnce`), and each answer goes to its parcel's place in the list. One parcel that can't be read doesn't hold
+    /// the others back; a second one ends the round, and so does the line or the service being down. The first trouble is
+    /// thrown once the round is over, and the list keeps what the device has. A parcel whose answer says a check is queued
+    /// or under way (`checkQueued`, `checking_since`) is read again as soon as one waiting for its first answer
+    /// (`isWaiting`). Returns whether the service answered anything, a forget included.
     @discardableResult
     func refresh(all: Bool = false, only id: UUID? = nil, read mode: DeviceParcelRead = .shown) async throws -> Bool {
         guard let client else { return false }
         var contacted = await stopForgottenAlerts(client)
         if await stopMutedAlerts(client) { contacted = true }
         if await tellForgotten(client) { contacted = true }
-        var trouble: Error?
-        for entry in entries where id == nil || entry.parcel.id == id {
-            let key = keys[entry.linkID]
-            guard !entry.isFrozen, key != nil || entry.isViewer else { continue }
-            let age = now().timeIntervalSince(entry.checkedAt)
-            let settled = Self.over(entry.parcel, at: now())
-            let fresh = waits(entry) ? Self.waitingFresh : settled ? Self.settledFresh : Self.fresh
-            guard all || id != nil || age < 0 || age >= fresh else { continue }
-            do {
-                // Someone else's parcel is theirs to check: it is read as on screen. One marked delivered here is read
-                // without a look, which queues no check, unless its owner asks for one by hand.
-                let read: DeviceParcelRead = key == nil && mode == .byHand ? .shown
-                    : entry.markedDeliveredAt != nil && mode == .shown ? .hidden : mode
-                let asked = entries.first { $0.linkID == entry.linkID }?.parcel
-                let filed = refilings[entry.linkID]
-                let response = try await client.read(entry.linkID, key, read)
-                contacted = true
-                if let response { heard(response.notice) }
-                // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is
-                // the newer one.
-                guard refilings[entry.linkID] == filed else { continue }
-                if let asked, let shown = entries.first(where: { $0.linkID == entry.linkID })?.parcel,
-                   shown.id != asked.id || shown.carrier != asked.carrier { continue }
-                noteCheck(entry.linkID, response)
-                guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { continue }
-                if let response {
-                    entries[index].take(Parcel(shared: response.package, link: response.link))
-                    entries[index].checkedAt = now()
-                    if entry.isViewer { entries[index].canKeep = response.link.canKeep }
-                } else if entries[index].isViewer {
-                    entries.remove(at: index)
-                    keys[entry.linkID] = nil
-                } else {
-                    freeze(at: index)
-                }
-            } catch {
-                trouble = error
-                break
+        let round = Round(entries.filter { id == nil || $0.parcel.id == id }, all: all || id != nil, mode: mode)
+        // A service that is down is asked for one parcel each time the app tries again, not for four.
+        while troubled, !round.answered, await readNext(round, client) {}
+        await withTaskGroup(of: Void.self) { group in
+            for _ in 0..<min(Self.readsAtOnce, round.left.count) {
+                group.addTask { @MainActor in while await self.readNext(round, client) {} }
             }
         }
+        if round.answered { contacted = true }
+        var trouble = round.trouble
+        troubled = trouble.map { !$0.isCancellation } ?? false
         if id == nil {
             do { if try await recover(client, read: mode) { contacted = true } } catch { trouble = trouble ?? error }
         }
         save()
         if let trouble { throw trouble }
         return contacted
+    }
+
+    /// A round of `refresh`: its readers each take the next parcel, until none is left or trouble ends it.
+    @MainActor
+    private final class Round {
+        private(set) var left: ArraySlice<DeviceParcel>
+        /// Reads every parcel, however fresh its answer.
+        let all: Bool
+        let mode: DeviceParcelRead
+        var answered = false
+        private(set) var trouble: Error?
+
+        init(_ entries: [DeviceParcel], all: Bool, mode: DeviceParcelRead) {
+            left = entries[...]
+            self.all = all
+            self.mode = mode
+        }
+
+        func next() -> DeviceParcel? { left.popFirst() }
+
+        func met(_ error: Error) {
+            if trouble != nil || !Self.isOneParcels(error) { left = [] }
+            trouble = trouble ?? error
+        }
+
+        /// Whether the service answered, of this parcel. The next would meet the rest too: no line, the service down, too
+        /// many requests, a round cut short.
+        private static func isOneParcels(_ error: Error) -> Bool {
+            switch error {
+            case DeliveryAPIError.serviceFailed, DeliveryAPIError.service, DeliveryAPIError.invalidResponse: true
+            default: false
+            }
+        }
+    }
+
+    /// Reads the round's next parcel whose answer has gone stale. False once there is none.
+    private func readNext(_ round: Round, _ client: DeviceParcelClient) async -> Bool {
+        while let entry = round.next() {
+            let key = keys[entry.linkID]
+            guard !entry.isFrozen, key != nil || entry.isViewer else { continue }
+            let age = now().timeIntervalSince(entry.checkedAt)
+            let settled = Self.over(entry.parcel, at: now())
+            let fresh = waits(entry) ? Self.waitingFresh : settled ? Self.settledFresh : Self.fresh
+            guard round.all || age < 0 || age >= fresh else { continue }
+            do {
+                try Task.checkCancellation()
+                try await read(entry, key: key, round, client)
+            } catch { round.met(error) }
+            return true
+        }
+        return false
+    }
+
+    private func read(_ entry: DeviceParcel, key: String?, _ round: Round, _ client: DeviceParcelClient) async throws {
+        // Someone else's parcel is theirs to check: it is read as on screen. One marked delivered here is read without a
+        // look, which queues no check, unless its owner asks for one by hand.
+        let mode: DeviceParcelRead = key == nil && round.mode == .byHand ? .shown
+            : entry.markedDeliveredAt != nil && round.mode == .shown ? .hidden : round.mode
+        let asked = entries.first { $0.linkID == entry.linkID }?.parcel
+        let filed = refilings[entry.linkID]
+        let response = try await client.read(entry.linkID, key, mode)
+        round.answered = true
+        if let response { heard(response.notice) }
+        // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is the newer
+        // one.
+        guard refilings[entry.linkID] == filed else { return }
+        if let asked, let shown = entries.first(where: { $0.linkID == entry.linkID })?.parcel,
+           shown.id != asked.id || shown.carrier != asked.carrier { return }
+        noteCheck(entry.linkID, response)
+        guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { return }
+        if let response {
+            entries[index].take(Parcel(shared: response.package, link: response.link))
+            entries[index].checkedAt = now()
+            if entry.isViewer { entries[index].canKeep = response.link.canKeep }
+        } else if entries[index].isViewer {
+            entries.remove(at: index)
+            keys[entry.linkID] = nil
+        } else {
+            freeze(at: index)
+        }
     }
 
     /// The service no longer has this iPhone's own lookup: the parcel stays as it was last shown, marked as no longer

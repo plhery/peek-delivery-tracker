@@ -1534,6 +1534,148 @@ class DeviceParcelTests {
         assertEquals(ParcelStore.RefreshStart.Completed(ParcelStore.RefreshResult.StillChecking), pull.await())
     }
 
+    /** Holds each read of a parcel until it is let go. */
+    private class ReadGate {
+        private val waiting = mutableListOf<Pair<String, CompletableDeferred<Unit>>>()
+        val asked = mutableListOf<String>()
+
+        /** The most held at one time. */
+        var most = 0
+        val held: List<String> get() = waiting.map { it.first }
+
+        suspend fun pass(link: String) {
+            val go = CompletableDeferred<Unit>()
+            asked += link
+            waiting += link to go
+            most = maxOf(most, waiting.size)
+            go.await()
+        }
+
+        fun release(link: String) = waiting.removeAt(waiting.indexOfFirst { it.first == link }).second.complete(Unit)
+    }
+
+    /** Ten parcels on their way, saved long before. */
+    private val tenLinks = "ABCDEFGHJK".map { "22222222222$it" }
+
+    private fun tenParcels() = Memory().apply {
+        keys = tenLinks.associateWith { key }
+        parcels = tenLinks.map { parcel(it, "Parcel ${it.last()}", UUID.randomUUID(), at = 0.0) }
+    }
+
+    private fun gated(gate: ReadGate, storage: Memory): DeviceParcelClient {
+        val ids = storage.parcels.associate { it.linkId to it.parcel.id }
+        return client(Calls()).replacing(read = { linkId, _ ->
+            gate.pass(linkId)
+            PublicParcelResponse(link = link(linkId), parcel = pkg(ids.getValue(linkId), stage = TrackingStage.OutForDelivery))
+        })
+    }
+
+    /** Parcels are read four at once, whichever answers first, and the list keeps its order. */
+    @Test
+    fun aRoundReadsFourParcelsAtOnceAndKeepsTheListsOrder() = runTest {
+        val storage = tenParcels()
+        val before = storage.parcels.map { it.parcel.id to it.label }
+        val gate = ReadGate()
+        val device = device(gated(gate, storage), storage, backgroundScope)
+
+        val round = async { device.refresh() }
+        runCurrent()
+        assertEquals("The list's first ones go first", tenLinks.take(4), gate.held)
+        // The last of them answers first, and the next one is read in its place.
+        gate.release(tenLinks[3])
+        runCurrent()
+        assertEquals(tenLinks.take(3) + tenLinks[4], gate.held)
+        while (gate.held.isNotEmpty()) {
+            gate.release(gate.held.last())
+            runCurrent()
+        }
+
+        assertTrue(round.await())
+        assertEquals("Each is read once", tenLinks, gate.asked.sorted())
+        assertEquals(4, gate.most)
+        assertEquals(before, device.list().map { it.id to it.label })
+        assertTrue(device.list().all { it.currentStage == TrackingStage.OutForDelivery })
+    }
+
+    /** One parcel the service fails on doesn't hold the others back; the round still says what went wrong. */
+    @Test
+    fun oneParcelThatCantBeReadDoesntHoldTheOthers() = runTest {
+        val storage = tenParcels()
+        val before = storage.parcels.map { it.parcel.id to it.label }
+        val ids = storage.parcels.associate { it.linkId to it.parcel.id }
+        val calls = Calls()
+        val device = device(client(calls, read = {
+            if (it == tenLinks[1]) throw DeliveryApiError.ServiceFailed(500)
+            PublicParcelResponse(link = link(it), parcel = pkg(ids.getValue(it), stage = TrackingStage.OutForDelivery))
+        }), storage, backgroundScope)
+
+        for (round in 1..2) {
+            try {
+                device.refresh(all = true)
+                fail("The trouble was swallowed")
+            } catch (error: DeliveryApiError.ServiceFailed) {
+                assertEquals(500, error.status)
+            }
+            assertEquals(10 * round, calls.all.size)
+        }
+        assertEquals(before, device.list().map { it.id to it.label })
+        assertEquals(tenLinks.map { it != tenLinks[1] }, device.list().map { it.currentStage == TrackingStage.OutForDelivery })
+    }
+
+    /**
+     * A service that is down is asked for the round's first parcels only, and for one each time the app tries again. Once
+     * it answers, all are read.
+     */
+    @Test
+    fun aServiceThatIsDownIsAskedForAFewParcelsOnly() = runTest {
+        val storage = tenParcels()
+        var down = true
+        val gate = ReadGate()
+        val device = device(client(Calls()).replacing(read = { linkId, _ ->
+            gate.pass(linkId)
+            if (down) throw IOException("Down")
+            PublicParcelResponse(link = link(linkId), parcel = pkg(UUID.randomUUID()))
+        }), storage, backgroundScope)
+        suspend fun round() = async { runCatching { device.refresh(all = true) } }.also {
+            runCurrent()
+            while (gate.held.isNotEmpty()) {
+                gate.release(gate.held.first())
+                runCurrent()
+            }
+        }.await()
+
+        assertTrue(round().isFailure)
+        assertEquals(4, gate.asked.size)
+        assertTrue(round().isFailure)
+        assertEquals(5, gate.asked.size)
+
+        down = false
+        assertTrue(round().isSuccess)
+        assertEquals(tenLinks, gate.asked.drop(5).sorted())
+    }
+
+    /** Parcels deleted here, or moved to an account signed in to, while their reads are on their way don't come back. */
+    @Test
+    fun parcelsGoneWhileTheyAreReadStayGone() = runTest {
+        val storage = tenParcels()
+        val last = storage.parcels.last()
+        val gate = ReadGate()
+        val device = device(gated(gate, storage), storage, backgroundScope)
+        val round = async { device.refresh() }
+        runCurrent()
+
+        device.forget(storage.parcels.first().parcel.id)
+        device.release(tenLinks.subList(1, 9).toSet())
+        while (gate.held.isNotEmpty()) {
+            gate.release(gate.held.first())
+            runCurrent()
+        }
+        round.await()
+        assertEquals("Those gone before their turn are not read", tenLinks.take(4) + tenLinks.last(), gate.asked)
+        assertEquals(listOf(last.label), device.list().map { it.label })
+        assertEquals(listOf(last.linkId), storage.parcels.map { it.linkId })
+    }
+
     /**
      * The list was being read as the reader changed the carrier: that read, sent before, answers last with the carrier
      * before, which would stay on the card for five minutes.

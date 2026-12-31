@@ -1067,7 +1067,7 @@ final class DeviceParcelTests: XCTestCase {
         now += DeviceParcels.fresh + 1
         try await device.refresh()
         // A parcel that arrived rests for hours; the lookup the service forgot stays as it was, without its key.
-        XCTAssertEqual(calls.all, ["read 22222222222A k", "read 22222222222C k", "read 22222222222D k", "read 22222222222E k"])
+        XCTAssertEqual(calls.all.sorted(), ["read 22222222222A k", "read 22222222222C k", "read 22222222222D k", "read 22222222222E k"])
         XCTAssertEqual(device.list().map(\.label), ["Moving", "Arrived", "Gone", "Held", "Followed", "Lapsed"])
         XCTAssertEqual(device.list().first?.currentStage, .outForDelivery)
         XCTAssertNil(storage.keys["22222222222C"])
@@ -1080,6 +1080,109 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertFalse(calls.all.dropFirst(4).contains { $0.contains("22222222222C") })
         try await device.refresh(only: gone)
         XCTAssertFalse(calls.all.dropFirst(4).contains { $0.contains("22222222222C") })
+    }
+
+    /// Ten parcels on their way, saved long before, with their links and names in the list's order, and what the service
+    /// answers of each: out for delivery.
+    private func tenParcels() -> (storage: Memory, links: [String], names: [String], answers: [String: PublicParcelResponse]) {
+        let links = Array("ABCDEFGHJK").map { "22222222222\($0)" }
+        let storage = Memory()
+        storage.keys = Dictionary(uniqueKeysWithValues: links.map { ($0, key) })
+        storage.parcels = links.map {
+            DeviceParcel(linkID: $0, label: "Parcel \($0.suffix(1))", archivedAt: nil, parcel: Parcel(shared: package(UUID())), checkedAt: .distantPast)
+        }
+        let answers = storage.parcels.map {
+            ($0.linkID, PublicParcelResponse(link: link($0.linkID), package: package($0.parcel.id, stage: .outForDelivery)))
+        }
+        return (storage, links, storage.parcels.map(\.label), Dictionary(uniqueKeysWithValues: answers))
+    }
+
+    /// Parcels are read four at once, whichever answers first, and the list keeps its order.
+    func testARoundReadsFourParcelsAtOnceAndKeepsTheListsOrder() async throws {
+        let (storage, links, names, answers) = tenParcels()
+        let ids = storage.parcels.map(\.parcel.id)
+        let gate = ReadGate()
+        var reading = client(Calls())
+        reading.read = { linkID, _, _ in await gate.pass(linkID); return answers[linkID] }
+        let device = DeviceParcels(client: reading, storage: storage)
+
+        let round = Task { try await device.refresh() }
+        await eventually("four are read") { gate.held.count == 4 }
+        XCTAssertEqual(Set(gate.held), Set(links.prefix(4)), "The list's first ones go first")
+        // The last of them answers first, and the next one is read in its place.
+        gate.release(links[3])
+        await eventually("the fifth is read") { gate.held.count == 4 }
+        XCTAssertEqual(Set(gate.held), Set(links.prefix(3) + [links[4]]))
+        await eventually("all are read") { gate.held.last.map(gate.release); return gate.asked.count == 10 && gate.held.isEmpty }
+
+        let answered = try await round.value
+        XCTAssertTrue(answered)
+        XCTAssertEqual(gate.asked.sorted(), links, "Each is read once")
+        XCTAssertLessThanOrEqual(gate.most, 4)
+        XCTAssertEqual(device.list().map(\.label), names)
+        XCTAssertEqual(device.list().map(\.id), ids)
+        XCTAssertTrue(device.list().allSatisfy { $0.currentStage == .outForDelivery })
+    }
+
+    /// One parcel the service fails on doesn't hold the others back; the round still says what went wrong.
+    func testOneParcelThatCantBeReadDoesntHoldTheOthers() async throws {
+        let (storage, links, names, answers) = tenParcels()
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { linkID in
+            if linkID == links[1] { throw DeliveryAPIError.serviceFailed(500) }
+            return answers[linkID]
+        }), storage: storage)
+
+        for round in 1...2 {
+            do { try await device.refresh(all: true); XCTFail("The trouble was swallowed") } catch {
+                guard case DeliveryAPIError.serviceFailed(500) = error else { return XCTFail("\(error)") }
+            }
+            XCTAssertEqual(calls.all.count, 10 * round)
+        }
+        XCTAssertEqual(device.list().map(\.label), names)
+        XCTAssertEqual(device.list().map { $0.currentStage == .outForDelivery }, links.map { $0 != links[1] })
+    }
+
+    /// A service that is down is asked for the round's first parcels only, and for one each time the app tries again. Once
+    /// it answers, all are read.
+    func testAServiceThatIsDownIsAskedForAFewParcelsOnly() async throws {
+        let (storage, links, _, answers) = tenParcels()
+        nonisolated(unsafe) var down = true
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { linkID in
+            if down { throw ServerDown() }
+            return answers[linkID]
+        }), storage: storage)
+
+        await XCTAssertThrowsErrorAsync(try await device.refresh())
+        XCTAssertLessThanOrEqual(calls.all.count, 4)
+        let first = calls.all.count
+        await XCTAssertThrowsErrorAsync(try await device.refresh(all: true))
+        XCTAssertEqual(calls.all.count - first, 1)
+
+        down = false
+        try await device.refresh(all: true)
+        XCTAssertEqual(calls.all.suffix(10).sorted(), links.map { "read \($0) k" })
+    }
+
+    /// Parcels deleted here, or moved to an account signed in to, while their reads are on their way don't come back.
+    func testParcelsGoneWhileTheyAreReadStayGone() async throws {
+        let (storage, links, names, answers) = tenParcels()
+        let first = try XCTUnwrap(storage.parcels.first).parcel.id
+        let gate = ReadGate()
+        var reading = client(Calls())
+        reading.read = { linkID, _, _ in await gate.pass(linkID); return answers[linkID] }
+        let device = DeviceParcels(client: reading, storage: storage)
+        let round = Task { try await device.refresh() }
+        await eventually("four are read") { gate.held.count == 4 }
+
+        _ = await device.forget(id: first)
+        device.release(Set(links[1...8]))
+        await eventually("the last is read") { gate.held.first.map(gate.release); return gate.asked.count == 5 && gate.held.isEmpty }
+        _ = try await round.value
+        XCTAssertEqual(gate.asked.sorted(), Array(links.prefix(4)) + [links[9]], "Those gone before their turn are not read")
+        XCTAssertEqual(device.list().map(\.label), [names[9]])
+        XCTAssertEqual(storage.parcels.map(\.linkID), [links[9]])
     }
 
     /// The server's notice comes with a parcel's read: the last read that answered says which shows, or that none does,
@@ -1847,7 +1950,7 @@ final class DeviceParcelTests: XCTestCase {
 
         try await device.refresh(all: true, read: .byHand)
 
-        XCTAssertEqual(calls.all, ["read 22222222222A k by hand", "read 33333333333A -"])
+        XCTAssertEqual(calls.all.sorted(), ["read 22222222222A k by hand", "read 33333333333A -"])
         XCTAssertTrue(device.isChecking)
         XCTAssertTrue(device.isWaiting)
 
@@ -6428,9 +6531,9 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all, [], "The mark is this iPhone's alone")
 
         try await device.refresh(all: true)
+        XCTAssertEqual(calls.all.sorted(), ["read 22222222222A k hidden", "read 22222222222B k"])
         try await device.refresh(all: true, read: .byHand)
-        XCTAssertEqual(calls.all, ["read 22222222222A k hidden", "read 22222222222B k",
-                                   "read 22222222222A k by hand", "read 22222222222B k by hand"])
+        XCTAssertEqual(calls.all.dropFirst(2).sorted(), ["read 22222222222A k by hand", "read 22222222222B k by hand"])
         // A read that doesn't overtake it keeps it.
         XCTAssertEqual(device.markedDeliveredAt(linkID: "22222222222A"), marked.markedDeliveredAt)
 
@@ -6631,6 +6734,33 @@ private final class PostcodeTestURLProtocol: URLProtocol {
 @MainActor
 private func XCTAssertThrowsErrorAsync<T>(_ expression: @autoclosure () async throws -> T, file: StaticString = #filePath, line: UInt = #line) async {
     do { _ = try await expression(); XCTFail("No error was thrown", file: file, line: line) } catch {}
+}
+
+/// Holds each read of a parcel until it is let go.
+private final class ReadGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var waiting: [(link: String, go: CheckedContinuation<Void, Never>)] = []
+    private var links: [String] = []
+    private var peak = 0
+
+    var held: [String] { lock.withLock { waiting.map(\.link) } }
+    var asked: [String] { lock.withLock { links } }
+    /// The most held at one time.
+    var most: Int { lock.withLock { peak } }
+
+    func pass(_ link: String) async {
+        await withCheckedContinuation { go in
+            lock.withLock {
+                links.append(link)
+                waiting.append((link, go))
+                peak = max(peak, waiting.count)
+            }
+        }
+    }
+
+    func release(_ link: String) {
+        lock.withLock { waiting.firstIndex { $0.link == link }.map { waiting.remove(at: $0) } }?.go.resume()
+    }
 }
 
 /// Holds the first notification request on each token until it is released; later ones go through.

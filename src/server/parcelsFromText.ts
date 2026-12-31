@@ -34,10 +34,10 @@ import { isRecord, type JsonObject } from './types';
 import { newPackageValues } from './validation';
 
 /**
- * The most numbers one text adds: an email names a few parcels, and a business's pasted status table a day's dozen
- * or so. The account's daily allowance and parcel limit still bound what is added.
+ * The most numbers one text adds, as many as an account follows at once: an email names a few parcels, but a business
+ * sends its day's list. The account's daily allowance and parcel limit stop it sooner, and say so.
  */
-export const MOST_NUMBERS_PER_TEXT = 20;
+export const MOST_NUMBERS_PER_TEXT = 50;
 /**
  * The most of a text that is read, in UTF-16 units: far more than a shipping email's words, and a bound on the
  * reading's time, which grows faster than the text.

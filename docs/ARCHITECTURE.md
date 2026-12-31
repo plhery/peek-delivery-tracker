@@ -668,7 +668,10 @@ Key server modules:
     says no delivery and comes from no carrier is read for its links to a carrier's site or
     a shop's tracking platform alone (parcelLab's delivery-status.com, as H&M's "Follow
     package"), never its text: a reader may forward all their mail, and a newsletter's codes
-    and encoded links read as tracking numbers. With no such link, or links that name no
+    and encoded links read as tracking numbers. An email that hands Peek its numbers (`numbersHanded`) is read whole:
+    its subject is empty ("Fwd:" and a mail app's "(no subject)" too) or a tracking number, its text opens with one, or
+    the reader typed it to a Peek address from a mail app or a mail service, with no mark of a forward or a reply
+    before its subject. With no such link, or links that name no
     parcel, it is ignored (`ignored`). An email written at a domain whose emails are
     never about a parcel (`ignore` in `shared/email-senders.json`: Uber's ride, Uber Eats and Uber One
     receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
@@ -712,7 +715,7 @@ Key server modules:
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding and the "> " marks a quoted plain-text part opens
     its lines with are dropped before the reading. It reads at most 16,000 characters, with patterns that stay linear on any
-    input, and its HTML up to 1,000 tags open in one another, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
+    input, and its HTML up to 1,000 tags open in one another, so no email holds the server up, and adds at most 50 numbers, as many as an account follows at once. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop", and an alias service's "Example Shop - orders(a)example-shop.com", "Example Shop 'orders at example-shop.com'" or "Example Shop <orders@example-shop.com> [via Relay]" is "Example Shop" writing from example-shop.com), without a "(Do Not Reply)", trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its

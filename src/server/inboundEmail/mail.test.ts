@@ -240,6 +240,12 @@ describe('reading a forwarded shipping email', () => {
       expect(unknown.byReader).toBe(false);
     });
 
+    it('is the reader\'s when it comes from a mail service\'s address, or gives numbers under a subject that says nothing', async () => {
+      expect((await own({ From: 'Alex Example <alex.example@outlook.com>' })).byReader).toBe(true);
+      expect((await own({ Subject: '' }, UPS)).byReader).toBe(true);
+      expect((await own({ Subject: '', To: 'alex@example.com' }, UPS)).byReader).toBe(false);
+    });
+
     it('is the reader\'s when the mailbox that forwards to Peek by a rule wrote it, and only then', async () => {
       const ruled = (headers: Record<string, string>, body = `Here it is: ${UPS}`) => readInboundMail(mime({
         From: '"Alex Example" <Alex@example.com>', To: 'sam@example.org, kim@example.net', Subject: 'Re: Your order',
@@ -254,6 +260,40 @@ describe('reading a forwarded shipping email', () => {
         `---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nSubject: Shipped\n\nTracking: ${UPS}`,
       );
       expect([forwarded.byReader, forwarded.sender]).toEqual([false, 'Example Shop']);
+    });
+  });
+
+  describe('an email that hands Peek its numbers', () => {
+    const inbox = (address: string) => address.endsWith('@in.example.com');
+    const S10 = ['RR123456785CL', 'RR987654326CL', 'RR555666773CL'];
+    const handed = async (headers: Record<string, string>, body: string) => (await readInboundMail(mime({
+      From: 'Sam Example <sam@example-company.test>', To: 'add+abcdefghijklmnop@in.example.com', Subject: 'Good news from Example', ...headers,
+    }, body), inbox)).numbersHanded;
+
+    it.each(['', 'Fwd: ', 'VB:', 'Re: Fwd:', '(no subject)', '(No Subject)', 'Fwd: (no subject)', '(kein Betreff)', '(sans objet)', '(pas d\'objet)',
+      '(nessun oggetto)', '(sin asunto)', '(sem assunto)', '(geen onderwerp)', '(brak tematu)', '(без темы)', '(无主题)', '(inget ämne)', '...',
+      S10[0]!, `Fwd: ${UPS}`])('is one whose subject is %j', async (subject) => {
+      expect(await handed({ Subject: subject }, 'Hello, here it is')).toBe(true);
+    });
+
+    it('is one whose text opens with a number alone, or several on its line', async () => {
+      expect(await handed({}, `${S10.join('\n')}\n\nSam Example\nExample Company`)).toBe(true);
+      expect(await handed({}, `\n${S10[0]}, ${S10[1]}\nThanks`)).toBe(true);
+    });
+
+    it('is one a reader types to their Peek address, and none they forward', async () => {
+      const typed = { From: 'Sam Example <sam.example@hotmail.com>', Subject: 'hello' };
+      expect(await handed(typed, `Can you follow ${S10[0]} please?`)).toBe(true);
+      expect(await handed({ 'X-Mailer': 'iPhone Mail (22A100)', Subject: 'hello' }, `Can you follow ${S10[0]} please?`)).toBe(true);
+      for (const mark of ['Fwd', 'VB', 'VL', 'SV']) expect(await handed({ ...typed, Subject: `${mark}: Big sale` }, `Big sale\n${S10[0]}`), mark).toBe(false);
+      expect(await handed({ ...typed, To: 'sam.example@hotmail.com' }, `Can you follow ${S10[0]} please?`)).toBe(false);
+    });
+
+    it('is no newsletter, whose words come first and whose subject says something', async () => {
+      expect(await handed({}, `Big sale\n${S10[0]}`)).toBe(false);
+      expect(await handed({}, `Code ${S10[0]} until Sunday`)).toBe(false);
+      expect(await handed({ Subject: '🎁🎁🎁' }, `Big sale\n${S10[0]}`)).toBe(false);
+      expect(await handed({ Subject: '2027' }, 'Happy new year')).toBe(false);
     });
   });
 

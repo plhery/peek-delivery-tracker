@@ -1327,7 +1327,7 @@ describe('an email to a forwarding address', () => {
     expect((await posted(mail('a@example.com', 'Shipped', UPS))).status).toBe(202);
     expect(db.record).toHaveBeenLastCalledWith(userId, 'limited', 0);
     // An email ignored for its subject needs no allowance of emails read.
-    await posted(mail('a@example.com', 'Our autumn collection', UPS));
+    await posted(mail('a@example.com', 'Our autumn collection', `New in store\n${UPS}`));
     expect(db.record).toHaveBeenLastCalledWith(userId, 'ignored', 0, null, expect.any(String));
     expect(db.create).not.toHaveBeenCalled();
   });

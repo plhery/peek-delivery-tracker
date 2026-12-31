@@ -54,7 +54,7 @@ Already have a shipping email in your inbox? Forward that one by hand.
 
 Peek reads an email about a parcel: one with a shipping word in its subject, in any of Peek's languages, or one from a carrier. Of any other email, such as a newsletter, it reads only the links to a carrier's site or a shop's tracking page, never the text; if they add no parcel, the email is ignored.
 
-Peek reads an email's subject, text and links, never its attachments. It takes the tracking numbers whose shape clearly belongs to a carrier, as when you paste text, and any number the email labels as a tracking number, never an order number: at most 20 per email. A link to a shop's own tracking page, such as H&M's "Follow package" on parcelLab, adds the parcels that page names; if the shop hasn't shipped yet, Peek waits for it, checking every few hours, then daily after 14 days. For a carrier that finds a parcel only with its delivery postcode, such as GLS in Germany, Peek also takes the postcode of the delivery address the email gives and keeps it with that parcel; with none, it asks you for it.
+Peek reads an email's subject, text and links, never its attachments. It takes the tracking numbers whose shape clearly belongs to a carrier, as when you paste text, and any number the email labels as a tracking number, never an order number: at most 50 per email. A link to a shop's own tracking page, such as H&M's "Follow package" on parcelLab, adds the parcels that page names; if the shop hasn't shipped yet, Peek waits for it, checking every few hours, then daily after 14 days. For a carrier that finds a parcel only with its delivery postcode, such as GLS in Germany, Peek also takes the postcode of the delivery address the email gives and keeps it with that parcel; with none, it asks you for it.
 
 Its [privacy notice](https://peektracker.com/privacy.html) lists what it keeps:
 
@@ -101,7 +101,7 @@ Select "Turn off" at the bottom of "Add parcels by email": it deletes your addre
 - [Peek: shop tracking pages](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – parcelLab links, waiting for the shop, daily after 14 days
 - [Peek: the delivery postcode](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – the postcode GLS needs, from the delivery address
 - [Peek: reading an email](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – the forwarded From: line, subject, text and links, no attachments
-- [Peek: numbers taken from a text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numbers a carrier claims, labelled numbers, 20 per email, the daily allowance
+- [Peek: numbers taken from a text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numbers a carrier claims, labelled numbers, 50 per email, the daily allowance
 - [Peek: shop names](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – how a parcel is named
 - [Peek: address and limits](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/settings.ts) – the random 16-character address, the daily limit
 - [Peek: Cloudflare email worker](https://github.com/plhery/peek-delivery-tracker/blob/main/ops/cloudflare/inbound-email-worker.js) – Cloudflare Email Routing, the 1 MB limit

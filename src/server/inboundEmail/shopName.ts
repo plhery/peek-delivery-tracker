@@ -425,6 +425,9 @@ const MAIL_SERVICE_DOMAIN = new RegExp(String.raw`^(?:(?:gmail|googlemail|hotmai
   + String.raw`|freenet\.de|arcor\.de|laposte\.net|wanadoo\.fr|neuf\.fr|club-internet\.fr|wp\.pl|o2\.pl|onet\.pl|interia\.pl|op\.pl|kpnmail\.nl|ziggo\.nl`
   + String.raw`|telenet\.be|skynet\.be|sapo\.pt|terra\.com\.br|uol\.com\.br|bol\.com\.br)$`, 'i');
 
+/** Whether an address is a person's own, at a mail service (`MAIL_SERVICE_DOMAIN`). */
+export const personalAddress = (address: string): boolean => MAIL_SERVICE_DOMAIN.test(address.split('@')[1] ?? '');
+
 /** Whether the sender's name is only the domain of its address, as an address without a name is called. */
 function domainOnly(sender: string, origin: string): boolean {
   const domain = sender.trim().toLowerCase();

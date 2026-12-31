@@ -10,7 +10,7 @@ import type { InboundConfirmation } from '../supabase';
 import { carrierLink, site } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
 import { parseHtml } from './parseHtml';
-import { isRoleName, withoutReplyNote } from './shopName';
+import { isRoleName, personalAddress, withoutReplyNote } from './shopName';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
 export interface InboundMail {
@@ -56,10 +56,17 @@ export interface InboundMail {
    */
   ownReply: boolean;
   /**
-   * Whether the reader wrote it: a message of their own to a Peek address, written in a mail app or marked as a
-   * forward, in which no other sender was found. Its sender is the reader, who names no shop.
+   * Whether the reader wrote it: a message of their own to a Peek address, written in a mail app or from a mail
+   * service's address, marked as a forward or giving its numbers alone, in which no other sender was found. Its sender
+   * is the reader, who names no shop.
    */
   byReader: boolean;
+  /**
+   * Whether it may be there to give Peek numbers, though its subject names no parcel: that is empty or a number itself,
+   * its text opens with a number, or the reader typed it to a Peek address, no mark of a forward or a reply in any
+   * language before its subject.
+   */
+  numbersHanded: boolean;
 }
 
 /** The longest label a parcel takes. */
@@ -96,6 +103,13 @@ const ADDRESS = /[^\s<>()@“”"]{1,64}@[^\s<>()@“”"]{1,255}/g;
 const GMAIL_CONFIRMATION_HOSTS = new Set(['mail-settings.google.com', 'mail.google.com', 'isolated.mail.google.com']);
 /** Subject prefixes a mail app puts on a message forwarded by hand, in the languages Peek speaks and a few more. */
 const FORWARDED_SUBJECT = /^\s*(?:fwd?|fw|tr|wg|rv|enc|i|vs|doorst|pd|пер|переслать|转发|轉寄)\s*:/i;
+/** The marks before a subject, a forward's or a reply's in any language ("Fwd:", "VB:", "Re: Fwd:"). */
+const SUBJECT_MARKS = /^(?:\s*\p{L}{1,12}\s*[:：])+/u;
+/** What a mail app writes for a subject left empty, in the languages Peek speaks and a few more. */
+const NO_SUBJECT = new RegExp(String.raw`^\P{L}*(?:${[
+  'no subject', '(?:kein|ohne) betreff', '(?:sans|aucun|pas d.)\\s?(?:objet|sujet)', '(?:nessun|senza) oggetto', 'sin asunto', 'sem assunto',
+  '(?:geen|zonder) onderwerp', '(?:brak|bez) tematu', '(?:без|нет) темы', 'без теми', '[无無]主[题題旨]', '(?:inget|utan) ämne', '(?:intet|uden|uten|ingen) emne',
+].join('|')})\P{L}*$`, 'iu');
 /** The line a forwarded message's own sender is on, below the forward's marker. */
 const FORWARDED_FROM = /^[\s>*]*(?:from|von|de|da|van|od|от|från|fra|lähettäjä|发件人|寄件者)\s*:([^]*)$/i;
 /** The forwarded message's own subject line, among the headers a mail app writes under its From line. */
@@ -508,6 +522,21 @@ function writtenInMailApp(email: Email): boolean {
     || email.headers.some(({ key, value }) => (key === 'x-mailer' || key === 'user-agent') && MAIL_APP.test(value.trim().slice(0, MOST_LINE_LENGTH)));
 }
 
+/** Whether a subject says nothing of its email: empty but for its marks, or a mail app's words for an empty one. */
+function saysNothing(subject: string): boolean {
+  const said = subject.replace(SUBJECT_MARKS, '');
+  return !/[^\p{P}\p{Z}\s]/u.test(said) || NO_SUBJECT.test(said);
+}
+
+/** Whether a line holds tracking numbers and nothing else. */
+function numbersAlone(line: string): boolean {
+  if (line.length > MOST_LINE_LENGTH) return false;
+  let left = line.toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (!/\d/.test(left)) return false;
+  for (const { normalized } of trackingNumbersInText(line)) left = left.replace(normalized, '');
+  return !left;
+}
+
 /** Whether a link is one of Airmee's short links, `airm.ee/<code>`, which the scraper's carriedLink reads. */
 function airmeeShortLink(link: string): boolean {
   try {
@@ -575,8 +604,13 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const text = [subject, body.slice(0, BODY_SHARE), ...read].join('\n');
   const sender = senderOf(email, body);
   const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';
-  const byReader = Boolean(from) && sender.address === from
-    && ((recipients(email).some(inbox) && (writtenInMailApp(email) || FORWARDED_SUBJECT.test(subject))) || forwardingMailboxes(email).includes(from));
+  const own = Boolean(from) && sender.address === from;
+  const toPeek = own && recipients(email).some(inbox);
+  const givesNumbers = saysNothing(subject) || numbersAlone(subject.replace(SUBJECT_MARKS, ''))
+    || numbersAlone(body.slice(0, BODY_SHARE).split('\n').find((line) => line.trim()) ?? '');
+  const typed = toPeek && (writtenInMailApp(email) || personalAddress(from));
+  const byReader = (toPeek && (givesNumbers || typed || FORWARDED_SUBJECT.test(subject)))
+    || (own && forwardingMailboxes(email).includes(from));
   const forwardedByHand = byReader || sender.address !== from || FORWARDED_SUBJECT.test(subject);
   const sentAt = Date.parse(email.date ?? '');
   return {
@@ -594,5 +628,6 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     forwarding: forwardingNotice(from, subject),
     ownReply: Boolean(email.inReplyTo || email.references) && !FORWARDED_SUBJECT.test(subject) && links.some((link) => isDeliveryEmailLink(link)),
     byReader,
+    numbersHanded: givesNumbers || (typed && !SUBJECT_MARKS.test(subject)),
   };
 }

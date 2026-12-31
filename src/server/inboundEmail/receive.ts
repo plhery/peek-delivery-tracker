@@ -242,7 +242,8 @@ export interface MailReading {
   /**
    * It is about no parcel, by its subject and sender: a reader may forward all their mail, and a newsletter's links and
    * codes look like tracking numbers. Its links to a carrier's site or a shop's tracking platform are read, and nothing
-   * else (H&M's notice that a parcel is on its way may name only the order and its "Follow package" link).
+   * else (H&M's notice that a parcel is on its way may name only the order and its "Follow package" link). One written
+   * to hand Peek numbers (`numbersHanded`) is read whole: its subject was left empty, or says nothing of them.
    */
   linksOnly: boolean;
   /**
@@ -267,7 +268,7 @@ export interface MailReading {
 export function mailReading(mail: InboundMail): MailReading {
   const own = carriersOfAddress(mail.origin);
   const delivered = deliveredSubject(mail.subject);
-  const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
+  const linksOnly = !own.length && !delivered && !mail.numbersHanded && !shippingSubject(mail.subject);
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const written = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
     : mail.byReader || helpDeskAddress(mail.origin) ? '' : senderShop(mail);

@@ -161,3 +161,28 @@ describe('an email from a shop Peek knows', () => {
     expect(mailReading(mail)).not.toHaveProperty('shop');
   });
 });
+
+describe('an email a reader writes to hand Peek their numbers', () => {
+  // Made-up registered numbers of one origin, each with its check digit.
+  const digit = (serial: string) => { const left = 11 - ([8, 6, 4, 2, 3, 5, 9, 7].reduce((sum, weight, at) => sum + weight * Number(serial[at]), 0) % 11); return left === 10 ? 0 : left === 11 ? 5 : left; };
+  const numbers = Array.from({ length: 23 }, (_, at) => `RR${String(40_000_000 + at * 137)}${digit(String(40_000_000 + at * 137))}CL`);
+  const typed = (subject: string, body: string) => readInboundMail(new TextEncoder().encode([
+    'From: "Sam Example" <sam@example-company.test>', 'To: add+abcdefghijklmnop@in.example.com', `Subject: ${subject}`,
+    'Content-Type: text/plain; charset=utf-8', '', body, '', 'Sam Example', 'Example Company',
+  ].join('\r\n')), inbox);
+
+  it('adds every number of a list without a subject, none named after the reader', async () => {
+    const { service, create } = database();
+    const mail = await typed('', numbers.join('\r\n'));
+    const reading = mailReading(mail);
+    expect(reading).toMatchObject({ linksOnly: false, label: '' });
+    const { result, additions } = await addFromMail(service, 'user', mail, reading);
+    expect(result).toBe('added');
+    expect(additions.map(({ trackingNumber }) => trackingNumber)).toEqual(numbers);
+    expect(create.mock.calls.every(([, , label, carrier]) => label === '' && carrier === 'correos-chile')).toBe(true);
+  });
+
+  it('still reads a newsletter for its links alone', async () => {
+    expect(mailReading(await typed('Big winter sale', `Everything must go\r\n${numbers[0]}`)).linksOnly).toBe(true);
+  });
+});

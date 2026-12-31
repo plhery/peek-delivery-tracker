@@ -93,6 +93,47 @@ describe('a parcel checked with its carrier as the app opens', () => {
     expect(line).toHaveTextContent('Out for delivery');
   });
 
+  it('says that a number without a carrier is not found yet while its first check waits or runs, and no longer once it ended', () => {
+    const first = { trackingNumber: 'QX7300412266', carrier: 'unknown' as const, events: [], lastSyncedAt: undefined, checkedAt: undefined, newsAt: undefined,
+      createdAt: iso(-2_000), checkingSince: undefined, syncStatus: 'syncing' as const };
+    const line = () => screen.queryByText(/^Peek hasn’t found \S+ yet\.$/);
+    const { rerender } = renderOnPeek(pageOf({ ...first, syncStatus: 'pending' }));
+    const shown = (values: Partial<ParcelWithEvents>) => { rerender(pageOf({ ...first, ...values })); return line(); };
+    expect(line()).toHaveTextContent('Peek hasn’t found QX7300412266 yet.');
+    expect(shown({})).toBeVisible();
+    expect(document.querySelector('.detail__state')).toHaveTextContent('Checking for updates');
+    // The question that comes after ten seconds stands beside it.
+    expect(shown({ carrierQuestion: { kind: 'several', choices: [{ carriers: ['brt'] }] } })).toBeVisible();
+    // The check ended: the status says it, and a later check, whose page reads "Checking for updates" too, adds nothing.
+    expect(shown({ lastSyncedAt: iso(0), checkedAt: iso(0), syncStatus: 'waiting' })).toBeNull();
+    expect(document.querySelector('.detail__state')).toHaveTextContent('No tracking history yet');
+    expect(shown({ lastSyncedAt: iso(0), checkedAt: iso(0) })).toBeNull();
+    // A carrier known, a delivery its reader marked, or a parcel put away.
+    expect(shown({ carrier: 'dhl' })).toBeNull();
+    expect(shown({ events: [{ id: 'marked', parcelId: 'parcel-ofd', stage: 'delivered', description: 'Delivered', occurredAt: iso(-1_000) }], markedDeliveredAt: iso(-1_000) })).toBeNull();
+    expect(shown({ archivedAt: iso(-1_000) })).toBeNull();
+  });
+
+  it('leaves it to the note that says more: an order number, a number like no carrier’s, a week without an answer, a postcode asked for', () => {
+    const first = { trackingNumber: 'QX7300412266', carrier: 'unknown' as const, events: [], lastSyncedAt: undefined, checkedAt: undefined, newsAt: undefined,
+      createdAt: iso(-2_000), checkingSince: undefined, syncStatus: 'syncing' as const };
+    const { rerender } = renderOnPeek(pageOf(first));
+    for (const [note, values] of [
+      [/^This looks like an order number from Amazon\./, { trackingNumber: '402-1234567-1234567' }],
+      [/^This starts like a UPS tracking number/, { trackingNumber: '1Z999AA1012345678' }],
+      ['Peek doesn’t recognize this number: check it against the shipping email.', { carrierQuestion: { kind: 'none', choices: [] } }],
+      ['Still not found after a week: check the number with the sender.',
+        { createdAt: iso(-8 * 24 * HOUR), carrierQuestion: { kind: 'several', choices: [{ carriers: ['brt'] }] } }],
+      [/Mondial Relay/, { inputNeeded: { carrier: 'mondial-relay', field: 'dpdPostcode' } }],
+      [/postcode/, { inputSuggested: { carrier: 'mondial-relay', field: 'dpdPostcode' } }],
+    ] as [string | RegExp, Partial<ParcelWithEvents>][]) {
+      rerender(pageOf({ ...first, ...values }));
+      expect(screen.getAllByText(note)[0]).toBeVisible();
+      expect(document.querySelector('.detail__state')).toHaveTextContent('Checking for updates');
+      expect(screen.queryByText(/^Peek hasn’t found/)).toBeNull();
+    }
+  });
+
   it('gives the placeholder a day of its own when no scan came today', () => {
     renderOnPeek(pageOf({ events: parcel.events.slice(0, 1) }));
     const day = document.querySelector('.tracking-journal__checking')!.closest('.tracking-journal__days > li')!;

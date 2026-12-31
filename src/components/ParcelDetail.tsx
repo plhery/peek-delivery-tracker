@@ -334,6 +334,10 @@ export function ParcelDetail({
   const status = parcelDisplayStatus(parcel);
   const statusLabel = parcelStatusLabel(parcel, t, locale, languageTag);
   const firstResult = useFirstResult(status.syncing, statusLabel);
+  // While the first check of a number without a carrier runs, the page says that nothing is found yet, as the lookup page
+  // does, unless a note says more: what the number looks like, what a carrier asks for, or the one above the question.
+  const notFoundYet = status.syncing && !parcel.lastSyncedAt && parcel.carrier === 'unknown' && !parcel.archivedAt
+    && !inputPrompt && !shape && question?.kind !== 'none' && !unfoundForAWeek(parcel);
   const roundOver = parcelRoundOver(parcel);
   useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
@@ -982,6 +986,7 @@ export function ParcelDetail({
           </p>
         )}
         <p className={`detail__state${sweep}`}>{statusLabel}</p>
+        {notFoundYet && <p className="detail__arrival detail__arrival--passed detail__not-found">{t('link.unknown.body', { number: formatTrackingNumber(parcel.trackingNumber, parcel.carrier) })}</p>}
         {shopSays && <p className="detail__sender detail__shop-stage">
           {shop ? t('shopStage.says', { shop: shop.name, stage: t(`shopStage.${shopSays}`) }) : t('shopStage.saysPlain', { stage: t(`shopStage.${shopSays}`) })}
         </p>}

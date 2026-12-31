@@ -1,7 +1,6 @@
 import 'server-only';
 
 import { createHash, createHmac, randomBytes } from 'node:crypto';
-import { locatePlace } from 'universal-parcel-scraper/places';
 import type {
   ApiCarrierId,
   ApiPackageRow,
@@ -30,6 +29,7 @@ import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
 import { AUTOMATIC_CARRIER_IDS, carrierAdapter } from './carriers';
+import { countryPlace } from './countryLine';
 import { emailConfigured } from './email/config';
 import { visibleNewsAt, withEventPlaces } from './eventPlaces';
 import { numberHint, parcelNumberMask, WORDED_CARRIER_DATA } from './hiddenNumbers';
@@ -498,17 +498,6 @@ function eventTime(event: ApiTrackingEventRow): number {
   return Number.isFinite(time) ? time : 0;
 }
 
-/** A country as a scan's place: its label point, and nothing more precise. */
-function countryPlace(country: string): ApiTrackingEventRow['place'] {
-  try {
-    const place = locatePlace(country);
-    if (place?.precision !== 'country' || place.country !== country) return null;
-    return { latitude: place.latitude, longitude: place.longitude, precision: 'country', country, name: place.name };
-  } catch {
-    return null;
-  }
-}
-
 /**
  * The journey of a gift as its viewer sees it until it is delivered: where it
  * comes from stays a country.
@@ -711,13 +700,14 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  */
 export function publicParcelResponse(
   found: StoredParcelLink, alerts: ApiParcelAlerts,
-  { peekAi = true, inputs = { phoneDigits: false } }: { peekAi?: boolean | 'uncounted'; inputs?: ClientInputs } = {},
+  { peekAi = true, line = true, inputs = { phoneDigits: false } }:
+  { peekAi?: boolean | 'uncounted'; line?: true | 'uncounted'; inputs?: ClientInputs } = {},
 ): ApiPublicParcelResponse {
   const { link } = found;
   const owner = link.owner === true;
   const wrapped = isWrappedGift(found);
   // As every client is served it: a placeholder number's parcel without what was stored from it, for one.
-  const row = withEventPlaces(found.package, { peekAi: !wrapped && peekAi, destination: owner, storedLink: false });
+  const row = withEventPlaces(found.package, { peekAi: !wrapped && peekAi, destination: owner, storedLink: false, line: !wrapped && line });
   const numberShown = owner || (link.show_number === true && !wrapped);
   const trackingNumber = String(row.tracking_number ?? '');
   const storedEvents = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [];
@@ -904,10 +894,10 @@ export async function viewerParcel(service: SupabaseServiceClient, linkId: strin
   const [found] = await Promise.all([isParcelLinkId(linkId) ? service.publicParcel(linkId, null, false) : null, loadCarrierOutages(service)]);
   if (found === null) return { status: 'unavailable' };
   if (found === 'stopped') return { status: 'stopped' };
-  // The page's metadata and preview image say nothing of Peek AI.
-  const parcel = publicParcelResponse(found, parcelAlerts(service), { peekAi: false });
+  // The page's metadata and preview image say nothing of Peek AI, and the page counts its own map.
+  const parcel = publicParcelResponse(found, parcelAlerts(service), { peekAi: false, line: 'uncounted' });
   return {
     status: 'shown', parcel, wrappedGift: isWrappedGift(found),
-    doubted: () => publicParcelResponse(found, parcelAlerts(service), { peekAi: 'uncounted' }).package.peek_ai?.says === 'later',
+    doubted: () => publicParcelResponse(found, parcelAlerts(service), { peekAi: 'uncounted', line: 'uncounted' }).package.peek_ai?.says === 'later',
   };
 }

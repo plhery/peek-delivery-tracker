@@ -380,7 +380,7 @@ function locationWords({ location, place, writtenPlace }: TrackingEvent): string
  * gets none of them (PRIVACY.md), while the parcel's status and what it needs still follow every scan.
  */
 function asParcel(row: Parameters<typeof withEventPlaces>[0]): ParcelWithEvents {
-  const placed = withEventPlaces(row) as unknown as ApiPackageRow;
+  const placed = withEventPlaces(row, { line: false }) as unknown as ApiPackageRow;
   const recipient = parcelPrivateValues(placed.carrier_data, row.tracking_events);
   const parcel = toParcel({ ...placed, tracking_events: redactedScans(placed.tracking_events ?? [],
     (stage) => stageWords(placed.sent_back && stage === 'returned' ? 'sent_back' : stage), recipient, destinationOf(placed.carrier_data)) });

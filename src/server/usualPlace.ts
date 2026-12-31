@@ -89,7 +89,7 @@ export async function withUsualPlaces(client: SupabaseUserClient, parcels: JsonO
       && parcel.events.some((event) => event.place));
     if (!could.some(Boolean)) return parcels;
     const town = usualTown(complete ? read : await mappedInTurns(await client.listDeliveredPackages(),
-      (row) => toParcel(withEventPlaces(row) as unknown as ApiPackageRow)));
+      (row) => toParcel(withEventPlaces(row, { line: false }) as unknown as ApiPackageRow)));
     if (!town) return parcels;
     return parcels.map((row, index) => could[index] && headsFor(read[index]!, town) ? { ...row, usual_place: town } : row);
   } catch (error) {

@@ -4,6 +4,7 @@ import { DateTime, IANAZone } from 'luxon';
 import { placeTimeZone } from 'universal-parcel-scraper/places';
 import { deliveryWallClock } from '../../lib/messages';
 import { timeZoneRegion } from '../../lib/postcodeExample';
+import { drawnEnd } from '../../lib/scanPlace';
 import { sortEventsDesc } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 import { carrierTimezone } from '../carriers';
@@ -44,7 +45,7 @@ function scanZones(parcel: ParcelWithEvents, scan: TrackingEvent): string[] {
       return null;
     }
   });
-  return [...new Set([...zones, scan.place ? placeTimeZone(scan.place) : null, 'UTC'])].filter((zone): zone is string => !!zone && IANAZone.isValidZone(zone));
+  return [...new Set([...zones, scan.place && !drawnEnd(scan) ? placeTimeZone(scan.place) : null, 'UTC'])].filter((zone): zone is string => !!zone && IANAZone.isValidZone(zone));
 }
 
 const startsDay = (local: DateTime) => local.isValid && local.toMillis() === local.startOf('day').toMillis();

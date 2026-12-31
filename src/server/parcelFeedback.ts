@@ -44,7 +44,7 @@ export function shownParcel(row: JsonObject): JsonObject {
       || laterAtOneInstant({ stage: a.stage, tie: a.tie_order }, { stage: b.stage, tie: b.tie_order })
       || String(b.id).localeCompare(String(a.id)));
   const under = rowsShownUnder(row);
-  const ai = withEventPlaces(row).peek_ai;
+  const ai = withEventPlaces(row, { line: false }).peek_ai;
   const checked = checkedAt(row);
   row = withoutPlaceholderAnswers(row);
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};

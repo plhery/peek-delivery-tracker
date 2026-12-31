@@ -248,6 +248,8 @@ describe('a scan as a viewer reads it', () => {
     const stationed = 'Sorted at the depot in Example,Town,9999-999';
     expect(viewerScan(scan('in_transit', stationed), [], 'PT').description).toBe('Sorted at the depot in Example,Town');
     expect(viewerScan({ ...scan('in_transit', stationed), place: { country: 'ES' } }, [], 'PT').description).toBe(stationed);
+    // China at the start of the map's line is no word of the carrier's.
+    expect(viewerScan({ ...scan('in_transit', stationed), location: null, place: { precision: 'country', country: 'CN' } }, [], 'PT').description).toBe('Sorted at the depot in Example,Town');
     expect(viewerScans([scan('in_transit', stationed)], [], 'PT')[0]?.description).toBe('Sorted at the depot in Example,Town');
     expect(redactedScans([scan('in_transit', stationed)], (stage) => stage, [], 'PT')[0]?.description).toBe('Sorted at the depot in Example,Town');
     expect(viewerStatusText(stationed, 'in_transit', [], 'PT')).toBe('Sorted at the depot in Example,Town');

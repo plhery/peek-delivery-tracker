@@ -97,7 +97,7 @@ export async function withSharedPassports(service: SupabaseServiceClient, viewer
   const allowed = owners.size ? await service.passportSharers([...owners.keys()], viewer) : owners;
   const passports = new Map<string, ApiFriendStats>();
   const passport = (owner: string) => {
-    if (!passports.has(owner)) passports.set(owner, sharedPassport((parcels.get(owner) ?? []).map((row) => toParcel(withEventPlaces(row, { peekAi: false }) as unknown as ApiPackageRow)), { countries: true }));
+    if (!passports.has(owner)) passports.set(owner, sharedPassport((parcels.get(owner) ?? []).map((row) => toParcel(withEventPlaces(row, { peekAi: false, line: 'uncounted' }) as unknown as ApiPackageRow)), { countries: true }));
     return passports.get(owner)!;
   };
   const restamp = ({ sharesStats, sharesCountries, ...card }: StoredFriendCard): ApiFriendCard => {

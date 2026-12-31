@@ -3,6 +3,8 @@ import { CARRIER_DEFINITIONS, hasPrivateDeliveryDetails, inferStage } from 'univ
 import { scanWords, senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { privateAddress } from '../lib/credentials';
+import { drawnEnd } from '../lib/scanPlace';
+import type { EventPlace } from '../types';
 import { isRecord, type JsonObject } from './types';
 
 /** What a viewer reads of a delivery: who took it, where it was left and with what code are the recipient's. */
@@ -365,12 +367,12 @@ export function withoutTemplate<T extends { template?: unknown; wording_language
  * number, and a person's e-mail address (`withoutContacts`) or a link that opens the parcel (`withoutPrivateLinks`) reads "…"; the postcode of the recipient's street goes
  * too (`wordsWithoutStreetPostcode`). A place that names such a detail goes, with the point it was found at, and any other loses
  * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The words of a scan
- * without a place are read for a postcode of the parcel's `destination` (`destinationOf`). The owner reads every
+ * without a place of its own are read for a postcode of the parcel's `destination` (`destinationOf`). The owner reads every
  * scan as the carrier wrote it.
  */
 export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = [], destination = ''): T {
   const description = scan.stage === 'delivered' ? VIEWER_DELIVERY_DESCRIPTION
-    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values, countryOf(scan.place) || destination);
+    : tellsReturnHandover(scan.description, scan.stage) ? '' : viewerWords(scan.description, values, (drawnEnd({ ...scan, place: scan.place as EventPlace | null }) ? '' : countryOf(scan.place)) || destination);
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   if (description === scan.description && !moved) return scan;

@@ -13784,13 +13784,77 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 1951,
+      "title": "Parcels whose map runs from China or to the destination country without a scan naming it, per day, by end",
+      "description": "Parcels Peek sent to an app or a parcel's link with an end of the journey it knows and no scan names, each once a day and end (from midnight UTC). Start: China, on the first scan of a forwarder that collects every parcel there and names no place. End: the country the parcel goes to, on the scans from its arrival there on. Both: the two on one parcel. The map then draws a line where it had one place or none. How often the map is opened is in Umami, parcel-map-open. From country_line_served_total.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 896,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (end) (increase(country_line_served_total[1d] offset -1d))",
+          "legendFormat": "{{end}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "id": 1900,
       "type": "row",
       "title": "As counted before 26 December 2026 (goes on 26 January 2027)",
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 896,
+        "y": 904,
         "w": 24,
         "h": 1
       },

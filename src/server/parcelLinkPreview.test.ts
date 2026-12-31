@@ -135,6 +135,11 @@ describe('parcelLinkPreview', () => {
     expect(await detail(at('CN', 'Shanghai, CN', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct, 18:00');
     expect(await detail(at('US', 'Shanghai, CN', '2026-10-05T18:00:00-07:00'))).toBe('Expected: Mon 5 Oct, 18:00');
     expect(await detail(at(null, 'Shanghai, CN', '2026-10-05T18:00:00+08:00'))).toBe('Expected: Mon 5 Oct, 18:00');
+    // The country at the end of a journey whose scans name none there is no scan's word for one of its clocks.
+    const landed = { id: 'e2', package_id: 'p', stage: 'in_transit', description: 'Port of destination - Arrival', location: null,
+      occurred_at: '2026-10-02T07:00:00Z', provider_event_id: 'yanwen:e2' };
+    const there = at('US', 'Shanghai, CN', '2026-10-05T18:00:00+08:00');
+    expect(await detail({ ...there, package: { ...there.package, tracking_events: [...there.package.tracking_events as JsonObject[], landed] } })).toBe('Expected: Mon 5 Oct');
   });
 
   it('gives a delivered parcel its day where it was delivered', async () => {

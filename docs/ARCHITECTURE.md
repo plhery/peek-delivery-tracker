@@ -114,6 +114,15 @@ Key server modules:
   says ([providerCopies.ts](../src/server/providerCopies.ts)): a copy of that scan alone,
   at its minute first, then the nearest, in a country the parcel is going to, its carriers
   deliver in or its other scans show. The scan keeps its own text and every other scan its place.
+  An end of the journey that no scan names is served as a country, on scans that say nothing of
+  where they were, so the map draws a line: China as the start, for a forwarder that collects
+  every parcel there, and the destination country as the end, from the parcel's arrival in it,
+  wherever its start is ([countryLine.ts](../src/server/countryLine.ts)). The scans' words and
+  place text stay the carrier's, and a wrapped gift's page gets no line. What follows a scan's
+  place has these countries too: the passport's stamps, the way on to the usual town
+  (`usual_place`) and the map in an email or a link's preview. Nothing reads a clock from them (`drawnEnd`). A parcel delivered
+  before the line was added (`LINE_SINCE`) gets none, or its reader would be told of a new country
+  in the passport weeks later.
   The server keeps the timelines it served last, by the stored row's content, and works one out
   again when anything of the row changed. What reads the clock, an outage or Peek AI goes in
   `withEventPlaces`, at every request, never in `readTimeline`.

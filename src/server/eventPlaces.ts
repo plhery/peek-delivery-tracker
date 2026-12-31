@@ -37,6 +37,7 @@ import { RETURN_STATE } from './returnState';
 import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { storedAhead as storedAheadOf } from './futureScans';
 import { checkedAt } from './checkedAt';
+import { withCountryLine } from './countryLine';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
@@ -839,7 +840,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * An API package row as it is served. Every scan gets a `place`: where its
  * free text locates it, or null. Places are worked out when the package is
  * served, so improving the gazetteer improves every parcel, old ones
- * included. A universal provider's copy of a confirmed carrier's scan is left
+ * included. An end of the journey that no scan names is served as a country (countryLine.ts), unless `line` is false: a
+ * wrapped gift's page, and what reads no map. A universal provider's copy of a confirmed carrier's scan is left
  * out (providerCopies.ts), so is Peek's own opening row once carrier scans
  * reach back to it (see `timeline`), and a row of a relay pair, a carrier's repeat of a scan or its notice in the stage
  * of the scan before it names the row it is shown under (`relay_of`, see `relayLeads`, relayCopies.ts, scanRepeats.ts and
@@ -875,8 +877,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * marked as delivered is served with the mark while nothing its carrier said overtook it (`marked_delivered_at`,
  * `servedMark`), and with no passed day, delivery round, Peek AI estimate or trouble at its carrier.
  */
-export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
-  { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
+export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true, line = true }:
+  { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean; line?: boolean | 'uncounted' } = {}): JsonObject {
   row = withReceivedBy(withShopReading(row));
   const { shown, placed, news } = timelineOf(row);
   const checked = checkedAt(row);
@@ -913,8 +915,10 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return served;
-  return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
+  // Last: a round's clock and an estimate read where the carrier's own words put a scan.
+  const drawn = line && !back && !sentBack ? withCountryLine(row, served, shown, line !== 'uncounted') : served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return drawn;
+  return { ...drawn, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {}, ...needed ? { needs_detail: needed } : {},

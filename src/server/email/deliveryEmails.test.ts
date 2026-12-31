@@ -147,8 +147,9 @@ describe('telling an account that its parcel was delivered', () => {
       deliveredTime: 'timed',
       now,
     });
-    // The parcel as its owner's app gets it: the stored row, with every scan placed, and no estimate the email never shows.
-    expect(places.withEventPlaces).toHaveBeenCalledExactlyOnceWith(parcel(claim(1).packageId), { peekAi: false });
+    // The parcel as its owner's app gets it: the stored row, with every scan placed, no estimate the email never shows, and
+    // the ends of its journey drawn without being counted as shown in an app.
+    expect(places.withEventPlaces).toHaveBeenCalledExactlyOnceWith(parcel(claim(1).packageId), { peekAi: false, line: 'uncounted' });
     expect(input.parcel).toEqual({ ...parcel(claim(1).packageId), placed: true });
 
     expect(open).toHaveBeenCalledExactlyOnceWith(settings);

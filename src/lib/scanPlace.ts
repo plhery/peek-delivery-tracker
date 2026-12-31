@@ -53,6 +53,13 @@ export function scanPlace(location: string, placed?: Pick<EventPlace, 'country' 
 }
 
 /**
+ * Whether a scan's place is a country its carrier wrote no word for: an end of the journey the server drew for the map
+ * (countryLine.ts). It says which country the parcel was in, not which of its clocks the scan was written by.
+ */
+export const drawnEnd = (scan: { location?: string | null; place?: Pick<EventPlace, 'precision'> | null }): boolean =>
+  scan.place?.precision === 'country' && !scan.location?.trim();
+
+/**
  * The country a scan's location names, as the passport counts it: a final field or a region's code, never one guessed
  * from a town. The server's reading (`passport_country`) when it read the words; else its final field, or a code that
  * is also a state counting once the scan was placed in that country.

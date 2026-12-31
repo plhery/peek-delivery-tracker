@@ -70,6 +70,7 @@ interface PrometheusRuntime {
   publicParcelReadTotal: Counter<'outcome'>;
   trackAddressTotal: Counter;
   peekAiServedTotal: Counter<'says'>;
+  countryLineServedTotal: Counter<'end'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
   rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
@@ -272,6 +273,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'peek_ai_served_total',
       help: 'Parcels served with a Peek AI estimate, by what it says.',
       labelNames: ['says'] as const,
+      registers: [registry],
+    }),
+    countryLineServedTotal: new Counter({
+      name: 'country_line_served_total',
+      help: 'Parcels served with an end of their journey on the map that no scan names, by the end Peek added, once a day each.',
+      labelNames: ['end'] as const,
       registers: [registry],
     }),
     placeCountryImplausibleTotal: new Counter({
@@ -923,6 +930,11 @@ export function recordTrackAddress(): void {
 /** A parcel served with Peek AI's estimate. */
 export function recordPeekAiServed(says: string): void {
   count(runtime.peekAiServedTotal, 'peek_ai_served_total', { says });
+}
+
+/** A parcel served with an end of its journey no scan names (countryLine.ts): its `start` in China, its `end` at the destination, or `both`. */
+export function recordCountryLineServed(end: 'start' | 'end' | 'both'): void {
+  count(runtime.countryLineServedTotal, 'country_line_served_total', { end });
 }
 
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */

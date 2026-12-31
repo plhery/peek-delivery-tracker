@@ -7,6 +7,7 @@ import type { Locale } from '../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../lib/messages';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
 import { readerClock } from '../lib/readerClock';
+import { drawnEnd } from '../lib/scanPlace';
 import { currentEvent, isFinal, stageMeta } from '../lib/stages';
 import { parcelLinkView, type ParcelLinkView } from '../peek/linkModel';
 import { giftPreviewText, parcelPreviewText, parcelStage, type Wording } from '../peek/parcel/summary';
@@ -125,7 +126,8 @@ function clockWhereItGoes(parcel: ParcelWithEvents): number | null {
   const stated = ended ? null : STATED_OFFSET.exec(parcel.expectedDelivery ?? '');
   const minutes = stated && (stated[1] === '-' ? -1 : 1) * (Number(stated[2]) * 60 + Number(stated[3]));
   if (minutes !== null && offsetKept(parcel.destinationCountry, parcel.expectedDelivery!, minutes)) return minutes;
-  const place = scan?.place;
+  if (!scan) return null;
+  const place = drawnEnd(scan) ? null : scan.place;
   if (!place || !(ended || scan.stage === 'out_for_delivery' || place.country === parcel.destinationCountry)) return null;
   const zone = placeTimeZone(place);
   return zone ? DateTime.fromISO(scan.occurredAt, { zone }).offset : null;

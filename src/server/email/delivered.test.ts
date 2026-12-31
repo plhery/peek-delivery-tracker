@@ -139,7 +139,10 @@ describe('deliveredWhen, judging the scan itself', () => {
     expect(deliveredWhen(parcel('usps', [scan('2026-10-02T05:00:00+00:00', { place: illinois })]), reader)).toEqual({ kind: 'day', date: '02.10.2026' });
     // "WA" alone on a parcel to Australia: placed as the country, with the state as its region.
     const westernAustralia: EventPlace = { latitude: -25.27, longitude: 133.78, precision: 'country', country: 'AU', region: 'WA', name: 'WA' };
-    expect(deliveredWhen(parcel('australia-post', [scan('2026-10-02T16:00:00+00:00', { place: westernAustralia })]), reader)).toEqual({ kind: 'day', date: '03.10.2026' });
+    expect(deliveredWhen(parcel('australia-post', [scan('2026-10-02T16:00:00+00:00', { place: westernAustralia, location: 'WA' })]), reader)).toEqual({ kind: 'day', date: '03.10.2026' });
+    // A country without a word of the carrier's is the end the map draws to, not the clock of the scan.
+    const ended: EventPlace = { ...westernAustralia, region: undefined, name: 'Australia' };
+    expect(deliveredWhen(parcel('australia-post', [scan('2026-10-02T14:30:00+00:00', { place: ended })]), reader)).toEqual(deliveredWhen(parcel('australia-post', [scan('2026-10-02T14:30:00+00:00')]), reader));
   });
 
   it('takes a time with a fraction of a second as the moment the app noticed', () => {

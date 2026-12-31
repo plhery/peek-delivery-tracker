@@ -148,7 +148,7 @@ export class DeliveryEmailService {
       const locale = accountLocale(account?.locale ?? null);
       // The page its "turn it off" link opens speaks the email's language.
       const links = unsubscribeUrls(this.settings.origin, claim.userId, locale);
-      const served = withEventPlaces(parcel, { peekAi: false }) as unknown as ApiPackageRow;
+      const served = withEventPlaces(parcel, { peekAi: false, line: 'uncounted' }) as unknown as ApiPackageRow;
       // Collected or sent back since, or its last scan reads otherwise: nothing to remind of.
       if (claim.stage === 'last_day' && !served.pickup_deadline) return { outcome: 'skipped', reason: 'no_last_day' };
       const content = await deliveryEmailContent({

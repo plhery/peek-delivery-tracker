@@ -123,6 +123,14 @@ Key server modules:
   (`usual_place`) and the map in an email or a link's preview. Nothing reads a clock from them (`drawnEnd`). A parcel delivered
   before the line was added (`LINE_SINCE`) gets none, or its reader would be told of a new country
   in the passport weeks later.
+  A parcel's wait at a pickup point, and its collection there, is placed in the town of the point's
+  address ([pickupPlace.ts](../src/server/pickupPlace.ts)), when that town is certain: such scans often name
+  the depot the parcel left, or the country alone. The point is looked for in the country the parcel is sent to; where
+  that isn't known, in each country its scans and carriers show, and only one may have such a town. A scan keeps its place
+  when it names a quarter of the point's town, another town than the wait's scans, as a delivery to a door does, or
+  another country. Every scan keeps its place once the parcel left the point uncollected, or was
+  delivered in the town it came from by a wait that names none. Whoever isn't shown the point, a wrapped gift's viewer,
+  gets the scans' own places.
   The server keeps the timelines it served last, by the stored row's content, and works one out
   again when anything of the row changed. What reads the clock, an outage or Peek AI goes in
   `withEventPlaces`, at every request, never in `readTimeline`.

@@ -707,7 +707,7 @@ export function publicParcelResponse(
   const owner = link.owner === true;
   const wrapped = isWrappedGift(found);
   // As every client is served it: a placeholder number's parcel without what was stored from it, for one.
-  const row = withEventPlaces(found.package, { peekAi: !wrapped && peekAi, destination: owner, storedLink: false, line: !wrapped && line });
+  const row = withEventPlaces(found.package, { peekAi: !wrapped && peekAi, destination: owner, storedLink: false, line: !wrapped && line, pickupPlace: !wrapped });
   const numberShown = owner || (link.show_number === true && !wrapped);
   const trackingNumber = String(row.tracking_number ?? '');
   const storedEvents = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [];

@@ -39,6 +39,7 @@ import { storedAhead as storedAheadOf } from './futureScans';
 import { checkedAt } from './checkedAt';
 import { withCountryLine } from './countryLine';
 import { destinationPlace } from './destinationPlace';
+import { withPickupPlace } from './pickupPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
 import { withReceivedBy } from './receivedBy';
@@ -847,7 +848,9 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * of the scan before it names the row it is shown under (`relay_of`, see `relayLeads`, relayCopies.ts, scanRepeats.ts and
  * stageNotices.ts). A carrier's scan that names no place the
  * gazetteer finds, such as an office, takes the place of a left-out copy of it (`placeLenders`). A placeholder
- * number's parcel is served without what was stored from it (`withoutPlaceholderAnswers`). The steps its carrier
+ * number's parcel is served without what was stored from it (`withoutPlaceholderAnswers`). A parcel that waits at a
+ * pickup point is placed in the town of its address (pickupPlace.ts), unless the caller hides the point
+ * (`pickupPlace: false`: a wrapped gift). The steps its carrier
  * listed before they happen and that are still ahead are served apart from the scans, each with its place
  * (`planned_events`, plannedSteps.ts and `placedSteps`), and so is the carrier that writes the timeline in advance
  * (`written_ahead_by`, `servedWrittenAhead`), with the steps it wrote whose time has passed (`written_ahead_events`,
@@ -877,8 +880,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * marked as delivered is served with the mark while nothing its carrier said overtook it (`marked_delivered_at`,
  * `servedMark`), and with no passed day, delivery round, Peek AI estimate or trouble at its carrier.
  */
-export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true, line = true }:
-  { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean; line?: boolean | 'uncounted' } = {}): JsonObject {
+export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true, line = true, pickupPlace = true }:
+  { peekAi?: boolean | 'uncounted'; destination?: boolean; storedLink?: boolean; line?: boolean | 'uncounted'; pickupPlace?: boolean } = {}): JsonObject {
   row = withReceivedBy(withShopReading(row));
   const { shown, placed, news } = timelineOf(row);
   const checked = checkedAt(row);
@@ -886,7 +889,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const told: JsonObject = 'marked_delivered_at' in placed || 'saved_stage' in placed ? { ...placed } : placed;
   delete told.saved_stage;
   if (!marked) delete told.marked_delivered_at;
-  const served = news || checked ? { ...told, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : told;
+  let served = news || checked ? { ...told, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : told;
   // With the parcel's stage, which an account's read names `saved_stage`: a carrier's plan ends with its delivery there too.
   const answered: JsonObject = { ...withoutPlaceholderAnswers(row), current_stage: savedStage(row) };
   const ahead = servedWrittenAhead(answered);
@@ -897,6 +900,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const back = marked ? null : returnScan(served, shown);
   const sentBack = !marked && servedSentBack(served, shown, back !== null);
   const why = back || sentBack || answered.current_stage === 'returned' ? returnReason(served, shown, back) : null;
+  if (pickupPlace && !back && !sentBack) served = withPickupPlace(row, served);
   const needed = marked ? null : neededDetail(row, answered.current_stage);
   const pickupAsk = !marked && !back && !sentBack && servedPickupAsk(answered);
   const refusedPostcode = !marked && postcodeFindsNothing(row, answered.current_stage) ? withRefusedPostcode(served) : null;

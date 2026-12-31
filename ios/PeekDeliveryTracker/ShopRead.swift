@@ -73,7 +73,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// (`ShopLookupPace`), so a long list shows its progress.
     @Published private(set) var addingDone = 0
     @Published private(set) var addingOf = 0
-    /// The lines added from this read, which show as Already in Peek.
+    /// The lines added from this read, or found in Peek as it added them (`addOne`), which show as Already in Peek.
     @Published private(set) var done: Set<String> = []
     /// The lines this read added by itself (`ShopReading.automatic`), in the order it added them.
     @Published private(set) var automatic: [String] = []
@@ -83,6 +83,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     @Published private(set) var became: [String: ShopImport] = [:]
     /// The site's lines deleted from Peek before this read, by key (`Holding.gone`).
     private var gone: Set<String> = []
+    /// The parcels this read's lines became, by number: a shop that puts several orders in one box shows its number on each.
+    private var boxes: [String: UUID] = [:]
     /// The list shows what the site's last read found, kept on this device, without a page (`show`).
     private(set) var fromKept = false
     /// Why a line ticked couldn't be added, under the list, until the next Add.
@@ -538,14 +540,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// Adds by itself the lines of `list` the reader was never shown that are on their way or not shipped yet
     /// (`pending`), each as Add adds it, kept as added by itself (`automatic`) and counted (`shop-import-auto-add`, by
-    /// site). One that can't be added stays in the list, ticked, and the first failure is kept (`automaticFailure`);
-    /// the day's lookups spent, or the read given up, stop the rest, which would fail alike.
+    /// site), but one that was a parcel in Peek already. One that can't be added stays in the list, ticked, and the first
+    /// failure is kept (`automaticFailure`); the day's lookups spent, or the read given up, stop the rest, which would
+    /// fail alike.
     private func addAutomatic(_ list: ShopPickList, _ adder: Adder) async {
         automaticFailure = nil
         for (pick, order) in pending(list, seen: imports?.seen(account, site: site.site) ?? []) {
             do {
-                try await addOne(pick, order, adder)
+                let added = try await addOne(pick, order, adder)
                 done.insert(pick.key)
+                guard added else { continue }
                 automatic.append(pick.key)
                 adder.automatic(site.site)
             } catch {
@@ -1214,8 +1218,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var first: Error?
         for (pick, order) in picked {
             do {
-                try await addOne(pick, order, adder)
-                added += 1
+                if try await addOne(pick, order, adder) { added += 1 }
                 done.insert(pick.key)
             } catch {
                 if first == nil { first = error }
@@ -1227,13 +1230,31 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         return (added, first)
     }
 
+    /// Adds `pick` of `order` (`addNew`), and answers whether it did. A line of a box in Peek already, another line's of
+    /// this read, which isn't looked up again, or one that came since the read began, is that parcel: this device keeps
+    /// it as such, and nothing is added. An order that waits for its number (`kept`) is the store's to join to its parcel.
+    @discardableResult
+    private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String? = nil,
+                        kept: UUID? = nil) async throws -> Bool {
+        var box = kept == nil ? pick.number.flatMap { boxes[$0] } : nil
+        if box == nil {
+            do {
+                try await addNew(pick, order, adder, label: label, kept: kept)
+            } catch DeliveryAPIError.duplicateTracking(let parcel) where kept == nil {
+                box = parcel
+            }
+        }
+        if let box { keep(pick.key, box) }
+        if let number = pick.number, let parcel = became[pick.key]?.parcel { boxes[number] = parcel }
+        return box == nil
+    }
+
     /// Adds `pick` of `order`: by its share link where the shop gave one Peek reads, under its own number where the rules
     /// name the carrier that follows it (`shareCarrier`), else by its number, as a parcel, which takes the place of the
     /// order `kept` waiting for it, named `label` (its items where none), and described as a parcel found in Peek is
     /// (`describe`); without either, an order. One the reader picked that the shop says arrived is saved as delivered,
     /// as its carrier may tell nothing of it any more. This device keeps what it became.
-    private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String? = nil,
-                        kept: UUID? = nil) async throws {
+    private func addNew(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String?, kept: UUID?) async throws {
         let name = label ?? ShopReading.label(pick, in: order, shop: rules.name)
         let arrived = kept == nil && pick.arrived
         var triedAt: Date?

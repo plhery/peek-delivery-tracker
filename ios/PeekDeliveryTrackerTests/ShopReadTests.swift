@@ -1367,6 +1367,128 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(none.parcels.map(\.order), [nil])
     }
 
+    // MARK: - Several orders in one box
+
+    /// Amazon's pages with the lamp's order in the filters' box: its Track page shows their number.
+    private static func oneBox() -> (URL) -> String? {
+        let pages = pages()
+        let lamp = ShopReadingTests.upsOutForDelivery.replacingOccurrences(of: "402-0000000-0000001", with: "402-0000000-0000002")
+            .replacingOccurrences(of: "SynthShip02", with: "SynthShip03")
+        return { $0.query?.contains("SynthShip03") == true ? lamp : pages($0) }
+    }
+
+    /// `added`'s adder, which refuses as `ParcelStore` does a number it has added or `held` says is in Peek; each number
+    /// it was asked for goes to `asked`.
+    private func store(_ added: Added, held: [String: UUID] = [:], asked: @escaping (String) -> Void) -> ShopRead.Adder {
+        var adder = added.adder
+        let add = adder.add
+        adder.add = { number, label, carrier, site, order, url, delivered in
+            asked(number)
+            if let parcel = held[number] ?? added.parcels.first(where: { $0.number == number })?.parcel.id {
+                throw DeliveryAPIError.duplicateTracking(parcel)
+            }
+            return try await add(number, label, carrier, site, order, url, delivered)
+        }
+        return adder
+    }
+
+    /// Two orders of one box show one number: a read adds its parcel for the first and keeps the second as that parcel,
+    /// without another lookup, failure or count, and nothing is left to add; once the parcel is deleted, both are.
+    func testOrdersInOneBoxAreAddedByAReadAsOneParcel() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let read = read(AnswerPage(Self.oneBox()), imports: imports)
+        let added = Added()
+        var asked: [String] = []
+        _ = await read.run(ShopRead.Holding(), with: store(added) { asked.append($0) })
+        let list = try list(read)
+        let (filters, lamp) = (list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual(lamp.number, filters.number)
+        XCTAssertEqual(asked, ["1Z999AA10123456784"])
+        XCTAssertNil(read.automaticFailure)
+        XCTAssertEqual(read.automatic, [filters.key])
+        XCTAssertEqual(added.automatic, ["amazon.fr"])
+        XCTAssertEqual(read.done, [filters.key, lamp.key])
+        XCTAssertTrue(read.picked(list).isEmpty)
+        XCTAssertTrue(read.fresh([]).isEmpty)
+        let parcel = ShopImport(parcel: added.parcels[0].parcel.id)
+        XCTAssertEqual(imports.of(account, site: "amazon.fr"), [filters.key: parcel, lamp.key: parcel])
+        XCTAssertEqual(Set(ShopReading.linesLeft(imports.of(account, site: "amazon.fr"), parcels: [], orders: []).gone.keys),
+                       [filters.key, lamp.key])
+    }
+
+    /// Ticked, they go in as one parcel too: Add counts one, and the next Add doesn't send the number again.
+    func testOrdersInOneBoxAreAddedByAddAsOneParcel() async throws {
+        let read = read(AnswerPage(Self.oneBox()))
+        _ = await read.run(inPeek: [])
+        let list = try list(read)
+        XCTAssertEqual(read.picked(list).count, 2)
+        let added = Added()
+        var asked: [String] = []
+        let adder = store(added) { asked.append($0) }
+        let (count, failure) = await read.add(list, with: adder)
+        XCTAssertEqual(count, 1)
+        XCTAssertNil(failure)
+        XCTAssertEqual(read.addingDone, 2)
+        XCTAssertTrue(read.picked(list).isEmpty)
+        _ = await read.add(list, with: adder)
+        XCTAssertEqual(asked, ["1Z999AA10123456784"])
+    }
+
+    /// A number that came into Peek since the read began, as from an email, is refused once: the line is that parcel.
+    func testALineWhoseNumberCameIntoPeekMeanwhileIsThatParcel() async throws {
+        let mine = UUID()
+        for automatic in [true, false] {
+            let imports = ShopImports(defaults: defaults())
+            let read = read(AnswerPage(Self.pages()), imports: imports)
+            let added = Added()
+            var asked: [String] = []
+            let adder = store(added, held: ["1Z999AA10123456784": mine]) { asked.append($0) }
+            if automatic {
+                _ = await read.run(ShopRead.Holding(), with: adder)
+                XCTAssertNil(read.automaticFailure)
+                XCTAssertEqual(added.automatic, ["amazon.fr"], "The lamp's order alone")
+            } else {
+                _ = await read.run(inPeek: [])
+                let (count, failure) = await read.add(try list(read), with: adder)
+                XCTAssertEqual(count, 1)
+                XCTAssertNil(failure)
+            }
+            let list = try list(read)
+            let filters = list.onTheWay[0].picks[1].key
+            XCTAssertEqual(imports.of(account, site: "amazon.fr")[filters], ShopImport(parcel: mine))
+            XCTAssertTrue(read.done.contains(filters))
+            XCTAssertTrue(read.picked(list).isEmpty)
+            XCTAssertEqual(asked, ["1Z999AA10123456784"])
+        }
+    }
+
+    /// The lamp's order was kept before it shipped, in the filters' box: it takes the number, and the filters are its parcel.
+    /// Where the store can't give it the parcel that has the number, the order waits, as before.
+    func testAnOrderKeptAndAnotherInItsBoxAreOneParcel() async throws {
+        let waiting = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z")
+        let holding = ShopRead.Holding(added: [ShopReading.orderKey("402-0000000-0000002"): ShopImport(order: waiting.id)], waiting: [waiting])
+        let read = read(AnswerPage(Self.oneBox()))
+        let added = Added()
+        var asked: [String] = []
+        _ = await read.run(holding, with: store(added) { asked.append($0) })
+        let list = try list(read)
+        let (filters, lamp) = (list.onTheWay[0].picks[1].key, list.onTheWay[1].picks[0].key)
+        XCTAssertEqual(asked, ["1Z999AA10123456784"])
+        XCTAssertEqual(added.parcels.map(\.order), [waiting.id])
+        XCTAssertEqual(added.numbered, ["amazon.fr"])
+        XCTAssertEqual(read.became[filters]?.parcel, added.parcels[0].parcel.id)
+        XCTAssertEqual(read.done, [filters, lamp])
+        XCTAssertTrue(read.automatic.isEmpty)
+        XCTAssertNil(read.automaticFailure)
+
+        let refused = self.read(AnswerPage(Self.oneBox()))
+        let none = Added()
+        _ = await refused.run(holding, with: store(none, held: ["1Z999AA10123456784": UUID()]) { _ in })
+        XCTAssertTrue(none.numbered.isEmpty)
+        XCTAssertNil(refused.became[lamp])
+        XCTAssertFalse(refused.done.contains(lamp))
+    }
+
     // MARK: - What a read adds by itself
 
     /// A read adds by itself the lines on their way or not shipped yet that the reader was never shown, as Add adds

@@ -292,7 +292,7 @@ internal class ShopRead(
     var adding by mutableStateOf(false)
         private set
 
-    /** The lines added from this read, which show as Already in Peek. */
+    /** The lines added from this read, or found in Peek as it added them ([addOne]), which show as Already in Peek. */
     val done = mutableStateListOf<String>()
 
     /** The lines this read added by itself ([shopAutomatic]), in the order it added them: the list's title counts them. */
@@ -303,6 +303,9 @@ internal class ShopRead(
      * next read, and isn't added by itself in the order's place.
      */
     private val numbering = mutableSetOf<String>()
+
+    /** The parcels this read's lines became, by number: a shop that puts several orders in one box shows its number on each. */
+    private val boxes = mutableMapOf<String, UUID>()
 
     /**
      * What the read found waits for the app to be in front, for a guest's lookups: the first one asked with the app away
@@ -766,10 +769,11 @@ internal class ShopRead(
 
     /**
      * Adds by itself the lines of [list] the reader was never shown that are on their way or not shipped yet ([pending]),
-     * each as Add adds it ([addOne]), kept as added by itself ([automatic]) and counted ("shop-import-auto-add", by site).
-     * One that can't be added stays in the list, ticked, and the first failure shows under it ([failure]); the day's
-     * lookups spent stop the rest, which would fail alike, and so does a browser check that can't show or that the reader
-     * sent away ([heldBack]), for the lines that take a lookup, without a failure to show.
+     * each as Add adds it ([addOne]), kept as added by itself ([automatic]) and counted ("shop-import-auto-add", by site),
+     * but one that was a parcel in Peek already. One that can't be added stays in the list, ticked, and the first failure
+     * shows under it ([failure]); the day's lookups spent stop the rest, which would fail alike, and so does a browser
+     * check that can't show or that the reader sent away ([heldBack]), for the lines that take a lookup, without a failure
+     * to show.
      */
     private suspend fun addAutomatic(source: DeliveriesSource, list: ShopPickList) {
         var failed: Exception? = null
@@ -777,8 +781,9 @@ internal class ShopRead(
             // An order kept without a number takes no lookup.
             if (heldBack && (pick.number != null || pick.share != null)) continue
             try {
-                addOne(source, pick, order)
+                val added = addOne(source, pick, order)
                 done += pick.key
+                if (!added) continue
                 automatic += pick.key
                 source.action("shop-import-auto-add", reason = site.site)
             } catch (error: Exception) {
@@ -1383,8 +1388,7 @@ internal class ShopRead(
         try {
             for ((pick, order) in picked(list)) {
                 try {
-                    addOne(source, pick, order)
-                    added++
+                    if (addOne(source, pick, order)) added++
                     done += pick.key
                 } catch (error: CancellationException) {
                     throw error
@@ -1399,13 +1403,32 @@ internal class ShopRead(
     }
 
     /**
+     * Adds [pick] of [order] ([addNew]), and answers whether it did. A line of a box in Peek already, another line's of
+     * this read, which isn't looked up again, or one that came since the read began, is that parcel: this device keeps it
+     * as such, and nothing is added. An order that waits for its number ([kept]) is the store's to join to its parcel.
+     */
+    private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null): Boolean {
+        val box = pick.number?.takeIf { kept == null }?.let(boxes::get)
+        val parcel = box ?: try {
+            addNew(source, pick, order, label, kept)
+            null
+        } catch (error: DeliveryApiError.DuplicateTracking) {
+            if (kept != null) throw error
+            error.parcelId
+        }
+        if (parcel != null) keep(pick.key, parcel)
+        became[pick.key]?.parcelId?.let { id -> pick.number?.let { boxes[it] = id } }
+        return parcel == null
+    }
+
+    /**
      * Adds [pick] of [order]: by its share link where the shop gave one Peek reads, under its own number where the rules
      * name the carrier that follows it (`shareCarrier`), else by its number, as a parcel, which takes the place of the
      * order [kept] waiting for it, named [label] (its items where none), and described as a parcel found in Peek is
      * ([describe]); without either, an order. One the reader picked that the shop says arrived is saved as delivered, as
      * its carrier may tell nothing of it any more. This device keeps what it became.
      */
-    private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null) {
+    private suspend fun addNew(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String?, kept: UUID?) {
         val name = label ?: shopLabel(pick, order, rules.name, source.localizer)
         val arrived = kept == null && pick.arrived
         val number = pick.number

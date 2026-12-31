@@ -641,6 +641,95 @@ class ShopReadTest {
         assertEquals(1, source.parcelOrdersClient.orders.count { it.id == keptLamp.id })
     }
 
+    /**
+     * The kettle and the tea are in one box, their Track pages showing one number: the read adds its parcel for the first and
+     * keeps the second as that parcel, without another lookup, failure or count, and both show in Peek.
+     */
+    @Test
+    fun packagesInOneBoxAreAddedByAReadAsOneParcel() {
+        read(FakeShop.pages(carrierNumber = AMAZON_NUMBER))
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals("The box and the notebook's order", List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
+        assertTrue(shows("2 Amazon parcels added"))
+        assertFalse(exists(SHOP_READ_ERROR))
+        assertFalse(exists(SHOP_READ_ADD))
+        for (line in listOf(kettle, tea)) {
+            assertNull(tick(line))
+            assertTrue(heard(line), heard(line).endsWith(localizer.text("shopImport.pick.inPeek")))
+        }
+        val parcel = source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }.id
+        val kept = source.shopImports.of(account, "amazon.fr")
+        assertEquals(listOf(parcel, parcel), listOf("S1", "S2").map { kept[key(KETTLE, it)]?.parcelId })
+    }
+
+    /** Ticked, they go in as one parcel too, and the next Add, for the notebook that couldn't be kept, doesn't send the number again. */
+    @Test
+    fun packagesInOneBoxAreAddedByAddAsOneParcel() {
+        shownBefore()
+        read(FakeShop.pages(carrierNumber = AMAZON_NUMBER)) { parcelOrdersClient.keepFailure = IOException("Offline") }
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
+        press(SHOP_READ_ADD)
+        assertTrue(exists(SHOP_READ_ERROR))
+        assertNull(tick(kettle))
+        assertNull(tick(tea))
+        assertEquals("Add 1 parcel", words(SHOP_READ_ADD))
+
+        source.parcelOrdersClient.keepFailure = null
+        press(SHOP_READ_ADD)
+        assertFalse(exists(SHOP_READ))
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+    }
+
+    /** A guest's box takes one of the minute's lookups. */
+    @Test
+    fun aGuestsPackagesInOneBoxTakeOneLookup() {
+        shownBefore(GUEST_SHOP_OWNER)
+        read(FakeShop.pages(carrierNumber = AMAZON_NUMBER), guest = true)
+        runBlocking { repeat(5) { source.shopAddPace.next() } }
+        press(SHOP_READ_ADD)
+        repeat(5) { settle() }
+        assertTrue(source.shopPaceWaits.isEmpty())
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(3, source.shopImports.of(GUEST_SHOP_OWNER, "amazon.fr").size)
+        assertFalse(exists(SHOP_READ))
+    }
+
+    /** The kettle's number came into Peek since the read began, as from an email: refused as followed already, the line is that parcel. */
+    @Test
+    fun aLineWhoseNumberCameIntoPeekMeanwhileIsThatParcel() {
+        val mine = UUID(0, 98)
+        read(FakeShop.pages()) { additionFailures = mapOf(CARRIER_NUMBER to DeliveryApiError.DuplicateTracking(mine)) }
+        assertFalse(exists(SHOP_READ_ERROR))
+        assertTrue(shows("2 Amazon parcels added"))
+        assertEquals(List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
+        assertEquals(mine, source.shopImports.of(account, "amazon.fr")[key(KETTLE, "S1")]?.parcelId)
+        assertNull(tick(kettle))
+        assertFalse(exists(SHOP_READ_ADD))
+    }
+
+    @Test
+    fun aLineTickedWhoseNumberCameIntoPeekMeanwhileIsThatParcel() {
+        val mine = UUID(0, 98)
+        shownBefore()
+        read(FakeShop.pages()) { additionFailures = mapOf(CARRIER_NUMBER to DeliveryApiError.DuplicateTracking(mine)) }
+        press(SHOP_READ_ADD)
+        assertFalse(exists(SHOP_READ))
+        assertEquals(mine, source.shopImports.of(account, "amazon.fr")[key(KETTLE, "S1")]?.parcelId)
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+    }
+
+    /** The lamp's order, kept before it shipped, is in the kettle's box: it takes the number, and the kettle is its parcel. */
+    @Test
+    fun anOrderKeptAndAPackageInItsBoxAreOneParcel() {
+        read(FakeShop.pages(carrierNumber = LAMP_NUMBER)) { parcelOrdersClient.orders = listOf(keptLamp) }
+        assertEquals(listOf(LAMP_NUMBER to keptLamp.id, AMAZON_NUMBER to null), source.additions.map { it.trackingNumber to it.order })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-numbered"))
+        assertFalse(exists(SHOP_READ_ERROR))
+        val kept = source.shopImports.of(account, "amazon.fr")
+        assertEquals(kept[key(LAMP, "S4")]?.parcelId, kept[key(KETTLE, "S1")]?.parcelId)
+        assertNotNull(kept[key(KETTLE, "S1")]?.parcelId)
+    }
+
     /** The shop gives no link: counted, and the read adds the tea by its number, followed from the phone. */
     @Test
     fun aShareLinkTheShopDoesntGiveIsCountedAndTheParcelAddedByItsNumber() {

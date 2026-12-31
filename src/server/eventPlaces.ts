@@ -765,6 +765,10 @@ const OFFICE_TEMPLATES: ReadonlySet<string> = new Set(['shipment_info_received',
   'duties_paid', 'duties_paid_or_billed', 'local_carrier_notified', 'recipient_notified', 'recipient_asked', 'delivery_address_changed',
   'delivery_preference_set', 'redelivery_booked']);
 
+/** Those of a parcel its carrier has yet to receive, told where its label was made. */
+const LABEL_TEMPLATES: ReadonlySet<string> = new Set(['shipment_info_received', 'awaiting_delivery_company', 'shipment_data_received',
+  'order_confirmed', 'shipment_data_updated', 'label_created', 'sender_preparing', 'awaiting_sender']);
+
 /**
  * The same in words no template has: a label or a manifest made, the shipment's data sent, a message to the recipient,
  * the instructions they gave, and customs in the languages DHL Express writes its customs notices in, which name an
@@ -1409,9 +1413,11 @@ function scanPlaces(stored: JsonObject, row: JsonObject, events: readonly JsonOb
       // Paperwork filed where the parcel is not, such as customs at the destination's office, gets no place; the scan keeps its text.
       // A copy served under another carrier's scan (`relay_of`) is placed in that scan's stage: its own can be stale (SXW's
       // copies of Australia Post's pre-advice, stored in transit at Melbourne while the parcel was still in China).
+      // The next carrier's data or label, which a forwarder tells in transit, registers the parcel wherever it is by then.
       stages: ordered.map((event) => {
         const lead = relays.get(String(event.id));
         const stage = lead !== undefined ? byId.get(lead)?.stage ?? event.stage : event.stage;
+        if (stage === 'in_transit' && LABEL_TEMPLATES.has(servedTemplate(event, stored.carrier)?.id ?? '')) return 'registered';
         return typeof stage === 'string' ? stage : null;
       }),
       times: ordered.map((event) => typeof event.occurred_at === 'string' ? event.occurred_at : null),

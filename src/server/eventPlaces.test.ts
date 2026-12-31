@@ -703,6 +703,21 @@ describe('withEventPlaces', () => {
     expect(tellers({ tracking_events: [chinese, english] }).map(([, carrier]) => carrier)).toEqual(['ywe', 'ywe']);
   });
 
+  it('puts no stop where the next carrier says it has the data, told in transit while the parcel is elsewhere', () => {
+    const scan = (id: string, location: string, occurredAt: string, description: string) =>
+      ({ ...event(id, location, occurredAt), stage: 'in_transit', description, provider_event_id: `jcex:${id}` });
+    const towns = (...events: readonly object[]) => Object.fromEntries((withEventPlaces({ carrier: 'jcex',
+      carrier_data: { destination_country: 'AU' }, tracking_events: events } as never) as { tracking_events: { id: string; place: places.EventPlace | null }[] })
+      .tracking_events.map(({ id, place }) => [id, place?.name ?? null]));
+    const left = scan('left', 'SHENZHEN', '2026-12-04T12:33:00+00:00', 'Departed Facility in SHENZHEN');
+    const data = scan('data', 'SUNSHINE WEST VIC', '2026-12-07T08:00:44+00:00', 'Shipping information received by Australia Post');
+    const landed = scan('landed', 'MELBOURNE VIC', '2026-12-09T13:30:00+00:00', 'Flight arrival');
+    expect(towns(left, data)).toEqual({ left: 'Shenzhen', data: null });
+    // The parcel was handled there: the same words in a town of its way stay where they are.
+    expect(towns(left, landed, { ...data, occurred_at: '2026-12-10T08:00:44+00:00' })).toMatchObject({ landed: 'Melbourne', data: 'Sunshine West' });
+    expect(towns(left, scan('data', 'SUNSHINE WEST VIC', '2026-12-07T08:00:44+00:00', 'Item processed at sorting facility'))).toMatchObject({ data: 'Sunshine West' });
+  });
+
   it('places an earlier carrier\'s copy folded under the partner\'s scan in that scan\'s stage', () => {
     // SXW's copy of Australia Post's pre-advice, stored in transit at Melbourne while the parcel is still in China,
     // would place the pre-advice there and send the route to Melbourne and back.

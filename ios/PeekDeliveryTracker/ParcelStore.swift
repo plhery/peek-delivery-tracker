@@ -39,7 +39,7 @@ final class ParcelStore: ObservableObject {
 
     /// How a read of the account's list ended. `skipped`: nothing was read or the answer was set aside,
     /// because a change was made meanwhile, a newer read began or the account changed.
-    private enum LoadOutcome { case loaded, failed(String), skipped }
+    private enum LoadOutcome: Equatable { case loaded, failed(String), skipped }
 
     @Published private(set) var parcels: [Parcel] = [] {
         didSet { if !holdingDeliverySurfaces { publishDeliveryWidget() } }
@@ -235,13 +235,14 @@ final class ParcelStore: ObservableObject {
         let read: PackageListResponse
     }
     private var lastList: ListAnswer?
-    /// The read of the list as the app opens (`openList`), while it is on its way.
+    /// The read of the list as the app opens (`openList`), while it is on its way, and an account's once it is in too.
     private struct OpeningRead {
         let id: UUID
         let generation: UUID
         let revision: Int
         let began: ContinuousClock.Instant
-        let task: Task<Void, Never>
+        var task: Task<Void, Never>?
+        var isIn = false
     }
     private var openingRead: OpeningRead?
     /// The list was read as the app opened or came back, or could not be: what can wait for it has the line now.
@@ -249,6 +250,8 @@ final class ParcelStore: ObservableObject {
     /// Whether the claim of the parcels kept on this iPhone had no answer (`claimDeviceParcels`): it goes again once the
     /// list has been read (`bringTheRest`).
     private var claimCutShort = false
+    /// Counts what `start` began: a launch calls it twice, the first one cancelled at once.
+    private var starts = 0
     private var mutationRevision = 0
     private var loadSequence = 0
     /// The `seen_at` the account's parcels were last marked with on this device, until a read of the list brings one
@@ -394,7 +397,7 @@ final class ParcelStore: ObservableObject {
         unitsSent = nil
         nativePushGeneration += 1
         // Nobody was signed in: the device's parcels left to read go to the account instead (`claimDeviceParcels`).
-        if cacheOwnerID == nil { openingRead?.task.cancel() }
+        if cacheOwnerID == nil { openingRead?.task?.cancel() }
         if let cacheOwnerID {
             cache.delete(userID: cacheOwnerID)
             // The words its links carried leave the device with the account.
@@ -765,7 +768,12 @@ final class ParcelStore: ObservableObject {
             if !claimCutShort { await bringDeviceOrdersAlong() }
         }
         guard (try? session.checkGeneration(generation)) != nil else { return }
-        if !isDemo { Task { await loadShopWaits() }; Task { await loadOrders() } }
+        if !isDemo {
+            starts += 1
+            let turn = starts
+            Task { if turn == starts { await loadShopWaits() } }
+            Task { if turn == starts { await loadOrders() } }
+        }
         await openList(showSpinner: true)
         guard (try? session.checkGeneration(generation)) != nil else { return }
         await refreshNotificationState()
@@ -841,7 +849,11 @@ final class ParcelStore: ObservableObject {
         await claimDeviceParcels()
         if !claimCutShort { await bringDeviceOrdersAlong() }
         guard (try? session.checkGeneration(generation)) != nil else { return }
-        if device.claims.count < parcelsHere { await loadAccountParcels(showSpinner: false) }
+        if device.claims.count < parcelsHere {
+            // The opening read's list lacks them.
+            openingRead = nil
+            await loadAccountParcels(showSpinner: false)
+        }
         if deviceOrders.load().count < ordersHere { await loadOrders() }
     }
 
@@ -852,23 +864,25 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Reads the list as the app opens, the account's or the device's own parcels. A launch and the app coming to the front
-    /// each ask for it, at about the same moment: the second waits for the first one's read, rather than ask for the same
-    /// list again.
+    /// each ask for it, at about the same moment: the second waits for the first one's read, or takes the account's list
+    /// it brought, rather than ask for the same list again. A read that failed is asked again.
     private func openList(showSpinner: Bool) async {
         guard !retired else { return }
         // One begun long before may be a launch's in the background, held with the app: it may never be answered.
         if let reading = openingRead, reading.generation == session.generation, reading.revision == mutationRevision,
            reading.began.duration(to: .now) < .seconds(5) {
-            if showSpinner && parcels.isEmpty && !loading { loading = true }
-            await reading.task.value
+            if showSpinner && parcels.isEmpty && !loading && !reading.isIn { loading = true }
+            await reading.task?.value
         } else {
             let id = UUID()
-            let task = Task {
-                if isGuest { await loadDeviceParcels() } else { await loadAccountParcels(showSpinner: showSpinner) }
-                if openingRead?.id == id { openingRead = nil }
+            openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now)
+            let task = Task.atOnce { [self] in
+                var isIn = false
+                if isGuest { await loadDeviceParcels() } else { isIn = await loadAccountParcels(showSpinner: showSpinner) == .loaded }
+                if openingRead?.id == id { if isIn { openingRead?.isIn = true } else { openingRead = nil } }
                 if !Task.isCancelled { listOpened() }
             }
-            openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now, task: task)
+            if openingRead?.id == id { openingRead?.task = task }
             await task.value
         }
         await bringTheRest()
@@ -1206,6 +1220,8 @@ final class ParcelStore: ObservableObject {
             guard (try? session.checkGeneration(generation)) != nil,
                   revision == mutationRevision, sequence == loadSequence,
                   !error.isCancellation else { return .skipped }
+            // The next ask tries again, rather than take the opening read's list.
+            openingRead = nil
             let message = localizer.errorMessage(error)
             if let down = error as? ServerDown {
                 noteDown(down)
@@ -3483,6 +3499,8 @@ final class ParcelStore: ObservableObject {
     func bringDeviceOrdersAlong() async {
         // One pass at a time: two would bring an order twice.
         while let movingOrders { await movingOrders.value }
+        // With none, the account's list is asked for at once (`openList`).
+        guard !deviceOrders.load().isEmpty else { return }
         let pass = Task {
             await moveDeviceOrders()
             movingOrders = nil

@@ -40,10 +40,12 @@ import java.util.TimeZone
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -1079,7 +1081,7 @@ class DeviceParcels(
             // A service that is down is asked for one parcel each time the app tries again, not for four.
             while (troubled && !round.answered && readNext(round, client)) {}
             coroutineScope {
-                repeat(minOf(readsAtOnce, round.left)) { launch { while (readNext(round, client)) {} } }
+                repeat(minOf(readsAtOnce, round.left)) { launch(start = CoroutineStart.UNDISPATCHED) { while (readNext(round, client)) {} } }
             }
         } catch (cancellation: CancellationException) {
             // What was read stays so on file.
@@ -1087,6 +1089,8 @@ class DeviceParcels(
         }
         if (round.answered) contacted = true
         troubled = round.trouble != null && round.trouble !is CancellationException
+        // With nothing to read, a start draws the list before it saves.
+        if (!contacted && round.trouble == null && recovery.trouble == null) yield()
         save()
         (round.trouble ?: recovery.trouble)?.let { throw it }
         return contacted

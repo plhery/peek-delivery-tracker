@@ -603,8 +603,11 @@ class ParcelStore(
     private class ListAnswer(val generation: UUID, val tag: String, val read: PackageListResponse)
     private var lastList: ListAnswer? = null
 
-    /** The read of the list as the app opens ([openList]), while it is on its way. */
-    private class OpeningRead(val generation: UUID, val revision: Int, val began: Instant, val read: Job)
+    /** The read of the list as the app opens ([openList]), while it is on its way, and an account's once it is in too. */
+    private class OpeningRead(val generation: UUID, val revision: Int, val began: Instant) {
+        var read: Job? = null
+        var isIn = false
+    }
     private var openingRead: OpeningRead? = null
 
     /** The list was read as the app opened or came back, or could not be: what can wait for it has the line now. */
@@ -945,6 +948,8 @@ class ParcelStore(
         if (!stillCurrent(generation)) return
         if (!claimCutShort) bringOrdersAlong()
         if (!stillCurrent(generation) || device.claims.size == parcelsHere) return
+        // The opening read's list lacks them.
+        openingRead = null
         loadAccountParcels(showSpinner = false)
         sendNoteFilesAfterTheList(generation)
     }
@@ -975,8 +980,8 @@ class ParcelStore(
 
     /**
      * Reads the list as the app opens, the account's or the phone's own parcels. A launch and the app coming to the front
-     * each ask for it, at about the same moment: the second waits for the first one's read, rather than ask for the same
-     * list again.
+     * each ask for it, at about the same moment: the second waits for the first one's read, or takes the account's list it
+     * brought, rather than ask for the same list again. A read that failed is asked again.
      */
     private suspend fun openList(showSpinner: Boolean) {
         // One begun long before may be a launch's in the background, held with the app: it may never be answered.
@@ -984,17 +989,19 @@ class ParcelStore(
             it.generation == session.generation && it.revision == mutationRevision && now().timeIntervalSince(it.began) in 0.0..5.0
         }
         if (reading != null) {
-            if (showSpinner && parcels.isEmpty() && !loading) loading = true
-            reading.read.join()
+            if (showSpinner && parcels.isEmpty() && !loading && !reading.isIn) loading = true
+            reading.read?.join()
         } else {
-            // In the store's own scope: a launch cut short takes no read away from the one that waits for it.
-            val read = scope.launch(start = CoroutineStart.LAZY) {
-                if (isGuest) loadDeviceParcels() else loadAccountParcels(showSpinner)
-                if (openingRead?.read === coroutineContext[Job]) openingRead = null
+            val opening = OpeningRead(session.generation, mutationRevision, now())
+            openingRead = opening
+            // In the store's own scope: a launch cut short takes no read away from the one that waits for it. It begins
+            // here and now: what the main thread has to draw first would hold its request back.
+            val read = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                if (isGuest) loadDeviceParcels() else opening.isIn = loadAccountParcels(showSpinner) == LoadOutcome.Loaded
+                if (openingRead === opening && !opening.isIn) openingRead = null
                 listOpened()
             }
-            openingRead = OpeningRead(session.generation, mutationRevision, now(), read)
-            read.start()
+            opening.read = read
             read.join()
         }
         bringTheRest()
@@ -1052,6 +1059,8 @@ class ParcelStore(
             ) {
                 return LoadOutcome.Skipped
             }
+            // The next ask tries again, rather than take the opening read's list.
+            openingRead = null
             val message = localizer.errorMessage(error)
             if (error is ServerDown) {
                 noteDown(error)

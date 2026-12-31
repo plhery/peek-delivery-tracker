@@ -786,7 +786,7 @@ final class DeviceParcels {
         while troubled, !round.answered, await readNext(round, client) {}
         await withTaskGroup(of: Void.self) { group in
             for _ in 0..<min(Self.readsAtOnce, round.left.count) {
-                group.addTask { @MainActor in while await self.readNext(round, client) {} }
+                group.addTaskAtOnce { while await self.readNext(round, client) {} }
             }
         }
         if round.answered { contacted = true }
@@ -795,6 +795,8 @@ final class DeviceParcels {
         if id == nil {
             do { if try await recover(client, read: mode) { contacted = true } } catch { trouble = trouble ?? error }
         }
+        // With nothing to read, a start draws the list before it saves.
+        if !contacted, trouble == nil { await Task.yield() }
         save()
         if let trouble { throw trouble }
         return contacted
@@ -1751,5 +1753,23 @@ final class DeviceParcels {
             parcel.carrierData = data
         }
         return parcel
+    }
+}
+
+extension Task where Success == Void, Failure == Never {
+    /// Begins `work` here and now, up to its first wait. A usual task begins once the main thread is free, and at a start
+    /// it is about to draw the list: the request `work` sends would wait for that. Before iOS 26, a usual task.
+    @MainActor
+    static func atOnce(_ work: @escaping @MainActor @Sendable () async -> Void) -> Task<Void, Never> {
+        if #available(iOS 26, macOS 26, *) { return Task.immediate { await work() } }
+        return Task { await work() }
+    }
+}
+
+extension TaskGroup<Void> {
+    /// As `Task.atOnce`, for a group's.
+    @MainActor
+    mutating func addTaskAtOnce(_ work: @escaping @MainActor @Sendable () async -> Void) {
+        if #available(iOS 26, macOS 26, *) { addImmediateTask { @MainActor in await work() } } else { addTask { @MainActor in await work() } }
     }
 }

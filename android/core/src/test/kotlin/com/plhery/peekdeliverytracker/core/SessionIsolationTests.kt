@@ -1964,6 +1964,10 @@ class SessionIsolationTests {
         assertEquals(1, server.tagsAsked.size)
         assertEquals(server.parcels.map { it.id }, store.parcels.map { it.id })
         assertFalse(store.loading)
+        // The front reached once the launch's list is in: that list serves.
+        store.setActive(true)
+        runCurrent()
+        assertEquals(1, server.tagsAsked.size)
 
         server.answers = CompletableDeferred()
         store.setActive(false)
@@ -1976,6 +1980,28 @@ class SessionIsolationTests {
         runCurrent()
         assertEquals(3, server.tagsAsked.size)
         server.answers.complete(Unit)
+    }
+
+    /** A read that failed after the launch's own: the front reached then asks again, and the error goes. */
+    @Test
+    fun theLaunchsListServesNoMoreOnceAReadFailed() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val server = ListServer(listOf(parcel()))
+        server.serve(transport)
+        backgroundScope.launch { store.start() }
+        runCurrent()
+        assertEquals(1, server.tagsAsked.size)
+        transport.handler = { jsonResponse(400, """{"error":"No"}""") }
+        store.load()
+        assertNotNull(store.errorMessage)
+        server.serve(transport)
+        store.setActive(true)
+        runCurrent()
+        assertEquals(2, server.tagsAsked.size)
+        assertNull(store.errorMessage)
     }
 
     /**

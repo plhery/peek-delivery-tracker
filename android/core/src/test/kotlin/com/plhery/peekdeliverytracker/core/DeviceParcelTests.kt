@@ -68,6 +68,7 @@ import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -1708,6 +1709,39 @@ class DeviceParcelTests {
         }
         assertEquals("No parcel is read twice, nor once they are the account's", tenLinks.take(5), gate.asked)
         assertEquals(shown, store.parcels.map { it.id })
+        session.forceSignOut()
+    }
+
+    /** A start asks for the first parcels before the main thread goes on to draw the list, which can take it a while. */
+    @Test
+    fun aLaunchAsksForAGuestsParcelsBeforeTheListIsDrawn() = runTest {
+        val phone = signingIn(emptyList(), AccountRoom(10), backgroundScope)
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val storage = tenParcels()
+        val gate = ReadGate()
+        val device = device(gated(gate, storage), storage, backgroundScope)
+        val store = testParcelStore(postcodeConfiguration, session, phone.transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
+        assertTrue(store.isGuest)
+
+        // Nothing the main thread has in hand runs before `runCurrent`.
+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { store.start() }
+        assertEquals(tenLinks.take(4), gate.asked)
+        session.forceSignOut()
+    }
+
+    /** So does a signed-in start for the account's list. */
+    @Test
+    fun aLaunchAsksForTheAccountsListBeforeItIsDrawn() = runTest {
+        val phone = signingIn(emptyList(), AccountRoom(10), backgroundScope)
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope)
+        session.verifyCode(email = "test@example.com", code = "123456")
+        assertFalse(phone.transport.requests.any { it.path == "/api/packages" })
+
+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { store.start() }
+        assertTrue(phone.transport.requests.any { it.path == "/api/packages" })
         session.forceSignOut()
     }
 
@@ -3655,7 +3689,7 @@ class DeviceParcelTests {
 
     /**
      * An account without parcels, opened while the service is still told of a link forgotten here: the read of the list is
-     * over then, and the launch, which asks for itself, leaves no spinner behind.
+     * over then, and the launch, which takes the list it brought, shows no spinner.
      */
     @Test
     fun noSpinnerStaysOnAnEmptyAccountWhileAForgottenLinkIsTold() = runTest {
@@ -3677,7 +3711,7 @@ class DeviceParcelTests {
         telling.complete(Unit)
         runCurrent()
         assertFalse(store.loading)
-        assertEquals(2, phone.transport.requests.count { it.method == "GET" && it.path == "/api/packages" })
+        assertEquals(1, phone.transport.requests.count { it.method == "GET" && it.path == "/api/packages" })
         session.forceSignOut()
     }
 

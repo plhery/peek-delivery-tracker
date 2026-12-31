@@ -6336,6 +6336,11 @@ final class SessionIsolationTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(500))
         XCTAssertEqual(server.tagsAsked.count, 1)
         XCTAssertEqual(opened, [1])
+        // The front reached once the launch's list is in: that list serves.
+        store.setActive(true)
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(server.tagsAsked.count, 1)
+        XCTAssertFalse(store.loading)
 
         store.setActive(false)
         store.setActive(true)
@@ -6351,6 +6356,27 @@ final class SessionIsolationTests: XCTestCase {
         store.setActive(true)
         await fulfillment(of: [offlineToo], timeout: 30)
         XCTAssertEqual(opened, [1, 1, 1, 1])
+    }
+
+    /// A read that failed after the launch's own: the front reached then asks again, and the error goes.
+    @MainActor func testTheLaunchsListServesNoMoreOnceAReadFailed() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel(); SessionTestURLProtocol.headers = [:] }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let server = try ListServer([parcel()])
+        server.start()
+        let store = quietStore(session, transport)
+        await store.start()
+        XCTAssertEqual(server.tagsAsked.count, 1)
+        respond(Data(#"{"error":"No"}"#.utf8), status: 400)
+        await store.load()
+        XCTAssertNotNil(store.errorMessage)
+        server.start()
+        store.setActive(true)
+        await waitUntil { store.errorMessage == nil }
+        XCTAssertEqual(server.tagsAsked.count, 2)
     }
 
     /// Someone else signs in while the last one's opening read is on its way: the list is asked for again, for them, and

@@ -3260,6 +3260,72 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.parcels.map(\.id), list.map(\.id))
     }
 
+    /// A start asks for the first parcels before the main thread goes on to draw the list, which can take it a while.
+    func testALaunchAsksForAGuestsParcelsBeforeTheListIsDrawn() async throws {
+        guard #available(iOS 26, *) else { throw XCTSkip("Before iOS 26 a task begins on the main thread's next turn") }
+        let (storage, _, _, answers) = tenParcels()
+        let asked = DispatchSemaphore(value: 0)
+        var reading = client(Calls())
+        reading.read = { linkID, _, _ in asked.signal(); return answers[linkID] }
+        let (_, session, _, _) = try signingIn([], into: AccountRoom(10))
+        defer { session.forceSignOut() }
+        let device = DeviceParcels(client: reading, storage: storage, noteFiles: noteFiles())
+        let store = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: session, localizer: Localizer(),
+                                transport: PostcodeTestURLProtocol.shared, device: device, deviceNotifications: quietNotifications())
+        XCTAssertTrue(store.isGuest)
+
+        // The main thread's next turn holds it until the four are asked for.
+        let drawing = Task { (0..<4).allSatisfy { _ in asked.wait(timeout: .now() + 2) == .success } }
+        let launch = Task.immediate { await store.start() }
+        defer { launch.cancel() }
+        let askedFirst = await drawing.value
+        XCTAssertTrue(askedFirst)
+    }
+
+    /// So does a signed-in start for the account's list.
+    func testALaunchAsksForTheAccountsListBeforeItIsDrawn() async throws {
+        guard #available(iOS 26, *) else { throw XCTSkip("Before iOS 26 a task begins on the main thread's next turn") }
+        let (store, session, _, _) = try signingIn([], into: AccountRoom(10))
+        defer { session.forceSignOut() }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        let asked = DispatchSemaphore(value: 0)
+        let answer = PostcodeTestURLProtocol.handler
+        PostcodeTestURLProtocol.handler = { request in
+            if request.httpMethod == "GET", request.url?.path == "/api/packages" { asked.signal() }
+            return answer?(request) ?? (404, Data())
+        }
+
+        let drawing = Task { asked.wait(timeout: .now() + 2) == .success }
+        let launch = Task.immediate { await store.start() }
+        defer { launch.cancel() }
+        let askedFirst = await drawing.value
+        XCTAssertTrue(askedFirst)
+    }
+
+    /// A launch starts the store twice, the first one cancelled at once, as the session it opens changes what the window's
+    /// task is for: the list, the waits for shops and the orders are each asked for once.
+    func testALaunchThatStartsTwiceAsksForEachThingOnce() async throws {
+        guard #available(iOS 26, *) else { throw XCTSkip("Before iOS 26 a task begins on the main thread's next turn") }
+        let (store, session, _, _) = try signingIn([], into: AccountRoom(10))
+        defer { session.forceSignOut() }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        nonisolated(unsafe) var asked: [String] = []
+        let answer = PostcodeTestURLProtocol.handler
+        PostcodeTestURLProtocol.handler = { request in
+            asked.append("\(request.httpMethod ?? "") \(request.url?.path ?? "")")
+            return answer?(request) ?? (404, Data())
+        }
+
+        let first = Task.immediate { await store.start() }
+        first.cancel()
+        await store.start()
+        await first.value
+        try await Task.sleep(for: .milliseconds(300))
+        for path in ["/api/packages", "/api/shop-waits", "/api/orders"] {
+            XCTAssertEqual(asked.filter { $0 == "GET \(path)" }.count, 1, path)
+        }
+    }
+
     /// A line lost as a guest signs in answers no claim: the parcels followed here join the account once its list has been
     /// read, not at the next launch, and the list then shows them. A claim the service refused isn't sent again.
     func testParcelsALostLineHeldBackAtSignInJoinTheAccountOnceTheListIsRead() async throws {
@@ -3312,7 +3378,7 @@ final class DeviceParcelTests: XCTestCase {
     }
 
     /// An account without parcels, opened while the service is still told of a link forgotten here: the read of the list
-    /// is over then, and the launch, which asks for itself, leaves no spinner behind.
+    /// is over then, and the launch, which takes the list it brought, shows no spinner.
     func testNoSpinnerStaysOnAnEmptyAccountWhileAForgottenLinkIsTold() async throws {
         let gate = AlertGate()
         var telling = client(Calls())
@@ -3331,11 +3397,15 @@ final class DeviceParcelTests: XCTestCase {
 
         store.setActive(true)
         await gate.arrived("22222222222D")
+        var spun = false
+        let loading = store.$loading.sink { spun = spun || $0 }
+        defer { loading.cancel() }
         let launch = Task { await store.start() }
         defer { launch.cancel() }
-        await eventually("the launch asked for the list") { lists.all.count == 2 }
         await gate.release("22222222222D")
-        await eventually("the spinner went") { !store.loading }
+        await launch.value
+        XCTAssertFalse(spun)
+        XCTAssertEqual(lists.all.count, 1)
         XCTAssertNotNil(store.listReadAt)
     }
 

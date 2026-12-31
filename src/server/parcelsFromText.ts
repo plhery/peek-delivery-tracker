@@ -71,7 +71,7 @@ export type ParcelAddition =
   /** The account follows as many parcels as it may. */
   | { trackingNumber: string; carrier: string; outcome: 'full' }
   | { trackingNumber: string; carrier: string; outcome: 'unavailable' }
-  /** Its parcel was deleted for good by the account's owner, and an email adds it no more (AddingOptions.skipDeleted). */
+  /** Its parcel was deleted for good by the account's owner, and a rule's email adds it no more (AddingOptions.skipDeleted). */
   | { trackingNumber: string; carrier: string; outcome: 'deleted' };
 
 /**
@@ -612,7 +612,7 @@ export interface AddingOptions {
    */
   verify?: ToVerify;
   /**
-   * For an email: a number whose parcel the account's owner deleted for good in the last 90 days
+   * For an email a rule sent on: a number whose parcel the account's owner deleted for good in the last 90 days
    * (accountDeletedNumbers) is not added again, and neither is the other number of its pair (`twins`, `pairs`). Adding
    * by hand is unaffected, and a number the account follows again is followed as any other.
    */

@@ -33,7 +33,7 @@ export interface RereadNumber {
   confidence?: string;
   /**
    * A dry run's: `new`, `followed` (the account follows it already), `not added` (the email tells of its delivery),
-   * `deleted` (its owner deleted its parcel for good, and it is not added again) or `contradicted` (a doubtful code
+   * `deleted` (its owner deleted its parcel for good, and a rule's email adds it no more) or `contradicted` (a doubtful code
    * whose carrier's answer showed another shipment). Once added: what became of it (ParcelAddition's outcome).
    */
   outcome: string;
@@ -106,7 +106,7 @@ export async function rereadKeptMail(
   const ladder = shortCodeVerdict(mail, reading, numbers.map(({ normalized }) => normalized), waiting);
   if (ladder?.add) numbers.push(shortCodeNumber(ladder.add));
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
-  const deleted = reading.delivered ? new Set<string>()
+  const deleted = reading.delivered || mail.sentByHand ? new Set<string>()
     : await service.accountDeletedNumbers(kept.userId,
       [...new Set([...numbers.flatMap(({ normalized }) => (followed.has(normalized) ? [] : [normalized])), ...pairs.flat()])]);
   // A pair is one package: one of its numbers deleted is the other's too, as where it is added.

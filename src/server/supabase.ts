@@ -2057,7 +2057,7 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * The numbers among `numbers` whose parcel the account deleted for good in the last 90 days (delete_owned_package
-   * keeps a hash of each), which a forwarded email does not add again.
+   * keeps a hash of each), which an email a rule forwarded does not add again.
    */
   async accountDeletedNumbers(userId: string, numbers: string[]): Promise<Set<string>> {
     if (!numbers.length) return new Set();

@@ -30,6 +30,11 @@ export interface InboundMail {
   sentAt: string | null;
   /** Whether it was forwarded by hand: it holds another sender's message, or its subject or the reader's mail app says so. */
   forwardedByHand: boolean;
+  /**
+   * Whether the reader sent it to a Peek address themselves: they forwarded or wrote it, and nothing in it says a rule
+   * did (`sentByRule`). Outlook's rules forward a message as a person does, so `forwardedByHand` holds for theirs too.
+   */
+  sentByHand: boolean;
   /** The subject, as far as it is read. */
   subject: string;
   /** The subject, the body as text, and the links of its HTML, one per line. */
@@ -148,6 +153,8 @@ const DATED_SENDER_LINES = 3;
  * mailing tools that name none of these.
  */
 const MAIL_APP = /^(?:i(?:Phone|Pad) Mail|Apple Mail|Microsoft Outlook|Microsoft Windows (?:Live )?Mail|Outlook for (?:iOS|Android)|K-9 Mail|Roundcube Webmail|eM Client|Mailspring|Postbox|Airmail|Canary Mail|Spark|BlueMail|Mailbird|Evolution|Claws Mail|Mutt)\b|(?:Thunderbird|Betterbird)\//i;
+/** The headers a mail service adds to a message a rule forwards. */
+const RULE_HEADERS = new Set(['x-forwarded-for', 'x-forwarded-to', 'x-ms-exchange-inbox-rules-loop']);
 /** The Message-ID's host Gmail's web page and apps give an email a person writes there: they send no X-Mailer. */
 const GMAIL_WRITTEN = /@mail\.gmail\.com>?$/i;
 /** Parts of a sender's domain that name the mail system rather than the shop, as one letter does ("t.example.com"). */
@@ -516,6 +523,15 @@ function forwardingMailboxes(email: Email): string[] {
     .flatMap(({ value }) => /^\s*<?([^\s<>@]+@[^\s<>@]+?)>?(?:\s|$)/.exec(value.slice(0, MOST_LINE_LENGTH))?.[1]?.toLowerCase() ?? []);
 }
 
+/**
+ * Whether a rule sent it on, by its own headers: one forwarded or answered by itself says so in Auto-Submitted, as
+ * Outlook's rules do, and Gmail and other services name the mailbox that forwarded it.
+ */
+function sentByRule(email: Email): boolean {
+  return email.headers.some(({ key, value }) => RULE_HEADERS.has(key)
+    || (key === 'auto-submitted' && !/^\s*no\s*(?:$|[;(])/i.test(value.slice(0, MOST_LINE_LENGTH))));
+}
+
 /** Whether a mail app wrote it by hand (`MAIL_APP`), or Gmail's web or app did (`GMAIL_WRITTEN`). */
 function writtenInMailApp(email: Email): boolean {
   return GMAIL_WRITTEN.test(email.messageId?.trim().slice(0, MOST_LINE_LENGTH) ?? '')
@@ -605,7 +621,8 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const sender = senderOf(email, body);
   const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';
   const own = Boolean(from) && sender.address === from;
-  const toPeek = own && recipients(email).some(inbox);
+  const addressed = recipients(email).some(inbox);
+  const toPeek = own && addressed;
   const givesNumbers = saysNothing(subject) || numbersAlone(subject.replace(SUBJECT_MARKS, ''))
     || numbersAlone(body.slice(0, BODY_SHARE).split('\n').find((line) => line.trim()) ?? '');
   const typed = toPeek && (writtenInMailApp(email) || personalAddress(from));
@@ -619,6 +636,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     origin: sender.address,
     sentAt: Number.isFinite(sentAt) && !forwardedByHand ? new Date(sentAt).toISOString() : null,
     forwardedByHand,
+    sentByHand: forwardedByHand && addressed && !sentByRule(email),
     subject,
     text,
     parcelDelivery: parcelDeliveryData(html.slice(0, MOST_HTML_LENGTH)),

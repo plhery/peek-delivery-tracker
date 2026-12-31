@@ -732,10 +732,11 @@ Key server modules:
     app (its X-Mailer or User-Agent, or Gmail's Message-ID host, which its web page and apps give) or marked as a forward with no other sender found in it, names no shop: its
     sender is the reader. A forward's sender is its forwarded From line (less the stars Gmail's plain text sets a bold name in), or the quote line it opens with when it forwards as a reply does ("On <date> at <time>, Example Shop <…> wrote:"). So does a message the mailbox that forwards to Peek by a rule wrote itself (first in Gmail's X-Forwarded-For), as a reply its owner copies to themselves. One the account follows already costs nothing, takes that name when it has none, and, while it is on its way, keeps the carrier's
     private link the email gives and is checked with it (`keepCarrierLink`). A name
-    it has is never changed. One whose parcel the reader deleted for good in the last 90 days is not added again, nor
+    it has is never changed. In an email a rule sent on, one whose parcel the reader deleted for good in the last 90 days is not added again, nor
     the other number its carrier's or marketplace's email names it by, nor through the shop's link an email brought, and an email that did nothing else is logged `deleted`, which the account's log
     serves as `none` with `deleted`: the apps show "Not added again: you deleted this parcel" on its row, and apps
-    from before read it as an email with no number. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
+    from before read it as an email with no number. An archived parcel is one the account follows. An email the reader sends to their Peek address themselves (`sentByHand`) adds it again,
+    as adding by hand or through an assistant does: a rule's is told by its headers (Auto-Submitted, X-Forwarded-For), as Outlook's rules forward with "FW:" from the reader's own address.
     A link to a shop's own tracking or order page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package"; a Shopify shop's order page, as its order confirmation's "View your order"; Narvar's, AfterShip's,
     Sendcloud's, ParcelPanel's and Manhattan Active Omni's) adds the parcels the shop's platform names, with the

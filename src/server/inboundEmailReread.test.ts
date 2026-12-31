@@ -130,6 +130,11 @@ describe('a kept email read again', () => {
     expect(db.record).not.toHaveBeenCalled();
   });
 
+  it('says a number its reader deleted and then forwarded by hand is new', async () => {
+    kept(mail('Alex Example <alex@example.com>', 'Fwd: Shipped', `From: Example Shop <orders@example-shop.test>\nYour parcel ${UPS} is on its way.`), 2, [], [UPS]);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'ups', outcome: 'new' }] });
+  });
+
   it('says so too of a number whose other number in the carrier\'s email was deleted', async () => {
     const db = kept(mail('GLS <noreply@gls-pakete.de>', 'Dein Paket ist unterwegs',
       'Dein GLS Paket ist unterwegs.\nSendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender\nExample Shop'), 2, [], ['Z7KQRT48']);

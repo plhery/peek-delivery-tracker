@@ -368,7 +368,7 @@ function addShortCode(
 ): Promise<ParcelAddition[]> {
   const postcode = emailPostcode(mail, reading);
   return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
-    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: true, shop: reading.shop ?? null,
+    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: !mail.sentByHand, shop: reading.shop ?? null,
     ...verdict.add.verify ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
   });
 }
@@ -406,7 +406,7 @@ export async function addFromMail(
   // An order confirmation's leads to the order's page, which a wait asks again until the shop ships.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
-    addedBy: { by: 'email' }, skipDeleted: true, shop: reading.shop ?? null,
+    addedBy: { by: 'email' }, skipDeleted: !mail.sentByHand, shop: reading.shop ?? null,
     emailPostcode: emailPostcode(mail, reading),
     parcelCarriers: parcelDeliveryCarriers(mail.parcelDelivery), onParcelCarrier: () => used.add('carrier'),
     ...(linksOnly ? {} : {

@@ -1010,6 +1010,31 @@ describe('an email to a forwarding address', () => {
       expect(db.create).not.toHaveBeenCalled();
     });
 
+    const forward = (mark = 'Fwd', rule = '') => mail(`Alex Example <alex@example.com>${rule}`, `${mark}: Shipped`,
+      `---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nSubject: Shipped\n\nYour parcel ${UPS} is on its way.`);
+
+    it('is added again by an email its reader forwards to Peek by hand, or writes to it', async () => {
+      const db = account({ deleted: [UPS, 'LP00000000000001'] });
+      await posted(forward());
+      expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, UPS, 'Example Shop', 'ups', null, null);
+      expect(db.record).toHaveBeenLastCalledWith(userId, 'added', 1, null, 'Example Shop');
+      await posted(mail('Alex Example <alex.example@outlook.com>', '', UPS));
+      expect(db.create).toHaveBeenCalledTimes(2);
+      // The marketplace's number, with its pair.
+      await posted(mail('Alex Example <alex@example.com>', 'Fwd: Shipped', 'From: Example Market <noreply@example-market.com>\n'
+        + `Your package ${DHL} is on its way.\nTrack it: https://global.cainiao.com/detail.htm?mailNoList=LP00000000000001`));
+      expect(db.create.mock.calls.map(([, number]) => number)).toEqual([UPS, UPS, 'LP00000000000001']);
+      expect(db.deleted).not.toHaveBeenCalled();
+    });
+
+    it('is not added again by a rule that forwards as a person does, nor by a delivered email forwarded by hand', async () => {
+      const db = account({ deleted: [UPS] });
+      await posted(forward('FW', '\r\nAuto-Submitted: auto-generated\r\nX-MS-Exchange-Inbox-Rules-Loop: alex@example.com'));
+      expect(db.record).toHaveBeenLastCalledWith(userId, 'deleted', 0, null, 'Example Shop');
+      await posted(mail('Alex Example <alex@example.com>', 'Fwd: Delivered', `From: Example Shop <orders@example-shop.com>\nYour parcel ${UPS} was delivered today.`));
+      expect(db.create).not.toHaveBeenCalled();
+    });
+
     it('is still added by hand, and by an assistant', async () => {
       const db = account({ deleted: [UPS] });
       const added = await parcels.addNumbersToAccount(SupabaseServiceClient.prototype, userId, trackingNumbersInText(UPS), 'Example Shop');

@@ -265,6 +265,35 @@ describe('reading a forwarded shipping email', () => {
     });
   });
 
+  describe('an email the reader sent to Peek by hand', () => {
+    const inbox = (address: string) => address.endsWith('@in.example.com');
+    const by = async (headers: Record<string, string>, body = `From: Example Shop <orders@example-shop.com>\nTracking: ${UPS}`) => {
+      const { forwardedByHand, sentByHand } = await readInboundMail(mime({
+        From: 'Alex Example <alex@example.com>', To: 'add+abcdefghijklmnop@in.example.com', Subject: 'Fwd: Shipped', ...headers,
+      }, body), inbox);
+      return [forwardedByHand, sentByHand];
+    };
+
+    it('is one they forward or write to their Peek address', async () => {
+      expect(await by({})).toEqual([true, true]);
+      expect(await by({ 'Auto-Submitted': 'no' })).toEqual([true, true]);
+      expect(await by({ Subject: '' }, UPS)).toEqual([true, true]);
+    });
+
+    it.each([
+      ['Outlook\'s, which forwards as a person does', { 'Auto-Submitted': 'auto-generated', 'X-MS-Exchange-Inbox-Rules-Loop': 'alex@example.com' }],
+      ['a mail service\'s that says only that it did so by itself', { 'Auto-Submitted': 'auto-replied (forwarded)' }],
+      ['Gmail\'s, of an email someone had forwarded to the reader', { To: 'alex@example.com', 'X-Forwarded-For': 'alex@example.com add+abcdefghijklmnop@in.example.com' }],
+      ['one of an email that was not written to Peek', { To: 'alex@example.com' }],
+    ])('is none a rule sent on: %s', async (_, headers) => {
+      expect(await by(headers)).toEqual([true, false]);
+    });
+
+    it('is none a shop sends to the reader\'s Peek address itself', async () => {
+      expect(await by({ From: 'Example Shop <orders@example-shop.com>', Subject: 'Shipped' }, `Tracking: ${UPS}`)).toEqual([false, false]);
+    });
+  });
+
   describe('an email that hands Peek its numbers', () => {
     const inbox = (address: string) => address.endsWith('@in.example.com');
     const S10 = ['RR123456785CL', 'RR987654326CL', 'RR555666773CL'];

@@ -131,6 +131,10 @@ Key server modules:
   another country. Every scan keeps its place once the parcel left the point uncollected, or was
   delivered in the town it came from by a wait that names none. Whoever isn't shown the point, a wrapped gift's viewer,
   gets the scans' own places.
+  A delivery whose scan names no town is served in the town of the parcel's last round, missed attempt
+  or wait at a pickup point ([deliveryTown.ts](../src/server/deliveryTown.ts)), so the map ends there and
+  not in the middle of the country; after depots alone it still ends in the country. The apps' widgets
+  write that town under the delivery, and a preview reads the delivery's hour on its clock.
   The server keeps the timelines it served last, by the stored row's content, and works one out
   again when anything of the row changed. What reads the clock, an outage or Peek AI goes in
   `withEventPlaces`, at every request, never in `readTimeline`.

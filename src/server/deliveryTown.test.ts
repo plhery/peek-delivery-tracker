@@ -1,0 +1,98 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('./metrics', { spy: true });
+import * as metrics from './metrics';
+import { countryPlace as countryEnd, routeFromEvents } from '../components/map/route';
+import type { ApiPackageRow } from '../generated/apiContract';
+import { passportStatistics } from '../lib/passport';
+import { toParcel } from '../store/apiRepo';
+import { withEventPlaces } from './eventPlaces';
+
+type Scan = [day: number, stage: string, location?: string | null, more?: Record<string, unknown>];
+const DEPOT: Scan = [2, 'in_transit', 'Paris, FR'];
+const ROUND: Scan = [4, 'out_for_delivery', 'Lyon, FR'];
+const DELIVERED: Scan = [5, 'delivered'];
+
+let parcels = 0;
+function row(scans: Scan[], { data = { destination_country: 'FR' } as Record<string, unknown>, ...extra }: Record<string, unknown> & { data?: Record<string, unknown> } = {}) {
+  parcels += 1;
+  return {
+    id: `parcel-${parcels}`, carrier: 'dpd-fr', tracking_number: 'TESTDPD0001', carrier_data: data,
+    tracking_events: scans.map(([day, stage, location = null, more = {}], index) => ({
+      id: `scan-${index}`, package_id: `parcel-${parcels}`, stage, description: 'Scan', location,
+      occurred_at: `2027-02-${String(day).padStart(2, '0')}T08:30:15Z`, provider_event_id: `dpd-fr:${parcels}-${index}`, ...more,
+    })), ...extra,
+  };
+}
+const serve = (stored: ReturnType<typeof row>, options = {}) => withEventPlaces(stored, { peekAi: false, ...options }) as unknown as ApiPackageRow;
+const deliveredIn = (stored: ReturnType<typeof row>, options = {}) =>
+  serve(stored, options).tracking_events!.filter((event) => event.stage === 'delivered').map((event) => event.place?.name ?? null);
+
+describe('the town of a delivery no scan places', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date('2027-02-20T10:00:00Z') });
+    vi.mocked(metrics.recordDeliveryTownServed).mockClear();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('is the town of its last round, attempt or wait at a pickup point, and the map ends there', () => {
+    const stored = row([DEPOT, ROUND, DELIVERED]);
+    expect(deliveredIn(stored)).toEqual(['Lyon']);
+    expect(metrics.recordDeliveryTownServed).toHaveBeenCalledExactlyOnceWith('round');
+    const route = routeFromEvents(toParcel(serve(stored)).events, countryEnd('FR', 'France', [2, 47]));
+    expect(route.stops.map((stop) => stop.place.name)).toEqual(['Paris', 'Lyon']);
+    expect(route.destination).toBeUndefined();
+    for (const stage of ['failed_attempt', 'ready_for_pickup']) expect(deliveredIn(row([DEPOT, [4, stage, 'Lyon, FR'], DELIVERED]))).toEqual(['Lyon']);
+    // The scan says nothing more than its carrier did.
+    expect(serve(stored).tracking_events!.at(-1)).toMatchObject({ location: null });
+  });
+
+  it('is no depot\'s, nor that of a round the parcel left for elsewhere', () => {
+    expect(deliveredIn(row([DEPOT, DELIVERED]))).toEqual([null]);
+    expect(deliveredIn(row([ROUND, [4, 'in_transit', 'Marseille, FR', { occurred_at: '2027-02-04T19:00:00Z' }], DELIVERED]))).toEqual([null]);
+    // Back at the depot next door for the night.
+    expect(deliveredIn(row([ROUND, [4, 'in_transit', 'Villeurbanne, FR', { occurred_at: '2027-02-04T19:00:00Z' }], DELIVERED]))).toEqual(['Lyon']);
+    // Left at a pickup point after the round: one no one could place, and one its scan doesn't name.
+    const left = (shop: string | null) => deliveredIn(row([DEPOT, [3, 'failed_attempt', 'Lyon, FR'], [4, 'ready_for_pickup', shop], DELIVERED]));
+    expect([left('Relais Zzyzx'), left('BE'), left(null), left('FR')]).toEqual([[null], [null], ['Lyon'], ['Lyon']]);
+  });
+
+  it('leaves a delivery that names a place, one abroad, and a parcel that isn\'t delivered', () => {
+    expect(deliveredIn(row([ROUND, [5, 'delivered', 'Grenoble, FR']]))).toEqual(['Grenoble']);
+    expect(deliveredIn(row([ROUND, [5, 'delivered', 'Relais Zzyzx']]))).toEqual([null]);
+    expect(deliveredIn(row([ROUND, DELIVERED], { data: { destination_country: 'BE' } }))).toEqual([null]);
+    expect(deliveredIn(row([ROUND, DELIVERED, [9, 'returned', 'Returned to sender']]))).toEqual([null]);
+    expect(metrics.recordDeliveryTownServed).not.toHaveBeenCalled();
+  });
+
+  it('places every row of the delivery, without a destination too', () => {
+    expect(deliveredIn(row([DEPOT, ROUND, DELIVERED, [5, 'delivered', null, { occurred_at: '2027-02-05T08:31:00Z' }]], { data: {} }))).toEqual(['Lyon', 'Lyon']);
+  });
+
+  it('leaves the passport of a parcel delivered before the town was added', () => {
+    const old = { occurred_at: '2026-12-01T08:30:15Z' };
+    const round: Scan = [4, 'out_for_delivery', 'Lyon, FR', { occurred_at: '2026-11-30T08:30:15Z' }];
+    const depot: Scan = [2, 'in_transit', 'Paris, FR', { occurred_at: '2026-11-29T08:30:15Z' }];
+    const stored = row([depot, round, [5, 'delivered', null, old]]);
+    expect(deliveredIn(stored)).toEqual([null]);
+    expect(passportStatistics([toParcel(serve(stored))]).domesticDeliveryCount).toBe(0);
+    // A scan that names its country counts already: its town changes the map alone.
+    const country = row([depot, round, [5, 'delivered', 'FR', old]]);
+    expect(deliveredIn(country)).toEqual(['Lyon']);
+    const served = serve(country);
+    const before = serve(country, { line: false });
+    expect(passportStatistics([toParcel(served)])).toEqual(passportStatistics([toParcel(before)]));
+  });
+
+  it('adds nothing to a wrapped gift\'s page, and counts a parcel once a day, as its reader sees it', () => {
+    const stored = row([DEPOT, ROUND, DELIVERED]);
+    expect(deliveredIn(stored, { line: false })).toEqual([null]);
+    expect(deliveredIn(stored, { line: 'uncounted' })).toEqual(['Lyon']);
+    expect(metrics.recordDeliveryTownServed).not.toHaveBeenCalled();
+    serve(stored);
+    serve(stored);
+    expect(metrics.recordDeliveryTownServed).toHaveBeenCalledOnce();
+    vi.setSystemTime(new Date('2027-02-21T10:00:00Z'));
+    serve(stored);
+    expect(metrics.recordDeliveryTownServed).toHaveBeenCalledTimes(2);
+  });
+});

@@ -6,6 +6,7 @@ import { locatePlace } from 'universal-parcel-scraper/places';
 import type { ApiEventPlace } from '../generated/apiContract';
 import { laterAtOneInstant } from '../lib/stages';
 import { recordCountryLineServed } from './metrics';
+import { onceADay } from './onceADay';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -34,6 +35,8 @@ const FLIGHT_MS = 24 * 60 * 60_000;
  * parcels, and every app would announce a new country for a parcel of weeks ago.
  */
 export const LINE_SINCE = Date.parse('2027-01-01T10:00:00Z');
+
+const counts = onceADay();
 
 /** A country as a scan's place: its label point, and nothing more precise. */
 export function countryPlace(country: string): ApiEventPlace | null {
@@ -85,7 +88,8 @@ export function withCountryLine(row: JsonObject, served: JsonObject, shown: read
   if (there) for (const event of bare) placed.set(event.id, there);
 
   if (!placed.size) return served;
-  if (count) countLine(row, china ? there ? 'both' : 'start' : 'end');
+  const end = china ? there ? 'both' : 'start' : 'end';
+  if (count && counts(row.id, end)) recordCountryLineServed(end);
   return { ...served, tracking_events: events.map((event) => placed.has(event.id) ? { ...event, place: placed.get(event.id) } : event) };
 }
 
@@ -127,21 +131,4 @@ function unplaced(event: JsonObject): boolean {
 
 function countryCode(value: unknown): string | null {
   return typeof value === 'string' && /^[A-Za-z]{2}$/.test(value) ? value.toUpperCase() : null;
-}
-
-/** The parcels counted today; a list left open asks for its parcels every 30 seconds. */
-const counted = new Map<string, string>();
-const COUNTED_PARCELS = 50_000;
-
-/** Counts a parcel served with an end of its journey Peek added, once a day, by the end. */
-function countLine(row: JsonObject, end: 'start' | 'end' | 'both'): void {
-  const parcel = typeof row.id === 'string' ? row.id : '';
-  const day = `${new Date().toISOString().slice(0, 10)}|${end}`;
-  if (parcel && counted.get(parcel) === day) return;
-  if (parcel) {
-    counted.delete(parcel);
-    counted.set(parcel, day);
-    if (counted.size > COUNTED_PARCELS) counted.delete(counted.keys().next().value!);
-  }
-  recordCountryLineServed(end);
 }

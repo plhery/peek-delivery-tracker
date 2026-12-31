@@ -72,6 +72,7 @@ interface PrometheusRuntime {
   peekAiServedTotal: Counter<'says'>;
   countryLineServedTotal: Counter<'end'>;
   pointAheadServedTotal: Counter<'carrier'>;
+  deliveryTownServedTotal: Counter<'from'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
   rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
@@ -286,6 +287,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'pickup_point_ahead_served_total',
       help: 'Parcels served with the pickup point they are still on their way to, by carrier, once a day each.',
       labelNames: ['carrier'] as const,
+      registers: [registry],
+    }),
+    deliveryTownServedTotal: new Counter({
+      name: 'delivery_town_served_total',
+      help: 'Parcels served with a delivery no scan places in the town of their last round, once a day each.',
+      labelNames: ['from'] as const,
       registers: [registry],
     }),
     placeCountryImplausibleTotal: new Counter({
@@ -947,6 +954,11 @@ export function recordCountryLineServed(end: 'start' | 'end' | 'both'): void {
 /** A parcel served with the pickup point it is still on its way to (pointAhead.ts). */
 export function recordPointAheadServed(carrier: string): void {
   count(runtime.pointAheadServedTotal, 'pickup_point_ahead_served_total', { carrier });
+}
+
+/** A parcel served with a delivery no scan places in a town (deliveryTown.ts), by where the town is from: its last `round`. */
+export function recordDeliveryTownServed(from: 'round'): void {
+  count(runtime.deliveryTownServedTotal, 'delivery_town_served_total', { from });
 }
 
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */

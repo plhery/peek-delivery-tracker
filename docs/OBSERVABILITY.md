@@ -1356,7 +1356,10 @@ signed-in account (`user.id`). Find a parcel's reports by its number, its `attem
   lookup carry them, read `[Filtered]` in the same places.
 - **Addresses** stay whole but for their user and password and their fragment, where sign-in
   tokens travel. A shared parcel's link id and an invite's id read `:id`, and the query of an
-  unsubscribe or invite link is filtered.
+  unsubscribe or invite link is filtered, as is the code of a carrier's short link that opens its
+  parcel (Budbee's `bdb.ee/<code>`).
+- **The links a reader or an email brings** are followed without leaving their addresses in a
+  report (`withoutRequestTrail`).
 - **Error fields** keep the upstream request and reply the scraper's errors carry (`request`,
   `diagnostics`), which the scraper strips of credentials; `upstream_http` summarizes them.
 - **Breadcrumbs** drop the console's copy of a log line's arguments; the line itself stays.

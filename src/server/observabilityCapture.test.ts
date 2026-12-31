@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { afterEach, expect, it, vi } from 'vitest';
 import * as Sentry from '@sentry/node';
 import type { Event } from '@sentry/node';
-import { captureOperationalError, captureOutgoingEmailLimit, captureOverallAllowance, captureProviderSetting, captureTrackingHealth, flushObservability, initObservability, raiseProviderBlock, reportRoutingEvent,
+import { withoutRequestTrail, captureOperationalError, captureOutgoingEmailLimit, captureOverallAllowance, captureProviderSetting, captureTrackingHealth, flushObservability, initObservability, raiseProviderBlock, reportRoutingEvent,
   withTrackingAttempt, type RoutingSignal,
 } from './observability';
 import { UniversalTrackingError } from 'universal-parcel-scraper/node';
@@ -414,6 +414,25 @@ it('keeps nothing of a shop tracking page\'s address but its host, in a breadcru
   const call = report.breadcrumbs?.find((crumb) => crumb.category === 'http' && String(crumb.data?.url).includes('parcellab'));
   expect(call!.data).toEqual({ url: 'https://api.parcellab.com/[Filtered]', 'http.method': 'GET', status_code: 404 });
   expect(JSON.stringify(report.breadcrumbs)).not.toContain('9900000000001');
+});
+
+it('lists none of the addresses a reader\'s link led through, nor the carrier\'s short link in a body', async () => {
+  vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
+  expect(initObservability()).toBe(true);
+  const server = createServer((_request, reply) => reply.end('ok'));
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  try {
+    await fetch(`${at}/carrier/TEST1`);
+    await withoutRequestTrail(() => fetch(`${at}/f/a/synthetic-click`));
+  } finally { server.close(); }
+  Sentry.addBreadcrumb({ category: 'http', type: 'http', data: { url: 'https://budbee.com/s/synthetic-code', 'http.method': 'GET', status_code: 302 } });
+  const id = captureOperationalError(new Error('Lookup failed'), { component: 'shop_links', operation: 'resolve_redirect' });
+  await flushObservability();
+  const trail = JSON.stringify(captured.events.find((event) => event.event_id === id)!.breadcrumbs);
+  expect(trail).toContain('/carrier/TEST1');
+  expect(trail).toContain('https://budbee.com/s/[Filtered]');
+  expect(trail).not.toMatch(/synthetic-(?:click|code)/);
 });
 
 it('opens one issue for a database that does not answer, whichever write found it, and one per write for a refusal', async () => {

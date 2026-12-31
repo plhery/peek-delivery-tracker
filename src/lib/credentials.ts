@@ -53,6 +53,12 @@ const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delive
  */
 const SHOP_ORDER_PATH = /^\/(?:\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}|(?:[a-z]{2,3}(?:-[a-z\d]{2,4})?\/)?apps\/(?:parcelpanel|track123))(?:[/?#]|$)/i;
 
+/**
+ * A carrier's short link that redirects to its parcel's page with the code that opens it, with its scheme or as a
+ * message writes it: Budbee's `bdb.ee/<code>` and `budbee.com/s/<code>`.
+ */
+const SHORT_LINK = /(?<![\w.@-])((?:https?:\/\/)?(?:www\.)?(?:bdb\.ee|budbee\.com\/s)\/)[\w-]+/gi;
+
 /** Whether an origin and the path after it are a shop's tracking page's. */
 const shopPage = (origin: string, rest: string) => SHOP_PAGE.test(origin) || SHOP_ORDER_PATH.test(rest);
 
@@ -86,9 +92,10 @@ export function scrubQuery(query: string, path = ''): string {
 
 /**
  * An address, or a path, as reports keep it: whole, except its user and password, its fragment, where
- * sign-in tokens and invite codes travel, its access values and Peek's capability ids (`/p/:id`).
+ * sign-in tokens and invite codes travel, its access values, a carrier's short link's code and Peek's capability ids (`/p/:id`).
  */
-export function scrubAddress(address: string): string {
+export function scrubAddress(whole: string): string {
+  const address = whole.replace(SHORT_LINK, `$1${FILTERED}`);
   const hash = address.indexOf('#');
   const located = hash < 0 ? address : address.slice(0, hash);
   const origin = /^[a-z][a-z\d+.-]*:\/\/[^/?#]*/i.exec(located)?.[0] ?? '';
@@ -100,6 +107,12 @@ export function scrubAddress(address: string): string {
   const path = question < 0 ? rest : rest.slice(0, question);
   return origin.replace(/\/\/[^@/]*@/, '//') + path.replace(CAPABILITY_ID, '$1/:id')
     + (question < 0 ? '' : `?${scrubQuery(rest.slice(question + 1), path)}`) + (hash < 0 ? '' : `#${FILTERED}`);
+}
+
+/** Whether an address opens a page only its holder is meant to open: it holds an access value, in its fragment too, or is a shop's or short link that opens one. */
+export function privateAddress(address: string): boolean {
+  const read = address.replace('#', address.includes('?') ? '&' : '?');
+  return scrubAddress(read) !== read;
 }
 
 /** A name, then `:` or `=` and its value, as in a header line, JSON, cut short or not, or a form. */
@@ -115,7 +128,7 @@ const FORM_FIELD = /(\bname\s*=\s*["']([^"']{1,80})["'][^>]*?\bvalue\s*=\s*["'])
  */
 export function withoutCredentials(text: string): string {
   const filtered = filteredAmong(Array.from(text.matchAll(NAMED_VALUE), ([, , name]) => name));
-  return text.replace(ADDRESS, scrubAddress)
+  return text.replace(ADDRESS, scrubAddress).replace(SHORT_LINK, `$1${FILTERED}`)
     .replace(FORM_FIELD, (match, before: string, name: string) => credentialName(name) ? `${before}${FILTERED}` : match)
     .replace(/\b(Bearer|Basic)\s+[A-Za-z\d._~+/-]+=*/gi, `$1 ${FILTERED}`)
     .replace(/\bpeek_(?:at|rt|pat|ac)_[A-Za-z\d_-]+/g, FILTERED)

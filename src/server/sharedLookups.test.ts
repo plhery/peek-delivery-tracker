@@ -49,6 +49,22 @@ describe('SharedLookups', () => {
     ]) expect(own(other), String(other.id)).toEqual(other);
   });
 
+  it('gives nothing a private link opened to who looks the same number up without it', async () => {
+    const extra = { carrier: 'budbee', tracking_number: '9900000000017', last_synced_at: '2026-09-10T11:05:00Z' };
+    const given = copy('given', { ...extra, tracking_url: 'https://track.budbee.com/9900000000017?authCode=synthetic-code' }, {
+      routing: routing({ configured_carrier: 'budbee', confirmed_carrier: 'budbee', confirmed_tracking_url: 'https://track.budbee.com/9900000000017?authCode=synthetic-code' }) });
+    const typed = copy('typed', { ...extra, last_synced_at: '2026-09-10T11:00:00Z' }, { routing: routing({ configured_carrier: 'budbee' }) });
+    const lookups = new SharedLookups([given, typed]);
+    expect(lookups.for(typed).parcel).toEqual(typed);
+    // Nor is the answer the link got reused for the number alone.
+    const key = (url: unknown) => carrierLookupKey('budbee', '9900000000017', url as string | null);
+    const opened = vi.fn().mockResolvedValue({ events: ['history'] });
+    const alone = vi.fn().mockResolvedValue({ events: [] });
+    await lookups.for(given).once(key(given.tracking_url), opened);
+    await expect(lookups.for(typed).once(key(typed.tracking_url), alone)).resolves.toEqual({ events: [] });
+    expect(alone).toHaveBeenCalledOnce();
+  });
+
   it('never hands one copy the inputs another kept from an earlier configuration', () => {
     // This copy's confirmed route used a postcode it no longer has: neither copy follows the other.
     const earlier = copy('earlier', { last_synced_at: '2026-09-10T11:05:00Z' }, {

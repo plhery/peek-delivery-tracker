@@ -6,7 +6,7 @@ import {
 } from 'universal-parcel-scraper';
 import type { NumberInText } from '../peek/lookup/reading';
 import { recordShopLink } from './metrics';
-import { captureOperationalError } from './observability';
+import { captureOperationalError, withoutRequestTrail } from './observability';
 import { publicFetch } from './publicFetch';
 
 /** The most shop tracking-page links one text is resolved for: an email links its order's page once or twice. */
@@ -63,9 +63,10 @@ export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal;
 
 /**
  * What a link names, its requests kept to the public internet (`publicFetch`): a link a reader pastes or an email
- * brings may name any host, and none in the server's own network is asked.
+ * brings may name any host, and none in the server's own network is asked. No error report lists the addresses asked.
  */
-export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingLink(link, { ...options, fetcher: publicFetch });
+export const resolvePublicly: Resolver = (link, options) => withoutRequestTrail(() => (
+  resolveShopTrackingLink(link, { ...options, fetcher: publicFetch })));
 
 /** A key under which a link holds a parcel's number, as Shipup's `trackingNumber`: a return's, which its page leaves out, is one too. */
 const PARCEL_KEY = /^tracking[-_]?(?:no|numbers?|id)$/i;

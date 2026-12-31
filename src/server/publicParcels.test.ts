@@ -252,6 +252,26 @@ describe('what a link shows', () => {
     expect(sender('la-poste', { original_carrier: 'packeta' })).toBeUndefined();
   });
 
+  it('shows a viewer neither the link a parcel was given nor its code, wherever they are stored, nor how it was opened', () => {
+    // A made-up code, as Budbee's redirect adds it to a shop's link.
+    const link = 'https://track.budbee.com/sv/9900000000017?authCode=synthetic-code';
+    const shown = (owner: boolean, show_number = true) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, owner, show_number, shared: true },
+      package: { id: 'parcel', tracking_number: '9900000000017', carrier: 'budbee', tracking_url: link, sync_status: 'ok', created_at: '2026-10-02T08:00:00Z',
+        current_stage: 'in_transit', last_status_text: `Follow it: ${link}`,
+        carrier_data: { original_tracking_url: link, merged_tracking_url: link, pickup_code: 'synthetic-code',
+          routing: { version: 1, configured_carrier: 'budbee', confirmed_carrier: 'budbee', confirmed_tracking_url: link } },
+        tracking_events: [{ id: 'one', package_id: 'parcel', stage: 'in_transit', description: 'Follow it: https://bdb.ee/synthetic-code', location: null,
+          occurred_at: '2026-10-03T08:00:00+00:00', provider_event_id: 'budbee:one', point: null }] },
+    }, alerts);
+    for (const answer of [shown(false), shown(false, false)]) {
+      expect(JSON.stringify(answer)).not.toMatch(/synthetic-code|authCode/);
+      expect(answer.package).toMatchObject({ tracking_url: null, tracking_events: [{ stage: 'in_transit', description: 'Follow it: …' }] });
+    }
+    // Its owner reads the carrier's words as they are.
+    expect(shown(true).package.tracking_events[0]!.description).toContain('synthetic-code');
+  });
+
   it('keeps who took a returned parcel back to its owner, in the scans and the status line', () => {
     for (const handover of ['Returned to sender, taken by Ann Example', '退回件已由示例签收']) {
       const scan = (id: string, stage: string, description: string, day: string) => ({ id, package_id: 'parcel', stage, description, location: null,

@@ -66,6 +66,18 @@ describe('Track123 courier pages', () => {
   const observed = () => ({ Track123: { history: 20, missed: 0 }, Ship24: { history: 10, missed: 10 },
     '17TRACK': { history: 1, missed: 19 }, Ordertracker: { history: 1, missed: 19 } });
 
+  it('gives a provider the number and never the private link the parcel was given', async () => {
+    const { router, direct, universal } = setup(time, { enableTrack123: true, observed });
+    const link = 'https://carrier.example/909876543210?authCode=synthetic-code';
+    direct.mockRejectedValue(new ChallengeError('FedEx', 'Tracking challenged'));
+    universal.mockImplementation(async source => { throw new NotFoundError(source); });
+    await router.fetch(fedex({ tracking_url: link }), false).catch(() => undefined);
+    expect(direct.mock.calls[0]![0]).toMatchObject({ tracking_url: link });
+    expect(universal.mock.calls.length).toBeGreaterThan(1);
+    expect(JSON.stringify(universal.mock.calls)).toContain('909876543210');
+    expect(JSON.stringify(universal.mock.calls)).not.toContain('synthetic-code');
+  });
+
   it('asks an HTTP provider that had as much before Track123, when someone waits for the answer', async () => {
     const { router, direct, universal } = setup(time, { enableTrack123: true,
       observed: () => ({ ...observed(), Ship24: { history: 20, missed: 0 } }) });

@@ -143,6 +143,21 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerStatusText('Sent to ann.example@example.com', 'in_transit')).toBe('Sent to …');
   });
 
+  it('leaves a link that opens the parcel out of a scan\'s words, never a carrier\'s page or one that holds the number alone', () => {
+    const read = (words: string) => viewerScan(scan('in_transit', words)).description;
+    // Made-up codes.
+    for (const [words, shown] of [
+      ['Follow your delivery: https://bdb.ee/aB3dE6', 'Follow your delivery: …'],
+      ['Follow it at bdb.ee/aB3dE6 (today)', 'Follow it at … (today)'],
+      ['Följ paketet: https://track.budbee.com/sv/9900000000017?authCode=synthetic-code', 'Följ paketet: …'],
+      ['See carrier.example/parcel?token=synthetic-code today', 'See … today'],
+    ]) expect(read(words!)).toBe(shown);
+    for (const words of ['Handed over to GOFO (https://www.gofo.com/track/)', 'See www.carrier.example/#/track/TEST1',
+      'Track it at https://www.carrier.example/track?code=TEST1&lang=en', 'A 24/7 locker, 1.5/2 kg']) expect(read(words)).toBe(words);
+    expect(viewerScan(scan('in_transit', 'https://bdb.ee/aB3dE6'))).toEqual(scan('in_transit', ''));
+    expect(viewerStatusText('Follow it: bdb.ee/aB3dE6', 'in_transit')).toBe('Follow it: …');
+  });
+
   it('knows an address whatever its script or its stars, and a mailbox anyone can open at a carrier\'s domain', () => {
     const read = (words: string) => viewerScan(scan('failed_attempt', words)).description;
     for (const address of ['a***e@g***l.com', 'ann.example@***.com', 'иван@example.ru', 'ann@exämple.de', 'andre\u0301.exemple@example.com', 'o’neil@example.com',

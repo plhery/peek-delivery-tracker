@@ -302,7 +302,8 @@ Key server modules:
     assistant read neither those words nor a copy of them, and the owner's answer leaves the
     marks out. A scan's words lose a phone number, as a courier's, and an e-mail address,
     except one a carrier asks its reader to write to: a mailbox named after its work
-    (`support`, `cs`) at the domain of a page in the carrier catalog.
+    (`support`, `cs`) at the domain of a page in the carrier catalog. A link that opens the parcel for whoever
+    holds it reads "…" (`privateAddress` in `src/lib/credentials.ts`).
     A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.

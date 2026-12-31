@@ -2,6 +2,7 @@ import 'server-only';
 import { CARRIER_DEFINITIONS, hasPrivateDeliveryDetails, inferStage } from 'universal-parcel-scraper';
 import { scanWords, senderMayBePrivate as namesPeople, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
+import { privateAddress } from '../lib/credentials';
 import { isRecord, type JsonObject } from './types';
 
 /** What a viewer reads of a delivery: who took it, where it was left and with what code are the recipient's. */
@@ -238,18 +239,27 @@ function withoutPersonalEmails(text: string): string {
   return cut === text || /[\p{L}\d]/u.test(cut) ? cut : '';
 }
 
+/** A link in a scan's words, with its scheme or without. */
+const LINKS = /\b(?:https?:\/\/)?(?:[a-z\d-]+\.)+[a-z]{2,}\/[^\s<>"'()（）。，]+/gi;
+
+/** Words without a link that opens the parcel for whoever holds it, as the one a carrier's message sends its recipient. */
+function withoutPrivateLinks(text: string): string {
+  const cut = text.replace(LINKS, (link) => (privateAddress(/^https?:/i.test(link) ? link : `https://${link}`) ? '…' : link));
+  return cut === text || /[\p{L}\d]/u.test(cut) ? cut : '';
+}
+
 /** Words without what they give to reach a person by: a phone number, and an e-mail address that is no carrier's. */
 function withoutContacts(text: string): string {
   return withoutPhones(withoutPersonalEmails(text));
 }
 
 /**
- * A carrier's words as a viewer reads them: without a phone number, a person's e-mail address or the postcode of the
+ * A carrier's words as a viewer reads them: without a phone number, a person's e-mail address, a private link or the postcode of the
  * recipient's street, which alone are no reason to lose them, and none (`''`) when they name the recipient or such a
  * detail. `country` is that of the scan's place, else the parcel's destination.
  */
 function viewerWords(text: string, values: readonly string[], country = ''): string {
-  const words = withoutContacts(text);
+  const words = withoutContacts(withoutPrivateLinks(text));
   return hasPrivateDeliveryDetails(text) || namesRecipient(words, values) ? '' : wordsWithoutStreetPostcode(words, country);
 }
 
@@ -352,7 +362,7 @@ export function withoutTemplate<T extends { template?: unknown; wording_language
  * to its sender (`tellsReturnHandover`), or whose words were a phone number alone, keeps its moment and stage and loses
  * its words (`''`): the apps name it by its stage, as a scan its carrier gave no words for. The common scan the replaced
  * words were (`template`) and their language (`wording_language`) go with them. One that gives a phone number beside other words, as a courier's, loses the
- * number, and a person's e-mail address reads "…" (`withoutContacts`); the postcode of the recipient's street goes
+ * number, and a person's e-mail address (`withoutContacts`) or a link that opens the parcel (`withoutPrivateLinks`) reads "…"; the postcode of the recipient's street goes
  * too (`wordsWithoutStreetPostcode`). A place that names such a detail goes, with the point it was found at, and any other loses
  * the postcode that leads to the recipient's street and names the town (`withoutStreetPostcode`). The words of a scan
  * without a place are read for a postcode of the parcel's `destination` (`destinationOf`). The owner reads every

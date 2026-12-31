@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { credentialName, scrubAddress, scrubQueryString, scrubValue, shopPageAddress, withoutCredentials } from './credentials';
+import { credentialName, privateAddress, scrubAddress, scrubQueryString, scrubValue, shopPageAddress, withoutCredentials } from './credentials';
 
 describe('access values', () => {
   it('are named after a key, a token, a password, a session, a signature or a cookie', () => {
@@ -40,6 +40,24 @@ describe('access values', () => {
     expect(withoutCredentials('{"deliveryAddress":{"houseNumber":"12a","postcode":"101')).not.toMatch(/12a|101/);
     expect(scrubAddress('https://example.test/track?number=TEST1&zip=10115')).toBe('https://example.test/track?number=TEST1&zip=10115');
     expect(scrubValue({ dpdPostcode: '8000', postcode: '8000' })).toEqual({ dpdPostcode: '8000', postcode: '8000' });
+  });
+
+  it('are the code of a carrier\'s link and the short link that leads to it, written with a scheme or without', () => {
+    // Made-up codes.
+    expect(scrubAddress('https://track.budbee.com/sv/9900000000017?authCode=synthetic-code')).toBe('https://track.budbee.com/sv/9900000000017?authCode=[Filtered]');
+    expect(scrubAddress('https://tracking.budbee.com/9900000000017?auth=synthetic-code')).toBe('https://tracking.budbee.com/9900000000017?auth=[Filtered]');
+    expect(scrubAddress('https://budbee.com/s/aB3dE6?utm_source=shop')).toBe('https://budbee.com/s/[Filtered]?utm_source=shop');
+    expect(withoutCredentials('{"text":"Follow it: bdb.ee/aB3-dE6, or https://bdb.ee/aB3dE6."}')).toBe('{"text":"Follow it: bdb.ee/[Filtered], or https://bdb.ee/[Filtered]."}');
+    expect(withoutCredentials('https://budbee.com/se/hjalp https://notbdb.ee/aB3dE6 https://bdb.ee.example.test/aB3dE6'))
+      .toBe('https://budbee.com/se/hjalp https://notbdb.ee/aB3dE6 https://bdb.ee.example.test/aB3dE6');
+  });
+
+  it('make an address private, in its query or its fragment, and a number does not', () => {
+    for (const address of ['https://track.budbee.com/9900000000017?authCode=x', 'https://bdb.ee/aB3dE6', 'https://carrier.example/#/parcel?token=x',
+      'https://carrier.example/track?number=TEST1#key=x', 'https://hm.delivery-status.com/?orderNo=1&s=x']) expect(privateAddress(address), address).toBe(true);
+    for (const address of ['https://carrier.example/track?number=TEST1', 'https://carrier.example/#/track/TEST1', 'https://carrier.example/en/track.html#results', 'https://budbee.com/']) {
+      expect(privateAddress(address), address).toBe(false);
+    }
   });
 
   it('leave out the whole path and query of a shop\'s tracking page, which opens the reader\'s order', () => {

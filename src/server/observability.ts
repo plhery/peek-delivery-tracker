@@ -344,6 +344,14 @@ export function scrubSentryBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
   return { ...breadcrumb, ...(breadcrumb.message ? { message: withoutCredentials(breadcrumb.message) } : {}), ...(data ? { data } : {}) };
 }
 
+/**
+ * Runs work whose outgoing requests no report lists, its own or a later one's: following a reader's link, whose
+ * addresses each open their order or parcel.
+ */
+export function withoutRequestTrail<T>(work: () => T): T {
+  return runtime.__deliveryObservabilityInitialized ? Sentry.withIsolationScope(work) : work();
+}
+
 /** Readable refusal text, bounded like the other log fields and without access values. */
 function refusalExcerpt(body: string): string {
   const decoded = body.replace(/\\u([\da-f]{4})/gi, (_, code: string) => String.fromCharCode(Number.parseInt(code, 16)))

@@ -17,6 +17,7 @@ import { mailResult } from './inboundEmail/receive';
 import * as metrics from './metrics';
 import * as monitoring from './observability';
 import * as parcelOrders from './parcelOrders';
+import * as publicFetch from './publicFetch';
 import * as shopWaits from './shopWaits';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, SupabaseUserClient, type InboundMailbox } from './supabase';
@@ -580,6 +581,22 @@ describe('an email to a forwarding address', () => {
     const db = account();
     expect((await posted(raw)).status).toBe(202);
     expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, number, 'H&M', 'budbee', null, null);
+  });
+
+  it('keeps the private link a shop\'s track button leads to with the reader\'s parcel, and in no log line', async () => {
+    const number = '1704000000007';
+    // A made-up code, as Budbee's redirect adds it.
+    const link = `https://track.budbee.com/sv/${number}?authCode=synthetic-code`;
+    const fetcher = vi.spyOn(publicFetch, 'publicFetch').mockImplementation(async () => new Response(null, { status: 302, headers: { Location: link } }));
+    const raw = new TextEncoder().encode(['From: Example Shop <shop@example.test>', `To: ${recipient}`, 'Subject: Your order has shipped',
+      'Content-Type: text/html; charset=utf-8', '', '<p>On its way</p><a href="https://link.shop.example/u/nrd.php?p=synthetic-click">Track your parcel</a>'].join('\r\n'));
+    const db = account();
+    expect((await posted(raw)).status).toBe(202);
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, number, 'Example Shop', 'budbee', link, null);
+    const lines = JSON.stringify([console.log, console.warn, console.error].flatMap((print) => vi.isMockFunction(print) ? print.mock.calls : []));
+    expect(lines).toContain('inbound_email');
+    expect(lines).not.toMatch(/synthetic-(?:code|click)/);
   });
 
   it('uses the metadata only for its own number, preserving other carrier evidence', async () => {

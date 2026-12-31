@@ -52,4 +52,26 @@ begin
 exception when check_violation then null;
 end;
 $$;
+-- Without an account: whoever types the number alone never joins the parcel a link opened, nor an account's.
+do $$
+declare
+  link constant text := 'https://track.budbee.com/sv/9900000000055?authCode=synthetic-link-code';
+  given jsonb := public.create_one_off_parcel('9900000000055', 'budbee', link, null, repeat('a', 64));
+  typed jsonb := public.create_one_off_parcel('9900000000055', 'budbee', null, null, repeat('b', 64));
+  own jsonb := public.create_one_off_parcel('9900000000017', 'budbee', null, null, repeat('c', 64));
+  again jsonb := public.create_one_off_parcel('9900000000055', 'budbee', null, null, repeat('d', 64));
+  parcel_of constant text := 'select p.* from public.packages p join public.parcel_links l on l.package_id = p.id where l.id = $1';
+  first public.packages;
+  second public.packages;
+begin
+  execute parcel_of into first using given -> 'link' ->> 'id';
+  execute parcel_of into second using typed -> 'link' ->> 'id';
+  if first.tracking_url is distinct from link then raise exception 'A lookup lost the link it was given'; end if;
+  if second.id = first.id or second.tracking_url is not null then raise exception 'A lookup of the number alone joined the parcel a private link opened'; end if;
+  execute parcel_of into first using again -> 'link' ->> 'id';
+  if first.id <> second.id then raise exception 'Two lookups of the number alone did not share a parcel'; end if;
+  execute parcel_of into first using own -> 'link' ->> 'id';
+  if first.tracking_url is not null or first.user_id is not null then raise exception 'A lookup took an account''s parcel or link'; end if;
+end;
+$$;
 rollback;

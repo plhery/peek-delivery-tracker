@@ -391,6 +391,8 @@ final class ParcelStore: ObservableObject {
         for choice in DisplayChoice.allCases { displayChoiceSaves[choice]?.saving = 0 }
         unitsSent = nil
         nativePushGeneration += 1
+        // Nobody was signed in: the device's parcels left to read go to the account instead (`claimDeviceParcels`).
+        if cacheOwnerID == nil { openingRead?.task.cancel() }
         if let cacheOwnerID {
             cache.delete(userID: cacheOwnerID)
             // The words its links carried leave the device with the account.
@@ -741,7 +743,7 @@ final class ParcelStore: ObservableObject {
                 return
             }
             await loadOrders()
-            await load()
+            await openList(showSpinner: false)
             guard (try? session.checkGeneration(generation)) != nil else { return }
             beginDevicePolling()
             // With permission given already, iOS hands the token over again and the parcels are signed up on it.
@@ -811,7 +813,7 @@ final class ParcelStore: ObservableObject {
             Task {
                 // Notifications allowed in iOS Settings meanwhile sign the parcels up as the token comes back.
                 await refreshNotificationState()
-                await load()
+                await openList(showSpinner: false)
             }
         }
     }
@@ -847,8 +849,9 @@ final class ParcelStore: ObservableObject {
         if session.isAuthenticated && !isDemo { await device.tellForgotten() }
     }
 
-    /// Reads the account's list as the app opens. A launch and the app coming to the front each ask for it, at about the
-    /// same moment: the second waits for the first one's read, rather than ask for the same list again.
+    /// Reads the list as the app opens, the account's or the device's own parcels. A launch and the app coming to the front
+    /// each ask for it, at about the same moment: the second waits for the first one's read, rather than ask for the same
+    /// list again.
     private func openList(showSpinner: Bool) async {
         guard !retired else { return }
         // One begun long before may be a launch's in the background, held with the app: it may never be answered.
@@ -859,7 +862,7 @@ final class ParcelStore: ObservableObject {
         } else {
             let id = UUID()
             let task = Task {
-                await loadAccountParcels(showSpinner: showSpinner)
+                if isGuest { await loadDeviceParcels() } else { await loadAccountParcels(showSpinner: showSpinner) }
                 if openingRead?.id == id { openingRead = nil }
             }
             openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now, task: task)

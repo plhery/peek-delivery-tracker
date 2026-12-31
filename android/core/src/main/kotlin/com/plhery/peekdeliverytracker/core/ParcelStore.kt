@@ -682,6 +682,8 @@ class ParcelStore(
         showPeekAi.saving = 0
         unitsSent = null
         nativePushGeneration += 1
+        // Nobody was signed in: the phone's parcels left to read go to the account instead ([claimDeviceParcels]).
+        if (cacheOwnerId == null) openingRead?.read?.cancel()
         cacheOwnerId?.let { owner ->
             cache.delete(owner)
             // The words its links carried leave the device with the account.
@@ -849,7 +851,7 @@ class ParcelStore(
                 settleNativePushRevocation()
                 return
             }
-            load()
+            openList(showSpinner = false)
             if (!stillCurrent(generation)) return
             beginDevicePolling()
             // What the phone allows decides whether the list invites it to notifications; a phone without pushes has none.
@@ -911,7 +913,7 @@ class ParcelStore(
         } else if (active && isGuest) {
             // A token to take off the service first may wait on a slow network; the list doesn't wait for it.
             if (notifications.available) scope.launch { refreshNotificationState() }
-            scope.launch { load() }
+            scope.launch { openList(showSpinner = false) }
         } else if (active) {
             scope.launch { settleNativePushRevocation() }
         }
@@ -969,8 +971,9 @@ class ParcelStore(
     }
 
     /**
-     * Reads the account's list as the app opens. A launch and the app coming to the front each ask for it, at about the
-     * same moment: the second waits for the first one's read, rather than ask for the same list again.
+     * Reads the list as the app opens, the account's or the phone's own parcels. A launch and the app coming to the front
+     * each ask for it, at about the same moment: the second waits for the first one's read, rather than ask for the same
+     * list again.
      */
     private suspend fun openList(showSpinner: Boolean) {
         // One begun long before may be a launch's in the background, held with the app: it may never be answered.
@@ -983,7 +986,7 @@ class ParcelStore(
         } else {
             // In the store's own scope: a launch cut short takes no read away from the one that waits for it.
             val read = scope.launch(start = CoroutineStart.LAZY) {
-                loadAccountParcels(showSpinner)
+                if (isGuest) loadDeviceParcels() else loadAccountParcels(showSpinner)
                 if (openingRead?.read === coroutineContext[Job]) openingRead = null
             }
             openingRead = OpeningRead(session.generation, mutationRevision, now(), read)

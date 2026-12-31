@@ -3229,6 +3229,37 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertTrue(device.isEmpty)
     }
 
+    /// Without an account, the launch and the app coming to the front both ask for the list, at about the same moment: each
+    /// parcel is read once for both. Those left to read as someone signs in are read no more: they go to the account.
+    func testALaunchReadsAGuestsParcelsOnceAndASignInEndsTheRound() async throws {
+        let (storage, links, _, answers) = tenParcels()
+        let gate = ReadGate()
+        var reading = client(Calls())
+        reading.read = { linkID, _, _ in await gate.pass(linkID); return answers[linkID] }
+        let (_, session, _, _) = try signingIn([], into: AccountRoom(10))
+        defer { session.forceSignOut() }
+        let device = DeviceParcels(client: reading, storage: storage, noteFiles: noteFiles())
+        let store = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: session, localizer: Localizer(),
+                                transport: PostcodeTestURLProtocol.shared, device: device, deviceNotifications: quietNotifications())
+        XCTAssertTrue(store.isGuest)
+
+        store.setActive(true)
+        let launch = Task { await store.start() }
+        defer { launch.cancel() }
+        await eventually("four are read") { gate.held.count == 4 }
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(gate.asked.sorted(), Array(links.prefix(4)))
+        gate.release(links[0])
+        await eventually("the fifth is read") { gate.held.count == 4 }
+
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        let list = store.parcels
+        for link in gate.held { gate.release(link) }
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(gate.asked.sorted(), Array(links.prefix(5)), "No parcel is read twice, nor once they are the account's")
+        XCTAssertEqual(store.parcels.map(\.id), list.map(\.id))
+    }
+
     /// A line lost as a guest signs in answers no claim: the parcels followed here join the account once its list has been
     /// read, not at the next launch, and the list then shows them. A claim the service refused isn't sent again.
     func testParcelsALostLineHeldBackAtSignInJoinTheAccountOnceTheListIsRead() async throws {

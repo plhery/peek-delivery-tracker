@@ -1677,6 +1677,41 @@ class DeviceParcelTests {
     }
 
     /**
+     * Without an account, the launch and the app coming to the front both ask for the list, at about the same moment: each
+     * parcel is read once for both. Those left to read as someone signs in are read no more: they go to the account.
+     */
+    @Test
+    fun aLaunchReadsAGuestsParcelsOnceAndASignInEndsTheRound() = runTest {
+        val phone = signingIn(emptyList(), AccountRoom(10), backgroundScope)
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val storage = tenParcels()
+        val gate = ReadGate()
+        val device = device(gated(gate, storage), storage, backgroundScope)
+        val store = testParcelStore(postcodeConfiguration, session, phone.transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
+        assertTrue(store.isGuest)
+
+        store.setActive(true)
+        backgroundScope.launch { store.start() }
+        runCurrent()
+        assertEquals(tenLinks.take(4), gate.asked)
+        gate.release(tenLinks[0])
+        runCurrent()
+        assertEquals(tenLinks.take(5), gate.asked)
+
+        session.verifyCode(email = "test@example.com", code = "123456")
+        runCurrent()
+        val shown = store.parcels.map { it.id }
+        while (gate.held.isNotEmpty()) {
+            gate.release(gate.held.first())
+            runCurrent()
+        }
+        assertEquals("No parcel is read twice, nor once they are the account's", tenLinks.take(5), gate.asked)
+        assertEquals(shown, store.parcels.map { it.id })
+        session.forceSignOut()
+    }
+
+    /**
      * The list was being read as the reader changed the carrier: that read, sent before, answers last with the carrier
      * before, which would stay on the card for five minutes.
      */

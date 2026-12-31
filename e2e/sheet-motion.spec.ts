@@ -80,6 +80,7 @@ test('sheets rise from the bottom edge on phones and leave the same way', async 
 test('a stamp’s bubble grows out of it, and a friend’s page out of their card', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('sdt.web.experience.v1', 'demo'));
   await holdTransitions(page, '.passport-bubble:popover-open');
+  await holdMotion(page, '.friends-sheet--page');
   await page.goto('/');
   const navigation = page.locator('.app__navigation');
 
@@ -110,6 +111,8 @@ test('a stamp’s bubble grows out of it, and a friend’s page out of their car
   await page.keyboard.press('Escape');
 
   await navigation.getByRole('button', { name: 'Friends', exact: true }).click();
+  // The page has arrived before a card is opened: the friend's page starts from where the card is at the tap.
+  await page.locator('.friends-page').evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
   const card = page.locator('.friend-card').nth(1);
   await card.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished)));
   const tone = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
@@ -121,7 +124,6 @@ test('a stamp’s bubble grows out of it, and a friend’s page out of their car
   const postcard = friend.locator('.friend-postcard');
   expect(await postcard.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(tone);
   const start = (await postcard.boundingBox())!;
-  // Read once the page is held: the tab's own entrance has carried the card to its place by then.
   const place = (await card.boundingBox())!;
   // The block is taller than the card: it starts at the card's top, as wide as the card.
   expect(Math.abs(start.x - place.x)).toBeLessThan(2);

@@ -4234,6 +4234,53 @@ describe('persistent tracking routing', () => {
       expect(await asked({ preferred_provider: 'Track123', preferred_number: '1Z999AA10123456784' })).toEqual(['Track123', '17TRACK']);
     });
 
+    describe('of a carrier no provider ever showed a move beside', () => {
+      // La Poste's own example number; the clocks and wording are invented.
+      const poste = (overrides: JsonObject = {}) => ups({ carrier: 'la-poste', tracking_number: '6A12345678910', ...overrides });
+
+      it('asks none, and the carrier on every check', async () => {
+        fixedPlan('Ship24', '17TRACK');
+        let routing: JsonObject | undefined;
+        for (const at of ['2026-09-10T12:00:00Z', '2026-09-10T18:00:00Z', '2026-09-12T12:00:00Z']) {
+          const { router, direct, universal } = setup(new Date(at));
+          direct.mockResolvedValue(label(undefined, 'la-poste'));
+          universal.mockResolvedValue(journey());
+          const result = await router.fetch(poste(routing ? { carrier_data: { routing } } : {}), false);
+          expect(result).toMatchObject({ sourceCarrierId: 'la-poste', result: { current_stage: 'registered' } });
+          expect(result.result).not.toHaveProperty('tracking_provider');
+          expect(direct).toHaveBeenCalledOnce();
+          expect(universal).not.toHaveBeenCalled();
+          routing = routingOf(result);
+        }
+      });
+
+      it('shows what a provider told the Add sheet, which costs no lookup', async () => {
+        fixedPlan('Ship24', '17TRACK');
+        const { router, direct, universal } = setup();
+        direct.mockResolvedValue(label(undefined, 'la-poste'));
+        router.options.takePrefetchedUniversal = vi.fn((source) => source === 'Ship24' ? { ...journey(), discovered_carrier: 'la-poste' } : undefined);
+        const result = await router.fetch(poste(), false);
+        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_label_alone: true, current_stage: 'customs' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ['a provider\'s history serves', () => ({ carrier_data: { routing: state({ configured_carrier: 'la-poste', preferred_provider: 'Ship24',
+          preferred_number: '6A12345678910' }) } })],
+        ['a provider served beside its label', () => ({ carrier_data: { routing: state({ configured_carrier: 'la-poste',
+          label_rounds: { empty: 0, carrier: 1, providers: 2, served: 'Ship24' } }) } })],
+        ['has moved', () => ({ current_stage: 'in_transit' })],
+      ] as const)('still asks them for a parcel that %s', async (_case, extra) => {
+        fixedPlan('Ship24', '17TRACK');
+        const { router, direct, universal } = setup();
+        direct.mockResolvedValue(label(undefined, 'la-poste'));
+        universal.mockResolvedValue({ ...journey(), discovered_carrier: 'la-poste' });
+        const result = await router.fetch(poste(extra()), false);
+        expect(universal).toHaveBeenCalled();
+        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_label_alone: true });
+      });
+    });
+
     it('asks no provider beside the label of a carrier that writes its timeline ahead', async () => {
       fixedPlan('Ship24');
       const { router, direct, universal } = setup();
@@ -4378,12 +4425,40 @@ describe('persistent tracking routing', () => {
       ] as const)('leaves the rest to the providers when Cainiao %s', async (_case, answer) => {
         fixedPlan('Ship24');
         const { router, direct, universal } = setup();
-        direct.mockImplementation(async (_parcel, carrier) => carrier === 'gofo' ? label(undefined, 'gofo') : answer());
+        direct.mockImplementation(async (_parcel, carrier) => carrier === 'uniuni' ? label(undefined, 'uniuni') : answer());
+        universal.mockResolvedValue({ ...journey(), discovered_carrier: 'uniuni' });
+        // Synthetic, in UniUni's UUSC shape.
+        const result = await router.fetch(ups({ carrier: 'uniuni', tracking_number: 'UUSC000000000001' }), false);
+        expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['uniuni', 'aliexpress']);
+        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'uniuni', confirmed_carrier: 'uniuni' });
+        expect(universal).toHaveBeenCalledOnce();
+      });
+
+      it('asks Cainiao, and no provider after it, beside the label of a carrier no provider ever showed a move beside', async () => {
+        fixedPlan('Ship24');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === 'correios-br') return label(undefined, 'correios-br');
+          throw new NotFoundError('aliexpress');
+        });
+        // Synthetic, in the shape of Correios' numbers for Cainiao's parcels.
+        const result = await router.fetch(parcel({ carrier: 'correios-br', tracking_number: 'NN000000014BR' }), false);
+        expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['correios-br', 'aliexpress']);
+        expect(result).toMatchObject({ sourceCarrierId: 'correios-br', result: { current_stage: 'registered' } });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it('asks the providers beside GOFO\'s label, where Ship24 showed its partner\'s leg', async () => {
+        fixedPlan('Ship24');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === 'gofo') return label(undefined, 'gofo');
+          throw new NotFoundError('aliexpress');
+        });
         universal.mockResolvedValue({ ...journey(), discovered_carrier: 'gofo' });
         const result = await router.fetch(gofo(), false);
-        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
-        expect(routingOf(result)).toMatchObject({ configured_carrier: 'gofo', confirmed_carrier: 'gofo' });
-        expect(universal).toHaveBeenCalledOnce();
+        expect(result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_label_alone: true });
       });
 
       describe('filed under no carrier', () => {
@@ -6709,11 +6784,12 @@ describe('universal preflight and recipient input', () => {
       expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'mondial-relay' }));
     });
 
-    it('stays out once the parcel is filed under the label\'s carrier and the providers are asked beside it', async () => {
+    it('stays out once the parcel is filed under the label\'s carrier and the providers are asked beside it, one having served it', async () => {
       const { router, universal } = booked(label('2026-09-07T10:00:00Z'));
       universal.mockResolvedValue(delivered());
       const result = await router.fetch(parcel({ carrier: 'fedex', tracking_number: number, created_at: '2026-09-07T11:00:00Z',
-        carrier_data: { lookup_country_hint: 'US' } }), false);
+        carrier_data: { lookup_country_hint: 'US', routing: state({ configured_carrier: 'fedex',
+          label_rounds: { empty: 0, carrier: 1, providers: 2, served: 'Ship24' } }) } }), false);
       expect(universal).toHaveBeenCalled();
       expect(result).toMatchObject({ sourceCarrierId: 'fedex', result: { current_stage: 'registered' } });
       expect(result.correction).toBeUndefined();

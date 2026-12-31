@@ -536,6 +536,9 @@ A round makes two lookups, not one to each provider: the provider the number's s
 and the one serving the parcel come first, then 17TRACK and Ship24. Another stands in only for one of these the check can't ask (its
 wait for the number, its service's pause, a postcode it waits for, a setting or the carrier's
 plan that leaves it out), and a provider's progress ends the round at once.
+Beside the label of the carriers in `LABEL_SETTLED` ([`trackingRouting.ts`](../src/server/trackingRouting.ts)) no provider is
+asked: none ever showed a move there that the carrier did not. What one told the Add sheet is still read. Their round leaves its turn to Cainiao and the origins below, and
+a parcel that has moved, or that a provider's history serves, keeps its providers.
 A round the provider serving the parcel sat out, in a cooldown or failing on the way, is not
 counted: the providers are asked again once it is free. A round whose history the parcel does not keep, set aside as older beside another provider's history it shows, counts for the provider the parcel shows ([`trackingSync.ts`](../src/server/trackingSync.ts)), so the next check waits its turn rather than asking at once. The carrier is still asked on every check. A carrier that writes its timeline ahead (below) leaves the providers only its script to relay, so they are not asked beside its label. A younger label stands alone, and progress the
 parcel has shown stays (Older or regressing result, under Scenarios).

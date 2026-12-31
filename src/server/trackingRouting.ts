@@ -557,6 +557,16 @@ const NAMING_SPACING_MS = 3 * DAY;
  * any, so asking every provider costs far more lookups than it is worth.
  */
 const LABEL_ROUND: readonly UniversalSource[] = ['17TRACK', 'Ship24'];
+/**
+ * Carriers beside whose label alone no provider is asked: over a month of rounds beside the labels of ten parcels or
+ * more each, none ever showed a move the carrier did not. Their label is the whole truth until their own first scan. The
+ * origins and Cainiao, which follow the leg before the carrier's, keep their turns, and a parcel that has moved, or that
+ * a provider's history serves, keeps its providers. A carrier with fewer parcels stays off this list.
+ */
+const LABEL_SETTLED: ReadonlySet<string> = new Set(['aliexpress', 'allegro-one', 'brt', 'canada-post', 'chronopost', 'correios-br',
+  'ctt-express', 'dpd-pl', 'fedex', 'four-px', 'gofo-fr', 'huahan', 'jadlog', 'jcex', 'jrt', 'js-express', 'la-poste',
+  'lingdong', 'mondial-relay', 'pasarex', 'sameday', 'sengi-express', 'spx-br', 'straightship', 'techlink', 'wanbexpress',
+  'whatsship', 'yanwen', 'yunexpress', 'ywe']);
 const millis =(value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const iso = (value: number): string => new Date(value).toISOString();
 /**
@@ -2952,6 +2962,8 @@ export class TrackingRouter {
     // The providers a round beside a label asks first come before those held back, so a check knows whether they could be
     // asked.
     const everyProvider = [...listed.filter((source) => !labelHeld(source)), ...listed.filter(labelHeld)];
+    const labelSettled = besideLabel && LABEL_SETTLED.has(declared) && !preferred && state.label_rounds?.served === undefined
+      && !PROGRESS_STAGES.has(rereadStage(parcel));
     const ordered = sparse || slowNaming ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
     // When a scheduled check starting from the state this check leaves could first ask anyone, as
     // epoch milliseconds: the carrier asked first, and those detection and discovery point to,
@@ -3086,6 +3098,8 @@ export class TrackingRouter {
           return { result: { ...result, tracking_provider: source }, sourceCarrierId: 'unknown', swissPostReady: null, handoffFallbackErrorType: null };
         }
       }
+      // What a provider told the Add sheet, just above, is read all the same: it costs no lookup.
+      if (labelSettled) return null;
       const reused = this.options.reusedUniversal?.(source, universalNumber, providerPostcode, zone, askedCarrier);
       const tracked = state.preferred_provider === source && state.preferred_number === universalNumber;
       const acquire = async () => {

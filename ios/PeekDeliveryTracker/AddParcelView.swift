@@ -666,7 +666,7 @@ struct AddParcelView: View {
 
             // The list shows the one number left of several.
             if several.isEmpty, parsed.source == .link || parsed.source == .text {
-                Label(CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier), systemImage: "barcode")
+                Label { NumberText(CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier)) } icon: { Image(systemName: "barcode") }
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
                     .accessibilityLabel(localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
@@ -1152,7 +1152,8 @@ struct AddParcelView: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.red)
-                Text(message)
+                // A number refused among several is named.
+                NumberText(message, naming: several.map { CarrierCatalog.format($0.match.trackingNumber, carrier: $0.match.carrier) })
                     .font(.subheadline.weight(.medium))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
@@ -1335,6 +1336,7 @@ struct AddParcelView: View {
             number += piece
         }
         number.font = Font.subheadline.monospaced()
+        number.keepWhole(suggestion)
         return AttributedString(parts.first ?? "") + number + AttributedString(parts.dropFirst().joined())
     }
 

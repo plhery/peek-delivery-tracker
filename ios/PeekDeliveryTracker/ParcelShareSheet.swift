@@ -497,7 +497,7 @@ private struct SharePreviewCard: View {
                             .foregroundStyle(gift ? ExperimentalPalette.lilac : identity.ink)
                     }
                     if !wrapped {
-                        Text(number)
+                        NumberText(number)
                             .font(.system(.caption, design: .monospaced))
                             .padding(.top, 3)
                     }

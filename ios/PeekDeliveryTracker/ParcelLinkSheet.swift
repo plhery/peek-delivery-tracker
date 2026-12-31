@@ -1106,7 +1106,7 @@ private struct SharedParcelNumber: View {
     private func row(title: String, number: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.caption2).foregroundStyle(Brand.secondaryText)
-            Text(number)
+            NumberText(number)
                 .font(.system(.caption, design: .monospaced))
                 .fixedSize(horizontal: false, vertical: true)
         }

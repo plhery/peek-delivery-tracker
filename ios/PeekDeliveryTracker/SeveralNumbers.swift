@@ -149,7 +149,7 @@ private struct SeveralNumberRow: View {
             .frame(width: 27)
             VStack(alignment: .leading, spacing: 1) {
                 Text(name).font(.subheadline.weight(.semibold))
-                Text(printed)
+                NumberText(printed)
                     .font(.caption.monospaced().weight(.medium))
                     .foregroundStyle(Brand.inkSoft)
                 if let settled {

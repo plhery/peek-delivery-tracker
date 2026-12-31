@@ -1050,15 +1050,15 @@ struct ParcelDetailView: View {
             case .container:
                 Text(localizer.text("link.notTracking.container"))
             case .mistyped(let carrier, _, _, let suggestion?):
-                Text(localizer.text("link.notTracking.extraSuggested", [
+                NumberText(localizer.text("link.notTracking.extraSuggested", [
                     "carrier": catalog.info(for: carrier, language: localizer.language).displayName, "number": suggestion,
-                ]))
+                ]), naming: [suggestion])
                 if let trackSuggested {
                     Button {
                         DeliveryAnalytics.shared.action("parcel-track-suggested")
                         trackSuggested(suggestion, label)
                     } label: {
-                        Text(localizer.text("link.notTracking.trackSuggested", ["number": suggestion]))
+                        NumberText(localizer.text("link.notTracking.trackSuggested", ["number": suggestion]), naming: [suggestion])
                             .font(.footnote.weight(.semibold))
                             .frame(minHeight: 44, alignment: .leading)
                             .contentShape(Rectangle())
@@ -1107,7 +1107,7 @@ struct ParcelDetailView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(parcel.trackingNumberLabel(entry, localizer: localizer))
                             .font(.caption2).foregroundStyle(Brand.secondaryText)
-                        Text(CarrierCatalog.format(entry.number, carrier: entry.carrier))
+                        NumberText(CarrierCatalog.format(entry.number, carrier: entry.carrier))
                             .font(.system(.caption, design: .monospaced))
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
@@ -1861,12 +1861,11 @@ struct ChangeCarrierView: View {
             ScrollViewReader { scroller in
             Form {
                 Section {
-                    Text(CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier))
+                    let number = CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier)
+                    NumberText(number)
                         .font(.system(.body, design: .monospaced, weight: .semibold))
                     if askedNow == nil {
-                        Text(localizer.text("detail.changeCarrierDescription", [
-                            "number": CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier),
-                        ]))
+                        NumberText(localizer.text("detail.changeCarrierDescription", ["number": number]), naming: [number])
                         .font(.footnote)
                         .foregroundStyle(Brand.secondaryText)
                     }
@@ -3124,19 +3123,19 @@ struct SameParcelNotice: View {
             // Only a merge needs a clock: its line goes after a week.
             TimelineView(.periodic(from: .now, by: 60)) { context in
                 if parcel.showsMergedLine(at: context.date), let data = parcel.carrierData {
-                    let name = data.mergedLabel?.nonEmpty ?? CarrierCatalog.format(data.mergedTrackingNumber ?? "", carrier: parcel.carrier)
-                    prompt(localizer.text("parcel.mergedWith", ["name": name]), [("app.undo", .undo), ("parcel.mergedDismiss", .dismiss)])
+                    let number = CarrierCatalog.format(data.mergedTrackingNumber ?? "", carrier: parcel.carrier)
+                    prompt(localizer.text("parcel.mergedWith", ["name": data.mergedLabel?.nonEmpty ?? number]), number, [("app.undo", .undo), ("parcel.mergedDismiss", .dismiss)])
                 }
             }
         } else if let suggested, !parcel.isArchived {
-            let name = suggested.label.nonEmpty ?? CarrierCatalog.format(suggested.trackingNumber, carrier: suggested.carrier)
-            prompt(localizer.text("parcel.sameParcelAs", ["name": name]), [("parcel.sameParcelMerge", .merge), ("parcel.sameParcelKeepBoth", .keepBoth)])
+            let number = CarrierCatalog.format(suggested.trackingNumber, carrier: suggested.carrier)
+            prompt(localizer.text("parcel.sameParcelAs", ["name": suggested.label.nonEmpty ?? number]), number, [("parcel.sameParcelMerge", .merge), ("parcel.sameParcelKeepBoth", .keepBoth)])
         }
     }
 
-    private func prompt(_ text: String, _ actions: [(key: String, answer: SameParcelRequestAnswer)]) -> some View {
+    private func prompt(_ text: String, _ number: String, _ actions: [(key: String, answer: SameParcelRequestAnswer)]) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(text).font(.footnote).fixedSize(horizontal: false, vertical: true)
+            NumberText(text, naming: [number]).font(.footnote).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 20) {
                 ForEach(actions, id: \.key) { action in
                     Button { answer(action.answer) } label: {

@@ -777,6 +777,38 @@ struct NoticeBanner: View {
     }
 }
 
+/// A tracking number, or a sentence that names some. One too long for its line breaks without a hyphen: left to itself, a
+/// text puts one inside the number's letters ("DE-MO0000…"), where it reads as part of the number. The characters stay
+/// the number's own, to copy too, and VoiceOver reads them in the text's own language.
+struct NumberText: View {
+    private let words: String
+    private let numbers: [String]
+
+    init(_ number: String) { self.init(number, naming: [number]) }
+
+    init(_ sentence: String, naming numbers: [String]) {
+        words = sentence
+        self.numbers = numbers
+    }
+
+    var body: some View {
+        var text = AttributedString(words)
+        for number in numbers { text.keepWhole(number) }
+        return read(Text(text))
+    }
+
+    /// The view's label, not the text's own, which would be spoken in the number's "language".
+    private func read(_ text: some View) -> some View { text.accessibilityLabel(words) }
+}
+
+extension AttributedString {
+    /// Lets no hyphen into `trackingNumber` where this text names it: in no language ("zxx") it is no word to hyphenate.
+    mutating func keepWhole(_ trackingNumber: String) {
+        guard let range = range(of: trackingNumber) else { return }
+        self[range].languageIdentifier = "zxx"
+    }
+}
+
 /// The longest word of a text, unseen: a layout measures it to tell where the text would break inside a word. A script
 /// written without spaces breaks anywhere.
 struct LongestWord: View {

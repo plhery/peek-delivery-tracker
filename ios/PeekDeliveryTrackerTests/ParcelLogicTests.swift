@@ -6990,6 +6990,42 @@ extension SessionIsolationTests {
         XCTAssertGreaterThan(broken.height, line.height * 2)
     }
 
+    /// A tracking number over several lines is only its own characters: no hyphen comes in between its letters, and
+    /// VoiceOver reads it as it is, in the text's language.
+    @MainActor func testANumberOverSeveralLinesGetsNoHyphen() async throws {
+        let turnBack = try turnOnAccessibility()
+        defer { turnBack() }
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        final class Drawn { var lines: [Int] = [] }
+        for language in [AppLanguage.en, .de] {
+            for number in ["DEMO00000000001", "SHEINDEMO0000000001", "DEMO 0000 0000 0001"] {
+                for (text, words) in [(NumberText(number), number), (NumberText("DHL: \(number)?", naming: [number]), "DHL: \(number)?")] {
+                    let drawn = Drawn()
+                    let host = UIHostingController(rootView: text.font(.system(.caption, design: .monospaced))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                        .frame(width: 200, alignment: .leading)
+                        .environment(\.dynamicTypeSize, .accessibility5)
+                        .environment(\.locale, language.locale)
+                        .onPreferenceChange(Text.LayoutKey.self) { layouts in
+                            MainActor.assumeIsolated { drawn.lines = layouts.flatMap { $0.layout.map { line in line.reduce(0) { $0 + $1.count } } } }
+                        })
+                    let window = UIWindow(windowScene: scene)
+                    window.rootViewController = host
+                    window.isHidden = false
+                    defer { window.isHidden = true }
+                    for _ in 0..<100 where drawn.lines.isEmpty || accessibilityElements(host.view).isEmpty { try await Task.sleep(for: .milliseconds(50)) }
+                    XCTAssertGreaterThan(drawn.lines.count, 1, words)
+                    XCTAssertEqual(drawn.lines.reduce(0, +), words.count, "\(language) \(words): \(drawn.lines)")
+                    let heard = try XCTUnwrap(accessibilityElements(host.view).first?.accessibilityAttributedLabel)
+                    XCTAssertEqual(heard.string, words)
+                    let spoken = heard.attribute(.accessibilitySpeechLanguage, at: words.count / 2, effectiveRange: nil) as? String
+                    XCTAssertEqual(spoken?.hasPrefix(language.locale.language.languageCode?.identifier ?? "-"), true, "\(spoken ?? "none")")
+                }
+            }
+        }
+    }
+
     func testAToastsWordsAreMeasuredWhole() {
         XCTAssertEqual(LongestWord.words("Did it go back to its sender? It did").sorted(), ["Did", "It", "back", "did", "go", "it", "its", "sender?", "to"])
         XCTAssertEqual(LongestWord.words("Baden-Württemberg").sorted(), ["Baden-", "Württemberg"])

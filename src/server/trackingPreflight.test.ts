@@ -63,6 +63,12 @@ it('takes an old delivery in other countries than the reader\'s as no history, f
     expect(await preflightTracking('1234500045', service, undefined, country)).toMatchObject({ trackingFound: true, providers: [{ provider: 'Ship24', outcome: 'history' }] });
   }
   expect(lookup).toHaveBeenCalledOnce();
+  // Ten digits or fewer are given out again within months: three weeks are long ago.
+  lookup.mockResolvedValue({ status: 'delivered', reported_carriers: ['DPD Ireland'], discovered_carrier: 'dpd-ie', destination_country: 'IE',
+    events: [{ time: '2026-09-29T11:12:13Z', location: 'Athlone, IE', description: 'Delivered', stage: 'delivered' }] });
+  expect(await preflightTracking('123400018', service, undefined, 'CA')).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }] });
+  expect(await preflightTracking('123400018', service, undefined, 'IE')).toMatchObject({ trackingFound: true, carrier: 'dpd-ie' });
+  expect(await preflightTracking('12340001812', service, undefined, 'CA')).toMatchObject({ trackingFound: true });
 });
 it('keeps input requirements actionable without opening the provider circuit', async () => {
   vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(new InputRequiredError('Ship24', 'postcode'));

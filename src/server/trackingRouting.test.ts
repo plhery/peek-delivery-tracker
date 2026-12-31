@@ -5123,6 +5123,58 @@ describe('persistent tracking routing', () => {
       expect(elsewhere(delivered(), { country: 'PR' })).toBe(false);
       expect(elsewhere(delivered({ status: 'in_transit', current_stage: 'in_transit', events: delivered().events!.slice(1) }))).toBe(false);
     });
+
+    describe('under ten digits or fewer, which carriers give out again within months', () => {
+      // Nine digits DPD Ireland delivered at home in August, typed in September. The number and clocks are invented.
+      const inIreland = (): CarrierResult => ({ status: 'delivered', current_stage: 'delivered', last_update: '2026-08-14T11:12:13Z',
+        reported_carriers: ['DPD Ireland'], discovered_carrier: 'dpd-ie',
+        events: [{ time: '2026-08-14T11:12:13Z', location: 'Athlone', description: 'Delivered', stage: 'delivered' },
+          { time: '2026-08-13T21:22:23Z', location: 'Dublin', description: 'Sorted', stage: 'in_transit' }] });
+      const short = (country: string, extra: JsonObject = {}) => added(country, { tracking_number: '123400018', ...extra });
+      const answering = (carrier: string, answer: CarrierResult) => {
+        const value = setup();
+        value.direct.mockImplementation(async (_parcel, asked) => {
+          if (asked !== carrier) throw new NotFoundError(asked);
+          return { ...directValue(carrier), result: answer };
+        });
+        return value;
+      };
+
+      it('counts from two weeks before the parcel was added, for a short number alone', () => {
+        const elsewhere = (at: string, number = '1234000181') => deliveredElsewhere(inIreland(), at, number, 'CA');
+        expect(elsewhere('2026-08-29T00:00:00Z')).toBe(true);
+        expect(elsewhere('2026-08-27T00:00:00Z')).toBe(false);
+        expect(elsewhere('2026-08-29T00:00:00Z', '12340001811')).toBe(false);
+        expect(deliveredElsewhere(inIreland(), '2026-08-29T00:00:00Z', '1234000181', 'IE')).toBe(false);
+      });
+
+      it('names no carrier when a provider gives it, for a reader elsewhere alone', async () => {
+        fixedPlan('Ship24');
+        const { router, direct, universal } = answering('dpd-ie', inIreland());
+        universal.mockResolvedValue(inIreland());
+        await expect(router.fetch(short('CA'), false)).rejects.toMatchObject({ routing: { failures: { Ship24: { kind: 'no_history' } } } });
+        expect(direct.mock.calls.map(([, carrier]) => carrier)).not.toContain('dpd-ie');
+        expect(await router.fetch(short('IE'), false)).toMatchObject({ sourceCarrierId: 'dpd-ie', result: { current_stage: 'delivered' } });
+      });
+
+      it('holds for the carrier\'s own answer too, until the reader names that carrier', async () => {
+        fixedPlan();
+        // Ten digits, whose check digit fits DHL Express's.
+        const asked = async (extra: JsonObject = {}) => {
+          const value = answering('dhl-express', { ...inIreland(), reported_carriers: undefined, discovered_carrier: undefined, destination_country: 'IE' });
+          const known = async (carrier: string) => carrier === 'dhl-express'
+            ? { known: true, lastActivityAt: '2026-08-14T11:12:13Z', finished: true } : { known: false };
+          value.recognize.mockImplementation(known);
+          value.recognizeBrowser.mockImplementation(known);
+          const fetched = await value.router.fetch(short('CA', { tracking_number: '1234000180', ...extra }), false).catch((error: unknown) => error);
+          return { fetched, asked: value.direct.mock.calls.map(([, carrier]) => carrier) };
+        };
+        const unfiled = await asked();
+        expect(unfiled.asked).toContain('dhl-express');
+        expect(unfiled.fetched).toBeInstanceOf(RoutingDeferred);
+        expect((await asked({ carrier: 'dhl-express' })).fetched).toMatchObject({ sourceCarrierId: 'dhl-express' });
+      });
+    });
   });
   describe('a universal\'s delivery that names no carrier', () => {
     // The carrier's own scan, a week after the delivery a provider matched the number to.

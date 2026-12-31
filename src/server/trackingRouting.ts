@@ -907,6 +907,11 @@ const OLD_LABEL_GAP = 90 * DAY;
 const OTHER_CARRIER_GAP = 30 * DAY;
 const SHORT_NUMBER_LENGTH = 8;
 const SHORT_NUMBER_GAP = 7 * DAY;
+// Carriers give out bare runs of digits this short again within months, several of them at once (DPD Ireland and TNT
+// nine, DHL Express ten): a delivery two weeks before the parcel was added, all of it in other countries than the
+// reader's, is more likely a stranger's than the reader's own.
+const REUSED_DIGITS_LENGTH = 10;
+const REUSED_DIGITS_GAP = 14 * DAY;
 /**
  * Shipping platforms a shop books other carriers through. A provider can name one beside the
  * parcel's carrier, or in its place, but no catalog entry or adapter of its own could track it.
@@ -1063,21 +1068,24 @@ export function foreignHistory(result: CarrierResult, carrier: string, addedAt: 
   const newest = newestScan([result]);
   return newest > 0 && newest < millis(addedAt) - OTHER_CARRIER_GAP;
 }
+/** Digits alone, few enough for carriers to give them out again within months. */
+const reusedDigits = (number: string) => number.length <= REUSED_DIGITS_LENGTH && /^\d+$/.test(number);
 /**
  * The countries of a history that may be a stranger's: delivered or returned three months before the parcel was added,
- * under digits alone, which several carriers give one parcel each. Those of its scans, where they can be placed, and
- * the one it was going to. None for any other history, nor for one that tells neither where it ended nor where it was
- * going: scans that stop at the sender's border may be the reader's own parcel, whose delivery names no place.
+ * two weeks for ten digits or fewer, under digits alone, which several carriers give one parcel each. Those of its
+ * scans, where they can be placed, and the one it was going to. None for any other history, nor for one that tells
+ * neither where it ended nor where it was going: scans that stop at the sender's border may be the reader's own parcel,
+ * whose delivery names no place. `carrier`: whose own answer it is.
  */
-export function oldDeliveryCountries(result: CarrierResult, addedAt: unknown, number: string): string[] {
+export function oldDeliveryCountries(result: CarrierResult, addedAt: unknown, number: string, carrier: unknown = result.discovered_carrier): string[] {
   if (!/^\d+$/.test(number) || !finished(result)) return [];
   const newest = newestScan([result]);
-  if (!newest || newest >= millis(addedAt) - OLD_LABEL_GAP) return [];
+  if (!newest || newest >= millis(addedAt) - (reusedDigits(number) ? REUSED_DIGITS_GAP : OLD_LABEL_GAP)) return [];
   const destination = typeof result.destination_country === 'string' ? result.destination_country.toUpperCase() : null;
   const at = (event: NonNullable<CarrierResult['events']>[number]) => Date.parse(eventTimestamp(event.time ?? event.local_time) ?? '') || 0;
   const scans = [...result.events ?? []].sort((first, second) => at(first) - at(second));
   const places = placesForEvents(scans.map((event) => event.location), { destinationCountry: destination,
-    carriers: typeof result.discovered_carrier === 'string' ? [result.discovered_carrier] : [] });
+    carriers: typeof carrier === 'string' ? [carrier] : [] });
   if (!destination && !scans.some(({ stage }, index) => (stage === 'delivered' || stage === 'returned') && places[index])) return [];
   return [...new Set([...(destination ? [destination] : []), ...places.flatMap((place) => place ? [place.country] : [])])];
 }
@@ -1086,12 +1094,13 @@ export function endedElsewhere(countries: readonly string[], country: string | n
   return country !== null && countries.length > 0 && !countries.some((touched) => mainland(touched) === mainland(country));
 }
 /**
- * Whether a universal's history for a parcel filed under no carrier is a stranger's old delivery (`oldDeliveryCountries`)
- * that never touched the country of the reader's lookup: FedEx delivered twelve digits in Tennessee a year and a half
- * before a reader in Finland typed them. One that touches it may be the reader's own, looked up again.
+ * Whether a universal's history for a parcel filed under no carrier, or a `carrier`'s own, is a stranger's old delivery
+ * (`oldDeliveryCountries`) that never touched the country of the reader's lookup: FedEx delivered twelve digits in
+ * Tennessee a year and a half before a reader in Finland typed them. One that touches it may be the reader's own, looked
+ * up again.
  */
-export function deliveredElsewhere(result: CarrierResult, addedAt: unknown, number: string, country: string | null): boolean {
-  return country !== null && endedElsewhere(oldDeliveryCountries(result, addedAt, number), country);
+export function deliveredElsewhere(result: CarrierResult, addedAt: unknown, number: string, country: string | null, carrier?: string): boolean {
+  return country !== null && endedElsewhere(oldDeliveryCountries(result, addedAt, number, carrier), country);
 }
 /** A row Peek writes itself (`app:` source), such as "Tracking added". */
 export const ownRow = (row: JsonObject) => String(row.provider_event_id ?? '').startsWith('app:');
@@ -2104,7 +2113,10 @@ export class TrackingRouter {
         if (refusedNumberCode(state.failures[carrier]?.user_error)) delete state.failures[carrier];
         // The carrier's own copy of a reused number's earlier parcel answers without history for
         // this one: it neither confirms the carrier nor serves the parcel, on local clocks either.
-        if (oldLabel(parcel.created_at, value.result, value.earlierResult)
+        // So does its delivery of digits given out again within months, which never touched the reader's country.
+        const notTheirs = candidate && !ownInputs && declared === 'unknown' && reusedDigits(number) && !value.earlierResult
+          && deliveredElsewhere(value.result, parcel.created_at, number, countryHint, carrier);
+        if (notTheirs || oldLabel(parcel.created_at, value.result, value.earlierResult)
           || (candidate && !ownInputs && finishedBeforeLabel(value.result, carrier, provider)) || strangers?.(value.result)) {
           report('foreign_history_rejected', carrier);
           markLookup(carrier, 'older_parcel');

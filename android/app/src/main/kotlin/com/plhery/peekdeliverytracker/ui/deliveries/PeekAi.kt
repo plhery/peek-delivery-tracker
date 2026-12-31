@@ -616,7 +616,7 @@ internal fun PeekAiSheet(
                             CarrierFleetMark(identity, Modifier.padding(bottom = 4.dp))
                             Text(localizer.peekAiHeading(ai, now), color = colors.label, style = type.style(IosTextStyle.Title3, FontWeight.SemiBold).sfLines())
                             Text(
-                                localizer.peekAiCarrierWord(ai, carrier, estimate),
+                                localizer.peekAiCarrierWord(ai, carrier, estimate, now),
                                 color = ink,
                                 style = type.style(IosTextStyle.Footnote, FontWeight.Medium).sfLines(),
                             )

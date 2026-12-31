@@ -199,12 +199,12 @@ class PeekAiTests {
 
     @Test
     fun namesTheCarriersWordUnderItsHeadingAndSaysWhy() {
-        assertEquals("DPD says today", english.peekAiCarrierWord(notToday, "DPD", "Today"))
-        assertEquals("DPD says Fri 27 Nov", english.peekAiCarrierWord(sooner, "DPD", "Fri 27 Nov"))
-        assertEquals("UPS gives no date", english.peekAiCarrierWord(noDate, "UPS", null))
+        assertEquals("DPD says today", english.peekAiCarrierWord(notToday, "DPD", "Today", now))
+        assertEquals("DPD says Fri 27 Nov", english.peekAiCarrierWord(sooner, "DPD", "Fri 27 Nov", now))
+        assertEquals("UPS gives no date", english.peekAiCarrierWord(noDate, "UPS", null, now))
         // Still out late: the carrier set out to deliver it today, though its date is hidden while out for delivery.
         val late = PeekAi(says = PeekAiSays.NotToday, why = PeekAiWhy.LateOut, sure = 0.88, outSince = "2026-11-24T08:12:00+01:00")
-        assertEquals("DPD says today", english.peekAiCarrierWord(late, "DPD", null))
+        assertEquals("DPD says today", english.peekAiCarrierWord(late, "DPD", null, now))
         assertEquals("DPD says today, but it hasn’t gone out for delivery.", english.peekAiWhy(notToday, "DPD", now))
         assertEquals("Out for delivery since 08:12. FedEx names no hour.", english.peekAiWhy(byTime, "FedEx", now))
         assertEquals("UPS gives no date. It reached the delivery depot 2 days ago.", english.peekAiWhy(noDate, "UPS", now))
@@ -296,8 +296,8 @@ class PeekAiTests {
         assertEquals("Maybe after that day", english.peekAiHeading(behind, now))
         assertNull(english.peekAiCardLikely(behind, now))
         // The carrier's word under the heading is the date the page gives, or the day doubted on a copy kept without one.
-        assertEquals("Quickpac says Thu 26 Nov", english.peekAiCarrierWord(label, "Quickpac", null))
-        assertEquals("DPD says tomorrow", english.peekAiCarrierWord(behind, "DPD", "tomorrow"))
+        assertEquals("Quickpac says Thu 26 Nov", english.peekAiCarrierWord(label, "Quickpac", null, now))
+        assertEquals("DPD says tomorrow", english.peekAiCarrierWord(behind, "DPD", "tomorrow", now))
         assertEquals(
             "Quickpac hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.",
             english.peekAiWhy(label, "Quickpac", now),

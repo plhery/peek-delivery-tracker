@@ -296,7 +296,7 @@ extension Localizer {
     /// What the carrier says, under Peek AI's heading in its sheet: "DPD says today", "UPS gives no date". `estimate` is
     /// the carrier's estimate as the card words it. A doubt is on that date, in those words; a copy kept without one
     /// names the day doubted.
-    func peekAiCarrierWord(_ ai: PeekAi, carrier: String, estimate: String?) -> String {
+    func peekAiCarrierWord(_ ai: PeekAi, carrier: String, estimate: String?, now: Date = Date()) -> String {
         switch ai.why {
         case .missedDate: return text("peekAi.carrier.wasDue", ["carrier": carrier])
         case .outForDelivery: return text("peekAi.carrier.noHour", ["carrier": carrier])
@@ -304,7 +304,7 @@ extension Localizer {
         case .noOutForDelivery, .lateOut: return text("peekAi.carrier.saysToday", ["carrier": carrier])
         default:
             if let day = ai.carrierDay, ai.why == .ahead || (ai.says == .later && estimate == nil) {
-                return text("peekAi.carrier.saysDate", ["carrier": carrier, "date": peekAiCalendar(day)])
+                return text("peekAi.carrier.saysDate", ["carrier": carrier, "date": peekAiCalendar(day, now: now)])
             }
             return estimate.map { text("peekAi.carrier.saysDate", ["carrier": carrier, "date": $0]) }
                 ?? text("peekAi.carrier.noDate", ["carrier": carrier])

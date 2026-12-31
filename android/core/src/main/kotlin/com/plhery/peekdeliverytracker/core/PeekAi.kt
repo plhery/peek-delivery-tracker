@@ -294,7 +294,7 @@ fun Localizer.peekAiHeading(ai: PeekAi, now: Instant = AppClock.now()): String {
  * What the carrier says, under Peek AI's heading in its sheet: "DPD says today", "UPS gives no date". `estimate` is the
  * carrier's estimate as the card words it. A parcel still out late is one the carrier set out to deliver today.
  */
-fun Localizer.peekAiCarrierWord(ai: PeekAi, carrier: String, estimate: String?): String {
+fun Localizer.peekAiCarrierWord(ai: PeekAi, carrier: String, estimate: String?, now: Instant = AppClock.now()): String {
     val named = mapOf("carrier" to carrier)
     return when {
         ai.why == PeekAiWhy.MissedDate -> text("peekAi.carrier.wasDue", named)
@@ -302,7 +302,7 @@ fun Localizer.peekAiCarrierWord(ai: PeekAi, carrier: String, estimate: String?):
         ai.why == PeekAiWhy.NoOutForDelivery || ai.why == PeekAiWhy.LateOut -> text("peekAi.carrier.saysToday", named)
         // A doubt is on the date the page gives, in the page's own words; a copy kept without one names the day doubted.
         (ai.why == PeekAiWhy.Ahead || (ai.doubts && estimate == null)) && ai.carrierDay != null ->
-            text("peekAi.carrier.saysDate", named + ("date" to calendar(ai.carrierDay!!)))
+            text("peekAi.carrier.saysDate", named + ("date" to calendar(ai.carrierDay!!, now)))
         estimate != null -> text("peekAi.carrier.saysDate", named + ("date" to estimate))
         else -> text("peekAi.carrier.noDate", named)
     }

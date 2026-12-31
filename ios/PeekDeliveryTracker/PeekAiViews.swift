@@ -235,7 +235,7 @@ struct PeekAiSheet: View {
                     VStack(alignment: .leading, spacing: 3) {
                         CarrierFleetMark(identity: identity).padding(.bottom, 4)
                         Text(localizer.peekAiHeading(ai, now: now)).font(.title3.weight(.semibold))
-                        Text(localizer.peekAiCarrierWord(ai, carrier: carrier, estimate: localizer.parcelDeliveryEstimate(parcel, now: now)))
+                        Text(localizer.peekAiCarrierWord(ai, carrier: carrier, estimate: localizer.parcelDeliveryEstimate(parcel, now: now), now: now))
                             .font(.footnote.weight(.medium))
                             .foregroundStyle(identity.ink)
                     }

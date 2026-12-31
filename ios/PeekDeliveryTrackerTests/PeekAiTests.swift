@@ -204,12 +204,12 @@ final class PeekAiTests: XCTestCase {
     }
 
     func testItNamesTheCarriersWordUnderItsHeadingAndSaysWhy() {
-        XCTAssertEqual(english.peekAiCarrierWord(notToday, carrier: "DPD", estimate: "Today"), "DPD says today")
-        XCTAssertEqual(english.peekAiCarrierWord(sooner, carrier: "DPD", estimate: "Fri 27 Nov"), "DPD says Fri 27 Nov")
-        XCTAssertEqual(english.peekAiCarrierWord(noDate, carrier: "UPS", estimate: nil), "UPS gives no date")
+        XCTAssertEqual(english.peekAiCarrierWord(notToday, carrier: "DPD", estimate: "Today", now: now), "DPD says today")
+        XCTAssertEqual(english.peekAiCarrierWord(sooner, carrier: "DPD", estimate: "Fri 27 Nov", now: now), "DPD says Fri 27 Nov")
+        XCTAssertEqual(english.peekAiCarrierWord(noDate, carrier: "UPS", estimate: nil, now: now), "UPS gives no date")
         // Still out late: the carrier set out to deliver it today.
         let late = PeekAi(says: .notToday, why: .lateOut, sure: 0.9, outSince: "2026-11-24T08:12:00+01:00")
-        XCTAssertEqual(english.peekAiCarrierWord(late, carrier: "DPD", estimate: nil), "DPD says today")
+        XCTAssertEqual(english.peekAiCarrierWord(late, carrier: "DPD", estimate: nil, now: now), "DPD says today")
         XCTAssertEqual(english.peekAiWhy(notToday, carrier: "DPD", now: now), "DPD says today, but it hasn’t gone out for delivery.")
         XCTAssertEqual(english.peekAiWhy(byTime, carrier: "FedEx", now: now), "Out for delivery since 08:12. FedEx names no hour.")
         XCTAssertEqual(english.peekAiWhy(noDate, carrier: "UPS", now: now), "UPS gives no date. It reached the delivery depot 2 days ago.")
@@ -345,8 +345,8 @@ final class PeekAiTests: XCTestCase {
     /// The sheet: the carrier's date in the page's words (the day doubted on a copy without one), why, and how often
     /// such parcels came after it, never how often Peek AI was right.
     func testADoubtsSheetSaysWhatTheCarrierSaysWhyAndHowSure() throws {
-        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: "tomorrow"), "UPS says tomorrow")
-        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: nil), "UPS says Wed 25 Nov")
+        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: "tomorrow", now: now), "UPS says tomorrow")
+        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: nil, now: now), "UPS says Wed 25 Nov")
         XCTAssertEqual(english.peekAiReason(label, carrier: "UPS", now: now),
                        "UPS gave this date before scanning the parcel. Parcels Peek has followed that were given a date this early on often arrived after it.")
         XCTAssertEqual(english.peekAiReason(with(label) { $0.parcelsAbout = .dozens }, carrier: "UPS", now: now),

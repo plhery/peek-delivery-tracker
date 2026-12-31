@@ -1550,6 +1550,7 @@
   "feedback.addNote": "补充说明",
   "feedback.contact.line": "如果配送出现问题，可以直接联系 {{carrier}}。",
   "feedback.contact.reply": "告诉我们哪里不对；如果配送出了问题，请联系 {{carrier}}。",
+  "feedback.other.reply": "如果是包裹本身的问题，请咨询 {{carrier}} 或卖家。",
   "feedback.note": "还有要补充的吗？（可选）",
   "feedback.noteLeft.one": "还可输入 1 个字",
   "feedback.noteLeft.few": "还可输入 {{count}} 个字",

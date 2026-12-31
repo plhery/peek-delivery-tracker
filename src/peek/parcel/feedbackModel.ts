@@ -71,6 +71,14 @@ export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | unde
   };
 }
 
+/**
+ * Who to ask after "Something else", which may be about the parcel rather than about Peek: the same step as for a parcel
+ * not received, or, where that isn't offered, the carrier to contact, else the one the page names.
+ */
+export function askStep(missing: MissingStep | undefined, carrier: string, contact: MissingStep['help'] | null): MissingStep {
+  return missing ?? { page: 'in_transit', carrier: contact?.carrier ?? carrier, ...contact ? { help: contact } : {} };
+}
+
 const QUIET_MS = 24 * 60 * 60 * 1_000;
 /** No scan to ask about: a parcel no carrier was found for, or one not scanned yet. */
 const NO_SCAN = 'none';

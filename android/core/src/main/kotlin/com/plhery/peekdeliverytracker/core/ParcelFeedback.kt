@@ -469,6 +469,15 @@ class ParcelFeedbackModel(
         val stay: Duration get() = if (this is Back) 12.seconds else 4.seconds
     }
 
+    /** What Pip answers a reason given in place with, beside or instead of his thanks alone. */
+    enum class Reply {
+        /** A wrong status or estimate, with a carrier to contact: the reply names it ([contactReply]). */
+        Contact,
+
+        /** "Something else", which may be about the parcel itself: who to ask, under the thanks ([otherReply]). */
+        Other,
+    }
+
     /** The reader's leave for a carrier's own page, and when the app left the screen for it. */
     private data class Visit(val site: String, val left: Instant?)
 
@@ -478,7 +487,7 @@ class ParcelFeedbackModel(
     private val wordState = MutableStateFlow<Word?>(null)
     private val sendingState = MutableStateFlow(false)
     private val reviewDueState = MutableStateFlow(false)
-    private val replyState = MutableStateFlow(false)
+    private val replyState = MutableStateFlow<Reply?>(null)
     private val issueState = MutableStateFlow(false)
 
     val pageFlow: StateFlow<Page?> = pageState.asStateFlow()
@@ -488,8 +497,8 @@ class ParcelFeedbackModel(
     val sendingFlow: StateFlow<Boolean> = sendingState.asStateFlow()
     val reviewDueFlow: StateFlow<Boolean> = reviewDueState.asStateFlow()
 
-    /** Whether Pip's reply names the carrier ([contactReply]), and whether the line in his place may show ([contactLine]). */
-    val replyFlow: StateFlow<Boolean> = replyState.asStateFlow()
+    /** What Pip's reply says ([contactReply], [otherReply]), and whether the line in his place may show ([contactLine]). */
+    val replyFlow: StateFlow<Reply?> = replyState.asStateFlow()
     val issueFlow: StateFlow<Boolean> = issueState.asStateFlow()
 
     var page: Page?
@@ -542,8 +551,8 @@ class ParcelFeedbackModel(
     /** The update the page last showed the line to the carrier on, counted once. */
     private var lineCounted: String? = null
 
-    /** The reason given in place was a wrong status or estimate, with a carrier to contact: Pip's reply names it. */
-    private var reply: Boolean
+    /** What the reason given in place is answered with, where more than the thanks. */
+    private var reply: Reply?
         get() = replyState.value
         set(value) {
             replyState.value = value
@@ -561,7 +570,16 @@ class ParcelFeedbackModel(
      * [Moment.Noted]): the carrier's help page, to contact the carrier about a delivery issue beside the details.
      */
     val contactReply: ParcelTrackingLink?
-        get() = page?.missing?.help?.takeIf { reply && (moment == Moment.Sent || moment == Moment.Noted) }
+        get() = page?.missing?.help?.takeIf { replies(Reply.Contact) }
+
+    /**
+     * Pip's reply to "Something else" given in place, while it stands with its thanks: who to ask about the parcel itself,
+     * the carrier by its help page where it has one, or the seller; the seller alone for steps written in advance.
+     */
+    val otherReply: ParcelFeedbackMissingStep?
+        get() = page?.missing?.takeIf { replies(Reply.Other) }
+
+    private fun replies(with: Reply): Boolean = reply == with && (moment == Moment.Sent || moment == Moment.Noted)
 
     /**
      * Held back after an answer a delivery issue may lie behind: the carrier's help page, said quietly in Pip's place, but
@@ -594,7 +612,7 @@ class ParcelFeedbackModel(
             lineCounted = null
             moment = start(page)
             given = null
-            reply = false
+            reply = null
             issue = moment == Moment.Held && page != null && memory.contactAfter(page.subject, update = page.update)
         } else if (moment == Moment.Held && page != null && !memory.heldBack(page.subject, update = page.update)) {
             moment = Moment.Ask
@@ -697,7 +715,8 @@ class ParcelFeedbackModel(
 
     /**
      * One reason, given in place. A wrong status or estimate may hide a delivery issue: where the carrier has a help page,
-     * Pip's reply names the carrier to contact ([contactReply]), counted as it shows.
+     * Pip's reply names the carrier to contact ([contactReply]), counted as it shows. "Something else" may be about the
+     * parcel itself: his thanks say who to ask ([otherReply]), counted apart where no help page is linked.
      */
     suspend fun pick(reason: ParcelFeedbackReason) {
         val page = page ?: return
@@ -705,8 +724,17 @@ class ParcelFeedbackModel(
         answering {
             val answer = Words(id = UUID.randomUUID(), reasons = setOf(reason), asked = ParcelFeedbackRequestAsked.Page)
             given = answer
-            reply = reason in issueReasons && page.missing?.help != null
-            if (reply) report("parcel-feedback-contact-reply-shown", null)
+            val help = page.missing?.help
+            reply = when {
+                reason in issueReasons && help != null -> Reply.Contact
+                reason == ParcelFeedbackReason.Other && page.missing != null -> Reply.Other
+                else -> null
+            }
+            when (reply) {
+                Reply.Contact -> report("parcel-feedback-contact-reply-shown", null)
+                Reply.Other -> report(if (help != null) "parcel-feedback-other-reply-shown" else "parcel-feedback-other-reply-plain-shown", null)
+                null -> Unit
+            }
             moment = Moment.Sent
             val feedback = ParcelFeedbackRequest.wrong(
                 id = answer.id, reasons = answer.reasons, asked = ParcelFeedbackRequestAsked.Page, language = page.language, app = app,
@@ -748,7 +776,7 @@ class ParcelFeedbackModel(
     fun wrongOnReturn() {
         review.noteBadMoment(at = now())
         word = null
-        reply = false
+        reply = null
         words = Words(id = UUID.randomUUID(), reasons = emptySet(), asked = ParcelFeedbackRequestAsked.Back)
     }
 
@@ -759,6 +787,7 @@ class ParcelFeedbackModel(
         when {
             contactLine != null -> report("parcel-feedback-contact-line", null)
             contactReply != null -> report("parcel-feedback-contact-reply", null)
+            otherReply?.help != null -> report("parcel-feedback-other-reply", null)
         }
     }
 
@@ -840,21 +869,26 @@ class ParcelFeedbackModel(
     /**
      * Puts the question in the state `ParcelFeedbackPreview` names, whatever was answered before (the iPhone's
      * `-sdt.debug.parcelFeedback`): `held` (or `quiet`), `contact` (held with the line to the carrier), `reasons`,
-     * `right`, `sent`, `noted`, `contactSent`, `contactNoted` (Pip's reply naming the carrier), `missing`,
-     * `missingNoted`, `back`, `backSent`, `failed`, `words` or `missingWords`; anything else asks. Debug builds only.
+     * `right`, `sent`, `noted`, `contactSent`, `contactNoted` (Pip's reply naming the carrier), `otherSent`, `otherNoted`
+     * (his reply to "Something else"), `missing`, `missingNoted`, `back`, `backSent`, `failed`, `words` or
+     * `missingWords`; anything else asks. Debug builds only.
      */
     fun preview(variant: String) {
         val page = page ?: return
         val given = Words(id = UUID.randomUUID(), reasons = setOf(ParcelFeedbackReason.Steps), asked = ParcelFeedbackRequestAsked.Page)
         this.given = given
-        reply = variant == "contactSent" || variant == "contactNoted"
+        reply = when (variant) {
+            "contactSent", "contactNoted" -> Reply.Contact
+            "otherSent", "otherNoted" -> Reply.Other
+            else -> null
+        }
         issue = variant == "contact"
         when (variant) {
             "held", "quiet", "contact" -> moment = Moment.Held
             "reasons" -> moment = Moment.Reasons
             "right" -> moment = Moment.Right
-            "sent", "contactSent" -> moment = Moment.Sent
-            "noted", "contactNoted" -> moment = Moment.Noted
+            "sent", "contactSent", "otherSent" -> moment = Moment.Sent
+            "noted", "contactNoted", "otherNoted" -> moment = Moment.Noted
             "missing", "missingNoted", "missingWords" -> {
                 val missing = page.missing ?: return
                 val answer = Words(id = given.id, reasons = emptySet(), asked = ParcelFeedbackRequestAsked.Page, pageSaid = missing.pageSaid)

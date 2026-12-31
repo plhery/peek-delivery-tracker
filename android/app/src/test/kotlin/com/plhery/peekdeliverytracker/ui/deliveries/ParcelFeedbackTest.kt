@@ -1393,6 +1393,44 @@ class ParcelFeedbackTest {
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply-shown"))
     }
 
+    /** "Something else" keeps the thanks and the way to details, and says who to ask about the parcel itself. */
+    @Test
+    fun somethingElseIsAnsweredWithWhoToAskAboutTheParcelItself() {
+        show()
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Other.name)
+        settle()
+        val help = help()
+        val asking = "If it’s about the parcel itself, ask ${help.name} or the seller."
+        assertTrue(shows(FEEDBACK_OTHER_REPLY, "Thanks! I’ll look into it."))
+        assertTrue(shows(FEEDBACK_OTHER_REPLY, asking))
+        assertFalse(exists(FEEDBACK_CONTACT_REPLY))
+        assertTrue(shows(FEEDBACK_ADD_NOTE, "Add details"))
+        assertTrue(shows(FEEDBACK_CONTACT, "Contact ${help.name} support"))
+        assertEquals("Thanks! I’ll look into it. $asking", announced())
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-other-reply-shown"))
+        assertEquals(emptyList<DeliveryAnalytics.Outcome?>(), counted("parcel-feedback-other-reply-plain-shown"))
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-feedback-wrong"))
+
+        tap(FEEDBACK_CONTACT)
+        assertEquals(help.url, shadowOf(compose.activity.application).nextStartedActivity?.dataString)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-other-reply"))
+        assertEquals(emptyList<DeliveryAnalytics.Outcome?>(), counted("parcel-feedback-contact-reply"))
+
+        // The details sent, the thanks, the sentence and the link stay.
+        tap(FEEDBACK_ADD_NOTE)
+        settle()
+        node(FEEDBACK_NOTE).performTextReplacement("The box was wet")
+        tap(FEEDBACK_SEND)
+        settle()
+        assertTrue(shows(FEEDBACK_OTHER_REPLY, asking))
+        assertFalse(exists(FEEDBACK_ADD_NOTE))
+        assertTrue(exists(FEEDBACK_CONTACT))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-other-reply-shown"))
+    }
+
     @Test
     fun missingStepsKeepTheThanksAsBefore() {
         show()

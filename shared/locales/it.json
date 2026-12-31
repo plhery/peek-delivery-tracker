@@ -1550,6 +1550,7 @@
   "feedback.addNote": "Aggiungi dettagli",
   "feedback.contact.line": "In caso di problemi con la consegna, non esitare a contattare {{carrier}}.",
   "feedback.contact.reply": "Dicci cosa non torna, oppure contatta {{carrier}} se c’è un problema con la consegna.",
+  "feedback.other.reply": "Se riguarda il pacco in sé, chiedi a {{carrier}} o al venditore.",
   "feedback.note": "Qualcosa da aggiungere? Facoltativo",
   "feedback.noteLeft.one": "Resta 1 carattere",
   "feedback.noteLeft.few": "Restano {{count}} caratteri",

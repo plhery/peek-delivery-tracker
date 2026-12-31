@@ -8,6 +8,7 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { useSite } from '../../SiteContext';
 import { trackAction } from '../../lib/analytics';
 import {
+  askStep,
   asksOnReturn,
   feedbackReasons,
   heldBack,
@@ -34,7 +35,8 @@ import { Toast } from './Toast';
  * who to ask, in the words that fit what the page says. A wrong status or estimate
  * may hide a delivery issue: Pip's reply names the carrier to contact, and so
  * does a quiet line in his place until the next update, after either answer or
- * "I haven't received it".
+ * "I haven't received it". "Something else" may be about the parcel itself:
+ * under his thanks, Pip says who to ask.
  */
 export interface FeedbackSubject {
   /** A carrier answers for the parcel. Null asks nothing. */
@@ -127,6 +129,8 @@ export interface ParcelFeedbackState {
   contactLine: CarrierContact | null;
   /** Pip's reply to a wrong status or estimate, just given: the carrier to contact beside the details. */
   contactReply: CarrierContact | null;
+  /** Pip's reply to "Something else", just given: who to ask about the parcel itself, under his thanks. */
+  otherReply: MissingStep | null;
   /** "It has arrived" just marked the parcel as delivered: Pip says so, and `undoMark` takes the mark back. */
   arrivedMarked: boolean;
   undoMark(): void;
@@ -172,8 +176,9 @@ export function useParcelFeedback({
   const line = issue && !helpShown && contact ? contact : null;
   const lineShown = start === 'held' && !!line;
   useEffect(() => { if (lineShown) trackAction('parcel-feedback-contact-line-shown'); }, [lineShown, notes, update]);
-  // The reason picked in place was a wrong status or estimate: Pip's reply names the carrier.
-  const [reply, setReply] = useState(false);
+  // What the reason picked in place is answered with beside the thanks: the carrier to contact after a wrong status or
+  // estimate, who to ask after "Something else".
+  const [reply, setReply] = useState<'contact' | 'other' | null>(null);
   // "It has arrived" marked this parcel, whose memory it is, while the parcel stays marked.
   const [markedFor, setMarkedFor] = useState<FeedbackNotes | null>(null);
   const offersMark = !!delivery && !delivery.marked;
@@ -241,7 +246,8 @@ export function useParcelFeedback({
     moment,
     held: moment === 'held',
     contactLine: moment === 'held' ? line : null,
-    contactReply: reply && contact && (moment === 'sent' || moment === 'noted') ? contact : null,
+    contactReply: reply === 'contact' && contact && (moment === 'sent' || moment === 'noted') ? contact : null,
+    otherReply: reply === 'other' && (moment === 'sent' || moment === 'noted') ? askStep(missing, carrier, contact) : null,
     arrivedMarked: markedFor === notes && !!delivery?.marked && (moment === 'sent' || moment === 'noted'),
     undoMark() {
       if (!delivery) return;
@@ -274,8 +280,10 @@ export function useParcelFeedback({
       const id = crypto.randomUUID();
       given.current = { sheet: 'wrong', id, reasons: [reason], asked: 'page' };
       const named = ISSUE_REASONS.includes(reason) && !!contact;
-      setReply(named);
+      setReply(named ? 'contact' : reason === 'other' ? 'other' : null);
       if (named) trackAction('parcel-feedback-contact-reply-shown');
+      // Told apart where no support page is linked: only the other can be followed.
+      if (reason === 'other') trackAction(askStep(missing, carrier, contact).help ? 'parcel-feedback-other-reply-shown' : 'parcel-feedback-other-reply-plain-shown');
       go('sent');
       // The reader has the parcel: the answer marks it as delivered once it is taken.
       const marks = reason === 'arrived' && offersMark ? delivery : null;
@@ -309,7 +317,7 @@ export function useParcelFeedback({
       // The question at the edge of the screen leaves with its buttons: the sheet returns to the standing one.
       place.current?.focus({ preventScroll: true });
       setWord(null);
-      setReply(false);
+      setReply(null);
       setOpen({ sheet: 'wrong', id: crypto.randomUUID(), reasons: [], asked: 'back' });
     },
     async sendWords(reasons, note) {
@@ -372,6 +380,13 @@ function NextStep({ feedback }: { feedback: ParcelFeedbackState }) {
   </>;
 }
 
+/** The carrier's support page, as the page's menu names it; its tap counts as `followed`. */
+function SupportLink({ contact, followed }: { contact: CarrierContact; followed: string }) {
+  const { t } = useI18n();
+  return <a className="peekfb-help" href={contact.href} target="_blank" rel="noopener noreferrer"
+    onClick={() => trackAction(followed)}><span>{t('detail.contactCarrier', { carrier: contact.carrier })}</span><Icon name="arrow" /></a>;
+}
+
 /** Pip's reply to a wrong status or estimate: where Peek may be wrong, a note says; a delivery issue, the carrier. */
 function ContactReply({ feedback, contact }: { feedback: ParcelFeedbackState; contact: CarrierContact }) {
   const { t } = useI18n();
@@ -381,9 +396,26 @@ function ContactReply({ feedback, contact }: { feedback: ParcelFeedbackState; co
       {feedback.moment === 'sent'
         ? <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>
         : <Said>{t('feedback.missing.noted')}</Said>}
-      <a className="peekfb-help" href={contact.href} target="_blank" rel="noopener noreferrer"
-        onClick={() => trackAction('parcel-feedback-contact-reply')}><span>{t('detail.contactCarrier', { carrier: contact.carrier })}</span><Icon name="arrow" /></a>
+      <SupportLink contact={contact} followed="parcel-feedback-contact-reply" />
     </span>
+  </>;
+}
+
+/**
+ * Pip's reply to "Something else": his thanks and the way to a note first, as it may be about Peek; and who to ask,
+ * should it be about the parcel itself: the carrier, by its support page where it has one, or the seller. For steps
+ * their carrier writes in advance, the seller alone.
+ */
+function OtherReply({ feedback, step }: { feedback: ParcelFeedbackState; step: MissingStep }) {
+  const { t } = useI18n();
+  const noting = feedback.moment === 'sent';
+  return <>
+    <Said>{t('feedback.pip.sent')}</Said>
+    <p className="peekfb-next" role="status">{t(step.page === 'written_ahead' ? 'feedback.missing.writtenAhead' : 'feedback.other.reply', { carrier: step.carrier })}</p>
+    {(noting || step.help) && <span className="peekfb-then">
+      {noting && <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>}
+      {step.help && <SupportLink contact={step.help} followed="parcel-feedback-other-reply" />}
+    </span>}
   </>;
 }
 
@@ -488,13 +520,14 @@ export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelF
     </div>;
   }
   return <div ref={stand} className="peekfb">
-    <div className="peekfb-pip" data-moment={moment} data-mood={HAPPY.includes(moment) ? 'happy' : undefined} data-contact={feedback.contactReply ? '' : undefined}>
+    <div className="peekfb-pip" data-moment={moment} data-mood={HAPPY.includes(moment) ? 'happy' : undefined} data-contact={feedback.contactReply || feedback.otherReply ? '' : undefined}>
       <SmallPip />
       <div ref={place} className="peekfb-bubble" tabIndex={-1}>
         <div key={moment} className="peekfb-say" data-moved={moved}>
           {moment === 'right' ? <Said>{t('feedback.pip.right')}</Said>
             : moment === 'missing' || moment === 'missing-noted' ? <NextStep feedback={feedback} />
             : feedback.contactReply ? <ContactReply feedback={feedback} contact={feedback.contactReply} />
+            : feedback.otherReply ? <OtherReply feedback={feedback} step={feedback.otherReply} />
             : feedback.arrivedMarked ? <>
               <Said>{t('feedback.arrivedMarked')}</Said>
               <button type="button" className="peekfb-beside" onClick={feedback.undoMark}>{t('app.undo')}</button>

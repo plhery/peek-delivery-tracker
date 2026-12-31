@@ -1550,6 +1550,7 @@
   "feedback.addNote": "Ajouter des précisions",
   "feedback.contact.line": "N’hésite pas à contacter {{carrier}} en cas de problème de livraison.",
   "feedback.contact.reply": "Dis-nous ce qui est faux, ou contacte {{carrier}} en cas de problème de livraison.",
+  "feedback.other.reply": "Si ça concerne le colis lui-même, demande à {{carrier}} ou au vendeur.",
   "feedback.note": "Quelque chose à ajouter ? Facultatif",
   "feedback.noteLeft.one": "Encore 1 caractère",
   "feedback.noteLeft.few": "Encore {{count}} caractères",

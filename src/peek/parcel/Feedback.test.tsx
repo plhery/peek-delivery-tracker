@@ -432,6 +432,66 @@ describe('the carrier to contact after an answer a delivery issue may lie behind
     expect(shown('parcel-feedback-contact-reply-shown')).toBe(1);
   });
 
+  it('says who to ask under the thanks for something else, with the support page, and counts it shown and followed', async () => {
+    const user = userEvent.setup();
+    const { send, notes } = open({ contact });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Something else' }));
+    const said = () => within(bubble()).getAllByRole('status').map((line) => line.textContent);
+    expect(said()).toEqual(['Thanks! I’ll look into it.', 'If it’s about the parcel itself, ask UPS or the seller.']);
+    // The way to a note first, then the support page.
+    const link = within(bubble()).getByRole('link', { name: 'Contact UPS support' });
+    expect(link).toHaveAttribute('href', contact.href);
+    expect(within(bubble()).getByRole('button', { name: 'Add details' }).compareDocumentPosition(link)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(shown('parcel-feedback-other-reply-shown')).toBe(1);
+    expect(shown('parcel-feedback-contact-reply-shown')).toBe(0);
+    await user.click(link);
+    expect(mocks.track).toHaveBeenLastCalledWith('parcel-feedback-other-reply');
+
+    // The details sent, the thanks, the sentence and the support page stay, counted shown once.
+    await user.click(within(bubble()).getByRole('button', { name: 'Add details' }));
+    const sheet = screen.getByRole('dialog', { name: 'What’s off?' });
+    await user.type(within(sheet).getByLabelText('Anything to add? Optional'), 'The shop sent two boxes.');
+    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(within(bubble()).queryByRole('button', { name: 'Add details' })).toBeNull());
+    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ reasons: ['other'], note: 'The shop sent two boxes.' }));
+    expect(said()).toEqual(['Thanks! I’ll look into it.', 'If it’s about the parcel itself, ask UPS or the seller.']);
+    expect(within(bubble()).getByRole('link', { name: 'Contact UPS support' })).toBeVisible();
+    expect(shown('parcel-feedback-other-reply-shown')).toBe(1);
+    // No line on the next visit: only an answer a delivery issue may lie behind leaves one.
+    expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN });
+  });
+
+  it('says who to ask without a support page too, and sends a reader of steps written in advance to the seller alone', async () => {
+    const user = userEvent.setup();
+    const plain = open({ missing: { page: 'in_transit', carrier: 'UPS' } });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Something else' }));
+    expect(within(bubble()).getByText('If it’s about the parcel itself, ask UPS or the seller.')).toBeVisible();
+    expect(within(bubble()).getByRole('button', { name: 'Add details' })).toBeVisible();
+    expect(within(bubble()).queryByRole('link')).toBeNull();
+    expect([shown('parcel-feedback-other-reply-plain-shown'), shown('parcel-feedback-other-reply-shown')]).toEqual([1, 0]);
+    plain.unmount();
+
+    const written = open({ missing: { page: 'written_ahead', carrier: 'Example Post' } });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Something else' }));
+    expect(within(bubble()).getByText('Example Post writes these steps in advance, so they aren’t real scans. Ask the seller where your parcel is.')).toBeVisible();
+    expect(within(bubble()).queryByText(/^If it’s about/)).toBeNull();
+    written.unmount();
+
+    // An answer that could not be sent takes the reply back.
+    const failed = open({ contact, send: vi.fn(async () => { throw new Error('offline'); }) });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Something else' }));
+    await waitFor(() => expect(within(bubble()).getByText('What’s off?')).toBeVisible());
+    // Another reason then gets the thanks alone.
+    vi.mocked(failed.send).mockResolvedValue(undefined);
+    await user.click(within(bubble()).getByRole('button', { name: 'Missing steps' }));
+    expect(within(bubble()).getByText('Thanks! I’ll look into it.')).toBeVisible();
+    expect(within(bubble()).queryByText(/^If it’s about/)).toBeNull();
+  });
+
   it('says it quietly in Pip’s place on the next visit, without him, until the next update', async () => {
     const user = userEvent.setup();
     const issue = () => memoryNotes({ at: hoursAgo(1), scan: SCAN, contact: true });

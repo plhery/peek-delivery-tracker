@@ -1048,7 +1048,8 @@ final class ParcelFeedbackTests: XCTestCase {
     func testAnswersAreCountedWhereTheyAreGiven() throws {
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
         for action in ["parcel-feedback-right", "parcel-feedback-wrong", "parcel-feedback-carrier", "parcel-feedback-contact-reply-shown",
-                       "parcel-feedback-contact-reply", "parcel-feedback-contact-line-shown", "parcel-feedback-contact-line"] {
+                       "parcel-feedback-contact-reply", "parcel-feedback-contact-line-shown", "parcel-feedback-contact-line",
+                       "parcel-feedback-other-reply-shown", "parcel-feedback-other-reply-plain-shown", "parcel-feedback-other-reply"] {
             XCTAssertTrue(catalog.actions.contains(action), action)
             XCTAssertFalse(catalog.operations.contains { $0.event == action }, "\(action) is counted where it happens")
         }
@@ -1127,6 +1128,64 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(model.moment, .noted)
         XCTAssertEqual(model.contactReply, support, "The sentence and the link stay; the thanks take the details' place")
         XCTAssertEqual(sent.counted, ["parcel-feedback-contact-reply-shown", "parcel-feedback-wrong success"])
+    }
+
+    /// "Something else" may be about the parcel itself: under the thanks, who to ask, with the support page where one is known.
+    func testSomethingElseSaysWhoToAskAboutTheParcelItself() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        let sent = Sent()
+        let model = visit(contactPage(subject), sent, store, clock)
+        model.notQuite()
+        await model.pick(.other)
+
+        XCTAssertEqual(model.moment, .sent)
+        XCTAssertNil(model.contactReply)
+        XCTAssertEqual(model.otherReply?.help, support)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-other-reply-shown", "parcel-feedback-wrong success"])
+
+        // The details sent, it stays, counted once; the question held back on a later visit has no line to the carrier.
+        model.addNote()
+        let taken = await model.sendWords([.other], note: "The box was wet")
+        XCTAssertTrue(taken)
+        XCTAssertEqual(model.moment, .noted)
+        XCTAssertEqual(model.otherReply?.help, support)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-other-reply-shown", "parcel-feedback-wrong success"])
+        XCTAssertNil(visit(contactPage(subject), Sent(), store, clock).contactLine)
+    }
+
+    /// Without a support page the sentence stands alone, counted apart.
+    func testSomethingElseWithoutASupportPageIsCountedApart() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let sent = Sent()
+        let model = visit(contactPage(.parcel(UUID()), contact: false), sent, store, clock)
+        model.notQuite()
+        await model.pick(.other)
+
+        XCTAssertEqual(model.otherReply?.carrier, "DHL")
+        XCTAssertNil(model.otherReply?.help)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-other-reply-plain-shown", "parcel-feedback-wrong success"])
+
+        // Another reason keeps the thanks alone.
+        let steps = visit(contactPage(.parcel(UUID())), Sent(), store, clock)
+        steps.notQuite()
+        await steps.pick(.steps)
+        XCTAssertNil(steps.otherReply)
+    }
+
+    func testStepsWrittenInAdvanceSendToTheSellerAlone() {
+        let localizer = Localizer()
+        let language = localizer.language
+        defer { localizer.language = language }
+        localizer.language = .en
+        let moving = ParcelFeedbackMissingStep(pageSaid: .inTransit, carrier: "DHL", help: support)
+        XCTAssertEqual(localizer.asking(moving), "If it’s about the parcel itself, ask DHL or the seller.")
+        let written = ParcelFeedbackMissingStep(pageSaid: .writtenAhead, carrier: "Techlink", help: nil)
+        XCTAssertEqual(localizer.asking(written), localizer.text(written))
     }
 
     func testAnAnswerThatCouldNotBeSentTakesTheReplyBack() async {

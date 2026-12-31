@@ -47,8 +47,8 @@ import org.robolectric.annotation.GraphicsMode
  * The question under a parcel's page, with the iPhone's bars: Pip asking, offering the reasons, thanking for a "Yes",
  * for a reason with the way to a note, and for a note; the next step for a parcel that hasn't come, with the carrier's
  * claim page on a delivered one; kept quiet on a later visit after a "Yes"; after a wrong status, Pip's reply
- * naming the carrier to contact, with and without a note, and the line to it on a later visit; the words sheet with
- * what was written; the question asked at the page's foot on the way back from the carrier's site, and an answer that
+ * naming the carrier to contact, with and without a note, and the line to it on a later visit; after "Something else",
+ * who to ask about the parcel itself, with and without a note; the words sheet with what was written; the question asked at the page's foot on the way back from the carrier's site, and an answer that
  * couldn't go. Light and dark, and at the largest Android text size, under Reduce Motion so each stands at rest; Pip
  * asking, the reasons and the thanks for a "Yes" also with motion, once their springs, rows and tick have settled where
  * Reduce Motion puts them at once.
@@ -326,6 +326,41 @@ class ParcelFeedbackScreenshotTest {
         show(dark = true)
         wrongStatusWithANote()
         compose.screenshot("parcel_feedback_contact_noted_dark")
+    }
+
+    /** "Something else": the thanks, who to ask about the parcel itself, the way to a note and the carrier's support page. */
+    private fun somethingElse() {
+        tap(FEEDBACK_NOT_QUITE)
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Other.name)
+        check(work().moment == ParcelFeedbackModel.Moment.Sent && work().otherReply != null)
+    }
+
+    @Test
+    fun somethingElseSaysWhoToAsk() {
+        show()
+        somethingElse()
+        compose.screenshot("parcel_feedback_other_reply_light")
+    }
+
+    @Test
+    fun somethingElseSaysWhoToAskInDark() {
+        show(dark = true)
+        somethingElse()
+        compose.screenshot("parcel_feedback_other_reply_dark")
+    }
+
+    /** Its note sent: the thanks, the sentence and the support page stay. */
+    @Test
+    fun somethingElseWithANote() {
+        show()
+        somethingElse()
+        tap(FEEDBACK_ADD_NOTE)
+        doing {
+            noteField.setTextAndPlaceCursorAtEnd("The box came open.")
+            sendWords()
+        }
+        toTheEnd()
+        compose.screenshot("parcel_feedback_other_noted_light")
     }
 
     /** The page opened again after a wrong status: the line to the carrier, alone in Pip's place. */

@@ -42,6 +42,10 @@ fun Localizer.text(step: ParcelFeedbackMissingStep): String = text(
     mapOf("carrier" to step.carrier),
 )
 
+/** Who to ask after "Something else", as Pip's thanks say it: the seller alone about steps their carrier writes in advance. */
+fun Localizer.asking(step: ParcelFeedbackMissingStep): String =
+    if (step.pageSaid == ParcelFeedbackPageSaid.WrittenAhead) text(step) else text("feedback.other.reply", mapOf("carrier" to step.carrier))
+
 /** What a word at the bottom of the page says. */
 fun Localizer.text(word: ParcelFeedbackModel.Word): String = when (word) {
     is ParcelFeedbackModel.Word.Back -> text("feedback.back.question", mapOf("site" to word.site))

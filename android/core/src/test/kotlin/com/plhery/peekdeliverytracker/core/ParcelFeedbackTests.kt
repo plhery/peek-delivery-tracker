@@ -1472,6 +1472,50 @@ class ParcelFeedbackTests {
         assertEquals("parcel-feedback-contact-reply-shown", estimate.counted.first())
     }
 
+    /** "Something else" may be about the parcel itself: under the thanks, who to ask, with the help page where one is known. */
+    @Test
+    fun somethingElseSaysWhoToAskAboutTheParcelItself() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val sent = Sent()
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val model = visit(missingPage(subject), sent, store, clock)
+        model.notQuite()
+        model.pick(ParcelFeedbackReason.Other)
+
+        assertEquals(ParcelFeedbackModel.Moment.Sent, model.moment)
+        assertNull(model.contactReply)
+        assertEquals(help, model.otherReply?.help)
+        assertEquals(listOf("parcel-feedback-other-reply-shown", "parcel-feedback-wrong success"), sent.counted)
+        val step = checkNotNull(model.otherReply)
+        assertEquals("If it’s about the parcel itself, ask DHL or the seller.", Localizer(AppLanguage.En).asking(step))
+        model.contacted()
+        assertEquals("parcel-feedback-other-reply", sent.counted.last())
+
+        // The details sent, it stays, counted once; the question held back on a later visit has no line to the carrier.
+        model.addNote()
+        assertTrue(model.sendWords(setOf(ParcelFeedbackReason.Other), note = "The box was wet"))
+        assertEquals(ParcelFeedbackModel.Moment.Noted, model.moment)
+        assertEquals(help, model.otherReply?.help)
+        assertEquals(1, sent.counted.count { it == "parcel-feedback-other-reply-shown" })
+        assertNull(visit(missingPage(subject), Sent(), store, clock).contactLine)
+    }
+
+    /** Without a help page the sentence stands alone, counted apart; steps written in advance send to the seller alone. */
+    @Test
+    fun somethingElseWithoutAHelpPageIsCountedApart() = runTest {
+        val sent = Sent()
+        val written = ParcelFeedbackMissingStep(ParcelFeedbackPageSaid.WrittenAhead, "Techlink", null)
+        val model = visit(page(ParcelFeedbackSubject.Parcel(UUID.randomUUID())).copy(missing = written), sent, MemoryDefaults(), Clock())
+        model.notQuite()
+        model.pick(ParcelFeedbackReason.Other)
+        assertEquals(written, model.otherReply)
+        val localizer = Localizer(AppLanguage.En)
+        assertEquals(localizer.text(written), localizer.asking(written))
+        model.contacted()
+        assertEquals(listOf("parcel-feedback-other-reply-plain-shown", "parcel-feedback-wrong success"), sent.counted)
+    }
+
     @Test
     fun otherReasonsAndACarrierWithoutAHelpPageKeepTheThanks() = runTest {
         val store = MemoryDefaults()
@@ -1481,6 +1525,7 @@ class ParcelFeedbackTests {
         steps.notQuite()
         steps.pick(ParcelFeedbackReason.Steps)
         assertNull(steps.contactReply)
+        assertNull(steps.otherReply)
         steps.contacted()
         assertEquals(listOf("parcel-feedback-wrong success"), sent.counted)
 

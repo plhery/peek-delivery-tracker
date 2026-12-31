@@ -1550,6 +1550,7 @@
   "feedback.addNote": "Додати подробиці",
   "feedback.contact.line": "Якщо з доставкою виникла проблема, не соромтеся звернутися до {{carrier}}.",
   "feedback.contact.reply": "Розкажіть, у чому помилився Peek, або зверніться до {{carrier}}, якщо виникла проблема з доставкою.",
+  "feedback.other.reply": "Якщо питання про саму посилку, зверніться до {{carrier}} або до продавця.",
   "feedback.note": "Хочете щось додати? Необов’язково",
   "feedback.noteLeft.one": "Залишився {{count}} символ",
   "feedback.noteLeft.few": "Залишилося {{count}} символи",

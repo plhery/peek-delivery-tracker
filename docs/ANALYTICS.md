@@ -314,8 +314,11 @@ are virtual names, never real URLs.
   linked where the carrier has one, counts `parcel-feedback-contact-reply-shown` as Pip's reply to
   a wrong status or estimate shows it and `parcel-feedback-contact-reply` as it is followed, and
   `parcel-feedback-contact-line-shown` and `parcel-feedback-contact-line` for the quiet line in
-  the question's place on a later visit, after either answer or "I haven't received it"; the
-  usage dashboard's "Carrier contact after an answer" panel shows them per week and platform.
+  the question's place on a later visit, after either answer or "I haven't received it". Under
+  Pip's thanks for "Something else", who to ask about the parcel itself counts
+  `parcel-feedback-other-reply-shown` with that page linked and `parcel-feedback-other-reply-plain-shown`
+  for a carrier without one, and `parcel-feedback-other-reply` as the link is followed. The usage
+  dashboard's "Carrier contact after an answer" panel shows them all per week and platform.
 - **Assistants**: the link to Peek Parcel Tracker in ChatGPT's plugin directory (`"event"` on
   a link in `shared/assistant-setups.json`) counts `chatgpt-listing-shown` as it shows (as
   ChatGPT's steps open in Settings, or as it comes into view on the page on connecting an

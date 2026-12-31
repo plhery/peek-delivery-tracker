@@ -100,6 +100,8 @@ struct ParcelFeedbackQuestionView: View {
             case .sent:
                 if let contact = model.contactReply {
                     contactReply(contact)
+                } else if let step = model.otherReply {
+                    otherReply(step)
                 } else if model.markedArrival {
                     // "It has arrived" marked the parcel: the thanks says so, and Undo takes the mark back.
                     beside {
@@ -115,7 +117,13 @@ struct ParcelFeedbackQuestionView: View {
                     }
                 }
             case .noted:
-                if let contact = model.contactReply { contactReply(contact) } else { said("feedback.pip.sent") }
+                if let contact = model.contactReply {
+                    contactReply(contact)
+                } else if let step = model.otherReply {
+                    otherReply(step)
+                } else {
+                    said("feedback.pip.sent")
+                }
             case .missing, .missingNoted:
                 nextStep
             case .reasons:
@@ -231,6 +239,28 @@ struct ParcelFeedbackQuestionView: View {
         }
         .padding(.top, 6)
         .padding(.trailing, 6)
+    }
+
+    /// Pip's reply to "Something else" given in place, which may be about Peek or about the parcel itself: his thanks
+    /// first, then who to ask about the parcel. Under them, 16 apart where they fit, the way to add details until they
+    /// went, and the carrier's support page where it has one, as the menu names it.
+    private func otherReply(_ step: ParcelFeedbackMissingStep) -> some View {
+        let more = model.moment == .sent || step.help != nil
+        return VStack(alignment: .leading, spacing: 2) {
+            said("feedback.pip.sent")
+            Text(localizer.asking(step))
+                .font(.footnote)
+                .foregroundStyle(Brand.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            if more {
+                PillFlow(spacing: 16, lineSpacing: 0) {
+                    if model.moment == .sent { addNote }
+                    if let help = step.help { helpLink(help, key: "detail.contactCarrier", action: "parcel-feedback-other-reply") }
+                }
+            }
+        }
+        .padding(.trailing, 6)
+        .padding(.bottom, more ? 0 : 6)
     }
 
     /// The carrier's help page, or another of its pages: its words in caption semibold, in the ink and underlined in it
@@ -558,6 +588,9 @@ private struct ParcelFeedbackOverlays: ViewModifier {
                 if moment == .sent, let contact = model.contactReply {
                     // Pip's reply names the carrier to contact.
                     AccessibilityNotification.Announcement(localizer.text("feedback.contact.reply", ["carrier": contact.name])).post()
+                } else if moment == .sent, let step = model.otherReply {
+                    // His thanks, and who to ask about the parcel itself.
+                    AccessibilityNotification.Announcement(localizer.text("feedback.pip.sent") + " " + localizer.asking(step)).post()
                 } else if let thanks = model.contactReply != nil ? "feedback.missing.noted" : thanks(moment) {
                     AccessibilityNotification.Announcement(localizer.text(thanks)).post()
                 }
@@ -890,5 +923,10 @@ extension Localizer {
         case .inTransit: "feedback.missing.inTransit"
         }
         return text(key, ["carrier": step.carrier])
+    }
+
+    /// Who to ask after "Something else", as Pip's thanks say it: the seller alone about steps their carrier writes in advance.
+    func asking(_ step: ParcelFeedbackMissingStep) -> String {
+        step.pageSaid == .writtenAhead ? text(step) : text("feedback.other.reply", ["carrier": step.carrier])
     }
 }

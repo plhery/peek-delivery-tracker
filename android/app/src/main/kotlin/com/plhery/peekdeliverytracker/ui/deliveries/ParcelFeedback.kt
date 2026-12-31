@@ -123,6 +123,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
+import com.plhery.peekdeliverytracker.core.ParcelFeedbackMissingStep
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Moment
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Word
@@ -133,6 +134,7 @@ import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestAsked
+import com.plhery.peekdeliverytracker.core.asking
 import com.plhery.peekdeliverytracker.core.labelKey
 import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.core.text
@@ -279,6 +281,10 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
     var contactReply: ParcelTrackingLink? by mutableStateOf(null)
         private set
 
+    /** Pip's reply to "Something else", who to ask about the parcel itself ([ParcelFeedbackModel.otherReply]). */
+    var otherReply: ParcelFeedbackMissingStep? by mutableStateOf(null)
+        private set
+
     /** The line to the carrier in Pip's place while the question is held back ([ParcelFeedbackModel.contactLine]). */
     var contactLine: ParcelTrackingLink? by mutableStateOf(null)
         private set
@@ -360,6 +366,7 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         this.words = words
         page = model.page
         contactReply = model.contactReply
+        otherReply = model.otherReply
         contactLine = model.contactLine
         moment = model.moment
         word = model.word
@@ -645,8 +652,10 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                 Moment.Right -> Said(localizer.text("feedback.pip.right"))
                 Moment.Sent, Moment.Noted -> {
                     val reply = work.contactReply
+                    val other = work.otherReply
                     when {
                         reply != null -> ContactReply(work, moment, reply)
+                        other != null -> OtherReply(work, moment, other)
                         // The answer that marked the parcel says so, with its Undo before the way to add a note.
                         moment == Moment.Sent && work.marked != null -> Beside({ Said(localizer.text("feedback.arrivedMarked")) }) {
                             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -927,6 +936,28 @@ private fun ContactReply(work: ParcelFeedbackWork, moment: Moment, link: ParcelT
         FeedbackFlow(across = 16.dp, between = 0.dp) {
             if (moment == Moment.Sent) AddNote(work::addNote) else Said(localizer.text("feedback.missing.noted"))
             HelpLink(localizer.text("detail.contactCarrier", mapOf("carrier" to link.name)), link.url, work::contacted, FEEDBACK_CONTACT)
+        }
+    }
+}
+
+/**
+ * `otherReply`: Pip's reply to "Something else" given in place, which may be about Peek or about the parcel itself: his
+ * thanks first, then who to ask about the parcel, in footnote in the ink; under them, 16 apart where they fit, the way to
+ * add a note until one went, and the carrier's help page ([HelpLink]) where it has one, as the page's menu opens it.
+ */
+@Composable
+private fun OtherReply(work: ParcelFeedbackWork, moment: Moment, step: ParcelFeedbackMissingStep) {
+    val localizer = LocalLocalizer.current
+    val help = step.help
+    val more = moment == Moment.Sent || help != null
+    Column(Modifier.padding(end = 6.dp, bottom = if (more) 0.dp else 6.dp).testTag(FEEDBACK_OTHER_REPLY), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Said(localizer.text("feedback.pip.sent"))
+        Text(localizer.asking(step), color = PeekTheme.colors.ink, style = PeekTheme.type.footnote.sfLines())
+        if (more) {
+            FeedbackFlow(across = 16.dp, between = 0.dp) {
+                if (moment == Moment.Sent) AddNote(work::addNote)
+                if (help != null) HelpLink(localizer.text("detail.contactCarrier", mapOf("carrier" to help.name)), help.url, work::contacted, FEEDBACK_CONTACT)
+            }
         }
     }
 }
@@ -1290,11 +1321,14 @@ private fun FeedbackNews(work: ParcelFeedbackWork, announce: (String) -> Unit) {
         snapshotFlow { work.moment }.drop(1).collect { moment ->
             // An answer given on the way back is said by its own word.
             if (work.word != null) return@collect
-            // Pip's reply naming the carrier says its own words, and the thanks once the note went.
+            // Pip's reply naming the carrier says its own words, and the thanks once the note went; the one to "Something
+            // else", its thanks and who to ask.
             val reply = work.contactReply
+            val other = work.otherReply
             when {
                 reply != null && moment == Moment.Sent -> say(localizer.text("feedback.contact.reply", mapOf("carrier" to reply.name)))
                 reply != null && moment == Moment.Noted -> say(localizer.text("feedback.missing.noted"))
+                other != null && moment == Moment.Sent -> say(localizer.text("feedback.pip.sent") + " " + localizer.asking(other))
                 else -> moment.thanksKey?.let { say(localizer.text(it)) }
             }
             if (moment == Moment.Missing) work.page?.missing?.let { say(localizer.text(it)) }
@@ -1680,6 +1714,7 @@ const val FEEDBACK_NEXT_STEP = "parcelFeedback.nextStep"
 const val FEEDBACK_HELP = "parcelFeedback.help"
 const val FEEDBACK_CLAIM = "parcelFeedback.claim"
 const val FEEDBACK_CONTACT_REPLY = "parcelFeedback.contactReply"
+const val FEEDBACK_OTHER_REPLY = "parcelFeedback.otherReply"
 const val FEEDBACK_CONTACT = "parcelFeedback.contact"
 const val FEEDBACK_CONTACT_LINE = "parcelFeedback.contactLine"
 private const val CONTACT_ARROW = "parcelFeedback.contactArrow"

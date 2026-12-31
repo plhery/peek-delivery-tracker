@@ -57,7 +57,7 @@ import { LIST_REFRESH_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED
 import { askedProviders, providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, placesNewestScanOnly, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, type SharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, barePlacedRows, placelessScans, placesNewestScanOnly, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, type SharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -6002,7 +6002,9 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
   };
   // Before every rule that takes a scan without its place for a new reading of its row, at a carrier that places its
   // newest scan alone: its older scans are bare in each answer. At any other, after them all.
-  keepPlaces(policyCarriers.filter(placesNewestScanOnly));
+  const newestOnly = policyCarriers.filter(placesNewestScanOnly);
+  keepPlaces(newestOnly);
+  for (const id of newestOnly.length ? barePlacedRows(events, stored, newestOnly) : []) placeless.set(id, id);
   const kept = new Set(placeless.values());
   const scans = kept.size ? events.filter((event) => !placeless.has(String(event.provider_event_id))) : events;
   const rows = kept.size ? stored.filter((row) => !kept.has(String(row.provider_event_id))) : stored;

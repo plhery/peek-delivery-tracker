@@ -2955,16 +2955,19 @@ describe('TrackingSyncService', () => {
       const told = (...events: ReturnType<typeof scan>[]): CarrierResult =>
         ({ status: 'in_transit', current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events });
       const sorted = '1T11:40:00', round = '2T08:10:00';
-      const places = async (placesNewestScanOnly: boolean) => {
+      const places = async (placesNewestScanOnly: boolean, bareFirst = false) => {
         vi.spyOn(scraperApp, 'sameInstantIdentityPolicy').mockReturnValue({ sourceCarrierId: 'poste-italiane', storedSources: ['poste-italiane'],
           requireProviderCode: true, placesNewestScanOnly, matches: (scan, row) => !row.location || Boolean(scan.location) } as scraperApp.SameInstantIdentityPolicy);
         const check = parcel();
-        await check('2026-10-01T10:00:00Z', told(scan(sorted, 'P04', 'in_transit', 'EXAMPLE TOWN, ES')));
+        // Read without its town at first, as before the release that reads it.
+        if (bareFirst) await check('2026-10-01T09:50:00Z', told(scan(sorted, 'P04', 'in_transit')));
+        await check('2026-10-01T11:00:00Z', told(scan(sorted, 'P04', 'in_transit', 'EXAMPLE TOWN, ES')));
         await check('2026-10-02T10:10:00Z', told(scan(round, 'R02', 'out_for_delivery', 'SAMPLE TOWN, ES'), scan(sorted, 'P04', 'in_transit')));
         return (await check('2026-10-03T10:20:00Z', told(scan('3T09:00:00', 'P04', 'in_transit'), scan(round, 'R02', 'out_for_delivery'),
           scan(sorted, 'P04', 'in_transit')))).locations;
       };
       expect(await places(true)).toEqual(['EXAMPLE TOWN, ES', 'SAMPLE TOWN, ES', '']);
+      expect(await places(true, true)).toEqual(['EXAMPLE TOWN, ES', 'SAMPLE TOWN, ES', '']);
       // Any other carrier's bare scan is a new reading of it: a release that finds a place was wrong drops it.
       expect(await places(false)).toEqual(['', '', '']);
     });

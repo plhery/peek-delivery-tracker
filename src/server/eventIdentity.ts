@@ -523,6 +523,16 @@ export function placesNewestScanOnly(carrier: string): boolean {
   return (policy as { placesNewestScanOnly?: unknown } | null)?.placesNewestScanOnly === true;
 }
 
+/**
+ * The scans of `sources` listed without a place under the identity of a row that has one in their stage: the row was
+ * first stored bare and got its place from a later answer, while the scan was still the newest.
+ */
+export function barePlacedRows(events: readonly JsonObject[], stored: readonly JsonObject[], sources: readonly string[]): string[] {
+  const placed = new Map(stored.filter((row) => placeOf(row) !== '').map((row) => [identity(row), stageOf(row)]));
+  return events.filter((scan) => sources.includes(sourceOf(identity(scan))) && placeOf(scan) === '' && placed.get(identity(scan)) === stageOf(scan))
+    .map(identity);
+}
+
 /** Two instants less than a minute apart. */
 function withinMinute(scan: JsonObject, row: JsonObject): boolean {
   const [shown, saved] = [instantOf(scan), instantOf(row)];

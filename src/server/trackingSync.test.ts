@@ -15821,7 +15821,7 @@ describe('the pickup point a parcel was collected from', () => {
       checks.push(saved);
     }
     const point = (index: number) => (checks.at(index)!.carrier_data as JsonObject).pickup_point;
-    return { checks, point, adapter };
+    return { checks, point, adapter, rows: [...store.rows.values()] };
   }
 
   it('keeps the point once the carrier stops naming it, through notices and later checks', async () => {
@@ -15915,6 +15915,43 @@ describe('the pickup point a parcel was collected from', () => {
       answer('delivered', [arrived, waiting, moved, collected]),
       answer('delivered', [arrived, waiting, moved, collected], { pickup_point: POINT }));
     expect([point(1), point(2), point(3)]).toEqual([OTHER, OTHER, POINT]);
+  });
+
+  it('takes the newest point of a parcel on its way to one, and none once the carrier names none', async () => {
+    const redirected = scan('2026-10-02T09:00:00Z', 'in_transit', 'Sent to another pickup point');
+    const { checks, point } = await follow({ id: 'on-its-way', carrier: 'la-poste' },
+      answer('in_transit', [arrived], { pickup_point: POINT }),
+      answer('in_transit', [arrived, redirected], { pickup_point: OTHER }),
+      answer('ready_for_pickup', [arrived, redirected, waiting], { pickup_point: OTHER }),
+      answer('delivered', [arrived, redirected, waiting, collected]));
+    expect(checks.map((check) => check.current_stage)).toEqual(['in_transit', 'in_transit', 'ready_for_pickup', 'delivered']);
+    expect([point(0), point(1), point(2), point(3)]).toEqual([POINT, OTHER, OTHER, OTHER]);
+
+    // Sent to the door since, on its way back, or answered for by a provider, which names none.
+    for (const [stage, extra] of [['in_transit', {}], ['out_for_delivery', {}], ['returned', {}], ['in_transit', { tracking_provider: 'Ship24' }]] as const) {
+      const unnamed = await follow({ id: `unnamed-${stage}`, carrier: 'la-poste' },
+        answer('in_transit', [arrived], { pickup_point: POINT }),
+        answer(stage, [arrived, scan('2026-10-03T09:00:00Z', stage, 'Changed')], extra));
+      expect(unnamed.point(0)).toBe(POINT);
+      expect(unnamed.point(1)).toBeUndefined();
+    }
+  });
+
+  it('saves the same scans and the same last day whether or not the point is named before the parcel waits there', async () => {
+    const out = scan('2026-10-02T09:00:00Z', 'out_for_delivery', 'Out for delivery');
+    const deadline = { pickup_deadline: '2026-10-16' };
+    const told = (early: JsonObject) => follow({ id: 'early', carrier: 'la-poste' },
+      answer('in_transit', [arrived], early),
+      answer('out_for_delivery', [arrived, out], early),
+      answer('ready_for_pickup', [arrived, out, waiting], { pickup_point: POINT, ...deadline }));
+    // A last day given too early says nothing either: the parcel's reader is told of one once it waits.
+    const [named, unnamed] = [await told({ pickup_point: POINT, ...deadline }), await told({})];
+    expect(named.point(0)).toBe(POINT);
+    expect(named.point(1)).toBe(POINT);
+    expect(named.checks.map((check) => (check.carrier_data as JsonObject).collect_by)).toEqual([undefined, undefined, '2026-10-16']);
+    // Notifications are made of the scans stored: the same ones, and so the same "ready to collect", once.
+    expect(named.rows).toEqual(unnamed.rows);
+    expect(named.rows.map((row) => row.stage)).toEqual(['in_transit', 'out_for_delivery', 'ready_for_pickup']);
   });
 
   it('keeps the address when the carrier later gives only the name of the same point', async () => {

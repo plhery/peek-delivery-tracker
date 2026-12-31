@@ -133,11 +133,11 @@ describe('what a notification says of it', () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
   /** What an account's browser is told of the newest scan, as its stored rows read. */
-  async function told(scans: Told, carrier: string, { locale = 'en', ...fields }: JsonObject = {}): Promise<JsonObject> {
+  async function told(scans: Told, carrier: string, { locale = 'en', point = null, ...fields }: JsonObject = {}): Promise<JsonObject> {
     vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['p1', scans.map((row, index) => {
       const stored = scan(row, index, carrier);
       return { id: `s${index}`, stage: row[0], occurredAt: at(row[2]), description: row[1], source: carrier, parcelCarrier: carrier,
-        ...saysToPoint(stored, carrier, null) ? { toPoint: true } : {} };
+        ...saysToPoint(stored, carrier, point) ? { toPoint: true } : {} };
     }).reverse()]]));
     vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['p1', at(scans.at(-1)![2])]]));
     const [stage, , hoursAgo] = scans.at(-1)!;
@@ -155,6 +155,20 @@ describe('what a notification says of it', () => {
     const words = messagesFor(locale) as Record<string, string>;
     expect(await told(round(RB, { code: 'RB' }), 'chronopost', { locale })).toMatchObject({ title: words['stage.to_pickup_point'] });
     expect(await told(round('Colis en cours de livraison', { code: 'TA' }), 'chronopost', { locale })).toMatchObject({ title: words['stage.out_for_delivery'] });
+  });
+
+  it('is the same before the parcel waits at its point and once it does, whether or not its carrier names the point ahead', async () => {
+    const point = 'Example Kiosk\nExample Street 1, 9999 Sampleville';
+    const days = vi.spyOn(client, 'lastDaysToCollect').mockResolvedValue(new Map([['p1', '2026-12-24']]));
+    for (const stage of ['in_transit', 'failed_attempt', 'ready_for_pickup'] as const) {
+      const way: Told = [...depot, [stage, 'A step', 2]];
+      const plain = await told(way, 'mondial-relay');
+      expect(await told(way, 'mondial-relay', { point })).toEqual(plain);
+      expect(JSON.stringify(plain)).not.toContain('Example');
+      // The last day to collect is told, and read, once the parcel waits.
+      expect(String(plain.body).includes('collect by Thu 24 Dec')).toBe(stage === 'ready_for_pickup');
+    }
+    expect(days).toHaveBeenCalledTimes(2);
   });
 
   it('keeps what it says of a round, and tells a gift\'s reader of none', async () => {

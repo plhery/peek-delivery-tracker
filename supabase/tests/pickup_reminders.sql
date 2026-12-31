@@ -21,7 +21,10 @@ insert into public.packages (id, user_id, tracking_number, carrier, label, curre
     jsonb_build_object('collect_by', to_char((now() at time zone 'UTC') + interval '5 days', 'YYYY-MM-DD')), false),
   ('43200000-0000-4000-8000-000000000016', '43200000-0000-4000-8000-000000000001', 'REMINDERTEST6', 'dhl', 'No such day', 'ready_for_pickup',
     '{"collect_by": "2026-02-31"}', false),
-  ('43200000-0000-4000-8000-000000000017', '43200000-0000-4000-8000-000000000004', 'REMINDERTEST4', 'dhl', '', 'in_transit', '{}', false);
+  ('43200000-0000-4000-8000-000000000017', '43200000-0000-4000-8000-000000000004', 'REMINDERTEST4', 'dhl', '', 'in_transit', '{}', false),
+  -- On its way to the point its carrier already names: nobody is reminded of it before it waits there.
+  ('43200000-0000-4000-8000-000000000019', '43200000-0000-4000-8000-000000000001', 'REMINDERTEST7', 'dhl', 'On its way', 'out_for_delivery',
+    jsonb_build_object('collect_by', to_char((now() at time zone 'UTC') + interval '1 day', 'YYYY-MM-DD'), 'pickup_point', E'Example Kiosk\n1 Example Street'), false);
 insert into public.push_subscriptions (id, user_id, endpoint, p256dh, auth, locale) values
   ('43200000-0000-4000-8000-000000000021', '43200000-0000-4000-8000-000000000001', 'https://fcm.googleapis.com/fcm/send/reminder-1', 'public-key', 'auth-secret', 'fr'),
   ('43200000-0000-4000-8000-000000000022', '43200000-0000-4000-8000-000000000004', 'https://fcm.googleapis.com/fcm/send/reminder-4', 'public-key', 'auth-secret', 'en');

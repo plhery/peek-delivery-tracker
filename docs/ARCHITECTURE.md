@@ -2039,7 +2039,9 @@ number, which no carrier tracks.
 - **Import charges** link the page to pay them (`payment_url`) while they are owed, on the carrier's
   own site alone (`src/lib/importCharges.ts`). The page names the parcel's number: a link that hides
   the number leaves it out.
-- **A pickup point** is named by most carriers only while the parcel waits there. It stays while a
+- **A pickup point** is named by most carriers only while the parcel waits there, by some from the day they know where
+  the parcel goes. Until it waits, the page shows the one the newest answer names, or none, and nothing else changes: no
+  notification, no last day to collect it. At the point it stays while a
   universal provider answers for that carrier, until a scan has the parcel leave the point or wait in another place. A
   delivered parcel keeps the point it was collected from once the carrier stops naming it,
   so the apps and its links still say where: its last movement before the delivery made

@@ -6321,12 +6321,21 @@ final class SessionIsolationTests: XCTestCase {
         server.start()
         await relaunched.bootstrap()
         let store = quietStore(relaunched, transport)
+        // The app asks for its catalog once the list is read, or could not be.
+        var opened: [Int] = []
+        let third = expectation(description: "Both returns' lists are read")
+        let offlineToo = expectation(description: "A list that can't be read is over too")
+        store.listOpened = {
+            opened.append(store.parcels.count)
+            if opened.count == 3 { third.fulfill() } else if opened.count == 4 { offlineToo.fulfill() }
+        }
         store.setActive(true)
         await store.start()
         XCTAssertEqual(store.parcels.count, 1)
         XCTAssertFalse(store.loading)
         try await Task.sleep(for: .milliseconds(500))
         XCTAssertEqual(server.tagsAsked.count, 1)
+        XCTAssertEqual(opened, [1])
 
         store.setActive(false)
         store.setActive(true)
@@ -6336,6 +6345,12 @@ final class SessionIsolationTests: XCTestCase {
         store.setActive(true)
         await waitUntil { server.tagsAsked.count == 3 }
         XCTAssertEqual(server.tagsAsked.count, 3)
+        await fulfillment(of: [third], timeout: 30)
+        offline()
+        store.setActive(false)
+        store.setActive(true)
+        await fulfillment(of: [offlineToo], timeout: 30)
+        XCTAssertEqual(opened, [1, 1, 1, 1])
     }
 
     /// Someone else signs in while the last one's opening read is on its way: the list is asked for again, for them, and

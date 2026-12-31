@@ -1913,6 +1913,37 @@ class SessionIsolationTests {
     }
 
     /**
+     * The app asks for its catalog once the list is read, as it opens and as it comes back, and also when the list could
+     * not be read; the polls in between say nothing.
+     */
+    @Test
+    fun theListsOpeningReadSaysWhenItIsOver() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        var opened = 0
+        store.listOpened = { opened += 1 }
+        val server = ListServer(listOf(parcel())).also { it.answers = CompletableDeferred() }
+        server.serve(transport)
+        store.setActive(true)
+        val launch = async { store.start() }
+        runCurrent()
+        assertEquals(0, opened)
+        server.answers.complete(Unit)
+        launch.await()
+        assertEquals(1, opened)
+        store.load()
+        assertEquals(1, opened)
+
+        transport.handler = { throw IOException("Offline") }
+        store.setActive(false)
+        store.setActive(true)
+        runCurrent()
+        assertEquals(2, opened)
+    }
+
+    /**
      * The launch and the app coming to the front both ask for the list, at about the same moment: one request serves
      * both. A return asks again, whatever became of a request on its way as the app left.
      */

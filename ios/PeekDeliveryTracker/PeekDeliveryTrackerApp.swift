@@ -232,9 +232,8 @@ struct RootView: View {
             }
         }
         .task {
-            if await carrierCatalog.refresh(from: AppConfiguration.current.apiBaseURL) == .updated {
-                parcels.refreshDeliverySurfaces()
-            }
+            parcels.listOpened = { Task { await refreshCatalog() } }
+            await refreshCatalog(after: .seconds(5))
         }
         // Another server is asked again what it offers, and so is the build's own where it isn't Peek's; the answer
         // counts from the next launch.
@@ -263,14 +262,15 @@ struct RootView: View {
             links.setOnScreen(phase != .background)
             if phase != .active { invitation.clearPreview() }
             guard phase == .active else { return }
-            Task {
-                if await carrierCatalog.refresh(
-                    from: AppConfiguration.current.apiBaseURL
-                ) == .updated {
-                    parcels.refreshDeliverySurfaces()
-                }
-            }
+            Task { await refreshCatalog(after: .seconds(5)) }
         }
+    }
+
+    /// Asks for a newer catalog: once the list is read (`listOpened`), as both come on one line and the catalog is far the
+    /// larger, or after `wait` where there is no list to read or it takes its time. The catalog skips the second ask.
+    private func refreshCatalog(after wait: Duration = .zero) async {
+        guard (try? await Task.sleep(for: wait)) != nil else { return }
+        if await carrierCatalog.refresh(from: AppConfiguration.current.apiBaseURL) == .updated { parcels.refreshDeliverySurfaces() }
     }
 
     private var routedContent: some View {

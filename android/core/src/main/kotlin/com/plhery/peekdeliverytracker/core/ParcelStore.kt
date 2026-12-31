@@ -607,6 +607,9 @@ class ParcelStore(
     private class OpeningRead(val generation: UUID, val revision: Int, val began: Instant, val read: Job)
     private var openingRead: OpeningRead? = null
 
+    /** The list was read as the app opened or came back, or could not be: what can wait for it has the line now. */
+    var listOpened: () -> Unit = {}
+
     /**
      * Whether the claim of the parcels kept on this phone had no answer ([claimDeviceParcels]): it goes again once the
      * list has been read ([bringTheRest]).
@@ -988,6 +991,7 @@ class ParcelStore(
             val read = scope.launch(start = CoroutineStart.LAZY) {
                 if (isGuest) loadDeviceParcels() else loadAccountParcels(showSpinner)
                 if (openingRead?.read === coroutineContext[Job]) openingRead = null
+                listOpened()
             }
             openingRead = OpeningRead(session.generation, mutationRevision, now(), read)
             read.start()

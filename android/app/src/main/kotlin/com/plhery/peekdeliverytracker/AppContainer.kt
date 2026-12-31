@@ -127,11 +127,14 @@ import com.plhery.peekdeliverytracker.widget.DeliveryWidgetUpdates
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
 import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
 import java.util.UUID
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -673,7 +676,8 @@ class AppContainer(
                 if (state is AuthenticationState.SignedIn) shopGuest.handOver(state.user.id, shopConnections, shopImports)
             }
         }
-        scope.launch { refreshCatalog() }
+        parcels.listOpened = { scope.launch { refreshCatalog() } }
+        scope.launch { refreshCatalog(after = CATALOG_WAIT) }
         val identity = session.stateFlow.map { it.rootIdentity }.distinctUntilChanged()
         // `.task(id: sessionIdentity + (invitation.isPresenting ? "-invitation" : ""))`: an invitation coming or going
         // starts the parcels again.
@@ -884,7 +888,13 @@ class AppContainer(
         }
     }
 
-    private suspend fun refreshCatalog() {
+    /**
+     * Asks for a newer catalog: once the list is read ([ParcelStore.listOpened]), as both come on one line and the catalog
+     * is far the larger, or `after` a wait where there is no list to read or it takes its time. The catalog skips the
+     * second ask.
+     */
+    private suspend fun refreshCatalog(after: Duration = Duration.ZERO) {
+        delay(after)
         val catalog = catalogState.value ?: return
         if (catalog.refresh(configuration.apiBaseUrl) == CarrierCatalogRefreshResult.Updated) parcels.refreshDeliverySurfaces()
     }
@@ -904,7 +914,7 @@ class AppContainer(
         analyticsObserver.foreground()
         // The home screen widgets, counted at each open ([WidgetCounting]).
         analyticsObserver.widgetsCounted(DeliveryWidgetUpdates.placedIds(context).size, deliveryWidgetStore.takeShownDays(AppClock.now()), defaults)
-        scope.launch { refreshCatalog() }
+        scope.launch { refreshCatalog(after = CATALOG_WAIT) }
         // The next delivery's shortcut, which the system may have kept from changing while the app was away: in front it
         // allows the change again.
         LauncherShortcuts.reload(context, deliveryWidgetStore, scope)
@@ -925,6 +935,7 @@ class AppContainer(
     private fun linkChecks() = ParcelChecks { event, reason -> analytics.action(event, reason = reason) }
 
     companion object {
+        private val CATALOG_WAIT = 5.seconds
         private const val DEBUG_IMPORT_CHARGES = "sdt.debug.importCharges"
         private const val DEBUG_PARCEL_FEEDBACK = "sdt.debug.parcelFeedback"
         private const val DEBUG_PARCEL_FEEDBACK_PARCEL = "sdt.debug.parcelFeedback.parcel"

@@ -244,6 +244,8 @@ final class ParcelStore: ObservableObject {
         let task: Task<Void, Never>
     }
     private var openingRead: OpeningRead?
+    /// The list was read as the app opened or came back, or could not be: what can wait for it has the line now.
+    var listOpened: () -> Void = {}
     /// Whether the claim of the parcels kept on this iPhone had no answer (`claimDeviceParcels`): it goes again once the
     /// list has been read (`bringTheRest`).
     private var claimCutShort = false
@@ -864,6 +866,7 @@ final class ParcelStore: ObservableObject {
             let task = Task {
                 if isGuest { await loadDeviceParcels() } else { await loadAccountParcels(showSpinner: showSpinner) }
                 if openingRead?.id == id { openingRead = nil }
+                if !Task.isCancelled { listOpened() }
             }
             openingRead = OpeningRead(id: id, generation: session.generation, revision: mutationRevision, began: .now, task: task)
             await task.value
@@ -2409,6 +2412,7 @@ final class ParcelStore: ObservableObject {
         }
         if session.isAuthenticated, !isDemo { try await signOut() }
         retired = true
+        listOpened = {}
         isActive = false
         pollingTask?.cancel()
         jobMonitoringTask?.cancel()

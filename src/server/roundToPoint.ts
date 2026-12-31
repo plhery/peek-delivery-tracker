@@ -26,8 +26,13 @@ const POINT_WORDS = new RegExp([
   String.raw`\ben reparto hacia el punto de conveniencia\b|\bsaiu para entrega em locker\b|\bw drodze do (?:automatu|punktu)\b|\bzaduzena za paketomat\b`,
 ].join('|'), 'iu');
 
-/** Carriers whose answer names, from the start, the pickup point they bring the parcel to, and none for a parcel they take elsewhere. */
-const NAMES_POINT_AHEAD: ReadonlySet<string> = new Set(['packeta']);
+/**
+ * Carriers whose answer names the pickup point they bring the parcel to while it is on its way, and none for a parcel they
+ * take elsewhere. Ecoscooting is left out: it says "out for delivery" of a parcel already left at the shop too.
+ */
+const NAMES_POINT_AHEAD: ReadonlySet<string> = new Set([
+  'bpost', 'bring-posten', 'chronopost', 'dhl-ecommerce-nl', 'dpd-de', 'hermes-de', 'inpost', 'packeta', 'postnord',
+]);
 
 /** How long before the newest scan another one belongs to the same round: the next morning's is another, often to the door. */
 const ROUND_MS = 12 * 60 * 60_000;

@@ -90,6 +90,20 @@ describe('round_to_pickup_point, as the API serves it', () => {
     expect(label(parcel(round('Out for delivery'), 'dpd-at', point))).toBe('Out for delivery');
   });
 
+  it.each([
+    ['bpost', "The postman's delivery round for your item has started"], ['bring-posten', 'The parcel is now on its way to the delivery address.'],
+    ['chronopost', 'Colis en cours de livraison par le livreur'], ['dhl-ecommerce-nl', 'Out for delivery with the courier'],
+    ['dpd-de', 'Out for delivery.'], ['hermes-de', 'Die Sendung wurde ins Zustellfahrzeug geladen und wird voraussichtlich heute zugestellt.'],
+    ['inpost', 'Out for delivery'], ['postnord', 'The delivery of the shipment item is in progress.'],
+  ])('is said of a round of %s, whose words fit any address, once its answer names the point', (carrier, words) => {
+    const point = { carrier_data: { pickup_point: 'Example Kiosk' } };
+    expect(label(parcel(round(words), carrier, point))).toBe(TO_POINT);
+    expect(label(parcel(round(words), carrier))).toBe('Out for delivery');
+    // A provider's copy of the same scan is no answer of the carrier's, and a parcel that waits there says so.
+    expect(label(parcel(round(words, { provider: '17TRACK' }), carrier, point))).toBe('Out for delivery');
+    expect(label(parcel([...round(words), ['ready_for_pickup', 'It waits', 1]], carrier, point))).toBe('Ready for pickup');
+  });
+
   it('says no more of a round that is over, once its owner has the parcel, or on its way back', () => {
     const told = round(RB, { code: 'RB' });
     const over = toParcel(withEventPlaces(parcel(told, 'chronopost')) as never);
@@ -175,6 +189,9 @@ describe('what a notification says of it', () => {
     const plain = await told(round('Colis en cours de livraison', { code: 'TA' }), 'chronopost');
     expect(await told(round(RB, { code: 'RB' }), 'chronopost')).toMatchObject({ title: TO_POINT, body: plain.body });
     expect(JSON.stringify(await told(round(RB, { code: 'RB' }), 'chronopost', { gift: true, is_owner: false }))).not.toContain('pickup point');
+    // One known by the point its carrier names alone is told the same way.
+    const way = round('Out for delivery');
+    expect(await told(way, 'inpost', { point: 'Example Locker' })).toMatchObject({ title: TO_POINT, body: (await told(way, 'inpost')).body });
   });
 });
 

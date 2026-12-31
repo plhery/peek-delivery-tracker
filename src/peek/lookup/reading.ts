@@ -900,15 +900,19 @@ const PRINTED_DATE = /^(?:\d{1,2}([./-])\d{1,2}\1\d{2,4}|\d{4}([./-])\d{1,2}\2\d
 
 /**
  * A page's name at a link's end, which the parser reads as a number after a tracking word in it: "your-parcel-2" in a
- * carrier's help page "…/help/track-your-parcel-2". Words in small letters joined by hyphens, then a short number: no
- * carrier writes its number so.
+ * carrier's help page "…/help/track-your-parcel-2", "tracking-help95" in "…/package-tracking-help95". Words in small
+ * letters joined by hyphens, and a short number at the end: no carrier writes its number so.
  */
-const PAGE_NAME = /^\p{Ll}+(?:-\p{Ll}+)*-\d{1,3}$/u;
+const PAGE_NAME = /^(?:\p{Ll}+\d{0,2}-)*\p{Ll}+-?\d{1,4}$/u;
+
+/** Whether a number is a page's name (PAGE_NAME): one word alone ("help95") only where no carrier claims it. */
+const isPageName = ({ trackingNumber, carrier }: TrackingInputMatch) => PAGE_NAME.test(trackingNumber)
+  && (trackingNumber.includes('-') || carrier === 'unknown');
 
 /** The numbers of a message a parcel can be added by: `numbersInText` without a shop's order number or a page's name. */
 export function certainNumbers(text: string): NumberInText[] {
   return numbersInText(text)
-    .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !PAGE_NAME.test(match.trackingNumber));
+    .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !isPageName(match));
 }
 
 /** The shortest part of a text's number that a link may name its parcel by: Planzer's shipment half. */

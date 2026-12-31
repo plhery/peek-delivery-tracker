@@ -40,8 +40,15 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Questions ?\nhttps://www.example-post.be/fr/faq/tracking-de-votre-recommande-0?utm_source=mail', ['bpost'])).toEqual([]);
     expect(read('Help: https://www.example.com/help/track-your-parcel-2')).toEqual([]);
     expect(read('https://www.example.com/fr/tracking-de-votre-colis-12?x=1', ['bpost'])).toEqual([]);
+    // Its number can be part of the last word, or a year.
+    expect(read('Learn more: https://www.example.com/gb/help/article/whats-package-tracking-help95?v=1')).toEqual([]);
+    expect(read('https://www.example.com/help/tracking-help95')).toEqual([]);
+    expect(read('https://www.example.com/blog/tracking-numbers-explained-2026')).toEqual([]);
+    expect(read('https://www.example.com/help/tracking-guide-v2-page3')).toEqual([]);
     // A carrier's number in its own tracking link is still read.
     expect(read(`https://www.ups.com/track?tracknum=${UPS}`)).toEqual([`${UPS} ups`]);
+    // So is a longer number no carrier claims, though a link writes it in small letters.
+    expect(read('https://www.example.com/parcel-tracking-ab123456789012')).toHaveLength(1);
   });
 
   it('takes a labelled number as short as an order\'s from a shop\'s email only when it names a courier the number fits', () => {

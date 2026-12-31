@@ -34,8 +34,9 @@ import { packageCarrierValues } from './validation';
  *
  * DHL names the branch or Packstation where a parcel waits only to a reader who gives the postcode, and shows nothing
  * more with it before. Its parcel is given one the same way once it waits there without a name, from the carrier's own
- * country alone. An account's that DHL refuses is taken back, as the parcel can be addressed to the Packstation: nobody
- * typed it for this parcel, so its page asks for the right one and does not say that this one was refused.
+ * country alone, and none when a partner has it or it goes abroad, as it then waits at no place of DHL's. An account's
+ * that DHL refuses is taken back, as the parcel can be addressed to the Packstation: nobody typed it for this parcel, so
+ * its page asks for the right one and does not say that this one was refused.
  */
 
 /** carrier_data's mark of a parcel given its owner's postcode. */
@@ -46,11 +47,24 @@ function showsMorePostcode(carrier: string, number: string): boolean {
     .some(({ field, showsMore }) => field === 'dpdPostcode' && showsMore === true);
 }
 
-/** Whether the parcel waits at a place `carrier` has not named, and names with the delivery postcode (DHL). */
-export function waitsForPickupPostcode(parcel: JsonObject, carrier: string): boolean {
+/** Whether the parcel waits at a place nobody named, under a carrier that names its own with the delivery postcode (DHL). */
+export function waitsAtUnnamedPlace(parcel: JsonObject, carrier: string): boolean {
   const point = isRecord(parcel.carrier_data) ? parcel.carrier_data.pickup_point : null;
   return parcel.current_stage === 'ready_for_pickup' && !(typeof point === 'string' && point.trim())
     && isCatalogCarrier(carrier) && pickupPostcodeField(carrier, String(parcel.tracking_number ?? '')) !== undefined;
+}
+
+/**
+ * Whether the parcel waits at a place `carrier` has not named, and names with the delivery postcode (DHL). A parcel it
+ * handed over waits at its partner's (PostNord's, La Poste's), as does one that goes to a country `carrier` is not from:
+ * the postcode would name neither.
+ */
+export function waitsForPickupPostcode(parcel: JsonObject, carrier: string): boolean {
+  if (!waitsAtUnnamedPlace(parcel, carrier)) return false;
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  // As the router tells a handoff from an earlier leg that answered last: by the carrier the parcel came from.
+  if (data.original_carrier === carrier && data.active_tracking_carrier && data.active_tracking_carrier !== carrier) return false;
+  return typeof data.destination_country !== 'string' || carrierInfo(carrier as CarrierId).countries.includes(data.destination_country);
 }
 
 /**
@@ -193,7 +207,7 @@ export function refusedPostcodeWrite(parcel: JsonObject): JsonObject | null {
   const carrier = String(parcel.carrier), number = String(parcel.tracking_number ?? '');
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   if (postcodeGiver(parcel) !== 'account' || data[ACCOUNT_POSTCODE] !== true || data.dpd_postcode_verified !== false
-    || !String(parcel.dpd_postcode ?? '').trim() || showsMorePostcode(carrier, number) || !waitsForPickupPostcode(parcel, carrier)) return null;
+    || !String(parcel.dpd_postcode ?? '').trim() || showsMorePostcode(carrier, number) || !waitsAtUnnamedPlace(parcel, carrier)) return null;
   const next = withPostcodeCountry(data, null, null);
   delete next.dpd_postcode_verified;
   if (isRecord(next.routing)) {

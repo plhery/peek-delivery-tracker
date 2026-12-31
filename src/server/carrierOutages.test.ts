@@ -240,6 +240,8 @@ describe('the postcode that names where a DHL parcel waits', () => {
   it.each([
     ['one given', { dpd_postcode: '10115' }, {}],
     ['a place named', {}, { pickup_point: 'Packstation 101' }],
+    ['a parcel DHL handed to PostNord', {}, { original_carrier: 'dhl', active_tracking_carrier: 'postnord' }],
+    ['a parcel that goes abroad', {}, { destination_country: 'PL' }],
     ['a parcel on its way', { current_stage: 'in_transit' }, {}],
     ['a parcel never checked', { last_synced_at: null }, {}],
     ['a carrier that asked for it itself', { sync_error: 'carrier:input_required' }, {}],

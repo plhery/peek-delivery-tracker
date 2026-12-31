@@ -2103,13 +2103,17 @@ describe('TrackingSyncService', () => {
       expect.objectContaining({ dpd_postcode: '10115', last_synced_at: null }));
     expect(given).toHaveBeenCalledExactlyOnceWith('settings', 'pickup');
     expect(client.enqueueSyncJob).toHaveBeenCalledExactlyOnceWith({ userId: 'owner', packageId: 'waits', reason: 'changed' });
-    // One that names the place needs none.
+    // One that names the place needs none, nor does one that waits abroad, at a partner's.
     client.giveAccountPostcode.mockClear();
     await check(parcel, answer('ready_for_pickup', { pickup_point: 'Packstation 101\nBeispielstr. 1\n10115 Berlin' }));
+    await check(parcel, answer('ready_for_pickup', { destination_country: 'PL' }));
     expect(client.giveAccountPostcode).not.toHaveBeenCalled();
     // Refused: taken back, and no check asked for.
     client.enqueueSyncJob.mockClear();
     const held = { ...parcel, current_stage: 'ready_for_pickup', dpd_postcode: '10115', carrier_data: { account_postcode: true } };
+    await check(held, answer('ready_for_pickup', { dpd_postcode_verified: false, destination_country: 'PL' }));
+    expect(client.updatePackageAtGeneration).toHaveBeenCalledTimes(1);
+    client.updatePackageAtGeneration.mockClear();
     await check(held, answer('ready_for_pickup', { dpd_postcode_verified: false }));
     expect(client.updatePackageAtGeneration).toHaveBeenCalledExactlyOnceWith('waits', 'generation', { dpd_postcode: null, carrier_data: expect.anything() });
     expect(client.updatePackageAtGeneration.mock.calls[0]![2].carrier_data).not.toHaveProperty('dpd_postcode_verified');

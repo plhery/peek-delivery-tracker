@@ -1255,9 +1255,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
   DHL shows more with it only while a parcel waits: the name and address of its branch or Packstation (the catalog's
   `pickupInput`). Such a parcel, waiting without a pickup point, is given one the same way, of those from Germany, and
-  its page asks for one when there is none ([`pickupPostcode.ts`](../src/lib/pickupPostcode.ts)). DHL is asked in a
-  browser of the server's (`DHL_DEVTOOLS_WS_ENDPOINT`), once for each parcel's wait. A postcode an account's parcel was
-  given that DHL refuses is taken back, and its page asks for the right one. The page asks only while a postcode would
+  its page asks for one when there is none ([`pickupPostcode.ts`](../src/lib/pickupPostcode.ts)). One that DHL handed
+  over (to PostNord, La Poste) or that goes to another country waits at a partner's counter, which DHL's page does not
+  name: it is given none and asked for none. DHL is asked in a browser of the server's (`DHL_DEVTOOLS_WS_ENDPOINT`),
+  once for each parcel's wait. A postcode an account's parcel was given that DHL refuses is taken back, and its page asks for the right one. The page asks only while a postcode would
   bring something: on a server with that browser, and not while DHL's page refuses it (`pickup_postcode_asked`,
   [`carrierOutages.ts`](../src/server/carrierOutages.ts)). One given in the meantime is kept and used once DHL is asked again.
   A parcel a carrier knows but shows only with the postcode, which its check asks the owner for

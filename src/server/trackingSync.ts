@@ -106,7 +106,7 @@ import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, ty
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
   accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, devicePostcodes, HANDOFF_POSTCODE,
-  postcodeGiver, refusedPostcodeWrite, settingsPostcodeChosen, waitsForPickupPostcode,
+  postcodeGiver, refusedPostcodeWrite, settingsPostcodeChosen, waitsAtUnnamedPlace, waitsForPickupPostcode,
   handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
   type FittingPostcode, type HandoffPostcodeMark,
 } from './accountPostcode';
@@ -4125,7 +4125,7 @@ export class TrackingSyncService {
       if (typeof values.carrier === 'string') filed.carrier = values.carrier;
       const saved = { ...parcel, ...values };
       const routing = routingState(saved);
-      filed.postcode = routing.input_needed?.field === 'dpdPostcode' || waitsForPickupPostcode(saved, String(saved.carrier ?? ''));
+      filed.postcode = routing.input_needed?.field === 'dpdPostcode' || waitsAtUnnamedPlace(saved, String(saved.carrier ?? ''));
       audit.filed(String(saved.carrier ?? '') || 'unknown',
         routing.confirmed_number === saved.tracking_number ? routing.confirmed_carrier ?? null : null);
       if (consumeAddition) {

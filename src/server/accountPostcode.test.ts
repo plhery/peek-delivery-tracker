@@ -223,6 +223,17 @@ describe('postcode that names where a parcel waits', () => {
     expect(waitsForPickupPostcode(waiting(), 'unknown')).toBe(false);
   });
 
+  it('is not wanted for a place of another carrier\'s, of which it would tell DHL nothing', () => {
+    const wanted = (carrier_data: JsonObject) => wantsAccountPostcode(waiting({ carrier_data }), 'dhl');
+    // Handed to PostNord, which has it at its own counter, or going abroad, where a partner has it before Peek follows it there.
+    expect(wanted({ original_carrier: 'dhl', active_tracking_carrier: 'postnord' })).toBe(false);
+    expect(wanted({ destination_country: 'PL' })).toBe(false);
+    // DHL's own, one an earlier leg answered for last, and one another carrier handed to DHL.
+    expect(wanted({ original_carrier: 'dhl', active_tracking_carrier: 'dhl', destination_country: 'DE' })).toBe(true);
+    expect(wanted({ active_tracking_carrier: 'cainiao' })).toBe(true);
+    expect(wanted({ original_carrier: 'cainiao', active_tracking_carrier: 'dhl' })).toBe(true);
+  });
+
   it('comes from the carrier\'s own country, or was given that carrier before', () => {
     const chosen = (given: JsonObject[], values: JsonObject = {}) => accountPostcodeWrite(waiting(values), given)?.dpd_postcode;
     expect(accountPostcodeWrite(waiting(), [{ settings: true, dpd_postcode: '10115', postcode_country: 'DE' }])).toEqual({
@@ -253,6 +264,8 @@ describe('postcode that names where a parcel waits', () => {
     expect(refusedPostcodeWrite(refused({}, { dpd_postcode_verified: null }))).toBeNull();
     expect(refusedPostcodeWrite(refused({}, { account_postcode: null }))).toBeNull();
     expect(refusedPostcodeWrite(refused({ user_id: null, one_off: true }))).toBeNull();
+    // Handed over since: taken back all the same.
+    expect(refusedPostcodeWrite(refused({}, { original_carrier: 'dhl', active_tracking_carrier: 'postnord' }))).toMatchObject({ dpd_postcode: null });
     // DPD's stays: its page says that it was refused.
     expect(refusedPostcodeWrite(refused({ carrier: 'dpd', tracking_number: '06080000000001' }))).toBeNull();
     expect(refusedPostcodeWrite(waiting())).toBeNull();

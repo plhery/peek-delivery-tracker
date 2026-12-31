@@ -1106,12 +1106,25 @@ Key server modules:
     have loaded, with Try again from the orders. Some shops serve
     the orders page before the sign-in and only then send the reader to it (Temu, AliExpress),
     so the reader reads it every half second there, and the site connects once it understands
-    the orders. A sign-in or check it answers keeps the frame waiting; an orders page it never
-    understands connects after 30 seconds, so the read reports how the page is built. App
-    builds whose sign-in connected at the orders' address alone are served Temu and AliExpress
-    paused, those that open every shop as a phone are served the `computer` shops paused, and
-    those whose Continue opened no sign-in (iPhone 1.1.33, Android 1.1.40) no shop, so they
-    hide Import from shops (`forOlderApps`).
+    the orders. A sign-in or check it answers, or a window over the page (below), keeps the frame
+    waiting; an orders page it never understands connects after 30 seconds, so the read
+    reports how the page is built. App builds whose sign-in connected at the orders' address
+    alone are served Temu and AliExpress paused, those that open every shop as a phone are
+    served the `computer` shops paused, and those whose Continue opened no sign-in (iPhone
+    1.1.33, Android 1.1.40) no shop, so they hide Import from shops (`forOlderApps`).
+  - The shop's Continue with Google, Facebook or Apple opens in a window over the sign-in
+    page, in the same web data, whether the shop asks for a new window or sends its page there
+    (`ShopSignInAccount`, `ShopWindows`). The window goes to those three and the shop's own
+    domains (`trust.json`) alone; a link off them that the reader follows opens in the browser.
+    It names itself as what it is, the system's web view in Peek, on `computer` shops too, runs
+    none of Peek's scripts, and Peek's bar shows the host it is at. It closes as its page asks,
+    or once it comes to the orders. The page under it then starts again at the orders where the
+    window took the page's own trip or came to the orders, and where the reader closes one that
+    had come back to the shop. A window whose page doesn't load closes, and the frame says so.
+    Where Google shows its refusal page, or any of the three answers 403, the window closes and
+    the frame's line says that they don't sign the reader in there. Peek knows no refusal that is
+    only written on a page. An Android WebView without profiles opens no window, as the sign-in
+    with Google would outlive the site disconnected.
   - A read opens the orders page and the next ones (at most three: the page's next link, or
     on Amazon's phone page the next chunk its page state names, `read.orders.more`), then the
     Track pages of the newest packages whose number the orders page doesn't give (at most ten),

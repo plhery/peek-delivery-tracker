@@ -1800,6 +1800,7 @@
   "shopImport.frameLine": "Peek никогда не видит ваш пароль. Ключи входа здесь не работают.",
   "shopImport.frameLine.android": "Peek никогда не видит ваш пароль. Ключи доступа здесь не работают.",
   "shopImport.checkLine": "Только вы можете пройти проверку {{shop}}.",
+  "shopImport.accountRefused": "{{account}} не даёт войти здесь. Используйте пароль от {{shop}}, если он у вас есть.",
   "shopImport.loadFailed": "Страница {{shop}} не загрузилась.",
   "shopImport.reload": "Обновить",
   "shopImport.send.offer": "Отправить эту страницу в Peek",

@@ -342,7 +342,7 @@ struct ShopImportPage: View {
         }
         cover = .signIn(ShopFrame(
             rules: rules, site: site, account: account, checking: checking, script: script,
-            count: { DeliveryAnalytics.shared.action($0, reason: name) },
+            count: { DeliveryAnalytics.shared.action($0, spot: $1, reason: name) },
             open: { openURL($0) },
             connected: { [connections, account, localizer] checked in
                 connections.connected(account, shop: rules.shop, site: name)

@@ -1800,6 +1800,7 @@
   "shopImport.frameLine": "Peek 永远看不到你的密码。通行密钥在这里无法使用。",
   "shopImport.frameLine.android": "Peek 永远看不到你的密码。通行密钥在这里无法使用。",
   "shopImport.checkLine": "只有你能完成 {{shop}} 的验证。",
+  "shopImport.accountRefused": "{{account}} 不允许在这里登录。如果你有 {{shop}} 的密码，请用密码登录。",
   "shopImport.loadFailed": "{{shop}} 的页面没有加载出来。",
   "shopImport.reload": "重新加载",
   "shopImport.send.offer": "把这个页面发送给 Peek",

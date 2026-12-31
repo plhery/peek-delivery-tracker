@@ -532,7 +532,7 @@ private fun shopFrame(
             rules, site, source.shopConnections.profile(account, site.site), checking = ask.checking,
             script = source.shopImport.served(account, rules.shop)?.let { shopReaderScript(source.shopReader, it, site.site) },
             scope = scope,
-            count = { source.action(it, reason = site.site) },
+            count = { event, spot -> source.action(event, reason = site.site, spot = spot) },
             open = { links.openUri(it) },
             connected = { checked ->
                 val added = source.shopConnections.connections(account).none { it.site == site.site }

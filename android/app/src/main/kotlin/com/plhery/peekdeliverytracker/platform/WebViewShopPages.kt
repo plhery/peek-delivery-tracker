@@ -9,9 +9,11 @@ import android.net.http.SslError
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.Message
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.webkit.CookieManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.SslErrorHandler
@@ -29,9 +31,12 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
+import com.plhery.peekdeliverytracker.ui.settings.ShopSignInWindow
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPage
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
+import com.plhery.peekdeliverytracker.ui.settings.ShopWindows
+import com.plhery.peekdeliverytracker.ui.settings.isBlankPage
 import java.io.ByteArrayInputStream
 import kotlin.math.roundToInt
 
@@ -95,6 +100,9 @@ object WebViewShopPages : ShopWebPages {
 internal interface ShopProfiles {
     /** Puts [web], made and untouched, in [profile]; the profile's cookies. */
     fun use(web: WebView, profile: String): CookieManager
+
+    /** Whether each profile's web data is apart from the others'. */
+    val apart: Boolean
 }
 
 private object WebViewShopProfiles : ShopProfiles {
@@ -107,6 +115,8 @@ private object WebViewShopProfiles : ShopProfiles {
         } else {
             CookieManager.getInstance()
         }
+
+    override val apart: Boolean get() = WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)
 }
 
 /**
@@ -120,13 +130,13 @@ internal fun computerUserAgent(phone: String): String {
 
 /**
  * [web] in [profile] (before anything else touches it, as a profile must be set), with a browser's defaults where they
- * matter to a shop's sign-in: JavaScript, DOM storage and cookies on, pinch to zoom; no file or content access and no
- * other window, so a link that would open one opens in the frame, where its client decides. Never darkened. With
- * [computer], it tells the shop it is a computer's Chrome ([computerUserAgent]), still at the phone's width. Where
- * anything here throws, [web] is destroyed, rather than left holding the window, and the error thrown.
+ * matter to a shop's sign-in: JavaScript, DOM storage and cookies on, pinch to zoom; no file or content access. Never
+ * darkened. A window the reader's tap asks for opens over the page ([ShopWindow]) where [events] hold windows and the
+ * WebView has profiles, without which a sign-in with Google would outlive the site disconnected ([ShopWebPages.forget]);
+ * else a link that would open one opens in the frame, where its client decides. With [computer], it tells the shop it is a
+ * computer's Chrome ([computerUserAgent]), still at the phone's width. Where anything here throws, [web] is destroyed,
+ * rather than left holding the window, and the error thrown.
  */
-// The shop's sign-in is a script; the WebView keeps its main frame on the shop's site.
-@SuppressLint("SetJavaScriptEnabled")
 internal fun shopPage(
     web: WebView,
     profile: String,
@@ -135,39 +145,49 @@ internal fun shopPage(
     profiles: ShopProfiles,
     computer: Boolean = false,
 ): ShopWebPage {
+    val windows = events.windows?.takeIf { profiles.apart }
     val client = ShopClient(keeps, events)
     try {
         val cookies = profiles.use(web, profile)
-        web.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            allowFileAccess = false
-            allowContentAccess = false
-            javaScriptCanOpenWindowsAutomatically = false
-            setSupportMultipleWindows(false)
-            setSupportZoom(true)
-            builtInZoomControls = true
-            displayZoomControls = false
-            if (computer) userAgentString = computerUserAgent(userAgentString)
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            web.settings.isAlgorithmicDarkeningAllowed = false
-        } else if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            WebSettingsCompat.setAlgorithmicDarkeningAllowed(web.settings, false)
-        } else {
-            @Suppress("DEPRECATION")
-            web.settings.forceDark = WebSettings.FORCE_DARK_OFF
-        }
+        web.asBrowser()
+        web.settings.setSupportMultipleWindows(windows != null)
+        if (computer) web.settings.userAgentString = computerUserAgent(web.settings.userAgentString)
         cookies.setAcceptCookie(true)
-        web.setBackgroundColor(Color.WHITE)
         web.webViewClient = client
-        web.webChromeClient = ShopChrome(client, events)
+        fun window(own: Boolean) = windows?.let { ShopWindow(WebView(web.context), profile, it, profiles, own) }
+        web.webChromeClient = ShopChrome(client, events) { window(own = false) }
+        if (windows != null) client.window = { url -> window(own = true)?.load(url) }
         return WebViewShopPage(web, client, cookies)
     } catch (error: RuntimeException) {
         client.ended = true
         web.destroy()
         throw error
     }
+}
+
+/** A browser's defaults, as [shopPage] says. */
+@SuppressLint("SetJavaScriptEnabled")
+private fun WebView.asBrowser() {
+    settings.apply {
+        javaScriptEnabled = true
+        domStorageEnabled = true
+        allowFileAccess = false
+        allowContentAccess = false
+        javaScriptCanOpenWindowsAutomatically = false
+        setSupportMultipleWindows(false)
+        setSupportZoom(true)
+        builtInZoomControls = true
+        displayZoomControls = false
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        settings.isAlgorithmicDarkeningAllowed = false
+    } else if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+        WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, false)
+    } else {
+        @Suppress("DEPRECATION")
+        settings.forceDark = WebSettings.FORCE_DARK_OFF
+    }
+    setBackgroundColor(Color.WHITE)
 }
 
 /** The page in its WebView, made by [shopPage]. */
@@ -279,10 +299,18 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     /** Why the main frame's page didn't come or is an error's, or where off the site it tried to go, until another starts. */
     var failure: ShopReadFailure? = null
 
+    /** Opens a window at an address, for a sign-in the page heads for itself ([com.plhery.peekdeliverytracker.ui.settings.ShopWindows.takes]). */
+    var window: ((String) -> Unit)? = null
+
     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
         if (!request.isForMainFrame) return false
         val url = request.url.toString()
         if (keeps(url)) return false
+        val window = window
+        if (!ended && window != null && events.windows?.takes(url) == true) {
+            window(url)
+            return true
+        }
         val web = request.url.scheme.equals("https", ignoreCase = true) || request.url.scheme.equals("http", ignoreCase = true)
         if (web) failure = offSite(request)
         if (!ended && web) {
@@ -298,7 +326,7 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
                 failure = offSite(request)
                 if (!ended) events.refused()
             }
-            return WebResourceResponse("text/plain", "utf-8", NO_CONTENT, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+            return noContent()
         }
         main.post { if (!ended) events.waiting(true) }
         return null
@@ -363,15 +391,127 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     }
 
     private fun offSite(request: WebResourceRequest) = ShopReadFailure(ShopReadFailureReason.OffSite, host = request.url.host?.lowercase())
+}
 
-    private companion object {
-        const val NO_CONTENT = 204
+/** An empty 204, which leaves the page as it is. */
+private fun noContent() = WebResourceResponse("text/plain", "utf-8", NO_CONTENT, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+
+private const val NO_CONTENT = 204
+
+/** How far the page has loaded, for the frame's progress line, and the windows the reader's taps open ([window]). */
+private class ShopChrome(
+    private val client: ShopClient,
+    private val events: ShopWebEvents,
+    private val window: () -> ShopWindow?,
+) : WebChromeClient() {
+    override fun onProgressChanged(view: WebView?, newProgress: Int) {
+        if (!client.ended) events.progress(newProgress)
+    }
+
+    override fun onCreateWindow(view: WebView?, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+        if (client.ended || !isUserGesture) return false
+        val opened = window() ?: return false
+        (resultMsg.obj as WebView.WebViewTransport).webView = opened.web
+        resultMsg.sendToTarget()
+        return true
     }
 }
 
-/** How far the page has loaded, for the frame's progress line. */
-private class ShopChrome(private val client: ShopClient, private val events: ShopWebEvents) : WebChromeClient() {
-    override fun onProgressChanged(view: WebView?, newProgress: Int) {
-        if (!client.ended) events.progress(newProgress)
+/**
+ * A window of its own a shop's page opens for the reader, as its "Continue with Google" does: it shares the page's
+ * [profile], shows over it and goes where [windows] allows. It gives the WebView's own name everywhere, also where the
+ * shop's page says it is a computer's browser, and none of Peek's scripts goes into it. A form it posts where it may
+ * not go is answered with an empty 204, as the page's ([ShopClient]). It closes as its page asks, or as the reader
+ * closes it.
+ */
+private class ShopWindow(
+    val web: WebView,
+    profile: String,
+    private val windows: ShopWindows,
+    profiles: ShopProfiles,
+    override val own: Boolean,
+) : ShopSignInWindow {
+    private val main = Handler(Looper.getMainLooper())
+    private var closed = false
+
+    /** The address whose answer was a refusal (HTTP 403), until its page comes. */
+    private var refusedAt: String? = null
+
+    init {
+        profiles.use(web, profile).setAcceptCookie(true)
+        web.asBrowser()
+        web.layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
+                val url = request.url.toString()
+                if (goes(request)) return false
+                windows.elsewhere(this@ShopWindow, url, followed = request.hasGesture() && !request.isRedirect)
+                return true
+            }
+
+            // Only a form posted comes here for a page the window doesn't go to.
+            override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest): WebResourceResponse? {
+                if (goes(request)) return null
+                main.post { windows.nowhere(this@ShopWindow) }
+                return noContent()
+            }
+
+            override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) = at(url)
+
+            // A script's address, as Google's steps after the first.
+            override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) = at(url)
+
+            override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest, errorResponse: WebResourceResponse?) {
+                if (request.isForMainFrame && errorResponse?.statusCode == REFUSED) refusedAt = request.url.toString()
+            }
+
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest, error: WebResourceError?) {
+                if (request.isForMainFrame) windows.failed(this@ShopWindow)
+            }
+
+            override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler, error: SslError) {
+                handler.cancel()
+                if (windows.keeps(error.url)) windows.failed(this@ShopWindow)
+            }
+
+            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                windows.failed(this@ShopWindow)
+                return true
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) = windows.progress(this@ShopWindow, newProgress)
+
+            override fun onCloseWindow(window: WebView?) = windows.closed(this@ShopWindow)
+        }
+        windows.opened(this)
+    }
+
+    override val view: View get() = web
+
+    fun load(url: String) = web.loadUrl(url)
+
+    override fun reload() = web.reload()
+
+    /** Whether the window goes where [request] asks: a frame inside its page is the page's own business. */
+    private fun goes(request: WebResourceRequest): Boolean {
+        val url = request.url.toString()
+        return !request.isForMainFrame || isBlankPage(url) || windows.keeps(url)
+    }
+
+    private fun at(url: String?) {
+        if (!closed && url != null) windows.at(this, url, refused = url == refusedAt)
+    }
+
+    override fun tearDown() {
+        if (closed) return
+        closed = true
+        (web.parent as? ViewGroup)?.removeView(web)
+        // Its own page may have asked for it, whose call isn't over.
+        main.post { web.destroy() }
+    }
+
+    private companion object {
+        const val REFUSED = 403
     }
 }

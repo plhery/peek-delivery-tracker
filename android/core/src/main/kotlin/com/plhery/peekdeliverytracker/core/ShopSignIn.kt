@@ -73,15 +73,19 @@ val ShopReadFailure.isRefusal: Boolean get() = reason == ShopReadFailureReason.H
 
 /** [url] where it is https on one of [site]'s hosts, at https' own port. */
 private fun siteAddress(site: ShopImportSite, url: String): URI? {
+    val address = httpsAddress(url) ?: return null
+    return address.takeIf { site.hosts.any { it.equals(address.host, ignoreCase = true) } }
+}
+
+/** [url] up to its query, where it is https on a host, at https' own port. A browser's query may hold what [URI] refuses. */
+fun httpsAddress(url: String): URI? {
     val address = try {
-        URI(url)
+        URI(url.substringBefore('?').substringBefore('#'))
     } catch (_: Exception) {
         return null
     }
-    if (!address.scheme.equals("https", ignoreCase = true)) return null
-    if (address.port != -1 && address.port != HTTPS_PORT) return null
-    val host = address.host?.lowercase(Locale.ROOT) ?: return null
-    return address.takeIf { site.hosts.any { it.lowercase(Locale.ROOT) == host } }
+    if (!address.scheme.equals("https", ignoreCase = true) || address.host.isNullOrEmpty()) return null
+    return address.takeIf { it.port == -1 || it.port == HTTPS_PORT }
 }
 
 /** [path] with the first match of the rules' [language] pattern taken off; as it is where the pattern is absent or bad. */

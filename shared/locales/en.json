@@ -1800,6 +1800,7 @@
   "shopImport.frameLine": "Peek never sees your password. Passkeys won’t work here.",
   "shopImport.frameLine.android": "Peek never sees your password. Passkeys won’t work here.",
   "shopImport.checkLine": "Only you can answer {{shop}}’s check.",
+  "shopImport.accountRefused": "{{account}} won’t sign you in here. Use your {{shop}} password if you have one.",
   "shopImport.loadFailed": "{{shop}}’s page didn’t load.",
   "shopImport.reload": "Reload",
   "shopImport.send.offer": "Send this page to Peek",

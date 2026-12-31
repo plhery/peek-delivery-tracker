@@ -340,6 +340,99 @@ protocol ShopPageOwner: ShopWebEvents {
     /// Where the page starts.
     var start: URL? { get }
     func navigation(to url: URL?, mainFrame: Bool, followed: Bool) -> ShopNavigation
+    /// Who holds the windows the page opens for the reader: nil where it opens none, as in a read.
+    var windows: (any ShopWindows)? { get }
+}
+
+extension ShopPageOwner {
+    var windows: (any ShopWindows)? { nil }
+}
+
+/// A window a shop's page opened for the reader, over it.
+@MainActor
+protocol ShopSignInWindow: AnyObject {
+    /// The page itself was on its way there, and waits: once the window closes, it starts again at the orders.
+    var own: Bool { get }
+    func reload()
+    /// Stops it, as it goes.
+    func tearDown()
+}
+
+/// Who holds a page's windows.
+@MainActor
+protocol ShopWindows: AnyObject {
+    /// Whether a window may go to `url`.
+    func windowKeeps(_ url: URL?) -> Bool
+    /// Whether the page's own trip to `url` opens a window there, as it signs the reader in.
+    func windowTakes(_ url: URL?) -> Bool
+    func opened(_ window: any ShopSignInWindow)
+    /// How far `window`'s page has loaded, 0 to 1.
+    func loading(_ window: any ShopSignInWindow, _ fraction: Double)
+    /// `window` is at `url` (`isBlankPage` where it shows no page), whose server refused it (403) where `refused`.
+    func at(_ window: any ShopSignInWindow, _ url: URL, refused: Bool)
+    /// `window` was sent to `url`, where none goes; `followed` where the reader's tap sent it.
+    func elsewhere(_ window: any ShopSignInWindow, _ url: URL, followed: Bool)
+    /// A form was posted in `window` to where none goes: nothing comes of it.
+    func nowhere(_ window: any ShopSignInWindow)
+    /// `window`'s own page closed it.
+    func closed(_ window: any ShopSignInWindow)
+    /// `window`'s page didn't load, or its web content process went.
+    func failed(_ window: any ShopSignInWindow)
+}
+
+extension URL {
+    /// A window's address before its first page, which whoever opened it may write in.
+    var isBlankPage: Bool { absoluteString.prefix { $0 != "#" } == "about:blank" }
+
+    /// The host of an address served over https at its own port, in small letters.
+    var secureHost: String? {
+        guard scheme?.lowercased() == "https", port == nil || port == 443, let host, !host.isEmpty else { return nil }
+        return host.lowercased()
+    }
+}
+
+/// Whose account a reader may sign in to a shop with, where it isn't the shop's own; the raw value in the counts.
+enum ShopSignInAccount: String, CaseIterable {
+    case google, facebook, apple
+
+    var label: String {
+        switch self {
+        case .google: "Google"
+        case .facebook: "Facebook"
+        case .apple: "Apple"
+        }
+    }
+
+    private var domain: String { rawValue + ".com" }
+
+    /// Whose sign-in `url` is, if anyone's: where a shop sends the reader to sign in, and not another page of theirs.
+    static func at(_ url: URL?) -> ShopSignInAccount? {
+        guard let url, let host = url.secureHost else { return nil }
+        let path = url.path
+        if host == "accounts.google.com" { return .google }
+        if host == "appleid.apple.com" { return .apple }
+        return host.isUnder("facebook.com") && (path.contains("/dialog/oauth") || path.hasPrefix("/login")) ? .facebook : nil
+    }
+
+    /// Whether a sign-in with one of these accounts may go to `url`: their own sites, and the two Google signs the
+    /// reader in to on its way back, YouTube's and its own of the reader's country.
+    static func keeps(_ url: URL?) -> Bool {
+        guard let host = url?.secureHost else { return false }
+        return allCases.contains { host.isUnder($0.domain) } || host == "accounts.youtube.com"
+            || host.wholeMatch(of: /accounts\.google\.(com?\.)?[a-z]{2}/) != nil
+    }
+
+    /// Whether `url` is where they say that they don't sign the reader in here: Google's own pages for it, or a page the
+    /// server `refused`.
+    func refuses(_ url: URL, refused: Bool) -> Bool {
+        guard let host = url.secureHost, host.isUnder(domain) else { return false }
+        return refused || self == .google && (url.path.hasSuffix("/signin/rejected") || url.path.hasPrefix("/signin/oauth/error"))
+    }
+}
+
+private extension String {
+    /// Whether this host is `domain` or on it.
+    func isUnder(_ domain: String) -> Bool { self == domain || hasSuffix("." + domain) }
 }
 
 /// A shop's page as the frame or a read holds it: a web view (ShopSignInView.swift), a fake one in tests.
@@ -406,8 +499,15 @@ extension ShopImportRules {
 ///
 /// A shop's button may spin until the next page comes. One that hasn't come after `patience`, or that is off the site,
 /// is said not to have loaded, like one that failed; one that comes later still shows.
+///
+/// A sign-in with an account of Google's, Facebook's or Apple's (`ShopSignInAccount`) shows in a window over the page
+/// (`window`), whether the page opened one or was on its way there itself. The window goes to theirs and to the shop's
+/// domains alone, and closes as its page asks, as it comes to the orders, as the reader closes it, or where they won't
+/// sign the reader in there, which the line then says (`refusedBy`). Each counts by the account: shown, come back to the
+/// shop, refused, and the site connected after one came back ("shop-import-window-shown", "-back", "-refused",
+/// "-connected").
 @MainActor
-final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
+final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner, ShopWindows {
     let rules: ShopImportRules
     let site: ShopImportSite
     /// The data store the page keeps its cookies and storage in.
@@ -431,9 +531,26 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     /// The page the frame shows, while it shows one.
     var page: ShopWebPage?
 
+    /// The window the page opened, over it.
+    @Published private(set) var window: (any ShopSignInWindow)?
+    /// Who said in the window opened last that they don't sign the reader in here.
+    @Published private(set) var refusedBy: ShopSignInAccount?
+    /// Where the window is: nil while it shows no page of its own.
+    @Published private var windowURL: URL?
+    /// The window has shown a page.
+    private var windowCame = false
+    /// How far the window's page has loaded.
+    @Published private var windowProgress: Double = 0
+    /// Whose sign-in the window came to.
+    private var with: ShopSignInAccount?
+    /// The window came back from it to the shop.
+    private var cameBack = false
+    /// Whose account the reader signed in with here last, by a window that came back.
+    private var through: ShopSignInAccount?
+
     private let script: String?
     private let patience: Duration
-    private let count: (String) -> Void
+    private let count: (_ event: String, _ spot: String?) -> Void
     private let open: (URL) -> Void
     private let connected: (_ checked: Bool) -> Void
     /// The shop asked its check in the frame.
@@ -451,7 +568,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
 
     /// `script`: the shop reader on the site (`ShopReading.script`), which tells whether the orders are the reader's.
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, checking: Bool = false, script: String? = nil,
-         patience: Duration = .seconds(30), count: @escaping (String) -> Void, open: @escaping (URL) -> Void,
+         patience: Duration = .seconds(30), count: @escaping (_ event: String, _ spot: String?) -> Void, open: @escaping (URL) -> Void,
          connected: @escaping (_ checked: Bool) -> Void) {
         self.rules = rules
         self.site = site
@@ -466,11 +583,119 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
         self.connected = connected
     }
 
-    /// The site's host the page is at, which the bar shows.
-    var host: String { url?.host ?? site.hosts.first ?? site.site }
+    /// The host the bar shows: the site's the page is at, or the window's over it.
+    var host: String { (windowURL ?? url)?.host ?? site.hosts.first ?? site.site }
+
+    /// How far what the frame shows has loaded, 0 to 1: the window, or the page.
+    var shownProgress: Double { window == nil ? progress : windowProgress }
 
     func navigation(to url: URL?, mainFrame: Bool, followed: Bool) -> ShopNavigation {
         rules.navigation(site, to: url, mainFrame: mainFrame, followed: followed)
+    }
+
+    var windows: (any ShopWindows)? { self }
+
+    /// Whether `url` is on the shop: one of the site's hosts, or another on the shop's domains (its sign-ins' own).
+    private func onShop(_ url: URL?) -> Bool {
+        rules.keeps(site, url: url) || url?.secureHost.map { ShopTrust.bundled.allows($0, shop: rules.shop) } == true
+    }
+
+    func windowKeeps(_ url: URL?) -> Bool { ShopSignInAccount.keeps(url) || onShop(url) }
+
+    // The shop's own page may stand between, on a host of its sign-ins (AliExpress's thirdparty.aliexpress.com/login.htm).
+    func windowTakes(_ url: URL?) -> Bool {
+        if ShopSignInAccount.at(url) != nil { return true }
+        guard let url, !rules.keeps(site, url: url), onShop(url) else { return false }
+        return ((url.host ?? "") + url.path).contains(/(?i)log-?in|sign-?in|oauth/)
+    }
+
+    func opened(_ window: any ShopSignInWindow) {
+        if gone { return window.tearDown() }
+        drop(restart: false)
+        refusedBy = nil
+        through = nil
+        self.window = window
+    }
+
+    func loading(_ window: any ShopSignInWindow, _ fraction: Double) {
+        if self.window === window { windowProgress = fraction }
+    }
+
+    func at(_ window: any ShopSignInWindow, _ url: URL, refused: Bool) {
+        guard self.window === window else { return }
+        // Whoever opened it may write there: the bar names the shop again.
+        if url.isBlankPage {
+            windowURL = nil
+            return
+        }
+        // A form posted may be sent on to where none goes.
+        guard windowKeeps(url) else { return drop(restart: window.own) }
+        let first = !windowCame
+        windowURL = url
+        windowCame = true
+        if with == nil, let account = ShopSignInAccount.at(url) {
+            with = account
+            count("shop-import-window-shown", account.rawValue)
+        }
+        if let with, onShop(url) {
+            back(from: with)
+        } else if let with, with.refuses(url, refused: refused) {
+            refusedBy = with
+            count("shop-import-window-refused", with.rawValue)
+            return drop(restart: window.own)
+        }
+        // A window the page only opened to write in has the page's own address.
+        if rules.page(site, url: url) == .orders && (window.own || !first) { drop(restart: true) }
+    }
+
+    /// The window came back from `account`'s sign-in, by its own page's doing: once.
+    private func back(from account: ShopSignInAccount) {
+        guard !cameBack else { return }
+        cameBack = true
+        through = account
+        count("shop-import-window-back", account.rawValue)
+    }
+
+    func elsewhere(_ window: any ShopSignInWindow, _ url: URL, followed: Bool) {
+        guard self.window === window else { return }
+        let empty = !windowCame
+        if empty { drop(restart: window.own) }
+        if (empty || followed) && ["http", "https"].contains(url.scheme?.lowercased() ?? "") { open(url) }
+    }
+
+    func nowhere(_ window: any ShopSignInWindow) {
+        if self.window === window && !windowCame { drop(restart: window.own) }
+    }
+
+    func closed(_ window: any ShopSignInWindow) {
+        guard self.window === window else { return }
+        if let with { back(from: with) }
+        drop(restart: window.own)
+    }
+
+    func failed(_ window: any ShopSignInWindow) {
+        guard self.window === window else { return }
+        drop(restart: false)
+        loadFailed()
+    }
+
+    /// The reader closes the window, if there is one. One that had come back may have signed them in: the page starts
+    /// again.
+    func closeWindow() {
+        if let window { drop(restart: window.own || cameBack) }
+    }
+
+    /// The window goes, if there is one, and the page starts again where `restart`.
+    private func drop(restart: Bool) {
+        guard let open = window else { return }
+        window = nil
+        windowURL = nil
+        windowCame = false
+        windowProgress = 0
+        with = nil
+        cameBack = false
+        open.tearDown()
+        if restart && !gone { again() }
     }
 
     func at(_ url: URL, error: Bool) {
@@ -478,7 +703,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
         let here = rules.page(site, url: url)
         if here == .check || error && here != .signIn && page?.failure?.isRefusal == true, !metCheck {
             metCheck = true
-            count("shop-import-check-shown")
+            count("shop-import-check-shown", nil)
         }
         if here == .orders && !error { watchOrders() } else { stopWatching() }
     }
@@ -499,8 +724,9 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
                 switch answer?.page {
                 case "orders" where answer?.understood == true:
                     return self.connect()
-                case "signIn", "check":
-                    // The shop asks on the orders' own address (a password field on them): the reader is answering it.
+                case _ where self.window != nil, "signIn", "check":
+                    // The shop asks on the orders' own address (a password field on them), or a window over them does: the
+                    // reader is answering it.
                     until = clock.now + patience
                 default:
                     if clock.now >= until { return self.connect() }
@@ -518,6 +744,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
         stopWatching()
         guard !signedIn, !gone else { return }
         signedIn = true
+        if let through { count("shop-import-window-connected", through.rawValue) }
         connected(checking || metCheck)
     }
 
@@ -527,6 +754,7 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     /// The frame has gone, its sheet closed: an orders page it was reading connects nothing.
     func left() {
         gone = true
+        closeWindow()
         stopWatching()
         stopWaiting()
     }
@@ -560,14 +788,17 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
 
     func elsewhere(_ url: URL) { open(url) }
 
+    /// Reload: the window's page, where one is over the shop's.
     func reload() {
+        if let window { return window.reload() }
         stopWaiting()
         failed = false
         page?.reload()
     }
 
-    /// The page made afresh at the start, after a failure.
+    /// The page made afresh at the start, after a failure or its window: an orders page being read waits afresh too.
     func again() {
+        stopWatching()
         stopWaiting()
         failed = false
         progress = 0

@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -51,9 +52,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.plhery.peekdeliverytracker.core.ShopPage
 import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
+import com.plhery.peekdeliverytracker.core.ShopTrust
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
+import com.plhery.peekdeliverytracker.core.httpsAddress
 import com.plhery.peekdeliverytracker.core.isRefusal
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersUrl
@@ -72,7 +75,6 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
-import java.net.URI
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -105,6 +107,9 @@ interface ShopWebEvents {
 
     /** The page the main frame asked for turned out to be off the shop's site, where it doesn't go: none comes. */
     fun refused() = Unit
+
+    /** Who holds the windows the page opens for the reader: null where it opens none, as in a read. */
+    val windows: ShopWindows? get() = null
 }
 
 /** A shop's page as the frame holds it: a WebView (platform/WebViewShopPages.kt), a fake one in tests. */
@@ -176,6 +181,13 @@ interface ShopWebPages {
  *
  * A shop's button may spin until the next page comes. One that hasn't come after [patience], or that is off the site,
  * is said not to have loaded, like one that failed; one that comes later still shows.
+ *
+ * A sign-in with an account of Google's, Facebook's or Apple's ([ShopSignInAccount]) shows in a window over the page
+ * ([window]), whether the page opened one or was on its way there itself. The window goes to theirs and to the shop's
+ * domains alone, and closes as its page asks, as it comes to the orders, as the reader closes it, or where they won't
+ * sign the reader in there, which the line then says ([refusedBy]). Each counts by the account: shown, come back to the
+ * shop, refused, and the site connected after one came back ("shop-import-window-shown", "-back", "-refused",
+ * "-connected").
  */
 @Stable
 internal class ShopFrame(
@@ -183,13 +195,13 @@ internal class ShopFrame(
     val site: ShopImportSite,
     val profile: String,
     val checking: Boolean,
-    private val count: (String) -> Unit,
+    private val count: (event: String, spot: String?) -> Unit,
     private val open: (String) -> Unit,
     private val connected: (checked: Boolean) -> Unit,
     private val script: String? = null,
     private val scope: CoroutineScope? = null,
     private val patience: Long = ShopRead.PAGE_TIMEOUT,
-) : ShopWebEvents {
+) : ShopWebEvents, ShopWindows {
     /** Where the frame starts. */
     val start: String = rules.ordersUrl(site).orEmpty()
 
@@ -232,11 +244,140 @@ internal class ShopFrame(
     /** The frame has gone: nothing connects any more. */
     private var gone = false
 
-    /** The site's host the page is at, which the bar shows. */
-    val host: String
-        get() = runCatching { URI(url).host }.getOrNull() ?: site.hosts.firstOrNull().orEmpty()
+    override val windows: ShopWindows get() = this
 
-    fun keeps(url: String): Boolean = rules.keeps(site, url)
+    /** The window the page opened, over it. */
+    var window by mutableStateOf<ShopSignInWindow?>(null)
+        private set
+
+    /** Where the window is: empty while it shows no page of its own. */
+    private var windowUrl by mutableStateOf("")
+
+    /** The window has shown a page. */
+    private var windowCame = false
+
+    /** How far the window's page has loaded. */
+    private var windowProgress by mutableIntStateOf(0)
+
+    /** Whose sign-in the window came to. */
+    private var account: ShopSignInAccount? = null
+
+    /** The window came back from it to the shop. */
+    private var cameBack = false
+
+    /** Who said in the window opened last that they don't sign the reader in here. */
+    var refusedBy by mutableStateOf<ShopSignInAccount?>(null)
+        private set
+
+    /** Whose account the reader signed in with here last, by a window that came back. */
+    private var through: ShopSignInAccount? = null
+
+    /** The host the bar shows: the site's the page is at, or the window's over it. */
+    val host: String get() = httpsAddress(windowUrl.ifEmpty { url })?.host ?: site.hosts.firstOrNull().orEmpty()
+
+    /** How far what the frame shows has loaded, 0 to 100: the window, or the page. */
+    val shownProgress: Int get() = if (window == null) progress else windowProgress
+
+    /** Whether the page itself may go to [url]. */
+    fun pageKeeps(url: String): Boolean = rules.keeps(site, url)
+
+    /** Whether [url] is on the shop: one of the site's hosts, or another on the shop's domains (its sign-ins' own). */
+    private fun onShop(url: String): Boolean =
+        pageKeeps(url) || httpsAddress(url)?.host?.let { ShopTrust.bundled.allows(it, rules.shop) } == true
+
+    override fun keeps(url: String): Boolean = ShopSignInAccount.keeps(url) || onShop(url)
+
+    // The shop's own page may stand between, on a host of its sign-ins (AliExpress's thirdparty.aliexpress.com/login.htm).
+    override fun takes(url: String): Boolean =
+        ShopSignInAccount.at(url) != null || !pageKeeps(url) && onShop(url) && SIGN_IN_PATH.containsMatchIn(url.substringBefore('?'))
+
+    override fun opened(window: ShopSignInWindow) {
+        if (gone) return window.tearDown()
+        drop(restart = false)
+        refusedBy = null
+        through = null
+        this.window = window
+    }
+
+    override fun progress(window: ShopSignInWindow, percent: Int) {
+        if (this.window === window) windowProgress = percent
+    }
+
+    override fun at(window: ShopSignInWindow, url: String, refused: Boolean) {
+        if (this.window !== window) return
+        // Whoever opened it may write there: the bar names the shop again.
+        if (isBlankPage(url)) {
+            windowUrl = ""
+            return
+        }
+        // A form posted may be sent on to where none goes.
+        if (!keeps(url)) return drop(restart = window.own)
+        val first = !windowCame
+        windowUrl = url
+        windowCame = true
+        val from = account ?: ShopSignInAccount.at(url)?.also {
+            account = it
+            count("shop-import-window-shown", it.spot)
+        }
+        if (from != null && onShop(url)) {
+            back(from)
+        } else if (from != null && from.refuses(url, refused)) {
+            refusedBy = from
+            count("shop-import-window-refused", from.spot)
+            return drop(restart = window.own)
+        }
+        // A window the page only opened to write in has the page's own address.
+        if (rules.page(site, url) == ShopPage.Orders && (window.own || !first)) drop(restart = true)
+    }
+
+    /** The window came back from [account]'s sign-in, by its own page's doing: once. */
+    private fun back(account: ShopSignInAccount) {
+        if (cameBack) return
+        cameBack = true
+        through = account
+        count("shop-import-window-back", account.spot)
+    }
+
+    override fun elsewhere(window: ShopSignInWindow, url: String, followed: Boolean) {
+        if (this.window !== window) return
+        val empty = !windowCame
+        if (empty) drop(restart = window.own)
+        if ((empty || followed) && (url.startsWith("https://") || url.startsWith("http://"))) open(url)
+    }
+
+    override fun nowhere(window: ShopSignInWindow) {
+        if (this.window === window && !windowCame) drop(restart = window.own)
+    }
+
+    override fun closed(window: ShopSignInWindow) {
+        if (this.window !== window) return
+        account?.let(::back)
+        drop(restart = window.own)
+    }
+
+    override fun failed(window: ShopSignInWindow) {
+        if (this.window !== window) return
+        drop(restart = false)
+        failed()
+    }
+
+    /** The reader closes the window, if there is one. One that had come back may have signed them in: the page starts again. */
+    fun closeWindow() {
+        window?.let { drop(restart = it.own || cameBack) }
+    }
+
+    /** The window goes, if there is one, and the page starts again where [restart]. */
+    private fun drop(restart: Boolean) {
+        val open = window ?: return
+        window = null
+        windowUrl = ""
+        windowCame = false
+        windowProgress = 0
+        account = null
+        cameBack = false
+        open.tearDown()
+        if (restart && !gone) again()
+    }
 
     override fun at(url: String, error: Boolean) {
         this.url = url
@@ -244,7 +385,7 @@ internal class ShopFrame(
         val here = rules.page(site, url)
         if ((here == ShopPage.Check || error && here != ShopPage.SignIn && page?.failure?.isRefusal == true) && !metCheck) {
             metCheck = true
-            count("shop-import-check-shown")
+            count("shop-import-check-shown", null)
         }
         if (here == ShopPage.Orders && !error) watchOrders() else stopWatching()
     }
@@ -263,8 +404,9 @@ internal class ShopFrame(
                 val answer = read(script)
                 when {
                     answer?.page == ShopRead.ORDERS && answer.understood == true -> return@launch connect()
-                    // The shop asks on the orders' own address (a password field on them): the reader is answering it.
-                    answer?.page == ShopRead.SIGN_IN || answer?.page == ShopRead.CHECK -> waited = 0L
+                    // The shop asks on the orders' own address (a password field on them), or a window over them does: the
+                    // reader is answering it.
+                    window != null || answer?.page == ShopRead.SIGN_IN || answer?.page == ShopRead.CHECK -> waited = 0L
                     waited >= patience -> return@launch connect()
                 }
             }
@@ -285,12 +427,14 @@ internal class ShopFrame(
         stopWatching()
         if (signedIn || gone) return
         signedIn = true
+        through?.let { count("shop-import-window-connected", it.spot) }
         connected(checking || metCheck)
     }
 
     /** The frame has gone, closed: an orders page it was reading connects nothing. */
     fun left() {
         gone = true
+        closeWindow()
         stopWatching()
         stopWaiting()
     }
@@ -327,7 +471,9 @@ internal class ShopFrame(
 
     override fun elsewhere(url: String) = open(url)
 
+    /** Reload: the window's page, where one is over the shop's. */
     fun reload() {
+        window?.let { return it.reload() }
         stopWaiting()
         failed = false
         page?.reload()
@@ -337,8 +483,9 @@ internal class ShopFrame(
         page?.goBack()
     }
 
-    /** The page made afresh at the start, after a failure. */
+    /** The page made afresh at the start, after a failure or its window: an orders page being read waits afresh too. */
     fun again() {
+        stopWatching()
         stopWaiting()
         failed = false
         progress = 0
@@ -372,9 +519,10 @@ internal fun ShopSignInCover(frame: ShopFrame?, pages: ShopWebPages, onClose: ()
 /**
  * Peek's bar on the app's background: ✕ in a glass circle at its leading end, the page's host after a green lock in
  * its middle, and reload at its trailing end; under it Peek's line, on yellow that Peek never sees the password and
- * passkeys don't work here, on orange where the frame opened for a check that only the reader answers; then the shop's
- * page, always light, with a thin line of its progress while it loads, down to the keyboard or the window's foot. A page
- * that didn't load says so over it with Try again. TalkBack reads the bar first.
+ * passkeys don't work here, on orange where the frame opened for a check that only the reader answers, or where Google,
+ * Facebook or Apple won't sign the reader in here; then the shop's page, always light, with a thin line of its progress
+ * while it loads, down to the keyboard or the screen's foot. A page that didn't load says so over it with Try again. A
+ * window the page opened covers it, and ✕ and the back close that first. TalkBack reads the bar first.
  */
 @Composable
 private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> Unit) {
@@ -383,6 +531,7 @@ private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> 
     val localizer = LocalLocalizer.current
     val shop = mapOf("shop" to frame.rules.name)
     BackHandler(enabled = frame.canGoBack && !frame.failed) { frame.back() }
+    BackHandler(enabled = frame.window != null) { frame.closeWindow() }
     Column(
         Modifier
             .fillMaxSize()
@@ -391,12 +540,21 @@ private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> 
             .testTag(SHOP_SIGN_IN)
             .semantics { isTraversalGroup = true },
     ) {
-        ShopBar(frame, close, Modifier.semantics { traversalIndex = -1f }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)))
+        ShopBar(
+            frame, close = { if (frame.window != null) frame.closeWindow() else close() },
+            Modifier.semantics { traversalIndex = -1f }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
+        )
+        val refusedBy = frame.refusedBy
         Text(
-            if (frame.checking) localizer.text("shopImport.checkLine", shop) else localized("shopImport.frameLine"),
+            when {
+                refusedBy != null -> localizer.text("shopImport.accountRefused", shop + ("account" to refusedBy.label))
+                frame.checking -> localizer.text("shopImport.checkLine", shop)
+                else -> localized("shopImport.frameLine")
+            },
             Modifier
                 .fillMaxWidth()
-                .background(if (frame.checking) colors.warningSoft else colors.yellowSoft)
+                .background(if (refusedBy != null || frame.checking) colors.warningSoft else colors.yellowSoft)
+                .then(if (refusedBy != null) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
                 .padding(horizontal = 8.dp, vertical = 9.dp)
                 .testTag(SHOP_SIGN_IN_LINE),
             color = colors.ink,
@@ -405,22 +563,34 @@ private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> 
         )
         Box(Modifier.fillMaxWidth().weight(1f).background(Color.White)) {
             key(frame, frame.attempt) {
+                val covered = frame.failed || frame.window != null
                 AndroidView(
                     factory = { context -> ShopPageHolder(context, frame, pages) },
                     modifier = Modifier.fillMaxSize().testTag(SHOP_SIGN_IN_PAGE),
                     onRelease = { it.release() },
+                    // TalkBack doesn't read the page under what is over it.
+                    update = {
+                        it.importantForAccessibility =
+                            if (covered) View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS else View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+                    },
                 )
             }
-            if (!frame.failed && frame.progress in 1..<FULL) {
+            frame.window?.let { window ->
+                key(window) {
+                    AndroidView(factory = { window.view }, modifier = Modifier.fillMaxSize().clipToBounds().testTag(SHOP_SIGN_IN_WINDOW))
+                }
+            }
+            val loaded = frame.shownProgress
+            if ((frame.window != null || !frame.failed) && loaded in 1..<FULL) {
                 Box(
                     Modifier
-                        .fillMaxWidth(frame.progress / FULL.toFloat())
+                        .fillMaxWidth(loaded / FULL.toFloat())
                         .height(2.dp)
                         .background(colors.accent)
                         .testTag(SHOP_SIGN_IN_PROGRESS),
                 )
             }
-            if (frame.failed) {
+            if (frame.failed && frame.window == null) {
                 Column(
                     Modifier.fillMaxSize().background(colors.background).padding(24.dp).testTag(SHOP_SIGN_IN_FAILED),
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -492,7 +662,7 @@ private fun ShopBar(frame: ShopFrame, close: () -> Unit, modifier: Modifier) {
 @SuppressLint("ViewConstructor") // Made in code alone.
 private class ShopPageHolder(context: Context, private val frame: ShopFrame, pages: ShopWebPages) : FrameLayout(context) {
     private val page: ShopWebPage? = try {
-        pages.page(context, frame.profile, frame.rules.computer == true, frame::keeps, frame)
+        pages.page(context, frame.profile, frame.rules.computer == true, frame::pageKeeps, frame)
     } catch (_: RuntimeException) {
         frame.failed()
         null
@@ -515,6 +685,9 @@ private class ShopPageHolder(context: Context, private val frame: ShopFrame, pag
     }
 }
 
+/** The path of a page that signs a reader in, on a host of the shop's own. */
+private val SIGN_IN_PATH = Regex("log-?in|sign-?in|oauth", RegexOption.IGNORE_CASE)
+
 /** A page fully loaded. */
 private const val FULL = 100
 
@@ -527,6 +700,7 @@ internal const val SHOP_SIGN_IN_RELOAD = "shopSignIn.reload"
 internal const val SHOP_SIGN_IN_HOST = "shopSignIn.host"
 internal const val SHOP_SIGN_IN_LINE = "shopSignIn.line"
 internal const val SHOP_SIGN_IN_PAGE = "shopSignIn.page"
+internal const val SHOP_SIGN_IN_WINDOW = "shopSignIn.window"
 internal const val SHOP_SIGN_IN_PROGRESS = "shopSignIn.progress"
 internal const val SHOP_SIGN_IN_FAILED = "shopSignIn.failed"
 internal const val SHOP_SIGN_IN_AGAIN = "shopSignIn.again"

@@ -17,7 +17,9 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
   (`share`; the Track page's path where the shop has none), each of which the apps need to
   list the shop; `sites` list each country's site and its hosts, with every one its sign-in
   goes through (eBay asks for a code or offers a passkey on `accounts.ebay.fr` after the
-  password), as the apps open no page off them; `read` says where an order's number, day,
+  password), as the apps open no page off them but a window for Google's, Facebook's and
+  Apple's sign-ins, which need no host here (it may pass through the shop's other domains in
+  `trust.json`); `read` says where an order's number, day,
   items, stage and packages are, and on a Track page the tracking number, carrier and
   updates. A page built from JSON one of its
   scripts assigns is read from that JSON (`read.orders.state`, `read.track.state`), by JSON

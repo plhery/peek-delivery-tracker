@@ -1800,6 +1800,7 @@
   "shopImport.frameLine": "Peek ne voit jamais ton mot de passe. Les clés d’accès ne marchent pas ici.",
   "shopImport.frameLine.android": "Peek ne voit jamais ton mot de passe. Les clés d’accès ne marchent pas ici.",
   "shopImport.checkLine": "Il n’y a que toi qui peux répondre à la vérification {{shop}}.",
+  "shopImport.accountRefused": "{{account}} refuse la connexion ici. Utilise ton mot de passe {{shop}} si tu en as un.",
   "shopImport.loadFailed": "La page {{shop}} ne s’est pas chargée.",
   "shopImport.reload": "Recharger",
   "shopImport.send.offer": "Envoyer cette page à Peek",

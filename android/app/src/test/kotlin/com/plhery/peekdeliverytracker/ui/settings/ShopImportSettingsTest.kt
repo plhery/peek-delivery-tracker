@@ -705,6 +705,57 @@ class ShopImportSettingsTest {
         assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), counted("shop-import-sign-in"))
     }
 
+    /**
+     * A sign-in with Google shows over the shop's page, its host in the bar; ✕ and the back close it first, and Google's
+     * refusal closes it and is said on the line, with the shop's page still there. Each is counted by site and account.
+     */
+    @Test
+    fun aSignInWithGoogleShowsOverTheShopsPage() {
+        class Window : ShopSignInWindow {
+            override val view = android.view.View(compose.activity)
+            override val own = false
+
+            override fun reload() = Unit
+
+            override fun tearDown() = Unit
+        }
+        val google = "https://accounts.google.com/v3/signin/identifier"
+        val page = signIn()
+        val windows = checkNotNull(page.events.windows)
+        fun opens(): Window {
+            val window = Window()
+            compose.runOnUiThread {
+                windows.opened(window)
+                windows.at(window, google)
+            }
+            settle()
+            assertTrue(exists(SHOP_SIGN_IN_WINDOW))
+            assertEquals("accounts.google.com", words(SHOP_SIGN_IN_HOST))
+            return window
+        }
+        page.at("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup")
+        opens()
+        press(SHOP_SIGN_IN_CLOSE)
+        assertFalse(exists(SHOP_SIGN_IN_WINDOW))
+        assertTrue(exists(SHOP_SIGN_IN))
+        opens()
+        back()
+        assertFalse(exists(SHOP_SIGN_IN_WINDOW))
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals("www.amazon.fr", words(SHOP_SIGN_IN_HOST))
+        assertEquals(text("shopImport.frameLine"), words(SHOP_SIGN_IN_LINE))
+
+        val refused = opens()
+        compose.runOnUiThread { windows.at(refused, "https://accounts.google.com/v3/signin/rejected?rrk=46") }
+        settle()
+        assertFalse(exists(SHOP_SIGN_IN_WINDOW))
+        assertTrue(exists(SHOP_SIGN_IN_PAGE))
+        assertEquals("Google won’t sign you in here. Use your Amazon password if you have one.", words(SHOP_SIGN_IN_LINE))
+        assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-window-shown"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-window-refused"))
+        assertEquals("google", source.spots[source.actions.indexOf("shop-import-window-refused")])
+    }
+
     /** Reload reloads the page; a page that didn't load says so, and Try again makes it afresh at the orders. */
     @Test
     fun aPageThatDidntLoadIsMadeAfresh() {

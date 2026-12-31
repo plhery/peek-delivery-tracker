@@ -397,11 +397,11 @@ final class ShopImportTests: XCTestCase {
         defer { localizer.language = original }
         let keys = ["shopImport.shop.title", "shopImport.promisePassword", "shopImport.site", "shopImport.continue",
                     "shopImport.checkLine", "shopImport.loadFailed", "shopImport.reading", "shopImport.pick.shopDelivers",
-                    "shopImport.addSite", "shopImport.disconnectAll"]
+                    "shopImport.addSite", "shopImport.disconnectAll", "shopImport.accountRefused"]
         for language in AppLanguage.allCases {
             localizer.language = language
             for key in keys {
-                let text = localizer.text(key, ["shop": "AliExpress"])
+                let text = localizer.text(key, ["shop": "AliExpress", "account": "Google"])
                 XCTAssertTrue(text.contains("AliExpress") && !text.contains("Amazon") && !text.contains("{{"),
                               "\(language.rawValue) \(key): \(text)")
             }

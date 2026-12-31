@@ -70,6 +70,10 @@ class ShopSignInTests {
         assertEquals(ShopPage.Elsewhere, amazon.page(fr, "not a url"))
         assertTrue(amazon.keeps(fr, "https://amazon.fr/ap/signin"))
         assertFalse(amazon.keeps(fr, "https://www.amazon.com/ap/signin"))
+        // What a browser leaves in a query as it is, java.net.URI refuses.
+        assertEquals(ShopPage.SignIn, amazon.page(fr, "https://www.amazon.fr/ap/signin?state={\"a\":1|2}^%zz#x?y"))
+        assertEquals(ShopPage.Elsewhere, amazon.page(fr, "https://evil.example?www.amazon.fr/ap/signin"))
+        assertEquals(ShopPage.Elsewhere, amazon.page(fr, "https://evil.example\\@www.amazon.fr/ap/signin"))
     }
 
     /** Only the shop's own refusal (403) of a page is its check: not another error, nor a page that didn't come. */

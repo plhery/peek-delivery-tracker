@@ -309,7 +309,7 @@ final class ShopSignInTests: XCTestCase {
     private let orders = URL(string: "https://www.amazon.fr/your-orders/orders")!
 
     private func readingFrame(patience: Duration = .seconds(30)) -> ShopFrame {
-        ShopFrame(rules: amazon, site: fr, account: one, script: "reader", patience: patience, count: { _ in },
+        ShopFrame(rules: amazon, site: fr, account: one, script: "reader", patience: patience, count: { _, _ in },
                   open: { _ in }, connected: { [unowned self] in connected += 1; checked = $0 })
     }
 
@@ -327,7 +327,7 @@ final class ShopSignInTests: XCTestCase {
     private var checked: Bool?
 
     private func frame(checking: Bool = false) -> ShopFrame {
-        ShopFrame(rules: amazon, site: fr, account: one, checking: checking, count: { [unowned self] in counted.append($0) },
+        ShopFrame(rules: amazon, site: fr, account: one, checking: checking, count: { [unowned self] in counted.append([$0, $1].compactMap(\.self).joined(separator: " ")) },
                   open: { [unowned self] in opened.append($0) }, connected: { [unowned self] in connected += 1; checked = $0 })
     }
 
@@ -461,7 +461,7 @@ final class ShopSignInTests: XCTestCase {
         let rules = ShopTestSigning.rules(Self.temu)
         let site = try XCTUnwrap(rules.sites.first { $0.site == "temu.com" })
         let script = ShopReading.script(source: try XCTUnwrap(ShopReading.reader), rules: Self.temu, site: site.site)
-        let frame = ShopFrame(rules: rules, site: site, account: two, script: script, count: { _ in }, open: { _ in },
+        let frame = ShopFrame(rules: rules, site: site, account: two, script: script, count: { _, _ in }, open: { _ in },
                               connected: { [unowned self] in connected += 1; checked = $0 })
         let page = WebKitShopPage(owner: frame)
         frame.page = page
@@ -506,6 +506,323 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connected, 0)
     }
 
+    private final class FakeWindow: ShopSignInWindow {
+        let own: Bool
+        var reloads = 0
+        var gone = 0
+        init(own: Bool = false) { self.own = own }
+        func reload() { reloads += 1 }
+        func tearDown() { gone += 1 }
+    }
+
+    /// The main frame's answer is a file, which no page shows. WebKit can't let go of one it didn't make: `main` stays.
+    private final class FileAnswer: WKNavigationResponse {
+        static let main = FileAnswer()
+        override var isForMainFrame: Bool { true }
+        override var canShowMIMEType: Bool { false }
+        override var response: URLResponse {
+            URLResponse(url: URL(string: "https://www.amazon.fr/file")!, mimeType: "application/octet-stream", expectedContentLength: 1, textEncodingName: nil)
+        }
+    }
+
+    private let google = URL(string: "https://accounts.google.com/v3/signin/identifier")!
+
+    /// A window is for a sign-in with Google, Facebook or Apple, and goes to their sites and the shop's domains alone.
+    func testAWindowGoesToTheSignInsAndTheShop() {
+        let frame = frame()
+        func url(_ text: String) -> URL? { URL(string: text) }
+        XCTAssertEqual(ShopSignInAccount.at(google), .google)
+        XCTAssertEqual(ShopSignInAccount.at(url("https://www.facebook.com/v19.0/dialog/oauth?client_id=1")), .facebook)
+        XCTAssertEqual(ShopSignInAccount.at(url("https://m.facebook.com/login.php")), .facebook)
+        XCTAssertEqual(ShopSignInAccount.at(url("https://appleid.apple.com/auth/authorize")), .apple)
+        for other in ["https://www.facebook.com/ashop", "https://www.google.com/maps", "https://www.apple.com/",
+                      "http://accounts.google.com/", "https://accounts.google.com.off.example/"] {
+            XCTAssertNil(ShopSignInAccount.at(url(other)), other)
+        }
+
+        for kept in [google.absoluteString, "https://accounts.youtube.com/accounts/SetSID", "https://accounts.google.fr/x",
+                     "https://accounts.google.co.uk/x", "https://myaccount.google.com/", "https://m.facebook.com/login.php",
+                     "https://www.amazon.fr/ap/signin", "https://sign-in.amazon.fr/callback", "https://www.amazon.co.uk/ap/signin"] {
+            XCTAssertTrue(frame.windowKeeps(url(kept)), kept)
+        }
+        for stopped in ["https://off.example/", "http://accounts.google.com/", "https://accounts.google.evil/",
+                        "https://www.youtube.com/", "https://notgoogle.com/", "https://other.fr/", "https://other.co.uk/",
+                        "https://notamazon.fr/", "https://accounts.google.com:8443/", "https://www.amazon.fr@off.example/"] {
+            XCTAssertFalse(frame.windowKeeps(url(stopped)), stopped)
+        }
+
+        XCTAssertTrue(frame.windowTakes(google))
+        XCTAssertTrue(frame.windowTakes(url("https://thirdparty.amazon.fr/login.htm")), "The shop's own step before theirs")
+        for page in ["https://www.amazon.fr/ap/signin", "https://help.amazon.fr/orders?next=login", "https://www.facebook.com/ashop",
+                     "https://off.example/login", "https://other.co.uk/login"] {
+            XCTAssertFalse(frame.windowTakes(url(page)), page)
+        }
+    }
+
+    /// A sign-in in a window: shown, back at the shop, closed by its own page, then connected, each counted once with
+    /// whose it was. The bar shows the window's host and reloads it.
+    func testASignInInAWindowConnectsTheSite() {
+        let frame = frame()
+        let page = FakePage()
+        frame.page = page
+        frame.at(URL(string: "https://www.amazon.fr/ap/signin")!, error: false)
+        let window = FakeWindow()
+        frame.opened(window)
+        XCTAssertEqual(counted, [], "An empty window is no one's yet")
+        frame.at(window, google, refused: false)
+        frame.at(window, URL(string: "https://accounts.google.com/v3/signin/challenge/pwd")!, refused: false)
+        XCTAssertEqual(frame.host, "accounts.google.com")
+        frame.reload()
+        XCTAssertEqual([window.reloads, page.reloads], [1, 0])
+        frame.loading(0.7)
+        frame.loading(window, 0.3)
+        XCTAssertEqual(frame.shownProgress, 0.3)
+        frame.at(window, URL(string: "https://www.amazon.fr/third-party")!, refused: false)
+        frame.closed(window)
+        XCTAssertNil(frame.window)
+        XCTAssertEqual(window.gone, 1)
+        XCTAssertEqual(frame.host, "www.amazon.fr")
+        XCTAssertEqual(frame.shownProgress, 0.7)
+        XCTAssertEqual(frame.attempt, 0, "The page under it goes on by itself")
+        frame.at(orders, error: false)
+        XCTAssertEqual(connected, 1)
+        XCTAssertEqual(counted, ["shop-import-window-shown google", "shop-import-window-back google",
+                                 "shop-import-window-connected google"])
+    }
+
+    /// The orders count for the last window alone: here one the reader gave up.
+    func testOrdersAfterAWindowTheReaderClosedCountForNone() {
+        let frame = frame()
+        let first = FakeWindow()
+        frame.opened(first)
+        frame.at(first, google, refused: false)
+        frame.closed(first)
+        let second = FakeWindow()
+        frame.opened(second)
+        frame.at(second, URL(string: "https://m.facebook.com/login.php")!, refused: false)
+        frame.closeWindow()
+        frame.at(orders, error: false)
+        XCTAssertEqual(connected, 1)
+        XCTAssertEqual(counted, ["shop-import-window-shown google", "shop-import-window-back google",
+                                 "shop-import-window-shown facebook"])
+    }
+
+    /// A window that comes to the orders closes, and one the page itself was on its way to restarts it as it closes: the
+    /// page starts again at the orders, as it does after one that came back and the reader closed. What a closed window
+    /// says is heard no more, and none opens once the frame has gone.
+    func testThePageStartsAgainAfterItsWindow() {
+        let frame = frame()
+        let orders = FakeWindow()
+        frame.opened(orders)
+        frame.at(orders, google, refused: false)
+        frame.at(orders, self.orders, refused: false)
+        XCTAssertNil(frame.window)
+        XCTAssertEqual(frame.attempt, 1)
+
+        let own = FakeWindow(own: true)
+        frame.opened(own)
+        frame.at(own, google, refused: false)
+        frame.closeWindow()
+        XCTAssertEqual(frame.attempt, 2)
+        frame.at(own, google, refused: true)
+        frame.failed(own)
+        XCTAssertFalse(frame.failed)
+        XCTAssertNil(frame.refusedBy)
+        XCTAssertEqual(counted, ["shop-import-window-shown google", "shop-import-window-back google", "shop-import-window-shown google"])
+
+        let straight = FakeWindow(own: true)
+        frame.opened(straight)
+        frame.at(straight, self.orders, refused: false)
+        XCTAssertEqual(frame.attempt, 3, "It came straight back signed in")
+
+        let back = FakeWindow()
+        frame.opened(back)
+        frame.at(back, google, refused: false)
+        frame.at(back, URL(string: "https://www.amazon.fr/")!, refused: false)
+        frame.closeWindow()
+        XCTAssertEqual(frame.attempt, 4)
+
+        let last = FakeWindow(own: true)
+        frame.opened(last)
+        frame.left()
+        let late = FakeWindow()
+        frame.opened(late)
+        XCTAssertNil(frame.window)
+        XCTAssertEqual([last.gone, late.gone], [1, 1])
+        XCTAssertEqual(frame.attempt, 4)
+        XCTAssertEqual(connected, 0)
+    }
+
+    /// A window the page writes in itself has the page's own address, and an empty one after a sign-in is the shop's
+    /// again.
+    func testAWindowThePageWritesInIsTheShops() {
+        let frame = frame()
+        frame.at(URL(string: "https://www.amazon.fr/ap/signin")!, error: false)
+        let window = FakeWindow()
+        frame.opened(window)
+        frame.at(window, URL(string: "about:blank")!, refused: false)
+        frame.at(window, orders, refused: false)
+        XCTAssertNotNil(frame.window)
+        XCTAssertEqual(frame.attempt, 0)
+        frame.at(window, google, refused: false)
+        XCTAssertEqual(frame.host, "accounts.google.com")
+        frame.at(window, URL(string: "about:blank#x")!, refused: false)
+        XCTAssertEqual(frame.host, "www.amazon.fr")
+        frame.elsewhere(window, URL(string: "https://off.example/")!, followed: false)
+        XCTAssertNotNil(frame.window)
+        XCTAssertEqual(opened, [])
+    }
+
+    /// The orders page under a window waits for the reader, however long they take in it.
+    func testAnOrdersPageUnderAWindowWaits() async throws {
+        let frame = readingFrame(patience: .milliseconds(600))
+        let page = FakePage()
+        frame.page = page
+        frame.at(orders, error: false)
+        frame.opened(FakeWindow())
+        try await Task.sleep(for: .milliseconds(2_000))
+        XCTAssertEqual(connected, 0)
+        frame.closeWindow()
+        try await waitUntil { self.connected == 1 }
+    }
+
+    /// The page starts again after its window: the orders page it was reading connects nothing, the next one does.
+    func testAnOrdersPageThatStartsAgainIsReadAfresh() async throws {
+        let frame = readingFrame(patience: .milliseconds(600))
+        frame.page = FakePage()
+        frame.at(orders, error: false)
+        frame.opened(FakeWindow(own: true))
+        frame.closeWindow()
+        XCTAssertEqual(frame.attempt, 1)
+        try await Task.sleep(for: .milliseconds(2_000))
+        XCTAssertEqual(connected, 0)
+        frame.at(orders, error: false)
+        try await waitUntil { self.connected == 1 }
+    }
+
+    /// Google's, Facebook's or Apple's refusal closes the window and stays said until another opens.
+    func testARefusalClosesTheWindowAndIsSaid() {
+        let frame = frame()
+        for (url, refused) in [("https://accounts.google.com/v3/signin/rejected?rrk=46", false),
+                               ("https://accounts.google.com/signin/oauth/error/v2", false),
+                               ("https://accounts.google.com/v3/signin/identifier", true)] {
+            for first in [true, false] {
+                counted = []
+                let window = FakeWindow()
+                frame.opened(window)
+                XCTAssertNil(frame.refusedBy)
+                if !first { frame.at(window, google, refused: false) }
+                frame.at(window, URL(string: url)!, refused: refused)
+                XCTAssertNil(frame.window, url)
+                XCTAssertEqual(frame.refusedBy, .google, url)
+                XCTAssertEqual(counted, ["shop-import-window-shown google", "shop-import-window-refused google"])
+            }
+        }
+        let facebook = FakeWindow()
+        frame.opened(facebook)
+        frame.at(facebook, URL(string: "https://m.facebook.com/login.php")!, refused: false)
+        frame.at(facebook, URL(string: "https://www.amazon.fr/third-party")!, refused: true)
+        XCTAssertNil(frame.refusedBy, "The shop's refusal isn't Facebook's")
+        XCTAssertNotNil(frame.window)
+    }
+
+    /// A window that turns out to be for another site closes, and that site opens in the browser; a link off a sign-in
+    /// the reader follows does too, with the window kept; a page that didn't load closes it and says so.
+    func testAWindowOffTheSignInOpensInTheBrowser() {
+        let frame = frame()
+        let away = URL(string: "https://off.example/")!
+        let empty = FakeWindow()
+        frame.opened(empty)
+        frame.elsewhere(empty, away, followed: false)
+        XCTAssertNil(frame.window)
+        XCTAssertEqual(opened, [away])
+
+        let window = FakeWindow()
+        frame.opened(window)
+        frame.at(window, google, refused: false)
+        frame.elsewhere(window, away, followed: false)
+        XCTAssertEqual(opened, [away], "Where a page sends itself goes nowhere")
+        frame.elsewhere(window, away, followed: true)
+        frame.elsewhere(window, URL(string: "ashop://open")!, followed: true)
+        XCTAssertEqual(opened, [away, away])
+        frame.nowhere(window)
+        XCTAssertNotNil(frame.window, "A form posted off it goes nowhere")
+        frame.at(window, away, refused: false)
+        XCTAssertNil(frame.window, "One sent on there closes it")
+
+        let posted = FakeWindow()
+        frame.opened(posted)
+        frame.nowhere(posted)
+        XCTAssertNil(frame.window)
+        XCTAssertEqual(opened, [away, away])
+
+        let lost = FakeWindow(own: true)
+        frame.opened(lost)
+        frame.failed(lost)
+        XCTAssertNil(frame.window)
+        XCTAssertTrue(frame.failed)
+        XCTAssertEqual(frame.attempt, 0)
+    }
+
+    /// The page's own trip goes on in a window without the name the page gives.
+    func testAWindowGivesItsOwnName() {
+        var trip = URLRequest(url: google)
+        trip.setValue(ShopWebLook.computerUserAgent, forHTTPHeaderField: "User-Agent")
+        trip.setValue("https://www.amazon.fr/", forHTTPHeaderField: "Referer")
+        XCTAssertEqual(WebKitShopWindow.unnamed(trip).allHTTPHeaderFields, ["Referer": "https://www.amazon.fr/"])
+    }
+
+    /// In WebKit, a window the shop's page opens shares its data, holds it as its opener, tells its own name where the
+    /// page says it is a computer's, and closes as it asks; one to another site opens nothing here.
+    func testAShopsPageOpensAWindow() async throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let rules = ShopTestSigning.rules(try String(contentsOf: root.appendingPathComponent("shared/shop-import/aliexpress.json"), encoding: .utf8))
+        let site = try XCTUnwrap(rules.sites.first)
+        let frame = ShopFrame(rules: rules, site: site, account: two, count: { _, _ in }, open: { [unowned self] in opened.append($0) },
+                              connected: { _ in })
+        let page = WebKitShopPage(owner: frame)
+        frame.page = page
+        await startWebKit(on: page)
+        page.web.configuration.preferences.javaScriptCanOpenWindowsAutomatically = true
+        let signIn = URL(string: "https://\(try XCTUnwrap(site.hosts.first))/synthetic")!
+        page.web.loadHTMLString("<!doctype html><title>shop</title>", baseURL: signIn)
+        try await waitUntil({ frame.url == signIn && !page.web.isLoading }, within: webKitTimeout)
+        _ = try await page.web.evaluateJavaScript("window.seen = ''; window.box = window.open('', 'signin'); box.document.write('<title>window</title>'); ''")
+        try await waitUntil({ frame.window != nil }, within: webKitTimeout)
+        let window = try XCTUnwrap(frame.window as? WebKitShopWindow)
+        XCTAssertFalse(window.own)
+        XCTAssertEqual(window.web.configuration.websiteDataStore, page.web.configuration.websiteDataStore)
+        let agent = try await window.web.evaluateJavaScript("opener.seen = document.title; navigator.userAgent") as? String
+        XCTAssertNotEqual(agent, ShopWebLook.computerUserAgent)
+        let seen = try await page.web.evaluateJavaScript("seen") as? String
+        XCTAssertEqual(seen, "window")
+        _ = try await page.web.evaluateJavaScript("box.close(); ''")
+        try await waitUntil({ frame.window == nil }, within: webKitTimeout)
+        _ = try await page.web.evaluateJavaScript("window.open('https://off.example/'); ''")
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertNil(frame.window)
+        XCTAssertFalse(frame.failed)
+
+        // One that posts a form off its sites goes nowhere, and closes.
+        let form = "<form method=post action=https://off.example/></form>"
+        _ = try await page.web.evaluateJavaScript("box = window.open('', 'posts'); box.document.body.innerHTML = '\(form)'; ''")
+        try await waitUntil({ frame.window != nil }, within: webKitTimeout)
+        _ = try await page.web.evaluateJavaScript("box.document.forms[0].submit(); ''")
+        try await waitUntil({ frame.window == nil }, within: webKitTimeout)
+        XCTAssertFalse(frame.failed)
+        XCTAssertEqual(opened, [])
+
+        // One answered with what no page shows didn't load.
+        _ = try await page.web.evaluateJavaScript("box = window.open('', 'file'); ''")
+        try await waitUntil({ frame.window != nil }, within: webKitTimeout)
+        let file = try XCTUnwrap(frame.window as? WebKitShopWindow)
+        let policy = await file.webView(file.web, decidePolicyFor: FileAnswer.main)
+        XCTAssertEqual(policy, .cancel)
+        XCTAssertNil(frame.window)
+        XCTAssertTrue(frame.failed)
+        page.web.stopLoading()
+    }
+
     /// A page the shop's button waits for (eBay's spins) and that doesn't come in the frame's patience didn't load; it
     /// shows if it comes after all.
     func testAPageThatDoesntComeDidntLoad() async throws {
@@ -540,6 +857,7 @@ final class ShopSignInTests: XCTestCase {
         page.web.loadHTMLString("""
         <!doctype html><form method="post" action="https://off.example/"></form>
         <form method="post" action="https://off.example/" target="_blank"></form>
+        <form method="post" action="https://accounts.google.com/synthetic"></form>
         """, baseURL: signIn)
         try await waitUntil({ frame.url == signIn && !page.web.isLoading }, within: webKitTimeout)
         XCTAssertFalse(frame.failed)
@@ -550,8 +868,20 @@ final class ShopSignInTests: XCTestCase {
         _ = await page.evaluate("document.forms[0].submit(); ''")
         try await waitUntil({ frame.failed }, within: webKitTimeout)
         XCTAssertEqual(page.failure, ShopReadFailure(reason: .offSite, host: "off.example"))
+        // A window would lose what the form posts.
+        frame.again()
+        _ = await page.evaluate("document.forms[2].submit(); ''")
+        try await waitUntil({ frame.failed }, within: webKitTimeout)
+        XCTAssertNil(frame.window)
         XCTAssertEqual(opened, [])
         XCTAssertEqual(connected, 0)
+
+        // An answer no page shows is no page either.
+        frame.again()
+        let policy = await page.webView(page.web, decidePolicyFor: FileAnswer.main)
+        XCTAssertEqual(policy, .cancel)
+        XCTAssertTrue(frame.failed)
+        XCTAssertEqual(page.failure, ShopReadFailure(reason: .network))
         page.web.stopLoading()
     }
 
@@ -560,7 +890,7 @@ final class ShopSignInTests: XCTestCase {
     func testTheStartConnectsNothingBeforeItLoads() async throws {
         var local = fr
         local.hosts = ["localhost"]
-        let frame = ShopFrame(rules: amazon, site: local, account: two, count: { _ in },
+        let frame = ShopFrame(rules: amazon, site: local, account: two, count: { _, _ in },
                               open: { _ in }, connected: { [unowned self] in connected += 1; checked = $0 })
         let page = WebKitShopPage(owner: frame)
         frame.page = page
@@ -615,7 +945,7 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(aliexpress.computer, true)
         XCTAssertNil(amazon.computer)
         let site = try XCTUnwrap(aliexpress.sites.first)
-        let frame = ShopFrame(rules: aliexpress, site: site, account: one, count: { _ in }, open: { _ in }, connected: { _ in })
+        let frame = ShopFrame(rules: aliexpress, site: site, account: one, count: { _, _ in }, open: { _ in }, connected: { _ in })
         for asPhone in [true, false] {
             let page = WebKitShopPage(owner: frame, asPhone: asPhone)
             XCTAssertEqual(page.web.customUserAgent, ShopWebLook.computerUserAgent)

@@ -8861,6 +8861,64 @@
     },
     {
       "type": "table",
+      "id": 1940,
+      "title": "Import from shops: signing in with Google, Facebook or Apple, per week, shop and button",
+      "description": "A shop's sign-in with Google, Facebook or Apple, which opens in a window over the shop's page in Peek's sign-in frame, each week (from Monday, UTC), by platform, shop's site and button. Opened: a window that reached Google, Facebook or Apple. Came back: one that returned to the shop or that its own page closed, a sign-in the reader gave up on there included. Refused: one that Google's refusal page or a 403 from any of the three closed, which Peek says; a refusal only written on a page isn't known. Connected: a site whose orders came after its last window had come back. From Umami's shop-import-window-shown, shop-import-window-back, shop-import-window-refused and shop-import-window-connected events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 464,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), windows as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.event_name, coalesce(r.string_value, 'other') as shop, coalesce(b.string_value, 'other') as button\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  left join event_data b on b.website_event_id = e.event_id and b.data_key = 'spot'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('shop-import-window-shown', 'shop-import-window-back', 'shop-import-window-refused', 'shop-import-window-connected')\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", shop as \"Shop\", button as \"Button\",\n  count(*) filter (where event_name = 'shop-import-window-shown') as \"Opened\",\n  count(*) filter (where event_name = 'shop-import-window-back') as \"Came back\",\n  count(*) filter (where event_name = 'shop-import-window-refused') as \"Refused\",\n  count(*) filter (where event_name = 'shop-import-window-connected') as \"Connected\"\nfrom windows\ngroup by week, platform, shop, button\norder by week desc, platform, shop, button"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
       "id": 109,
       "title": "Import from shops: the shop's screen and share links, per week, guest or account",
       "description": "What readers do on a shop's own screen once a site of it is connected on their device, each week (from Monday, UTC) and platform. Screen shown: the shop's screen opened, by shop. Read now: its Read now (every site, by shop), a site's menu or Read again on a site's list (that site). Last list opened: a site's row tapped, which shows the list its last read found on the device without reading, by site. Sites to add shown: the page of the shop's other sites. Sign in again: Sign in or Open on a site that signed the reader out or asks a check, from the shops page or the shop's screen, by site. Disconnected: a site disconnected, or every site (by shop). Orders numbered: an order kept without a number that a later read gave one, by site. Added by share link: a package still to come, shipped or not, that the shop delivers itself or that has no number yet, or that Temu's orders page lists, added by the share link the shop gave a read, by site. Link given to a parcel in Peek: a parcel that came by its number alone, or whose link was 10 days old, given the share link the shop's orders page gave a read (Temu's), which tells the shop's own steps, by site. Carrier's number given: a parcel added by its share link that an outside carrier now has, given the number its Track page shows, which the server follows it with, by site. Shop updates sent: a parcel added by its share link and still to come, sent what its Track page said, which shows among its updates, by site. Share link missed: a read asked the shop for one and none came (unasked, refused, timeout), or Peek couldn't read the one it gave (unresolved), by why. Parcels described: a parcel already in Peek, or one just added, that a read gave its shop (where it named none) and the full names of its items (in its note), once per package on each device, by site. From Umami's shop-import-shop-shown, shop-import-read-now, shop-import-site-open, shop-import-sites-shown, shop-import-sign-in-again, shop-import-disconnect, shop-import-numbered, shop-import-shared, shop-import-linked, shop-import-share-numbered, shop-import-share-read, shop-import-share-failed and shop-import-described events.",

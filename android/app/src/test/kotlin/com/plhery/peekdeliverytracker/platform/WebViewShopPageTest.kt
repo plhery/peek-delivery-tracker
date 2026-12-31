@@ -2,8 +2,13 @@ package com.plhery.peekdeliverytracker.platform
 
 import android.content.Context
 import android.net.Uri
+import android.net.http.SslCertificate
+import android.net.http.SslError
+import android.os.Handler
 import android.os.Looper
+import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.SslErrorHandler
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -12,8 +17,11 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailure
 import com.plhery.peekdeliverytracker.core.api.ShopReadFailureReason
+import com.plhery.peekdeliverytracker.ui.settings.ShopSignInWindow
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
+import com.plhery.peekdeliverytracker.ui.settings.ShopWindows
 import java.io.ByteArrayInputStream
+import java.util.Date
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -21,6 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadow.api.Shadow
 
 /**
  * A shop's page as [shopPage] sets it up, on Robolectric's WebView and profiles a test stands in for: its profile set
@@ -55,11 +64,15 @@ class WebViewShopPageTest {
         override fun refused() {
             heard += "refused"
         }
+
+        override val windows get() = held
     }
+    private var held: ShopWindows? = null
     private val waits = mutableListOf<Boolean>()
     private val keeps = { url: String -> url.startsWith("https://www.shop.example/") }
     private val profiles = object : ShopProfiles {
         val used = mutableListOf<String>()
+        override var apart = true
 
         override fun use(web: WebView, profile: String): CookieManager {
             // Nothing has touched the WebView yet, as a profile must be set first.
@@ -261,6 +274,125 @@ class WebViewShopPageTest {
         page.tearDown()
         assertTrue(shadowOf(web).wasDestroyCalled())
     }
+
+    /**
+     * A window the reader's tap opens is in the page's profile and tells the WebView's own name, also where the page
+     * says it is a computer's. It goes where its holder allows, a form it posts too, which hears where it is, a page the
+     * server refused, one that didn't load, where it was stopped, and that its page closed it; the page's own trip to a
+     * sign-in opens one too. A read's page opens none, nor does one whose web data other sites share.
+     */
+    @Test
+    fun aWindowOpensOverThePageInItsProfileUnderItsOwnName() {
+        val windows = mutableListOf<ShopSignInWindow>()
+        held = object : ShopWindows {
+            override fun keeps(url: String) = url.startsWith("https://sign-in.example/")
+
+            override fun takes(url: String) = keeps(url)
+
+            override fun opened(window: ShopSignInWindow) {
+                windows += window
+            }
+
+            override fun at(window: ShopSignInWindow, url: String, refused: Boolean) {
+                heard += if (refused) "window refused at $url" else "window at $url"
+            }
+
+            override fun progress(window: ShopSignInWindow, percent: Int) {
+                heard += "window at $percent %"
+            }
+
+            override fun elsewhere(window: ShopSignInWindow, url: String, followed: Boolean) {
+                heard += if (followed) "window followed $url" else "window stopped at $url"
+            }
+
+            override fun nowhere(window: ShopSignInWindow) {
+                heard += "window's form stopped"
+            }
+
+            override fun closed(window: ShopSignInWindow) {
+                heard += "window closed"
+            }
+
+            override fun failed(window: ShopSignInWindow) {
+                heard += "window failed"
+            }
+        }
+        val own = web.settings.userAgentString
+        val page = shopPage(web, "profile", keeps, events, profiles, computer = true)
+        assertTrue(web.settings.supportMultipleWindows())
+        val chrome = checkNotNull(shadowOf(web).webChromeClient)
+        val transport = web.WebViewTransport()
+        fun asks(gesture: Boolean) = chrome.onCreateWindow(web, false, gesture, Handler(Looper.getMainLooper()).obtainMessage(0, transport))
+        assertFalse(asks(gesture = false))
+        assertTrue(asks(gesture = true))
+        val opened = checkNotNull(transport.webView)
+        assertEquals(listOf("profile", "profile"), profiles.used)
+        assertFalse(windows.single().own)
+        assertEquals(opened, windows.single().view)
+        assertEquals(own, opened.settings.userAgentString)
+        assertFalse(opened.settings.supportMultipleWindows())
+        assertFalse(opened.settings.allowFileAccess)
+        assertEquals(ViewGroup.LayoutParams.MATCH_PARENT, opened.layoutParams.height)
+
+        val client = checkNotNull(shadowOf(opened).webViewClient)
+        assertFalse(client.shouldOverrideUrlLoading(opened, link("https://sign-in.example/start", mainFrame = true)))
+        assertFalse(client.shouldOverrideUrlLoading(opened, link("https://captcha.example/frame", mainFrame = false)))
+        client.onPageStarted(opened, "about:blank", null)
+        client.onPageStarted(opened, "https://sign-in.example/start", null)
+        client.onReceivedHttpError(opened, link("https://sign-in.example/no", mainFrame = true), answer(403))
+        client.onPageStarted(opened, "https://sign-in.example/no", null)
+        assertTrue(client.shouldOverrideUrlLoading(opened, link("https://off.example/", mainFrame = true, gesture = true)))
+        assertTrue(client.shouldOverrideUrlLoading(opened, link("https://off.example/", mainFrame = true, gesture = true, redirect = true)))
+        assertNull(client.shouldInterceptRequest(opened, link("https://sign-in.example/start", mainFrame = true)))
+        assertNull(client.shouldInterceptRequest(opened, link("https://off.example/", mainFrame = false)))
+        assertEquals(204, client.shouldInterceptRequest(opened, link("https://off.example/", mainFrame = true))?.statusCode)
+        shadowOf(Looper.getMainLooper()).idle()
+        client.onReceivedError(opened, link("https://sign-in.example/picture", mainFrame = false), null)
+        client.onReceivedError(opened, link("https://sign-in.example/start", mainFrame = true), null)
+        client.onReceivedSslError(opened, Shadow.newInstanceOf(SslErrorHandler::class.java), untrusted("https://pictures.example/a"))
+        client.onReceivedSslError(opened, Shadow.newInstanceOf(SslErrorHandler::class.java), untrusted("https://sign-in.example/start"))
+        shadowOf(opened).webChromeClient.onProgressChanged(opened, 40)
+        shadowOf(opened).webChromeClient.onCloseWindow(opened)
+        assertEquals(
+            listOf(
+                "window at about:blank", "window at https://sign-in.example/start", "window refused at https://sign-in.example/no",
+                "window followed https://off.example/", "window stopped at https://off.example/", "window's form stopped", "window failed",
+                "window failed", "window at 40 %", "window closed",
+            ),
+            heard,
+        )
+        windows.single().tearDown()
+        client.onPageStarted(opened, "https://sign-in.example/late", null)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(shadowOf(opened).wasDestroyCalled())
+        assertEquals("window closed", heard.last())
+
+        assertTrue(checkNotNull(shadowOf(web).webViewClient).shouldOverrideUrlLoading(web, link("https://sign-in.example/start", mainFrame = true)))
+        assertTrue(windows.last().own)
+        assertEquals("https://sign-in.example/start", shadowOf(windows.last().view as WebView).lastLoadedUrl)
+        page.tearDown()
+        assertFalse(asks(gesture = true))
+
+        fun opensAWindow(): Boolean {
+            val other = WebView(context)
+            shopPage(other, "profile", keeps, events, profiles)
+            val message = Handler(Looper.getMainLooper()).obtainMessage(0, other.WebViewTransport())
+            val asked = checkNotNull(shadowOf(other).webChromeClient).onCreateWindow(other, false, true, message)
+            val before = windows.size
+            checkNotNull(shadowOf(other).webViewClient).shouldOverrideUrlLoading(other, link("https://sign-in.example/start", mainFrame = true))
+            assertEquals(asked, other.settings.supportMultipleWindows())
+            assertEquals(asked, windows.size > before)
+            return asked
+        }
+        assertTrue(opensAWindow())
+        profiles.apart = false
+        assertFalse(opensAWindow())
+        profiles.apart = true
+        held = null
+        assertFalse(opensAWindow())
+    }
+
+    private fun untrusted(url: String) = SslError(SslError.SSL_UNTRUSTED, SslCertificate("shop", "no one", Date(0), Date(0)), url)
 
     private fun answer(status: Int) =
         WebResourceResponse("text/html", "utf-8", status, "Refused", emptyMap(), ByteArrayInputStream(ByteArray(0)))

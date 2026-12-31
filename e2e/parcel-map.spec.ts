@@ -306,6 +306,8 @@ test('keeps the card\u2019s map clear of a second carrier\u2019s mark', async ({
       parcel('plain', 'Desk lamp', {}),
     ]));
   });
+  // The page opened first has its code: WebKit drops what is still coming as a page is left, and the page would load again for it.
+  await expect(page.getByRole('button', { name: /^(?:Next up: )?New trainers 👟 —/ })).toBeVisible();
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const detail = page.locator('.detail--postcard');
   const hero = detail.locator('.detail__hero');

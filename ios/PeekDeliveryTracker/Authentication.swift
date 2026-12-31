@@ -202,13 +202,17 @@ final class SessionStore: ObservableObject {
             session = stored
             forgetAwaitedCode()
             rememberExperience("account")
+            // Sent before the state shows the saved list: drawing it holds the main thread, and every request of the
+            // account waits for the new token.
+            let expires = stored.expirationDate.timeIntervalSinceNow < 60
+            let renewal = expires ? try? sendRenewal(stored.refreshToken) : nil
             reopeningSavedAccount = true
             state = .signedIn(stored.user)
             reopeningSavedAccount = false
-            if stored.expirationDate.timeIntervalSinceNow < 60 {
+            if expires {
                 // A network outage does not invalidate the saved account or its offline parcels.
                 // refreshSession clears credentials only for a definitive refresh rejection.
-                try? await refreshSession()
+                try? await refreshSession(sent: renewal)
             }
             return
         }
@@ -475,7 +479,19 @@ final class SessionStore: ObservableObject {
         clearLocalSession()
     }
 
-    private func refreshSession() async throws {
+    /// A request on its way, which no longer needs the main thread.
+    private typealias SentRequest = Task<(Data, URLResponse), Error>
+
+    private static let renewalPath = "token?grant_type=refresh_token"
+
+    /// Asks for a new token, for `refreshSession` to read the answer.
+    private func sendRenewal(_ refreshToken: String) throws -> SentRequest {
+        let request = try urlRequest(path: Self.renewalPath, method: "POST", jsonObject: ["refresh_token": refreshToken])
+        return Task.detached(priority: .userInitiated) { [transport] in try await transport.data(for: request) }
+    }
+
+    /// `sent`: this session's renewal, when it is on its way already.
+    private func refreshSession(sent: SentRequest? = nil) async throws {
         let generation = generation
         // A refresh begun before the account changed is not this account's to wait for.
         if let refreshTask, refreshTask.generation == generation {
@@ -485,12 +501,10 @@ final class SessionStore: ObservableObject {
         guard let refreshToken = session?.refreshToken else { throw AuthenticationError.missingSession }
         let task = Task<Void, Error> { [weak self] in
             guard let self else { throw AuthenticationError.missingSession }
-            let refreshed = try await self.authRequest(
-                path: "token?grant_type=refresh_token",
-                method: "POST",
-                jsonObject: ["refresh_token": refreshToken],
-                response: AuthSession.self
-            )
+            let renewal = try sent ?? self.sendRenewal(refreshToken)
+            let refreshed = try await self.authAnswer(path: Self.renewalPath, response: AuthSession.self) {
+                try await withTaskCancellationHandler { try await renewal.value } onCancel: { renewal.cancel() }
+            }
             try self.checkGeneration(generation)
             guard refreshed.user.id == self.session?.user.id else { throw AuthenticationError.missingSession }
             try self.accept(refreshed)
@@ -519,7 +533,8 @@ final class SessionStore: ObservableObject {
         session = saved
         forgetAwaitedCode()
         rememberExperience("account")
-        state = .signedIn(next.user)
+        // The same account's new token changes nothing on screen: no view is drawn again for it.
+        if user != next.user { state = .signedIn(next.user) }
     }
 
     private func clearLocalSession() {
@@ -541,6 +556,11 @@ final class SessionStore: ObservableObject {
         response: T.Type,
         bearer: String? = nil
     ) async throws -> T {
+        let request = try urlRequest(path: path, method: method, jsonObject: jsonObject, bearer: bearer)
+        return try await authAnswer(path: path, response: response) { try await transport.data(for: request) }
+    }
+
+    private func urlRequest(path: String, method: String, jsonObject: [String: Any], bearer: String? = nil) throws -> URLRequest {
         guard let base = configuration.supabaseURL else { throw AuthenticationError.notConfigured }
         guard let url = URL(string: "auth/v1/\(path)", relativeTo: base)?.absoluteURL else {
             throw AuthenticationError.invalidResponse
@@ -553,14 +573,18 @@ final class SessionStore: ObservableObject {
         // Without it Supabase Auth answers errors in its older shape, with the HTTP status as `code`.
         request.setValue("2024-01-01", forHTTPHeaderField: "X-Supabase-Api-Version")
         if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") }
+        return request
+    }
+
+    private func authAnswer<T: Decodable>(path: String, response: T.Type, from send: () async throws -> (Data, URLResponse)) async throws -> T {
         // A sign-in server that is down, or gives no answer, says nothing of the session: it stays, and is asked again.
         let (data, rawResponse): (Data, URLResponse)
-        do { (data, rawResponse) = try await transport.data(for: request) } catch { throw Maintenance.failure(error) }
+        do { (data, rawResponse) = try await send() } catch { throw Maintenance.failure(error) }
         guard let http = rawResponse as? HTTPURLResponse else { throw AuthenticationError.invalidResponse }
         if !(200..<300).contains(http.statusCode) {
             if let down = Maintenance.serverDown(data, http) { throw down }
             let payload = (try? JSONDecoder.deliveryTracker.decode(AuthErrorPayload.self, from: data))
-            let renewal = path == "token?grant_type=refresh_token"
+            let renewal = path == Self.renewalPath
             if renewal, Self.invalidRefresh(status: http.statusCode, code: payload?.code ?? payload?.error) {
                 throw AuthenticationError.missingSession
             }

@@ -11,6 +11,7 @@ import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -398,16 +399,19 @@ class SessionStore(
             }
             session = stored
             rememberExperience("account")
+            // Sent before the state shows the saved list: drawing it holds the main thread, and every request of the
+            // account waits for the new token.
+            val renewal = if (stored.secondsUntilExpiration(now()) < 60) sendRenewal(stored.refreshToken) else null
             reopeningSavedAccount = true
             try {
                 state = AuthenticationState.SignedIn(stored.user)
             } finally {
                 reopeningSavedAccount = false
             }
-            if (stored.secondsUntilExpiration(now()) < 60) {
+            if (renewal != null) {
                 // A network outage does not invalidate the saved account or its offline parcels.
                 // refreshSession clears credentials only for a definitive refresh rejection.
-                tryQuietly { refreshSession() }
+                tryQuietly { refreshSession(renewal) }
             }
             return
         }
@@ -709,7 +713,16 @@ class SessionStore(
         withContext(storeContext + NonCancellable) { clearRefusedSession() }
     }
 
-    private suspend fun refreshSession() {
+    /** Asks for a new token, for [refreshSession] to read the answer: on its way before this returns. */
+    private fun sendRenewal(refreshToken: String): Deferred<Result<HttpResponse>> =
+        scope.async(start = CoroutineStart.UNDISPATCHED) {
+            runCatching {
+                transport.data(httpRequest(renewalPath, "POST", buildJsonObject { put("refresh_token", refreshToken) }))
+            }
+        }
+
+    /** `sent`: this session's renewal, when it is on its way already. */
+    private suspend fun refreshSession(sent: Deferred<Result<HttpResponse>>? = null) {
         val generation = generation
         // A refresh begun before the account changed is not this account's to wait for.
         refreshTask?.takeIf { it.generation == generation }?.let { refresh ->
@@ -719,12 +732,15 @@ class SessionStore(
         val refreshToken = session?.refreshToken ?: throw AuthenticationError.MissingSession()
         val task = scope.async {
             try {
-                val refreshed = authRequest(
-                    path = "token?grant_type=refresh_token",
-                    method = "POST",
-                    jsonObject = buildJsonObject { put("refresh_token", refreshToken) },
-                    response = AuthSession.serializer(),
-                )
+                val renewal = sent ?: sendRenewal(refreshToken)
+                val refreshed = authAnswer(renewalPath, AuthSession.serializer()) {
+                    try {
+                        renewal.await().getOrThrow()
+                    } catch (cancellation: CancellationException) {
+                        renewal.cancel()
+                        throw cancellation
+                    }
+                }
                 checkGeneration(generation)
                 if (refreshed.user.id != session?.user?.id) throw AuthenticationError.MissingSession()
                 accept(refreshed)
@@ -803,6 +819,11 @@ class SessionStore(
         response: DeserializationStrategy<T>,
         bearer: String? = null,
     ): T {
+        val request = httpRequest(path, method, jsonObject, bearer)
+        return authAnswer(path, response) { transport.data(request) }
+    }
+
+    private fun httpRequest(path: String, method: String, jsonObject: JsonObject, bearer: String? = null): HttpRequest {
         val base = configuration.supabaseUrl ?: throw AuthenticationError.NotConfigured()
         val url = base.resolving("auth/v1/$path") ?: throw AuthenticationError.InvalidResponse()
         val headers = linkedMapOf("Content-Type" to "application/json", "apikey" to configuration.supabasePublishableKey)
@@ -810,10 +831,13 @@ class SessionStore(
         headers["X-Supabase-Api-Version"] = "2024-01-01"
         if (bearer != null) headers["Authorization"] = "Bearer $bearer"
         // JSONSerialization's bytes, the members in the order given where Swift's follow its dictionary's hash order.
-        val request = HttpRequest(url, method, headers, JsonEncoder().encode(JsonObject.serializer(), jsonObject), timeout = 30.0)
+        return HttpRequest(url, method, headers, JsonEncoder().encode(JsonObject.serializer(), jsonObject), timeout = 30.0)
+    }
+
+    private suspend fun <T> authAnswer(path: String, response: DeserializationStrategy<T>, send: suspend () -> HttpResponse): T {
         // A sign-in server that is down, or gives no answer, says nothing of the session: it stays, and is asked again.
         val http = try {
-            transport.data(request)
+            send()
         } catch (error: Exception) {
             throw Maintenance.failure(error)
         }
@@ -824,7 +848,7 @@ class SessionStore(
             } catch (_: Exception) {
                 null
             }
-            val renewal = path == "token?grant_type=refresh_token"
+            val renewal = path == renewalPath
             if (renewal && invalidRefresh(http.statusCode, payload?.code ?: payload?.error)) throw AuthenticationError.MissingSession()
             // The words of a refused renewal would have a reader who typed nothing check their code; a limit's say to wait.
             if (!renewal || http.statusCode == 429) {
@@ -849,6 +873,8 @@ class SessionStore(
     }
 
     internal companion object {
+        private const val renewalPath = "token?grant_type=refresh_token"
+
         /**
          * Whether Supabase Auth refused the refresh token itself, by one of its codes. Without one, a 401 is the gateway's
          * in front of it, refusing the app's public key, and a 403 a firewall's page: neither says a word of the session.

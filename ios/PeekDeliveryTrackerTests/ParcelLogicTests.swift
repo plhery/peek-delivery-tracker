@@ -6514,6 +6514,47 @@ final class SessionIsolationTests: XCTestCase {
         }
     }
 
+    /// A saved session about to end is renewed as its list is drawn, though the drawing holds the main thread, and once;
+    /// the new token draws nothing again. An answer naming someone else ends the session: their token never reads this
+    /// account's list.
+    @MainActor func testALaunchAsksForANewTokenBeforeTheSavedListIsDrawn() async throws {
+        let id = UUID()
+        for answered in [id, UUID()] {
+            let transport = transport()
+            defer { transport.invalidateAndCancel() }
+            let persistence = MemorySessionPersistence()
+            try await authorize(SessionStore(configuration: configuration, persistence: persistence, transport: transport), id: id, expired: true)
+            let renewed = try JSONEncoder.deliveryTracker.encode(AuthSession(
+                accessToken: "renewed", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
+                refreshToken: "next", user: AuthUser(id: answered, email: "test@example.com", isAnonymous: false)))
+            let asked = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var requests = 0
+            SessionTestURLProtocol.handler = { _, complete in
+                requests += 1
+                asked.signal()
+                complete(.success((200, renewed)))
+            }
+            let session = SessionStore(configuration: configuration, persistence: persistence, transport: transport)
+            defer { session.forceSignOut() }
+            var sentMeanwhile = false
+            var changes = 0
+            let drawing = session.identityChanges.first().sink { sentMeanwhile = asked.wait(timeout: .now() + 20) == .success }
+            let counting = session.objectWillChange.sink { changes += 1 }
+            await session.bootstrap()
+            withExtendedLifetime((drawing, counting)) {}
+            XCTAssertTrue(sentMeanwhile, "The request waited for the main thread")
+            XCTAssertEqual(requests, 1)
+            if answered == id {
+                XCTAssertEqual(changes, 1)
+                let token = try await session.accessToken()
+                XCTAssertEqual(token, "renewed")
+            } else {
+                XCTAssertNil(session.user)
+                XCTAssertNil(persistence.data)
+            }
+        }
+    }
+
     @MainActor func testInvalidRefreshTokenClearsSavedSession() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

@@ -917,6 +917,30 @@ class AuthenticationTests {
         }
     }
 
+    /**
+     * A saved session about to end is renewed before the state shows its list, whose drawing holds the main thread, and
+     * once. An answer naming someone else ends the session: their token never reads this account's list.
+     */
+    @Test
+    fun aLaunchAsksForANewTokenBeforeTheSavedListShows() = runTest {
+        for ((user, token) in listOf(userId to "tok-b", otherUserId to null)) {
+            var session: SessionStore? = null
+            val states = mutableListOf<AuthenticationState>()
+            val transport = RecordingTransport {
+                states += session!!.state
+                jsonResponse(200, answer(user, "tok-b"))
+            }
+            val persistence = saved(savedSession.replace("1900003600", "1900000030"))
+            session = store(transport, persistence)
+            session.bootstrap()
+            assertEquals(listOf<AuthenticationState>(AuthenticationState.Loading), states)
+            assertEquals(listOf("ref-a"), transport.refreshTokens())
+            assertEquals(token, session.accessToken())
+            assertEquals(token != null, session.user?.id == UUID.fromString(userId))
+            assertEquals(token == null, session.state == AuthenticationState.SignedOut && persistence.data == null)
+        }
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun callersAtOnceShareOneRefresh() = runTest {

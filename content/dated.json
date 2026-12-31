@@ -570,12 +570,6 @@
     "then": "Drop the paragraph „Feste“, or give the closed days DPD's Swiss home page lists for the next season."
   },
   {
-    "page": "guides/customs/it.md",
-    "line": "l'ultima al 1° gennaio 2027",
-    "until": "2026-12-31",
-    "then": "Say that the Italian €2 contribution applies since 1 January 2027, or give the new date and the decree that postponed it again, with its source."
-  },
-  {
     "page": "carriers/japan-post/de.md",
     "line": "Bis zum 19. Januar 2027 sind Geschenke",
     "until": "2027-01-19",

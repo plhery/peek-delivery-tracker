@@ -4,7 +4,7 @@ description: Pacco fermo in dogana o «in fase di sdoganamento»? Cosa fare su p
 slug: pacco-fermo-in-dogana
 picture: Una cabina della dogana con la sbarra a strisce, un documento timbrato con una spunta e Pip che aspetta paziente davanti alla sbarra.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-31
 ---
 
 Un pacco internazionale fermo in dogana o «in fase di sdoganamento» di solito sta passando il controllo di routine sui pacchi da fuori UE (in Ticino, da qualsiasi Paese estero) presso i centri di Poste o del corriere, non è stato sequestrato. Se resta fermo per settimane o un mese, forse il corriere aspetta il pagamento di dazio e IVA o una fattura: verifica sempre aprendo tu il sito o l'app del corriere, mai il link di un SMS.
@@ -101,7 +101,7 @@ Dal 1° luglio 2026 l'UE ha tolto l'esenzione dal dazio per le spedizioni fino a
 - due magliette uguali: una voce, 3 €;
 - un libro e una sciarpa, 40 € in tutto: due voci, 6 €. Nell'esempio di Poste, con la tassa di gestione dell'Unione (4 €), l'IVA al 22% su 50 € (11 €) e i diritti postali, il totale è 22 € pagando online o 28 € alla consegna.
 
-Dal 1° novembre 2026, secondo la Commissione europea, sugli acquisti online da fuori UE si paga anche la «tassa di gestione dell'Unione»: 2 € per articolo, che si sommano ai 3 €, valgono anche sopra i 150 € e non vengono mai rimborsati. Gli articoli si contano come per il dazio: per Poste, un articolo sono una o più merci della spedizione con la stessa classificazione tariffaria, la stessa descrizione e, se richiesta, la stessa origine. Conta il giorno in cui la spedizione è presentata in dogana, non quello dell'acquisto, precisa Poste: la tassa vale anche per un ordine fatto prima del 1° novembre. Poi c'è il contributo italiano di 2 € a spedizione (legge 199/2025), che Poste elenca tra le spese di importazione: la sua partenza è stata rinviata più volte, l'ultima al 1° gennaio 2027 (decreto-legge 193/2026). In Ticino niente di tutto questo: la Svizzera non è nell'UE.
+Dal 1° novembre 2026, secondo la Commissione europea, sugli acquisti online da fuori UE si paga anche la «tassa di gestione dell'Unione»: 2 € per articolo, che si sommano ai 3 €, valgono anche sopra i 150 € e non vengono mai rimborsati. Gli articoli si contano come per il dazio: per Poste, un articolo sono una o più merci della spedizione con la stessa classificazione tariffaria, la stessa descrizione e, se richiesta, la stessa origine. Conta il giorno in cui la spedizione è presentata in dogana, non quello dell'acquisto, precisa Poste: la tassa vale anche per un ordine fatto prima del 1° novembre. Il contributo italiano di 2 € a spedizione (legge 199/2025), rinviato più volte, non è mai partito: la legge di bilancio 2027 lo abolisce dal 1° gennaio 2027. In Ticino niente di tutto questo: la Svizzera non è nell'UE.
 
 ## Dogana su Temu, Shein e AliExpress: cosa si paga e come funziona?
 
@@ -144,12 +144,12 @@ Per segnalare un falso:
 :::sources
 - [Poste Italiane: Ricevere dall'estero](https://www.poste.it/ricevere-spedizioni-da-estero) – Convenzione UPU, 3 € per articolo, tassa di gestione dell'Unione, IVA, diritti postali, PDDP, pagamento, notifiche con link, 21 € per dati mancanti, esempio del libro e della sciarpa, re-inoltro al mittente, notifica all'arrivo nei Centri Internazionali, «Paga» su Cerca spedizioni (letta il 20 novembre 2026)
 - [Poste Italiane: FAQ invii internazionali, dazi e sdoganamento](https://www.poste.it/assistenza/faq-dogana) – Magazzino di Temporanea Custodia, 90 giorni, IVA dal 2021, fine dell'esenzione, regali fino a 45 €, controlli sanitari, sequestro; tassa di gestione dell'Unione: cosa conta come articolo, spedizioni presentate in dogana dal 1° novembre 2026, esclusa dall'IOSS, consegna bloccata senza pagamento (letta il 20 novembre 2026)
-- [Poste Italiane: Condizioni generali, gestione delle spese di importazione](https://www.media.poste.it/208f690c-5f5f-4388-bf4a-1bbb847f8d95/file/gestione-spese-importazione-cgs) – contributo della legge 199/2025, deposito cauzionale restituito entro 80 giorni, rimborsi, ritorno al mittente
+- [Poste Italiane: Condizioni generali, gestione delle spese di importazione](https://www.media.poste.it/208f690c-5f5f-4388-bf4a-1bbb847f8d95/file/gestione-spese-importazione-cgs) – deposito cauzionale restituito entro 80 giorni, rimborsi, ritorno al mittente
 - [Poste Italiane: Aggiornamenti operativi posta e pacchi](https://www.poste.it/aggiornamenti-operativi) – Ritardi sdoganamento
 - [Poste Italiane: Cerca spedizioni, legenda degli stati](https://www.poste.it/cerca/views/risultati-spedizioni.html) – In attesa di sdoganamento
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe/) – cosa Poste non chiede mai, antiphishing@posteitaliane.it
 - [Polizia Postale: Segnala online](https://www.commissariatodips.it/segnalazioni/segnala-online/index.html) – segnalazione di phishing
-- [Normattiva: decreto-legge 23 ottobre 2026, n. 193](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026;193) – art. 1, commi 3 e 4: contributo rinviato al 1° gennaio 2027, soppresso il rinvio al 1° dicembre del decreto-legge 162/2026 (letto il 20 novembre 2026)
+- [Gazzetta Ufficiale: legge 30 dicembre 2026, n. 242 (legge di bilancio 2027)](https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf) – art. 1, comma 113, pag. 36: abrogato dal 1° gennaio 2027 il contributo della legge 199/2025 (letto il 31 dicembre 2026)
 - [Commissione europea: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 2 € dal 1° novembre 2026
 - [Commissione europea: Customs Guidance on EUR 3 customs duty](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 3 € per voce, 2 € per articolo anche sopra i 150 €, tassa di gestione non rimborsabile (art. 20, par. 6, del regolamento (UE) 2026/2108)
 - [La Posta: Sdoganamento all'importazione](https://www.post.ch/it/ricezione/sdoganamento-all-importazione) – prezzi, tetto di CHF 70.–, regali fino a CHF 100.–, merci soggette ad autorizzazione, telefono

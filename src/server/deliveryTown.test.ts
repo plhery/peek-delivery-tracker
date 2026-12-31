@@ -68,6 +68,60 @@ describe('the town of a delivery no scan places', () => {
     expect(deliveredIn(row([DEPOT, ROUND, DELIVERED, [5, 'delivered', null, { occurred_at: '2027-02-05T08:31:00Z' }]], { data: {} }))).toEqual(['Lyon', 'Lyon']);
   });
 
+  it('is the town of the address on the owner\'s own map, after depots alone too', () => {
+    const data = { destination_country: 'FR', receiver_address: '1 rue de l\'Exemple\n38200 Vienne' };
+    const stored = row([DEPOT, ROUND, DELIVERED], { data });
+    expect(deliveredIn(stored, { destination: true })).toEqual(['Vienne']);
+    expect(metrics.recordDeliveryTownServed).toHaveBeenCalledExactlyOnceWith('address');
+    expect(deliveredIn(stored)).toEqual(['Lyon']);
+    const depots = row([DEPOT, DELIVERED], { data });
+    expect(deliveredIn(depots, { destination: true })).toEqual(['Vienne']);
+    expect(deliveredIn(depots)).toEqual(['France']);
+    expect(serve(depots, { destination: true })).not.toHaveProperty('destination_place');
+  });
+
+  it('is not the address\'s town for a parcel collected at a pickup point, nor beside no other place', () => {
+    const data = { destination_country: 'FR', receiver_address: '38000 Grenoble' };
+    const deliveries = (scans: Scan[], more = {}) => deliveredIn(row(scans, { data: { ...data, ...more } }), { destination: true });
+    expect(deliveries([DEPOT, [4, 'ready_for_pickup', 'Lyon, FR'], DELIVERED])).toEqual(['Lyon']);
+    expect(deliveries([DEPOT, [4, 'ready_for_pickup'], DELIVERED])).toEqual([null]);
+    expect(deliveries([DEPOT, DELIVERED], { pickup_point: 'Relais Exemple' })).toEqual([null]);
+    expect(deliveries([[4, 'out_for_delivery'], DELIVERED])).toEqual([null]);
+    expect(deliveries([DEPOT, DELIVERED], { receiver_address: '10115 Berlin' })).toEqual([null]);
+  });
+
+  it('is the town of the address on the way from abroad, once the delivery is in its country', () => {
+    const data = { destination_country: 'FR', receiver_address: '38200 Vienne' };
+    const stored = row([[2, 'in_transit', 'Frankfurt, DE'], DELIVERED], { data });
+    expect(deliveredIn(stored, { destination: true })).toEqual(['Vienne']);
+    expect(deliveredIn(stored)).toEqual(['France']);
+    expect(deliveredIn(row([[2, 'in_transit', 'Frankfurt, DE'], DELIVERED], { data: { destination_country: 'FR' } }))).toEqual(['France']);
+  });
+
+  it('is not an address the parcel was not taken to: far from its last round, or from its last town for the time it had', () => {
+    const data = { destination_country: 'FR', receiver_address: '13001 Marseille' };
+    const owned = (scans: Scan[]) => deliveredIn(row(scans, { data }), { destination: true });
+    expect(owned([DEPOT, ROUND, DELIVERED])).toEqual(['Lyon']);
+    expect(owned([[2, 'in_transit', 'Lyon, FR'], [4, 'out_for_delivery', 'Aubagne, FR'], DELIVERED])).toEqual(['Marseille']);
+    expect(owned([DEPOT, DELIVERED])).toEqual(['Marseille']);
+    expect(owned([[5, 'in_transit', 'Paris, FR', { occurred_at: '2027-02-05T06:30:00Z' }], DELIVERED])).toEqual([null]);
+  });
+
+  it('counts the same countries in a friend\'s copy of the passport, which has the address\'s country and not its town', () => {
+    const stored = row([DEPOT, DELIVERED], { data: { destination_country: 'FR', receiver_address: '38000 Grenoble' } });
+    const [owner, friend] = [serve(stored, { destination: true }), serve(stored)];
+    expect(metrics.recordDeliveryTownServed).toHaveBeenCalledExactlyOnceWith('address');
+    expect(passportStatistics([toParcel(friend)])).toEqual(passportStatistics([toParcel(owner)]));
+    expect(passportStatistics([toParcel(friend)]).domesticDeliveryCount).toBe(1);
+    // Its map is the one it had: the country adds nothing after a town of it, and a parcel last seen abroad gets neither.
+    const map = (parcel: ApiPackageRow) => routeFromEvents(toParcel(parcel).events, countryEnd('FR', 'France', [2, 47]));
+    expect(map(friend)).toEqual({ ...map(serve(stored, { line: false })), stops: map(friend).stops, near: map(friend).near, origin: map(friend).origin, current: map(friend).current });
+    expect(map(friend).stops.map((stop) => stop.place.name)).toEqual(['Paris']);
+    const abroad = row([ROUND, [4, 'in_transit', 'Geneva, CH', { occurred_at: '2027-02-04T19:00:00Z' }], DELIVERED],
+      { data: { destination_country: 'FR', receiver_address: '69001 Lyon' } });
+    for (const options of [{}, { destination: true }]) expect(deliveredIn(abroad, options)).toEqual([null]);
+  });
+
   it('leaves the passport of a parcel delivered before the town was added', () => {
     const old = { occurred_at: '2026-12-01T08:30:15Z' };
     const round: Scan = [4, 'out_for_delivery', 'Lyon, FR', { occurred_at: '2026-11-30T08:30:15Z' }];

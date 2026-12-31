@@ -133,8 +133,12 @@ Key server modules:
   gets the scans' own places.
   A delivery whose scan names no town is served in the town of the parcel's last round, missed attempt
   or wait at a pickup point ([deliveryTown.ts](../src/server/deliveryTown.ts)), so the map ends there and
-  not in the middle of the country; after depots alone it still ends in the country. The apps' widgets
-  write that town under the delivery, and a preview reads the delivery's hour on its clock.
+  not in the middle of the country; after depots alone it still ends in the country. On the owner's own
+  routes the town of the address the carrier gives comes first, and does after depots alone too, unless
+  the parcel waited at a pickup point or its scans say it went elsewhere. A link's page, a friend's copy of the
+  passport and an email never have that town: the delivery is served in its country there, so every
+  copy of the passport counts the same. The apps' widgets write the town under the delivery, and a preview reads
+  the delivery's hour on its clock.
   The server keeps the timelines it served last, by the stored row's content, and works one out
   again when anything of the row changed. What reads the clock, an outage or Peek AI goes in
   `withEventPlaces`, at every request, never in `readTimeline`.

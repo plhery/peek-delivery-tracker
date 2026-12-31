@@ -845,7 +845,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * free text locates it, or null. Places are worked out when the package is
  * served, so improving the gazetteer improves every parcel, old ones
  * included. An end of the journey that no scan names is served as a country (countryLine.ts), and a delivery that names
- * no town in the town of the parcel's last round (deliveryTown.ts), unless `line` is false: a
+ * no town in the town of the parcel's last round, on the owner's own routes in its address's town first (deliveryTown.ts),
+ * unless `line` is false: a
  * wrapped gift's page, and what reads no map. A universal provider's copy of a confirmed carrier's scan is left
  * out (providerCopies.ts), so is Peek's own opening row once carrier scans
  * reach back to it (see `timeline`), and a row of a relay pair, a carrier's repeat of a scan or its notice in the stage
@@ -929,7 +930,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   if (line === true && !marked && !back && !sentBack) countPointAhead(served, answered.current_stage);
   // Last: a round's clock and an estimate read where the carrier's own words put a scan.
   const drawn = line && !back && !sentBack
-    ? withDeliveryTown(row, withCountryLine(row, served, shown, line !== 'uncounted'), line !== 'uncounted') : served;
+    ? withDeliveryTown(row, withCountryLine(row, served, shown, line !== 'uncounted'), { count: line !== 'uncounted', owner: withDestination }) : served;
   if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !past && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return drawn;
   return { ...drawn, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},

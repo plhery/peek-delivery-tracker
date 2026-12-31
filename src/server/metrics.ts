@@ -291,7 +291,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     deliveryTownServedTotal: new Counter({
       name: 'delivery_town_served_total',
-      help: 'Parcels served with a delivery no scan places in the town of their last round, once a day each.',
+      help: 'Parcels served with a delivery no scan places in the town of their last round or address, once a day each.',
       labelNames: ['from'] as const,
       registers: [registry],
     }),
@@ -956,8 +956,8 @@ export function recordPointAheadServed(carrier: string): void {
   count(runtime.pointAheadServedTotal, 'pickup_point_ahead_served_total', { carrier });
 }
 
-/** A parcel served with a delivery no scan places in a town (deliveryTown.ts), by where the town is from: its last `round`. */
-export function recordDeliveryTownServed(from: 'round'): void {
+/** A parcel served with a delivery no scan places in a town (deliveryTown.ts), by where the town is from: its last `round`, or its `address`. */
+export function recordDeliveryTownServed(from: 'round' | 'address'): void {
   count(runtime.deliveryTownServedTotal, 'delivery_town_served_total', { from });
 }
 

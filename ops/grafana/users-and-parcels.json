@@ -14164,7 +14164,7 @@
       "type": "timeseries",
       "id": 1952,
       "title": "Delivered parcels whose map ends in a town the delivery's scan does not name, per day, by where the town is from",
-      "description": "Parcels Peek sent to an app or a parcel's link whose delivery names no town and is drawn in one, each once a day (from midnight UTC). Round: the town of the parcel's last round, missed attempt or wait at a pickup point. The map then ends there and not in the middle of the country. How often the map is opened is in Umami, parcel-map-open. From delivery_town_served_total.",
+      "description": "Parcels Peek sent to an app or a parcel's link whose delivery names no town and is drawn in one, each once a day and origin of the town (from midnight UTC). Round: the town of the parcel's last round, missed attempt or wait at a pickup point. Address: the town of the address the carrier gives, on the owner's own map. The map then ends there and not in the middle of the country. How often the map is opened is in Umami, parcel-map-open. From delivery_town_served_total.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"

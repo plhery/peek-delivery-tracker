@@ -160884,6 +160884,38 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "helpUrl": "https://www.walmart.com/help/article/track-your-order/143cf6e1d8cb48e6a1ed840409881235"
+  },
+  "j-and-t-cargo-ph": {
+    "displayName": "J&T Cargo Philippines",
+    "aliases": [
+      "J&T Cargo PH",
+      "JNT Cargo Philippines"
+    ],
+    "countries": [
+      "PH"
+    ],
+    "color": "#00b075",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "j-and-t-cargo-ph"
+    },
+    "trackingUrlTemplate": "https://www.jtcargo.ph/networkQuery?waybillNo={trackingNumber}&type=0",
+    "linkRules": [
+      {
+        "domains": [
+          "jtcargo.ph"
+        ],
+        "pathPattern": "^/networkQuery/?$",
+        "params": [
+          "waybillNo"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.jtcargo.ph/networkQuery",
+    "helpUrl": "https://www.jtcargo.ph/problem/qa"
   }
 } as const;
 
@@ -166496,7 +166528,8 @@ export const CARRIER_IDS = [
   "shipbob",
   "jinyuxiang",
   "safe-move-express",
-  "walmart"
+  "walmart",
+  "j-and-t-cargo-ph"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

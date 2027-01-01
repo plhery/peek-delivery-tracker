@@ -18,8 +18,11 @@ import { pickCandidate, pressEnter } from '../test/inputMethod';
 const mocks = vi.hoisted(() => ({ track: vi.fn(), ahead: vi.fn(), open: vi.fn() }));
 /** The way to the landing, told the page's language: what a page asks of it, and that Track takes it. */
 vi.mock('../lib/landingAhead', async () => {
-  const { useMemo } = await import('react');
-  return { useLanding: (locale: string) => useMemo(() => ({ ahead: () => mocks.ahead(locale), open: () => mocks.open(locale) }), [locale]) };
+  const { useMemo, useState } = await import('react');
+  return { useLanding: (locale: string) => {
+    const [opening, setOpening] = useState(false);
+    return { opening, ...useMemo(() => ({ ahead: () => mocks.ahead(locale), open: () => { mocks.open(locale); setOpening(true); } }), [locale]) };
+  } };
 });
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 
@@ -189,8 +192,12 @@ describe('the tracker on a carrier’s page', () => {
     const user = userEvent.setup();
     tracker('it');
     await user.type(screen.getByRole('textbox'), '  0123456789012  ');
-    await user.click(screen.getByRole('button', { name: 'Track your parcel' }));
+    const track = screen.getByRole('button', { name: 'Track your parcel' });
+    expect(track).not.toHaveAttribute('aria-busy');
+    await user.click(track);
     expect(mocks.open).toHaveBeenCalledExactlyOnceWith('it');
+    // Greyed while the landing opens.
+    expect(track).toHaveAttribute('aria-busy', 'true');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '0123456789012', at: expect.any(Number), carrier: 'brt' });
     // Counted as the carrier page's own lookup, with nothing typed in it.
     expect(mocks.track).toHaveBeenCalledExactlyOnceWith('carrier-page-lookup');

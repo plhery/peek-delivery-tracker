@@ -52,7 +52,7 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
   const field = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState('');
   const [check, setCheck] = useState<NumberCheck | null>(null);
-  const { ahead, open } = useLanding(locale, field);
+  const { ahead, open, opening } = useLanding(locale, field);
   const shown = text.trim() ? check : null;
 
   // The field is the browser's own until the page is live: what was typed meanwhile is read once.
@@ -95,7 +95,7 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
         aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(ahead)}
         onKeyDown={onKeyDown} />
-      <button className="button button--primary" type="submit">{words.action}</button>
+      <button className="button button--primary" type="submit" aria-busy={opening || undefined}>{words.action}</button>
     </div>
     <div className="number-checker__result" id="number-checker-result" aria-live="polite">
       {!shown ? <p className="carrier-tracker__note">{words.hint}</p>

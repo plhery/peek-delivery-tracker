@@ -108,13 +108,30 @@ describe('Track opens the landing', () => {
     page.unmount();
   });
 
-  it('and loads it again for a Track after a load that failed', () => {
+  it('and says so until it is there, or the browser loads it', () => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('en', field));
+    expect(page.result.current.opening).toBe(false);
+    act(() => page.result.current.open());
+    expect(page.result.current.opening).toBe(true);
+    act(() => { vi.advanceTimersByTime(4_000); });
+    expect(assign).toHaveBeenCalledOnce();
+    // The browser shows its own sign of a load. One that fails leaves the page as it was, and Track loads it again.
+    expect(page.result.current.opening).toBe(false);
+    act(() => page.result.current.open());
+    expect(assign).toHaveBeenCalledTimes(2);
+    page.unmount();
+  });
+
+  it('and lets Track be pressed again on a page the browser kept while the reader was elsewhere', () => {
     vi.useFakeTimers();
     const page = renderHook(() => useLanding('en', field));
     act(() => page.result.current.open());
-    act(() => { vi.advanceTimersByTime(4_000); });
-    act(() => page.result.current.open());
-    expect(assign).toHaveBeenCalledTimes(2);
+    // The page's own files have only just come.
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false })); });
+    expect(page.result.current.opening).toBe(true);
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    expect(page.result.current.opening).toBe(false);
     page.unmount();
   });
 
@@ -162,6 +179,8 @@ describe('Track opens the landing', () => {
     act(() => page.result.current.open());
     expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
     expect(router.push).not.toHaveBeenCalled();
+    // The browser shows that it loads something.
+    expect(page.result.current.opening).toBe(false);
     page.unmount();
   });
 });

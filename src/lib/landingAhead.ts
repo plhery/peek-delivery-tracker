@@ -1,5 +1,5 @@
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { holdsSignIn } from '../auth/savedSignIn';
 import { verifyLookupAhead } from '../peek/lookup/verification';
 import { carrierHandoffLanding } from './carrierHandoff';
@@ -34,15 +34,19 @@ async function fetchDocument(landing: string): Promise<void> {
  * - `open` shows the landing in the page's place, without loading a document: the check that runs goes on, where a new
  *   document would end it and begin another. When the landing isn't there soon, the browser loads it as any link.
  *
+ * `opening` is true while the landing is on its way to the page's place: no document loads, so the browser itself shows
+ * nothing of the wait.
+ *
  * A browser with a sign-in saved always loads the landing: the script a document starts with marks what stays out of
  * sight until that sign-in is restored (`ENTRY_HINT_BOOTSTRAP`). So does a page the reader came back to from the landing:
  * the app starts once in a document.
  */
-export function useLanding(locale: Locale, field: RefObject<HTMLTextAreaElement | null>): { ahead: () => void; open: () => void } {
+export function useLanding(locale: Locale, field: RefObject<HTMLTextAreaElement | null>): { ahead: () => void; open: () => void; opening: boolean } {
   const router = useRouter();
   const landing = carrierHandoffLanding(locale);
   const late = useRef<ReturnType<typeof setTimeout>>(undefined);
   const gone = useRef(false);
+  const [opening, setOpening] = useState(false);
   useReturn(field);
   useEffect(() => {
     gone.current = false;
@@ -56,10 +60,14 @@ export function useLanding(locale: Locale, field: RefObject<HTMLTextAreaElement 
     // Safari on iOS has no `beforeunload`.
     const leave = (event: MouseEvent) => { if (event.target instanceof Element && event.target.closest('a[href]')) settle(); };
     document.addEventListener('click', leave);
+    // The landing was loaded after all, and the reader is back on this page, which the browser had kept as it was.
+    const back = (event: PageTransitionEvent) => { if (event.persisted) setOpening(false); };
+    window.addEventListener('pageshow', back);
     return () => {
       window.removeEventListener('beforeunload', settle);
       window.removeEventListener('pagehide', settle);
       document.removeEventListener('click', leave);
+      window.removeEventListener('pageshow', back);
       settle();
       gone.current = true;
       asked = false;
@@ -79,13 +87,15 @@ export function useLanding(locale: Locale, field: RefObject<HTMLTextAreaElement 
     if (holdsSignIn() || leftInPlace()) return loadLanding(landing);
     late.current = setTimeout(() => {
       late.current = undefined;
+      setOpening(false);
       // The router drops the landing it is fetching: it would open here too while its document loads.
       window.history.replaceState(null, '', window.location.href);
       loadLanding(landing);
     }, IN_PLACE_MS);
+    setOpening(true);
     leaveInPlace(field.current?.value);
     // The app scrolls to its own top: the router would to the page's first box, under the space `scroll-padding` keeps.
     router.push(landing, { scroll: false });
   }, [router, landing, field]);
-  return { ahead, open };
+  return { ahead, open, opening };
 }

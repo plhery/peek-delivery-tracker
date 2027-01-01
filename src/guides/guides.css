@@ -140,6 +140,8 @@ a.guide__crumb:hover { color: var(--ink); }
 .carrier-tracker__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .carrier-tracker textarea { flex: 1 1 260px; max-height: 168px; resize: none; field-sizing: content; line-height: 1.5; }
 .carrier-tracker .button { flex: 0 0 auto; min-height: 54px; }
+/* The landing is on its way, and its own Track is greyed as much while the number waits (FrontDoor.css). */
+.carrier-tracker .button[aria-busy=true] { opacity: .48; }
 .carrier-tracker__note { margin: 12px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
 .guide-body .number-checker { margin-top: 28px; }
 .number-checker__result { margin-top: 12px; font-size: 14.5px; line-height: 1.5; }

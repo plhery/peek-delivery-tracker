@@ -18,8 +18,11 @@ vi.mock('../lib/analytics', () => analytics);
 const landing = vi.hoisted(() => ({ ahead: vi.fn(), open: vi.fn() }));
 /** The way to the landing, told the page's language: what a page asks of it, and that Track takes it. */
 vi.mock('../lib/landingAhead', async () => {
-  const { useMemo } = await import('react');
-  return { useLanding: (locale: string) => useMemo(() => ({ ahead: () => landing.ahead(locale), open: () => landing.open(locale) }), [locale]) };
+  const { useMemo, useState } = await import('react');
+  return { useLanding: (locale: string) => {
+    const [opening, setOpening] = useState(false);
+    return { opening, ...useMemo(() => ({ ahead: () => landing.ahead(locale), open: () => { landing.open(locale); setOpening(true); } }), [locale]) };
+  } };
 });
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
@@ -159,8 +162,11 @@ describe('the number checker in a guide', () => {
     expect(field).toHaveFocus();
     await user.type(field, '1Z999AA10123456784');
     expect(analytics.trackAction).not.toHaveBeenCalled();
+    const track = screen.getByRole('button', { name: de['sample.yours.action'] });
+    expect(track).not.toHaveAttribute('aria-busy');
     await user.type(field, '{Enter}');
     expect(landing.open).toHaveBeenCalledExactlyOnceWith('de');
+    expect(track).toHaveAttribute('aria-busy', 'true');
     // Counted once as it is sent, with nothing typed in it.
     expect(analytics.trackAction).toHaveBeenCalledExactlyOnceWith('guide-lookup');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '1Z999AA10123456784' });

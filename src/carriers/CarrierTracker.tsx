@@ -30,7 +30,7 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
   note: string;
 }) {
   const field = useRef<HTMLTextAreaElement>(null);
-  const { ahead, open } = useLanding(locale, field);
+  const { ahead, open, opening } = useLanding(locale, field);
 
   // Someone who was in the field before the page came alive is about to track something too.
   useEffect(() => { if (document.activeElement === field.current) ahead(); }, [ahead]);
@@ -66,7 +66,7 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
       <textarea ref={field} id="carrier-tracking" className="field__input" rows={1} placeholder={placeholder}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
         aria-describedby="carrier-tracking-note" onFocus={ahead} onKeyDown={onKeyDown} />
-      <button className="button button--primary" type="submit">{action}</button>
+      <button className="button button--primary" type="submit" aria-busy={opening || undefined}>{action}</button>
     </div>
     <p className="carrier-tracker__note" id="carrier-tracking-note">{note}</p>
   </form>;

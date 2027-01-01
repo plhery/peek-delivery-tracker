@@ -166,7 +166,8 @@ describe('who gets in', () => {
     expect(screen.getByRole('link', { name: 'hello@peektracker.com' })).toHaveAttribute('href', expect.stringMatching(/^mailto:hello@peektracker\.com/));
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
     expect(asked('POST ')).toEqual([]);
-    expect(mocks.screens.mock.calls).toEqual([['developers/account/closed', 'account']]);
+    // Counted after the page is drawn.
+    await waitFor(() => expect(mocks.screens.mock.calls).toEqual([['developers/account/closed', 'account']]));
   });
 
   it('sets up the shop of an account that may use the API the first time its pages open', async () => {
@@ -174,7 +175,7 @@ describe('who gets in', () => {
     open(<Home />);
     expect(await screen.findByRole('heading', { level: 1, name: 'Set up your shop' })).toBeVisible();
     expect(asked('POST ')).toHaveLength(1);
-    expect(mocks.screens).toHaveBeenCalledWith('developers/account/set-up', 'account');
+    await waitFor(() => expect(mocks.screens).toHaveBeenCalledWith('developers/account/set-up', 'account'));
   });
 });
 
@@ -452,7 +453,7 @@ describe('the other tabs', () => {
     await click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Stop following' }));
     await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith('/developers/account/parcels'));
     expect(asked('DELETE /parcels/pcl_1')).toHaveLength(1);
-    expect(mocks.screens).toHaveBeenCalledWith('developers/account/parcel', 'account');
+    await waitFor(() => expect(mocks.screens).toHaveBeenCalledWith('developers/account/parcel', 'account'));
   });
 
   it('sells no pack before packs are on sale, and has a button for each from then on', async () => {

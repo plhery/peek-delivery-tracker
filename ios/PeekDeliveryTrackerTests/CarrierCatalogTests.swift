@@ -4311,6 +4311,34 @@ extension CarrierCatalogTests {
     }
 
     // Synthetic numbers.
+    func testAPostalNumberReadsWithItsCountryBehindALongDash() {
+        for text in [
+            "RR–123456785–DE", "RR123456785–DE", "RR 123 456 785–DE", "RR–123–456–785–DE",
+            "Your parcel RR–123456785–DE has left", "Sendungsnummer: RR—123456785—DE.",
+        ] {
+            let read = catalog.readTrackingInput(text)
+            XCTAssertEqual(CarrierCatalog.normalize(read.trackingNumber), "RR123456785DE", text)
+            XCTAssertEqual(read.confidence, .high, text)
+        }
+        for (text, number) in [
+            ("Tracking number 1234567891–UK delivery", "1234567891"), ("1Z999AA10123456784–UK", "1Z999AA10123456784"),
+            ("Your parcel RR123456785DE–UK to DE", "RR123456785DE"),
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(catalog.readTrackingInput(text).trackingNumber), number, text)
+        }
+    }
+
+    // Synthetic numbers.
+    func testANumberReadsBesideItsCarriersNameWhicheverDashStandsBetween() {
+        for text in ["DHL – 384756102938", "384756102938 — DHL", "384756102938–DHL", "DHL—384756102938"] {
+            let read = catalog.readTrackingInput(text)
+            XCTAssertEqual(read.trackingNumber, "384756102938", text)
+            XCTAssertEqual(read.carrier, .dhl, text)
+            XCTAssertEqual(read.confidence, .high, text)
+        }
+    }
+
+    // Synthetic numbers.
     func testANumberReadsInsideThePunctuationItWasCopiedWith() {
         for text in ["1234567891,", "(1234567891)", "\"1234567891\"", "„1234567891“", "• 1234567891", "#1234567891", "[1234567891];"] {
             let read = catalog.readTrackingInput(text)

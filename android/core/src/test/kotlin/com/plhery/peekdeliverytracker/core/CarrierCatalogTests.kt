@@ -3201,6 +3201,35 @@ class CarrierCatalogTests {
 
     // Synthetic numbers.
     @Test
+    fun aPostalNumberReadsWithItsCountryBehindALongDash() {
+        for (text in listOf(
+            "RR–123456785–DE", "RR123456785–DE", "RR 123 456 785–DE", "RR–123–456–785–DE", "Your parcel RR–123456785–DE has left", "Sendungsnummer: RR—123456785—DE.",
+        )) {
+            val read = catalog.readTrackingInput(text)
+            assertEquals(text, "RR123456785DE", CarrierCatalog.normalize(read.trackingNumber))
+            assertEquals(text, CarrierMatch.Confidence.High, read.confidence)
+        }
+        for ((text, number) in listOf(
+            "Tracking number 1234567891–UK delivery" to "1234567891", "1Z999AA10123456784–UK" to "1Z999AA10123456784",
+            "Your parcel RR123456785DE–UK to DE" to "RR123456785DE",
+        )) {
+            assertEquals(text, number, CarrierCatalog.normalize(catalog.readTrackingInput(text).trackingNumber))
+        }
+    }
+
+    // Synthetic numbers.
+    @Test
+    fun aNumberReadsBesideItsCarriersNameWhicheverDashStandsBetween() {
+        for (text in listOf("DHL – 384756102938", "384756102938 — DHL", "384756102938–DHL", "DHL—384756102938")) {
+            val read = catalog.readTrackingInput(text)
+            assertEquals(text, "384756102938", read.trackingNumber)
+            assertEquals(text, CarrierId.Dhl, read.carrier)
+            assertEquals(text, CarrierMatch.Confidence.High, read.confidence)
+        }
+    }
+
+    // Synthetic numbers.
+    @Test
     fun aNumberReadsInsideThePunctuationItWasCopiedWith() {
         for (text in listOf("1234567891,", "(1234567891)", "\"1234567891\"", "„1234567891“", "• 1234567891", "#1234567891", "[1234567891];")) {
             val read = catalog.readTrackingInput(text)

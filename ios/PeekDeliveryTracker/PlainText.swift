@@ -16,7 +16,8 @@ enum PlainText {
     private static let marks = "(?:(?!\\x{AD})\\p{Cf})+"
 
     // The dashes longer than a hyphen, a sentence's as often as a number's.
-    private static let long = "[\\x{2012}-\\x{2015}\\x{2212}\\x{FE58}]"
+    static let longDashes = "\\x{2012}-\\x{2015}\\x{2212}\\x{FE58}"
+    private static let long = "[\(longDashes)]"
     private static let behind = "(?<=[\\p{L}0-9])"
 
     // The long-vowel mark, on the same key as a Japanese keyboard's hyphen.
@@ -36,7 +37,11 @@ enum PlainText {
     // A no-break hyphen and its like.
     private static let hyphen = expression("\(behind)[\\x{2010}\\x{2011}\\x{FE63}\\x{FF0D}](?=[\\p{L}0-9])")
     private static let longDash = expression(long)
-    private static let dashBeforeDigit = expression("\(behind)\(long)(?=[0-9])")
+    // Before a digit, or before the country of a postal number: "RR–123456785–DE".
+    private static let dashInNumber = expression(
+        "\(behind)\(long)(?=[0-9])"
+            + "|(?<=(?<![\\p{L}0-9])[A-Z]{2}(?:[\(space).\(longDashes)-]?[0-9]){9})\(long)(?=[A-Z]{2}(?![\\p{L}0-9]))"
+    )
     private static let dashBeforeDay = expression(
         "(?:(?:\(behind)[\(space)]+|(?<![^\(space)]))[0-9]{1,2})?\(behind)\(long)(?=\(date))[0-9.月-]+(?:日|(?![0-9]))"
     )
@@ -96,13 +101,13 @@ enum PlainText {
         return replacing(marksInNumber, in: text, with: "")
     }
 
-    /// The two readings of a text whose long dash stands before a digit, nil without one: the dash parts two things as a
-    /// line's end does, in "1234567891–2 boxes", or it is a number's hyphen, as in "810–12345675". A day behind a dash is
-    /// neither, so it is left out: "123456789012–24.12.2026", "24–26.12.2026".
+    /// The two readings of a text whose long dash stands before a digit or a postal number's country, nil without one:
+    /// the dash parts two things as a line's end does, in "1234567891–2 boxes", or it is a number's hyphen, as in
+    /// "810–12345675". A day behind a dash is neither, so it is left out: "123456789012–24.12.2026", "24–26.12.2026".
     static func dashReadings(_ text: String) -> (parted: String, joined: String)? {
-        guard !isPlain(text), holds(dashBeforeDigit, text) else { return nil }
+        guard !isPlain(text), holds(dashInNumber, text) else { return nil }
         let undated = replacing(dashBeforeDay, in: text, with: "")
-        return (replacing(dashBeforeDigit, in: undated, with: "\n"), replacing(dashBeforeDigit, in: undated, with: "-"))
+        return (replacing(dashInNumber, in: undated, with: "\n"), replacing(dashInNumber, in: undated, with: "-"))
     }
 
     /// Whether a long dash stands between two spaces, so that it is a sentence's: "1234567891 – 24.12.2026".

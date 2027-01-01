@@ -3314,14 +3314,17 @@ class CarrierCatalog private constructor(
         /** The name a joining word puts after a number. */
         private const val namedAfterPattern = "^[ \\t]+(?:$joiningWords)[ \\t]+($nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})"
 
+        /** What parts a number from a carrier's name beside it (`BESIDE_NAME`): "DPD: …", "DPD – …", "DPD …". */
+        private const val besideNamePattern = "[ \\t]*[:#${PlainText.LONG_DASHES}-][ \\t]*|[ \\t]+"
+
         /** An entry that is a carrier's name and a number, the name first, apart or glued: "DPD 01234567890128". */
         private const val nameThenNumberPattern =
-            "^(?:(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})(?:[ \\t]*[:#-][ \\t]*|[ \\t]+)(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})" +
+            "^(?:(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})(?:$besideNamePattern)(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})" +
                 "|(?<glued>\\p{L}{2,20})(?<gluedNumber>[0-9][A-Z0-9]{7,39}))$"
 
         /** The number first: "01234567890128DPD", "01234567890128 from DPD". A number glued before a name ends on a digit. */
         private const val numberThenNamePattern =
-            "^(?:(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?:[ \\t]*[:#-][ \\t]*|[ \\t]+(?:(?:$joiningWords)[ \\t]+)?)(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})" +
+            "^(?:(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?:$besideNamePattern(?:(?:$joiningWords)[ \\t]+)?)(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})" +
                 "|(?<gluedNumber>[A-Z0-9]{7,39}[0-9])(?<glued>\\p{L}{2,20}))$"
 
         /** A postal number printed in groups, which its country's two capitals close: "RR 123 456 785 FR". */

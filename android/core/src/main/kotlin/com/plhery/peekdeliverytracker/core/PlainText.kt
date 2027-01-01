@@ -17,7 +17,8 @@ internal object PlainText {
     private const val MARKS = "(?:(?!\\x{AD})\\p{Cf})+"
 
     // The dashes longer than a hyphen, a sentence's as often as a number's.
-    private const val LONG = "[\\x{2012}-\\x{2015}\\x{2212}\\x{FE58}]"
+    const val LONG_DASHES = "\\x{2012}-\\x{2015}\\x{2212}\\x{FE58}"
+    private const val LONG = "[$LONG_DASHES]"
     private const val BEHIND = "(?<=[\\p{L}0-9])"
 
     // The letters and digits a Japanese or Chinese keyboard writes full width.
@@ -41,7 +42,12 @@ internal object PlainText {
     // A no-break hyphen and its like.
     private val hyphen = Regex("$BEHIND[\\x{2010}\\x{2011}\\x{FE63}\\x{FF0D}](?=[\\p{L}0-9])")
     private val longDash = Regex(LONG)
-    private val dashBeforeDigit = Regex("$BEHIND$LONG(?=[0-9])")
+
+    // Before a digit, or before the country of a postal number: "RR–123456785–DE". The nine digits are written out, as above.
+    private val dashInNumber = Regex(
+        "$BEHIND$LONG(?=[0-9])" +
+            "|(?<=(?<![\\p{L}0-9])[A-Z]{2}${"[$SPACE.$LONG_DASHES-]?[0-9]".repeat(9)})$LONG(?=[A-Z]{2}(?![\\p{L}0-9]))",
+    )
     private val dashBeforeDay = Regex(
         "(?:(?:$BEHIND[$SPACE]+|(?<![^$SPACE]))[0-9]{1,2})?$BEHIND$LONG(?=$DATE)[0-9.月-]+(?:日|(?![0-9]))",
     )
@@ -73,19 +79,19 @@ internal object PlainText {
     fun withoutMarksInNumbers(text: String): String? =
         if (isPlain(text)) null else text.replace(marksInNumber, "").takeIf { it != text }
 
-    /** A text whose long dash stands before a digit, with the dash as a line's end and as a number's hyphen. */
+    /** A text whose long dash can be a number's ([dashReadings]), with the dash as a line's end and as a number's hyphen. */
     class DashReadings(val parted: String, val joined: String)
 
     /**
-     * The two readings of a text whose long dash stands before a digit, null without one: the dash parts two things as a
-     * line's end does, in "1234567891–2 boxes", or it is a number's hyphen, as in "810–12345675". A day behind a dash is
-     * neither, so it is left out: "123456789012–24.12.2026", "24–26.12.2026".
+     * The two readings of a text whose long dash stands before a digit or a postal number's country, null without one:
+     * the dash parts two things as a line's end does, in "1234567891–2 boxes", or it is a number's hyphen, as in
+     * "810–12345675". A day behind a dash is neither, so it is left out: "123456789012–24.12.2026", "24–26.12.2026".
      */
     fun dashReadings(text: String): DashReadings? {
         if (isPlain(text)) return null
         val undated = text.replace(dashBeforeDay, "")
-        val joined = undated.replace(dashBeforeDigit, "-")
-        return if (joined == text) null else DashReadings(undated.replace(dashBeforeDigit, "\n"), joined)
+        val joined = undated.replace(dashInNumber, "-")
+        return if (joined == text) null else DashReadings(undated.replace(dashInNumber, "\n"), joined)
     }
 
     /** Whether a long dash stands between two spaces, so that it is a sentence's: "1234567891 – 24.12.2026". */

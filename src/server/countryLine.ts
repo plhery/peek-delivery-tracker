@@ -33,7 +33,7 @@ const FLIGHT_MS = 24 * 60 * 60_000;
  * would lose its line. A parcel delivered before keeps its map as it was: the passport follows the places of delivered
  * parcels, and every app would announce a new country for a parcel of weeks ago.
  */
-export const LINE_SINCE = Date.parse('2026-12-31T21:00:00Z');
+export const LINE_SINCE = Date.parse('2027-01-01T10:00:00Z');
 
 /** A country as a scan's place: its label point, and nothing more precise. */
 export function countryPlace(country: string): ApiEventPlace | null {

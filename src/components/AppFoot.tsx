@@ -4,6 +4,7 @@ import { LANDING_PATH } from '../lib/experience';
 import { LandingIcon } from '../peek/landing/glyphs';
 import { followInPlace } from '../peek/landing/links';
 import { useSite } from '../SiteContext';
+import { DonateLink } from './DonateLink';
 import { PeekMark } from './PeekMark';
 
 /**
@@ -18,5 +19,6 @@ export function AppFoot({ onOpenLanding }: { onOpenLanding: () => void }) {
     <a href={LANDING_PATH} onClick={(event) => followInPlace(event, onOpenLanding)}>{t('app.homePage')}</a>
     {privacy && <a href={privacy} onClick={() => trackAction('privacy-open')}>{t('auth.privacyLink')}</a>}
     <a href={source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
+    <DonateLink spot="deliveries" />
   </footer>;
 }

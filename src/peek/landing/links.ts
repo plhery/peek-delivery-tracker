@@ -4,6 +4,8 @@ import { DEMO_PATH } from '../../lib/experience';
 
 /** Who makes Peek, on X: linked only where `AUTHOR_LINKS` is on. */
 export const AUTHOR_URL = 'https://x.com/plhery';
+/** Where a reader who wants to can give to Peek's author. It unlocks nothing. Linked only where `AUTHOR_LINKS` is on. */
+export const DONATE_URL = 'https://paypal.me/paullouis';
 
 /** The language a site written in `languages` (and English) speaks to a reader of `locale`: Portuguese to a Brazilian. */
 function siteLanguage(locale: Locale, languages: readonly string[]): string {

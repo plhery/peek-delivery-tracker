@@ -63,7 +63,7 @@ export interface Site {
   peekAi?: boolean;
   /** Where the code lives. */
   source: string;
-  /** Whether the landing names its author and the other sites they make (`AUTHOR_LINKS`). */
+  /** Whether the site names its author and the other sites they make, and links a way to donate (`AUTHOR_LINKS`). */
   author: boolean;
   /** Whether the site serves its operator's help, terms and accessibility pages (`LEGAL_PAGES`). */
   legalPages: boolean;

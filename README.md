@@ -287,4 +287,7 @@ or fork may not publish them or use the name "Peek", and a fork must rename itse
 it is published or run as a public service. [Trademarks and content](TRADEMARKS.md) has
 the details.
 
+Peek is free, and donations are never expected. If you'd like to give something anyway, there is
+[PayPal](https://paypal.me/paullouis).
+
 Made by [@plhery](https://x.com/plhery).

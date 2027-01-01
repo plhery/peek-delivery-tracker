@@ -435,6 +435,7 @@
   "landing.who.github": "Auf GitHub ansehen",
   "landing.who.x": "@plhery auf X",
   "landing.footer.accessibility": "Barrierefreiheit",
+  "landing.footer.donate": "Spenden",
   "landing.footer.maker": "Vom Macher von {{horoscope}}, {{monkey}} und {{scootradar}}",
   "landing.footer.androidCredit": "Der Android-Roboter basiert auf einem Werk von Google, lizenziert unter {{license}}.",
   "landing.pill.rating": "{{rating}} im App Store",

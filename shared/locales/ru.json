@@ -435,6 +435,7 @@
   "landing.who.github": "Открыть на GitHub",
   "landing.who.x": "@plhery в X",
   "landing.footer.accessibility": "Доступность",
+  "landing.footer.donate": "Поддержать Peek",
   "landing.footer.maker": "От создателя {{horoscope}}, {{monkey}} и {{scootradar}}",
   "landing.footer.androidCredit": "Робот Android создан на основе работы Google, которая распространяется по лицензии {{license}}.",
   "landing.pill.rating": "{{rating}} в App Store",

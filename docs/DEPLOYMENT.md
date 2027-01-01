@@ -460,7 +460,8 @@ comes from. Peek's own site sets each of them.
   on this computer"), and the landing's apps and its foot list the Windows app on every device.
 - `SOURCE_URL` (default the repository the code comes from) is where the pages, the emails
   and the Sentry alerts' runbook link the code.
-- `AUTHOR_LINKS=on` names Peek's author on the landing, on X, and the other sites they make.
+- `AUTHOR_LINKS=on` names Peek's author on the landing, on X, and the other sites they make, and
+  links a way to donate to them in the foot of the landing and of the deliveries.
 - `PARCEL_FEEDBACK=on` asks on a parcel's page, on the web and in the apps, whether it got the
   parcel right, and keeps the answers. Off, nothing asks and the answer routes are not found.
 - `ACCOUNT_REMINDERS=on` keeps a guest's invitation to an account for five visits before it

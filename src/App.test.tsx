@@ -61,7 +61,7 @@ describe('App', () => {
     expect(await repo.list()).toHaveLength(original.length);
   });
 
-  it('ends the deliveries on a quiet foot that leads to the landing, the privacy notice and the code', async () => {
+  it('ends the deliveries on a quiet foot that leads to the landing, the privacy notice, the code and a way to donate', async () => {
     const onOpenLanding = vi.fn();
     const user = userEvent.setup();
     const view = renderOnPeek(<ParcelsProvider repo={createDemoRepo(window.localStorage)}>
@@ -72,6 +72,7 @@ describe('App', () => {
     expect(foot).toHaveTextContent('Peek · Universal Parcel Tracker');
     expect(within(foot).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
     expect(within(foot).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/plhery/peek-delivery-tracker');
+    expect(within(foot).getByRole('link', { name: 'Donate' })).toHaveAttribute('href', 'https://paypal.me/paullouis');
     const home = within(foot).getByRole('link', { name: 'Home page' });
     expect(home).toHaveAttribute('href', '/home');
     const scrolled = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);

@@ -1,4 +1,5 @@
 import { useRef, type ReactNode } from 'react';
+import { DonateLink } from '../../components/DonateLink';
 import { Icon } from '../../components/Icon';
 import { PeekMark } from '../../components/PeekMark';
 import { LanguageControl, useI18n, type MessageKey } from '../../i18n';
@@ -52,7 +53,7 @@ export function Who() {
 
 /**
  * The foot of the page: the name, the guides, the privacy notice, the accessibility page, the apps as the card above
- * lists them, the code, the language, what else its author makes, and the Android
+ * lists them, the code, a way to donate, the language, what else its author makes, and the Android
  * robot's credit; each where the site has it.
  */
 export function LandingFooter() {
@@ -79,6 +80,7 @@ export function LandingFooter() {
       ? <a key={app} href={href(app)} onClick={() => { trackAction('android-test-open', undefined, 'footer'); storeAppOpened('footer', app); }}>{t(STORE_APP_LABEL[app])}</a>
       : <a key={app} href={href(app)} target="_blank" rel="noopener noreferrer" onClick={() => storeAppOpened('footer', app)}>{t(STORE_APP_LABEL[app])}</a>)}
     <a href={site.source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
+    <DonateLink spot="landing" />
     <LanguageControl englishAddress={englishAddress} />
     {/* The sentence is cut around the three names, which are the links. What touches a name, a comma or the "d’" before it, stays on
         its line, up to the next name where a language writes no space between them. No `noreferrer`: each site may see that the visit

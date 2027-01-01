@@ -1,6 +1,6 @@
 # Peek terms of use
 
-Effective: 25 December 2026
+Effective: 1 January 2027
 
 Peek follows parcels, on the web at [peektracker.com](https://peektracker.com)
 and in its iPhone and Android apps. These terms apply when you use the official
@@ -11,8 +11,9 @@ why.
 ## Who runs Peek
 
 Peek is a personal, non-commercial project run by Paul-Louis Hery, in
-Switzerland. It is free: no fees, no subscription and no advertising. Its code
-is open source under the GNU Affero General Public License 3.0, on
+Switzerland. It is free: no fees, no subscription and no advertising.
+Donations are optional and unlock nothing. Its code is open source under the
+GNU Affero General Public License 3.0, on
 [GitHub](https://github.com/plhery/peek-delivery-tracker). The part that reads
 carriers is published under its own, noncommercial licence.
 

@@ -435,6 +435,7 @@
   "landing.who.github": "Переглянути на GitHub",
   "landing.who.x": "@plhery в X",
   "landing.footer.accessibility": "Доступність",
+  "landing.footer.donate": "Підтримати Peek",
   "landing.footer.maker": "Від творця {{horoscope}}, {{monkey}} і {{scootradar}}",
   "landing.footer.androidCredit": "Робота Android адаптовано з матеріалів Google, що поширюються за ліцензією {{license}}.",
   "landing.pill.rating": "{{rating}} в App Store",

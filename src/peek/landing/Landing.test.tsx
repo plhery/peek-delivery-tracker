@@ -511,7 +511,7 @@ describe('Landing', () => {
     }
   });
 
-  it('ends with the name, the privacy notice, the apps, the code and the language', () => {
+  it('ends with the name, the privacy notice, the apps, the code, a way to donate and the language', () => {
     renderOnPeek(<LandingFooter />);
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent('Peek · Universal Parcel Tracker');
@@ -520,6 +520,24 @@ describe('Landing', () => {
     expect(within(footer).getByRole('link', { name: 'Android app' })).toHaveAttribute('href', '/android');
     expect(within(footer).getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank');
     expect(within(footer).getByRole('combobox', { name: 'Language' })).toHaveValue('en');
+  });
+
+  it('links a way to donate after the code, counted once as shown and each time it is followed', async () => {
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    renderOnPeek(<LandingFooter />);
+    const donate = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Donate' });
+    expect(donate).toHaveAttribute('href', 'https://paypal.me/paullouis');
+    expect(donate).toHaveAttribute('target', '_blank');
+    expect(donate.previousElementSibling).toHaveTextContent('GitHub');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    scroll(donate, 1);
+    pass(SHOWN_AFTER_MS);
+    scroll(donate, 0);
+    scroll(donate, 1);
+    pass(SHOWN_AFTER_MS);
+    donate.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(donate);
+    expect(counted.mock.calls.filter(([name]) => name.startsWith('donate'))).toEqual([['donate-view', undefined, 'landing'], ['donate-open', undefined, 'landing']]);
   });
 
   it('names what else its author makes after its links, each at its address for the reader’s language, and credits the Android robot last', async () => {

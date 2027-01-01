@@ -3,7 +3,7 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
 import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
-import { useLanding } from '../lib/landingAhead';
+import { fetchLandingAhead } from '../lib/landingAhead';
 import type { Locale } from '../lib/locale';
 import { openingWorks } from '../lib/openingTimes';
 import { CarrierSwatch } from './CarrierIndex';
@@ -30,10 +30,10 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
   note: string;
 }) {
   const field = useRef<HTMLTextAreaElement>(null);
-  const { ahead, open, opening } = useLanding(locale, field);
+  const landing = carrierHandoffLanding(locale);
 
   // Someone who was in the field before the page came alive is about to track something too.
-  useEffect(() => { if (document.activeElement === field.current) ahead(); }, [ahead]);
+  useEffect(() => { if (document.activeElement === field.current) fetchLandingAhead(landing, locale); }, [landing, locale]);
 
   // How long the page took to work is measured for some openings.
   useEffect(() => openingWorks('carrier'), []);
@@ -48,7 +48,7 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
     // Counted here, before the page goes: the landing's own lookup counts `parcel-lookup`.
     trackAction('carrier-page-lookup');
     writeCarrierHandoff(text, Date.now(), { carrier });
-    open();
+    window.location.assign(landing);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -59,14 +59,14 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
     event.currentTarget.form?.requestSubmit();
   }
 
-  return <form className="carrier-tracker" action={carrierHandoffLanding(locale)} method="get" noValidate onSubmit={track} data-handoff={carrier}>
+  return <form className="carrier-tracker" action={landing} method="get" noValidate onSubmit={track} data-handoff={carrier}>
     <label className="field__label" htmlFor="carrier-tracking"><CarrierSwatch color={color} />{label}</label>
     <div className="carrier-tracker__row">
       {/* A message pasted whole keeps its lines, as in the landing's own field. */}
       <textarea ref={field} id="carrier-tracking" className="field__input" rows={1} placeholder={placeholder}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="carrier-tracking-note" onFocus={ahead} onKeyDown={onKeyDown} />
-      <button className="button button--primary" type="submit" aria-busy={opening || undefined}>{action}</button>
+        aria-describedby="carrier-tracking-note" onFocus={() => fetchLandingAhead(landing, locale)} onKeyDown={onKeyDown} />
+      <button className="button button--primary" type="submit">{action}</button>
     </div>
     <p className="carrier-tracker__note" id="carrier-tracking-note">{note}</p>
   </form>;

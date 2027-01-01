@@ -42,16 +42,6 @@ export function turnstileSettings(env: Record<string, string | undefined> = proc
 }
 
 /**
- * The key a page carries for its check, or null where the server checks no browser, or its settings are wrong: asked for
- * it, it says so. Only a page a browser opens (`Sec-Fetch-Mode`) carries it. The one the service worker fetches to keep
- * until the next build asks for the key, as these settings can change before.
- */
-export function browserCheckKey(asked: Headers): string | null {
-  if (asked.get('sec-fetch-mode') !== 'navigate') return null;
-  try { return turnstileSettings()?.siteKey ?? null; } catch { return null; }
-}
-
-/**
  * The network a request comes from, as a proof records it: the address family
  * (`4`, `6`, or `0` without an address), then a keyed tag of the IPv4 address
  * or IPv6 /64, so the proof never carries the address itself.

@@ -21,7 +21,7 @@ async function freshPage() {
     return <h1>{t('app.emptyTitle')}</h1>;
   }
   const page = (locale: Locale, more?: ReactNode) => <StrictMode><PageWords locale={locale}><Title />{more}</PageWords></StrictMode>;
-  return { page, LanguageControl, ...await import('./lib/inPlace'), loadMessages: (await import('./i18n')).loadMessages };
+  return { page, LanguageControl };
 }
 
 beforeEach(() => { window.localStorage.clear(); document.cookie = 'sdt.locale=; Path=/; Max-Age=0'; });
@@ -59,18 +59,6 @@ it('leaves the server\'s page standing until its words are there, then comes ali
   expect(mismatches).not.toHaveBeenCalled();
   act(() => root.unmount());
   container.remove();
-});
-
-it('is there at once in the place of a page that fetched its words, and waits for them elsewhere', async () => {
-  const { page, loadMessages, leaveInPlace } = await freshPage();
-  await loadMessages('fr');
-  // A document that starts with this page is drawn as its server drew it.
-  const { container, unmount } = render(page('fr'));
-  expect(container).toBeEmptyDOMElement();
-  unmount();
-  leaveInPlace();
-  render(page('fr'));
-  expect(screen.getByRole('heading')).toHaveTextContent(messagesFor('fr')['app.emptyTitle']);
 });
 
 it('changes to a language the page came without, English included', async () => {

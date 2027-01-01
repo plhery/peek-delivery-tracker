@@ -1896,7 +1896,7 @@ describe('FrontDoor: on this device', () => {
     rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID }), now: 2 });
     mocks.read.mockRejectedValue(new ParcelLinkError('offline'));
     door();
-    await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(mocks.read).toHaveBeenCalledOnce());
     expect(deviceLinks()).toHaveLength(2);
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });

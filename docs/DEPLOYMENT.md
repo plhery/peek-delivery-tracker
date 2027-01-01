@@ -615,9 +615,7 @@ Create a Cloudflare Turnstile **Managed** widget for the public hostnames, with
 pre-clearance off. Set `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` and
 `TURNSTILE_HOSTNAMES` (comma-separated) at runtime. All three are required
 together; leave them unset to disable verification. Test keys are refused in
-production. Keep the secret out of build arguments and browser configuration. A page
-the browser opens carries the site key, which is public, in its `browser-check` meta tag; the
-one the service worker keeps asks the server for it.
+production. Keep the secret out of build arguments and browser configuration.
 
 The lookup form starts verification when used, sends its first lookup or
 detection once it is done, and shows a checkbox only when needed. Once the widget has failed

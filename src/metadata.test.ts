@@ -73,27 +73,6 @@ describe('every page\'s head', () => {
     const metas = [head.props.children].flat().filter((element) => isValidElement(element) && element.type === 'meta');
     expect(metas.map(({ props }) => props)).toContainEqual({ name: 'format-detection', content: 'telephone=no' });
   });
-
-  it('brings the public key a page the browser opens checks it with, where the server checks browsers and is set up for it', async () => {
-    const { headers } = await import('next/headers');
-    const key = async (mode: string | null = 'navigate') => {
-      vi.mocked(headers).mockResolvedValueOnce(new Headers(mode ? { 'sec-fetch-mode': mode } : {}));
-      const page = await RootLayout({ children: null });
-      const head = [page.props.children].flat().find((element) => element?.type === 'head');
-      return [head.props.children].flat().find((element) => isValidElement<{ name?: string; content?: string }>(element) && element.props.name === 'browser-check')?.props.content;
-    };
-    try {
-      expect(await key()).toBeUndefined();
-      vi.stubEnv('TURNSTILE_SITE_KEY', 'public-key');
-      expect(await key()).toBeUndefined();
-      vi.stubEnv('TURNSTILE_SECRET_KEY', 'server-secret');
-      vi.stubEnv('TURNSTILE_HOSTNAMES', 'peek.example');
-      expect(await key()).toBe('public-key');
-      // The service worker keeps the page it fetches until the next build, whatever the settings say meanwhile.
-      expect(await key('cors')).toBeUndefined();
-      expect(await key(null)).toBeUndefined();
-    } finally { vi.unstubAllEnvs(); }
-  });
 });
 
 describe('public product metadata', () => {

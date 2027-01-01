@@ -5,7 +5,7 @@ import { useEffect } from 'react';
  * metadata hydrates, which can be after the screens' first effects have named
  * the tab: that write is undone. Anything else that renames the tab keeps it.
  */
-let served = typeof document === 'undefined' ? null : document.title;
+const served = typeof document === 'undefined' ? null : document.title;
 
 /** What the screens last named the tab, and the screen that named it while it is shown. */
 let named: { title: string; screen: object | null } | null = null;
@@ -20,12 +20,6 @@ function name(title: string, screen: object | null) {
     if (named && named.title !== served && document.title === served) document.title = named.title;
   }).observe(document.head, { childList: true, characterData: true, subtree: true });
 }
-
-/** The app has opened in the place of a page of the site (`useArrival`), whose title the tab had: the route's is there now. */
-export function readServedTitle(): void { served = document.title; }
-
-/** The app gives way to such a page: the tab's name is that page's. */
-export function forgetTabTitle(): void { named = null; }
 
 /**
  * Names the tab while a screen is shown, unless its title is `null`. Once the

@@ -1,5 +1,4 @@
 import { trackAction, type VerificationReason } from '../../lib/analytics';
-import { BROWSER_CHECK_META } from '../../lib/browserCheckConfig';
 import { deviceOnline } from '../../lib/maintenance';
 
 /**
@@ -42,23 +41,17 @@ const UNSEEN_MS = 25_000;
 const CHECK_MS = 60_000;
 /** A number that has waited this long for the check is told what it waits for. */
 const SAY_AFTER_MS = 5_000;
-/** The landing leaves the check to one begun ahead for as long as that one is no older than this. */
-const AHEAD_MS = 10_000;
 
 /** The check a lookup form has mounted. */
 interface Checker {
   run(refresh?: boolean): Promise<string | null>;
   /** A number waits for the check, until the function this returns is called. */
   wait(): () => void;
-  /** The check begun ahead gave the tab its proof: the form's own is not needed. */
-  proved(): void;
 }
 
 /** The tab's proof; undefined until session storage has been read. */
 let proof: Proof | null | undefined;
 let checker: Checker | null = null;
-/** The check begun on the page that opens the landing in place, until it is over (`verifyLookupAhead`). */
-let ahead: { began: number; over: Promise<void> } | null = null;
 let script: Promise<void> | null = null;
 
 function keep(next: Proof | null): void {
@@ -177,13 +170,8 @@ const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || re
  */
 const CUT_OFF = (reason: VerificationReason) => ['timeout', 'script', 'setup', 'unanswered'].includes(reason) || reason.startsWith('widget-300');
 
-/**
- * Peek's settings for the check: the site key, or null when the server verifies no one. The page brings the key, so
- * that Cloudflare's script needn't wait for it; one that brings none asks the server.
- */
+/** Peek's settings for the check: the site key, or null when the server verifies no one. */
 async function siteKey(): Promise<string | null> {
-  const given = document.querySelector<HTMLMetaElement>(`meta[name="${BROWSER_CHECK_META}"]`)?.content;
-  if (given) return given;
   let configuration: { siteKey?: unknown };
   try {
     const response = await fetch('/api/public/verification', {
@@ -314,30 +302,9 @@ export function mountLookupVerification(container: HTMLElement, language: string
     for (const other of checks) if (other !== check) other.remove();
   }
 
-  function proved() {
-    const given = lookupProof();
-    if (!given) return;
-    if (passed) passed(given);
-    else onLate?.();
-    for (const check of checks) check.remove();
-  }
-
-  /** Waits for the check begun ahead, while it is young: another beside it would only slow both. How long it waited. */
-  async function leaveToAhead(): Promise<number> {
-    if (quiet || !ahead) return 0;
-    const from = Date.now();
-    let old: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([ahead.over, new Promise<void>((resolve) => { old = setTimeout(resolve, ahead!.began + AHEAD_MS - from); })]);
-    clearTimeout(old);
-    return Date.now() - from;
-  }
-
   /** Starts a check, beside the go's first one or in the place of those of earlier goes. Its proof comes by `pass`. */
   async function start(visible: boolean): Promise<string | null> {
-    let waited = 0;
     if (!first) {
-      waited = await leaveToAhead();
-      if (lookupProof()) return lookupProof();
       key = await siteKey();
       if (key === null) return null;
       await loadScript();
@@ -355,7 +322,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
         // One whose token Peek is reading is about to end, and without a connection another one would hang too.
         hurry = () => { if (!exchanging && deviceOnline()) hangs?.(); };
         if (waiting) hurry();
-      }, UNSEEN_MS - waited);
+      }, UNSEEN_MS);
       const check: Check = {
         visible, over: false, end,
         remove: () => {
@@ -450,7 +417,7 @@ export function mountLookupVerification(container: HTMLElement, language: string
     if (!pending) pending = go().finally(() => { pending = null; });
     return pending;
   }
-  const mounted: Checker = { run, wait, proved };
+  const mounted: Checker = { run, wait };
   checker = mounted;
   return {
     warm: () => { void run().catch(() => undefined); },
@@ -466,23 +433,15 @@ export function mountLookupVerification(container: HTMLElement, language: string
 
 /**
  * Checks the browser on a page whose field opens the landing, while someone writes in it: the proof waits in this tab's
- * session storage for the lookup the landing sends. Nothing shows. A check that isn't over when the landing opens in the
- * page's place goes on under it, and the landing waits for it. Where Cloudflare wants its box ticked, or the check fails,
- * takes long or ends with its document, the landing runs its own, as if there had been none.
+ * session storage for the lookup the landing sends. Nothing shows. Where Cloudflare wants its box ticked, or the check
+ * fails or isn't over when the page is left, the landing runs its own, as if there had been none.
  */
 export function verifyLookupAhead(language: string): void {
-  // A form on the page runs its own.
-  if (lookupProof() || ahead || checker) return;
+  if (lookupProof()) return;
   const container = document.createElement('div');
   // Within the window, as the landing's is: a browser slows down what a frame outside it does.
   container.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:0';
   document.body.append(container);
   const mounted = mountLookupVerification(container, language, { quiet: true });
-  const over = watchLookupProof().catch(() => undefined).then(() => {
-    ahead = null;
-    mounted.dispose();
-    container.remove();
-    checker?.proved();
-  });
-  ahead = { began: Date.now(), over };
+  void watchLookupProof().catch(() => undefined).then(() => { mounted.dispose(); container.remove(); });
 }

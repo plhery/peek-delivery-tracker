@@ -95,8 +95,6 @@ let sending = false;
 let disabled = false;
 /** This page load is the app's, whose views count the browser as seen ([counting.ts](./counting.ts)). */
 let counts = false;
-/** The app opens in the place of such a page: counted on its first screen. */
-let opensNext = false;
 
 /** The campaign keys a landing address may carry to analytics. Any other query can hold a tracking number, and stays. */
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
@@ -196,11 +194,6 @@ export function optedOut() {
 export function startAnalytics({ open = true }: { open?: boolean } = {}): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve();
   if (optedOut()) { forgetCountingId(); return Promise.resolve(); }
-  // The app may open in the place of a page that is not the app, whose collection has started.
-  if (open && !counts && startup) {
-    if (GUIDE_SCREEN.test(screen)) opensNext = true;
-    else enqueue({ screen, mode, name: 'app-open' });
-  }
   if (open) counts = true;
   return startup ??= (async () => {
     try {
@@ -282,9 +275,6 @@ export function trackScreen(next: string, nextMode: Event['mode'] = mode) {
   if (lastView === key) return;
   lastView = key;
   enqueue({ screen, mode });
-  if (!opensNext) return;
-  opensNext = false;
-  enqueue({ screen, mode, name: 'app-open' });
 }
 
 export function trackAction(name: string, outcome?: AnalyticsOutcome, spot?: AnalyticsSpot, reason?: AnalyticsReason) {

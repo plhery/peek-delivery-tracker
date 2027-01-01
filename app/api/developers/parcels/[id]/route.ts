@@ -1,16 +1,18 @@
+import type { ShopParcelPage } from '../../../../../src/developers/types';
 import { HttpError, json, noContent, readJsonObject } from '../../../../../src/server/api';
-import { answeringRefusals, listCalls, listed, ownParcel, ownShop, shopRoute, typeParcel } from '../../../../../src/server/shopApi/account';
+import { answeringRefusals, listCalls, listed, ownParcel, ownShop, parcelRoute, shopRoute, typeParcel } from '../../../../../src/server/shopApi/account';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 type Parameters = { id: string };
 
-/** A parcel with the calls Peek made about it. */
+/** A parcel with the calls Peek made about it and the places it was scanned in. */
 export const GET = shopRoute<Parameters>(async (context) => {
   const { store, customer } = await ownShop(context);
   const row = await ownParcel(store, customer.id, (await context.route.params).id);
-  return json({ ...listed(row), calls: await listCalls(store, customer.id, { parcelId: row.id }) });
+  const [calls, route] = await Promise.all([listCalls(store, customer.id, { parcelId: row.id }), parcelRoute(store, row)]);
+  return json({ ...listed(row), calls, route } satisfies ShopParcelPage);
 });
 
 /** Gives what the carrier asked for: `postcode`, `phone_last4`, `carrier` or `country`. */

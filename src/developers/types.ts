@@ -1,4 +1,4 @@
-import type { Stage } from '../types';
+import type { EventPlace, Stage } from '../types';
 
 /** What the pages on the tracking API and the server tell each other (`/api/developers/…`). Its own API is `contracts/shop-api.json`. */
 
@@ -36,6 +36,15 @@ export interface ListedParcel {
   carrierName: string | null;
   /** The carrier that asks for `needs`, when one does. */
   askedBy: string | null;
+}
+
+/** A scan whose place is known, for the map. */
+export interface RouteScan { at: string; status: Stage; text: string; place: EventPlace }
+
+/** `GET /api/developers/parcels/<id>`: a parcel, the calls about it, newest first, and where it went, oldest first. */
+export interface ShopParcelPage extends ListedParcel {
+  calls: ShopCallEntry[];
+  route: RouteScan[];
 }
 
 export interface ShopKey {
@@ -81,6 +90,8 @@ export interface Shop {
   /** What is left at the shop's pace, such as "about 3 days". */
   pace: string | null;
   keys: ShopKey[];
+  /** Whether a live key was ever made, which ends the set-up. */
+  live: boolean;
   callback: ShopCallbackSettings | null;
   parcels: { following: number; needs: number; ended: number };
   callsToday: { made: number; failed: number };
@@ -106,6 +117,11 @@ export interface ShopCallEntry {
   number: string;
   type: 'parcel.updated' | 'parcel.needs_input' | 'parcel.ended';
   status: Stage;
+  /** What the call told of the parcel besides: its carrier, what that asks for, its newest scan, why Peek stopped looking. */
+  carrier: string | null;
+  needs: ShopNeed[];
+  text: string | null;
+  ended: ShopEnded | null;
   state: 'waiting' | 'sending' | 'answered' | 'failed';
   attempts: number;
   createdAt: string;

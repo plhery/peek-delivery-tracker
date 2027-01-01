@@ -4,6 +4,9 @@
 .settings-chevron { color: var(--ink-soft); font-size: 19px; font-weight: 300; margin-left: auto; }
 .settings-value { max-width: 45%; margin-left: auto; color: var(--ink-soft); font-size: 11px; text-align: right; }
 .settings-value + .settings-chevron { margin-left: 0; }
+.settings-shop { padding-block: 12px; }
+.settings-shop i { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--yellow-soft); }
+.settings-shop strong { font-weight: 600; }
 /* The account's delivery postcode: its name and hint, then the postcode beside its country and Save, or the ✕ that forgets it. */
 .settings-postcode { display: grid; gap: 10px; padding: 10px 13px 13px; border-top: 1px solid var(--line); font-size: 13px; }
 .settings-postcode .field__input, .settings-postcode .postcode-country { min-height: 44px; border-radius: 12px; }

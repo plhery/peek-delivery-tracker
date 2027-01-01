@@ -119,6 +119,13 @@ describe('each setting', () => {
     expect(privacyAddress(env({ PRIVACY_URL: 'mailto:privacy@example.com' }))).toBeNull();
   });
 
+  it('says the server runs the API for shops, invited ones alone or all', () => {
+    expect(siteSettings(env({ PEEK_SHOP_API: 'invited' })).shopApi).toBe(true);
+    expect(siteSettings(env({ PEEK_SHOP_API: 'open' })).shopApi).toBe(true);
+    expect(siteSettings(env({ PEEK_SHOP_API: 'off' }))).not.toHaveProperty('shopApi');
+    expect(siteSettings(env({}))).not.toHaveProperty('shopApi');
+  });
+
   it('says assistants can connect on a canonical origin, unless they are switched off', () => {
     expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example' })).assistants).toBe(true);
     expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example', ASSISTANTS: 'off' }))).not.toHaveProperty('assistants');

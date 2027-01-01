@@ -288,6 +288,7 @@ export function useSheetDialog<T extends HTMLElement>(
   onClose: () => void,
   initialFocus?: RefObject<HTMLElement | null>,
   dismissDisabled = false,
+  openerNow?: () => HTMLElement | null,
 ): readonly [RefObject<T | null>, () => void] {
   const finish = useRef(onClose);
   const closing = useRef(false);
@@ -298,7 +299,7 @@ export function useSheetDialog<T extends HTMLElement>(
     closing.current = false;
     return () => { alive.current = false; };
   }, [open]);
-  const dialog = useModalDialog<T>(open, dismiss, initialFocus);
+  const dialog = useModalDialog<T>(open, dismiss, initialFocus, openerNow);
   function dismiss() {
     if (dismissDisabled || closing.current) return;
     const element = dialog.current;

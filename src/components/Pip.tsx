@@ -143,10 +143,12 @@ export function KraftSides({ id }: { id: string }) {
  * pages, which every page loads) doesn't carry every carrier's truck.
  * With `ribbon`, the box is wrapped as a gift: a lilac ribbon tied in a bow on its lid, and a gift on the card inside.
  */
-export function ParcelArt({ className = '', label, ribbon = false }: {
+export function ParcelArt({ className = '', label, ribbon = false, card }: {
   className?: string;
   label?: ReactNode;
   ribbon?: boolean;
+  /** What the card inside shows over its lines, in place of a tick. */
+  card?: ReactNode;
 }) {
   // The sides are shaded across the frame, as the iPhone and Android parcels are: each drawing on a page needs its own ids.
   const shade = useId();
@@ -167,8 +169,10 @@ export function ParcelArt({ className = '', label, ribbon = false }: {
           <path d="M128 164h47" stroke="#DAD7CE" strokeWidth="4" strokeLinecap="round" />
           <path d="M137 177h29" stroke="#E7E4DC" strokeWidth="4" strokeLinecap="round" />
         </> : <>
-          <circle cx="143" cy="145" r="19" fill="#E7ECE4" />
-          <path className="parcel-illustration__check" d="m135 145 5 5 11-12" stroke="#587260" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          {card ?? <>
+            <circle cx="143" cy="145" r="19" fill="#E7ECE4" />
+            <path className="parcel-illustration__check" d="m135 145 5 5 11-12" stroke="#587260" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </>}
           <path d="M124 181h45" stroke="#DAD7CE" strokeWidth="4" strokeLinecap="round" />
           <path d="M124 194h29" stroke="#E7E4DC" strokeWidth="4" strokeLinecap="round" />
         </>}

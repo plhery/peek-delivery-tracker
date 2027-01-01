@@ -1,8 +1,10 @@
 import 'server-only';
 
 import { activeTrackingCarrierId, carrierRequirements, detectCarrierMatch, displayedCarrierId, requirementSatisfied } from '../../lib/carriers';
+import { withoutGeneratedScans } from '../../lib/generatedTrack';
 import { liveEstimateDay } from '../../lib/parcelStatus';
-import { currentStage, goesToPickupPoint, sortEventsDesc, withRelays } from '../../lib/stages';
+import { currentStage, goesToPickupPoint, sortEventsDesc, withoutScansPastDelivery, withRelays } from '../../lib/stages';
+import type { RouteScan } from '../../developers/types';
 import type { CarrierId, ParcelWithEvents, Stage, TrackingEvent } from '../../types';
 import { neededDetail } from '../neededDetail';
 import { asParcel, locationWords, postcodeAsk, stepWords } from '../redactedParcel';
@@ -168,13 +170,24 @@ function needsOf(row: JsonObject, read: ParcelWithEvents, status: Stage, now: nu
   return needs;
 }
 
-/** What a check left of the parcel, from its package as the apps read one (`PACKAGE_SELECT`). */
-export function checkedState(stored: JsonObject, { shipped_at }: Pick<ShopParcelRow, 'shipped_at'>, now: number): ShopParcelState {
+/** A package as the apps read one (`PACKAGE_SELECT`), without the scans of an earlier parcel. */
+function readOf(stored: JsonObject, { shipped_at }: Pick<ShopParcelRow, 'shipped_at'>) {
   const from = shipped_at ? Date.parse(shipped_at) - EARLIER_PARCEL_MS : -Infinity;
   const events = (Array.isArray(stored.tracking_events) ? stored.tracking_events : [])
     .filter((event): event is JsonObject => isRecord(event) && !(Date.parse(String(event.occurred_at)) < from));
   const row = { ...stored, tracking_events: events };
-  const read = asParcel(row as unknown as Parameters<typeof asParcel>[0]);
+  return { row, events, read: asParcel(row as unknown as Parameters<typeof asParcel>[0]) };
+}
+
+/** The scans whose place is known, oldest first, as the app's map takes them (`routeFromEvents`). */
+export function routeOf(stored: JsonObject, parcel: Pick<ShopParcelRow, 'shipped_at'>): RouteScan[] {
+  return [...withoutScansPastDelivery(sortEventsDesc(withoutGeneratedScans(readOf(stored, parcel).read.events)))].reverse()
+    .flatMap((event) => (event.place ? [{ at: event.occurredAt, status: event.stage, text: stepWords(event), place: event.place }] : []));
+}
+
+/** What a check left of the parcel, from its package. */
+export function checkedState(stored: JsonObject, parcel: Pick<ShopParcelRow, 'shipped_at'>, now: number): ShopParcelState {
+  const { row, events, read } = readOf(stored, parcel);
   const status = currentStage(read.events, read.returnHeld) ?? 'pending';
   const localTimes = new Map(events.map((event) => [String(event.id), event.local_time]));
   const scans = sortEventsDesc(withRelays(read.events).listed.filter((event) => event.stage !== 'pending'));

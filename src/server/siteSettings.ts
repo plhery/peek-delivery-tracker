@@ -9,6 +9,7 @@ import { UPSTREAM_SOURCE } from '../lib/source';
 import { assistantsConfigured } from './assistants/settings';
 import { guidePagesOn } from './guideSettings';
 import { inboundEmailConfigured } from './inboundEmail/settings';
+import { shopApiMode } from './shopApi/settings';
 import { canonicalOrigin } from './siteHosts';
 
 /*
@@ -208,6 +209,7 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     ...(auth ? { auth } : {}),
     ...(assistantsConfigured(env) ? { assistants: true } : {}),
     ...(inboundEmailConfigured(env) ? { emailImport: true } : {}),
+    ...(shopApiMode(env) === 'off' ? {} : { shopApi: true }),
     ...(parcelFeedbackOn(env) ? { parcelFeedback: true } : {}),
     ...(accountRemindersOn(env) ? { accountReminders: true } : {}),
   };

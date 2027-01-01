@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { JsonObject } from '../types';
-import { callbackFor, checkedState, missingInputs, NEW_STATE, payloadInOrder, possibleCarriers, shopParcel, type ShopParcelState } from './parcel';
+import { callbackFor, checkedState, missingInputs, NEW_STATE, payloadInOrder, possibleCarriers, routeOf, shopParcel, type ShopParcelState } from './parcel';
 import { sampleParcel } from './testParcels';
 import { parcelRow } from './testing';
 
@@ -38,6 +38,15 @@ describe('a parcel as the API gives it', () => {
     const events = [scan('1', '2026-06-01T09:00:00+00:00', 'delivered', 'Delivered')];
     expect(checkedState(stored(events), { shipped_at: '2027-01-10T00:00:00+00:00' }, NOW)).toMatchObject({ status: 'pending', scans: [] });
     expect(checkedState(stored(events), { shipped_at: null }, NOW).status).toBe('delivered');
+  });
+
+  it('puts the scans whose place is known on its map, oldest first', () => {
+    const route = routeOf(stored([
+      scan('1', '2027-01-14T06:41:00+00:00', 'in_transit', 'Sorted', { location: 'Basel, Switzerland' }),
+      scan('2', '2027-01-13T17:02:00+00:00', 'in_transit', 'Collected', { location: 'Hamburg, Germany' }),
+      scan('3', '2027-01-13T19:02:00+00:00', 'in_transit', 'On its way'),
+    ]), { shipped_at: null });
+    expect(route.map(({ text, place }) => [text, place.name, place.country])).toEqual([['Collected', 'Hamburg', 'DE'], ['Sorted', 'Basel', 'CH']]);
   });
 
   it('asks for what the carrier wants, and for the carrier once a day has passed', () => {

@@ -32,6 +32,12 @@ describe('what a sign-in asked for again resumes', () => {
     expect(window.sessionStorage.getItem(SIGN_IN_AGAIN_STORAGE_KEY)).toBeNull();
   });
 
+  it('knows a shop\'s live key', () => {
+    noteSignInAgain({ action: 'shop-live-key', userId: 'user-a' }, NOW);
+    expect(takeSignInAgain(['delete-account'], NOW)).toBeNull();
+    expect(takeSignInAgain(['shop-live-key'], NOW)).toEqual({ action: 'shop-live-key', userId: 'user-a' });
+  });
+
   it('keeps only the access Peek knows', () => {
     window.sessionStorage.setItem(SIGN_IN_AGAIN_STORAGE_KEY, JSON.stringify({
       action: 'assistant-consent', userId: 'user-a', query: 'client_id=peek_c_synthetic', scopes: ['parcels:write', 'everything'], at: NOW,

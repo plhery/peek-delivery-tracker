@@ -22,7 +22,8 @@ by default: the database gets its tables, empty, and nothing else changes. `PEEK
 browsers: nothing in front of the site may challenge `/v1/*`.
 
 Nothing takes a payment yet. `grant_api_pack` adds a pack, and the same payment told twice adds one: it is where a payment
-service will arrive, with `ON_SALE` in [`account.ts`](../src/server/shopApi/account.ts). By hand:
+service will arrive, with `ON_SALE` in [`account.ts`](../src/server/shopApi/account.ts) and what a Buy button does in
+[`buy.ts`](../src/developers/account/buy.ts). By hand:
 `select public.grant_api_pack('<customer id>', 500);`
 
 ## A parcel's life

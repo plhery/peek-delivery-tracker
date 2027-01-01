@@ -39,6 +39,11 @@ export interface Site {
    */
   emailImport?: boolean;
   /**
+   * Whether the server runs the tracking API for shops (`PEEK_SHOP_API`, src/server/shopApi/settings.ts): Settings then
+   * asks whether the account has a shop. Absent, it doesn't.
+   */
+  shopApi?: boolean;
+  /**
    * The shops the apps import a reader's orders from now (Import from shops, src/server/shopImport/rules.ts), where the
    * site has an app: a number only one of their accounts tracks, or one of their order numbers, offers the apps. Absent,
    * nothing offers them.

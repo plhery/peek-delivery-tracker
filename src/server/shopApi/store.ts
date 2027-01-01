@@ -151,6 +151,11 @@ export class ShopApiStore {
     });
   }
 
+  /** Whether the shop ever made a live key, turned off or not. */
+  async wentLive(customerId: string): Promise<boolean> {
+    return (await this.#read('api_keys', { select: 'id', customer_id: `eq.${customerId}`, mode: 'eq.live', limit: '1' })).length > 0;
+  }
+
   /** Null when the shop already has two live keys. A new test key takes the place of the one before. */
   async addKey(customerId: string, mode: KeyMode, { key, hash, hint }: NewKey): Promise<ShopKeyRow | null> {
     return rowOf<ShopKeyRow>(await this.#call('add_api_key', { p_customer_id: customerId, p_mode: mode, p_hash: hash, p_hint: hint, p_plain: mode === 'test' ? key : null }));

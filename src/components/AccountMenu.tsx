@@ -16,6 +16,7 @@ import { ComputerAppRow } from './ComputerAppRow';
 import { Icon } from './Icon';
 import { NotificationControl } from './NotificationControl';
 import { PreferenceSettings } from './Preferences';
+import { ShopApiRow } from './ShopApiRow';
 import { ShopImportRow } from './ShopImportRow';
 import { SignInAgain } from './SignInAgain';
 
@@ -148,6 +149,7 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
           {/* The deliveries' cards swipe, the demo's too. */}
           <PreferenceSettings apiAuth={apiAuth} language swipe />
           {page === 'home' && <ComputerAppRow />}
+          {apiAuth && <ShopApiRow key={apiAuth.userId} apiAuth={apiAuth} />}
           <div className="settings-box"><button ref={accountButton} className="settings-row" type="button" onClick={() => navigate('account')}>{accountTitle}<span className="settings-chevron" aria-hidden="true">›</span></button>
             {onOpenLanding && <a className="settings-row" href={LANDING_PATH} onClick={(event) => followInPlace(event, onOpenLanding)}>{t('app.homePage')}<span className="settings-value">{window.location.host}</span><span className="settings-chevron" aria-hidden="true">›</span></a>}</div>
         </div>

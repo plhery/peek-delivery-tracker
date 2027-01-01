@@ -1,9 +1,10 @@
 import 'server-only';
 
 import { DateTime } from 'luxon';
-import type { Stage } from '../../types';
+import type { RouteScan } from '../../developers/types';
+import type { EventPlace, Stage } from '../../types';
 import { newId } from './keys';
-import { NEW_STATE, shopParcel, type Ended, type ShopParcel, type ShopParcelRow, type ShopParcelState, type TestParcel } from './parcel';
+import { NEW_STATE, shopParcel, type Ended, type ShopParcel, type ShopParcelRow, type ShopParcelState, type ShopScan, type TestParcel } from './parcel';
 
 /**
  * The test parcels: numbers no carrier has, whose story Peek tells in a minute through the very path a real parcel's
@@ -36,6 +37,16 @@ const STORIES: Record<TestParcel, readonly Step[]> = {
   postcode: [{ after: 3, change: { needs: ['postcode'] } }],
   nothing: [{ after: 10, ended: 'not_found' }],
 };
+
+const city = (name: string, country: string, latitude: number, longitude: number): EventPlace => ({ name, country, latitude, longitude, precision: 'city' });
+const PLACES: Record<string, EventPlace> = {
+  Hamburg: city('Hamburg', 'DE', 53.551, 9.993), Basel: city('Basel', 'CH', 47.558, 7.573), Zürich: city('Zürich', 'CH', 47.367, 8.55),
+};
+
+/** Where a test parcel went, oldest first. */
+export function testRoute(scans: readonly ShopScan[]): RouteScan[] {
+  return [...scans].reverse().flatMap(({ at, status, text, place }) => (place && PLACES[place] ? [{ at, status, text, place: PLACES[place] }] : []));
+}
 
 /** What `api_parcels.state` keeps of a test parcel besides its answer: when its story started, and the steps told. */
 type TestState = ShopParcelState & { test_from?: string; test_step?: number; test_story?: TestParcel };

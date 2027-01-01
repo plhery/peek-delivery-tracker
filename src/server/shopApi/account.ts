@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { isCatalogCarrier, carrierInfo } from '../../lib/carriers';
-import { PACKS, type ListedParcel, type Shop, type ShopAccount, type ShopCallEntry, type ShopKey, type ShopPack, type TrialAnswer } from '../../developers/types';
+import { PACKS, type ListedParcel, type RouteScan, type Shop, type ShopAccount, type ShopCallEntry, type ShopKey, type ShopPack, type TrialAnswer } from '../../developers/types';
 import { apiRoute, HttpError, requireService, requireUser, type ApiContext, type RouteParameters } from '../api';
 import { canonicalOrigin } from '../siteHosts';
 import { balanceOf } from './balance';
@@ -9,11 +9,12 @@ import { callbackAddress, RETRY_AFTER_SECONDS, sendSampleCall, type PostCallback
 import { paceWords } from './emails';
 import { ShopApiError } from './errors';
 import { newCallbackSecret, newKey, PARCEL_ID, type KeyMode } from './keys';
-import { shopParcel, type ShopParcelRow } from './parcel';
+import { routeOf, shopParcel, type ShopParcelRow } from './parcel';
 import { cursorFrom, parcelPage } from './parcels';
 import { registered, registerItem, type RegisterItem } from './register';
 import { shopApiMode, shopApiUrl } from './settings';
 import { ShopApiStore, type ShopCallbackRow, type ShopCustomer, type ShopKeyRow, type ShopPackRow } from './store';
+import { testRoute } from './testParcels';
 import { wakeShopApi } from './worker';
 
 /** What the pages of a signed-in shop read and change (`/api/developers/…`). */
@@ -64,10 +65,11 @@ async function shopOf(store: ShopApiStore, customer: ShopCustomer, now: Date): P
   const [keys, packs, counts, usage] = await Promise.all([
     store.keys(customer.id), store.packs(customer.id), store.counts(customer.id), store.usage(customer.id, since),
   ]);
+  const live = keys.some((key) => key.mode === 'live') || await store.wentLive(customer.id);
   const { left } = balanceOf(packs, now);
   const newest = packs.find((pack) => pack.refunded_at === null && Date.parse(pack.expires_at) > now.getTime());
   return {
-    left, low: !newest || left <= newest.credits * 0.2, pace: paceWords(left, usage), keys: keys.map(keyOf),
+    left, low: !newest || left <= newest.credits * 0.2, pace: paceWords(left, usage), keys: keys.map(keyOf), live,
     callback: customer.callback_url ? {
       url: customer.callback_url, answeredAt: customer.callback_answered_at, failingSince: customer.callback_failing_since,
       nextTryAt: counts.next_try_at, waiting: counts.waiting,
@@ -147,6 +149,13 @@ export async function ownParcel(store: ShopApiStore, customerId: string, id: str
   return row;
 }
 
+/** Where a parcel was scanned, for its map. Its answer holds the places' names alone. */
+export async function parcelRoute(store: ShopApiStore, row: ShopParcelRow): Promise<RouteScan[]> {
+  if (row.test) return testRoute(shopParcel(row).scans);
+  const stored = row.package_id ? await store.service.readPackage(row.package_id) : null;
+  return stored ? routeOf(stored, row) : [];
+}
+
 /** Adds the parcel a shop typed on its page, or changes the one it has under `id`: the same call as its server's. */
 export async function typeParcel(store: ShopApiStore, customerId: string, given: unknown, id?: string): Promise<ListedParcel> {
   const item: RegisterItem = { ...registerItem(given, 'live'), ...(id === undefined ? {} : { parcel_id: id }) };
@@ -160,7 +169,8 @@ export async function typeParcel(store: ShopApiStore, customerId: string, given:
 export function callEntry(row: ShopCallbackRow): ShopCallEntry {
   const { data } = row.payload;
   return {
-    id: row.id, parcelId: row.parcel_id, reference: data.reference, number: data.number, type: row.type, status: data.status, state: row.state, attempts: row.attempts,
+    id: row.id, parcelId: row.parcel_id, reference: data.reference, number: data.number, type: row.type, status: data.status,
+    carrier: data.carrier, needs: data.needs, text: data.scan?.text ?? null, ended: data.ended, state: row.state, attempts: row.attempts,
     createdAt: row.created_at, triedAt: row.tried_at, nextTryAt: row.next_attempt_at, answer: row.last_status, error: row.last_error, ms: row.last_ms,
   };
 }

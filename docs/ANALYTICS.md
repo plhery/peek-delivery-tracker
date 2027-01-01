@@ -59,6 +59,12 @@ are virtual names, never real URLs.
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
   (`assistants/fr`). The pages on the tracking API for shops are in English alone, and count as
   `developers`, `developers/docs` and `developers/carriers`.
+- **A shop's pages on the tracking API** (web): each tab counts as a screen once it shows
+  (`developers/account`, `developers/account/parcels`, `/callbacks`, `/packs`), as do the set-up
+  (`/set-up`), one parcel (`/parcel`, never its id) and the screen of an account that isn't let in
+  yet (`/closed`). The row that leads there in the web's Settings, for an account with a shop,
+  counts `shop-api-shown` once each time Settings show it and `shop-api-open` as it is followed;
+  the usage dashboard's "The pages on the tracking API" panel draws them all, per week.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
   Apple, Google or OIDC that the reader closes or declines on the provider's page ends with outcome `cancelled`,
   not `error`. In the iPhone, iPad and Mac app a failed

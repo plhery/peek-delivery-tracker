@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ShopParcelRow, TestParcel } from './parcel';
-import { testParcelStep } from './testParcels';
+import { testParcelStep, testRoute } from './testParcels';
 import { parcelRow } from './testing';
 
 const START = Date.parse('2027-01-14T08:00:00Z');
@@ -28,6 +28,7 @@ describe('the test parcels', () => {
     const { told, row } = tell('journey');
     expect(told.map(({ seconds, status }) => [seconds, status])).toEqual([[3, 'in_transit'], [20, 'in_transit'], [38, 'out_for_delivery'], [55, 'delivered'], [60, 'delivered']]);
     expect(told.at(-1)?.ended).toBe('delivered');
+    expect(testRoute(row.state.scans ?? []).map(({ place }) => place.name)).toEqual(['Hamburg', 'Basel', 'Zürich', 'Zürich']);
     expect(row.state.scans?.[0]).toEqual({ at: '2027-01-14T09:00:55+01:00', place: 'Zürich', status: 'delivered', text: 'Left in your letterbox' });
   });
 

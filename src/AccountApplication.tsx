@@ -18,6 +18,7 @@ import { useI18n } from './i18n';
 import type { PendingInvitationState } from './lib/friendInvites';
 import { createFriendsClient } from './lib/friends';
 import { takePendingConsent } from './lib/pendingConsent';
+import { takePendingShopPage } from './lib/pendingShopPage';
 import { restoreRequestedParcel } from './lib/requestedParcel';
 import { FriendInvitation } from './components/FriendInvitation';
 import { useParcels } from './store/ParcelsContext';
@@ -146,14 +147,14 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     [apiAuth, storage],
   );
   const friendsClient = useMemo(() => createFriendsClient(false, apiAuth), [apiAuth]);
-  // Signed in after a round trip to a sign-in provider: the assistant that asked to connect, or the parcel the address
-  // asked for, opens now.
+  // Signed in after a round trip to a sign-in provider: the assistant that asked to connect, the page of a shop's
+  // account, or the parcel the address asked for, opens now.
   useEffect(() => {
     if (!userId) return;
     endSignInStep();
-    const consent = takePendingConsent();
-    if (consent) {
-      window.location.replace(consent);
+    const back = takePendingConsent() ?? takePendingShopPage();
+    if (back) {
+      window.location.replace(back);
       return;
     }
     restoreRequestedParcel();

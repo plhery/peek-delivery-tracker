@@ -2,7 +2,7 @@ import 'server-only';
 
 import { isCatalogCarrier, carrierInfo } from '../../lib/carriers';
 import { PACKS, type ListedParcel, type Shop, type ShopAccount, type ShopCallEntry, type ShopKey, type ShopPack, type TrialAnswer } from '../../developers/types';
-import { HttpError, requireService, requireUser, type ApiContext } from '../api';
+import { apiRoute, HttpError, requireService, requireUser, type ApiContext, type RouteParameters } from '../api';
 import { canonicalOrigin } from '../siteHosts';
 import { balanceOf } from './balance';
 import { callbackAddress, RETRY_AFTER_SECONDS, sendSampleCall, type PostCallback } from './callbacks';
@@ -23,10 +23,13 @@ const CALLS_SHOWN = 100;
 /** Whether packs can be bought here. Nothing takes a payment yet: `grant_api_pack` is where one will arrive. */
 const ON_SALE = false;
 
-export function shopStore(context: ApiContext): ShopApiStore {
-  if (shopApiMode() === 'off') throw new HttpError(404, 'Not found');
-  return new ShopApiStore(requireService(context));
+/** An address of these pages: not there where the API is off, whoever asks. */
+export function shopRoute<Given extends RouteParameters = RouteParameters>(handler: Parameters<typeof apiRoute<Given>>[0]): ReturnType<typeof apiRoute<Given>> {
+  const answer = apiRoute<Given>(handler, { serviceRequired: true });
+  return async (request, route) => (shopApiMode() === 'off' ? new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } }) : await answer(request, route));
 }
+
+export const shopStore = (context: ApiContext): ShopApiStore => new ShopApiStore(requireService(context));
 
 /** The signed-in account's shop, for what only a shop that is set up does. */
 export async function ownShop(context: ApiContext): Promise<{ store: ShopApiStore; customer: ShopCustomer }> {

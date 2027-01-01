@@ -9,7 +9,8 @@ is for whoever runs or changes it. The requests and answers are in [`contracts/s
 
 ## Turning it on
 
-`PEEK_SHOP_API` says who can use it:
+It is a service of Peek's own site, and its pages name Peek's operator and prices. A server of your own leaves it off, as it is
+by default: the database gets its tables, empty, and nothing else changes. `PEEK_SHOP_API` says who can use it:
 
 - unset or `off`: its pages and addresses are 404s, and nothing of it runs.
 - `invited`: the pages open to whoever has their address. No page, sitemap or `llms.txt` names them and search engines are

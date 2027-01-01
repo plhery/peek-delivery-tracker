@@ -400,8 +400,9 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
 ## The tracking API for shops
 
-`PEEK_SHOP_API` turns it on, for invited accounts or for everyone ([SHOP_API.md](SHOP_API.md)). Shops call `/v1/*` from their
-servers: skip Cloudflare's challenges there as for `/mcp`, and keep rate limiting.
+Off by default, and for Peek's own site alone. `PEEK_SHOP_API` turns it on, for invited accounts or for everyone
+([SHOP_API.md](SHOP_API.md)). Shops call `/v1/*` from their servers: skip Cloudflare's challenges there as for `/mcp`, and
+keep rate limiting.
 
 ## Import from shops
 

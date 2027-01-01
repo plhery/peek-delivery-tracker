@@ -826,7 +826,8 @@ begin
 end;
 $$;
 
--- The dashboards' measures and the gaps' list count what readers follow: these read packages without an owner's test.
+-- The dashboards' measures and the gaps' list count what readers follow. Two functions are changed where they read packages:
+-- Postgres keeps their text as it was written.
 do $migration$
 declare
   part record;
@@ -834,31 +835,317 @@ declare
   changed text;
 begin
   for part in select * from (values
-    ('metrics.record_carrier_quality(date)', true,
+    ('metrics.record_carrier_quality(date)',
       'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''',
       'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''
       and package.api_customer_id is null'),
-    ('metrics.record_goals(date)', true, 'where package.created_at < bounds.ends
+    ('metrics.record_goals(date)', 'where package.created_at < bounds.ends
       and (package.archived_at is null', 'where package.created_at < bounds.ends and package.api_customer_id is null
       and (package.archived_at is null'),
-    ('metrics.record_goals(date)', true, 'and attempt.outcome in (''updated'', ''unchanged'', ''waiting'', ''error'', ''abandoned'')
+    ('metrics.record_goals(date)', 'and attempt.outcome in (''updated'', ''unchanged'', ''waiting'', ''error'', ''abandoned'')
   ), parcel as (', 'and attempt.outcome in (''updated'', ''unchanged'', ''waiting'', ''error'', ''abandoned'')
       and attempt.package_id not in (select package.id from public.packages as package where package.api_customer_id is not null)
-  ), parcel as ('),
-    ('private.tracking_gaps', false, '(package.archived_at IS NULL)', '(package.archived_at IS NULL) AND (package.api_customer_id IS NULL)'),
-    ('metrics.carrier_named_days', false, 'WHERE (carrier_named_by IS NOT NULL)', 'WHERE (carrier_named_by IS NOT NULL) AND (api_customer_id IS NULL)'),
-    ('metrics.unrecognized_number_weeks', false, 'WHERE (unrecognized_number IS NOT NULL)',
-      'WHERE (unrecognized_number IS NOT NULL) AND (api_customer_id IS NULL)'),
-    ('metrics.last_days_to_collect', false, 'WHERE ((package.carrier_data ? ''collect_by''::text)',
-      'WHERE ((package.api_customer_id IS NULL) AND (package.carrier_data ? ''collect_by''::text)')
-  ) as parts (name, is_function, before, after) loop
-    definition := case when part.is_function then pg_get_functiondef(part.name::regprocedure) else pg_get_viewdef(part.name::regclass) end;
+  ), parcel as (')
+  ) as parts (name, before, after) loop
+    definition := pg_get_functiondef(part.name::regprocedure);
     changed := replace(definition, part.before, part.after);
     if changed = definition then raise exception '% has changed: leave the API''s parcels out of it by hand', part.name; end if;
-    execute case when part.is_function then changed else format('create or replace view %s as %s', part.name, changed) end;
+    execute changed;
   end loop;
 end;
 $migration$;
+
+-- Built on 20261206235000_carrier_named_by.
+create or replace view metrics.carrier_named_days as
+select (package.created_at at time zone 'UTC')::date as day,
+  package.carrier_named_by as named_by,
+  count(*)::integer as parcels
+from public.packages as package
+where package.carrier_named_by is not null and package.api_customer_id is null
+group by 1, 2;
+
+-- Built on 20261208150000_unrecognized_numbers.
+create or replace view metrics.unrecognized_number_weeks as
+select date_trunc('week', package.created_at at time zone 'UTC')::date as week,
+  package.unrecognized_number as filed,
+  count(*)::integer as parcels,
+  count(*) filter (where package.created_at <= now() - interval '7 days')::integer as week_old,
+  count(*) filter (where package.created_at <= now() - interval '7 days' and exists (
+    select 1 from public.tracking_events as event
+    where event.package_id = package.id and event.provider_event_id not like 'app:%'
+      and event.created_at < package.created_at + interval '7 days'))::integer as scanned_in_7_days
+from public.packages as package
+where package.unrecognized_number is not null and package.api_customer_id is null
+group by 1, 2;
+
+-- Built on 20261222213000_pickup_reminders.
+create or replace view metrics.last_days_to_collect as
+with parcel as (
+  select package.id, package.current_stage, package.marked_delivered_at,
+    (package.carrier_data ->> 'collect_by')::date as last_day,
+    coalesce(preference.timezone, 'Europe/Zurich') as timezone
+  from public.packages as package
+  left join public.notification_preferences as preference on preference.user_id = package.user_id
+  where package.api_customer_id is null and package.carrier_data ? 'collect_by' and pg_input_is_valid(package.carrier_data ->> 'collect_by', 'date')
+), ended as (
+  select parcel.*, case when parcel.current_stage = 'delivered' or parcel.marked_delivered_at is not null then coalesce(
+    (select min(event.occurred_at) from public.tracking_events event where event.package_id = parcel.id and event.stage = 'delivered'),
+    parcel.marked_delivered_at
+  ) at time zone parcel.timezone end as collected_at
+  from parcel
+), told as (
+  select ended.last_day,
+    case
+      when exists (select 1 from public.pickup_reminders r where r.package_id = ended.id and r.sent_at is not null) then 'notification'
+      when exists (select 1 from public.delivery_emails e where e.package_id = ended.id and e.stage = 'last_day' and e.status = 'sent') then 'email'
+      when exists (select 1 from public.pickup_reminders r where r.package_id = ended.id and r.channel = 'email') then 'email_unsent'
+      else 'none'
+    end as reminder,
+    case
+      when ended.collected_at < ended.last_day - 1 + time '10:00' then 'before'
+      when ended.collected_at < ended.last_day + 1 then 'in_time'
+      when ended.collected_at is not null then 'late'
+      when ended.current_stage = 'returned' then 'returned'
+      else 'waiting'
+    end as outcome
+  from ended
+)
+select last_day, reminder, outcome, count(*)::integer as parcels
+from told group by last_day, reminder, outcome;
+
+-- Built on 20261226063000_faster_tracking_gaps.
+create or replace view private.tracking_gaps as
+with recursive source(carrier) as (
+  -- Every carrier that ever answered, a step in the index each rather than a read of the month's checks.
+  (select attempt.source_carrier from public.tracking_sync_attempts as attempt
+    where attempt.outcome in ('updated', 'unchanged') and attempt.source_carrier not in ('unknown', 'intl-post')
+    order by attempt.source_carrier limit 1)
+  union all
+  select (select attempt.source_carrier from public.tracking_sync_attempts as attempt
+    where attempt.outcome in ('updated', 'unchanged') and attempt.source_carrier not in ('unknown', 'intl-post')
+      and attempt.source_carrier > source.carrier
+    order by attempt.source_carrier limit 1)
+  from source where source.carrier is not null
+), direct as (
+  -- Carriers whose own adapter answered a check in the last 30 days.
+  select source.carrier
+  from source
+  cross join lateral (
+    select attempt.started_at from public.tracking_sync_attempts as attempt
+    where attempt.outcome in ('updated', 'unchanged') and attempt.source_carrier not in ('unknown', 'intl-post')
+      and attempt.source_carrier = source.carrier
+    order by attempt.started_at desc limit 1
+  ) as newest
+  where newest.started_at >= now() - interval '30 days'
+), parcel as (
+  -- The summary names the carrier that answered or, from a provider's answer, the one the
+  -- provider names; routing keeps a provider's naming unless that carrier's adapter refuses
+  -- the number. An unfiled parcel's support case keeps what today's detection names.
+  select package.id as package_id, package.tracking_number, package.carrier, package.created_at,
+    package.last_synced_at, package.current_stage is distinct from 'pending' as has_scan,
+    package.sync_status = 'error' as failing,
+    -- One no adapter has answered for in 30 days, as one only universal providers track, leaves the
+    -- parcel to the carrier a provider names as delivering it (delivery_carrier) when that one's
+    -- adapter answers: the sync asks it (ROUTING.md).
+    case when filed.carrier not in ('unknown', 'intl-post') and filed.carrier not in (select carrier from direct)
+           and nullif(package.carrier_data->>'delivery_carrier', '') in (select carrier from direct)
+         then package.carrier_data->>'delivery_carrier' else filed.carrier end as could_take,
+    nullif(package.carrier_data->>'delivery_carrier', '') as last_mile,
+    coalesce(nullif(package.carrier_data->'routing'->'input_needed'->>'carrier', ''),
+      nullif(package.carrier_data->'routing'->'input_suggested'->>'carrier', '')) as input_of,
+    package.carrier_data->'delivery_probe' as probe,
+    nullif(package.carrier_data->>'discovered_carrier', '') as named,
+    package.carrier_data->>'tracking_provider' as provider,
+    package.carrier_data->>'carrier_answered' = 'true' as answered,
+    package.carrier_data->>'carrier_label_alone' = 'true' as label_alone,
+    package.carrier_data->'routing' as routing,
+    answer.served_by as last_answer_by, answer.started_at as last_answer_at,
+    -- The carrier whose answer the sync refused at the latest check one answered, for lacking
+    -- the parcel's progress.
+    case when latest.error_type = 'ProgressDisappeared' then latest.source_carrier end as refused,
+    -- How each carrier's lookup ended at the parcel's latest check, and that check.
+    newest.lookups as newest_lookups, newest.id as newest_attempt,
+    -- A release's check is no follow-up: nobody asked for it.
+    package.user_id is not null or exists (
+      select 1 from public.tracking_sync_attempts as attempt
+      where attempt.package_id = package.id and attempt.started_at > now() - interval '24 hours'
+        and attempt.trigger <> 'release'
+    ) as followed
+  from public.packages as package
+  left join lateral (
+    select support.detection_carrier as carrier
+    from public.tracking_support_cases as support
+    where support.tracking_number = package.tracking_number and package.carrier in ('unknown', 'intl-post')
+      and support.detection_confidence = 'high' and support.detection_carrier not in ('unknown', 'intl-post')
+    order by support.last_seen desc
+    limit 1
+  ) as detected on true
+  cross join lateral (
+    -- For a parcel filed under no carrier, else the carrier whose input Peek asks its reader for.
+    select coalesce(nullif(package.carrier_data->>'discovered_carrier', ''),
+      nullif(package.carrier_data->'routing'->>'discovered_carrier', ''), detected.carrier,
+      case when package.carrier in ('unknown', 'intl-post') then coalesce(
+        nullif(package.carrier_data->'routing'->'input_needed'->>'carrier', ''),
+        nullif(package.carrier_data->'routing'->'input_suggested'->>'carrier', '')) end,
+      package.carrier) as carrier
+  ) as filed
+  left join lateral (
+    select case when attempt.source_carrier = 'unknown' then 'provider'
+                when attempt.source_carrier = attempt.configured_carrier then 'adapter'
+                else 'other_adapter' end as served_by,
+      attempt.started_at
+    from public.tracking_sync_attempts as attempt
+    where attempt.package_id = package.id and attempt.outcome in ('updated', 'unchanged')
+    order by attempt.started_at desc
+    limit 1
+  ) as answer on true
+  left join lateral (
+    select attempt.source_carrier, attempt.error_type
+    from public.tracking_sync_attempts as attempt
+    where attempt.package_id = package.id
+      and (attempt.outcome in ('updated', 'unchanged') or attempt.error_type = 'ProgressDisappeared')
+    order by attempt.started_at desc
+    limit 1
+  ) as latest on true
+  left join lateral (
+    select attempt.id, attempt.lookups
+    from public.tracking_sync_attempts as attempt
+    where attempt.package_id = package.id
+    order by attempt.started_at desc
+    limit 1
+  ) as newest on true
+  where package.archived_at is null and package.api_customer_id is null and coalesce(package.current_stage, '') not in ('delivered', 'returned')
+    and (package.carrier_data->>'tracking_provider' is not null or package.sync_status = 'error'
+      or answer.served_by = 'provider' or answer.started_at < now() - interval '24 hours')
+), classified as (
+  select parcel.*, read.why
+  from parcel
+  -- Worked out once a parcel (offset 0), not again for each use of it below.
+  cross join lateral (
+    select case when parcel.could_take in ('unknown', 'intl-post') then 'no carrier known'
+         -- Whatever its last check stored, failures included, is as old as that check.
+         when parcel.last_synced_at < now() - interval '24 hours' then 'not checked for 24 h'
+         -- A provider filled in the carrier's partial answer: the parcel is served as meant.
+         when parcel.answered and parcel.routing->'partial_history'->>'provider' = parcel.provider
+           then 'carrier answers, history kept'
+         -- The carrier's rows show its label alone while the provider's progress serves the parcel:
+         -- it scans only its own leg, the provider follows the legs before (ROUTING.md). Its check
+         -- says so (carrier_label_alone) when the provider's history keeps no row of the label.
+         when parcel.answered and parcel.label_alone then 'carrier shows its label alone'
+         when parcel.answered and exists (
+           select 1 from public.tracking_events as event
+           where event.package_id = parcel.package_id and split_part(event.provider_event_id, ':', 1) = parcel.could_take
+         ) and not exists (
+           select 1 from public.tracking_events as event
+           where event.package_id = parcel.package_id and split_part(event.provider_event_id, ':', 1) = parcel.could_take
+             and event.stage is distinct from 'registered'
+         ) then 'carrier shows its label alone'
+         when parcel.answered then 'carrier answered in part'
+         -- Peek asks the reader for the input the carrier needs (a delivery postcode).
+         when parcel.could_take = parcel.input_of then 'reader asked for input'
+         when parcel.routing->'failures'->parcel.could_take->>'user_error' = 'carrier:invalid_input'
+           then 'adapter refuses the number'
+         -- Routing forgets, unasked, a carrier the provider names whose adapter refuses the number.
+         when parcel.could_take = parcel.named and parcel.could_take is distinct from parcel.routing->>'discovered_carrier'
+           then 'adapter refuses the number'
+         -- Its last answer was set aside (routing.set_aside): its newest scan older than the
+         -- parcel's, without movement, on local clocks only, without any date, or behind a
+         -- provider's delivered or returned stage. An older one whose newest scan the parcel
+         -- already shows adds nothing: the carrier only knows an earlier leg.
+         when parcel.routing->'set_aside'->parcel.could_take is not null then
+           case parcel.routing->'set_aside'->parcel.could_take->>'reason'
+             when 'no_movement' then 'answer shows no movement'
+             when 'local_clock' then 'answer on local clocks'
+             when 'undated' then 'answer without dates'
+             when 'behind_final' then 'answer behind delivered or returned'
+             else case when exists (
+               select 1 from public.tracking_events as event
+               where event.package_id = parcel.package_id
+                 and event.occurred_at >= date_trunc('minute', (parcel.routing->'set_aside'->parcel.could_take->>'newest')::timestamptz) - interval '1 minute'
+                 and event.occurred_at < date_trunc('minute', (parcel.routing->'set_aside'->parcel.could_take->>'newest')::timestamptz) + interval '2 minutes'
+             ) then 'answer shows an earlier leg' else 'answer older than parcel' end end
+         -- The carrier has no such parcel while the provider shows only the sender's advance notice
+         -- (registered rows): the carrier has nothing to show until it receives the parcel.
+         when parcel.routing->'failures'->parcel.could_take->>'kind' in ('not_found', 'no_history')
+           and parcel.provider is not null and not exists (
+             select 1 from public.tracking_events as event
+             where event.package_id = parcel.package_id and coalesce(event.stage, '') not in ('pending', 'registered')
+           ) then 'provider shows the notice alone'
+         -- A failure whose carrier asked for an input the reader holds (JD Logistics' phone digits, its reason in the
+         -- check's fetch step) is a reader input, whatever kind routing filed the failure under.
+         when parcel.routing->'failures'->parcel.could_take is not null
+           then 'adapter ' || case when parcel.could_take = parcel.carrier and (
+               select step.details->>'direct_reason' from public.tracking_sync_attempts as attempt
+               join public.tracking_sync_steps as step on step.attempt_id = attempt.id and step.step = 'fetch' and step.details ? 'direct_reason'
+               where attempt.package_id = parcel.package_id and attempt.started_at >= now() - interval '7 days'
+               order by attempt.started_at desc limit 1
+             ) like '%\_required' then 'input_required' else coalesce(parcel.routing->'failures'->parcel.could_take->>'kind', 'failed') end
+         -- The delivery carrier a provider names was asked (delivery_probe) and has not scanned the
+         -- parcel yet: the parcel follows it once it does.
+         when parcel.could_take = parcel.last_mile and parcel.probe->>'carrier' = parcel.last_mile
+           then 'delivery carrier yet to scan'
+         -- Asked, it answered without the progress the parcel shows, and the sync refused the answer.
+         when parcel.could_take = parcel.refused then 'answer lacks the parcel''s progress'
+         when parcel.could_take not in (select carrier from direct) then 'no direct answer in 30 days'
+         when parcel.routing->>'confirmed_carrier' = parcel.could_take then 'carrier answers, history kept'
+         when parcel.provider is null and parcel.last_answer_by is distinct from 'provider' then 'checks failing'
+         -- Our own pacing refused its read at the latest check before any request, and the providers answered
+         -- meanwhile. The parcel's next check asks it again.
+         when parcel.newest_lookups->>parcel.could_take = 'paced' then 'carrier paced'
+         -- Asked at the latest check, it failed or had no such parcel, and routing keeps no failure of it: how its
+         -- lookup ended, by the last step the check's trail gives it (`imile direct:ok>direct:rate_limited`), else by
+         -- the lookup's outcome. Only a carrier that check did not ask was not asked.
+         when coalesce(parcel.newest_lookups->>parcel.could_take, 'success') <> 'success' then 'adapter ' || coalesce((
+             select nullif(substring(substring(step.details->>'lookup_trail'
+               from '(?:^|; )' || regexp_replace(parcel.could_take, '([^a-z0-9-])', '\\\1', 'g') || ' ([^;]+)') from '([^:>]+)$'), 'ok')
+             from public.tracking_sync_steps as step
+             where step.attempt_id = parcel.newest_attempt and step.step = 'fetch' and step.details ? 'lookup_trail'
+             order by step.sequence desc
+             limit 1
+           ), case parcel.newest_lookups->>parcel.could_take when 'error' then 'failed' else parcel.newest_lookups->>parcel.could_take end)
+         else 'carrier not asked' end as why
+    offset 0
+  ) as read
+)
+select classified.package_id, classified.tracking_number, classified.carrier, classified.could_take,
+  classified.provider, classified.created_at, classified.has_scan, classified.failing, classified.followed,
+  classified.last_answer_by, classified.last_answer_at, classified.why,
+  case when classified.why = 'no carrier known' then 'no carrier known'
+       when classified.why in ('adapter refuses the number', 'adapter not_found', 'adapter no_history',
+         'adapter input_required', 'adapter invalid_input') then 'adapter refuses'
+       when classified.why = 'carrier answered in part' then 'half-answers'
+       when classified.why in ('adapter verification', 'adapter challenge') then 'verification or captcha'
+       when classified.why in ('adapter transport', 'adapter rate_limited') then 'transport'
+       when classified.why = 'no direct answer in 30 days' then 'no direct answer'
+       when classified.why = 'carrier answers, history kept' then 'provider history fuller'
+       when classified.why = 'not checked for 24 h' then 'not checked'
+       when classified.why = 'carrier not asked' then 'carrier not asked'
+       when classified.why = 'answer older than parcel' then 'answer set aside as older'
+       when classified.why = 'answer shows an earlier leg' then 'carrier knows an earlier leg'
+       when classified.why = 'carrier shows its label alone' then 'carrier knows its label alone'
+       when classified.why = 'delivery carrier yet to scan' then 'delivery carrier yet to scan'
+       when classified.why = 'provider shows the notice alone' then 'carrier yet to scan'
+       when classified.why = 'answer shows no movement' then 'answer without movement'
+       when classified.why = 'answer on local clocks' then 'answer on local clocks'
+       when classified.why = 'answer without dates' then 'answer without dates'
+       when classified.why = 'answer behind delivered or returned' then 'answer behind a final stage'
+       when classified.why = 'reader asked for input' then 'reader asked for input'
+       when classified.why = 'answer lacks the parcel''s progress' then 'answer refused'
+       when classified.why = 'carrier paced' then 'carrier paced'
+       else 'adapter fails' end as reason,
+  case when classified.why = 'no carrier known' then 'carriers'
+       when classified.why in ('carrier answers, history kept', 'answer shows an earlier leg', 'carrier shows its label alone',
+         'delivery carrier yet to scan', 'provider shows the notice alone', 'reader asked for input', 'carrier paced') then 'none'
+       when classified.why = 'not checked for 24 h' then 'dormant'
+       when classified.why in ('carrier not asked', 'answer older than parcel', 'answer lacks the parcel''s progress')
+         then 'delivery-tracker'
+       when classified.why in ('adapter verification', 'adapter challenge') then 'captcha'
+       else 'adapters' end as lane,
+  -- What the goals count against direct share and errors: a parcel whose latest answer
+  -- came from a provider, or a followed one that has gone 24 h without one or shows an error.
+  (classified.has_scan and classified.last_answer_by = 'provider') or (classified.followed and (classified.failing
+    or (classified.has_scan and classified.last_answer_at < now() - interval '24 hours'))) as gap
+from classified;
 
 -- For the dashboard: what the API did each day, and what waits now. No row names a shop.
 create view metrics.shop_api_days as

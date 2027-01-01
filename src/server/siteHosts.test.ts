@@ -9,6 +9,7 @@ import { CARRIER_LINKS } from '../generated/carriers';
 import { GUIDE_LINKS } from '../generated/guides';
 import { guidePath } from '../guides/paths';
 import { ADDRESS_LANGUAGES, GUIDE_LANGUAGES, PAGE_LANGUAGE_HEADER, PAGE_ONLY_LANGUAGES, SUPPORTED_LOCALES, type PageOnlyLanguage } from '../lib/locale';
+import { SHOP_ACCOUNT_PATH, SHOP_API_PATH, SHOP_CARRIERS_PATH, SHOP_DOCS_PATH } from '../developers/paths';
 import { LEGAL_PAGE_PATHS } from '../lib/site';
 import { canonicalOrigin, legacyHostRedirect, movedOrigin, requestHost, siteHosts } from './siteHosts';
 
@@ -190,6 +191,20 @@ describe('the page proxy', () => {
     vi.stubEnv('APP_STORE_ID', '');
     for (const path of paths) expect(rewrite(path), path).toBe('https://peek.example.test/_not-found');
     for (const path of ['/', '/privacy', '/apps']) expect(rewrite(path), path).toBeNull();
+  });
+
+  it('answers the pages on the tracking API for shops with the 404 page unless the site says who may use it', () => {
+    const rewrite = (path: string) => page(`https://peek.example.test${path}`, { headers: { host: 'peek.example.test' } }).headers.get('x-middleware-rewrite');
+    const paths = [SHOP_API_PATH, SHOP_DOCS_PATH, SHOP_CARRIERS_PATH, SHOP_ACCOUNT_PATH, `${SHOP_ACCOUNT_PATH}/parcels/pcl_0000000000000000000001`];
+    for (const mode of ['', 'off', 'on', 'true']) {
+      vi.stubEnv('PEEK_SHOP_API', mode);
+      for (const path of paths) expect(rewrite(path), `${path} ${mode}`).toBe('https://peek.example.test/_not-found');
+    }
+    for (const mode of ['invited', 'open']) {
+      vi.stubEnv('PEEK_SHOP_API', mode);
+      for (const path of paths) expect(rewrite(path), `${path} ${mode}`).toBeNull();
+    }
+    for (const path of paths) expect(unstable_doesMiddlewareMatch({ config, url: path }), path).toBe(true);
   });
 
   it('never lets a parcel’s page, which is sent with its status, be stored, and answers no fetch ahead of a visit', () => {

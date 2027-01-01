@@ -3441,6 +3441,8 @@ extension CarrierCatalogTests {
     /// The scraper's published detection corpus records what the
     /// TypeScript engine answers for every sample number; the Swift port must agree, the candidates in its order.
     func testDetectionMatchesTheSharedGoldenFile() throws {
+        // 11,000 numbers, more with each scraper release: on GitHub that is near the two minutes a test has there.
+        executionTimeAllowance = 420
         struct Entry: Decodable {
             let input: String
             let carrier: String

@@ -121,6 +121,7 @@ struct ShopImportPage: View {
                 EmptyView()
             }
         }
+        .backUnderSettingsTabs()
         .sheet(item: addingSite ? .constant(nil) : $cover, onDismiss: coverClosed, content: coverView)
         .navigationDestination(isPresented: $addingSite) {
             if case .sites(let rules) = page(shop) {
@@ -128,6 +129,7 @@ struct ShopImportPage: View {
                     DeliveryAnalytics.shared.action("shop-import-sign-in", reason: site.site)
                     signIn(rules, site, checking: connection?.state == .check, adding: true)
                 }
+                .backUnderSettingsTabs()
                 .sheet(item: $cover, onDismiss: coverClosed, content: coverView)
                 .environmentObject(parcels)
                 .environmentObject(localizer)
@@ -1073,6 +1075,42 @@ private struct ShopAddSitePage: View {
         }
     }
 }
+
+private extension View {
+    /// A shop's page on the Mac goes back with a ‹ of its own, under the Settings window's tabs: the system's stands in
+    /// the toolbar before them, and each tab then opens the one next to it. As it is elsewhere.
+    @ViewBuilder func backUnderSettingsTabs() -> some View {
+        #if os(macOS)
+        modifier(BackUnderSettingsTabs())
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(macOS)
+private struct BackUnderSettingsTabs: ViewModifier {
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarBackButtonHidden()
+            .safeAreaInset(edge: .top, alignment: .leading, spacing: 0) {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left").font(.system(size: 13, weight: .semibold))
+                        .frame(width: 32, height: 32)
+                        .glassSurface(in: Circle())
+                }
+                .drawnButton()
+                .foregroundStyle(Brand.ink)
+                .accessibilityLabel(localizer.text("detail.back"))
+                .accessibilityIdentifier("shopImport.back")
+                .padding(.init(top: 4, leading: 12, bottom: 10, trailing: 0))
+            }
+    }
+}
+#endif
 
 private enum ShopImportRowMetrics {
     /// Where a shop's words start in its row: 15 in, after its truck of 27 and 12 more.

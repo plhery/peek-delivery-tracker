@@ -669,7 +669,7 @@ struct AddParcelView: View {
                 Label { NumberText(CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier)) } icon: { Image(systemName: "barcode") }
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
-                    .accessibilityLabel(localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
+                    .readAs(localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
                         "number": CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier),
                     ]))
             }

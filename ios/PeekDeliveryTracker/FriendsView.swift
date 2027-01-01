@@ -451,7 +451,7 @@ private struct FriendsInvitationView: View {
                 let link = FriendInvitationLink.url(code: code, previewId: previewId)
                 Text(link.absoluteString).font(.caption2).lineLimit(1).truncationMode(.middle).textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(10).background(Brand.ink.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
-                    .accessibilityLabel(localizer.text("friends.link") + ": " + link.absoluteString).accessibilityIdentifier("friends.invitationURL")
+                    .readAs(localizer.text("friends.link") + ": " + link.absoluteString).accessibilityIdentifier("friends.invitationURL")
                 ShareLink(item: link) { Label(localizer.text("friends.shareLink"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 44) }
                     .simultaneousGesture(TapGesture().onEnded { DeliveryAnalytics.shared.action("friend-invite-share", .started) })
                     .buttonStyle(.borderedProminent).tint(Brand.accent).foregroundStyle(Brand.onAccent)

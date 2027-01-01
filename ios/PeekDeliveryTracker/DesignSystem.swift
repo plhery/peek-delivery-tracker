@@ -791,6 +791,10 @@ struct NumberText: View {
         self.numbers = numbers
     }
 
+    #if os(macOS)
+    // A Mac puts no hyphen in, and a label beside a text that can be selected crashes there (`readAs`).
+    var body: some View { Text(words) }
+    #else
     var body: some View {
         var text = AttributedString(words)
         for number in numbers { text.keepWhole(number) }
@@ -799,6 +803,20 @@ struct NumberText: View {
 
     /// The view's label, not the text's own, which would be spoken in the number's "language".
     private func read(_ text: some View) -> some View { text.accessibilityLabel(words) }
+    #endif
+}
+
+extension View {
+    /// `accessibilityLabel` for a view that holds a text one can select. On a Mac the view is then one text to VoiceOver:
+    /// with its label beside the selectable text's own, SwiftUI asks the two for their role in turns until the app
+    /// crashes, as soon as VoiceOver or a window manager reads the window.
+    func readAs(_ words: String) -> some View {
+        #if os(macOS)
+        accessibilityElement(children: .ignore).accessibilityLabel(words).accessibilityAddTraits(.isStaticText)
+        #else
+        accessibilityLabel(words)
+        #endif
+    }
 }
 
 extension AttributedString {

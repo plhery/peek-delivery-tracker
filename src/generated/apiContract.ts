@@ -160899,7 +160899,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Manila",
     "tracking": {
       "mode": "automatic",
-      "adapter": "j-and-t-cargo-ph"
+      "adapter": "j-and-t-cargo-ph",
+      "recognitionRank": 186,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://www.jtcargo.ph/networkQuery?waybillNo={trackingNumber}&type=0",
     "linkRules": [
@@ -160913,7 +160915,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^3100\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.jtcargo.ph/networkQuery",
     "helpUrl": "https://www.jtcargo.ph/problem/qa"
   }

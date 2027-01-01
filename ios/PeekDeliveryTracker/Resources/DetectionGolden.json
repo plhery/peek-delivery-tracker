@@ -52534,6 +52534,172 @@
     ]
   },
   {
+    "input": "310003622638",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "today-kr"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "310003622740",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "japan-post",
+      "sf-express",
+      "sto",
+      "zto",
+      "yamato",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "hanjin",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "lotte-global",
+      "paquetexpress",
+      "sagawa",
+      "sending",
+      "today-kr"
+    ],
+    "asked": [
+      "japan-post",
+      "brt"
+    ]
+  },
+  {
+    "input": "310003622830",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "today-kr"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "310003623023",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "today-kr"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "310003623024",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "today-kr"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "310003623061",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fedex",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "cj-logistics",
+      "interrapidisimo",
+      "j-and-t-cargo-ph",
+      "lbc-express",
+      "paquetexpress",
+      "sending",
+      "today-kr"
+    ],
+    "preferred": [
+      "fedex"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
     "input": "3101-1223633",
     "carrier": "unknown",
     "confidence": "low",

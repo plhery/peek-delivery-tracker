@@ -1,0 +1,15 @@
+/* What the pages on the tracking API draw alike: code, and a pack to scale. */
+.code { margin: 0; padding: 18px 20px; overflow-x: auto; color: var(--ink); font: 450 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; tab-size: 2; outline-offset: -3px; }
+.code code { font: inherit; }
+.code--wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code__name { color: var(--ink-soft); }
+.code__text { color: var(--green); }
+.code__word { color: var(--blue); }
+.code__marked { display: inline-block; min-width: 100%; margin: 0 -8px; padding: 0 8px; border-radius: 8px; color: inherit; background: color-mix(in srgb, var(--yellow) 32%, transparent); vertical-align: top; }
+
+.pile { display: block; max-width: 100%; height: auto; fill: none; --pile-light: var(--tone-surface); --pile-ink: var(--tone); }
+.pile__left { fill: color-mix(in srgb, var(--pile-ink) 46%, var(--pile-light)); }
+.pile__right { fill: color-mix(in srgb, var(--pile-ink) 66%, var(--pile-light)); }
+.pile__top { fill: color-mix(in srgb, var(--pile-ink) 20%, var(--pile-light)); }
+.pile__tape { fill: var(--pile-light); }
+.pile polyline { stroke: color-mix(in srgb, var(--pile-ink) 88%, var(--pile-light)); stroke-width: .9; stroke-linejoin: round; }

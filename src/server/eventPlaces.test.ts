@@ -1247,7 +1247,7 @@ describe('withEventPlaces', () => {
         // acceptance under it, in another language a stage before, is served in its words: the step shows once.
         scan('sorted', 'gofo-it', '2026-10-31T06:49:14+00:00', 'Milano', 'Registrato presso il centro di smistamento'),
         scan('sorted-copy', 'topyou', '2026-10-31T06:49:00+00:00', null, 'In transit'),
-        scan('handed', 'gofo-it', '2026-11-01T08:00:12+00:00', 'Milano', 'Presa in carico', 'accepted'),
+        scan('handed', 'gofo-it', '2026-11-01T08:00:12+00:00', 'Milano', 'Presa in carico da GOFO', 'accepted'),
         scan('handed-copy', 'topyou', '2026-11-01T08:00:12+00:00', null, 'Parcel handed to GOFO'),
         scan('cleared', 'gofo-it', '2026-11-02T09:10:11+00:00', 'Milano', 'Arrivato al centro'),
         scan('cleared-copy', 'topyou', '2026-11-02T09:10:11+00:00', null, 'Customs clearance', 'customs'),
